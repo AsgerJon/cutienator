@@ -117,7 +117,6 @@ to fix' below, of each gap row in the tables after it.
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
 | P186 | fault | Memory handed over as an object of a type Qt knows by a QMetaType, or as a container, an iterator or a gadget of C++, is read as such an object | 83 functions, none tried | by hand; see the entry |
-| P180 | fault | A function of OpenGL taking memory reads or writes there as far as a count or its own rules say, past the memory a program handed it | 7123 functions of 31 classes, none tried | by hand; see the entry |
 | P173 | decision | A dict or a list of Python with plain values where Qt takes a map or a list of QVariant: each value has to be a QVariant | 123 functions | his word; see the entry |
 | P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
 | P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
@@ -148,7 +147,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 32 problems (at about 07:57 on
+In all: 94 gaps in 15 rows, and 31 problems (at about 09:13 on
+2026-12-18
+P180 struck, memory shorter than OpenGL reads or writes cured; at about 07:57
+on
 2026-12-18
 P180 shrunk to OpenGL, memory shorter than Qt reads or writes cured outside
 it; P186 new; at about 06:51 on
@@ -1374,7 +1376,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'setPattern', a copy of one), and so did a matcher made of what 'pattern()'
   gives once the first was gone, and a copy of a QByteArrayMatcher made of a
   view. Each holds what it reads now.
-- P180. Found 2026-12-18, open, older: a function taking memory and a length,
+- P180. Found and struck 2026-12-18, by hand, older: a function taking
+  memory and a length,
   'QCborValue.fromCbor(data, len)', hands Qt the start of the memory and the
   length as given: with 3 bytes and a length of 4000, Qt read 4000 bytes,
   past what the program handed it, and gave an answer. The length is not
@@ -1428,6 +1431,52 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   QOpenGLBuffer, QOpenGLShaderProgram and QOpenGLTexture; each needs the size
   its function of OpenGL reads or writes, by its count, its 'pname' or its
   picture. The values of a QMetaType in memory are P186.
+  Cured by hand 2026-12-18 in OpenGL, and struck. What each of the 583
+  functions of OpenGL taking memory reads or writes there was written down by
+  a rule ('tmp/keep/eldritch/gl_memory/stems.py', 616 parameters): a count
+  its name says (189), a count handed over (164), its pname (110), an offset
+  where a buffer is bound for it and else memory (38), a size asked of GL at
+  the call (27), bytes handed over (22), a text (21), a picture with GL's
+  pack or unpack state (20), one element of a format and type (6); GL keeps
+  14 for later and never reads 5. How many values each pname takes was
+  measured on Mesa's OpenGL 4.6 (software, the compatibility profile) for
+  every value GL's headers name, handed to each getter into marked memory:
+  637 for 'glGetIntegerv' and its like, 65 indexed, and the tables of 28
+  other getters, which their setters share ('probe_get.py',
+  'probe_pname.py'); a pname not measured counts as the most of its table;
+  three are asked of GL ('GL_COMPRESSED_TEXTURE_FORMATS' and its like). A
+  table of wrong uses on that OpenGL, each in a program of its own under a
+  cap of 3 GB ('gl_cases.py'): of 48, 9 ended the program ('glReadPixels',
+  'glGetTexImage', 'glGetBufferSubData', 'glGenTextures', 'glCallLists',
+  'glGetShaderInfoLog', 'glShaderSource' with a length, 'glGetProgramBinary',
+  'QOpenGLBuffer.read'), 2 GL refused itself, and 37 answered while GL read
+  or wrote past the memory. Now 7058 functions of the 28 classes of OpenGL's
+  functions look before Qt is called, through the new base 'GlMemory'
+  (cute/_gl_memory.py) of QOpenGLFunctions and QAbstractOpenGLFunctions,
+  which holds the tables and asks GL what a look needs in one call to C++
+  (the new ritual 'ritual_cute_gl_ints' of QtGui, on
+  QOpenGLContext::functions()); and 23 functions of QOpenGLBuffer,
+  QOpenGLShaderProgram and QOpenGLTexture ('_cuteDataFits': the picture
+  'setData' uploads, by the target, the level or part and the options of the
+  call). Where a buffer is bound for it, GL takes an offset: an int or None
+  is passed on, and memory of Python is refused. Found beside:
+  'glFeedbackBuffer' and 'glSelectBuffer' did not keep their memory, into
+  which GL writes later (a bytearray made after them took 9995 bytes of what
+  GL drew, 3 of 3): kept now, as the arrays are
+  ('QOpenGLContext._keepArray'). Mesa's OpenGL ends the program on
+  'glGetIntegerv(GL_DEVICE_NODE_MASK_EXT)', a value of an extension of
+  Windows (3 of 3, by GL's own function alone too): refused with ValueError
+  where the current context has not that extension. After: of the 48 none
+  ends the program, 47 raise ValueError and the feedback writes into memory
+  kept for it; 14 right uses answer as before (rows padded to 4 bytes, a
+  pixel unpack buffer at offset None, an element buffer, a uniform of one
+  float read back, 'setData' of a level by options of alignment 1...). A call
+  costs 1 to 4 us more, and one that asks GL about 14 ('glTexSubImage2D' 34
+  us, where it was 20). Not looked at: what a draw reads of the arrays GL
+  keeps ('glVertexPointer' and its like keep their memory; its size is not
+  compared with what a draw reads); a graphics card, macOS and Windows. The
+  class statements of QOpenGLFunctions and QAbstractOpenGLFunctions are among
+  those a class run writes anew (P86); by_hand.txt records them.
 - P179. Found and struck 2026-12-17, by hand, older, as in C++:
   'fragment.glyphRuns()' of a text 'setPlainText' or 'setHtml' gave and
   nothing has laid out yet ended the program, 3 of 3 times: Qt reads the
@@ -2912,6 +2961,15 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-18, 09:13: P180 of OpenGL, by hand: the base GlMemory
+  (cute/_gl_memory.py) of QOpenGLFunctions and QAbstractOpenGLFunctions, with
+  the measured tables; the ritual 'ritual_cute_gl_ints' of QtGui; 7058
+  functions of 28 classes of OpenGL's functions and 23 of QOpenGLBuffer,
+  QOpenGLShaderProgram and QOpenGLTexture look before Qt is called;
+  'glFeedbackBuffer' and 'glSelectBuffer' keep their memory. P180 struck. One
+  new test file, 28 tests, of which 27 fail on the code before. The suite:
+  275 of 275 test files pass (55 of them skip something), 14m32s; the five
+  example checks exit 0.
 - 2026-12-18, 07:57: P180 outside OpenGL, by hand: CuteMixin '_memoryHolds',
   '_zeroWithin' and '_oneThere', QImage '_cuteBytesFit' and '_cuteXpmFits',
   QCustom3DVolume '_cuteSliceFits' (QtGraphs and QtDataVisualization); 88

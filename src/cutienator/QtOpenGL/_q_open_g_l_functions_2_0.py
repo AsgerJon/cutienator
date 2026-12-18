@@ -4,7 +4,81 @@ QOpenGLFunctions_2_0 binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglfunctions_2_0.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopenglfunctions_2_0.h, Qt 6.12.0. Changes made here are lost,
+#  save 'glGetTexLevelParameteriv', 'glGetTexLevelParameterfv',
+#  'glGetTexParameteriv', 'glGetTexParameterfv', 'glGetIntegerv',
+#  'glGetFloatv', 'glGetDoublev', 'glGetBooleanv', 'glTexParameteriv',
+#  'glTexParameterfv', 'glIndexubv', 'glGenTextures', 'glDeleteTextures',
+#  'glGetPointerv', 'glPointParameteriv', 'glPointParameterfv',
+#  'glMultiDrawElements', 'glMultiDrawArrays', 'glGetBufferPointerv',
+#  'glGetBufferParameteriv', 'glGenBuffers', 'glDeleteBuffers',
+#  'glGetQueryObjectuiv', 'glGetQueryObjectiv', 'glGetQueryiv',
+#  'glDeleteQueries', 'glGenQueries', 'glUniformMatrix4fv',
+#  'glUniformMatrix3fv', 'glUniformMatrix2fv', 'glUniform4iv',
+#  'glUniform3iv', 'glUniform2iv', 'glUniform1iv', 'glUniform4fv',
+#  'glUniform3fv', 'glUniform2fv', 'glUniform1fv', 'glShaderSource',
+#  'glGetVertexAttribPointerv', 'glGetVertexAttribiv', 'glGetVertexAttribfv',
+#  'glGetVertexAttribdv', 'glGetUniformiv', 'glGetUniformfv',
+#  'glGetUniformLocation', 'glGetShaderSource', 'glGetShaderInfoLog',
+#  'glGetShaderiv', 'glGetProgramInfoLog', 'glGetProgramiv',
+#  'glGetAttribLocation', 'glGetAttachedShaders', 'glGetActiveUniform',
+#  'glGetActiveAttrib', 'glBindAttribLocation', 'glDrawBuffers',
+#  'glMultMatrixd', 'glMultMatrixf', 'glLoadMatrixd', 'glLoadMatrixf',
+#  'glGetTexGeniv', 'glGetTexGenfv', 'glGetTexGendv', 'glGetTexEnviv',
+#  'glGetTexEnvfv', 'glGetPolygonStipple', 'glGetPixelMapusv',
+#  'glGetPixelMapuiv', 'glGetPixelMapfv', 'glGetMaterialiv',
+#  'glGetMaterialfv', 'glGetMapiv', 'glGetMapfv', 'glGetMapdv',
+#  'glGetLightiv', 'glGetLightfv', 'glGetClipPlane', 'glPixelMapusv',
+#  'glPixelMapuiv', 'glPixelMapfv', 'glEvalCoord2fv', 'glEvalCoord2dv',
+#  'glEvalCoord1fv', 'glEvalCoord1dv', 'glMap2f', 'glMap2d', 'glMap1f',
+#  'glMap1d', 'glSelectBuffer', 'glFeedbackBuffer', 'glTexGeniv',
+#  'glTexGenfv', 'glTexGendv', 'glTexEnviv', 'glTexEnvfv',
+#  'glPolygonStipple', 'glMaterialiv', 'glMaterialfv', 'glLightModeliv',
+#  'glLightModelfv', 'glLightiv', 'glLightfv', 'glFogiv', 'glFogfv',
+#  'glClipPlane', 'glVertex4sv', 'glVertex4iv', 'glVertex4fv', 'glVertex4dv',
+#  'glVertex3sv', 'glVertex3iv', 'glVertex3fv', 'glVertex3dv', 'glVertex2sv',
+#  'glVertex2iv', 'glVertex2fv', 'glVertex2dv', 'glTexCoord4sv',
+#  'glTexCoord4iv', 'glTexCoord4fv', 'glTexCoord4dv', 'glTexCoord3sv',
+#  'glTexCoord3iv', 'glTexCoord3fv', 'glTexCoord3dv', 'glTexCoord2sv',
+#  'glTexCoord2iv', 'glTexCoord2fv', 'glTexCoord2dv', 'glTexCoord1sv',
+#  'glTexCoord1iv', 'glTexCoord1fv', 'glTexCoord1dv', 'glRectsv', 'glRectiv',
+#  'glRectfv', 'glRectdv', 'glRasterPos4sv', 'glRasterPos4iv',
+#  'glRasterPos4fv', 'glRasterPos4dv', 'glRasterPos3sv', 'glRasterPos3iv',
+#  'glRasterPos3fv', 'glRasterPos3dv', 'glRasterPos2sv', 'glRasterPos2iv',
+#  'glRasterPos2fv', 'glRasterPos2dv', 'glNormal3sv', 'glNormal3iv',
+#  'glNormal3fv', 'glNormal3dv', 'glNormal3bv', 'glIndexsv', 'glIndexiv',
+#  'glIndexfv', 'glIndexdv', 'glEdgeFlagv', 'glColor4usv', 'glColor4uiv',
+#  'glColor4ubv', 'glColor4sv', 'glColor4iv', 'glColor4fv', 'glColor4dv',
+#  'glColor4bv', 'glColor3usv', 'glColor3uiv', 'glColor3ubv', 'glColor3sv',
+#  'glColor3iv', 'glColor3fv', 'glColor3dv', 'glColor3bv', 'glBitmap',
+#  'glPrioritizeTextures', 'glAreTexturesResident', 'glGetMinmaxParameteriv',
+#  'glGetMinmaxParameterfv', 'glGetHistogramParameteriv',
+#  'glGetHistogramParameterfv', 'glGetConvolutionParameteriv',
+#  'glGetConvolutionParameterfv', 'glConvolutionParameteriv',
+#  'glConvolutionParameterfv', 'glGetColorTableParameteriv',
+#  'glGetColorTableParameterfv', 'glColorTableParameteriv',
+#  'glColorTableParameterfv', 'glMultTransposeMatrixd',
+#  'glMultTransposeMatrixf', 'glLoadTransposeMatrixd',
+#  'glLoadTransposeMatrixf', 'glMultiTexCoord4sv', 'glMultiTexCoord4iv',
+#  'glMultiTexCoord4fv', 'glMultiTexCoord4dv', 'glMultiTexCoord3sv',
+#  'glMultiTexCoord3iv', 'glMultiTexCoord3fv', 'glMultiTexCoord3dv',
+#  'glMultiTexCoord2sv', 'glMultiTexCoord2iv', 'glMultiTexCoord2fv',
+#  'glMultiTexCoord2dv', 'glMultiTexCoord1sv', 'glMultiTexCoord1iv',
+#  'glMultiTexCoord1fv', 'glMultiTexCoord1dv', 'glWindowPos3sv',
+#  'glWindowPos3iv', 'glWindowPos3fv', 'glWindowPos3dv', 'glWindowPos2sv',
+#  'glWindowPos2iv', 'glWindowPos2fv', 'glWindowPos2dv',
+#  'glSecondaryColor3usv', 'glSecondaryColor3uiv', 'glSecondaryColor3ubv',
+#  'glSecondaryColor3sv', 'glSecondaryColor3iv', 'glSecondaryColor3fv',
+#  'glSecondaryColor3dv', 'glSecondaryColor3bv', 'glFogCoorddv',
+#  'glFogCoordfv', 'glVertexAttrib4usv', 'glVertexAttrib4uiv',
+#  'glVertexAttrib4ubv', 'glVertexAttrib4sv', 'glVertexAttrib4iv',
+#  'glVertexAttrib4fv', 'glVertexAttrib4dv', 'glVertexAttrib4bv',
+#  'glVertexAttrib4Nusv', 'glVertexAttrib4Nuiv', 'glVertexAttrib4Nubv',
+#  'glVertexAttrib4Nsv', 'glVertexAttrib4Niv', 'glVertexAttrib4Nbv',
+#  'glVertexAttrib3sv', 'glVertexAttrib3fv', 'glVertexAttrib3dv',
+#  'glVertexAttrib2sv', 'glVertexAttrib2fv', 'glVertexAttrib2dv',
+#  'glVertexAttrib1sv', 'glVertexAttrib1fv', 'glVertexAttrib1dv', written by
+#  hand on 2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -416,14 +490,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 1 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetTexLevelParameteriv(GLenum target,
     #      GLint level, GLenum pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('texlevel', pname), 4,
+        'glGetTexLevelParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_024glGetTexLevelParameterivEjijPi',
         target, level, pname, params[0],
@@ -458,14 +544,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 1 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetTexLevelParameterfv(GLenum target,
     #      GLint level, GLenum pname, GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('texlevel', pname), 4,
+        'glGetTexLevelParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_024glGetTexLevelParameterfvEjijPf',
         target, level, pname, params[0],
@@ -496,14 +594,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetTexParameteriv(GLenum target, GLenum
     #      pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('texparameter', pname), 4,
+        'glGetTexParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetTexParameterivEjjPi',
         target, pname, params[0],
@@ -534,14 +644,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetTexParameterfv(GLenum target, GLenum
     #      pname, GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('texparameter', pname), 4,
+        'glGetTexParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetTexParameterfvEjjPf',
         target, pname, params[0],
@@ -634,13 +756,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 16 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetIntegerv(GLenum pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('get', pname), 4, 'glGetIntegerv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGetIntegervEjPi',
         pname, params[0],
@@ -663,13 +796,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 16 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetFloatv(GLenum pname, GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(params, self._glCount('get', pname), 4, 'glGetFloatv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glGetFloatvEjPf', pname, params[0],
     )
@@ -703,14 +846,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      doubles as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 16 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetDoublev(GLenum pname, GLdouble
     #      *params)
     params = self._memoryOf(params, ctypes.c_double, True)
+    self._memoryHolds(params, self._glCount('get', pname), 8, 'glGetDoublev')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glGetDoublevEjPd',
         pname, params[0],
@@ -733,14 +886,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      bytes as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 16 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetBooleanv(GLenum pname, GLboolean
     #      *params)
     params = self._memoryOf(params, ctypes.c_ubyte, True)
+    self._memoryHolds(
+        params, self._glCount('get', pname), 1, 'glGetBooleanv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGetBooleanvEjPh',
         pname, params[0],
@@ -1352,14 +1516,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 4 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexParameteriv(GLenum target, GLenum
     #      pname, const GLint *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(
+        params, self._glCount('texparameter', pname), 4, 'glTexParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_016glTexParameterivEjjPKi',
         target, pname, params[0],
@@ -1418,14 +1594,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexParameterfv(GLenum target, GLenum
     #      pname, const GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(
+        params, self._glCount('texparameter', pname), 4, 'glTexParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_016glTexParameterfvEjjPKf',
         target, pname, params[0],
@@ -1622,13 +1810,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     c : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one byte: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glIndexubv(const GLubyte *c)
     c = self._memoryOf(c, ctypes.c_ubyte, False)
+    self._memoryHolds(c, 1, 1, 'glIndexubv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glIndexubvEPKh', c[0],
     )
@@ -1686,13 +1883,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     textures : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 'n'
+      unsigned ints: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGenTextures(GLsizei n, GLuint *textures)
     textures = self._memoryOf(textures, ctypes.c_uint, True)
+    self._memoryHolds(textures, n, 4, 'glGenTextures')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGenTexturesEiPj', n, textures[0],
     )
@@ -1714,14 +1920,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     textures : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'n' unsigned
+      ints: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glDeleteTextures(GLsizei n, const GLuint
     #      *textures)
     textures = self._memoryOf(textures, ctypes.c_uint, False)
+    self._memoryHolds(textures, n, 4, 'glDeleteTextures')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_016glDeleteTexturesEiPKj',
         n, textures[0],
@@ -2112,14 +2328,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least one
+      address: GL writes up to so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetPointerv(GLenum pname, GLvoid
     #      **params)
     params = self._memoryOf(params, ctypes.c_void_p, True)
+    self._memoryHolds(
+        params, 1, ctypes.sizeof(ctypes.c_void_p), 'glGetPointerv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGetPointervEjPPv',
         pname, params[0],
@@ -2957,14 +3183,27 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 3 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glPointParameteriv(GLenum pname, const
     #      GLint *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(
+        params, self._glCount('pointparameter', pname), 4,
+        'glPointParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glPointParameterivEjPKi',
         pname, params[0],
@@ -3012,14 +3251,27 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 3 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glPointParameterfv(GLenum pname, const
     #      GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(
+        params, self._glCount('pointparameter', pname), 4,
+        'glPointParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glPointParameterfvEjPKf',
         pname, params[0],
@@ -3075,29 +3327,44 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     count : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'drawcount'
+      ints: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
 
     type : int
       Passed on as it is.
 
     indices : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'drawcount'
+      addresses: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
 
     drawcount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiDrawElements(GLenum mode, const
     #      GLsizei *count, GLenum type, const GLvoid *const *indices, GLsizei
     #      drawcount)
     count = self._memoryOf(count, ctypes.c_int, False)
     indices = self._memoryOf(indices, ctypes.c_void_p, False)
+    self._memoryHolds(count, drawcount, 4, 'glMultiDrawElements')
+    self._memoryHolds(
+        indices, drawcount, ctypes.sizeof(ctypes.c_void_p),
+        'glMultiDrawElements')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glMultiDrawElementsEjPKijPKPKvi',
         mode, count[0], type, indices[0], drawcount,
@@ -3126,25 +3393,38 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     first : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'drawcount'
+      ints: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
 
     count : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'drawcount'
+      ints: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
 
     drawcount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiDrawArrays(GLenum mode, const GLint
     #      *first, const GLsizei *count, GLsizei drawcount)
     first = self._memoryOf(first, ctypes.c_int, False)
     count = self._memoryOf(count, ctypes.c_int, False)
+    self._memoryHolds(first, drawcount, 4, 'glMultiDrawArrays')
+    self._memoryHolds(count, drawcount, 4, 'glMultiDrawArrays')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glMultiDrawArraysEjPKiS1_i',
         mode, first[0], count[0], drawcount,
@@ -3213,14 +3493,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least one
+      address: GL writes up to so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetBufferPointerv(GLenum target, GLenum
     #      pname, GLvoid **params)
     params = self._memoryOf(params, ctypes.c_void_p, True)
+    self._memoryHolds(
+        params, 1, ctypes.sizeof(ctypes.c_void_p), 'glGetBufferPointerv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetBufferPointervEjjPPv',
         target, pname, params[0],
@@ -3251,14 +3541,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 1 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetBufferParameteriv(GLenum target,
     #      GLenum pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('bufferparameter', pname), 4,
+        'glGetBufferParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_022glGetBufferParameterivEjjPi',
         target, pname, params[0],
@@ -3468,13 +3770,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     buffers : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 'n'
+      unsigned ints: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGenBuffers(GLsizei n, GLuint *buffers)
     buffers = self._memoryOf(buffers, ctypes.c_uint, True)
+    self._memoryHolds(buffers, n, 4, 'glGenBuffers')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glGenBuffersEiPj', n, buffers[0],
     )
@@ -3496,14 +3807,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     buffers : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'n' unsigned
+      ints: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glDeleteBuffers(GLsizei n, const GLuint
     #      *buffers)
     buffers = self._memoryOf(buffers, ctypes.c_uint, False)
+    self._memoryHolds(buffers, n, 4, 'glDeleteBuffers')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_015glDeleteBuffersEiPKj',
         n, buffers[0],
@@ -3552,14 +3873,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least one
+      unsigned int: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything. Where a query buffer is bound, GL takes an offset
+      into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_2_0::glGetQueryObjectuiv(GLuint id, GLenum
     #      pname, GLuint *params)
     params = self._memoryOf(params, ctypes.c_uint, True)
+    if self._glUnbound(params, 'glGetQueryObjectuiv', 0x9193):
+      self._memoryHolds(params, 1, 4, 'glGetQueryObjectuiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetQueryObjectuivEjjPj',
         id, pname, params[0],
@@ -3585,14 +3918,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least one
+      int: GL writes up to so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL writes
+      anything. Where a query buffer is bound, GL takes an offset into it
+      instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_2_0::glGetQueryObjectiv(GLuint id, GLenum pname,
     #      GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    if self._glUnbound(params, 'glGetQueryObjectiv', 0x9193):
+      self._memoryHolds(params, 1, 4, 'glGetQueryObjectiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glGetQueryObjectivEjjPi',
         id, pname, params[0],
@@ -3618,14 +3963,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 1 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetQueryiv(GLenum target, GLenum pname,
     #      GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('query', pname), 4, 'glGetQueryiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glGetQueryivEjjPi',
         target, pname, params[0],
@@ -3709,14 +4065,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     ids : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'n' unsigned
+      ints: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glDeleteQueries(GLsizei n, const GLuint
     #      *ids)
     ids = self._memoryOf(ids, ctypes.c_uint, False)
+    self._memoryHolds(ids, n, 4, 'glDeleteQueries')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_015glDeleteQueriesEiPKj', n, ids[0],
     )
@@ -3738,13 +4104,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     ids : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 'n'
+      unsigned ints: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGenQueries(GLsizei n, GLuint *ids)
     ids = self._memoryOf(ids, ctypes.c_uint, True)
+    self._memoryHolds(ids, n, 4, 'glGenQueries')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glGenQueriesEiPj', n, ids[0],
     )
@@ -3847,14 +4222,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 floats for
+      each of 'count': GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. A list or tuple of
+      numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniformMatrix4fv(GLint location, GLsizei
     #      count, GLboolean transpose, const GLfloat *value)
     value = self._memoryOf(value, ctypes.c_float, False)
+    self._memoryHolds(value, count * 16, 4, 'glUniformMatrix4fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glUniformMatrix4fvEiihPKf',
         location, count, transpose, value[0],
@@ -3889,14 +4274,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 9 floats for
+      each of 'count': GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. A list or tuple of
+      numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniformMatrix3fv(GLint location, GLsizei
     #      count, GLboolean transpose, const GLfloat *value)
     value = self._memoryOf(value, ctypes.c_float, False)
+    self._memoryHolds(value, count * 9, 4, 'glUniformMatrix3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glUniformMatrix3fvEiihPKf',
         location, count, transpose, value[0],
@@ -3931,14 +4326,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 floats for
+      each of 'count': GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. A list or tuple of
+      numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniformMatrix2fv(GLint location, GLsizei
     #      count, GLboolean transpose, const GLfloat *value)
     value = self._memoryOf(value, ctypes.c_float, False)
+    self._memoryHolds(value, count * 4, 4, 'glUniformMatrix2fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glUniformMatrix2fvEiihPKf',
         location, count, transpose, value[0],
@@ -3964,14 +4369,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 4 ints for each
+      of 'count': GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniform4iv(GLint location, GLsizei count,
     #      const GLint *value)
     value = self._memoryOf(value, ctypes.c_int, False)
+    self._memoryHolds(value, count * 4, 4, 'glUniform4iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glUniform4ivEiiPKi',
         location, count, value[0],
@@ -3997,14 +4412,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 3 ints for each
+      of 'count': GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniform3iv(GLint location, GLsizei count,
     #      const GLint *value)
     value = self._memoryOf(value, ctypes.c_int, False)
+    self._memoryHolds(value, count * 3, 4, 'glUniform3iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glUniform3ivEiiPKi',
         location, count, value[0],
@@ -4030,14 +4455,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 2 ints for each
+      of 'count': GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniform2iv(GLint location, GLsizei count,
     #      const GLint *value)
     value = self._memoryOf(value, ctypes.c_int, False)
+    self._memoryHolds(value, count * 2, 4, 'glUniform2iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glUniform2ivEiiPKi',
         location, count, value[0],
@@ -4063,14 +4498,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 1 ints for each
+      of 'count': GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniform1iv(GLint location, GLsizei count,
     #      const GLint *value)
     value = self._memoryOf(value, ctypes.c_int, False)
+    self._memoryHolds(value, count * 1, 4, 'glUniform1iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glUniform1ivEiiPKi',
         location, count, value[0],
@@ -4096,14 +4541,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 floats for
+      each of 'count': GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. A list or tuple of
+      numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniform4fv(GLint location, GLsizei count,
     #      const GLfloat *value)
     value = self._memoryOf(value, ctypes.c_float, False)
+    self._memoryHolds(value, count * 4, 4, 'glUniform4fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glUniform4fvEiiPKf',
         location, count, value[0],
@@ -4129,14 +4584,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats for
+      each of 'count': GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. A list or tuple of
+      numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniform3fv(GLint location, GLsizei count,
     #      const GLfloat *value)
     value = self._memoryOf(value, ctypes.c_float, False)
+    self._memoryHolds(value, count * 3, 4, 'glUniform3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glUniform3fvEiiPKf',
         location, count, value[0],
@@ -4162,14 +4627,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats for
+      each of 'count': GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. A list or tuple of
+      numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniform2fv(GLint location, GLsizei count,
     #      const GLfloat *value)
     value = self._memoryOf(value, ctypes.c_float, False)
+    self._memoryHolds(value, count * 2, 4, 'glUniform2fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glUniform2fvEiiPKf',
         location, count, value[0],
@@ -4195,14 +4670,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     value : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 1 floats for
+      each of 'count': GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. A list or tuple of
+      numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glUniform1fv(GLint location, GLsizei count,
     #      const GLfloat *value)
     value = self._memoryOf(value, ctypes.c_float, False)
+    self._memoryHolds(value, count * 1, 4, 'glUniform1fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glUniform1fvEiiPKf',
         location, count, value[0],
@@ -4502,24 +4987,35 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
       Passed on as it is.
 
     string : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of texts,
-      each a str or bytes, is passed on as the addresses of the texts, each
-      ending in a zero byte. An int is taken as an address and passed on as
-      it is, and None as no address.
+      Texts Qt reads: a list of at least 'count' texts, each a str or bytes,
+      made into texts of C for the call, none shorter than its length in
+      'length' where that is 0 or more; or memory with the buffer protocol of
+      at least 'count' addresses of texts of C. GL reads so many there
+      without a look, and fewer are refused. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL reads
+      anything.
 
     length : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'count' ints: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is taken: GL reads nothing then.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glShaderSource(GLuint shader, GLsizei
     #      count, const GLchar *const *string, const GLint *length)
     string = self._memoryOf(string, ctypes.c_char_p, False)
     length = self._memoryOf(length, ctypes.c_int, False)
+    self._memoryHolds(length, count, 4, 'glShaderSource', True)
+    self._glTextsFit(string, count, length, 'glShaderSource')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glShaderSourceEjiPKPKcPKi',
         shader, count, string[0], length[0],
@@ -4607,14 +5103,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     pointer : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least one
+      address: GL writes up to so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetVertexAttribPointerv(GLuint index,
     #      GLenum pname, GLvoid **pointer)
     pointer = self._memoryOf(pointer, ctypes.c_void_p, True)
+    self._memoryHolds(
+        pointer, 1, ctypes.sizeof(ctypes.c_void_p),
+        'glGetVertexAttribPointerv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_025glGetVertexAttribPointervEjjPPv',
         index, pname, pointer[0],
@@ -4645,14 +5152,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetVertexAttribiv(GLuint index, GLenum
     #      pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('vertexattrib', pname), 4,
+        'glGetVertexAttribiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetVertexAttribivEjjPi',
         index, pname, params[0],
@@ -4683,14 +5202,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetVertexAttribfv(GLuint index, GLenum
     #      pname, GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('vertexattrib', pname), 4,
+        'glGetVertexAttribfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetVertexAttribfvEjjPf',
         index, pname, params[0],
@@ -4721,14 +5252,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      doubles as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetVertexAttribdv(GLuint index, GLenum
     #      pname, GLdouble *params)
     params = self._memoryOf(params, ctypes.c_double, True)
+    self._memoryHolds(
+        params, self._glCount('vertexattrib', pname), 8,
+        'glGetVertexAttribdv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetVertexAttribdvEjjPd',
         index, pname, params[0],
@@ -4759,14 +5302,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as the uniform at 'location' has, by its type, asked of GL (16 for
+      a matrix of 4 by 4): GL writes up to so many there without a look, and
+      a smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetUniformiv(GLuint program, GLint
     #      location, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glUniformCount(program, location), 4, 'glGetUniformiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glGetUniformivEjiPi',
         program, location, params[0],
@@ -4797,14 +5351,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as the uniform at 'location' has, by its type, asked of GL (16
+      for a matrix of 4 by 4): GL writes up to so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetUniformfv(GLuint program, GLint
     #      location, GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glUniformCount(program, location), 4, 'glGetUniformfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glGetUniformfvEjiPf',
         program, location, params[0],
@@ -4827,14 +5392,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     name : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A str is passed on as its
-      bytes in UTF-8, with a zero byte after them. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least a text ending in
+      a zero byte (a str is taken, as its bytes in UTF-8 and a zero): GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A str is taken, as its bytes in UTF-8 with a
+      zero byte after them. An int is taken as an address and passed on as it
+      is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  GLint QOpenGLFunctions_2_0::glGetUniformLocation(GLuint program, const
     #      GLchar *name)
     name = self._memoryOf(name, ctypes.c_char, False)
+    self._glTextFits(name, None, 'glGetUniformLocation')
     return self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_020glGetUniformLocationEjPKc',
         program, name[0],
@@ -4865,20 +5440,29 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     source : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'bufSize' bytes: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything.
 
     Returns
     -------
 
     int
       What Qt left in 'length', in that order.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetShaderSource(GLuint shader, GLsizei
     #      bufSize, GLsizei *length, GLchar *source)
     source = self._memoryOf(source, ctypes.c_char, True)
+    self._memoryHolds(source, bufSize, 1, 'glGetShaderSource')
     length = ctypes.c_int()
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glGetShaderSourceEjiPiPc',
@@ -4911,20 +5495,29 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     infoLog : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'bufSize' bytes: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything.
 
     Returns
     -------
 
     int
       What Qt left in 'length', in that order.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetShaderInfoLog(GLuint shader, GLsizei
     #      bufSize, GLsizei *length, GLchar *infoLog)
     infoLog = self._memoryOf(infoLog, ctypes.c_char, True)
+    self._memoryHolds(infoLog, bufSize, 1, 'glGetShaderInfoLog')
     length = ctypes.c_int()
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glGetShaderInfoLogEjiPiPc',
@@ -4952,14 +5545,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 1 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetShaderiv(GLuint shader, GLenum pname,
     #      GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('shader', pname), 4, 'glGetShaderiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGetShaderivEjjPi',
         shader, pname, params[0],
@@ -4990,20 +5594,29 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     infoLog : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'bufSize' bytes: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything.
 
     Returns
     -------
 
     int
       What Qt left in 'length', in that order.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetProgramInfoLog(GLuint program, GLsizei
     #      bufSize, GLsizei *length, GLchar *infoLog)
     infoLog = self._memoryOf(infoLog, ctypes.c_char, True)
+    self._memoryHolds(infoLog, bufSize, 1, 'glGetProgramInfoLog')
     length = ctypes.c_int()
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetProgramInfoLogEjiPiPc',
@@ -5031,14 +5644,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 3 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetProgramiv(GLuint program, GLenum
     #      pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('program', pname), 4, 'glGetProgramiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glGetProgramivEjjPi',
         program, pname, params[0],
@@ -5061,14 +5685,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     name : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A str is passed on as its
-      bytes in UTF-8, with a zero byte after them. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least a text ending in
+      a zero byte (a str is taken, as its bytes in UTF-8 and a zero): GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A str is taken, as its bytes in UTF-8 with a
+      zero byte after them. An int is taken as an address and passed on as it
+      is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  GLint QOpenGLFunctions_2_0::glGetAttribLocation(GLuint program, const
     #      GLchar *name)
     name = self._memoryOf(name, ctypes.c_char, False)
+    self._glTextFits(name, None, 'glGetAttribLocation')
     return self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetAttribLocationEjPKc',
         program, name[0],
@@ -5099,20 +5733,29 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     obj : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'maxCount' unsigned ints: GL writes up to so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL writes anything.
 
     Returns
     -------
 
     int
       What Qt left in 'count', in that order.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetAttachedShaders(GLuint program,
     #      GLsizei maxCount, GLsizei *count, GLuint *obj)
     obj = self._memoryOf(obj, ctypes.c_uint, True)
+    self._memoryHolds(obj, maxCount, 4, 'glGetAttachedShaders')
     count = ctypes.c_int()
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_020glGetAttachedShadersEjiPiPj',
@@ -5150,21 +5793,30 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     name : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'bufSize' bytes: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything.
 
     Returns
     -------
 
     Tuple[int, int, int]
       What Qt left in 'length', 'size' and 'type', in that order.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetActiveUniform(GLuint program, GLuint
     #      index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum
     #      *type, GLchar *name)
     name = self._memoryOf(name, ctypes.c_char, True)
+    self._memoryHolds(name, bufSize, 1, 'glGetActiveUniform')
     length = ctypes.c_int()
     size = ctypes.c_int()
     type = ctypes.c_uint()
@@ -5205,21 +5857,30 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     name : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least
+      'bufSize' bytes: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused where
+      GL writes anything.
 
     Returns
     -------
 
     Tuple[int, int, int]
       What Qt left in 'length', 'size' and 'type', in that order.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetActiveAttrib(GLuint program, GLuint
     #      index, GLsizei bufSize, GLsizei *length, GLint *size, GLenum
     #      *type, GLchar *name)
     name = self._memoryOf(name, ctypes.c_char, True)
+    self._memoryHolds(name, bufSize, 1, 'glGetActiveAttrib')
     length = ctypes.c_int()
     size = ctypes.c_int()
     type = ctypes.c_uint()
@@ -5410,14 +6071,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     name : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A str is passed on as its
-      bytes in UTF-8, with a zero byte after them. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least a text ending in
+      a zero byte (a str is taken, as its bytes in UTF-8 and a zero): GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A str is taken, as its bytes in UTF-8 with a
+      zero byte after them. An int is taken as an address and passed on as it
+      is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glBindAttribLocation(GLuint program, GLuint
     #      index, const GLchar *name)
     name = self._memoryOf(name, ctypes.c_char, False)
+    self._glTextFits(name, None, 'glBindAttribLocation')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_020glBindAttribLocationEjjPKc',
         program, index, name[0],
@@ -5564,14 +6235,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     bufs : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'n' unsigned
+      ints: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glDrawBuffers(GLsizei n, const GLenum
     #      *bufs)
     bufs = self._memoryOf(bufs, ctypes.c_uint, False)
+    self._memoryHolds(bufs, n, 4, 'glDrawBuffers')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glDrawBuffersEiPKj', n, bufs[0],
     )
@@ -5843,13 +6524,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     m : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultMatrixd(const GLdouble *m)
     m = self._memoryOf(m, ctypes.c_double, False)
+    self._memoryHolds(m, 16, 8, 'glMultMatrixd')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glMultMatrixdEPKd', m[0],
     )
@@ -5867,13 +6557,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     m : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultMatrixf(const GLfloat *m)
     m = self._memoryOf(m, ctypes.c_float, False)
+    self._memoryHolds(m, 16, 4, 'glMultMatrixf')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glMultMatrixfEPKf', m[0],
     )
@@ -5910,13 +6609,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     m : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glLoadMatrixd(const GLdouble *m)
     m = self._memoryOf(m, ctypes.c_double, False)
+    self._memoryHolds(m, 16, 8, 'glLoadMatrixd')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glLoadMatrixdEPKd', m[0],
     )
@@ -5934,13 +6642,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     m : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glLoadMatrixf(const GLfloat *m)
     m = self._memoryOf(m, ctypes.c_float, False)
+    self._memoryHolds(m, 16, 4, 'glLoadMatrixf')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glLoadMatrixfEPKf', m[0],
     )
@@ -6038,14 +6755,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetTexGeniv(GLenum coord, GLenum pname,
     #      GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('texgen', pname), 4, 'glGetTexGeniv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGetTexGenivEjjPi',
         coord, pname, params[0],
@@ -6071,14 +6799,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetTexGenfv(GLenum coord, GLenum pname,
     #      GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('texgen', pname), 4, 'glGetTexGenfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGetTexGenfvEjjPf',
         coord, pname, params[0],
@@ -6104,14 +6843,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      doubles as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetTexGendv(GLenum coord, GLenum pname,
     #      GLdouble *params)
     params = self._memoryOf(params, ctypes.c_double, True)
+    self._memoryHolds(
+        params, self._glCount('texgen', pname), 8, 'glGetTexGendv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGetTexGendvEjjPd',
         coord, pname, params[0],
@@ -6137,14 +6887,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetTexEnviv(GLenum target, GLenum pname,
     #      GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('texenv', pname), 4, 'glGetTexEnviv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGetTexEnvivEjjPi',
         target, pname, params[0],
@@ -6170,14 +6931,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetTexEnvfv(GLenum target, GLenum pname,
     #      GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('texenv', pname), 4, 'glGetTexEnvfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glGetTexEnvfvEjjPf',
         target, pname, params[0],
@@ -6197,13 +6969,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     mask : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least the
+      picture of 32 by 32 bits, its rows as GL's pack state lays them out (GL
+      is asked): GL writes up to so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      writes anything. Where a pixel pack buffer is bound, GL takes an offset
+      into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_2_0::glGetPolygonStipple(GLubyte *mask)
     mask = self._memoryOf(mask, ctypes.c_ubyte, True)
+    self._glPixelsFit(
+        mask, 'glGetPolygonStipple', True, 32, 32, 1, 0x1900, 0x1A00)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glGetPolygonStippleEPh', mask[0],
     )
@@ -6225,14 +7010,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     values : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      unsigned shorts as GL says the map holds: GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetPixelMapusv(GLenum map, GLushort
     #      *values)
     values = self._memoryOf(values, ctypes.c_ushort, True)
+    self._memoryHolds(
+        values, self._glPixelMapCount(map), 2, 'glGetPixelMapusv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_016glGetPixelMapusvEjPt',
         map, values[0],
@@ -6255,14 +7050,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     values : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      unsigned ints as GL says the map holds: GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetPixelMapuiv(GLenum map, GLuint
     #      *values)
     values = self._memoryOf(values, ctypes.c_uint, True)
+    self._memoryHolds(
+        values, self._glPixelMapCount(map), 4, 'glGetPixelMapuiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_016glGetPixelMapuivEjPj',
         map, values[0],
@@ -6285,14 +7090,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     values : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL says the map holds: GL writes up to so many there without
+      a look, and a smaller one is refused. Qt is handed where it begins. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetPixelMapfv(GLenum map, GLfloat
     #      *values)
     values = self._memoryOf(values, ctypes.c_float, True)
+    self._memoryHolds(
+        values, self._glPixelMapCount(map), 4, 'glGetPixelMapfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_015glGetPixelMapfvEjPf',
         map, values[0],
@@ -6318,14 +7133,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetMaterialiv(GLenum face, GLenum pname,
     #      GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('material', pname), 4, 'glGetMaterialiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_015glGetMaterialivEjjPi',
         face, pname, params[0],
@@ -6351,14 +7177,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetMaterialfv(GLenum face, GLenum pname,
     #      GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('material', pname), 4, 'glGetMaterialfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_015glGetMaterialfvEjjPf',
         face, pname, params[0],
@@ -6384,14 +7221,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as 'query' asks for of the map 'target': its points as GL says it
+      has them, its orders or its domain: GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetMapiv(GLenum target, GLenum query,
     #      GLint *v)
     v = self._memoryOf(v, ctypes.c_int, True)
+    self._memoryHolds(v, self._glMapCount(target, query), 4, 'glGetMapiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glGetMapivEjjPi',
         target, query, v[0],
@@ -6417,14 +7264,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as 'query' asks for of the map 'target': its points as GL says
+      it has them, its orders or its domain: GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetMapfv(GLenum target, GLenum query,
     #      GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, True)
+    self._memoryHolds(v, self._glMapCount(target, query), 4, 'glGetMapfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glGetMapfvEjjPf',
         target, query, v[0],
@@ -6450,14 +7307,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      doubles as 'query' asks for of the map 'target': its points as GL says
+      it has them, its orders or its domain: GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetMapdv(GLenum target, GLenum query,
     #      GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, True)
+    self._memoryHolds(v, self._glMapCount(target, query), 8, 'glGetMapdv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glGetMapdvEjjPd',
         target, query, v[0],
@@ -6483,14 +7350,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetLightiv(GLenum light, GLenum pname,
     #      GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('light', pname), 4, 'glGetLightiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glGetLightivEjjPi',
         light, pname, params[0],
@@ -6516,14 +7394,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetLightfv(GLenum light, GLenum pname,
     #      GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('light', pname), 4, 'glGetLightfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glGetLightfvEjjPf',
         light, pname, params[0],
@@ -6546,14 +7435,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     equation : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 4
+      doubles: GL writes up to so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. An int is taken as an
+      address and passed on as it is, as in C++. None is refused where GL
+      writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetClipPlane(GLenum plane, GLdouble
     #      *equation)
     equation = self._memoryOf(equation, ctypes.c_double, True)
+    self._memoryHolds(equation, 4, 8, 'glGetClipPlane')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glGetClipPlaneEjPd',
         plane, equation[0],
@@ -6663,14 +7561,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'mapsize'
+      unsigned shorts: GL reads so many there without a look, and a smaller
+      one is refused. Qt is handed where it begins. A list or tuple of
+      numbers is made into numbers as C has them for the call. An int is
+      taken as an address and passed on as it is, as in C++. None is refused
+      where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glPixelMapusv(GLenum map, GLint mapsize,
     #      const GLushort *values)
     values = self._memoryOf(values, ctypes.c_ushort, False)
+    self._memoryHolds(values, mapsize, 2, 'glPixelMapusv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glPixelMapusvEjiPKt',
         map, mapsize, values[0],
@@ -6696,14 +7604,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'mapsize'
+      unsigned ints: GL reads so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glPixelMapuiv(GLenum map, GLint mapsize,
     #      const GLuint *values)
     values = self._memoryOf(values, ctypes.c_uint, False)
+    self._memoryHolds(values, mapsize, 4, 'glPixelMapuiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glPixelMapuivEjiPKj',
         map, mapsize, values[0],
@@ -6729,14 +7647,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'mapsize'
+      floats: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glPixelMapfv(GLenum map, GLint mapsize,
     #      const GLfloat *values)
     values = self._memoryOf(values, ctypes.c_float, False)
+    self._memoryHolds(values, mapsize, 4, 'glPixelMapfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glPixelMapfvEjiPKf',
         map, mapsize, values[0],
@@ -6956,13 +7884,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     u : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glEvalCoord2fv(const GLfloat *u)
     u = self._memoryOf(u, ctypes.c_float, False)
+    self._memoryHolds(u, 2, 4, 'glEvalCoord2fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glEvalCoord2fvEPKf', u[0],
     )
@@ -7004,13 +7941,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     u : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glEvalCoord2dv(const GLdouble *u)
     u = self._memoryOf(u, ctypes.c_double, False)
+    self._memoryHolds(u, 2, 8, 'glEvalCoord2dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glEvalCoord2dvEPKd', u[0],
     )
@@ -7051,13 +7997,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     u : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one float: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glEvalCoord1fv(const GLfloat *u)
     u = self._memoryOf(u, ctypes.c_float, False)
+    self._memoryHolds(u, 1, 4, 'glEvalCoord1fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glEvalCoord1fvEPKf', u[0],
     )
@@ -7093,13 +8048,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     u : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one double: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glEvalCoord1dv(const GLdouble *u)
     u = self._memoryOf(u, ctypes.c_double, False)
+    self._memoryHolds(u, 1, 8, 'glEvalCoord1dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glEvalCoord1dvEPKd', u[0],
     )
@@ -7318,15 +8282,28 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     points : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least the floats of
+      the points the orders and strides reach, each of the values of a point
+      of 'target': GL reads so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMap2f(GLenum target, GLfloat u1, GLfloat
     #      u2, GLint ustride, GLint uorder, GLfloat v1, GLfloat v2, GLint
     #      vstride, GLint vorder, const GLfloat *points)
     points = self._memoryOf(points, ctypes.c_float, False)
+    self._memoryHolds(
+        points, self._glMapPoints(target, ustride, uorder, vstride, vorder),
+        4, 'glMap2f')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_07glMap2fEjffiiffiiPKf',
         target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points[0],
@@ -7385,15 +8362,28 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     points : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least the doubles of
+      the points the orders and strides reach, each of the values of a point
+      of 'target': GL reads so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMap2d(GLenum target, GLdouble u1,
     #      GLdouble u2, GLint ustride, GLint uorder, GLdouble v1, GLdouble
     #      v2, GLint vstride, GLint vorder, const GLdouble *points)
     points = self._memoryOf(points, ctypes.c_double, False)
+    self._memoryHolds(
+        points, self._glMapPoints(target, ustride, uorder, vstride, vorder),
+        8, 'glMap2d')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_07glMap2dEjddiiddiiPKd',
         target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points[0],
@@ -7435,14 +8425,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     points : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least the floats of
+      the points the orders and strides reach, each of the values of a point
+      of 'target': GL reads so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMap1f(GLenum target, GLfloat u1, GLfloat
     #      u2, GLint stride, GLint order, const GLfloat *points)
     points = self._memoryOf(points, ctypes.c_float, False)
+    self._memoryHolds(
+        points, self._glMapPoints(target, stride, order), 4, 'glMap1f')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_07glMap1fEjffiiPKf',
         target, u1, u2, stride, order, points[0],
@@ -7484,14 +8486,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     points : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least the doubles of
+      the points the orders and strides reach, each of the values of a point
+      of 'target': GL reads so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMap1d(GLenum target, GLdouble u1,
     #      GLdouble u2, GLint stride, GLint order, const GLdouble *points)
     points = self._memoryOf(points, ctypes.c_double, False)
+    self._memoryHolds(
+        points, self._glMapPoints(target, stride, order), 8, 'glMap1d')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_07glMap1dEjddiiPKd',
         target, u1, u2, stride, order, points[0],
@@ -7730,18 +8744,31 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     buffer : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 'size'
+      unsigned ints: GL writes up to so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. GL keeps where it
+      begins and writes there later: the memory is kept for it until it is
+      told another place, and the program needs to keep nothing. None is
+      refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glSelectBuffer(GLsizei size, GLuint
     #      *buffer)
     buffer = self._memoryOf(buffer, ctypes.c_uint, True)
+    from ..QtGui import QOpenGLContext
+    self._memoryHolds(buffer, size, 4, 'glSelectBuffer')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glSelectBufferEiPj',
         size, buffer[0],
     )
+    QOpenGLContext._keepArray('glSelectBuffer', buffer[1])
 
   @overload(int, int, object)
   def glFeedbackBuffer(self, size: int, type: int, buffer: object) -> None:
@@ -7763,18 +8790,31 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     buffer : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 'size'
+      floats: GL writes up to so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. GL keeps where it begins and writes
+      there later: the memory is kept for it until it is told another place,
+      and the program needs to keep nothing. None is refused where GL writes
+      anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glFeedbackBuffer(GLsizei size, GLenum type,
     #      GLfloat *buffer)
     buffer = self._memoryOf(buffer, ctypes.c_float, True)
+    from ..QtGui import QOpenGLContext
+    self._memoryHolds(buffer, size, 4, 'glFeedbackBuffer')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_016glFeedbackBufferEijPf',
         size, type, buffer[0],
     )
+    QOpenGLContext._keepArray('glFeedbackBuffer', buffer[1])
 
   @overload(int, int, object)
   def glTexGeniv(self, coord: int, pname: int, params: object) -> None:
@@ -7796,14 +8836,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 4 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexGeniv(GLenum coord, GLenum pname,
     #      const GLint *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(
+        params, self._glCount('texgen', pname), 4, 'glTexGeniv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glTexGenivEjjPKi',
         coord, pname, params[0],
@@ -7856,14 +8908,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexGenfv(GLenum coord, GLenum pname,
     #      const GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(
+        params, self._glCount('texgen', pname), 4, 'glTexGenfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glTexGenfvEjjPKf',
         coord, pname, params[0],
@@ -7916,14 +8980,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many doubles
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexGendv(GLenum coord, GLenum pname,
     #      const GLdouble *params)
     params = self._memoryOf(params, ctypes.c_double, False)
+    self._memoryHolds(
+        params, self._glCount('texgen', pname), 8, 'glTexGendv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glTexGendvEjjPKd',
         coord, pname, params[0],
@@ -7976,14 +9052,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 4 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexEnviv(GLenum target, GLenum pname,
     #      const GLint *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(
+        params, self._glCount('texenv', pname), 4, 'glTexEnviv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glTexEnvivEjjPKi',
         target, pname, params[0],
@@ -8037,14 +9125,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexEnvfv(GLenum target, GLenum pname,
     #      const GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(
+        params, self._glCount('texenv', pname), 4, 'glTexEnvfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glTexEnvfvEjjPKf',
         target, pname, params[0],
@@ -8111,13 +9211,27 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     mask : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least the picture of
+      32 by 32 bits, its rows as GL's unpack state lays them out (GL is
+      asked): GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything. Where a pixel unpack buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_2_0::glPolygonStipple(const GLubyte *mask)
     mask = self._memoryOf(mask, ctypes.c_ubyte, False)
+    self._glPixelsFit(
+        mask, 'glPolygonStipple', False, 32, 32, 1, 0x1900, 0x1A00)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_016glPolygonStippleEPKh', mask[0],
     )
@@ -8142,14 +9256,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 4 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMaterialiv(GLenum face, GLenum pname,
     #      const GLint *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(
+        params, self._glCount('material', pname), 4, 'glMaterialiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glMaterialivEjjPKi',
         face, pname, params[0],
@@ -8203,14 +9329,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMaterialfv(GLenum face, GLenum pname,
     #      const GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(
+        params, self._glCount('material', pname), 4, 'glMaterialfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glMaterialfvEjjPKf',
         face, pname, params[0],
@@ -8285,14 +9423,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 4 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glLightModeliv(GLenum pname, const GLint
     #      *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(
+        params, self._glCount('lightmodel', pname), 4, 'glLightModeliv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glLightModelivEjPKi',
         pname, params[0],
@@ -8338,14 +9488,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glLightModelfv(GLenum pname, const GLfloat
     #      *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(
+        params, self._glCount('lightmodel', pname), 4, 'glLightModelfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glLightModelfvEjPKf',
         pname, params[0],
@@ -8394,14 +9556,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 4 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glLightiv(GLenum light, GLenum pname, const
     #      GLint *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(params, self._glCount('light', pname), 4, 'glLightiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_09glLightivEjjPKi',
         light, pname, params[0],
@@ -8453,14 +9626,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glLightfv(GLenum light, GLenum pname, const
     #      GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(params, self._glCount('light', pname), 4, 'glLightfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_09glLightfvEjjPKf',
         light, pname, params[0],
@@ -8508,13 +9692,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 4 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glFogiv(GLenum pname, const GLint *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(params, self._glCount('fog', pname), 4, 'glFogiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_07glFogivEjPKi', pname, params[0],
     )
@@ -8557,14 +9752,25 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glFogfv(GLenum pname, const GLfloat
     #      *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(params, self._glCount('fog', pname), 4, 'glFogfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_07glFogfvEjPKf', pname, params[0],
     )
@@ -8631,14 +9837,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     equation : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glClipPlane(GLenum plane, const GLdouble
     #      *equation)
     equation = self._memoryOf(equation, ctypes.c_double, False)
+    self._memoryHolds(equation, 4, 8, 'glClipPlane')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glClipPlaneEjPKd',
         plane, equation[0],
@@ -8657,13 +9872,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex4sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 4, 2, 'glVertex4sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex4svEPKs', v[0],
     )
@@ -8711,13 +9935,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex4iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 4, 4, 'glVertex4iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex4ivEPKi', v[0],
     )
@@ -8765,13 +9998,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex4fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 4, 4, 'glVertex4fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex4fvEPKf', v[0],
     )
@@ -8819,13 +10061,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex4dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 4, 8, 'glVertex4dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex4dvEPKd', v[0],
     )
@@ -8873,13 +10124,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex3sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 3, 2, 'glVertex3sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex3svEPKs', v[0],
     )
@@ -8923,13 +10183,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex3iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 3, 4, 'glVertex3iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex3ivEPKi', v[0],
     )
@@ -8973,13 +10242,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex3fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 3, 4, 'glVertex3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex3fvEPKf', v[0],
     )
@@ -9023,13 +10301,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex3dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 3, 8, 'glVertex3dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex3dvEPKd', v[0],
     )
@@ -9074,13 +10361,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex2sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 2, 2, 'glVertex2sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex2svEPKs', v[0],
     )
@@ -9120,13 +10416,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex2iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 2, 4, 'glVertex2iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex2ivEPKi', v[0],
     )
@@ -9166,13 +10471,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex2fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 2, 4, 'glVertex2fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex2fvEPKf', v[0],
     )
@@ -9212,13 +10526,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertex2dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 2, 8, 'glVertex2dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glVertex2dvEPKd', v[0],
     )
@@ -9259,13 +10582,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord4sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 4, 2, 'glTexCoord4sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord4svEPKs', v[0],
     )
@@ -9313,13 +10645,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord4iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 4, 4, 'glTexCoord4iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord4ivEPKi', v[0],
     )
@@ -9367,13 +10708,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord4fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 4, 4, 'glTexCoord4fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord4fvEPKf', v[0],
     )
@@ -9421,13 +10771,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord4dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 4, 8, 'glTexCoord4dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord4dvEPKd', v[0],
     )
@@ -9475,13 +10834,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord3sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 3, 2, 'glTexCoord3sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord3svEPKs', v[0],
     )
@@ -9526,13 +10894,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord3iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 3, 4, 'glTexCoord3iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord3ivEPKi', v[0],
     )
@@ -9576,13 +10953,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord3fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 3, 4, 'glTexCoord3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord3fvEPKf', v[0],
     )
@@ -9627,13 +11013,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord3dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 3, 8, 'glTexCoord3dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord3dvEPKd', v[0],
     )
@@ -9678,13 +11073,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord2sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 2, 2, 'glTexCoord2sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord2svEPKs', v[0],
     )
@@ -9725,13 +11129,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord2iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 2, 4, 'glTexCoord2iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord2ivEPKi', v[0],
     )
@@ -9771,13 +11184,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord2fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 2, 4, 'glTexCoord2fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord2fvEPKf', v[0],
     )
@@ -9818,13 +11240,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord2dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 2, 8, 'glTexCoord2dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord2dvEPKd', v[0],
     )
@@ -9865,13 +11296,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one short: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord1sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 1, 2, 'glTexCoord1sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord1svEPKs', v[0],
     )
@@ -9906,13 +11346,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one int: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord1iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 1, 4, 'glTexCoord1iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord1ivEPKi', v[0],
     )
@@ -9947,13 +11396,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one float: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord1fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 1, 4, 'glTexCoord1fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord1fvEPKf', v[0],
     )
@@ -9988,13 +11446,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one double: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glTexCoord1dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 1, 8, 'glTexCoord1dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_013glTexCoord1dvEPKd', v[0],
     )
@@ -10029,22 +11496,33 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v1 : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
 
     v2 : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRectsv(const GLshort *v1, const GLshort
     #      *v2)
     v1 = self._memoryOf(v1, ctypes.c_short, False)
     v2 = self._memoryOf(v2, ctypes.c_short, False)
+    self._memoryHolds(v1, 2, 2, 'glRectsv')
+    self._memoryHolds(v2, 2, 2, 'glRectsv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_08glRectsvEPKsS1_', v1[0], v2[0],
     )
@@ -10091,21 +11569,32 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v1 : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
 
     v2 : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRectiv(const GLint *v1, const GLint *v2)
     v1 = self._memoryOf(v1, ctypes.c_int, False)
     v2 = self._memoryOf(v2, ctypes.c_int, False)
+    self._memoryHolds(v1, 2, 4, 'glRectiv')
+    self._memoryHolds(v2, 2, 4, 'glRectiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_08glRectivEPKiS1_', v1[0], v2[0],
     )
@@ -10152,22 +11641,33 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v1 : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
 
     v2 : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRectfv(const GLfloat *v1, const GLfloat
     #      *v2)
     v1 = self._memoryOf(v1, ctypes.c_float, False)
     v2 = self._memoryOf(v2, ctypes.c_float, False)
+    self._memoryHolds(v1, 2, 4, 'glRectfv')
+    self._memoryHolds(v2, 2, 4, 'glRectfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_08glRectfvEPKfS1_', v1[0], v2[0],
     )
@@ -10214,22 +11714,33 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v1 : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
 
     v2 : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRectdv(const GLdouble *v1, const GLdouble
     #      *v2)
     v1 = self._memoryOf(v1, ctypes.c_double, False)
     v2 = self._memoryOf(v2, ctypes.c_double, False)
+    self._memoryHolds(v1, 2, 8, 'glRectdv')
+    self._memoryHolds(v2, 2, 8, 'glRectdv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_08glRectdvEPKdS1_', v1[0], v2[0],
     )
@@ -10276,13 +11787,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos4sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 4, 2, 'glRasterPos4sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos4svEPKs', v[0],
     )
@@ -10330,13 +11850,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos4iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 4, 4, 'glRasterPos4iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos4ivEPKi', v[0],
     )
@@ -10384,13 +11913,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos4fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 4, 4, 'glRasterPos4fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos4fvEPKf', v[0],
     )
@@ -10439,13 +11977,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos4dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 4, 8, 'glRasterPos4dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos4dvEPKd', v[0],
     )
@@ -10493,13 +12040,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos3sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 3, 2, 'glRasterPos3sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos3svEPKs', v[0],
     )
@@ -10544,13 +12100,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos3iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 3, 4, 'glRasterPos3iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos3ivEPKi', v[0],
     )
@@ -10594,13 +12159,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos3fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 3, 4, 'glRasterPos3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos3fvEPKf', v[0],
     )
@@ -10646,13 +12220,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos3dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 3, 8, 'glRasterPos3dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos3dvEPKd', v[0],
     )
@@ -10697,13 +12280,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos2sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 2, 2, 'glRasterPos2sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos2svEPKs', v[0],
     )
@@ -10744,13 +12336,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos2iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 2, 4, 'glRasterPos2iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos2ivEPKi', v[0],
     )
@@ -10790,13 +12391,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos2fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 2, 4, 'glRasterPos2fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos2fvEPKf', v[0],
     )
@@ -10838,13 +12448,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glRasterPos2dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 2, 8, 'glRasterPos2dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glRasterPos2dvEPKd', v[0],
     )
@@ -10885,13 +12504,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glNormal3sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 3, 2, 'glNormal3sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glNormal3svEPKs', v[0],
     )
@@ -10936,13 +12564,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glNormal3iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 3, 4, 'glNormal3iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glNormal3ivEPKi', v[0],
     )
@@ -10986,13 +12623,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glNormal3fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 3, 4, 'glNormal3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glNormal3fvEPKf', v[0],
     )
@@ -11037,13 +12683,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glNormal3dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 3, 8, 'glNormal3dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glNormal3dvEPKd', v[0],
     )
@@ -11088,13 +12743,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glNormal3bv(const GLbyte *v)
     v = self._memoryOf(v, ctypes.c_byte, False)
+    self._memoryHolds(v, 3, 1, 'glNormal3bv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glNormal3bvEPKa', v[0],
     )
@@ -11138,13 +12802,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     c : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one short: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glIndexsv(const GLshort *c)
     c = self._memoryOf(c, ctypes.c_short, False)
+    self._memoryHolds(c, 1, 2, 'glIndexsv')
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_2_09glIndexsvEPKs', c[0])
 
   @overload(int)
@@ -11176,13 +12849,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     c : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one int: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glIndexiv(const GLint *c)
     c = self._memoryOf(c, ctypes.c_int, False)
+    self._memoryHolds(c, 1, 4, 'glIndexiv')
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_2_09glIndexivEPKi', c[0])
 
   @overload(int)
@@ -11214,13 +12896,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     c : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one float: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glIndexfv(const GLfloat *c)
     c = self._memoryOf(c, ctypes.c_float, False)
+    self._memoryHolds(c, 1, 4, 'glIndexfv')
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_2_09glIndexfvEPKf', c[0])
 
   @overload(float)
@@ -11252,13 +12943,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     c : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one double: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glIndexdv(const GLdouble *c)
     c = self._memoryOf(c, ctypes.c_double, False)
+    self._memoryHolds(c, 1, 8, 'glIndexdv')
     self.uglySide.call('ritual_ZN20QOpenGLFunctions_2_09glIndexdvEPKd', c[0])
 
   @overload(float)
@@ -11300,13 +13000,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     flag : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one byte: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glEdgeFlagv(const GLboolean *flag)
     flag = self._memoryOf(flag, ctypes.c_ubyte, False)
+    self._memoryHolds(flag, 1, 1, 'glEdgeFlagv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glEdgeFlagvEPKh', flag[0],
     )
@@ -11341,13 +13050,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 4 unsigned
+      shorts: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor4usv(const GLushort *v)
     v = self._memoryOf(v, ctypes.c_ushort, False)
+    self._memoryHolds(v, 4, 2, 'glColor4usv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glColor4usvEPKt', v[0],
     )
@@ -11396,13 +13115,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 unsigned ints:
+      GL reads so many there without a look, and a smaller one is refused. Qt
+      is handed where it begins. A list or tuple of numbers is made into
+      numbers as C has them for the call. An int is taken as an address and
+      passed on as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor4uiv(const GLuint *v)
     v = self._memoryOf(v, ctypes.c_uint, False)
+    self._memoryHolds(v, 4, 4, 'glColor4uiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glColor4uivEPKj', v[0],
     )
@@ -11451,13 +13179,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor4ubv(const GLubyte *v)
     v = self._memoryOf(v, ctypes.c_ubyte, False)
+    self._memoryHolds(v, 4, 1, 'glColor4ubv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glColor4ubvEPKh', v[0],
     )
@@ -11506,13 +13243,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor4sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 4, 2, 'glColor4sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor4svEPKs', v[0],
     )
@@ -11561,13 +13307,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor4iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 4, 4, 'glColor4iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor4ivEPKi', v[0],
     )
@@ -11616,13 +13371,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor4fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 4, 4, 'glColor4fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor4fvEPKf', v[0],
     )
@@ -11677,13 +13441,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor4dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 4, 8, 'glColor4dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor4dvEPKd', v[0],
     )
@@ -11738,13 +13511,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor4bv(const GLbyte *v)
     v = self._memoryOf(v, ctypes.c_byte, False)
+    self._memoryHolds(v, 4, 1, 'glColor4bv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor4bvEPKa', v[0],
     )
@@ -11793,13 +13575,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 3 unsigned
+      shorts: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor3usv(const GLushort *v)
     v = self._memoryOf(v, ctypes.c_ushort, False)
+    self._memoryHolds(v, 3, 2, 'glColor3usv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glColor3usvEPKt', v[0],
     )
@@ -11844,13 +13636,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 unsigned ints:
+      GL reads so many there without a look, and a smaller one is refused. Qt
+      is handed where it begins. A list or tuple of numbers is made into
+      numbers as C has them for the call. An int is taken as an address and
+      passed on as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor3uiv(const GLuint *v)
     v = self._memoryOf(v, ctypes.c_uint, False)
+    self._memoryHolds(v, 3, 4, 'glColor3uiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glColor3uivEPKj', v[0],
     )
@@ -11895,13 +13696,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor3ubv(const GLubyte *v)
     v = self._memoryOf(v, ctypes.c_ubyte, False)
+    self._memoryHolds(v, 3, 1, 'glColor3ubv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_011glColor3ubvEPKh', v[0],
     )
@@ -11946,13 +13756,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor3sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 3, 2, 'glColor3sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor3svEPKs', v[0],
     )
@@ -11997,13 +13816,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor3iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 3, 4, 'glColor3iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor3ivEPKi', v[0],
     )
@@ -12048,13 +13876,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor3fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 3, 4, 'glColor3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor3fvEPKf', v[0],
     )
@@ -12099,13 +13936,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor3dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 3, 8, 'glColor3dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor3dvEPKd', v[0],
     )
@@ -12150,13 +13996,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColor3bv(const GLbyte *v)
     v = self._memoryOf(v, ctypes.c_byte, False)
+    self._memoryHolds(v, 3, 1, 'glColor3bv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_010glColor3bvEPKa', v[0],
     )
@@ -12229,15 +14084,29 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     bitmap : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least the picture of
+      'width' by 'height' bits, its rows as GL's unpack state lays them out
+      (GL is asked): GL reads so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything. Where a pixel unpack buffer is bound, GL takes an
+      offset into it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLFunctions_2_0::glBitmap(GLsizei width, GLsizei height,
     #      GLfloat xorig, GLfloat yorig, GLfloat xmove, GLfloat ymove, const
     #      GLubyte *bitmap)
     bitmap = self._memoryOf(bitmap, ctypes.c_ubyte, False)
+    self._glPixelsFit(
+        bitmap, 'glBitmap', False, width, height, 1, 0x1900, 0x1A00)
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_08glBitmapEiiffffPKh',
         width, height, xorig, yorig, xmove, ymove, bitmap[0],
@@ -12451,22 +14320,34 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     textures : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'n' unsigned
+      ints: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
 
     priorities : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'n' floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glPrioritizeTextures(GLsizei n, const
     #      GLuint *textures, const GLfloat *priorities)
     textures = self._memoryOf(textures, ctypes.c_uint, False)
     priorities = self._memoryOf(priorities, ctypes.c_float, False)
+    self._memoryHolds(textures, n, 4, 'glPrioritizeTextures')
+    self._memoryHolds(priorities, n, 4, 'glPrioritizeTextures')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_020glPrioritizeTexturesEiPKjPKf',
         n, textures[0], priorities[0],
@@ -12494,22 +14375,34 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     textures : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'n' unsigned
+      ints: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
 
     residences : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 'n'
+      bytes: GL writes up to so many there without a look, and a smaller one
+      is refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where GL writes
+      anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads or writes there, or None is given
+      where it reads or writes anything.
     """
     #  GLboolean QOpenGLFunctions_2_0::glAreTexturesResident(GLsizei n, const
     #      GLuint *textures, GLboolean *residences)
     textures = self._memoryOf(textures, ctypes.c_uint, False)
     residences = self._memoryOf(residences, ctypes.c_ubyte, True)
+    self._memoryHolds(textures, n, 4, 'glAreTexturesResident')
+    self._memoryHolds(residences, n, 1, 'glAreTexturesResident')
     return self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_021glAreTexturesResidentEiPKjPh',
         n, textures[0], residences[0],
@@ -12950,14 +14843,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 1 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetMinmaxParameteriv(GLenum target,
     #      GLenum pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('histogram', pname), 4,
+        'glGetMinmaxParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_022glGetMinmaxParameterivEjjPi',
         target, pname, params[0],
@@ -12988,14 +14893,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 1 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetMinmaxParameterfv(GLenum target,
     #      GLenum pname, GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('histogram', pname), 4,
+        'glGetMinmaxParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_022glGetMinmaxParameterfvEjjPf',
         target, pname, params[0],
@@ -13069,14 +14986,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 1 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetHistogramParameteriv(GLenum target,
     #      GLenum pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('histogram', pname), 4,
+        'glGetHistogramParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_025glGetHistogramParameterivEjjPi',
         target, pname, params[0],
@@ -13107,14 +15036,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 1 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetHistogramParameterfv(GLenum target,
     #      GLenum pname, GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('histogram', pname), 4,
+        'glGetHistogramParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_025glGetHistogramParameterfvEjjPf',
         target, pname, params[0],
@@ -13304,14 +15245,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetConvolutionParameteriv(GLenum target,
     #      GLenum pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('convolution', pname), 4,
+        'glGetConvolutionParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_027glGetConvolutionParameterivEjjPi',
         target, pname, params[0],
@@ -13342,14 +15295,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetConvolutionParameterfv(GLenum target,
     #      GLenum pname, GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('convolution', pname), 4,
+        'glGetConvolutionParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_027glGetConvolutionParameterfvEjjPf',
         target, pname, params[0],
@@ -13507,14 +15472,27 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 4 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glConvolutionParameteriv(GLenum target,
     #      GLenum pname, const GLint *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(
+        params, self._glCount('convolution', pname), 4,
+        'glConvolutionParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_024glConvolutionParameterivEjjPKi',
         target, pname, params[0],
@@ -13578,14 +15556,27 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glConvolutionParameterfv(GLenum target,
     #      GLenum pname, const GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(
+        params, self._glCount('convolution', pname), 4,
+        'glConvolutionParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_024glConvolutionParameterfvEjjPKf',
         target, pname, params[0],
@@ -13841,14 +15832,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      ints as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL writes up to so many there
+      without a look, and a smaller one is refused. Qt is handed where it
+      begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetColorTableParameteriv(GLenum target,
     #      GLenum pname, GLint *params)
     params = self._memoryOf(params, ctypes.c_int, True)
+    self._memoryHolds(
+        params, self._glCount('colortable', pname), 4,
+        'glGetColorTableParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_026glGetColorTableParameterivEjjPi',
         target, pname, params[0],
@@ -13879,14 +15882,26 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least as many
+      floats as GL takes for the value of 'pname' (measured for each value
+      GL's headers name; 4 for one they do not): GL writes up to so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused where GL writes anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  void QOpenGLFunctions_2_0::glGetColorTableParameterfv(GLenum target,
     #      GLenum pname, GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, True)
+    self._memoryHolds(
+        params, self._glCount('colortable', pname), 4,
+        'glGetColorTableParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_026glGetColorTableParameterfvEjjPf',
         target, pname, params[0],
@@ -13997,14 +16012,27 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many ints as
+      GL takes for the value of 'pname' (measured for each value GL's headers
+      name; 4 for one they do not): GL reads so many there without a look,
+      and a smaller one is refused. Qt is handed where it begins. A list or
+      tuple of numbers is made into numbers as C has them for the call. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColorTableParameteriv(GLenum target,
     #      GLenum pname, const GLint *params)
     params = self._memoryOf(params, ctypes.c_int, False)
+    self._memoryHolds(
+        params, self._glCount('colortable', pname), 4,
+        'glColorTableParameteriv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_023glColorTableParameterivEjjPKi',
         target, pname, params[0],
@@ -14035,14 +16063,27 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     params : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least as many floats
+      as GL takes for the value of 'pname' (measured for each value GL's
+      headers name; 4 for one they do not): GL reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. A
+      list or tuple of numbers is made into numbers as C has them for the
+      call. An int is taken as an address and passed on as it is, as in C++.
+      None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glColorTableParameterfv(GLenum target,
     #      GLenum pname, const GLfloat *params)
     params = self._memoryOf(params, ctypes.c_float, False)
+    self._memoryHolds(
+        params, self._glCount('colortable', pname), 4,
+        'glColorTableParameterfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_023glColorTableParameterfvEjjPKf',
         target, pname, params[0],
@@ -14111,13 +16152,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     m : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultTransposeMatrixd(const GLdouble *m)
     m = self._memoryOf(m, ctypes.c_double, False)
+    self._memoryHolds(m, 16, 8, 'glMultTransposeMatrixd')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_022glMultTransposeMatrixdEPKd', m[0],
     )
@@ -14136,13 +16186,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     m : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultTransposeMatrixf(const GLfloat *m)
     m = self._memoryOf(m, ctypes.c_float, False)
+    self._memoryHolds(m, 16, 4, 'glMultTransposeMatrixf')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_022glMultTransposeMatrixfEPKf', m[0],
     )
@@ -14161,13 +16220,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     m : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glLoadTransposeMatrixd(const GLdouble *m)
     m = self._memoryOf(m, ctypes.c_double, False)
+    self._memoryHolds(m, 16, 8, 'glLoadTransposeMatrixd')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_022glLoadTransposeMatrixdEPKd', m[0],
     )
@@ -14186,13 +16254,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     m : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 16 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glLoadTransposeMatrixf(const GLfloat *m)
     m = self._memoryOf(m, ctypes.c_float, False)
+    self._memoryHolds(m, 16, 4, 'glLoadTransposeMatrixf')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_022glLoadTransposeMatrixfEPKf', m[0],
     )
@@ -14214,14 +16291,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord4sv(GLenum target, const
     #      GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 4, 2, 'glMultiTexCoord4sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord4svEjPKs',
         target, v[0],
@@ -14285,14 +16371,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord4iv(GLenum target, const
     #      GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 4, 4, 'glMultiTexCoord4iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord4ivEjPKi',
         target, v[0],
@@ -14356,14 +16451,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord4fv(GLenum target, const
     #      GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 4, 4, 'glMultiTexCoord4fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord4fvEjPKf',
         target, v[0],
@@ -14427,14 +16531,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord4dv(GLenum target, const
     #      GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 4, 8, 'glMultiTexCoord4dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord4dvEjPKd',
         target, v[0],
@@ -14498,14 +16611,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord3sv(GLenum target, const
     #      GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 3, 2, 'glMultiTexCoord3sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord3svEjPKs',
         target, v[0],
@@ -14559,14 +16681,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord3iv(GLenum target, const
     #      GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 3, 4, 'glMultiTexCoord3iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord3ivEjPKi',
         target, v[0],
@@ -14620,14 +16751,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord3fv(GLenum target, const
     #      GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 3, 4, 'glMultiTexCoord3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord3fvEjPKf',
         target, v[0],
@@ -14687,14 +16827,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord3dv(GLenum target, const
     #      GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 3, 8, 'glMultiTexCoord3dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord3dvEjPKd',
         target, v[0],
@@ -14754,14 +16903,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord2sv(GLenum target, const
     #      GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 2, 2, 'glMultiTexCoord2sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord2svEjPKs',
         target, v[0],
@@ -14812,14 +16970,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord2iv(GLenum target, const
     #      GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 2, 4, 'glMultiTexCoord2iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord2ivEjPKi',
         target, v[0],
@@ -14870,14 +17037,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord2fv(GLenum target, const
     #      GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 2, 4, 'glMultiTexCoord2fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord2fvEjPKf',
         target, v[0],
@@ -14928,14 +17104,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord2dv(GLenum target, const
     #      GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 2, 8, 'glMultiTexCoord2dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord2dvEjPKd',
         target, v[0],
@@ -14986,14 +17171,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one short: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord1sv(GLenum target, const
     #      GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 1, 2, 'glMultiTexCoord1sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord1svEjPKs',
         target, v[0],
@@ -15039,14 +17233,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one int: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord1iv(GLenum target, const
     #      GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 1, 4, 'glMultiTexCoord1iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord1ivEjPKi',
         target, v[0],
@@ -15092,14 +17295,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one float: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord1fv(GLenum target, const
     #      GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 1, 4, 'glMultiTexCoord1fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord1fvEjPKf',
         target, v[0],
@@ -15145,14 +17357,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one double: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glMultiTexCoord1dv(GLenum target, const
     #      GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 1, 8, 'glMultiTexCoord1dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glMultiTexCoord1dvEjPKd',
         target, v[0],
@@ -15215,13 +17436,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glWindowPos3sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 3, 2, 'glWindowPos3sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glWindowPos3svEPKs', v[0],
     )
@@ -15266,13 +17496,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glWindowPos3iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 3, 4, 'glWindowPos3iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glWindowPos3ivEPKi', v[0],
     )
@@ -15316,13 +17555,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glWindowPos3fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 3, 4, 'glWindowPos3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glWindowPos3fvEPKf', v[0],
     )
@@ -15368,13 +17616,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glWindowPos3dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 3, 8, 'glWindowPos3dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glWindowPos3dvEPKd', v[0],
     )
@@ -15419,13 +17676,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glWindowPos2sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 2, 2, 'glWindowPos2sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glWindowPos2svEPKs', v[0],
     )
@@ -15466,13 +17732,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glWindowPos2iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 2, 4, 'glWindowPos2iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glWindowPos2ivEPKi', v[0],
     )
@@ -15512,13 +17787,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glWindowPos2fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 2, 4, 'glWindowPos2fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glWindowPos2fvEPKf', v[0],
     )
@@ -15560,13 +17844,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glWindowPos2dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 2, 8, 'glWindowPos2dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_014glWindowPos2dvEPKd', v[0],
     )
@@ -15647,13 +17940,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 3 unsigned
+      shorts: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glSecondaryColor3usv(const GLushort *v)
     v = self._memoryOf(v, ctypes.c_ushort, False)
+    self._memoryHolds(v, 3, 2, 'glSecondaryColor3usv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_020glSecondaryColor3usvEPKt', v[0],
     )
@@ -15700,13 +18003,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 unsigned ints:
+      GL reads so many there without a look, and a smaller one is refused. Qt
+      is handed where it begins. A list or tuple of numbers is made into
+      numbers as C has them for the call. An int is taken as an address and
+      passed on as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glSecondaryColor3uiv(const GLuint *v)
     v = self._memoryOf(v, ctypes.c_uint, False)
+    self._memoryHolds(v, 3, 4, 'glSecondaryColor3uiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_020glSecondaryColor3uivEPKj', v[0],
     )
@@ -15753,13 +18065,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glSecondaryColor3ubv(const GLubyte *v)
     v = self._memoryOf(v, ctypes.c_ubyte, False)
+    self._memoryHolds(v, 3, 1, 'glSecondaryColor3ubv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_020glSecondaryColor3ubvEPKh', v[0],
     )
@@ -15806,13 +18127,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glSecondaryColor3sv(const GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 3, 2, 'glSecondaryColor3sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glSecondaryColor3svEPKs', v[0],
     )
@@ -15859,13 +18189,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glSecondaryColor3iv(const GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 3, 4, 'glSecondaryColor3iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glSecondaryColor3ivEPKi', v[0],
     )
@@ -15912,13 +18251,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glSecondaryColor3fv(const GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 3, 4, 'glSecondaryColor3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glSecondaryColor3fvEPKf', v[0],
     )
@@ -15970,13 +18318,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glSecondaryColor3dv(const GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 3, 8, 'glSecondaryColor3dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glSecondaryColor3dvEPKd', v[0],
     )
@@ -16028,13 +18385,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glSecondaryColor3bv(const GLbyte *v)
     v = self._memoryOf(v, ctypes.c_byte, False)
+    self._memoryHolds(v, 3, 1, 'glSecondaryColor3bv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glSecondaryColor3bvEPKa', v[0],
     )
@@ -16116,13 +18482,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     coord : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one double: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glFogCoorddv(const GLdouble *coord)
     coord = self._memoryOf(coord, ctypes.c_double, False)
+    self._memoryHolds(coord, 1, 8, 'glFogCoorddv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glFogCoorddvEPKd', coord[0],
     )
@@ -16160,13 +18535,22 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     coord : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one float: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glFogCoordfv(const GLfloat *coord)
     coord = self._memoryOf(coord, ctypes.c_float, False)
+    self._memoryHolds(coord, 1, 4, 'glFogCoordfv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_012glFogCoordfvEPKf', coord[0],
     )
@@ -16207,14 +18591,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 4 unsigned
+      shorts: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4usv(GLuint index, const
     #      GLushort *v)
     v = self._memoryOf(v, ctypes.c_ushort, False)
+    self._memoryHolds(v, 4, 2, 'glVertexAttrib4usv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glVertexAttrib4usvEjPKt',
         index, v[0],
@@ -16237,14 +18631,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 unsigned ints:
+      GL reads so many there without a look, and a smaller one is refused. Qt
+      is handed where it begins. A list or tuple of numbers is made into
+      numbers as C has them for the call. An int is taken as an address and
+      passed on as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4uiv(GLuint index, const
     #      GLuint *v)
     v = self._memoryOf(v, ctypes.c_uint, False)
+    self._memoryHolds(v, 4, 4, 'glVertexAttrib4uiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glVertexAttrib4uivEjPKj',
         index, v[0],
@@ -16267,14 +18670,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4ubv(GLuint index, const
     #      GLubyte *v)
     v = self._memoryOf(v, ctypes.c_ubyte, False)
+    self._memoryHolds(v, 4, 1, 'glVertexAttrib4ubv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glVertexAttrib4ubvEjPKh',
         index, v[0],
@@ -16297,14 +18709,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4sv(GLuint index, const
     #      GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 4, 2, 'glVertexAttrib4sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib4svEjPKs',
         index, v[0],
@@ -16368,14 +18789,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4iv(GLuint index, const GLint
     #      *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 4, 4, 'glVertexAttrib4iv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib4ivEjPKi',
         index, v[0],
@@ -16398,14 +18828,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4fv(GLuint index, const
     #      GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 4, 4, 'glVertexAttrib4fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib4fvEjPKf',
         index, v[0],
@@ -16469,14 +18908,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4dv(GLuint index, const
     #      GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 4, 8, 'glVertexAttrib4dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib4dvEjPKd',
         index, v[0],
@@ -16540,14 +18988,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4bv(GLuint index, const
     #      GLbyte *v)
     v = self._memoryOf(v, ctypes.c_byte, False)
+    self._memoryHolds(v, 4, 1, 'glVertexAttrib4bv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib4bvEjPKa',
         index, v[0],
@@ -16570,14 +19027,24 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 4 unsigned
+      shorts: GL reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where GL
+      reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4Nusv(GLuint index, const
     #      GLushort *v)
     v = self._memoryOf(v, ctypes.c_ushort, False)
+    self._memoryHolds(v, 4, 2, 'glVertexAttrib4Nusv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glVertexAttrib4NusvEjPKt',
         index, v[0],
@@ -16600,14 +19067,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 unsigned ints:
+      GL reads so many there without a look, and a smaller one is refused. Qt
+      is handed where it begins. A list or tuple of numbers is made into
+      numbers as C has them for the call. An int is taken as an address and
+      passed on as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4Nuiv(GLuint index, const
     #      GLuint *v)
     v = self._memoryOf(v, ctypes.c_uint, False)
+    self._memoryHolds(v, 4, 4, 'glVertexAttrib4Nuiv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glVertexAttrib4NuivEjPKj',
         index, v[0],
@@ -16630,14 +19106,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4Nubv(GLuint index, const
     #      GLubyte *v)
     v = self._memoryOf(v, ctypes.c_ubyte, False)
+    self._memoryHolds(v, 4, 1, 'glVertexAttrib4Nubv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_019glVertexAttrib4NubvEjPKh',
         index, v[0],
@@ -16701,14 +19186,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4Nsv(GLuint index, const
     #      GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 4, 2, 'glVertexAttrib4Nsv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glVertexAttrib4NsvEjPKs',
         index, v[0],
@@ -16731,14 +19225,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 ints: GL reads
+      so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4Niv(GLuint index, const
     #      GLint *v)
     v = self._memoryOf(v, ctypes.c_int, False)
+    self._memoryHolds(v, 4, 4, 'glVertexAttrib4Niv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glVertexAttrib4NivEjPKi',
         index, v[0],
@@ -16761,14 +19264,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 4 bytes: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib4Nbv(GLuint index, const
     #      GLbyte *v)
     v = self._memoryOf(v, ctypes.c_byte, False)
+    self._memoryHolds(v, 4, 1, 'glVertexAttrib4Nbv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_018glVertexAttrib4NbvEjPKa',
         index, v[0],
@@ -16791,14 +19303,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib3sv(GLuint index, const
     #      GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 3, 2, 'glVertexAttrib3sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib3svEjPKs',
         index, v[0],
@@ -16852,14 +19373,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib3fv(GLuint index, const
     #      GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 3, 4, 'glVertexAttrib3fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib3fvEjPKf',
         index, v[0],
@@ -16919,14 +19449,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 3 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib3dv(GLuint index, const
     #      GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 3, 8, 'glVertexAttrib3dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib3dvEjPKd',
         index, v[0],
@@ -16986,14 +19525,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 shorts: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib2sv(GLuint index, const
     #      GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 2, 2, 'glVertexAttrib2sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib2svEjPKs',
         index, v[0],
@@ -17043,14 +19591,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 floats: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib2fv(GLuint index, const
     #      GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 2, 4, 'glVertexAttrib2fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib2fvEjPKf',
         index, v[0],
@@ -17100,14 +19657,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 2 doubles: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib2dv(GLuint index, const
     #      GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 2, 8, 'glVertexAttrib2dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib2dvEjPKd',
         index, v[0],
@@ -17157,14 +19723,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one short: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib1sv(GLuint index, const
     #      GLshort *v)
     v = self._memoryOf(v, ctypes.c_short, False)
+    self._memoryHolds(v, 1, 2, 'glVertexAttrib1sv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib1svEjPKs',
         index, v[0],
@@ -17210,14 +19785,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one float: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib1fv(GLuint index, const
     #      GLfloat *v)
     v = self._memoryOf(v, ctypes.c_float, False)
+    self._memoryHolds(v, 1, 4, 'glVertexAttrib1fv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib1fvEjPKf',
         index, v[0],
@@ -17263,14 +19847,23 @@ class QOpenGLFunctions_2_0(QAbstractOpenGLFunctions):
 
     v : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least one double: GL
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where GL reads anything.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLFunctions_2_0::glVertexAttrib1dv(GLuint index, const
     #      GLdouble *v)
     v = self._memoryOf(v, ctypes.c_double, False)
+    self._memoryHolds(v, 1, 8, 'glVertexAttrib1dv')
     self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_2_017glVertexAttrib1dvEjPKd',
         index, v[0],

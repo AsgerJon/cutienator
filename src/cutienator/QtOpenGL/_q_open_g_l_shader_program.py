@@ -7,8 +7,9 @@ QOpenGLShaderProgram binding of the Qt C++
 #  QtOpenGL/qopenglshaderprogram.h, Qt 6.12.0. Changes made here are lost,
 #  save 'setAttributeArray', written by hand on 2026-12-15, and
 #  'hasOpenGLShaderPrograms', written by hand on 2026-12-16, and
-#  'setUniformValue', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'setUniformValue', written by hand on 2026-12-17, and 'setAttributeValue',
+#  'setUniformValueArray', written by hand on 2026-12-18, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1160,20 +1161,32 @@ class QOpenGLShaderProgram(QObject):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'columns' times
+      'rows' floats (Qt reads nothing for 'rows' below 1 or above 4): Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where Qt reads anything.
 
     columns : int
       Passed on as it is.
 
     rows : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLShaderProgram::setAttributeValue(int location, const
     #      GLfloat *values, int columns, int rows)
     values = self._memoryOf(values, ctypes.c_float, False)
+    self._memoryHolds(
+        values, columns * rows if 1 <= rows <= 4 else 0, 4,
+        'QOpenGLShaderProgram::setAttributeValue')
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram17setAttributeValueEiPKfii',
         location, values[0], columns, rows,
@@ -1203,20 +1216,32 @@ class QOpenGLShaderProgram(QObject):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'columns' times
+      'rows' floats (Qt reads nothing for 'rows' below 1 or above 4): Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where Qt reads anything.
 
     columns : int
       Passed on as it is.
 
     rows : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLShaderProgram::setAttributeValue(const char *name, const
     #      GLfloat *values, int columns, int rows)
     values = self._memoryOf(values, ctypes.c_float, False)
+    self._memoryHolds(
+        values, columns * rows if 1 <= rows <= 4 else 0, 4,
+        'QOpenGLShaderProgram::setAttributeValue')
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram17setAttributeValueEPKcPKfii',
         self._bytesOf(name), values[0], columns, rows,
@@ -2929,20 +2954,33 @@ class QOpenGLShaderProgram(QObject):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'count' times
+      'tupleSize' floats (Qt reads nothing for 'tupleSize' below 1 or above
+      4): Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where Qt
+      reads anything.
 
     count : int
       Passed on as it is.
 
     tupleSize : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
     #      GLfloat *values, int count, int tupleSize)
     values = self._memoryOf(values, ctypes.c_float, False)
+    self._memoryHolds(
+        values, count * tupleSize if 1 <= tupleSize <= 4 else 0, 4,
+        'QOpenGLShaderProgram::setUniformValueArray')
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPKfii',
         location, values[0], count, tupleSize,
@@ -3006,17 +3044,27 @@ class QOpenGLShaderProgram(QObject):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'count' ints: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where Qt reads anything.
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
     #      GLint *values, int count)
     values = self._memoryOf(values, ctypes.c_int, False)
+    self._memoryHolds(
+        values, count, 4, 'QOpenGLShaderProgram::setUniformValueArray')
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPKii',
         location, values[0], count,
@@ -3046,20 +3094,33 @@ class QOpenGLShaderProgram(QObject):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
+      bytearray, a memoryview or an array.array, of at least 'count' times
+      'tupleSize' floats (Qt reads nothing for 'tupleSize' below 1 or above
+      4): Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. A list or tuple of numbers is
       made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      address and passed on as it is, as in C++. None is refused where Qt
+      reads anything.
 
     count : int
       Passed on as it is.
 
     tupleSize : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
     #      const GLfloat *values, int count, int tupleSize)
     values = self._memoryOf(values, ctypes.c_float, False)
+    self._memoryHolds(
+        values, count * tupleSize if 1 <= tupleSize <= 4 else 0, 4,
+        'QOpenGLShaderProgram::setUniformValueArray')
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPKfii',
         self._bytesOf(name), values[0], count, tupleSize,
@@ -3126,17 +3187,27 @@ class QOpenGLShaderProgram(QObject):
 
     values : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of numbers is
-      made into numbers as C has them for the call. An int is taken as an
-      address and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'count' ints: Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. A list or tuple of numbers is made into numbers
+      as C has them for the call. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where Qt reads anything.
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
     #      const GLint *values, int count)
     values = self._memoryOf(values, ctypes.c_int, False)
+    self._memoryHolds(
+        values, count, 4, 'QOpenGLShaderProgram::setUniformValueArray')
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPKii',
         self._bytesOf(name), values[0], count,

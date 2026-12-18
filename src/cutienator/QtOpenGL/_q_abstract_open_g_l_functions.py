@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import GlMemory, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -32,7 +32,7 @@ else:
 NoneType = type(None)
 
 
-class QAbstractOpenGLFunctions(CuteMixin, metaclass=MetaCute):
+class QAbstractOpenGLFunctions(GlMemory, metaclass=MetaCute):
   """
   The cute side of Qt's QAbstractOpenGLFunctions: a plain Python object
   standing in front of one C++ QAbstractOpenGLFunctions.

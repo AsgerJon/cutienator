@@ -611,3 +611,23 @@ QMetaSequence *ritual_list_meta_sequence_QOpenGLContext_ptr() {
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by hand on 2026-12-18 (the ledger's P180): asks OpenGL, in the
+//  context current on this thread, for the first int of each of 'count'
+//  values by 'glGetIntegerv', into 'out'; 0 where there is no current
+//  context. What cutienator asks before a function of OpenGL reads or
+//  writes memory of Python: the buffers bound, the pack and unpack state.
+#if !defined(QT_NO_OPENGL)
+#include <QtGui/qopenglfunctions.h>
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_gl_ints(int count, const unsigned int *pnames, int *out) {
+  QOpenGLContext *context = QOpenGLContext::currentContext();
+  for (int index = 0; index < count; ++index) {
+    GLint answer[16] = {0};
+    if (context)
+      context->functions()->glGetIntegerv(GLenum(pnames[index]), answer);
+    out[index] = answer[0];
+  }
+}
+#endif  // !defined(QT_NO_OPENGL)

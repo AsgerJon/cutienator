@@ -4,7 +4,9 @@ QOpenGLBuffer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglbuffer.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopenglbuffer.h, Qt 6.12.0. Changes made here are lost, save
+#  'read', 'write', 'allocate', written by hand on 2026-12-18 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -442,16 +444,25 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      bytearray, a writable memoryview or an array.array, of at least 'count'
+      bytes: Qt writes so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where Qt writes
+      anything.
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL writes there, or None is given where it
+      writes anything.
     """
     #  bool QOpenGLBuffer::read(int offset, void *data, int count)
     data = self._memoryOf(data, None, True)
+    self._memoryHolds(data, count, 1, 'QOpenGLBuffer::read')
     return self.uglySide.call(
         'ritual_ZN13QOpenGLBuffer4readEiPvi', offset, data[0], count,
     )
@@ -472,15 +483,24 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'count' bytes:
+      Qt reads so many there without a look, and a smaller one is refused. Qt
+      is handed where it begins. An int is taken as an address and passed on
+      as it is, as in C++. None is refused where Qt reads anything.
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLBuffer::write(int offset, const void *data, int count)
     data = self._memoryOf(data, None, False)
+    self._memoryHolds(data, count, 1, 'QOpenGLBuffer::write')
     self.uglySide.call(
         'ritual_ZN13QOpenGLBuffer5writeEiPKvi', offset, data[0], count,
     )
@@ -513,15 +533,24 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'count' bytes:
+      Qt reads so many there without a look, and a smaller one is refused. Qt
+      is handed where it begins. An int is taken as an address and passed on
+      as it is, as in C++. None is taken: Qt makes room alone then.
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLBuffer::allocate(const void *data, int count)
     data = self._memoryOf(data, None, False)
+    self._memoryHolds(data, count, 1, 'QOpenGLBuffer::allocate', True)
     self.uglySide.call(
         'ritual_ZN13QOpenGLBuffer8allocateEPKvi', data[0], count,
     )

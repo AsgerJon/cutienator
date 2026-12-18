@@ -41,6 +41,7 @@ WAIT = MetaCute.WAIT
 
 from ._event_classes import EventClasses
 from ._cute_mixin import CuteMixin
+from ._gl_memory import GlMemory
 from ._cute_container import CuteContainer
 from ._cute_map import CuteMap
 from ._cute_multi_map import CuteMultiMap
@@ -82,6 +83,7 @@ __all__ = (
     'MetaCute',
     'WAIT',
     'CuteMixin',
+    'GlMemory',
     'CuteContainer',
     'CuteMap',
     'CuteMultiMap',

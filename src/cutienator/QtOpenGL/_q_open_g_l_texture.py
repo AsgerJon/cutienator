@@ -5,8 +5,9 @@ QOpenGLTexture binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpenGL/qopengltexture.h, Qt 6.12.0. Changes made here are lost, save
-#  'levelOfDetailRange', 'minMagFilters', 'mipLevelRange', written by hand
-#  on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'levelOfDetailRange', 'minMagFilters', 'mipLevelRange', written by hand on
+#  2026-12-06, and 'setData', 'setCompressedData', '_cuteDataFits', written
+#  by hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QMultiHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple
 
   from ..QtGui import QColor, QImage
   from . import QOpenGLPixelTransferOptions
@@ -1291,18 +1292,34 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the whole level 'mipLevel', in the target of the texture's
+      shape, in 'sourceFormat' and 'sourceType', its rows as 'options' lay
+      them out, or else GL's unpack state (GL is asked). Qt reads so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused, and where a pixel unpack buffer is bound GL takes
+      an offset into it instead: an int, or None for 0, and memory is
+      refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(int mipLevel, int layer, CubeMapFace
     #      cubeFace, PixelFormat sourceFormat, PixelType sourceType, const
     #      void *data, const QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(
+        data, mipLevel, 1, None, sourceFormat, sourceType, options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataEiiNS_11CubeMapFaceENS_11PixelFor'
         'matENS_9PixelTypeEPKvPK27QOpenGLPixelTransferOptions',
@@ -1360,19 +1377,35 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the whole level 'mipLevel', with 'layerCount' layers of an
+      array, in the target of the texture's shape, in 'sourceFormat' and
+      'sourceType', its rows as 'options' lay them out, or else GL's unpack
+      state (GL is asked). Qt reads so many there without a look, and a
+      smaller one is refused. Qt is handed where it begins. An int is taken
+      as an address and passed on as it is, as in C++. None is refused, and
+      where a pixel unpack buffer is bound GL takes an offset into it
+      instead: an int, or None for 0, and memory is refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(int mipLevel, int layer, int layerCount,
     #      CubeMapFace cubeFace, PixelFormat sourceFormat, PixelType
     #      sourceType, const void *data, const QOpenGLPixelTransferOptions
     #      *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(
+        data, mipLevel, layerCount, None, sourceFormat, sourceType, options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataEiiiNS_11CubeMapFaceENS_11PixelFo'
         'rmatENS_9PixelTypeEPKvPK27QOpenGLPixelTransferOptions',
@@ -1418,18 +1451,34 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the whole level 'mipLevel', in the target of the texture's
+      shape, in 'sourceFormat' and 'sourceType', its rows as 'options' lay
+      them out, or else GL's unpack state (GL is asked). Qt reads so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused, and where a pixel unpack buffer is bound GL takes
+      an offset into it instead: an int, or None for 0, and memory is
+      refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(int mipLevel, int layer, PixelFormat
     #      sourceFormat, PixelType sourceType, const void *data, const
     #      QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(
+        data, mipLevel, 1, None, sourceFormat, sourceType, options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataEiiNS_11PixelFormatENS_9PixelType'
         'EPKvPK27QOpenGLPixelTransferOptions',
@@ -1469,18 +1518,34 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the whole level 'mipLevel', in the target of the texture's
+      shape, in 'sourceFormat' and 'sourceType', its rows as 'options' lay
+      them out, or else GL's unpack state (GL is asked). Qt reads so many
+      there without a look, and a smaller one is refused. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, as in
+      C++. None is refused, and where a pixel unpack buffer is bound GL takes
+      an offset into it instead: an int, or None for 0, and memory is
+      refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(int mipLevel, PixelFormat sourceFormat,
     #      PixelType sourceType, const void *data, const
     #      QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(
+        data, mipLevel, 1, None, sourceFormat, sourceType, options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataEiNS_11PixelFormatENS_9PixelTypeE'
         'PKvPK27QOpenGLPixelTransferOptions',
@@ -1516,18 +1581,32 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the whole first level, in the target of the texture's shape,
+      in 'sourceFormat' and 'sourceType', its rows as 'options' lay them out,
+      or else GL's unpack state (GL is asked). Qt reads so many there without
+      a look, and a smaller one is refused. Qt is handed where it begins. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused, and where a pixel unpack buffer is bound GL takes an offset
+      into it instead: an int, or None for 0, and memory is refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(PixelFormat sourceFormat, PixelType
     #      sourceType, const void *data, const QOpenGLPixelTransferOptions
     #      *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(data, 0, 1, None, sourceFormat, sourceType, options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataENS_11PixelFormatENS_9PixelTypeEP'
         'KvPK27QOpenGLPixelTransferOptions',
@@ -1593,19 +1672,36 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the part of 'width', 'height' and 'depth', in the target of
+      the texture's shape, in 'sourceFormat' and 'sourceType', its rows as
+      'options' lay them out, or else GL's unpack state (GL is asked). Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused, and where a pixel unpack buffer is
+      bound GL takes an offset into it instead: an int, or None for 0, and
+      memory is refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
     #      int width, int height, int depth, PixelFormat sourceFormat,
     #      PixelType sourceType, const void *data, const
     #      QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(
+        data, 0, 1, (width, height, depth), sourceFormat, sourceType,
+        options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataEiiiiiiNS_11PixelFormatENS_9Pixel'
         'TypeEPKvPK27QOpenGLPixelTransferOptions',
@@ -1678,19 +1774,36 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the part of 'width', 'height' and 'depth', in the target of
+      the texture's shape, in 'sourceFormat' and 'sourceType', its rows as
+      'options' lay them out, or else GL's unpack state (GL is asked). Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused, and where a pixel unpack buffer is
+      bound GL takes an offset into it instead: an int, or None for 0, and
+      memory is refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
     #      int width, int height, int depth, int mipLevel, PixelFormat
     #      sourceFormat, PixelType sourceType, const void *data, const
     #      QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(
+        data, mipLevel, 1, (width, height, depth), sourceFormat, sourceType,
+        options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataEiiiiiiiNS_11PixelFormatENS_9Pixe'
         'lTypeEPKvPK27QOpenGLPixelTransferOptions',
@@ -1768,19 +1881,36 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the part of 'width', 'height' and 'depth', in the target of
+      the texture's shape, in 'sourceFormat' and 'sourceType', its rows as
+      'options' lay them out, or else GL's unpack state (GL is asked). Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused, and where a pixel unpack buffer is
+      bound GL takes an offset into it instead: an int, or None for 0, and
+      memory is refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
     #      int width, int height, int depth, int mipLevel, int layer,
     #      PixelFormat sourceFormat, PixelType sourceType, const void *data,
     #      const QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(
+        data, mipLevel, 1, (width, height, depth), sourceFormat, sourceType,
+        options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataEiiiiiiiiNS_11PixelFormatENS_9Pix'
         'elTypeEPKvPK27QOpenGLPixelTransferOptions',
@@ -1863,13 +1993,27 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the part of 'width', 'height' and 'depth', in the target of
+      the texture's shape, in 'sourceFormat' and 'sourceType', its rows as
+      'options' lay them out, or else GL's unpack state (GL is asked). Qt
+      reads so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins. An int is taken as an address and passed on as
+      it is, as in C++. None is refused, and where a pixel unpack buffer is
+      bound GL takes an offset into it instead: an int, or None for 0, and
+      memory is refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
     #      int width, int height, int depth, int mipLevel, int layer,
@@ -1877,6 +2021,9 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     #      sourceType, const void *data, const QOpenGLPixelTransferOptions
     #      *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(
+        data, mipLevel, 1, (width, height, depth), sourceFormat, sourceType,
+        options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataEiiiiiiiiNS_11CubeMapFaceENS_11Pi'
         'xelFormatENS_9PixelTypeEPKvPK27QOpenGLPixelTransferOptions',
@@ -1964,13 +2111,27 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least the picture Qt
+      uploads: the part of 'width', 'height' and 'depth', with 'layerCount'
+      layers of an array, in the target of the texture's shape, in
+      'sourceFormat' and 'sourceType', its rows as 'options' lay them out, or
+      else GL's unpack state (GL is asked). Qt reads so many there without a
+      look, and a smaller one is refused. Qt is handed where it begins. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused, and where a pixel unpack buffer is bound GL takes an offset
+      into it instead: an int, or None for 0, and memory is refused.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything, or memory where a buffer is bound and GL takes an
+      offset.
     """
     #  void QOpenGLTexture::setData(int xOffset, int yOffset, int zOffset,
     #      int width, int height, int depth, int mipLevel, int layer,
@@ -1978,6 +2139,9 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     #      PixelType sourceType, const void *data, const
     #      QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._cuteDataFits(
+        data, mipLevel, layerCount, (width, height, depth), sourceFormat,
+        sourceType, options)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture7setDataEiiiiiiiiNS_11CubeMapFaceEiNS_11P'
         'ixelFormatENS_9PixelTypeEPKvPK27QOpenGLPixelTransferOptions',
@@ -2023,18 +2187,28 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'dataSize'
+      bytes: Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where Qt reads
+      anything.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLTexture::setCompressedData(int mipLevel, int layer,
     #      CubeMapFace cubeFace, int dataSize, const void *data, const
     #      QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._memoryHolds(data, dataSize, 1, 'QOpenGLTexture::setCompressedData')
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture17setCompressedDataEiiNS_11CubeMapFaceEiP'
         'KvPK27QOpenGLPixelTransferOptions',
@@ -2085,18 +2259,28 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'dataSize'
+      bytes: Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where Qt reads
+      anything.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLTexture::setCompressedData(int mipLevel, int layer, int
     #      layerCount, CubeMapFace cubeFace, int dataSize, const void *data,
     #      const QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._memoryHolds(data, dataSize, 1, 'QOpenGLTexture::setCompressedData')
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture17setCompressedDataEiiiNS_11CubeMapFaceEi'
         'PKvPK27QOpenGLPixelTransferOptions',
@@ -2137,18 +2321,28 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'dataSize'
+      bytes: Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where Qt reads
+      anything.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLTexture::setCompressedData(int mipLevel, int layer, int
     #      dataSize, const void *data, const QOpenGLPixelTransferOptions
     #      *const options)
     data = self._memoryOf(data, None, False)
+    self._memoryHolds(data, dataSize, 1, 'QOpenGLTexture::setCompressedData')
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture17setCompressedDataEiiiPKvPK27QOpenGLPixe'
         'lTransferOptions',
@@ -2184,18 +2378,28 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'dataSize'
+      bytes: Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where Qt reads
+      anything.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLTexture::setCompressedData(int mipLevel, int dataSize,
     #      const void *data, const QOpenGLPixelTransferOptions *const
     #      options)
     data = self._memoryOf(data, None, False)
+    self._memoryHolds(data, dataSize, 1, 'QOpenGLTexture::setCompressedData')
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture17setCompressedDataEiiPKvPK27QOpenGLPixel'
         'TransferOptions',
@@ -2226,17 +2430,27 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     data : object
       Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      bytearray, a memoryview or an array.array, of at least 'dataSize'
+      bytes: Qt reads so many there without a look, and a smaller one is
+      refused. Qt is handed where it begins. An int is taken as an address
+      and passed on as it is, as in C++. None is refused where Qt reads
+      anything.
 
     options : Optional[QOpenGLPixelTransferOptions]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None is given where it
+      reads anything.
     """
     #  void QOpenGLTexture::setCompressedData(int dataSize, const void *data,
     #      const QOpenGLPixelTransferOptions *const options)
     data = self._memoryOf(data, None, False)
+    self._memoryHolds(data, dataSize, 1, 'QOpenGLTexture::setCompressedData')
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture17setCompressedDataEiPKvPK27QOpenGLPixelT'
         'ransferOptions',
@@ -2816,6 +3030,91 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _cuteDataFits(
+      self,
+      data: Tuple[Optional[int], Any],
+      mipLevel: int,
+      layerCount: int,
+      part: Optional[tuple],
+      sourceFormat: Any,
+      sourceType: Any,
+      options: Any,
+  ) -> None:
+    """
+    Looks whether the memory 'setData' is handed holds the picture Qt
+    uploads from it, as Qt's own 'setData' hands it to GL: the whole level
+    'mipLevel' of the texture, or the part 'part' gives (its width, height
+    and depth), as wide, high and deep as the target of the texture takes,
+    with 'layerCount' layers of an array; its rows as 'options' lay them
+    out, or else GL's unpack state. Written by hand on 2026-12-18 (the
+    ledger's P180): Qt read past the memory it was handed.
+
+    Parameters
+    ----------
+
+    data : Tuple[Optional[int], Any]
+      What '_memoryOf' gave for the call.
+
+    mipLevel : int
+      The level.
+
+    layerCount : int
+      The layers of an array.
+
+    part : Optional[tuple]
+      Width, height and depth of a part, or None for the whole level.
+
+    sourceFormat : Any
+      The format of the picture.
+
+    sourceType : Any
+      The type of the picture.
+
+    options : Any
+      The options of the call, or None.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than the picture, or None is given, or memory
+      where a pixel unpack buffer is bound.
+    """
+    from ..QtGui import QOpenGLContext
+    address, made = data
+    if made is None and address is not None:
+      return
+    context = QOpenGLContext.currentContext()
+    if context is None:
+      return
+    target = self.target().value
+    if part is None:
+      level = 0 if target == 0x84F5 else mipLevel
+      part = tuple(max(side >> level, 1) for side in (
+          self.width(), self.height(), self.depth()))
+    width, height, depth = part
+    shapes = {
+        0x0DE0: (width, 1, 1, False),
+        0x8C18: (width, layerCount, 1, False),
+        0x0DE1: (width, height, 1, False),
+        0x8513: (width, height, 1, False),
+        0x84F5: (width, height, 1, False),
+        0x8C1A: (width, height, layerCount, True),
+        0x9009: (width, height, layerCount, True),
+        0x806F: (width, height, depth, True),
+    }
+    if target not in shapes:
+      return
+    width, height, depth, images = shapes[target]
+    state = None
+    if options is not None:
+      state = (options.rowLength(), options.skipRows(),
+               options.skipPixels(), options.alignment(),
+               options.imageHeight(), options.skipImages())
+    context.functions()._glPixelsFit(
+        data, 'QOpenGLTexture::setData', False, width, height, depth,
+        sourceFormat.value, sourceType.value, images, False, state)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
