@@ -6,6 +6,7 @@ Ugly encapsulates the C++ representation of something cute.
 from __future__ import annotations
 
 import functools
+import gc
 import re
 import sys
 import threading
@@ -115,9 +116,13 @@ class Ugly:
     Qt that took its address, keeps its cute side alive, and this Ugly
     with it, for as long as Qt has not removed it: Qt may call on it a
     function the program wrote anew, or hand it back. See
-    'keepCuteSide'. One Qt does not hold, which Python alone holds, is
-    removed by Qt's 'deleteLater' when the program lets go of it, as
-    PySide does; see 'letGo'.
+    'keepCuteSide'. Where Qt holds it through a parent, the cute side
+    of the parent holds it, so that Python's collector sees a circle
+    the program makes through it, as a child naming its window, and
+    takes the window once nothing else holds it; see '_keepWhereHeld'.
+    One Qt does not hold, which Python alone holds, is removed by Qt's
+    'deleteLater' when the program lets go of it, as PySide does; see
+    'letGo'.
   - A function of Qt that took the address of one need not hold it for
     good. 'handOver' notes what a call is handed, and 'call' tells, once
     Qt has run, what it is kept for: nothing, where Qt only read it or
@@ -314,17 +319,31 @@ class Ugly:
   #  remove it once Qt's loop of events gets to it.
   __parent_ritual__ = 'ritual_ZNK7QObject6parentEv'
   __remove_ritual__ = 'ritual_ZN7QObject11deleteLaterEv'
-  #  Four written by hand: the one noting a QObject whose cute side is
+  #  Five written by hand: the one noting a QObject whose cute side is
   #  kept, the one giving the address of the next of those Qt has removed,
-  #  the one noting what it is kept for, and the one giving the address of
-  #  the user in the next use that is over.
+  #  the one noting what it is kept for, the one giving the address of the
+  #  user in the next use that is over, and the one giving the address of
+  #  the next one kept whose parent Qt has changed since.
   __note_kept_ritual__ = 'ritual_cute_note_kept'
   __next_gone_ritual__ = 'ritual_cute_next_gone'
+  __next_moved_ritual__ = 'ritual_cute_next_moved'
   __note_use_ritual__ = 'ritual_cute_note_use'
   __next_over_ritual__ = 'ritual_cute_next_use_over'
   #  Every Ugly whose cute side is kept, by the address of its C++
   #  object; see 'keepCuteSide'. Held strongly.
   __kept_uglies__ = dict()  # type: Dict[int, Any]
+  #  Every Ugly whose cute side the cute side of its parent holds, by
+  #  the address of its C++ object; see '_holdIn'. Held strongly: an
+  #  Ugly holds its cute side weakly, so nothing here holds that.
+  __held_index__ = dict()  # type: Dict[int, Any]
+  #  Whether '_beforeCollect' is among Python's 'gc.callbacks'.
+  __collect_noted__ = False  # type: bool
+  #  How many changes of what holds a cute side run now: a collection
+  #  Python starts in the middle of one leaves the moves to the next.
+  __holding_now__ = 0  # type: int
+  #  The addresses of the QObjects '_findHolder' looks for a parent of
+  #  now, as it keeps the parent itself.
+  __placing__ = set()  # type: Set[int]
   #  Every Ugly handed over whose call has not run yet, weakly, under the
   #  address it was handed over by, with the thread; see 'handOver'.
   __handed_over__ = dict()  # type: Dict[int, Tuple[int, Any]]
@@ -388,6 +407,17 @@ class Ugly:
   __kept_for__ = None  # type: Optional[Set[Tuple[int, Any]]]
   #  What '__kept_for__' was as 'handOver' was called.
   __kept_before__ = None  # type: Optional[Set[Tuple[int, Any]]]
+  #  The Ugly of the parent whose cute side holds the cute side of this
+  #  one, in the place of '__kept_side__', and its address; see
+  #  '_holdIn'.
+  __holder_ugly__ = None  # type: Any
+  __held_in__ = None  # type: Optional[int]
+  #  The Uglies of the children whose cute sides the cute side of this
+  #  one holds, by address; see '_holdIn'.
+  __held_uglies__ = None  # type: Optional[Dict[int, Any]]
+  #  Whether the program alone holds the cute side, so that the C++
+  #  object goes as it goes; see 'noteLetGo'.
+  __let_go_noted__ = False  # type: bool
   #  Why the C++ object holds nothing any more, as C++ leaves one it
   #  moved from; see 'setEmptied'. None for one that holds what it did.
   __emptied_reason__ = None  # type: Optional[str]
@@ -503,8 +533,16 @@ class Ugly:
 
   def isKept(self) -> bool:
     """Says whether the cute side is kept alive while Qt holds the C++
-    object; see 'keepCuteSide'."""
-    return False if self.__kept_side__ is None else True
+    object, by this class or by the cute side of its parent; see
+    'keepCuteSide'."""
+    if self.__kept_side__ is None and self.__held_in__ is None:
+      return False
+    return True
+
+  def isHeldByParent(self) -> bool:
+    """Says whether the cute side of the parent of the C++ object holds
+    the cute side; see '_holdIn'."""
+    return False if self.__held_in__ is None else True
 
   def isEmptied(self) -> bool:
     """Says whether the C++ object holds nothing any more, as C++
@@ -1219,7 +1257,9 @@ class Ugly:
     the program made, with all it holds. Only for a watched QObject; a
     second call does nothing. Each call lets go of the cute sides kept
     whose C++ objects Qt has removed since, and of those kept only for
-    what has become a child of them; see 'releaseGone'.
+    what has become a child of them; see 'releaseGone'. Where the C++
+    object has a parent, the cute side of the parent holds it; see
+    '_keepWhereHeld'.
 
     Raises
     ------
@@ -1229,9 +1269,150 @@ class Ugly:
     """
     type(self).releaseGone()
     self.__kept_for__ = None
-    if self.__kept_side__ is not None:
+    self._keepWhereHeld()
+
+  def noteLetGo(self) -> None:
+    """Tells this Ugly that the program alone holds the cute side, and
+    that 'CuteMixin._letGoOf' lets go of the C++ object as it goes: the
+    cute side lives as long as the C++ object, and may hold those of its
+    children; see '_findHolder'."""
+    self.__let_go_noted__ = True
+
+  def _liveSide(self) -> Any:
+    """Gives the cute side, or None where it is gone, or not set."""
+    if self.__cute_side__ is None:
+      return None
+    return self.__cute_side__()
+
+  def _lasts(self) -> bool:
+    """Says whether the cute side lives as long as the C++ object: kept,
+    or held by the program alone, which lets go of both at once."""
+    return True if self.isKept() or self.__let_go_noted__ else False
+
+  def _keepWhereHeld(self, going: Optional[int] = None) -> None:
+    """
+    Keeps the cute side where Qt holds the C++ object. The cute side of
+    its parent holds it, where that lives as long as the parent: Python's
+    collector then sees a circle the program makes through it, as a child
+    naming its window, or a lambda of a button calling the window, and
+    takes it all once nothing else holds the window. One with no parent,
+    or whose parent is 'going', the address of a parent whose cute side
+    goes now, is kept by this class until Qt removes the C++ object.
+    """
+    from ..cute import Signal
+    side = self._liveSide()
+    if side is None:
       return
-    self._startKeeping()
+    Ugly.__holding_now__ += 1
+    try:
+      found = self._findHolder(going)
+      if found is None:
+        if self.__kept_side__ is None:
+          self._startKeeping()
+        self._unhold()
+        Signal.senderLoose(self.getAddress(), side)
+        return
+      holderUgly, holderSide = found
+      if self.__holder_ugly__ is holderUgly:
+        return
+      self._noteKept()
+      self._holdIn(holderUgly, holderSide, side)
+    finally:
+      Ugly.__holding_now__ -= 1
+
+  def _findHolder(
+      self, going: Optional[int]) -> Optional[Tuple[Any, Any]]:
+    """
+    Gives the Ugly and the cute side of the parent of the C++ object,
+    made to live as long as the parent, or None where it has no parent,
+    or where 'going' is its parent. The cute side of a parent Qt made is
+    made here where none stands for it, and kept; see 'keepCuteSide'. A
+    parent already being placed, in a loop Qt calls undefined, gives
+    None: such a one is kept by this class.
+    """
+    address = self.getAddress()
+    parent = Ugly._parentAt(address)
+    if not parent or parent in (going, address):
+      return None
+    if parent in Ugly.__placing__:
+      return None
+    ugly = Ugly.__by_address__.get(parent, None)
+    side = None
+    if ugly is not None and not ugly.isGone():
+      side = ugly._liveSide()
+    if side is None:
+      from ..QtCore import QObject
+      side = QObject._cuteAt(parent)
+      ugly = side.uglySide
+    if ugly.isEmptied():
+      return None
+    if not ugly._lasts():
+      Ugly.__placing__.add(address)
+      try:
+        ugly.keepCuteSide()
+      finally:
+        Ugly.__placing__.discard(address)
+    return ugly, side
+
+  def _holdIn(self, holderUgly: Any, holderSide: Any, side: Any) -> None:
+    """
+    Has the cute side of the parent hold the cute side, in the place of
+    this class or of another parent. The parent's Ugly notes this one,
+    and once its cute side goes, '_holderGone' keeps each it held where
+    Qt holds it then. Before each collection of Python's, the children
+    Qt has given another parent since are held by that one; see
+    '_beforeCollect'. What the sender of a signal held until now of the
+    functions connected to it is held by its cute side from here on; see
+    'Signal.senderHeld'.
+    """
+    from ..cute import Signal
+    address = self.getAddress()
+    sides = vars(holderSide).get('__held_sides__', None)
+    if sides is None:
+      sides = dict()
+      object.__setattr__(holderSide, '__held_sides__', sides)
+    sides[address] = side
+    if holderUgly.__held_uglies__ is None:
+      holderUgly.__held_uglies__ = dict()
+      going = weakref.finalize(holderSide, Ugly._holderGone, holderUgly)
+      going.atexit = False
+    holderUgly.__held_uglies__[address] = self
+    self._unhold()
+    if self.__kept_side__ is not None:
+      if Ugly.__kept_uglies__.get(address, None) is self:
+        del Ugly.__kept_uglies__[address]
+      self.__kept_side__ = None
+    self.__holder_ugly__ = holderUgly
+    self.__held_in__ = holderUgly.getAddress()
+    Ugly.__held_index__[address] = self
+    if not Ugly.__collect_noted__:
+      Ugly.__collect_noted__ = True
+      gc.callbacks.append(Ugly._beforeCollect)
+    Signal.senderHeld(address, side)
+
+  def _unhold(self) -> None:
+    """Has the cute side of the parent that held the cute side hold it
+    no more; see '_holdIn'."""
+    holderUgly, address = self.__holder_ugly__, self.__cpp_address__
+    if holderUgly is None:
+      return
+    Ugly.__holding_now__ += 1
+    try:
+      self.__holder_ugly__ = self.__held_in__ = None
+      if Ugly.__held_index__.get(address, None) is self:
+        del Ugly.__held_index__[address]
+      held = holderUgly.__held_uglies__
+      if held is not None and held.get(address, None) is self:
+        del held[address]
+      holderSide, mine = holderUgly._liveSide(), self._liveSide()
+      sides = None
+      if holderSide is not None:
+        sides = vars(holderSide).get('__held_sides__', None)
+      if sides is not None and mine is not None:
+        if sides.get(address, None) is mine:
+          del sides[address]
+    finally:
+      Ugly.__holding_now__ -= 1
 
   def _startKeeping(self) -> None:
     """Holds the cute side until '_endKeeping', and has C++ note the end
@@ -1251,6 +1432,8 @@ class Ugly:
     self.__end_noted__ = True
     address = self.getAddress()
     before = Ugly.__kept_uglies__.get(address, None)
+    if before is None:
+      before = Ugly.__held_index__.get(address, None)
     if before is not None and before.isGone():
       before._endKeeping()
     if address in Ugly.__used_by__ and Ugly._isUserGone(address):
@@ -1274,6 +1457,8 @@ class Ugly:
       if address is None:
         break
       ugly = cls.__kept_uglies__.get(address, None)
+      if ugly is None:
+        ugly = cls.__held_index__.get(address, None)
       if ugly is not None and ugly.isGone():
         ugly._endKeeping()
       if address in uses and cls._isUserGone(address):
@@ -1306,7 +1491,7 @@ class Ugly:
     if handed:
       handed.pop(address, None)
     self._refuseEmptied()
-    free = self.__kept_side__ is None or self.__kept_for__ is not None
+    free = not self.isKept() or self.__kept_for__ is not None
     if not self.isWatched() or not free:
       self.disown()
       return
@@ -1357,15 +1542,91 @@ class Ugly:
       return
     if not self.isGone() and self.hasParent():
       self.__kept_for__ = None
+      self._keepWhereHeld()
       return
     self._endKeeping()
 
   def _endKeeping(self) -> None:
     """Lets go of the cute side, which goes where the program holds it
     no more; see 'letGo'."""
+    from ..cute import Signal
     self.__kept_for__ = None
     Ugly.__kept_uglies__.pop(self.__cpp_address__, None)
     self.__kept_side__ = None
+    self._unhold()
+    side = self._liveSide()
+    if side is not None and self.__cpp_address__ is not None:
+      Signal.senderLoose(self.__cpp_address__, side)
+
+  @staticmethod
+  def _holderGone(holderUgly: Any) -> None:
+    """
+    The cute side of a QObject that held those of its children went: each
+    child is kept where Qt holds it from here on, by this class until Qt
+    removes it, as Qt removes the parent soon, or by the cute side of
+    another parent Qt gave it. One whose cute side went too, in a circle
+    Python's collector took, has the functions the program wrote anew
+    taken back from C++, and Qt's own run until Qt removes it, as for the
+    parent; see 'letGo'.
+    """
+    held, holderUgly.__held_uglies__ = holderUgly.__held_uglies__, None
+    if not held or sys.is_finalizing():
+      return
+    going = holderUgly.__cpp_address__
+    Ugly.__holding_now__ += 1
+    try:
+      for address, ugly in held.items():
+        if ugly.__holder_ugly__ is not holderUgly:
+          continue
+        ugly.__holder_ugly__ = ugly.__held_in__ = None
+        if Ugly.__held_index__.get(address, None) is ugly:
+          del Ugly.__held_index__[address]
+        if ugly.isGone() or ugly.isEmptied():
+          continue
+        if ugly._liveSide() is None:
+          ugly._dropTaken()
+          continue
+        ugly._keepWhereHeld(going)
+    finally:
+      Ugly.__holding_now__ -= 1
+
+  @staticmethod
+  def _beforeCollect(phase: str, info: Dict[str, Any]) -> None:
+    """
+    Python's collector is about to look for what nothing holds; Python
+    calls this as one of its 'gc.callbacks'. Each child Qt has given
+    another parent since, without a word, as a layout set on a widget
+    moves its widgets, is held by the cute side of that one first, so
+    that nothing still in use goes with the cute side of the one before;
+    see 'settleMoves'. One started in the middle of a change of what
+    holds a cute side leaves the moves to the next.
+    """
+    if phase != 'start' or Ugly.__holding_now__ or sys.is_finalizing():
+      return
+    if Ugly.__held_index__ or Ugly.__kept_uglies__:
+      Ugly.settleMoves()
+
+  @classmethod
+  def settleMoves(cls) -> None:
+    """Holds the cute side of each one kept whose C++ object Qt has
+    given another parent since, without a word, by the cute side of that
+    one, or keeps it by this class where it has none; see
+    '_keepWhereHeld'. C++ tells which ones they are."""
+    cls.__holding_now__ += 1
+    try:
+      while True:
+        address = Rituals.callFrom('QtCore', cls.__next_moved_ritual__)
+        if address is None:
+          break
+        ugly = cls.__kept_uglies__.get(address, None)
+        if ugly is None:
+          ugly = cls.__held_index__.get(address, None)
+        if ugly is None or not ugly.isKept() or ugly.isEmptied():
+          continue
+        if not ugly.isGone():
+          ugly._keepWhereHeld()
+    finally:
+      cls.__holding_now__ -= 1
 
   def _outlives(self, user: int) -> bool:
     """Says whether the QObject at an address is this one, or goes with
@@ -1437,6 +1698,7 @@ class Ugly:
             uses[user].pop(key)._endUse(user, key)
       if ugly.hasParent():
         stays = True
+        ugly._keepWhereHeld()
         continue
       watched = self.isWatched()
       if handling in ('read', 'end') or watched and ugly._outlives(user):

@@ -148,7 +148,8 @@ class TestLedgerKeptUntilGone(BaseTest):
     few = self._countedRuns(make)
     for _ in range(1500):
       make()
-    self.assertGreater(len(Ugly.__kept_uglies__), 1500)
+    kept = len(Ugly.__kept_uglies__) + len(Ugly.__held_index__)
+    self.assertGreater(kept, 1500)
     self.assertEqual(self._countedRuns(make), few)
 
   def test_one_of_many_goes_after_a_few_more(self) -> None:

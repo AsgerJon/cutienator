@@ -3067,6 +3067,7 @@ class CuteMixin(BaseObject):
       else:
         letting = weakref.finalize(self, CuteMixin._letGoOf, ugly)
         letting.atexit = False
+        ugly.noteLetGo()
       #  The signals of the classes of a program, and the methods their
       #  bodies connect; see 'Signal.settleObject'.
       Signal.settleObject(self)
@@ -3854,6 +3855,7 @@ class CuteMixin(BaseObject):
       if not ugly.hasParent():
         letting = weakref.finalize(cuteSide, CuteMixin._letGoOf, ugly)
         letting.atexit = False
+        ugly.noteLetGo()
       return cuteSide
     if cls.__delete_ritual__ is None:
       return cls._cuteAt(address)

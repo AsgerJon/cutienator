@@ -587,13 +587,19 @@ class Signal(Object):
     """Gives what tells one function from another for 'disconnect': a
     method of an object by its object and function, which make a new
     method at each read; the 'emit' of the signal of an object, and the
-    signal, by the object and the name of the signal."""
+    signal, by the object and the name of the signal; any other function
+    weakly where it can be, which compares as the function does while it
+    lives: the cute object of the sender may be all that holds it; see
+    '_holdOnSender'."""
     emitted = Signal._findEmitted(slot)
     if emitted is not None:
       return 'Signal', id(emitted.__tied_object__), emitted.getFieldName()
     if inspect.ismethod(slot):
       return id(slot.__self__), slot.__func__
-    return slot
+    try:
+      return 'function', weakref.ref(slot)
+    except TypeError:
+      return 'function', slot
 
   @staticmethod
   def _findLinkIdentity(slot: Any) -> Any:
@@ -768,6 +774,10 @@ class Signal(Object):
   #  over, by its number; see '_askMetaType'.
   __known_types__ = dict()  # type: Dict[int, Tuple[int, str]]
   __record_places__ = dict()  # type: Dict[int, Tuple[int, str]]
+  #  The keys of the connections whose function this class holds until
+  #  the cute object of the sender is held by that of its parent, by the
+  #  address of the sender; see 'senderHeld'.
+  __loose_keys__ = dict()  # type: Dict[int, Set[int]]
   #  The classes of Qt whose objects a signal hands by their address for the
   #  call alone, for the function to put its answer into; see '_makeLender'.
   __lent_by_signals__ = (
@@ -986,8 +996,93 @@ class Signal(Object):
   @classmethod
   def _dropLink(cls, key: int) -> None:
     """Lets go of what a connection kept, when Qt ends it."""
-    cls.__signal_links__.pop(key, None)
+    link = cls.__signal_links__.pop(key, None)
+    place = cls.__record_places__.get(key, None)
+    if place is not None:
+      loose = cls.__loose_keys__.get(place[0], None)
+      if loose is not None:
+        loose.discard(key)
+        if not loose:
+          del cls.__loose_keys__[place[0]]
+    if link is not None:
+      weak = getattr(link[0], '__held_on__', None)
+      found = None if weak is None else weak()
+      if found is not None:
+        vars(found)['__held_slots__'].pop(key, None)
     cls._dropRecord(key)
+
+  @staticmethod
+  def _holdsStrongly(slot: Any) -> bool:
+    """Says whether a connection holds its function strongly: one that
+    is neither a method nor a signal, as a lambda; see '_holdSlot'."""
+    if isinstance(slot, Signal) or inspect.ismethod(slot):
+      return False
+    return True
+
+  @classmethod
+  def _holdOnSender(
+      cls, sender: Any, key: int, slot: Any, held: Any) -> Any:
+    """
+    Gives what gives the function of a connection back. Where the cute
+    object of the parent of the sender holds the sender's, as a button's
+    is held by its window's, the cute object of the sender holds the
+    function: Python's collector then sees the circle of a lambda that
+    names the window, and takes the window once nothing else holds it,
+    the lambda with it. Any other sender leaves it as 'held' has it, held
+    by this class until Qt ends the connection, or until the sender is
+    held by its parent; see 'senderHeld' and 'Ugly.isHeldByParent'. A
+    sender held so no more hands them back; see 'senderLoose'.
+    """
+    if not sender.uglySide.isHeldByParent():
+      address = sender._addressAs('QObject')
+      cls.__loose_keys__.setdefault(address, set()).add(key)
+      return held
+    slots = vars(sender).get('__held_slots__', None)
+    if slots is None:
+      slots = dict()
+      object.__setattr__(sender, '__held_slots__', slots)
+    slots[key] = slot
+    weak = weakref.ref(sender)
+
+    def heldBySender() -> Any:
+      """Gives the function, or None where the cute object of the
+      sender is gone, with the circle it was in."""
+      found = weak()
+      if found is None:
+        return None
+      return vars(found)['__held_slots__'].get(key, None)
+
+    heldBySender.__held_on__ = weak
+    return heldBySender
+
+  @classmethod
+  def senderHeld(cls, address: int, sender: Any) -> None:
+    """The cute object of the parent of a sender holds the sender's from
+    here on: the functions this class held of its connections are held by
+    the sender's; see '_holdOnSender'. 'Ugly' calls this."""
+    keys = cls.__loose_keys__.pop(address, None)
+    for key in keys or ():
+      link = cls.__signal_links__.get(key, None)
+      slot = None if link is None else link[0]()
+      if slot is not None:
+        link[0] = cls._holdOnSender(sender, key, slot, link[0])
+
+  @classmethod
+  def senderLoose(cls, address: int, sender: Any) -> None:
+    """The cute object of a sender is held by that of its parent no
+    more: the functions of its connections it held are held by this class
+    again, until Qt ends each connection, or the sender is held by a
+    parent anew, so that a lambda on its 'destroyed' runs where the
+    program lets go of it; see 'senderHeld'. 'Ugly' calls this."""
+    slots = vars(sender).get('__held_slots__', None)
+    if not slots:
+      return
+    for key, slot in list(slots.items()):
+      link = cls.__signal_links__.get(key, None)
+      if link is not None:
+        link[0] = cls._holdSlot(slot)
+        cls.__loose_keys__.setdefault(address, set()).add(key)
+    slots.clear()
 
   @classmethod
   def _dropRecord(cls, key: int) -> None:
@@ -1952,8 +2047,10 @@ class Signal(Object):
                  and issubclass(given, CuteNum) else read
                  for first, given, read in zip(handed, types, readers)),)
     key = next(Signal.__next_keys__)
-    link = [self._holdReceiverSlot(slot, senderAddress), readers, count,
-            None, lenders]
+    held = self._holdReceiverSlot(slot, senderAddress)
+    if Signal._holdsStrongly(slot):
+      held = Signal._holdOnSender(sender, key, slot, held)
+    link = [held, readers, count, None, lenders]
     Signal.__signal_links__[key] = link
     call, drop = self._getCallFunctions()
     address = Rituals.callFrom(
@@ -1964,7 +2061,8 @@ class Signal(Object):
     connection = QMetaObject.Connection._cuteOwning(address)
     if not Rituals.callFrom(
         'QtCore', 'ritual_cute_connection_made', address):
-      Signal.__signal_links__.pop(key, None)
+      Signal.__loose_keys__.get(senderAddress, set()).discard(key)
+      Signal._dropLink(key)
       infoSpec = """Qt refused to connect '%s' of %r to %r."""
       info = infoSpec % (self.getFieldName(), sender, slot)
       raise RuntimeError(' '.join(info.split()))

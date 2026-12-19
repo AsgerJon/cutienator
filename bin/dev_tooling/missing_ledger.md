@@ -131,7 +131,7 @@ to fix' below, of each gap row in the tables after it.
 | P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 138 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 1 to write, and 2 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
-| P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
+| P187 | fault | A model with no parent that a view uses, naming the view's window ('model.owner = window'), keeps the window in memory | - | held by the cute object of the view in the place of by Ugly, as P117 does for a child; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
 | P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
@@ -144,7 +144,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 90 gaps in 14 rows, and 29 problems (at about 17:21 on
+In all: 90 gaps in 14 rows, and 29 problems (at about 18:56 on
+2026-12-19
+P117 built and struck, a window held by its own children goes; P187
+found; at about 17:21 on
 2026-12-19
 P131 built and struck, a signal of a program on QQmlPropertyMap or
 QDBusInterface hides nothing; at about 16:35 on
@@ -1178,6 +1181,13 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
+- P187. Found 2026-12-19, open. A model with no parent that a view uses, as
+  'view.setModel(model)', is kept by Ugly for the view's use
+  ('Ugly.keepFor'), until the view goes or another takes its place: where the
+  model names the view's window ('model.owner = window'), the window stays in
+  memory for good, as a child did before P117. The road: held by the cute
+  object of the view, the user, as a child by its parent's (P117), where that
+  lives as long as the view.
 - P186. Found 2026-12-18, struck 2026-12-19, by hand, older: 83 functions of
   15 class files take
   memory as an object of a type Qt knows by a QMetaType, or as a container,
@@ -2286,7 +2296,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   what it creates, so that nobody can tell from outside for how long it is
   needed. 'QPropertyAnimation(window, name)' is mended: Qt watches its target
   and minds the end of it.
-- P117. Found 2026-12-16, open. A child with a parent is kept by cutienator
+- P117. Found 2026-12-16, struck 2026-12-19, by hand. A child with a
+  parent is kept by cutienator
   until Qt removes it. Where the child holds its window by a name of Python,
   or a button has 'lambda: window.close()' connected, the window is held by
   what only goes with it, and stays. Tried: 'panel.owner = window' and the
@@ -2296,6 +2307,43 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Python's collector sees the circle. What is in the way: Qt gives a child
   another parent without a word, as a layout does, and its cute object would
   go with the old one.
+  Built by hand 2026-12-19, in the core, and struck. A table of today's
+  answers first ('tmp/keep/eldritch/circles/cases.py', each case in a program
+  of its own under a cap of 3 GB): of 11 ways a window is held by what is in
+  it, 8 kept it for good (a child naming it, both naming each other, a
+  grandchild, a QObject child, a lambda of a button, a lambda of a timer, a
+  child of the viewport Qt makes, a model a view uses), and 100 windows in
+  such circles stayed, 100 of 100. Now the cute object of a child with a
+  parent is held by that of its parent ('Ugly._keepWhereHeld', '_findHolder',
+  '_holdIn', '_unhold'; the parent's cute object holds '__held_sides__', its
+  Ugly '__held_uglies__'), where that lives as long as the parent: one the
+  program made, one kept, or the cute object of a parent Qt made, made and
+  kept for it. A lambda connected to a signal of a sender held so is held by
+  the sender's cute object ('Signal._holdOnSender'), also where the sender
+  got its parent after the connection ('Signal.senderHeld'), and held by
+  Signal again where no parent holds the sender any more
+  ('Signal.senderLoose'), so that a lambda on its 'destroyed' runs; a
+  function connected is told apart for 'disconnect' weakly ('_findIdentity').
+  Python's collector then sees the circle and takes the window. Qt gives a
+  child another parent without a word, as a layout set on a widget moves its
+  widgets: C++ notes the parent of each one kept and tells which have another
+  since ('ritual_cute_next_moved' of QtCore, q_pointer.cpp); Python asks it
+  before each of its collections ('Ugly._beforeCollect' among 'gc.callbacks',
+  'settleMoves'), and a parent whose cute object goes keeps each child it
+  held where Qt holds it then ('Ugly._holderGone'): by Ugly until Qt removes
+  it, as Qt removes the parent soon, or by its new parent. A child whose cute
+  object went with the circle has the functions the program wrote anew taken
+  back from C++, and Qt's own run as Qt removes it, as for the window itself.
+  After: 10 of the 11 go, 100 of 100; the 7 checks of what still has to work
+  (a child nobody names answers as written and keeps what was set on it, a
+  child moved by 'setParent' or by a layout answers after its first window
+  went, also where that one went in a circle, lambdas on 'destroyed' run)
+  answer as before. Costs: making 4000 children as before (about 1 s); with
+  4000 kept, one collection of Python's took 61 to 224 microseconds more in
+  two runs, and a window drawn 60 times a second 10 ms more in 3 s (28
+  collections). A window the program holds only through its own children,
+  shown, now disappears at the next collection of Python's, where it stayed
+  for good before. Found beside: P187.
 - P116. Found and struck 2026-12-16, written by hand. A program with a filter
   of its own on the application, 'app.installEventFilter(Own())', ended in a
   crash, 3 of 3 times: Qt removes the application after Python is gone, and
@@ -3071,6 +3119,16 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-19, 18:56: P117, by hand, in the core: the cute object of a child
+  with a parent is held by that of its parent, and a lambda connected to a
+  signal of such a child by the child's, so that Python's collector takes a
+  window the program holds only through what is in it; children Qt moves
+  without a word are found by C++ before each collection of Python's. New
+  ritual of QtCore: 'ritual_cute_next_moved'. P117 struck; P187 found (a
+  model a view uses, naming the window). One new test file, 16 tests (12 fail
+  on the code before); one older test changed (test_ledger_kept_until_gone
+  counted where children were kept). Suite: 279 of 279 test files pass (55 of
+  them skip something), in 15m05s; the five example checks exit 0.
 - 2026-12-19, 17:21: P131, by hand: a class of a program with a signal or
   slot built on QQmlPropertyMap is made on its extra method list by Qt's
   constructor for derived classes, and QML reads the map, the signals, slots

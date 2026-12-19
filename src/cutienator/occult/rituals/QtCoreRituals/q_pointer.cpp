@@ -10,20 +10,26 @@
 #include <utility>
 
 //  The QObjects whose cute side Python keeps until Qt has removed them, by
-//  address, each with a QPointer that tells, and which of them one is kept
-//  for, as the model of a view. Python asks here what is over: asking for
-//  each of them took, with 4000 children in a window, longer than making
-//  the children.
+//  address, each with a QPointer that tells and the parent it had when it
+//  was last looked at, and which of them one is kept for, as the model of
+//  a view. Python asks here what is over, and which of them Qt gave
+//  another parent since: asking for each of them took, with 4000 children
+//  in a window, longer than making the children.
 struct CuteKeptObjects {
+  struct Noted {
+    QPointer<QObject> one;
+    QObject *parent;
+  };
   struct Use {
     QPointer<QObject> used;
     QPointer<QObject> user;
   };
   QMutex lock;
-  QHash<void *, QPointer<QObject>> noted;
+  QHash<void *, Noted> noted;
   QHash<std::pair<void *, void *>, Use> uses;
   //  Where the next look at each begins.
   void *nextNoted = nullptr;
+  void *nextMoved = nullptr;
   std::pair<void *, void *> nextUse;
 
   //  Never removed: an object may go as late as the program ends.
@@ -80,7 +86,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_note_kept(QObject *self) {
   CuteKeptObjects &kept = CuteKeptObjects::all();
   QMutexLocker locker(&kept.lock);
-  kept.noted.insert(self, QPointer<QObject>(self));
+  kept.noted.insert(self, {QPointer<QObject>(self), self->parent()});
 }
 
 //  Gives the address one of the QObjects noted had that Qt has removed
@@ -91,7 +97,38 @@ void *ritual_cute_next_gone() {
   QMutexLocker locker(&kept.lock);
   return CuteKeptObjects::take(
       kept.noted, kept.nextNoted,
-      [](const QPointer<QObject> &one) { return one.isNull(); });
+      [](const CuteKeptObjects::Noted &noted) {
+        return noted.one.isNull();
+      });
+}
+
+//  Gives the address of the next of the QObjects noted that Qt has given
+//  another parent since it was last looked at, without a word, as a layout
+//  set on a widget gives its widgets that one, and notes the parent it has
+//  now. It goes on from where the call before ended, through all of them
+//  at most, and gives an empty address once it found none. Python asks
+//  this before each of its collections; see 'Ugly.settleMoves'.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_next_moved() {
+  CuteKeptObjects &kept = CuteKeptObjects::all();
+  QMutexLocker locker(&kept.lock);
+  auto one = kept.noted.find(kept.nextMoved);
+  for (qsizetype left = kept.noted.size(); left > 0; --left) {
+    if (one == kept.noted.end()) one = kept.noted.begin();
+    CuteKeptObjects::Noted &noted = one.value();
+    QObject *now = noted.one.data();
+    void *found = nullptr;
+    if (now && now->parent() != noted.parent) {
+      noted.parent = now->parent();
+      found = one.key();
+    }
+    ++one;
+    if (found) {
+      kept.nextMoved = one == kept.noted.end() ? nullptr : one.key();
+      return found;
+    }
+  }
+  return nullptr;
 }
 
 //  Notes that Python keeps the cute side of a QObject for another one that
