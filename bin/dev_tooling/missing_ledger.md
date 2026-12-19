@@ -131,7 +131,6 @@ to fix' below, of each gap row in the tables after it.
 | P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 138 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 1 to write, and 2 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
-| P187 | fault | A model with no parent that a view uses, naming the view's window ('model.owner = window'), keeps the window in memory | - | held by the cute object of the view in the place of by Ugly, as P117 does for a child; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
 | P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
@@ -144,7 +143,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 90 gaps in 14 rows, and 29 problems (at about 18:56 on
+In all: 90 gaps in 14 rows, and 28 problems (at about 21:25 on
+2026-12-19
+P187 built and struck, a window held by what its children use goes; at
+about 18:56 on
 2026-12-19
 P117 built and struck, a window held by its own children goes; P187
 found; at about 17:21 on
@@ -1181,13 +1183,45 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
-- P187. Found 2026-12-19, open. A model with no parent that a view uses, as
+- P187. Found 2026-12-19, struck 2026-12-19, by hand. A model with no parent
+  that a view uses, as
   'view.setModel(model)', is kept by Ugly for the view's use
   ('Ugly.keepFor'), until the view goes or another takes its place: where the
   model names the view's window ('model.owner = window'), the window stays in
   memory for good, as a child did before P117. The road: held by the cute
   object of the view, the user, as a child by its parent's (P117), where that
   lives as long as the view.
+  Built by hand 2026-12-19, in the core, and struck. A table of today's
+  answers first ('tmp/keep/eldritch/used/cases.py', each case in a program of
+  its own under a cap of 3 GB): of 12 ways a window is held through something
+  with no parent that a child of it uses, 12 kept it for good (a model of a
+  view naming the window, one of Python, a lambda on a signal of the model,
+  two views sharing the model, the model of a combo box, of the view Qt makes
+  for a combo box, of a completer, a completer of a line edit, the source of
+  a proxy, a proxy with no parent between, an event filter on the window and
+  one on a button of it); and a model two windows share, naming the first,
+  kept the first for good after both were let go. Now the cute object of each
+  QObject using one with no parent holds it ('Ugly._findUsers',
+  '_holdByUsers', '_unuse'), where that lives as long as its QObject: one the
+  program made, one kept, or the cute object of one Qt made, made and kept
+  for it; the holding of P117 is shared ('_holdSide', '_dropSide'), and a
+  user whose cute object goes keeps what it held where it is held then
+  ('_holderGone'): by the other users, else by Ugly until the use ends. A
+  lambda on a signal of one held so is held by its cute object
+  ('Signal._holdOnSender', 'Ugly.isHeldBySides', which replaces
+  'isHeldByParent'). '_endKeeping' hands the lambdas back to Signal while it
+  still holds the cute object: else one whose last holder it let go of went
+  in between, and a lambda on its 'destroyed' with it (the table showed it).
+  After: 12 of the 12 go; the first of the two windows goes once the second
+  is let go; the 7 checks of what still has to work (a model nothing names
+  goes with its window, a model put in the place of another goes, the view
+  gone first, a model of Python let go of answers its view, also a view with
+  no parent, a filter let go of sees events, one removed goes) and the 12
+  checks of P117 answer as before; lambdas on 'destroyed' of a model and a
+  child in such a circle run. Cost: 3 more calls into Qt for each 'setModel'
+  and its like (2 asks whether a user is gone, 1 for a parent), 10 to 35
+  microseconds: 132 to 149 before, 157 to 165 now, the best of five rounds of
+  1000, in three runs.
 - P186. Found 2026-12-18, struck 2026-12-19, by hand, older: 83 functions of
   15 class files take
   memory as an object of a type Qt knows by a QMetaType, or as a container,
@@ -3119,6 +3153,13 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-19, 21:25: P187, by hand, in the core: the cute object of a QObject
+  with no parent that others use, as a model by its views or an event filter
+  by its window, is held by the cute objects of those, so that Python's
+  collector takes a window the program holds only through what its children
+  use. P187 struck. One new test file, 16 tests (11 fail on the code before).
+  Suite: 280 of 280 test files pass (55 of them skip something), in 16m01s;
+  the five example checks exit 0.
 - 2026-12-19, 18:56: P117, by hand, in the core: the cute object of a child
   with a parent is held by that of its parent, and a lambda connected to a
   signal of such a child by the child's, so that Python's collector takes a

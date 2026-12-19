@@ -1025,15 +1025,16 @@ class Signal(Object):
     """
     Gives what gives the function of a connection back. Where the cute
     object of the parent of the sender holds the sender's, as a button's
-    is held by its window's, the cute object of the sender holds the
+    is held by its window's, or those of the QObjects using it, as a
+    model's by its views', the cute object of the sender holds the
     function: Python's collector then sees the circle of a lambda that
     names the window, and takes the window once nothing else holds it,
     the lambda with it. Any other sender leaves it as 'held' has it, held
     by this class until Qt ends the connection, or until the sender is
-    held by its parent; see 'senderHeld' and 'Ugly.isHeldByParent'. A
-    sender held so no more hands them back; see 'senderLoose'.
+    held so; see 'senderHeld' and 'Ugly.isHeldBySides'. A sender held so
+    no more hands them back; see 'senderLoose'.
     """
-    if not sender.uglySide.isHeldByParent():
+    if not sender.uglySide.isHeldBySides():
       address = sender._addressAs('QObject')
       cls.__loose_keys__.setdefault(address, set()).add(key)
       return held
@@ -1057,9 +1058,10 @@ class Signal(Object):
 
   @classmethod
   def senderHeld(cls, address: int, sender: Any) -> None:
-    """The cute object of the parent of a sender holds the sender's from
-    here on: the functions this class held of its connections are held by
-    the sender's; see '_holdOnSender'. 'Ugly' calls this."""
+    """The cute object of the parent of a sender, or those of the
+    QObjects using it, hold the sender's from here on: the functions this
+    class held of its connections are held by the sender's; see
+    '_holdOnSender'. 'Ugly' calls this."""
     keys = cls.__loose_keys__.pop(address, None)
     for key in keys or ():
       link = cls.__signal_links__.get(key, None)
@@ -1069,11 +1071,12 @@ class Signal(Object):
 
   @classmethod
   def senderLoose(cls, address: int, sender: Any) -> None:
-    """The cute object of a sender is held by that of its parent no
-    more: the functions of its connections it held are held by this class
-    again, until Qt ends each connection, or the sender is held by a
-    parent anew, so that a lambda on its 'destroyed' runs where the
-    program lets go of it; see 'senderHeld'. 'Ugly' calls this."""
+    """The cute object of a sender is held by that of its parent, or by
+    those of the QObjects using it, no more: the functions of its
+    connections it held are held by this class again, until Qt ends each
+    connection, or the sender is held so anew, so that a lambda on its
+    'destroyed' runs where the program lets go of it; see 'senderHeld'.
+    'Ugly' calls this."""
     slots = vars(sender).get('__held_slots__', None)
     if not slots:
       return

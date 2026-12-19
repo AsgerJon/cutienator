@@ -127,7 +127,11 @@ class Ugly:
     good. 'handOver' notes what a call is handed, and 'call' tells, once
     Qt has run, what it is kept for: nothing, where Qt only read it or
     where it is the parent; the object called, where that goes on using
-    it, as the model of 'view.setModel(model)'; see '_settleHanded'.
+    it, as the model of 'view.setModel(model)'; see '_settleHanded'. One
+    with no parent is held by the cute side of each object using it, as
+    a model by those of its views, so that Python's collector sees a
+    circle through it too, as a model naming the window of its view;
+    see '_findUsers'.
   - Qt calls some of its functions itself, as 'paintEvent', and a class
     of a program may write such a function anew. For that, the C++
     object Python makes is of a Cute++ class, built on the class
@@ -332,9 +336,10 @@ class Ugly:
   #  Every Ugly whose cute side is kept, by the address of its C++
   #  object; see 'keepCuteSide'. Held strongly.
   __kept_uglies__ = dict()  # type: Dict[int, Any]
-  #  Every Ugly whose cute side the cute side of its parent holds, by
-  #  the address of its C++ object; see '_holdIn'. Held strongly: an
-  #  Ugly holds its cute side weakly, so nothing here holds that.
+  #  Every Ugly whose cute side the cute side of its parent holds, or
+  #  those of the QObjects using it, by the address of its C++ object;
+  #  see '_holdIn' and '_holdByUsers'. Held strongly: an Ugly holds its
+  #  cute side weakly, so nothing here holds that.
   __held_index__ = dict()  # type: Dict[int, Any]
   #  Whether '_beforeCollect' is among Python's 'gc.callbacks'.
   __collect_noted__ = False  # type: bool
@@ -415,6 +420,10 @@ class Ugly:
   #  The Uglies of the children whose cute sides the cute side of this
   #  one holds, by address; see '_holdIn'.
   __held_uglies__ = None  # type: Optional[Dict[int, Any]]
+  #  The Uglies of the QObjects whose cute sides hold the cute side, as
+  #  the views of a model with no parent, by address; see
+  #  '_holdByUsers'.
+  __users_holding__ = None  # type: Optional[Dict[int, Any]]
   #  Whether the program alone holds the cute side, so that the C++
   #  object goes as it goes; see 'noteLetGo'.
   __let_go_noted__ = False  # type: bool
@@ -533,16 +542,19 @@ class Ugly:
 
   def isKept(self) -> bool:
     """Says whether the cute side is kept alive while Qt holds the C++
-    object, by this class or by the cute side of its parent; see
-    'keepCuteSide'."""
+    object, by this class, by the cute side of its parent or by those of
+    the QObjects using it; see 'keepCuteSide'."""
     if self.__kept_side__ is None and self.__held_in__ is None:
-      return False
+      return True if self.__users_holding__ else False
     return True
 
-  def isHeldByParent(self) -> bool:
+  def isHeldBySides(self) -> bool:
     """Says whether the cute side of the parent of the C++ object holds
-    the cute side; see '_holdIn'."""
-    return False if self.__held_in__ is None else True
+    the cute side, or those of the QObjects using it; see '_holdIn' and
+    '_holdByUsers'."""
+    if self.__held_in__ is None:
+      return True if self.__users_holding__ else False
+    return True
 
   def isEmptied(self) -> bool:
     """Says whether the C++ object holds nothing any more, as C++
@@ -1296,8 +1308,11 @@ class Ugly:
     collector then sees a circle the program makes through it, as a child
     naming its window, or a lambda of a button calling the window, and
     takes it all once nothing else holds the window. One with no parent,
-    or whose parent is 'going', the address of a parent whose cute side
-    goes now, is kept by this class until Qt removes the C++ object.
+    or whose parent is 'going', the address of a QObject whose cute side
+    goes now, is held by the cute sides of the QObjects using it, as a
+    model by those of its views, where none of them is 'going'; see
+    '_findUsers'. Any other is kept by this class until Qt removes the
+    C++ object.
     """
     from ..cute import Signal
     side = self._liveSide()
@@ -1307,9 +1322,15 @@ class Ugly:
     try:
       found = self._findHolder(going)
       if found is None:
+        users = self._findUsers(going)
+        if users is not None:
+          self._noteKept()
+          self._holdByUsers(users, side)
+          return
         if self.__kept_side__ is None:
           self._startKeeping()
         self._unhold()
+        self._unuse()
         Signal.senderLoose(self.getAddress(), side)
         return
       holderUgly, holderSide = found
@@ -1354,6 +1375,122 @@ class Ugly:
         Ugly.__placing__.discard(address)
     return ugly, side
 
+  def _findUsers(
+      self, going: Optional[int]) -> Optional[Dict[int, Tuple[Any, Any]]]:
+    """
+    Gives the Ugly and the cute side of each QObject using the C++
+    object, as the views of a model, under its address, each made to
+    live as long as its QObject; see '__kept_for__'. None where nothing is
+    known to use it, where one of them is 'going', where Qt has removed
+    one, or where one is being placed now. The cute side of a user Qt
+    made is made here where none stands for it, and kept; see
+    '_findHolder'.
+    """
+    if not self.__kept_for__:
+      return None
+    address, out = self.__cpp_address__, dict()
+    for user in {user for user, _ in self.__kept_for__}:
+      if user in (going, address) or user in Ugly.__placing__:
+        return None
+      if user not in Ugly.__user_watchers__ or Ugly._isUserGone(user):
+        return None
+      ugly = Ugly.__by_address__.get(user, None)
+      side = None if ugly is None else ugly._liveSide()
+      if side is None:
+        from ..QtCore import QObject
+        side = QObject._cuteAt(user)
+        ugly = side.uglySide
+      if ugly.isEmptied():
+        return None
+      if not ugly._lasts():
+        Ugly.__placing__.add(address)
+        try:
+          ugly.keepCuteSide()
+        finally:
+          Ugly.__placing__.discard(address)
+      out[user] = (ugly, side)
+    return out
+
+  def _holdSide(
+      self, holderSide: Any, address: int, ugly: Any, side: Any) -> None:
+    """Has the cute side of this Ugly, 'holderSide', hold the cute side
+    of another, at an address, and notes its Ugly; once 'holderSide' goes,
+    '_holderGone' keeps each it held where it is held then."""
+    sides = vars(holderSide).get('__held_sides__', None)
+    if sides is None:
+      sides = dict()
+      object.__setattr__(holderSide, '__held_sides__', sides)
+    sides[address] = side
+    if self.__held_uglies__ is None:
+      self.__held_uglies__ = dict()
+      going = weakref.finalize(holderSide, Ugly._holderGone, self)
+      going.atexit = False
+    self.__held_uglies__[address] = ugly
+
+  def _dropSide(self, address: int, ugly: Any, side: Any) -> None:
+    """Has the cute side of this Ugly hold the cute side of another, at
+    an address, no more; see '_holdSide'."""
+    held = self.__held_uglies__
+    if held is not None and held.get(address, None) is ugly:
+      del held[address]
+    holderSide, sides = self._liveSide(), None
+    if holderSide is not None:
+      sides = vars(holderSide).get('__held_sides__', None)
+    if sides is not None and side is not None:
+      if sides.get(address, None) is side:
+        del sides[address]
+
+  def _holdByUsers(
+      self, users: Dict[int, Tuple[Any, Any]], side: Any) -> None:
+    """
+    Has the cute side of each QObject using this one hold the cute side,
+    in the place of this class or of a parent, as each view of a model
+    holds the model: Python's collector then sees a circle the program
+    makes through it, as a model naming the window of its view. Each
+    user's Ugly notes this one, and once its cute side goes,
+    '_holderGone' keeps this one where it is held then. What the sender
+    of a signal held until now of the functions connected to it is held
+    by its cute side from here on; see 'Signal.senderHeld'.
+    """
+    from ..cute import Signal
+    address = self.__cpp_address__
+    self._unhold()
+    holding = self.__users_holding__ or dict()
+    for user in [user for user in holding if user not in users]:
+      holding.pop(user)._dropSide(address, self, side)
+    for user, (userUgly, userSide) in users.items():
+      if holding.get(user, None) is not userUgly:
+        userUgly._holdSide(userSide, address, self, side)
+        holding[user] = userUgly
+    self.__users_holding__ = holding
+    if self.__kept_side__ is not None:
+      if Ugly.__kept_uglies__.get(address, None) is self:
+        del Ugly.__kept_uglies__[address]
+      self.__kept_side__ = None
+    Ugly.__held_index__[address] = self
+    if not Ugly.__collect_noted__:
+      Ugly.__collect_noted__ = True
+      gc.callbacks.append(Ugly._beforeCollect)
+    Signal.senderHeld(address, side)
+
+  def _unuse(self) -> None:
+    """Has the cute side of each QObject using this one hold it no more;
+    see '_holdByUsers'."""
+    holding, self.__users_holding__ = self.__users_holding__, None
+    if not holding:
+      return
+    address = self.__cpp_address__
+    Ugly.__holding_now__ += 1
+    try:
+      if self.__holder_ugly__ is None:
+        if Ugly.__held_index__.get(address, None) is self:
+          del Ugly.__held_index__[address]
+      mine = self._liveSide()
+      for userUgly in holding.values():
+        userUgly._dropSide(address, self, mine)
+    finally:
+      Ugly.__holding_now__ -= 1
+
   def _holdIn(self, holderUgly: Any, holderSide: Any, side: Any) -> None:
     """
     Has the cute side of the parent hold the cute side, in the place of
@@ -1367,16 +1504,8 @@ class Ugly:
     """
     from ..cute import Signal
     address = self.getAddress()
-    sides = vars(holderSide).get('__held_sides__', None)
-    if sides is None:
-      sides = dict()
-      object.__setattr__(holderSide, '__held_sides__', sides)
-    sides[address] = side
-    if holderUgly.__held_uglies__ is None:
-      holderUgly.__held_uglies__ = dict()
-      going = weakref.finalize(holderSide, Ugly._holderGone, holderUgly)
-      going.atexit = False
-    holderUgly.__held_uglies__[address] = self
+    self._unuse()
+    holderUgly._holdSide(holderSide, address, self, side)
     self._unhold()
     if self.__kept_side__ is not None:
       if Ugly.__kept_uglies__.get(address, None) is self:
@@ -1401,16 +1530,7 @@ class Ugly:
       self.__holder_ugly__ = self.__held_in__ = None
       if Ugly.__held_index__.get(address, None) is self:
         del Ugly.__held_index__[address]
-      held = holderUgly.__held_uglies__
-      if held is not None and held.get(address, None) is self:
-        del held[address]
-      holderSide, mine = holderUgly._liveSide(), self._liveSide()
-      sides = None
-      if holderSide is not None:
-        sides = vars(holderSide).get('__held_sides__', None)
-      if sides is not None and mine is not None:
-        if sides.get(address, None) is mine:
-          del sides[address]
+      holderUgly._dropSide(address, self, self._liveSide())
     finally:
       Ugly.__holding_now__ -= 1
 
@@ -1518,7 +1638,8 @@ class Ugly:
     kept for before, and the QObject at the address 'user', which goes on
     using it, under a key naming the call. Where that is nothing at all
     Python alone holds it again, and it goes as the program lets go of
-    it.
+    it. Else the cute sides of the users hold it, where they can; see
+    '_keepWhereHeld'.
     """
     needed = set(self.__kept_before__ or ())
     if user is not None:
@@ -1529,16 +1650,21 @@ class Ugly:
     self.__kept_for__ = needed
     if not needed:
       self._endKeeping()
+      return
+    self._keepWhereHeld()
 
   def _endUse(self, user: int, key: Any) -> None:
     """The QObject at the address 'user' uses this one no more: where
-    nothing else does, and no parent holds it, it is kept no more."""
+    nothing else does, and no parent holds it, it is kept no more. Where
+    others do, their cute sides hold it; see '_keepWhereHeld'."""
     if self.__kept_before__ is not None:
       self.__kept_before__.discard((user, key))
     if self.__kept_for__ is None:
       return
     self.__kept_for__.discard((user, key))
     if self.__kept_for__:
+      if not self.isGone():
+        self._keepWhereHeld()
       return
     if not self.isGone() and self.hasParent():
       self.__kept_for__ = None
@@ -1548,26 +1674,30 @@ class Ugly:
 
   def _endKeeping(self) -> None:
     """Lets go of the cute side, which goes where the program holds it
-    no more; see 'letGo'."""
+    no more; see 'letGo'. The functions of its connections it held are
+    handed back to 'Signal' while this call still holds it, so that a
+    lambda on its 'destroyed' runs as Qt removes it."""
     from ..cute import Signal
+    side = self._liveSide()
     self.__kept_for__ = None
     Ugly.__kept_uglies__.pop(self.__cpp_address__, None)
     self.__kept_side__ = None
     self._unhold()
-    side = self._liveSide()
+    self._unuse()
     if side is not None and self.__cpp_address__ is not None:
       Signal.senderLoose(self.__cpp_address__, side)
 
   @staticmethod
   def _holderGone(holderUgly: Any) -> None:
     """
-    The cute side of a QObject that held those of its children went: each
-    child is kept where Qt holds it from here on, by this class until Qt
-    removes it, as Qt removes the parent soon, or by the cute side of
-    another parent Qt gave it. One whose cute side went too, in a circle
-    Python's collector took, has the functions the program wrote anew
-    taken back from C++, and Qt's own run until Qt removes it, as for the
-    parent; see 'letGo'.
+    The cute side of a QObject that held those of its children, or of
+    what it used, went: each child is kept where Qt holds it from here on,
+    by this class until Qt removes it, as Qt removes the parent soon, or
+    by the cute side of another parent Qt gave it. One used is so where
+    no other user's cute side holds it. One whose cute side went too, in
+    a circle Python's collector took, has the functions the program wrote
+    anew taken back from C++, and Qt's own run until Qt removes it, as for
+    the parent; see 'letGo'.
     """
     held, holderUgly.__held_uglies__ = holderUgly.__held_uglies__, None
     if not held or sys.is_finalizing():
@@ -1576,9 +1706,16 @@ class Ugly:
     Ugly.__holding_now__ += 1
     try:
       for address, ugly in held.items():
-        if ugly.__holder_ugly__ is not holderUgly:
+        users = ugly.__users_holding__
+        if ugly.__holder_ugly__ is holderUgly:
+          ugly.__holder_ugly__ = ugly.__held_in__ = None
+        elif users and users.get(going, None) is holderUgly:
+          del users[going]
+          if users:
+            continue
+          ugly.__users_holding__ = None
+        else:
           continue
-        ugly.__holder_ugly__ = ugly.__held_in__ = None
         if Ugly.__held_index__.get(address, None) is ugly:
           del Ugly.__held_index__[address]
         if ugly.isGone() or ugly.isEmptied():
