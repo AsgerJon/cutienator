@@ -123,14 +123,12 @@ to fix' below, of each gap row in the tables after it.
 | P22 | unchecked | Signal: no connected function called while an exception is kept |   - | his word |
 | P24 | unchecked | RitualGenerator still writes the address of Qt's own map    | 11 by hand | generator or by hand each time |
 | P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
-| P47 | unfinished | Qt3DRender::QAbstractTextureImage still a stub             |      1 | hand work, larger than it reads: two Cute++ classes, and Qt calls the generator on its own thread; see its entry |
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
 | P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 138 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; none to write, and 3 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
-| P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
 | P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
@@ -142,7 +140,11 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 89 gaps in 13 rows, and 28 problems (at about 22:09 on
+In all: 89 gaps in 13 rows, and 26 problems (at about 00:18 on
+2026-12-20
+P47 struck; at about 23:43 on
+2026-12-19
+P118 struck; at about 22:09 on
 2026-12-19
 row 8 built (QScopedValueRollback<bool>), QWaylandIntegration
 deferred; at about 21:25 on
@@ -618,7 +620,8 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   Left as it was: a class built on QXmlDefaultHandler cannot write
   'resolveEntity' anew (its Cute++ class takes no function for it;
   the road is in the docstring of the class).
-- P47 [19]. Qt3DRender::QAbstractTextureImage: still a stub, though
+- P47 [19]. Struck 2026-12-20, by hand. Qt3DRender::QAbstractTextureImage:
+  still a stub, though
   CuteMixin has 'shared' now. Looked at on 2026-12-14 and left: it is
   two classes, not one. The image gives its generator as a shared
   pointer, and a generator a program writes is a class built on
@@ -629,6 +632,29 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   render aspect, and only where it draws, which gcheap cannot (no
   OpenGL there): nothing but the making of the two objects could be
   run. Not written blind.
+  Built by hand 2026-12-20, and struck (rows 8 and 9 of the remaining
+  ledger). A program writes 'dataGenerator' in a class built on
+  QAbstractTextureImage and '__call__', 'id' and, if it likes, '__eq__' in
+  one built on QTextureImageDataGenerator; both Cute++ classes take them, and
+  their constructors are rituals now. 'dataGenerator' gives a shared pointer
+  ('shared' of 'CuteMixin._handBack'). Qt holds a generator by a shared
+  pointer and removes it as its last copy goes: a generator of a program is
+  kept from the first time Qt is handed it until then, so that Qt finds what
+  the program wrote on its own thread, also where 'dataGenerator' makes a new
+  one at each call, as C++ does; Python holds a weak pointer to it alone (a
+  lasting copy would keep it for good), the copy handed last in each thread
+  until the next, and the Cute++ destructor tells Python ('_cuteGone'). A
+  generator Qt let go of is gone: handed again it raises RuntimeError.
+  'CuteMixin._sharedOf' asks the object first for a copy of its own
+  ('_shareAnew', None for every other class). Tried on gcheap, through the
+  rituals Qt's C++ calls (gcheap has no OpenGL, so Qt3D draws nothing there
+  and its own thread never calls a generator): an image asked by C++ makes a
+  new generator and C++ calls it (an image of 5 by 2), two generators
+  compared by '__eq__', a generator gone with Qt's last copy and its cute
+  object with it, one the program holds raising RuntimeError once Qt let go
+  of it, None given back (a pointer to none), a number given back (TypeError
+  as the ritual returns), Qt's own QTextureImage giving its own generator,
+  and a generator leaving 'id' unwritten refused.
 - P48 [20]. Struck 2026-12-14: written that day, compiled on gcheap
   with nothing left out, and run there
   (`tests/test_ledger_p48_grpc_channel.py`, 6 of 6;
@@ -2336,13 +2362,55 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Tried for 47 of the 78 classes of those names, those a program can make
   here, with either package asked first: each is of its own package. Those
   of QtDataVisualization are not built here.
-- P118. Found 2026-12-16, open. Beside its parent a constructor may
+- P118. Found 2026-12-16, struck 2026-12-19, by hand. Beside its parent a
+  constructor may
   be handed another QObject, as the model of 'QCompleter(model)': that one is
   kept until Qt removes it, as before P115. 284 constructors. They are left
   because the objects made may hand it on, as a QQmlComponent its engine to
   what it creates, so that nobody can tell from outside for how long it is
   needed. 'QPropertyAnimation(window, name)' is mended: Qt watches its target
   and minds the end of it.
+  Built by hand 2026-12-19, in the core and 40 class files, and struck. A
+  table of today's answers first ('tmp/keep/eldritch/constructed/cases.py',
+  each case in a program of its own under a cap of 3 GB; the list by
+  'list_ctors.py'): 287 arguments of 258 constructors in 173 classes; in 13
+  of 13 cases tried what was handed stayed for good, but where Qt makes it
+  the parent of the object made (QItemSelectionModel, QAreaSeries) or gives
+  it one (QProxyStyle). Now a QObject made with another QObject beside its
+  parent uses it until Qt removes the QObject made, held by its cute side
+  where that can hold it, as 'setModel' keeps a model since P187
+  ('Ugly.settleMade', called at the end of 'CuteMixin._createUglySide'): 153
+  arguments of 88 classes, as 'QCompleter(model)', 'QGraphicsView(scene)',
+  'QQuickView(engine)'; one Qt gives a parent is held by that parent; the
+  parent itself, or an ancestor, is not kept, as before. A value made with
+  one holds it for as long as it lives itself ('_madeOnAddress'): 61
+  arguments of 34 classes, as QTextCursor, QListWidgetItem, QTreeWidgetItem,
+  QSignalBlocker, QQmlProperty and the accessible events. Read by the
+  constructor alone ('_lentAddressOf'): QFileInfo, QSerialPortInfo,
+  QTextDocumentFragment, and QBackingStore, whose docstring said it does not
+  keep its window, which '_addressOf' kept for good. Kept for good as before:
+  the engine of QQmlComponent, now given to Qt so ('_giveAddress', 7
+  arguments), as what the component creates goes on using it (tried: once the
+  engine went, a binding of an object it made gave 0 where 10 is right); what
+  an event is made with (34 arguments of 21 classes), as Qt may keep a posted
+  event; QWidgetItem and QWidgetItemV2, which a layout takes, QSqlDatabase,
+  which takes its driver, and QSqlResult, which a query takes; the 18
+  extensions of QtWaylandCompositor (21 arguments; no QObjects in cutienator,
+  and the package is not on his PC); three of HTTP (deferred by his word).
+  After: in the 13 cases, what was handed goes once the object made does, and
+  the 8 checks of what has to work answer as designed: a copy of a cursor
+  turns null as its document goes, a model naming its completer goes with it
+  in the circle, a model two completers use stays until both are gone, the
+  model of a completer of a window goes with the window, a model the program
+  holds stays, all in one line, the root object of a view made with an engine
+  goes with the view (AttributeError). Found beside it, in the core, and
+  mended: an exception kept from a function Qt called (see
+  'Rituals.keepException') was taken by the ritual that the callback of P117
+  runs before each collection of Python's ('Ugly._beforeCollect'), where
+  Python prints it and drops it; Rituals counts that callback as a finalizer
+  now ('Rituals.noteFinalizer'), so the exception stays kept for the next
+  ritual the program calls. The suite found it, in a test whose collection
+  came after one of a window that now holds its render control.
 - P117. Found 2026-12-16, struck 2026-12-19, by hand. A child with a
   parent is kept by cutienator
   until Qt removes it. Where the child holds its window by a name of Python,
@@ -3166,6 +3234,39 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-20, 00:18: P47, by hand, on his word to start gcheap:
+  QAbstractTextureImage and QTextureImageDataGenerator made from Python (rows
+  8 and 9 of the remaining ledger): a program writes 'dataGenerator' and the
+  generator's '__call__', 'id' and '__eq__'; a generator is kept as long as
+  Qt holds it by its shared pointer. One new test file, 9 tests (7 need Qt3D
+  and skip on his PC). Summoned and tried on gcheap (00:03 to 00:17,
+  stopped): the Summon of every package, 77 target files, verdict OK,
+  Qt3DRender with the six new rituals and none fewer; the new test file
+  there, 9 of 9; the suite there, 283 test files, 5 of which fail the same on
+  the committed code there (gcheap's fonts and Qt WebEngine), and one older
+  test held the two stubs (changed: test_gaps_20261212_small_parts). Here:
+  keep check "same text True" for the 2 class files; 14 test files near the
+  change pass. Six target files brought home (Qt3DRender and five whose
+  ritual files changed after gcheap's last Summon). Not tried: Qt's own
+  thread calling a generator, which needs a Qt3D that draws.
+- 2026-12-19, 23:43: P118, by hand, in the core and 40 class files: what a
+  constructor is handed beside its parent stayed in memory for good (287
+  arguments of 258 constructors). A QObject made with it uses it until Qt
+  removes that ('Ugly.settleMade'), as 'setModel' does with a model; a value
+  made with it holds it for as long as it lives ('_madeOnAddress', 61
+  arguments); QFileInfo, QSerialPortInfo, QTextDocumentFragment and
+  QBackingStore read it in the constructor alone. Kept for good, said so: the
+  engine of QQmlComponent (what it creates goes on using the engine), what an
+  event is made with, and what Qt takes (QWidgetItem, QSqlDatabase,
+  QSqlResult). Found beside it and mended: an exception kept from a function
+  Qt called was dropped by the callback Python's collector runs. One new test
+  file, 19 tests (13 fail on the code before); 40 by_hand lines. Checked on
+  his PC, one core, with the display hidden: keep check "same text True" for
+  the 40 class files; the suite, 282 of 282 test files pass (55 skip
+  something), 24m07s; the five example checks. No ritual changed, so no
+  Summon. Not checked: another system than Linux; the classes of packages his
+  PC has not (the extensions of QtWaylandCompositor, Qt3D,
+  QtDataVisualization, QtSensors).
 - 2026-12-19, 22:09: row 8, by hand: 'QRangeModelImplBase.
   blockDataChangedDispatch' gives a 'QScopedValueRollback[bool]', a new cute
   class for Qt's QScopedValueRollback<bool> (the only one Qt hands out), used

@@ -902,10 +902,12 @@ class TestGaps20261212SmallParts(BaseTest):
     for name in ('rbegin', 'rend', 'crbegin', 'crend'):
       self._assertRoad(QStringRef, name, 'QStringRef')
       self._assertRoad(QDomNodeList, name, 'QDomNodeList')
-    self._assertRoad(Qt3DRender.QAbstractTextureImage, '__init__',
-                     'Qt3DRender.QAbstractTextureImage')
-    self._assertRoad(Qt3DRender.QTextureImageDataGenerator, '__init__',
-                     'Qt3DRender.QTextureImageDataGenerator')
+    #  QAbstractTextureImage and QTextureImageDataGenerator are made since
+    #  2026-12-20 (the ledger's P47); see
+    #  'tests/test_ledger_texture_image_generator.py'.
+    for told in (Qt3DRender.QAbstractTextureImage.dataGenerator.__doc__,
+                 Qt3DRender.QTextureImageDataGenerator.__call__.__doc__):
+      self.assertIn('abstract method', ' '.join(told.split()))
     #  QQmlAbstractGrpcChannel is made since 2026-12-14 (the ledger's
     #  P48); see 'tests/test_ledger_p48_grpc_channel.py'.
     self.assertIn('abstract method', QQmlAbstractGrpcChannel.channel.__doc__)
@@ -941,8 +943,7 @@ class TestGaps20261212SmallParts(BaseTest):
         (QQuick3DObject, ('updateSpatialNode',)),
         (QWebViewSettings, ('doSetAttribute', 'doTestAttribute')),
         (QGeoServiceProviderFactory, ('createMappingManagerEngine',)),
-        (QXmlDefaultHandler, ('resolveEntity',)),
-        (Qt3DRender.QAbstractTextureImage, ('dataGenerator',))):
+        (QXmlDefaultHandler, ('resolveEntity',))):
       self.assertEqual(
           sorted(owner.__dict__['__virtual_left_out__']), sorted(names))
     for owner in (QQuick3DObject, QWebViewSettings):
@@ -951,9 +952,12 @@ class TestGaps20261212SmallParts(BaseTest):
     #  ledger's P45, 2026-12-14): a class of Python writing one is made.
     self.assertNotIn(
         '__virtual_left_out__', QNmeaSatelliteInfoSource.__dict__)
-    #  Nor is 'channel' of QQmlAbstractGrpcChannel (P48, the same day).
+    #  Nor is 'channel' of QQmlAbstractGrpcChannel (P48, the same day),
+    #  nor 'dataGenerator' of QAbstractTextureImage (P47, 2026-12-20).
     self.assertNotIn(
         '__virtual_left_out__', QQmlAbstractGrpcChannel.__dict__)
+    self.assertNotIn(
+        '__virtual_left_out__', Qt3DRender.QAbstractTextureImage.__dict__)
 
     class Spatial(QQuick3DObject):
       """Writes the one taking a QSSGRenderGraphObject."""

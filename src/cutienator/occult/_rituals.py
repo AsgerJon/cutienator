@@ -255,11 +255,12 @@ class Rituals:
   #  Whether the exception kept is raised as Python ends, when Python
   #  never came back from a ritual to raise it; see 'keepException'.
   __kept_at_exit__ = False
-  #  The code a 'weakref.finalize' runs as it calls back. A ritual a
-  #  finalizer calls, as a delete ritual, does not raise the exception
-  #  kept: Python would only print it there, and drop it. See
+  #  The code a 'weakref.finalize' runs as it calls back, and that of
+  #  each function Python's collector calls back; see 'noteFinalizer'. A
+  #  ritual one of them calls, as a delete ritual, does not raise the
+  #  exception kept: Python would only print it there, and drop it. See
   #  '_raiseKept'.
-  __finalizer_code__ = weakref.finalize.__call__.__code__
+  __finalizer_codes__ = [weakref.finalize.__call__.__code__]
 
   #  What a Python function called by Qt gave back last in each thread,
   #  under the number 'threading.get_ident' gives that thread. See
@@ -1810,8 +1811,9 @@ class Rituals:
     4. 'callFrom' raises it as soon as the ritual Python was in returns, as
        'app.exec()' or 'widget.grab()', and keeps it no more. A ritual
        a finalizer calls, as the delete ritual of a QSize that goes,
-       leaves it kept: Python would print it there and drop it. The
-       next ritual the program calls raises it.
+       or one called as Python's collector calls back, leaves it kept:
+       Python would print it there and drop it. The next ritual the
+       program calls raises it.
     5. Should Python end with it still kept, it is raised then, as
        Python ends, so that it is never lost unseen.
 
@@ -1901,15 +1903,36 @@ class Rituals:
   @classmethod
   def _inFinalizer(cls) -> bool:
     """Says whether a 'weakref.finalize' is calling back in this thread,
-    as the delete ritual of a QSize that goes is called. What is raised
+    as the delete ritual of a QSize that goes is called, or a function
+    Python's collector calls back; see 'noteFinalizer'. What is raised
     there Python only prints, and drops."""
-    code = cls.__finalizer_code__
+    codes = cls.__finalizer_codes__
     frame = sys._getframe(1)
     while frame is not None:
-      if frame.f_code is code:
+      if frame.f_code in codes:
         return True
       frame = frame.f_back
     return False
+
+  @classmethod
+  def noteFinalizer(cls, function: Any) -> None:
+    """
+    Tells that Python calls a function back where what it raises is only
+    printed, and dropped, as Python's collector calls each of its
+    'gc.callbacks': a ritual called inside it leaves the exception kept
+    for the next ritual the program calls; see '_raiseKept'.
+    'Ugly._beforeCollect' is one, which calls a ritual before each
+    collection.
+
+    Parameters
+    ----------
+
+    function : Any
+      The function Python calls back.
+    """
+    code = function.__code__
+    if code not in cls.__finalizer_codes__:
+      cls.__finalizer_codes__.append(code)
 
   @classmethod
   def _raiseKeptAtExit(cls) -> None:

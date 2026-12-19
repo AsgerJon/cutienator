@@ -4,7 +4,9 @@ QSignalBlocker binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost, save '__init__',
+#  written by hand on 2026-12-19 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -139,12 +141,13 @@ class QSignalBlocker(CuteMixin, metaclass=MetaCute):
 
     o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QSignalBlocker::QSignalBlocker(QObject *o)
     self._noteCreation(QSignalBlocker, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QSignalBlockerC1EP7QObject',
-        self._addressOf(o),
+        self._madeOnAddress(o),
     ))
     self._getUglySide()
 

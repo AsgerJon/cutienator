@@ -5,8 +5,9 @@ QQuick3DObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3D/qquick3dobject.h, Qt 6.12.0. Changes made here are lost, save
-#  '__doc__', the class docstring, written by hand on 2026-12-12 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '__doc__', the class docstring, written by hand on 2026-12-12, and
+#  '__init__', written by hand on 2026-12-19, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -346,13 +347,14 @@ class QQuick3DObject(QObject, QQmlParserStatus):
 
       v : Optional[QQuick3DObject]
         Passed on as the address of its C++ object. None is passed on as no
-        object.
+        object. Qt goes on reading it, so the object made holds it for as
+        long as it lives itself; the program may let go of it.
       """
       #  QQuick3DObject::ItemChangeData::ItemChangeData(QQuick3DObject *v)
       self._noteCreation(
           QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
               'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1EPS_',
-              self._addressOf(v),
+              self._madeOnAddress(v),
           ))
       self._getUglySide()
 

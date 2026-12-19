@@ -4,7 +4,9 @@ QSerialPortInfo binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSerialPort/qserialportinfo.h, Qt 6.12.0. Changes made here are lost.
+#  QtSerialPort/qserialportinfo.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', written by hand on 2026-12-19 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -332,12 +334,13 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
 
     port : QSerialPort
       Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      change: the change is seen in the object. Qt reads it in the
+      constructor alone: it is not kept.
     """
     #  QSerialPortInfo::QSerialPortInfo(const QSerialPort &port)
     self._noteCreation(QSerialPortInfo, lambda: Rituals.callFrom(
         'QtSerialPort', 'ritual_ZN15QSerialPortInfoC1ERK11QSerialPort',
-        self._addressOf(port),
+        self._lentAddressOf(port),
     ))
     self._getUglySide()
 

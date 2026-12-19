@@ -1786,6 +1786,48 @@ class Ugly:
           'QtCore', Ugly.__watch_make_ritual__, user)
       self.getCuteSide()._tellEnd(Ugly.endUses, user)
 
+  def settleMade(self, taken: List[Any]) -> None:
+    """
+    Qt has made the C++ object of this Ugly, a QObject, with each QObject
+    of 'taken' beside its parent, as 'QCompleter(model)' is made with its
+    model. Tells each what it is kept for from here on, as '_settleHanded'
+    does after a call:
+
+    - Qt has given it a parent, as 'QProxyStyle(style)' gives the style
+      the proxy: it is kept until Qt removes it, held by that parent.
+    - Else this one goes on using it, as a completer its model: it is kept
+      until Qt removes this one, held by the cute side of this one where
+      that can hold it, as 'setModel' keeps a model.
+
+    A class whose object hands it on to others that may outlive it, as a
+    QQmlComponent its engine to what it creates, gives it to Qt for good
+    in the place of this; see 'CuteMixin._giveAddress'. Called once the
+    cute side is set and kept. Its parent, or an ancestor, as the state
+    of 'QSignalTransition(sender, signal, state)', is not among them: a
+    child does not keep its parent, which Python may hold alone, and that
+    is settled as the C++ object is made, before the parent's cute side
+    is made to hold the child.
+
+    Parameters
+    ----------
+
+    taken : List[Any]
+      The Uglies of what the ritual making the C++ object was handed; see
+      'takeHanded'.
+    """
+    user, stays = self.getAddress(), False
+    for other in taken:
+      if other.isGone():
+        continue
+      if other.hasParent():
+        stays = True
+        other._keepWhereHeld()
+      else:
+        self._noteUser(user)
+        other.keepFor(user, ('__init__', other.getAddress()))
+    if stays:
+      Ugly.releaseGone()
+
   def _settleHanded(
       self,
       ritualName: str,
@@ -1973,3 +2015,8 @@ class Ugly:
     if taken or ritualName in Ugly.__replacing_rituals__:
       self._settleHanded(ritualName, args, taken or [])
     return out
+
+
+#  A ritual called as Python's collector calls back leaves an exception
+#  kept, as one a finalizer calls; see 'Rituals.noteFinalizer'.
+Rituals.noteFinalizer(Ugly._beforeCollect)

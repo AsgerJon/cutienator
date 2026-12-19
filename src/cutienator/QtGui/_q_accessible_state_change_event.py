@@ -4,7 +4,9 @@ QAccessibleStateChangeEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-19 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -196,7 +198,8 @@ class QAccessibleStateChangeEvent(QAccessibleEvent):
 
     obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     state : QAccessible.State
       Passed on as a value: Qt reads the C++ QAccessible::State, which stays
@@ -208,7 +211,7 @@ class QAccessibleStateChangeEvent(QAccessibleEvent):
         'QtGui',
         'ritual_ZN27QAccessibleStateChangeEventC1EP7QObjectN11QAccessible5S'
         'tateE',
-        self._addressOf(obj), self._valueOf(state),
+        self._madeOnAddress(obj), self._valueOf(state),
     ))
 
   @overload(QAccessibleInterface, QAccessible.State)

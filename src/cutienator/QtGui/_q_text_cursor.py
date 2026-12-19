@@ -6,7 +6,8 @@ QTextCursor binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextcursor.h, Qt 6.12.0. Changes made here are lost, save
 #  'insertTable', written by hand on 2026-12-18, and 'movePosition', written
-#  by hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-18, and '__init__', written by hand on 2026-12-19, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -909,12 +910,13 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
 
     document : Optional[QTextDocument]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QTextCursor::QTextCursor(QTextDocument *document)
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextCursorC1EP13QTextDocument',
-        self._addressOf(document),
+        self._madeOnAddress(document),
     ))
     self._getUglySide()
 
@@ -931,12 +933,13 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
 
     frame : Optional[QTextFrame]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QTextCursor::QTextCursor(QTextFrame *frame)
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextCursorC1EP10QTextFrame',
-        self._addressOf(frame),
+        self._madeOnAddress(frame),
     ))
     self._getUglySide()
 

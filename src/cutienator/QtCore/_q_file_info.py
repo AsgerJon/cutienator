@@ -1323,12 +1323,13 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
 
     file : QFileDevice
       Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      change: the change is seen in the object. Qt reads it in the
+      constructor alone: it is not kept.
     """
     #  QFileInfo::QFileInfo(const QFileDevice &file)
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QFileInfoC1ERK11QFileDevice',
-        self._addressOf(file),
+        self._lentAddressOf(file),
     ))
     self._getUglySide()
 

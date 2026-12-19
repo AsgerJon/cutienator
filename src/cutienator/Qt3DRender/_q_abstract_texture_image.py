@@ -6,14 +6,15 @@ Qt3DRender::QAbstractTextureImage binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/qabstracttextureimage.h, Qt 6.12.0. Changes made here are lost,
 #  save '__init__', whose docstring and message were written by hand on
-#  2026-12-12, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-12, and 'dataGenerator', '__init__', written by hand on
+#  2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from .. import Qt3DCore
@@ -152,14 +153,20 @@ class QAbstractTextureImage(Qt3DCore.QNode):
   __take_ritual__ = 'ritual_take_Qt3DRender_QAbstractTextureImage'
 
   #  The functions Qt calls itself that Qt3DRender::QAbstractTextureImage is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  the first to declare. A class of a program built on it writes
+  #  'dataGenerator', and Qt then calls what it wrote. For each name: the
+  #  key C++ knows the function by, what it gives, and what it takes.
+  #  Written by hand on 2026-12-20: it gives a shared pointer, 'shared', by
+  #  the cute class of the generator and, after the '|', the part and the
+  #  tag of the rituals of the pointer.
+  __virtual_functions__ = {
       'dataGenerator': (
-          'QTextureImageDataGeneratorPtr '
-          'Qt3DRender::QAbstractTextureImage::dataGenerator() const',
+          ('_ZNK10Qt3DRender21QAbstractTextureImage13dataGeneratorEv',
+           ('address', 'shared',
+            'Qt3DRender:Qt3DRender.QTextureImageDataGenerator|Qt3DRender:'
+            'Qt3DRender_QAbstractTextureImage__qsp_Qt3DRender_QTextureImageD'
+            'ataGenerator'),
+           ()),
       ),
   }
 
@@ -244,10 +251,18 @@ class QAbstractTextureImage(Qt3DCore.QNode):
         'ritual_ZNK10Qt3DRender21QAbstractTextureImage4faceEv',
     ))
 
+  @AbstractCute
   def dataGenerator(self) -> Optional[Qt3DRender.QTextureImageDataGenerator]:
     """
-    Calls Qt's 'QTextureImageDataGeneratorPtr
-    Qt3DRender::QAbstractTextureImage::dataGenerator() const'.
+    Qt's 'QTextureImageDataGeneratorPtr
+    Qt3DRender::QAbstractTextureImage::dataGenerator() const', an abstract
+    method: a class built on QAbstractTextureImage writes it, giving a
+    QTextureImageDataGenerator or None, and Qt calls what it wrote and holds
+    the generator from then on, as C++ shares it. A generator of the program
+    is let go of once Qt has let go of it, also where it is given anew at
+    each call, as C++ makes one. No object is made of a class that leaves it
+    unwritten; see 'AbstractCute'. Called on an eldritch object, one Qt made
+    of a class of its own, it calls Qt. Written by hand on 2026-12-20.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qabstracttextureimage.html
@@ -263,6 +278,12 @@ class QAbstractTextureImage(Qt3DCore.QNode):
     """
     #  QTextureImageDataGeneratorPtr
     #      Qt3DRender::QAbstractTextureImage::dataGenerator() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's Qt3DRender::QAbstractTextureImage has no
+      'dataGenerator' of its own: it is an abstract method, which '%s'
+      writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DRender21QAbstractTextureImage13dataGeneratorEv',
     )
@@ -352,44 +373,34 @@ class QAbstractTextureImage(Qt3DCore.QNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(Qt3DCore.QNode)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[Qt3DCore.QNode] = None) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'Qt3DRender::QAbstractTextureImage::QAbstractTextureImage(Qt3DCore::QNode
-    *parent)': the class is abstract, and its Cute++ class does not fill in
-    'dataGenerator', the one function Qt leaves open, which gives a
-    QTextureImageDataGeneratorPtr, Qt's
-    'QSharedPointer<Qt3DRender::QTextureImageDataGenerator>':
-    'CuteMixin._handBack' has no kind yet that hands C++ a shared pointer a
-    function of Python gives back.
+    *parent)', which is called at the first use. Written by hand on
+    2026-12-20. The class is abstract: a class of a program built on it
+    writes 'dataGenerator'.
 
-    The road, which needs a file this one is not: a kind 'shared' in
-    'CuteMixin._handBack' (src/cutienator/cute/_cute_mixin.py), handing C++
-    the address of the copy of the pointer the cute object given back holds,
-    as 'CuteMixin._sharedOf' gives it, its third place naming the class and
-    the tag of the rituals of the pointer, here
-    'Qt3DRender:Qt3DRender.QTextureImageDataGenerator' and the tag
-    'Qt3DRender_QAbstractTextureImage__qsp_' followed by
-    'Qt3DRender_QTextureImageDataGenerator', whose 'ritual_share_' and
-    'ritual_drop_' are built already. Then, in files of this class alone: in
-    its ritual file, by hand, 'dataGenerator' in
-    CuteQt3DRender_QAbstractTextureImage, copying the pointer handed back,
-    and the constructor
-    'ritual_ZN10Qt3DRender21QAbstractTextureImageC1EPN8Qt3DCore5QNodeE' with
-    its sigil; here, 'dataGenerator' into '__virtual_functions__', out of
-    '__virtual_left_out__', as worktoy's abstract method, and this function.
-    A generator Python writes needs QTextureImageDataGenerator to be made
-    from Python as well; see its '__init__'. Written by hand on 2026-12-12.
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qabstracttextureimage.html
+
+    Parameters
+    ----------
+
+    parent : Optional[Qt3DCore.QNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QAbstractTextureImage.__init__' has no cute function "
-        "yet. Qt's "
-        "'Qt3DRender::QAbstractTextureImage::QAbstractTextureImage(Qt3DCore"
-        "::QNode "
-        "*parent)': the class is abstract, and its Cute++ class does not "
-        "fill in 'dataGenerator', which gives a shared pointer no kind of "
-        "'CuteMixin' hands back yet; see the docstring.")
+    #  Qt3DRender::QAbstractTextureImage::QAbstractTextureImage(
+    #      Qt3DCore::QNode *parent)
+    self._noteCreation(QAbstractTextureImage, lambda: Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender21QAbstractTextureImageC1EPN8Qt3DCore5QNodeE',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

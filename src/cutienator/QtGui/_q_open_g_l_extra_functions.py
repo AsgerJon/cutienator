@@ -52,7 +52,8 @@ QOpenGLExtraFunctions binding of the Qt C++
 #  'glTexParameterIuiv', 'glGetTexParameterIiv', 'glGetTexParameterIuiv',
 #  'glSamplerParameterIiv', 'glSamplerParameterIuiv',
 #  'glGetSamplerParameterIiv', 'glGetSamplerParameterIuiv', written by hand
-#  on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-18, and '__init__', written by hand on 2026-12-19, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -297,12 +298,13 @@ class QOpenGLExtraFunctions(QOpenGLFunctions):
 
     context : Optional[QOpenGLContext]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QOpenGLExtraFunctions::QOpenGLExtraFunctions(QOpenGLContext *context)
     self._noteCreation(QOpenGLExtraFunctions, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QOpenGLExtraFunctionsC1EP14QOpenGLContext',
-        self._addressOf(context),
+        self._madeOnAddress(context),
     ))
     self._getUglySide()
 

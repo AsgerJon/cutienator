@@ -4,7 +4,9 @@ QAccessibleTextUpdateEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-19 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -267,7 +269,8 @@ class QAccessibleTextUpdateEvent(QAccessibleTextCursorEvent):
 
     obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     position : int
       Passed on as it is.
@@ -283,7 +286,7 @@ class QAccessibleTextUpdateEvent(QAccessibleTextCursorEvent):
     self._noteCreation(QAccessibleTextUpdateEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN26QAccessibleTextUpdateEventC1EP7QObjectiRK7QStringS4_',
-        self._addressOf(obj), position, oldText, text,
+        self._madeOnAddress(obj), position, oldText, text,
     ))
 
   @overload(QAccessibleInterface, int, str, str)

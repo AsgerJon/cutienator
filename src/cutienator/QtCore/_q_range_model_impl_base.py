@@ -932,7 +932,8 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
 
     itemModel : Optional[QRangeModel]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QRangeModelImplBase::QRangeModelImplBase(QRangeModel *itemModel)
     #  Written by hand on 2026-12-12: no QRangeModelImpl fills this one in;
@@ -940,7 +941,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     self.__bare_interface__ = True
     self._noteCreation(QRangeModelImplBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QRangeModelImplBaseC1EP11QRangeModel',
-        self._addressOf(itemModel),
+        self._madeOnAddress(itemModel),
     ))
 
   def _requireFilledIn(self, name: str, since: int = 0) -> None:

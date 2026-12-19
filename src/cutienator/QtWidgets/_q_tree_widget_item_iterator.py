@@ -397,8 +397,10 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     ----------
 
     widget : Optional[QTreeWidget]
-      Passed on as the address of its C++ object. None is refused: Qt
-      reads the model of the tree as the iterator is made.
+      Passed on as the address of its C++ object. None is refused: Qt reads
+      the model of the tree as the iterator is made. Qt goes on reading it,
+      so the object made holds it for as long as it lives itself; the program
+      may let go of it.
 
     flags : IteratorFlags
       Passed on as its number. May be left out, as in Qt: it is then
@@ -422,7 +424,7 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
         'QtWidgets',
         'ritual_ZN23QTreeWidgetItemIteratorC1EP11QTreeWidget6QFlagsINS_12It'
         'eratorFlagEE',
-        self._addressOf(widget), flags.value,
+        self._madeOnAddress(widget), flags.value,
     ))
     self._standOn(widget)
 

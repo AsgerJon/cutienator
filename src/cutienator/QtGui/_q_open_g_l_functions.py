@@ -23,7 +23,8 @@ QOpenGLFunctions binding of the Qt C++
 #  'glUniform4iv', 'glUniformMatrix2fv', 'glUniformMatrix3fv',
 #  'glUniformMatrix4fv', 'glVertexAttrib1fv', 'glVertexAttrib2fv',
 #  'glVertexAttrib3fv', 'glVertexAttrib4fv', written by hand on 2026-12-18,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and '__init__', written by hand on 2026-12-19, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -359,12 +360,13 @@ class QOpenGLFunctions(GlMemory, metaclass=MetaCute):
 
     context : Optional[QOpenGLContext]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QOpenGLFunctions::QOpenGLFunctions(QOpenGLContext *context)
     self._noteCreation(QOpenGLFunctions, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QOpenGLFunctionsC1EP14QOpenGLContext',
-        self._addressOf(context),
+        self._madeOnAddress(context),
     ))
     self._getUglySide()
 

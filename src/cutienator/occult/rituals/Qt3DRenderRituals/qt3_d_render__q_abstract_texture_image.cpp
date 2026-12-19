@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/qabstracttextureimage.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'dataGenerator' of the Cute++ class
+//  CuteQt3DRender_QAbstractTextureImage and the constructor ritual, written
+//  by hand on 2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DRender/qabstracttextureimage.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -30,11 +32,15 @@ typedef void (*CuteQt3DRender_QAbstractTextureImageCall5)(const void *, const QM
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQt3DRender_QAbstractTextureImageCall6)(const void *, const QMetaMethod *, int *);
+//  Written by hand: the address of the copy of the shared pointer the cute
+//  generator given back holds, which C++ copies, or none.
+typedef const Qt3DRender::QTextureImageDataGeneratorPtr *(
+    *CuteQt3DRender_QAbstractTextureImageCall7)(const void *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQt3DRender_QAbstractTextureImage : public Qt3DRender::QAbstractTextureImage {
 public:
   using Qt3DRender::QAbstractTextureImage::QAbstractTextureImage;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_QOBJECT)
@@ -76,6 +82,12 @@ public:
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key,
+                     "_ZNK10Qt3DRender21QAbstractTextureImage13dataGenerat"
+                     "orEv")) {
+      taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -162,6 +174,22 @@ public:
 
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
+  //  QTextureImageDataGeneratorPtr
+  //      Qt3DRender::QAbstractTextureImage::dataGenerator() const, written
+  //      by hand: no Python function, or None given back: a pointer to none.
+  Qt3DRender::QTextureImageDataGeneratorPtr dataGenerator() const override {
+    if (taken[7]) {
+      int handled = 0;
+      CuteQt3DRender_QAbstractTextureImageCall7 call =
+          reinterpret_cast<CuteQt3DRender_QAbstractTextureImageCall7>(
+              taken[7]);
+      const Qt3DRender::QTextureImageDataGeneratorPtr *given =
+          call(this, &handled);
+      if (handled && given) return *given;
+    }
+    return {};
+  }
+
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
       int handled = 0;
@@ -256,6 +284,16 @@ QString *ritual_ZN10Qt3DRender21QAbstractTextureImage2trEPKcS2_i(
     const char *c,
     int n) {
   return new QString(Qt3DRender::QAbstractTextureImage::tr(s, c, n));
+}
+
+//  Qt3DRender::QAbstractTextureImage::QAbstractTextureImage(Qt3DCore::QNode
+//      *parent), written by hand: one of the Cute++ class, whose abstract
+//      method Python writes
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTextureImage *
+ritual_ZN10Qt3DRender21QAbstractTextureImageC1EPN8Qt3DCore5QNodeE(
+    Qt3DCore::QNode *parent) {
+  return new CuteQt3DRender_QAbstractTextureImage(parent);
 }
 
 //  Qt3DRender::QAbstractTextureImage::~QAbstractTextureImage()

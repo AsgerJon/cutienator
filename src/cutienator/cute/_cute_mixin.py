@@ -2965,7 +2965,8 @@ class CuteMixin(BaseObject):
     ritual making it was handed and Qt may go on reading, the bytes,
     the memory '_memoryOf' gave and the objects Qt only borrows, lives
     as long as the object; see '__kept_bytes__' and
-    '__borrowed_objects__'.
+    '__borrowed_objects__'. A QObject made with other QObjects beside its
+    parent uses them until Qt removes it; see 'Ugly.settleMade'.
 
     Raises
     ------
@@ -3029,13 +3030,18 @@ class CuteMixin(BaseObject):
         ugly.standOn(other.uglySide)
         if reading:
           self._readDevice(ugly, other)
+    taken = []  # type: List[Any]
     if self.__watched_by_qt__:
       ugly.watch()
-      if handed:
-        #  A child does not keep its parent, which Python may hold alone.
-        for other in Ugly.takeHanded(*handed):
-          if not other.isGone() and other._outlives(address):
-            other.keepFor()
+      #  A child does not keep its parent, which Python may hold alone.
+      #  What else it was handed is settled once it can hold that.
+      for other in Ugly.takeHanded(*handed):
+        if other.isGone():
+          continue
+        if other._outlives(address):
+          other.keepFor()
+        else:
+          taken.append(other)
     ugly.setCuteSide(self)
     self._notePartAddresses(ugly)
     self._takeOver(ugly)
@@ -3071,6 +3077,9 @@ class CuteMixin(BaseObject):
       #  The signals of the classes of a program, and the methods their
       #  bodies connect; see 'Signal.settleObject'.
       Signal.settleObject(self)
+      #  What it was made with beside its parent, as the model of
+      #  'QCompleter(model)', once it can hold it; see 'Ugly.settleMade'.
+      ugly.settleMade(taken)
 
   @uglySide.GET
   def _getUglySide(self, **kwargs) -> object:
@@ -3722,6 +3731,27 @@ class CuteMixin(BaseObject):
     cuteSide._notePartAddresses(ugly)
     return cuteSide
 
+  def _shareAnew(self, partName: str, tag: str) -> Optional[int]:
+    """
+    Gives the address of a new copy of a shared pointer of C++ to the C++
+    object, made for one hand-over to Qt, where the class keeps no copy of
+    its own: as a generator of Qt3DRender Python made, which Qt removes as
+    its last copy goes, while Python holds a weak pointer alone; see
+    'QTextureImageDataGenerator'. None here, for every other class: a copy
+    this cute object holds is handed, or a first one made; see
+    '_sharedOf'.
+
+    Parameters
+    ----------
+
+    partName : str
+      The part whose ritual file has the rituals of the pointer.
+
+    tag : str
+      The tag of those rituals.
+    """
+    return None
+
   def _holdShared(self, partName: str, tag: str, held: int) -> int:
     """
     Keeps a copy of a shared pointer of C++ to the C++ object, so that
@@ -3755,6 +3785,9 @@ class CuteMixin(BaseObject):
     the address of the copy of such a pointer the object holds, or None
     for None, a pointer to no object. See 'SmartPointerExpert'.
 
+    An object Qt holds by a shared pointer of its own, which this does not
+    keep, gives a new copy of it first; see '_shareAnew'.
+
     An object that holds none gets a first one, made by the ritual
     'ritual_share_<tag>' of 'partName'; the tag names the class whose
     ritual file has it and the pointer, as
@@ -3779,6 +3812,9 @@ class CuteMixin(BaseObject):
     """
     if cuteSide is None:
       return None
+    anew = cuteSide._shareAnew(partName, tag)
+    if anew is not None:
+      return anew
     holds = cuteSide.__smart_holds__ or dict()
     if tag in holds:
       return holds[tag]

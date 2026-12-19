@@ -5,7 +5,8 @@ QtConcurrent::BlockSizeManager binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtConcurrent/qtconcurrentiteratekernel.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__init__', written by hand on 2026-12-19 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -123,7 +124,8 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
 
     pool : Optional[QThreadPool]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     iterationCount : int
       Passed on as it is.
@@ -133,7 +135,7 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BlockSizeManager, lambda: Rituals.callFrom(
         'QtConcurrent',
         'ritual_ZN12QtConcurrent16BlockSizeManagerC1EP11QThreadPooli',
-        self._addressOf(pool), iterationCount,
+        self._madeOnAddress(pool), iterationCount,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

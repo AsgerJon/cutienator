@@ -6,7 +6,8 @@ QJSManagedValue binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qjsmanagedvalue.h, Qt 6.12.0. Changes made here are lost, save
 #  'jsMetaInstantiate', 'jsMetaType', 'prototype', written by hand on
-#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-12, and '__init__', written by hand on 2026-12-19, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -959,12 +960,13 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
 
     engine : Optional[QJSEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QJSManagedValue::QJSManagedValue(QJSValue value, QJSEngine *engine)
     self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN15QJSManagedValueC1E8QJSValueP9QJSEngine',
-        self._valueOf(value), self._addressOf(engine),
+        self._valueOf(value), self._madeOnAddress(engine),
     ))
     self._getUglySide()
 
@@ -992,14 +994,15 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
 
     engine : Optional[QJSEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QJSManagedValue::QJSManagedValue(const QJSPrimitiveValue &value,
     #      QJSEngine *engine)
     self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QJSManagedValueC1ERK17QJSPrimitiveValueP9QJSEngine',
-        self._valueOf(value), self._addressOf(engine),
+        self._valueOf(value), self._madeOnAddress(engine),
     ))
     self._getUglySide()
 
@@ -1023,13 +1026,14 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
 
     engine : Optional[QJSEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QJSManagedValue::QJSManagedValue(const QVariant &variant, QJSEngine
     #      *engine)
     self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN15QJSManagedValueC1ERK8QVariantP9QJSEngine',
-        self._valueOf(variant), self._addressOf(engine),
+        self._valueOf(variant), self._madeOnAddress(engine),
     ))
     self._getUglySide()
 
@@ -1052,13 +1056,14 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
 
     engine : Optional[QJSEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QJSManagedValue::QJSManagedValue(const QString &string, QJSEngine
     #      *engine)
     self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN15QJSManagedValueC1ERK7QStringP9QJSEngine',
-        string, self._addressOf(engine),
+        string, self._madeOnAddress(engine),
     ))
     self._getUglySide()
 

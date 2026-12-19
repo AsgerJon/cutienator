@@ -956,7 +956,9 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
 
     listview : Optional[QListWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it. May be left out, as
+      in Qt: it is then None.
 
     type : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -964,7 +966,7 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     #  QListWidgetItem::QListWidgetItem(QListWidget *listview, int type)
     self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QListWidgetItemC1EP11QListWidgeti',
-        self._addressOf(listview), type,
+        self._madeOnAddress(listview), type,
     ))
     self._getUglySide()
     if listview is not None:
@@ -1003,7 +1005,9 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
 
     listview : Optional[QListWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it. May be left out, as
+      in Qt: it is then None.
 
     type : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -1013,7 +1017,7 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QListWidgetItemC1ERK7QStringP11QListWidgeti',
-        text, self._addressOf(listview), type,
+        text, self._madeOnAddress(listview), type,
     ))
     self._getUglySide()
     if listview is not None:
@@ -1056,7 +1060,9 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
 
     listview : Optional[QListWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it. May be left out, as
+      in Qt: it is then None.
 
     type : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -1066,7 +1072,7 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QListWidgetItemC1ERK5QIconRK7QStringP11QListWidgeti',
-        self._valueOf(icon), text, self._addressOf(listview), type,
+        self._valueOf(icon), text, self._madeOnAddress(listview), type,
     ))
     self._getUglySide()
     if listview is not None:

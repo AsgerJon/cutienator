@@ -5,8 +5,8 @@ QQmlListReference binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qqmllist.h, Qt 6.12.0. Changes made here are lost, save 'append',
-#  'replace', written by hand on 2026-12-16 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'replace', written by hand on 2026-12-16, and '__init__', written by hand
+#  on 2026-12-19, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -437,13 +437,14 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QQmlListReference::QQmlListReference(const QVariant &variant,
     #      QQmlEngine *engine)
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlListReferenceC1ERK8QVariantP10QQmlEngine',
-        self._valueOf(variant), self._addressOf(engine),
+        self._valueOf(variant), self._madeOnAddress(engine),
     ))
     self._getUglySide()
 
@@ -474,20 +475,24 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
 
     o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     property : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QQmlListReference::QQmlListReference(QObject *o, const char *property,
     #      QQmlEngine *engine)
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlListReferenceC1EP7QObjectPKcP10QQmlEngine',
-        self._addressOf(o), self._bytesOf(property), self._addressOf(engine),
+        self._madeOnAddress(o),
+        self._bytesOf(property),
+        self._madeOnAddress(engine),
     ))
     self._getUglySide()
 
@@ -532,7 +537,8 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
 
     o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     property : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
@@ -540,7 +546,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     #  QQmlListReference::QQmlListReference(QObject *o, const char *property)
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlListReferenceC1EP7QObjectPKc',
-        self._addressOf(o), self._bytesOf(property),
+        self._madeOnAddress(o), self._bytesOf(property),
     ))
     self._getUglySide()
 

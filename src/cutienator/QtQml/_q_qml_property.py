@@ -5,8 +5,8 @@ QQmlProperty binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qqmlproperty.h, Qt 6.12.0. Changes made here are lost, save 'read',
-#  'write', written by hand on 2026-12-16 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'write', written by hand on 2026-12-16, and '__init__', written by hand on
+#  2026-12-19, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -877,11 +877,14 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
 
     a0 : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QQmlProperty::QQmlProperty(QObject *a0)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObject', self._addressOf(a0),
+        'QtQml',
+        'ritual_ZN12QQmlPropertyC1EP7QObject',
+        self._madeOnAddress(a0),
     ))
     self._getUglySide()
 
@@ -905,16 +908,18 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
 
     obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     a1 : Optional[QQmlContext]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QQmlProperty::QQmlProperty(QObject *a0, QQmlContext *a1)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectP11QQmlContext',
-        self._addressOf(obj), self._addressOf(a1),
+        self._madeOnAddress(obj), self._madeOnAddress(a1),
     ))
     self._getUglySide()
 
@@ -936,16 +941,18 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
 
     obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     a1 : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QQmlProperty::QQmlProperty(QObject *a0, QQmlEngine *a1)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectP10QQmlEngine',
-        self._addressOf(obj), self._addressOf(a1),
+        self._madeOnAddress(obj), self._madeOnAddress(a1),
     ))
     self._getUglySide()
 
@@ -963,7 +970,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
 
     obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     a1 : str
       Passed on as it is: a QString is made of it for the call.
@@ -971,7 +979,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QString',
-        self._addressOf(obj), a1,
+        self._madeOnAddress(obj), a1,
     ))
     self._getUglySide()
 
@@ -997,21 +1005,23 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
 
     obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     name : str
       Passed on as it is: a QString is made of it for the call.
 
     a2 : Optional[QQmlContext]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1, QQmlContext
     #      *a2)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP11QQmlContext',
-        self._addressOf(obj), name, self._addressOf(a2),
+        self._madeOnAddress(obj), name, self._madeOnAddress(a2),
     ))
     self._getUglySide()
 
@@ -1035,21 +1045,23 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
 
     obj : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     name : str
       Passed on as it is: a QString is made of it for the call.
 
     a2 : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
     """
     #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1, QQmlEngine
     #      *a2)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP10QQmlEngine',
-        self._addressOf(obj), name, self._addressOf(a2),
+        self._madeOnAddress(obj), name, self._madeOnAddress(a2),
     ))
     self._getUglySide()
 

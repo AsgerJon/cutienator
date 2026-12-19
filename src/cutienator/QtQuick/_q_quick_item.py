@@ -6,8 +6,9 @@ QQuickItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickitem.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY', written by
-#  hand on 2026-12-04, and 'transform', written by hand on 2026-12-07 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-04, and 'transform', written by hand on 2026-12-07, and
+#  '__init__', written by hand on 2026-12-19, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -473,12 +474,13 @@ class QQuickItem(QObject, QQmlParserStatus):
 
       v : Optional[QQuickItem]
         Passed on as the address of its C++ object. None is passed on as no
-        object.
+        object. Qt goes on reading it, so the object made holds it for as
+        long as it lives itself; the program may let go of it.
       """
       #  QQuickItem::ItemChangeData::ItemChangeData(QQuickItem *v)
       self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1EPS_',
-          self._addressOf(v),
+          self._madeOnAddress(v),
       ))
       self._getUglySide()
 
@@ -496,13 +498,14 @@ class QQuickItem(QObject, QQmlParserStatus):
 
       v : Optional[QQuickWindow]
         Passed on as the address of its C++ object. None is passed on as no
-        object.
+        object. Qt goes on reading it, so the object made holds it for as
+        long as it lives itself; the program may let go of it.
       """
       #  QQuickItem::ItemChangeData::ItemChangeData(QQuickWindow *v)
       self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
           'QtQuick',
           'ritual_ZN10QQuickItem14ItemChangeDataC1EP12QQuickWindow',
-          self._addressOf(v),
+          self._madeOnAddress(v),
       ))
       self._getUglySide()
 

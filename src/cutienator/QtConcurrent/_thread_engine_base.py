@@ -313,16 +313,18 @@ class ThreadEngineBase(QRunnable):
     pool : Optional[QThreadPool]
       Passed on as the address of its C++ object: the pool 'startThread'
       starts the engine in. Qt keeps the address, as 'threadPool', and never
-      removes the pool; nor does Python after this, as with any object
-      handed to Qt by its address, so it lives as long as an engine may
-      start threads in it. None is passed on as no object, for an engine
-      that is only run by 'startSingleThreaded'.
+      removes the pool; nor does Python after this, as with any object handed
+      to Qt by its address, so it lives as long as an engine may start
+      threads in it. None is passed on as no object, for an engine that is
+      only run by 'startSingleThreaded'. Qt goes on reading it, so the object
+      made holds it for as long as it lives itself; the program may let go of
+      it.
     """
     #  QtConcurrent::ThreadEngineBase::ThreadEngineBase(QThreadPool *pool)
     self._noteCreation(ThreadEngineBase, lambda: Rituals.callFrom(
         'QtConcurrent',
         'ritual_ZN12QtConcurrent16ThreadEngineBaseC1EP11QThreadPool',
-        self._addressOf(pool),
+        self._madeOnAddress(pool),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

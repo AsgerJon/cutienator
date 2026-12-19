@@ -2,7 +2,8 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "Qt3DRender/qabstracttextureimage.h, Qt 6.12.0. Changes made here",
-    "are lost."
+    "are lost, save the sigil of the constructor, added by hand on",
+    "2026-12-20."
   ],
   "sigils": {
     "ritual_ZNK10Qt3DRender21QAbstractTextureImage10metaObjectEv": [
@@ -87,6 +88,9 @@
     ],
     "ritual_list_meta_sequence_Qt3DRender__QAbstractTextureImage_ptr": [
       "address"
+    ],
+    "ritual_ZN10Qt3DRender21QAbstractTextureImageC1EPN8Qt3DCore5QNodeE": [
+      "address", "address"
     ]
   }
 }

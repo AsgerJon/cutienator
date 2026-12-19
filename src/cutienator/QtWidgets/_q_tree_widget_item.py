@@ -1661,7 +1661,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     treeview : Optional[QTreeWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     type : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -1669,7 +1670,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, int type)
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgeti',
-        self._addressOf(treeview), type,
+        self._madeOnAddress(treeview), type,
     ))
     self._getUglySide()
     if treeview is not None:
@@ -1704,7 +1705,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     treeview : Optional[QTreeWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     strings : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
@@ -1719,7 +1721,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgetRK5QListI7QStringEi',
-        self._addressOf(treeview), self._valueOf(strings), type,
+        self._madeOnAddress(treeview), self._valueOf(strings), type,
     ))
     self._getUglySide()
     if treeview is not None:
@@ -1758,7 +1760,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 
     treeview : Optional[QTreeWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     after : Optional[QTreeWidgetItem]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1771,7 +1774,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #      QTreeWidgetItem *after, int type)
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgetPS_i',
-        self._addressOf(treeview), self._addressOf(after), type,
+        self._madeOnAddress(treeview), self._addressOf(after), type,
     ))
     self._getUglySide()
     if treeview is not None:

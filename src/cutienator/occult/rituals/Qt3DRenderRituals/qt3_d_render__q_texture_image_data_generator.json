@@ -2,7 +2,8 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "Qt3DRender/qtextureimagedatagenerator.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost, save the sigils of the constructor and of the five",
+    "ritual_cute_generator_* rituals, added by hand on 2026-12-20."
   ],
   "sigils": {
     "ritual_ZN10Qt3DRender26QTextureImageDataGeneratorD1Ev": [
@@ -29,6 +30,11 @@
     "ritual_drop_Qt3DRender_QTextureImageDataGenerator__qsp_Qt3DRender_QTextureImageData": [
       "nothing", "address"
     ],
-    "ritual_meta_type_Qt3DRender_QTextureImageDataGenerator": ["address"]
+    "ritual_meta_type_Qt3DRender_QTextureImageDataGenerator": ["address"],
+    "ritual_ZN10Qt3DRender26QTextureImageDataGeneratorC1Ev": ["address"],
+    "ritual_cute_generator_set_gone": ["nothing", "address"],
+    "ritual_cute_generator_weak": ["address", "address"],
+    "ritual_cute_generator_strong": ["address", "address"],
+    "ritual_cute_generator_weak_drop": ["nothing", "address"]
   }
 }

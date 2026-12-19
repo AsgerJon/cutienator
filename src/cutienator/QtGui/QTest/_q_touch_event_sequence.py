@@ -6,9 +6,10 @@ QTest::QTouchEventSequence binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtestsupport_gui.h, Qt 6.12.0. Changes made here are lost, save
 #  'stationary', '__virtual_functions__', '__doc__', written by hand on
-#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt. Taken out
-#  by hand on 2026-12-12: '__virtual_left_out__', which held the function
-#  stationary alone, now among the virtual functions.
+#  2026-12-12, and '__init__', written by hand on 2026-12-19, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', which held the function stationary alone, now
+#  among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -363,11 +364,13 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
 
     window : Optional[QWindow]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     aDevice : Optional[QPointingDevice]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     autoCommit : bool
       Passed on as it is.
@@ -378,7 +381,9 @@ class QTouchEventSequence(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN5QTest19QTouchEventSequenceC1EP7QWindowP15QPointingDevice'
         'b',
-        self._addressOf(window), self._addressOf(aDevice), autoCommit,
+        self._madeOnAddress(window),
+        self._madeOnAddress(aDevice),
+        autoCommit,
     ))
     self._getUglySide()
 

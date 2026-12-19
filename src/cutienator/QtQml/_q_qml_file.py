@@ -5,8 +5,8 @@ QQmlFile binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qqmlfile.h, Qt 6.12.0. Changes made here are lost, save 'data',
-#  written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-12, and '__init__', written by hand on
+#  2026-12-19, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -420,7 +420,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -428,7 +429,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     #  QQmlFile::QQmlFile(QQmlEngine *engine, const QUrl &url)
     self._noteCreation(QQmlFile, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlFileC1EP10QQmlEngineRK4QUrl',
-        self._addressOf(engine), self._valueOf(url),
+        self._madeOnAddress(engine), self._valueOf(url),
     ))
     self._getUglySide()
 
@@ -446,7 +447,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. Qt goes on reading it, so the object made holds it for as long
+      as it lives itself; the program may let go of it.
 
     url : str
       Passed on as it is: a QString is made of it for the call.
@@ -454,7 +456,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     #  QQmlFile::QQmlFile(QQmlEngine *engine, const QString &url)
     self._noteCreation(QQmlFile, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlFileC1EP10QQmlEngineRK7QString',
-        self._addressOf(engine), url,
+        self._madeOnAddress(engine), url,
     ))
     self._getUglySide()
 

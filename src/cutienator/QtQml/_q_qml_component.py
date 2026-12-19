@@ -5,8 +5,9 @@ QQmlComponent binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qqmlcomponent.h, Qt 6.12.0. Changes made here are lost, save
-#  'qmlAttachedProperties', written by hand on 2026-12-16 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'qmlAttachedProperties', written by hand on 2026-12-16, and '__init__',
+#  written by hand on 2026-12-19, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -533,7 +534,8 @@ class QQmlComponent(QObject):
 
     a0 : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. It is kept until Qt removes it: what the component creates goes
+      on using it after the component is gone.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -542,7 +544,7 @@ class QQmlComponent(QObject):
     #  QQmlComponent::QQmlComponent(QQmlEngine *a0, QObject *parent)
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponentC1EP10QQmlEngineP7QObject',
-        self._addressOf(a0), self._addressOf(parent),
+        self._giveAddress(a0), self._addressOf(parent),
     ))
 
   @overload()
@@ -591,7 +593,8 @@ class QQmlComponent(QObject):
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. It is kept until Qt removes it: what the component creates goes
+      on using it after the component is gone.
 
     fileName : str
       Passed on as it is: a QString is made of it for the call.
@@ -605,7 +608,7 @@ class QQmlComponent(QObject):
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK7QStringP7QObject',
-        self._addressOf(engine), fileName, self._addressOf(parent),
+        self._giveAddress(engine), fileName, self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, str, CompilationMode)
@@ -633,7 +636,8 @@ class QQmlComponent(QObject):
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. It is kept until Qt removes it: what the component creates goes
+      on using it after the component is gone.
 
     fileName : str
       Passed on as it is: a QString is made of it for the call.
@@ -651,7 +655,7 @@ class QQmlComponent(QObject):
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK7QStringNS_15Compilation'
         'ModeEP7QObject',
-        self._addressOf(engine), fileName, mode.value,
+        self._giveAddress(engine), fileName, mode.value,
         self._addressOf(parent),
     ))
 
@@ -678,7 +682,8 @@ class QQmlComponent(QObject):
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. It is kept until Qt removes it: what the component creates goes
+      on using it after the component is gone.
 
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -691,7 +696,9 @@ class QQmlComponent(QObject):
     #      *parent)
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK4QUrlP7QObject',
-        self._addressOf(engine), self._valueOf(url), self._addressOf(parent),
+        self._giveAddress(engine),
+        self._valueOf(url),
+        self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, QUrl, CompilationMode)
@@ -719,7 +726,8 @@ class QQmlComponent(QObject):
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. It is kept until Qt removes it: what the component creates goes
+      on using it after the component is gone.
 
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -737,7 +745,7 @@ class QQmlComponent(QObject):
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK4QUrlNS_15CompilationMod'
         'eEP7QObject',
-        self._addressOf(engine), self._valueOf(url), mode.value,
+        self._giveAddress(engine), self._valueOf(url), mode.value,
         self._addressOf(parent),
     ))
 
@@ -766,7 +774,8 @@ class QQmlComponent(QObject):
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. It is kept until Qt removes it: what the component creates goes
+      on using it after the component is gone.
 
     uri : str
       Passed on as it is: a QString is made of it for the call.
@@ -784,7 +793,7 @@ class QQmlComponent(QObject):
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngine14QAnyStringViewS2_P7QObje'
         'ct',
-        self._addressOf(engine), uri, typeName, self._addressOf(parent),
+        self._giveAddress(engine), uri, typeName, self._addressOf(parent),
     ))
 
   @overload(QQmlEngine, str, str, CompilationMode)
@@ -813,7 +822,8 @@ class QQmlComponent(QObject):
 
     engine : Optional[QQmlEngine]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. It is kept until Qt removes it: what the component creates goes
+      on using it after the component is gone.
 
     uri : str
       Passed on as it is: a QString is made of it for the call.
@@ -834,7 +844,7 @@ class QQmlComponent(QObject):
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngine14QAnyStringViewS2_NS_15Co'
         'mpilationModeEP7QObject',
-        self._addressOf(engine), uri, typeName, mode.value,
+        self._giveAddress(engine), uri, typeName, mode.value,
         self._addressOf(parent),
     ))
 
