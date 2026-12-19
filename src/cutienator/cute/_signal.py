@@ -228,6 +228,16 @@ class Signal(Object):
   Connected in the body of the class, a method is connected for every
   object of the class, when the object is made.
 
+  The arguments of a signal declared by its types may be named, for QML,
+  whose handler then reads them by name, as 'onTurned:
+  console.log(number)':
+
+    turned = Signal(int, str, arguments=['number', 'text'])
+
+  A signal with no names hands QML its arguments all the same: '(number,
+  text) => ...'. Its other forms, made by connected methods, have no
+  names.
+
   The types a signal of a program takes: bool, int (as 'qlonglong'),
   float (as 'double'), str (as 'QString'), an enum or flags of Qt (as
   'int'), a QObject of any cute class (as 'QObject*', None for no
@@ -716,6 +726,9 @@ class Signal(Object):
   __emit_function__ = None
   #  The forms of a signal of a program, each as its types.
   __signal_forms__ = None
+  #  The names of the arguments of the form a signal of a program declares
+  #  by its types, for QML; None where it names none.
+  __argument_names__ = None
   #  The methods connected through a class, each as the class it was
   #  connected through, None for the body of the class the signal is
   #  declared in, and its name.
@@ -1109,16 +1122,34 @@ class Signal(Object):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def __init__(self, *types: type) -> None:
+  def __init__(self, *types: type,
+               arguments: Optional[List[str]] = None) -> None:
     """
     A signal a class of a program declares, with the types it hands
     over, or bare: see the class.
+
+    Parameters
+    ----------
+
+    types : type
+      The types the signal hands over, in their order.
+
+    arguments : Optional[List[str]]
+      The names of the arguments, one for each type, for QML, which reads
+      them by name in a handler, as 'onTurned: console.log(number)'.
+      Written by hand on 2026-12-19 (the ledger's P130), on his word of
+      that day; None names none.
 
     Raises
     ------
 
     TypeError
-      One of the types is not a class.
+      One of the types is not a class, or 'arguments' is no list of
+      texts.
+
+    ValueError
+      'arguments' names more or fewer arguments than there are types, or
+      a name is none JavaScript takes, or names one twice.
     """
     super().__init__(*types)
     for given in types:
@@ -1128,6 +1159,27 @@ class Signal(Object):
         raise TypeError(' '.join((infoSpec % (given,)).split()))
     self.__signal_forms__ = [(*types,)] if types else []
     self.__class_slots__ = []
+    if arguments is None:
+      return
+    if not isinstance(arguments, (list, tuple)) or not all(
+        isinstance(name, str) for name in arguments):
+      infoSpec = """The names of the arguments of a signal are a list of
+      texts, as 'arguments=['number']', not %r."""
+      raise TypeError(' '.join((infoSpec % (arguments,)).split()))
+    if len(arguments) != len(types):
+      infoSpec = """A signal handing over %d arguments names %d: give
+      one name for each type."""
+      info = infoSpec % (len(types), len(arguments))
+      raise ValueError(' '.join(info.split()))
+    for name in arguments:
+      if not name.isidentifier() or not name.isascii():
+        infoSpec = """An argument of a signal is named as JavaScript
+        names a parameter, of letters, digits and '_', not %r."""
+        raise ValueError(' '.join((infoSpec % name).split()))
+    if len(set(arguments)) != len(arguments):
+      raise ValueError('An argument of a signal is named twice: %r.'
+                       % (arguments,))
+    self.__argument_names__ = (*arguments,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2714,9 +2766,14 @@ class Signal(Object):
     for name, signal in declared.items():
       if inherited.get(name, None) is signal:
         continue
+      named = signal.__argument_names__
       for number, form in enumerate(signal.getForms()):
-        lines.append('2%s(%s)' % (name, ','.join(
-            cls._typeNameOf(given) for given in form)))
+        line = '2%s(%s)' % (name, ','.join(
+            cls._typeNameOf(given) for given in form))
+        #  The names, after a tab, of the form declared by its types.
+        if named and number == 0 and len(named) == len(form):
+          line += '\t' + ','.join(named)
+        lines.append(line)
         keys.append((name, number))
     #  The slots after the signals, as moc orders them, each with the
     #  type it gives back after a tab.

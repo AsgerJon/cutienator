@@ -4,7 +4,13 @@ QMetaContainer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetacontainer.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmetacontainer.h, Qt 6.12.0. Changes made here are lost, save
+#  'size', 'begin', 'end', 'constBegin', 'constEnd', 'clear',
+#  'compareIterator', 'diffIterator', 'compareConstIterator',
+#  'diffConstIterator', 'destroyIterator', 'destroyConstIterator',
+#  'copyIterator', 'copyConstIterator', 'advanceIterator',
+#  'advanceConstIterator', '_cuteContainer', '_cuteIterator', written by hand
+#  on 2026-12-19 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +22,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional, Tuple
 
 
 class QMetaContainer(CuteMixin, metaclass=MetaCute):
@@ -163,13 +169,24 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     container : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  qsizetype QMetaContainer::size(const void *container) const
     container = self._memoryOf(container, None, False)
+    self._cuteContainer(container, 'QMetaContainer::size')
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer4sizeEPKv', container[0],
     )
@@ -203,11 +220,10 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     container : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     Returns
     -------
@@ -215,9 +231,20 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  void *QMetaContainer::begin(void *container) const
     container = self._memoryOf(container, None, True)
+    self._cuteContainer(container, 'QMetaContainer::begin')
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer5beginEPv', container[0],
     )
@@ -233,11 +260,10 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     container : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     Returns
     -------
@@ -245,9 +271,20 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  void *QMetaContainer::end(void *container) const
     container = self._memoryOf(container, None, True)
+    self._cuteContainer(container, 'QMetaContainer::end')
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer3endEPv', container[0],
     )
@@ -265,21 +302,33 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     i : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
 
     j : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  bool QMetaContainer::compareIterator(const void *i, const void *j)
     #      const
     i = self._memoryOf(i, None, False)
     j = self._memoryOf(j, None, False)
+    self._cuteIterator(i, 'QMetaContainer::compareIterator', 'i')
+    self._cuteIterator(j, 'QMetaContainer::compareIterator', 'j')
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer15compareIteratorEPKvS1_', i[0], j[0],
     )
@@ -296,21 +345,33 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     i : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
 
     j : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  qsizetype QMetaContainer::diffIterator(const void *i, const void *j)
     #      const
     i = self._memoryOf(i, None, False)
     j = self._memoryOf(j, None, False)
+    self._cuteIterator(i, 'QMetaContainer::diffIterator', 'i')
+    self._cuteIterator(j, 'QMetaContainer::diffIterator', 'j')
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer12diffIteratorEPKvS1_', i[0], j[0],
     )
@@ -339,10 +400,10 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     container : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     Returns
     -------
@@ -350,9 +411,20 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  void *QMetaContainer::constBegin(const void *container) const
     container = self._memoryOf(container, None, False)
+    self._cuteContainer(container, 'QMetaContainer::constBegin')
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer10constBeginEPKv', container[0],
     )
@@ -368,10 +440,10 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     container : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     Returns
     -------
@@ -379,9 +451,20 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  void *QMetaContainer::constEnd(const void *container) const
     container = self._memoryOf(container, None, False)
+    self._cuteContainer(container, 'QMetaContainer::constEnd')
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer8constEndEPKv', container[0],
     )
@@ -399,21 +482,33 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     i : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'constBegin()' or
+      'constEnd()' gives one: Qt reads and changes it by code of its own
+      without a look, so memory of Python is refused. An int is passed on as
+      it is, as in C++. None is refused: Qt reads there without a look.
 
     j : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'constBegin()' or
+      'constEnd()' gives one: Qt reads and changes it by code of its own
+      without a look, so memory of Python is refused. An int is passed on as
+      it is, as in C++. None is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  bool QMetaContainer::compareConstIterator(const void *i, const void
     #      *j) const
     i = self._memoryOf(i, None, False)
     j = self._memoryOf(j, None, False)
+    self._cuteIterator(i, 'QMetaContainer::compareConstIterator', 'i')
+    self._cuteIterator(j, 'QMetaContainer::compareConstIterator', 'j')
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer20compareConstIteratorEPKvS1_',
         i[0], j[0],
@@ -432,21 +527,33 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     i : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'constBegin()' or
+      'constEnd()' gives one: Qt reads and changes it by code of its own
+      without a look, so memory of Python is refused. An int is passed on as
+      it is, as in C++. None is refused: Qt reads there without a look.
 
     j : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'constBegin()' or
+      'constEnd()' gives one: Qt reads and changes it by code of its own
+      without a look, so memory of Python is refused. An int is passed on as
+      it is, as in C++. None is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  qsizetype QMetaContainer::diffConstIterator(const void *i, const void
     #      *j) const
     i = self._memoryOf(i, None, False)
     j = self._memoryOf(j, None, False)
+    self._cuteIterator(i, 'QMetaContainer::diffConstIterator', 'i')
+    self._cuteIterator(j, 'QMetaContainer::diffConstIterator', 'j')
     return self.uglySide.call(
         'ritual_ZNK14QMetaContainer17diffConstIteratorEPKvS1_', i[0], j[0],
     )
@@ -517,6 +624,81 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _cuteContainer(
+      given: Tuple[Optional[int], Any],
+      function: str,
+      name: str = 'container',
+  ) -> None:
+    """
+    Refuses memory of Python, and None, where Qt takes a container it
+    made, which it reads and changes without a look. Written by hand on
+    2026-12-19 (the ledger's P186).
+
+    Parameters
+    ----------
+
+    given : Tuple[Optional[int], Any]
+      What '_memoryOf' gave: the address, and what holds the memory.
+
+    function : str
+      The function of Qt, as 'QMetaContainer::size'.
+
+    name : str
+      The name of the parameter.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python was given.
+
+    ValueError
+      None was given.
+    """
+    from . import QMetaType
+    QMetaType._cuteMadeByQt(given, function, name, 'a container')
+
+  @staticmethod
+  def _cuteIterator(
+      given: Tuple[Optional[int], Any],
+      function: str,
+      name: str = 'iterator',
+      empty: bool = False,
+  ) -> None:
+    """
+    Refuses memory of Python, and None where Qt does not look for it,
+    where Qt takes an iterator it made, which it reads and changes without
+    a look. Written by hand on 2026-12-19 (the ledger's P186).
+
+    Parameters
+    ----------
+
+    given : Tuple[Optional[int], Any]
+      What '_memoryOf' gave: the address, and what holds the memory.
+
+    function : str
+      The function of Qt, as 'QMetaContainer::advanceIterator'.
+
+    name : str
+      The name of the parameter.
+
+    empty : bool
+      Whether Qt looks for None, no address, itself.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python was given.
+
+    ValueError
+      None was given where Qt does not look for it.
+    """
+    from . import QMetaType
+    QMetaType._cuteMadeByQt(given, function, name, 'an iterator', empty)
+
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -544,14 +726,24 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     container : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  void QMetaContainer::clear(void *container) const
     container = self._memoryOf(container, None, True)
+    self._cuteContainer(container, 'QMetaContainer::clear')
     self.uglySide.call('ritual_ZNK14QMetaContainer5clearEPv', container[0])
 
   @overload(object)
@@ -567,13 +759,22 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     iterator : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an iterator it made: only the address
+      Qt gave is taken there.
     """
     #  void QMetaContainer::destroyIterator(const void *iterator) const
     iterator = self._memoryOf(iterator, None, False)
+    self._cuteIterator(
+        iterator, 'QMetaContainer::destroyIterator', 'iterator', True)
     self.uglySide.call(
         'ritual_ZNK14QMetaContainer15destroyIteratorEPKv', iterator[0],
     )
@@ -590,22 +791,33 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     target : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
 
     source : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  void QMetaContainer::copyIterator(void *target, const void *source)
     #      const
     target = self._memoryOf(target, None, True)
     source = self._memoryOf(source, None, False)
+    self._cuteIterator(target, 'QMetaContainer::copyIterator', 'target')
+    self._cuteIterator(source, 'QMetaContainer::copyIterator', 'source')
     self.uglySide.call(
         'ritual_ZNK14QMetaContainer12copyIteratorEPvPKv',
         target[0], source[0],
@@ -624,18 +836,28 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     iterator : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
 
     step : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  void QMetaContainer::advanceIterator(void *iterator, qsizetype step)
     #      const
     iterator = self._memoryOf(iterator, None, True)
+    self._cuteIterator(iterator, 'QMetaContainer::advanceIterator')
     self.uglySide.call(
         'ritual_ZNK14QMetaContainer15advanceIteratorEPvx', iterator[0], step,
     )
@@ -653,13 +875,22 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     iterator : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'constBegin()' or
+      'constEnd()' gives one: Qt reads and changes it by code of its own
+      without a look, so memory of Python is refused. An int is passed on as
+      it is, as in C++. None is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an iterator it made: only the address
+      Qt gave is taken there.
     """
     #  void QMetaContainer::destroyConstIterator(const void *iterator) const
     iterator = self._memoryOf(iterator, None, False)
+    self._cuteIterator(
+        iterator, 'QMetaContainer::destroyConstIterator', 'iterator', True)
     self.uglySide.call(
         'ritual_ZNK14QMetaContainer20destroyConstIteratorEPKv', iterator[0],
     )
@@ -677,22 +908,33 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     target : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of an iterator Qt made, as an int, as 'constBegin()' or
+      'constEnd()' gives one: Qt reads and changes it by code of its own
+      without a look, so memory of Python is refused. An int is passed on as
+      it is, as in C++. None is refused: Qt reads there without a look.
 
     source : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'constBegin()' or
+      'constEnd()' gives one: Qt reads and changes it by code of its own
+      without a look, so memory of Python is refused. An int is passed on as
+      it is, as in C++. None is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  void QMetaContainer::copyConstIterator(void *target, const void
     #      *source) const
     target = self._memoryOf(target, None, True)
     source = self._memoryOf(source, None, False)
+    self._cuteIterator(target, 'QMetaContainer::copyConstIterator', 'target')
+    self._cuteIterator(source, 'QMetaContainer::copyConstIterator', 'source')
     self.uglySide.call(
         'ritual_ZNK14QMetaContainer17copyConstIteratorEPvPKv',
         target[0], source[0],
@@ -711,18 +953,28 @@ class QMetaContainer(CuteMixin, metaclass=MetaCute):
     ----------
 
     iterator : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of an iterator Qt made, as an int, as 'constBegin()' or
+      'constEnd()' gives one: Qt reads and changes it by code of its own
+      without a look, so memory of Python is refused. An int is passed on as
+      it is, as in C++. None is refused: Qt reads there without a look.
 
     step : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  void QMetaContainer::advanceConstIterator(void *iterator, qsizetype
     #      step) const
     iterator = self._memoryOf(iterator, None, True)
+    self._cuteIterator(iterator, 'QMetaContainer::advanceConstIterator')
     self.uglySide.call(
         'ritual_ZNK14QMetaContainer20advanceConstIteratorEPvx',
         iterator[0], step,

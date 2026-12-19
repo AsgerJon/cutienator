@@ -4,7 +4,9 @@ QDBusMetaType binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusmetatype.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbusmetatype.h, Qt 6.12.0. Changes made here are lost, save
+#  'marshall', 'demarshall', written by hand on 2026-12-19 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -140,14 +142,32 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
       own.
 
     data : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type 'id', without a look. For a
+      type of plain values (numbers, QPoint, QSize, a pointer...): any object
+      with the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QDBusMetaType::marshall(QDBusArgument &a0, QMetaType id, const
     #      void *data)
     data = CuteMixin._memoryOf(data, None, False)
+    id._cuteHeld(data, 'QDBusMetaType::marshall', 'data', False)
     return Rituals.callFrom(
         'QtDBus',
         'ritual_ZN13QDBusMetaType8marshallER13QDBusArgument9QMetaTypePKv',
@@ -175,15 +195,32 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
       own.
 
     data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as an object of the type 'id'.
+      For a type of plain values (numbers, QPoint, QSize, a pointer...): a
+      writable object with the buffer protocol, as a bytearray, a writable
+      memoryview or an array.array, of at least 'sizeOf()' bytes of the type;
+      a smaller one is refused. For a type Qt copies, moves and removes by
+      code of its own (QString, QList...), only the address of one Qt made is
+      taken, as an int ('QMetaType.create()' gives one), and memory of Python
+      is refused. An int is taken as an address and passed on as it is, as in
+      C++. None is refused: Qt writes there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QDBusMetaType::demarshall(const QDBusArgument &a0, QMetaType id,
     #      void *data)
     data = CuteMixin._memoryOf(data, None, True)
+    id._cuteHeld(data, 'QDBusMetaType::demarshall', 'data', False)
     return Rituals.callFrom(
         'QtDBus',
         'ritual_ZN13QDBusMetaType10demarshallERK13QDBusArgument9QMetaTypePv',

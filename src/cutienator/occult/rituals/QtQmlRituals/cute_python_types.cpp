@@ -244,3 +244,86 @@ int ritual_cute_register_script_singleton(
         return made ? *made : QJSValue();
       });
 }
+
+//  Lists of objects a class of Python offers QML, as a property of the
+//  type 'QQmlListProperty[Page]' (the ledger's P130, written by hand on
+//  2026-12-19, on his word of that day). The list is one of Python, which
+//  the getter of the property gives; QML reaches it through the struct Qt
+//  reads, whose six functions come to the function Python gives: 'asked'
+//  says what, 0 to append 'item', 1 to count, 2 for the object at 'index',
+//  3 to clear, 4 to replace the one at 'index' by 'item', 5 to remove the
+//  last; 'key' names the property in Python, 'object' the object it is of.
+//  It gives the count, or the address of the object, and else 0.
+typedef qintptr (*CutePythonList)(QObject *object, qintptr key, int asked,
+                                  qsizetype index, QObject *item);
+static std::atomic<CutePythonList> cutePythonList{nullptr};
+
+//  Sets the function Python gives for its lists; None as Python ends.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_set_python_list(void *function) {
+  cutePythonList = reinterpret_cast<CutePythonList>(function);
+}
+
+static qintptr cuteListAsk(QQmlListProperty<QObject> *list, int asked,
+                           qsizetype index, QObject *item) {
+  const CutePythonList call = cutePythonList.load();
+  if (!call)
+    return 0;
+  return call(list->object, reinterpret_cast<qintptr>(list->data), asked,
+              index, item);
+}
+
+static void cuteListAppend(QQmlListProperty<QObject> *list, QObject *item) {
+  cuteListAsk(list, 0, 0, item);
+}
+
+static qsizetype cuteListCount(QQmlListProperty<QObject> *list) {
+  return static_cast<qsizetype>(cuteListAsk(list, 1, 0, nullptr));
+}
+
+static QObject *cuteListAt(QQmlListProperty<QObject> *list,
+                           qsizetype index) {
+  return reinterpret_cast<QObject *>(cuteListAsk(list, 2, index, nullptr));
+}
+
+static void cuteListClear(QQmlListProperty<QObject> *list) {
+  cuteListAsk(list, 3, 0, nullptr);
+}
+
+static void cuteListReplace(QQmlListProperty<QObject> *list,
+                            qsizetype index, QObject *item) {
+  cuteListAsk(list, 4, index, item);
+}
+
+static void cuteListRemoveLast(QQmlListProperty<QObject> *list) {
+  cuteListAsk(list, 5, 0, nullptr);
+}
+
+//  Writes the struct of a list of Python into the place Qt reads a
+//  property into: 'object' is the object the property is of, 'key' the
+//  number of the property in Python.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_python_list(void *place, QObject *object, qintptr key) {
+  *static_cast<QQmlListProperty<QObject> *>(place) =
+      QQmlListProperty<QObject>(
+          object, reinterpret_cast<void *>(key), &cuteListAppend,
+          &cuteListCount, &cuteListAt, &cuteListClear, &cuteListReplace,
+          &cuteListRemoveLast);
+}
+
+//  Gives the number of the type 'QQmlListProperty<...>' of a class of
+//  Python by its method list, made and told to Qt now where it was not:
+//  a class may use it before the class it holds is registered.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_python_list_type(const QMetaObject *meta) {
+  return cutePairOf(meta).list.id();
+}
+
+//  Gives the number of Qt's own type 'QQmlListProperty<QObject>', told to
+//  Qt by its name now: QML looks the type of a property up by its name,
+//  and Qt tells none of its lists by name before something asks its
+//  number (2026-12-19, the ledger's P130).
+extern "C" Q_DECL_EXPORT
+int ritual_cute_object_list_type() {
+  return QMetaType::fromType<QQmlListProperty<QObject>>().id();
+}

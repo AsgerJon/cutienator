@@ -4,7 +4,9 @@ QMetaProperty binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost, save
+#  'readOnGadget', 'writeOnGadget', 'resetOnGadget', written by hand on
+#  2026-12-19 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -538,19 +540,41 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as the gadget, an object of the class of the property
+      (the type of 'enclosingMetaObject().metaType()'), without a look. For a
+      type of plain values (numbers, QPoint, QSize, a pointer...): any object
+      with the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
 
     Returns
     -------
 
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  QVariant QMetaProperty::readOnGadget(const void *gadget) const
     gadget = self._memoryOf(gadget, None, False)
+    owner = self.enclosingMetaObject()
+    if owner is not None:
+      owner.metaType()._cuteHeld(
+          gadget, 'QMetaProperty::readOnGadget', 'gadget')
     address = self.uglySide.call(
         'ritual_ZNK13QMetaProperty12readOnGadgetEPKv', gadget[0],
     )
@@ -568,19 +592,40 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt reads as the gadget, an object of the class of the property
+      (the type of 'enclosingMetaObject().metaType()'), without a look. For a
+      type of plain values (numbers, QPoint, QSize, a pointer...): any object
+      with the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
 
     value : QVariant
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaProperty::writeOnGadget(void *gadget, const QVariant &value)
     #      const
     gadget = self._memoryOf(gadget, None, True)
+    owner = self.enclosingMetaObject()
+    if owner is not None:
+      owner.metaType()._cuteHeld(
+          gadget, 'QMetaProperty::writeOnGadget', 'gadget')
     return self.uglySide.call(
         'ritual_ZNK13QMetaProperty13writeOnGadgetEPvRK8QVariant',
         gadget[0], self._valueOf(value),
@@ -597,14 +642,35 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt reads as the gadget, an object of the class of the property
+      (the type of 'enclosingMetaObject().metaType()'), without a look. For a
+      type of plain values (numbers, QPoint, QSize, a pointer...): any object
+      with the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaProperty::resetOnGadget(void *gadget) const
     gadget = self._memoryOf(gadget, None, True)
+    owner = self.enclosingMetaObject()
+    if owner is not None:
+      owner.metaType()._cuteHeld(
+          gadget, 'QMetaProperty::resetOnGadget', 'gadget')
     return self.uglySide.call(
         'ritual_ZNK13QMetaProperty13resetOnGadgetEPv', gadget[0],
     )

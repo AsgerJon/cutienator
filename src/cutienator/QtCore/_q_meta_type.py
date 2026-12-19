@@ -13,8 +13,11 @@ QMetaType binding of the Qt C++
 #  '_convertFunctionForQt', 'registerMutableViewFunction',
 #  '_viewFunctionForQt', '_heldFunctionFor', written by hand on 2026-12-12,
 #  and 'isRegistered', 'isValid', written by hand on 2026-12-17, and
-#  'fromType', '_findCuteHolder', written by hand on 2026-12-17, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'fromType', '_findCuteHolder', written by hand on 2026-12-17, and
+#  'create', 'destroy', 'construct', 'destruct', 'convert', 'view',
+#  'compare', 'equals', 'save', 'load', 'debugStream', '_cuteHeld',
+#  '_cuteMadeByQt', written by hand on 2026-12-19, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import builtins
@@ -404,11 +407,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
 
     copy : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address. May be left out, as in
-      Qt: it is then None.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt then makes an object of its own. May be left
+      out, as in Qt: it is then None.
 
     Returns
     -------
@@ -416,9 +424,22 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void *QMetaType::create(int type, const void *copy)
     copy = CuteMixin._memoryOf(copy, None, False)
+    QMetaType(type)._cuteHeld(copy, 'QMetaType::create', 'copy')
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType6createEiPKv', type, copy[0],
     )
@@ -435,11 +456,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     ----------
 
     copy : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address. May be left out, as in
-      Qt: it is then None.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt then makes an object of its own. May be left
+      out, as in Qt: it is then None.
 
     Returns
     -------
@@ -447,9 +473,22 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void *QMetaType::create(const void *copy) const
     copy = self._memoryOf(copy, None, False)
+    self._cuteHeld(copy, 'QMetaType::create', 'copy')
     return self.uglySide.call('ritual_ZNK9QMetaType6createEPKv', copy[0])
 
   @overload(int, object)
@@ -476,14 +515,22 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
 
     data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of an object Qt made, as an int, as 'create()' gives one:
+      Qt reads and changes it by code of its own without a look, so memory of
+      Python is refused. An int is passed on as it is, as in C++. None is
+      taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt removes an object it made: only the address
+      Qt gave is taken there.
     """
     #  void QMetaType::destroy(int type, void *data)
     data = CuteMixin._memoryOf(data, None, True)
+    QMetaType._cuteMadeByQt(
+        data, 'QMetaType::destroy', 'data', 'an object', True)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType7destroyEiPv', type, data[0],
     )
@@ -499,14 +546,22 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     ----------
 
     data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of an object Qt made, as an int, as 'create()' gives one:
+      Qt reads and changes it by code of its own without a look, so memory of
+      Python is refused. An int is passed on as it is, as in C++. None is
+      taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt removes an object it made: only the address
+      Qt gave is taken there.
     """
     #  void QMetaType::destroy(void *data) const
     data = self._memoryOf(data, None, True)
+    QMetaType._cuteMadeByQt(
+        data, 'QMetaType::destroy', 'data', 'an object', True)
     self.uglySide.call('ritual_ZNK9QMetaType7destroyEPv', data[0])
 
   @overload(int, object)
@@ -534,17 +589,26 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
 
     where : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as a new object of the type. For
+      a type of plain values (numbers, QPoint, QSize, a pointer...): a
+      writable object with the buffer protocol, as a bytearray, a writable
+      memoryview or an array.array, of at least 'sizeOf()' bytes of the type;
+      a smaller one is refused. For a type Qt copies, moves and removes by
+      code of its own (QString, QList...), only the address of one Qt made is
+      taken, as an int ('QMetaType.create()' gives one), and memory of Python
+      is refused. An int is taken as an address and passed on as it is, as in
+      C++. None is taken as no address: Qt looks for it.
 
     copy : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt then makes an object of its own.
 
     Returns
     -------
@@ -552,10 +616,25 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void *QMetaType::construct(int type, void *where, const void *copy)
     where = CuteMixin._memoryOf(where, None, True)
     copy = CuteMixin._memoryOf(copy, None, False)
+    kind = QMetaType(type)
+    kind._cuteHeld(where, 'QMetaType::construct', 'where')
+    kind._cuteHeld(copy, 'QMetaType::construct', 'copy')
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType9constructEiPvPKv',
         type, where[0], copy[0],
@@ -574,18 +653,27 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     ----------
 
     where : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as a new object of the type. For
+      a type of plain values (numbers, QPoint, QSize, a pointer...): a
+      writable object with the buffer protocol, as a bytearray, a writable
+      memoryview or an array.array, of at least 'sizeOf()' bytes of the type;
+      a smaller one is refused. For a type Qt copies, moves and removes by
+      code of its own (QString, QList...), only the address of one Qt made is
+      taken, as an int ('QMetaType.create()' gives one), and memory of Python
+      is refused. An int is taken as an address and passed on as it is, as in
+      C++. None is taken as no address: Qt looks for it.
 
     copy : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address. May be left out, as in
-      Qt: it is then None.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt then makes an object of its own. May be left
+      out, as in Qt: it is then None.
 
     Returns
     -------
@@ -593,10 +681,24 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void *QMetaType::construct(void *where, const void *copy) const
     where = self._memoryOf(where, None, True)
     copy = self._memoryOf(copy, None, False)
+    self._cuteHeld(where, 'QMetaType::construct', 'where')
+    self._cuteHeld(copy, 'QMetaType::construct', 'copy')
     return self.uglySide.call(
         'ritual_ZNK9QMetaType9constructEPvPKv', where[0], copy[0],
     )
@@ -626,14 +728,31 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
 
     where : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaType::destruct(int type, void *where)
     where = CuteMixin._memoryOf(where, None, True)
+    QMetaType(type)._cuteHeld(where, 'QMetaType::destruct', 'where')
     Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType8destructEiPv', type, where[0],
     )
@@ -649,14 +768,31 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     ----------
 
     data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaType::destruct(void *data) const
     data = self._memoryOf(data, None, True)
+    self._cuteHeld(data, 'QMetaType::destruct', 'data')
     self.uglySide.call('ritual_ZNK9QMetaType8destructEPv', data[0])
 
   @overload(int, object)
@@ -770,26 +906,50 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       own.
 
     from_ : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type it is converted from, without
+      a look. For a type of plain values (numbers, QPoint, QSize, a
+      pointer...): any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'sizeOf()' bytes
+      of the type; a smaller one is refused. For a type Qt copies, moves and
+      removes by code of its own (QString, QList...), only the address of one
+      Qt made is taken, as an int ('QMetaType.create()' gives one), and
+      memory of Python is refused. An int is taken as an address and passed
+      on as it is, as in C++. None is refused: Qt reads there without a look.
 
     toType : QMetaType
       Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
       own.
 
     to : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as an object of the type it is
+      converted to that is there. For a type of plain values (numbers,
+      QPoint, QSize, a pointer...): a writable object with the buffer
+      protocol, as a bytearray, a writable memoryview or an array.array, of
+      at least 'sizeOf()' bytes of the type; a smaller one is refused. For a
+      type Qt copies, moves and removes by code of its own (QString,
+      QList...), only the address of one Qt made is taken, as an int
+      ('QMetaType.create()' gives one), and memory of Python is refused. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused: Qt writes there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::convert(QMetaType fromType, const void *from,
     #      QMetaType toType, void *to)
     from_ = CuteMixin._memoryOf(from_, None, False)
     to = CuteMixin._memoryOf(to, None, True)
+    fromType._cuteHeld(from_, 'QMetaType::convert', 'from_', False)
+    toType._cuteHeld(to, 'QMetaType::convert', 'to', False)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType7convertES_PKvS_Pv',
         CuteMixin._valueOf(fromType), from_[0], CuteMixin._valueOf(toType),
@@ -814,28 +974,54 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     ----------
 
     from_ : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type it is converted from, without
+      a look. For a type of plain values (numbers, QPoint, QSize, a
+      pointer...): any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 'sizeOf()' bytes
+      of the type; a smaller one is refused. For a type Qt copies, moves and
+      removes by code of its own (QString, QList...), only the address of one
+      Qt made is taken, as an int ('QMetaType.create()' gives one), and
+      memory of Python is refused. An int is taken as an address and passed
+      on as it is, as in C++. None is refused: Qt reads there without a look.
 
     fromTypeId : int
       Passed on as it is.
 
     to : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as an object of the type it is
+      converted to that is there. For a type of plain values (numbers,
+      QPoint, QSize, a pointer...): a writable object with the buffer
+      protocol, as a bytearray, a writable memoryview or an array.array, of
+      at least 'sizeOf()' bytes of the type; a smaller one is refused. For a
+      type Qt copies, moves and removes by code of its own (QString,
+      QList...), only the address of one Qt made is taken, as an int
+      ('QMetaType.create()' gives one), and memory of Python is refused. An
+      int is taken as an address and passed on as it is, as in C++. None is
+      refused: Qt writes there without a look.
 
     toTypeId : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::convert(const void *from, int fromTypeId, void *to,
     #      int toTypeId)
     from_ = CuteMixin._memoryOf(from_, None, False)
     to = CuteMixin._memoryOf(to, None, True)
+    fromKind = QMetaType(fromTypeId)
+    toKind = QMetaType(toTypeId)
+    fromKind._cuteHeld(from_, 'QMetaType::convert', 'from_', False)
+    toKind._cuteHeld(to, 'QMetaType::convert', 'to', False)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType7convertEPKviPvi',
         from_[0], fromTypeId, to[0], toTypeId,
@@ -889,27 +1075,50 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       own.
 
     from_ : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt reads as an object of 'fromType', without a look. For a type
+      of plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
 
     toType : QMetaType
       Passed on as a value: Qt reads the C++ QMetaType, which stays Python's
       own.
 
     to : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as a view, an object of
+      'toType'. For a type of plain values (numbers, QPoint, QSize, a
+      pointer...): a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least
+      'sizeOf()' bytes of the type; a smaller one is refused. For a type Qt
+      copies, moves and removes by code of its own (QString, QList...), only
+      the address of one Qt made is taken, as an int ('QMetaType.create()'
+      gives one), and memory of Python is refused. An int is taken as an
+      address and passed on as it is, as in C++. None is refused: Qt writes
+      there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::view(QMetaType fromType, void *from, QMetaType toType,
     #      void *to)
     from_ = CuteMixin._memoryOf(from_, None, True)
     to = CuteMixin._memoryOf(to, None, True)
+    fromType._cuteHeld(from_, 'QMetaType::view', 'from_', False)
+    toType._cuteHeld(to, 'QMetaType::view', 'to', False)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType4viewES_PvS_S0_',
         CuteMixin._valueOf(fromType), from_[0], CuteMixin._valueOf(toType),
@@ -1271,16 +1480,26 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     ----------
 
     lhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
 
     rhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
 
     Returns
     -------
@@ -1288,11 +1507,25 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     QPartialOrdering
       A new cute QPartialOrdering around the copy Qt gave back. Python owns
       it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  QPartialOrdering QMetaType::compare(const void *lhs, const void *rhs)
     #      const
     lhs = self._memoryOf(lhs, None, False)
     rhs = self._memoryOf(rhs, None, False)
+    self._cuteHeld(lhs, 'QMetaType::compare', 'lhs')
+    self._cuteHeld(rhs, 'QMetaType::compare', 'rhs')
     address = self.uglySide.call(
         'ritual_ZNK9QMetaType7compareEPKvS1_', lhs[0], rhs[0],
     )
@@ -1312,16 +1545,26 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     ----------
 
     lhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
 
     rhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
 
     typeId : int
       Passed on as it is.
@@ -1331,11 +1574,26 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
 
     Tuple[bool, int]
       What Qt gave back. Then what Qt left in 'result'.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::compare(const void *lhs, const void *rhs, int typeId,
     #      int *result)
     lhs = CuteMixin._memoryOf(lhs, None, False)
     rhs = CuteMixin._memoryOf(rhs, None, False)
+    kind = QMetaType(typeId)
+    kind._cuteHeld(lhs, 'QMetaType::compare', 'lhs')
+    kind._cuteHeld(rhs, 'QMetaType::compare', 'rhs')
     result = ctypes.c_int()
     given = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType7compareEPKvS1_iPi',
@@ -1365,20 +1623,44 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     ----------
 
     lhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
 
     rhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::equals(const void *lhs, const void *rhs) const
     lhs = self._memoryOf(lhs, None, False)
     rhs = self._memoryOf(rhs, None, False)
+    self._cuteHeld(lhs, 'QMetaType::equals', 'lhs')
+    self._cuteHeld(rhs, 'QMetaType::equals', 'rhs')
     return self.uglySide.call(
         'ritual_ZNK9QMetaType6equalsEPKvS1_', lhs[0], rhs[0],
     )
@@ -1396,16 +1678,26 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     ----------
 
     lhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
 
     rhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
 
     typeId : int
       Passed on as it is.
@@ -1415,11 +1707,26 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
 
     Tuple[bool, int]
       What Qt gave back. Then what Qt left in 'result'.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::equals(const void *lhs, const void *rhs, int typeId,
     #      int *result)
     lhs = CuteMixin._memoryOf(lhs, None, False)
     rhs = CuteMixin._memoryOf(rhs, None, False)
+    kind = QMetaType(typeId)
+    kind._cuteHeld(lhs, 'QMetaType::equals', 'lhs')
+    kind._cuteHeld(rhs, 'QMetaType::equals', 'rhs')
     result = ctypes.c_int()
     given = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType6equalsEPKvS1_iPi',
@@ -1511,13 +1818,31 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
 
     data : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::save(QDataStream &stream, const void *data) const
     data = self._memoryOf(data, None, False)
+    self._cuteHeld(data, 'QMetaType::save', 'data')
     return self.uglySide.call(
         'ritual_ZNK9QMetaType4saveER11QDataStreamPKv',
         self._addressOf(stream), data[0],
@@ -1543,13 +1868,31 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
 
     data : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::save(QDataStream &stream, int type, const void *data)
     data = CuteMixin._memoryOf(data, None, False)
+    QMetaType(type)._cuteHeld(data, 'QMetaType::save', 'data')
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType4saveER11QDataStreamiPKv',
         CuteMixin._addressOf(stream), type, data[0],
@@ -1580,14 +1923,31 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
 
     data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as an object of the type. For a
+      type of plain values (numbers, QPoint, QSize, a pointer...): a writable
+      object with the buffer protocol, as a bytearray, a writable memoryview
+      or an array.array, of at least 'sizeOf()' bytes of the type; a smaller
+      one is refused. For a type Qt copies, moves and removes by code of its
+      own (QString, QList...), only the address of one Qt made is taken, as
+      an int ('QMetaType.create()' gives one), and memory of Python is
+      refused. An int is taken as an address and passed on as it is, as in
+      C++. None is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::load(QDataStream &stream, void *data) const
     data = self._memoryOf(data, None, True)
+    self._cuteHeld(data, 'QMetaType::load', 'data')
     return self.uglySide.call(
         'ritual_ZNK9QMetaType4loadER11QDataStreamPv',
         self._addressOf(stream), data[0],
@@ -1613,14 +1973,31 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
 
     data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as an object of the type. For a
+      type of plain values (numbers, QPoint, QSize, a pointer...): a writable
+      object with the buffer protocol, as a bytearray, a writable memoryview
+      or an array.array, of at least 'sizeOf()' bytes of the type; a smaller
+      one is refused. For a type Qt copies, moves and removes by code of its
+      own (QString, QList...), only the address of one Qt made is taken, as
+      an int ('QMetaType.create()' gives one), and memory of Python is
+      refused. An int is taken as an address and passed on as it is, as in
+      C++. None is taken as no address: Qt looks for it.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::load(QDataStream &stream, int type, void *data)
     data = CuteMixin._memoryOf(data, None, True)
+    QMetaType(type)._cuteHeld(data, 'QMetaType::load', 'data')
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType4loadER11QDataStreamiPv',
         CuteMixin._addressOf(stream), type, data[0],
@@ -1892,6 +2269,147 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _cuteHeld(
+      self,
+      given: Tuple[Optional[int], Any],
+      function: str,
+      name: str,
+      empty: bool = True,
+  ) -> None:
+    """
+    Looks whether what a function hands Qt as an object of this type can
+    be one: Qt reads or writes it there without a look. Of a type holding
+    addresses Qt alone makes (as QString or QList, which Qt copies, moves
+    and removes by code of its own), memory of Python is no such object:
+    only an address Qt gave is taken there. Memory of Python for a type of
+    plain values holds at least 'sizeOf()' bytes; a pointer, as
+    'QObject*', is one, as the address in it is the program's word, as an
+    int is. An address given as an int is the program's word, as in C++.
+    Written by hand on 2026-12-19 (the ledger's P186), on his word:
+    "trusting only addresses from Qt".
+
+    Parameters
+    ----------
+
+    given : Tuple[Optional[int], Any]
+      What '_memoryOf' gave: the address, and what holds the memory.
+
+    function : str
+      The function of Qt, as 'QMetaType::create', for the words of the
+      error.
+
+    name : str
+      The name of the parameter, for the words of the error.
+
+    empty : bool
+      Whether Qt looks for None, no address, itself; otherwise it reads or
+      writes there without a look, and None is refused.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python for a type holding addresses Qt alone makes, or for
+      a type Qt does not know.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where
+      Qt reads or writes without a look.
+    """
+    address, made = given
+    if made is None:
+      if address is not None or empty:
+        return
+      infoSpec = """Qt's '%s' reads or writes '%s' without a look, and
+      None was given: hand it the address of an object."""
+      raise ValueError(' '.join((infoSpec % (function, name)).split()))
+    if not self.isValid() or self.sizeOf() <= 0:
+      infoSpec = """Qt's '%s' takes '%s' as an object of a type Qt does
+      not know, so what it reads there cannot be looked at: hand it an
+      address as an int."""
+      raise TypeError(' '.join((infoSpec % (function, name)).split()))
+    flag = QMetaType.TypeFlag
+    flags = self.flags()
+    for each in (flag.NeedsDestruction, flag.NeedsCopyConstruction,
+                 flag.NeedsMoveConstruction):
+      if each in flags:
+        infoSpec = """Qt's '%s' takes '%s' as a '%s', which holds
+        addresses Qt alone makes, and memory of Python is no such object:
+        hand it the address of one Qt made, as an int, as
+        'QMetaType.create()' gives."""
+        info = infoSpec % (function, name, self.name())
+        raise TypeError(' '.join(info.split()))
+    if isinstance(made, bytes):
+      size = len(made)
+    else:
+      size = ctypes.sizeof(made)
+    need = self.sizeOf()
+    if size >= need:
+      return
+    infoSpec = """Qt's '%s' reads or writes '%s' as a '%s' of %d bytes
+    without a look, and the memory holds %d: hand it as much."""
+    info = infoSpec % (function, name, self.name(), need, size)
+    raise ValueError(' '.join(info.split()))
+
+  @staticmethod
+  def _cuteMadeByQt(
+      given: Tuple[Optional[int], Any],
+      function: str,
+      name: str,
+      what: str,
+      empty: bool = False,
+  ) -> None:
+    """
+    Looks whether what a function hands Qt as an object Qt made, as a
+    container, an iterator or an object Qt is to remove, is an address: Qt
+    reads, changes or removes it by code of its own without a look, so
+    only an address Qt gave is taken there, and memory of Python is
+    refused. An address given as an int is the program's word, as in C++.
+    Written by hand on 2026-12-19 (the ledger's P186), on his word:
+    "trusting only addresses from Qt".
+
+    Parameters
+    ----------
+
+    given : Tuple[Optional[int], Any]
+      What '_memoryOf' gave: the address, and what holds the memory.
+
+    function : str
+      The function of Qt, as 'QMetaContainer::size', for the words of the
+      error.
+
+    name : str
+      The name of the parameter, for the words of the error.
+
+    what : str
+      What Qt takes there, as 'a container', for the words of the error.
+
+    empty : bool
+      Whether Qt looks for None, no address, itself; otherwise it reads
+      there without a look, and None is refused.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python was given.
+
+    ValueError
+      None is given where Qt reads without a look.
+    """
+    address, made = given
+    if made is not None:
+      infoSpec = """Qt's '%s' takes '%s' as %s Qt made, and memory of
+      Python is none: hand it the address Qt gave for it, as an int."""
+      info = infoSpec % (function, name, what)
+      raise TypeError(' '.join(info.split()))
+    if address is None and not empty:
+      infoSpec = """Qt's '%s' reads '%s' as %s without a look, and None
+      was given: hand it the address Qt gave for one."""
+      info = infoSpec % (function, name, what)
+      raise ValueError(' '.join(info.split()))
+
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1932,13 +2450,31 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
 
     rhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::debugStream(QDebug &dbg, const void *rhs)
     rhs = self._memoryOf(rhs, None, False)
+    self._cuteHeld(rhs, 'QMetaType::debugStream', 'rhs', False)
     return self.uglySide.call(
         'ritual_ZN9QMetaType11debugStreamER6QDebugPKv',
         self._addressOf(dbg), rhs[0],
@@ -1961,16 +2497,34 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
 
     rhs : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as an object of the type, without a look. For a type of
+      plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
 
     typeId : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaType::debugStream(QDebug &dbg, const void *rhs, int typeId)
     rhs = CuteMixin._memoryOf(rhs, None, False)
+    QMetaType(typeId)._cuteHeld(rhs, 'QMetaType::debugStream', 'rhs', False)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMetaType11debugStreamER6QDebugPKvi',
         CuteMixin._addressOf(dbg), rhs[0], typeId,

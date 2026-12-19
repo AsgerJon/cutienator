@@ -6,10 +6,16 @@ QQmlListProperty binding of the Qt C++
 #  Written by hand on 2026-12-07, whole, from QtQml/qqmllist.h, Qt 6.12.0:
 #  Qt's QQmlListProperty is a pattern for classes, which no class run
 #  writes a file of. Its rituals are in the ritual file written by hand
-#  the same day, QtQmlRituals/q_qml_list_property.cpp. Kept by hand; see
+#  the same day, QtQmlRituals/q_qml_list_property.cpp. On 2026-12-19 by
+#  hand: '__class_getitem__', '_cuteGiveList', '_cuteListCall' (the
+#  ledger's P130), the list a class of a program offers QML, with rituals in
+#  QtQmlRituals/cute_python_types.cpp, and '_cuteFromVariant', a list a
+#  QVariant holds. Kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import atexit
+import ctypes
 import operator
 import weakref
 from typing import TYPE_CHECKING
@@ -21,7 +27,7 @@ from ..occult import Rituals, Ugly
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Iterator, Optional
+  from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple
 
 
 class QQmlListProperty(CuteMixin, metaclass=MetaCute):
@@ -63,7 +69,9 @@ class QQmlListProperty(CuteMixin, metaclass=MetaCute):
 
   - Qt's constructors: Python makes no QQmlListProperty. Each is given
     by the function of the class it belongs to, as
-    'QQuickItem.transform()'.
+    'QQuickItem.transform()'. A class of a program offers QML a list of
+    its own by a property of the type 'QQmlListProperty[Page]' over a
+    getter giving a list of Python; see '__class_getitem__'.
   - Qt's 'void *data', the address the object keeps its list at, which
     only the object's own functions read.
   - Qt's template 'toList<List>()': 'list(prop)' gives a list of Python
@@ -133,6 +141,14 @@ class QQmlListProperty(CuteMixin, metaclass=MetaCute):
   #  before Qt's 'append', 'clear', 'replace' and 'removeLast', to refuse
   #  a call Qt's own function would crash on; see '_cuteListOf'.
   __list_guard__ = None  # type: Optional[Callable]
+  #  The type 'QQmlListProperty[Page]' of each class of objects, made once.
+  __list_types__ = {}  # type: Dict[type, type]
+  #  Each property of a program that is a list QML fills, as its name and
+  #  the class of its objects, by the number its struct holds.
+  __python_lists__ = []  # type: List[Tuple[str, type]]
+  __python_list_keys__ = {}  # type: Dict[Tuple[str, type], int]
+  #  The function of C++ the structs of those lists come back to.
+  __python_list_function__ = None  # type: Any
 
   #  Public Variables
 
@@ -314,6 +330,90 @@ class QQmlListProperty(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @classmethod
+  def __class_getitem__(cls, element: Any) -> type:
+    """
+    Gives the type of a property of a class of a program that is a list of
+    objects QML fills, as 'Q_PROPERTY(QQmlListProperty<Page> pages READ
+    pages)' declares one in C++:
+
+      class Book(QObject):
+        @Property(QQmlListProperty[Page])
+        def pages(self) -> list:
+          return self._pages
+
+    The getter gives a list of Python, which QML reads and changes through
+    the struct Qt is handed: 'Book { pages: [Page {}, Page {}] }', and
+    with the class info 'DefaultProperty' naming it, 'Book { Page {} Page
+    {} }'. Python reads the same list: 'book.pages'. QML changes it
+    through Qt's functions alone, so the property has no setter for QML.
+    Written by hand on 2026-12-19 (the ledger's P130), on his word of that
+    day.
+
+    Parameters
+    ----------
+
+    element : Any
+      The class of the objects the list holds: a class of a program built
+      on QObject, as 'Page', or QObject itself, for objects of any class.
+      Another class of Qt is refused: Qt names the type of its list inside
+      its own code alone, as 'QQmlListProperty<QQuickItem>', where QML
+      cannot find it by its name.
+
+    Returns
+    -------
+
+    type
+      The type a 'Property' is declared with, the same for one class.
+
+    Raises
+    ------
+
+    TypeException
+      'element' is no class built on QObject.
+
+    TypeError
+      'element' is a class of Qt other than QObject.
+    """
+    made = cls.__list_types__.get(element, None)
+    if made is not None:
+      return made
+    if not (isinstance(element, type) and issubclass(element, QObject)):
+      raise TypeException('element', element, type)
+    if element is QObject:
+      number = Rituals.callFrom('QtQml', 'ritual_cute_object_list_type')
+      name = 'QQmlListProperty<QObject>' if number else ''
+    elif '__qt_class__' in vars(element):
+      infoSpec = """QML cannot be told of a list of '%s': Qt names the
+      type of such a list inside its own code alone, and QML finds the
+      type of a property by its name. Declare it as
+      'QQmlListProperty[QObject]', which takes every object, or of a class
+      of your own built on '%s'."""
+      info = infoSpec % (element.__name__, element.__name__)
+      raise TypeError(' '.join(info.split()))
+    else:
+      from ..cute import Signal
+      from ..QtCore import QMetaType
+      number = Rituals.callFrom(
+          'QtQml', 'ritual_cute_python_list_type',
+          Signal._findClassList(element)[0])
+      name = QMetaType(number).name()
+
+    def give(args: int, address: int, owner: Any, field: str) -> None:
+      """Gives Qt the struct of the list the property reads."""
+      cls._cuteGiveList(args, address, owner, field, element)
+
+    shown = 'QQmlListProperty[%s]' % element.__name__
+    made = type(shown, (), {
+        '__qt_class__': name, '__qml_list_of__': element,
+        '__give_qml_list__': staticmethod(give),
+        '__module__': cls.__module__, '__qualname__': shown,
+        '__doc__': 'A list of %s objects QML fills; see '
+                   "'QQmlListProperty.__class_getitem__'." % (
+                       element.__name__)})
+    cls.__list_types__[element] = made
+    return made
+
   def __len__(self) -> int:
     """Gives how many objects the list holds; see 'count'."""
     return self.count()
@@ -458,6 +558,125 @@ class QQmlListProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteFromVariant(cls, box: Any) -> QQmlListProperty:
+    """
+    Gives a new QQmlListProperty around a copy of the struct a QVariant
+    holds, as the value of 'property list<Page> many' of QML is read:
+    'made.property('many').value()'. Its objects are read as QObject,
+    each as the cute class of what it is. Written by hand on 2026-12-19
+    (the ledger's P130).
+    """
+    address = Rituals.callFrom(
+        'QtQml', 'ritual_cute_qml_list_property_copy', box.constData())
+    owner = QObject._cuteAt(Rituals.callFrom(
+        'QtQml', 'ritual_cute_qml_list_property_object', address))
+    return cls._cuteListOf(address, owner, QObject, 'QtQml',
+                           'ritual_cute_qml_list_property_drop')
+
+  @classmethod
+  def _cuteGiveList(cls, args: int, address: int, owner: Any, field: str,
+                    element: type) -> None:
+    """
+    Writes the struct of a list of a property of a program into the place
+    Qt reads the property into: its object at 'address', and the number
+    of the property, by which each of its six functions comes back to
+    '_cuteListCall'. Written by hand on 2026-12-19 (the ledger's P130).
+
+    Raises
+    ------
+
+    TypeError
+      The getter of the property gives no list.
+    """
+    held = getattr(owner, field)
+    if not isinstance(held, list):
+      infoSpec = """The property '%s' of '%s' is a list QML fills, and its
+      getter gave %r, no list."""
+      info = infoSpec % (field, type(owner).__name__, held)
+      raise TypeError(' '.join(info.split()))
+    key = cls.__python_list_keys__.get((field, element), None)
+    if key is None:
+      key = len(cls.__python_lists__)
+      cls.__python_lists__.append((field, element))
+      cls.__python_list_keys__[(field, element)] = key
+    if cls.__python_list_function__ is None:
+      callType = ctypes.CFUNCTYPE(
+          ctypes.c_longlong, ctypes.c_void_p, ctypes.c_longlong,
+          ctypes.c_int, ctypes.c_longlong, ctypes.c_void_p)
+      function = callType(cls._cuteListCall)
+      type.__setattr__(cls, '__python_list_function__', function)
+      Rituals.callFrom(
+          'QtQml', 'ritual_cute_set_python_list',
+          ctypes.cast(function, ctypes.c_void_p).value)
+      #  As Python ends, the lists QML still reads reach nothing.
+      atexit.register(
+          Rituals.callFrom, 'QtQml', 'ritual_cute_set_python_list', None)
+    place = ctypes.c_void_p.from_address(args).value
+    Rituals.callFrom('QtQml', 'ritual_cute_python_list', place, address,
+                     key)
+
+  @classmethod
+  def _cuteListCall(cls, address: Optional[int], key: int, asked: int,
+                    index: int, item: Optional[int]) -> int:
+    """
+    Does for Qt what a function of the struct of a list of a program
+    asks, on the list the getter of the property gives: 'asked' is 0 to
+    append the object at 'item', 1 to count, 2 for the address of the
+    object at 'index', 3 to clear, 4 to put the object at 'item' in the
+    place 'index', 5 to remove the last. It gives the count or the
+    address, else 0; a place outside the list reaches nothing. What is
+    raised is kept by 'Rituals.keepException', which raises it where
+    Python was; while an exception is kept nothing is done. Written by
+    hand on 2026-12-19 (the ledger's P130).
+    """
+    try:
+      if Rituals.hasKeptException():
+        return 0
+      field, element = cls.__python_lists__[key]
+      owner = QObject._cuteAt(address)
+      held = getattr(owner, field)
+      if not isinstance(held, list):
+        infoSpec = """The property '%s' of '%s' is a list QML fills, and
+        its getter gave %r, no list."""
+        info = infoSpec % (field, type(owner).__name__, held)
+        raise TypeError(' '.join(info.split()))
+      if asked == 1:
+        return len(held)
+      if asked == 2:
+        if not 0 <= index < len(held) or held[index] is None:
+          return 0
+        found = held[index]
+        if not isinstance(found, QObject):
+          infoSpec = """The list '%s' of '%s' holds %r, which QML cannot
+          read: it holds objects of '%s'."""
+          info = infoSpec % (field, type(owner).__name__, found,
+                             element.__name__)
+          raise TypeError(' '.join(info.split()))
+        return found._addressAs('QObject')
+      if asked == 3:
+        held.clear()
+        return 0
+      if asked == 5:
+        if held:
+          held.pop()
+        return 0
+      value = None if not item else QObject._cuteAt(item)
+      if value is not None and not isinstance(value, element):
+        infoSpec = """The list '%s' of '%s' holds objects of '%s', and QML
+        handed it %r."""
+        info = infoSpec % (field, type(owner).__name__, element.__name__,
+                           value)
+        raise TypeError(' '.join(info.split()))
+      if asked == 0:
+        held.append(value)
+      elif asked == 4 and 0 <= index < len(held):
+        held[index] = value
+      return 0
+    except BaseException as exception:
+      Rituals.keepException(exception)
+      return 0
 
   def _listAddress(self) -> int:
     """Gives the address of the struct, after making sure Qt has not

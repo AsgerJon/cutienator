@@ -236,7 +236,11 @@ static QMetaObject *cuteMakeClassMeta(const QMetaObject *superClass,
     const QByteArray head = tab < 0 ? line : line.left(tab);
     const QByteArray tail = tab < 0 ? QByteArray() : line.mid(tab + 1);
     if (head.startsWith('2')) {
-      builder.addSignal(head.mid(1));
+      QMetaMethodBuilder signal = builder.addSignal(head.mid(1));
+      //  The names of its arguments, as 'Signal(int, arguments=[...])'
+      //  gives them (2026-12-19, the ledger's P130).
+      if (!tail.isEmpty())
+        signal.setParameterNames(tail.split(','));
     } else if (head.startsWith('1')) {
       QMetaMethodBuilder slot = builder.addSlot(head.mid(1));
       if (!tail.isEmpty())
@@ -255,8 +259,10 @@ static QMetaObject *cuteMakeClassMeta(const QMetaObject *superClass,
 //  class of Python adds, as Qt's QMetaObjectBuilder makes one: its class
 //  name and one line for each method, its normalized signature after
 //  its code as Qt's SIGNAL and SLOT write it: "2derp(int)" for a
-//  signal, "1onChanged(QString)" for a slot, and for a slot giving a
-//  value the name of its type after a tab, "1volume()\tqlonglong". A
+//  signal, with the names of its arguments after a tab where it has them,
+//  "2turned(int)\tnumber", "1onChanged(QString)" for a slot, and for a
+//  slot giving a value the name of its type after a tab,
+//  "1volume()\tqlonglong". A
 //  line "c" names a class info, as Q_CLASSINFO does, its value after a
 //  tab: "cD-Bus Interface\torg.example.Player". A line "p" names a
 //  property; see 'cuteAddProperty'. The signals come first,

@@ -4,10 +4,11 @@ QtMetaContainerPrivate::Sequence binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmetasequence.h, Qt 6.12.0. Changes made here are lost,
-#  save 'begin', 'constBegin', 'constEnd', 'end', 'mutableBegin',
-#  'mutableEnd', '_ownConstIterator', '_ownIterator', written by hand on
-#  2026-12-05 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  QtCore/qmetasequence.h, Qt 6.12.0. Changes made here are lost, save
+#  'begin', 'constBegin', 'constEnd', 'end', 'mutableBegin', 'mutableEnd',
+#  '_ownConstIterator', '_ownIterator', written by hand on 2026-12-05, and
+#  '__init__', written by hand on 2026-12-19, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -348,15 +349,29 @@ class Sequence(CuteMixin, metaclass=MetaCute):
       own.
 
     iterable : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made:
+      only the address Qt gave is taken there.
+
+    ValueError
+      None is given where Qt reads it without a look.
     """
     #  QtMetaContainerPrivate::Sequence::Sequence(const QMetaSequence
     #      &metaSequence, QMetaType metaType, void *iterable)
     iterable = self._memoryOf(iterable, None, True)
+    from .. import QMetaType
+    QMetaType._cuteMadeByQt(
+        iterable,
+        'QtMetaContainerPrivate::Sequence::Sequence',
+        'iterable', 'a container')
     self._noteCreation(Sequence, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN22QtMetaContainerPrivate8SequenceC1ERK13QMetaSequence9QMe'

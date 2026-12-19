@@ -141,3 +141,18 @@ bool ritual_cute_qml_list_property_equals(
     const QQmlListProperty<QObject> *other) {
   return *self == *other;
 }
+
+//  Written by hand on 2026-12-19 (the ledger's P130): a copy of the struct
+//  a QVariant holds, as the value of 'property list<Page> many' of QML
+//  reads, which Python owns and removes by the ritual below.
+extern "C" Q_DECL_EXPORT
+QQmlListProperty<QObject> *ritual_cute_qml_list_property_copy(
+    const QQmlListProperty<QObject> *held) {
+  return new QQmlListProperty<QObject>(*held);
+}
+
+//  Written by hand on 2026-12-19: removes a copy the ritual above made.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_qml_list_property_drop(QQmlListProperty<QObject> *self) {
+  delete self;
+}

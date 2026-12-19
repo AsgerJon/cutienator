@@ -1319,11 +1319,16 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as the gadget, an object of the
+      class of the method (the type of 'enclosingMetaObject().metaType()').
+      For a type of plain values (numbers, QPoint, QSize, a pointer...): a
+      writable object with the buffer protocol, as a bytearray, a writable
+      memoryview or an array.array, of at least 'sizeOf()' bytes of the type;
+      a smaller one is refused. For a type Qt copies, moves and removes by
+      code of its own (QString, QList...), only the address of one Qt made is
+      taken, as an int ('QMetaType.create()' gives one), and memory of Python
+      is refused. An int is taken as an address and passed on as it is, as in
+      C++. None is taken as no address: Qt looks for it.
 
     returnValue : QGenericReturnArgument
       Passed on as a value: Qt reads the C++ QGenericReturnArgument, which
@@ -1368,6 +1373,18 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     val9 : QGenericArgument
       Passed on as a value: Qt reads the C++ QGenericArgument, which stays
       Python's own.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaMethod::invokeOnGadget(void *gadget, QGenericReturnArgument
     #      returnValue, QGenericArgument val0, QGenericArgument val1,
@@ -1376,6 +1393,10 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     #      QGenericArgument val7, QGenericArgument val8, QGenericArgument
     #      val9) const
     gadget = self._memoryOf(gadget, None, True)
+    owner = self.enclosingMetaObject()
+    if owner is not None:
+      owner.metaType()._cuteHeld(
+          gadget, 'QMetaMethod::invokeOnGadget', 'gadget')
     return self.uglySide.call(
         'ritual_ZNK11QMetaMethod14invokeOnGadgetEPv22QGenericReturnArgument'
         '16QGenericArgumentS2_S2_S2_S2_S2_S2_S2_S2_S2_',
@@ -1417,11 +1438,16 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as the gadget, an object of the
+      class of the method (the type of 'enclosingMetaObject().metaType()').
+      For a type of plain values (numbers, QPoint, QSize, a pointer...): a
+      writable object with the buffer protocol, as a bytearray, a writable
+      memoryview or an array.array, of at least 'sizeOf()' bytes of the type;
+      a smaller one is refused. For a type Qt copies, moves and removes by
+      code of its own (QString, QList...), only the address of one Qt made is
+      taken, as an int ('QMetaType.create()' gives one), and memory of Python
+      is refused. An int is taken as an address and passed on as it is, as in
+      C++. None is taken as no address: Qt looks for it.
 
     val0 : QGenericArgument
       Passed on as a value: Qt reads the C++ QGenericArgument, which stays
@@ -1462,6 +1488,18 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     val9 : QGenericArgument
       Passed on as a value: Qt reads the C++ QGenericArgument, which stays
       Python's own.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes an object of a type it copies, moves
+      and removes by code of its own, or of a type Qt does not know: only an
+      address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaMethod::invokeOnGadget(void *gadget, QGenericArgument val0,
     #      QGenericArgument val1, QGenericArgument val2, QGenericArgument
@@ -1469,6 +1507,10 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     #      QGenericArgument val6, QGenericArgument val7, QGenericArgument
     #      val8, QGenericArgument val9) const
     gadget = self._memoryOf(gadget, None, True)
+    owner = self.enclosingMetaObject()
+    if owner is not None:
+      owner.metaType()._cuteHeld(
+          gadget, 'QMetaMethod::invokeOnGadget', 'gadget')
     return self.uglySide.call(
         'ritual_ZNK11QMetaMethod14invokeOnGadgetEPv16QGenericArgumentS1_S1_'
         'S1_S1_S1_S1_S1_S1_S1_',
@@ -1541,12 +1583,21 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     ------
 
     TypeError
-      It is a cute object of a class the method does not belong to.
+      It is a cute object of a class the method does not belong to, or
+      memory of Python where the class holds addresses (only an address
+      Qt gave is taken there).
+
+    ValueError
+      The memory holds fewer bytes than the class.
     """
     from . import QMetaObject, QObject
     owner = self.enclosingMetaObject()
     if not isinstance(gadget, CuteMixin):
-      return self._memoryOf(gadget, None, True)
+      held = self._memoryOf(gadget, None, True)
+      if owner is not None:
+        owner.metaType()._cuteHeld(
+            held, 'QMetaMethod::invokeOnGadget', 'gadget')
+      return held
     if owner is None:
       #  A QMetaMethod of nothing: Qt gives False, whatever lies there.
       return gadget.uglySide.getAddress(), gadget

@@ -71,11 +71,13 @@ class PythonTypes:
 
   @classmethod
   def register(cls, type_: type, uri: str, versionMajor: int,
-               versionMinor: int, qmlName: str,
+               versionMinor: int, qmlName: Optional[str],
                reason: Optional[str] = None) -> int:
     """
     Has a class be a type of QML, one QML makes objects of, or, with a
-    reason, one it does not.
+    reason, one it does not; with no name and no reason, one QML knows by
+    no name, as 'qmlRegisterAnonymousType' (2026-12-19, the ledger's
+    P130).
 
     Raises
     ------
@@ -92,7 +94,8 @@ class PythonTypes:
     ValueError
       Qt takes no type of that name there.
     """
-    cls.checkName(versionMajor, versionMinor, qmlName)
+    cls.checkName(versionMajor, versionMinor,
+                  'Anonymous' if qmlName is None else qmlName)
     meta = cls._checkClass(type_)
     place, size, status = None, 0, ctypes.c_int(-1)
     if reason is None:
@@ -113,7 +116,8 @@ class PythonTypes:
         'QtQml', 'ritual_cute_register_python_type', meta,
         cls._hold(type_, None), place, size, status.value,
         CuteMixin._bytesOf(uri), versionMajor, versionMinor,
-        CuteMixin._bytesOf(qmlName), reason or ''), uri, qmlName)
+        None if qmlName is None else CuteMixin._bytesOf(qmlName),
+        reason or ''), uri, qmlName)
 
   @classmethod
   def registerSingleton(cls, type_: type, uri: str, versionMajor: int,

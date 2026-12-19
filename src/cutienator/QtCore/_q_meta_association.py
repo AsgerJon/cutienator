@@ -7,7 +7,11 @@ QMetaAssociation binding of the Qt C++
 #  QtCore/qmetacontainer.h, Qt 6.12.0. Changes made here are lost, save
 #  'fromContainer', written by hand on 2026-12-06, and '__eq__', '__ne__',
 #  written by hand on 2026-12-17, and 'fromContainer', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'containsKey', 'createIteratorAtKey',
+#  'createConstIteratorAtKey', 'insertKey', 'removeKey', 'setMappedAtKey',
+#  'setMappedAtIterator', 'mappedAtKey', 'keyAtIterator',
+#  'keyAtConstIterator', 'mappedAtIterator', 'mappedAtConstIterator', written
+#  by hand on 2026-12-19, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -194,21 +198,41 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     container : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     key : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as a key of 'keyMetaType()', without a look. For a type
+      of plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  bool QMetaAssociation::containsKey(const void *container, const void
     #      *key) const
     container = self._memoryOf(container, None, False)
     key = self._memoryOf(key, None, False)
+    self._cuteContainer(container, 'QMetaAssociation::containsKey')
+    self.keyMetaType()._cuteHeld(
+        key, 'QMetaAssociation::containsKey', 'key', False)
     return self.uglySide.call(
         'ritual_ZNK16QMetaAssociation11containsKeyEPKvS1_',
         container[0], key[0],
@@ -327,17 +351,21 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     container : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     key : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as a key of 'keyMetaType()', without a look. For a type
+      of plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
 
     Returns
     -------
@@ -345,11 +373,26 @@ class QMetaAssociation(QMetaContainer):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void *QMetaAssociation::createIteratorAtKey(void *container, const
     #      void *key) const
     container = self._memoryOf(container, None, True)
     key = self._memoryOf(key, None, False)
+    self._cuteContainer(container, 'QMetaAssociation::createIteratorAtKey')
+    self.keyMetaType()._cuteHeld(
+        key, 'QMetaAssociation::createIteratorAtKey', 'key', False)
     return self.uglySide.call(
         'ritual_ZNK16QMetaAssociation19createIteratorAtKeyEPvPKv',
         container[0], key[0],
@@ -384,16 +427,21 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     container : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     key : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as a key of 'keyMetaType()', without a look. For a type
+      of plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
 
     Returns
     -------
@@ -401,11 +449,27 @@ class QMetaAssociation(QMetaContainer):
     Optional[int]
       The address Qt gave back, a 'void *', as a number; None when Qt gave
       back no address.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void *QMetaAssociation::createConstIteratorAtKey(const void
     #      *container, const void *key) const
     container = self._memoryOf(container, None, False)
     key = self._memoryOf(key, None, False)
+    self._cuteContainer(
+        container, 'QMetaAssociation::createConstIteratorAtKey')
+    self.keyMetaType()._cuteHeld(
+        key, 'QMetaAssociation::createConstIteratorAtKey', 'key', False)
     return self.uglySide.call(
         'ritual_ZNK16QMetaAssociation24createConstIteratorAtKeyEPKvS1_',
         container[0], key[0],
@@ -433,29 +497,55 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     container : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     key : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as a key of 'keyMetaType()', without a look. For a type
+      of plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
 
     mapped : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as a value of 'mappedMetaType()', without a look. For a
+      type of plain values (numbers, QPoint, QSize, a pointer...): any object
+      with the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaAssociation::setMappedAtKey(void *container, const void
     #      *key, const void *mapped) const
     container = self._memoryOf(container, None, True)
     key = self._memoryOf(key, None, False)
     mapped = self._memoryOf(mapped, None, False)
+    self._cuteContainer(container, 'QMetaAssociation::setMappedAtKey')
+    self.keyMetaType()._cuteHeld(
+        key, 'QMetaAssociation::setMappedAtKey', 'key', False)
+    self.mappedMetaType()._cuteHeld(
+        mapped, 'QMetaAssociation::setMappedAtKey', 'mapped', False)
     self.uglySide.call(
         'ritual_ZNK16QMetaAssociation14setMappedAtKeyEPvPKvS2_',
         container[0], key[0], mapped[0],
@@ -474,21 +564,41 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     iterator : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
 
     mapped : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as a value of 'mappedMetaType()', without a look. For a
+      type of plain values (numbers, QPoint, QSize, a pointer...): any object
+      with the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaAssociation::setMappedAtIterator(const void *iterator, const
     #      void *mapped) const
     iterator = self._memoryOf(iterator, None, False)
     mapped = self._memoryOf(mapped, None, False)
+    self._cuteIterator(iterator, 'QMetaAssociation::setMappedAtIterator')
+    self.mappedMetaType()._cuteHeld(
+        mapped, 'QMetaAssociation::setMappedAtIterator', 'mapped', False)
     self.uglySide.call(
         'ritual_ZNK16QMetaAssociation19setMappedAtIteratorEPKvS1_',
         iterator[0], mapped[0],
@@ -648,22 +758,41 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     container : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     key : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as a key of 'keyMetaType()', without a look. For a type
+      of plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaAssociation::insertKey(void *container, const void *key)
     #      const
     container = self._memoryOf(container, None, True)
     key = self._memoryOf(key, None, False)
+    self._cuteContainer(container, 'QMetaAssociation::insertKey')
+    self.keyMetaType()._cuteHeld(
+        key, 'QMetaAssociation::insertKey', 'key', False)
     self.uglySide.call(
         'ritual_ZNK16QMetaAssociation9insertKeyEPvPKv', container[0], key[0],
     )
@@ -680,22 +809,41 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     container : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     key : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as a key of 'keyMetaType()', without a look. For a type
+      of plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaAssociation::removeKey(void *container, const void *key)
     #      const
     container = self._memoryOf(container, None, True)
     key = self._memoryOf(key, None, False)
+    self._cuteContainer(container, 'QMetaAssociation::removeKey')
+    self.keyMetaType()._cuteHeld(
+        key, 'QMetaAssociation::removeKey', 'key', False)
     self.uglySide.call(
         'ritual_ZNK16QMetaAssociation9removeKeyEPvPKv', container[0], key[0],
     )
@@ -717,29 +865,56 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     container : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of a container Qt made, as an int, as 'data()' of a
+      QVariant holding one gives one: Qt reads and changes it by code of its
+      own without a look, so memory of Python is refused. An int is passed on
+      as it is, as in C++. None is refused: Qt reads there without a look.
 
     key : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Memory Qt reads as a key of 'keyMetaType()', without a look. For a type
+      of plain values (numbers, QPoint, QSize, a pointer...): any object with
+      the buffer protocol, as bytes, a bytearray, a memoryview or an
+      array.array, of at least 'sizeOf()' bytes of the type; a smaller one is
+      refused. For a type Qt copies, moves and removes by code of its own
+      (QString, QList...), only the address of one Qt made is taken, as an
+      int ('QMetaType.create()' gives one), and memory of Python is refused.
+      An int is taken as an address and passed on as it is, as in C++. None
+      is refused: Qt reads there without a look.
 
     mapped : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as a value of 'mappedMetaType()'
+      that is there. For a type of plain values (numbers, QPoint, QSize, a
+      pointer...): a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least
+      'sizeOf()' bytes of the type; a smaller one is refused. For a type Qt
+      copies, moves and removes by code of its own (QString, QList...), only
+      the address of one Qt made is taken, as an int ('QMetaType.create()'
+      gives one), and memory of Python is refused. An int is taken as an
+      address and passed on as it is, as in C++. None is refused: Qt writes
+      there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaAssociation::mappedAtKey(const void *container, const void
     #      *key, void *mapped) const
     container = self._memoryOf(container, None, False)
     key = self._memoryOf(key, None, False)
     mapped = self._memoryOf(mapped, None, True)
+    self._cuteContainer(container, 'QMetaAssociation::mappedAtKey')
+    self.keyMetaType()._cuteHeld(
+        key, 'QMetaAssociation::mappedAtKey', 'key', False)
+    self.mappedMetaType()._cuteHeld(
+        mapped, 'QMetaAssociation::mappedAtKey', 'mapped', False)
     self.uglySide.call(
         'ritual_ZNK16QMetaAssociation11mappedAtKeyEPKvS1_Pv',
         container[0], key[0], mapped[0],
@@ -758,22 +933,42 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     iterator : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
 
     key : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as a key of 'keyMetaType()' that
+      is there. For a type of plain values (numbers, QPoint, QSize, a
+      pointer...): a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least
+      'sizeOf()' bytes of the type; a smaller one is refused. For a type Qt
+      copies, moves and removes by code of its own (QString, QList...), only
+      the address of one Qt made is taken, as an int ('QMetaType.create()'
+      gives one), and memory of Python is refused. An int is taken as an
+      address and passed on as it is, as in C++. None is refused: Qt writes
+      there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaAssociation::keyAtIterator(const void *iterator, void *key)
     #      const
     iterator = self._memoryOf(iterator, None, False)
     key = self._memoryOf(key, None, True)
+    self._cuteIterator(iterator, 'QMetaAssociation::keyAtIterator')
+    self.keyMetaType()._cuteHeld(
+        key, 'QMetaAssociation::keyAtIterator', 'key', False)
     self.uglySide.call(
         'ritual_ZNK16QMetaAssociation13keyAtIteratorEPKvPv',
         iterator[0], key[0],
@@ -792,22 +987,42 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     iterator : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
 
     key : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as a key of 'keyMetaType()' that
+      is there. For a type of plain values (numbers, QPoint, QSize, a
+      pointer...): a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least
+      'sizeOf()' bytes of the type; a smaller one is refused. For a type Qt
+      copies, moves and removes by code of its own (QString, QList...), only
+      the address of one Qt made is taken, as an int ('QMetaType.create()'
+      gives one), and memory of Python is refused. An int is taken as an
+      address and passed on as it is, as in C++. None is refused: Qt writes
+      there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaAssociation::keyAtConstIterator(const void *iterator, void
     #      *key) const
     iterator = self._memoryOf(iterator, None, False)
     key = self._memoryOf(key, None, True)
+    self._cuteIterator(iterator, 'QMetaAssociation::keyAtConstIterator')
+    self.keyMetaType()._cuteHeld(
+        key, 'QMetaAssociation::keyAtConstIterator', 'key', False)
     self.uglySide.call(
         'ritual_ZNK16QMetaAssociation18keyAtConstIteratorEPKvPv',
         iterator[0], key[0],
@@ -826,22 +1041,42 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     iterator : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
 
     mapped : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as a value of 'mappedMetaType()'
+      that is there. For a type of plain values (numbers, QPoint, QSize, a
+      pointer...): a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least
+      'sizeOf()' bytes of the type; a smaller one is refused. For a type Qt
+      copies, moves and removes by code of its own (QString, QList...), only
+      the address of one Qt made is taken, as an int ('QMetaType.create()'
+      gives one), and memory of Python is refused. An int is taken as an
+      address and passed on as it is, as in C++. None is refused: Qt writes
+      there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaAssociation::mappedAtIterator(const void *iterator, void
     #      *mapped) const
     iterator = self._memoryOf(iterator, None, False)
     mapped = self._memoryOf(mapped, None, True)
+    self._cuteIterator(iterator, 'QMetaAssociation::mappedAtIterator')
+    self.mappedMetaType()._cuteHeld(
+        mapped, 'QMetaAssociation::mappedAtIterator', 'mapped', False)
     self.uglySide.call(
         'ritual_ZNK16QMetaAssociation16mappedAtIteratorEPKvPv',
         iterator[0], mapped[0],
@@ -860,22 +1095,42 @@ class QMetaAssociation(QMetaContainer):
     ----------
 
     iterator : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      The address of an iterator Qt made, as an int, as 'begin()' or 'end()'
+      gives one: Qt reads and changes it by code of its own without a look,
+      so memory of Python is refused. An int is passed on as it is, as in
+      C++. None is refused: Qt reads there without a look.
 
     mapped : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      Memory Qt writes into, without a look, as a value of 'mappedMetaType()'
+      that is there. For a type of plain values (numbers, QPoint, QSize, a
+      pointer...): a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, of at least
+      'sizeOf()' bytes of the type; a smaller one is refused. For a type Qt
+      copies, moves and removes by code of its own (QString, QList...), only
+      the address of one Qt made is taken, as an int ('QMetaType.create()'
+      gives one), and memory of Python is refused. An int is taken as an
+      address and passed on as it is, as in C++. None is refused: Qt writes
+      there without a look.
+
+    Raises
+    ------
+
+    TypeError
+      Memory of Python where Qt takes a container or an iterator it made, or
+      an object of a type it copies, moves and removes by code of its own, or
+      of a type Qt does not know: only an address Qt gave is taken there.
+
+    ValueError
+      The memory holds fewer bytes than the type, or None is given where Qt
+      reads or writes it without a look.
     """
     #  void QMetaAssociation::mappedAtConstIterator(const void *iterator,
     #      void *mapped) const
     iterator = self._memoryOf(iterator, None, False)
     mapped = self._memoryOf(mapped, None, True)
+    self._cuteIterator(iterator, 'QMetaAssociation::mappedAtConstIterator')
+    self.mappedMetaType()._cuteHeld(
+        mapped, 'QMetaAssociation::mappedAtConstIterator', 'mapped', False)
     self.uglySide.call(
         'ritual_ZNK16QMetaAssociation21mappedAtConstIteratorEPKvPv',
         iterator[0], mapped[0],

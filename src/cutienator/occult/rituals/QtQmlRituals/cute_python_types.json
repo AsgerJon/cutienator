@@ -17,6 +17,12 @@
     ],
     "ritual_cute_register_script_singleton": [
       "int", "int", "chars", "int", "int", "chars"
-    ]
+    ],
+    "ritual_cute_set_python_list": ["nothing", "address"],
+    "ritual_cute_python_list": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_python_list_type": ["int", "address"],
+    "ritual_cute_object_list_type": ["int"]
   }
 }

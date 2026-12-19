@@ -21,6 +21,8 @@
     "ritual_cute_qml_list_property_remove_last": ["bool", "address"],
     "ritual_cute_qml_list_property_equals": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_cute_qml_list_property_copy": ["address", "address"],
+    "ritual_cute_qml_list_property_drop": ["nothing", "address"]
   }
 }

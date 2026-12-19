@@ -267,9 +267,10 @@ class TestLedgerP167Beyond(BaseTest):
     self.assertEqual((item.any, item.all), ([1, {'b': 2}], [1, 2]))
     self.assertEqual(item.tint.name(), '#ff0000')
     self.assertEqual((item.inner.text, item.inner.deep), ('hello', 5))
-    with self.assertRaises(TypeError) as caught:
-      _ = item.kids
-    self.assertIn('QQmlListReference', str(caught.exception))
+    #  A list of QML is a QQmlListProperty since P130 (2026-12-19).
+    from cutienator.QtQml import QQmlListProperty
+    self.assertIsInstance(item.kids, QQmlListProperty)
+    self.assertEqual(len(item.kids), 1)
 
   def test_property_set(self) -> None:
     """It is set in QML, not on the Python object, and a binding on it

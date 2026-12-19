@@ -473,9 +473,14 @@ class Property(Field):
     """
     from ._signal import Signal
     name = self.getPropertyName()
-    typeName = Signal._typeNameOf(self.getPropertyType(objectClass))
+    kind = self.getPropertyType(objectClass)
+    typeName = Signal._typeNameOf(kind)
+    #  QML changes a list of objects through its struct alone, as a list
+    #  property of C++ has no WRITE ('QQmlListProperty[Page]').
+    writable = self.isWritable() and getattr(
+        kind, '__give_qml_list__', None) is None
     words = ''.join(letter for letter, there in (
-        ('r', self.isReadable()), ('w', self.isWritable()),
+        ('r', self.isReadable()), ('w', writable),
         ('e', self.__property_reset__ is not None)) if there)
     notify = ''
     if self.__property_notify__ is not None:
@@ -592,6 +597,12 @@ class Property(Field):
         if reader is None:
           entry[4] = reader = Signal._makeReader(given, typeId)
         setattr(cuteObject, name, reader(args, 0))
+        return
+      giving = getattr(given, '__give_qml_list__', None)
+      if giving is not None:
+        #  A list QML fills, 'QQmlListProperty[Page]': Qt is given the
+        #  struct that reaches the list of Python.
+        giving(args, address, cuteObject, name)
         return
       value = BytesLike.fit(given, getattr(cuteObject, name))
       if not Signal._fitsArgument(value, given):

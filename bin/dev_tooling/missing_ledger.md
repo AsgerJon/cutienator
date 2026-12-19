@@ -116,7 +116,6 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P186 | fault | Memory handed over as an object of a type Qt knows by a QMetaType, or as a container, an iterator or a gadget of C++, is read as such an object | 83 functions, none tried | by hand; see the entry |
 | P173 | decision | A dict or a list of Python with plain values where Qt takes a map or a list of QVariant: each value has to be a QVariant | 123 functions | his word; see the entry |
 | P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
 | P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
@@ -136,7 +135,6 @@ to fix' below, of each gap row in the tables after it.
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
 | P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
 | P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
-| P130 | gap | Beside P128: a property of Python that is a list for QML, the names of a signal's arguments in QML, 'qmlRegisterAnonymousType' and 'qmlRegisterInterface' | 4 | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
@@ -147,7 +145,13 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 94 gaps in 15 rows, and 31 problems (at about 09:13 on
+In all: 90 gaps in 14 rows, and 30 problems (at about 16:35 on
+2026-12-19
+P130 built and struck, lists of Python QML fills and the names of a
+signal's arguments; at about 15:41 on
+2026-12-19
+P186 struck, memory of Python as an object of a type Qt knows cured; at
+about 09:13 on
 2026-12-18
 P180 struck, memory shorter than OpenGL reads or writes cured; at about 07:57
 on
@@ -1172,7 +1176,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
   own 'grabChanged'.
-- P186. Found 2026-12-18, open, older: 83 functions of 15 class files take
+- P186. Found 2026-12-18, struck 2026-12-19, by hand, older: 83 functions of
+  15 class files take
   memory as an object of a type Qt knows by a QMetaType, or as a container,
   an iterator or a gadget of C++: QMetaType 'create', 'construct', 'destroy',
   'destruct', 'convert', 'view', 'compare', 'equals', 'save', 'load' and
@@ -1186,6 +1191,44 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   are addresses: memory of Python is such an object only where it was copied
   from one. Found while P180 looked through the functions taking memory; none
   tried.
+  Cured by hand 2026-12-19, and struck, on his word of that day: "Yes, please
+  build P186. I like the idea of trusting only addresses from Qt". A table of
+  uses on the code before, each in a program of its own under a cap of 3 GB
+  ('tmp/keep/eldritch/meta_memory/cases.py'): of 24, 10 ended the program (a
+  QString made, copied, converted into or removed from memory of Python, as
+  'QMetaType(QString).create(WRONG)', 'QVariant(QMetaType, WRONG)',
+  'QJSPrimitiveValue', 'destroy' of a bytearray, which Qt freed; a value
+  added to memory of Python as a QList, a key looked for in it as a QMap; a
+  property read on memory of Python as a QGeoCoordinate), 9 read or wrote
+  past the memory (a 'qlonglong' of one byte made, compared, saved, loaded,
+  read as a gadget; a QString constructed or converted into three bytes; a
+  size read of three bytes as a QList), one gave a wrong answer, and 4 right
+  uses answered right. Now 'QMetaType._cuteHeld' looks at memory handed as an
+  object of a type: for a type Qt copies, moves and removes by code of its
+  own (its flags say NeedsDestruction, NeedsCopyConstruction or
+  NeedsMoveConstruction: QString, QList, a gadget as QGeoCoordinate), and for
+  a type Qt does not know, memory of Python is refused with TypeError and
+  only an address, an int, is taken; for a type of plain values (numbers,
+  QPoint, a pointer as 'QObject*') the memory holds 'sizeOf()' bytes, else
+  ValueError; None where Qt reads without a look is refused.
+  'QMetaType._cuteMadeByQt' takes only an address for a container, an
+  iterator, and an object 'destroy' removes. 83 functions of 15 class files
+  look before Qt is called: QMetaType (21), QVariant (6), QJSPrimitiveValue
+  (for the bool, int, double and QString it reads), QDBusMetaType (2),
+  QGenericArgument and QGenericReturnArgument (by the type they name),
+  QMetaProperty's three '...OnGadget' and QMetaMethod's 'invokeOnGadget' (by
+  the type of the class), QMetaContainer (16), QMetaSequence (14),
+  QMetaAssociation (12), QSequentialIterable, QAssociativeIterable and the
+  two of QtMetaContainerPrivate. Found beside, and cured with it: an index
+  far past a list ('valueAtIndex', 'setValueAtIndex') and a value removed
+  from an empty list ('removeValueAtEnd') each ended the program in the one
+  run tried: IndexError now ('_cuteIndexIn', '_cuteNotEmpty' of
+  QMetaSequence). After: of the 31 cases none ends the program, 26 raise
+  TypeError, ValueError or IndexError, 5 right uses answer as before. Left as
+  it was: what an address given as an int holds, and the steps of an iterator
+  of Qt, are the program's word, as in C++. One thing that worked is refused
+  now: a QString constructed into a bytearray by 'construct'; 'create()'
+  gives one at an address. PySide6 takes an int alone in all of these.
 - P185. Found and struck 2026-12-18, by hand, older: functions that ran for
   long, or without end, on a number far out. His word of 2026-12-18, about
   06:14: a program must not freeze or crash on a wrong value, it is to say
@@ -1961,7 +2004,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   road for the map: its constructor for derived classes is handed the method
   list of the class, and builds the map's on that. A property does not do it:
   in these two classes it stays with Python ('Property.__telling_classes__').
-- P130. Found 2026-12-16, open, with P128. What C++ or PySide6 has for QML
+- P130. Found 2026-12-16, struck 2026-12-19, by hand, with P128. What C++ or
+  PySide6 has for QML
   and cutienator has not: a property of a class of Python that is a list
   QML adds to ('QQmlListProperty' made by a program, as PySide6's
   'ListProperty'), so that 'Book { Page {} Page {} }' fills it; the names of
@@ -1971,6 +2015,41 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'qmlRegisterAnonymousType' and 'qmlRegisterInterface'. And reading a QML
   list out of a QVariant, 'made.property('many').value()', raises TypeError:
   'QQmlListReference(made, 'many')' reads it.
+  Built by hand 2026-12-19, and struck, on his picks of that day. A table of
+  today's answers first ('tmp/keep/eldritch/qml_list/cases.py', each in a
+  program of its own under a cap of 3 GB): 'Property(list)' QML refused
+  ('Cannot assign multiple values to a singular property'; inside a book,
+  'unknown type QVariantList'); 'Property(QList[QObject])' and
+  'Property(QQmlListProperty)' were refused as the class was made. Asked for
+  the spelling, he picked '@Property(QQmlListProperty[Page])' over a getter
+  giving a list of Python, and 'Signal(int, str, arguments=['number',
+  'text'])'. Now: 'QQmlListProperty[Page]'
+  (QQmlListProperty.__class_getitem__) is the type 'QQmlListProperty<Page_1>'
+  P128 makes for a class of a program, told to Qt by name at once
+  ('ritual_cute_python_list_type'), and for QObject Qt's own
+  ('ritual_cute_object_list_type'); Qt reading the property is handed a
+  struct ('ritual_cute_python_list') whose six functions come back to Python
+  ('_cuteListCall', set by 'ritual_cute_set_python_list'), on the list the
+  getter gives; the property has no WRITE for QML, as in C++. 'Book { pages:
+  [Page {}, Page {}] }', 'Book { Page {} Page {} }' with the class info
+  'DefaultProperty', 'book.pages.push(...)' from JavaScript, and QML reading
+  a list Python filled all answer right; a QtObject in a list of Page is
+  refused by QML itself, a getter giving no list with TypeError. A list of
+  another class of Qt, as 'QQmlListProperty[QQuickItem]', is refused with
+  TypeError: Qt names that type inside its own code alone, and QML, which
+  looks the type of a property up by its name, took the property as read-only
+  (tried); 'QQmlListProperty[QObject]' takes such items. The names of a
+  signal's arguments go to Qt after a tab of its line ('cuteMakeClassMeta',
+  'setParameterNames'): 'onTurned: last = number + text' reads them (Qt says
+  such injection is deprecated, its own words).
+  'qmlRegisterAnonymousType(Note, uri, 1)': QML reads a Note through a
+  property and refuses 'Note {}'. 'made.property('many').value()' gives a
+  QQmlListProperty around a copy of the struct
+  ('ritual_cute_qml_list_property_copy', '_drop'). Not built:
+  'qmlRegisterInterface', which registers an interface of C++
+  (Q_DECLARE_INTERFACE); a class of Python declares none, and Qt registers
+  its own interfaces of QML (QQmlParserStatus, QQmlPropertyValueSource)
+  itself.
 - P129. Struck 2026-12-16, on his word "Please implement
   QDynamicMetaObjectData", by road (b) below: the struct CuteObjectMeta of
   `cute_slot_object.cpp`, one for each method list, put into
@@ -2961,6 +3040,26 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-19, 16:35: P130, by hand, on his picks: a property
+  '@Property(QQmlListProperty[Page])' over a list of Python QML fills;
+  'Signal(int, arguments=['number'])' names the arguments for QML;
+  'qmlRegisterAnonymousType'; a list of QML read out of a QVariant. New
+  rituals of QtQml: 'ritual_cute_set_python_list', 'ritual_cute_python_list',
+  'ritual_cute_python_list_type', 'ritual_cute_object_list_type',
+  'ritual_cute_qml_list_property_copy', '_drop'. P130 struck. One new test
+  file, 11 tests, all failing on the code before at import. Suite: 276 of 277
+  test files pass (55 of them skip something), in 20m42s; the one failing,
+  test_ledger_p167_beyond, held the refusal P130 cures (the test was wrong):
+  changed, it passes alone, 19 of 19; the five example checks exit 0.
+- 2026-12-19, 15:41: P186, by hand, on his word: memory of Python handed to
+  Qt as an object of a type it knows is taken only for a type of plain
+  values, of 'sizeOf()' bytes; for a type Qt copies, moves and removes by
+  code of its own, a container, an iterator and what 'destroy' removes, only
+  an address Qt gave ('QMetaType._cuteHeld', '_cuteMadeByQt'); 83 functions
+  of 15 class files; an index past a list and a removal from an empty one
+  refused. P186 struck. One new test file, 18 tests, of which 17 fail on the
+  code before. Suite: 276 of 276 test files pass (55 of them skip something),
+  in 11m36s; the five example checks exit 0.
 - 2026-12-18, 09:13: P180 of OpenGL, by hand: the base GlMemory
   (cute/_gl_memory.py) of QOpenGLFunctions and QAbstractOpenGLFunctions, with
   the measured tables; the ritual 'ritual_cute_gl_ints' of QtGui; 7058

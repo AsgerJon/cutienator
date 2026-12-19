@@ -110,8 +110,9 @@ class TestLedgerP125Functions(BaseTest):
           self.assertRegex(
               function.__doc__, "(Calls|Does what) Qt's '")
     #  119 of 2026-12-16, and of the same day 28 for a
-    #  QTextStream and 3 giving a QQmlInfo (P133); 'qReturnArg' (P120).
-    self.assertEqual(count, 119 + 28 + 3 + 1)
+    #  QTextStream and 3 giving a QQmlInfo (P133); 'qReturnArg' (P120);
+    #  'qmlRegisterAnonymousType' (P130).
+    self.assertEqual(count, 119 + 28 + 3 + 1 + 1)
 
   def test_each_ritual_is_used(self) -> None:
     """The ritual files and their sigil files name the same rituals, and the
