@@ -3,7 +3,8 @@
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCore/qrangemodel_impl.h, Qt 6.12.0. Changes made here are lost,",
     "save the 31 sigils of ritual_cute_range_model_impl_*, added by hand",
-    "on 2026-12-12."
+    "on 2026-12-12, and that of ritual_cute_rollback_bool_commit, added by",
+    "hand on 2026-12-19."
   ],
   "sigils": {
     "ritual_cute_range_model_impl_adjust_supported_drag_actions": [
@@ -205,6 +206,7 @@
     "ritual_meta_type_QRangeModelImplBase": ["address"],
     "ritual_drop_QRangeModelImplBase__QScopedValueRollback_bool": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_cute_rollback_bool_commit": ["nothing", "address"]
   }
 }

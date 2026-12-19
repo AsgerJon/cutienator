@@ -13,11 +13,12 @@ QRangeModelImplBase binding of the Qt C++
 #  'multiData', 'parent', 'removeColumns', 'removeRows', 'rowCount',
 #  'setAutoConnectPolicy', 'setData', 'setHeaderData', 'setItemData',
 #  'sibling', 'sort', '_requireFilledIn', '__bare_interface__', '__init__',
-#  'blockDataChangedDispatch', written by hand on 2026-12-12 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt. The first 31 are the functions
-#  that the class template QRangeModelImpl of Qt fills in, two forms each
-#  of data and match; of __init__ the line setting __bare_interface__; of
-#  blockDataChangedDispatch, a stub, the docstring.
+#  written by hand on 2026-12-12, and 'blockDataChangedDispatch',
+#  'getImplementation', '_getUglySide', written by hand on 2026-12-19, all
+#  kept by hand; see bin/dev_tooling/by_hand.txt. The first 31 are the
+#  functions that the class template QRangeModelImpl of Qt fills in, two
+#  forms each of data and match; of __init__ the line setting
+#  __bare_interface__.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -30,11 +31,12 @@ from ..occult import Rituals
 from . import Qt, QHash, QList, QRangeModelDetails, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Optional
 
   from . import QAbstractItemModel, QByteArray, QCollator, QMetaObject
   from . import QMetaProperty, QMimeData, QModelIndex, QObject, QRangeModel
-  from . import QModelRoleDataSpan, QStringList, QVariant
+  from . import QModelRoleDataSpan, QScopedValueRollback, QStringList
+  from . import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -64,7 +66,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRangeModelImplBase that has a ritual and that
-  Python can call so far, 69 names in all: 'roleNames', 'getImplementation',
+  Python can call so far, 70 names in all: 'roleNames', 'getImplementation',
   'createIndex', 'persistentIndexList', 'changePersistentIndex',
   'dataChanged', 'beginResetModel', 'endResetModel', 'beginInsertColumns',
   'endInsertColumns', 'beginRemoveColumns', 'endRemoveColumns',
@@ -75,15 +77,16 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   'roleProperties', 'columnProperties', 'connectProperty',
   'connectPropertyConst', 'connectProperties', 'connectPropertiesConst',
   'sortRole', 'sortCollator', 'convertMatchValue', 'matchValue',
-  'dropDataOnItem', and, written by hand, the 31 Qt's QRangeModelImpl fills
-  in: 'invalidateCaches', 'setHeaderData', 'setData', 'setItemData',
-  'clearItemData', 'insertColumns', 'removeColumns', 'moveColumns',
-  'insertRows', 'removeRows', 'moveRows', 'index', 'sibling', 'rowCount',
-  'columnCount', 'flags', 'headerData', 'data', 'itemData', 'parent',
-  'multiData', 'setAutoConnectPolicy', 'interfaceVersion', 'sort', 'match',
-  'adjustSupportedDragActions', 'adjustSupportedDropActions', 'mimeTypes',
-  'canDropMimeData', 'dropMimeData', 'mimeData'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'dropDataOnItem', 'blockDataChangedDispatch', and, written by hand, the 31
+  Qt's QRangeModelImpl fills in: 'invalidateCaches', 'setHeaderData',
+  'setData', 'setItemData', 'clearItemData', 'insertColumns',
+  'removeColumns', 'moveColumns', 'insertRows', 'removeRows', 'moveRows',
+  'index', 'sibling', 'rowCount', 'columnCount', 'flags', 'headerData',
+  'data', 'itemData', 'parent', 'multiData', 'setAutoConnectPolicy',
+  'interfaceVersion', 'sort', 'match', 'adjustSupportedDragActions',
+  'adjustSupportedDropActions', 'mimeTypes', 'canDropMimeData',
+  'dropMimeData', 'mimeData'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,9 +98,6 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QAbstractItemModel &QRangeModelImplBase::itemModel() const':
     takes in Python what 'QAbstractItemModel
     &QRangeModelImplBase::itemModel()' takes.
-  - Qt's 'QScopedValueRollback<bool>
-    QRangeModelImplBase::blockDataChangedDispatch()': gives a type Python has
-    no way to take yet.
 
   What has no ritual
   ------------------
@@ -116,7 +116,8 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+    is as in C++, but for 'getImplementation', which refuses None: Qt reads
+    the model there without a look.
   - Python never removes the C++ QRangeModelImplBase.
   - Qt declares 31 functions in QRangeModelImplBase and defines none of
     them: Qt's class template QRangeModelImpl fills them in for the range
@@ -126,10 +127,12 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     as 'QRangeModelImplBase.getImplementation(model)' does, and refused
     with 'TypeError' on one Python made itself, 'QRangeModelImplBase(...)',
     which has no table; see '_requireFilledIn'.
-  - Each name of Qt's QRangeModelImplBase that has no cute function yet,
-    'blockDataChangedDispatch', holds a function that raises
-    'NotImplementedError', and its docstring says why and what would give
-    it one.
+  - An implementation 'getImplementation' gives lives inside its QRangeModel,
+    as in C++, and holds it, so Python never removes the model first. Once Qt
+    has removed the model, as its parent went or after 'deleteLater', Qt has
+    removed the implementation with it, and each use raises RuntimeError,
+    where C++ would read memory that is no implementation's any more; see
+    '_getUglySide'.
   """
 
   #  The enums Qt writes inside QRangeModelImplBase, each a class in here as
@@ -166,39 +169,35 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QRangeModel)
-  @overload(NoneType)
-  def getImplementation(
-      model: Optional[QRangeModel],
-  ) -> Optional[QRangeModelImplBase]:
+  def getImplementation(model: QRangeModel) -> QRangeModelImplBase:
     """
     Calls Qt's 'QRangeModelImplBase
-    *QRangeModelImplBase::getImplementation(QRangeModel *model)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qrangemodelimplbase.html#getImplementation
+    *QRangeModelImplBase::getImplementation(QRangeModel *model)'. Edited by
+    hand on 2026-12-19: Qt reads the model for the call alone, and reads it
+    without a look, so None is refused; what comes back holds the model,
+    and asks for it before each use; see '_getUglySide'.
 
     Parameters
     ----------
 
-    model : Optional[QRangeModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    model : QRangeModel
+      Lent to Qt for the call: Python goes on owning it, as before.
 
     Returns
     -------
 
-    Optional[QRangeModelImplBase]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    QRangeModelImplBase
+      The cute object standing for the implementation inside 'model',
+      which Qt owns and removes with it. It holds 'model'.
     """
     #  QRangeModelImplBase
     #      *QRangeModelImplBase::getImplementation(QRangeModel *model)
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase17getImplementationEP11QRangeModel',
-        CuteMixin._addressOf(model),
+        CuteMixin._lentAddressOf(model),
     )
-    return QRangeModelImplBase._cuteAt(address)
+    return QRangeModelImplBase._cuteInside(address, model)
 
   @staticmethod
   @overload(QVariant, QVariant, QCollator)
@@ -1010,6 +1009,29 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _getUglySide(self, **kwargs) -> Any:
+    """
+    Gives the Ugly, as 'CuteMixin._getUglySide', which every call and every
+    use as an argument asks for, once the QRangeModel this implementation
+    is of is there still. Written by hand on 2026-12-19: Qt removes the
+    implementation with its model, and says nothing.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt has removed the QRangeModel, as its parent went or after
+      'deleteLater', and the implementation with it.
+    """
+    model = self.__held_inside__
+    if model is not None and model.__ugly_side__.isGone():
+      infoSpec = """Qt has removed the QRangeModel this implementation was
+      of, as its parent went or after 'deleteLater', and the implementation
+      with it. 'QRangeModelImplBase.getImplementation(model)' gives that of
+      a model there is."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    return super()._getUglySide(**kwargs)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1595,48 +1617,55 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         dropActions.value,
     ))
 
-  @staticmethod
-  def blockDataChangedDispatch(*__, **_) -> Never:
+  def blockDataChangedDispatch(self) -> QScopedValueRollback:
     """
-    Qt's 'QScopedValueRollback<bool>
-    QRangeModelImplBase::blockDataChangedDispatch()': gives a type Python has
-    no way to take yet. Edited by hand on 2026-12-12: the docstring says
-    what would cover it.
+    Calls Qt's 'QScopedValueRollback<bool>
+    QRangeModelImplBase::blockDataChangedDispatch()': while what it gives
+    lives, the QRangeModel of this implementation tells no 'dataChanged' as
+    a property of an object in its range changes. Written by hand on
+    2026-12-19.
 
-    Qt gives a QScopedValueRollback<bool>, a specialization of Qt's class
-    template QScopedValueRollback, which has no cute class: while it
-    lives, the QRangeModel does not tell 'dataChanged' to the objects it
-    watches for the changes of their properties, and its destructor puts
-    back what was there before. The ritual
-    'ritual_ZN19QRangeModelImplBase24blockDataChangedDispatchEv' gives it
-    made with 'new', and the ritual
-    'ritual_drop_QRangeModelImplBase__QScopedValueRollback_bool' removes
-    it, both in the target file already.
+      with impl.blockDataChangedDispatch():
+        ...
 
-    What would cover it: a cute class for the specialization
-    QScopedValueRollback<bool> in a class file of its own (and its line in
-    the package of QtCore), owning what the ritual gives and removing it by
-    the drop ritual, with '__enter__' and '__exit__', so that 'with
-    impl.blockDataChangedDispatch():' blocks the dispatch for the block,
-    as the C++ object does for its scope. The cute function then refuses,
-    before C++, a QRangeModelImplBase Python made itself, as
-    '_requireFilledIn' refuses one (TypeError): Qt's function reads the
-    QRangeModel behind it, 'm_rangeModel->d_func()', and one made with
-    None has none there, so C++ would read through nothing and the program
-    would end.
+    Qt tells such a 'dataChanged' for a range of QObjects whose properties
+    it watches ('setAutoConnectPolicy'); a QRangeModel of cutienator holds
+    texts and numbers, of which Qt watches nothing, so there it changes
+    nothing a program sees.
+
+    Returns
+    -------
+
+    QScopedValueRollback
+      A 'QScopedValueRollback[bool]', Python's own: the block ends at the
+      end of its 'with' block, or when it goes, whichever comes first. It
+      holds the QRangeModel.
+
+    Raises
+    ------
+
+    TypeError
+      Python made this QRangeModelImplBase itself,
+      'QRangeModelImplBase(...)': Qt reads the QRangeModel behind it, and
+      there is none.
+
+    RuntimeError
+      Qt has removed the QRangeModel of this implementation.
     """
-    raise NotImplementedError(
-        "'QRangeModelImplBase.blockDataChangedDispatch' has no cute "
-        "function yet. Qt's 'QScopedValueRollback<bool> "
-        "QRangeModelImplBase::blockDataChangedDispatch()': gives a type "
-        "Python has no way to take yet: QScopedValueRollback<bool>, a "
-        "specialization of Qt's class template QScopedValueRollback, has "
-        "no cute class. What would cover it: a cute class of its own for "
-        "it, owning what the ritual gives and removing it by "
-        "'ritual_drop_QRangeModelImplBase__QScopedValueRollback_bool', with "
-        "'__enter__' and '__exit__'; the cute function refusing a "
-        "QRangeModelImplBase Python made itself before C++, as "
-        "'_requireFilledIn' does, since Qt reads 'm_rangeModel->d_func()'.")
+    #  QScopedValueRollback<bool>
+    #      QRangeModelImplBase::blockDataChangedDispatch()
+    if self.__bare_interface__:
+      infoSpec = """This QRangeModelImplBase was made by Python,
+      'QRangeModelImplBase(...)': Qt's 'blockDataChangedDispatch' reads the
+      QRangeModel behind it, and there is none. Qt gives one that has a
+      model, as 'QRangeModelImplBase.getImplementation(model)' does."""
+      raise TypeError(' '.join(infoSpec.split()))
+    address = self.uglySide.call(
+        'ritual_ZN19QRangeModelImplBase24blockDataChangedDispatchEv',
+    )
+    from . import QScopedValueRollback
+    return QScopedValueRollback[bool]._cuteRolling(
+        address, self.__held_inside__)
 
   @overload(QMimeData, Qt.DropAction, int, int, QModelIndex)
   @overload(NoneType, Qt.DropAction, int, int, QModelIndex)

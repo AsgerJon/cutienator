@@ -73,6 +73,7 @@ __all__ = (
     'QRunnable',
     'QScopedPointerPodDeleter',
     'QScopedPropertyUpdateGroup',
+    'QScopedValueRollback',
     'QSharedData',
     'QSocketDescriptor',
     'QStaticByteArrayMatcherBase',
@@ -436,6 +437,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_runnable import QRunnable
   from ._q_scoped_pointer_pod_deleter import QScopedPointerPodDeleter
   from ._q_scoped_property_update_group import QScopedPropertyUpdateGroup
+  from ._q_scoped_value_rollback import QScopedValueRollback
   from ._q_shared_data import QSharedData
   from ._q_socket_descriptor import QSocketDescriptor
   from ._q_static_byte_array_matcher_base import QStaticByteArrayMatcherBase
@@ -810,6 +812,7 @@ else:
       'QRunnable': '_q_runnable',
       'QScopedPointerPodDeleter': '_q_scoped_pointer_pod_deleter',
       'QScopedPropertyUpdateGroup': '_q_scoped_property_update_group',
+      'QScopedValueRollback': '_q_scoped_value_rollback',
       'QSharedData': '_q_shared_data',
       'QSocketDescriptor': '_q_socket_descriptor',
       'QStaticByteArrayMatcherBase': '_q_static_byte_array_matcher_base',

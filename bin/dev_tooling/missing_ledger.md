@@ -109,7 +109,6 @@ to fix' below, of each gap row in the tables after it.
 | 24  | gap       | Values moved in (&&)                                        |      4 | all 4 deferred with P89 |
 | 3   | gap       | Lists, maps, sets of types not made yet                     |      2 | hand work |
 | 19  | gap       | Raw memory (void *, char *)                                 |      2 | hand work |
-| 8   | gap       | Other templates with no cute class                          |      1 | hand work |
 | 15  | gap       | Standard-library types                                      |      1 | hand work |
 | 18  | gap       | Pairs and tuples                                            |      1 | hand work |
 | 23  | gap       | Pointers to pointers                                        |      1 | hand work |
@@ -128,7 +127,7 @@ to fix' below, of each gap row in the tables after it.
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 138 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; 1 to write, and 2 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 138 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; none to write, and 3 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
@@ -143,7 +142,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 90 gaps in 14 rows, and 28 problems (at about 21:25 on
+In all: 89 gaps in 13 rows, and 28 problems (at about 22:09 on
+2026-12-19
+row 8 built (QScopedValueRollback<bool>), QWaylandIntegration
+deferred; at about 21:25 on
 2026-12-19
 P187 built and struck, a window held by what its children use goes; at
 about 18:56 on
@@ -1156,6 +1158,17 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   in a QVulkanWindow. 2 are left beside the deferred one, and both need a
   package cutienator has not: QTestTable and QWaylandIntegration. QTestTable
   was deferred the same evening, with its package, by his word (P133).
+  Deferred 2026-12-19: QWaylandIntegration, with the package QtWaylandClient
+  it needs, under his rule of 2026-12-14 for Qt's wrappers of outside systems
+  ("Defer those esoteric functionalities like http this or bluetoth that").
+  The public part of QtWaylandClient is QWaylandClientExtension, for a
+  program's own extensions of the Wayland protocol, built from libwayland's
+  structs of C ('wl_interface', 'wl_registry'); 'integration()' hands out
+  QWaylandIntegration, a QPlatformIntegration, which cutienator has not
+  either. PySide6 has no QtWaylandClient. Seen in Qt's source: made on any
+  platform but 'wayland', a QWaylandClientExtension makes a
+  QWaylandIntegration of its own, which connects to the Wayland display the
+  environment names.
   Besides these, not there yet, known so far: the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
@@ -3153,6 +3166,21 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-19, 22:09: row 8, by hand: 'QRangeModelImplBase.
+  blockDataChangedDispatch' gives a 'QScopedValueRollback[bool]', a new cute
+  class for Qt's QScopedValueRollback<bool> (the only one Qt hands out), used
+  as a 'with' block; it holds its QRangeModel, and writes nothing once Qt
+  removed it. Found beside it, a fault: 'getImplementation' kept its model
+  for good, and an implementation used after Qt removed its model read freed
+  memory (4 of 4 such cases ended the program, and 'getImplementation(None)'
+  too); now the implementation holds its model and asks for it before each
+  use (RuntimeError), and None is refused. QWaylandIntegration deferred with
+  its package (P95), and 'QCanDbcFileParser.messageValueDescriptions' of
+  QtSerialBus (files of the CAN bus), under his rule for Qt's wrappers of
+  outside systems. One new test file, 16 tests (14 fail on the code before, 3
+  of them by ending the program); one older test held the stub. Suite: 281 of
+  281 test files pass (55 of them skip something), in 18m24s; the five
+  example checks exit 0.
 - 2026-12-19, 21:25: P187, by hand, in the core: the cute object of a QObject
   with no parent that others use, as a model by its views or an event filter
   by its window, is held by the cute objects of those, so that Python's

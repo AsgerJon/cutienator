@@ -600,15 +600,10 @@ class TestGaps20261212Core1(BaseTest):
   def test_stubs_say_what_would_cover_them(self) -> None:
     """The items that stay stubs raise NotImplementedError saying what
     would cover them."""
-    from cutienator.QtCore import (QBitArray, QRangeModelImplBase,
-                                   QVariant)
+    from cutienator.QtCore import QBitArray, QVariant
     for call, word in (
         (lambda: QVariant.Private.hasAlwaysBeenAbleToUseInternalSpace(
             int), 'What would cover it'),
-        (lambda: QRangeModelImplBase.blockDataChangedDispatch(),
-         'What would cover it'),
-        (lambda: QRangeModelImplBase.blockDataChangedDispatch(),
-         "'_requireFilledIn'"),
         (lambda: QBitArray.data_ptr(), 'QArrayDataPointer<char>'),
     ):
       with self.assertRaises(NotImplementedError) as caught:

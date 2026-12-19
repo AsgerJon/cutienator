@@ -3,8 +3,9 @@
 //  the 31 rituals ritual_cute_range_model_impl_*, from
 //  ritual_cute_range_model_impl_adjust_supported_drag_actions to
 //  ritual_cute_range_model_impl_sort, and the include lines of qmimedata.h
-//  and qstringlist.h, written by hand on 2026-12-12 and kept by hand; see
-//  bin/dev_tooling/by_hand.txt.
+//  and qstringlist.h, written by hand on 2026-12-12, and
+//  ritual_cute_rollback_bool_commit, written by hand on 2026-12-19, all
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(rangemodel)
 #if !defined(Q_QDOC)
@@ -471,6 +472,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QRangeModelImplBase__QScopedValueRollback_bool(
     QScopedValueRollback<bool> *self) {
   delete self;
+}
+
+//  void QScopedValueRollback<bool>::commit(), of what
+//      'blockDataChangedDispatch' gave; written by hand on 2026-12-19
+extern "C" Q_DECL_EXPORT
+void ritual_cute_rollback_bool_commit(QScopedValueRollback<bool> *self) {
+  self->commit();
 }
 
 //  Added by hand on 2026-12-12: the 31 functions Qt declares in
