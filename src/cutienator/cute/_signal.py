@@ -788,6 +788,12 @@ class Signal(Object):
   #  with the method index of each of those signals, by name and form;
   #  or the error the Qt of this machine gave; see 'settleClass'.
   __class_lists__ = weakref.WeakKeyDictionary()
+  #  The extra method lists of a class built on QDBusInterface, one for
+  #  each method list its objects tell Qt themselves, by the address of
+  #  that list and the number of its methods: Qt removes the list of an
+  #  interface with no name with the interface, and may make another at
+  #  the same address. See 'settleObject' (the ledger's P131).
+  __based_lists__ = weakref.WeakKeyDictionary()
   #  What an object of each class needs when it is made; see '_findPlan'.
   __class_plans__ = weakref.WeakKeyDictionary()
 
@@ -2403,6 +2409,7 @@ class Signal(Object):
         info = infoSpec % type(cuteObject).__name__
         raise RuntimeError(' '.join(info.split()))
       address = cuteObject._addressAs('QObject')
+      held = cls._findObjectList(cuteObject, address, held)
       #  Of a class with properties alone no method is ever called.
       if not Rituals.callFrom(
           'QtCore', 'ritual_cute_set_class_meta', address, held[0]) and (
@@ -2421,8 +2428,33 @@ class Signal(Object):
     """Gives the method index of each signal of a program an object
     has, by name and form: those of the extra method list of its
     class, or none."""
-    held = cls.__class_lists__.get(type(sender), None)
+    held = getattr(sender, '__dict__', {}).get('__object_list__', None)
+    if held is None:
+      held = cls.__class_lists__.get(type(sender), None)
     return held[1] if isinstance(held, tuple) else {}
+
+  @classmethod
+  def _findObjectList(cls, cuteObject: Any, address: int,
+                      held: Tuple[int, Dict[Tuple[str, int], int]]
+                      ) -> Tuple[int, Dict[Tuple[str, int], int]]:
+    """
+    Gives the extra method list an object is given: that of its class,
+    but where its class of Qt tells Qt itself what each object has
+    ('Property.__telling_classes__', QDBusInterface: the methods,
+    signals and properties of the other program), a list built on what
+    the object tells, holding the same lines, so that Qt and QML find
+    both. The object keeps it as '__object_list__'; see '_indexesOf'.
+    The ledger's P131.
+    """
+    objectClass = type(cuteObject)
+    if not Property.tellsItself(objectClass):
+      return held
+    told = Rituals.callFrom('QtCore', 'ritual_cute_meta_of', address)
+    if told == cls._findQtMethodList(objectClass, address):
+      return held
+    held = cls._findClassList(objectClass, address, told)
+    cuteObject.__dict__['__object_list__'] = held
+    return held
 
   @classmethod
   def settleClass(cls, newClass: type) -> None:
@@ -2725,7 +2757,8 @@ class Signal(Object):
 
   @classmethod
   def _findClassList(cls, objectClass: type,
-                     address: Optional[int] = None) -> Tuple[
+                     address: Optional[int] = None,
+                     base: Optional[int] = None) -> Tuple[
       int, Dict[Tuple[str, int], int]]:
     """
     Gives the extra method list of a class of a program, made as the
@@ -2734,7 +2767,9 @@ class Signal(Object):
     signals its parent's list does not, as their own; a signal a class
     declares again at a name of its parent's hides the parent's. After
     them it holds the slots its parent's list does not, and its own
-    properties; see 'Slot' and 'Property'.
+    properties; see 'Slot' and 'Property'. With 'base', the list is built
+    on that method list in the place of that of its class of Qt, as for
+    an object telling Qt itself what it has; see '_findObjectList'.
 
     Raises
     ------
@@ -2742,7 +2777,15 @@ class Signal(Object):
     TypeError
       A signal, slot or property takes a type Qt cannot be told of.
     """
-    held = cls.__class_lists__.get(objectClass, None)
+    if base is not None:
+      from ..QtCore import QMetaObject
+      count = QMetaObject._cuteAt(base).methodCount()
+      based = cls.__based_lists__.setdefault(objectClass, {})
+      held = based.get((base, count), None)
+      if held is not None:
+        return held
+    else:
+      held = cls.__class_lists__.get(objectClass, None)
     if isinstance(held, BaseException):
       if address is None:
         raise held
@@ -2753,12 +2796,14 @@ class Signal(Object):
     slots = Slot.findSlots(objectClass)
     parent = cls._findListParent(objectClass)
     if parent is None:
-      superMeta = cls._findQtMethodList(objectClass, address)
+      superMeta = base
+      if base is None:
+        superMeta = cls._findQtMethodList(objectClass, address)
       indexes, inherited = {}, {}  # type: Dict, Dict
       inheritedSlots = {}  # type: Dict[str, List[Form]]
       inheritedProperties = {}  # type: Dict[str, Property]
     else:
-      superMeta, indexes = cls._findClassList(parent, address)
+      superMeta, indexes = cls._findClassList(parent, address, base)
       inherited = cls._findDeclared(parent)
       inheritedSlots = Slot.findForms(parent)
       inheritedProperties = Property.findKnown(parent)
@@ -2810,5 +2855,8 @@ class Signal(Object):
                if key[0] not in own}
     indexes.update((key, first + place) for place, key in enumerate(keys))
     held = (meta, indexes)
-    cls.__class_lists__[objectClass] = held
+    if base is None:
+      cls.__class_lists__[objectClass] = held
+    else:
+      cls.__based_lists__[objectClass][(base, count)] = held
     return held

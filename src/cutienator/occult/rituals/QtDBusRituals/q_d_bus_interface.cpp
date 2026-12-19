@@ -1,7 +1,10 @@
 //  Edited by hand on 2026-11-25: the ritual of the constructor
 //  'QDBusInterface::QDBusInterface(QDBusInterfacePrivate *p)' is taken
 //  out, with its row. Qt's library offers nothing by that name (the
-//  linker found none). Kept as it is when the generator runs again.
+//  linker found none). Edited by hand on 2026-12-19 (the ledger's
+//  P131): the extra method list of an object is built on what it tells
+//  Qt itself, and only the methods after that go to Python. Kept as it
+//  is when the generator runs again.
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDBus/qdbusinterface.h, Qt 6.12.0.
 #include <QtDBus/qtdbusglobal.h>
@@ -192,7 +195,10 @@ public:
 #endif  // !defined(QT_NO_QOBJECT)
 
   //  The extra method list of the class of Python this object is
-  //  of: one for each class, made by ritual_cute_class_meta and
+  //  of: one for each class and each method list an interface tells
+  //  Qt (by hand on 2026-12-19, P131: built on that list, the methods,
+  //  signals and properties of the other program, which stand before
+  //  those of Python), made by ritual_cute_class_meta and
   //  handed over by ritual_cute_set_class_meta, with the function
   //  running its methods (cuteMetaInvoke of cute_slot_object). Qt
   //  asks 'metaObject()' for the list, as of every class moc
@@ -225,8 +231,11 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-19 (P131): a method of the other program,
+    //  told before the list of Python, goes to Qt, which calls it.
     if (cuteKind == QMetaObject::InvokeMetaMethod
-        && cuteClassMeta && cuteMetaInvoke) {
+        && cuteClassMeta && cuteMetaInvoke
+        && cuteIndex >= QDBusInterface::metaObject()->methodCount()) {
       const QMetaObject *cuteOwner = cuteClassMeta;
       while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
         cuteOwner = cuteOwner->superClass();

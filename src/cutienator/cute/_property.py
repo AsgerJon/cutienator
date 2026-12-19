@@ -110,9 +110,10 @@ class Property(Field):
     'setProperty', 'QPropertyAnimation(dial, b'angle')', a style sheet's
     'qproperty-angle', 'QState.assignProperty'. Each comes to the getter
     and the setter.
-  - Only in a class built on QQmlPropertyMap or QDBusInterface does it
-    stay with Python and D-Bus: each object of those tells Qt itself
-    what properties it has.
+  - Only in a class built on QDBusInterface does it stay with Python and
+    D-Bus: each object of it tells Qt itself what the other program
+    offers. A class built on QQmlPropertyMap has it beside what is put
+    into the map, as a class moc wrote has.
   - The types Qt is told of are those of a signal or slot of a program;
     see 'Slot'. Another, or none, raises TypeError with the class.
   - What the getter or setter raises while QML asks is raised where
@@ -159,9 +160,10 @@ class Property(Field):
   #  built on.
   __property_lists__ = set()  # type: Set[int]
   #  The classes of Qt whose objects each tell Qt themselves what they
-  #  have, as what was put into a QQmlPropertyMap or what another program
-  #  offers: a method list of a class of a program would hide that.
-  __telling_classes__ = ('QQmlPropertyMap', 'QDBusInterface')
+  #  have, as what another program offers: a method list of a class of a
+  #  program would hide that. (A QQmlPropertyMap of a class of a program
+  #  is made on the list of its class, the ledger's P131.)
+  __telling_classes__ = ('QDBusInterface',)
   #  What C++ calls for a property, made as the first one is known.
   __property_function__ = None
 
@@ -453,11 +455,20 @@ class Property(Field):
     """Gives the properties of a class Qt is told of, by name: all of
     them, and none in a class built on one of '__telling_classes__'."""
     found = Property.findProperties(objectClass)
-    for holder in objectClass.__mro__ if found else ():
+    if found and Property.tellsItself(objectClass):
+      return {}
+    return found
+
+  @staticmethod
+  def tellsItself(objectClass: type) -> bool:
+    """Says whether each object of a class tells Qt itself what it has,
+    as a QDBusInterface tells what the other program offers: a class
+    built on one of '__telling_classes__'."""
+    for holder in objectClass.__mro__:
       if vars(holder).get(
           '__qt_class__', None) in Property.__telling_classes__:
-        return {}
-    return found
+        return True
+    return False
 
   def writeLine(self, objectClass: type, signals: Dict[str, int]) -> str:
     """

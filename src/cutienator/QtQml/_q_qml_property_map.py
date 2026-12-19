@@ -4,7 +4,9 @@ QQmlPropertyMap binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlpropertymap.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlpropertymap.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-19 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -367,8 +369,26 @@ class QQmlPropertyMap(QObject):
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    A map of a class of a program with signals, slots or properties is
+    made as Qt's constructor for derived classes makes one of a class
+    moc wrote, 'QQmlPropertyMap(DerivedType *derived, QObject *parent)':
+    on the extra method list of the class. What is put into it stands
+    after them, so QML reads both, and Qt asks Python for the properties
+    of the class.
     """
     #  QQmlPropertyMap::QQmlPropertyMap(QObject *parent)
+    from ..cute import Signal
+    objectClass = type(self)
+    if '__qt_class__' not in vars(objectClass) and Signal._hasEntries(
+        objectClass):
+      #  By hand on 2026-12-19 (the ledger's P131).
+      classList = Signal._findClassList(objectClass)[0]
+      self._noteCreation(QQmlPropertyMap, lambda: Rituals.callFrom(
+          'QtQml', 'ritual_cute_qml_property_map_of_class', classList,
+          self._addressOf(parent),
+      ))
+      return
     self._noteCreation(QQmlPropertyMap, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlPropertyMapC1EP7QObject',
         self._addressOf(parent),

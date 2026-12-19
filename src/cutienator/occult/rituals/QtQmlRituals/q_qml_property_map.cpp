@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/qqmlpropertymap.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
-//  by hand, instances of templates of the class: 1. Kept as it is when the
-//  generator runs again.
+//  by hand, instances of templates of the class: 1. Edited by hand on
+//  2026-12-19 (the ledger's P131): a map of a class of Python is made on
+//  the extra method list of its class, and answers for its properties.
+//  Kept as it is when the generator runs again.
 #include <QtQml/QtQml>
 #include <QtQml/qqmlpropertymap.h>
 #include <QtCore/qstring.h>
@@ -44,10 +46,43 @@ typedef void (*CuteQQmlPropertyMapCall6)(const void *, const QMetaMethod *, int 
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQmlPropertyMapCall7)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  By hand on 2026-12-19 (the ledger's P131): the extra method list of
+//  the class of Python a map is being made of. Qt's constructor for
+//  derived classes takes the address of 'DerivedType::staticMetaObject',
+//  the method list moc wrote; that of CuteMapOfClass gives this list,
+//  made as the class of Python was. Set on the thread making the map,
+//  just before Qt reads it.
+static thread_local const QMetaObject *cuteMapClassList = nullptr;
+
+struct CuteMapClassList {
+  const QMetaObject *operator&() const { return cuteMapClassList; }
+};
+
+struct CuteMapOfClass {
+  static constexpr CuteMapClassList staticMetaObject{};
+};
+
 class CuteQQmlPropertyMap : public QQmlPropertyMap {
 public:
   using QQmlPropertyMap::QQmlPropertyMap;
   void *taken[8] = {};
+
+  //  By hand on 2026-12-19 (P131): a map of a class of Python, made as
+  //  a class moc wrote makes one, by Qt's constructor for derived
+  //  classes: what is put into the map stands after the signals, slots
+  //  and properties of the list, so a signal of a program hides none of
+  //  it. 'list' is handed to that constructor as the method list of
+  //  the class.
+  CuteQQmlPropertyMap(const QMetaObject *list, QObject *parent)
+      : QQmlPropertyMap(cuteOnList(list), parent) {
+    cuteMadeOnList = true;
+  }
+  bool cuteMadeOnList = false;
+
+  static CuteMapOfClass *cuteOnList(const QMetaObject *list) {
+    cuteMapClassList = list;
+    return nullptr;
+  }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN15QQmlPropertyMap11updateValueERK7QStringRK8QVariant")) {
@@ -213,8 +248,17 @@ public:
                         void **) = nullptr;
 
   const QMetaObject *metaObject() const override {
+    //  By hand on 2026-12-19 (P131): a map made on the list of its class
+    //  tells Qt the map's own list, built on that one.
+    if (cuteMadeOnList)
+      return QQmlPropertyMap::metaObject();
     return cuteClassMeta ? cuteClassMeta : QQmlPropertyMap::metaObject();
   }
+  //  By hand on 2026-12-19 (P131): the function reading and writing the
+  //  properties of the list (cuteMetaProperty of cute_slot_object),
+  //  handed over by ritual_cute_set_class_properties.
+  bool (*cuteMetaProperty)(QObject *, const QMetaObject *,
+                           QMetaObject::Call, int, void **) = nullptr;
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
   //  in ASCII) and its function, and hands that function each
@@ -236,8 +280,25 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-19 (P131): the function of the properties,
+    //  and each read and write of one of the list handed to it; the
+    //  map answers for what was put into it before asking this.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757466) {
+      cuteMetaProperty = reinterpret_cast<bool (*)(
+          QObject *, const QMetaObject *, QMetaObject::Call, int,
+          void **)>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteClassMeta && cuteMetaProperty
+        && cuteMetaProperty(this, cuteClassMeta, cuteKind, cuteIndex,
+                            cuteArguments))
+      return -1;
+    //  By hand on 2026-12-19 (P131): what the map adds after the list
+    //  goes to Qt.
     if (cuteKind == QMetaObject::InvokeMetaMethod
-        && cuteClassMeta && cuteMetaInvoke) {
+        && cuteClassMeta && cuteMetaInvoke
+        && cuteIndex < cuteClassMeta->methodCount()) {
       const QMetaObject *cuteOwner = cuteClassMeta;
       while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
         cuteOwner = cuteOwner->superClass();
@@ -433,6 +494,16 @@ bool ritual_take_QQmlPropertyMap(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QQmlPropertyMap() {
   return &QQmlPropertyMap::staticMetaObject;
+}
+
+//  By hand on 2026-12-19 (the ledger's P131): a map of a class of
+//  Python, made on 'list', the extra method list of that class, as Qt's
+//  constructor for derived classes makes one; see CuteQQmlPropertyMap.
+extern "C" Q_DECL_EXPORT
+QQmlPropertyMap *ritual_cute_qml_property_map_of_class(
+    const QMetaObject *list,
+    QObject *parent) {
+  return new CuteQQmlPropertyMap(list, parent);
 }
 
 //  QVariant QQmlPropertyMap::updateValue(const QString &key, const QVariant

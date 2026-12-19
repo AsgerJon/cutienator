@@ -417,6 +417,8 @@ class MetaCute(ABCMeta):
     own.update(info)
     Signal.writeInfoLines(cls.__name__, own)
     held = Signal.__class_lists__.pop(cls, None)
+    #  The lists built on what objects tell Qt are made anew too.
+    Signal.__based_lists__.pop(cls, None)
     type.__setattr__(cls, '__class_info__', own)
     try:
       Signal.settleClass(cls)

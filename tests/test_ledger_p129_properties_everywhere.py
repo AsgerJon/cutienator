@@ -327,9 +327,10 @@ class TestLedgerP129PropertiesEverywhere(BaseTest):
     self.assertRaises(RuntimeError, Says)
 
   def test_those_that_tell_themselves(self) -> None:
-    """The properties of a class built on QQmlPropertyMap stay with Python,
-    and what is put into the map is there for QML as before; so it is for
-    QDBusInterface."""
+    """A class built on QQmlPropertyMap has its properties known to Qt
+    beside what is put into the map, which is there for QML as before (the
+    ledger's P131); those of a class built on QDBusInterface stay with
+    Python."""
     from cutienator.QtDBus import QDBusInterface
     from cutienator.QtQml import QQmlPropertyMap
 
@@ -338,12 +339,13 @@ class TestLedgerP129PropertiesEverywhere(BaseTest):
       five = Property(int, lambda self: 5)
     own = Own()
     own.insert('name', 'first')
-    made = self._make('QtObject { property string seen: own.name }',
-                      own=own)
+    made = self._make('QtObject { property string seen: own.name\n'
+                      'property int f: own.five }', own=own)
     own.insert('name', 'second')
     self.assertEqual(made.property('seen').value(), 'second')
+    self.assertEqual(made.property('f').value(), 5)
     self.assertEqual(own.five, 5)
-    self.assertNotEqual(own.metaObject().className(), 'Own')
+    self.assertEqual(own.metaObject().className(), 'Own')
     far = type(QDBusInterface)('Far', (QDBusInterface,), {
         'five': Property(int, lambda self: 5)})
     self.assertEqual(Property.findKnown(far), {})

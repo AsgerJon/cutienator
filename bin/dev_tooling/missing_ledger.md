@@ -134,7 +134,6 @@ to fix' below, of each gap row in the tables after it.
 | P117 | fault | A window whose child holds it by a name of Python ('self.window = window'), or whose button calls a lambda naming it, stays in memory | - | a change of how a child is kept; see the entry |
 | P118 | note | What a constructor is handed beside its parent, as 'QCompleter(model)', stays in memory for good | 284 constructors | which of them go on using it, one by one; see the entry |
 | P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
-| P131 | fault | A signal or slot of a program in a class built on QQmlPropertyMap or QDBusInterface hides from Qt and QML what the object itself has: the entries of the map, the functions of the other program | 2 classes of Qt | by hand; see the entry |
 | P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
 | P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
@@ -145,7 +144,10 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 90 gaps in 14 rows, and 30 problems (at about 16:35 on
+In all: 90 gaps in 14 rows, and 29 problems (at about 17:21 on
+2026-12-19
+P131 built and struck, a signal of a program on QQmlPropertyMap or
+QDBusInterface hides nothing; at about 16:35 on
 2026-12-19
 P130 built and struck, lists of Python QML fills and the names of a
 signal's arguments; at about 15:41 on
@@ -1995,7 +1997,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   `cute_slot_object.cpp`).
   'Signal.endCalls' tells C++ now, the last thing of Python's end
   ('ritual_cute_end_connections').
-- P131. Found 2026-12-16, open, older. Each QQmlPropertyMap and each
+- P131. Found 2026-12-16, struck 2026-12-19, by hand. Each QQmlPropertyMap
+  and each
   QDBusInterface tells Qt itself what it has, in a method list of its own
   beside that of its class. A class of a program with a signal or slot has an
   extra method list, which is handed to Qt in the place of that one: with
@@ -2004,6 +2007,34 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   road for the map: its constructor for derived classes is handed the method
   list of the class, and builds the map's on that. A property does not do it:
   in these two classes it stays with Python ('Property.__telling_classes__').
+  Built by hand 2026-12-19, and struck. A table of today's answers first
+  ('tmp/keep/eldritch/telling/cases.py', each in a program of its own under a
+  cap of 3 GB; the D-Bus cases on a bus of their own, 'dbus-run-session'):
+  with a signal or a slot QML read None for an entry of the map (5 cases), a
+  write of QML to one was lost, a property of the class was never read; on a
+  QDBusInterface with a signal, Qt and QML found no method, signal or
+  property of the other program ('GetId is not a function'). The map: a map
+  of a class of a program with signals, slots, properties or class infos is
+  made by Qt's constructor for derived classes, 'QQmlPropertyMap(DerivedType
+  *derived, QObject *parent)', which takes the address of
+  'DerivedType::staticMetaObject': that of CuteMapOfClass gives the extra
+  method list of the class ('ritual_cute_qml_property_map_of_class',
+  q_qml_property_map.cpp, and the class file's '__init__'). What is put into
+  the map stands after the list, as for a class moc wrote; the Cute++ class
+  answers for the properties of the list, so 'Property.__telling_classes__'
+  is QDBusInterface alone and a property of such a class is read and set by
+  QML. The interface: each object of a class built on QDBusInterface gets a
+  list built on the method list it tells Qt, with the same lines
+  ('Signal._findObjectList', '__object_list__', '__based_lists__' keyed by
+  the address of that list and its count of methods, as Qt removes the list
+  of an interface with no name with it and may make another at the same
+  address); the Cute++ class hands Python only the methods after that list.
+  C++ itself hides the interface where a class built on QDBusInterface
+  declares a signal (moc's list replaces it); cutienator no longer does.
+  Properties of such a class stay with Python. Found beside, not P131: QML
+  makes no object of a class built on QQmlPropertyMap (P128's bases); QML's
+  Connections takes no handler 'onNameOwnerChanged' for a signal of a capital
+  letter, plain QDBusInterface too ('bus.NameOwnerChanged.connect' works).
 - P130. Found 2026-12-16, struck 2026-12-19, by hand, with P128. What C++ or
   PySide6 has for QML
   and cutienator has not: a property of a class of Python that is a list
@@ -3040,6 +3071,16 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-19, 17:21: P131, by hand: a class of a program with a signal or
+  slot built on QQmlPropertyMap is made on its extra method list by Qt's
+  constructor for derived classes, and QML reads the map, the signals, slots
+  and properties; one built on QDBusInterface gets a list for each method
+  list its objects tell Qt, built on it. New ritual of QtQml:
+  'ritual_cute_qml_property_map_of_class'. P131 struck. One new test file, 8
+  tests (5 fail on the code before), and 'd_bus_p131_check.py' on a bus of
+  its own; one older test changed (test_ledger_p129_properties_everywhere
+  held the old state). Suite: 278 of 278 test files pass (55 of them skip
+  something), in 18m50s; the five example checks exit 0.
 - 2026-12-19, 16:35: P130, by hand, on his picks: a property
   '@Property(QQmlListProperty[Page])' over a list of Python QML fills;
   'Signal(int, arguments=['number'])' names the arguments for QML;
