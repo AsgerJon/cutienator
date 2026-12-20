@@ -830,3 +830,27 @@ class TestLedgerEldritchWebView(BaseTest):
     self._settle()
     with self.assertRaises(RuntimeError):
       self.view.title()
+
+  def test_world_of_scripts(self) -> None:
+    """The view and its frame take a world of scripts from 0 to 255 (a
+    script keeps it in 8 bits), and refuse one above with ValueError and
+    one C++ cannot hold with OverflowError, before Qt is called
+    (Chromium's process of the page refuses one from 2 ** 29 up); written
+    2026-12-20."""
+    from cutienator.QtQml import QJSValue
+    frame = self.view.mainFrame()
+    calls = (
+        lambda world: self.view.runJavaScript('1', world),
+        lambda world: self.view.runJavaScript('1', world, print),
+        lambda world: self.view.setWebChannelWorld(world),
+        lambda world: frame.runJavaScript('1', world, QJSValue()),
+    )
+    for call in calls:
+      with self.assertRaises(ValueError):
+        call(256)
+      with self.assertRaises(ValueError):
+        call(2 ** 29)
+      with self.assertRaises(OverflowError):
+        call(-1)
+    self.view.setWebChannelWorld(255)
+    self.assertEqual(self.view.webChannelWorld(), 255)

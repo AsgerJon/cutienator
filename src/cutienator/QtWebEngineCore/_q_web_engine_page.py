@@ -8,7 +8,8 @@ QWebEnginePage binding of the Qt C++
 #  save 'findText', 'toHtml', 'toPlainText', written by hand on 2026-12-06,
 #  and 'runJavaScript', 'printToPdf', '_paperOfQt', '_checkNamed', 'action',
 #  'save', 'setLifecycleState', '_refuseDiscarded', written by hand on
-#  2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-16, and 'setWebChannel', written by hand on 2026-12-20, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -1174,9 +1175,21 @@ class QWebEnginePage(QObject):
       object.
 
     worldId : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is, from 0 to 255. May be left out, as in Qt: it is
+      then 0.
+
+    Raises
+    ------
+
+    OverflowError
+      'worldId' is below 0 or above 2 ** 32 - 1.
+
+    ValueError
+      'worldId' is above 255; see 'QWebEngineProfile._checkWorld'.
     """
     #  void QWebEnginePage::setWebChannel(QWebChannel *a0, quint32 worldId)
+    from . import QWebEngineProfile
+    QWebEngineProfile._checkWorld(worldId)
     self.uglySide.call(
         'ritual_ZN14QWebEnginePage13setWebChannelEP11QWebChannelj',
         self._addressOf(channel), worldId,
@@ -1599,10 +1612,22 @@ class QWebEnginePage(QObject):
       Passed on as it is: a QString is made of it for the call.
 
     worldId : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is, from 0 to 255. May be left out, as in Qt: it is
+      then 0.
+
+    Raises
+    ------
+
+    OverflowError
+      'worldId' is below 0 or above 2 ** 32 - 1.
+
+    ValueError
+      'worldId' is above 255; see 'QWebEngineProfile._checkWorld'.
     """
     #  void QWebEnginePage::runJavaScript(const QString &scriptSource,
     #      quint32 worldId)
+    from . import QWebEngineProfile
+    QWebEngineProfile._checkWorld(worldId)
     self.uglySide.call(
         'ritual_ZN14QWebEnginePage13runJavaScriptERK7QStringj',
         scriptSource, worldId,

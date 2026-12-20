@@ -4,7 +4,9 @@ QPdfPageRenderer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtPdf/qpdfpagerenderer.h, Qt 6.12.0. Changes made here are lost.
+#  QtPdf/qpdfpagerenderer.h, Qt 6.12.0. Changes made here are lost, save
+#  'requestPage', written by hand on 2026-12-20, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -365,14 +367,26 @@ class QPdfPageRenderer(QObject):
 
     imageSize : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+      The picture may hold at most 654 MB, 4 bytes for each dot; see
+      'QPdfDocument._refusePictureSize'.
 
     options : Optional[QPdfDocumentRenderOptions]
       Passed on as a value: Qt reads the C++ QPdfDocumentRenderOptions, which
       stays Python's own. May be left out, as in Qt: a new
       'QPdfDocumentRenderOptions()' is then passed on.
+
+    Raises
+    ------
+
+    ValueError
+      The picture would hold more than 654 MB: Qt makes it and fills it,
+      in a thread of its own, before it draws the page.
     """
     #  quint64 QPdfPageRenderer::requestPage(int pageNumber, QSize imageSize,
     #      QPdfDocumentRenderOptions options)
+    from . import QPdfDocument
+    QPdfDocument._refusePictureSize(
+        imageSize, 'QPdfPageRenderer::requestPage')
     if options is None:
       from . import QPdfDocumentRenderOptions
       options = QPdfDocumentRenderOptions()

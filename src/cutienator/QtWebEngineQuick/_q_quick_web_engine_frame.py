@@ -177,9 +177,21 @@ class QQuickWebEngineFrame(QWebEngineFrame):
 
     callback : QJSValue
       A function of JavaScript, called with the result.
+
+    Raises
+    ------
+
+    OverflowError
+      'worldId' is below 0 or above 2 ** 32 - 1.
+
+    ValueError
+      'worldId' is above 255; see 'QWebEngineProfile._checkWorld'. Written
+      by hand on 2026-12-20.
     """
     #  void QQuickWebEngineFrame::runJavaScript(const QString &script,
     #      quint32 worldId, const QJSValue &callback)
+    from ..QtWebEngineCore import QWebEngineProfile
+    QWebEngineProfile._checkWorld(worldId)
     self.uglySide.call(
         'ritual_cute_quick_web_frame_run_java_script', script, worldId,
         self._valueOf(callback),

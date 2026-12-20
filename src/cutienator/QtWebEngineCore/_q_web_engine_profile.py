@@ -9,7 +9,8 @@ QWebEngineProfile binding of the Qt C++
 #  'requestIconForPageURL', 'setCryptoModulePasswordFunction',
 #  'setNotificationPresenter', written by hand on 2026-12-06, and
 #  '_keepForResult' and '_checkWorld', written by hand on 2026-12-16, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__icon_side_ceiling__', '_refuseIconSize', written by hand on
+#  2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -247,6 +248,11 @@ class QWebEngineProfile(QObject):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWebEngineProfile'
+  #  The most dots on a side of an icon asked for: Chromium makes the icon
+  #  it has into a picture of exactly the size asked for, 4 bytes for each
+  #  dot, whatever the size, before Qt reads it. 1024 (4 MB) is far more
+  #  than the icons pages give (16 to 512). Written by hand on 2026-12-20.
+  __icon_side_ceiling__ = 1024
 
   #  Fallback Variables
 
@@ -1319,10 +1325,15 @@ class QWebEngineProfile(QObject):
   @staticmethod
   def _checkWorld(worldId: int) -> None:
     """
-    Refuses a number of a world of scripts C++ has no room for, before a
-    function of Python is kept for a script that never runs. Written by hand
-    on 2026-12-16, for 'runJavaScript' of QWebEnginePage and
-    QWebEngineFrame.
+    Refuses a number of a world of scripts Qt does not take, before Qt is
+    called or a function of Python is kept for a script that never runs.
+    Written by hand on 2026-12-16, for 'runJavaScript' of QWebEnginePage
+    and QWebEngineFrame; on 2026-12-20 held to 0 to 255, and called by
+    every function taking a world. Qt's words say "Must be between 0 and
+    256" (QWebEngineScript::worldId), but QWebEngineScript keeps the
+    world in 8 bits: 256 became 0, the page's own world, and 300 became
+    44. Qt hands the number of 'runJavaScript' to Chromium unchecked,
+    whose process of the page refuses one from 2 ** 29 up.
 
     Parameters
     ----------
@@ -1335,12 +1346,44 @@ class QWebEngineProfile(QObject):
 
     OverflowError
       'worldId' is below 0 or above 2 ** 32 - 1.
+
+    ValueError
+      'worldId' is above 255.
     """
     if not 0 <= worldId < 2 ** 32:
       infoSpec = """The number of a world of scripts is from 0 to %d, and
       %d is not."""
       info = infoSpec % (2 ** 32 - 1, worldId)
       raise OverflowError(' '.join(info.split()))
+    if worldId > 255:
+      infoSpec = """Qt takes a world of scripts from 0 to 255 (its
+      'QWebEngineScript.ScriptWorldId' or one of the program's own; a
+      script keeps it in 8 bits), not %d."""
+      raise ValueError(' '.join((infoSpec % worldId).split()))
+
+  @classmethod
+  def _refuseIconSize(cls, desiredSizeInPixel: int, function: str) -> None:
+    """
+    Refuses a size of icon over '__icon_side_ceiling__', or below 0,
+    before 'function' hands it to Qt. Written by hand on 2026-12-20:
+    Chromium makes the icon it has into a picture of exactly that many
+    dots a side before Qt reads it, and stops the program where it cannot
+    make the picture (a size below 0). 0 asks for the largest icon the
+    profile has, as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'desiredSizeInPixel' is below 0 or above '__icon_side_ceiling__'.
+    """
+    ceiling = cls.__icon_side_ceiling__
+    if not 0 <= desiredSizeInPixel <= ceiling:
+      infoSpec = """Qt's 'QWebEngineProfile::%s' takes a size of icon
+      from 0 (the largest the profile has) to %d dots a side, not %d:
+      Chromium makes the icon into a picture of that size first."""
+      info = infoSpec % (function, ceiling, desiredSizeInPixel)
+      raise ValueError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1686,7 +1729,8 @@ class QWebEngineProfile(QObject):
       own.
 
     desiredSizeInPixel : int
-      Passed on as C++'s 'int'.
+      Passed on as C++'s 'int', from 0 (the largest icon the profile has)
+      to 1024 dots a side; see '_refuseIconSize'.
 
     iconAvailableCallback : Callable
       Called with a QIcon and a QUrl.
@@ -1696,6 +1740,9 @@ class QWebEngineProfile(QObject):
 
     OverflowError
       'desiredSizeInPixel' does not fit C++'s 'int'.
+
+    ValueError
+      'desiredSizeInPixel' is below 0 or over 1024.
 
     TypeException
       'iconAvailableCallback' cannot be called.
@@ -1716,6 +1763,8 @@ class QWebEngineProfile(QObject):
       infoSpec = """'desiredSizeInPixel' is C++'s 'int', from -2**31 to
       2**31 - 1, and %d does not fit."""
       raise OverflowError(' '.join((infoSpec % desiredSizeInPixel).split()))
+    QWebEngineProfile._refuseIconSize(
+        desiredSizeInPixel, 'requestIconForIconURL')
     address = self._valueOf(self)
 
     def handed(icon: int, iconUrl: int) -> None:
@@ -1765,7 +1814,8 @@ class QWebEngineProfile(QObject):
       own.
 
     desiredSizeInPixel : int
-      Passed on as C++'s 'int'.
+      Passed on as C++'s 'int', from 0 (the largest icon the profile has)
+      to 1024 dots a side; see '_refuseIconSize'.
 
     iconAvailableCallback : Callable
       Called with a QIcon and two QUrl.
@@ -1775,6 +1825,9 @@ class QWebEngineProfile(QObject):
 
     OverflowError
       'desiredSizeInPixel' does not fit C++'s 'int'.
+
+    ValueError
+      'desiredSizeInPixel' is below 0 or over 1024.
 
     TypeException
       'iconAvailableCallback' cannot be called.
@@ -1795,6 +1848,8 @@ class QWebEngineProfile(QObject):
       infoSpec = """'desiredSizeInPixel' is C++'s 'int', from -2**31 to
       2**31 - 1, and %d does not fit."""
       raise OverflowError(' '.join((infoSpec % desiredSizeInPixel).split()))
+    QWebEngineProfile._refuseIconSize(
+        desiredSizeInPixel, 'requestIconForPageURL')
     address = self._valueOf(self)
 
     def handed(icon: int, firstUrl: int, secondUrl: int) -> None:

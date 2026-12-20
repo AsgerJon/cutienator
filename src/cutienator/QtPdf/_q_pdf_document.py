@@ -5,8 +5,11 @@ QPdfDocument binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPdf/qpdfdocument.h, Qt 6.12.0. Changes made here are lost, save 'load',
-#  'close', written by hand on 2026-12-15 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'close', written by hand on 2026-12-15, and '__picture_bytes_ceiling__',
+#  '__selection_length_ceiling__', '_refuseNoPage', '_refusePictureSize',
+#  '_refusePictureFormat', 'pagePointSize', 'pageLabel', 'render',
+#  'getSelection', 'getSelectionAtIndex', 'getAllText', written by hand on
+#  2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -214,6 +217,21 @@ class QPdfDocument(QObject):
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPdfDocument'
+  #  The most bytes a picture of one page may hold: 654 MB, a Legal page
+  #  (8.5 by 14 inches, the longest common paper) drawn at 1200 dots per
+  #  inch (QPrinter's high resolution), 4 bytes for each dot: a page is
+  #  printed so, as Qt's QWebEngineView.print does. 'render' makes the
+  #  whole picture and fills it before it draws, whatever size it is asked
+  #  for. A page wanted bigger is drawn in parts, each named by
+  #  'QPdfDocumentRenderOptions.setScaledClipRect'. Written by hand on
+  #  2026-12-20.
+  __picture_bytes_ceiling__ = 4 * 10200 * 16800
+  #  The most characters one selection may ask for: 'getSelectionAtIndex'
+  #  makes room for 'maxLength' characters, 2 bytes each, and fills it with
+  #  zeros before it reads any. A million (2 MB) is far more than a page
+  #  holds: a page full of small print holds under 10 000. Written by hand
+  #  on 2026-12-20.
+  __selection_length_ceiling__ = 1000000
 
   #  Fallback Variables
 
@@ -342,15 +360,23 @@ class QPdfDocument(QObject):
     ----------
 
     page : int
-      Passed on as it is.
+      Passed on as it is, once it is a page of the document; see
+      '_refuseNoPage'.
 
     Returns
     -------
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'page' is no page of the document; see '_refuseNoPage'.
     """
     #  QSizeF QPdfDocument::pagePointSize(int page) const
+    self._refuseNoPage(page, 'pagePointSize')
     address = self.uglySide.call(
         'ritual_ZNK12QPdfDocument13pagePointSizeEi', page,
     )
@@ -506,6 +532,74 @@ class QPdfDocument(QObject):
     #  Qt reads no device any more.
     self._holdDevice(None)
 
+  def _refuseNoPage(self, page: int, function: str) -> None:
+    """
+    Refuses a page the document does not have, before 'function' hands it
+    to Qt. Written by hand on 2026-12-20: Qt answers such a page with an
+    empty result, and 'pageLabel' with a label made up for it ('page + 1').
+
+    Raises
+    ------
+
+    IndexError
+      'page' is below 0, or not below 'pageCount()'.
+    """
+    count = self.pageCount()
+    if not 0 <= page < count:
+      infoSpec = """Qt's 'QPdfDocument::%s' was given page %d of a document
+      of %d pages, numbered from 0."""
+      info = infoSpec % (function, page, count)
+      raise IndexError(' '.join(info.split()))
+
+  @classmethod
+  def _refusePictureSize(cls, imageSize: QSize, function: str) -> None:
+    """
+    Refuses a picture of a page holding more than
+    '__picture_bytes_ceiling__', before 'function' hands its size to Qt.
+    Written by hand on 2026-12-20: Qt makes the picture, 4 bytes for each
+    dot, and fills it before it draws the page. A size of no dots passes:
+    Qt answers it with an empty QImage.
+
+    Raises
+    ------
+
+    ValueError
+      The picture would hold more than '__picture_bytes_ceiling__' bytes.
+    """
+    width, height = imageSize.width(), imageSize.height()
+    if width <= 0 or height <= 0:
+      return
+    if 4 * width * height > cls.__picture_bytes_ceiling__:
+      infoSpec = """Qt's '%s' was asked for a picture of %d x %d dots,
+      which would hold %d MB; a picture of a page may hold at most %d MB.
+      A page wanted bigger is drawn in parts, each named by
+      'QPdfDocumentRenderOptions.setScaledClipRect'."""
+      info = infoSpec % (
+          function, width, height, round(4 * width * height / 2 ** 20),
+          round(cls.__picture_bytes_ceiling__ / 2 ** 20))
+      raise ValueError(' '.join(info.split()))
+
+  @staticmethod
+  def _refusePictureFormat(format: QImage.Format, function: str) -> None:
+    """
+    Refuses a format of picture the page cannot be drawn into, before
+    'function' hands it to Qt. Written by hand on 2026-12-20: PDFium, which
+    draws the pages for QtPdf, draws only into a picture of 32 bits for
+    each dot, and leaves any other one as Qt filled it, blank.
+
+    Raises
+    ------
+
+    ValueError
+      'format' has other than 32 bits for each dot.
+    """
+    bits = QImage.toPixelFormat(format).bitsPerPixel()
+    if bits != 32:
+      infoSpec = """Qt's '%s' draws a page only into a picture of 32 bits
+      for each dot, and leaves any other blank; %s has %d."""
+      info = infoSpec % (function, format, bits)
+      raise ValueError(' '.join(info.split()))
+
   @overload(int)
   def pageLabel(self, page: int) -> str:
     """
@@ -517,15 +611,23 @@ class QPdfDocument(QObject):
     ----------
 
     page : int
-      Passed on as it is.
+      Passed on as it is, once it is a page of the document; see
+      '_refuseNoPage'.
 
     Returns
     -------
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    IndexError
+      'page' is no page of the document; see '_refuseNoPage'.
     """
     #  QString QPdfDocument::pageLabel(int page)
+    self._refuseNoPage(page, 'pageLabel')
     return self.uglySide.call('ritual_ZN12QPdfDocument9pageLabelEi', page)
 
   @overload(str)
@@ -588,10 +690,13 @@ class QPdfDocument(QObject):
     ----------
 
     page : int
-      Passed on as it is.
+      Passed on as it is, once it is a page of the document; see
+      '_refuseNoPage'.
 
     imageSize : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+      The picture may hold at most 654 MB, 4 bytes for each dot; see
+      '_refusePictureSize'.
 
     options : Optional[QPdfDocumentRenderOptions]
       Passed on as a value: Qt reads the C++ QPdfDocumentRenderOptions, which
@@ -600,7 +705,8 @@ class QPdfDocument(QObject):
 
     format : QImage.Format
       Passed on as its number. May be left out, as in Qt: it is then
-      QImage.Format.Format_ARGB32.
+      QImage.Format.Format_ARGB32. A format of 32 bits for each dot; see
+      '_refusePictureFormat'.
 
     fillColor : Optional[QColor]
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
@@ -612,10 +718,23 @@ class QPdfDocument(QObject):
 
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'page' is no page of the document; see '_refuseNoPage'.
+
+    ValueError
+      The picture would hold more than 654 MB, or 'format' has other than
+      32 bits for each dot.
     """
     #  QImage QPdfDocument::render(int page, QSize imageSize,
     #      QPdfDocumentRenderOptions options, QImage::Format format, QColor
     #      fillColor)
+    self._refuseNoPage(page, 'render')
+    self._refusePictureSize(imageSize, 'QPdfDocument::render')
+    self._refusePictureFormat(format, 'QPdfDocument::render')
     if options is None:
       from . import QPdfDocumentRenderOptions
       options = QPdfDocumentRenderOptions()
@@ -647,7 +766,8 @@ class QPdfDocument(QObject):
     ----------
 
     page : int
-      Passed on as it is.
+      Passed on as it is, once it is a page of the document; see
+      '_refuseNoPage'.
 
     start : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
@@ -662,9 +782,16 @@ class QPdfDocument(QObject):
 
     QPdfSelection
       A new cute QPdfSelection around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'page' is no page of the document; see '_refuseNoPage'.
     """
     #  QPdfSelection QPdfDocument::getSelection(int page, QPointF start,
     #      QPointF end)
+    self._refuseNoPage(page, 'getSelection')
     address = self.uglySide.call(
         'ritual_ZN12QPdfDocument12getSelectionEi7QPointFS0_',
         page, self._valueOf(start), self._valueOf(end),
@@ -690,22 +817,49 @@ class QPdfDocument(QObject):
     ----------
 
     page : int
-      Passed on as it is.
+      Passed on as it is, once it is a page of the document; see
+      '_refuseNoPage'.
 
     startIndex : int
-      Passed on as it is.
+      Passed on as it is, from 0.
 
     maxLength : int
-      Passed on as it is.
+      Passed on as it is, from 0 to a million: Qt makes room for as many
+      characters before it reads any; see '__selection_length_ceiling__'.
 
     Returns
     -------
 
     QPdfSelection
       A new cute QPdfSelection around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'page' is no page of the document; see '_refuseNoPage'.
+
+    ValueError
+      'startIndex' or 'maxLength' is below 0 (Qt answers an empty selection
+      whose start and end it leaves unset), or 'maxLength' is over a
+      million.
     """
     #  QPdfSelection QPdfDocument::getSelectionAtIndex(int page, int
     #      startIndex, int maxLength)
+    self._refuseNoPage(page, 'getSelectionAtIndex')
+    if startIndex < 0 or maxLength < 0:
+      infoSpec = """Qt's 'QPdfDocument::getSelectionAtIndex' takes a
+      place and a length from 0, not %d and %d: it answers them with an
+      empty selection whose start and end it leaves unset."""
+      info = infoSpec % (startIndex, maxLength)
+      raise ValueError(' '.join(info.split()))
+    if maxLength > self.__selection_length_ceiling__:
+      infoSpec = """Qt's 'QPdfDocument::getSelectionAtIndex' makes room
+      for 'maxLength' characters, 2 bytes each, before it reads any, and
+      was asked for %d; a selection may ask for at most %d, far more than
+      a page holds."""
+      info = infoSpec % (maxLength, self.__selection_length_ceiling__)
+      raise ValueError(' '.join(info.split()))
     address = self.uglySide.call(
         'ritual_ZN12QPdfDocument19getSelectionAtIndexEiii',
         page, startIndex, maxLength,
@@ -724,15 +878,23 @@ class QPdfDocument(QObject):
     ----------
 
     page : int
-      Passed on as it is.
+      Passed on as it is, once it is a page of the document; see
+      '_refuseNoPage'.
 
     Returns
     -------
 
     QPdfSelection
       A new cute QPdfSelection around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'page' is no page of the document; see '_refuseNoPage'.
     """
     #  QPdfSelection QPdfDocument::getAllText(int page)
+    self._refuseNoPage(page, 'getAllText')
     address = self.uglySide.call(
         'ritual_ZN12QPdfDocument10getAllTextEi', page,
     )

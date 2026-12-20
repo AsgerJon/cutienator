@@ -397,10 +397,21 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     worldId : int
-      Passed on as it is.
+      Passed on as it is, from 0 to 255.
+
+    Raises
+    ------
+
+    OverflowError
+      'worldId' is below 0 or above 2 ** 32 - 1.
+
+    ValueError
+      'worldId' is above 255; see 'QWebEngineProfile._checkWorld'.
     """
     #  void QWebEngineFrame::runJavaScript(const QString &script, quint32
     #      worldId, std::nullptr_t a2)
+    from . import QWebEngineProfile
+    QWebEngineProfile._checkWorld(worldId)
     self.uglySide.call(
         'ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringjDn',
         script, worldId,
@@ -451,14 +462,25 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     worldId : int
-      Passed on as it is.
+      Passed on as it is, from 0 to 255.
 
     callback : QJSValue
       Passed on as a value: Qt reads the C++ QJSValue, which stays Python's
       own.
+
+    Raises
+    ------
+
+    OverflowError
+      'worldId' is below 0 or above 2 ** 32 - 1.
+
+    ValueError
+      'worldId' is above 255; see 'QWebEngineProfile._checkWorld'.
     """
     #  void QWebEngineFrame::runJavaScript(const QString &script, quint32
     #      worldId, const QJSValue &callback)
+    from . import QWebEngineProfile
+    QWebEngineProfile._checkWorld(worldId)
     self.uglySide.call(
         'ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringjRK8QJSValue',
         script, worldId, self._valueOf(callback),

@@ -3356,6 +3356,48 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-20, 05:04: Qt WebEngine guarded the same way, its code (6.12)
+  and Chromium's under it read for every function taking a number or a
+  size. Refused before Qt now: a world of scripts above 255 in every
+  function taking one (Qt's words say "Must be between 0 and 256", but a
+  script keeps its world in 8 bits: 256 became 0, the page's own world,
+  on his PC; Chromium's process of the page refuses one from 2 ** 29 up
+  for 'runJavaScript'); an item of a
+  history that is not valid in 'QWebEngineHistory.goToItem' (Chromium's
+  GoToIndex CHECKs the place and ended the program: 'goToItem(backItem())'
+  with nothing before); a size of icon below 0 or over 1024 dots a side in
+  'requestIconForPageURL' and 'requestIconForIconURL' (Chromium makes the
+  icon into a picture of exactly that size first: 50000 would be 10 GB).
+  QWebEngineDownloadRequest is eldritch: its one constructor took the
+  address of Qt's private object as a number. Safe as they are, by their
+  code: the zoom (Chromium keeps it within its range), 'backItems',
+  'forwardItems', 'itemAt', 'goBackOrForward', the history models, the
+  choice of a client certificate. Found beside it, the same flaw in
+  QtCore's QCollatorSortKey and QtHelp's QHelpEngineCore (a constructor
+  taking the address of Qt's private object as a number): not changed,
+  for his word. Eight class files by hand,
+  tests/test_ledger_webengine_guards.py and one test more in
+  tests/test_ledger_eldritch_web_view.py.
+- 2026-12-20, 04:53: QtPdf guarded where its code crashes or fills memory
+  for a number or a size, every class of QtPdf and QtPdfWidgets read in
+  Qt's code (6.12) and PDFium's where Qt hands it on. Measured first, in
+  one program: Python and cutienator 40 MB, Qt up 124, a PDF made by
+  QPdfWriter 173 (QtGui's fonts, not QtPdf), QtPdf started 180, a PDF of
+  2 or of 100 pages loaded 180; each page drawn at screen size is a
+  picture of 3.4 MB while it is kept, and nothing stays: 100 pages drawn
+  one by one, 182. Refused before Qt now: a picture of a page over 654 MB,
+  a Legal page at 1200 dots per inch, as a page is printed ('render',
+  'QPdfPageRenderer.requestPage', and the zoom of 'QPdfView', which draws
+  each page shown whole); a selection asking for over a
+  million characters (Qt zero-fills room for them first); a page the
+  document does not have; 'resultsOnPage(-1)' and an index of another
+  model in 'QPdfBookmarkModel.index', 'parent', 'rowCount' (both ended
+  the process, signal 11). Five class files by hand,
+  tests/test_ledger_qtpdf_guards.py (7; all 7 failed before). Not
+  guardable from Python, Qt's own: 'getAllText' leaves a page without text
+  loaded each time it is asked (an early return without closing it), and
+  'QPdfView' keeps the last 21 pages drawn whatever their size. The guard
+  of trials now counts what a trial adds after its mark ('WHOLE+ADDED').
 - 2026-12-20, 03:37: QtPdf and QtPdfWidgets brought back, his word ("please
   bring back QtPdf"), exactly as before e667ce36e, after I agreed to try them
   under a limit on the memory a trial really uses

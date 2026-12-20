@@ -4,7 +4,9 @@ QWebEngineScript binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWebEngineCore/qwebenginescript.h, Qt 6.12.0. Changes made here are lost.
+#  QtWebEngineCore/qwebenginescript.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setWorldId', written by hand on 2026-12-20, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -307,9 +309,21 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     ----------
 
     id : int
-      Passed on as it is.
+      Passed on as it is, from 0 to 255: Qt keeps it in 8 bits (its words,
+      "Must be between 0 and 256", are one too many: 256 became 0).
+
+    Raises
+    ------
+
+    OverflowError
+      'id' is below 0 or above 2 ** 32 - 1.
+
+    ValueError
+      'id' is above 255; see 'QWebEngineProfile._checkWorld'.
     """
     #  void QWebEngineScript::setWorldId(quint32 a0)
+    from . import QWebEngineProfile
+    QWebEngineProfile._checkWorld(id)
     self.uglySide.call('ritual_ZN16QWebEngineScript10setWorldIdEj', id)
 
   @overload(bool)

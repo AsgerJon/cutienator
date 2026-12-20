@@ -5,8 +5,9 @@ QWebEngineHistory binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginehistory.h, Qt 6.12.0. Changes made here are
-#  lost, save '__removed_with__', written by hand on 2026-12-17 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save '__removed_with__', written by hand on 2026-12-17, and
+#  'goToItem', written by hand on 2026-12-20, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -520,9 +521,25 @@ class QWebEngineHistory(QObject):
 
     item : QWebEngineHistoryItem
       Passed on as a value: Qt reads the C++ QWebEngineHistoryItem, which
-      stays Python's own.
+      stays Python's own. Valid: one of this history, of an entry it has.
+      Whether an item is of another page is not checked: Qt gives no way
+      to see whose it is.
+
+    Raises
+    ------
+
+    ValueError
+      'item' is not valid. Written by hand on 2026-12-20: Qt hands
+      Chromium the place of the item's entry unchecked, and Chromium ends
+      the program for a place its history does not have, as that of
+      'backItem()' on a page with nothing before.
     """
     #  void QWebEngineHistory::goToItem(const QWebEngineHistoryItem &item)
+    if not item.isValid():
+      infoSpec = """Qt's 'QWebEngineHistory::goToItem' was given an item
+      that is not valid: one of no entry of its history (as 'backItem()'
+      with nothing before), or of one gone since (as after 'clear()')."""
+      raise ValueError(' '.join(infoSpec.split()))
     self.uglySide.call(
         'ritual_ZN17QWebEngineHistory8goToItemERK21QWebEngineHistoryItem',
         self._valueOf(item),

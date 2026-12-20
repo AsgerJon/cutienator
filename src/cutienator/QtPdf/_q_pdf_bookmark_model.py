@@ -5,8 +5,9 @@ QPdfBookmarkModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPdf/qpdfbookmarkmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  '_refuseOtherModelIndex', 'data', written by hand on 2026-12-07 and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  '_refuseOtherModelIndex', 'data', written by hand on 2026-12-07, and
+#  'index', 'parent', 'rowCount', written by hand on 2026-12-20, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -270,7 +271,7 @@ class QPdfBookmarkModel(QAbstractItemModel):
     if not isinstance(role, (QPdfBookmarkModel.Role, Qt.ItemDataRole)):
       raise TypeException(
           'role', role, int, QPdfBookmarkModel.Role, Qt.ItemDataRole)
-    self._refuseOtherModelIndex(index)
+    self._refuseOtherModelIndex(index, 'data')
     #  QVariant QPdfBookmarkModel::data(const QModelIndex &index, int role)
     #      const
     ritual = 'ritual_ZNK17QPdfBookmarkModel4dataERK11QModelIndexi'
@@ -322,7 +323,7 @@ class QPdfBookmarkModel(QAbstractItemModel):
       'int', from %d to %d, not %d."""
       info = infoSpec % (-2 ** 31, 2 ** 31 - 1, role)
       raise OverflowError(' '.join(info.split()))
-    self._refuseOtherModelIndex(index)
+    self._refuseOtherModelIndex(index, 'data')
     #  QVariant QPdfBookmarkModel::data(const QModelIndex &index, int role)
     #      const
     ritual = 'ritual_ZNK17QPdfBookmarkModel4dataERK11QModelIndexi'
@@ -332,13 +333,15 @@ class QPdfBookmarkModel(QAbstractItemModel):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
-  def _refuseOtherModelIndex(self, index: QModelIndex) -> None:
+  def _refuseOtherModelIndex(
+      self, index: QModelIndex, function: str) -> None:
     """
-    Refuses a valid index of another model before 'data' hands it to Qt.
-    Written by hand on 2026-12-07: Qt's 'QPdfBookmarkModel::data' reads
-    the bookmark at the inner pointer of a valid index without looking
-    which model made it, and the process ends there. An index that is not
-    valid passes: Qt answers it with an empty QVariant.
+    Refuses a valid index of another model before 'function' hands it to
+    Qt. Written by hand on 2026-12-07 for 'data', on 2026-12-20 for
+    'index', 'parent' and 'rowCount': Qt reads the bookmark at the inner
+    pointer of a valid index without looking which model made it, and the
+    process ends there. An index that is not valid passes: Qt answers it
+    as the top of the tree.
 
     Raises
     ------
@@ -351,9 +354,10 @@ class QPdfBookmarkModel(QAbstractItemModel):
     model = index.model()
     if model is None or (model.uglySide.getAddress()
                          != self.uglySide.getAddress()):
-      infoSpec = """Qt's 'QPdfBookmarkModel::data' reads the bookmark an
+      infoSpec = """Qt's 'QPdfBookmarkModel::%s' reads the bookmark an
       index of this model points to, and was given an index of %r."""
-      raise ValueError(' '.join((infoSpec % (model,)).split()))
+      info = infoSpec % (function, model)
+      raise ValueError(' '.join(info.split()))
 
   @overload(int, int)
   @overload(int, int, QModelIndex)
@@ -388,12 +392,20 @@ class QPdfBookmarkModel(QAbstractItemModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model; see
+      '_refuseOtherModelIndex'.
     """
     #  QModelIndex QPdfBookmarkModel::index(int row, int column, const
     #      QModelIndex &parent) const
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'index')
     ritual = 'ritual_ZNK17QPdfBookmarkModel5indexEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QPdfBookmarkModel5indexEiiRK11QModelIndex'
@@ -421,8 +433,16 @@ class QPdfBookmarkModel(QAbstractItemModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model; see
+      '_refuseOtherModelIndex'.
     """
     #  QModelIndex QPdfBookmarkModel::parent(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'parent')
     ritual = 'ritual_ZNK17QPdfBookmarkModel6parentERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QPdfBookmarkModel6parentERK11QModelIndex'
@@ -446,11 +466,19 @@ class QPdfBookmarkModel(QAbstractItemModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model; see
+      '_refuseOtherModelIndex'.
     """
     #  int QPdfBookmarkModel::rowCount(const QModelIndex &parent) const
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'rowCount')
     ritual = 'ritual_ZNK17QPdfBookmarkModel8rowCountERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QPdfBookmarkModel8rowCountERK11QModelIndex'

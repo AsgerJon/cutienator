@@ -5,8 +5,9 @@ QPdfSearchModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPdf/qpdfsearchmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  '_refuseNoSearchRow', 'data', written by hand on 2026-12-07 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '_refuseNoSearchRow', 'data', written by hand on 2026-12-07, and
+#  'resultsOnPage', written by hand on 2026-12-20, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -234,15 +235,30 @@ class QPdfSearchModel(QAbstractListModel):
     ----------
 
     page : int
-      Passed on as it is.
+      Passed on as it is, once it is a page of the model's document.
 
     Returns
     -------
 
     QList[QPdfLink]
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'page' is no page of the model's document, or the model has none.
+      Written by hand on 2026-12-20: for a page below 0 Qt reads before
+      the start of its list of results, and the process ends there.
     """
     #  QList<QPdfLink> QPdfSearchModel::resultsOnPage(int page) const
+    document = self.document()
+    count = 0 if document is None else document.pageCount()
+    if not 0 <= page < count:
+      infoSpec = """Qt's 'QPdfSearchModel::resultsOnPage' was given page
+      %d of a document of %d pages, numbered from 0."""
+      info = infoSpec % (page, count)
+      raise IndexError(' '.join(info.split()))
     address = self.uglySide.call(
         'ritual_ZNK15QPdfSearchModel13resultsOnPageEi', page,
     )

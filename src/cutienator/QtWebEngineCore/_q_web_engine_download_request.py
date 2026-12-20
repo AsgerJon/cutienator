@@ -5,7 +5,8 @@ QWebEngineDownloadRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginedownloadrequest.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save '__eldritch_class__', written by hand on 2026-12-20, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -208,6 +209,14 @@ class QWebEngineDownloadRequest(QObject):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWebEngineDownloadRequest'
+  #  A program may use a QWebEngineDownloadRequest and may not make one:
+  #  Qt's constructor takes the address of its private
+  #  'QWebEngineDownloadRequestPrivate', which a program cannot make (Qt
+  #  read any number given there as one), and
+  #  'QWebEngineProfile.downloadRequested' hands each one out. So calling
+  #  the class raises 'EldritchError'; see 'MetaCute.isEldritch'. Written
+  #  by hand on 2026-12-20.
+  __eldritch_class__ = True
 
   #  Fallback Variables
 

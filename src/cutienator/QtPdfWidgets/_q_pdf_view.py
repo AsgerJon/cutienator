@@ -4,9 +4,12 @@ QPdfView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtPdfWidgets/qpdfview.h, Qt 6.12.0. Changes made here are lost.
+#  QtPdfWidgets/qpdfview.h, Qt 6.12.0. Changes made here are lost, save
+#  'setZoomFactor', written by hand on 2026-12-20, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -480,9 +483,50 @@ class QPdfView(QAbstractScrollArea):
     ----------
 
     factor : float
-      Passed on as it is.
+      Passed on as it is, once every page of the view's document fits a
+      picture of at most 654 MB at it.
+
+    Raises
+    ------
+
+    ValueError
+      'factor' is no finite number, or a page of the view's document
+      would be drawn at it into a picture of more than 654 MB. Written by
+      hand on 2026-12-20: Qt draws each page it shows whole, at the zoom,
+      into a picture it makes and fills first (and keeps the last 21 drawn),
+      whatever the zoom. The pages are measured when the zoom is set; a
+      document loaded after that is not.
     """
     #  void QPdfView::setZoomFactor(qreal factor)
+    if not math.isfinite(factor):
+      infoSpec = """Qt's 'QPdfView::setZoomFactor' takes a finite number,
+      not %r."""
+      raise ValueError(' '.join((infoSpec % (factor,)).split()))
+    document = self.document()
+    from ..QtPdf import QPdfDocument
+    if document is not None and factor > 0 and (
+        document.status() == QPdfDocument.Status.Ready):
+      from ..QtGui import QGuiApplication
+      screen = QGuiApplication.primaryScreen()
+      dots = 1.0 if screen is None else screen.logicalDotsPerInch() / 72
+      scale = dots * self.devicePixelRatioF()
+      ceiling = QPdfDocument.__picture_bytes_ceiling__
+      for page in range(document.pageCount()):
+        size = document.pagePointSize(page)
+        width = size.width() * scale
+        height = size.height() * scale
+        if 4 * width * height * factor * factor <= ceiling:
+          continue
+        most = math.sqrt(ceiling / (4 * width * height))
+        infoSpec = """Qt's 'QPdfView' draws each page it shows whole, at
+        the zoom: at %s, page %d would be drawn into a picture of %d x %d
+        dots, which would hold %d MB; a picture of a page may hold at most
+        %d MB, so the zoom of this document may be at most %.2f."""
+        info = infoSpec % (
+            factor, page, round(width * factor), round(height * factor),
+            round(4 * width * height * factor * factor / 2 ** 20),
+            round(ceiling / 2 ** 20), most)
+        raise ValueError(' '.join(info.split()))
     self.uglySide.call('ritual_ZN8QPdfView13setZoomFactorEd', factor)
 
   @overload(int)

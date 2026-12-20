@@ -1077,9 +1077,22 @@ class QQuickWebEngineView(QQuickItem):
     ----------
 
     value : int
-      The number of the world, as of QWebEngineScript.ScriptWorldId.
+      The number of the world, as of QWebEngineScript.ScriptWorldId, from
+      0 to 255.
+
+    Raises
+    ------
+
+    OverflowError
+      'value' is below 0 or above 2 ** 32 - 1.
+
+    ValueError
+      'value' is above 255; see 'QWebEngineProfile._checkWorld'. Written
+      by hand on 2026-12-20.
     """
     #  void QQuickWebEngineView::setWebChannelWorld(uint value)
+    from ..QtWebEngineCore import QWebEngineProfile
+    QWebEngineProfile._checkWorld(value)
     self.uglySide.call(
         'ritual_cute_quick_web_view_set_web_channel_world', value)
 
@@ -1494,8 +1507,17 @@ class QQuickWebEngineView(QQuickItem):
     TypeError
       'callback' cannot be called with one argument. Nothing reaches C++
       then.
+
+    OverflowError
+      'worldId' is below 0 or above 2 ** 32 - 1.
+
+    ValueError
+      'worldId' is above 255; see 'QWebEngineProfile._checkWorld'. Written
+      by hand on 2026-12-20.
     """
     from ..QtCore import QVariant
+    from ..QtWebEngineCore import QWebEngineProfile
+    QWebEngineProfile._checkWorld(worldId)
     answer = self._answerBy(callback, 'runJavaScript', QVariant)
     #  void QQuickWebEngineView::runJavaScript(const QString &script, quint32
     #      worldId, const QJSValue &callback)
