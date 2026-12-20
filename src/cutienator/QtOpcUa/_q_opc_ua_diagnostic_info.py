@@ -770,7 +770,7 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaDiagnosticInfo::swap(QOpcUaDiagnosticInfo &other)
     self.uglySide.call(
-        'ritual_ZN20QOpcUaDiagnosticInfo4swapERS_', self._addressOf(other),
+        'ritual_ZN20QOpcUaDiagnosticInfo4swapERS_', self._valueOf(other),
     )
 
   def innerDiagnosticInfoRef(self) -> Optional[QOpcUaDiagnosticInfo]:

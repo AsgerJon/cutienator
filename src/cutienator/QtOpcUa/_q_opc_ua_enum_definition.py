@@ -313,5 +313,5 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaEnumDefinition::swap(QOpcUaEnumDefinition &other)
     self.uglySide.call(
-        'ritual_ZN20QOpcUaEnumDefinition4swapERS_', self._addressOf(other),
+        'ritual_ZN20QOpcUaEnumDefinition4swapERS_', self._valueOf(other),
     )

@@ -481,7 +481,7 @@ class QVoice(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QVoice::swap(QVoice &other)
-    self.uglySide.call('ritual_ZN6QVoice4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN6QVoice4swapERS_', self._valueOf(other))
 
 
 #  Qt's 'QList<QVoice>': the list of QVoice, which 'QList[QVoice]' gives. It

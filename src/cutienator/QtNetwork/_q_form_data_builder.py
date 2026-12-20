@@ -185,7 +185,7 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  void QFormDataBuilder::swap(QFormDataBuilder &other)
     self.uglySide.call(
-        'ritual_ZN16QFormDataBuilder4swapERS_', self._addressOf(other),
+        'ritual_ZN16QFormDataBuilder4swapERS_', self._valueOf(other),
     )
 
   @overload(str)

@@ -467,5 +467,5 @@ class QHttp2Configuration(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttp2Configuration::swap(QHttp2Configuration &other)
     self.uglySide.call(
-        'ritual_ZN19QHttp2Configuration4swapERS_', self._addressOf(other),
+        'ritual_ZN19QHttp2Configuration4swapERS_', self._valueOf(other),
     )

@@ -210,7 +210,7 @@ class QUnhandledException(QException):
     """
     #  void QUnhandledException::swap(QUnhandledException &other)
     self.uglySide.call(
-        'ritual_ZN19QUnhandledException4swapERS_', self._addressOf(other),
+        'ritual_ZN19QUnhandledException4swapERS_', self._valueOf(other),
     )
 
   def raise_(self) -> None:

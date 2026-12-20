@@ -264,5 +264,5 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusVariant::swap(QDBusVariant &other)
     self.uglySide.call(
-        'ritual_ZN12QDBusVariant4swapERS_', self._addressOf(other),
+        'ritual_ZN12QDBusVariant4swapERS_', self._valueOf(other),
     )

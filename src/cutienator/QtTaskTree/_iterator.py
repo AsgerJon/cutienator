@@ -162,5 +162,5 @@ class Iterator(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::Iterator::swap(Iterator &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree8Iterator4swapERS0_', self._addressOf(other),
+        'ritual_ZN10QtTaskTree8Iterator4swapERS0_', self._valueOf(other),
     )

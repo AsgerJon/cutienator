@@ -275,8 +275,7 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
     """
     #  void QSslCertificateExtension::swap(QSslCertificateExtension &other)
     self.uglySide.call(
-        'ritual_ZN24QSslCertificateExtension4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN24QSslCertificateExtension4swapERS_', self._valueOf(other),
     )
 
 

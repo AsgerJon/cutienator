@@ -392,5 +392,5 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceIcon::swap(QPlaceIcon &other)
     self.uglySide.call(
-        'ritual_ZN10QPlaceIcon4swapERS_', self._addressOf(other),
+        'ritual_ZN10QPlaceIcon4swapERS_', self._valueOf(other),
     )

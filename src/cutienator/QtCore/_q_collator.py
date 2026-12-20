@@ -583,6 +583,4 @@ class QCollator(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QCollator::swap(QCollator &other)
-    self.uglySide.call(
-        'ritual_ZN9QCollator4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QCollator4swapERS_', self._valueOf(other))

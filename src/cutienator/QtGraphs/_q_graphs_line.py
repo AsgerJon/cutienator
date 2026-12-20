@@ -454,7 +454,7 @@ class QGraphsLine(CuteMixin, metaclass=MetaCute):
     """
     #  void QGraphsLine::swap(QGraphsLine &other)
     self.uglySide.call(
-        'ritual_ZN11QGraphsLine4swapERS_', self._addressOf(other),
+        'ritual_ZN11QGraphsLine4swapERS_', self._valueOf(other),
     )
 
   def detach(self) -> None:

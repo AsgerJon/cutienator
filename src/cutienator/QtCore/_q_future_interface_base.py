@@ -1215,7 +1215,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     """
     #  void QFutureInterfaceBase::swap(QFutureInterfaceBase &other)
     self.uglySide.call(
-        'ritual_ZN20QFutureInterfaceBase4swapERS_', self._addressOf(other),
+        'ritual_ZN20QFutureInterfaceBase4swapERS_', self._valueOf(other),
     )
 
   def reset(self) -> None:

@@ -536,7 +536,7 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkInterface::swap(QNetworkInterface &other)
     self.uglySide.call(
-        'ritual_ZN17QNetworkInterface4swapERS_', self._addressOf(other),
+        'ritual_ZN17QNetworkInterface4swapERS_', self._valueOf(other),
     )
 
 

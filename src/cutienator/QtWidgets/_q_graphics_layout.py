@@ -4,7 +4,9 @@ QGraphicsLayout binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicslayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicslayout.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-20 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -323,6 +325,11 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     'QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutItem *parent)', which is
     called at the first use.
 
+    Written by hand on 2026-12-20: where 'parent' is not None, the C++
+    object is made at once, as in C++, and the parent holds it from then
+    on and removes it with itself: Python leaves it to Qt ('Ugly.disown')
+    and never removes it (the ledger's P65).
+
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicslayout.html#QGraphicsLayout
 
@@ -338,6 +345,11 @@ class QGraphicsLayout(QGraphicsLayoutItem):
         'QtWidgets', 'ritual_ZN15QGraphicsLayoutC1EP19QGraphicsLayoutItem',
         self._addressOf(parent, 'QGraphicsLayoutItem'),
     ))
+    if parent is not None:
+      #  Made at once: Qt's parent holds it from now on, and removes it
+      #  with itself (the ledger's P65).
+      self._getUglySide()
+      self.uglySide.disown()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

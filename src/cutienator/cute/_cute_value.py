@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import ctypes
+import itertools
 import sys
 from typing import TYPE_CHECKING
 
@@ -62,13 +63,24 @@ class CuteValue:
   'QVariantList'; a tuple, as 'QVariantList' too; a dict, its keys
   text, as 'QVariantMap', which D-Bus carries as 'a{sv}'; and 'Any' or
   'object', as 'QVariant'. A QObject handed through 'Any' or 'object' is
-  held by its address and reaches the slot as itself; an object of a
-  class of Python alone is refused there, as Qt has no QVariant of it.
+  held by its address and reaches the slot as itself. Any other object
+  Qt has no QVariant of, as one of a class of Python, crosses there in a
+  QVariant of cutienator's own, 'CutePythonObject', and reaches the slot
+  as itself too, also through a queued connection; see 'carryOf' (the
+  ledger's P58, his word of 2026-12-20).
   """
 
   #  The enumerating class of each type of Qt asked for so far, by the number
   #  QMetaType gives the type.
   __member_classes__: Dict[int, type] = dict()
+  #  Each object of Python a QVariant of 'CutePythonObject' holds, by the
+  #  number C++ keeps for it, until the last copy of the QVariant goes;
+  #  the numbers; the number QMetaType gives the type, once it is made;
+  #  and the function of C each last copy calls. See 'carryOf'.
+  __python_objects__: Dict[int, Any] = dict()
+  __python_keys__ = itertools.count(1)
+  __python_type__: Optional[int] = None
+  __python_drop__: Any = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,7 +115,7 @@ class CuteValue:
     from ..QtCore import QByteArray, QList, QMap, QStringList, QVariant
     if hint is typing.Any or hint is object:
       return ('QVariant', QVariant, CuteValue.fromVariant,
-              CuteValue.toVariant)
+              CuteValue.carryOf)
     origin, inside = CuteValue._readHint(hint)
     if origin is tuple:
       kind = QList[QVariant]
@@ -225,9 +237,92 @@ class CuteValue:
       #  With the class named: 'value()' with none asks this function
       #  first, which would never end.
       return variant.value(QObject)
+    if typeId >= USER and typeId == CuteValue.__python_type__:
+      return CuteValue._pythonIn(variant)
     if typeId >= USER:
       return CuteValue._memberIn(variant, typeId)
     return variant
+
+  @staticmethod
+  def carryOf(value: Any) -> Any:
+    """
+    Gives a new QVariant of any value of Python, for what a signal or slot
+    of a program hands over as 'object' or 'Any': as 'toVariant' makes
+    one, and else one of 'CutePythonObject', which holds the object
+    itself. Qt copies such a QVariant as any other, as for a queued
+    connection; the object is held until the last copy goes, and
+    'fromVariant' gives it back, the same object. Qt, QML and D-Bus see
+    nothing of what it holds (the ledger's P58).
+
+    Raises
+    ------
+
+    OverflowError
+      An int does not fit in a 'qlonglong'; see 'toVariant'.
+    """
+    try:
+      return CuteValue.toVariant(value)
+    except TypeError:
+      return CuteValue._pythonVariant(value)
+
+  @staticmethod
+  def _pythonVariant(value: Any) -> Any:
+    """Gives a new QVariant of 'CutePythonObject' holding the object;
+    see 'carryOf'."""
+    from ..QtCore import QVariant
+    CuteValue._makePythonType()
+    key = next(CuteValue.__python_keys__)
+    CuteValue.__python_objects__[key] = value
+    try:
+      address = Rituals.callFrom(
+          'QtCore', 'ritual_cute_python_variant', key)
+    except BaseException:
+      CuteValue.__python_objects__.pop(key, None)
+      raise
+    return QVariant._cuteOwning(address)
+
+  @staticmethod
+  def _makePythonType() -> None:
+    """Hands C++ the function its last copy of a QVariant of
+    'CutePythonObject' calls, and notes the number of the type, once.
+    'Signal.endCalls' takes the function back at Python's end."""
+    if CuteValue.__python_type__ is not None:
+      return
+    dropType = ctypes.CFUNCTYPE(None, ctypes.c_longlong)
+    drop = dropType(CuteValue._dropPython)
+    CuteValue.__python_drop__ = drop
+    Rituals.callFrom(
+        'QtCore', 'ritual_cute_set_python_drop',
+        ctypes.cast(drop, ctypes.c_void_p).value)
+    CuteValue.__python_type__ = Rituals.callFrom(
+        'QtCore', 'ritual_cute_python_type')
+
+  @staticmethod
+  def _dropPython(key: int) -> None:
+    """Lets go of the object of Python the last copy of a QVariant of
+    'CutePythonObject' held, as C++ removes that copy."""
+    CuteValue.__python_objects__.pop(key, None)
+
+  @staticmethod
+  def _pythonIn(variant: Any) -> Any:
+    """
+    Gives the object of Python a QVariant of 'CutePythonObject' holds.
+
+    Raises
+    ------
+
+    LookupError
+      The object is not held any more, which no copy that is there can
+      ask for.
+    """
+    key = Rituals.callFrom(
+        'QtCore', 'ritual_cute_python_key', variant._addressAs('QVariant'))
+    try:
+      return CuteValue.__python_objects__[key]
+    except KeyError:
+      infoSpec = """The QVariant holds the object of Python numbered %d,
+      which is held no more."""
+      raise LookupError(' '.join((infoSpec % key).split())) from None
 
   @staticmethod
   def _memberIn(variant: Any, typeId: int) -> Any:

@@ -355,7 +355,7 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  void QAudioBuffer::swap(QAudioBuffer &other)
     self.uglySide.call(
-        'ritual_ZN12QAudioBuffer4swapERS_', self._addressOf(other),
+        'ritual_ZN12QAudioBuffer4swapERS_', self._valueOf(other),
     )
 
   def detach(self) -> None:

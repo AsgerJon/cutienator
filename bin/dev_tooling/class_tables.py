@@ -72,6 +72,12 @@ SECTION_NAMES = (
 #  Its cute class says so, and every class built on it inherits that.
 WATCHED_NAME = 'QObject'
 
+#  The classes C++ cannot copy whose every object Qt takes over as it is
+#  made, and removes itself: never left to Python, see
+#  'ClassGenerator.isLeftToPython'. A 'QTextCodec' adds itself to Qt's
+#  list of codecs, which Qt removes as the program ends.
+TAKEN_AT_BIRTH = ('QTextCodec',)
+
 #  The class of Qt that everything else of Qt needs to be there first.
 #  It, and every class built on it, is made at once.
 APPLICATION_NAME = 'QCoreApplication'

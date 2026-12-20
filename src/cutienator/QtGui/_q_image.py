@@ -2948,7 +2948,7 @@ class QImage(QPaintDevice):
     #  void QImage::swap(QImage &other)
     self._refusePainted('swap')
     other._refusePainted('swap')
-    self.uglySide.call('ritual_ZN6QImage4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN6QImage4swapERS_', self._valueOf(other))
 
   def detach(self) -> None:
     """

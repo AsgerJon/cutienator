@@ -1133,5 +1133,5 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  void QJsonValue::swap(QJsonValue &other)
     self.uglySide.call(
-        'ritual_ZN10QJsonValue4swapERS_', self._addressOf(other),
+        'ritual_ZN10QJsonValue4swapERS_', self._valueOf(other),
     )

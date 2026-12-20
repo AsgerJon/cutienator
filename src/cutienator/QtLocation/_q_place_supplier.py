@@ -410,5 +410,5 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceSupplier::swap(QPlaceSupplier &other)
     self.uglySide.call(
-        'ritual_ZN14QPlaceSupplier4swapERS_', self._addressOf(other),
+        'ritual_ZN14QPlaceSupplier4swapERS_', self._valueOf(other),
     )

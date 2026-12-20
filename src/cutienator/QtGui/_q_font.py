@@ -2284,7 +2284,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QFont::swap(QFont &other)
-    self.uglySide.call('ritual_ZN5QFont4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN5QFont4swapERS_', self._valueOf(other))
 
   @overload(Tag)
   def unsetFeature(self, tag: Tag) -> None:

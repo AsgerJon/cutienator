@@ -1595,7 +1595,7 @@ class QDir(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QDir::swap(QDir &other)
-    self.uglySide.call('ritual_ZN4QDir4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN4QDir4swapERS_', self._valueOf(other))
 
   @overload(str)
   def cd(self, dirName: str) -> bool:

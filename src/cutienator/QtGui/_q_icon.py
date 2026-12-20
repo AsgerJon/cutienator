@@ -1249,7 +1249,7 @@ class QIcon(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QIcon::swap(QIcon &other)
-    self.uglySide.call('ritual_ZN5QIcon4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN5QIcon4swapERS_', self._valueOf(other))
 
   @overload(QPainter, QRect)
   @overload(NoneType, QRect)

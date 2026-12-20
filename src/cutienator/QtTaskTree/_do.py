@@ -195,7 +195,7 @@ class Do(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::Do::swap(Do &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree2Do4swapERS0_', self._addressOf(other),
+        'ritual_ZN10QtTaskTree2Do4swapERS0_', self._valueOf(other),
     )
 
   def children(self) -> QtTaskTree.GroupItem:

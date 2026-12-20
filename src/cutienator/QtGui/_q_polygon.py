@@ -592,7 +592,7 @@ class QPolygon(QList[QPoint]):
       change: the change is seen in the object.
     """
     #  void QPolygon::swap(QPolygon &other)
-    self.uglySide.call('ritual_ZN8QPolygon4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN8QPolygon4swapERS_', self._valueOf(other))
 
   @overload(int, int)
   def translate(self, dx: int, dy: int) -> None:

@@ -967,7 +967,7 @@ class QPlace(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QPlace::swap(QPlace &other)
-    self.uglySide.call('ritual_ZN6QPlace4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN6QPlace4swapERS_', self._valueOf(other))
 
   @overload(QPlaceContent.Type, QMap[int, QPlaceContent])
   def insertContent(

@@ -338,5 +338,5 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceAttribute::swap(QPlaceAttribute &other)
     self.uglySide.call(
-        'ritual_ZN15QPlaceAttribute4swapERS_', self._addressOf(other),
+        'ritual_ZN15QPlaceAttribute4swapERS_', self._valueOf(other),
     )

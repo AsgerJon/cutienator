@@ -137,8 +137,8 @@ class TestCuteCuteValue(BaseTest):
 
   def test_an_object_through_a_signal_of_object(self) -> None:
     """A QObject emitted by a signal taking 'object' reaches the slot as
-    itself, not as the QVariant holding its address; a value of Python
-    alone is still refused, as Qt has no QVariant of it."""
+    itself, not as the QVariant holding its address; so does a value of
+    Python alone, which Qt has no QVariant of (the ledger's P58)."""
 
     class Carrier(QObject):
       """Hands anything on."""
@@ -154,5 +154,6 @@ class TestCuteCuteValue(BaseTest):
     self.assertEqual(len(seen), 2)
     self.assertIs(seen[0], timer)
     self.assertEqual(seen[1], {'a': 1})
-    with self.assertRaises(TypeError):
-      carrier.anything.emit(object())
+    alone = object()
+    carrier.anything.emit(alone)
+    self.assertIs(seen[2], alone)

@@ -1131,7 +1131,7 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QRawFont::swap(QRawFont &other)
-    self.uglySide.call('ritual_ZN8QRawFont4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN8QRawFont4swapERS_', self._valueOf(other))
 
   @overload(str, float, QFont.HintingPreference)
   def loadFromFile(

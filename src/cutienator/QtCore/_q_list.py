@@ -785,12 +785,13 @@ class QList(CuteContainer):
   def _fitElement(self, element: Any) -> Any:
     """Gives a list of lists the list a list or tuple of Python stands
     for, made of its elements: 'QList[QList[QUrl]]([[url], []])', and a
-    QList[QByteArray] the QByteArray Python's bytes stand for. The
-    caller keeps it for as long as its address is used. Anything else
-    is given back as it is."""
+    QList[QByteArray] the QByteArray Python's bytes stand for, and a
+    QList[QVariant] the QVariant a plain value stands for; see
+    '_fitPlain'. The caller keeps it for as long as its address is used.
+    Anything else is given back as it is."""
     kind = self._getMadeSpecialization()
     if kind.__element_crossing__ != 'list':
-      return BytesLike.fit(kind.__element_class__, element)
+      return self._fitPlain(kind.__element_class__, element)
     if not isinstance(element, (list, tuple)):
       return element
     return kind.__element_class__(element)

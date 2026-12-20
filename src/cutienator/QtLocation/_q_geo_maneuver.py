@@ -559,5 +559,5 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoManeuver::swap(QGeoManeuver &other)
     self.uglySide.call(
-        'ritual_ZN12QGeoManeuver4swapERS_', self._addressOf(other),
+        'ritual_ZN12QGeoManeuver4swapERS_', self._valueOf(other),
     )

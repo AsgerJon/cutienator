@@ -1122,5 +1122,5 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlProperty::swap(QQmlProperty &other)
     self.uglySide.call(
-        'ritual_ZN12QQmlProperty4swapERS_', self._addressOf(other),
+        'ritual_ZN12QQmlProperty4swapERS_', self._valueOf(other),
     )

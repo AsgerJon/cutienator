@@ -856,5 +856,5 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyAdvertisingParameters &other)
     self.uglySide.call(
         'ritual_ZN31QLowEnergyAdvertisingParameters4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )

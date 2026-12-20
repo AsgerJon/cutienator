@@ -430,7 +430,7 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoLocation::swap(QGeoLocation &other)
     self.uglySide.call(
-        'ritual_ZN12QGeoLocation4swapERS_', self._addressOf(other),
+        'ritual_ZN12QGeoLocation4swapERS_', self._valueOf(other),
     )
 
 

@@ -483,7 +483,7 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpServerResponse::swap(QHttpServerResponse &other)
     self.uglySide.call(
-        'ritual_ZN19QHttpServerResponse4swapERS_', self._addressOf(other),
+        'ritual_ZN19QHttpServerResponse4swapERS_', self._valueOf(other),
     )
 
   @staticmethod

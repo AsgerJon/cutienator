@@ -837,5 +837,5 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoRouteRequest::swap(QGeoRouteRequest &other)
     self.uglySide.call(
-        'ritual_ZN16QGeoRouteRequest4swapERS_', self._addressOf(other),
+        'ritual_ZN16QGeoRouteRequest4swapERS_', self._valueOf(other),
     )

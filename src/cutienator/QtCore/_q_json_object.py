@@ -2329,7 +2329,7 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     """
     #  void QJsonObject::swap(QJsonObject &other)
     self.uglySide.call(
-        'ritual_ZN11QJsonObject4swapERS_', self._addressOf(other),
+        'ritual_ZN11QJsonObject4swapERS_', self._valueOf(other),
     )
 
   @overload(str)

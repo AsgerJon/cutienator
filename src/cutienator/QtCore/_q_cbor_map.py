@@ -3166,7 +3166,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QCborMap::swap(QCborMap &other)
-    self.uglySide.call('ritual_ZN8QCborMap4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN8QCborMap4swapERS_', self._valueOf(other))
 
   def clear(self) -> None:
     """

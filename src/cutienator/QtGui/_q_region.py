@@ -1331,7 +1331,7 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QRegion::swap(QRegion &other)
-    self.uglySide.call('ritual_ZN7QRegion4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN7QRegion4swapERS_', self._valueOf(other))
 
   @overload(int, int)
   def translate(self, dx: int, dy: int) -> None:

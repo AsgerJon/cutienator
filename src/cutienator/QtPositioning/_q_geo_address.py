@@ -594,7 +594,7 @@ class QGeoAddress(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoAddress::swap(QGeoAddress &other)
     self.uglySide.call(
-        'ritual_ZN11QGeoAddress4swapERS_', self._addressOf(other),
+        'ritual_ZN11QGeoAddress4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

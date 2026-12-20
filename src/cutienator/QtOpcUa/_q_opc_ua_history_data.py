@@ -318,7 +318,7 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaHistoryData::swap(QOpcUaHistoryData &other)
     self.uglySide.call(
-        'ritual_ZN17QOpcUaHistoryData4swapERS_', self._addressOf(other),
+        'ritual_ZN17QOpcUaHistoryData4swapERS_', self._valueOf(other),
     )
 
   @overload(QOpcUaDataValue)

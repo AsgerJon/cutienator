@@ -586,7 +586,7 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoAreaMonitorInfo::swap(QGeoAreaMonitorInfo &other)
     self.uglySide.call(
-        'ritual_ZN19QGeoAreaMonitorInfo4swapERS_', self._addressOf(other),
+        'ritual_ZN19QGeoAreaMonitorInfo4swapERS_', self._valueOf(other),
     )
 
   def detach(self) -> None:

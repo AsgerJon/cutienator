@@ -590,7 +590,7 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     """
     #  void QItemSelectionRange::swap(QItemSelectionRange &other)
     self.uglySide.call(
-        'ritual_ZN19QItemSelectionRange4swapERS_', self._addressOf(other),
+        'ritual_ZN19QItemSelectionRange4swapERS_', self._valueOf(other),
     )
 
 

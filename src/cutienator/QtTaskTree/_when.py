@@ -201,7 +201,7 @@ class When(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::When::swap(When &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree4When4swapERS0_', self._addressOf(other),
+        'ritual_ZN10QtTaskTree4When4swapERS0_', self._valueOf(other),
     )
 
   @staticmethod

@@ -291,7 +291,7 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineHistoryItem::swap(QWebEngineHistoryItem &other)
     self.uglySide.call(
-        'ritual_ZN21QWebEngineHistoryItem4swapERS_', self._addressOf(other),
+        'ritual_ZN21QWebEngineHistoryItem4swapERS_', self._valueOf(other),
     )
 
 

@@ -549,7 +549,7 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
     """
     #  void QXmlAttributes::swap(QXmlAttributes &other)
     self.uglySide.call(
-        'ritual_ZN14QXmlAttributes4swapERS_', self._addressOf(other),
+        'ritual_ZN14QXmlAttributes4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

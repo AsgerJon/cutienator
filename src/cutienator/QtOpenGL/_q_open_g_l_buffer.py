@@ -360,7 +360,7 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpenGLBuffer::swap(QOpenGLBuffer &other)
     self.uglySide.call(
-        'ritual_ZN13QOpenGLBuffer4swapERS_', self._addressOf(other),
+        'ritual_ZN13QOpenGLBuffer4swapERS_', self._valueOf(other),
     )
 
   def create(self) -> bool:

@@ -796,7 +796,7 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
     """
     #  void QMediaFormat::swap(QMediaFormat &other)
     self.uglySide.call(
-        'ritual_ZN12QMediaFormat4swapERS_', self._addressOf(other),
+        'ritual_ZN12QMediaFormat4swapERS_', self._valueOf(other),
     )
 
   @overload(ConversionMode)

@@ -223,6 +223,24 @@ static int cutePlaceOfText(const QMetaObject *meta, const QByteArray &text) {
   return 0;
 }
 
+//  Gives the text of a class info as Python wrote it on one line: a line
+//  break as a backslash and an 'n', a backslash as two (2026-12-20, the
+//  ledger's P58).
+static QByteArray cuteInfoText(const QByteArray &written) {
+  QByteArray text;
+  text.reserve(written.size());
+  for (qsizetype i = 0; i < written.size(); ++i) {
+    char each = written.at(i);
+    if (each == '\\' && i + 1 < written.size()) {
+      each = written.at(++i);
+      if (each == 'n')
+        each = '\n';
+    }
+    text.append(each);
+  }
+  return text;
+}
+
 //  Makes the method list 'ritual_cute_class_meta' gives.
 static QMetaObject *cuteMakeClassMeta(const QMetaObject *superClass,
                                       const char *className,
@@ -246,7 +264,7 @@ static QMetaObject *cuteMakeClassMeta(const QMetaObject *superClass,
       if (!tail.isEmpty())
         slot.setReturnType(tail);
     } else if (head.startsWith('c')) {
-      builder.addClassInfo(head.mid(1), tail);
+      builder.addClassInfo(head.mid(1), cuteInfoText(tail));
     } else if (head.startsWith('p')) {
       cuteAddProperty(builder, line.split('\t'), places);
     }
@@ -533,4 +551,65 @@ void ritual_cute_value_free(void *value, int typeId) {
 extern "C" Q_DECL_EXPORT
 bool ritual_cute_connection_made(const QMetaObject::Connection *connection) {
   return static_cast<bool>(*connection);
+}
+
+//  An object of Python a signal or slot of a program hands over as
+//  'object', which Qt has no QVariant of (2026-12-20, the ledger's P58,
+//  his word of 00:23 for the recommendation): a QVariant of the type
+//  'CutePythonObject', which holds the number Python keeps the object
+//  under. Every copy Qt makes, as for a queued connection, shares that
+//  number, and the last one to go calls the function Python handed over,
+//  which lets go of the object; until Python's end, when Python takes the
+//  function back.
+using CutePythonDrop = void (*)(long long);
+static std::atomic<CutePythonDrop> cutePythonDrop{nullptr};
+
+struct CutePythonKey {
+  long long key;
+  explicit CutePythonKey(long long given) : key(given) {}
+  CutePythonKey(const CutePythonKey &) = delete;
+  CutePythonKey &operator=(const CutePythonKey &) = delete;
+  ~CutePythonKey() {
+    const CutePythonDrop drop = cutePythonDrop.load();
+    if (drop != nullptr)
+      drop(key);
+  }
+};
+
+struct CutePythonObject {
+  std::shared_ptr<CutePythonKey> held;
+};
+
+Q_DECLARE_METATYPE(CutePythonObject)
+
+//  Sets the function the last copy of a QVariant of 'CutePythonObject'
+//  calls with its number; none at Python's end.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_set_python_drop(void *drop) {
+  cutePythonDrop.store(reinterpret_cast<CutePythonDrop>(drop));
+}
+
+//  Gives a new QVariant of 'CutePythonObject' holding the number 'key'.
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_python_variant(long long key) {
+  CutePythonObject held{std::make_shared<CutePythonKey>(key)};
+  return new QVariant(QVariant::fromValue(held));
+}
+
+//  Gives the number a QVariant of 'CutePythonObject' holds; -1 for any
+//  other QVariant.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_python_key(const QVariant *variant) {
+  if (variant->metaType() != QMetaType::fromType<CutePythonObject>())
+    return -1;
+  const auto *held =
+      static_cast<const CutePythonObject *>(variant->constData());
+  return held->held ? held->held->key : -1;
+}
+
+//  Gives the number QMetaType gives 'CutePythonObject', which registers
+//  it.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_python_type() {
+  return QMetaType::fromType<CutePythonObject>().id();
 }

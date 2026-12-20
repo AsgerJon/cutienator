@@ -364,7 +364,7 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextBoundaryFinder::swap(QTextBoundaryFinder &other)
     self.uglySide.call(
-        'ritual_ZN19QTextBoundaryFinder4swapERS_', self._addressOf(other),
+        'ritual_ZN19QTextBoundaryFinder4swapERS_', self._valueOf(other),
     )
 
   def toStart(self) -> None:

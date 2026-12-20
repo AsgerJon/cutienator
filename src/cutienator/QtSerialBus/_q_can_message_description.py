@@ -495,7 +495,7 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanMessageDescription::swap(QCanMessageDescription &other)
     self.uglySide.call(
-        'ritual_ZN22QCanMessageDescription4swapERS_', self._addressOf(other),
+        'ritual_ZN22QCanMessageDescription4swapERS_', self._valueOf(other),
     )
 
   def clearSignalDescriptions(self) -> None:

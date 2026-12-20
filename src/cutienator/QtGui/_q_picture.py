@@ -578,7 +578,7 @@ class QPicture(QPaintDevice):
     #  void QPicture::swap(QPicture &other)
     self._refusePainted('swap')
     other._refusePainted('swap')
-    self.uglySide.call('ritual_ZN8QPicture4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN8QPicture4swapERS_', self._valueOf(other))
 
   def detach(self) -> None:
     """

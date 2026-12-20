@@ -499,5 +499,5 @@ class QCoapSecurityConfiguration(CuteMixin, metaclass=MetaCute):
     #      &other)
     self.uglySide.call(
         'ritual_ZN26QCoapSecurityConfiguration4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )

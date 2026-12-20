@@ -242,7 +242,7 @@ class QDnsHostAddressRecord(CuteMixin, metaclass=MetaCute):
     """
     #  void QDnsHostAddressRecord::swap(QDnsHostAddressRecord &other)
     self.uglySide.call(
-        'ritual_ZN21QDnsHostAddressRecord4swapERS_', self._addressOf(other),
+        'ritual_ZN21QDnsHostAddressRecord4swapERS_', self._valueOf(other),
     )
 
 

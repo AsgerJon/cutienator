@@ -606,8 +606,7 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaGenericStructValue::swap(QOpcUaGenericStructValue &other)
     self.uglySide.call(
-        'ritual_ZN24QOpcUaGenericStructValue4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN24QOpcUaGenericStructValue4swapERS_', self._valueOf(other),
     )
 
   def fieldsRef(self) -> QHash[str, QVariant]:

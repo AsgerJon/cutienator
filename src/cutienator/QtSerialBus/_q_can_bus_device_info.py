@@ -290,7 +290,7 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanBusDeviceInfo::swap(QCanBusDeviceInfo &other)
     self.uglySide.call(
-        'ritual_ZN17QCanBusDeviceInfo4swapERS_', self._addressOf(other),
+        'ritual_ZN17QCanBusDeviceInfo4swapERS_', self._valueOf(other),
     )
 
 

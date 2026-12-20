@@ -216,7 +216,7 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
     #  void QProtobufRepeatedIterator::swap(QProtobufRepeatedIterator &other)
     self.uglySide.call(
         'ritual_ZN25QProtobufRepeatedIterator4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )
 
   def next(self) -> Optional[QProtobufMessage]:

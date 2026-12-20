@@ -214,7 +214,7 @@ class QBasicTimer(CuteMixin, metaclass=MetaCute):
     """
     #  void QBasicTimer::swap(QBasicTimer &other)
     self.uglySide.call(
-        'ritual_ZN11QBasicTimer4swapERS_', self._addressOf(other),
+        'ritual_ZN11QBasicTimer4swapERS_', self._valueOf(other),
     )
 
   @overload(int, QObject)

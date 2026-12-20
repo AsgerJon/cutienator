@@ -362,5 +362,5 @@ class QPdfOutputIntent(CuteMixin, metaclass=MetaCute):
     """
     #  void QPdfOutputIntent::swap(QPdfOutputIntent &other)
     self.uglySide.call(
-        'ritual_ZN16QPdfOutputIntent4swapERS_', self._addressOf(other),
+        'ritual_ZN16QPdfOutputIntent4swapERS_', self._valueOf(other),
     )

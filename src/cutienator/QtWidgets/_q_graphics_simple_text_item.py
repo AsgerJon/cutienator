@@ -5,8 +5,8 @@ QGraphicsSimpleTextItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
-#  'ItemType', written by hand on 2026-12-13 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'ItemType', written by hand on 2026-12-13, and '__init__', written by hand
+#  on 2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -452,6 +452,11 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
     'QGraphicsSimpleTextItem::QGraphicsSimpleTextItem(QGraphicsItem
     *parent)', which is called at the first use.
 
+    Written by hand on 2026-12-20: where 'parent' is not None, the C++
+    object is made at once, as in C++, and the parent holds it from then
+    on and removes it with itself: Python leaves it to Qt ('Ugly.disown')
+    and never removes it (the ledger's P65).
+
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicssimpletextitem.html
 
@@ -468,6 +473,11 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
         'QtWidgets', 'ritual_ZN23QGraphicsSimpleTextItemC1EP13QGraphicsItem',
         self._addressOf(parent, 'QGraphicsItem'),
     ))
+    if parent is not None:
+      #  Made at once: Qt's parent holds it from now on, and removes it
+      #  with itself (the ledger's P65).
+      self._getUglySide()
+      self.uglySide.disown()
 
   @overload(str)
   @overload(str, QGraphicsItem)
@@ -481,6 +491,11 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
     Notes what was given, for Qt's
     'QGraphicsSimpleTextItem::QGraphicsSimpleTextItem(const QString &text,
     QGraphicsItem *parent)', which is called at the first use.
+
+    Written by hand on 2026-12-20: where 'parent' is not None, the C++
+    object is made at once, as in C++, and the parent holds it from then
+    on and removes it with itself: Python leaves it to Qt ('Ugly.disown')
+    and never removes it (the ledger's P65).
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicssimpletextitem.html
@@ -502,6 +517,11 @@ class QGraphicsSimpleTextItem(QAbstractGraphicsShapeItem):
         'ritual_ZN23QGraphicsSimpleTextItemC1ERK7QStringP13QGraphicsItem',
         text, self._addressOf(parent, 'QGraphicsItem'),
     ))
+    if parent is not None:
+      #  Made at once: Qt's parent holds it from now on, and removes it
+      #  with itself (the ledger's P65).
+      self._getUglySide()
+      self.uglySide.disown()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

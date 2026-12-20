@@ -203,6 +203,41 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
       return held.uglySide.getAddress()
     return held._addressAs(qtClass)
 
+  @staticmethod
+  def _fitPlain(wanted: Any, value: Any) -> Any:
+    """
+    Gives what is handed for an element, a key or a value of a container
+    holding 'wanted': Python's bytes as a QByteArray where that is held
+    (see 'BytesLike'), and a plain value as a QVariant where QVariant is
+    held, as the "me" of 'QGeoServiceProvider("osm", {"osm.useragent":
+    "me"})' (his word of 2026-12-20, the ledger's P173); None there as an
+    empty QVariant. Anything else, or what a QVariant cannot be made of,
+    is given back as it is, for the caller to refuse.
+
+    Parameters
+    ----------
+
+    wanted : Any
+      The class the container holds there.
+
+    value : Any
+      What was handed.
+    """
+    from . import BytesLike
+    value = BytesLike.fit(wanted, value)
+    if not isinstance(wanted, type) or isinstance(value, wanted):
+      return value
+    if wanted.__dict__.get('__qt_class__', None) != 'QVariant':
+      return value
+    if value is None:
+      #  An empty QVariant, as None from the 'data' of a model is (the
+      #  ledger's P103), not the text QVariant makes of a C string.
+      return wanted()
+    try:
+      return wanted(value)
+    except (TypeError, ValueError, OverflowError):
+      return value
+
   def _cellOf(self, side: str, handed: Any) -> Tuple[int, Any]:
     """
     Lays what a ritual of the specialization takes for one of a side into

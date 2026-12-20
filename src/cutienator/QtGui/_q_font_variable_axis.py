@@ -406,7 +406,7 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
     """
     #  void QFontVariableAxis::swap(QFontVariableAxis &other)
     self.uglySide.call(
-        'ritual_ZN17QFontVariableAxis4swapERS_', self._addressOf(other),
+        'ritual_ZN17QFontVariableAxis4swapERS_', self._valueOf(other),
     )
 
 

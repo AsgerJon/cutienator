@@ -914,7 +914,7 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     """
     #  void QHostAddress::swap(QHostAddress &other)
     self.uglySide.call(
-        'ritual_ZN12QHostAddress4swapERS_', self._addressOf(other),
+        'ritual_ZN12QHostAddress4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

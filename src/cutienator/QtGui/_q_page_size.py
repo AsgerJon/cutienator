@@ -1216,9 +1216,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QPageSize::swap(QPageSize &other)
-    self.uglySide.call(
-        'ritual_ZN9QPageSize4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QPageSize4swapERS_', self._valueOf(other))
 
 
 #  Qt's 'QList<QPageSize>': the list of QPageSize, which 'QList[QPageSize]'

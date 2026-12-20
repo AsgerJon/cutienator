@@ -341,7 +341,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       #  void QMetaObject::Connection::swap(Connection &other)
       self.uglySide.call(
           'ritual_ZN11QMetaObject10Connection4swapERS0_',
-          self._addressOf(other),
+          self._valueOf(other),
       )
 
   class Data(CuteMixin, metaclass=MetaCute):

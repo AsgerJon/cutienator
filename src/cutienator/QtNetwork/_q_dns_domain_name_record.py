@@ -237,7 +237,7 @@ class QDnsDomainNameRecord(CuteMixin, metaclass=MetaCute):
     """
     #  void QDnsDomainNameRecord::swap(QDnsDomainNameRecord &other)
     self.uglySide.call(
-        'ritual_ZN20QDnsDomainNameRecord4swapERS_', self._addressOf(other),
+        'ritual_ZN20QDnsDomainNameRecord4swapERS_', self._valueOf(other),
     )
 
 

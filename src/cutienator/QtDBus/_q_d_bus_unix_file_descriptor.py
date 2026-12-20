@@ -276,8 +276,7 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusUnixFileDescriptor::swap(QDBusUnixFileDescriptor &other)
     self.uglySide.call(
-        'ritual_ZN23QDBusUnixFileDescriptor4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN23QDBusUnixFileDescriptor4swapERS_', self._valueOf(other),
     )
 
   @overload(int)

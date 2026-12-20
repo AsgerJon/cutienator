@@ -639,7 +639,7 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoCoordinate::swap(QGeoCoordinate &other)
     self.uglySide.call(
-        'ritual_ZN14QGeoCoordinate4swapERS_', self._addressOf(other),
+        'ritual_ZN14QGeoCoordinate4swapERS_', self._valueOf(other),
     )
 
 

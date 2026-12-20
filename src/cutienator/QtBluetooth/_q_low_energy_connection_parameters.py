@@ -392,5 +392,5 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyConnectionParameters &other)
     self.uglySide.call(
         'ritual_ZN30QLowEnergyConnectionParameters4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )

@@ -272,7 +272,7 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     #      &other)
     self.uglySide.call(
         'ritual_ZN29QWebEngineDesktopMediaRequest4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )
 
   @overload(QModelIndex)

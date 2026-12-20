@@ -439,5 +439,5 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
     """
     #  void QMqttTopicFilter::swap(QMqttTopicFilter &other)
     self.uglySide.call(
-        'ritual_ZN16QMqttTopicFilter4swapERS_', self._addressOf(other),
+        'ritual_ZN16QMqttTopicFilter4swapERS_', self._valueOf(other),
     )

@@ -711,9 +711,7 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QGeoRoute::swap(QGeoRoute &other)
-    self.uglySide.call(
-        'ritual_ZN9QGeoRoute4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QGeoRoute4swapERS_', self._valueOf(other))
 
 
 #  Qt's 'QList<QGeoRoute>': the list of QGeoRoute, which 'QList[QGeoRoute]'

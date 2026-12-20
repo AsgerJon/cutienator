@@ -561,7 +561,7 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QStorageInfo::swap(QStorageInfo &other)
     self.uglySide.call(
-        'ritual_ZN12QStorageInfo4swapERS_', self._addressOf(other),
+        'ritual_ZN12QStorageInfo4swapERS_', self._valueOf(other),
     )
 
   def refresh(self) -> None:

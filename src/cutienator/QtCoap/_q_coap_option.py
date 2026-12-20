@@ -444,7 +444,7 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     """
     #  void QCoapOption::swap(QCoapOption &other)
     self.uglySide.call(
-        'ritual_ZN11QCoapOption4swapERS_', self._addressOf(other),
+        'ritual_ZN11QCoapOption4swapERS_', self._valueOf(other),
     )
 
 

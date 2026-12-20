@@ -7,7 +7,8 @@ QGraphicsItem binding of the Qt C++
 #  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
 #  'ItemType', written by hand on 2026-12-13, and 'paint', written by hand on
 #  2026-12-17, and 'isBlockedByModalPanel', written by hand on 2026-12-18,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and '__init__', 'setGroup', 'setParentItem', written by hand on
+#  2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3784,6 +3785,10 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'void QGraphicsItem::setParentItem(QGraphicsItem *parent)'.
 
+    Written by hand on 2026-12-20: where 'parent' is not None, Qt holds the
+    C++ object from then on and removes it with its parent: Python leaves it
+    to Qt ('Ugly.disown') and never removes it (the ledger's P65).
+
     Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#setParentItem
 
     Parameters
@@ -3798,12 +3803,19 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         'QGraphicsItem', 'ritual_ZN13QGraphicsItem13setParentItemEPS_',
         self._addressOf(parent, 'QGraphicsItem'),
     )
+    if parent is not None:
+      #  Qt's parent holds it from now on (the ledger's P65).
+      self.uglySide.disown()
 
   @overload(QGraphicsItemGroup)
   @overload(NoneType)
   def setGroup(self, group: Optional[QGraphicsItemGroup]) -> None:
     """
     Calls Qt's 'void QGraphicsItem::setGroup(QGraphicsItemGroup *group)'.
+
+    Written by hand on 2026-12-20: where 'group' is not None, Qt holds the
+    C++ object from then on and removes it with its group: Python leaves it
+    to Qt ('Ugly.disown') and never removes it (the ledger's P65).
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#setGroup
 
@@ -3820,6 +3832,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QGraphicsItem8setGroupEP18QGraphicsItemGroup',
         self._addressOf(group),
     )
+    if group is not None:
+      #  Qt's group holds it from now on (the ledger's P65).
+      self.uglySide.disown()
 
   @overload(GraphicsItemFlag)
   @overload(GraphicsItemFlag, bool)
@@ -4588,6 +4603,11 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     'QGraphicsItem::QGraphicsItem(QGraphicsItem *parent)', which is called at
     the first use.
 
+    Written by hand on 2026-12-20: where 'parent' is not None, the C++
+    object is made at once, as in C++, and the parent holds it from then
+    on and removes it with itself: Python leaves it to Qt ('Ugly.disown')
+    and never removes it (the ledger's P65).
+
     Qt's own words: https://doc.qt.io/qt-6/qgraphicsitem.html#QGraphicsItem
 
     Parameters
@@ -4602,6 +4622,11 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN13QGraphicsItemC1EPS_',
         self._addressOf(parent, 'QGraphicsItem'),
     ))
+    if parent is not None:
+      #  Made at once: Qt's parent holds it from now on, and removes it
+      #  with itself (the ledger's P65).
+      self._getUglySide()
+      self.uglySide.disown()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

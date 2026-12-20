@@ -504,5 +504,5 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaVariant::swap(QOpcUaVariant &other)
     self.uglySide.call(
-        'ritual_ZN13QOpcUaVariant4swapERS_', self._addressOf(other),
+        'ritual_ZN13QOpcUaVariant4swapERS_', self._valueOf(other),
     )

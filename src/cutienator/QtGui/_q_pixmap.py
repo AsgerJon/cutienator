@@ -1327,7 +1327,7 @@ class QPixmap(QPaintDevice):
     #  void QPixmap::swap(QPixmap &other)
     self._refusePainted('swap')
     other._refusePainted('swap')
-    self.uglySide.call('ritual_ZN7QPixmap4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN7QPixmap4swapERS_', self._valueOf(other))
 
   @overload()
   @overload(QColor)

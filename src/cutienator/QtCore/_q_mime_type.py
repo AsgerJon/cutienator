@@ -454,9 +454,7 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QMimeType::swap(QMimeType &other)
-    self.uglySide.call(
-        'ritual_ZN9QMimeType4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QMimeType4swapERS_', self._valueOf(other))
 
 
 #  Qt's 'QList<QMimeType>': the list of QMimeType, which 'QList[QMimeType]'

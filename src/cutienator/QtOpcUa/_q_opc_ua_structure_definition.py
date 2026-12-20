@@ -447,7 +447,7 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     #  void QOpcUaStructureDefinition::swap(QOpcUaStructureDefinition &other)
     self.uglySide.call(
         'ritual_ZN25QOpcUaStructureDefinition4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )
 
   @overload(StructureType)

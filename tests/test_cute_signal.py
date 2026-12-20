@@ -462,7 +462,7 @@ class TestCuteSignal(BaseTest):
     connection, do nothing."""
     Signal._callSlot(-1, 0)
     links = Signal.__dict__['__signal_links__']
-    links[-2] = [lambda: None, (), 0, None, {}]
+    links[-2] = [lambda: None, (), 0, None, {}, None]
     Signal._callSlot(-2, 0)
     Signal._dropLink(-2)
     self.assertNotIn(-2, links)
@@ -1043,8 +1043,8 @@ class TestCuteSignal(BaseTest):
 
   def test_none_and_object(self) -> None:
     """None crosses a signal of a program as no object and as an empty
-    QVariant; an object of a class of Python alone is refused, as Qt
-    has no QVariant of it (finding 54)."""
+    QVariant (finding 54); an object of a class of Python alone, which Qt
+    has no QVariant of, crosses 'object' as itself (the ledger's P58)."""
 
     class Carrier(self.QObject):
       anything = Signal(object)
@@ -1060,8 +1060,9 @@ class TestCuteSignal(BaseTest):
     carrier.anything.emit(5)
     carrier.handed.emit(None)
     self.assertEqual(self.seen, [(None,), (5,), (None,)])
-    with self.assertRaises(TypeError):
-      carrier.anything.emit(Plain())
+    plain = Plain()
+    carrier.anything.emit(plain)
+    self.assertIs(self.seen[-1][0], plain)
 
   def test_numbers_out_of_range(self) -> None:
     """A number its type of C++ cannot hold raises OverflowError, never

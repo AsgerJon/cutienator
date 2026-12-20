@@ -674,7 +674,7 @@ class QPageRanges(CuteMixin, metaclass=MetaCute):
     """
     #  void QPageRanges::swap(QPageRanges &other)
     self.uglySide.call(
-        'ritual_ZN11QPageRanges4swapERS_', self._addressOf(other),
+        'ritual_ZN11QPageRanges4swapERS_', self._valueOf(other),
     )
 
   @overload(int)

@@ -457,7 +457,7 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPath::swap(QCanvasPath &other)
     self.uglySide.call(
-        'ritual_ZN11QCanvasPath4swapERS_', self._addressOf(other),
+        'ritual_ZN11QCanvasPath4swapERS_', self._valueOf(other),
     )
 
   def closePath(self) -> None:

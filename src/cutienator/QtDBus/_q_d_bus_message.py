@@ -930,5 +930,5 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusMessage::swap(QDBusMessage &other)
     self.uglySide.call(
-        'ritual_ZN12QDBusMessage4swapERS_', self._addressOf(other),
+        'ritual_ZN12QDBusMessage4swapERS_', self._valueOf(other),
     )

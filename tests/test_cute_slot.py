@@ -282,26 +282,30 @@ class TestCuteSlot(BaseTest):
       QObject.setClassInfo({'a': 'b'})
 
   def test_class_info_one_line(self) -> None:
-    """A class info the extra method list cannot hold, a line break or
-    a NUL, or a tab in its name, raises ValueError at the class
-    statement, never telling Qt a part of it or another; a tab in its
-    value crosses (finding 81 of the review of 2026-12-12)."""
+    """A class info the extra method list cannot hold, a NUL, or a tab or
+    a line break in its name, raises ValueError at the class statement,
+    never telling Qt a part of it or another (finding 81 of the review of
+    2026-12-12); a tab in its value crosses, and so does a value of many
+    lines, as XML, and a backslash (the ledger's P58, 2026-12-20)."""
     from cutienator.QtCore import QObject
-    xml = '<interface name="org.example.Hi">\n</interface>'
-    for info in ({'D-Bus Introspection': xml}, {'a\tb': 'c'},
-                 {'other': 'a\x00b'}):
+    for info in ({'a\tb': 'c'}, {'a\nb': 'c'}, {'other': 'a\x00b'}):
       with self.assertRaises(ValueError):
         @ClassInfo(info)
         class Refused(QObject):
           """A class info its line cannot hold."""
 
-    @ClassInfo({'tabbed': 'a\tb'})
+    xml = '<interface name="org.example.Hi">\n  <a b="c\\d"/>\n</interface>'
+    told = {'tabbed': 'a\tb', 'D-Bus Introspection': xml,
+            'slashed': 'a\\nb\\'}
+
+    @ClassInfo(told)
     class Tabbed(QObject):
-      """A tab in a value."""
+      """A tab, line breaks and backslashes in values."""
 
     meta = Tabbed().metaObject()
-    index = meta.indexOfClassInfo('tabbed')
-    self.assertEqual(meta.classInfo(index).value(), 'a\tb')
+    for name, value in told.items():
+      index = meta.indexOfClassInfo(name)
+      self.assertEqual(meta.classInfo(index).value(), value)
 
   def test_refused_class_info_leaves_the_class(self) -> None:
     """A class info 'setClassInfo' refuses, or a method list it cannot
@@ -325,7 +329,7 @@ class TestCuteSlot(BaseTest):
     lists = Signal.__class_lists__
     held = lists[Kept]
     with self.assertRaises(ValueError):
-      Kept.setClassInfo({'bad': 'a\nb'})
+      Kept.setClassInfo({'bad': 'a\x00b'})
     refusing = mock.patch.object(
         Signal, '_findClassList', side_effect=RuntimeError('refused'))
     with refusing, self.assertRaises(RuntimeError):

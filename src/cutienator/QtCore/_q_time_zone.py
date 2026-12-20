@@ -1756,9 +1756,7 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QTimeZone::swap(QTimeZone &other)
-    self.uglySide.call(
-        'ritual_ZN9QTimeZone4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QTimeZone4swapERS_', self._valueOf(other))
 
   @staticmethod
   def _createOffsetDataList() -> type:

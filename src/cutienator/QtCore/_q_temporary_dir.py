@@ -268,7 +268,7 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
     """
     #  void QTemporaryDir::swap(QTemporaryDir &other)
     self.uglySide.call(
-        'ritual_ZN13QTemporaryDir4swapERS_', self._addressOf(other),
+        'ritual_ZN13QTemporaryDir4swapERS_', self._valueOf(other),
     )
 
   def remove(self) -> bool:

@@ -522,7 +522,7 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     """
     #  void QCoapMessage::swap(QCoapMessage &other)
     self.uglySide.call(
-        'ritual_ZN12QCoapMessage4swapERS_', self._addressOf(other),
+        'ritual_ZN12QCoapMessage4swapERS_', self._valueOf(other),
     )
 
   @overload(QCoapOption.OptionName)

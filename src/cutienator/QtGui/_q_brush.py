@@ -891,7 +891,7 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QBrush::swap(QBrush &other)
-    self.uglySide.call('ritual_ZN6QBrush4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN6QBrush4swapERS_', self._valueOf(other))
 
   @staticmethod
   def data_ptr(*__, **_) -> Never:

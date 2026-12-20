@@ -152,8 +152,10 @@ class TestLedgerByHandQtSerialBus1(BaseTest):
       processor.prepareFrame(-5, {})
     with self.assertRaises(TypeError):
       processor.prepareFrame(False, {})
+    #  A plain value is taken as a QVariant since 2026-12-20 (the ledger's
+    #  P173); what no QVariant is made of is refused still.
     with self.assertRaises(DispatchException):
-      processor.prepareFrame(1, {'speed': 42})
+      processor.prepareFrame(1, {'speed': object()})
 
   #  QCanSignalDescription
 

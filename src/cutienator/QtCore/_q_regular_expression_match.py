@@ -616,6 +616,5 @@ class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
     """
     #  void QRegularExpressionMatch::swap(QRegularExpressionMatch &other)
     self.uglySide.call(
-        'ritual_ZN23QRegularExpressionMatch4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN23QRegularExpressionMatch4swapERS_', self._valueOf(other),
     )

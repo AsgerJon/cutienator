@@ -2168,6 +2168,9 @@ class CuteMixin(BaseObject):
 
     ValueError
       The third place of 'shared' names no part and tag after its '|'.
+
+    None where Qt wants a QVariant, as from the 'data' of a model, is an
+    empty QVariant, and nothing is raised for it.
     """
     word, how, where = gives
     if how == 'nothing':
@@ -2208,6 +2211,13 @@ class CuteMixin(BaseObject):
       wanted = CuteMixin._findNamed(where)
       if how == 'value':
         given = BytesLike.fit(wanted, given)
+      if how == 'value' and given is None and (
+          wanted.__dict__.get('__qt_class__', None) == 'QVariant'):
+        #  None where Qt wants a QVariant is an empty one, as a model's
+        #  'data' gives for a role it has nothing for (his word of
+        #  2026-12-20, the ledger's P103). A forgotten 'return' is not
+        #  told there.
+        given = wanted()
       fits = isinstance(given, wanted)
       if how == 'address' and given is None:
         fits = True

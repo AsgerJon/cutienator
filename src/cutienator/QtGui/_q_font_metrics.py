@@ -980,5 +980,5 @@ class QFontMetrics(CuteMixin, metaclass=MetaCute):
     """
     #  void QFontMetrics::swap(QFontMetrics &other)
     self.uglySide.call(
-        'ritual_ZN12QFontMetrics4swapERS_', self._addressOf(other),
+        'ritual_ZN12QFontMetrics4swapERS_', self._valueOf(other),
     )

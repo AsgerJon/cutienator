@@ -1245,7 +1245,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpHeaders::swap(QHttpHeaders &other)
     self.uglySide.call(
-        'ritual_ZN12QHttpHeaders4swapERS_', self._addressOf(other),
+        'ritual_ZN12QHttpHeaders4swapERS_', self._valueOf(other),
     )
 
   @overload(str, str)

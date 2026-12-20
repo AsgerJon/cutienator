@@ -591,7 +591,7 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkAddressEntry::swap(QNetworkAddressEntry &other)
     self.uglySide.call(
-        'ritual_ZN20QNetworkAddressEntry4swapERS_', self._addressOf(other),
+        'ritual_ZN20QNetworkAddressEntry4swapERS_', self._valueOf(other),
     )
 
   def clearAddressLifetime(self) -> None:

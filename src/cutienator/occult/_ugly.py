@@ -352,6 +352,10 @@ class Ugly:
   #  Every Ugly handed over whose call has not run yet, weakly, under the
   #  address it was handed over by, with the thread; see 'handOver'.
   __handed_over__ = dict()  # type: Dict[int, Tuple[int, Any]]
+  #  The same for each Ugly of a C++ object that is no QObject, which Qt
+  #  tells nothing of: its cute side holds that of the one it is handed
+  #  to once the call has run; see '_holdHanded' (the ledger's P188).
+  __handed_loose__ = dict()  # type: Dict[int, Tuple[int, Any]]
   #  What each QObject is still used by, as the model by its view: under
   #  the address of the user, under a key naming the call, the Ugly of the
   #  one used; see '_settleHanded'.
@@ -1605,19 +1609,67 @@ class Ugly:
     until now, 'call' tells once Qt has run what it is kept for from
     there on; see '_settleHanded'. Where nobody does, as for a function
     of Qt that has no object, or where the call raises, it stays kept
-    until Qt removes it.
+    until Qt removes it. One that is no QObject is noted too: once the
+    call has run, its cute side holds that of the object it was handed
+    to, which may remove it with itself; see '_holdHanded'.
     """
     handed = Ugly.__handed_over__
     if handed:
       handed.pop(address, None)
     self._refuseEmptied()
     free = not self.isKept() or self.__kept_for__ is not None
-    if not self.isWatched() or not free:
+    if not self.isWatched():
+      self.disown()
+      Ugly.__handed_loose__[address] = (
+          threading.get_ident(), weakref.ref(self))
+      return
+    if not free:
       self.disown()
       return
     self.__kept_before__, self.__kept_for__ = self.__kept_for__, None
     self._startKeeping()
     handed[address] = (threading.get_ident(), weakref.ref(self))
+
+  @staticmethod
+  def takeLoose(*addresses: Any) -> List[Any]:
+    """Gives the Ugly of each object that is no QObject 'handOver' noted
+    in this thread under one of the addresses, and forgets the note, and
+    every note of an Ugly that is gone."""
+    loose, here, out = Ugly.__handed_loose__, threading.get_ident(), []
+    for address in addresses:
+      if isinstance(address, int) and address in loose:
+        thread, held = loose.pop(address)
+        ugly = held()
+        if ugly is not None and thread == here:
+          out.append(ugly)
+    if len(loose) > 256:
+      for address, (_, held) in list(loose.items()):
+        if held() is None:
+          loose.pop(address, None)
+    return out
+
+  def _holdHanded(self, taken: List[Any]) -> None:
+    """
+    Has the cute side of each object that is no QObject, handed over to
+    this one by the call that ran, hold the cute side of this one, until
+    it goes itself (the ledger's P188). Where this one is Python's to
+    remove, as a parent item, a group or a layout a program made, it
+    would take with it what it was handed, and a cute object the program
+    still holds of that would stand for freed memory: Qt tells nothing of
+    the end of an object that is no QObject. So this one stays while the
+    program holds one of those. Taken back, as by 'takeChild', it still
+    holds this one: that costs memory alone.
+    """
+    holder = self.__cute_side__() if self.__cute_side__ else None
+    if holder is None:
+      return
+    for ugly in taken:
+      side = ugly.__cute_side__() if ugly.__cute_side__ else None
+      if side is None or side is holder:
+        continue
+      held = vars(side).setdefault('__handed_to__', [])
+      if not any(one is holder for one in held):
+        held.append(holder)
 
   @staticmethod
   def takeHanded(*addresses: Any) -> List[Any]:
@@ -2010,10 +2062,13 @@ class Ugly:
     if self.__part_name__ is None:
       raise MissingVariable(self, '__part_name__', str)
     taken = Ugly.takeHanded(*args) if Ugly.__handed_over__ else None
+    loose = Ugly.takeLoose(*args) if Ugly.__handed_loose__ else None
     out = Rituals.callFrom(
         self.__part_name__, ritualName, self.getAddress(), *args)
     if taken or ritualName in Ugly.__replacing_rituals__:
       self._settleHanded(ritualName, args, taken or [])
+    if loose:
+      self._holdHanded(loose)
     return out
 
 

@@ -679,7 +679,7 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkCookie::swap(QNetworkCookie &other)
     self.uglySide.call(
-        'ritual_ZN14QNetworkCookie4swapERS_', self._addressOf(other),
+        'ritual_ZN14QNetworkCookie4swapERS_', self._valueOf(other),
     )
 
   @overload(QUrl)

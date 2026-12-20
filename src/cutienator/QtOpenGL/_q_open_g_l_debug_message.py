@@ -506,7 +506,7 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpenGLDebugMessage::swap(QOpenGLDebugMessage &other)
     self.uglySide.call(
-        'ritual_ZN19QOpenGLDebugMessage4swapERS_', self._addressOf(other),
+        'ritual_ZN19QOpenGLDebugMessage4swapERS_', self._valueOf(other),
     )
 
 

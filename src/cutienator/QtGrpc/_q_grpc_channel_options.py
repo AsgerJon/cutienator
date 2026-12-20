@@ -905,7 +905,7 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     """
     #  void QGrpcChannelOptions::swap(QGrpcChannelOptions &other)
     self.uglySide.call(
-        'ritual_ZN19QGrpcChannelOptions4swapERS_', self._addressOf(other),
+        'ritual_ZN19QGrpcChannelOptions4swapERS_', self._valueOf(other),
     )
 
   @overload(QByteArrayView, QByteArrayView)

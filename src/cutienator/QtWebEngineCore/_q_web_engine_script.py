@@ -486,7 +486,7 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineScript::swap(QWebEngineScript &other)
     self.uglySide.call(
-        'ritual_ZN16QWebEngineScript4swapERS_', self._addressOf(other),
+        'ritual_ZN16QWebEngineScript4swapERS_', self._valueOf(other),
     )
 
 

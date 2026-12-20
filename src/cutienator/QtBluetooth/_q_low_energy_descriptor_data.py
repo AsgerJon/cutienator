@@ -533,8 +533,7 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
     """
     #  void QLowEnergyDescriptorData::swap(QLowEnergyDescriptorData &other)
     self.uglySide.call(
-        'ritual_ZN24QLowEnergyDescriptorData4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN24QLowEnergyDescriptorData4swapERS_', self._valueOf(other),
     )
 
 

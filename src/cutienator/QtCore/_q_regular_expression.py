@@ -884,7 +884,7 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     """
     #  void QRegularExpression::swap(QRegularExpression &other)
     self.uglySide.call(
-        'ritual_ZN18QRegularExpression4swapERS_', self._addressOf(other),
+        'ritual_ZN18QRegularExpression4swapERS_', self._valueOf(other),
     )
 
   def optimize(self) -> None:

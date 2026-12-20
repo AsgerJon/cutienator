@@ -1374,4 +1374,4 @@ class QPalette(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QPalette::swap(QPalette &other)
-    self.uglySide.call('ritual_ZN8QPalette4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN8QPalette4swapERS_', self._valueOf(other))

@@ -842,7 +842,7 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     """
     #  void QMediaTimeRange::swap(QMediaTimeRange &other)
     self.uglySide.call(
-        'ritual_ZN15QMediaTimeRange4swapERS_', self._addressOf(other),
+        'ritual_ZN15QMediaTimeRange4swapERS_', self._valueOf(other),
     )
 
   def detach(self) -> None:

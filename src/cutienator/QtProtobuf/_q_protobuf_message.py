@@ -442,7 +442,7 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     """
     #  void QProtobufMessage::swap(QProtobufMessage &other)
     self.uglySide.call(
-        'ritual_ZN16QProtobufMessage4swapERS_', self._addressOf(other),
+        'ritual_ZN16QProtobufMessage4swapERS_', self._valueOf(other),
     )
 
   @staticmethod

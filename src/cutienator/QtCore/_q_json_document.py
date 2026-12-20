@@ -702,5 +702,5 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     """
     #  void QJsonDocument::swap(QJsonDocument &other)
     self.uglySide.call(
-        'ritual_ZN13QJsonDocument4swapERS_', self._addressOf(other),
+        'ritual_ZN13QJsonDocument4swapERS_', self._valueOf(other),
     )

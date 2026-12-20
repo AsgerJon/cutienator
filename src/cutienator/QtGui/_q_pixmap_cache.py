@@ -312,7 +312,7 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       """
       #  void QPixmapCache::Key::swap(Key &other)
       self.uglySide.call(
-          'ritual_ZN12QPixmapCache3Key4swapERS0_', self._addressOf(other),
+          'ritual_ZN12QPixmapCache3Key4swapERS0_', self._valueOf(other),
       )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

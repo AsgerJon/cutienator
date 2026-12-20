@@ -396,5 +396,5 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasOffscreenCanvas::swap(QCanvasOffscreenCanvas &other)
     self.uglySide.call(
-        'ritual_ZN22QCanvasOffscreenCanvas4swapERS_', self._addressOf(other),
+        'ritual_ZN22QCanvasOffscreenCanvas4swapERS_', self._valueOf(other),
     )

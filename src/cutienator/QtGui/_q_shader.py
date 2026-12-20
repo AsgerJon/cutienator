@@ -864,7 +864,7 @@ class QShader(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QShader::swap(QShader &other)
-    self.uglySide.call('ritual_cute_shader_swap', self._addressOf(other))
+    self.uglySide.call('ritual_cute_shader_swap', self._valueOf(other))
 
   def detach(self) -> None:
     """Calls Qt's 'void QShader::detach()': the shader gets what it

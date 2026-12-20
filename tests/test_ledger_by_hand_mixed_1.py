@@ -292,8 +292,10 @@ class TestLedgerByHandMixed1XYCharts(_OrSkip, BaseTest):
       series.setPointsConfiguration({2 ** 31: {}})
     with self.assertRaises(TypeError):
       series.setPointsConfiguration({'1': {}})
+    #  A plain value is a QVariant there since 2026-12-20 (the ledger's
+    #  P173): what no QVariant is made of is refused still.
     with self.assertRaises(TypeError):
-      series.setPointsConfiguration({1: {PC.Size: 7.0}})
+      series.setPointsConfiguration({1: {PC.Size: object()}})
     with self.assertRaises(TypeException):
       series.setPointsConfiguration(QHash[PC, QVariant]())
     with self.assertRaises(DispatchException):

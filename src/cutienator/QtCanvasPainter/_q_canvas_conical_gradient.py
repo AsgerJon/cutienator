@@ -375,5 +375,5 @@ class QCanvasConicalGradient(QCanvasGradient):
     """
     #  void QCanvasConicalGradient::swap(QCanvasConicalGradient &other)
     self.uglySide.call(
-        'ritual_ZN22QCanvasConicalGradient4swapERS_', self._addressOf(other),
+        'ritual_ZN22QCanvasConicalGradient4swapERS_', self._valueOf(other),
     )

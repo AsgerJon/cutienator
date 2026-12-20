@@ -625,7 +625,7 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     """
     #  void QEasingCurve::swap(QEasingCurve &other)
     self.uglySide.call(
-        'ritual_ZN12QEasingCurve4swapERS_', self._addressOf(other),
+        'ritual_ZN12QEasingCurve4swapERS_', self._valueOf(other),
     )
 
   @overload(QPointF, QPointF, QPointF)

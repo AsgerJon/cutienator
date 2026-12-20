@@ -640,7 +640,7 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
     #      &other)
     self.uglySide.call(
         'ritual_ZN27QOpcUaHistoryReadRawRequest4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )
 
   @overload(QOpcUaReadItem)

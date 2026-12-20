@@ -2362,7 +2362,7 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QCborArray::swap(QCborArray &other)
     self.uglySide.call(
-        'ritual_ZN10QCborArray4swapERS_', self._addressOf(other),
+        'ritual_ZN10QCborArray4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

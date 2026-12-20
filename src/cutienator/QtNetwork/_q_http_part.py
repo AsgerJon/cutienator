@@ -393,6 +393,4 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QHttpPart::swap(QHttpPart &other)
-    self.uglySide.call(
-        'ritual_ZN9QHttpPart4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QHttpPart4swapERS_', self._valueOf(other))

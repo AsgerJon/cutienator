@@ -900,4 +900,4 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QRegExp::swap(QRegExp &other)
-    self.uglySide.call('ritual_ZN7QRegExp4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN7QRegExp4swapERS_', self._valueOf(other))

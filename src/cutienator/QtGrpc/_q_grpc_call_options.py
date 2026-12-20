@@ -680,7 +680,7 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
     """
     #  void QGrpcCallOptions::swap(QGrpcCallOptions &other)
     self.uglySide.call(
-        'ritual_ZN16QGrpcCallOptions4swapERS_', self._addressOf(other),
+        'ritual_ZN16QGrpcCallOptions4swapERS_', self._valueOf(other),
     )
 
   @overload(QByteArrayView, QByteArrayView)

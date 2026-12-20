@@ -506,5 +506,5 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasCustomBrush::swap(QCanvasCustomBrush &other)
     self.uglySide.call(
-        'ritual_ZN18QCanvasCustomBrush4swapERS_', self._addressOf(other),
+        'ritual_ZN18QCanvasCustomBrush4swapERS_', self._valueOf(other),
     )

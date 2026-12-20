@@ -176,7 +176,7 @@ class ThenItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::ThenItem::swap(ThenItem &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree8ThenItem4swapERS0_', self._addressOf(other),
+        'ritual_ZN10QtTaskTree8ThenItem4swapERS0_', self._valueOf(other),
     )
 
   def conditions(self) -> list:

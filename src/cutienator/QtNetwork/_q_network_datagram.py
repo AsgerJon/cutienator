@@ -514,7 +514,7 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkDatagram::swap(QNetworkDatagram &other)
     self.uglySide.call(
-        'ritual_ZN16QNetworkDatagram4swapERS_', self._addressOf(other),
+        'ritual_ZN16QNetworkDatagram4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

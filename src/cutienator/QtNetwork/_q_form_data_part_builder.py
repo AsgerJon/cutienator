@@ -343,5 +343,5 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  void QFormDataPartBuilder::swap(QFormDataPartBuilder &other)
     self.uglySide.call(
-        'ritual_ZN20QFormDataPartBuilder4swapERS_', self._addressOf(other),
+        'ritual_ZN20QFormDataPartBuilder4swapERS_', self._valueOf(other),
     )

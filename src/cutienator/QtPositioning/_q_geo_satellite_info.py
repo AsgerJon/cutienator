@@ -543,7 +543,7 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoSatelliteInfo::swap(QGeoSatelliteInfo &other)
     self.uglySide.call(
-        'ritual_ZN17QGeoSatelliteInfo4swapERS_', self._addressOf(other),
+        'ritual_ZN17QGeoSatelliteInfo4swapERS_', self._valueOf(other),
     )
 
   @overload(Attribute)

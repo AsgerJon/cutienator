@@ -419,5 +419,5 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     """
     #  void QCollatorSortKey::swap(QCollatorSortKey &other)
     self.uglySide.call(
-        'ritual_ZN16QCollatorSortKey4swapERS_', self._addressOf(other),
+        'ritual_ZN16QCollatorSortKey4swapERS_', self._valueOf(other),
     )

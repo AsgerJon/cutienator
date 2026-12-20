@@ -386,7 +386,7 @@ class QPlaceMatchRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceMatchRequest::swap(QPlaceMatchRequest &other)
     self.uglySide.call(
-        'ritual_ZN18QPlaceMatchRequest4swapERS_', self._addressOf(other),
+        'ritual_ZN18QPlaceMatchRequest4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

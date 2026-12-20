@@ -410,5 +410,5 @@ class QCanvasLinearGradient(QCanvasGradient):
     """
     #  void QCanvasLinearGradient::swap(QCanvasLinearGradient &other)
     self.uglySide.call(
-        'ritual_ZN21QCanvasLinearGradient4swapERS_', self._addressOf(other),
+        'ritual_ZN21QCanvasLinearGradient4swapERS_', self._valueOf(other),
     )

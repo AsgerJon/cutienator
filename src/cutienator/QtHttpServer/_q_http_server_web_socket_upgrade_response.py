@@ -395,5 +395,5 @@ class QHttpServerWebSocketUpgradeResponse(CuteMixin, metaclass=MetaCute):
     #      QHttpServerWebSocketUpgradeResponse &other)
     self.uglySide.call(
         'ritual_ZN35QHttpServerWebSocketUpgradeResponse4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )

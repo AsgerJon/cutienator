@@ -388,5 +388,5 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     """
     #  void QMqttTopicName::swap(QMqttTopicName &other)
     self.uglySide.call(
-        'ritual_ZN14QMqttTopicName4swapERS_', self._addressOf(other),
+        'ritual_ZN14QMqttTopicName4swapERS_', self._valueOf(other),
     )

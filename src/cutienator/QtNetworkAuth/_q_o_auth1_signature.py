@@ -788,5 +788,5 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     """
     #  void QOAuth1Signature::swap(QOAuth1Signature &other)
     self.uglySide.call(
-        'ritual_ZN16QOAuth1Signature4swapERS_', self._addressOf(other),
+        'ritual_ZN16QOAuth1Signature4swapERS_', self._valueOf(other),
     )

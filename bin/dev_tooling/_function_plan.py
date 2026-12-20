@@ -1218,12 +1218,18 @@ class FunctionPlan:
     isPart = viewer._isCute(pointed) and (
         viewer._keyOf(pointed) in viewer._getPartNames())
     part = ", '%s'" % pointed if isPart else ''
+    #  'swap' exchanges what two C++ objects hold and keeps neither: the
+    #  other stays Python's own, which removes it when it is let go of
+    #  (the ledger's P109, his word of 2026-12-20).
+    helping = '_addressOf'
+    if self.getPlan()['name'] == 'swap':
+      helping = '_valueOf'
     infoSpec = """Passed on as the address of its C++ object, which Qt
     reads and may change: the change is seen in the object."""
     return dict(
         record, kind='address', entry=found['entry'],
         annotation=found['name'],
-        passed='%s._addressOf(%s%s)' % (helper, name, part),
+        passed='%s.%s(%s%s)' % (helper, helping, name, part),
         words=' '.join(infoSpec.split()), late=found['late'],
         className=pointed, bring=found['bring'], hint=found['hint'],
         holder=found['holder'], key='class %s' % pointed, reference=True,

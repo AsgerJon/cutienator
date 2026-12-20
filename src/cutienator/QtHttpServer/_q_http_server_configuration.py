@@ -699,8 +699,7 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpServerConfiguration::swap(QHttpServerConfiguration &other)
     self.uglySide.call(
-        'ritual_ZN24QHttpServerConfiguration4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN24QHttpServerConfiguration4swapERS_', self._valueOf(other),
     )
 
   def blacklist(self) -> List[Tuple[QHostAddress, int]]:

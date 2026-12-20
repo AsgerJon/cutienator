@@ -886,7 +886,7 @@ class QNetworkRequestFactory(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkRequestFactory::swap(QNetworkRequestFactory &other)
     self.uglySide.call(
-        'ritual_ZN22QNetworkRequestFactory4swapERS_', self._addressOf(other),
+        'ritual_ZN22QNetworkRequestFactory4swapERS_', self._valueOf(other),
     )
 
   def clearCommonHeaders(self) -> None:

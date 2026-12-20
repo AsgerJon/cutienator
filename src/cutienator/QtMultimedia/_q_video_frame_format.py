@@ -1060,7 +1060,7 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
     """
     #  void QVideoFrameFormat::swap(QVideoFrameFormat &other)
     self.uglySide.call(
-        'ritual_ZN17QVideoFrameFormat4swapERS_', self._addressOf(other),
+        'ritual_ZN17QVideoFrameFormat4swapERS_', self._valueOf(other),
     )
 
   def detach(self) -> None:

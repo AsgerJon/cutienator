@@ -302,5 +302,5 @@ class QLocationPermission(CuteMixin, metaclass=MetaCute):
     """
     #  void QLocationPermission::swap(QLocationPermission &other)
     self.uglySide.call(
-        'ritual_ZN19QLocationPermission4swapERS_', self._addressOf(other),
+        'ritual_ZN19QLocationPermission4swapERS_', self._valueOf(other),
     )

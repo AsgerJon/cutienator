@@ -343,8 +343,7 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineExtensionInfo::swap(QWebEngineExtensionInfo &other)
     self.uglySide.call(
-        'ritual_ZN23QWebEngineExtensionInfo4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN23QWebEngineExtensionInfo4swapERS_', self._valueOf(other),
     )
 
 

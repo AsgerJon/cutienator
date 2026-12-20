@@ -908,9 +908,7 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QBitArray::swap(QBitArray &other)
-    self.uglySide.call(
-        'ritual_ZN9QBitArray4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QBitArray4swapERS_', self._valueOf(other))
 
   @overload(int)
   def resize(self, size: int) -> None:

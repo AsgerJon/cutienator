@@ -740,9 +740,7 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QGlyphRun::swap(QGlyphRun &other)
-    self.uglySide.call(
-        'ritual_ZN9QGlyphRun4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QGlyphRun4swapERS_', self._valueOf(other))
 
   def clear(self) -> None:
     """

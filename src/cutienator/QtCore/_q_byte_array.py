@@ -661,7 +661,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
       #      &other)
       self.uglySide.call(
           'ritual_ZN10QByteArray16FromBase64Result4swapERS0_',
-          self._addressOf(other),
+          self._valueOf(other),
       )
 
   class const_reverse_iterator(CuteMixin, metaclass=MetaCute):
@@ -4294,7 +4294,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QByteArray::swap(QByteArray &other)
     self.uglySide.call(
-        'ritual_ZN10QByteArray4swapERS_', self._addressOf(other),
+        'ritual_ZN10QByteArray4swapERS_', self._valueOf(other),
     )
 
   @overload(int)

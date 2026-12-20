@@ -555,7 +555,7 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QSslKey::swap(QSslKey &other)
-    self.uglySide.call('ritual_ZN7QSslKey4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN7QSslKey4swapERS_', self._valueOf(other))
 
   def clear(self) -> None:
     """

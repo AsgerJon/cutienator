@@ -814,7 +814,7 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkProxy::swap(QNetworkProxy &other)
     self.uglySide.call(
-        'ritual_ZN13QNetworkProxy4swapERS_', self._addressOf(other),
+        'ritual_ZN13QNetworkProxy4swapERS_', self._valueOf(other),
     )
 
 

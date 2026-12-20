@@ -490,7 +490,7 @@ class QOpcUaDataValue(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaDataValue::swap(QOpcUaDataValue &other)
     self.uglySide.call(
-        'ritual_ZN15QOpcUaDataValue4swapERS_', self._addressOf(other),
+        'ritual_ZN15QOpcUaDataValue4swapERS_', self._valueOf(other),
     )
 
 

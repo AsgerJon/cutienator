@@ -467,7 +467,7 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
     """
     #  void QAudioDevice::swap(QAudioDevice &other)
     self.uglySide.call(
-        'ritual_ZN12QAudioDevice4swapERS_', self._addressOf(other),
+        'ritual_ZN12QAudioDevice4swapERS_', self._valueOf(other),
     )
 
 

@@ -405,7 +405,7 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaEnumField::swap(QOpcUaEnumField &other)
     self.uglySide.call(
-        'ritual_ZN15QOpcUaEnumField4swapERS_', self._addressOf(other),
+        'ritual_ZN15QOpcUaEnumField4swapERS_', self._valueOf(other),
     )
 
 

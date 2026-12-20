@@ -649,7 +649,7 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self.uglySide.call(
         'ritual_ZN28QLowEnergyCharacteristicData4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )
 
 

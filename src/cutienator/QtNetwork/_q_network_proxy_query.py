@@ -608,5 +608,5 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkProxyQuery::swap(QNetworkProxyQuery &other)
     self.uglySide.call(
-        'ritual_ZN18QNetworkProxyQuery4swapERS_', self._addressOf(other),
+        'ritual_ZN18QNetworkProxyQuery4swapERS_', self._valueOf(other),
     )

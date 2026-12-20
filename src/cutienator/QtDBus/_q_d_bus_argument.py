@@ -959,7 +959,7 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusArgument::swap(QDBusArgument &other)
     self.uglySide.call(
-        'ritual_ZN13QDBusArgument4swapERS_', self._addressOf(other),
+        'ritual_ZN13QDBusArgument4swapERS_', self._valueOf(other),
     )
     inside = self.__read_inside__
     self.__read_inside__ = other.__read_inside__

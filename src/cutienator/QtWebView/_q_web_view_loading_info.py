@@ -318,5 +318,5 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebViewLoadingInfo::swap(QWebViewLoadingInfo &other)
     self.uglySide.call(
-        'ritual_ZN19QWebViewLoadingInfo4swapERS_', self._addressOf(other),
+        'ritual_ZN19QWebViewLoadingInfo4swapERS_', self._valueOf(other),
     )

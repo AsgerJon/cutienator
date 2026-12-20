@@ -1221,7 +1221,7 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkRequest::swap(QNetworkRequest &other)
     self.uglySide.call(
-        'ritual_ZN15QNetworkRequest4swapERS_', self._addressOf(other),
+        'ritual_ZN15QNetworkRequest4swapERS_', self._valueOf(other),
     )
 
 

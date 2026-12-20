@@ -423,7 +423,7 @@ class QSerialPortInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QSerialPortInfo::swap(QSerialPortInfo &other)
     self.uglySide.call(
-        'ritual_ZN15QSerialPortInfo4swapERS_', self._addressOf(other),
+        'ritual_ZN15QSerialPortInfo4swapERS_', self._valueOf(other),
     )
 
 

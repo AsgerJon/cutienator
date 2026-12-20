@@ -572,5 +572,5 @@ class QLowEnergyAdvertisingData(CuteMixin, metaclass=MetaCute):
     #  void QLowEnergyAdvertisingData::swap(QLowEnergyAdvertisingData &other)
     self.uglySide.call(
         'ritual_ZN25QLowEnergyAdvertisingData4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )

@@ -260,5 +260,5 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
     """
     #  void QBluetoothPermission::swap(QBluetoothPermission &other)
     self.uglySide.call(
-        'ritual_ZN20QBluetoothPermission4swapERS_', self._addressOf(other),
+        'ritual_ZN20QBluetoothPermission4swapERS_', self._valueOf(other),
     )

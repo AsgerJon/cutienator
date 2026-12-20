@@ -314,5 +314,5 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceUser::swap(QPlaceUser &other)
     self.uglySide.call(
-        'ritual_ZN10QPlaceUser4swapERS_', self._addressOf(other),
+        'ritual_ZN10QPlaceUser4swapERS_', self._valueOf(other),
     )

@@ -350,5 +350,5 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     """
     #  void QColorTransform::swap(QColorTransform &other)
     self.uglySide.call(
-        'ritual_ZN15QColorTransform4swapERS_', self._addressOf(other),
+        'ritual_ZN15QColorTransform4swapERS_', self._valueOf(other),
     )

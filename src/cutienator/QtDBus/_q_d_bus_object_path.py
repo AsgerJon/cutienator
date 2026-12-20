@@ -346,5 +346,5 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusObjectPath::swap(QDBusObjectPath &other)
     self.uglySide.call(
-        'ritual_ZN15QDBusObjectPath4swapERS_', self._addressOf(other),
+        'ritual_ZN15QDBusObjectPath4swapERS_', self._valueOf(other),
     )

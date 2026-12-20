@@ -254,7 +254,7 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
     """
     #  void QDnsMailExchangeRecord::swap(QDnsMailExchangeRecord &other)
     self.uglySide.call(
-        'ritual_ZN22QDnsMailExchangeRecord4swapERS_', self._addressOf(other),
+        'ritual_ZN22QDnsMailExchangeRecord4swapERS_', self._valueOf(other),
     )
 
 

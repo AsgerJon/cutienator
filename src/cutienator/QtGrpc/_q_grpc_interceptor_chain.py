@@ -240,7 +240,7 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     """
     #  void QGrpcInterceptorChain::swap(QGrpcInterceptorChain &other)
     self.uglySide.call(
-        'ritual_ZN21QGrpcInterceptorChain4swapERS_', self._addressOf(other),
+        'ritual_ZN21QGrpcInterceptorChain4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

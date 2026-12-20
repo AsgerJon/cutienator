@@ -782,11 +782,11 @@ class CuteMap(CuteContainer):
 
   def _fitSide(self, side: str, given: Any) -> Any:
     """Gives the QByteArray Python's bytes stand for as a key or a value,
-    as 'side' says, where the map holds those there, and anything else as
-    it is; see 'BytesLike'. The caller keeps it until Qt has copied
-    it."""
+    as 'side' says, where the map holds those there, a plain value as a
+    QVariant where it holds QVariant, and anything else as it is; see
+    '_fitPlain'. The caller keeps it until Qt has copied it."""
     kind = self._getMadeSpecialization()
-    return BytesLike.fit(getattr(kind, '__%s_class__' % side), given)
+    return self._fitPlain(getattr(kind, '__%s_class__' % side), given)
 
   def _handSide(self, side: str, given: Any, kept: bool = True) -> Any:
     """

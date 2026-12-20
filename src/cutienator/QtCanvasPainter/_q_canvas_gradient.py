@@ -593,5 +593,5 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasGradient::swap(QCanvasGradient &other)
     self.uglySide.call(
-        'ritual_ZN15QCanvasGradient4swapERS_', self._addressOf(other),
+        'ritual_ZN15QCanvasGradient4swapERS_', self._valueOf(other),
     )

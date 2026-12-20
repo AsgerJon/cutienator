@@ -1160,7 +1160,7 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     """
     #  void QVideoFrame::swap(QVideoFrame &other)
     self.uglySide.call(
-        'ritual_ZN11QVideoFrame4swapERS_', self._addressOf(other),
+        'ritual_ZN11QVideoFrame4swapERS_', self._valueOf(other),
     )
 
   @overload(MapMode)

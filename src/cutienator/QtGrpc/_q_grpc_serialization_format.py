@@ -424,6 +424,5 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     """
     #  void QGrpcSerializationFormat::swap(QGrpcSerializationFormat &other)
     self.uglySide.call(
-        'ritual_ZN24QGrpcSerializationFormat4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN24QGrpcSerializationFormat4swapERS_', self._valueOf(other),
     )

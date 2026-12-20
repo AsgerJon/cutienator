@@ -433,7 +433,7 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
     """
     #  void QProcessEnvironment::swap(QProcessEnvironment &other)
     self.uglySide.call(
-        'ritual_ZN19QProcessEnvironment4swapERS_', self._addressOf(other),
+        'ritual_ZN19QProcessEnvironment4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

@@ -729,5 +729,5 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasBoxShadow::swap(QCanvasBoxShadow &other)
     self.uglySide.call(
-        'ritual_ZN16QCanvasBoxShadow4swapERS_', self._addressOf(other),
+        'ritual_ZN16QCanvasBoxShadow4swapERS_', self._valueOf(other),
     )

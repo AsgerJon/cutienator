@@ -471,7 +471,7 @@ class QBitmap(QPixmap):
     #  void QBitmap::swap(QBitmap &other)
     self._refusePainted('swap')
     other._refusePainted('swap')
-    self.uglySide.call('ritual_ZN7QBitmap4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN7QBitmap4swapERS_', self._valueOf(other))
 
   def clear(self) -> None:
     """

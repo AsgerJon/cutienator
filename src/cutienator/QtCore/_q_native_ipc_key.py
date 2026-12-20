@@ -466,5 +466,5 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     """
     #  void QNativeIpcKey::swap(QNativeIpcKey &other)
     self.uglySide.call(
-        'ritual_ZN13QNativeIpcKey4swapERS_', self._addressOf(other),
+        'ritual_ZN13QNativeIpcKey4swapERS_', self._valueOf(other),
     )

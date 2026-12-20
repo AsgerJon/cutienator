@@ -5,8 +5,8 @@ QGraphicsEllipseItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
-#  'ItemType', written by hand on 2026-12-13 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'ItemType', written by hand on 2026-12-13, and '__init__', written by hand
+#  on 2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -502,6 +502,11 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     'QGraphicsEllipseItem::QGraphicsEllipseItem(QGraphicsItem *parent)',
     which is called at the first use.
 
+    Written by hand on 2026-12-20: where 'parent' is not None, the C++
+    object is made at once, as in C++, and the parent holds it from then
+    on and removes it with itself: Python leaves it to Qt ('Ugly.disown')
+    and never removes it (the ledger's P65).
+
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsellipseitem.html#QGraphicsEllipseItem
 
@@ -517,6 +522,11 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
         'QtWidgets', 'ritual_ZN20QGraphicsEllipseItemC1EP13QGraphicsItem',
         self._addressOf(parent, 'QGraphicsItem'),
     ))
+    if parent is not None:
+      #  Made at once: Qt's parent holds it from now on, and removes it
+      #  with itself (the ledger's P65).
+      self._getUglySide()
+      self.uglySide.disown()
 
   @overload(QRectF)
   @overload(QRectF, QGraphicsItem)
@@ -530,6 +540,11 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     Notes what was given, for Qt's
     'QGraphicsEllipseItem::QGraphicsEllipseItem(const QRectF &rect,
     QGraphicsItem *parent)', which is called at the first use.
+
+    Written by hand on 2026-12-20: where 'parent' is not None, the C++
+    object is made at once, as in C++, and the parent holds it from then
+    on and removes it with itself: Python leaves it to Qt ('Ugly.disown')
+    and never removes it (the ledger's P65).
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsellipseitem.html#QGraphicsEllipseItem
@@ -552,6 +567,11 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
         'ritual_ZN20QGraphicsEllipseItemC1ERK6QRectFP13QGraphicsItem',
         self._valueOf(rect), self._addressOf(parent, 'QGraphicsItem'),
     ))
+    if parent is not None:
+      #  Made at once: Qt's parent holds it from now on, and removes it
+      #  with itself (the ledger's P65).
+      self._getUglySide()
+      self.uglySide.disown()
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QGraphicsItem)
@@ -568,6 +588,11 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     Notes what was given, for Qt's
     'QGraphicsEllipseItem::QGraphicsEllipseItem(qreal x, qreal y, qreal w,
     qreal h, QGraphicsItem *parent)', which is called at the first use.
+
+    Written by hand on 2026-12-20: where 'parent' is not None, the C++
+    object is made at once, as in C++, and the parent holds it from then
+    on and removes it with itself: Python leaves it to Qt ('Ugly.disown')
+    and never removes it (the ledger's P65).
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicsellipseitem.html#QGraphicsEllipseItem
@@ -598,6 +623,11 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
         'ritual_ZN20QGraphicsEllipseItemC1EddddP13QGraphicsItem',
         x, y, w, h, self._addressOf(parent, 'QGraphicsItem'),
     ))
+    if parent is not None:
+      #  Made at once: Qt's parent holds it from now on, and removes it
+      #  with itself (the ledger's P65).
+      self._getUglySide()
+      self.uglySide.disown()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

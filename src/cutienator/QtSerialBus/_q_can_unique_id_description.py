@@ -366,6 +366,5 @@ class QCanUniqueIdDescription(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanUniqueIdDescription::swap(QCanUniqueIdDescription &other)
     self.uglySide.call(
-        'ritual_ZN23QCanUniqueIdDescription4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN23QCanUniqueIdDescription4swapERS_', self._valueOf(other),
     )

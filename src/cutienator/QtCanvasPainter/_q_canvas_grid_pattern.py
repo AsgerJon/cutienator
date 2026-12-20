@@ -707,5 +707,5 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasGridPattern::swap(QCanvasGridPattern &other)
     self.uglySide.call(
-        'ritual_ZN18QCanvasGridPattern4swapERS_', self._addressOf(other),
+        'ritual_ZN18QCanvasGridPattern4swapERS_', self._valueOf(other),
     )

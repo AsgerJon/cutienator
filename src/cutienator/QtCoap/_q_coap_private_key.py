@@ -354,5 +354,5 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     """
     #  void QCoapPrivateKey::swap(QCoapPrivateKey &other)
     self.uglySide.call(
-        'ritual_ZN15QCoapPrivateKey4swapERS_', self._addressOf(other),
+        'ritual_ZN15QCoapPrivateKey4swapERS_', self._valueOf(other),
     )

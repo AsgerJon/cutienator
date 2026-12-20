@@ -981,7 +981,7 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     """
     #  void QEventPoint::swap(QEventPoint &other)
     self.uglySide.call(
-        'ritual_ZN11QEventPoint4swapERS_', self._addressOf(other),
+        'ritual_ZN11QEventPoint4swapERS_', self._valueOf(other),
     )
 
 

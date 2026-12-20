@@ -480,7 +480,7 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     """
     #  void QStaticText::swap(QStaticText &other)
     self.uglySide.call(
-        'ritual_ZN11QStaticText4swapERS_', self._addressOf(other),
+        'ritual_ZN11QStaticText4swapERS_', self._valueOf(other),
     )
 
   @overload()

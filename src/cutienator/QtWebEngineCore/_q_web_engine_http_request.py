@@ -577,7 +577,7 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineHttpRequest::swap(QWebEngineHttpRequest &other)
     self.uglySide.call(
-        'ritual_ZN21QWebEngineHttpRequest4swapERS_', self._addressOf(other),
+        'ritual_ZN21QWebEngineHttpRequest4swapERS_', self._valueOf(other),
     )
 
   @overload(QByteArray)

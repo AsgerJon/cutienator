@@ -552,7 +552,7 @@ class QGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoPositionInfo::swap(QGeoPositionInfo &other)
     self.uglySide.call(
-        'ritual_ZN16QGeoPositionInfo4swapERS_', self._addressOf(other),
+        'ritual_ZN16QGeoPositionInfo4swapERS_', self._valueOf(other),
     )
 
   @overload(Attribute)

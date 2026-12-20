@@ -386,6 +386,4 @@ class QSqlError(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QSqlError::swap(QSqlError &other)
-    self.uglySide.call(
-        'ritual_ZN9QSqlError4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QSqlError4swapERS_', self._valueOf(other))

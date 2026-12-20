@@ -170,8 +170,7 @@ class ElseIfItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::ElseIfItem::swap(ElseIfItem &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree10ElseIfItem4swapERS0_',
-        self._addressOf(other),
+        'ritual_ZN10QtTaskTree10ElseIfItem4swapERS0_', self._valueOf(other),
     )
 
   def conditions(self) -> list:

@@ -247,7 +247,7 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
     """
     #  void QSemaphoreReleaser::swap(QSemaphoreReleaser &other)
     self.uglySide.call(
-        'ritual_ZN18QSemaphoreReleaser4swapERS_', self._addressOf(other),
+        'ritual_ZN18QSemaphoreReleaser4swapERS_', self._valueOf(other),
     )
 
   def cancel(self) -> Optional[QSemaphore]:

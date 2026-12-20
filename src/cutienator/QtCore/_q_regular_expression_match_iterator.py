@@ -330,7 +330,7 @@ class QRegularExpressionMatchIterator(CuteMixin, metaclass=MetaCute):
     #      QRegularExpressionMatchIterator &other)
     self.uglySide.call(
         'ritual_ZN31QRegularExpressionMatchIterator4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )
 
   def next(self) -> QRegularExpressionMatch:

@@ -2248,7 +2248,7 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     """
     #  void QJsonArray::swap(QJsonArray &other)
     self.uglySide.call(
-        'ritual_ZN10QJsonArray4swapERS_', self._addressOf(other),
+        'ritual_ZN10QJsonArray4swapERS_', self._valueOf(other),
     )
 
   def begin(self) -> iterator:

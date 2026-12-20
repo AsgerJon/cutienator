@@ -2018,9 +2018,7 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QDateTime::swap(QDateTime &other)
-    self.uglySide.call(
-        'ritual_ZN9QDateTime4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QDateTime4swapERS_', self._valueOf(other))
 
   @staticmethod
   def fromStdTimePoint(time: datetime) -> QDateTime:

@@ -1417,9 +1417,7 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QFileInfo::swap(QFileInfo &other)
-    self.uglySide.call(
-        'ritual_ZN9QFileInfo4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QFileInfo4swapERS_', self._valueOf(other))
 
   def refresh(self) -> None:
     """

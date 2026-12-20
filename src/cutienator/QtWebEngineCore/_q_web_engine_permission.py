@@ -396,7 +396,7 @@ class QWebEnginePermission(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEnginePermission::swap(QWebEnginePermission &other)
     self.uglySide.call(
-        'ritual_ZN20QWebEnginePermission4swapERS_', self._addressOf(other),
+        'ritual_ZN20QWebEnginePermission4swapERS_', self._valueOf(other),
     )
 
   def grant(self) -> None:

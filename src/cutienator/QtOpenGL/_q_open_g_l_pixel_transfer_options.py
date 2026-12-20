@@ -471,5 +471,5 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
     #      &other)
     self.uglySide.call(
         'ritual_ZN27QOpenGLPixelTransferOptions4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )

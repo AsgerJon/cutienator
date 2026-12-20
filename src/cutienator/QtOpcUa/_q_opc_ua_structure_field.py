@@ -533,7 +533,7 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaStructureField::swap(QOpcUaStructureField &other)
     self.uglySide.call(
-        'ritual_ZN20QOpcUaStructureField4swapERS_', self._addressOf(other),
+        'ritual_ZN20QOpcUaStructureField4swapERS_', self._valueOf(other),
     )
 
 

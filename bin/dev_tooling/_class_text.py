@@ -426,7 +426,17 @@ class ClassText:
         reflected."""
         info = '%s%s' % (info, infoSpec % (className, parent))
       paragraphs.append(info)
-    if owned and viewer.isLeftToPython():
+    if owned and viewer.isLeftToPython() and (
+        viewer.getRitualGenerator().hasVirtuals()):
+      infoSpec = """Qt takes a %s over only where the program gives it
+      one, so the C++ %s behind a cute one a program made is Python's
+      own until then: it is removed, by the ritual named in
+      '__delete_ritual__', when the cute object goes. One given to Qt,
+      by its address, in a list, with a parent or as what a function of
+      the program gives back, is Qt's, and is never removed by Python
+      (the ledger's P65)."""
+      paragraphs.append(infoSpec % (className, className))
+    elif owned and viewer.isLeftToPython():
       infoSpec = """Nothing of Qt takes a %s over once a program made
       it, so the C++ %s behind a cute one a program made is Python's
       own: it is removed, by the ritual named in '__delete_ritual__',
@@ -521,7 +531,15 @@ class ClassText:
     address, or text as C has it, and is passed on as nothing. Whether
     Qt can do with nothing there is as in C++."""
     expected.append(infoSpec)
-    if owned and viewer.isLeftToPython():
+    if owned and viewer.isLeftToPython() and (
+        viewer.getRitualGenerator().hasVirtuals()):
+      infoSpec = """Python removes the C++ %s a program made when its
+      cute object goes, unless it was given to Qt first: its address
+      handed to Qt, a parent given to it, or a function of the program
+      Qt called giving it back (the ledger's P65). One Qt made and
+      handed out is Qt's, and stays."""
+      expected.append(infoSpec % className)
+    elif owned and viewer.isLeftToPython():
       infoSpec = """Python removes the C++ %s a program made when its
       cute object goes, unless Qt was handed its address. One Qt made
       and handed out is Qt's, and stays."""
@@ -740,7 +758,13 @@ class ClassText:
       infoSpec = """Qt's '~%s()'. Naming it makes this a value class:
       Python owns every C++ %s behind a cute one, and removes it by
       this ritual."""
-      if viewer.isLeftToPython():
+      if viewer.isLeftToPython() and (
+          viewer.getRitualGenerator().hasVirtuals()):
+        infoSpec = """Qt's '~%s()'. C++ cannot copy the class, so Python
+        owns the C++ %s behind a cute one a program made, and removes it
+        by this ritual when the cute object goes, unless the program
+        gave it to Qt first (the ledger's P65)."""
+      elif viewer.isLeftToPython():
         infoSpec = """Qt's '~%s()'. C++ cannot copy the class, and
         nothing of Qt takes one over, so Python owns the C++ %s behind
         a cute one a program made, and removes it by this ritual when

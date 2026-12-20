@@ -642,7 +642,7 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceSearchRequest::swap(QPlaceSearchRequest &other)
     self.uglySide.call(
-        'ritual_ZN19QPlaceSearchRequest4swapERS_', self._addressOf(other),
+        'ritual_ZN19QPlaceSearchRequest4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

@@ -529,7 +529,7 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     """
     #  void QCommandLineOption::swap(QCommandLineOption &other)
     self.uglySide.call(
-        'ritual_ZN18QCommandLineOption4swapERS_', self._addressOf(other),
+        'ritual_ZN18QCommandLineOption4swapERS_', self._valueOf(other),
     )
 
 

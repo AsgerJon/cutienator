@@ -469,5 +469,5 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpServerRequest::swap(QHttpServerRequest &other)
     self.uglySide.call(
-        'ritual_ZN18QHttpServerRequest4swapERS_', self._addressOf(other),
+        'ritual_ZN18QHttpServerRequest4swapERS_', self._valueOf(other),
     )

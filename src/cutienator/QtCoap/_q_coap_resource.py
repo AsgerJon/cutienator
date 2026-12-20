@@ -441,7 +441,7 @@ class QCoapResource(CuteMixin, metaclass=MetaCute):
     """
     #  void QCoapResource::swap(QCoapResource &other)
     self.uglySide.call(
-        'ritual_ZN13QCoapResource4swapERS_', self._addressOf(other),
+        'ritual_ZN13QCoapResource4swapERS_', self._valueOf(other),
     )
 
 

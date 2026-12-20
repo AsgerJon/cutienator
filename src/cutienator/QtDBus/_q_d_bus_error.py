@@ -399,5 +399,5 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusError::swap(QDBusError &other)
     self.uglySide.call(
-        'ritual_ZN10QDBusError4swapERS_', self._addressOf(other),
+        'ritual_ZN10QDBusError4swapERS_', self._valueOf(other),
     )

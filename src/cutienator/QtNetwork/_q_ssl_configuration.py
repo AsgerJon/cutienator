@@ -1514,7 +1514,7 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  void QSslConfiguration::swap(QSslConfiguration &other)
     self.uglySide.call(
-        'ritual_ZN17QSslConfiguration4swapERS_', self._addressOf(other),
+        'ritual_ZN17QSslConfiguration4swapERS_', self._valueOf(other),
     )
 
   @overload(str)

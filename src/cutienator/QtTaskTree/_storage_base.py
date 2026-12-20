@@ -217,6 +217,5 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::StorageBase::swap(StorageBase &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree11StorageBase4swapERS0_',
-        self._addressOf(other),
+        'ritual_ZN10QtTaskTree11StorageBase4swapERS0_', self._valueOf(other),
     )

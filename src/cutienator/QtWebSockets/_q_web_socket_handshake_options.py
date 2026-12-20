@@ -319,5 +319,5 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
     #      &other)
     self.uglySide.call(
         'ritual_ZN26QWebSocketHandshakeOptions4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )

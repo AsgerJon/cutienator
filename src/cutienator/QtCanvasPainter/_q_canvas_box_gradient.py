@@ -397,5 +397,5 @@ class QCanvasBoxGradient(QCanvasGradient):
     """
     #  void QCanvasBoxGradient::swap(QCanvasBoxGradient &other)
     self.uglySide.call(
-        'ritual_ZN18QCanvasBoxGradient4swapERS_', self._addressOf(other),
+        'ritual_ZN18QCanvasBoxGradient4swapERS_', self._valueOf(other),
     )

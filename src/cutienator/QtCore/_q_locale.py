@@ -4093,7 +4093,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QLocale::swap(QLocale &other)
-    self.uglySide.call('ritual_ZN7QLocale4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN7QLocale4swapERS_', self._valueOf(other))
 
   def weekdays(self) -> QList[Qt.DayOfWeek]:
     """

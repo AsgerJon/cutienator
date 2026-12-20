@@ -293,5 +293,5 @@ class QCompressedHelpInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QCompressedHelpInfo::swap(QCompressedHelpInfo &other)
     self.uglySide.call(
-        'ritual_ZN19QCompressedHelpInfo4swapERS_', self._addressOf(other),
+        'ritual_ZN19QCompressedHelpInfo4swapERS_', self._valueOf(other),
     )

@@ -390,7 +390,7 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     """
     #  void QCryptographicHash::swap(QCryptographicHash &other)
     self.uglySide.call(
-        'ritual_ZN18QCryptographicHash4swapERS_', self._addressOf(other),
+        'ritual_ZN18QCryptographicHash4swapERS_', self._valueOf(other),
     )
 
   def reset(self) -> None:

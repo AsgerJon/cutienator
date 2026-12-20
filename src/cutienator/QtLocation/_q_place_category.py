@@ -414,7 +414,7 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceCategory::swap(QPlaceCategory &other)
     self.uglySide.call(
-        'ritual_ZN14QPlaceCategory4swapERS_', self._addressOf(other),
+        'ritual_ZN14QPlaceCategory4swapERS_', self._valueOf(other),
     )
 
 

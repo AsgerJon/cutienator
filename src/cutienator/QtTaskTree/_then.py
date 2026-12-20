@@ -195,7 +195,7 @@ class Then(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::Then::swap(Then &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree4Then4swapERS0_', self._addressOf(other),
+        'ritual_ZN10QtTaskTree4Then4swapERS0_', self._valueOf(other),
     )
 
   def body(self) -> QtTaskTree.Group:

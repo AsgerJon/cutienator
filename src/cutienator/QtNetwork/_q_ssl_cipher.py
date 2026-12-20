@@ -410,7 +410,7 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
     """
     #  void QSslCipher::swap(QSslCipher &other)
     self.uglySide.call(
-        'ritual_ZN10QSslCipher4swapERS_', self._addressOf(other),
+        'ritual_ZN10QSslCipher4swapERS_', self._valueOf(other),
     )
 
 

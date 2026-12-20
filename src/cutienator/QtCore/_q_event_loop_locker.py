@@ -228,5 +228,5 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
     """
     #  void QEventLoopLocker::swap(QEventLoopLocker &other)
     self.uglySide.call(
-        'ritual_ZN16QEventLoopLocker4swapERS_', self._addressOf(other),
+        'ritual_ZN16QEventLoopLocker4swapERS_', self._valueOf(other),
     )

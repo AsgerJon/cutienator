@@ -190,5 +190,5 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
     """
     #  void QCameraPermission::swap(QCameraPermission &other)
     self.uglySide.call(
-        'ritual_ZN17QCameraPermission4swapERS_', self._addressOf(other),
+        'ritual_ZN17QCameraPermission4swapERS_', self._valueOf(other),
     )

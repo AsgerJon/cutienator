@@ -512,7 +512,7 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaybackOptions::swap(QPlaybackOptions &other)
     self.uglySide.call(
-        'ritual_ZN16QPlaybackOptions4swapERS_', self._addressOf(other),
+        'ritual_ZN16QPlaybackOptions4swapERS_', self._valueOf(other),
     )
 
   def resetNetworkTimeout(self) -> None:

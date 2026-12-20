@@ -341,7 +341,7 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceContactDetail::swap(QPlaceContactDetail &other)
     self.uglySide.call(
-        'ritual_ZN19QPlaceContactDetail4swapERS_', self._addressOf(other),
+        'ritual_ZN19QPlaceContactDetail4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

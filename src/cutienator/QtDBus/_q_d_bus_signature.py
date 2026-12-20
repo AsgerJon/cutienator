@@ -306,5 +306,5 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusSignature::swap(QDBusSignature &other)
     self.uglySide.call(
-        'ritual_ZN14QDBusSignature4swapERS_', self._addressOf(other),
+        'ritual_ZN14QDBusSignature4swapERS_', self._valueOf(other),
     )

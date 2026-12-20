@@ -396,7 +396,7 @@ class QWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
     #      QWebEngineFileSystemAccessRequest &other)
     self.uglySide.call(
         'ritual_ZN33QWebEngineFileSystemAccessRequest4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )
 
   def accept(self) -> None:

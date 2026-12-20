@@ -325,7 +325,7 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
     #  void QDBusPendingCall::swap(QDBusPendingCall &other)
     self._callAs(
         'QDBusPendingCall', 'ritual_ZN16QDBusPendingCall4swapERS_',
-        self._addressOf(other, 'QDBusPendingCall'),
+        self._valueOf(other, 'QDBusPendingCall'),
     )
 
   def waitForFinished(self) -> None:

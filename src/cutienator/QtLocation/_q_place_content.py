@@ -520,7 +520,7 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceContent::swap(QPlaceContent &other)
     self.uglySide.call(
-        'ritual_ZN13QPlaceContent4swapERS_', self._addressOf(other),
+        'ritual_ZN13QPlaceContent4swapERS_', self._valueOf(other),
     )
 
   def detach(self) -> None:

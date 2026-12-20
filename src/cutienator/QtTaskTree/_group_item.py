@@ -999,7 +999,7 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::GroupItem::swap(GroupItem &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree9GroupItem4swapERS0_', self._addressOf(other),
+        'ritual_ZN10QtTaskTree9GroupItem4swapERS0_', self._valueOf(other),
     )
 
   def addChildren(self, children: Any) -> None:

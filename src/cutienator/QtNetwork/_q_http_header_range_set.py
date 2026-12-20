@@ -322,7 +322,7 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpHeaderRangeSet::swap(QHttpHeaderRangeSet &other)
     self.uglySide.call(
-        'ritual_ZN19QHttpHeaderRangeSet4swapERS_', self._addressOf(other),
+        'ritual_ZN19QHttpHeaderRangeSet4swapERS_', self._valueOf(other),
     )
 
   def ranges(self) -> List[QHttpHeaderRangeSpec]:

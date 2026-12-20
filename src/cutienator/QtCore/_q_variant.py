@@ -3026,7 +3026,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QVariant::swap(QVariant &other)
-    self.uglySide.call('ritual_ZN8QVariant4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN8QVariant4swapERS_', self._valueOf(other))
 
   @overload(QMetaType)
   def convert(self, type: QMetaType) -> bool:

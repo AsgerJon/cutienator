@@ -529,5 +529,5 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
     """
     #  void QLowEnergyServiceData::swap(QLowEnergyServiceData &other)
     self.uglySide.call(
-        'ritual_ZN21QLowEnergyServiceData4swapERS_', self._addressOf(other),
+        'ritual_ZN21QLowEnergyServiceData4swapERS_', self._valueOf(other),
     )

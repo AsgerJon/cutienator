@@ -715,5 +715,5 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasImagePattern::swap(QCanvasImagePattern &other)
     self.uglySide.call(
-        'ritual_ZN19QCanvasImagePattern4swapERS_', self._addressOf(other),
+        'ritual_ZN19QCanvasImagePattern4swapERS_', self._valueOf(other),
     )

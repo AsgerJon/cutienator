@@ -1127,7 +1127,7 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     """
     #  void QSslCertificate::swap(QSslCertificate &other)
     self.uglySide.call(
-        'ritual_ZN15QSslCertificate4swapERS_', self._addressOf(other),
+        'ritual_ZN15QSslCertificate4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

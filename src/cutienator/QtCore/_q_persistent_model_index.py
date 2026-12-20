@@ -883,7 +883,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  void QPersistentModelIndex::swap(QPersistentModelIndex &other)
     self.uglySide.call(
-        'ritual_ZN21QPersistentModelIndex4swapERS_', self._addressOf(other),
+        'ritual_ZN21QPersistentModelIndex4swapERS_', self._valueOf(other),
     )
 
   @overload(QModelRoleDataSpan)

@@ -254,5 +254,5 @@ class QCalendarPermission(CuteMixin, metaclass=MetaCute):
     """
     #  void QCalendarPermission::swap(QCalendarPermission &other)
     self.uglySide.call(
-        'ritual_ZN19QCalendarPermission4swapERS_', self._addressOf(other),
+        'ritual_ZN19QCalendarPermission4swapERS_', self._valueOf(other),
     )

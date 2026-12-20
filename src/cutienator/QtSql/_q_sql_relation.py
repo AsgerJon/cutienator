@@ -266,5 +266,5 @@ class QSqlRelation(CuteMixin, metaclass=MetaCute):
     """
     #  void QSqlRelation::swap(QSqlRelation &other)
     self.uglySide.call(
-        'ritual_ZN12QSqlRelation4swapERS_', self._addressOf(other),
+        'ritual_ZN12QSqlRelation4swapERS_', self._valueOf(other),
     )

@@ -321,9 +321,7 @@ class QSqlIndex(QSqlRecord):
       change: the change is seen in the object.
     """
     #  void QSqlIndex::swap(QSqlIndex &other)
-    self.uglySide.call(
-        'ritual_ZN9QSqlIndex4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QSqlIndex4swapERS_', self._valueOf(other))
 
   @overload(QSqlField)
   def append(self, field: QSqlField) -> None:

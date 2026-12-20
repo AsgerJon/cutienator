@@ -305,5 +305,5 @@ class QHelpFilterData(CuteMixin, metaclass=MetaCute):
     """
     #  void QHelpFilterData::swap(QHelpFilterData &other)
     self.uglySide.call(
-        'ritual_ZN15QHelpFilterData4swapERS_', self._addressOf(other),
+        'ritual_ZN15QHelpFilterData4swapERS_', self._valueOf(other),
     )

@@ -2015,7 +2015,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  void QCborValue::swap(QCborValue &other)
     self.uglySide.call(
-        'ritual_ZN10QCborValue4swapERS_', self._addressOf(other),
+        'ritual_ZN10QCborValue4swapERS_', self._valueOf(other),
     )
 
   @overload()

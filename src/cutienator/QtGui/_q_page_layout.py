@@ -1026,5 +1026,5 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     """
     #  void QPageLayout::swap(QPageLayout &other)
     self.uglySide.call(
-        'ritual_ZN11QPageLayout4swapERS_', self._addressOf(other),
+        'ritual_ZN11QPageLayout4swapERS_', self._valueOf(other),
     )

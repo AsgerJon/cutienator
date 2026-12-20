@@ -655,7 +655,7 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     """
     #  void QSqlRecord::swap(QSqlRecord &other)
     self.uglySide.call(
-        'ritual_ZN10QSqlRecord4swapERS_', self._addressOf(other),
+        'ritual_ZN10QSqlRecord4swapERS_', self._valueOf(other),
     )
 
   @overload(QSqlField)

@@ -1022,7 +1022,7 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextCursor::swap(QTextCursor &other)
     self.uglySide.call(
-        'ritual_ZN11QTextCursor4swapERS_', self._addressOf(other),
+        'ritual_ZN11QTextCursor4swapERS_', self._valueOf(other),
     )
 
   @overload(str)

@@ -19,7 +19,8 @@ from ._class_text import ClassText
 from ._function_plan import FunctionPlan
 from .class_tables import (
     APPLICATION_NAME, BINARY_OPERATORS, IN_PLACE_OPERATORS, LIST_ROLES,
-    MAP_ROLES, NUMBER_LISTS, NUMBER_SIDES, UNARY_OPERATORS, WATCHED_NAME)
+    MAP_ROLES, NUMBER_LISTS, NUMBER_SIDES, TAKEN_AT_BIRTH, UNARY_OPERATORS,
+    WATCHED_NAME)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
@@ -1663,15 +1664,22 @@ class ClassGenerator:
     """
     Says whether a class C++ cannot copy is left to Python to remove
     (his word of 2026-12-13, the ledger's P65): the class being written
-    when none is named. It is where nothing of Qt takes an object of it
-    over once a program made it: the class is not built on QObject,
-    which Qt removes, and has no function Qt calls itself, as an item
-    of a scene has, which Qt holds and removes. 'QPainter',
-    'QSignalBlocker', 'QTemporaryDir': what the destructor of such a
-    class undoes is the point of the class.
+    when none is named. It is where the class is not built on QObject,
+    which Qt removes, and Qt does not take every object of it over as it
+    is made ('TAKEN_AT_BIRTH'). 'QPainter', 'QSignalBlocker',
+    'QTemporaryDir': what the destructor of such a class undoes is the
+    point of the class. Since 2026-12-20 also a class whose functions Qt
+    calls, as an item of a scene, a node of Qt Quick's scene graph, a
+    runnable or an undo command (his word of 00:23 for the
+    recommendation): Python removes the object a program made, as P115
+    has it for QObjects, and never one given to Qt.
 
     An object of it handed to Qt by its address is Python's no more, as
-    for any class; see 'CuteMixin._addressOf'.
+    for any class; see 'CuteMixin._addressOf'. So is one in a list Qt
+    takes ('QList._handOver'), and one a function of the program gives
+    Qt back ('CuteMixin._giveAddress'). One made with a parent, or given
+    one, is left to Qt by its class file, written by hand, as the items
+    of a scene are ('QGraphicsItem.setParentItem').
     """
     className = className or self.getClassName()
     tree = self.getDependencyTree()
@@ -1686,7 +1694,7 @@ class ClassGenerator:
     ancestors = tree.getAncestors(classKey[1], classKey[0])
     if WATCHED_NAME in [name for _, name in ancestors]:
       return False
-    return not self.getRitualGenerator(className).hasVirtuals()
+    return className not in TAKEN_AT_BIRTH
 
   def isBuiltOnLeftToPython(self) -> bool:
     """

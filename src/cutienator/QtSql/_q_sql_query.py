@@ -772,9 +772,7 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QSqlQuery::swap(QSqlQuery &other)
-    self.uglySide.call(
-        'ritual_ZN9QSqlQuery4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QSqlQuery4swapERS_', self._valueOf(other))
 
   @overload(str)
   def exec(self, query: str) -> bool:

@@ -4,7 +4,9 @@ QGraphicsLayoutItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicslayoutitem.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicslayoutitem.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', 'setOwnedByLayout', 'setParentLayoutItem', written by
+#  hand on 2026-12-20 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -902,6 +904,10 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void
     QGraphicsLayoutItem::setParentLayoutItem(QGraphicsLayoutItem *parent)'.
 
+    Written by hand on 2026-12-20: where 'parent' is not None, Qt holds the
+    C++ object from then on and removes it with its parent: Python leaves it
+    to Qt ('Ugly.disown') and never removes it (the ledger's P65).
+
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicslayoutitem.html#setParentLayoutItem
 
@@ -919,6 +925,9 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QGraphicsLayoutItem19setParentLayoutItemEPS_',
         self._addressOf(parent, 'QGraphicsLayoutItem'),
     )
+    if parent is not None:
+      #  Qt's parent holds it from now on (the ledger's P65).
+      self.uglySide.disown()
 
   @overload(QGraphicsItem)
   @overload(NoneType)
@@ -950,6 +959,10 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QGraphicsLayoutItem::setOwnedByLayout(bool
     ownedByLayout)'.
 
+    Written by hand on 2026-12-20: where 'ownedByLayout' is true, Qt holds
+    the C++ object from then on and removes it with its layout: Python leaves
+    it to Qt ('Ugly.disown') and never removes it (the ledger's P65).
+
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicslayoutitem.html#setOwnedByLayout
 
@@ -965,6 +978,9 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QGraphicsLayoutItem16setOwnedByLayoutEb',
         ownedByLayout,
     )
+    if ownedByLayout:
+      #  Qt's layout holds it from now on (the ledger's P65).
+      self.uglySide.disown()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -993,6 +1009,11 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     'QGraphicsLayoutItem::QGraphicsLayoutItem(QGraphicsLayoutItem *parent,
     bool isLayout)', which is called at the first use.
 
+    Written by hand on 2026-12-20: where 'parent' is not None, the C++
+    object is made at once, as in C++, and the parent holds it from then
+    on and removes it with itself: Python leaves it to Qt ('Ugly.disown')
+    and never removes it (the ledger's P65).
+
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicslayoutitem.html#QGraphicsLayoutItem
 
@@ -1012,6 +1033,11 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN19QGraphicsLayoutItemC1EPS_b',
         self._addressOf(parent, 'QGraphicsLayoutItem'), isLayout,
     ))
+    if parent is not None:
+      #  Made at once: Qt's parent holds it from now on, and removes it
+      #  with itself (the ledger's P65).
+      self._getUglySide()
+      self.uglySide.disown()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

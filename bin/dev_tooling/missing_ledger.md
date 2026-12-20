@@ -115,32 +115,31 @@ to fix' below, of each gap row in the tables after it.
 | 27  | gap       | Single odd cases                                            |      1 | hand work |
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P173 | decision | A dict or a list of Python with plain values where Qt takes a map or a list of QVariant: each value has to be a QVariant | 123 functions | his word; see the entry |
 | P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
-| P161 | gap | A signal of a program with an event, 'Signal(QKeyEvent)', raises as it is sent | - | a design of Signal: his word; see the entry |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
 | P22 | unchecked | Signal: no connected function called while an exception is kept |   - | his word |
 | P24 | unchecked | RitualGenerator still writes the address of Qt's own map    | 11 by hand | generator or by hand each time |
 | P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
-| P58 | unfinished | Signal and Property: C++ that waits (3 things)             |      3 | designs of Signal and Property: shown to him first |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
 | P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 138 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; none to write, and 3 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
-| P103 | decision | A model whose 'data' gives None raises TypeError, where Qt wants a QVariant | - | his word; see the entry |
 | P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
-| P109 | fault | 'a.swap(b)' leaves what 'b' holds in memory for good | some 250 functions | ClassGenerator, or by hand: his word; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
-| P104 | fault | A function connected with QueuedConnection to a signal that hands over a QObject ends the program where the object is gone first | - | a change in Signal: his word; see the entry |
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
-| P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13) | 270 | his word, once who removes an item is designed |
+| P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13; ClassGenerator leaves the rest to Python since 2026-12-20) | 278 | the class files: a sample run on gcheap, his word; see the entry |
+| P188 | fault | A child handed to a container in a list, the container let go of: the child stands for freed memory | - | in the core; see the entry |
+| P189 | fault | An object of a class of a program handed to Qt and named by nothing loses what the program wrote | - | CuteClassExpert, over 100 ritual files: his word; see the entry |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 89 gaps in 13 rows, and 26 problems (at about 00:18 on
+In all: 89 gaps in 13 rows, and 22 problems (at about 02:03 on
+2026-12-20
+P58, P103, P104, P109, P161, P173 struck,
+P188 and P189 new; at about 00:18 on
 2026-12-20
 P47 struck; at about 23:43 on
 2026-12-19
@@ -576,6 +575,9 @@ calls). Neither has a name from him yet.
   of a function Qt called is kept (rule 2 of Rituals.keepException,
   new). `test_sync_task_raises_and_lets_go` was changed to say so. A
   change of what a program sees; he has not ruled on it.
+  2026-12-20: left as it is, on my recommendation (his word of 00:23). His
+  word 'call them' changes it. Seen again with P104: a queued call due in the
+  same round of Qt's loop after a function raised is never made.
 - P23. Struck 2026-12-14: done, see the Log.
 - P24. Eleven rituals changed by hand to give Python a copy of a QHash
   or QMultiHash where they gave the address of Qt's own (ten of QtGrpc,
@@ -693,6 +695,19 @@ Each in full in `tmp/keep/review/cleanup_open_20261212.json`, group
   Python properties in Qt's property system (done 2026-12-16, P128 and
   P129); 'ritual_cute_text_new',
   which nothing calls, taken out.
+  Built 2026-12-20 on my recommendation, and struck: the last two of its
+  three. 'Signal(object)', and a slot giving 'object', carry any object of
+  Python: one Qt has no QVariant of crosses in a QVariant of cutienator's
+  own, 'CutePythonObject' ('CuteValue.carryOf'), holding a number Python
+  keeps the object under; every copy Qt makes shares it, and the last one
+  going lets go of the object (a function of C handed by
+  'ritual_cute_set_python_drop', taken back at Python's end); 'fromVariant'
+  gives the very object back, also queued and from another thread. A class
+  info may hold line breaks and backslashes: Python writes them escaped on
+  one line, C++ reads them back ('cuteInfoText'); a NUL, and a tab or a line
+  break in a name, stay refused. Four rituals in 'cute_slot_object.cpp';
+  QtCore summoned, the 4 rituals more and none fewer. Five older tests held
+  the refusals (changed). His word 'no' changes either.
 
 ### E. Waiting for his word
 
@@ -770,6 +785,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   class of the '.cpp' file that the compiler calls incomplete: a
   change to RitualGenerator for 4 classes, so not made (his rule of
   100); the 4 class files stay kept as they are at each class run.
+  2026-12-20: left as it is, on my recommendation (4 files, below the rule of
+  100). His word 'change CopyExpert' changes it.
 - P83. Struck 2026-12-13: done, see the Log.
 - P84. Struck 2026-12-13: explained, see the Log.
 - P65. His decision of 2026-12-13 for the first 80 ("Yes, remove as
@@ -781,6 +798,31 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Qt takes many of those over, as a scene its items, so who removes
   one has to be designed first. 62 have no destructor ritual
   (QStylePainter, QStringDecoder, the filters of QtSensors, ...).
+  2026-12-20, on my recommendation (his word of 00:23): designed, and half
+  built. The design: Python removes the object a program made of a class C++
+  cannot copy whose functions Qt calls too, unless it was given to Qt first:
+  by its address ('_addressOf'), in a list ('QList._handOver'), as what a
+  function of the program gives back ('_giveAddress'), or with a parent.
+  Looked at on his PC first: 278 such classes, 195 with a ritual removing
+  them, 172 of those in packages his PC has; 168 of those, checked in C++,
+  have a virtual destructor (the object of a program is of a Cute++ class)
+  and none is a QObject (4 not checked: two of other systems, one of Vulkan,
+  one with a header apart); every function of every class file taking one
+  where Qt keeps it hands it with '_addressOf'. Built: ClassGenerator leaves
+  these to Python ('isLeftToPython' without the rule of functions Qt calls;
+  'TAKEN_AT_BIRTH' keeps 'QTextCodec' out, which Qt takes as it is made), and
+  ClassText says so (a sample run of QRunnable writes the new words); by hand
+  in 16 class files, an item of a scene, a layout of one and an undo command
+  made with a parent is made at once and left to Qt, and so after
+  'setParentItem', 'setGroup', 'setParentLayoutItem' and
+  'setOwnedByLayout(True)'. Tried with the ritual set by hand
+  ('tmp/keep/eldritch/twelve/p65_cases.py', each in a program of its own):
+  alone, in a scene, with a parent, in a group, a layout, an undo stack, a
+  runnable a pool ran, an icon engine, items of a class of the program: 9 of
+  9 end well. Found with it: P188 (built) and P189. NOT YET: the 172 class
+  files themselves, which a sample run of ClassGenerator writes (on gcheap,
+  as for the first 80: his word to start it); the 83 with no ritual removing
+  them; the 23 of packages his PC has not. His word 'keep' changes it.
 - P81. Struck 2026-12-13: done. The class run keeps a member a hand
   wrote with the comment right above it, and dropped a comment that
   stood one blank line above: so written over 19 invented enumerating
@@ -1221,7 +1263,42 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   with an event, 'pressed = Signal(QKeyEvent)', raises TypeException as it is
   sent: Qt copies no event for a signal. What it should do is to be shown to
   him first: hand the event over by its address for the call alone, as Qt's
-  own 'grabChanged'.
+  own 'grabChanged'. HIS ANSWER 2026-12-20, 00:21: "Lend it": each connected
+  function gets the event emitted, for the call alone; one read after is
+  refused with RuntimeError, never a crash. To build.
+  Built 2026-12-20, on his pick ('Lend it'), and struck. A signal of a
+  program declares an event to Qt as 'const QKeyEvent*'
+  ('Signal._parameterNameOf'), the emission hands its address
+  ('_makeArgument'), and each connected function, and a slot of a program Qt
+  calls by name ('_callClassSlot'), gets it lent for the call
+  ('_makeLender'): one Qt lent, as the event of 'timerEvent', raises
+  RuntimeError where it is kept past the call; one the program made stays its
+  own. Another event, None or a number is refused (TypeError), and so is
+  'QueuedConnection' (ValueError), as for all that is lent. Before, each of
+  the 4 cases raised TypeException as the signal was sent. His word 'copy' or
+  'refuse' changes it.
+- P188. Found and built 2026-12-20, by hand, in the core, with P65. A
+  container Python removes, as a QTreeWidgetItem or a QStandardItem a program
+  made, took with it what it was handed, and a child the program still named
+  stood for freed memory: 'parent.addChild(child); del parent; child.text(0)'
+  ended the program 3 of 3 times, and so did 'appendRow' of one
+  QStandardItem. Now an object that is no QObject, handed over by its address
+  to a function of another object ('Ugly.handOver', 'Ugly.takeLoose'), holds
+  the cute side of that object from its own until it goes
+  ('Ugly._holdHanded', '__handed_to__'): the container stays while the
+  program names a child. Taken back, as by 'takeChild', the hold stays:
+  memory alone. Left: a child handed in a list ('appendRow([child])',
+  'addChildren'), which is handed over as the list is made, before the call.
+- P189. Found 2026-12-20 with P65, older: the Log of 2026-12-13 noted it, in
+  no row. An object of a class of a program that writes functions Qt calls,
+  as a QGraphicsRectItem with its own 'boundingRect' or a QUndoCommand with
+  its own 'undo', handed to Qt and named by nothing of the program, loses its
+  cute object: Qt's next call of what the program wrote raises RuntimeError
+  ("Qt called ... that Python has let go of"), no crash. The road: the Cute++
+  class tells Python as Qt removes the object (a destructor calling Python),
+  so its cute side can be held until then; that is a change of
+  RitualGenerator's CuteClassExpert in every ritual file of such a class,
+  over 100: his word.
 - P187. Found 2026-12-19, struck 2026-12-19, by hand. A model with no parent
   that a view uses, as
   'view.setModel(model)', is kept by Ugly for the view's use
@@ -1683,6 +1760,11 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   function that takes ONE QVariant takes a plain value. What it would take:
   'CuteContainer' makes a QVariant of a plain value where the element is a
   QVariant, and refuses as today everywhere else.
+  Built 2026-12-20 on my recommendation ('plain'), and struck:
+  'CuteContainer._fitPlain' makes a QVariant of a plain element, key or value
+  where a list or a map holds QVariant, None an empty one; an object Qt has
+  no QVariant of is refused still. Three older tests held the refusal
+  (changed). His word 'strict' changes it.
 - P172. Found 2026-12-17, open, older: the namespace QtTaskTree has 13
   constants, as 'sequential', 'parallel', 'stopOnError',
   'finishAllAndSuccess', 'nullItem' and 'successItem', and the function
@@ -2558,6 +2640,15 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   in ClassGenerator, where the argument is the 'other' of 'swap'.
   Recommended: do it with the next change of ClassGenerator. Little is lost
   until then, as Python swaps two names by 'a, b = b, a'.
+  Built 2026-12-20 on my recommendation, and struck: FunctionPlan hands the
+  other of 'swap' as a value ('_planReference', '_valueOf'), which stays
+  Python's own; 256 calls of 255 class files changed by script, each laid out
+  as ClassText lays a call (checked: the script lays all 257 as they were,
+  before the change; a sample run of QUrl writes the same text).
+  QDirListing's, written by hand on 2026-12-12 so that Python removes neither
+  listing after a swap (the iterators of each read what the other holds
+  then), stays as it was: the script had changed it too, and the suite caught
+  it. His word 'undo' changes it.
 - P108. Found and struck 2026-12-15, written by hand. A call that converts
   what it is handed, as 'painter.setPen('blue')' or
   'button.setIcon(pixmap)', kept every object of the function that made it
@@ -2626,7 +2717,21 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   dead address as well. The road: a second, direct connection that makes the
   cute object as the signal is emitted, so that it is watched; the function
   is then handed one that raises RuntimeError when it is used. Recommended:
-  do it.
+  do it. HIS WORD 2026-12-20, about 00:23, for this and every question of
+  section 2 of remaining_ledger.md: build what I recommended; he says later,
+  once its effects are seen, which to change.
+  Built 2026-12-20 on my recommendation (his word of 00:23), and struck. A
+  connection Qt may queue ('QueuedConnection', 'AutoConnection') of a signal
+  handing over a QObject gets a second, direct one ('Signal._watchQueued'),
+  which notes at each emission the cute object of each such QObject, held
+  until its call; the queued call takes them in order ('_takeNoted'). Where
+  Qt removed the object meanwhile, the function gets that cute object, which
+  raises RuntimeError: before, 3 of 3 kinds ended the program (a QObject the
+  program named or not, the close event of 'QQuickWindow.closing'). Calls
+  pending as the connection ends still get what was noted; the direct
+  connection ends at its next call after. An emission over 'AutoConnection'
+  costs about 8 us more (67 to 75 us, best of 5 rounds of 2000);
+  'DirectConnection' nothing. His word 'like C++' changes it.
 - P103. Found 2026-12-15, not begun: his word. A class of a program built
   on QAbstractItemModel whose 'data' gives None, for a role it has nothing
   for, raises "'data' has to give 'QVariant'": it writes 'return QVariant()'
@@ -2636,6 +2741,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Qt wants a QVariant of, as 'headerData'. Taking None is a change in one
   place ('CuteMixin._handBack'); the price is that a forgotten 'return' is
   not told any more. Recommended: take it.
+  Built 2026-12-20 on my recommendation, and struck: None given back where Qt
+  wants a QVariant, as from 'data', is an empty QVariant
+  ('CuteMixin._handBack'). His word 'strict' changes it.
 - P102. Found and struck 2026-12-15, written by hand. What Qt hands a
   function of Python as a value, a list or a map is C++'s own and lives for
   the call alone, and a program that kept it read freed memory after: the
@@ -3234,6 +3342,22 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-20, 02:03: the twelve questions of section 2 of
+  remaining_ledger.md, built on my recommendation (his word of 00:23, "Please
+  implement your recommendation for each of the twelfe"; question 1 his
+  pick): P161, P104, P58, P173, P103, P109 struck; P65 designed and half
+  built (ClassGenerator, 16 class files by hand; the 172 class files wait for
+  a sample run on gcheap); P22, P82 and the two of no number left as they
+  are; the QtPdf trials tried once under a cap of 12 GB of address space,
+  which auto mode allowed: QtPdf still stops at its start (exit 133), as
+  under 3 GB. Found and built: P188. Found: P189. One new test file, 15 tests
+  (13 fail on the code before, 1 by a crash); 9 older tests of 7 files
+  changed, each holding a refusal cured or the old shape of a record; 16
+  by_hand lines. QtCore summoned (4 rituals more). The suite here: 283 of 284
+  test files pass (56 skip something), 16m51s; the one failing,
+  test_gaps_20261212_core3, held the swap of QDirListing written by hand,
+  which my script had changed too: put back, and that file and the new one
+  pass alone after it. The five example checks.
 - 2026-12-20, 00:18: P47, by hand, on his word to start gcheap:
   QAbstractTextureImage and QTextureImageDataGenerator made from Python (rows
   8 and 9 of the remaining ledger): a program writes 'dataGenerator' and the

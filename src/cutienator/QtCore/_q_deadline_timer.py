@@ -970,5 +970,5 @@ class QDeadlineTimer(CuteMixin, metaclass=MetaCute):
     """
     #  void QDeadlineTimer::swap(QDeadlineTimer &other)
     self.uglySide.call(
-        'ritual_ZN14QDeadlineTimer4swapERS_', self._addressOf(other),
+        'ritual_ZN14QDeadlineTimer4swapERS_', self._valueOf(other),
     )

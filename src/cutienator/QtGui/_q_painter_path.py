@@ -1640,7 +1640,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainterPath::swap(QPainterPath &other)
     self.uglySide.call(
-        'ritual_ZN12QPainterPath4swapERS_', self._addressOf(other),
+        'ritual_ZN12QPainterPath4swapERS_', self._valueOf(other),
     )
 
   def clear(self) -> None:

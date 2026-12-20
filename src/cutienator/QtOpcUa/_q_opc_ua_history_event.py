@@ -389,7 +389,7 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaHistoryEvent::swap(QOpcUaHistoryEvent &other)
     self.uglySide.call(
-        'ritual_ZN18QOpcUaHistoryEvent4swapERS_', self._addressOf(other),
+        'ritual_ZN18QOpcUaHistoryEvent4swapERS_', self._valueOf(other),
     )
 
   @overload(QList[QVariant])

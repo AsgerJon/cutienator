@@ -196,5 +196,5 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
     """
     #  void QMicrophonePermission::swap(QMicrophonePermission &other)
     self.uglySide.call(
-        'ritual_ZN21QMicrophonePermission4swapERS_', self._addressOf(other),
+        'ritual_ZN21QMicrophonePermission4swapERS_', self._valueOf(other),
     )

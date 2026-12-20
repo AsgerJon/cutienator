@@ -465,7 +465,7 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     """
     #  void QGeoRouteSegment::swap(QGeoRouteSegment &other)
     self.uglySide.call(
-        'ritual_ZN16QGeoRouteSegment4swapERS_', self._addressOf(other),
+        'ritual_ZN16QGeoRouteSegment4swapERS_', self._valueOf(other),
     )
 
 

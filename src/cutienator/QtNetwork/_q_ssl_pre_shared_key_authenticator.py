@@ -421,5 +421,5 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
     #      &other)
     self.uglySide.call(
         'ritual_ZN29QSslPreSharedKeyAuthenticator4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )

@@ -459,7 +459,7 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     """
     #  void QSslKeyingMaterial::swap(QSslKeyingMaterial &other)
     self.uglySide.call(
-        'ritual_ZN18QSslKeyingMaterial4swapERS_', self._addressOf(other),
+        'ritual_ZN18QSslKeyingMaterial4swapERS_', self._valueOf(other),
     )
 
 

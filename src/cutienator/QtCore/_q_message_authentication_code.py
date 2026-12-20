@@ -327,7 +327,7 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     #      &other)
     self.uglySide.call(
         'ritual_ZN26QMessageAuthenticationCode4swapERS_',
-        self._addressOf(other),
+        self._valueOf(other),
     )
 
   def reset(self) -> None:

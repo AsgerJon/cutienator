@@ -256,7 +256,7 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
     """
     #  void QDnsServiceRecord::swap(QDnsServiceRecord &other)
     self.uglySide.call(
-        'ritual_ZN17QDnsServiceRecord4swapERS_', self._addressOf(other),
+        'ritual_ZN17QDnsServiceRecord4swapERS_', self._valueOf(other),
     )
 
 

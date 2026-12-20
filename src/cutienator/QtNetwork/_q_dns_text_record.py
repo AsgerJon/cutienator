@@ -230,7 +230,7 @@ class QDnsTextRecord(CuteMixin, metaclass=MetaCute):
     """
     #  void QDnsTextRecord::swap(QDnsTextRecord &other)
     self.uglySide.call(
-        'ritual_ZN14QDnsTextRecord4swapERS_', self._addressOf(other),
+        'ritual_ZN14QDnsTextRecord4swapERS_', self._valueOf(other),
     )
 
 

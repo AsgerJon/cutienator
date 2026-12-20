@@ -319,7 +319,7 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     """
     #  void QOcspResponse::swap(QOcspResponse &other)
     self.uglySide.call(
-        'ritual_ZN13QOcspResponse4swapERS_', self._addressOf(other),
+        'ritual_ZN13QOcspResponse4swapERS_', self._valueOf(other),
     )
 
   def responder(self) -> QSslCertificate:

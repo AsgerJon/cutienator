@@ -771,9 +771,7 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QSqlField::swap(QSqlField &other)
-    self.uglySide.call(
-        'ritual_ZN9QSqlField4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QSqlField4swapERS_', self._valueOf(other))
 
   def clear(self) -> None:
     """

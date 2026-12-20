@@ -317,7 +317,7 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QPdfLink::swap(QPdfLink &other)
-    self.uglySide.call('ritual_ZN8QPdfLink4swapERS_', self._addressOf(other))
+    self.uglySide.call('ritual_ZN8QPdfLink4swapERS_', self._valueOf(other))
 
   @overload()
   @overload(QClipboard.Mode)

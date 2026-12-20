@@ -446,9 +446,7 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QQmlError::swap(QQmlError &other)
-    self.uglySide.call(
-        'ritual_ZN9QQmlError4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QQmlError4swapERS_', self._valueOf(other))
 
 
 #  Qt's 'QList<QQmlError>': the list of QQmlError, which 'QList[QQmlError]'

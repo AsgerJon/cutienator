@@ -885,7 +885,7 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  void QDBusConnection::swap(QDBusConnection &other)
     self.uglySide.call(
-        'ritual_ZN15QDBusConnection4swapERS_', self._addressOf(other),
+        'ritual_ZN15QDBusConnection4swapERS_', self._valueOf(other),
     )
 
   @overload(str, str, str, str, QObject, str)

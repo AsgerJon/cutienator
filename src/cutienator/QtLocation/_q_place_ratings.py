@@ -336,5 +336,5 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlaceRatings::swap(QPlaceRatings &other)
     self.uglySide.call(
-        'ritual_ZN13QPlaceRatings4swapERS_', self._addressOf(other),
+        'ritual_ZN13QPlaceRatings4swapERS_', self._valueOf(other),
     )

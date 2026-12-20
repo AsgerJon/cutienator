@@ -240,7 +240,7 @@ class For(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::For::swap(For &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree3For4swapERS0_', self._addressOf(other),
+        'ritual_ZN10QtTaskTree3For4swapERS0_', self._valueOf(other),
     )
 
   def iterator(self) -> QtTaskTree.Iterator:

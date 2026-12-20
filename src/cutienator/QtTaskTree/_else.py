@@ -195,7 +195,7 @@ class Else(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::Else::swap(Else &other)
     self.uglySide.call(
-        'ritual_ZN10QtTaskTree4Else4swapERS0_', self._addressOf(other),
+        'ritual_ZN10QtTaskTree4Else4swapERS0_', self._valueOf(other),
     )
 
   def body(self) -> QtTaskTree.Group:

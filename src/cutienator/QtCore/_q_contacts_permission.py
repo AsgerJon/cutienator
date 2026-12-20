@@ -253,5 +253,5 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
     """
     #  void QContactsPermission::swap(QContactsPermission &other)
     self.uglySide.call(
-        'ritual_ZN19QContactsPermission4swapERS_', self._addressOf(other),
+        'ritual_ZN19QContactsPermission4swapERS_', self._valueOf(other),
     )

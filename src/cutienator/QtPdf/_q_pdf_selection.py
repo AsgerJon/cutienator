@@ -262,7 +262,7 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     """
     #  void QPdfSelection::swap(QPdfSelection &other)
     self.uglySide.call(
-        'ritual_ZN13QPdfSelection4swapERS_', self._addressOf(other),
+        'ritual_ZN13QPdfSelection4swapERS_', self._valueOf(other),
     )
 
   @overload()

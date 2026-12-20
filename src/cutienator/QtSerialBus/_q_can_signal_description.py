@@ -1166,7 +1166,7 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanSignalDescription::swap(QCanSignalDescription &other)
     self.uglySide.call(
-        'ritual_ZN21QCanSignalDescription4swapERS_', self._addressOf(other),
+        'ritual_ZN21QCanSignalDescription4swapERS_', self._valueOf(other),
     )
 
   def clearMultiplexSignals(self) -> None:

@@ -109,7 +109,9 @@ class TestStubsByHandG20QtNetworkAuthMore(BaseTest):
     from cutienator.QtCore import QUrl, QVariant
     from cutienator.QtNetwork import QNetworkAccessManager
     oauth = self._createOAuth()
-    for parameters in (None, {'x': 1}, {1: QVariant('y')}, 5, 'ab'):
+    #  '{'x': 1}' is taken since 2026-12-20 (the ledger's P173): a plain
+    #  value is a QVariant there. What no QVariant is made of is refused.
+    for parameters in (None, {'x': object()}, {1: QVariant('y')}, 5, 'ab'):
       with self.assertRaises(TypeException, msg=repr(parameters)):
         oauth.requestTokenCredentials(
             QNetworkAccessManager.Operation.PostOperation,

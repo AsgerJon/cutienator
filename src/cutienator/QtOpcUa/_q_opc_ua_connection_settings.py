@@ -495,6 +495,5 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpcUaConnectionSettings::swap(QOpcUaConnectionSettings &other)
     self.uglySide.call(
-        'ritual_ZN24QOpcUaConnectionSettings4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN24QOpcUaConnectionSettings4swapERS_', self._valueOf(other),
     )

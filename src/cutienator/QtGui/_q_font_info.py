@@ -394,6 +394,4 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QFontInfo::swap(QFontInfo &other)
-    self.uglySide.call(
-        'ritual_ZN9QFontInfo4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QFontInfo4swapERS_', self._valueOf(other))

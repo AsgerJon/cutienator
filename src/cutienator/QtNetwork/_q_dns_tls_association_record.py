@@ -364,8 +364,7 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
     """
     #  void QDnsTlsAssociationRecord::swap(QDnsTlsAssociationRecord &other)
     self.uglySide.call(
-        'ritual_ZN24QDnsTlsAssociationRecord4swapERS_',
-        self._addressOf(other),
+        'ritual_ZN24QDnsTlsAssociationRecord4swapERS_', self._valueOf(other),
     )
 
 

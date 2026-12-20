@@ -4,6 +4,7 @@ class of a program declares."""
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import collections
 import ctypes
 import inspect
 import itertools
@@ -96,6 +97,13 @@ UNIQUE_CONNECTION = 0x80
 #  The number of Qt.ConnectionType.QueuedConnection, for which Qt copies what
 #  a signal hands over; see '_connectMethod'.
 QUEUED_CONNECTION = 2
+#  The numbers of Qt.ConnectionType.AutoConnection, which Qt queues where
+#  the receiver lives in another thread than the emission, and of
+#  DirectConnection; and the bits of a type telling how Qt calls, beside
+#  UniqueConnection and SingleShotConnection. See '_findWatched'.
+AUTO_CONNECTION = 0
+DIRECT_CONNECTION = 1
+CALL_BITS = 0xf
 #  The least and most whole number each type of C++ a signal of a
 #  program hands a number as holds: 'qlonglong' for an int, 'int' for an
 #  enum or flags of Qt, whose bits are taken with a sign or without.
@@ -188,10 +196,21 @@ class Signal(Object):
   Qt lends it for that call. Where the program keeps it, a value is the
   program's own copy from then on, as the 'QSqlRecord', and a QObject raises
   'RuntimeError' once Qt has removed it, as the request of a web page does.
-  So does an event, as that of 'QPointingDevice.grabChanged'. Nothing of that
-  can wait for Qt's loop: 'connect' raises 'ValueError' with
-  'Qt.ConnectionType.QueuedConnection', and Qt calls no method of an object
-  that lives in another thread.
+  So does an event, as that of 'QPointingDevice.grabChanged', and one a
+  signal of a program hands over, 'Signal(QKeyEvent)': it crosses by its
+  address, and each function gets it for the call alone (his word of
+  2026-12-20, the ledger's P161); an event the program made and emits
+  stays its own. Nothing of that can wait for Qt's loop: 'connect' raises
+  'ValueError' with 'Qt.ConnectionType.QueuedConnection', and Qt calls no
+  method of an object that lives in another thread.
+
+  A QObject a queued call is handed is noted as the signal is emitted, by
+  a second connection Qt calls at once, and held until the call: the
+  function gets that cute object, which raises 'RuntimeError' where Qt
+  removed the object before the call, and is never read at an address Qt
+  freed (the ledger's P104). So for 'QueuedConnection', and for
+  'AutoConnection', which Qt queues where the receiver lives in another
+  thread.
 
   Overloads
   ---------
@@ -241,10 +260,12 @@ class Signal(Object):
   The types a signal of a program takes: bool, int (as 'qlonglong'),
   float (as 'double'), str (as 'QString'), an enum or flags of Qt (as
   'int'), a QObject of any cute class (as 'QObject*', None for no
-  object), a value class of Qt, as 'QPoint', and those of 'CuteValue'.
-  'object' takes what a QVariant holds, and None, which crosses as an
-  empty QVariant; an object of a class of Python alone is refused, as
-  Qt has no QVariant of it. A number its type of C++ cannot hold raises
+  object), an event of Qt (as 'const QKeyEvent*', lent for the call), a
+  value class of Qt, as 'QPoint', and those of 'CuteValue'.
+  'object' takes any object: what a QVariant holds, None, which crosses
+  as an empty QVariant, and any other, as one of a class of Python, which
+  crosses as itself, also through a queued connection (the ledger's P58;
+  see 'CuteValue.carryOf'). A number its type of C++ cannot hold raises
   OverflowError.
   """
 
@@ -270,8 +291,10 @@ class Signal(Object):
       call alone, as the 'QAuthenticator *' a name and a password are put
       into: a value, as above.
     - an event Qt hands by its address, as the 'const QPointerEvent *' of
-      'QPointingDevice.grabChanged'. Nobody copies one: it is C++'s own for
-      the call, and nobody's after it.
+      'QPointingDevice.grabChanged', or a signal of a program, as
+      'Signal(QKeyEvent)' ('_parameterNameOf'). Nobody copies one: it is
+      C++'s own for the call, and nobody's after it; one the program made
+      and emitted stays its own.
 
     Parameters
     ----------
@@ -325,6 +348,40 @@ class Signal(Object):
           how, given, place, lentSides)
     return lambda place, lentSides: CuteMixin._cuteOfLent(
         how, given, ctypes.c_void_p.from_address(place).value, lentSides)
+
+  @staticmethod
+  def _findWatched(
+      method: Any,
+      types: Form,
+      readers: Tuple[Optional[Reader], ...],
+      typeValue: int,
+      dying: bool,
+  ) -> Tuple[Tuple[int, type], ...]:
+    """
+    Gives the places of a form where a signal hands a call Qt may queue
+    a QObject, each with the cute class it is read as; see
+    '_watchQueued'. None where Qt calls the function at once,
+    'DirectConnection', or waits for the call,
+    'BlockingQueuedConnection'; none for 'destroyed', whose object goes
+    anyway, nor where the function takes the address as an int, or Qt
+    lends the object for the call.
+    """
+    from ..QtCore import QObject
+    if dying or typeValue & CALL_BITS not in (
+        AUTO_CONNECTION, QUEUED_CONNECTION):
+      return ()
+    out = []
+    for index, given in enumerate(types):
+      typeId = method.parameterType(index)
+      if readers[index] is None or given is int or not typeId:
+        continue
+      flags = Signal._askMetaType(typeId)[0]
+      if not (flags & POINTER_TO_QOBJECT or typeId == QOBJECT_STAR):
+        continue
+      if not (isinstance(given, type) and issubclass(given, QObject)):
+        given = QObject
+      out.append((index, given))
+    return (*out,)
 
   @staticmethod
   def _argumentAt(args: int, index: int) -> int:
@@ -760,8 +817,10 @@ class Signal(Object):
   __found_by_name__ = False
   __found_declarations__ = dict()  # type: Dict[str, Signal]
   #  What each connection keeps, by the key Qt hands back with each
-  #  call: the function, the readers of the arguments, how many it takes
-  #  and the connection.
+  #  call: the function, the readers of the arguments, how many it takes,
+  #  the connection, what gives each argument Qt lends (see
+  #  '_makeLender'), and, for a queued call of a QObject, what is noted
+  #  or taken (see '_watchQueued').
   __signal_links__ = dict()  # type: Dict[int, list]
   #  What each 'connect' made, by the address of the C++ sender and the
   #  name of the signal, so that any cute object standing for the sender
@@ -778,6 +837,13 @@ class Signal(Object):
   #  the cute object of the sender is held by that of its parent, by the
   #  address of the sender; see 'senderHeld'.
   __loose_keys__ = dict()  # type: Dict[int, Set[int]]
+  #  For each connection Qt may queue whose signal hands over a QObject,
+  #  by its key: the cute objects noted as the signal was emitted, by the
+  #  place and the address of each, in the order of the emissions; and
+  #  the key and the connection of the direct connection noting them. See
+  #  '_watchQueued' (the ledger's P104).
+  __queued_records__ = dict()  # type: Dict[int, Dict[Any, Any]]
+  __queued_watchers__ = dict()  # type: Dict[int, Tuple[int, Any]]
   #  The classes of Qt whose objects a signal hands by their address for the
   #  call alone, for the function to put its answer into; see '_makeLender'.
   __lent_by_signals__ = (
@@ -924,21 +990,34 @@ class Signal(Object):
     'Rituals.keepException' says, Qt asks no further Python function
     then. A function connected to 'aboutToQuit' that called a ritual
     would else meet the kept exception, keep it again, and so stop the
-    loop and have Qt emit 'aboutToQuit' again, over and over.
+    loop and have Qt emit 'aboutToQuit' again, over and over. What was
+    noted for a queued call is taken all the same, so that each call
+    takes what was noted for it; see '_watchQueued'.
     """
     try:
-      if Rituals.hasKeptException():
-        return
       link = cls.__signal_links__.get(key, None)
       if link is None:
         return
-      slot, readers, count, connection, lenders = link
+      watch = link[5]
+      if watch is not None and watch[0] == 'notes':
+        cls._noteQueued(key, watch[1], watch[2], args)
+        return
+      noted = None
+      if watch is not None:
+        noted = cls._takeNoted(key, watch[1], args)
+      if Rituals.hasKeptException():
+        return
+      slot, readers, count, connection, lenders, _ = link
       function = slot()
       if function is None:
         if connection is not None:
           from ..QtCore import QObject
           QObject.disconnect(connection)
+          cls._endWatch(key)
         return
+      if noted:
+        readers = (*(cls._giving(noted[index]) if index in noted
+                     else read for index, read in enumerate(readers)),)
       if lenders:
         cls._callLent(function, readers[:count], args, lenders)
         return
@@ -955,7 +1034,7 @@ class Signal(Object):
       readers: Tuple[Optional[Reader], ...],
       args: int,
       lenders: Dict[Any, Any],
-  ) -> None:
+  ) -> Any:
     """
     Calls a function with arguments of which Qt lends some for this call:
     see '_makeLender'. What the program keeps of them is settled as the
@@ -976,27 +1055,38 @@ class Signal(Object):
 
     lenders : Dict[Any, Any]
       What gives each argument Qt lends, by its place, and the name of the
-      signal under None.
+      signal or slot under None.
+
+    Returns
+    -------
+
+    Any
+      What the function gave, for a slot Qt asks an answer of.
     """
     from ._cute_mixin import CuteMixin
     lentSides = []  # type: List[Any]
 
-    def run() -> None:
+    def run() -> Any:
       """Holds the arguments no longer than the call."""
-      function(*(
+      return function(*(
           lenders[index](cls._argumentAt(args, index + 1), lentSides)
           if read is None else read(args, index + 1)
           for index, read in enumerate(readers)))
 
     try:
-      run()
+      return run()
     finally:
       CuteMixin._settleSides(lenders[None], lentSides)
 
   @classmethod
   def _dropLink(cls, key: int) -> None:
-    """Lets go of what a connection kept, when Qt ends it."""
+    """Lets go of what a connection kept, when Qt ends it: also what was
+    noted for its queued calls, of which Qt makes none any more. The
+    direct connection noting them ends at its next call; see
+    '_noteQueued'."""
     link = cls.__signal_links__.pop(key, None)
+    cls.__queued_records__.pop(key, None)
+    cls.__queued_watchers__.pop(key, None)
     place = cls.__record_places__.get(key, None)
     if place is not None:
       loose = cls.__loose_keys__.get(place[0], None)
@@ -1010,6 +1100,145 @@ class Signal(Object):
       if found is not None:
         vars(found)['__held_slots__'].pop(key, None)
     cls._dropRecord(key)
+
+  @classmethod
+  def _watchQueued(
+      cls,
+      senderAddress: int,
+      method: Any,
+      context: Any,
+      key: int,
+      watched: Tuple[Tuple[int, type], ...],
+  ) -> None:
+    """
+    Connects, before the connection of 'key', which Qt may queue, a
+    direct one to the same form of the signal. At each emission it notes
+    the cute object of each QObject handed over at the places 'watched'
+    names, while the object is surely there; see '_noteQueued'. The
+    queued call takes them in the same order ('_takeNoted'): a cute
+    object Qt watches raises 'RuntimeError' once Qt has removed its
+    object, where reading the address Qt queued would read memory Qt
+    freed, and end the program (the ledger's P104, his word of
+    2026-12-20). A noted object is held until its call, as a call of
+    Python holds what it is handed.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt refused the connection. Nothing is noted then.
+    """
+    from ..QtCore import QMetaObject
+    noteKey = next(Signal.__next_keys__)
+    cls.__queued_records__[key] = dict()
+    link = [Signal._noFunction, (), 0, None, {}, ('notes', key, watched)]
+    cls.__signal_links__[noteKey] = link
+    call, drop = cls._getCallFunctions()
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_cute_connect_slot', senderAddress,
+        method.methodIndex(), context._addressAs('QObject'),
+        ctypes.cast(call, ctypes.c_void_p).value,
+        ctypes.cast(drop, ctypes.c_void_p).value, noteKey,
+        DIRECT_CONNECTION)
+    connection = QMetaObject.Connection._cuteOwning(address)
+    if not Rituals.callFrom(
+        'QtCore', 'ritual_cute_connection_made', address):
+      cls.__queued_records__.pop(key, None)
+      cls._dropLink(noteKey)
+      infoSpec = """Qt refused the direct connection noting what the
+      queued calls of method %d of the sender at %s are handed."""
+      info = infoSpec % (method.methodIndex(), hex(senderAddress))
+      raise RuntimeError(' '.join(info.split()))
+    link[3] = connection
+    cls.__queued_watchers__[key] = (noteKey, connection)
+
+  @staticmethod
+  def _noFunction() -> None:
+    """Stands at the function of a direct connection noting what queued
+    calls are handed, which calls none; see '_watchQueued'."""
+    return None
+
+  @classmethod
+  def _noteQueued(
+      cls,
+      noteKey: int,
+      key: int,
+      watched: Tuple[Tuple[int, type], ...],
+      args: int,
+  ) -> None:
+    """
+    Notes, as a signal is emitted, the cute object of each QObject it
+    hands a queued call of the connection of 'key'; see '_watchQueued'.
+    While an exception is kept no ritual may run: only a cute object
+    standing for the object already is noted, and None for the others,
+    whose call reads Qt's address as before. Where the connection of
+    'key' is over, this one ends itself.
+    """
+    records = cls.__queued_records__.get(key, None)
+    kept = Rituals.hasKeptException()
+    if records is None:
+      link = cls.__signal_links__.get(noteKey, None)
+      if link is not None and link[3] is not None and not kept:
+        from ..QtCore import QObject
+        QObject.disconnect(link[3])
+      return
+    for index, objectClass in watched:
+      address = ctypes.c_void_p.from_address(
+          cls._argumentAt(args, index + 1)).value
+      if not address:
+        continue
+      if kept:
+        found = Ugly.sideAt(address)
+      else:
+        found = objectClass._cuteAt(address)
+      records.setdefault((index, address), collections.deque()).append(
+          found)
+
+  @classmethod
+  def _takeNoted(
+      cls,
+      key: int,
+      watched: Tuple[Tuple[int, type], ...],
+      args: int,
+  ) -> Dict[int, Any]:
+    """
+    Takes, for a call of the connection of 'key', the cute object noted
+    for each QObject Qt hands it, by its place; see '_watchQueued'. One
+    noted as None (see '_noteQueued'), or none noted at all, is left out:
+    its reader reads Qt's address as before.
+    """
+    records = cls.__queued_records__.get(key, None)
+    taken = dict()  # type: Dict[int, Any]
+    if not records:
+      return taken
+    for index, _ in watched:
+      address = ctypes.c_void_p.from_address(
+          cls._argumentAt(args, index + 1)).value
+      queue = records.get((index, address), None) if address else None
+      if not queue:
+        continue
+      found = queue.popleft()
+      if not queue:
+        del records[(index, address)]
+      if found is not None:
+        taken[index] = found
+    return taken
+
+  @classmethod
+  def _endWatch(cls, key: int) -> None:
+    """Ends the direct connection noting what the queued calls of the
+    connection of 'key' are handed, as that connection ends; what was
+    noted stays for the calls Qt still makes. See '_watchQueued'."""
+    watcher = cls.__queued_watchers__.pop(key, None)
+    if watcher is not None:
+      from ..QtCore import QObject
+      QObject.disconnect(watcher[1])
+
+  @staticmethod
+  def _giving(value: Any) -> Reader:
+    """Gives a reader giving what was noted for a queued call, in the
+    place of one reading Qt's address; see '_takeNoted'."""
+    return lambda args, index: value
 
   @staticmethod
   def _holdsStrongly(slot: Any) -> bool:
@@ -2053,8 +2282,17 @@ class Signal(Object):
     held = self._holdReceiverSlot(slot, senderAddress)
     if Signal._holdsStrongly(slot):
       held = Signal._holdOnSender(sender, key, slot, held)
-    link = [held, readers, count, None, lenders]
+    link = [held, readers, count, None, lenders, None]
     Signal.__signal_links__[key] = link
+    watched = self._findWatched(method, types, readers, typeValue, dying)
+    if watched:
+      try:
+        self._watchQueued(senderAddress, method, context, key, watched)
+      except BaseException:
+        Signal.__loose_keys__.get(senderAddress, set()).discard(key)
+        Signal._dropLink(key)
+        raise
+      link[5] = ('takes', watched)
     call, drop = self._getCallFunctions()
     address = Rituals.callFrom(
         'QtCore', 'ritual_cute_connect_slot', senderAddress,
@@ -2065,6 +2303,7 @@ class Signal(Object):
     if not Rituals.callFrom(
         'QtCore', 'ritual_cute_connection_made', address):
       Signal.__loose_keys__.get(senderAddress, set()).discard(key)
+      Signal._endWatch(key)
       Signal._dropLink(key)
       infoSpec = """Qt refused to connect '%s' of %r to %r."""
       info = infoSpec % (self.getFieldName(), sender, slot)
@@ -2144,6 +2383,7 @@ class Signal(Object):
       if hit:
         Signal._dropRecord(key)
         ended = QObject.disconnect(connection) or ended
+        Signal._endWatch(key)
     return ended
 
   def emit(self, *args: Any) -> None:
@@ -2402,7 +2642,8 @@ class Signal(Object):
     C++, or a cute object made of a value Python takes as its own, as a
     list; see '_addressOfArgument'. A QString made for text is noted in
     'texts', for 'Rituals.releaseText' after the emission. None is an
-    empty QVariant for 'object', and no object for a QObject.
+    empty QVariant for 'object', and no object for a QObject. An event is
+    its address; see '_parameterNameOf'.
 
     Raises
     ------
@@ -2413,6 +2654,7 @@ class Signal(Object):
     from ..QtCore import QObject, QVariant
     from ._cute_num import CuteNum
     from ._cute_flags import CuteFlags
+    from ._cute_mixin import CuteMixin
     kind = CuteValue.findKind(given)
     if kind is not None:
       if arg is None and kind[1] is QVariant:
@@ -2438,6 +2680,9 @@ class Signal(Object):
       if arg is None:
         return ctypes.c_void_p(None)
       return ctypes.c_void_p(arg._addressAs('QObject'))
+    if CuteMixin._isEventClass(given):
+      #  Handed by its address: Qt copies no event (the ledger's P161).
+      return ctypes.c_void_p(arg._addressAs(given.__qt_class__))
     return arg._addressAs(given.__qt_class__)
 
   @staticmethod
@@ -2480,6 +2725,27 @@ class Signal(Object):
     dict, an enum or flags of Qt, a QObject of any cute class and a value
     class of Qt."""
     raise TypeError(' '.join((infoSpec % given.__name__).split()))
+
+  @staticmethod
+  def _parameterNameOf(given: type) -> str:
+    """
+    Gives the name of the type of C++ a signal or slot of a program
+    declares a parameter as: an event of Qt by its address, as 'const
+    QKeyEvent*', as Qt's own signals hand one, since Qt copies no event
+    (the ledger's P161); every other type as '_typeNameOf' names it.
+
+    Raises
+    ------
+
+    TypeError
+      A signal of a program cannot hand over that type yet.
+    """
+    from ._cute_mixin import CuteMixin
+    qtClass = getattr(given, '__qt_class__', None)
+    if isinstance(given, type) and isinstance(qtClass, str) and (
+        CuteMixin._isEventClass(given)):
+      return 'const %s*' % qtClass
+    return Signal._typeNameOf(given)
 
   @classmethod
   def settleObject(cls, cuteObject: Any) -> None:
@@ -2621,32 +2887,33 @@ class Signal(Object):
     """
     Gives the lines of class infos, by name, as the extra method list of
     the class named is told of them: 'c', the name, a tab and the value,
-    one line each. 'MetaCute.setClassInfo' calls this before the class
+    one line each. A value of many lines, as the XML of 'D-Bus
+    Introspection', is written on one, each line break as '\\n' and each
+    backslash as '\\\\', which the ritual making the list reads back (the
+    ledger's P58). 'MetaCute.setClassInfo' calls this before the class
     holds them, so a class info refused leaves the class as it was.
 
     Raises
     ------
 
     ValueError
-      A name or value holds a line break or a NUL, or a name a tab:
-      the ritual making the list reads each line up to its line break,
-      the text up to a NUL, and the name up to the first tab, so Qt
-      would be told another class info, or a part of one. A text of
-      many lines, as the XML of 'D-Bus Introspection', is written on
-      one line.
+      A name holds a line break, a NUL or a tab, or a value a NUL: the
+      ritual making the list reads the name up to the first tab and the
+      text up to a NUL, so Qt would be told another class info, or a
+      part of one.
     """
     lines = []  # type: List[str]
     for key, value in info.items():
-      for text, refused in ((key, '\n\x00\t'), (value, '\n\x00')):
+      for text, refused in ((key, '\n\x00\t'), (value, '\x00')):
         found = [each for each in refused if each in text]
         if found:
           infoSpec = """The class info '%s' of '%s' holds %r, which the
           extra method list of the class cannot hold: Qt would be told a
-          part of it, or another class info. Write a text of many lines,
-          as XML, on one line."""
+          part of it, or another class info."""
           shown = infoSpec % (key, className, found[0])
           raise ValueError(' '.join(shown.split()))
-      lines.append('c%s\t%s' % (key, value))
+      written = value.replace('\\', '\\\\').replace('\n', '\\n')
+      lines.append('c%s\t%s' % (key, written))
     return lines
 
   @classmethod
@@ -2679,11 +2946,13 @@ class Signal(Object):
   @classmethod
   def endCalls(cls) -> None:
     """Python ends: Qt calls no slot and no function connected to a
-    signal, and asks for no property of a program any more. Set to run
+    signal, asks for no property of a program, and lets go of no object
+    of Python a QVariant held ('CuteValue.carryOf') any more. Set to run
     after everything else of Python's end; see
     'CuteMixin._createUglySide'."""
     for ritualName in ('ritual_cute_set_slot_call',
-                       'ritual_cute_set_property_call'):
+                       'ritual_cute_set_property_call',
+                       'ritual_cute_set_python_drop'):
       Rituals.callFrom('QtCore', ritualName, None)
     Rituals.callFrom('QtCore', 'ritual_cute_end_connections')
 
@@ -2693,8 +2962,9 @@ class Signal(Object):
     """
     Calls a slot of a program Qt calls: the method of that name of the
     object, with the arguments Qt hands over, read by the types of the
-    slot, and puts what it gives where Qt asked for it, as another
-    program calling the slot over D-Bus does. Gives 0, or 1 when the
+    slot, an event lent for the call (see '_makeLender'), and puts what
+    it gives where Qt asked for it, as another program calling the slot
+    over D-Bus does. Gives 0, or 1 when the
     slot raised, or gave a value of another type than its return hint:
     what was raised is then kept by 'Rituals.keepException', which
     raises it where Python was, and the caller sees the call failed.
@@ -2715,11 +2985,19 @@ class Signal(Object):
         offset = Rituals.callFrom(
             'QtCore', 'ritual_cute_method_offset', meta)
         method = QMetaObject._cuteAt(meta).method(offset + place)
-        readers = [cls._makeReader(given, method.parameterType(index))
-                   for index, given in enumerate(form)]
+        typeIds = [method.parameterType(index)
+                   for index in range(len(form))]
+        lenders = dict()  # type: Dict[Any, Any]
+        for index, given in enumerate(form):
+          lender = cls._makeLender(given, method, index, typeIds[index])
+          if lender is not None:
+            lenders[index] = lender
+            lenders[None] = name
+        readers = [None if index in lenders else cls._makeReader(
+            given, typeIds[index]) for index, given in enumerate(form)]
         returnId = method.returnType()
-        entry[3] = readers = (readers, returnId)
-      readers, returnId = readers
+        entry[3] = readers = (readers, returnId, lenders)
+      readers, returnId, lenders = readers
       from ..QtCore import QObject
       cuteObject = QObject._cuteAt(address)
       function = getattr(cuteObject, name, None)
@@ -2729,8 +3007,11 @@ class Signal(Object):
         infoSpec = """Qt called the slot '%s' of %r, which has no method
         of that name."""
         raise RuntimeError(' '.join((infoSpec % (name, cuteObject)).split()))
-      given = function(*(read(args, index + 1)
-                         for index, read in enumerate(readers)))
+      if lenders:
+        given = cls._callLent(function, readers, args, lenders)
+      else:
+        given = function(*(read(args, index + 1)
+                           for index, read in enumerate(readers)))
       if giving is not None:
         cls._giveBack(args, returnId, given, giving, name)
       return 0
@@ -2915,7 +3196,7 @@ class Signal(Object):
       named = signal.__argument_names__
       for number, form in enumerate(signal.getForms()):
         line = '2%s(%s)' % (name, ','.join(
-            cls._typeNameOf(given) for given in form))
+            cls._parameterNameOf(given) for given in form))
         #  The names, after a tab, of the form declared by its types.
         if named and number == 0 and len(named) == len(form):
           line += '\t' + ','.join(named)
@@ -2929,7 +3210,7 @@ class Signal(Object):
         if form in inheritedSlots.get(name, ()):
           continue
         line = '1%s(%s)' % (name, ','.join(
-            cls._typeNameOf(given) for given in form))
+            cls._parameterNameOf(given) for given in form))
         if giving is not None:
           line = '%s\t%s' % (line, cls._typeNameOf(giving))
         lines.append(line)

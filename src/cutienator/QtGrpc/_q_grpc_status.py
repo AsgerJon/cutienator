@@ -467,5 +467,5 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     """
     #  void QGrpcStatus::swap(QGrpcStatus &other)
     self.uglySide.call(
-        'ritual_ZN11QGrpcStatus4swapERS_', self._addressOf(other),
+        'ritual_ZN11QGrpcStatus4swapERS_', self._valueOf(other),
     )

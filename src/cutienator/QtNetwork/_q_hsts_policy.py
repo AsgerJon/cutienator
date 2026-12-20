@@ -453,7 +453,7 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  void QHstsPolicy::swap(QHstsPolicy &other)
     self.uglySide.call(
-        'ritual_ZN11QHstsPolicy4swapERS_', self._addressOf(other),
+        'ritual_ZN11QHstsPolicy4swapERS_', self._valueOf(other),
     )
 
 

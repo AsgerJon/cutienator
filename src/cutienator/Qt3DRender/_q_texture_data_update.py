@@ -508,5 +508,5 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     #  void Qt3DRender::QTextureDataUpdate::swap(QTextureDataUpdate &other)
     self.uglySide.call(
         'ritual_ZN10Qt3DRender18QTextureDataUpdate4swapERS0_',
-        self._addressOf(other),
+        self._valueOf(other),
     )

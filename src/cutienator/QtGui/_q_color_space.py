@@ -1747,7 +1747,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     """
     #  void QColorSpace::swap(QColorSpace &colorSpace)
     self.uglySide.call(
-        'ritual_ZN11QColorSpace4swapERS_', self._addressOf(colorSpace),
+        'ritual_ZN11QColorSpace4swapERS_', self._valueOf(colorSpace),
     )
 
   def detach(self) -> None:

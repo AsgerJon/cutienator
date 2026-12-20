@@ -399,9 +399,7 @@ class QSslError(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QSslError::swap(QSslError &other)
-    self.uglySide.call(
-        'ritual_ZN9QSslError4swapERS_', self._addressOf(other),
-    )
+    self.uglySide.call('ritual_ZN9QSslError4swapERS_', self._valueOf(other))
 
 
 #  Qt's 'QList<QSslError>': the list of QSslError, which 'QList[QSslError]'

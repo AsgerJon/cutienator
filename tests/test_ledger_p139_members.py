@@ -164,8 +164,9 @@ class TestLedgerP139Members(BaseTest):
     self.assertEqual(talker.heard.pop(), [KEY, 2])
     talker.mapped.emit({'key': KEY})
     self.assertEqual(talker.heard.pop(), {'key': KEY})
-    with self.assertRaises(TypeError):
-      talker.told.emit(object())
+    alone = object()
+    talker.told.emit(alone)
+    self.assertIs(talker.heard.pop(), alone)
 
   def test_properties_of_qt(self) -> None:
     """A property of Qt that is a member gives the member."""

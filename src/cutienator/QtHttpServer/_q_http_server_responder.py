@@ -308,7 +308,7 @@ class QHttpServerResponder(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpServerResponder::swap(QHttpServerResponder &other)
     self.uglySide.call(
-        'ritual_ZN20QHttpServerResponder4swapERS_', self._addressOf(other),
+        'ritual_ZN20QHttpServerResponder4swapERS_', self._valueOf(other),
     )
 
   @overload(QIODevice, QHttpHeaders)

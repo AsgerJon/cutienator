@@ -363,7 +363,7 @@ class QCapturableWindow(CuteMixin, metaclass=MetaCute):
     """
     #  void QCapturableWindow::swap(QCapturableWindow &other)
     self.uglySide.call(
-        'ritual_ZN17QCapturableWindow4swapERS_', self._addressOf(other),
+        'ritual_ZN17QCapturableWindow4swapERS_', self._valueOf(other),
     )
 
 

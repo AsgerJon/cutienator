@@ -974,7 +974,7 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     """
     #  void QKeySequence::swap(QKeySequence &other)
     self.uglySide.call(
-        'ritual_ZN12QKeySequence4swapERS_', self._addressOf(other),
+        'ritual_ZN12QKeySequence4swapERS_', self._valueOf(other),
     )
 
   @staticmethod

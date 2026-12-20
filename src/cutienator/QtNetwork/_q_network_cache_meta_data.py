@@ -534,7 +534,7 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  void QNetworkCacheMetaData::swap(QNetworkCacheMetaData &other)
     self.uglySide.call(
-        'ritual_ZN21QNetworkCacheMetaData4swapERS_', self._addressOf(other),
+        'ritual_ZN21QNetworkCacheMetaData4swapERS_', self._valueOf(other),
     )
 
   def rawHeaders(self) -> List[Tuple[QByteArray, QByteArray]]:

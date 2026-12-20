@@ -278,7 +278,7 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
     """
     #  void QRestReply::swap(QRestReply &other)
     self.uglySide.call(
-        'ritual_ZN10QRestReply4swapERS_', self._addressOf(other),
+        'ritual_ZN10QRestReply4swapERS_', self._valueOf(other),
     )
 
   @overload()
