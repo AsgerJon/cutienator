@@ -4,7 +4,9 @@ QCollatorSortKey binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcollator.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcollator.h, Qt 6.12.0. Changes made here are lost, save
+#  '__eldritch_class__', '__copy__' and '__deepcopy__', written by hand on
+#  2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -37,8 +39,10 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QCollatorSortKey that has a ritual and that Python
   can call so far, 8 names in all: 'swap', 'compare', '__eq__', '__ne__',
-  '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  '__lt__', '__gt__', '__le__', '__ge__'. It is an eldritch class: a
+  program cannot make one, 'QCollator.sortKey' and
+  'QCollator.defaultSortKey' hand them out, and calling the class raises
+  'EldritchError'. 'copy.copy' copies one, by Qt's copy constructor.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +65,8 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QCollatorSortKey is created by 'QCollatorSortKey(...)' at once
-    where it is handed a cute object, a list, a map or memory, which Qt reads
-    as it is then, as C++ does; else at the first use.
+  - Each C++ QCollatorSortKey is one Qt made, or a copy of one, in a new
+    cute QCollatorSortKey which Python owns.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -84,6 +87,15 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCollatorSortKey'
+
+  #  A program may use a QCollatorSortKey and may not make one: Qt's
+  #  constructor, but for the copy, takes the address of its private
+  #  'QCollatorSortKeyPrivate', which a program cannot make (any number
+  #  given there crashed the program at the first use), and
+  #  'QCollator.sortKey' hands each one out. So calling the class raises
+  #  'EldritchError'; see 'MetaCute.isEldritch'. Written by hand on
+  #  2026-12-20.
+  __eldritch_class__ = True
 
   #  Qt's '~QCollatorSortKey()'. Naming it makes this a value class: Python
   #  owns every C++ QCollatorSortKey behind a cute one, and removes it by
@@ -138,13 +150,16 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     """
     Gives a new QCollatorSortKey made by Qt's copy constructor: a C++
     QCollatorSortKey of its own, which Python owns, holding what this one
-    holds.
+    holds. The ritual of the copy constructor is called here, as calling
+    the class is refused: it is eldritch. Written by hand on 2026-12-20.
     """
-    return QCollatorSortKey(self)
+    return QCollatorSortKey._cuteOwning(Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCollatorSortKeyC1ERKS_', self._valueOf(self),
+    ))
 
   def __deepcopy__(self, memo: dict) -> QCollatorSortKey:
     """As '__copy__': C++ copies a QCollatorSortKey whole."""
-    return QCollatorSortKey(self)
+    return self.__copy__()
 
   @overload(THIS)
   def __eq__(self, rhs: QCollatorSortKey) -> bool:

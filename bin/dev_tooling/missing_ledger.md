@@ -3356,6 +3356,26 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-20, 06:22: his word "Make it Eldritch" to my question of 05:36,
+  on two constructors of Qt that take the address of Qt's own private
+  object as a number, where any number crashed the program.
+  QCollatorSortKey is eldritch ('QCollator.sortKey' and 'defaultSortKey'
+  hand keys out); 'copy.copy' of a key still makes one, by the ritual of
+  Qt's copy constructor, as calling the class is refused. QHelpEngineCore
+  stays public (a program makes one from a collection file): its
+  protected constructor taking 'QHelpEngineCorePrivate *' is taken out,
+  and 'QHelpEngineCore(12345, parent)' raises DispatchException, a
+  TypeError. Both by hand (tmp/keep/eldritch/address_ctors/edits.py, two
+  lines in by_hand.txt). Test tests/test_ledger_address_constructors.py:
+  on the old files 2 of 3 fail and the program then crashes; on the new,
+  3 OK. Still open of 05:36: QPdfView draws each page whole at the zoom
+  (Qt's qpdfview.cpp line 681) and keeps 21 (an A4 page at 400 %, 54 MB);
+  his word: "it should not be 54MB". Seen beside it: 'copy.copy' of a
+  QTextItem or a QPaintEngineState raises EldritchError, as their
+  '__copy__' calls the class; the refusal is right, its words are not:
+  Qt's copy of one keeps only the outer part, and its functions read
+  the larger object of Qt's behind it ('QPaintEngineState::pen' reads
+  QPainterState, qpainter.cpp line 7785), past the copy.
 - 2026-12-20, 05:04: Qt WebEngine guarded the same way, its code (6.12)
   and Chromium's under it read for every function taking a number or a
   size. Refused before Qt now: a world of scripts above 255 in every

@@ -7,8 +7,8 @@ QHelpEngineCore binding of the Qt C++
 #  QtHelp/qhelpenginecore.h, Qt 6.12.0. Changes made here are lost, save
 #  'requestContent', 'requestContentForCurrentFilter', 'requestIndex',
 #  'requestIndexForCurrentFilter', '_cuteIndexFuture', '_cuteContentFuture',
-#  written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07, and '__init__', written by hand on
+#  2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -63,7 +63,7 @@ class QHelpEngineCore(QObject):
   'setupStarted', 'setupFinished', 'warning', 'currentFilterChanged',
   'readersAboutToBeInvalidated', 'requestContent',
   'requestContentForCurrentFilter', 'requestIndex',
-  'requestIndexForCurrentFilter'. It can be made from Python, in 2 ways; see
+  'requestIndexForCurrentFilter'. It can be made from Python, in 1 way; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -75,6 +75,11 @@ class QHelpEngineCore(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpEngineCore::~QHelpEngineCore()': the destructor: Python never
     removes a C++ QHelpEngineCore.
+  - Qt's protected 'QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
+    *helpEngineCorePrivate, QObject *parent)': takes the address of Qt's
+    private QHelpEngineCorePrivate, which a program cannot make, as a
+    number, and any number crashed the program. Taken out by hand on
+    2026-12-20.
 
   What has no ritual
   ------------------
@@ -872,43 +877,6 @@ class QHelpEngineCore(QObject):
     self._noteCreation(QHelpEngineCore, lambda: Rituals.callFrom(
         'QtHelp', 'ritual_ZN15QHelpEngineCoreC1ERK7QStringP7QObject',
         collectionFile, self._addressOf(parent),
-    ))
-
-  @overload(int, QObject)
-  @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def __init__(
-      self,
-      helpEngineCorePrivate: Optional[int],
-      parent: Optional[QObject],
-  ) -> None:
-    """
-    Calls Qt's 'QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
-    *helpEngineCorePrivate, QObject *parent)' at once: Qt watches the object
-    from then on.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhelpenginecore.html#QHelpEngineCore
-
-    Parameters
-    ----------
-
-    helpEngineCorePrivate : Optional[int]
-      The address of a 'QHelpEngineCorePrivate', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
-    #      *helpEngineCorePrivate, QObject *parent)
-    self._noteCreation(QHelpEngineCore, lambda: Rituals.callFrom(
-        'QtHelp',
-        'ritual_ZN15QHelpEngineCoreC1EP22QHelpEngineCorePrivateP7QObject',
-        helpEngineCorePrivate, self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
