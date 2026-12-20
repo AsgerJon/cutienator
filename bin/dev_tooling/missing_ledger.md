@@ -578,6 +578,10 @@ calls). Neither has a name from him yet.
   2026-12-20: left as it is, on my recommendation (his word of 00:23). His
   word 'call them' changes it. Seen again with P104: a queued call due in the
   same round of Qt's loop after a function raised is never made.
+  HIS WORD 2026-12-20, about 03:35: "If Python raises everything fucking
+  stops! EVERYTHING!" That is what it does: the loop of Qt stops, no other
+  function of the program is called, and the error comes out of the line that
+  started the loop ('app.exec()'). Settled as it is.
 - P23. Struck 2026-12-14: done, see the Log.
 - P24. Eleven rituals changed by hand to give Python a copy of a QHash
   or QMultiHash where they gave the address of Qt's own (ten of QtGrpc,
@@ -3352,6 +3356,17 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-20, 03:37: QtPdf and QtPdfWidgets brought back, his word ("please
+  bring back QtPdf"), exactly as before e667ce36e, after I agreed to try them
+  under a limit on the memory a trial really uses
+  ('tmp/keep/hand_tools/mem_guard.py LIMIT_MB COMMAND', every process of the
+  trial summed, looked at every 20 ms), not on the addresses it reserves: the
+  limit of 3 GB on addresses stopped QtPdf at its start, as the engine of
+  Chromium in it reserves addresses it never fills. Measured: Qt with a small
+  PDF made 144 MB at most, QtPdf started 132, a PDF of 2 pages loaded and a
+  page drawn 162. Next: the functions of QtPdf and of Qt WebEngine that take
+  a number or a size, read in Qt's code first; where Qt would crash or fill
+  memory, cutienator refuses before Qt is called.
 - 2026-12-20, 03:07: QtPdf and QtPdfWidgets left cutienator, his word ("yeet
   QtPdf! If a project has both C++ and Python, then it is not Python's job to
   stop memory retardation from yeeting our computers into the fourth

@@ -579,6 +579,29 @@ class TestLedgerDevicesHandedOver(BaseTest):
         del one
         self._assertGone('a', 'b')
 
+  def test_pdf_document(self) -> None:
+    """A QPdfDocument reads its device as pages are drawn, until 'close'."""
+    from cutienator.QtPdf import QPdfDocument
+    document = self._orSkip(QPdfDocument)
+    into = QBuffer()
+    into.open(_Mode.WriteOnly)
+    writer = QPdfWriter(into)
+    painter = QPainter(writer)
+    painter.drawText(99, 99, 'abc')
+    writer.newPage()
+    painter.drawText(99, 99, 'abc')
+    painter.end()
+    data = bytes(into.data())
+    document.load(self._buffer(data))
+    self._assertGone()
+    self.assertEqual(document.pageCount(), 2)
+    self.assertFalse(document.render(1, QSize(50, 70)).isNull())
+    document.load(self._buffer(data, 'b'))
+    self._assertGone('a')
+    self.assertFalse(document.render(1, QSize(50, 70)).isNull())
+    document.close()
+    self._assertGone('a', 'b')
+
   def test_image_handler(self) -> None:
     """A QImageIOHandler of a program, and the one a plugin of Qt gives."""
 

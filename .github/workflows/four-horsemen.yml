@@ -206,7 +206,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/src
         run: |
           parts=$(python -B -c "from cutienator.occult import Rituals; print(' '.join(Rituals.getBuiltParts()))" | tr -d '\r')
-          for part in QtWebEngineCore QtWebEngineQuick QtWebEngineWidgets; do
+          for part in QtWebEngineCore QtWebEngineQuick QtWebEngineWidgets QtPdf QtPdfWidgets; do
             echo " $parts " | grep -q " $part " \
               || echo "::warning title=${{ matrix.name }}::Qt here has no $part, or it has no ritual files: it is not built here"
           done
