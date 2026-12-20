@@ -413,7 +413,10 @@ class HeaderFolder:
   #  Modules of Qt's source that are no part, by hand: QtTest and
   #  QtQuickTest declare their classes for Gui and Widgets only where an
   #  app's build defines 'QT_GUI_LIB' and 'QT_WIDGETS_LIB' (his call).
-  __left_out_parts__ = ('QtTest', 'QtQuickTest')
+  #  QtPdf and QtPdfWidgets left on 2026-12-20, his word "yeet QtPdf!":
+  #  Qt's own code lets a call of them fill the machine's memory, and it
+  #  is not Python's to guard that.
+  __left_out_parts__ = ('QtTest', 'QtQuickTest', 'QtPdf', 'QtPdfWidgets')
   #  The parts found in Qt's source beyond the table; see
   #  '_addFoundParts'.
   __found_parts__ = ()  # type: Tuple[str, ...]

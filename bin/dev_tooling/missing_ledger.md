@@ -823,6 +823,12 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   files themselves, which a sample run of ClassGenerator writes (on gcheap,
   as for the first 80: his word to start it); the 83 with no ritual removing
   them; the 23 of packages his PC has not. His word 'keep' changes it.
+  HIS WORD 2026-12-20, about 02:40, on this and on P189: "Leave a note that
+  we will have to implement something on the Python side later." So the rest
+  of P65 (who removes such an object without a crash, and the 172 class
+  files) and P189 wait for that work on the Python side, by hand; nothing
+  more now. Also his word: no trial hands Qt an absurd number again ("No more
+  retard-maxing!").
 - P81. Struck 2026-12-13: done. The class run keeps a member a hand
   wrote with the comment right above it, and dropped a comment that
   stood one blank line above: so written over 19 invented enumerating
@@ -1299,6 +1305,10 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   so its cute side can be held until then; that is a change of
   RitualGenerator's CuteClassExpert in every ritual file of such a class,
   over 100: his word.
+  HIS WORD 2026-12-20, about 02:30: "We will eventually implement a lot of
+  stuff on the Python side manually such as keeping a reference to stuff that
+  need it." So no RitualGenerator change: later, by hand, on the Python side,
+  a reference kept where Qt needs the object.
 - P187. Found 2026-12-19, struck 2026-12-19, by hand. A model with no parent
   that a view uses, as
   'view.setModel(model)', is kept by Ugly for the view's use
@@ -3342,6 +3352,21 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-20, 03:07: QtPdf and QtPdfWidgets left cutienator, his word ("yeet
+  QtPdf! If a project has both C++ and Python, then it is not Python's job to
+  stop memory retardation from yeeting our computers into the fourth
+  dimension"). Read first in Qt's code (6.12, fetched to
+  tmp/keep/qt_source/qtpdf_src/): page numbers Qt guards itself, but
+  'QPdfDocument.getSelectionAtIndex' zero-fills room for 'maxLength'
+  characters before reading any (2 billion: 4 GB), 'render' and
+  'QPdfPageRenderer.requestPage' make and fill a picture of any size asked
+  (50000 by 50000: 10 GB), and 'QPdfSearchModel.resultsOnPage(-1)' reads
+  before a list. Gone: the two packages (13 class files), their ritual files
+  (22), the tests of them (the class TestPdfModelRoles, and
+  'test_pdf_document' of test_ledger_devices_handed_over), the two in the
+  loop of the four horsemen; HeaderFolder leaves both out
+  ('__left_out_parts__'), so no class run writes them again. QPdfWriter,
+  which writes PDF files, is of QtGui and stays.
 - 2026-12-20, 02:03: the twelve questions of section 2 of
   remaining_ledger.md, built on my recommendation (his word of 00:23, "Please
   implement your recommendation for each of the twelfe"; question 1 his
