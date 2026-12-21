@@ -1,0 +1,90 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomPalette;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_palette_new": [
+      "address"
+    ],
+    "ritual_cute_dom_palette_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_palette_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_palette_elementActive": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_takeElementActive": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_setElementActive": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_hasElementActive": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_palette_clearElementActive": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_palette_elementInactive": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_takeElementInactive": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_setElementInactive": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_hasElementInactive": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_palette_clearElementInactive": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_palette_elementDisabled": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_takeElementDisabled": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_setElementDisabled": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_palette_hasElementDisabled": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_palette_clearElementDisabled": [
+      "nothing",
+      "address"
+    ]
+  }
+}

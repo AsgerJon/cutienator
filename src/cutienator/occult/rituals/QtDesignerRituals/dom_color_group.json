@@ -1,0 +1,57 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomColorGroup;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_color_group_new": [
+      "address"
+    ],
+    "ritual_cute_dom_color_group_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_color_group_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_color_group_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_color_group_elementColorRole_count": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_color_group_elementColorRole_at": [
+      "address",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_color_group_setElementColorRole": [
+      "nothing",
+      "address",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_color_group_elementColor_count": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_color_group_elementColor_at": [
+      "address",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_color_group_setElementColor": [
+      "nothing",
+      "address",
+      "address",
+      "int"
+    ]
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomGradient;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_gradient_new": [
+      "address"
+    ],
+    "ritual_cute_dom_gradient_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeStartX": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeStartX": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeStartX": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeStartX": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeStartY": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeStartY": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeStartY": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeStartY": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeEndX": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeEndX": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeEndX": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeEndX": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeEndY": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeEndY": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeEndY": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeEndY": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeCentralX": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeCentralX": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeCentralX": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeCentralX": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeCentralY": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeCentralY": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeCentralY": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeCentralY": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeFocalX": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeFocalX": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeFocalX": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeFocalX": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeFocalY": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeFocalY": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeFocalY": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeFocalY": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeRadius": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeRadius": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeRadius": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeRadius": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeAngle": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeAngle": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeAngle": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeAngle": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeType": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeType": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeType": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeType": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeSpread": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeSpread": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeSpread": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeSpread": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_hasAttributeCoordinateMode": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_attributeCoordinateMode": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_setAttributeCoordinateMode": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_gradient_clearAttributeCoordinateMode": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_elementGradientStop_count": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_gradient_elementGradientStop_at": [
+      "address",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_gradient_setElementGradientStop": [
+      "nothing",
+      "address",
+      "address",
+      "int"
+    ]
+  }
+}

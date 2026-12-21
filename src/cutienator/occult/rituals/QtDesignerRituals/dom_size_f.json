@@ -1,0 +1,61 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomSizeF;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_size_f_new": [
+      "address"
+    ],
+    "ritual_cute_dom_size_f_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_size_f_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_size_f_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_size_f_elementWidth": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_size_f_setElementWidth": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_size_f_hasElementWidth": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_size_f_clearElementWidth": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_size_f_elementHeight": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_size_f_setElementHeight": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_size_f_hasElementHeight": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_size_f_clearElementHeight": [
+      "nothing",
+      "address"
+    ]
+  }
+}

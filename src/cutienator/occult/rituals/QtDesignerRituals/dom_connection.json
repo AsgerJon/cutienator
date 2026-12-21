@@ -1,0 +1,116 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomConnection;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_connection_new": [
+      "address"
+    ],
+    "ritual_cute_dom_connection_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_connection_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_connection_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_connection_elementSender": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_connection_setElementSender": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_connection_hasElementSender": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_connection_clearElementSender": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_connection_elementSignal": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_connection_setElementSignal": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_connection_hasElementSignal": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_connection_clearElementSignal": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_connection_elementReceiver": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_connection_setElementReceiver": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_connection_hasElementReceiver": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_connection_clearElementReceiver": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_connection_elementSlot": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_connection_setElementSlot": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_connection_hasElementSlot": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_connection_clearElementSlot": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_connection_elementHints": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_connection_takeElementHints": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_connection_setElementHints": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hasElementHints": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_connection_clearElementHints": [
+      "nothing",
+      "address"
+    ]
+  }
+}

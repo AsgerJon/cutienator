@@ -1,0 +1,44 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomPropertyToolTip;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_property_tool_tip_new": [
+      "address"
+    ],
+    "ritual_cute_dom_property_tool_tip_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_property_tool_tip_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_property_tool_tip_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_property_tool_tip_hasAttributeName": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_property_tool_tip_attributeName": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_property_tool_tip_setAttributeName": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_property_tool_tip_clearAttributeName": [
+      "nothing",
+      "address"
+    ]
+  }
+}

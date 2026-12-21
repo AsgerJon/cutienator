@@ -1,0 +1,70 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomResourcePixmap;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_resource_pixmap_new": [
+      "address"
+    ],
+    "ritual_cute_dom_resource_pixmap_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_resource_pixmap_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_resource_pixmap_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_resource_pixmap_text": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_resource_pixmap_setText": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_resource_pixmap_hasAttributeResource": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_resource_pixmap_attributeResource": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_resource_pixmap_setAttributeResource": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_resource_pixmap_clearAttributeResource": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_resource_pixmap_hasAttributeAlias": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_resource_pixmap_attributeAlias": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_resource_pixmap_setAttributeAlias": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_resource_pixmap_clearAttributeAlias": [
+      "nothing",
+      "address"
+    ]
+  }
+}

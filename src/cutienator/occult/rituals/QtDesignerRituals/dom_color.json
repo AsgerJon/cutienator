@@ -1,0 +1,95 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomColor;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_color_new": [
+      "address"
+    ],
+    "ritual_cute_dom_color_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_color_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_color_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_color_hasAttributeAlpha": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_color_attributeAlpha": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_color_setAttributeAlpha": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_color_clearAttributeAlpha": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_color_elementRed": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_color_setElementRed": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_color_hasElementRed": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_color_clearElementRed": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_color_elementGreen": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_color_setElementGreen": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_color_hasElementGreen": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_color_clearElementGreen": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_color_elementBlue": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_color_setElementBlue": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_color_hasElementBlue": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_color_clearElementBlue": [
+      "nothing",
+      "address"
+    ]
+  }
+}

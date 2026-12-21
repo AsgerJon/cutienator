@@ -1,0 +1,104 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomStringList;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_string_list_new": [
+      "address"
+    ],
+    "ritual_cute_dom_string_list_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_string_list_hasAttributeNotr": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_attributeNotr": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_setAttributeNotr": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_string_list_clearAttributeNotr": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_hasAttributeComment": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_attributeComment": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_setAttributeComment": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_string_list_clearAttributeComment": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_hasAttributeExtraComment": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_attributeExtraComment": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_setAttributeExtraComment": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_string_list_clearAttributeExtraComment": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_hasAttributeId": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_attributeId": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_setAttributeId": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_string_list_clearAttributeId": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_elementString": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_string_list_setElementString": [
+      "nothing",
+      "address",
+      "address"
+    ]
+  }
+}

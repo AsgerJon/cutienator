@@ -1,0 +1,42 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomColumn;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_column_new": [
+      "address"
+    ],
+    "ritual_cute_dom_column_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_column_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_column_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_column_elementProperty_count": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_column_elementProperty_at": [
+      "address",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_column_setElementProperty": [
+      "nothing",
+      "address",
+      "address",
+      "int"
+    ]
+  }
+}

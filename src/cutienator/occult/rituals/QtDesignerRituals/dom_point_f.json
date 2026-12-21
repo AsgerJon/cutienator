@@ -1,0 +1,61 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomPointF;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_point_f_new": [
+      "address"
+    ],
+    "ritual_cute_dom_point_f_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_point_f_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_point_f_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_point_f_elementX": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_point_f_setElementX": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_point_f_hasElementX": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_point_f_clearElementX": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_point_f_elementY": [
+      "double",
+      "address"
+    ],
+    "ritual_cute_dom_point_f_setElementY": [
+      "nothing",
+      "address",
+      "double"
+    ],
+    "ritual_cute_dom_point_f_hasElementY": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_point_f_clearElementY": [
+      "nothing",
+      "address"
+    ]
+  }
+}

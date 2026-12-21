@@ -1,0 +1,129 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomDateTime;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_date_time_new": [
+      "address"
+    ],
+    "ritual_cute_dom_date_time_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_date_time_elementHour": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_setElementHour": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_date_time_hasElementHour": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_clearElementHour": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_elementMinute": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_setElementMinute": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_date_time_hasElementMinute": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_clearElementMinute": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_elementSecond": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_setElementSecond": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_date_time_hasElementSecond": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_clearElementSecond": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_elementYear": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_setElementYear": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_date_time_hasElementYear": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_clearElementYear": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_elementMonth": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_setElementMonth": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_date_time_hasElementMonth": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_clearElementMonth": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_elementDay": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_setElementDay": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_date_time_hasElementDay": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_date_time_clearElementDay": [
+      "nothing",
+      "address"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomActionRef;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_action_ref_new": [
+      "address"
+    ],
+    "ritual_cute_dom_action_ref_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_action_ref_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_action_ref_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_action_ref_hasAttributeName": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_action_ref_attributeName": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_action_ref_setAttributeName": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_action_ref_clearAttributeName": [
+      "nothing",
+      "address"
+    ]
+  }
+}

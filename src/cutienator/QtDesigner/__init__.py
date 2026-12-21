@@ -10,6 +10,8 @@ program pays for the classes it uses.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
+#  The Dom classes of 'ui4_p.h' written into it by hand on 2026-12-21,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import importlib
@@ -53,6 +55,64 @@ __all__ = (
     'QDesignerNewFormWidgetInterface',
     'QAbstractFormBuilder',
     'QFormBuilder',
+    'DomAction',
+    'DomActionGroup',
+    'DomActionRef',
+    'DomBrush',
+    'DomButtonGroup',
+    'DomButtonGroups',
+    'DomChar',
+    'DomColor',
+    'DomColorGroup',
+    'DomColorRole',
+    'DomColumn',
+    'DomConnection',
+    'DomConnectionHint',
+    'DomConnectionHints',
+    'DomConnections',
+    'DomCustomWidget',
+    'DomCustomWidgets',
+    'DomDate',
+    'DomDateTime',
+    'DomDesignerData',
+    'DomFont',
+    'DomGradient',
+    'DomGradientStop',
+    'DomHeader',
+    'DomInclude',
+    'DomIncludes',
+    'DomItem',
+    'DomLayout',
+    'DomLayoutDefault',
+    'DomLayoutFunction',
+    'DomLayoutItem',
+    'DomLocale',
+    'DomPalette',
+    'DomPoint',
+    'DomPointF',
+    'DomProperty',
+    'DomPropertySpecifications',
+    'DomPropertyToolTip',
+    'DomRect',
+    'DomRectF',
+    'DomResource',
+    'DomResourceIcon',
+    'DomResourcePixmap',
+    'DomResources',
+    'DomRow',
+    'DomSize',
+    'DomSizeF',
+    'DomSizePolicy',
+    'DomSlots',
+    'DomSpacer',
+    'DomString',
+    'DomStringList',
+    'DomStringPropertySpecification',
+    'DomTabStops',
+    'DomTime',
+    'DomUI',
+    'DomUrl',
+    'DomWidget',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -115,6 +175,65 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
       QDesignerNewFormWidgetInterface)
   from ._q_abstract_form_builder import QAbstractFormBuilder
   from ._q_form_builder import QFormBuilder
+  from ._dom_action import DomAction
+  from ._dom_action_group import DomActionGroup
+  from ._dom_action_ref import DomActionRef
+  from ._dom_brush import DomBrush
+  from ._dom_button_group import DomButtonGroup
+  from ._dom_button_groups import DomButtonGroups
+  from ._dom_char import DomChar
+  from ._dom_color import DomColor
+  from ._dom_color_group import DomColorGroup
+  from ._dom_color_role import DomColorRole
+  from ._dom_column import DomColumn
+  from ._dom_connection import DomConnection
+  from ._dom_connection_hint import DomConnectionHint
+  from ._dom_connection_hints import DomConnectionHints
+  from ._dom_connections import DomConnections
+  from ._dom_custom_widget import DomCustomWidget
+  from ._dom_custom_widgets import DomCustomWidgets
+  from ._dom_date import DomDate
+  from ._dom_date_time import DomDateTime
+  from ._dom_designer_data import DomDesignerData
+  from ._dom_font import DomFont
+  from ._dom_gradient import DomGradient
+  from ._dom_gradient_stop import DomGradientStop
+  from ._dom_header import DomHeader
+  from ._dom_include import DomInclude
+  from ._dom_includes import DomIncludes
+  from ._dom_item import DomItem
+  from ._dom_layout import DomLayout
+  from ._dom_layout_default import DomLayoutDefault
+  from ._dom_layout_function import DomLayoutFunction
+  from ._dom_layout_item import DomLayoutItem
+  from ._dom_locale import DomLocale
+  from ._dom_palette import DomPalette
+  from ._dom_point import DomPoint
+  from ._dom_point_f import DomPointF
+  from ._dom_property import DomProperty
+  from ._dom_property_specifications import DomPropertySpecifications
+  from ._dom_property_tool_tip import DomPropertyToolTip
+  from ._dom_rect import DomRect
+  from ._dom_rect_f import DomRectF
+  from ._dom_resource import DomResource
+  from ._dom_resource_icon import DomResourceIcon
+  from ._dom_resource_pixmap import DomResourcePixmap
+  from ._dom_resources import DomResources
+  from ._dom_row import DomRow
+  from ._dom_size import DomSize
+  from ._dom_size_f import DomSizeF
+  from ._dom_size_policy import DomSizePolicy
+  from ._dom_slots import DomSlots
+  from ._dom_spacer import DomSpacer
+  from ._dom_string import DomString
+  from ._dom_string_list import DomStringList
+  from ._dom_string_property_specification import (
+      DomStringPropertySpecification)
+  from ._dom_tab_stops import DomTabStops
+  from ._dom_time import DomTime
+  from ._dom_u_i import DomUI
+  from ._dom_url import DomUrl
+  from ._dom_widget import DomWidget
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -176,6 +295,64 @@ else:
           '_q_designer_new_form_widget_interface',
       'QAbstractFormBuilder': '_q_abstract_form_builder',
       'QFormBuilder': '_q_form_builder',
+      'DomAction': '_dom_action',
+      'DomActionGroup': '_dom_action_group',
+      'DomActionRef': '_dom_action_ref',
+      'DomBrush': '_dom_brush',
+      'DomButtonGroup': '_dom_button_group',
+      'DomButtonGroups': '_dom_button_groups',
+      'DomChar': '_dom_char',
+      'DomColor': '_dom_color',
+      'DomColorGroup': '_dom_color_group',
+      'DomColorRole': '_dom_color_role',
+      'DomColumn': '_dom_column',
+      'DomConnection': '_dom_connection',
+      'DomConnectionHint': '_dom_connection_hint',
+      'DomConnectionHints': '_dom_connection_hints',
+      'DomConnections': '_dom_connections',
+      'DomCustomWidget': '_dom_custom_widget',
+      'DomCustomWidgets': '_dom_custom_widgets',
+      'DomDate': '_dom_date',
+      'DomDateTime': '_dom_date_time',
+      'DomDesignerData': '_dom_designer_data',
+      'DomFont': '_dom_font',
+      'DomGradient': '_dom_gradient',
+      'DomGradientStop': '_dom_gradient_stop',
+      'DomHeader': '_dom_header',
+      'DomInclude': '_dom_include',
+      'DomIncludes': '_dom_includes',
+      'DomItem': '_dom_item',
+      'DomLayout': '_dom_layout',
+      'DomLayoutDefault': '_dom_layout_default',
+      'DomLayoutFunction': '_dom_layout_function',
+      'DomLayoutItem': '_dom_layout_item',
+      'DomLocale': '_dom_locale',
+      'DomPalette': '_dom_palette',
+      'DomPoint': '_dom_point',
+      'DomPointF': '_dom_point_f',
+      'DomProperty': '_dom_property',
+      'DomPropertySpecifications': '_dom_property_specifications',
+      'DomPropertyToolTip': '_dom_property_tool_tip',
+      'DomRect': '_dom_rect',
+      'DomRectF': '_dom_rect_f',
+      'DomResource': '_dom_resource',
+      'DomResourceIcon': '_dom_resource_icon',
+      'DomResourcePixmap': '_dom_resource_pixmap',
+      'DomResources': '_dom_resources',
+      'DomRow': '_dom_row',
+      'DomSize': '_dom_size',
+      'DomSizeF': '_dom_size_f',
+      'DomSizePolicy': '_dom_size_policy',
+      'DomSlots': '_dom_slots',
+      'DomSpacer': '_dom_spacer',
+      'DomString': '_dom_string',
+      'DomStringList': '_dom_string_list',
+      'DomStringPropertySpecification': '_dom_string_property_specification',
+      'DomTabStops': '_dom_tab_stops',
+      'DomTime': '_dom_time',
+      'DomUI': '_dom_u_i',
+      'DomUrl': '_dom_url',
+      'DomWidget': '_dom_widget',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
@@ -202,6 +379,12 @@ else:
       ('_q_designer_widget_box_interface',
        'QDesignerWidgetBoxInterface.Widget'):
           'QDesignerWidgetBoxInterface.Widget',
+      ('_dom_brush', 'DomBrush.Kind'):
+          'DomBrush.Kind',
+      ('_dom_layout_item', 'DomLayoutItem.Kind'):
+          'DomLayoutItem.Kind',
+      ('_dom_property', 'DomProperty.Kind'):
+          'DomProperty.Kind',
   }
 
 

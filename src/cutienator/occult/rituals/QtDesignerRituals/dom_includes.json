@@ -1,0 +1,42 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomIncludes;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_includes_new": [
+      "address"
+    ],
+    "ritual_cute_dom_includes_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_includes_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_includes_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_includes_elementInclude_count": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_includes_elementInclude_at": [
+      "address",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_includes_setElementInclude": [
+      "nothing",
+      "address",
+      "address",
+      "int"
+    ]
+  }
+}

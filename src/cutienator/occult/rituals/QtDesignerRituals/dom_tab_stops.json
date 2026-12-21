@@ -1,0 +1,36 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomTabStops;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_tab_stops_new": [
+      "address"
+    ],
+    "ritual_cute_dom_tab_stops_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_tab_stops_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_tab_stops_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_tab_stops_elementTabStop": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_tab_stops_setElementTabStop": [
+      "nothing",
+      "address",
+      "address"
+    ]
+  }
+}

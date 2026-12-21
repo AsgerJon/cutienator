@@ -1,0 +1,196 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomCustomWidget;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_custom_widget_new": [
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_custom_widget_elementClass": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_setElementClass": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_custom_widget_hasElementClass": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_clearElementClass": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_elementExtends": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_setElementExtends": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_custom_widget_hasElementExtends": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_clearElementExtends": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_elementHeader": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_takeElementHeader": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_setElementHeader": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_hasElementHeader": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_clearElementHeader": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_elementSizeHint": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_takeElementSizeHint": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_setElementSizeHint": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_hasElementSizeHint": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_clearElementSizeHint": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_elementAddPageMethod": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_setElementAddPageMethod": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_custom_widget_hasElementAddPageMethod": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_clearElementAddPageMethod": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_elementContainer": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_setElementContainer": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_custom_widget_hasElementContainer": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_clearElementContainer": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_elementPixmap": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_setElementPixmap": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_custom_widget_hasElementPixmap": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_clearElementPixmap": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_elementSlots": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_takeElementSlots": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_setElementSlots": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_hasElementSlots": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_clearElementSlots": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_elementPropertyspecifications": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_takeElementPropertyspecifications": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_setElementPropertyspecifications": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_hasElementPropertyspecifications": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_custom_widget_clearElementPropertyspecifications": [
+      "nothing",
+      "address"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomStringPropertySpecification;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_string_property_specification_new": [
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_string_property_specification_hasAttributeName": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_attributeName": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_setAttributeName": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_string_property_specification_clearAttributeName": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_hasAttributeType": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_attributeType": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_setAttributeType": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_string_property_specification_clearAttributeType": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_hasAttributeNotr": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_attributeNotr": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_string_property_specification_setAttributeNotr": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_string_property_specification_clearAttributeNotr": [
+      "nothing",
+      "address"
+    ]
+  }
+}

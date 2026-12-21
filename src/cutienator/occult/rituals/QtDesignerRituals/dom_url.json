@@ -1,0 +1,48 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomUrl;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_url_new": [
+      "address"
+    ],
+    "ritual_cute_dom_url_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_url_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_url_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_url_elementString": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_url_takeElementString": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_url_setElementString": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_url_hasElementString": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_url_clearElementString": [
+      "nothing",
+      "address"
+    ]
+  }
+}

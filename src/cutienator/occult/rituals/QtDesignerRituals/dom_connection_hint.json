@@ -1,0 +1,78 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomConnectionHint;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_connection_hint_new": [
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_connection_hint_hasAttributeType": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_attributeType": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_setAttributeType": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_connection_hint_clearAttributeType": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_elementX": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_setElementX": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_connection_hint_hasElementX": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_clearElementX": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_elementY": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_setElementY": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_connection_hint_hasElementY": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_connection_hint_clearElementY": [
+      "nothing",
+      "address"
+    ]
+  }
+}

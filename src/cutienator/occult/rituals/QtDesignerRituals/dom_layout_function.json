@@ -1,0 +1,61 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomLayoutFunction;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_layout_function_new": [
+      "address"
+    ],
+    "ritual_cute_dom_layout_function_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_layout_function_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_layout_function_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_layout_function_hasAttributeSpacing": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_layout_function_attributeSpacing": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_layout_function_setAttributeSpacing": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_layout_function_clearAttributeSpacing": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_layout_function_hasAttributeMargin": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_layout_function_attributeMargin": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_layout_function_setAttributeMargin": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_layout_function_clearAttributeMargin": [
+      "nothing",
+      "address"
+    ]
+  }
+}

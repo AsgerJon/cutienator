@@ -1,0 +1,78 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomDate;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_date_new": [
+      "address"
+    ],
+    "ritual_cute_dom_date_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_date_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_date_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_date_elementYear": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_date_setElementYear": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_date_hasElementYear": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_date_clearElementYear": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_date_elementMonth": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_date_setElementMonth": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_date_hasElementMonth": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_date_clearElementMonth": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_date_elementDay": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_date_setElementDay": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_date_hasElementDay": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_date_clearElementDay": [
+      "nothing",
+      "address"
+    ]
+  }
+}

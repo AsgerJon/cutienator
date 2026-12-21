@@ -3356,6 +3356,31 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-21, 04:09: his word "script": the Dom classes of Qt Designer's
+  private header 'ui4_p.h' written by a one-off script
+  (tmp/keep/eldritch/dom/dom_script.py, no tool of the dev tooling) that
+  reads the header: 58 classes (not 116, as I told him: my count took each
+  name twice), 1,048 functions besides a constructor and a destructor
+  each, a class file and a ritual file each, 1,202 rituals ('ritual_cute_
+  dom_...'). Their children are kept by QtDesigner/_dom_children.py,
+  written by hand: a child handed out lives inside its parent and holds it
+  alive; one Qt deletes (a setter replacing it, 'clear...', 'read' anew, a
+  DomProperty, DomBrush or DomLayoutItem given another kind of element) is
+  emptied first, so using it raises RuntimeError naming why; 'take...'
+  gives it to the program. Refused before Qt, where Qt's own code
+  (ui4.cpp) ends the program at 'write' or deletes twice: None for a child
+  (Qt notes the element as there and 'write' reads through no object);
+  'take...' of an element not there (Qt flips its note with '^=', the
+  same); a child of another tree, the same child twice in a list, a tree
+  put inside itself. As in C++, a list setter leaves the children it
+  replaces undeleted. Summon of QtDesigner on his PC: 99 of 99 ritual
+  files, 2,044 rituals (842 before). Test tests/test_ledger_dom_classes.py
+  (5): a form read and written back, children emptied, take and give,
+  the refusals, a child holding its parent; the 6 other test files of
+  QtDesigner pass. Next, by hand, no word needed: the functions of
+  QAbstractFormBuilder and QFormBuilder that give or take Dom objects (the
+  2026-12-08 course dropped them), so that QFormBuilder hands them out, as
+  objects lent for the call where Qt deletes the tree after 'load'.
 - 2026-12-21, 03:20: QPdfLink and QPdfSelection on his PC. Their ritual
   files read QtPdf's private headers, which Summon looked for under the
   version of Qt ('QtPdf/6.12.0/QtPdf/private'); his PC keeps them under
@@ -3372,29 +3397,33 @@ here and the gcloud step run again from where it failed.
   dot for dot as Qt draws them (tests/test_ledger_qtpdf_draw.py; its
   second place scrolled to moved from 300, where no result is in view, to
   560), and 'getSelectionAtIndex' (tests/test_ledger_qtpdf_guards.py).
-- 2026-12-21, 02:48: P95's last step, the 18 classes the class files
-  call "kept out of Qt's public API", looked at by his definition (what
-  a program can do, never the header). Each is handed out by a public or
-  protected function of a public class of Qt, so each is eldritch; and
-  each is declared only in a header Qt marks private or "not part of the
-  Qt API", so no ritual can reach it on Qt's public API alone. The Dom
-  classes of QtDesigner: ui4_p.h holds 116; about 20 are handed out
-  directly ('QAbstractFormBuilder' create/createDom/applyProperties/
-  computeProperties and the like, protected; 'QDesignerDnDItemInterface.
-  domUi', 'QDesignerExtraInfoExtension', 'QDesignerFormWindowToolInterface
-  .saveToDom'/'loadFromDom', public) and they hand out most of the rest.
-  QtResourceSet: 'QDesignerFormWindowInterface.resourceSet' and
-  'setResourceSet' (qtresourcemodel_p.h). QSSGRenderGraphObject:
-  'QQuick3DObject.updateSpatialNode', protected (QtQuick3DRuntimeRender's
-  private headers). QPostEventList: 'QCoreApplication.compressEvent',
-  protected (qthread_p.h). QGeoMappingManagerEngine:
-  'QGeoServiceProviderFactory.createMappingManagerEngine', of a plugin.
-  QJSList (qjslist.h) and QQmlV4Function (qqmlprivate.h): headers marked
-  "not part of the Qt API", for code Qt's QML compilers write. PySide6
-  6.12 (its stubs read on his PC) has none of the 18, nor any function
-  that hands them out. Writing them needs a fifth exception to the
-  public API (his rule: case by case); asked of him with my
-  recommendation to leave them out.
+- 2026-12-21, 02:48 (set right 03:40, on his "I am sure I have decided
+  what happens to private objects"): P95's last step. His definition
+  decides, never the header (CLAUDE.md), and his order of 2026-12-14
+  says an eldritch class is written by hand without asking. A survey of
+  the headers in /usr/include/qt6's part folders
+  (tmp/keep/eldritch/private_named/survey.py, survey.txt): 1,047 names
+  declared there and defined in no such header; 340 named in a line of a
+  function; 253 of them Qt's d pointers ('XPrivate', ruling (b)); of the
+  87 left: eldritch, a program is handed them today, to be written:
+  QSSGRenderGraphObject ('QQuick3DObject.updateSpatialNode', protected),
+  QPostEventList ('QCoreApplication.compressEvent', protected), the Dom
+  classes of ui4_p.h (116; about 20 handed out by QAbstractFormBuilder's
+  protected functions and QFormBuilder's, the rest through them);
+  to be looked at for their access: QQuickGraphsBars, Scatter, Surface,
+  QPlatformAudioInput, Output, BufferInput, QOpenGLTextureHelper.
+  Private, no program is ever handed one: QtResourceSet, QtResourceModel,
+  QtGradientManager, QDesignerDialogGuiInterface, QDesignerIntrospection
+  Interface, QDesignerPluginManager, QResourceBuilder, QTextBuilder (Qt
+  Designer's own form editor alone hands them out, and QDesignerComponents
+  is a stand-in in cutienator), QGeoMappingManagerEngine (a plugin's),
+  QJSList and QQmlV4Function (code Qt's QML compilers write), the
+  internals of Qt WebEngine and of QML that only private constructors and
+  Qt's own code take. Nothing to write: QQuickAnchors, QQuickItemLayer,
+  QQuickPalette reach Python as the QObject they are built on. Not Qt's:
+  the handles of Wayland, xcb, Android, OpenCL, sockets. Deferred by his
+  word: QTestTable, QWaylandIntegration, QPlatformOpenGLContext, HTTP.
+  PySide6 6.12 has none of them.
 - 2026-12-21, 02:07: his word "reach" to my question of 01:54. The zoom
   of a QPdfView is refused (ValueError) where the pages of its document,
   one under another as Qt places them, would reach past 134,217,727 dots

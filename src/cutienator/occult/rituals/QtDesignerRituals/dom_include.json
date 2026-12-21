@@ -1,0 +1,70 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomInclude;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_include_new": [
+      "address"
+    ],
+    "ritual_cute_dom_include_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_include_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_include_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_include_text": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_include_setText": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_include_hasAttributeLocation": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_include_attributeLocation": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_include_setAttributeLocation": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_include_clearAttributeLocation": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_include_hasAttributeImpldecl": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_include_attributeImpldecl": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_include_setAttributeImpldecl": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_include_clearAttributeImpldecl": [
+      "nothing",
+      "address"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomSizePolicy;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_size_policy_new": [
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_size_policy_hasAttributeHSizeType": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_attributeHSizeType": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_setAttributeHSizeType": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_size_policy_clearAttributeHSizeType": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_hasAttributeVSizeType": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_attributeVSizeType": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_setAttributeVSizeType": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_size_policy_clearAttributeVSizeType": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_elementHSizeType": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_setElementHSizeType": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_size_policy_hasElementHSizeType": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_clearElementHSizeType": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_elementVSizeType": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_setElementVSizeType": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_size_policy_hasElementVSizeType": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_clearElementVSizeType": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_elementHorStretch": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_setElementHorStretch": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_size_policy_hasElementHorStretch": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_clearElementHorStretch": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_elementVerStretch": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_setElementVerStretch": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_size_policy_hasElementVerStretch": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_size_policy_clearElementVerStretch": [
+      "nothing",
+      "address"
+    ]
+  }
+}

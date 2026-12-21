@@ -1,0 +1,65 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomColorRole;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_color_role_new": [
+      "address"
+    ],
+    "ritual_cute_dom_color_role_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_color_role_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_color_role_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_color_role_hasAttributeRole": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_color_role_attributeRole": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_color_role_setAttributeRole": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_color_role_clearAttributeRole": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_color_role_elementBrush": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_color_role_takeElementBrush": [
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_color_role_setElementBrush": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_color_role_hasElementBrush": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_color_role_clearElementBrush": [
+      "nothing",
+      "address"
+    ]
+  }
+}

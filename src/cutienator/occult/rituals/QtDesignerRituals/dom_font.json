@@ -1,0 +1,231 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomFont;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_font_new": [
+      "address"
+    ],
+    "ritual_cute_dom_font_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_font_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_font_elementFamily": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementFamily": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_font_hasElementFamily": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementFamily": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementPointSize": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementPointSize": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_font_hasElementPointSize": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementPointSize": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementWeight": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementWeight": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_font_hasElementWeight": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementWeight": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementItalic": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementItalic": [
+      "nothing",
+      "address",
+      "bool"
+    ],
+    "ritual_cute_dom_font_hasElementItalic": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementItalic": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementBold": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementBold": [
+      "nothing",
+      "address",
+      "bool"
+    ],
+    "ritual_cute_dom_font_hasElementBold": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementBold": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementUnderline": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementUnderline": [
+      "nothing",
+      "address",
+      "bool"
+    ],
+    "ritual_cute_dom_font_hasElementUnderline": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementUnderline": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementStrikeOut": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementStrikeOut": [
+      "nothing",
+      "address",
+      "bool"
+    ],
+    "ritual_cute_dom_font_hasElementStrikeOut": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementStrikeOut": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementAntialiasing": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementAntialiasing": [
+      "nothing",
+      "address",
+      "bool"
+    ],
+    "ritual_cute_dom_font_hasElementAntialiasing": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementAntialiasing": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementStyleStrategy": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementStyleStrategy": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_font_hasElementStyleStrategy": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementStyleStrategy": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementKerning": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementKerning": [
+      "nothing",
+      "address",
+      "bool"
+    ],
+    "ritual_cute_dom_font_hasElementKerning": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementKerning": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementHintingPreference": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementHintingPreference": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_font_hasElementHintingPreference": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementHintingPreference": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_font_elementFontWeight": [
+      "text",
+      "address"
+    ],
+    "ritual_cute_dom_font_setElementFontWeight": [
+      "nothing",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_font_hasElementFontWeight": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_font_clearElementFontWeight": [
+      "nothing",
+      "address"
+    ]
+  }
+}

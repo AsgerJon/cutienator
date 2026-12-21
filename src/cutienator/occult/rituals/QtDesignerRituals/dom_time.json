@@ -1,0 +1,78 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 by tmp/keep/eldritch/dom/",
+    "dom_script.py: the sigils of the rituals of DomTime;",
+    "see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_dom_time_new": [
+      "address"
+    ],
+    "ritual_cute_dom_time_delete": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_time_read": [
+      "nothing",
+      "address",
+      "address"
+    ],
+    "ritual_cute_dom_time_write": [
+      "nothing",
+      "address",
+      "address",
+      "text"
+    ],
+    "ritual_cute_dom_time_elementHour": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_time_setElementHour": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_time_hasElementHour": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_time_clearElementHour": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_time_elementMinute": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_time_setElementMinute": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_time_hasElementMinute": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_time_clearElementMinute": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_dom_time_elementSecond": [
+      "int",
+      "address"
+    ],
+    "ritual_cute_dom_time_setElementSecond": [
+      "nothing",
+      "address",
+      "int"
+    ],
+    "ritual_cute_dom_time_hasElementSecond": [
+      "bool",
+      "address"
+    ],
+    "ritual_cute_dom_time_clearElementSecond": [
+      "nothing",
+      "address"
+    ]
+  }
+}
