@@ -2,13 +2,14 @@
 TestLedgerQtPdfGuards tests what cutienator refuses before Qt is called,
 where Qt's code of QtPdf (6.12, read 2026-12-20) ends the process or
 fills memory for a number or a size, and where it answers a page the
-document does not have with a made-up or empty result. A picture of a page
-may hold at most 654 MB, 4 bytes for each dot; a selection may ask for at
-most a million characters; the zoom of a view draws no page into a bigger
-picture. 'QPdfSearchModel.resultsOnPage(-1)' and an index of another model
-handed to 'QPdfBookmarkModel.index', 'parent' or 'rowCount' ended the
-process before. No test hands Qt a number that would take more than a few
-MB: what is refused never reaches Qt.
+document does not have with a made-up or empty result. A picture of a
+page may hold at most 654 MB, 4 bytes for each dot; a selection may ask
+for at most a million characters. 'QPdfSearchModel.resultsOnPage(-1)'
+and an index of another model handed to 'QPdfBookmarkModel.index',
+'parent' or 'rowCount' ended the process before. The zoom of a view is
+refused where its pages, one under another, would reach past 134 million
+dots (2026-12-21). No test hands Qt a number that would take more than a
+few MB: what is refused never reaches Qt.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -213,19 +214,52 @@ class TestLedgerQtPdfGuards(BaseTest):
       model.rowCount(foreign)
 
   def test_zoom_of_a_view(self) -> None:
-    """'QPdfView.setZoomFactor' refuses a zoom at which a page of its
-    document would be drawn into a picture of more than 654 MB (Qt draws
-    each page shown whole, at the zoom), and a number that is not
-    finite."""
+    """'QPdfView.setZoomFactor' refuses a zoom at which the pages of its
+    document, one under another as Qt places them, would reach past 134
+    million dots (Qt counts where each page lies in whole numbers of 32
+    bits; a QPdfView of Python draws pages that far), and a number that
+    is not finite; so do 'jump' and 'update' of the view's navigator,
+    whose zoom Qt hands the view in C++, past Python. A zoom of 1000,
+    refused before by a ceiling of 654 MB a page drawn whole, is taken
+    and drawn: a QPdfView of Python draws only what lies on the
+    screen."""
+    from cutienator.QtCore import QPointF
+    from cutienator.QtGui import QGuiApplication
     from cutienator.QtPdfWidgets import QPdfView
     view = QPdfView(None)
     view.setDocument(self.pdf)
-    view.setZoomFactor(2.0)
-    self.assertEqual(view.zoomFactor(), 2.0)
+    view.resize(400, 300)
+    view.show()
+    self.app.processEvents()
+    view.setZoomFactor(1000.0)
+    self.assertEqual(view.zoomFactor(), 1000.0)
+    #  The left stroke of the 'h' of 'hello' (Helvetica of 18 points, its
+    #  line 50 points from the top, the 'h' from 20 points from the left),
+    #  from 21.2 to 23 points across and from 37 to 50 down: at zoom 1000
+    #  on a screen of 96 dots an inch, 2,400 dots wide.
+    screen = QGuiApplication.primaryScreen()
+    scale = screen.logicalDotsPerInch() / 72 * 1000
+    view.horizontalScrollBar().setValue(int(6 + 21.8 * scale))
+    view.verticalScrollBar().setValue(int(6 + 43 * scale))
+    self.app.processEvents()
+    shown = view.viewport().grab().toImage()
+    inked = [shown.pixelColor(x, y).red() < 128
+             for x in range(0, shown.width(), 8)
+             for y in range(0, shown.height(), 8)]
+    self.assertGreater(sum(inked), 10)
     with self.assertRaises(ValueError) as caught:
-      view.setZoomFactor(100.0)
+      view.setZoomFactor(300000.0)
     self.assertIn('may be at most', str(caught.exception))
-    self.assertEqual(view.zoomFactor(), 2.0)
+    self.assertEqual(view.zoomFactor(), 1000.0)
     for number in (float('nan'), float('inf')):
       with self.assertRaises(ValueError):
         view.setZoomFactor(number)
+    navigator = view.pageNavigator()
+    with self.assertRaises(ValueError):
+      navigator.jump(1, QPointF(0, 0), 300000.0)
+    with self.assertRaises(ValueError):
+      navigator.update(0, QPointF(0, 0), 300000.0)
+    self.assertEqual(view.zoomFactor(), 1000.0)
+    navigator.jump(1, QPointF(0, 0), 2.0)
+    self.assertEqual(view.zoomFactor(), 2.0)
+    view.close()

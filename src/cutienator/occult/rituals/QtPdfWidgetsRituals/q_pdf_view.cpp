@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtPdfWidgets/qpdfview.h, Qt 6.12.0. Changes made here are lost.
+//  QtPdfWidgets/qpdfview.h, Qt 6.12.0. Changes made here are lost, save
+//  the drawing of CuteQPdfView, written by hand on 2026-12-21 and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtPdfWidgets/qpdfview.h>
@@ -10,6 +12,28 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <climits>
+#include <cmath>
+#include <QtCore/qlist.h>
+#include <QtCore/qmargins.h>
+#include <QtCore/qpointer.h>
+#include <QtCore/qrect.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qcolor.h>
+#include <QtGui/qevent.h>
+#include <QtGui/qguiapplication.h>
+#include <QtGui/qimage.h>
+#include <QtGui/qpainter.h>
+#include <QtGui/qpen.h>
+#include <QtGui/qregion.h>
+#include <QtGui/qscreen.h>
+#include <QtGui/qtransform.h>
+#include <QtWidgets/qscrollbar.h>
+#include <QtPdf/qpdfdocument.h>
+#include <QtPdf/qpdfdocumentrenderoptions.h>
+#include <QtPdf/qpdflink.h>
+#include <QtPdf/qpdfpagenavigator.h>
+#include <QtPdf/qpdfsearchmodel.h>
 
 //  Only a class built on QPdfView may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -138,10 +162,380 @@ typedef void (*CuteQPdfViewCall50)(const void *, const QMetaMethod *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQPdfViewCall51)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Written by hand on 2026-12-21 (his word "draw"), kept by hand; see
+//  bin/dev_tooling/by_hand.txt. Qt's QPdfView draws each page it shows
+//  whole, at the zoom, and keeps the last 21 pages so drawn (Qt's
+//  qpdfview.cpp, 'paintEvent' and 'QPdfViewPrivate::pageRendered'): an
+//  A4 page at 'setZoomFactor(4.0)' takes 54 MB, 21 of them 1.1 GB. The
+//  QPdfView Python makes draws instead only what lies of each page on
+//  the screen, by Qt's public 'QPdfDocument::render' with a clip, and
+//  keeps one picture of the screen (8 MB at 1920 x 1080 dots), which it
+//  moves while scrolling, so that only the strip coming into view is
+//  drawn. Where each page lies is worked out as Qt's
+//  'QPdfViewPrivate::calculateDocumentLayout' does (qpdfview.cpp,
+//  234-307), from QPdfView's public functions, and the results of a
+//  search are marked as Qt's 'QPdfView::paintEvent' marks them
+//  (qpdfview.cpp, 706-728). Qt's own drawing, and its keeping of pages,
+//  is never asked for.
+
+//  One page as shown: its number, where it lies in the document, in dots
+//  of the screen, and its zoom.
+struct CutePdfPage {
+  int page;
+  QRect geometry;
+  qreal scale;
+
+  bool operator==(const CutePdfPage &other) const {
+    return page == other.page && geometry == other.geometry
+        && scale == other.scale;
+  }
+};
+
+//  The most a kept picture of the screen may hold: that of a screen of
+//  7680 x 4320 dots, 133 MB. A larger view is drawn in bands of at most
+//  this, and nothing is kept.
+static const qint64 CutePdfPictureCeiling = qint64(7680) * 4320 * 4;
+
+//  How far a page may lie and how large it may be, in dots of the
+//  screen: pages past it are left out, so that their dots on the device
+//  still fit in an int.
+static const qint64 CutePdfReach = qint64(INT_MAX) / 16;
+
+//  The primary screen's dots per point, as Qt takes it for a QPdfView
+//  (qpdfview.cpp, 43).
+static qreal cutePdfResolution() {
+  QScreen *screen = QGuiApplication::primaryScreen();
+  if (!screen)
+    return 96.0 / 72.0;
+  return screen->logicalDotsPerInch() / 72.0;
+}
+
+//  What a QPdfView of Python keeps from one drawing to the next.
+struct CutePdfScreen {
+  //  Taken once as the view is made, as QPdfViewPrivate takes it.
+  qreal resolution = cutePdfResolution();
+  QPointer<QPdfDocument> document;
+  QMetaObject::Connection watching;
+  //  The size of each page in points, as asked of the document.
+  QList<QSizeF> sizes;
+  //  The background and the pages as last drawn, in dots of the device;
+  //  'shown' is the part of the document it holds.
+  QImage picture;
+  QRect shown;
+  QList<CutePdfPage> pages;
+  qreal ratio = 0;
+  QBrush background;
+
+  void forget() {
+    sizes.clear();
+    picture = QImage();
+    pages.clear();
+  }
+
+  ~CutePdfScreen() {
+    QObject::disconnect(watching);
+  }
+};
+
+//  A size in dots a page may take: not negative, and not past
+//  CutePdfReach.
+static bool cutePdfFits(const QSizeF &dots) {
+  return dots.width() >= 0 && dots.height() >= 0
+      && dots.width() <= CutePdfReach && dots.height() <= CutePdfReach;
+}
+
+//  A rectangle in dots of the screen as dots of the device, rounded as
+//  Qt rounds 'QPoint * qreal' and 'QSize * qreal'; an empty one where
+//  those would not fit in an int.
+static QRect cutePdfDevice(const QRect &rect, qreal ratio) {
+  const qreal most = qreal(INT_MAX) / 4;
+  const qreal left = rect.x() * ratio;
+  const qreal top = rect.y() * ratio;
+  const qreal width = rect.width() * ratio;
+  const qreal height = rect.height() * ratio;
+  if (!(std::fabs(left) <= most && std::fabs(top) <= most
+        && width >= 0 && width <= most && height >= 0 && height <= most))
+    return QRect();
+  return QRect(QPoint(qRound(left), qRound(top)),
+               QSize(qRound(width), qRound(height)));
+}
+
+//  Notes the view's document, forgetting what was drawn of the one
+//  before. A document that loads anew is forgotten too ('statusChanged'),
+//  as Qt then forgets the pages it drew (qpdfview.cpp, 56-61).
+static void cutePdfFollow(CutePdfScreen &screen, QPdfView *view,
+                          bool watch) {
+  QPdfDocument *document = view->document();
+  if (screen.document == document)
+    return;
+  QObject::disconnect(screen.watching);
+  screen.watching = QMetaObject::Connection();
+  screen.document = document;
+  screen.forget();
+  if (watch && document) {
+    CutePdfScreen *held = &screen;
+    screen.watching = QObject::connect(
+        document, &QPdfDocument::statusChanged, view,
+        [held]() { held->forget(); });
+  }
+}
+
+//  The size of a page in points, asked of the document once.
+static QSizeF cutePdfPageSize(CutePdfScreen &screen,
+                              QPdfDocument *document, int page) {
+  const int count = document->pageCount();
+  if (screen.sizes.size() != count) {
+    screen.sizes.clear();
+    screen.sizes.resize(count);
+  }
+  if (!screen.sizes.at(page).isValid())
+    screen.sizes[page] = document->pagePointSize(page);
+  return screen.sizes.at(page);
+}
+
+//  Where each page lies, as Qt's 'calculateDocumentLayout' places it
+//  (qpdfview.cpp, 234-307). It leaves out a page the document lacks, a
+//  page whose size Qt could not keep in an int, and pages past
+//  CutePdfReach.
+static QList<CutePdfPage> cutePdfLayout(QPdfView *view,
+                                        CutePdfScreen &screen,
+                                        const QSize &port) {
+  QList<CutePdfPage> pages;
+  QPdfDocument *document = view->document();
+  if (!document || document->status() != QPdfDocument::Status::Ready)
+    return pages;
+  const int count = document->pageCount();
+  const bool single = view->pageMode() == QPdfView::PageMode::SinglePage;
+  const qint64 first = single ? view->pageNavigator()->currentPage() : 0;
+  const qint64 end = single ? first + 1 : count;
+  const QPdfView::ZoomMode mode = view->zoomMode();
+  const qreal zoom = view->zoomFactor();
+  const qreal resolution = screen.resolution;
+  const QMargins margins = view->documentMargins();
+  const int spacing = view->pageSpacing();
+  int widest = 0;
+  for (qint64 page = first; page < end; ++page) {
+    if (page < 0 || page >= count)
+      continue;
+    const QSizeF points = cutePdfPageSize(screen, document, int(page));
+    qreal scale = zoom;
+    QSize size;
+    if (mode == QPdfView::ZoomMode::Custom) {
+      const QSizeF dots = points * resolution * zoom;
+      if (!cutePdfFits(dots))
+        continue;
+      size = dots.toSize();
+    } else {
+      const QSizeF dots = points * resolution;
+      if (!cutePdfFits(dots))
+        continue;
+      const QSize natural = dots.toSize();
+      if (natural.width() <= 0 || natural.height() <= 0)
+        continue;
+      if (mode == QPdfView::ZoomMode::FitToWidth) {
+        scale = qreal(port.width() - margins.left() - margins.right())
+            / qreal(natural.width());
+        const QSizeF wide = QSizeF(natural) * scale;
+        if (!cutePdfFits(wide))
+          continue;
+        size = QSize(qRound(wide.width()), qRound(wide.height()));
+      } else {
+        const QSize room =
+            port + QSize(-margins.left() - margins.right(), -spacing);
+        size = natural.scaled(room, Qt::KeepAspectRatio);
+        scale = qreal(size.width()) / qreal(natural.width());
+      }
+    }
+    widest = qMax(widest, size.width());
+    pages.append(CutePdfPage{int(page), QRect(QPoint(0, 0), size), scale});
+  }
+  const qint64 across =
+      qint64(widest) + margins.left() + margins.right();
+  qint64 top = margins.top();
+  QList<CutePdfPage> placed;
+  for (CutePdfPage entry : pages) {
+    if (top > CutePdfReach || top < -CutePdfReach)
+      break;
+    const qint64 left =
+        (qMax(across, qint64(port.width())) - entry.geometry.width()) / 2;
+    if (left > CutePdfReach || left < -CutePdfReach)
+      break;
+    entry.geometry.moveTopLeft(QPoint(int(left), int(top)));
+    placed.append(entry);
+    top += qint64(entry.geometry.height()) + spacing;
+  }
+  return placed;
+}
+
+//  Draws the part 'part' of the document (in dots of the device) with
+//  'painter', whose (0, 0) is 'origin' of the document: the background,
+//  each page white as Qt draws it, and over it what lies there of the
+//  page, drawn by 'QPdfDocument::render' at the page's whole size but
+//  only as large as the part.
+static void cutePdfPaintPart(QPainter &painter, QPdfDocument *document,
+                             const QList<CutePdfPage> &pages,
+                             const QRect &part, const QPoint &origin,
+                             qreal ratio, const QBrush &background) {
+  painter.fillRect(part.translated(-origin), background);
+  for (const CutePdfPage &entry : pages) {
+    const QRect whole = cutePdfDevice(entry.geometry, ratio);
+    const QRect piece = whole.intersected(part);
+    if (piece.isEmpty())
+      continue;
+    painter.fillRect(piece.translated(-origin), Qt::white);
+    if (!document)
+      continue;
+    const QRect clip = piece.translated(-whole.topLeft());
+    QPdfDocumentRenderOptions options;
+    options.setScaledSize(whole.size());
+    //  Qt's 'render' scales the page by the clip's 'right() - left()'
+    //  over the picture's width (qpdfdocument.cpp, 949-971), one dot
+    //  short of the clip's width: a clip one dot wider and higher than
+    //  the picture makes that the page's own scale.
+    options.setScaledClipRect(
+        QRect(clip.topLeft(), clip.size() + QSize(1, 1)));
+    const QImage image =
+        document->render(entry.page, clip.size(), options);
+    if (!image.isNull())
+      painter.drawImage(piece.topLeft() - origin, image);
+  }
+}
+
+//  Brings the kept picture to show 'seen' (in dots of the device): what
+//  it held of it is moved, what it lacked is drawn. Other pages, another
+//  background, or other dots of the device draw it all anew. False where
+//  no picture is kept: one larger than CutePdfPictureCeiling, or no
+//  memory for it.
+static bool cutePdfRenew(CutePdfScreen &screen, QPdfDocument *document,
+                         const QList<CutePdfPage> &pages,
+                         const QRect &seen, qreal ratio,
+                         const QBrush &background) {
+  if (qint64(seen.width()) * seen.height() * 4 > CutePdfPictureCeiling) {
+    screen.picture = QImage();
+    return false;
+  }
+  const bool same = !screen.picture.isNull()
+      && screen.picture.size() == seen.size() && screen.ratio == ratio
+      && screen.background == background && screen.pages == pages;
+  if (same && screen.shown == seen)
+    return true;
+  QImage picture(seen.size(), QImage::Format_ARGB32_Premultiplied);
+  if (picture.isNull()) {
+    screen.picture = QImage();
+    return false;
+  }
+  picture.fill(Qt::transparent);
+  QPainter painter(&picture);
+  QRegion missing(seen);
+  if (same && screen.shown.intersects(seen)) {
+    painter.drawImage(screen.shown.topLeft() - seen.topLeft(),
+                      screen.picture);
+    missing -= QRegion(screen.shown);
+  }
+  screen.picture = QImage();
+  for (const QRect &part : missing)
+    cutePdfPaintPart(painter, document, pages, part, seen.topLeft(), ratio,
+                     background);
+  painter.end();
+  screen.picture = picture;
+  screen.shown = seen;
+  screen.pages = pages;
+  screen.ratio = ratio;
+  screen.background = background;
+  return true;
+}
+
+//  Marks the results of the view's search model as Qt does
+//  (qpdfview.cpp, 706-728): each filled light blue, the current one
+//  framed in cyan.
+static void cutePdfMarkResults(QPainter &painter, QPdfView *view,
+                               const QList<CutePdfPage> &pages,
+                               const QRect &seen, qreal resolution) {
+  QPdfSearchModel *model = view->searchModel();
+  if (!model)
+    return;
+  const QColor highlight(0xB0, 0xC4, 0xDE, 0x80);
+  const int frame = 2;
+  const int half = frame / 2;
+  const QMarginsF around(half, half, half, half);
+  const int current = view->currentSearchResultIndex();
+  const bool framed =
+      current >= 0 && current < model->rowCount(QModelIndex());
+  const QPdfLink chosen =
+      framed ? model->resultAtIndex(current) : QPdfLink();
+  for (const CutePdfPage &entry : pages) {
+    if (!entry.geometry.intersects(seen))
+      continue;
+    const qreal scale = resolution * entry.scale;
+    const QTransform transform = QTransform::fromScale(scale, scale);
+    const QPointF at = entry.geometry.topLeft();
+    const QList<QPdfLink> results = model->resultsOnPage(entry.page);
+    for (const QPdfLink &result : results) {
+      const QList<QRectF> rects = result.rectangles();
+      for (const QRectF &rect : rects)
+        painter.fillRect(
+            transform.mapRect(rect.marginsAdded(around)).translated(at),
+            highlight);
+    }
+    if (framed && chosen.page() == entry.page) {
+      painter.setPen(QPen(QBrush(Qt::cyan), frame));
+      const QList<QRectF> rects = chosen.rectangles();
+      for (const QRectF &rect : rects)
+        painter.drawRect(
+            transform.mapRect(rect.marginsAdded(around)).translated(at));
+    }
+  }
+}
+
+//  The drawing of a QPdfView of Python, in place of Qt's
+//  'QPdfView::paintEvent'. 'kept' is what the view keeps from one
+//  drawing to the next; without it (a QPdfView Python did not make)
+//  all that is seen is drawn each time.
+static void cuteDrawPdfView(QPdfView *view, QPaintEvent *event,
+                            CutePdfScreen *kept) {
+  CutePdfScreen passing;
+  CutePdfScreen &screen = kept ? *kept : passing;
+  cutePdfFollow(screen, view, kept != nullptr);
+  QPdfDocument *document = view->document();
+  QWidget *port = view->viewport();
+  const QRect seen(view->horizontalScrollBar()->value(),
+                   view->verticalScrollBar()->value(), port->width(),
+                   port->height());
+  const QList<CutePdfPage> pages = cutePdfLayout(view, screen, seen.size());
+  const qreal ratio = view->devicePixelRatioF();
+  const QRect device = cutePdfDevice(seen, ratio);
+  const QBrush background = view->palette().brush(QPalette::Dark);
+  QPainter painter(port);
+  if (device.isEmpty()) {
+    painter.fillRect(event ? event->rect() : port->rect(), background);
+  } else if (cutePdfRenew(screen, document, pages, device, ratio,
+                          background)) {
+    painter.drawImage(QRectF(QPointF(0, 0), QSizeF(seen.size())),
+                      screen.picture, QRectF(screen.picture.rect()));
+  } else {
+    painter.save();
+    painter.scale(1 / ratio, 1 / ratio);
+    const qint64 rows = qMax<qint64>(
+        1, CutePdfPictureCeiling / (4 * qint64(device.width())));
+    for (qint64 top = device.top(); top <= device.bottom(); top += rows) {
+      const qint64 height = qMin<qint64>(rows, device.bottom() - top + 1);
+      const QRect band(device.left(), int(top), device.width(),
+                       int(height));
+      cutePdfPaintPart(painter, document, pages, band, device.topLeft(),
+                       ratio, background);
+    }
+    painter.restore();
+  }
+  painter.translate(-seen.x(), -seen.y());
+  cutePdfMarkResults(painter, view, pages, seen, screen.resolution);
+}
+
 class CuteQPdfView : public QPdfView {
 public:
   using QPdfView::QPdfView;
   void *taken[52] = {};
+  //  Written by hand on 2026-12-21: what its drawing keeps.
+  CutePdfScreen cuteScreen;
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN7QWidget10paintEventEP11QPaintEvent")) {
@@ -423,7 +817,8 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
-    QPdfView::paintEvent(event);
+    //  Written by hand on 2026-12-21: its own drawing, not Qt's.
+    cuteDrawPdfView(this, event, &cuteScreen);
   }
 
   //  void QPdfView::resizeEvent(QResizeEvent *event)
@@ -1401,7 +1796,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN8QPdfView10paintEventEP11QPaintEvent(
     QPdfView *self,
     QPaintEvent *event) {
-  static_cast<OwnQPdfView *>(self)->OwnQPdfView::paintEvent(event);
+  //  Written by hand on 2026-12-21: CuteQPdfView's drawing, not Qt's.
+  CuteQPdfView *cute = dynamic_cast<CuteQPdfView *>(self);
+  cuteDrawPdfView(self, event, cute ? &cute->cuteScreen : nullptr);
 }
 
 //  void QPdfView::resizeEvent(QResizeEvent *event)

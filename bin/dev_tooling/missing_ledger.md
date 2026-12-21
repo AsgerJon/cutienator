@@ -3356,6 +3356,50 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-21, 02:07: his word "reach" to my question of 01:54. The zoom
+  of a QPdfView is refused (ValueError) where the pages of its document,
+  one under another as Qt places them, would reach past 134,217,727 dots
+  (2 ** 31 - 1, over 16: Qt counts where each page lies in whole numbers
+  of 32 bits, and the drawing of 01:34 draws pages that far), down or
+  across; the ceiling of 654 MB a page drawn whole is gone from
+  'setZoomFactor'. Two pages of 300 x 200 points: zoom 1000, refused
+  before, is taken and drawn (the whole program 153 MB at most); the most
+  is 251,658. 'jump' (both) and 'update' of the view's QPdfPageNavigator
+  ask the same of the view first: Qt hands their zoom to the view's
+  'setZoomFactor' in C++, past Python. By hand
+  (tmp/keep/qtpdf_draw/reach_edits.py, two lines in by_hand.txt); test
+  'test_zoom_of_a_view' of tests/test_ledger_qtpdf_guards.py. Left as it
+  is: a document set or loaded after the zoom is not measured (pages past
+  the reach are then left undrawn, nothing fills memory), and 'back' and
+  'forward' replay zooms 'jump' and 'update' took.
+- 2026-12-21, 01:34: his word "draw" to my question of 2026-12-20, 06:30
+  (after his "it should not be 54MB"). A QPdfView Python makes draws only
+  what lies of each page on the screen, by Qt's public
+  'QPdfDocument::render' with a clip, and keeps one picture of the
+  screen (8 MB at 1920 x 1080 dots), which it moves while scrolling,
+  drawing only the strip coming into view; Qt's QPdfView drew each page
+  shown whole at the zoom and kept the last 21 (qpdfview.cpp lines 209,
+  681). Where the pages lie is worked out as Qt's
+  'calculateDocumentLayout' does (lines 234-307), the marks of a search
+  as its 'paintEvent' draws them (706-728), all from public functions.
+  Qt's 'render' with a clip scales the page by the clip's 'right() -
+  left()', one dot short of its width (qpdfdocument.cpp 949-971): drawn
+  as Qt means it, 4,969 of 720,000 bytes of a strip came out wrong; the
+  clip is given one dot wider and higher. By hand in the Cute++ class
+  CuteQPdfView (tmp/keep/qtpdf_draw/edits.py, a line in by_hand.txt);
+  Summon of QtPdfWidgets on his PC, the same 65 rituals. Test
+  tests/test_ledger_qtpdf_draw.py: what the view shows is each page
+  drawn whole, dot for dot (no byte off by more than 1 of 255), at 12
+  places scrolled to, in the three ways of zooming and both of showing
+  pages, with a Python class drawing over it; scrolling through three
+  pages of A4 at zoom 4.0 in a view of 1000 x 800 dots, the program took
+  3 MB more (on the old target file 160 MB more). The marks of a search
+  are compared dot for dot only where QPdfLink can be read from Python
+  (not on his PC, where QtPdf is of another version than Qt). Left open
+  then, settled at 02:07: the zoom refusal of a608fa891 (a page drawn
+  whole over 654 MB) no longer guarded memory, Qt still works out each
+  page's whole size in dots at the zoom, as an int, and
+  'QPdfPageNavigator.jump' hands its zoom to the view in C++.
 - 2026-12-20, 06:22: his word "Make it Eldritch" to my question of 05:36,
   on two constructors of Qt that take the address of Qt's own private
   object as a number, where any number crashed the program.

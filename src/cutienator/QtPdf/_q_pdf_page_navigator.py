@@ -4,7 +4,9 @@ QPdfPageNavigator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtPdf/qpdfpagenavigator.h, Qt 6.12.0. Changes made here are lost.
+#  QtPdf/qpdfpagenavigator.h, Qt 6.12.0. Changes made here are lost, save
+#  'jump', 'update' and '_checkViewZoom', written by hand on 2026-12-21,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -343,6 +345,31 @@ class QPdfPageNavigator(QObject):
     #  void QPdfPageNavigator::clear()
     self.uglySide.call('ritual_ZN17QPdfPageNavigator5clearEv')
 
+  def _checkViewZoom(self, zoom: float) -> None:
+    """
+    Refuses, before Qt, a zoom the QPdfView this navigator belongs to
+    refuses: Qt's QPdfView hands the zoom of its navigator to its
+    'setZoomFactor' in C++, past Python. Asks 'QPdfView._checkZoom' of
+    the view. A navigator of no view takes any zoom, as Qt's does.
+    Written by hand on 2026-12-21 (his word "reach").
+
+    Parameters
+    ----------
+
+    zoom : float
+      The zoom 'jump' or 'update' is handed.
+
+    Raises
+    ------
+
+    ValueError
+      The navigator belongs to a QPdfView, which refuses the zoom.
+    """
+    from ..QtPdfWidgets import QPdfView
+    owner = self.parent()
+    if isinstance(owner, QPdfView):
+      owner._checkZoom(zoom)
+
   @overload(QPdfLink)
   def jump(self, destination: QPdfLink) -> None:
     """
@@ -356,8 +383,16 @@ class QPdfPageNavigator(QObject):
     destination : QPdfLink
       Passed on as a value: Qt reads the C++ QPdfLink, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      The navigator belongs to a QPdfView, which refuses the zoom of the
+      destination; see '_checkViewZoom'. Written by hand on 2026-12-21.
     """
     #  void QPdfPageNavigator::jump(QPdfLink destination)
+    self._checkViewZoom(destination.zoom())
     self.uglySide.call(
         'ritual_ZN17QPdfPageNavigator4jumpE8QPdfLink',
         self._valueOf(destination),
@@ -383,10 +418,19 @@ class QPdfPageNavigator(QObject):
       own.
 
     zoom : float
-      Passed on as it is. May be left out, as in Qt: it is then 0.0.
+      Passed on as it is. May be left out, as in Qt: it is then 0.0, and
+      Qt keeps the zoom it has.
+
+    Raises
+    ------
+
+    ValueError
+      The navigator belongs to a QPdfView, which refuses the zoom; see
+      '_checkViewZoom'. Written by hand on 2026-12-21.
     """
     #  void QPdfPageNavigator::jump(int page, const QPointF &location, qreal
     #      zoom)
+    self._checkViewZoom(zoom)
     self.uglySide.call(
         'ritual_ZN17QPdfPageNavigator4jumpEiRK7QPointFd',
         page, self._valueOf(location), zoom,
@@ -412,9 +456,17 @@ class QPdfPageNavigator(QObject):
 
     zoom : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The navigator belongs to a QPdfView, which refuses the zoom; see
+      '_checkViewZoom'. Written by hand on 2026-12-21.
     """
     #  void QPdfPageNavigator::update(int page, const QPointF &location,
     #      qreal zoom)
+    self._checkViewZoom(zoom)
     self.uglySide.call(
         'ritual_ZN17QPdfPageNavigator6updateEiRK7QPointFd',
         page, self._valueOf(location), zoom,
