@@ -382,7 +382,9 @@ class TestLedgerQtPdfDraw(BaseTest):
       painter.end()
       expected.append((page, left, 6 + page * (height + 3), whole))
     self.assertEqual(marked, 3)
-    for value in (0, 300):
+    #  At 0 the two results of the first page are in view, at 560 that of
+    #  the second.
+    for value in (0, 560):
       view.verticalScrollBar().setValue(value)
       _settle(self.app)
       compared, differing = self._compare(view, expected)

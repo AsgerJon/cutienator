@@ -215,6 +215,24 @@ class TestOccultSystem(BaseTest):
             '/qt/include', 'QtWidgets', '6.12.0', 'QtWidgets', 'private'),
     ))
 
+  def test_private_folders_of_a_part_of_its_own_version(self) -> None:
+    """A part keeping its headers under a version of its own, as QtPdf
+    under '6.140.0' beside Qt 6.12.0, is looked for there; with a folder
+    of Qt's version, or with two of others, Qt's version stands."""
+    with tempfile.TemporaryDirectory() as root:
+      os.makedirs(os.path.join(root, 'QtPdf', '6.140.0', 'QtPdf', 'private'))
+      own = System().getPrivateFolders(root, '/qt/lib', '6.12.0', 'QtPdf')
+      os.makedirs(os.path.join(root, 'QtPdf', '6.141.0'))
+      two = System().getPrivateFolders(root, '/qt/lib', '6.12.0', 'QtPdf')
+      os.makedirs(os.path.join(root, 'QtPdf', '6.12.0'))
+      both = System().getPrivateFolders(root, '/qt/lib', '6.12.0', 'QtPdf')
+    inner = os.path.join(root, 'QtPdf', '6.140.0', 'QtPdf')
+    self.assertEqual(own[1:], (
+        os.path.join(root, 'QtPdf', '6.140.0'), inner,
+        os.path.join(inner, 'private')))
+    self.assertEqual(two[1], os.path.join(root, 'QtPdf', '6.12.0'))
+    self.assertEqual(both[1], os.path.join(root, 'QtPdf', '6.12.0'))
+
   def test_installer_folders_newest_first(self) -> None:
     """Each version folder holding the kit is found, the newest first;
     a name that is no version, and a version without the kit, are

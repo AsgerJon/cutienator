@@ -3356,6 +3356,45 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-21, 03:20: QPdfLink and QPdfSelection on his PC. Their ritual
+  files read QtPdf's private headers, which Summon looked for under the
+  version of Qt ('QtPdf/6.12.0/QtPdf/private'); his PC keeps them under
+  QtPdf's own version, 6.140.0, the version of Qt WebEngine and QtPdf that
+  go with Qt 6.12.0, so the code taken from their source is of the same
+  release (the note of 2026-12-14, "not forced", had taken 6.140.0 for
+  another release). 'System.getPrivateFolders' (and MacOS's) now take the
+  one folder of a version a part has where it has none of Qt's version
+  ('System._findPartVersion'); test 'test_private_folders_of_a_part_of_
+  its_own_version'. Summon of QtPdf on his PC: 206 of 206 rituals (165
+  before), nothing left out. QtPdfQuick, QtPdfWidgets and the three parts
+  of Qt WebEngine keep their headers the same way and had left nothing
+  out. The tests of QtPdf now run whole on his PC: the marks of a search
+  dot for dot as Qt draws them (tests/test_ledger_qtpdf_draw.py; its
+  second place scrolled to moved from 300, where no result is in view, to
+  560), and 'getSelectionAtIndex' (tests/test_ledger_qtpdf_guards.py).
+- 2026-12-21, 02:48: P95's last step, the 18 classes the class files
+  call "kept out of Qt's public API", looked at by his definition (what
+  a program can do, never the header). Each is handed out by a public or
+  protected function of a public class of Qt, so each is eldritch; and
+  each is declared only in a header Qt marks private or "not part of the
+  Qt API", so no ritual can reach it on Qt's public API alone. The Dom
+  classes of QtDesigner: ui4_p.h holds 116; about 20 are handed out
+  directly ('QAbstractFormBuilder' create/createDom/applyProperties/
+  computeProperties and the like, protected; 'QDesignerDnDItemInterface.
+  domUi', 'QDesignerExtraInfoExtension', 'QDesignerFormWindowToolInterface
+  .saveToDom'/'loadFromDom', public) and they hand out most of the rest.
+  QtResourceSet: 'QDesignerFormWindowInterface.resourceSet' and
+  'setResourceSet' (qtresourcemodel_p.h). QSSGRenderGraphObject:
+  'QQuick3DObject.updateSpatialNode', protected (QtQuick3DRuntimeRender's
+  private headers). QPostEventList: 'QCoreApplication.compressEvent',
+  protected (qthread_p.h). QGeoMappingManagerEngine:
+  'QGeoServiceProviderFactory.createMappingManagerEngine', of a plugin.
+  QJSList (qjslist.h) and QQmlV4Function (qqmlprivate.h): headers marked
+  "not part of the Qt API", for code Qt's QML compilers write. PySide6
+  6.12 (its stubs read on his PC) has none of the 18, nor any function
+  that hands them out. Writing them needs a fifth exception to the
+  public API (his rule: case by case); asked of him with my
+  recommendation to leave them out.
 - 2026-12-21, 02:07: his word "reach" to my question of 01:54. The zoom
   of a QPdfView is refused (ValueError) where the pages of its document,
   one under another as Qt places them, would reach past 134,217,727 dots

@@ -160,9 +160,10 @@ class MacOS(System):
     if not os.path.isdir(partFolder):
       return System.getPrivateFolders(
           self, headerFolder, qtFolder, version, part)
-    inner = os.path.join(partFolder, version, part)
+    own = System._findPartVersion(partFolder, version)
+    inner = os.path.join(partFolder, own, part)
     return (
-        partFolder, os.path.join(partFolder, version), inner,
+        partFolder, os.path.join(partFolder, own), inner,
         os.path.join(inner, 'private'),
     )
 

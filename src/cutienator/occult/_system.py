@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import os
+import re
 
 import sys
 from abc import abstractmethod
@@ -393,7 +394,8 @@ class System:
 
     version : str
       The version of Qt, as '6.12.0': Qt keeps these headers in a folder
-      of that name.
+      of that name, and a part of a version of its own in one of that
+      version; see '_findPartVersion'.
 
     part : str
       The part of Qt, as 'QtCore'.
@@ -410,11 +412,55 @@ class System:
       barely as '"qobject_p.h"'.
     """
     partFolder = os.path.join(headerFolder, part)
-    inner = os.path.join(partFolder, version, part)
+    own = self._findPartVersion(partFolder, version)
+    inner = os.path.join(partFolder, own, part)
     return (
-        partFolder, os.path.join(partFolder, version), inner,
+        partFolder, os.path.join(partFolder, own), inner,
         os.path.join(inner, 'private'),
     )
+
+  @staticmethod
+  def _findPartVersion(partFolder: str, version: str) -> str:
+    """
+    Gives the name of the folder one part of Qt keeps its private
+    headers in: that of the version of Qt, as '6.12.0', where the part
+    has one; else the one folder of a version the part has. QtPdf, Qt
+    WebEngine and the parts built with them from the source of
+    'qtwebengine' carry a version of their own: that of Qt 6.12.0 is
+    6.140.0, and Arch Linux keeps their private headers in
+    'QtPdf/6.140.0/QtPdf/private' (his PC, 2026-12-21).
+
+    Parameters
+    ----------
+
+    partFolder : str
+      The folder of the part's headers, as '/usr/include/qt6/QtPdf'.
+
+    version : str
+      The version of Qt, as '6.12.0'.
+
+    Returns
+    -------
+
+    str
+      The version of Qt, where the part has a folder of it, or where it
+      has no folder of a version, or more than one; else the name of its
+      one folder of a version, as '6.140.0'.
+    """
+    if os.path.isdir(os.path.join(partFolder, version)):
+      return version
+    try:
+      names = os.listdir(partFolder)
+    except OSError:
+      return version
+    found = [
+        name for name in names
+        if re.match(r'^\d+\.\d+\.\d+$', name)
+        and os.path.isdir(os.path.join(partFolder, name))
+    ]
+    if len(found) == 1:
+      return found[0]
+    return version
 
   @abstractmethod
   def getLinkerFlags(self, qtFolder: str) -> Paths:
