@@ -25,10 +25,13 @@ QAbstractFormBuilder binding of the Qt C++
 #  '_handLayoutDom', '_handLayoutItemDom', '_handSpacerDom',
 #  '_handActionDom', '_handActionGroupDom', '_handActionRefDom',
 #  '_handConnections', '_handCustomWidgets', '_handTabStops',
-#  '_handResources', '_handProperties', '_handProperty', written by hand on
-#  2026-12-21, and kept by hand; see bin/dev_tooling/by_hand.txt. Taken out
-#  by hand on 2026-12-21: '__virtual_left_out__', whose functions, each
-#  giving or taking a Dom class, are now among the virtual functions.
+#  '_handResources', '_handProperties', '_handProperty',
+#  'setResourceBuilder', 'resourceBuilder', 'setTextBuilder', 'textBuilder',
+#  '_setBuilder', '__resource_builder_held__', '__text_builder_held__',
+#  written by hand on 2026-12-21, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-21:
+#  '__virtual_left_out__', whose functions, each giving or taking a Dom
+#  class, are now among the virtual functions.
 from __future__ import annotations
 
 import ctypes
@@ -37,9 +40,10 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, Ugly
 from ..QtGui import QPalette
 from ._dom_children import (
+    domCheckWhole,
     domChild,
     domEmpty,
     domEndLent,
@@ -61,6 +65,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import DomConnections, DomCustomWidgets, DomLayout, DomLayoutItem
   from . import DomProperty, DomResourcePixmap, DomResources, DomSpacer
   from . import DomString, DomTabStops, DomUI, DomWidget
+  from . import QResourceBuilder, QTextBuilder
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -98,6 +103,8 @@ else:
   DomTabStops = WAIT['DomTabStops']
   DomUI = WAIT['DomUI']
   DomWidget = WAIT['DomWidget']
+  QResourceBuilder = WAIT['QResourceBuilder']
+  QTextBuilder = WAIT['QTextBuilder']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -113,7 +120,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractFormBuilder that has a ritual and that
-  Python can call so far, 59 names in all: 'workingDirectory',
+  Python can call so far, 63 names in all: 'workingDirectory',
   'setWorkingDirectory', 'load', 'save', 'errorString', 'addMenuAction',
   'applyPropertyInternally', 'createWidget', 'createLayout', 'createAction',
   'createActionGroup', 'checkProperty', 'reset', 'toolBarAreaMetaEnum';
@@ -132,8 +139,12 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   'saveComboBoxExtraInfo', 'saveButtonExtraInfo', 'saveItemViewExtraInfo',
   'saveResource', 'saveText', 'toVariant', 'toString', 'propertyMap',
   'setupColorGroup', 'saveColorGroup', 'setupBrush', 'saveBrush',
-  'initialize', 'setIconProperty', 'setPixmapProperty', 'domPixmap'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'initialize', 'setIconProperty', 'setPixmapProperty', 'domPixmap'; and,
+  written by hand on 2026-12-21 too, the 4 giving or taking a
+  QResourceBuilder or a QTextBuilder, what the form builder reads and
+  writes the icons, pictures and texts of a form with:
+  'setResourceBuilder', 'resourceBuilder', 'setTextBuilder',
+  'textBuilder'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,11 +155,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  9 of the 82 functions Qt declares: 4 forbidden, the copy and the move,
-  which Qt deletes; 'toolbarAreaFromDOMAttributes', which is private; and
-  'setResourceBuilder', 'resourceBuilder', 'setTextBuilder' and
-  'textBuilder', which give or take a QResourceBuilder or a QTextBuilder,
-  classes cutienator does not have yet.
+  5 of the 82 functions Qt declares: 4 forbidden, the copy and the move,
+  which Qt deletes; and 'toolbarAreaFromDOMAttributes', which is private.
 
   What to expect
   --------------
@@ -186,6 +194,14 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     QLayoutItem then writes one for a QLayout and one for a QSpacerItem
     too, before it, as the dispatch tries them in the order written; each
     may give what 'super().createDom(...)' gives.
+  - A QResourceBuilder or a QTextBuilder handed over by
+    'setResourceBuilder' or 'setTextBuilder' is Qt's from then on, and the
+    form builder holds it; the one Qt deletes for it raises
+    'RuntimeError' from then on.
+  - A Dom object holding a DomProperty, a DomBrush or a DomLayoutItem whose
+    kind names a child 'take...' took out is refused with 'ValueError'
+    before Qt reads it, as Qt reads that child without looking; see
+    '_dom_children.domCheckWhole'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,6 +245,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     str : Optional[DomString]
       The element of the form, which Qt reads for the call alone, or None.
     """
+    domCheckWhole(str, 'toString')
     #  QString QAbstractFormBuilder::toString(const DomString *str)
     return Rituals.callFrom(
         'QtDesigner',
@@ -265,6 +282,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     TypeError
       None or an object of another class in 'properties'.
     """
+    domCheckWhole(properties, 'propertyMap')
     #  QAbstractFormBuilder::DomPropertyHash
     #      QAbstractFormBuilder::propertyMap(const QList<DomProperty *>
     #      &properties)
@@ -313,6 +331,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       The child of 'p'. None where 'p' holds no picture; for an icon Qt
       also writes a warning.
     """
+    domCheckWhole(p, 'domPixmap')
     #  const DomResourcePixmap *QAbstractFormBuilder::domPixmap(const
     #      DomProperty *p)
     address = Rituals.callFrom(
@@ -669,6 +688,12 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  The QResourceBuilder and the QTextBuilder the form builder was handed
+  #  by 'setResourceBuilder' and 'setTextBuilder', held while Qt holds
+  #  them: Qt calls the functions a class of the program wrote anew on
+  #  them (the ledger's P189). Written by hand on 2026-12-21.
+  __resource_builder_held__: Optional[Any] = None
+  __text_builder_held__: Optional[Any] = None
 
   #  Public Variables
 
@@ -1188,6 +1213,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     Optional[QWidget]
       The cute object standing for the window. None when Qt made none.
     """
+    domCheckWhole(ui, 'create')
     #  QWidget *QAbstractFormBuilder::create(DomUI *ui, QWidget
     #      *parentWidget)
     address = self.uglySide.call(
@@ -1225,6 +1251,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       The cute object standing for the widget. None when Qt made none,
       as for a class it does not know.
     """
+    domCheckWhole(ui_widget, 'create')
     #  QWidget *QAbstractFormBuilder::create(DomWidget *ui_widget, QWidget
     #      *parentWidget)
     address = self.uglySide.call(
@@ -1268,6 +1295,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     Optional[QLayout]
       The cute object standing for the layout. None when Qt made none.
     """
+    domCheckWhole(ui_layout, 'create')
     #  QLayout *QAbstractFormBuilder::create(DomLayout *ui_layout, QLayout
     #      *layout, QWidget *parentWidget)
     address = self.uglySide.call(
@@ -1312,6 +1340,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       The cute object standing for the new item, which nothing holds
       until it is added to a layout. None when Qt made none.
     """
+    domCheckWhole(ui_layoutItem, 'create')
     #  QLayoutItem *QAbstractFormBuilder::create(DomLayoutItem
     #      *ui_layoutItem, QLayout *layout, QWidget *parentWidget)
     address = self.uglySide.call(
@@ -1350,6 +1379,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     Optional[QAction]
       The cute object standing for the action. None when Qt made none.
     """
+    domCheckWhole(ui_action, 'create')
     #  QAction *QAbstractFormBuilder::create(DomAction *ui_action, QObject
     #      *parent)
     address = self.uglySide.call(
@@ -1386,6 +1416,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     Optional[QActionGroup]
       The cute object standing for the group. None when Qt made none.
     """
+    domCheckWhole(ui_action_group, 'create')
     #  QActionGroup *QAbstractFormBuilder::create(DomActionGroup
     #      *ui_action_group, QObject *parent)
     address = self.uglySide.call(
@@ -1422,6 +1453,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     parentWidget : Optional[QWidget]
       Its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'loadExtraInfo')
     #  void QAbstractFormBuilder::loadExtraInfo(DomWidget *ui_widget,
     #      QWidget *widget, QWidget *parentWidget)
     self.uglySide.call(
@@ -1460,6 +1492,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     TypeError
       None or an object of another class in 'properties'.
     """
+    domCheckWhole(properties, 'applyProperties')
     #  void QAbstractFormBuilder::applyProperties(QObject *o, const
     #      QList<DomProperty *> &properties)
     listed = self._makePropertyList('applyProperties', properties)
@@ -1497,6 +1530,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     tabStops : Optional[DomTabStops]
       The order of the form, which Qt reads for the call alone, or None.
     """
+    domCheckWhole(tabStops, 'applyTabStops')
     #  void QAbstractFormBuilder::applyTabStops(QWidget *widget, DomTabStops
     #      *tabStops)
     self.uglySide.call(
@@ -1520,6 +1554,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     a0 : Optional[DomCustomWidgets]
       The widgets of the form of no class of Qt, or None.
     """
+    domCheckWhole(a0, 'createCustomWidgets')
     #  void QAbstractFormBuilder::createCustomWidgets(DomCustomWidgets *)
     self.uglySide.call(
         'ritual_own_ZN20QAbstractFormBuilder19createCustomWidgetsEP16DomCu'
@@ -1550,6 +1585,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     a1 : Optional[QWidget]
       The window, or None.
     """
+    domCheckWhole(a0, 'createConnections')
     #  void QAbstractFormBuilder::createConnections(DomConnections *,
     #      QWidget *)
     self.uglySide.call(
@@ -1572,6 +1608,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     a0 : Optional[DomResources]
       The resource files of the form, or None.
     """
+    domCheckWhole(a0, 'createResources')
     #  void QAbstractFormBuilder::createResources(DomResources *)
     self.uglySide.call(
         'ritual_own_ZN20QAbstractFormBuilder15createResourcesEP12DomResour'
@@ -1610,6 +1647,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       False when 'item' holds no widget, layout or spacer, and was not
       added.
     """
+    domCheckWhole(ui_item, 'addItem')
     #  bool QAbstractFormBuilder::addItem(DomLayoutItem *ui_item,
     #      QLayoutItem *item, QLayout *layout)
     return self.uglySide.call(
@@ -1651,6 +1689,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     bool
       Whether Qt took it.
     """
+    domCheckWhole(ui_widget, 'addItem')
     #  bool QAbstractFormBuilder::addItem(DomWidget *ui_widget, QWidget
     #      *widget, QWidget *parentWidget)
     return self.uglySide.call(
@@ -1689,6 +1728,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       and 'int *spacing'. A class of a program writing 'layoutInfo' anew
       gives them back so.
     """
+    domCheckWhole(layout, 'layoutInfo')
     #  void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject
     #      *parent, int *margin, int *spacing)
     margin = ctypes.c_int()
@@ -1727,6 +1767,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ui_parentWidget : Optional[DomWidget]
       The element of its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'saveExtraInfo')
+    domCheckWhole(ui_parentWidget, 'saveExtraInfo')
     #  void QAbstractFormBuilder::saveExtraInfo(QWidget *widget, DomWidget
     #      *ui_widget, DomWidget *ui_parentWidget)
     self.uglySide.call(
@@ -1754,6 +1796,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     widget : QWidget
       The window, which stays the program's own.
     """
+    domCheckWhole(ui, 'saveDom')
     #  void QAbstractFormBuilder::saveDom(DomUI *ui, QWidget *widget)
     self.uglySide.call(
         'ritual_own_ZN20QAbstractFormBuilder7saveDomEP5DomUIP7QWidget',
@@ -1824,6 +1867,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     DomWidget
       A new DomWidget, which Python owns.
     """
+    domCheckWhole(ui_parentWidget, 'createDom')
     #  DomWidget *QAbstractFormBuilder::createDom(QWidget *widget, DomWidget
     #      *ui_parentWidget, bool recursive)
     address = self.uglySide.call(
@@ -1869,6 +1913,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     DomLayout
       A new DomLayout, which Python owns.
     """
+    domCheckWhole(ui_layout, 'createDom')
+    domCheckWhole(ui_parentWidget, 'createDom')
     #  DomLayout *QAbstractFormBuilder::createDom(QLayout *layout, DomLayout
     #      *ui_layout, DomWidget *ui_parentWidget)
     address = self.uglySide.call(
@@ -1913,6 +1959,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     DomSpacer
       A new DomSpacer, which Python owns.
     """
+    domCheckWhole(ui_layout, 'createDom')
+    domCheckWhole(ui_parentWidget, 'createDom')
     #  DomSpacer *QAbstractFormBuilder::createDom(QSpacerItem *spacer,
     #      DomLayout *ui_layout, DomWidget *ui_parentWidget)
     address = self.uglySide.call(
@@ -1958,6 +2006,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     DomLayoutItem
       A new DomLayoutItem, which Python owns.
     """
+    domCheckWhole(ui_layout, 'createDom')
+    domCheckWhole(ui_parentWidget, 'createDom')
     #  DomLayoutItem *QAbstractFormBuilder::createDom(QLayoutItem *item,
     #      DomLayout *ui_layout, DomWidget *ui_parentWidget)
     address = self.uglySide.call(
@@ -2279,6 +2329,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     parentWidget : Optional[QWidget]
       Its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'loadListWidgetExtraInfo')
     #  void QAbstractFormBuilder::loadListWidgetExtraInfo(DomWidget
     #      *ui_widget, QListWidget *listWidget, QWidget *parentWidget)
     self.uglySide.call(
@@ -2313,6 +2364,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     parentWidget : Optional[QWidget]
       Its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'loadTreeWidgetExtraInfo')
     #  void QAbstractFormBuilder::loadTreeWidgetExtraInfo(DomWidget
     #      *ui_widget, QTreeWidget *treeWidget, QWidget *parentWidget)
     self.uglySide.call(
@@ -2348,6 +2400,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     parentWidget : Optional[QWidget]
       Its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'loadTableWidgetExtraInfo')
     #  void QAbstractFormBuilder::loadTableWidgetExtraInfo(DomWidget
     #      *ui_widget, QTableWidget *tableWidget, QWidget *parentWidget)
     self.uglySide.call(
@@ -2382,6 +2435,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     parentWidget : Optional[QWidget]
       Its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'loadComboBoxExtraInfo')
     #  void QAbstractFormBuilder::loadComboBoxExtraInfo(DomWidget
     #      *ui_widget, QComboBox *comboBox, QWidget *parentWidget)
     self.uglySide.call(
@@ -2417,6 +2471,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     parentWidget : Optional[QWidget]
       Its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'loadButtonExtraInfo')
     #  void QAbstractFormBuilder::loadButtonExtraInfo(const DomWidget
     #      *ui_widget, QAbstractButton *button, QWidget *parentWidget)
     self.uglySide.call(
@@ -2451,6 +2506,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     parentWidget : Optional[QWidget]
       Its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'loadItemViewExtraInfo')
     #  void QAbstractFormBuilder::loadItemViewExtraInfo(DomWidget
     #      *ui_widget, QAbstractItemView *itemView, QWidget *parentWidget)
     self.uglySide.call(
@@ -2485,6 +2541,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ui_parentWidget : Optional[DomWidget]
       The element of its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'saveListWidgetExtraInfo')
+    domCheckWhole(ui_parentWidget, 'saveListWidgetExtraInfo')
     #  void QAbstractFormBuilder::saveListWidgetExtraInfo(QListWidget
     #      *widget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
     self.uglySide.call(
@@ -2519,6 +2577,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ui_parentWidget : Optional[DomWidget]
       The element of its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'saveTreeWidgetExtraInfo')
+    domCheckWhole(ui_parentWidget, 'saveTreeWidgetExtraInfo')
     #  void QAbstractFormBuilder::saveTreeWidgetExtraInfo(QTreeWidget
     #      *treeWidget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
     self.uglySide.call(
@@ -2553,6 +2613,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ui_parentWidget : Optional[DomWidget]
       The element of its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'saveTableWidgetExtraInfo')
+    domCheckWhole(ui_parentWidget, 'saveTableWidgetExtraInfo')
     #  void QAbstractFormBuilder::saveTableWidgetExtraInfo(QTableWidget
     #      *tablWidget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
     self.uglySide.call(
@@ -2587,6 +2649,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ui_parentWidget : Optional[DomWidget]
       The element of its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'saveComboBoxExtraInfo')
+    domCheckWhole(ui_parentWidget, 'saveComboBoxExtraInfo')
     #  void QAbstractFormBuilder::saveComboBoxExtraInfo(QComboBox *widget,
     #      DomWidget *ui_widget, DomWidget *ui_parentWidget)
     self.uglySide.call(
@@ -2622,6 +2686,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ui_parentWidget : Optional[DomWidget]
       The element of its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'saveButtonExtraInfo')
+    domCheckWhole(ui_parentWidget, 'saveButtonExtraInfo')
     #  void QAbstractFormBuilder::saveButtonExtraInfo(const QAbstractButton
     #      *widget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
     self.uglySide.call(
@@ -2658,6 +2724,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ui_parentWidget : Optional[DomWidget]
       The element of its parent, or None; Qt reads nothing of it.
     """
+    domCheckWhole(ui_widget, 'saveItemViewExtraInfo')
+    domCheckWhole(ui_parentWidget, 'saveItemViewExtraInfo')
     #  void QAbstractFormBuilder::saveItemViewExtraInfo(const
     #      QAbstractItemView *itemView, DomWidget *ui_widget, DomWidget
     #      *ui_parentWidget)
@@ -2760,6 +2828,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       A new cute QVariant around the copy Qt gave back. Python owns it.
       Empty for a kind of value Qt does not read.
     """
+    domCheckWhole(property, 'toVariant')
     #  QVariant QAbstractFormBuilder::toVariant(const QMetaObject *meta,
     #      DomProperty *property)
     address = self.uglySide.call(
@@ -2794,6 +2863,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     group : DomColorGroup
       The element of the form, which Qt reads for the call alone.
     """
+    domCheckWhole(group, 'setupColorGroup')
     #  void QAbstractFormBuilder::setupColorGroup(QPalette &palette,
     #      QPalette::ColorGroup colorGroup, DomColorGroup *group)
     self.uglySide.call(
@@ -2848,6 +2918,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     QBrush
       A new cute QBrush around the copy Qt gave back. Python owns it.
     """
+    domCheckWhole(brush, 'setupBrush')
     #  QBrush QAbstractFormBuilder::setupBrush(DomBrush *brush)
     address = self.uglySide.call(
         'ritual_cute_q_abstract_form_builder_setupBrush',
@@ -2897,6 +2968,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     ui : DomUI
       The form, which Qt reads for the call alone.
     """
+    domCheckWhole(ui, 'initialize')
     #  void QAbstractFormBuilder::initialize(const DomUI *ui)
     self.uglySide.call(
         'ritual_cute_q_abstract_form_builder_initialize',
@@ -2931,6 +3003,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     TypeError
       'iconPaths' holds other than two 'str'.
     """
+    domCheckWhole(property, 'setIconProperty')
     #  void QAbstractFormBuilder::setIconProperty(DomProperty &, const
     #      IconPaths &) const
     iconPath, qrcPath = self._checkIconPaths('setIconProperty', iconPaths)
@@ -2970,6 +3043,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     TypeError
       'iconPaths' holds other than two 'str'.
     """
+    domCheckWhole(property, 'setPixmapProperty')
     #  void QAbstractFormBuilder::setPixmapProperty(DomProperty &, const
     #      IconPaths &) const
     iconPath, qrcPath = self._checkIconPaths('setPixmapProperty', iconPaths)
@@ -3055,6 +3129,132 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
         'ritual_cute_q_abstract_form_builder_property_list_new',
         ctypes.addressof(array), len(addresses),
     )
+
+  @overload(QResourceBuilder)
+  @overload(NoneType)
+  def setResourceBuilder(self, builder: Optional[QResourceBuilder]) -> None:
+    """
+    Calls Qt's 'void QAbstractFormBuilder::setResourceBuilder(
+    QResourceBuilder *builder)', written by hand on 2026-12-21: the form
+    builder reads and writes the icons and pictures of a form with
+    'builder' from here on. Qt deletes the one it held, whose use ends
+    (RuntimeError from here on), and owns 'builder', which the form
+    builder holds, so that what a class of the program wrote anew in it
+    is there as Qt calls it. Handed the one it holds, Qt does nothing.
+
+    Parameters
+    ----------
+
+    builder : QResourceBuilder
+      The program's own: a new one, or one no form builder holds.
+
+    Raises
+    ------
+
+    TypeError
+      'builder' is None: Qt reads the one it holds without looking.
+
+    ValueError
+      'builder' is not the program's own: a form builder holds it, which
+      deletes it as it goes or as it is handed another.
+    """
+    #  void QAbstractFormBuilder::setResourceBuilder(QResourceBuilder
+    #      *builder)
+    from . import QResourceBuilder
+    self._setBuilder('setResourceBuilder', builder, QResourceBuilder)
+    self.__resource_builder_held__ = builder
+
+  def resourceBuilder(self) -> QResourceBuilder:
+    """
+    Calls Qt's 'QResourceBuilder *QAbstractFormBuilder::resourceBuilder()
+    const', written by hand on 2026-12-21: what the form builder reads and
+    writes the icons and pictures of a form with. The one a program handed
+    it by 'setResourceBuilder' comes back as itself; else the one Qt made
+    with the form builder, which Qt owns, and deletes as another takes its
+    place.
+    """
+    #  QResourceBuilder *QAbstractFormBuilder::resourceBuilder() const
+    address = self.uglySide.call(
+        'ritual_cute_q_abstract_form_builder_resourceBuilder')
+    from . import QResourceBuilder
+    return QResourceBuilder._cuteAt(address)
+
+  @overload(QTextBuilder)
+  @overload(NoneType)
+  def setTextBuilder(self, builder: Optional[QTextBuilder]) -> None:
+    """
+    Calls Qt's 'void QAbstractFormBuilder::setTextBuilder(QTextBuilder
+    *builder)', written by hand on 2026-12-21: the form builder reads and
+    writes the texts of a form with 'builder' from here on. Qt deletes the
+    one it held, whose use ends (RuntimeError from here on), and owns
+    'builder', which the form builder holds, so that what a class of the
+    program wrote anew in it is there as Qt calls it. Handed the one it
+    holds, Qt does nothing.
+
+    Parameters
+    ----------
+
+    builder : QTextBuilder
+      The program's own: a new one, or one no form builder holds.
+
+    Raises
+    ------
+
+    TypeError
+      'builder' is None: Qt reads the one it holds without looking.
+
+    ValueError
+      'builder' is not the program's own: a form builder holds it, which
+      deletes it as it goes or as it is handed another.
+    """
+    #  void QAbstractFormBuilder::setTextBuilder(QTextBuilder *builder)
+    from . import QTextBuilder
+    self._setBuilder('setTextBuilder', builder, QTextBuilder)
+    self.__text_builder_held__ = builder
+
+  def textBuilder(self) -> QTextBuilder:
+    """
+    Calls Qt's 'QTextBuilder *QAbstractFormBuilder::textBuilder() const',
+    written by hand on 2026-12-21: what the form builder reads and writes
+    the texts of a form with. The one a program handed it by
+    'setTextBuilder' comes back as itself; else the one Qt made with the
+    form builder, which Qt owns, and deletes as another takes its place.
+    """
+    #  QTextBuilder *QAbstractFormBuilder::textBuilder() const
+    address = self.uglySide.call(
+        'ritual_cute_q_abstract_form_builder_textBuilder')
+    from . import QTextBuilder
+    return QTextBuilder._cuteAt(address)
+
+  def _setBuilder(self, function: str, builder: Any, cls: type) -> None:
+    """
+    Hands Qt the QResourceBuilder or QTextBuilder 'builder' by the setter
+    'function', 'setResourceBuilder' or 'setTextBuilder', checked first,
+    and ends the use of the cute object of the one Qt deletes for it.
+    Written by hand on 2026-12-21.
+    """
+    name = cls.__name__
+    if builder is None:
+      infoSpec = """'%s' takes a %s, not None: Qt reads the one it holds
+      without looking, at every form it reads or writes."""
+      raise TypeError(' '.join((infoSpec % (function, name)).split()))
+    stem = 'ritual_cute_q_abstract_form_builder_%s'
+    getter = function[3].lower() + function[4:]
+    held = self.uglySide.call(stem % getter)
+    if builder.uglySide.getAddress() == held:
+      return
+    if not builder.uglySide.isOwned():
+      infoSpec = """'%s' takes a %s that is the program's own, as a new
+      one. This one a form builder holds, which deletes it as it goes or
+      as it is handed another: handed to this one too, it would be
+      deleted twice."""
+      raise ValueError(' '.join((infoSpec % (function, name)).split()))
+    old = Ugly.sideAt(held)
+    self.uglySide.call(stem % function, self._addressOf(builder))
+    if isinstance(old, cls) and not old.uglySide.isEmptied():
+      reason = """Qt deleted it: '%s' of the form builder holding it was
+      handed another""" % function
+      old._endLoan(' '.join(reason.split()))
 
   #  The functions C++ calls in the place of a function of the program,
   #  each named in '__virtual_turns__', written by hand on 2026-12-21.

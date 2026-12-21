@@ -18,6 +18,13 @@ A Dom object Qt hands a function of a program, as the DomWidget of
 the tree it read as 'load' ends. What is read of it ends with the call,
 and so does what the program put in it; see 'domAdopt'. One the program
 gives back for Qt to keep is Qt's from then on; see 'domHandBack'.
+
+A DomProperty, a DomBrush and a DomLayoutItem hold one child of those
+they may hold, which their kind names. 'take...' takes it out and leaves
+the kind naming it, and Qt reads the child the kind names without
+looking: such a node is noted as it loses its child, and a tree holding
+it is refused before Qt reads it; see 'domCheckWhole'. Out of a tree Qt
+lent for a call that child is not taken at all; see 'domCheckTake'.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -361,3 +368,109 @@ def domEndLent(lent: Iterable[Any], function: str) -> None:
     if one is None or one.uglySide.isEmptied():
       continue
     one._endLoan("Qt lent it to '%s' for that call alone" % function)
+
+
+#  The nodes of a class with a kind, a DomProperty, a DomBrush or a
+#  DomLayoutItem, out of which 'take...' took the child the kind names:
+#  each may name a child it holds no more; see 'domNoteTaken'. Written by
+#  hand on 2026-12-21.
+_TAKEN_FROM = []  # type: List[Any]
+
+
+def _kindName(node: Any) -> Optional[str]:
+  """The name of the element the kind of 'node' names, where that is an
+  element holding a child, as 'IconSet'; else None, as for 'Bool'."""
+  name = node.kind().name
+  return name if name in type(node).__dom_elements__ else None
+
+
+def _isHollow(node: Any) -> bool:
+  """Says whether the kind of 'node' names an element holding a child
+  that is not there: 'take...' took it out, and Qt's 'clear', which would
+  name no element again, is private."""
+  name = _kindName(node)
+  if name is None:
+    return False
+  return getattr(node, 'element%s' % name)() is None
+
+
+def domCheckTake(node: Any, element: str, function: str) -> None:
+  """
+  Refuses, before Qt, to take the child of a node with a kind out of a
+  tree Qt lent for a call, where the kind names that child: Qt goes on
+  reading the tree after the call, and reads the child the kind names
+  without looking, through nothing. A node of the program's own may lose
+  it; see 'domNoteTaken'.
+
+  Raises
+  ------
+
+  ValueError
+    Qt lent 'node', and its kind names 'element'.
+  """
+  if node.__members_read__ is None or _kindName(node) != element:
+    return
+  infoSpec = """'%s.%s' would take the child its kind names out of a %s
+  Qt lent for a call: Qt reads the tree on after the call, and that child
+  without looking, through nothing."""
+  name = type(node).__name__
+  info = infoSpec % (name, function, name)
+  raise ValueError(' '.join(info.split()))
+
+
+def domNoteTaken(node: Any, address: Optional[int]) -> None:
+  """
+  Notes a node with a kind out of which 'take...' took a child, where it
+  took one, as its kind then names a child it holds no more; see
+  'domCheckWhole'. Those Qt has deleted since are let go of.
+  """
+  _TAKEN_FROM[:] = [
+      one for one in _TAKEN_FROM
+      if one.__ugly_side__ is not None and not one.__ugly_side__.isEmptied()]
+  if address and not any(one is node for one in _TAKEN_FROM):
+    _TAKEN_FROM.append(node)
+
+
+def domCheckWhole(root: Any, function: str) -> None:
+  """
+  Refuses, before Qt reads it, a Dom object holding a node whose kind
+  names a child it holds no more, as a DomProperty of the kind 'IconSet'
+  whose DomResourceIcon 'takeElementIconSet' took out: Qt reads the child
+  the kind names without looking, through nothing, and the program ends.
+  Every cute function handing Qt a Dom object calls this first; a list or
+  a tuple is checked one by one, and None passes. Only the nodes noted by
+  'domNoteTaken' are asked, each as it is now: one given a child again,
+  or deleted, is let go of.
+
+  Raises
+  ------
+
+  ValueError
+    'root' is such a node, or holds one.
+  """
+  if not _TAKEN_FROM or root is None:
+    return
+  if isinstance(root, (list, tuple)):
+    for one in root:
+      domCheckWhole(one, function)
+    return
+  for node in [*_TAKEN_FROM]:
+    ugly = node.__ugly_side__
+    if ugly is None or ugly.isEmptied() or not _isHollow(node):
+      _TAKEN_FROM[:] = [one for one in _TAKEN_FROM if one is not node]
+      continue
+    held = node
+    while held is not None and held is not root:
+      held = held.__held_inside__
+    if held is None:
+      continue
+    name, kind = type(node).__name__, _kindName(node)
+    where = 'a %s' % name
+    if node is not root:
+      where = 'a %s holding a %s' % (type(root).__name__, name)
+    infoSpec = """'%s' was handed %s of the kind '%s', which holds no
+    %s: 'takeElement%s' took it out, and Qt reads the child the kind
+    names without looking, through nothing. Give it one with
+    'setElement%s' first."""
+    info = infoSpec % (function, where, kind, kind, kind, kind)
+    raise ValueError(' '.join(info.split()))

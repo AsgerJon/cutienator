@@ -16,6 +16,7 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, MetaCute, CuteNum, WAIT
 from ..occult import Rituals
 from ._dom_children import domCheck, domAdopt, domEmpty, domChild
+from ._dom_children import domCheckTake, domNoteTaken
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import List, Optional, Sequence, Union
@@ -51,8 +52,12 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
   child it replaces, as 'clear...' and 'read' do, and its cute objects then
   raise RuntimeError, where C++ would read freed memory. A setter takes a
   child the program owns, and this one owns it from there on; 'take...'
-  gives it back to the program. It holds one element of those it may hold,
-  which 'kind' names: setting one deletes every other.
+  gives it back to the program. It holds one element of those it
+  may hold, which 'kind' names: setting one deletes every other.
+  'take...' leaves 'kind' naming the child it took, and Qt reads the child
+  'kind' names without looking: a Dom object holding such a node is
+  refused before Qt reads it, and out of one Qt lent for a call that child
+  is not taken; see '_dom_children.domCheckWhole'.
   """
 
   __qt_class__ = 'DomBrush'
@@ -187,8 +192,10 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomColor
+    domCheckTake(self, 'Color', 'takeElementColor')
     address = self.uglySide.call('ritual_cute_dom_brush_takeElementColor')
     domEmpty(self, ('Color',), 'taken out by \'takeElementColor\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomColor._cuteOwning(address)
@@ -253,8 +260,10 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomProperty
+    domCheckTake(self, 'Texture', 'takeElementTexture')
     address = self.uglySide.call('ritual_cute_dom_brush_takeElementTexture')
     domEmpty(self, ('Texture',), 'taken out by \'takeElementTexture\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomProperty._cuteOwning(address)
@@ -322,8 +331,10 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomGradient
+    domCheckTake(self, 'Gradient', 'takeElementGradient')
     address = self.uglySide.call('ritual_cute_dom_brush_takeElementGradient')
     domEmpty(self, ('Gradient',), 'taken out by \'takeElementGradient\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomGradient._cuteOwning(address)

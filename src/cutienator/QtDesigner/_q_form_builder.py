@@ -16,6 +16,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ._dom_children import domCheckWhole
 from ..QtCore import QList, QStringList
 from . import QAbstractFormBuilder
 
@@ -448,6 +449,7 @@ class QFormBuilder(QAbstractFormBuilder):
     Optional[QWidget]
       The cute object standing for the window. None when Qt made none.
     """
+    domCheckWhole(ui, 'create')
     #  QWidget *QFormBuilder::create(DomUI *ui, QWidget *parentWidget)
     address = self.uglySide.call(
         'ritual_own_ZN12QFormBuilder6createEP5DomUIP7QWidget',
@@ -484,6 +486,7 @@ class QFormBuilder(QAbstractFormBuilder):
     Optional[QWidget]
       The cute object standing for the widget. None when Qt made none.
     """
+    domCheckWhole(ui_widget, 'create')
     #  QWidget *QFormBuilder::create(DomWidget *ui_widget, QWidget
     #      *parentWidget)
     address = self.uglySide.call(
@@ -526,6 +529,7 @@ class QFormBuilder(QAbstractFormBuilder):
     Optional[QLayout]
       The cute object standing for the layout. None when Qt made none.
     """
+    domCheckWhole(ui_layout, 'create')
     #  QLayout *QFormBuilder::create(DomLayout *ui_layout, QLayout *layout,
     #      QWidget *parentWidget)
     address = self.uglySide.call(
@@ -569,6 +573,7 @@ class QFormBuilder(QAbstractFormBuilder):
       The cute object standing for the new item, which nothing holds
       until it is added to a layout. None when Qt made none.
     """
+    domCheckWhole(ui_layoutItem, 'create')
     #  QLayoutItem *QFormBuilder::create(DomLayoutItem *ui_layoutItem,
     #      QLayout *layout, QWidget *parentWidget)
     address = self.uglySide.call(
@@ -607,6 +612,7 @@ class QFormBuilder(QAbstractFormBuilder):
     Optional[QAction]
       The cute object standing for the action. None when Qt made none.
     """
+    domCheckWhole(ui_action, 'create')
     #  QAction *QFormBuilder::create(DomAction *ui_action, QObject *parent)
     address = self.uglySide.call(
         'ritual_own_ZN12QFormBuilder6createEP9DomActionP7QObject',
@@ -643,6 +649,7 @@ class QFormBuilder(QAbstractFormBuilder):
     Optional[QActionGroup]
       The cute object standing for the group. None when Qt made none.
     """
+    domCheckWhole(ui_action_group, 'create')
     #  QActionGroup *QFormBuilder::create(DomActionGroup *ui_action_group,
     #      QObject *parent)
     address = self.uglySide.call(
@@ -684,6 +691,7 @@ class QFormBuilder(QAbstractFormBuilder):
     TypeError
       'widget' is None, and 'connections' is not.
     """
+    domCheckWhole(connections, 'createConnections')
     #  void QFormBuilder::createConnections(DomConnections *connections,
     #      QWidget *widget)
     if connections is not None and widget is None:
@@ -728,6 +736,7 @@ class QFormBuilder(QAbstractFormBuilder):
       False when 'item' holds no widget, layout or spacer, and was not
       added.
     """
+    domCheckWhole(ui_item, 'addItem')
     #  bool QFormBuilder::addItem(DomLayoutItem *ui_item, QLayoutItem *item,
     #      QLayout *layout)
     return self.uglySide.call(
@@ -769,6 +778,7 @@ class QFormBuilder(QAbstractFormBuilder):
     bool
       Whether Qt took it.
     """
+    domCheckWhole(ui_widget, 'addItem')
     #  bool QFormBuilder::addItem(DomWidget *ui_widget, QWidget *widget,
     #      QWidget *parentWidget)
     return self.uglySide.call(
@@ -805,6 +815,7 @@ class QFormBuilder(QAbstractFormBuilder):
     TypeError
       None or an object of another class in 'properties'.
     """
+    domCheckWhole(properties, 'applyProperties')
     #  void QFormBuilder::applyProperties(QObject *o, const
     #      QList<DomProperty *> &properties)
     listed = self._makePropertyList('applyProperties', properties)

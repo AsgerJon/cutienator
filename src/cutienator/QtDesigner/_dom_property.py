@@ -16,6 +16,7 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, MetaCute, CuteNum, WAIT
 from ..occult import Rituals
 from ._dom_children import domCheck, domAdopt, domEmpty, domChild
+from ._dom_children import domCheckTake, domNoteTaken
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import List, Optional, Sequence, Union
@@ -89,6 +90,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
   takes a child the program owns, and this one owns it from there on;
   'take...' gives it back to the program. It holds one element of those it
   may hold, which 'kind' names: setting one deletes every other.
+  'take...' leaves 'kind' naming the child it took, and Qt reads the child
+  'kind' names without looking: a Dom object holding such a node is
+  refused before Qt reads it, and out of one Qt lent for a call that child
+  is not taken; see '_dom_children.domCheckWhole'.
   """
 
   __qt_class__ = 'DomProperty'
@@ -296,8 +301,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomColor
+    domCheckTake(self, 'Color', 'takeElementColor')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementColor')
     domEmpty(self, ('Color',), 'taken out by \'takeElementColor\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomColor._cuteOwning(address)
@@ -424,8 +431,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomFont
+    domCheckTake(self, 'Font', 'takeElementFont')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementFont')
     domEmpty(self, ('Font',), 'taken out by \'takeElementFont\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomFont._cuteOwning(address)
@@ -490,9 +499,11 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomResourceIcon
+    domCheckTake(self, 'IconSet', 'takeElementIconSet')
     address = self.uglySide.call(
         'ritual_cute_dom_property_takeElementIconSet')
     domEmpty(self, ('IconSet',), 'taken out by \'takeElementIconSet\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomResourceIcon._cuteOwning(address)
@@ -560,9 +571,11 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomResourcePixmap
+    domCheckTake(self, 'Pixmap', 'takeElementPixmap')
     address = self.uglySide.call(
         'ritual_cute_dom_property_takeElementPixmap')
     domEmpty(self, ('Pixmap',), 'taken out by \'takeElementPixmap\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomResourcePixmap._cuteOwning(address)
@@ -627,9 +640,11 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomPalette
+    domCheckTake(self, 'Palette', 'takeElementPalette')
     address = self.uglySide.call(
         'ritual_cute_dom_property_takeElementPalette')
     domEmpty(self, ('Palette',), 'taken out by \'takeElementPalette\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomPalette._cuteOwning(address)
@@ -697,8 +712,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomPoint
+    domCheckTake(self, 'Point', 'takeElementPoint')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementPoint')
     domEmpty(self, ('Point',), 'taken out by \'takeElementPoint\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomPoint._cuteOwning(address)
@@ -763,8 +780,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomRect
+    domCheckTake(self, 'Rect', 'takeElementRect')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementRect')
     domEmpty(self, ('Rect',), 'taken out by \'takeElementRect\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomRect._cuteOwning(address)
@@ -843,9 +862,11 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomLocale
+    domCheckTake(self, 'Locale', 'takeElementLocale')
     address = self.uglySide.call(
         'ritual_cute_dom_property_takeElementLocale')
     domEmpty(self, ('Locale',), 'taken out by \'takeElementLocale\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomLocale._cuteOwning(address)
@@ -911,9 +932,11 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomSizePolicy
+    domCheckTake(self, 'SizePolicy', 'takeElementSizePolicy')
     address = self.uglySide.call(
         'ritual_cute_dom_property_takeElementSizePolicy')
     domEmpty(self, ('SizePolicy',), 'taken out by \'takeElementSizePolicy\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomSizePolicy._cuteOwning(address)
@@ -981,8 +1004,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomSize
+    domCheckTake(self, 'Size', 'takeElementSize')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementSize')
     domEmpty(self, ('Size',), 'taken out by \'takeElementSize\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomSize._cuteOwning(address)
@@ -1047,9 +1072,11 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomString
+    domCheckTake(self, 'String', 'takeElementString')
     address = self.uglySide.call(
         'ritual_cute_dom_property_takeElementString')
     domEmpty(self, ('String',), 'taken out by \'takeElementString\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomString._cuteOwning(address)
@@ -1115,9 +1142,11 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomStringList
+    domCheckTake(self, 'StringList', 'takeElementStringList')
     address = self.uglySide.call(
         'ritual_cute_dom_property_takeElementStringList')
     domEmpty(self, ('StringList',), 'taken out by \'takeElementStringList\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomStringList._cuteOwning(address)
@@ -1227,8 +1256,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomDate
+    domCheckTake(self, 'Date', 'takeElementDate')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementDate')
     domEmpty(self, ('Date',), 'taken out by \'takeElementDate\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomDate._cuteOwning(address)
@@ -1293,8 +1324,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomTime
+    domCheckTake(self, 'Time', 'takeElementTime')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementTime')
     domEmpty(self, ('Time',), 'taken out by \'takeElementTime\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomTime._cuteOwning(address)
@@ -1359,9 +1392,11 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomDateTime
+    domCheckTake(self, 'DateTime', 'takeElementDateTime')
     address = self.uglySide.call(
         'ritual_cute_dom_property_takeElementDateTime')
     domEmpty(self, ('DateTime',), 'taken out by \'takeElementDateTime\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomDateTime._cuteOwning(address)
@@ -1429,9 +1464,11 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomPointF
+    domCheckTake(self, 'PointF', 'takeElementPointF')
     address = self.uglySide.call(
         'ritual_cute_dom_property_takeElementPointF')
     domEmpty(self, ('PointF',), 'taken out by \'takeElementPointF\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomPointF._cuteOwning(address)
@@ -1496,8 +1533,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomRectF
+    domCheckTake(self, 'RectF', 'takeElementRectF')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementRectF')
     domEmpty(self, ('RectF',), 'taken out by \'takeElementRectF\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomRectF._cuteOwning(address)
@@ -1562,8 +1601,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomSizeF
+    domCheckTake(self, 'SizeF', 'takeElementSizeF')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementSizeF')
     domEmpty(self, ('SizeF',), 'taken out by \'takeElementSizeF\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomSizeF._cuteOwning(address)
@@ -1645,8 +1686,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomChar
+    domCheckTake(self, 'Char', 'takeElementChar')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementChar')
     domEmpty(self, ('Char',), 'taken out by \'takeElementChar\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomChar._cuteOwning(address)
@@ -1711,8 +1754,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomUrl
+    domCheckTake(self, 'Url', 'takeElementUrl')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementUrl')
     domEmpty(self, ('Url',), 'taken out by \'takeElementUrl\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomUrl._cuteOwning(address)
@@ -1808,8 +1853,10 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomBrush
+    domCheckTake(self, 'Brush', 'takeElementBrush')
     address = self.uglySide.call('ritual_cute_dom_property_takeElementBrush')
     domEmpty(self, ('Brush',), 'taken out by \'takeElementBrush\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomBrush._cuteOwning(address)

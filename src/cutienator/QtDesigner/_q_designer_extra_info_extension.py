@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ._dom_children import domCheckWhole
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -366,6 +367,7 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       QDesignerExtraInfoExtension, as 'super().saveUiExtraInfo(...)': Qt has
       no 'saveUiExtraInfo' of its own to run.
     """
+    domCheckWhole(ui, 'saveUiExtraInfo')
     #  bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI *ui)
     if self.uglySide.isOurs():
       infoSpec = """
@@ -411,6 +413,7 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       QDesignerExtraInfoExtension, as 'super().loadUiExtraInfo(...)': Qt has
       no 'loadUiExtraInfo' of its own to run.
     """
+    domCheckWhole(ui, 'loadUiExtraInfo')
     #  bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI *ui)
     if self.uglySide.isOurs():
       infoSpec = """
@@ -457,6 +460,7 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       QDesignerExtraInfoExtension, as 'super().saveWidgetExtraInfo(...)': Qt
       has no 'saveWidgetExtraInfo' of its own to run.
     """
+    domCheckWhole(ui_widget, 'saveWidgetExtraInfo')
     #  bool QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget
     #      *ui_widget)
     if self.uglySide.isOurs():
@@ -505,6 +509,7 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
       QDesignerExtraInfoExtension, as 'super().loadWidgetExtraInfo(...)': Qt
       has no 'loadWidgetExtraInfo' of its own to run.
     """
+    domCheckWhole(ui_widget, 'loadWidgetExtraInfo')
     #  bool QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget
     #      *ui_widget)
     if self.uglySide.isOurs():

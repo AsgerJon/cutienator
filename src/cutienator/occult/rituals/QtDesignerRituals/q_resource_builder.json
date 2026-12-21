@@ -1,0 +1,53 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21 (his order of 2026-12-14): the",
+    "sigils of the rituals of QResourceBuilder, of Qt Designer's",
+    "private header 'resourcebuilder_p.h'; see the ritual file and",
+    "bin/dev_tooling/by_hand.txt."
+  ],
+  "sigils": {
+    "ritual_cute_q_resource_builder_new": ["address"],
+    "ritual_cute_q_resource_builder_copy": ["address", "address"],
+    "ritual_cute_q_resource_builder_delete": ["nothing", "address"],
+    "ritual_cute_q_resource_builder_take": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QResourceBuilder": ["address"],
+    "ritual_cute_q_resource_builder_loadResource": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_own_loadResource": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_toNativeValue": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_own_toNativeValue": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_saveResource": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_own_saveResource": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_isResourceProperty": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_own_isResourceProperty": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_isResourceType": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_own_isResourceType": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_q_resource_builder_themeIconNames": ["address"],
+    "ritual_cute_q_resource_builder_themeIconIndex": ["int", "text"],
+    "ritual_cute_q_resource_builder_fullyQualifiedThemeIconName": [
+      "text", "int"
+    ],
+    "ritual_cute_q_resource_builder_iconStateFlags": ["int", "address"]
+  }
+}

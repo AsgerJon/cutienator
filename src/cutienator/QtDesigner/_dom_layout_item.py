@@ -16,6 +16,7 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, MetaCute, CuteNum, WAIT
 from ..occult import Rituals
 from ._dom_children import domCheck, domAdopt, domEmpty, domChild
+from ._dom_children import domCheckTake, domNoteTaken
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import List, Optional, Sequence, Union
@@ -53,6 +54,10 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
   takes a child the program owns, and this one owns it from there on;
   'take...' gives it back to the program. It holds one element of those it
   may hold, which 'kind' names: setting one deletes every other.
+  'take...' leaves 'kind' naming the child it took, and Qt reads the child
+  'kind' names without looking: a Dom object holding such a node is
+  refused before Qt reads it, and out of one Qt lent for a call that child
+  is not taken; see '_dom_children.domCheckWhole'.
   """
 
   __qt_class__ = 'DomLayoutItem'
@@ -293,9 +298,11 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomWidget
+    domCheckTake(self, 'Widget', 'takeElementWidget')
     address = self.uglySide.call(
         'ritual_cute_dom_layout_item_takeElementWidget')
     domEmpty(self, ('Widget',), 'taken out by \'takeElementWidget\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomWidget._cuteOwning(address)
@@ -360,9 +367,11 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomLayout
+    domCheckTake(self, 'Layout', 'takeElementLayout')
     address = self.uglySide.call(
         'ritual_cute_dom_layout_item_takeElementLayout')
     domEmpty(self, ('Layout',), 'taken out by \'takeElementLayout\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomLayout._cuteOwning(address)
@@ -427,9 +436,11 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
       The child, or None.
     """
     from . import DomSpacer
+    domCheckTake(self, 'Spacer', 'takeElementSpacer')
     address = self.uglySide.call(
         'ritual_cute_dom_layout_item_takeElementSpacer')
     domEmpty(self, ('Spacer',), 'taken out by \'takeElementSpacer\'')
+    domNoteTaken(self, address)
     if not address:
       return None
     return DomSpacer._cuteOwning(address)

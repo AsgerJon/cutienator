@@ -73,6 +73,12 @@ struct OwnQAbstractFormBuilder : QAbstractFormBuilder {
   using QAbstractFormBuilder::setIconProperty;
   using QAbstractFormBuilder::setPixmapProperty;
   using QAbstractFormBuilder::domPixmap;
+  //  Written by hand on 2026-12-21: the four giving or taking a
+  //  QResourceBuilder or a QTextBuilder.
+  using QAbstractFormBuilder::setResourceBuilder;
+  using QAbstractFormBuilder::resourceBuilder;
+  using QAbstractFormBuilder::setTextBuilder;
+  using QAbstractFormBuilder::textBuilder;
 };
 
 //  A QAbstractFormBuilder that Python can take functions over in. Every QAbstractFormBuilder
@@ -1747,4 +1753,38 @@ extern "C" Q_DECL_EXPORT
 const DomResourcePixmap *ritual_cute_q_abstract_form_builder_domPixmap(
     const DomProperty *p) {
   return OwnQAbstractFormBuilder::domPixmap(p);
+}
+
+//  void QAbstractFormBuilder::setResourceBuilder(QResourceBuilder *builder):
+//      Qt deletes the one it held, and owns this one from here on
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_setResourceBuilder(
+    QAbstractFormBuilder *self,
+    QResourceBuilder *builder) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::setResourceBuilder(
+      builder);
+}
+
+//  QResourceBuilder *QAbstractFormBuilder::resourceBuilder() const
+extern "C" Q_DECL_EXPORT
+QResourceBuilder *ritual_cute_q_abstract_form_builder_resourceBuilder(
+    const QAbstractFormBuilder *self) {
+  return static_cast<const OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::resourceBuilder();
+}
+
+//  void QAbstractFormBuilder::setTextBuilder(QTextBuilder *builder): Qt
+//      deletes the one it held, and owns this one from here on
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_setTextBuilder(
+    QAbstractFormBuilder *self,
+    QTextBuilder *builder) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::setTextBuilder(
+      builder);
+}
+
+//  QTextBuilder *QAbstractFormBuilder::textBuilder() const
+extern "C" Q_DECL_EXPORT
+QTextBuilder *ritual_cute_q_abstract_form_builder_textBuilder(
+    const QAbstractFormBuilder *self) {
+  return static_cast<const OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::textBuilder();
 }

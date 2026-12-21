@@ -3356,6 +3356,38 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-21, 10:35: QResourceBuilder and QTextBuilder of Qt Designer
+  (private headers 'resourcebuilder_p.h' and 'textbuilder_p.h'), which a
+  program makes and QAbstractFormBuilder's 'resourceBuilder' and
+  'textBuilder' hand out (his order of 2026-12-14, no word needed). This
+  sets right the Log of 02:48, which counted them private: a class of a
+  program built on QFormBuilder is handed them, and a program can make
+  one. A class file and a ritual file each, by hand, with a Cute++ class:
+  a class of a program writes anew 'loadResource', 'toNativeValue',
+  'saveResource', 'isResourceProperty', 'isResourceType', 'loadText',
+  'saveText', and Qt calls them as 'load' and 'save' run (a DomProperty
+  Qt hands is lent for the call; the one 'saveResource' or 'saveText'
+  gives is Qt's, None says none). The four functions of
+  QAbstractFormBuilder giving and taking them, the last it lacked but for
+  the 4 Qt deletes and the private 'toolbarAreaFromDOMAttributes', are
+  written: Qt deletes the builder it held, whose cute object ends
+  (RuntimeError), and owns the one handed, which the form builder holds,
+  so that a builder of a program nothing else names is still there as Qt
+  calls it (P189 by hand, his word of 2026-12-20); None and one another
+  form builder holds (deleted twice) are refused. Found on the way, a
+  fault of my Dom classes of 590a51615: 'take...' of a DomProperty, a
+  DomBrush or a DomLayoutItem leaves the kind naming the child it took,
+  Qt reads that child without looking, and Qt's 'clear' that would mend
+  it is private; 'loadText' of one ended the program (1 of 1, signal 11).
+  Now such a node is noted as it loses its child, and every cute function
+  handing Qt a Dom object (68 calls in 58 functions of the form builders
+  and two interfaces, besides the new ones) refuses one holding it first
+  (_dom_children.domCheckWhole, ValueError); out of a Dom object Qt lent
+  for a call, that child is not taken. Summon of QtDesigner: 101 of 101
+  ritual files, 2,121 rituals (2,087 before), none lost. Test
+  tests/test_ledger_form_builder_resource_text.py, 6 tests OK; 11 other
+  test files of QtDesigner and of by_hand.txt OK.
+
 - 2026-12-21, 05:47: the functions giving or taking a Dom class, after
   the Dom classes (his order of 2026-12-14, no word needed): every one of
   QAbstractFormBuilder, QFormBuilder, QDesignerExtraInfoExtension,

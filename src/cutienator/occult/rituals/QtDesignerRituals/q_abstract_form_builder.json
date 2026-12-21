@@ -263,6 +263,18 @@
     "ritual_cute_q_abstract_form_builder_setPixmapProperty": [
       "nothing", "address", "address", "text", "text"
     ],
-    "ritual_cute_q_abstract_form_builder_domPixmap": ["address", "address"]
+    "ritual_cute_q_abstract_form_builder_domPixmap": ["address", "address"],
+    "ritual_cute_q_abstract_form_builder_setResourceBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_resourceBuilder": [
+      "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_setTextBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_textBuilder": [
+      "address", "address"
+    ]
   }
 }

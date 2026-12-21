@@ -10,8 +10,9 @@ program pays for the classes it uses.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
-#  The Dom classes of 'ui4_p.h' written into it by hand on 2026-12-21,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  The Dom classes of 'ui4_p.h', and QResourceBuilder and QTextBuilder,
+#  written into it by hand on 2026-12-21, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import importlib
@@ -55,6 +56,8 @@ __all__ = (
     'QDesignerNewFormWidgetInterface',
     'QAbstractFormBuilder',
     'QFormBuilder',
+    'QResourceBuilder',
+    'QTextBuilder',
     'DomAction',
     'DomActionGroup',
     'DomActionRef',
@@ -175,6 +178,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
       QDesignerNewFormWidgetInterface)
   from ._q_abstract_form_builder import QAbstractFormBuilder
   from ._q_form_builder import QFormBuilder
+  from ._q_resource_builder import QResourceBuilder
+  from ._q_text_builder import QTextBuilder
   from ._dom_action import DomAction
   from ._dom_action_group import DomActionGroup
   from ._dom_action_ref import DomActionRef
@@ -295,6 +300,8 @@ else:
           '_q_designer_new_form_widget_interface',
       'QAbstractFormBuilder': '_q_abstract_form_builder',
       'QFormBuilder': '_q_form_builder',
+      'QResourceBuilder': '_q_resource_builder',
+      'QTextBuilder': '_q_text_builder',
       'DomAction': '_dom_action',
       'DomActionGroup': '_dom_action_group',
       'DomActionRef': '_dom_action_ref',
@@ -385,6 +392,8 @@ else:
           'DomLayoutItem.Kind',
       ('_dom_property', 'DomProperty.Kind'):
           'DomProperty.Kind',
+      ('_q_resource_builder', 'QResourceBuilder.IconStateFlags'):
+          'QResourceBuilder.IconStateFlags',
   }
 
 

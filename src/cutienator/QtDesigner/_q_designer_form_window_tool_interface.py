@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
+from ._dom_children import domCheckWhole
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -632,6 +633,7 @@ class QDesignerFormWindowToolInterface(QObject):
     a1 : QWidget
       The window, which stays the program's own.
     """
+    domCheckWhole(a0, 'saveToDom')
     #  void QDesignerFormWindowToolInterface::saveToDom(DomUI *a0, QWidget
     #      *a1)
     ritual = (
@@ -664,6 +666,7 @@ class QDesignerFormWindowToolInterface(QObject):
     a1 : QWidget
       The window, which stays the program's own.
     """
+    domCheckWhole(a0, 'loadFromDom')
     #  void QDesignerFormWindowToolInterface::loadFromDom(DomUI *a0, QWidget
     #      *a1)
     ritual = (
