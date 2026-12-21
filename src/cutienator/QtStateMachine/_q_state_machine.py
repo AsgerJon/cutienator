@@ -7,7 +7,8 @@ QStateMachine binding of the Qt C++
 #  QtStateMachine/qstatemachine.h, Qt 6.12.0. Changes made here are lost,
 #  save 'bindableAnimated', 'bindableErrorString',
 #  'bindableGlobalRestorePolicy', 'started', 'stopped', written by hand on
-#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-04, and 'postEvent', 'postDelayedEvent', written by hand on
+#  2026-12-21, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, Signal, WAIT
+from ..cute import CuteMixin, CuteNum, PostedEvents, Signal, WAIT
 from ..occult import Rituals
 from ..QtCore import QEvent, QList, QObject, QSet
 from . import QAbstractState, QState
@@ -1138,8 +1139,10 @@ class QStateMachine(QState):
     ----------
 
     event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Qt is handed a copy, which it deletes once the machine is done with it,
+      and the event stays the program's own: a transition of the program is
+      given this very object; see 'PostedEvents'. None is refused with
+      'TypeError'.
 
     priority : EventPriority
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1148,7 +1151,7 @@ class QStateMachine(QState):
     #  void QStateMachine::postEvent(QEvent *event, EventPriority priority)
     self.uglySide.call(
         'ritual_ZN13QStateMachine9postEventEP6QEventNS_13EventPriorityE',
-        self._addressOf(event), priority.value,
+        PostedEvents.hand(event, 'postEvent'), priority.value,
     )
 
   @overload(QEvent, int)
@@ -1165,8 +1168,10 @@ class QStateMachine(QState):
     ----------
 
     event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Qt is handed a copy, which it deletes once the machine is done with it,
+      and the event stays the program's own: a transition of the program is
+      given this very object; see 'PostedEvents'. None is refused with
+      'TypeError'.
 
     delay : int
       Passed on as it is.
@@ -1174,7 +1179,7 @@ class QStateMachine(QState):
     #  int QStateMachine::postDelayedEvent(QEvent *event, int delay)
     return self.uglySide.call(
         'ritual_ZN13QStateMachine16postDelayedEventEP6QEventi',
-        self._addressOf(event), delay,
+        PostedEvents.hand(event, 'postDelayedEvent'), delay,
     )
 
   @overload(int)

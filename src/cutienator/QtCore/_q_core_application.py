@@ -8,8 +8,10 @@ QCoreApplication binding of the Qt C++
 #  'nativeInterface', 'requestPermission', 'aboutToQuit', written by hand on
 #  2026-12-06, and 'CompiledVersion', written by hand on 2026-12-13, and
 #  'sendEvent', 'postEvent', 'sendPostedEvents', 'removePostedEvents',
-#  'removeTranslator', written by hand on 2026-12-16, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'removeTranslator', written by hand on 2026-12-16, and 'postEvent',
+#  'compressEvent', '_askCompress', '__compress_ritual__',
+#  '__virtual_turns__', '__virtual_functions__', written by hand on
+#  2026-12-21, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -19,7 +21,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, Signal, WAIT
+from ..cute import CuteMixin, CuteNum, PostedEvents, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QEventLoop, QObject, QStringList
 
@@ -27,7 +29,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
   from . import QAbstractEventDispatcher, QAbstractNativeEventFilter
-  from . import QDeadlineTimer, QEvent, QMetaObject, QPermission, QTranslator
+  from . import QDeadlineTimer, QEvent, QMetaObject, QPermission
+  from . import QPostEventList, QTranslator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,6 +40,7 @@ else:
   QDeadlineTimer = WAIT['QDeadlineTimer']
   QEvent = WAIT['QEvent']
   QPermission = WAIT['QPermission']
+  QPostEventList = WAIT['QPostEventList']
   QTranslator = WAIT['QTranslator']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -56,7 +60,7 @@ class QCoreApplication(QObject):
   -----------
 
   Every function of Qt's QCoreApplication that has a ritual and that Python
-  can call so far, 53 names in all: 'metaObject', 'tr', 'arguments',
+  can call so far, 54 names in all: 'metaObject', 'tr', 'arguments',
   'setAttribute', 'testAttribute', 'setOrganizationDomain',
   'organizationDomain', 'setOrganizationName', 'organizationName',
   'setApplicationName', 'applicationName', 'setApplicationVersion',
@@ -71,8 +75,8 @@ class QCoreApplication(QObject):
   'installNativeEventFilter', 'removeNativeEventFilter', 'isQuitLockEnabled',
   'setQuitLockEnabled', 'quit', 'exit', 'aboutToQuit',
   'organizationNameChanged', 'organizationDomainChanged',
-  'applicationNameChanged', 'applicationVersionChanged', 'event'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'applicationNameChanged', 'applicationVersionChanged', 'event',
+  'compressEvent'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,6 +121,14 @@ class QCoreApplication(QObject):
     'requestPermission(permission, functor)' and
     'requestPermission(permission, context, functor)'. Python holds the
     function until Qt lets go of the request.
+  - An event posted by 'postEvent' stays the program's own: Qt is handed a
+    copy of it, and a function of the program Qt hands that copy to, as the
+    'event' of the receiver, is given the very object that was posted.
+  - A class of a program can write 'compressEvent' anew, to drop an event as
+    it is posted; see 'QPostEventList'. It runs with Qt's lock of the posted
+    events open, so it may post events and let go of objects. Where it moves
+    the receiver to another thread, the event is posted there anew, with
+    Qt's usual priority.
   """
 
   #  The enum Qt writes inside QCoreApplication without a name of its own,
@@ -669,18 +681,31 @@ class QCoreApplication(QObject):
       object.
 
     event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Qt is handed a copy, which it deletes once it was sent, and the event
+      stays the program's own. Where Qt hands the copy to a function of the
+      program, as 'event' of the receiver, the function is given this very
+      object, with all it holds; see 'PostedEvents'.
 
     priority : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Raises
+    ------
+
+    TypeError
+      The event is None, which Qt would read as an event. Or its class is
+      one of the program's, built on a class Qt copies no event of, as
+      QGraphicsSceneMouseEvent.
+
+    ValueError
+      The event is Qt's own, of a class Qt copies no event of.
     """
     #  void QCoreApplication::postEvent(QObject *receiver, QEvent *event, int
     #      priority)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCoreApplication9postEventEP7QObjectP6QEventi',
-        CuteMixin._lentAddressOf(receiver), CuteMixin._addressOf(event),
-        priority,
+        CuteMixin._lentAddressOf(receiver),
+        PostedEvents.hand(event, 'postEvent'), priority,
     )
 
   @staticmethod
@@ -1166,16 +1191,17 @@ class QCoreApplication(QObject):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCoreApplication'
 
-  #  The functions Qt calls itself that QCoreApplication is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'compressEvent': (
-          'bool QCoreApplication::compressEvent(QEvent *, QObject *, '
-          'QPostEventList *)',
-      ),
-  }
+  #  The ritual of Qt's own 'compressEvent' of the class of Qt the
+  #  application is of; QGuiApplication and QApplication name theirs. By hand
+  #  on 2026-12-21.
+  __compress_ritual__ = (
+      'ritual_own_ZN16QCoreApplication13compressEventEP6QEventP7QObject'
+      'P14QPostEventList')
+
+  #  Qt hands 'compressEvent' its list of posted events by its address, of
+  #  which this function makes the QPostEventList for the one call. By hand
+  #  on 2026-12-21.
+  __virtual_turns__ = {'compressEvent': '_askCompress'}
 
   #  The functions Qt calls itself that QCoreApplication is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -1188,6 +1214,16 @@ class QCoreApplication(QObject):
            (
                ('address', 'address', 'QtCore:QObject'),
                ('address', 'address', 'QtCore:QEvent'),
+           )),
+      ),
+      'compressEvent': (
+          ('_ZN16QCoreApplication13compressEventEP6QEventP7QObject'
+           'P14QPostEventList',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtCore:QEvent'),
+               ('address', 'address', 'QtCore:QObject'),
+               ('address', 'memory', ''),
            )),
       ),
   }
@@ -1357,6 +1393,78 @@ class QCoreApplication(QObject):
     return self.uglySide.call(
         ritual, self._addressOf(receiver), self._addressOf(event),
     )
+
+  @overload(QEvent, QObject, QPostEventList)
+  def compressEvent(
+      self,
+      event: QEvent,
+      receiver: QObject,
+      postedEvents: QPostEventList,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QCoreApplication::compressEvent(QEvent *event, QObject
+    *receiver, QPostEventList *postedEvents)', or that of QGuiApplication or
+    QApplication where the application is one: whether an event being posted
+    is dropped, as one like it waits already. Qt's QApplication drops a
+    second 'UpdateRequest', 'LayoutRequest' or 'LanguageChange' of one
+    receiver, and has a waiting 'Resize' or 'Move' tell the newest size or
+    place. Written by hand on 2026-12-21.
+
+    Qt asks this as an event is posted to an object that has others waiting,
+    in the thread that posts it. A class of a program writes it anew, and
+    calls this one, by 'super()', for what it leaves to Qt; see
+    'QPostEventList'. Giving True drops the event: it is never sent. Qt has
+    deprecated the function since 6.10, and Qt 7 will not have it.
+
+    Parameters
+    ----------
+
+    event : QEvent
+      The event being posted, as this call was given it.
+
+    receiver : QObject
+      The object it is posted to.
+
+    postedEvents : QPostEventList
+      The events that wait, as this call was given them.
+
+    Raises
+    ------
+
+    ValueError
+      The event is not the one this call is about. Or that one is over, as
+      Qt dropped it already, or another thread than the one asked calls this.
+    """
+    #  bool QCoreApplication::compressEvent(QEvent *, QObject *receiver,
+    #      QPostEventList *)
+    given = 2
+    if postedEvents._isAskedOf(event):
+      given = self.uglySide.call(
+          self.__compress_ritual__, None, self._lentAddressOf(receiver),
+          postedEvents.uglySide.getAddress(),
+      )
+    if given == 2:
+      infoSpec = """'compressEvent' is asked about one event, which '%s' is
+      not, or is no longer: Qt dropped it already, or another thread is the
+      one asked."""
+      info = infoSpec % type(event).__name__
+      raise ValueError(' '.join(info.split()))
+    if given:
+      postedEvents._noteCompressed()
+    return True if given else False
+
+  def _askCompress(
+      self, event: QEvent, receiver: QObject, address: int) -> bool:
+    """Qt asks a 'compressEvent' the program wrote: called in the place of
+    that one, it makes the list for the one call, and ends its use after; see
+    '__virtual_turns__'."""
+    from . import QPostEventList
+    postedEvents = QPostEventList._startAsk(address, event, receiver)
+    try:
+      return self.compressEvent(event, receiver, postedEvents)
+    finally:
+      postedEvents._endLoan(
+          "Qt lent it to 'compressEvent' for that call alone")
 
   @overload(QPermission)
   def checkPermission(self, permission: QPermission) -> Qt.PermissionStatus:

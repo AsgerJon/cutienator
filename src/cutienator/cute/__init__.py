@@ -40,6 +40,7 @@ from ._meta_cute import MetaCute
 WAIT = MetaCute.WAIT
 
 from ._event_classes import EventClasses
+from ._posted_events import PostedEvents
 from ._cute_mixin import CuteMixin
 from ._gl_memory import GlMemory
 from ._cute_container import CuteContainer
@@ -80,6 +81,7 @@ __all__ = (
     'EldritchError',
     'AbstractCute',
     'EventClasses',
+    'PostedEvents',
     'MetaCute',
     'WAIT',
     'CuteMixin',

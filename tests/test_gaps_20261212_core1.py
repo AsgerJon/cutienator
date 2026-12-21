@@ -194,19 +194,19 @@ class TestGaps20261212Core1(BaseTest):
   #  QCoreApplication.compressEvent  # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_compress_event_left_out(self) -> None:
-    """'compressEvent' stays out, as it was taken out on 2026-12-08: it
-    takes Qt's QPostEventList, a class Qt keeps out of its public API. The
-    table of what is left out names it, so a class of Python writing it
-    anew is refused, and no cute application has a function of the name."""
+  def test_compress_event(self) -> None:
+    """'compressEvent' was out from 2026-12-08 to 2026-12-21, as it takes a
+    QPostEventList, an eldritch class since. The cute QCoreApplication has
+    it, and the two built on it name Qt's own of their class; see
+    'test_ledger_posted_events'."""
     from cutienator.QtCore import QCoreApplication
     from cutienator.QtGui import QGuiApplication
     from cutienator.QtWidgets import QApplication
-    self.assertIn('compressEvent',
-                  QCoreApplication.__dict__['__virtual_left_out__'])
-    self.assertNotIn('compressEvent', QCoreApplication.__virtual_functions__)
+    self.assertNotIn('__virtual_left_out__', vars(QCoreApplication))
+    self.assertIn('compressEvent', QCoreApplication.__virtual_functions__)
     for cls in (QCoreApplication, QGuiApplication, QApplication):
-      self.assertNotIn('compressEvent', vars(cls))
+      self.assertIn('%d%s13compressEvent' % (len(cls.__name__), cls.__name__),
+                    vars(cls)['__compress_ritual__'])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QFutureWatcherBase  # # # # # # # # # # # # # # # # # # # # # # # # #

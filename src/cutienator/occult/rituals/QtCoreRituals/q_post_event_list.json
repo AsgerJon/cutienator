@@ -1,0 +1,15 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21: QPostEventList and QPostEvent of",
+    "Qt's private header 'qthread_p.h'. See the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_q_post_event_list_size": ["long long", "address"],
+    "ritual_cute_q_post_event_list_rows": ["long long", "address", "address", "address", "long long"],
+    "ritual_cute_q_post_event_list_copy": ["address", "address", "address", "address", "long long"],
+    "ritual_cute_q_post_event_list_here": ["bool", "address"],
+    "ritual_cute_q_post_event_new": ["address", "address", "address", "int"],
+    "ritual_cute_q_post_event_delete": ["nothing", "address"],
+    "ritual_cute_q_post_event_priority": ["int", "address"]
+  }
+}

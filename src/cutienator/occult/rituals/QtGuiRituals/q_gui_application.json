@@ -155,7 +155,7 @@
       "bool", "address", "address"
     ],
     "ritual_own_ZN15QGuiApplication13compressEventEP6QEventP7QObjectP14QPostEventList": [
-      "bool", "address", "address", "address", "address"
+      "int", "address", "address", "address", "address"
     ],
     "ritual_ZNK15QGuiApplication15nativeInterfaceIN16QNativeInterface15QX11ApplicationENS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v": [
       "address", "address"

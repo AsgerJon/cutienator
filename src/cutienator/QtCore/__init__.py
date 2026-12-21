@@ -266,6 +266,8 @@ __all__ = (
     'QTemporaryFile',
     'QUntypedBindable',
     'QCoreApplication',
+    'QPostEvent',
+    'QPostEventList',
     'QDirIterator',
     'QFutureInterfaceBase',
     'QIdentityProxyModel',
@@ -633,6 +635,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_temporary_file import QTemporaryFile
   from ._q_untyped_bindable import QUntypedBindable
   from ._q_core_application import QCoreApplication
+  from ._q_post_event import QPostEvent
+  from ._q_post_event_list import QPostEventList
   from ._q_dir_iterator import QDirIterator
   from ._q_future_interface_base import QFutureInterfaceBase
   from ._q_identity_proxy_model import QIdentityProxyModel
@@ -1007,6 +1011,8 @@ else:
       'QTemporaryFile': '_q_temporary_file',
       'QUntypedBindable': '_q_untyped_bindable',
       'QCoreApplication': '_q_core_application',
+      'QPostEvent': '_q_post_event',
+      'QPostEventList': '_q_post_event_list',
       'QDirIterator': '_q_dir_iterator',
       'QFutureInterfaceBase': '_q_future_interface_base',
       'QIdentityProxyModel': '_q_identity_proxy_model',

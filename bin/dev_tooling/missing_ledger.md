@@ -130,6 +130,8 @@ to fix' below, of each gap row in the tables after it.
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13; ClassGenerator leaves the rest to Python since 2026-12-20) | 278 | the class files: a sample run on gcheap, his word; see the entry |
+| P192 | fault | 'QMetaObject.newInstance()' and a lone 'endPropertyUpdateGroup()' end the program | - | see the entry |
+| P191 | fault | An event whose type belongs to another class, 'QEvent(KeyPress)', ends the program as it is sent | - | see the entry |
 | P188 | fault | A child handed to a container in a list, the container let go of: the child stands for freed memory | - | in the core; see the entry |
 | P189 | fault | An object of a class of a program handed to Qt and named by nothing loses what the program wrote | - | CuteClassExpert, over 100 ritual files: his word; see the entry |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
@@ -1287,6 +1289,33 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P192. Found 2026-12-21 by the test of every class, older, not built. Two
+  functions of QtCore end the program where they are called with nothing (1
+  of 1 each, signal 11): 'QMetaObject.newInstance()', and Qt's function
+  'endPropertyUpdateGroup()' with no 'beginPropertyUpdateGroup()' before.
+- P191. Found 2026-12-21, older, not built. An event of a class of Qt too
+  small for its type: 'QCoreApplication.sendEvent(line,
+  QEvent(QEvent.Type.KeyPress))' on a QLineEdit ends the program (1 of 1,
+  signal 11), as Qt casts an event of that type to a QKeyEvent. The road:
+  'EventClasses' already knows the class of each type, so 'sendEvent',
+  'postEvent' and 'notify' refuse an event of another one, and the types
+  Qt has private classes for ('MetaCall', 'DeferredDelete',
+  'UpdateLater'), before Qt is asked.
+- P190. Found and built 2026-12-21, by hand, in the core. An event a
+  program posts: 'postEvent(receiver, Own(7))' arrived as a plain QEvent
+  without the 7, where the program held the event nowhere; one it held read
+  freed memory once Qt had deleted it; posted twice it was deleted twice;
+  and None ended the program (1 of 1, signal 11). Now Qt is handed a copy
+  made by Qt's copy constructor ('cute/_posted_events.py', PostedEvents, and
+  the ritual files 'cute_posted_events', 'cute_posted_gui_events',
+  'cute_posted_widget_events'), the event stays the program's, and a
+  function of the program is given that very object where Qt hands it the
+  copy. The copy tells of its end in C++ alone, never by calling Python: Qt
+  deletes events with its lock closed. 'QStateMachine.postEvent' and
+  'postDelayedEvent' the same. An event Qt copies none of (the graphics
+  scene) is handed over itself and its use ends; one of a class of the
+  program built on those is refused. Left: an event posted to a machine that
+  is not running, which Qt neither takes nor deletes, stays in memory.
 - P188. Found and built 2026-12-20, by hand, in the core, with P65. A
   container Python removes, as a QTreeWidgetItem or a QStandardItem a program
   made, took with it what it was handed, and a child the program still named
@@ -3355,6 +3384,31 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-21, 23:32: QPostEventList and QPostEvent (private header
+  'qthread_p.h'), which Qt hands 'QCoreApplication.compressEvent' (his order
+  of 2026-12-14, no word needed), so a class of a program built on
+  QCoreApplication, QGuiApplication or QApplication writes 'compressEvent'
+  anew; '__virtual_left_out__' of QCoreApplication is gone. Two class files,
+  a ritual file, and the three ritual files of the applications by hand. Qt
+  asks with the lock of its list closed: anything posted then, as the
+  'deleteLater' of a QObject Python's collector finds, would wait for ever.
+  So the lock is open while Python runs ('CuteOpenPosts'), and what may have
+  changed is looked at before Qt goes on: the event dropped by Qt's own, the
+  receiver gone or in another thread, the list itself. An event Qt posted
+  comes as a new QEvent of its type; one of the program as itself. Found and
+  built on the way: P190. Found: P191. In the core, '_cuteAt' makes a new
+  cute object where the one that stood there is being let go of right now.
+  Summon of QtCore, QtGui and QtWidgets on gcheap, on his word "Do it on
+  gcheap instead": 858 of 858 ritual files, no ritual lost. Test
+  tests/test_ledger_posted_events.py, 17 tests OK;
+  test_gaps_20261212_core1 no longer wants 'compressEvent' left out. The
+  suite on gcheap: 292 test files, 282 pass; each of the other 10 passes on
+  his PC: 3 need the QtDesigner target file of today, which gcheap has not;
+  one wanted the old 'postEvent' and is changed; 6 fail on gcheap with the
+  committed code as well (fonts, WebEngine, memory). The 5 example checks
+  OK. The test of every class, for the four packages changed, finds what it
+  finds with the committed code, and the two new classes; P192 came of it.
 
 - 2026-12-21, 10:35: QResourceBuilder and QTextBuilder of Qt Designer
   (private headers 'resourcebuilder_p.h' and 'textbuilder_p.h'), which a

@@ -528,14 +528,14 @@ class TestLedgerObjectsHandedOver(BaseTest):
     self.assertIs(ugly.isGone(), True)
 
   def test_an_event_that_was_sent(self) -> None:
-    """'sendEvent' leaves the event with the program, 'postEvent' takes
-    it over."""
+    """'sendEvent' and 'postEvent' leave the event with the program: Qt is
+    handed a copy of one posted (the ledger's P190)."""
     receiver = QObject()
     event = QEvent(QEvent.Type.User)
     QCoreApplication.sendEvent(receiver, event)
     self.assertIs(event.uglySide.isOwned(), True)
     QCoreApplication.postEvent(receiver, event)
-    self.assertIs(event.uglySide.isOwned(), False)
+    self.assertIs(event.uglySide.isOwned(), True)
     self._settle()
 
   def test_the_end_of_a_program(self) -> None:

@@ -6,6 +6,10 @@
 //  ritual_cute_gui_application_native_interface added at the end, for
 //  QGuiApplication.platformNativeInterface, which gives a
 //  QPlatformNativeInterface, an eldritch class.
+//  Edited by hand on 2026-12-21 (his order of 2026-12-14):
+//  'CuteOpenPosts', with 'notify' and 'compressEvent' of the Cute++ class and
+//  the ritual of Qt's own 'compressEvent', which gives an int: a function of
+//  Python that 'compressEvent' asks runs with the lock of the list open.
 #include <QtGui/qguiapplication.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qwindow.h>
@@ -19,6 +23,9 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qpointer.h>
+#include <QtCore/qthread.h>
+#include <QtCore/private/qthread_p.h>
 #include <QtGui/qguiapplication_platform.h>
 
 //  Only a class built on QGuiApplication may call these functions of it.
@@ -27,6 +34,78 @@ struct OwnQGuiApplication : QGuiApplication {
   using QGuiApplication::event;
   using QGuiApplication::compressEvent;
 };
+
+#if !defined(QT_NO_QOBJECT)
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+//  By hand on 2026-12-21: what a function of Python asked by
+//  'compressEvent' runs inside. Qt asks with the lock of the list of posted
+//  events closed, and posting any event to an object of that thread waits for
+//  the lock: a widget updated, a QObject Python lets go of, so also Python's
+//  collector, would stop the program for good. So the lock is open while
+//  Python runs, and closed again before Qt goes on. What may have changed
+//  meanwhile is looked at before Qt reads it:
+//
+//  - the event may be over: Qt's own 'compressEvent', asked by the function,
+//    deletes the event it compresses;
+//  - the receiver may be gone, or live in another thread: the event is
+//    deleted, or posted there, and Qt is told it is over;
+//  - the list goes with the last object of its thread: 'anchor' lives in the
+//    thread meanwhile, where that is another one than this.
+struct CuteOpenPosts {
+  inline static thread_local CuteOpenPosts *current = nullptr;
+  inline static thread_local bool anchoring = false;
+
+  QEvent *event;
+  QPostEventList *list;
+  QPointer<QObject> receiver;
+  QThread *thread;
+  CuteOpenPosts *before;
+  QObject *anchor = nullptr;
+  bool over = false;
+
+  CuteOpenPosts(QEvent *event, QObject *receiver, QPostEventList *list)
+      : event(event), list(list), receiver(receiver),
+        thread(receiver->thread()), before(current) {
+    current = this;
+    list->mutex.unlock();
+    if (thread != QThread::currentThread()) {
+      //  Qt sends the anchor an event as it moves, which 'notify' below
+      //  keeps from the program.
+      anchoring = true;
+      anchor = new QObject;
+      anchor->moveToThread(thread);
+      anchoring = false;
+    }
+  }
+
+  //  Closes the lock again, and says whether the event is over.
+  bool close(bool compressed) {
+    current = before;
+    if (compressed && !over) {
+      delete event;
+      over = true;
+    }
+    for (;;) {
+      list->mutex.lock();
+      if (receiver && receiver->thread() == thread) {
+        delete anchor;
+        return over;
+      }
+      //  The anchor stays: nothing else may hold the list now.
+      if (over) return true;
+      list->mutex.unlock();
+      over = true;
+      if (receiver) {
+        QCoreApplication::postEvent(receiver, event);
+      } else {
+        delete event;
+      }
+    }
+  }
+};
+
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+#endif  // !defined(QT_NO_QOBJECT)
 
 //  A QGuiApplication that Python can take functions over in. Every QGuiApplication
 //  Python makes is one. Each function below asks the Python
@@ -128,6 +207,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QGuiApplication::notify(QObject *a0, QEvent *a1)
   bool notify(QObject *a0, QEvent *a1) override {
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+    if (CuteOpenPosts::anchoring) return true;
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
     if (taken[0]) {
       int handled = 0;
       CuteQGuiApplicationCall0 call = reinterpret_cast<CuteQGuiApplicationCall0>(taken[0]);
@@ -159,11 +241,14 @@ public:
       QEvent *a0,
       QObject *receiver,
       QPostEventList *a2) override {
-    if (taken[2]) {
+    //  An object with no thread is delivered nothing: Qt's own is asked.
+    if (taken[2] && receiver->thread()) {
       int handled = 0;
       CuteQGuiApplicationCall2 call = reinterpret_cast<CuteQGuiApplicationCall2>(taken[2]);
+      CuteOpenPosts open(a0, receiver, a2);
       bool given = call(this, a0, receiver, a2, &handled);
-      if (handled) return given;
+      if (open.close(handled && given)) return true;
+      if (handled) return false;
     }
     return QGuiApplication::compressEvent(a0, receiver, a2);
   }
@@ -877,15 +962,24 @@ bool ritual_own_ZN15QGuiApplication5eventEP6QEvent(
 //  bool QGuiApplication::compressEvent(QEvent *a0, QObject *receiver,
 //      QPostEventList *a2)
 extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN15QGuiApplication13compressEventEP6QEventP7QObjectP14QPostEventList(
+int ritual_own_ZN15QGuiApplication13compressEventEP6QEventP7QObjectP14QPostEventList(
     QGuiApplication *self,
-    QEvent *a0,
+    QEvent *,
     QObject *receiver,
     QPostEventList *a2) {
-  return static_cast<OwnQGuiApplication *>(self)->OwnQGuiApplication::compressEvent(
-      a0,
+  //  Asked by the function of Python 'compressEvent' asked, of the event it
+  //  was asked about: 1 where Qt compressed and deleted it, 0 where not, and
+  //  2 where this thread is not asked about this list, or the event is over.
+  CuteOpenPosts *open = CuteOpenPosts::current;
+  if (!open || open->list != a2 || open->over) return 2;
+  a2->mutex.lock();
+  const bool given = static_cast<OwnQGuiApplication *>(self)->OwnQGuiApplication::compressEvent(
+      open->event,
       receiver,
       a2);
+  a2->mutex.unlock();
+  open->over = given;
+  return given ? 1 : 0;
 }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 

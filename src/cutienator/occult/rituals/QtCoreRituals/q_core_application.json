@@ -139,7 +139,7 @@
       "bool", "address", "address"
     ],
     "ritual_own_ZN16QCoreApplication13compressEventEP6QEventP7QObjectP14QPostEventList": [
-      "bool", "address", "address", "address", "address"
+      "int", "address", "address", "address", "address"
     ],
     "ritual_cute_request_permission": [
       "nothing", "address", "address", "address", "address", "address",

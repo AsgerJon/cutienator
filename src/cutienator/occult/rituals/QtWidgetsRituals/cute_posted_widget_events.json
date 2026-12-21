@@ -1,0 +1,10 @@
+{
+  "about": [
+    "Written by hand on 2026-12-21: the copy of a QGestureEvent, for",
+    "'cute.PostedEvents'. See the ritual file."
+  ],
+  "sigils": {
+    "ritual_ZN13QGestureEventaSERKS_": ["address", "address", "address"],
+    "ritual_cute_posted_widget_copy": ["address", "address", "chars", "address", "long long"]
+  }
+}

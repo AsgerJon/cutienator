@@ -6,8 +6,9 @@ QApplication binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qapplication.h, Qt 6.12.0. Changes made here are lost, save
 #  'palette', 'font', 'setActiveWindow', 'alert', written by hand on
-#  2026-12-16, and 'palette', written by hand on 2026-12-17, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-16, and 'palette', written by hand on 2026-12-17, and
+#  '__compress_ritual__', written by hand on 2026-12-21, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -76,8 +77,8 @@ class QApplication(QGuiApplication):
   - Qt's 'QApplication::~QApplication()': the destructor: Python never
     removes a C++ QApplication.
   - Qt's 'bool QApplication::compressEvent(QEvent *a0, QObject *receiver,
-    QPostEventList *a2)': not a gap: names 'QPostEventList', which Qt keeps
-    out of its public API, and cutienator covers that alone.
+    QPostEventList *a2)': the cute QCoreApplication has the function, and
+    calls this one for a QApplication.
 
   What has no ritual
   ------------------
@@ -1036,6 +1037,12 @@ class QApplication(QGuiApplication):
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QApplication'
+
+  #  Qt's own 'compressEvent' of this class; see 'QCoreApplication.
+  #  compressEvent'. By hand on 2026-12-21.
+  __compress_ritual__ = (
+      'ritual_own_ZN12QApplication13compressEventEP6QEventP7QObject'
+      'P14QPostEventList')
 
   #  Fallback Variables
 

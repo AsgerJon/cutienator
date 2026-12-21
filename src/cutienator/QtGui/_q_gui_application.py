@@ -5,7 +5,8 @@ QGuiApplication binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qguiapplication.h, Qt 6.12.0. Changes made here are lost, save
-#  'platformNativeInterface', written by hand on 2026-12-15 and kept by hand;
+#  'platformNativeInterface', written by hand on 2026-12-15, and
+#  '__compress_ritual__', written by hand on 2026-12-21, and kept by hand;
 #  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -88,8 +89,8 @@ class QGuiApplication(QCoreApplication):
   - Qt's 'QGuiApplication::~QGuiApplication()': the destructor: Python never
     removes a C++ QGuiApplication.
   - Qt's 'bool QGuiApplication::compressEvent(QEvent *a0, QObject *receiver,
-    QPostEventList *a2)': not a gap: names 'QPostEventList', which Qt keeps
-    out of its public API, and cutienator covers that alone.
+    QPostEventList *a2)': the cute QCoreApplication has the function, and
+    calls this one for a QGuiApplication.
 
   What has no ritual
   ------------------
@@ -1093,6 +1094,12 @@ class QGuiApplication(QCoreApplication):
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGuiApplication'
+
+  #  Qt's own 'compressEvent' of this class; see 'QCoreApplication.
+  #  compressEvent'. By hand on 2026-12-21.
+  __compress_ritual__ = (
+      'ritual_own_ZN15QGuiApplication13compressEventEP6QEventP7QObject'
+      'P14QPostEventList')
 
   #  Fallback Variables
 

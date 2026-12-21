@@ -24,6 +24,7 @@ from ..occult import Rituals, Ugly
 from ._bytes_like import BytesLike
 from ._cute_space import CuteSpace
 from ._event_classes import EventClasses
+from ._posted_events import PostedEvents
 from ._signal import Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1352,7 +1353,15 @@ class CuteMixin(BaseObject):
 
     lentSides : Optional[List[Any]]
       As for '_cuteOfHanded'.
+
+    An event the program posted is given as the very object it posted, in
+    the place of the copy Qt was handed; see 'PostedEvents'.
     """
+    if PostedEvents.__standing__ and how == 'address':
+      if CuteMixin._isEventClass(wanted):
+        posted = PostedEvents.lend(handed, wanted, lentSides)
+        if posted is not None:
+          return posted
     before = None
     if lentSides is not None:
       before = Ugly.sideAt(handed)
@@ -1400,7 +1409,8 @@ class CuteMixin(BaseObject):
 
     lentSides : List[Any]
       A weak reference to each cute object '_cuteOfHanded' made. It is
-      empty after.
+      empty after. Or a call that settles an event of the program itself,
+      and gives None; see 'PostedEvents.lend'.
 
     Raises
     ------
@@ -1418,7 +1428,9 @@ class CuteMixin(BaseObject):
       if cuteSide is None:
         continue
       if CuteMixin._isEventClass(type(cuteSide)):
-        cuteSide._endLoan("Qt lent it to '%s' for that call alone" % name)
+        #  Ended already where Qt deleted it meanwhile, in 'compressEvent'.
+        if not cuteSide.uglySide.isEmptied():
+          cuteSide._endLoan("Qt lent it to '%s' for that call alone" % name)
         continue
       try:
         cuteSide._standAlone(name)
@@ -3693,10 +3705,15 @@ class CuteMixin(BaseObject):
     if address is None:
       return None
     try:
-      return Ugly.at(address).getCuteSide()
+      cuteSide = Ugly.at(address)._liveSide()
     except LookupError:
-      pass
-    return cls._cuteAnew(address)
+      cuteSide = None
+    #  An Ugly whose cute object is gone is one Python lets go of right now:
+    #  'deleteLater' of an object with events waiting has Qt ask the
+    #  'compressEvent' of a program about it.
+    if cuteSide is None:
+      return cls._cuteAnew(address)
+    return cuteSide
 
   @classmethod
   def _cuteOwning(cls, address: int) -> Any:
