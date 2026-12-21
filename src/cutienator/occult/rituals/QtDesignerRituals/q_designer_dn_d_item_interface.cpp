@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDesigner/abstractdnditem.h, Qt 6.12.0. Changes made here are lost.
+//  QtDesigner/abstractdnditem.h, Qt 6.12.0. Changes made here are lost, save
+//  the rituals at its end, written by hand on 2026-12-21 and kept by hand;
+//  see bin/dev_tooling/by_hand.txt.
 #include <QtDesigner/abstractdnditem.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qlist.h>
@@ -230,4 +232,15 @@ QMetaType *ritual_list_meta_type_QDesignerDnDItemInterface_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QDesignerDnDItemInterface_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QDesignerDnDItemInterface *>>());
+}
+
+//  Written by hand on 2026-12-21, from here to the end: the functions
+//  taking or giving a Dom class of 'ui4_p.h', each as Qt's object
+//  itself has it, for an object Qt made.
+
+//  DomUI *QDesignerDnDItemInterface::domUi() const
+extern "C" Q_DECL_EXPORT
+DomUI *ritual_ZNK25QDesignerDnDItemInterface5domUiEv(
+    const QDesignerDnDItemInterface *self) {
+  return self->domUi();
 }

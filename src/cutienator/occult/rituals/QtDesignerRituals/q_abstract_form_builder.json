@@ -2,7 +2,9 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtDesigner/abstractformbuilder.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "lost, save the sigils of the rituals written by hand on 2026-12-21,",
+    "named in the heading of the ritual file, and kept by hand; see",
+    "bin/dev_tooling/by_hand.txt."
   ],
   "sigils": {
     "ritual_ZN20QAbstractFormBuilderC1Ev": ["address"],
@@ -157,6 +159,110 @@
     ],
     "ritual_own_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_": [
       "nothing", "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN20QAbstractFormBuilder17computePropertiesEP7QObject": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_property_list_count": [
+      "int", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_property_list_at": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_q_abstract_form_builder_property_list_new": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_q_abstract_form_builder_property_list_delete": [
+      "nothing", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_createDom_button_group": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveButtonGroups": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_loadListWidgetExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_loadTreeWidgetExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_loadTableWidgetExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_loadComboBoxExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_loadButtonExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_loadItemViewExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveListWidgetExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveTreeWidgetExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveTableWidgetExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveComboBoxExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveButtonExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveItemViewExtraInfo": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveResource": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveText": [
+      "address", "address", "text", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_toVariant": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_toString": ["text", "address"],
+    "ritual_cute_q_abstract_form_builder_propertyMap": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_q_abstract_form_builder_property_hash_count": [
+      "int", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_property_hash_key": [
+      "text", "address", "int"
+    ],
+    "ritual_cute_q_abstract_form_builder_property_hash_value": [
+      "address", "address", "int"
+    ],
+    "ritual_cute_q_abstract_form_builder_property_hash_delete": [
+      "nothing", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_setupColorGroup": [
+      "nothing", "address", "address", "int", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveColorGroup": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_setupBrush": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_saveBrush": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_initialize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_q_abstract_form_builder_setIconProperty": [
+      "nothing", "address", "address", "text", "text"
+    ],
+    "ritual_cute_q_abstract_form_builder_setPixmapProperty": [
+      "nothing", "address", "address", "text", "text"
+    ],
+    "ritual_cute_q_abstract_form_builder_domPixmap": ["address", "address"]
   }
 }

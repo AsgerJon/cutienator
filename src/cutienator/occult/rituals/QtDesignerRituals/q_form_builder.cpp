@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDesigner/formbuilder.h, Qt 6.12.0. Changes made here are lost.
+//  QtDesigner/formbuilder.h, Qt 6.12.0. Changes made here are lost, save
+//  'computeProperties' of CuteQFormBuilder, written by hand on 2026-12-21
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtDesigner/formbuilder.h>
 #include <QtCore/qstring.h>
 #include <QtUiPlugin/customwidget.h>
@@ -61,10 +63,11 @@ typedef void * (*CuteQFormBuilderCall34)(const void *, int *);
 typedef bool (*CuteQFormBuilderCall35)(const void *, QObject *, const QString *, int *);
 typedef void * (*CuteQFormBuilderCall36)(const void *, QObject *, const QString *, const QVariant *, int *);
 typedef void (*CuteQFormBuilderCall37)(const void *, DomLayout *, QObject *, int *, int *, int *);
+typedef void * (*CuteQFormBuilderCall38)(const void *, QObject *, int *);
 class CuteQFormBuilder : public QFormBuilder {
 public:
   using QFormBuilder::QFormBuilder;
-  void *taken[38] = {};
+  void *taken[39] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder6createEP5DomUIP7QWidget")) {
@@ -217,6 +220,10 @@ public:
     }
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_")) {
       taken[37] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17computePropertiesEP7QObject")) {
+      taken[38] = call;
       return true;
     }
     return false;
@@ -714,6 +721,28 @@ public:
       if (cuteHandled) return;
     }
     QAbstractFormBuilder::layoutInfo(layout, parent, margin, spacing);
+  }
+
+  //  QList<DomProperty *> QAbstractFormBuilder::computeProperties(QObject
+  //      *obj): written by hand on 2026-12-21. The Python function gives
+  //  the address of a list 'ritual_cute_q_abstract_form_builder_property_
+  //  list_new' made, which is copied here and deleted; the DomProperty
+  //  in it are Qt's from here on.
+  QList<DomProperty *> computeProperties(QObject *obj) override {
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQFormBuilderCall38 cuteCall = reinterpret_cast<CuteQFormBuilderCall38>(taken[38]);
+      void *cuteGiven = cuteCall(this, obj, &cuteHandled);
+      if (cuteHandled) {
+        QList<DomProperty *> *cuteList = static_cast<QList<DomProperty *> *>(cuteGiven);
+        if (!cuteList)
+          return {};
+        QList<DomProperty *> out = *cuteList;
+        delete cuteList;
+        return out;
+      }
+    }
+    return QFormBuilder::computeProperties(obj);
   }
 };
 

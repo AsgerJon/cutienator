@@ -1,7 +1,10 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtDesigner/extrainfo.h, Qt 6.12.0. Changes made here are lost."
+    "QtDesigner/extrainfo.h, Qt 6.12.0. Changes made here are lost,",
+    "save the sigils of the rituals written by hand on 2026-12-21,",
+    "named in the heading of the ritual file, and kept by hand; see",
+    "bin/dev_tooling/by_hand.txt."
   ],
   "sigils": {
     "ritual_ZN27QDesignerExtraInfoExtensionC1Ev": ["address"],
@@ -19,6 +22,18 @@
     "ritual_take_QDesignerExtraInfoExtension": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QDesignerExtraInfoExtension": ["address"]
+    "ritual_meta_type_QDesignerExtraInfoExtension": ["address"],
+    "ritual_ZN27QDesignerExtraInfoExtension15saveUiExtraInfoEP5DomUI": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN27QDesignerExtraInfoExtension15loadUiExtraInfoEP5DomUI": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN27QDesignerExtraInfoExtension19saveWidgetExtraInfoEP9DomWidget": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN27QDesignerExtraInfoExtension19loadWidgetExtraInfoEP9DomWidget": [
+      "bool", "address", "address"
+    ]
   }
 }

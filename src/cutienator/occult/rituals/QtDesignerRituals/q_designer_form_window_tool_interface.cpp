@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDesigner/abstractformwindowtool.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save the rituals at its end, written by hand on 2026-12-21 and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtDesigner/abstractformwindowtool.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -511,4 +512,28 @@ void ritual_own_ZN32QDesignerFormWindowToolInterface11loadFromDomEP5DomUIP7QWidg
     DomUI *a0,
     QWidget *a1) {
   self->QDesignerFormWindowToolInterface::loadFromDom(a0, a1);
+}
+
+//  Written by hand on 2026-12-21, from here to the end: the functions
+//  taking or giving a Dom class of 'ui4_p.h', each as Qt's object
+//  itself has it, for an object Qt made.
+
+//  void QDesignerFormWindowToolInterface::saveToDom(DomUI *a0, QWidget
+//      *a1)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN32QDesignerFormWindowToolInterface9saveToDomEP5DomUIP7QWidget(
+    QDesignerFormWindowToolInterface *self,
+    DomUI *a0,
+    QWidget *a1) {
+  self->saveToDom(a0, a1);
+}
+
+//  void QDesignerFormWindowToolInterface::loadFromDom(DomUI *a0, QWidget
+//      *a1)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN32QDesignerFormWindowToolInterface11loadFromDomEP5DomUIP7QWidget(
+    QDesignerFormWindowToolInterface *self,
+    DomUI *a0,
+    QWidget *a1) {
+  self->loadFromDom(a0, a1);
 }

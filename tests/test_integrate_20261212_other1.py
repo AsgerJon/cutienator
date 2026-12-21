@@ -372,10 +372,11 @@ class TestIntegrate20261212Other1(BaseTest):
     made = []  # type: List[tuple]
     real = CuteMixin._createTakenCall.__func__
 
-    def spy(cls: type, name: str, gives: Any, takes: Any) -> Any:
+    def spy(cls: type, name: str, gives: Any, takes: Any,
+            key: Any = None) -> Any:
       """Notes what the function is made by."""
       made.append((name, gives))
-      return real(cls, name, gives, takes)
+      return real(cls, name, gives, takes, key)
 
     def fakeCall(part: str, ritual: str, *args: Any) -> bool:
       """Notes the ritual and takes everything."""

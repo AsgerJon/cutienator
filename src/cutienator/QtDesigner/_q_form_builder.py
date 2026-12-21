@@ -5,8 +5,9 @@ QFormBuilder binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/formbuilder.h, Qt 6.12.0. Changes made here are lost, save
-#  'widgetByName', written by hand on 2026-12-16 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'widgetByName', written by hand on 2026-12-16, and '__doc__', 'create',
+#  'createConnections', 'addItem', 'applyProperties', written by hand on
+#  2026-12-21, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,17 +20,29 @@ from ..QtCore import QList, QStringList
 from . import QAbstractFormBuilder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Sequence
 
   from ..QtCore import QObject
-  from ..QtWidgets import QLayout, QWidget
+  from ..QtGui import QAction, QActionGroup
+  from ..QtWidgets import QLayout, QLayoutItem, QWidget
   from ..QtUiPlugin import QDesignerCustomWidgetInterface
+  from . import DomAction, DomActionGroup, DomConnections, DomLayout
+  from . import DomLayoutItem, DomProperty, DomUI, DomWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QLayout = WAIT['QLayout']
+  QLayoutItem = WAIT['QLayoutItem']
   QObject = WAIT['QObject']
   QWidget = WAIT['QWidget']
+  DomAction = WAIT['DomAction']
+  DomActionGroup = WAIT['DomActionGroup']
+  DomConnections = WAIT['DomConnections']
+  DomLayout = WAIT['DomLayout']
+  DomLayoutItem = WAIT['DomLayoutItem']
+  DomUI = WAIT['DomUI']
+  DomWidget = WAIT['DomWidget']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,52 +61,26 @@ class QFormBuilder(QAbstractFormBuilder):
   -----------
 
   Every function of Qt's QFormBuilder that has a ritual and that Python can
-  call so far, 9 names in all: 'pluginPaths', 'clearPluginPaths',
+  call so far, 13 names in all: 'pluginPaths', 'clearPluginPaths',
   'addPluginPath', 'setPluginPath', 'customWidgets', 'createWidget',
-  'createLayout', 'updateCustomWidgets', 'widgetByName'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'createLayout', 'updateCustomWidgets', 'widgetByName'; and, written by
+  hand on 2026-12-21, the 4 taking a Dom class of Qt Designer, a class of
+  the XML of a .ui file, as 'DomUI' or 'DomWidget': 'create',
+  'createConnections', 'addItem', 'applyProperties'. What
+  'QAbstractFormBuilder' says of those, and of the functions giving or
+  taking a Dom class that a class of a program writes anew, holds here.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFormBuilder::~QFormBuilder()': the destructor: Python never
     removes a C++ QFormBuilder.
-  - Qt's 'QWidget *QFormBuilder::create(DomUI *ui, QWidget *parentWidget)':
-    not a gap: names 'DomUI', which Qt keeps out of its public API, and
-    cutienator covers that alone.
-  - Qt's 'QWidget *QFormBuilder::create(DomWidget *ui_widget, QWidget
-    *parentWidget)': not a gap: names 'DomWidget', which Qt keeps out of its
-    public API, and cutienator covers that alone.
-  - Qt's 'QLayout *QFormBuilder::create(DomLayout *ui_layout, QLayout
-    *layout, QWidget *parentWidget)': not a gap: names 'DomLayout', which Qt
-    keeps out of its public API, and cutienator covers that alone.
-  - Qt's 'QLayoutItem *QFormBuilder::create(DomLayoutItem *ui_layoutItem,
-    QLayout *layout, QWidget *parentWidget)': not a gap: names
-    'DomLayoutItem', which Qt keeps out of its public API, and cutienator
-    covers that alone.
-  - Qt's 'QAction *QFormBuilder::create(DomAction *ui_action, QObject
-    *parent)': not a gap: names 'DomAction', which Qt keeps out of its public
-    API, and cutienator covers that alone.
-  - Qt's 'QActionGroup *QFormBuilder::create(DomActionGroup *ui_action_group,
-    QObject *parent)': not a gap: names 'DomActionGroup', which Qt keeps out
-    of its public API, and cutienator covers that alone.
-  - Qt's 'void QFormBuilder::createConnections(DomConnections *connections,
-    QWidget *widget)': not a gap: names 'DomConnections', which Qt keeps out
-    of its public API, and cutienator covers that alone.
-  - Qt's 'bool QFormBuilder::addItem(DomLayoutItem *ui_item, QLayoutItem
-    *item, QLayout *layout)': not a gap: names 'DomLayoutItem', which Qt
-    keeps out of its public API, and cutienator covers that alone.
-  - Qt's 'bool QFormBuilder::addItem(DomWidget *ui_widget, QWidget *widget,
-    QWidget *parentWidget)': not a gap: names 'DomWidget', which Qt keeps out
-    of its public API, and cutienator covers that alone.
-  - Qt's 'void QFormBuilder::applyProperties(QObject *o, const
-    QList<DomProperty *> &properties)': names 'QList<DomProperty *>', which
-    has no cute class yet.
 
   What has no ritual
   ------------------
 
-  10 of the 21 functions Qt declares: 10 not a gap.
+  None of the 21 functions Qt declares.
 
   What to expect
   --------------
@@ -426,3 +413,410 @@ class QFormBuilder(QAbstractFormBuilder):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QFormBuilder19updateCustomWidgetsEv'
     self.uglySide.call(ritual)
+
+  #  The functions below take a Dom class of Qt Designer's 'ui4_p.h',
+  #  written by hand on 2026-12-21: QFormBuilder writes them anew, and each
+  #  runs Qt's own of QFormBuilder, also where a class of the program wrote
+  #  the name anew, as 'super().create(...)' asks. See
+  #  'QAbstractFormBuilder', which says what each does and how Qt lends a
+  #  Dom object to the one a program writes.
+
+  @overload(DomUI, QWidget)
+  @overload(DomUI, NoneType)
+  def create(
+      self,
+      ui: DomUI,
+      parentWidget: Optional[QWidget],
+  ) -> Optional[QWidget]:
+    """
+    Calls Qt's own 'QWidget *QFormBuilder::create(DomUI *ui, QWidget
+    *parentWidget)', which runs QAbstractFormBuilder's: makes the window
+    of the form 'ui', under 'parentWidget'.
+
+    Parameters
+    ----------
+
+    ui : DomUI
+      The form, which Qt reads for the call alone.
+
+    parentWidget : Optional[QWidget]
+      The parent of the window, which stays the program's own, or None.
+
+    Returns
+    -------
+
+    Optional[QWidget]
+      The cute object standing for the window. None when Qt made none.
+    """
+    #  QWidget *QFormBuilder::create(DomUI *ui, QWidget *parentWidget)
+    address = self.uglySide.call(
+        'ritual_own_ZN12QFormBuilder6createEP5DomUIP7QWidget',
+        self._lentAddressOf(ui), self._lentAddressOf(parentWidget),
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @overload(DomWidget, QWidget)
+  @overload(DomWidget, NoneType)
+  def create(
+      self,
+      ui_widget: DomWidget,
+      parentWidget: Optional[QWidget],
+  ) -> Optional[QWidget]:
+    """
+    Calls Qt's own 'QWidget *QFormBuilder::create(DomWidget *ui_widget,
+    QWidget *parentWidget)': makes the widget 'ui_widget' tells of, and
+    those inside it, under 'parentWidget'; a plain QWidget holding a
+    layout alone gets a margin of 0, as Qt Designer makes such.
+
+    Parameters
+    ----------
+
+    ui_widget : DomWidget
+      The widget of the form, which Qt reads for the call alone.
+
+    parentWidget : Optional[QWidget]
+      The parent of the widget, which stays the program's own, or None.
+
+    Returns
+    -------
+
+    Optional[QWidget]
+      The cute object standing for the widget. None when Qt made none.
+    """
+    #  QWidget *QFormBuilder::create(DomWidget *ui_widget, QWidget
+    #      *parentWidget)
+    address = self.uglySide.call(
+        'ritual_own_ZN12QFormBuilder6createEP9DomWidgetP7QWidget',
+        self._lentAddressOf(ui_widget), self._lentAddressOf(parentWidget),
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @overload(DomLayout, QLayout, QWidget)
+  @overload(DomLayout, QLayout, NoneType)
+  @overload(DomLayout, NoneType, QWidget)
+  def create(
+      self,
+      ui_layout: DomLayout,
+      layout: Optional[QLayout],
+      parentWidget: Optional[QWidget],
+  ) -> Optional[QLayout]:
+    """
+    Calls Qt's own 'QLayout *QFormBuilder::create(DomLayout *ui_layout,
+    QLayout *layout, QWidget *parentWidget)': makes the layout 'ui_layout'
+    tells of, inside 'layout', or else on 'parentWidget'. Not both are
+    None: Qt reads one of them without looking.
+
+    Parameters
+    ----------
+
+    ui_layout : DomLayout
+      The layout of the form, which Qt reads for the call alone.
+
+    layout : Optional[QLayout]
+      The layout it goes inside, which stays the program's own, or None.
+
+    parentWidget : Optional[QWidget]
+      The widget it goes on, which stays the program's own, or None.
+
+    Returns
+    -------
+
+    Optional[QLayout]
+      The cute object standing for the layout. None when Qt made none.
+    """
+    #  QLayout *QFormBuilder::create(DomLayout *ui_layout, QLayout *layout,
+    #      QWidget *parentWidget)
+    address = self.uglySide.call(
+        'ritual_own_ZN12QFormBuilder6createEP9DomLayoutP7QLayoutP7QWidget',
+        self._lentAddressOf(ui_layout), self._lentAddressOf(layout),
+        self._lentAddressOf(parentWidget),
+    )
+    from ..QtWidgets import QLayout
+    return QLayout._cuteAt(address)
+
+  @overload(DomLayoutItem, QLayout, QWidget)
+  @overload(DomLayoutItem, QLayout, NoneType)
+  def create(
+      self,
+      ui_layoutItem: DomLayoutItem,
+      layout: QLayout,
+      parentWidget: Optional[QWidget],
+  ) -> Optional[QLayoutItem]:
+    """
+    Calls Qt's own 'QLayoutItem *QFormBuilder::create(DomLayoutItem
+    *ui_layoutItem, QLayout *layout, QWidget *parentWidget)', which runs
+    QAbstractFormBuilder's: makes the item of 'layout' 'ui_layoutItem'
+    tells of, without adding it to 'layout'.
+
+    Parameters
+    ----------
+
+    ui_layoutItem : DomLayoutItem
+      The item of the form, which Qt reads for the call alone.
+
+    layout : QLayout
+      The layout the item is made for, which stays the program's own.
+
+    parentWidget : Optional[QWidget]
+      The widget a widget of the item goes on, or None.
+
+    Returns
+    -------
+
+    Optional[QLayoutItem]
+      The cute object standing for the new item, which nothing holds
+      until it is added to a layout. None when Qt made none.
+    """
+    #  QLayoutItem *QFormBuilder::create(DomLayoutItem *ui_layoutItem,
+    #      QLayout *layout, QWidget *parentWidget)
+    address = self.uglySide.call(
+        'ritual_own_ZN12QFormBuilder6createEP13DomLayoutItemP7QLayoutP7QWi'
+        'dget',
+        self._lentAddressOf(ui_layoutItem), self._lentAddressOf(layout),
+        self._lentAddressOf(parentWidget),
+    )
+    from ..QtWidgets import QLayoutItem
+    return QLayoutItem._cuteAt(address)
+
+  @overload(DomAction, QObject)
+  @overload(DomAction, NoneType)
+  def create(
+      self,
+      ui_action: DomAction,
+      parent: Optional[QObject],
+  ) -> Optional[QAction]:
+    """
+    Calls Qt's own 'QAction *QFormBuilder::create(DomAction *ui_action,
+    QObject *parent)', which runs QAbstractFormBuilder's: makes the action
+    'ui_action' tells of, under 'parent'.
+
+    Parameters
+    ----------
+
+    ui_action : DomAction
+      The action of the form, which Qt reads for the call alone.
+
+    parent : Optional[QObject]
+      The parent of the action, which stays the program's own, or None.
+
+    Returns
+    -------
+
+    Optional[QAction]
+      The cute object standing for the action. None when Qt made none.
+    """
+    #  QAction *QFormBuilder::create(DomAction *ui_action, QObject *parent)
+    address = self.uglySide.call(
+        'ritual_own_ZN12QFormBuilder6createEP9DomActionP7QObject',
+        self._lentAddressOf(ui_action), self._lentAddressOf(parent),
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @overload(DomActionGroup, QObject)
+  @overload(DomActionGroup, NoneType)
+  def create(
+      self,
+      ui_action_group: DomActionGroup,
+      parent: Optional[QObject],
+  ) -> Optional[QActionGroup]:
+    """
+    Calls Qt's own 'QActionGroup *QFormBuilder::create(DomActionGroup
+    *ui_action_group, QObject *parent)', which runs QAbstractFormBuilder's:
+    makes the group of actions 'ui_action_group' tells of, and its
+    actions, under 'parent'.
+
+    Parameters
+    ----------
+
+    ui_action_group : DomActionGroup
+      The group of the form, which Qt reads for the call alone.
+
+    parent : Optional[QObject]
+      The parent of the group, which stays the program's own, or None.
+
+    Returns
+    -------
+
+    Optional[QActionGroup]
+      The cute object standing for the group. None when Qt made none.
+    """
+    #  QActionGroup *QFormBuilder::create(DomActionGroup *ui_action_group,
+    #      QObject *parent)
+    address = self.uglySide.call(
+        'ritual_own_ZN12QFormBuilder6createEP14DomActionGroupP7QObject',
+        self._lentAddressOf(ui_action_group), self._lentAddressOf(parent),
+    )
+    from ..QtGui import QActionGroup
+    return QActionGroup._cuteAt(address)
+
+  @overload(DomConnections, QWidget)
+  @overload(DomConnections, NoneType)
+  @overload(NoneType, QWidget)
+  @overload(NoneType, NoneType)
+  def createConnections(
+      self,
+      connections: Optional[DomConnections],
+      widget: Optional[QWidget],
+  ) -> None:
+    """
+    Calls Qt's own 'void QFormBuilder::createConnections(DomConnections
+    *connections, QWidget *widget)': connects each signal of the form to
+    its slot, finding sender and receiver among 'widget' and its children
+    by their names. Nothing for None.
+
+    Parameters
+    ----------
+
+    connections : Optional[DomConnections]
+      The connections of the form, which Qt reads for the call alone, or
+      None.
+
+    widget : Optional[QWidget]
+      The window, which stays the program's own. None only with no
+      connections: Qt reads it without looking.
+
+    Raises
+    ------
+
+    TypeError
+      'widget' is None, and 'connections' is not.
+    """
+    #  void QFormBuilder::createConnections(DomConnections *connections,
+    #      QWidget *widget)
+    if connections is not None and widget is None:
+      infoSpec = """'QFormBuilder.createConnections' takes the window the
+      connections are in, not None: Qt reads it without looking."""
+      raise TypeError(' '.join(infoSpec.split()))
+    self.uglySide.call(
+        'ritual_own_ZN12QFormBuilder17createConnectionsEP14DomConnectionsP'
+        '7QWidget',
+        self._lentAddressOf(connections), self._lentAddressOf(widget),
+    )
+
+  @overload(DomLayoutItem, QLayoutItem, QLayout)
+  def addItem(
+      self,
+      ui_item: DomLayoutItem,
+      item: QLayoutItem,
+      layout: QLayout,
+  ) -> bool:
+    """
+    Calls Qt's own 'bool QFormBuilder::addItem(DomLayoutItem *ui_item,
+    QLayoutItem *item, QLayout *layout)', which runs QAbstractFormBuilder's:
+    adds 'item' to 'layout', in the row and column of 'ui_item' for a grid
+    or a form.
+
+    Parameters
+    ----------
+
+    ui_item : DomLayoutItem
+      The item of the form, which Qt reads for the call alone.
+
+    item : QLayoutItem
+      The item, which 'layout' holds from here on.
+
+    layout : QLayout
+      The layout, which stays the program's own.
+
+    Returns
+    -------
+
+    bool
+      False when 'item' holds no widget, layout or spacer, and was not
+      added.
+    """
+    #  bool QFormBuilder::addItem(DomLayoutItem *ui_item, QLayoutItem *item,
+    #      QLayout *layout)
+    return self.uglySide.call(
+        'ritual_own_ZN12QFormBuilder7addItemEP13DomLayoutItemP11QLayoutIte'
+        'mP7QLayout',
+        self._lentAddressOf(ui_item), self._addressOf(item),
+        self._lentAddressOf(layout),
+    )
+
+  @overload(DomWidget, QWidget, QWidget)
+  @overload(DomWidget, QWidget, NoneType)
+  def addItem(
+      self,
+      ui_widget: DomWidget,
+      widget: QWidget,
+      parentWidget: Optional[QWidget],
+  ) -> bool:
+    """
+    Calls Qt's own 'bool QFormBuilder::addItem(DomWidget *ui_widget, QWidget
+    *widget, QWidget *parentWidget)', which runs QAbstractFormBuilder's:
+    adds 'widget' to 'parentWidget' as a page, a tab, a dock or the like
+    where the parent holds such. Nothing for no parent.
+
+    Parameters
+    ----------
+
+    ui_widget : DomWidget
+      The widget of the form, which Qt reads for the call alone.
+
+    widget : QWidget
+      The widget, which the parent holds from here on.
+
+    parentWidget : Optional[QWidget]
+      The parent, or None.
+
+    Returns
+    -------
+
+    bool
+      Whether Qt took it.
+    """
+    #  bool QFormBuilder::addItem(DomWidget *ui_widget, QWidget *widget,
+    #      QWidget *parentWidget)
+    return self.uglySide.call(
+        'ritual_own_ZN12QFormBuilder7addItemEP9DomWidgetP7QWidgetS3_',
+        self._lentAddressOf(ui_widget), self._addressOf(widget),
+        self._lentAddressOf(parentWidget),
+    )
+
+  @overload(QObject, list)
+  @overload(QObject, tuple)
+  def applyProperties(
+      self,
+      o: QObject,
+      properties: Sequence[DomProperty],
+  ) -> None:
+    """
+    Calls Qt's own 'void QFormBuilder::applyProperties(QObject *o, const
+    QList<DomProperty *> &properties)': sets each property of 'o' the list
+    tells of, by its name, as a dynamic property where 'o' has none of
+    that name.
+
+    Parameters
+    ----------
+
+    o : QObject
+      The object whose properties are set, which stays the program's own.
+
+    properties : Sequence[DomProperty]
+      Each a DomProperty, which Qt reads for the call alone.
+
+    Raises
+    ------
+
+    TypeError
+      None or an object of another class in 'properties'.
+    """
+    #  void QFormBuilder::applyProperties(QObject *o, const
+    #      QList<DomProperty *> &properties)
+    listed = self._makePropertyList('applyProperties', properties)
+    try:
+      self.uglySide.call(
+          'ritual_own_ZN12QFormBuilder15applyPropertiesEP7QObjectRK5QListIP'
+          '11DomPropertyE',
+          self._lentAddressOf(o), listed,
+      )
+    finally:
+      Rituals.callFrom(
+          'QtDesigner',
+          'ritual_cute_q_abstract_form_builder_property_list_delete',
+          listed,
+      )

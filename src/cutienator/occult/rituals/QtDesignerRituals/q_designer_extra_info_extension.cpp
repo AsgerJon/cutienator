@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDesigner/extrainfo.h, Qt 6.12.0. Changes made here are lost.
+//  QtDesigner/extrainfo.h, Qt 6.12.0. Changes made here are lost, save
+//  the rituals at its end, written by hand on 2026-12-21 and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtDesigner/extrainfo.h>
 #include <QtCore/qstring.h>
 #include <cstring>
@@ -175,4 +177,42 @@ bool ritual_take_QDesignerExtraInfoExtension(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QDesignerExtraInfoExtension() {
   return new QMetaType(QMetaType::fromType<QDesignerExtraInfoExtension>());
+}
+
+//  Written by hand on 2026-12-21, from here to the end: the functions
+//  taking or giving a Dom class of 'ui4_p.h', each as Qt's object
+//  itself has it, for an object Qt made.
+
+//  bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI *ui)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN27QDesignerExtraInfoExtension15saveUiExtraInfoEP5DomUI(
+    QDesignerExtraInfoExtension *self,
+    DomUI *ui) {
+  return self->saveUiExtraInfo(ui);
+}
+
+//  bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI *ui)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN27QDesignerExtraInfoExtension15loadUiExtraInfoEP5DomUI(
+    QDesignerExtraInfoExtension *self,
+    DomUI *ui) {
+  return self->loadUiExtraInfo(ui);
+}
+
+//  bool QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget
+//      *ui_widget)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN27QDesignerExtraInfoExtension19saveWidgetExtraInfoEP9DomWidget(
+    QDesignerExtraInfoExtension *self,
+    DomWidget *ui_widget) {
+  return self->saveWidgetExtraInfo(ui_widget);
+}
+
+//  bool QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget
+//      *ui_widget)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN27QDesignerExtraInfoExtension19loadWidgetExtraInfoEP9DomWidget(
+    QDesignerExtraInfoExtension *self,
+    DomWidget *ui_widget) {
+  return self->loadWidgetExtraInfo(ui_widget);
 }

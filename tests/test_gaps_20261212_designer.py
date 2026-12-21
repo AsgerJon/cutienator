@@ -7,8 +7,9 @@ the two a class of Python writes; the 'simplifySelection' a class
 of Python built on QDesignerFormWindowInterface writes; and, for the
 items that stay, that a class of Python writing a function naming a
 class Qt keeps out of its public API (DomUI, DomWidget, QtResourceSet)
-is still refused, and that 'QAbstractFormBuilder.applyProperties' says
-why it is no gap. They run against the real target files. Where a check
+is still refused, but for the functions taking or giving a Dom class,
+which are handed to Python since 2026-12-21. They run
+against the real target files. Where a check
 stands on a ritual or a Cute++ class the target files here do not have
 yet (written by hand on 2026-12-12), it is skipped, saying so: the target
 file was made before its ritual file, and Summon makes it again.
@@ -508,53 +509,46 @@ class TestGaps20261212Designer(BaseTest):
   #  Functions naming a Dom class # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_form_builder_apply_properties_says_why(self) -> None:
-    """'applyProperties' stays a stub that says it is no gap: it takes
-    a list of DomProperty, of Qt's private header ui4_p.h."""
+  def test_form_builder_dom_functions_taken(self) -> None:
+    """Since 2026-12-21 a class of Python built on QAbstractFormBuilder
+    writing anew a function Qt calls that names a Dom class is made, and
+    the function is handed to C++; 'applyProperties' is no stub, and
+    nothing is left out."""
     from cutienator.QtDesigner import QAbstractFormBuilder
-    with self.assertRaises(NotImplementedError) as caught:
-      QAbstractFormBuilder.applyProperties(None, [])
-    said = str(caught.exception)
-    self.assertIn('is no gap', said)
-    self.assertIn("'ui4_p.h'", said)
-    self.assertIn('ui4_p.h', QAbstractFormBuilder.applyProperties.__doc__)
-    #  The class docstring says the same, and nothing of a cute function
-    #  to come.
-    told = ' '.join(QAbstractFormBuilder.__doc__.split())
-    self.assertNotIn('no cute function yet', told)
-    self.assertIn("'applyProperties' holds a function that raises "
-                  "'NotImplementedError', and its docstring says why: it "
-                  "is no gap", told)
+    self.assertNotIn('__virtual_left_out__', vars(QAbstractFormBuilder))
+    for name in ('createConnections', 'applyProperties', 'layoutInfo'):
 
-  def test_dom_functions_written_by_python_refused(self) -> None:
-    """A class of Python writing anew a function Qt calls that names a
-    Dom class is refused, loudly, before any C++ object is made."""
+      def written(self: Any, *args: Any) -> None:
+        """Does nothing."""
+
+      Built = _writeEvery(QAbstractFormBuilder, 'Built', {name: written})
+      self.assertTrue(Built().uglySide.getAddress())
+    from cutienator.QtCore import QObject
+    with self.assertRaises(TypeError) as caught:
+      QAbstractFormBuilder().applyProperties(QObject(), [None])
+    self.assertIn('list of DomProperty', str(caught.exception))
+
+  def test_dom_functions_written_by_python_taken(self) -> None:
+    """Since 2026-12-21 a class of Python writing anew a function Qt calls
+    that names a Dom class is made, and the function is handed to C++:
+    nothing of the kind is left out any more."""
     from cutienator.QtDesigner import (
-        QAbstractFormBuilder, QDesignerDnDItemInterface,
+        QDesignerDnDItemInterface,
         QDesignerExtraInfoExtension, QDesignerFormWindowToolInterface)
     cases = (
-        (QAbstractFormBuilder, 'createConnections', 'DomConnections'),
-        (QAbstractFormBuilder, 'applyProperties', 'DomProperty'),
-        (QAbstractFormBuilder, 'layoutInfo', 'DomLayout'),
-        (QDesignerDnDItemInterface, 'domUi', 'DomUI'),
-        (QDesignerExtraInfoExtension, 'loadWidgetExtraInfo', 'DomWidget'),
-        (QDesignerFormWindowToolInterface, 'saveToDom', 'DomUI'),
+        (QDesignerDnDItemInterface, 'domUi'),
+        (QDesignerExtraInfoExtension, 'loadWidgetExtraInfo'),
+        (QDesignerFormWindowToolInterface, 'saveToDom'),
     )
-    for base, name, domClass in cases:
+    for base, name in cases:
 
       def written(self: Any, *args: Any) -> None:
         """Does nothing."""
 
       Built = _writeEvery(base, 'Built', {name: written})
-      #  A QObject is made right away, as QDesignerFormWindowToolInterface
-      #  is, so the refusal may come with the call.
-      with self.assertRaises(NotImplementedError) as caught:
-        Built().uglySide.getAddress()
-      said = str(caught.exception)
-      self.assertIn("'Built' writes '%s' anew" % name, said)
-      self.assertIn(domClass, said)
-      self.assertIn(name, vars(base)['__virtual_left_out__'])
-      self.assertIn('ui4_p.h', base.__doc__)
+      self.assertTrue(Built().uglySide.getAddress())
+      self.assertNotIn('__virtual_left_out__', vars(base))
+      self.assertIn(name, vars(base)['__virtual_functions__'])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  The skips of these tests # # # # # # # # # # # # # # # # # # # # # # # #

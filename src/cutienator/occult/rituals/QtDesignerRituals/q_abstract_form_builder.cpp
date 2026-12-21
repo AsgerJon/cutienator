@@ -1,6 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDesigner/abstractformbuilder.h, Qt 6.12.0. Changes made here are lost.
+//  QtDesigner/abstractformbuilder.h, Qt 6.12.0. Changes made here are lost,
+//  save 'computeProperties' of CuteQAbstractFormBuilder and the rituals
+//  'ritual_cute_q_abstract_form_builder_...' and
+//  'ritual_own_ZN20QAbstractFormBuilder17computePropertiesEP7QObject',
+//  written by hand on 2026-12-21 and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtDesigner/abstractformbuilder.h>
+#include <QtGui/qpalette.h>
+#include <QtGui/qbrush.h>
+#include <QtCore/qhash.h>
+#include <utility>
 #include <QtCore/qdir.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -35,6 +44,35 @@ struct OwnQAbstractFormBuilder : QAbstractFormBuilder {
   using QAbstractFormBuilder::checkProperty;
   using QAbstractFormBuilder::createProperty;
   using QAbstractFormBuilder::layoutInfo;
+  //  Written by hand on 2026-12-21: what Python calls of the functions
+  //  giving or taking the Dom classes of 'ui4_p.h'.
+  using QAbstractFormBuilder::computeProperties;
+  using QAbstractFormBuilder::saveButtonGroups;
+  using QAbstractFormBuilder::loadListWidgetExtraInfo;
+  using QAbstractFormBuilder::loadTreeWidgetExtraInfo;
+  using QAbstractFormBuilder::loadTableWidgetExtraInfo;
+  using QAbstractFormBuilder::loadComboBoxExtraInfo;
+  using QAbstractFormBuilder::loadButtonExtraInfo;
+  using QAbstractFormBuilder::loadItemViewExtraInfo;
+  using QAbstractFormBuilder::saveListWidgetExtraInfo;
+  using QAbstractFormBuilder::saveTreeWidgetExtraInfo;
+  using QAbstractFormBuilder::saveTableWidgetExtraInfo;
+  using QAbstractFormBuilder::saveComboBoxExtraInfo;
+  using QAbstractFormBuilder::saveButtonExtraInfo;
+  using QAbstractFormBuilder::saveItemViewExtraInfo;
+  using QAbstractFormBuilder::saveResource;
+  using QAbstractFormBuilder::saveText;
+  using QAbstractFormBuilder::toVariant;
+  using QAbstractFormBuilder::toString;
+  using QAbstractFormBuilder::propertyMap;
+  using QAbstractFormBuilder::setupColorGroup;
+  using QAbstractFormBuilder::saveColorGroup;
+  using QAbstractFormBuilder::setupBrush;
+  using QAbstractFormBuilder::saveBrush;
+  using QAbstractFormBuilder::initialize;
+  using QAbstractFormBuilder::setIconProperty;
+  using QAbstractFormBuilder::setPixmapProperty;
+  using QAbstractFormBuilder::domPixmap;
 };
 
 //  A QAbstractFormBuilder that Python can take functions over in. Every QAbstractFormBuilder
@@ -77,10 +115,11 @@ typedef void * (*CuteQAbstractFormBuilderCall33)(const void *, int *);
 typedef bool (*CuteQAbstractFormBuilderCall34)(const void *, QObject *, const QString *, int *);
 typedef void * (*CuteQAbstractFormBuilderCall35)(const void *, QObject *, const QString *, const QVariant *, int *);
 typedef void (*CuteQAbstractFormBuilderCall36)(const void *, DomLayout *, QObject *, int *, int *, int *);
+typedef void * (*CuteQAbstractFormBuilderCall37)(const void *, QObject *, int *);
 class CuteQAbstractFormBuilder : public QAbstractFormBuilder {
 public:
   using QAbstractFormBuilder::QAbstractFormBuilder;
-  void *taken[37] = {};
+  void *taken[38] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder4loadEP9QIODeviceP7QWidget")) {
@@ -229,6 +268,10 @@ public:
     }
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_")) {
       taken[36] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17computePropertiesEP7QObject")) {
+      taken[37] = call;
       return true;
     }
     return false;
@@ -715,6 +758,28 @@ public:
       if (cuteHandled) return;
     }
     QAbstractFormBuilder::layoutInfo(layout, parent, margin, spacing);
+  }
+
+  //  QList<DomProperty *> QAbstractFormBuilder::computeProperties(QObject
+  //      *obj): written by hand on 2026-12-21. The Python function gives
+  //  the address of a list 'ritual_cute_q_abstract_form_builder_property_
+  //  list_new' made, which is copied here and deleted; the DomProperty
+  //  in it are Qt's from here on.
+  QList<DomProperty *> computeProperties(QObject *obj) override {
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQAbstractFormBuilderCall37 cuteCall = reinterpret_cast<CuteQAbstractFormBuilderCall37>(taken[37]);
+      void *cuteGiven = cuteCall(this, obj, &cuteHandled);
+      if (cuteHandled) {
+        QList<DomProperty *> *cuteList = static_cast<QList<DomProperty *> *>(cuteGiven);
+        if (!cuteList)
+          return {};
+        QList<DomProperty *> out = *cuteList;
+        delete cuteList;
+        return out;
+      }
+    }
+    return QAbstractFormBuilder::computeProperties(obj);
   }
 };
 
@@ -1298,4 +1363,388 @@ void ritual_own_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_(
       parent,
       margin,
       spacing);
+}
+
+//  Written by hand on 2026-12-21, from here to the end: the functions of
+//  QAbstractFormBuilder giving or taking the Dom classes of 'ui4_p.h'
+//  that no ritual above calls. Each is protected; OwnQAbstractFormBuilder
+//  makes it free to call, as for the rituals above.
+
+//  QList<DomProperty *> QAbstractFormBuilder::computeProperties(QObject
+//      *obj): the list, new, for Python to read and delete
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_own_ZN20QAbstractFormBuilder17computePropertiesEP7QObject(
+    QAbstractFormBuilder *self,
+    QObject *obj) {
+  return new QList<DomProperty *>(
+      static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::computeProperties(obj));
+}
+
+//  A QList<DomProperty *>, as Qt hands one to 'applyProperties' and takes
+//  one from 'computeProperties': how many it holds
+extern "C" Q_DECL_EXPORT
+int ritual_cute_q_abstract_form_builder_property_list_count(
+    const QList<DomProperty *> *list) {
+  return int(list->size());
+}
+
+//  A QList<DomProperty *>: the one at a place, which Python checked
+extern "C" Q_DECL_EXPORT
+DomProperty *ritual_cute_q_abstract_form_builder_property_list_at(
+    const QList<DomProperty *> *list,
+    int place) {
+  return list->at(place);
+}
+
+//  A QList<DomProperty *>, new, of the addresses Python hands over
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_cute_q_abstract_form_builder_property_list_new(
+    DomProperty *const *items,
+    int count) {
+  QList<DomProperty *> *list = new QList<DomProperty *>();
+  list->reserve(count);
+  for (int place = 0; place < count; ++place)
+    list->append(items[place]);
+  return list;
+}
+
+//  A QList<DomProperty *> a ritual made: deleted, and the DomProperty in
+//  it are left as they are
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_property_list_delete(
+    QList<DomProperty *> *list) {
+  delete list;
+}
+
+//  DomButtonGroup *QAbstractFormBuilder::createDom(QButtonGroup
+//      *buttonGroup)
+extern "C" Q_DECL_EXPORT
+DomButtonGroup *ritual_cute_q_abstract_form_builder_createDom_button_group(
+    QAbstractFormBuilder *self,
+    QButtonGroup *buttonGroup) {
+  return static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::createDom(
+      buttonGroup);
+}
+
+//  DomButtonGroups *QAbstractFormBuilder::saveButtonGroups(const QWidget
+//      *mainContainer)
+extern "C" Q_DECL_EXPORT
+DomButtonGroups *ritual_cute_q_abstract_form_builder_saveButtonGroups(
+    QAbstractFormBuilder *self,
+    const QWidget *mainContainer) {
+  return static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveButtonGroups(
+      mainContainer);
+}
+
+//  void QAbstractFormBuilder::loadListWidgetExtraInfo(DomWidget
+//      *ui_widget, QListWidget *listWidget, QWidget *parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_loadListWidgetExtraInfo(
+    QAbstractFormBuilder *self,
+    DomWidget *ui_widget,
+    QListWidget *listWidget,
+    QWidget *parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::loadListWidgetExtraInfo(
+      ui_widget, listWidget, parentWidget);
+}
+
+//  void QAbstractFormBuilder::loadTreeWidgetExtraInfo(DomWidget
+//      *ui_widget, QTreeWidget *treeWidget, QWidget *parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_loadTreeWidgetExtraInfo(
+    QAbstractFormBuilder *self,
+    DomWidget *ui_widget,
+    QTreeWidget *treeWidget,
+    QWidget *parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::loadTreeWidgetExtraInfo(
+      ui_widget, treeWidget, parentWidget);
+}
+
+//  void QAbstractFormBuilder::loadTableWidgetExtraInfo(DomWidget
+//      *ui_widget, QTableWidget *tableWidget, QWidget *parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_loadTableWidgetExtraInfo(
+    QAbstractFormBuilder *self,
+    DomWidget *ui_widget,
+    QTableWidget *tableWidget,
+    QWidget *parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::loadTableWidgetExtraInfo(
+      ui_widget, tableWidget, parentWidget);
+}
+
+//  void QAbstractFormBuilder::loadComboBoxExtraInfo(DomWidget *ui_widget,
+//      QComboBox *comboBox, QWidget *parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_loadComboBoxExtraInfo(
+    QAbstractFormBuilder *self,
+    DomWidget *ui_widget,
+    QComboBox *comboBox,
+    QWidget *parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::loadComboBoxExtraInfo(
+      ui_widget, comboBox, parentWidget);
+}
+
+//  void QAbstractFormBuilder::loadButtonExtraInfo(const DomWidget
+//      *ui_widget, QAbstractButton *button, QWidget *parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_loadButtonExtraInfo(
+    QAbstractFormBuilder *self,
+    const DomWidget *ui_widget,
+    QAbstractButton *button,
+    QWidget *parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::loadButtonExtraInfo(
+      ui_widget, button, parentWidget);
+}
+
+//  void QAbstractFormBuilder::loadItemViewExtraInfo(DomWidget *ui_widget,
+//      QAbstractItemView *itemView, QWidget *parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_loadItemViewExtraInfo(
+    QAbstractFormBuilder *self,
+    DomWidget *ui_widget,
+    QAbstractItemView *itemView,
+    QWidget *parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::loadItemViewExtraInfo(
+      ui_widget, itemView, parentWidget);
+}
+
+//  void QAbstractFormBuilder::saveListWidgetExtraInfo(QListWidget
+//      *widget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_saveListWidgetExtraInfo(
+    QAbstractFormBuilder *self,
+    QListWidget *widget,
+    DomWidget *ui_widget,
+    DomWidget *ui_parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveListWidgetExtraInfo(
+      widget, ui_widget, ui_parentWidget);
+}
+
+//  void QAbstractFormBuilder::saveTreeWidgetExtraInfo(QTreeWidget
+//      *treeWidget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_saveTreeWidgetExtraInfo(
+    QAbstractFormBuilder *self,
+    QTreeWidget *treeWidget,
+    DomWidget *ui_widget,
+    DomWidget *ui_parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveTreeWidgetExtraInfo(
+      treeWidget, ui_widget, ui_parentWidget);
+}
+
+//  void QAbstractFormBuilder::saveTableWidgetExtraInfo(QTableWidget
+//      *tablWidget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_saveTableWidgetExtraInfo(
+    QAbstractFormBuilder *self,
+    QTableWidget *tablWidget,
+    DomWidget *ui_widget,
+    DomWidget *ui_parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveTableWidgetExtraInfo(
+      tablWidget, ui_widget, ui_parentWidget);
+}
+
+//  void QAbstractFormBuilder::saveComboBoxExtraInfo(QComboBox *widget,
+//      DomWidget *ui_widget, DomWidget *ui_parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_saveComboBoxExtraInfo(
+    QAbstractFormBuilder *self,
+    QComboBox *widget,
+    DomWidget *ui_widget,
+    DomWidget *ui_parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveComboBoxExtraInfo(
+      widget, ui_widget, ui_parentWidget);
+}
+
+//  void QAbstractFormBuilder::saveButtonExtraInfo(const QAbstractButton
+//      *widget, DomWidget *ui_widget, DomWidget *ui_parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_saveButtonExtraInfo(
+    QAbstractFormBuilder *self,
+    const QAbstractButton *widget,
+    DomWidget *ui_widget,
+    DomWidget *ui_parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveButtonExtraInfo(
+      widget, ui_widget, ui_parentWidget);
+}
+
+//  void QAbstractFormBuilder::saveItemViewExtraInfo(const
+//      QAbstractItemView *itemView, DomWidget *ui_widget, DomWidget
+//      *ui_parentWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_saveItemViewExtraInfo(
+    QAbstractFormBuilder *self,
+    const QAbstractItemView *itemView,
+    DomWidget *ui_widget,
+    DomWidget *ui_parentWidget) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveItemViewExtraInfo(
+      itemView, ui_widget, ui_parentWidget);
+}
+
+//  DomProperty *QAbstractFormBuilder::saveResource(const QVariant &v)
+//      const
+extern "C" Q_DECL_EXPORT
+DomProperty *ritual_cute_q_abstract_form_builder_saveResource(
+    const QAbstractFormBuilder *self,
+    const QVariant *v) {
+  return static_cast<const OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveResource(
+      *v);
+}
+
+//  DomProperty *QAbstractFormBuilder::saveText(const QString
+//      &attributeName, const QVariant &v) const
+extern "C" Q_DECL_EXPORT
+DomProperty *ritual_cute_q_abstract_form_builder_saveText(
+    const QAbstractFormBuilder *self,
+    const QString *attributeName,
+    const QVariant *v) {
+  return static_cast<const OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveText(
+      *attributeName, *v);
+}
+
+//  QVariant QAbstractFormBuilder::toVariant(const QMetaObject *meta,
+//      DomProperty *property)
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_cute_q_abstract_form_builder_toVariant(
+    QAbstractFormBuilder *self,
+    const QMetaObject *meta,
+    DomProperty *property) {
+  return new QVariant(
+      static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::toVariant(
+          meta, property));
+}
+
+//  QString QAbstractFormBuilder::toString(const DomString *str)
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_q_abstract_form_builder_toString(const DomString *str) {
+  return new QString(OwnQAbstractFormBuilder::toString(str));
+}
+
+//  QAbstractFormBuilder::DomPropertyHash
+//      QAbstractFormBuilder::propertyMap(const QList<DomProperty *>
+//      &properties): the hash, new, of the addresses Python hands over
+extern "C" Q_DECL_EXPORT
+QHash<QString, DomProperty *> *ritual_cute_q_abstract_form_builder_propertyMap(
+    DomProperty *const *items,
+    int count) {
+  QList<DomProperty *> list;
+  list.reserve(count);
+  for (int place = 0; place < count; ++place)
+    list.append(items[place]);
+  return new QHash<QString, DomProperty *>(
+      OwnQAbstractFormBuilder::propertyMap(list));
+}
+
+//  A QHash<QString, DomProperty *> 'ritual_cute_q_abstract_form_builder_
+//      propertyMap' made: how many it holds
+extern "C" Q_DECL_EXPORT
+int ritual_cute_q_abstract_form_builder_property_hash_count(
+    const QHash<QString, DomProperty *> *hash) {
+  return int(hash->size());
+}
+
+//  A QHash<QString, DomProperty *>: the key at a place, as a new QString
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_q_abstract_form_builder_property_hash_key(
+    const QHash<QString, DomProperty *> *hash,
+    int place) {
+  return new QString(std::next(hash->constBegin(), place).key());
+}
+
+//  A QHash<QString, DomProperty *>: the DomProperty at a place
+extern "C" Q_DECL_EXPORT
+DomProperty *ritual_cute_q_abstract_form_builder_property_hash_value(
+    const QHash<QString, DomProperty *> *hash,
+    int place) {
+  return std::next(hash->constBegin(), place).value();
+}
+
+//  A QHash<QString, DomProperty *> a ritual made: deleted, and the
+//  DomProperty in it are left as they are
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_property_hash_delete(
+    QHash<QString, DomProperty *> *hash) {
+  delete hash;
+}
+
+//  void QAbstractFormBuilder::setupColorGroup(QPalette &palette,
+//      QPalette::ColorGroup colorGroup, DomColorGroup *group)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_setupColorGroup(
+    QAbstractFormBuilder *self,
+    QPalette *palette,
+    int colorGroup,
+    DomColorGroup *group) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::setupColorGroup(
+      *palette, static_cast<QPalette::ColorGroup>(colorGroup), group);
+}
+
+//  DomColorGroup *QAbstractFormBuilder::saveColorGroup(const QPalette
+//      &palette)
+extern "C" Q_DECL_EXPORT
+DomColorGroup *ritual_cute_q_abstract_form_builder_saveColorGroup(
+    QAbstractFormBuilder *self,
+    const QPalette *palette) {
+  return static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveColorGroup(
+      *palette);
+}
+
+//  QBrush QAbstractFormBuilder::setupBrush(DomBrush *brush)
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_cute_q_abstract_form_builder_setupBrush(
+    QAbstractFormBuilder *self,
+    DomBrush *brush) {
+  return new QBrush(
+      static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::setupBrush(
+          brush));
+}
+
+//  DomBrush *QAbstractFormBuilder::saveBrush(const QBrush &brush)
+extern "C" Q_DECL_EXPORT
+DomBrush *ritual_cute_q_abstract_form_builder_saveBrush(
+    QAbstractFormBuilder *self,
+    const QBrush *brush) {
+  return static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::saveBrush(
+      *brush);
+}
+
+//  void QAbstractFormBuilder::initialize(const DomUI *ui)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_initialize(
+    QAbstractFormBuilder *self,
+    const DomUI *ui) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::initialize(
+      ui);
+}
+
+//  void QAbstractFormBuilder::setIconProperty(DomProperty &, const
+//      IconPaths &) const: the two texts of the pair
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_setIconProperty(
+    const QAbstractFormBuilder *self,
+    DomProperty *property,
+    const QString *iconPath,
+    const QString *qrcPath) {
+  static_cast<const OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::setIconProperty(
+      *property, std::pair<QString, QString>(*iconPath, *qrcPath));
+}
+
+//  void QAbstractFormBuilder::setPixmapProperty(DomProperty &, const
+//      IconPaths &) const: the two texts of the pair
+extern "C" Q_DECL_EXPORT
+void ritual_cute_q_abstract_form_builder_setPixmapProperty(
+    const QAbstractFormBuilder *self,
+    DomProperty *property,
+    const QString *iconPath,
+    const QString *qrcPath) {
+  static_cast<const OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::setPixmapProperty(
+      *property, std::pair<QString, QString>(*iconPath, *qrcPath));
+}
+
+//  const DomResourcePixmap *QAbstractFormBuilder::domPixmap(const
+//      DomProperty *p)
+extern "C" Q_DECL_EXPORT
+const DomResourcePixmap *ritual_cute_q_abstract_form_builder_domPixmap(
+    const DomProperty *p) {
+  return OwnQAbstractFormBuilder::domPixmap(p);
 }

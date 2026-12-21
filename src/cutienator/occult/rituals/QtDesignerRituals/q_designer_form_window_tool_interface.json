@@ -2,7 +2,9 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtDesigner/abstractformwindowtool.h, Qt 6.12.0. Changes made here",
-    "are lost."
+    "are lost, save the sigils of the rituals written by hand on",
+    "2026-12-21, named in the heading of the ritual file, and kept by",
+    "hand; see bin/dev_tooling/by_hand.txt."
   ],
   "sigils": {
     "ritual_ZNK32QDesignerFormWindowToolInterface10metaObjectEv": [
@@ -52,6 +54,12 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_own_ZN32QDesignerFormWindowToolInterface11loadFromDomEP5DomUIP7QWidget": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN32QDesignerFormWindowToolInterface9saveToDomEP5DomUIP7QWidget": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN32QDesignerFormWindowToolInterface11loadFromDomEP5DomUIP7QWidget": [
       "nothing", "address", "address", "address"
     ]
   }

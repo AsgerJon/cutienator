@@ -3356,6 +3356,39 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-21, 05:47: the functions giving or taking a Dom class, after
+  the Dom classes (his order of 2026-12-14, no word needed): every one of
+  QAbstractFormBuilder, QFormBuilder, QDesignerExtraInfoExtension,
+  QDesignerFormWindowToolInterface and QDesignerDnDItemInterface, written
+  by hand; '__virtual_left_out__' of the four first is gone. A class of a
+  program writes anew each function Qt calls (30 of QAbstractFormBuilder,
+  as 'create', 'createDom', 'computeProperties', 'layoutInfo'): a Dom
+  object Qt hands it is lent for that call alone, as Qt deletes the form
+  it read when 'load' ends, so what the program keeps of it, and what it
+  read of it, raises RuntimeError after (CuteMixin._settleSides, with Qt
+  copying none; _dom_children.domAdopt for what the program put in it);
+  one it gives back is Qt's from then on and its use ends
+  (_dom_children.domHandBack), refused before Qt where it is None and Qt
+  reads it without looking (the window 'save' writes), of another class,
+  not the program's own (one Qt lent, one in a tree: deleted twice), or
+  the same one twice in a list. 'domUi' of a drag item gives the
+  program's own DomUI, which it keeps. The 27 protected helpers of
+  QAbstractFormBuilder taking or giving a Dom class (load...ExtraInfo,
+  save...ExtraInfo, toVariant, propertyMap, setupBrush, setPixmapProperty,
+  ...) have rituals of their own ('ritual_cute_q_abstract_form_builder_
+  ...'). In the core, '__virtual_turns__' may name a function for one key
+  C++ knows a function of Qt by: Qt's six 'createDom' each want another
+  class back. Qt asks 'createDom' apart for an item of a layout, a layout
+  and a spacer: the item is handed as a QLayoutItem and no more, as in
+  C++; a program writing one for a QLayoutItem writes those for a QLayout
+  and a QSpacerItem before it (the class docstring says why). Summon of
+  QtDesigner: 99 of 99 ritual files, 2,087 rituals (2,044 before), none
+  lost. Test tests/test_ledger_form_builder_dom.py, 7 tests OK;
+  test_gaps_20261212_designer (two tests checked the refusals, now
+  taken) and test_integrate_20261212_other1 (a stand-in of
+  _createTakenCall) brought up to date. Not written yet: QResourceBuilder
+  and QTextBuilder, which 'resourceBuilder' and 'textBuilder' give.
+
 - 2026-12-21, 04:09: his word "script": the Dom classes of Qt Designer's
   private header 'ui4_p.h' written by a one-off script
   (tmp/keep/eldritch/dom/dom_script.py, no tool of the dev tooling) that

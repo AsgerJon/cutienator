@@ -5,8 +5,11 @@ QDesignerFormWindowToolInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractformwindowtool.h, Qt 6.12.0. Changes made here are
-#  lost, save '__doc__', written by hand on 2026-12-12 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  lost, save '__doc__', written by hand on 2026-12-12, and
+#  '__virtual_functions__', 'saveToDom', 'loadFromDom', written by hand on
+#  2026-12-21, and kept by hand; see bin/dev_tooling/by_hand.txt. Taken out
+#  by hand on 2026-12-21: '__virtual_left_out__', whose functions, each
+#  taking a DomUI, are now among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,8 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QMetaObject
   from ..QtGui import QAction
   from ..QtWidgets import QWidget
-  from . import QDesignerFormEditorInterface, QDesignerFormWindowInterface
+  from . import DomUI, QDesignerFormEditorInterface
+  from . import QDesignerFormWindowInterface
 else:
+  DomUI = WAIT['DomUI']
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
@@ -50,7 +55,9 @@ class QDesignerFormWindowToolInterface(QObject):
   Every function of Qt's QDesignerFormWindowToolInterface that has a ritual
   and that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'core', 'formWindow', 'editor', 'action', 'activated', 'deactivated',
-  'handleEvent'. It can be made from Python, in 1 way; see '__init__'.
+  'handleEvent'; and, written by hand on 2026-12-21, the 2 taking a DomUI
+  of Qt Designer, the XML of a .ui file: 'saveToDom', 'loadFromDom'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,12 +70,6 @@ class QDesignerFormWindowToolInterface(QObject):
     'QDesignerFormWindowToolInterface::~QDesignerFormWindowToolInterface()':
     the destructor: Python never removes a C++
     QDesignerFormWindowToolInterface.
-  - Qt's 'void QDesignerFormWindowToolInterface::saveToDom(DomUI *a0, QWidget
-    *a1)': not a gap: names 'DomUI', which Qt keeps out of its public API,
-    and cutienator covers that alone.
-  - Qt's 'void QDesignerFormWindowToolInterface::loadFromDom(DomUI *a0,
-    QWidget *a1)': not a gap: names 'DomUI', which Qt keeps out of its public
-    API, and cutienator covers that alone.
 
   What has no ritual
   ------------------
@@ -89,18 +90,10 @@ class QDesignerFormWindowToolInterface(QObject):
   - Qt tells when it has removed the C++ QDesignerFormWindowToolInterface.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - A class of a program built on QDesignerFormWindowToolInterface cannot
-    write 'saveToDom' or 'loadFromDom' anew, and is refused when it does,
-    as '__virtual_left_out__' says: each takes a 'DomUI', the XML of a .ui
-    file, a class of Qt's private header 'ui4_p.h', which Qt keeps out of
-    its public API, and cutienator covers that alone, since 2026-12-08.
-    On an object Python made, Qt runs its own, which does nothing. The
-    Cute++ class takes a Python function for each, handing the DomUI as
-    its address, and a ritual runs Qt's own of each ('ritual_own_...').
-    Two roads would cover them, neither taken: the DomUI as its address, a
-    whole number, as a Vulkan handle is one, 'memory' in
-    '__virtual_functions__', which a Python function could only hand on;
-    or a cute DomUI on 'ui4_p.h', which Qt's public API alone rules out.
+  - A class of a program built on QDesignerFormWindowToolInterface can
+    write 'saveToDom' and 'loadFromDom' anew: Qt calls each with a DomUI,
+    lent for that call alone. What the program keeps of it, and what it
+    read of it, raises 'RuntimeError' from then on.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,22 +160,6 @@ class QDesignerFormWindowToolInterface(QObject):
   __take_ritual__ = 'ritual_take_QDesignerFormWindowToolInterface'
 
   #  The functions Qt calls itself that QDesignerFormWindowToolInterface is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'saveToDom': (
-          'void QDesignerFormWindowToolInterface::saveToDom(DomUI *, '
-          'QWidget *)',
-      ),
-      'loadFromDom': (
-          'void QDesignerFormWindowToolInterface::loadFromDom(DomUI *, '
-          'QWidget *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QDesignerFormWindowToolInterface is
   #  the first to declare. A class of a program built on it can write one
   #  anew, and Qt then calls that. For each name: the key C++ knows the
   #  function by, what it gives, and what it takes.
@@ -225,6 +202,24 @@ class QDesignerFormWindowToolInterface(QObject):
                ('address', 'address', 'QtWidgets:QWidget'),
                ('address', 'address', 'QtWidgets:QWidget'),
                ('address', 'address', 'QtCore:QEvent'),
+           )),
+      ),
+      'saveToDom': (
+          ('_ZN32QDesignerFormWindowToolInterface9saveToDomEP5DomUIP7QWidg'
+           'et',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtDesigner:DomUI'),
+               ('address', 'address', 'QtWidgets:QWidget'),
+           )),
+      ),
+      'loadFromDom': (
+          ('_ZN32QDesignerFormWindowToolInterface11loadFromDomEP5DomUIP7QW'
+           'idget',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtDesigner:DomUI'),
+               ('address', 'address', 'QtWidgets:QWidget'),
            )),
       ),
   }
@@ -613,4 +608,71 @@ class QDesignerFormWindowToolInterface(QObject):
         'S1_P6QEvent',
         self._addressOf(widget), self._addressOf(managedWidget),
         self._addressOf(event),
+    )
+
+  #  The functions below take a Dom class of Qt Designer's 'ui4_p.h',
+  #  written by hand on 2026-12-21; see '__doc__'.
+
+  @overload(DomUI, QWidget)
+  def saveToDom(self, a0: DomUI, a1: QWidget) -> None:
+    """
+    Calls Qt's 'void QDesignerFormWindowToolInterface::saveToDom(DomUI
+    *a0, QWidget *a1)': the tool writes into the form 'a0' what it keeps
+    of the window 'a1', as the editor of signals and slots its
+    connections. Qt's own does nothing. A class of a program writing it
+    anew is handed the form lent for that call alone: what it keeps of it
+    raises 'RuntimeError' after.
+
+    Parameters
+    ----------
+
+    a0 : DomUI
+      The form, which Qt reads or writes for the call alone.
+
+    a1 : QWidget
+      The window, which stays the program's own.
+    """
+    #  void QDesignerFormWindowToolInterface::saveToDom(DomUI *a0, QWidget
+    #      *a1)
+    ritual = (
+        'ritual_ZN32QDesignerFormWindowToolInterface9saveToDomEP5DomUIP7QW'
+        'idget')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN32QDesignerFormWindowToolInterface9saveToDomEP5Dom'
+          'UIP7QWidget')
+    self.uglySide.call(
+        ritual, self._lentAddressOf(a0), self._lentAddressOf(a1),
+    )
+
+  @overload(DomUI, QWidget)
+  def loadFromDom(self, a0: DomUI, a1: QWidget) -> None:
+    """
+    Calls Qt's 'void QDesignerFormWindowToolInterface::loadFromDom(DomUI
+    *a0, QWidget *a1)': the tool reads from the form 'a0' what it keeps
+    of the window 'a1', as the editor of signals and slots its
+    connections. Qt's own does nothing. A class of a program writing it
+    anew is handed the form lent for that call alone: what it keeps of it
+    raises 'RuntimeError' after.
+
+    Parameters
+    ----------
+
+    a0 : DomUI
+      The form, which Qt reads or writes for the call alone.
+
+    a1 : QWidget
+      The window, which stays the program's own.
+    """
+    #  void QDesignerFormWindowToolInterface::loadFromDom(DomUI *a0, QWidget
+    #      *a1)
+    ritual = (
+        'ritual_ZN32QDesignerFormWindowToolInterface11loadFromDomEP5DomUIP'
+        '7QWidget')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN32QDesignerFormWindowToolInterface11loadFromDomEP5'
+          'DomUIP7QWidget')
+    self.uglySide.call(
+        ritual, self._lentAddressOf(a0), self._lentAddressOf(a1),
     )

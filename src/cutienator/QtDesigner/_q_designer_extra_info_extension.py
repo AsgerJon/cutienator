@@ -5,22 +5,32 @@ QDesignerExtraInfoExtension binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/extrainfo.h, Qt 6.12.0. Changes made here are lost, save
-#  '__doc__', written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__doc__', written by hand on 2026-12-12, and '__virtual_functions__',
+#  'saveUiExtraInfo', 'loadUiExtraInfo', 'saveWidgetExtraInfo',
+#  'loadWidgetExtraInfo', written by hand on 2026-12-21, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-21:
+#  '__virtual_left_out__', whose functions, each taking a Dom class, are now
+#  among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import AbstractCute, CuteMixin, MetaCute
+from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtWidgets import QWidget
-  from . import QDesignerFormEditorInterface
+  from . import DomUI, DomWidget, QDesignerFormEditorInterface
+else:
+  #  The cute classes this file names in a signature. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until
+  #  then; see 'WAIT'.
+  DomUI = WAIT['DomUI']
+  DomWidget = WAIT['DomWidget']
 
 
 class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
@@ -32,9 +42,12 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDesignerExtraInfoExtension that has a ritual and
-  that Python can call so far, 4 names in all: 'core', 'widget',
-  'workingDirectory', 'setWorkingDirectory'. It can be made from Python, in 1
-  way; see '__init__'.
+  that Python can call so far, 8 names in all: 'core', 'widget',
+  'workingDirectory', 'setWorkingDirectory'; and, written by hand on
+  2026-12-21, the 4 taking a Dom class of Qt Designer, a class of the XML
+  of a .ui file: 'saveUiExtraInfo', 'loadUiExtraInfo',
+  'saveWidgetExtraInfo', 'loadWidgetExtraInfo'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +58,7 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 14 functions Qt declares: 4 forbidden; 4 not a gap.
+  4 of the 14 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -58,19 +71,12 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerExtraInfoExtension.
-  - A class of a program built on QDesignerExtraInfoExtension cannot write
-    anew 'saveUiExtraInfo', 'loadUiExtraInfo', 'saveWidgetExtraInfo' or
-    'loadWidgetExtraInfo', and is refused when it does, as
-    '__virtual_left_out__' says: each takes a 'DomUI' or a 'DomWidget',
-    the XML of a .ui file, classes of Qt's private header 'ui4_p.h', which
-    Qt keeps out of its public API, and cutienator covers that alone,
-    since 2026-12-08. On an object Python made, each gives Qt 'False': no
-    extra information saved or loaded. The Cute++ class takes a Python
-    function for each, handing the Dom object as its address. Two roads
-    would cover them, neither taken: the Dom object as its address, a
-    whole number, as a Vulkan handle is one, 'memory' in
-    '__virtual_functions__', which a Python function could not read; or
-    cute Dom classes on 'ui4_p.h', which Qt's public API alone rules out.
+  - 'saveUiExtraInfo', 'loadUiExtraInfo', 'saveWidgetExtraInfo' and
+    'loadWidgetExtraInfo' are abstract methods, as in C++: a class of a
+    program built on QDesignerExtraInfoExtension writes each, and Qt
+    calls it with a DomUI or a DomWidget, lent for that call alone. What
+    the program keeps of it, and what it read of it, raises
+    'RuntimeError' from then on.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,32 +97,40 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QDesignerExtraInfoExtension'
 
   #  The functions Qt calls itself that QDesignerExtraInfoExtension is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'saveUiExtraInfo': (
-          'bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI *)',
-      ),
-      'loadUiExtraInfo': (
-          'bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI *)',
-      ),
-      'saveWidgetExtraInfo': (
-          'bool QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget '
-          '*)',
-      ),
-      'loadWidgetExtraInfo': (
-          'bool QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget '
-          '*)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QDesignerExtraInfoExtension is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'saveUiExtraInfo': (
+          ('_ZN27QDesignerExtraInfoExtension15saveUiExtraInfoEP5DomUI',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtDesigner:DomUI'),
+           )),
+      ),
+      'loadUiExtraInfo': (
+          ('_ZN27QDesignerExtraInfoExtension15loadUiExtraInfoEP5DomUI',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtDesigner:DomUI'),
+           )),
+      ),
+      'saveWidgetExtraInfo': (
+          ('_ZN27QDesignerExtraInfoExtension19saveWidgetExtraInfoEP9DomWid'
+           'get',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtDesigner:DomWidget'),
+           )),
+      ),
+      'loadWidgetExtraInfo': (
+          ('_ZN27QDesignerExtraInfoExtension19loadWidgetExtraInfoEP9DomWid'
+           'get',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtDesigner:DomWidget'),
+           )),
+      ),
       'core': (
           ('_ZNK27QDesignerExtraInfoExtension4coreEv',
            ('address', 'address', 'QtDesigner:QDesignerFormEditorInterface'),
@@ -313,3 +327,194 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  The functions below take a Dom class of Qt Designer's 'ui4_p.h',
+  #  written by hand on 2026-12-21: each an abstract method a class of a
+  #  program writes, and Qt calls with a Dom object lent for that call
+  #  alone; see '__doc__'.
+
+  @AbstractCute
+  @overload(DomUI)
+  def saveUiExtraInfo(self, ui: DomUI) -> bool:
+    """
+    Qt's 'bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI *ui)', an
+    abstract method: a class built on QDesignerExtraInfoExtension writes it,
+    and Qt calls what it wrote, handing it the form Qt Designer writes, lent
+    for that call alone: what the program keeps of it raises 'RuntimeError'
+    after. The extension saves into it what it keeps beside the widget. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
+
+    Parameters
+    ----------
+
+    ui : DomUI
+      The element of the form, which Qt reads or writes for the call alone.
+
+    Returns
+    -------
+
+    bool
+      Whether the extension did it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerExtraInfoExtension, as 'super().saveUiExtraInfo(...)': Qt has
+      no 'saveUiExtraInfo' of its own to run.
+    """
+    #  bool QDesignerExtraInfoExtension::saveUiExtraInfo(DomUI *ui)
+    if self.uglySide.isOurs():
+      infoSpec = """
+      Qt's QDesignerExtraInfoExtension has no 'saveUiExtraInfo' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN27QDesignerExtraInfoExtension15saveUiExtraInfoEP5DomUI',
+        self._lentAddressOf(ui),
+    )
+
+  @AbstractCute
+  @overload(DomUI)
+  def loadUiExtraInfo(self, ui: DomUI) -> bool:
+    """
+    Qt's 'bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI *ui)', an
+    abstract method: a class built on QDesignerExtraInfoExtension writes it,
+    and Qt calls what it wrote, handing it the form Qt Designer read, lent
+    for that call alone: what the program keeps of it raises 'RuntimeError'
+    after. The extension reads from it what it keeps beside the widget. No
+    object is made of a class that leaves it unwritten; see 'AbstractCute'.
+    Called on an eldritch object, one Qt made of a class of its own that
+    writes the method in C++, it calls Qt.
+
+    Parameters
+    ----------
+
+    ui : DomUI
+      The element of the form, which Qt reads or writes for the call alone.
+
+    Returns
+    -------
+
+    bool
+      Whether the extension did it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerExtraInfoExtension, as 'super().loadUiExtraInfo(...)': Qt has
+      no 'loadUiExtraInfo' of its own to run.
+    """
+    #  bool QDesignerExtraInfoExtension::loadUiExtraInfo(DomUI *ui)
+    if self.uglySide.isOurs():
+      infoSpec = """
+      Qt's QDesignerExtraInfoExtension has no 'loadUiExtraInfo' of its own:
+      it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN27QDesignerExtraInfoExtension15loadUiExtraInfoEP5DomUI',
+        self._lentAddressOf(ui),
+    )
+
+  @AbstractCute
+  @overload(DomWidget)
+  def saveWidgetExtraInfo(self, ui_widget: DomWidget) -> bool:
+    """
+    Qt's 'bool QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget
+    *ui_widget)', an abstract method: a class built on
+    QDesignerExtraInfoExtension writes it, and Qt calls what it wrote,
+    handing it the widget of the form Qt Designer writes, lent for that call
+    alone: what the program keeps of it raises 'RuntimeError' after. The
+    extension saves into it what it keeps beside the widget. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
+
+    Parameters
+    ----------
+
+    ui_widget : DomWidget
+      The element of the form, which Qt reads or writes for the call alone.
+
+    Returns
+    -------
+
+    bool
+      Whether the extension did it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerExtraInfoExtension, as 'super().saveWidgetExtraInfo(...)': Qt
+      has no 'saveWidgetExtraInfo' of its own to run.
+    """
+    #  bool QDesignerExtraInfoExtension::saveWidgetExtraInfo(DomWidget
+    #      *ui_widget)
+    if self.uglySide.isOurs():
+      infoSpec = """
+      Qt's QDesignerExtraInfoExtension has no 'saveWidgetExtraInfo' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN27QDesignerExtraInfoExtension19saveWidgetExtraInfoEP9Do'
+        'mWidget',
+        self._lentAddressOf(ui_widget),
+    )
+
+  @AbstractCute
+  @overload(DomWidget)
+  def loadWidgetExtraInfo(self, ui_widget: DomWidget) -> bool:
+    """
+    Qt's 'bool QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget
+    *ui_widget)', an abstract method: a class built on
+    QDesignerExtraInfoExtension writes it, and Qt calls what it wrote,
+    handing it the widget of the form Qt Designer read, lent for that call
+    alone: what the program keeps of it raises 'RuntimeError' after. The
+    extension reads from it what it keeps beside the widget. No object is
+    made of a class that leaves it unwritten; see 'AbstractCute'. Called on
+    an eldritch object, one Qt made of a class of its own that writes the
+    method in C++, it calls Qt.
+
+    Parameters
+    ----------
+
+    ui_widget : DomWidget
+      The element of the form, which Qt reads or writes for the call alone.
+
+    Returns
+    -------
+
+    bool
+      Whether the extension did it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerExtraInfoExtension, as 'super().loadWidgetExtraInfo(...)': Qt
+      has no 'loadWidgetExtraInfo' of its own to run.
+    """
+    #  bool QDesignerExtraInfoExtension::loadWidgetExtraInfo(DomWidget
+    #      *ui_widget)
+    if self.uglySide.isOurs():
+      infoSpec = """
+      Qt's QDesignerExtraInfoExtension has no 'loadWidgetExtraInfo' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN27QDesignerExtraInfoExtension19loadWidgetExtraInfoEP9Do'
+        'mWidget',
+        self._lentAddressOf(ui_widget),
+    )

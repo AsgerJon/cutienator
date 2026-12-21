@@ -2467,8 +2467,10 @@ class CuteMixin(BaseObject):
   #  as "{'relations': '_handRelationsToQt'}" of QAccessibleInterface,
   #  whose Qt takes back a QList of std::pair. C++ calls that one in the
   #  place; what is said of the call names the function of the program.
-  #  A class built on the class has the table too; see
-  #  '_createTakenCall'. None for a class with no such function.
+  #  A key C++ knows one function by, as in '__virtual_functions__', may
+  #  name one for that function alone, before its name. A class built on
+  #  the class has the table too; see '_createTakenCall'. None for a
+  #  class with no such function.
   __virtual_turns__: Optional[Dict[str, str]] = None
 
   #  Fallback Variables
@@ -3255,7 +3257,7 @@ class CuteMixin(BaseObject):
     try:
       return kept[key]
     except KeyError:
-      kept[key] = cls._createTakenCall(name, gives, takes)
+      kept[key] = cls._createTakenCall(name, gives, takes, key)
       return kept[key]
 
   @classmethod
@@ -3264,6 +3266,7 @@ class CuteMixin(BaseObject):
       name: str,
       gives: Tuple[str, str, str],
       takes: Tuple[Tuple[str, str, str], ...],
+      key: Optional[str] = None,
   ) -> Any:
     """
     Makes the function C++ calls in the place of one function of Qt
@@ -3341,11 +3344,17 @@ class CuteMixin(BaseObject):
       The Python function has the shape of that cute function; see
       '_turnHanded'.
 
+    key : Optional[str]
+      The key C++ knows Qt's function by, as in '__virtual_functions__'.
+
     Where the class names another function for 'name' in
     '__virtual_turns__', that one is called on the object in the place
     of the one the program wrote, which it calls itself, to turn what
-    that gives into what C++ takes back. What is raised and kept on the
-    way still names 'name', the function of the program.
+    that gives into what C++ takes back. A function named there for
+    'key' goes before one named for 'name': Qt's six 'createDom' of
+    QAbstractFormBuilder each want an object of another class back.
+    What is raised and kept on the way still names 'name', the function
+    of the program.
 
     Returns
     -------
@@ -3354,7 +3363,8 @@ class CuteMixin(BaseObject):
       The function of C, as 'Rituals.createCall' makes it.
     """
     nothing = None if gives[1] == 'nothing' else 0
-    calledName = (cls.__virtual_turns__ or {}).get(name, name)
+    turns = cls.__virtual_turns__ or {}
+    calledName = turns.get(key, None) or turns.get(name, name)
 
     def called(selfAddress: int, *handed: Any) -> Any:
       """Called by C++ with the address of the object, what Qt's
