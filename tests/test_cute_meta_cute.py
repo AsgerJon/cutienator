@@ -466,8 +466,10 @@ class QFakeNoted(metaclass=MetaCute):
       __qt_class__ = 'QPingSignal'
       __qt_signals__ = ('ping',)
 
+    #  A class of Qt itself, as QGraphicsObject; a class of a program is
+    #  refused two such bases, see 'MetaCute._checkHalves'.
     class Both(QPinging, QPingSignal):
-      pass
+      __qt_class__ = 'Both'
 
     self.assertFalse(Both.getNamespace().hasOverloads('ping'))
     self.assertIsInstance(Both.__dict__['ping'], Signal)

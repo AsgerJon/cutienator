@@ -4,7 +4,9 @@ QTransform binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtransform.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtransform.h, Qt 6.12.0. Changes made here are lost, save 'map',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -625,6 +627,33 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QLineF
     return QLineF._cuteOwning(address)
 
+  @overload(QRegion)
+  def map(self, r: QRegion) -> QRegion:
+    """
+    Calls Qt's 'QRegion QTransform::map(const QRegion &r) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#map
+
+    Parameters
+    ----------
+
+    r : QRegion
+      Passed on as a value: Qt reads the C++ QRegion, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QRegion
+      A new cute QRegion around the copy Qt gave back. Python owns it.
+    """
+    #  QRegion QTransform::map(const QRegion &r) const
+    address = self.uglySide.call(
+        'ritual_ZNK10QTransform3mapERK7QRegion', self._valueOf(r),
+    )
+    from . import QRegion
+    return QRegion._cuteOwning(address)
+
   @overload(QPolygonF)
   def map(self, a: QPolygonF) -> QPolygonF:
     """
@@ -678,33 +707,6 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     )
     from . import QPolygon
     return QPolygon._cuteOwning(address)
-
-  @overload(QRegion)
-  def map(self, r: QRegion) -> QRegion:
-    """
-    Calls Qt's 'QRegion QTransform::map(const QRegion &r) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#map
-
-    Parameters
-    ----------
-
-    r : QRegion
-      Passed on as a value: Qt reads the C++ QRegion, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QRegion
-      A new cute QRegion around the copy Qt gave back. Python owns it.
-    """
-    #  QRegion QTransform::map(const QRegion &r) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QTransform3mapERK7QRegion', self._valueOf(r),
-    )
-    from . import QRegion
-    return QRegion._cuteOwning(address)
 
   @overload(QPainterPath)
   def map(self, p: QPainterPath) -> QPainterPath:

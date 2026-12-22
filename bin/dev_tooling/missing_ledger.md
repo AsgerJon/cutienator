@@ -130,13 +130,15 @@ to fix' below, of each gap row in the tables after it.
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13; ClassGenerator leaves the rest to Python since 2026-12-20) | 278 | the class files: a sample run on gcheap, his word; see the entry |
+| P199 | gap | A class of a program built on two unrelated classes of Qt, as (QObject, QRunnable): refused since 2026-12-22, where it ended the program; PySide6 makes a C++ object for each | - | a design in the core; see the entry |
 | P188 | fault | A child handed to a container in a list, the container let go of: the child stands for freed memory | - | in the core; see the entry |
 | P189 | fault | An object of a class of a program handed to Qt and named by nothing loses what the program wrote | - | CuteClassExpert, over 100 ritual files: his word; see the entry |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 89 gaps in 13 rows, and 22 problems (P197 found and struck by
+In all: 89 gaps in 13 rows, and 23 problems (P199 new, its crash cured;
+P198, P200 and P201 found and struck by 10:00 on 2026-12-22; P197 found and struck by
 08:10 on 2026-12-22; P191 to P196 found and
 struck by 00:20 on 2026-12-22; at about 02:03 on
 2026-12-20
@@ -1298,6 +1300,48 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P201. Found and built 2026-12-22, by hand, faults and a gap of QtGui and
+  QtWidgets. 'QImage(b'/tmp/a.png')' and 'QImage(5)' ended the program, as
+  the bytes, or the number, were read as the addresses of the lines of a
+  picture of XPM: bytes are the name of a file now, as a str is, and only a
+  list, a tuple and an array of 'ctypes.c_char_p' are lines; QPixmap as well.
+  'QFormLayout.getItemPosition' and its two likes took an int as the address
+  of the role, and any int ended the program: they give the row and the role
+  now, and (-1, None) for what the layout does not have, where Qt gives the
+  first empty place. 'font.setFeature("liga", 1)', as Qt's documentation
+  writes it, was refused: a QFont.Tag is made of its four letters.
+  'QApplication([])' hands Qt the name of the program: Qt WebEngine ended a
+  program that handed on none.
+- P200. Found and built 2026-12-22, by hand: 'scene.items()', 'itemAt',
+  'childItems' and their like gave a bare QGraphicsItem for an item the
+  program held no more, so 'scene.items()[0].rect()' raised AttributeError.
+  An item comes back as the class it is of, by Qt's 'toGraphicsObject' and
+  'type' ('QGraphicsItem._cuteAnew').
+- P199. Found 2026-12-22: 'class Worker(QObject, QRunnable)', a class of a
+  program built on two classes of Qt of which neither is built on the other,
+  has one C++ object, that of the first. A function of the second ran on its
+  address: 'QThreadPool.start(worker)' did nothing, and with the bases the
+  other way round the program ended. Such a class statement raises TypeError
+  now ('MetaCute._checkHalves'), but for the nine classes that need no C++
+  object of their own (QDBusContext, the interceptors of gRPC). OPEN: PySide6
+  makes a C++ object for each base, and hands out the one a function belongs
+  to; cutienator could, by a second object that hands on to the first.
+- P198. Found and built 2026-12-22, by hand: calls C++ takes, as Qt declares
+  a constructor without 'explicit', and cutienator refused, the first of them
+  'action.setShortcut(Qt.Key.Key_F5)' and 'setShortcut(Qt.CTRL | Qt.Key_Q)'.
+  Found by comparing every function and every form of PySide6's type files
+  with the signatures here (tmp/keep/pyside_parity/: parity.py, 53 packages,
+  30 seconds on gcheap), and every such constructor of Qt's headers with
+  '__implicit_from__' (implicit.py, missing_silent.py). 18 class files name
+  what was missing: a key as a QKeySequence, a QRect as a QPolygon, a QRectF
+  and a QPolygon as a QPolygonF, 6 classes of QRhi and QShader, a list as a
+  QGeoPath, QGeoPolygon and QGeoRectangle, and 6 more. In the core
+  ('CuteSpace._isImplicitSource', '_fitImplicit'): a class written inside
+  another is found by its name; bytes are a QByteArray; bytes and a
+  QByteArray are a text, also where another argument of the same call is
+  made into something. Of 1,553 rows the comparison left, agents sorted all,
+  each cause tried on gcheap: 77 causes of a gap or a fault, the rest false
+  alarms or another spelling. P199 to P211 are those causes.
 - P197. Built 2026-12-22, by hand: a program draws into a 3D scene of Qt
   Quick 3D (P95's family of 'updateSpatialNode'). 14 classes and 4
   enumerating classes of QtQuick3DRuntimeRender, 4 of QtQuick3DUtils,

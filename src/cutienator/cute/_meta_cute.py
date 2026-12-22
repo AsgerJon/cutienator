@@ -216,6 +216,17 @@ class MetaCute(ABCMeta):
   #  '__class_call__' of a class that has one.
   __chained_hooks__: tuple = ('__class_call__',)
 
+  #  The classes of Qt a class of a program may be built on beside another
+  #  class of Qt: Python answers for them, or hands Qt an object made for
+  #  the purpose, so they need no part in the C++ object; see
+  #  '_checkHalves'.
+  __beside_classes__: tuple = (
+      'QDBusContext', 'QGrpcCancelInterceptor', 'QGrpcFinishedInterceptor',
+      'QGrpcInitialMetadataInterceptor', 'QGrpcMessageReceivedInterceptor',
+      'QGrpcStartInterceptor', 'QGrpcTrailingMetadataInterceptor',
+      'QGrpcWriteMessageInterceptor', 'QGrpcWritesDoneInterceptor',
+  )
+
   #  Fallback Variables
 
   #  Private Variables
@@ -518,6 +529,7 @@ class MetaCute(ABCMeta):
     """
     super().__init__(name, bases, space, **kwargs)
     mcls = type(cls)
+    mcls._checkHalves(cls)
     mcls._placeSignals(cls)
     mcls._noteFields(cls)
     lateName = mcls.getLateName(name, cls.__module__, cls.__qualname__,
@@ -568,6 +580,43 @@ class MetaCute(ABCMeta):
         raise TypeException(key, value, str)
       info[key] = value
     return info
+
+  @staticmethod
+  def _checkHalves(cls: type) -> None:
+    """
+    Refuses a class of a program built on two classes of Qt of which
+    neither is built on the other, as 'class Worker(QObject, QRunnable)'.
+
+    C++ gives an object of such a class a part for each. cutienator makes
+    one C++ object, that of the first, and every function of the second
+    would be run on its address: Qt then reads a QObject as a QRunnable.
+    '__beside_classes__' names the classes of Qt that may stand second, as
+    their cute functions need no C++ object of their own.
+
+    Raises
+    ------
+
+    TypeError
+      The class is built on two such classes.
+    """
+    if '__qt_class__' in cls.__dict__:
+      return
+    first = None
+    for base in cls.__mro__[1:]:
+      if '__qt_class__' not in base.__dict__:
+        continue
+      if first is None:
+        first = base
+      elif not issubclass(first, base) and (
+          base.__name__ not in MetaCute.__beside_classes__):
+        infoSpec = """'%s' is built on %s and on %s, two classes of Qt of
+        which neither is built on the other. An object of it would be a C++
+        %s alone, and what %s has would find none there. Build it on one of
+        them, and give it an object of the other as an attribute."""
+        info = infoSpec % (
+            cls.__name__, first.__name__, base.__name__, first.__name__,
+            base.__name__)
+        raise TypeError(' '.join(info.split()))
 
   @staticmethod
   def _placeSignals(cls: type) -> None:

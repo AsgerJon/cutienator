@@ -3893,3 +3893,27 @@ QtQuick3DRuntimeRender - cute_render_contexts EDITED written whole by hand on 20
 QtQuick3D QQuick3DExtensionHelpers q_quick3_d_extension_helpers EDITED written whole by hand on 2026-12-22 (the ledger's P197): the ids, each noted with the object it was asked of
 QtQuick3D - cute_scene_items EDITED written whole by hand on 2026-12-22 (the ledger's P197): an object Python made leaves the list 'extensions' of a View3D as it goes
 QtQuick3DUtils QList<QSSGNodeId>/QList<QSSGResourceId> q_list_of_ids EDITED ritual_cute_node_id_list_meta_type, _meta_sequence and ritual_cute_resource_id_list_meta_type, _meta_sequence added by hand on 2026-12-22 (the ledger's P197); the lists are completed by the class files of QSSGNodeId and QSSGResourceId
+QtGui QPolygon _q_polygon EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtGui QPolygonF _q_polygon_f EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtGui QRhiColorAttachment _q_rhi_color_attachment EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtGui QRhiReadbackDescription _q_rhi_readback_description EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtGui QRhiTextureRenderTargetDescription _q_rhi_texture_render_target_description EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtGui QRhiTextureUploadDescription _q_rhi_texture_upload_description EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtGui QShaderCode _q_shader_code EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtGui QShaderVersion _q_shader_version EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtCanvasPainter QCanvasImagePattern _q_canvas_image_pattern EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtLocation QPlaceResult _q_place_result EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtLocation QPlaceProposedSearchResult _q_place_proposed_search_result EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtNfc QNdefNfcIconRecord _q_ndef_nfc_icon_record EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtNfc QNdefNfcTextRecord _q_ndef_nfc_text_record EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtNfc QNdefNfcUriRecord _q_ndef_nfc_uri_record EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtGui QKeySequence _q_key_sequence EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtPositioning QGeoPath _q_geo_path EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtPositioning QGeoPolygon _q_geo_polygon EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtPositioning QGeoRectangle _q_geo_rectangle EDITED __implicit_from__, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtGui QTransform _q_transform EDITED the order of the forms of map: a QRect goes on giving a QRegion, by hand on 2026-12-22 (the ledger's P198): what C++ makes one of by itself
+QtWidgets QGraphicsItem _q_graphics_item EDITED _cuteAnew and __item_classes__, by hand on 2026-12-22 (the ledger's P200): an item comes back as the class it is of, by toGraphicsObject and type
+QtGui QFont::Tag _q_font EDITED Tag.__init__ of a text and Tag.__implicit_from__: setFeature('liga', 1), as Qt's documentation writes it, by hand on 2026-12-22 (the ledger's P201)
+QtGui QImage _q_image EDITED __init__ and _cuteXpmFits: bytes are the name of a file, and no int or plain memory is read as lines of XPM, by hand on 2026-12-22 (the ledger's P201)
+QtGui QPixmap _q_pixmap EDITED __init__, as QImage's, by hand on 2026-12-22 (the ledger's P201)
+QtWidgets QFormLayout _q_form_layout EDITED getItemPosition, getWidgetPosition and getLayoutPosition give the row and the role; they took an int as the address of the role, by hand on 2026-12-22 (the ledger's P201)

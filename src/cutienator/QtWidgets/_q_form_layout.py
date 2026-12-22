@@ -7,7 +7,9 @@ QFormLayout binding of the Qt C++
 #  QtWidgets/qformlayout.h, Qt 6.12.0. Changes made here are lost, save
 #  'isRowVisible', 'setRowVisible', 'setItem', 'setWidget', 'setLayout',
 #  written by hand on 2026-12-18, and '_cuteRowsTo', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and 'getItemPosition', 'getWidgetPosition',
+#  'getLayoutPosition', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -25,7 +27,7 @@ from ..QtCore import Qt
 from . import QLayout, QLayoutItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QRect, QSize
   from . import QWidget
@@ -1766,12 +1768,15 @@ class QFormLayout(QLayout):
     )
     return QFormLayout.TakeRowResult._cuteOwning(address)
 
-  @overload(int, int)
-  @overload(int, NoneType)
-  def getItemPosition(self, index: int, rolePtr: Optional[int]) -> int:
+  @overload(int)
+  def getItemPosition(
+      self,
+      index: int,
+  ) -> Tuple[int, Optional[QFormLayout.ItemRole]]:
     """
     Calls Qt's 'void QFormLayout::getItemPosition(int index, int *rowPtr,
-    ItemRole *rolePtr) const'.
+    ItemRole *rolePtr) const', which leaves the row and the role behind its
+    two addresses.
 
     Qt's own words: https://doc.qt.io/qt-6/qformlayout.html#getItemPosition
 
@@ -1779,40 +1784,41 @@ class QFormLayout(QLayout):
     ----------
 
     index : int
-      Passed on as it is.
-
-    rolePtr : Optional[int]
-      The address of a 'QFormLayout::ItemRole', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+      Which one, as 'itemAt' counts them. One that is not there has no
+      row.
 
     Returns
     -------
 
-    int
-      What Qt left in 'rowPtr', in that order.
+    Tuple[int, Optional[QFormLayout.ItemRole]]
+      The row, and whether it stands there as the label, as the field or
+      over both. (-1, None) where the layout does not have it.
     """
     #  void QFormLayout::getItemPosition(int index, int *rowPtr, ItemRole
     #      *rolePtr) const
-    rowPtr = ctypes.c_int()
+    if not 0 <= index < self.count():
+      #  Qt gives the first place that is empty there.
+      return -1, None
+    rowPtr, rolePtr = ctypes.c_int(-1), ctypes.c_int()
     self.uglySide.call(
         'ritual_ZNK11QFormLayout15getItemPositionEiPiPNS_8ItemRoleE',
-        index, ctypes.addressof(rowPtr), rolePtr,
+        index,
+        ctypes.addressof(rowPtr), ctypes.addressof(rolePtr),
     )
-    return rowPtr.value
+    if rowPtr.value == -1:
+      return -1, None
+    return rowPtr.value, QFormLayout.ItemRole(rolePtr.value)
 
-  @overload(QWidget, int)
-  @overload(QWidget, NoneType)
-  @overload(NoneType, int)
-  @overload(NoneType, NoneType)
+  @overload(QWidget)
+  @overload(NoneType)
   def getWidgetPosition(
       self,
       widget: Optional[QWidget],
-      rolePtr: Optional[int],
-  ) -> int:
+  ) -> Tuple[int, Optional[QFormLayout.ItemRole]]:
     """
     Calls Qt's 'void QFormLayout::getWidgetPosition(QWidget *widget, int
-    *rowPtr, ItemRole *rolePtr) const'.
+    *rowPtr, ItemRole *rolePtr) const', which leaves the row and the role
+    behind its two addresses.
 
     Qt's own words: https://doc.qt.io/qt-6/qformlayout.html#getWidgetPosition
 
@@ -1821,41 +1827,40 @@ class QFormLayout(QLayout):
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    rolePtr : Optional[int]
-      The address of a 'QFormLayout::ItemRole', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+      object, which has no row.
 
     Returns
     -------
 
-    int
-      What Qt left in 'rowPtr', in that order.
+    Tuple[int, Optional[QFormLayout.ItemRole]]
+      The row, and whether it stands there as the label, as the field or
+      over both. (-1, None) where the layout does not have it.
     """
     #  void QFormLayout::getWidgetPosition(QWidget *widget, int *rowPtr,
     #      ItemRole *rolePtr) const
-    rowPtr = ctypes.c_int()
+    if widget is None or self.indexOf(widget) == -1:
+      return -1, None
+    rowPtr, rolePtr = ctypes.c_int(-1), ctypes.c_int()
     self.uglySide.call(
         'ritual_ZNK11QFormLayout17getWidgetPositionEP7QWidgetPiPNS_8ItemRol'
         'eE',
-        self._addressOf(widget), ctypes.addressof(rowPtr), rolePtr,
+        self._addressOf(widget),
+        ctypes.addressof(rowPtr), ctypes.addressof(rolePtr),
     )
-    return rowPtr.value
+    if rowPtr.value == -1:
+      return -1, None
+    return rowPtr.value, QFormLayout.ItemRole(rolePtr.value)
 
-  @overload(QLayout, int)
-  @overload(QLayout, NoneType)
-  @overload(NoneType, int)
-  @overload(NoneType, NoneType)
+  @overload(QLayout)
+  @overload(NoneType)
   def getLayoutPosition(
       self,
       layout: Optional[QLayout],
-      rolePtr: Optional[int],
-  ) -> int:
+  ) -> Tuple[int, Optional[QFormLayout.ItemRole]]:
     """
     Calls Qt's 'void QFormLayout::getLayoutPosition(QLayout *layout, int
-    *rowPtr, ItemRole *rolePtr) const'.
+    *rowPtr, ItemRole *rolePtr) const', which leaves the row and the role
+    behind its two addresses.
 
     Qt's own words: https://doc.qt.io/qt-6/qformlayout.html#getLayoutPosition
 
@@ -1864,28 +1869,29 @@ class QFormLayout(QLayout):
 
     layout : Optional[QLayout]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    rolePtr : Optional[int]
-      The address of a 'QFormLayout::ItemRole', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+      object, which has no row.
 
     Returns
     -------
 
-    int
-      What Qt left in 'rowPtr', in that order.
+    Tuple[int, Optional[QFormLayout.ItemRole]]
+      The row, and whether it stands there as the label, as the field or
+      over both. (-1, None) where the layout does not have it.
     """
     #  void QFormLayout::getLayoutPosition(QLayout *layout, int *rowPtr,
     #      ItemRole *rolePtr) const
-    rowPtr = ctypes.c_int()
+    if layout is None or self.indexOf(layout) == -1:
+      return -1, None
+    rowPtr, rolePtr = ctypes.c_int(-1), ctypes.c_int()
     self.uglySide.call(
         'ritual_ZNK11QFormLayout17getLayoutPositionEP7QLayoutPiPNS_8ItemRol'
         'eE',
-        self._addressOf(layout), ctypes.addressof(rowPtr), rolePtr,
+        self._addressOf(layout),
+        ctypes.addressof(rowPtr), ctypes.addressof(rolePtr),
     )
-    return rowPtr.value
+    if rowPtr.value == -1:
+      return -1, None
+    return rowPtr.value, QFormLayout.ItemRole(rolePtr.value)
 
   @overload(QLayoutItem)
   @overload(NoneType)

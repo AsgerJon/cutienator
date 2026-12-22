@@ -105,6 +105,13 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiTextureRenderTargetDescription'
 
+  #  What C++ makes a QRhiTextureRenderTargetDescription of, unasked, where a
+  #  QRhiTextureRenderTargetDescription is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QRhiTextureRenderTargetDescription is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QRhiColorAttachment',)
+
   #  The destructor the compiler writes for the class. Naming it makes
   #  this a value class: Python owns every C++ object behind a cute one,
   #  and removes it by this ritual.

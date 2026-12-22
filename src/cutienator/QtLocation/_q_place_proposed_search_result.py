@@ -5,7 +5,8 @@ QPlaceProposedSearchResult binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtLocation/qplaceproposedsearchresult.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__implicit_from__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -86,6 +87,13 @@ class QPlaceProposedSearchResult(QPlaceSearchResult):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlaceProposedSearchResult'
+
+  #  What C++ makes a QPlaceProposedSearchResult of, unasked, where a
+  #  QPlaceProposedSearchResult is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QPlaceProposedSearchResult is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QPlaceSearchResult',)
 
   #  Qt's '~QPlaceProposedSearchResult()'. Naming it makes this a value
   #  class: Python owns every C++ QPlaceProposedSearchResult behind a cute

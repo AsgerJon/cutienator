@@ -284,7 +284,12 @@ class TestLedgerEldritchShaderForms(BaseTest):
       self.assertIsNot(twin, glsl)
       self.assertIs(twin.source(), source.HlslShader)
       self.assertEqual(twin.sourceVersion().version(), 51)
-    for wrong in ((source.GlslShader,), (source.GlslShader, 440),
+    #  A number is a version by itself, as in C++ (P198).
+    self.assertEqual(
+        QShaderKey(source.GlslShader, 440).sourceVersion().version(), 440)
+    glsl.setSourceVersion(330)
+    self.assertEqual(glsl.sourceVersion().version(), 330)
+    for wrong in ((source.GlslShader,), (source.GlslShader, '440'),
                   (None, QShaderVersion(440)), (QShaderVersion(440),),
                   (source.GlslShader, QShaderVersion(440), None),
                   (source.GlslShader, QShaderVersion(440),
@@ -293,7 +298,7 @@ class TestLedgerEldritchShaderForms(BaseTest):
         QShaderKey(*wrong)
     for call, wrong in ((glsl.setSource, None),
                         (glsl.setSource, QShaderVersion()),
-                        (glsl.setSourceVersion, 440),
+                        (glsl.setSourceVersion, '440'),
                         (glsl.setSourceVersion, None),
                         (glsl.setSourceVariant, None)):
       with self.assertRaises(DispatchException, msg=repr(wrong)):
@@ -435,7 +440,7 @@ class TestLedgerEldritchShaderForms(BaseTest):
     self.assertIsNone(shader.removeShader(glsl))
     self.assertEqual(len(shader.availableShaders()), 1)
     for wrong in ((glsl,), (glsl, None), (None, code), (code, glsl),
-                  (glsl, b'code'), (glsl, code, code)):
+                  (glsl, 'code'), (glsl, code, code)):
       with self.assertRaises(DispatchException, msg=repr(wrong)):
         shader.setShader(*wrong)
     for wrong in (None, code, 3):

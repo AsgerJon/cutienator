@@ -445,7 +445,9 @@ class TestLedgerEldritchRenderTarget(BaseTest):
     self.assertIs(full.depthStencilBuffer(), buffer)
     full.setDepthStencilBuffer(None)
     self.assertIsNone(full.depthStencilBuffer())
-    for wrong in ((texture,), (None,), (item, None), (item, item)):
+    #  A texture is an attachment by itself, as in C++ (P198).
+    self.assertIs(made(texture).colorAttachmentAt(0).texture(), texture)
+    for wrong in ((None,), (item, None), (item, item)):
       with self.assertRaises(DispatchException, msg=repr(wrong)):
         made(*wrong)
     for name, wrong in (('setDepthTexture', buffer),

@@ -6,7 +6,8 @@ QGeoPath binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioning/qgeopath.h, Qt 6.12.0. Changes made here are lost, save
 #  '__rlshift__', written by hand on 2026-12-17, and 'length', written by
-#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-18, and '__implicit_from__', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -101,7 +102,9 @@ class QGeoPath(QGeoShape):
   #  one argument of each constructor Qt does not declare 'explicit'. A call
   #  given one of these where a QGeoPath is taken makes one of it; see
   #  'CuteSpace'.
-  __implicit_from__ = ('QGeoShape',)
+  __implicit_from__ = (
+      'QGeoShape', 'list', 'tuple', 'QList<QGeoCoordinate>',
+  )
 
   #  Qt's '~QGeoPath()'. Naming it makes this a value class: Python owns
   #  every C++ QGeoPath behind a cute one, and removes it by this ritual.

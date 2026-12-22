@@ -2675,8 +2675,12 @@ class QImage(QPaintDevice):
     ))
     self._getUglySide()
 
-  @overload(object)
-  def __init__(self, xpm: object) -> None:
+  @overload(list)
+  @overload(tuple)
+  @overload(ctypes.Array)
+  @overload(NoneType)
+  def __init__(
+      self, xpm: Union[list, tuple, ctypes.Array, None]) -> None:
     """
     Calls Qt's 'QImage::QImage(const char *const *xpm)' at once, as C++ does:
     Qt reads what it is handed as it is now.
@@ -2686,13 +2690,12 @@ class QImage(QPaintDevice):
     Parameters
     ----------
 
-    xpm : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of texts,
-      each a str or bytes, is passed on as the addresses of the texts, each
-      ending in a zero byte. An int is taken as an address and passed on as
-      it is, and None as no address.
+    xpm : Union[list, tuple, ctypes.Array, None]
+      The lines of a picture of XPM, each a str or bytes, passed on as the
+      addresses of the texts, each ending in a zero byte; or an array of
+      'ctypes.c_char_p', which is those addresses. None is passed on as no
+      address. Bytes are the name of a file, as a str is: see the form that
+      takes one.
 
     Raises
     ------
@@ -2776,7 +2779,7 @@ class QImage(QPaintDevice):
     without a look, where a file of it would end. The first line is read as
     Qt reads it, four numbers: the width, the height, the number of colors
     and the letters of a color. Where Qt finds them not right, it reads no
-    more lines. An address given as an int, and None, are left alone.
+    more lines. None is left alone.
 
     Parameters
     ----------
@@ -2787,27 +2790,30 @@ class QImage(QPaintDevice):
     Raises
     ------
 
+    TypeError
+      An array of ctypes holds something else than addresses of texts.
+
     ValueError
       The list holds fewer lines than its first line says, or none.
     """
     import re
-    if xpm is None or isinstance(xpm, int):
+    if xpm is None:
       return
-    if not isinstance(xpm, (list, tuple)):
-      if memoryview(xpm).nbytes >= ctypes.sizeof(ctypes.c_char_p):
-        return
-      lines, need = 0, 1
-    else:
-      lines, need = len(xpm), 1
-      first = xpm[0] if xpm else ''
-      if isinstance(first, bytes):
-        first = first.decode('latin-1')
-      found = re.match(r'\s*([-+]?\d+)' * 4, str(first))
-      if found is not None:
-        width, height, colors, letters = map(int, found.groups())
-        if 0 < width <= 32767 and 0 < height <= 32767 and (
-            0 < colors <= 64 ** 4 and 0 < letters <= 15):
-          need = 1 + colors + height
+    if isinstance(xpm, ctypes.Array) and xpm._type_ is not ctypes.c_char_p:
+      infoSpec = """The lines of a picture of XPM are an array of
+      'ctypes.c_char_p', and not of '%s'."""
+      info = infoSpec % xpm._type_.__name__
+      raise TypeError(' '.join(info.split()))
+    lines, need = len(xpm), 1
+    first = xpm[0] if lines else ''
+    if isinstance(first, bytes):
+      first = first.decode('latin-1')
+    found = re.match(r'\s*([-+]?\d+)' * 4, str(first))
+    if found is not None:
+      width, height, colors, letters = map(int, found.groups())
+      if 0 < width <= 32767 and 0 < height <= 32767 and (
+          0 < colors <= 64 ** 4 and 0 < letters <= 15):
+        need = 1 + colors + height
     if lines >= need:
       return
     infoSpec = """A picture of XPM was handed over with %d lines, and Qt

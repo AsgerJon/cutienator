@@ -8,7 +8,8 @@ QGraphicsItem binding of the Qt C++
 #  'ItemType', written by hand on 2026-12-13, and 'paint', written by hand on
 #  2026-12-17, and 'isBlockedByModalPanel', written by hand on 2026-12-18,
 #  and '__init__', 'setGroup', 'setParentItem', written by hand on
-#  2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-20, and '_cuteAnew', '__item_classes__', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -24,7 +25,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple
+  from typing import Any, Optional, Tuple
 
   from ..QtCore import QEvent, QPointF, QRectF, QSize, QVariant
   from ..QtGui import QCursor, QFocusEvent, QInputMethodEvent, QKeyEvent
@@ -562,6 +563,14 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  The class of Qt of each number 'type' gives, but for those that are a
+  #  QGraphicsObject; see '_cuteAnew'.
+  __item_classes__ = {
+      2: 'QGraphicsPathItem', 3: 'QGraphicsRectItem',
+      4: 'QGraphicsEllipseItem', 5: 'QGraphicsPolygonItem',
+      6: 'QGraphicsLineItem', 7: 'QGraphicsPixmapItem',
+      9: 'QGraphicsSimpleTextItem', 10: 'QGraphicsItemGroup',
+  }
 
   #  Public Variables
 
@@ -4631,6 +4640,41 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteAnew(cls, address: int) -> Any:
+    """
+    Gives a new cute object for an item C++ made or the program let go of,
+    as 'CuteMixin._cuteAnew', of the class the item is of: Qt hands every
+    item out as a QGraphicsItem, 'scene.items()' too, and a program wants
+    the 'rect' of a QGraphicsRectItem. An item that is a QGraphicsObject is
+    known by its meta object, any other by the number its 'type' gives; one
+    of a number that is not Qt's stays what it was asked for as.
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QGraphicsItem of the item is.
+    """
+    from . import QGraphicsObject
+    if issubclass(cls, QGraphicsObject):
+      #  The address is that of the QObject, not of its QGraphicsItem.
+      return super()._cuteAnew(address)
+    #  QGraphicsObject *QGraphicsItem::toGraphicsObject()
+    thing = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN13QGraphicsItem16toGraphicsObjectEv', address)
+    if thing is not None:
+      return QGraphicsObject._cuteAt(thing)
+    #  int QGraphicsItem::type() const
+    number = Rituals.callFrom(
+        'QtWidgets', 'ritual_ZNK13QGraphicsItem4typeEv', address)
+    from .. import QtWidgets
+    name = cls.__item_classes__.get(number, None)
+    found = cls if name is None else getattr(QtWidgets, name)
+    if found is cls or not issubclass(found, cls):
+      return super()._cuteAnew(address)
+    return found._cuteAnew(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

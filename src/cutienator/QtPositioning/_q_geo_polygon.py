@@ -6,7 +6,8 @@ QGeoPolygon binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPositioning/qgeopolygon.h, Qt 6.12.0. Changes made here are lost, save
 #  '__rlshift__', written by hand on 2026-12-17, and 'length', 'hole',
-#  'holePath', written by hand on 2026-12-18, and kept by hand; see
+#  'holePath', written by hand on 2026-12-18, and '__implicit_from__',
+#  written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -102,7 +103,9 @@ class QGeoPolygon(QGeoShape):
   #  the one argument of each constructor Qt does not declare 'explicit'. A
   #  call given one of these where a QGeoPolygon is taken makes one of it;
   #  see 'CuteSpace'.
-  __implicit_from__ = ('QGeoShape',)
+  __implicit_from__ = (
+      'QGeoShape', 'list', 'tuple', 'QList<QGeoCoordinate>',
+  )
 
   #  Qt's '~QGeoPolygon()'. Naming it makes this a value class: Python owns
   #  every C++ QGeoPolygon behind a cute one, and removes it by this ritual.

@@ -1248,8 +1248,12 @@ class QPixmap(QPaintDevice):
     ))
     self._getUglySide()
 
-  @overload(object)
-  def __init__(self, xpm: object) -> None:
+  @overload(list)
+  @overload(tuple)
+  @overload(ctypes.Array)
+  @overload(NoneType)
+  def __init__(
+      self, xpm: Union[list, tuple, ctypes.Array, None]) -> None:
     """
     Calls Qt's 'QPixmap::QPixmap(const char *const *xpm)' at once, as C++
     does: Qt reads what it is handed as it is now.
@@ -1259,13 +1263,12 @@ class QPixmap(QPaintDevice):
     Parameters
     ----------
 
-    xpm : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. A list or tuple of texts,
-      each a str or bytes, is passed on as the addresses of the texts, each
-      ending in a zero byte. An int is taken as an address and passed on as
-      it is, and None as no address.
+    xpm : Union[list, tuple, ctypes.Array, None]
+      The lines of a picture of XPM, each a str or bytes, passed on as the
+      addresses of the texts, each ending in a zero byte; or an array of
+      'ctypes.c_char_p', which is those addresses. None is passed on as no
+      address. Bytes are the name of a file, as a str is: see the form that
+      takes one.
 
     Raises
     ------

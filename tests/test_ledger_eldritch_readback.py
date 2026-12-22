@@ -531,10 +531,14 @@ class TestLedgerEldritchReadback(BaseTest):
           batch.readBackTexture(desc, result)
         self.assertIn('Null backend', str(raised.exception))
       for wrong in ((), (desc,), (desc, None), (None, result),
-                    (texture, result), (result, desc), (desc, print)):
+                    (result, desc), (desc, print)):
         with self.assertRaises(DispatchException, msg=repr(wrong)):
           batch.readBackTexture(*wrong)
       self.assertEqual(len(self._waiting()), 0)
+      #  A texture is a description of all of it, as in C++ (P198).
+      self.assertEqual(
+          self._readNow(rhi, cb, texture, batch), _YELLOW * 12)
+      batch = rhi.nextResourceUpdateBatch()
       desc.setRect(QRect(0, 0, 4, 3))
       self.assertEqual(
           self._readNow(rhi, cb, desc, batch), _YELLOW * 12)

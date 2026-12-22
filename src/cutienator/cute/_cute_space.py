@@ -673,7 +673,8 @@ class CuteSpace(ReadSpace, ABCSpace):
     argument then fits is the one taken. A member of an enum, a value of
     flags or a join of them is swapped for its number, 'DoorNumber', at
     each position whose type takes the number and not the member, and
-    kept as it is at the others; see '_fitImplicit'.
+    kept as it is at the others; bytes, and a QByteArray, are text where
+    a signature takes text; see '_fitImplicit'.
 
     Parameters
     ----------
@@ -729,6 +730,9 @@ class CuteSpace(ReadSpace, ABCSpace):
     sources = wanted.__dict__.get('__implicit_from__', ())
     if CuteSpace._isImplicitSource(arg, sources):
       return wanted(arg), True
+    if wanted is str:
+      text = CuteSpace._textOf(arg)
+      return None if text is None else (text, True)
     if not isinstance(arg, (CuteNum, CuteFlags, CuteJoin)):
       return None
     number = DoorNumber(arg.value)
@@ -744,20 +748,46 @@ class CuteSpace(ReadSpace, ABCSpace):
   def _isImplicitSource(arg: Any, sources: Tuple[str, ...]) -> bool:
     """
     Tells whether an argument is of one of the sources a class names in
-    '__implicit_from__': a class by the name Qt has for it, an enum by
-    its name with dots, or a number or text by its Python type. A
-    whole number fits where a number with a fraction does, as in C++.
+    '__implicit_from__': a class by the name Qt has for it, with '::' or
+    with dots where it is written inside another, an enum by its name with
+    dots, or a number or text by its Python type. A whole number fits where a
+    number with a fraction does, as in C++. Python's bytes fit where a
+    QByteArray does. A join fits where a QKeyCombination does, when one of
+    what it joins is a key: C++ makes one of 'Qt::CTRL | Qt::Key_Q'.
     """
     if not sources:
       return False
     for cls in type(arg).__mro__:
       if cls.__module__ == 'builtins' and cls.__name__ in sources:
         return True
-      if cls.__dict__.get('__qt_class__', None) in sources:
+      name = cls.__dict__.get('__qt_class__', None)
+      if name is not None and (
+          name in sources or name.replace('::', '.') in sources):
         return True
     if isinstance(arg, (CuteNum, CuteFlags)):
       return type(arg).getQtName() in sources
+    if isinstance(arg, CuteJoin):
+      return 'QKeyCombination' in sources and any(
+          name.startswith('Key_') for name in arg.getNames())
+    if BytesLike.isBytes(arg):
+      return 'QByteArray' in sources
     return type(arg) is int and 'float' in sources
+
+  @staticmethod
+  def _textOf(arg: Any) -> Optional[str]:
+    """
+    Gives the text of Python's bytes or of a QByteArray, as C++ makes a
+    'const char *' or a QString of one: read as UTF-8. None for anything
+    else, and for bytes that are no UTF-8, which are then refused.
+    """
+    if BytesLike._isOf(type(arg), ('QByteArray',)):
+      arg = bytes(arg)
+    elif not BytesLike.isBytes(arg):
+      return None
+    try:
+      return bytes(arg).decode('utf-8')
+    except UnicodeDecodeError:
+      return None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

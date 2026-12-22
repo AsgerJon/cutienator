@@ -6,8 +6,9 @@ QKeySequence binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qkeysequence.h, Qt 6.12.0. Changes made here are lost, save
 #  'data_ptr', '__doc__', written by hand on 2026-12-12, and '__getitem__',
-#  '__iter__', '__len__', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__iter__', '__len__', written by hand on 2026-12-17, and
+#  '__implicit_from__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -377,8 +378,9 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   #  taken: the one argument of each constructor Qt does not declare
   #  'explicit'. A call given one of these where a QKeySequence is taken
   #  makes one of it; see 'CuteSpace'.
+  #  A key alone is its number in C++, and a number makes one.
   __implicit_from__ = (
-      'str', 'int', 'QKeyCombination', 'QKeySequence.StandardKey',
+      'str', 'int', 'QKeyCombination', 'QKeySequence.StandardKey', 'Qt.Key',
   )
 
   #  Qt's '~QKeySequence()'. Naming it makes this a value class: Python owns

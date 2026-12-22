@@ -4,7 +4,9 @@ QFont binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qfont.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'Tag.__doc__', 'Tag.__init__',
+#  'Tag.__implicit_from__', written by hand on 2026-12-22, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -257,7 +259,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QFont::Tag that has a ritual and that Python can
     call so far, 12 names in all: 'isValid', 'value', 'toString',
     'fromValue', 'fromString', '__rlshift__', '__eq__', '__ne__', '__lt__',
-    '__gt__', '__le__', '__ge__'. It can be made from Python, in 2 ways; see
+    '__gt__', '__le__', '__ge__'. It can be made from Python, in 3 ways; see
     '__init__'.
 
     What has a ritual and is left out, and why
@@ -267,11 +269,6 @@ class QFont(CuteMixin, metaclass=MetaCute):
       between other classes, written inside this one.
     - Qt's 'QFont::Tag::~Tag()': the destructor: Python removes its C++
       QFont::Tag by it, and has no other use for it.
-
-    What has no ritual
-    ------------------
-
-    1 of the 18 functions Qt declares: 1 a template.
 
     What to expect
     --------------
@@ -365,6 +362,11 @@ class QFont(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QFont::Tag'
+
+    #  What C++ makes a QFont::Tag of, unasked, where a QFont::Tag is taken:
+    #  its four letters, as in 'font.setFeature("liga", 1)'; see
+    #  'CuteSpace'.
+    __implicit_from__ = ('str',)
 
     #  Qt's '~QFont::Tag()'. Naming it makes this a value class: Python owns
     #  every C++ QFont::Tag behind a cute one, and removes it by this ritual.
@@ -701,6 +703,37 @@ class QFont(CuteMixin, metaclass=MetaCute):
       #  QFont::Tag::Tag()
       self._noteCreation(QFont.Tag, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN5QFont3TagC1Ev',
+      ))
+
+    @overload(str)
+    def __init__(self, str: str) -> None:
+      """
+      Makes the tag of four letters, as Qt's 'template <size_t N> constexpr
+      QFont::Tag::Tag(const char (&str)[N])', which C++ also calls by itself
+      in 'font.setFeature("liga", 1)'. 'fromString' gives None for a text
+      that is no tag; this refuses it.
+
+      Qt's own words: https://doc.qt.io/qt-6/qfont-tag.html#Tag-1
+
+      Parameters
+      ----------
+
+      str : str
+        Four letters, each a sign of ASCII that can be printed.
+
+      Raises
+      ------
+
+      ValueError
+        The text is anything else.
+      """
+      if len(str) != 4 or not all(' ' <= sign <= '~' for sign in str):
+        infoSpec = """The tag of a font feature or a variable axis is four
+        letters of ASCII, as 'liga' or 'wght', and not %r."""
+        raise ValueError(' '.join((infoSpec % (str,)).split()))
+      #  std::optional<Tag> QFont::Tag::fromString(QAnyStringView view)
+      self._noteCreation(QFont.Tag, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN5QFont3Tag10fromStringE14QAnyStringView', str,
       ))
 
     @overload(THIS)

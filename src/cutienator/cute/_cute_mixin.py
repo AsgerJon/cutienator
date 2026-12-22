@@ -10,6 +10,7 @@ import copy
 import ctypes
 import gc
 import importlib
+import sys
 import threading
 import weakref
 from pathlib import Path
@@ -1186,8 +1187,12 @@ class CuteMixin(BaseObject):
     started with, as 'sys.argv': where their count is kept, and where
     the first of them is. Qt reads both for as long as its application
     lives, so 'Rituals' keeps them for as long as Python runs.
+
+    In C++ the first text is always the name of the program, and Qt counts
+    on one: Qt WebEngine ends a program that hands on none. So an empty
+    list, as in 'QApplication([])', stands for that name alone.
     """
-    return Rituals.keepStartTexts(texts)
+    return Rituals.keepStartTexts(texts or [sys.argv[0] or 'python'])
 
   @staticmethod
   def _findNamed(where: str) -> Any:
