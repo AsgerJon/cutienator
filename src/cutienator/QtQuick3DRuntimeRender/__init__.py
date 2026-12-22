@@ -1,30 +1,100 @@
 """
-cutienator has no cute class of the part of Qt named
-QtQuick3DRuntimeRender, and no namespace of it, so the package lists
-nothing. A name asked of it raises AttributeError, and 'from
-cutienator.QtQuick3DRuntimeRender import' of one raises ImportError.
+The 'cutienator.QtQuick3DRuntimeRender' package provides the cute classes of
+the part of Qt named QtQuick3DRuntimeRender.
+
+  from cutienator.QtQuick3DRuntimeRender import QSSGRenderGraphObject
+
+A class is brought in the first time it is asked for, with the files it
+needs and no others. So bringing in the package costs nothing, and a
+program pays for the classes it uses.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by hand on 2026-12-22, whole, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import importlib
 from typing import TYPE_CHECKING
 
-__all__ = ()
+__all__ = (
+    'QSSGRenderGraphObject',
+    'QSSGFrameData',
+    'QSSGRenderExtension',
+    'QSSGRenderTextureProviderExtension',
+    'QSSGRenderContextInterface',
+    'QSSGRhiSamplerDescription',
+    'QSSGRhiContext',
+    'QSSGRhiGraphicsPipelineState',
+    'QSSGRenderHelpers',
+    'QSSGModelHelpers',
+    'QSSGCameraHelpers',
+    'QSSGRenderExtensionHelpers',
+    'QSSGRenderPickResult',
+    'QSSGLightmapperOptions',
+    'QSSGPrepContextId',
+    'QSSGPrepResultId',
+    'QSSGRenderablesId',
+    'QSSGRenderablesFilter',
+    'QSSGRenderablesFilters',
+)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
+
+  from ._q_s_s_g_render_graph_object import QSSGRenderGraphObject
+  from ._q_s_s_g_frame_data import QSSGFrameData
+  from ._q_s_s_g_render_extension import QSSGRenderExtension
+  from ._q_s_s_g_render_texture_provider_extension import (
+      QSSGRenderTextureProviderExtension)
+  from ._q_s_s_g_render_context_interface import QSSGRenderContextInterface
+  from ._q_s_s_g_rhi_sampler_description import QSSGRhiSamplerDescription
+  from ._q_s_s_g_rhi_context import QSSGRhiContext
+  from ._q_s_s_g_rhi_graphics_pipeline_state import (
+      QSSGRhiGraphicsPipelineState)
+  from ._q_s_s_g_render_helpers import QSSGRenderHelpers
+  from ._q_s_s_g_model_helpers import QSSGModelHelpers
+  from ._q_s_s_g_camera_helpers import QSSGCameraHelpers
+  from ._q_s_s_g_render_extension_helpers import QSSGRenderExtensionHelpers
+  from ._q_s_s_g_render_pick_result import QSSGRenderPickResult
+  from ._q_s_s_g_lightmapper_options import QSSGLightmapperOptions
+  from ._q_s_s_g_prep_context_id import QSSGPrepContextId
+  from ._q_s_s_g_prep_result_id import QSSGPrepResultId
+  from ._q_s_s_g_renderables_id import QSSGRenderablesId
+  from ._q_s_s_g_renderables_filter import QSSGRenderablesFilter
+  from ._q_s_s_g_renderables_filter import QSSGRenderablesFilters
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
   __qt_space__ = ''
   #  Where each class is: the file that is brought in the first time the
   #  class is asked for.
-  __class_files__ = {}
+  __class_files__ = {
+      'QSSGRenderGraphObject': '_q_s_s_g_render_graph_object',
+      'QSSGFrameData': '_q_s_s_g_frame_data',
+      'QSSGRenderExtension': '_q_s_s_g_render_extension',
+      'QSSGRenderTextureProviderExtension':
+          '_q_s_s_g_render_texture_provider_extension',
+      'QSSGRenderContextInterface': '_q_s_s_g_render_context_interface',
+      'QSSGRhiSamplerDescription': '_q_s_s_g_rhi_sampler_description',
+      'QSSGRhiContext': '_q_s_s_g_rhi_context',
+      'QSSGRhiGraphicsPipelineState': '_q_s_s_g_rhi_graphics_pipeline_state',
+      'QSSGRenderHelpers': '_q_s_s_g_render_helpers',
+      'QSSGModelHelpers': '_q_s_s_g_model_helpers',
+      'QSSGCameraHelpers': '_q_s_s_g_camera_helpers',
+      'QSSGRenderExtensionHelpers': '_q_s_s_g_render_extension_helpers',
+      'QSSGRenderPickResult': '_q_s_s_g_render_pick_result',
+      'QSSGLightmapperOptions': '_q_s_s_g_lightmapper_options',
+  }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
-  __enumerating_files__ = {}
+  __enumerating_files__ = {
+      'QSSGPrepContextId': '_q_s_s_g_prep_context_id',
+      'QSSGPrepResultId': '_q_s_s_g_prep_result_id',
+      'QSSGRenderablesId': '_q_s_s_g_renderables_id',
+      'QSSGRenderablesFilter': '_q_s_s_g_renderables_filter',
+      'QSSGRenderablesFilters': '_q_s_s_g_renderables_filter',
+  }
   #  The enumerating class of each member that C++ has as a name of this
   #  package itself, as 'Qt::AlignLeft' is the 'AlignLeft' of
   #  'Qt::AlignmentFlag'.
@@ -37,18 +107,21 @@ else:
   #  The name each class of the package goes by where it is not the name of
   #  its class statement, by its file and its qualified name, as a 'WAIT'
   #  names it; see 'MetaCute.getLateName'.
-  __late_names__ = {}
-
+  __late_names__ = {
+      ('_q_s_s_g_frame_data',
+       'QSSGFrameData.Result'):
+          'QSSGFrameData.Result',
+  }
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a name of this package the first time it is asked for, as by
-    'from cutienator.QtQuick3DRuntimeRender import QWidget'. Python calls
-    this for a name the package does not hold yet. A class is brought in with
-    its file, which brings in the files that class needs and no others. A
-    namespace is a package of its own. A member of an enumerating class is
-    taken from that class: C++ has it as a name of the package itself. What
-    this gives is kept here for the next time.
+    'from cutienator.QtQuick3DRuntimeRender import QSSGRenderGraphObject'.
+    Python calls this for a name the package does not hold yet. A class is
+    brought in with its file, which brings in the files that class needs and
+    no others. A namespace is a package of its own. A member of an
+    enumerating class is taken from that class: C++ has it as a name of the
+    package itself. What this gives is kept here for the next time.
 
     Raises
     ------

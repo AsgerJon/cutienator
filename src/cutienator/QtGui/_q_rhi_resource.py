@@ -17,7 +17,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..QtCore import QByteArray
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Dict, Optional
 
   from . import QRhi
 
@@ -79,6 +79,10 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  What is called before a resource is removed or emptied, by its address:
+  #  for one Qt was told to go on reading, as the texture an extension of Qt
+  #  Quick 3D registers; see 'QSSGRenderExtensionHelpers'.
+  __removal_calls__: Dict[int, Any] = dict()
 
   #  Public Variables
 
@@ -135,6 +139,18 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _endReading(self) -> None:
+    """
+    Has whoever was told to read this resource by its address let go of it,
+    before it is removed or emptied; see '__removal_calls__'. Written by hand
+    on 2026-12-22.
+    """
+    calls = QRhiResource.__removal_calls__
+    if calls:
+      call = calls.pop(self.uglySide.getAddress(), None)
+      if call is not None:
+        call()
+
   @overload(QByteArray)
   def setName(self, name: QByteArray) -> None:
     """
@@ -189,6 +205,7 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
     the graphics card goes, and the C++ object stays and can be made
     anew, as by 'QRhiTexture.create()'.
     """
+    self._endReading()
     #  void QRhiResource::destroy()
     self.uglySide.call('ritual_cute_rhi_resource_destroy')
 
@@ -198,6 +215,7 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
     object, at once or when the frame being recorded is done. The cute
     object holds nothing from then on, and refuses every call.
     """
+    self._endReading()
     #  void QRhiResource::deleteLater()
     self.uglySide.call('ritual_cute_rhi_resource_delete_later')
     self.uglySide.setEmptied("Qt removes it: 'deleteLater()' was called")

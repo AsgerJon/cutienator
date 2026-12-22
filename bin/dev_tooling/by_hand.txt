@@ -3849,3 +3849,47 @@ QtCore QMutexLocker _q_mutex_locker EDITED written whole by hand on 2026-12-22 (
 QtSql QSqlRelationalDelegate _q_sql_relational_delegate EDITED written whole by hand on 2026-12-22 (the ledger's P196): Qt writes it in its header alone; built on the cute QStyledItemDelegate, no ritual
 QtCore package __init__ EDITED by hand on 2026-12-22: QMutexLocker in __all__, in the imports for the hints and in the table of the class files
 QtSql package __init__ EDITED by hand on 2026-12-22: QSqlRelationalDelegate in __all__, in the imports for the hints and in the table of the class files
+QtQuick3DRuntimeRender QSSGRenderGraphObject _q_s_s_g_render_graph_object EDITED written whole by hand on 2026-12-22 (the ledger's P197): what Qt Quick 3D draws for an object of a scene; eldritch
+QtQuick3DRuntimeRender QSSGFrameData _q_s_s_g_frame_data EDITED written whole by hand on 2026-12-22 (the ledger's P197): what an extension draws a frame with, and its struct 'Result'; eldritch, good for one call
+QtQuick3DRuntimeRender QSSGRenderExtension _q_s_s_g_render_extension EDITED written whole by hand on 2026-12-22 (the ledger's P197): a program's own drawing in a 3D scene; its functions are abstract methods; held for Qt until its C++ side goes
+QtQuick3DRuntimeRender QSSGRenderTextureProviderExtension _q_s_s_g_render_texture_provider_extension EDITED written whole by hand on 2026-12-22 (the ledger's P197): an extension that draws into a texture of its own
+QtQuick3DRuntimeRender QSSGRenderContextInterface _q_s_s_g_render_context_interface EDITED written whole by hand on 2026-12-22 (the ledger's P197): 'rhiContext' and the constructor of a QRhi; the 7 functions giving objects of the inside of Qt Quick 3D left out
+QtQuick3DRuntimeRender QSSGRhiSamplerDescription _q_s_s_g_rhi_sampler_description EDITED written whole by hand on 2026-12-22 (the ledger's P197): a struct of 6 data members
+QtQuick3DRuntimeRender QSSGRhiContext _q_s_s_g_rhi_context EDITED written whole by hand on 2026-12-22 (the ledger's P197): Qt's rendering layer as Qt Quick 3D uses it
+QtQuick3DRuntimeRender QSSGRhiGraphicsPipelineState _q_s_s_g_rhi_graphics_pipeline_state EDITED written whole by hand on 2026-12-22 (the ledger's P197): a value class of 17 data members
+QtQuick3DRuntimeRender QSSGRenderHelpers _q_s_s_g_render_helpers EDITED written whole by hand on 2026-12-22 (the ledger's P197): static functions; each id looked for before Qt reads it
+QtQuick3DRuntimeRender QSSGModelHelpers _q_s_s_g_model_helpers EDITED written whole by hand on 2026-12-22 (the ledger's P197): static functions; each id looked for before Qt reads it
+QtQuick3DRuntimeRender QSSGCameraHelpers _q_s_s_g_camera_helpers EDITED written whole by hand on 2026-12-22 (the ledger's P197): one static function
+QtQuick3DRuntimeRender QSSGRenderExtensionHelpers _q_s_s_g_render_extension_helpers EDITED written whole by hand on 2026-12-22 (the ledger's P197): one static function; the texture is taken back as it is removed
+QtQuick3DRuntimeRender QSSGRenderPickResult _q_s_s_g_render_pick_result EDITED written whole by hand on 2026-12-22 (the ledger's P197): a struct of 9 data members
+QtQuick3DRuntimeRender QSSGLightmapperOptions _q_s_s_g_lightmapper_options EDITED written whole by hand on 2026-12-22 (the ledger's P197): a struct of 11 data members
+QtQuick3DRuntimeRender QSSGPrepContextId _q_s_s_g_prep_context_id EDITED written whole by hand on 2026-12-22 (the ledger's P197): an enumerating class at the top of a package, in a folder of headers EnumGenerator writes no file for
+QtQuick3DRuntimeRender QSSGPrepResultId _q_s_s_g_prep_result_id EDITED written whole by hand on 2026-12-22 (the ledger's P197): an enumerating class at the top of a package, in a folder of headers EnumGenerator writes no file for
+QtQuick3DRuntimeRender QSSGRenderablesId _q_s_s_g_renderables_id EDITED written whole by hand on 2026-12-22 (the ledger's P197): an enumerating class at the top of a package, in a folder of headers EnumGenerator writes no file for
+QtQuick3DRuntimeRender QSSGRenderablesFilter _q_s_s_g_renderables_filter EDITED written whole by hand on 2026-12-22 (the ledger's P197): an enumerating class at the top of a package, in a folder of headers EnumGenerator writes no file for
+QtQuick3DUtils QSSGNodeId _q_s_s_g_node_id EDITED written whole by hand on 2026-12-22 (the ledger's P197): an enumerating class at the top of a package, in a folder of headers EnumGenerator writes no file for
+QtQuick3DUtils QSSGResourceId _q_s_s_g_resource_id EDITED written whole by hand on 2026-12-22 (the ledger's P197): an enumerating class at the top of a package, in a folder of headers EnumGenerator writes no file for
+QtQuick3DUtils QSSGCameraId _q_s_s_g_camera_id EDITED written whole by hand on 2026-12-22 (the ledger's P197): an enumerating class at the top of a package, in a folder of headers EnumGenerator writes no file for
+QtQuick3DUtils QSSGExtensionId _q_s_s_g_extension_id EDITED written whole by hand on 2026-12-22 (the ledger's P197): an enumerating class at the top of a package, in a folder of headers EnumGenerator writes no file for
+QtQuick3DRuntimeRender - _scene_ids EDITED written whole by hand on 2026-12-22 (the ledger's P197): the looks at ids the classes of the package share
+QtQuick3DRuntimeRender package __init__ EDITED written whole by hand on 2026-12-22 (the ledger's P197): the lists of the package, which was empty
+QtQuick3DUtils package __init__ EDITED written whole by hand on 2026-12-22 (the ledger's P197): the lists of the package, which was empty
+QtQuick3D package __init__ EDITED by hand on 2026-12-22 (the ledger's P197): QQuick3DExtensionHelpers in __all__, in the imports for the hints and in the table of the class files
+QtQuick3D QQuick3DExtensionHelpers _q_quick3_d_extension_helpers EDITED written whole by hand on 2026-12-22 (the ledger's P197): the ids of the objects of a scene
+QtQuick3D QQuick3DObject _q_quick3_d_object EDITED 'updateSpatialNode', '_handSpatialNode', '_ownSpatialNode', '_createUglySide', '__virtual_functions__', '__virtual_turns__' and the class docstring by hand on 2026-12-22 (the ledger's P197); '__virtual_left_out__' is gone
+QtQuick3D QQuick3DGeometry _q_quick3_d_geometry EDITED 'updateSpatialNode' by hand on 2026-12-22 (the ledger's P197)
+QtQuick3D QQuick3DGeometry q_quick3_d_geometry EDITED ritual_cute_placed_size_QQuick3DGeometry and ritual_cute_place_QQuick3DGeometry added by hand on 2026-12-22 (the ledger's P197), for a class of Python that is a type of QML
+QtQuick3D QQuick3DInstancing _q_quick3_d_instancing EDITED 'updateSpatialNode' by hand on 2026-12-22 (the ledger's P197)
+QtQuick3D QQuick3DInstancing q_quick3_d_instancing EDITED ritual_cute_placed_size_QQuick3DInstancing and ritual_cute_place_QQuick3DInstancing added by hand on 2026-12-22 (the ledger's P197), for a class of Python that is a type of QML
+QtQuick3D QQuick3DTextureData _q_quick3_d_texture_data EDITED 'updateSpatialNode' by hand on 2026-12-22 (the ledger's P197)
+QtQuick3D QQuick3DTextureData q_quick3_d_texture_data EDITED ritual_cute_placed_size_QQuick3DTextureData and ritual_cute_place_QQuick3DTextureData added by hand on 2026-12-22 (the ledger's P197), for a class of Python that is a type of QML
+QtQuick3D QQuick3DRenderExtension _q_quick3_d_render_extension EDITED 'updateSpatialNode' by hand on 2026-12-22 (the ledger's P197)
+QtQuick3D QQuick3DRenderExtension q_quick3_d_render_extension EDITED ritual_cute_placed_size_QQuick3DRenderExtension and ritual_cute_place_QQuick3DRenderExtension added by hand on 2026-12-22 (the ledger's P197), for a class of Python that is a type of QML
+QtQuick3D QQuick3DTextureProviderExtension _q_quick3_d_texture_provider_extension EDITED 'updateSpatialNode' by hand on 2026-12-22 (the ledger's P197)
+QtQuick3D QQuick3DTextureProviderExtension q_quick3_d_texture_provider_extension EDITED ritual_cute_placed_size_QQuick3DTextureProviderExtension and ritual_cute_place_QQuick3DTextureProviderExtension added by hand on 2026-12-22 (the ledger's P197), for a class of Python that is a type of QML
+QtGui QRhiResource _q_rhi_resource EDITED '__removal_calls__' and '_endReading' added by hand on 2026-12-22 (the ledger's P197), called by 'destroy' and 'deleteLater'
+QtQuick3DRuntimeRender - cute_render_extensions EDITED written whole by hand on 2026-12-22 (the ledger's P197): the rituals of the extensions, the frame data and the helpers
+QtQuick3DRuntimeRender - cute_render_contexts EDITED written whole by hand on 2026-12-22 (the ledger's P197): the rituals of the contexts and of the 4 structs of data members
+QtQuick3D QQuick3DExtensionHelpers q_quick3_d_extension_helpers EDITED written whole by hand on 2026-12-22 (the ledger's P197): the ids, each noted with the object it was asked of
+QtQuick3D - cute_scene_items EDITED written whole by hand on 2026-12-22 (the ledger's P197): an object Python made leaves the list 'extensions' of a View3D as it goes
+QtQuick3DUtils QList<QSSGNodeId>/QList<QSSGResourceId> q_list_of_ids EDITED ritual_cute_node_id_list_meta_type, _meta_sequence and ritual_cute_resource_id_list_meta_type, _meta_sequence added by hand on 2026-12-22 (the ledger's P197); the lists are completed by the class files of QSSGNodeId and QSSGResourceId

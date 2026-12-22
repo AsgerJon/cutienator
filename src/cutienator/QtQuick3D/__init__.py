@@ -23,6 +23,7 @@ __all__ = (
     'QQuick3DRenderExtension',
     'QQuick3DTextureData',
     'QQuick3DTextureProviderExtension',
+    'QQuick3DExtensionHelpers',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,6 +37,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_quick3_d_texture_data import QQuick3DTextureData
   from ._q_quick3_d_texture_provider_extension import (
       QQuick3DTextureProviderExtension)
+  from ._q_quick3_d_extension_helpers import QQuick3DExtensionHelpers
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -51,6 +53,7 @@ else:
       'QQuick3DTextureData': '_q_quick3_d_texture_data',
       'QQuick3DTextureProviderExtension':
           '_q_quick3_d_texture_provider_extension',
+      'QQuick3DExtensionHelpers': '_q_quick3_d_extension_helpers',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

@@ -123,7 +123,7 @@ to fix' below, of each gap row in the tables after it.
 | P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
 | P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
 | P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 138 classes written (16 of them structs inside QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; none to write, and 3 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
+| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 154 classes written (17 of them structs inside QSSGFrameData, QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; none to write, and 3 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
 | P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
 | P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
 | P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
@@ -136,7 +136,8 @@ to fix' below, of each gap row in the tables after it.
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 89 gaps in 13 rows, and 22 problems (P191 to P196 found and
+In all: 89 gaps in 13 rows, and 22 problems (P197 found and struck by
+08:10 on 2026-12-22; P191 to P196 found and
 struck by 00:20 on 2026-12-22; at about 02:03 on
 2026-12-20
 P58, P103, P104, P109, P161, P173 struck,
@@ -1248,6 +1249,15 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   platform but 'wayland', a QWaylandClientExtension makes a
   QWaylandIntegration of its own, which connects to the Wayland display the
   environment names.
+  Looked at 2026-12-22, the last 7 named for it: QQuickGraphsBars,
+  QQuickGraphsScatter, QQuickGraphsSurface, QPlatformAudioInput,
+  QPlatformAudioOutput, QPlatformAudioBufferInput and QOpenGLTextureHelper
+  are private: each function that gives or takes one ('graphBars',
+  'graphScatter', 'graphSurface', 'handle', 'platformAudioBufferInput',
+  'textureFunctions', 'setTextureFunctions') Qt declares 'private', so a
+  program can neither make one nor reach one. Nothing to write.
+  QSSGRenderGraphObject was written the same day (P197). Open: the 7
+  classes QSSGRenderContextInterface gives, see P197.
   Besides these, not there yet, known so far: the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
@@ -1288,6 +1298,36 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P197. Built 2026-12-22, by hand: a program draws into a 3D scene of Qt
+  Quick 3D (P95's family of 'updateSpatialNode'). 14 classes and 4
+  enumerating classes of QtQuick3DRuntimeRender, 4 of QtQuick3DUtils,
+  QQuick3DExtensionHelpers, and 'updateSpatialNode' of 6 classes of
+  QtQuick3D, whose ritual files had it already. The headers are those of
+  Qt's folder 'ssg'. A class built on QSSGRenderExtension draws; one built on
+  QQuick3DRenderExtension gives it to Qt. Five classes of QtQuick3D can be
+  declared in QML as classes of Python now. What Qt does with no look, and
+  what is done about it:
+  - Qt owns an extension it was given and tells nobody of its end: the C++
+    side tells Python, which holds the object of the program until then. One
+    given twice, or given back after it was replaced, is refused.
+  - The frame data and all it gives end with the call they are lent for.
+  - An id is the address of an object of the scene. It is looked for among
+    the nodes of the layer and the objects of the program first.
+  - A layer keeps the first camera of a slot for ever, takes no other, and
+    reads it after its removal: each camera is given a slot of its own.
+  - A layer calls 'resetForFrame' of an extension Qt has removed, by its
+    address: its memory is not given back, an object that does nothing
+    stands there.
+  - A View3D keeps the addresses of its list 'extensions' and is not told
+    when one goes: an object Python made leaves the list as it goes.
+  - The texture an extension registers is read by its address: it is taken
+    back as the program removes it.
+  Not covered: a View3D that is in no window, and lists an extension whose
+  place is in another scene, keeps its address. Left out: 'renderer',
+  'bufferManager', 'shaderCache', 'shaderLibraryManager',
+  'customMaterialSystem', 'shaderProgramGenerator' and 'debugDrawSystem' of
+  QSSGRenderContextInterface, which hand out 7 classes of the inside of Qt
+  Quick 3D (headers in 'private'), whose functions name some hundred more.
 - P196. Found and built 2026-12-22, by hand: 'QSqlRelationalDelegate' was not
   there, a class Qt writes whole in its header ('qsqlrelationaldelegate.h').
   Built on the cute QStyledItemDelegate, with no ritual. Found by comparing
@@ -3427,6 +3467,24 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-22, 08:10: P197 built, by hand: how a program draws into a 3D
+  scene. 24 new files in the packages, 4 new ritual files (127 rituals), 14
+  rituals more in 6 ritual files, 7 class files edited, and in the core a
+  member without a name that is kept only while it is used ('passing=True').
+  Summoned on gcheap: QtQuick3D, QtQuick3DRuntimeRender and QtQuick3DUtils,
+  nothing left out. Qt's own examples 'stenciloutline3d' and 'rhirendering'
+  written in Python draw real pixels by software Vulkan. 35 cases, each a
+  program of its own, none ends the program
+  (tmp/keep/eldritch/extensions/cases.py); 100 rounds of 5 extensions made
+  and removed leave nothing behind. New test:
+  test_ledger_p197_render_extensions (14 tests);
+  test_gaps_20261212_small_parts said a program could not write
+  'updateSpatialNode', and says now that it can. The suite on gcheap: 289 of
+  297 test files passed. Three of the other eight were set right and pass;
+  the other five are known to fail on that machine, and pass here. The test
+  of every class, on the three packages: 27 classes, none ends the program.
+  The 5 example checks OK.
 
 - 2026-12-22, 00:20: P191 and P192 built, and P193 to P196 found on the way
   and built, all by hand, in class files and the core: no ritual file is

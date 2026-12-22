@@ -1,10 +1,18 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQuick3D/qquick3dtextureproviderextension.h, Qt 6.12.0. Changes",
-    "made here are lost."
+    "QtQuick3D/qquick3dtextureproviderextension.h, Qt 6.12.0. Edited by",
+    "hand on 2026-12-22:",
+    "ritual_cute_placed_size_QQuick3DTextureProviderExtension and",
+    "ritual_cute_place_QQuick3DTextureProviderExtension added, for a",
+    "class of Python that is a type of QML (the ledger's P197). Kept as",
+    "they are when RitualGenerator writes the file again."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QQuick3DTextureProviderExtension": ["int", "address"],
+    "ritual_cute_place_QQuick3DTextureProviderExtension": [
+      "address", "address", "address"
+    ],
     "ritual_ZNK32QQuick3DTextureProviderExtension10metaObjectEv": [
       "address", "address"
     ],

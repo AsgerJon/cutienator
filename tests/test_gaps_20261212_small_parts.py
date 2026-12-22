@@ -940,14 +940,12 @@ class TestGaps20261212SmallParts(BaseTest):
     from cutienator.QtQuick3D import QQuick3DObject
     from cutienator.QtWebView import QWebViewSettings
     for owner, names in (
-        (QQuick3DObject, ('updateSpatialNode',)),
         (QWebViewSettings, ('doSetAttribute', 'doTestAttribute')),
         (QGeoServiceProviderFactory, ('createMappingManagerEngine',)),
         (QXmlDefaultHandler, ('resolveEntity',))):
       self.assertEqual(
           sorted(owner.__dict__['__virtual_left_out__']), sorted(names))
-    for owner in (QQuick3DObject, QWebViewSettings):
-      self.assertIn('road', owner.__doc__.lower())
+    self.assertIn('road', QWebViewSettings.__doc__.lower())
     #  The two of QNmeaSatelliteInfoSource are left out no longer (the
     #  ledger's P45, 2026-12-14): a class of Python writing one is made.
     self.assertNotIn(
@@ -958,6 +956,9 @@ class TestGaps20261212SmallParts(BaseTest):
         '__virtual_left_out__', QQmlAbstractGrpcChannel.__dict__)
     self.assertNotIn(
         '__virtual_left_out__', Qt3DRender.QAbstractTextureImage.__dict__)
+    #  Nor is 'updateSpatialNode' of QQuick3DObject (P197, 2026-12-22): a
+    #  class of Python writing it is made.
+    self.assertNotIn('__virtual_left_out__', QQuick3DObject.__dict__)
 
     class Spatial(QQuick3DObject):
       """Writes the one taking a QSSGRenderGraphObject."""
@@ -966,9 +967,8 @@ class TestGaps20261212SmallParts(BaseTest):
         """Gives the node."""
         return node
 
-    with self.assertRaises(NotImplementedError) as caught:
-      Spatial()
-    self.assertIn('updateSpatialNode', str(caught.exception))
+    self.assertIsInstance(
+        self._orSkip(lambda: Spatial()), QQuick3DObject)
 
     class Parsing(QNmeaSatelliteInfoSource):
       """Writes one taking a list to fill by reference."""

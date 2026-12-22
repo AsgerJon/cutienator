@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick3D/qquick3dtextureproviderextension.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  QtQuick3D/qquick3dtextureproviderextension.h, Qt 6.12.0. Edited by hand
+//  on 2026-12-22: ritual_cute_placed_size_QQuick3DTextureProviderExtension
+//  and ritual_cute_place_QQuick3DTextureProviderExtension added, for a class
+//  of Python that is a type of QML (the ledger's P197). Kept as they are
+//  when RitualGenerator writes the file again.
+#include <QtQml/qqml.h>
 #include <QtQuick3D/qquick3dtextureproviderextension.h>
 #include <QtCore/qstring.h>
 #include <QtQuick3D/qquick3dobject.h>
@@ -372,6 +376,45 @@ extern "C" Q_DECL_EXPORT
 QQuick3DTextureProviderExtension *ritual_ZN32QQuick3DTextureProviderExtensionC1EP14QQuick3DObject(
     QQuick3DObject *parent) {
   return new CuteQQuick3DTextureProviderExtension(parent);
+}
+
+//  By hand on 2026-12-22 (the ledger's P197): an object of a class of
+//  Python made in memory QML reserved for it, for a class of Python that is
+//  a type of QML. It is to QML what Qt's own 'QQmlPrivate::QQmlElement' is:
+//  as it goes, QML lets go of it first, by the function 'end' a ritual of
+//  QtQml hands over, and its memory is given back without its size, as QML
+//  keeps more behind it.
+class CutePlacedQQuick3DTextureProviderExtension final
+    : public CuteQQuick3DTextureProviderExtension {
+public:
+  typedef void (*CuteEnd)(QObject *);
+  explicit CutePlacedQQuick3DTextureProviderExtension(CuteEnd end)
+      : CuteQQuick3DTextureProviderExtension(nullptr), cuteEnd(end) {}
+  ~CutePlacedQQuick3DTextureProviderExtension() override { cuteEnd(this); }
+  static void operator delete(void *memory) { ::operator delete(memory); }
+  static void operator delete(void *, void *) {}
+
+private:
+  CuteEnd cuteEnd;
+};
+
+//  How many bytes such an object takes. How many bytes into it its
+//  QQmlParserStatus begins is written to 'status', as 'qmlRegisterType' of
+//  C++ finds it: by it QML says when the object is complete.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_placed_size_QQuick3DTextureProviderExtension(int *status) {
+  *status = QQmlPrivate::StaticCastSelector<
+      QQuick3DTextureProviderExtension, QQmlParserStatus>::cast();
+  return static_cast<int>(sizeof(CutePlacedQQuick3DTextureProviderExtension));
+}
+
+//  Makes one at 'memory' and gives its address.
+extern "C" Q_DECL_EXPORT
+QQuick3DTextureProviderExtension *ritual_cute_place_QQuick3DTextureProviderExtension(
+    void *memory,
+    void *end) {
+  return new (memory) CutePlacedQQuick3DTextureProviderExtension(
+      reinterpret_cast<CutePlacedQQuick3DTextureProviderExtension::CuteEnd>(end));
 }
 
 //  QQuick3DTextureProviderExtension::~QQuick3DTextureProviderExtension()

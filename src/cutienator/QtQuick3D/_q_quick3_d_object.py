@@ -5,9 +5,10 @@ QQuick3DObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3D/qquick3dobject.h, Qt 6.12.0. Changes made here are lost, save
-#  '__doc__', the class docstring, written by hand on 2026-12-12, and
-#  '__init__', written by hand on 2026-12-19, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__doc__', the class docstring, written by hand on 2026-12-12,
+#  '__init__', written by hand on 2026-12-19, and 'updateSpatialNode',
+#  '_handSpatialNode', '_ownSpatialNode' and '_createUglySide', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -27,6 +28,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+else:
+  #  The cute class this file names and is not built on. It is brought in by
+  #  the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -62,10 +69,10 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DObject::~QQuick3DObject()': the destructor: Python never
     removes a C++ QQuick3DObject.
-  - Qt's 'QSSGRenderGraphObject
-    *QQuick3DObject::updateSpatialNode(QSSGRenderGraphObject *node)': not a
-    gap: names 'QSSGRenderGraphObject', which Qt keeps out of its public API,
-    and cutienator covers that alone.
+
+  Written by hand on 2026-12-22, beside those: 'updateSpatialNode', which Qt
+  calls for what it draws for the object, and which takes and gives a
+  QSSGRenderGraphObject, an eldritch class.
 
   What has no ritual
   ------------------
@@ -86,17 +93,10 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QQuick3DObject. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - A class of a program built on QQuick3DObject cannot write
-    'updateSpatialNode' anew, and is refused when it does, as
-    '__virtual_left_out__' says: it takes and gives a QSSGRenderGraphObject,
-    whose cute class went to archive/ on 2026-12-08 with the classes Qt keeps
-    out of its public API (Qt's header qssgrendergraphobject.h calls itself
-    'part of the QtQuick3D API, with limited compatibility guarantees'). The
-    road: his ruling on that header; given it, the cute class
-    QSSGRenderGraphObject of QtQuick3DRuntimeRender back from archive/, and
-    'updateSpatialNode' into '__virtual_functions__', taking and giving
-    ('address', 'address', 'QtQuick3DRuntimeRender:QSSGRenderGraphObject'),
-    on the Cute++ class as it stands. Written by hand on 2026-12-12.
+  - A class of a program built on QQuick3DObject writes 'updateSpatialNode'
+    to say what Qt draws for it: a QSSGRenderExtension of the program, or
+    what Qt's own gave. Anything else is refused, as Qt goes by the class of
+    the object when it reads what is in it.
   """
 
   #  The enums Qt writes inside QQuick3DObject, each a class in here as in
@@ -523,21 +523,18 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   __take_ritual__ = 'ritual_take_QQuick3DObject'
 
   #  The functions Qt calls itself that QQuick3DObject is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'updateSpatialNode': (
-          'QSSGRenderGraphObject '
-          '*QQuick3DObject::updateSpatialNode(QSSGRenderGraphObject *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QQuick3DObject is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'updateSpatialNode': (
+          ('_ZN14QQuick3DObject17updateSpatialNodeEP21QSSGRenderGraphObject',
+           ('address', 'memory', ''),
+           (
+               ('address', 'address',
+                'QtQuick3DRuntimeRender:QSSGRenderGraphObject'),
+           )),
+      ),
       'markAllDirty': (
           ('_ZN14QQuick3DObject12markAllDirtyEv',
            ('nothing', 'nothing', ''),
@@ -560,9 +557,17 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       ),
   }
 
+  #  What Qt calls in the place of a function a class of a program writes:
+  #  '_handSpatialNode' looks at what 'updateSpatialNode' gives before Qt is
+  #  handed it.
+  __virtual_turns__ = {'updateSpatialNode': '_handSpatialNode'}
+
   #  Fallback Variables
 
   #  Private Variables
+  #  What Qt handed 'updateSpatialNode' and what Qt's own gave in the call
+  #  Qt is in; None outside of one.
+  __spatial_call__ = None
 
   #  Public Variables
 
@@ -733,6 +738,112 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _createUglySide(self) -> None:
+    """
+    Makes the C++ object as 'CuteMixin' does, and has it leave the list
+    'extensions' of every View3D as it goes: Qt keeps its address there and
+    reads it afterwards. Written by hand on 2026-12-22.
+    """
+    super()._createUglySide()
+    Rituals.callFrom(
+        'QtQuick3D', 'ritual_cute_scene_item_watch',
+        self._valueOf(self, 'QQuick3DObject'))
+
+  def _handSpatialNode(
+      self, node: Optional[QSSGRenderGraphObject]) -> Optional[int]:
+    """
+    What Qt calls where a class of a program writes 'updateSpatialNode':
+    runs that, and hands Qt what it gave once Qt can do with it. Written by
+    hand on 2026-12-22.
+
+    Returns
+    -------
+
+    Optional[int]
+      The address of what Qt is to draw, None for nothing.
+
+    Raises
+    ------
+
+    TypeException
+      The program gave something else than a QSSGRenderGraphObject or None.
+
+    ValueError
+      It gave one that is not Qt's for this object, or an extension Qt has
+      for another object or removes.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderExtension
+    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+    from . import QQuick3DRenderExtension
+    before, call = self.__spatial_call__, [node]
+    self.__spatial_call__ = call
+    try:
+      given = self.updateSpatialNode(node)
+    finally:
+      self.__spatial_call__ = before
+    made = [one for one in call[1:] if one is not None and one is not node]
+    if given is None:
+      address = None
+    elif not isinstance(given, QSSGRenderGraphObject):
+      raise TypeException(
+          'updateSpatialNode', given, QSSGRenderGraphObject, type(None))
+    elif given is node or any(given is one for one in made):
+      address = given.uglySide.getAddress()
+    elif isinstance(given, QSSGRenderExtension) and isinstance(
+        self, QQuick3DRenderExtension):
+      address = given._giveToScene(self)
+    else:
+      infoSpec = """'updateSpatialNode' of '%s' gave a %s that is not Qt's
+      for this object. Give back what Qt handed over, what
+      'super().updateSpatialNode(node)' gave, or None. An extension of the
+      program is given by a class built on QQuick3DRenderExtension."""
+      info = infoSpec % (type(self).__name__, type(given).__name__)
+      raise ValueError(' '.join(info.split()))
+    #  What Qt made is Qt's, and is known here for this call alone.
+    for one in (node, *made):
+      if one is None or isinstance(one, QSSGRenderExtension):
+        continue
+      if not one.uglySide.isEmptied():
+        one._endLoan("Qt lent it to 'updateSpatialNode' for that call alone")
+    return address
+
+  def _ownSpatialNode(
+      self, ritualName: str, node: Optional[QSSGRenderGraphObject],
+  ) -> Optional[QSSGRenderGraphObject]:
+    """
+    Runs Qt's own 'updateSpatialNode' of a class, inside Qt's call of it.
+    Written by hand on 2026-12-22.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt is not in its call: what Qt makes would be given to nobody, and the
+      object would count as drawn.
+
+    ValueError
+      'node' is not what Qt handed over: Qt would read it as an object of
+      another class.
+    """
+    call = self.__spatial_call__
+    if call is None:
+      infoSpec = """Qt calls 'updateSpatialNode' itself, as it brings the
+      scene up to date. Call 'update()' to have it do so, and
+      'super().updateSpatialNode(node)' only in the one your class
+      writes."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    if not any(node is one for one in call):
+      infoSpec = """'updateSpatialNode' of '%s' was handed another node than
+      Qt's own for this object. Pass on what Qt handed over."""
+      info = infoSpec % type(self).__name__
+      raise ValueError(' '.join(info.split()))
+    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+    address = self.uglySide.call(
+        ritualName, None if node is None else self._valueOf(node))
+    made = QSSGRenderGraphObject._cuteAt(address)
+    call.append(made)
+    return made
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -744,6 +855,53 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSSGRenderGraphObject)
+  @overload(NoneType)
+  def updateSpatialNode(
+      self, node: Optional[QSSGRenderGraphObject],
+  ) -> Optional[QSSGRenderGraphObject]:
+    """
+    Calls Qt's 'QSSGRenderGraphObject
+    *QQuick3DObject::updateSpatialNode(QSSGRenderGraphObject *node)': gives
+    what Qt Quick 3D draws for the object.
+
+    What Qt runs itself gives 'node' back as it is.
+
+    Qt calls it on the thread it draws on, as it brings its scene up to date,
+    while the thread of the program waits. A program calls it from there
+    alone, as 'super().updateSpatialNode(node)'. Written by hand on
+    2026-12-22.
+
+    Parameters
+    ----------
+
+    node : Optional[QSSGRenderGraphObject]
+      What the last call gave, which Qt owns; None the first time, and after
+      the object was out of the scene.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderGraphObject]
+      What Qt is to draw from now on, which Qt owns. It removes 'node' where
+      this is another one or None.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt is not in its call of this function.
+
+    ValueError
+      'node' is not what Qt handed over.
+    """
+    #  QSSGRenderGraphObject
+    #      *QQuick3DObject::updateSpatialNode(QSSGRenderGraphObject *node)
+    return self._ownSpatialNode(
+        'ritual_own_ZN14QQuick3DObject17updateSpatialNodeEP21QSSGRe'
+        'nderGraphObject',
+        node)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

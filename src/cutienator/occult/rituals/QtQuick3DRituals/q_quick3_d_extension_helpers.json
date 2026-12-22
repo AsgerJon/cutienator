@@ -1,0 +1,27 @@
+{
+  "about": [
+    "Written by hand on 2026-12-22, whole (the ledger's P197): the",
+    "sigils of QQuick3DExtensionHelpers; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_extension_helpers_make": ["address"],
+    "ritual_cute_extension_helpers_drop": ["nothing", "address"],
+    "ritual_cute_extension_helpers_node_id": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_extension_helpers_resource_id": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_extension_helpers_camera_id": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_extension_helpers_extension_id": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_extension_helpers_node_id_type": [
+      "unsigned int", "unsigned long long"
+    ],
+    "ritual_cute_front_look": ["address"],
+    "ritual_cute_front_ask_layer": ["nothing", "address"]
+  }
+}

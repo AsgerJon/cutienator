@@ -1,0 +1,101 @@
+{
+  "about": [
+    "Written by hand on 2026-12-22, whole (the ledger's P197): the",
+    "sigils of what an extension of Qt Quick 3D draws with; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_render_context_make": ["address", "address"],
+    "ritual_cute_render_context_drop": ["nothing", "address"],
+    "ritual_cute_render_context_rhi_context": ["address", "address"],
+    "ritual_cute_rhi_context_make": ["address", "address"],
+    "ritual_cute_rhi_context_drop": ["nothing", "address"],
+    "ritual_cute_rhi_context_rhi": ["address", "address"],
+    "ritual_cute_rhi_context_is_valid": ["bool", "address"],
+    "ritual_cute_rhi_context_main_descriptor": ["address", "address"],
+    "ritual_cute_rhi_context_command_buffer": ["address", "address"],
+    "ritual_cute_rhi_context_render_target": ["address", "address"],
+    "ritual_cute_rhi_context_main_pass_sample_count": ["int", "address"],
+    "ritual_cute_rhi_context_main_pass_view_count": ["int", "address"],
+    "ritual_cute_rhi_context_sampler": ["address", "address", "address"],
+    "ritual_cute_rhi_context_check_and_adjust_for_npot": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_cute_rhi_context_dummy_texture": [
+      "address", "address", "int", "address", "address", "address", "int"
+    ],
+    "ritual_cute_rhi_context_common_pass_flags": ["int", "address"],
+    "ritual_cute_sampler_description_make": [
+      "address", "int", "int", "int", "int", "int", "int"
+    ],
+    "ritual_cute_sampler_description_copy": ["address", "address"],
+    "ritual_cute_sampler_description_drop": ["nothing", "address"],
+    "ritual_cute_sampler_description_get": ["int", "address", "int"],
+    "ritual_cute_sampler_description_set": [
+      "nothing", "address", "int", "int"
+    ],
+    "ritual_cute_pipeline_state_make": ["address"],
+    "ritual_cute_pipeline_state_copy": ["address", "address"],
+    "ritual_cute_pipeline_state_drop": ["nothing", "address"],
+    "ritual_cute_pipeline_state_get": ["long long", "address", "int"],
+    "ritual_cute_pipeline_state_set": [
+      "nothing", "address", "int", "long long"
+    ],
+    "ritual_cute_pipeline_state_get_real": ["float", "address", "int"],
+    "ritual_cute_pipeline_state_set_real": [
+      "nothing", "address", "int", "float"
+    ],
+    "ritual_cute_pipeline_state_target_blend": ["address", "address", "int"],
+    "ritual_cute_pipeline_state_set_target_blend": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_cute_pipeline_state_stencil": ["address", "address"],
+    "ritual_cute_pipeline_state_set_stencil": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_pipeline_state_viewport": ["address", "address"],
+    "ritual_cute_pipeline_state_set_viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_pipeline_state_scissor": ["address", "address"],
+    "ritual_cute_pipeline_state_set_scissor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_pick_result_make": ["address"],
+    "ritual_cute_pick_result_copy": ["address", "address"],
+    "ritual_cute_pick_result_drop": ["nothing", "address"],
+    "ritual_cute_pick_result_hit_object": ["address", "address"],
+    "ritual_cute_pick_result_set_hit_object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_pick_result_distance": ["float", "address"],
+    "ritual_cute_pick_result_set_distance": ["nothing", "address", "float"],
+    "ritual_cute_pick_result_coords": ["address", "address"],
+    "ritual_cute_pick_result_set_coords": ["nothing", "address", "address"],
+    "ritual_cute_pick_result_vector": ["address", "address", "int"],
+    "ritual_cute_pick_result_set_vector": ["nothing", "address", "address"],
+    "ritual_cute_pick_result_index": ["int", "address", "int"],
+    "ritual_cute_pick_result_set_index": [
+      "nothing", "address", "int", "int"
+    ],
+    "ritual_cute_lightmapper_options_make": ["address"],
+    "ritual_cute_lightmapper_options_copy": ["address", "address"],
+    "ritual_cute_lightmapper_options_drop": ["nothing", "address"],
+    "ritual_cute_lightmapper_options_get_real": ["float", "address", "int"],
+    "ritual_cute_lightmapper_options_set_real": [
+      "nothing", "address", "int", "float"
+    ],
+    "ritual_cute_lightmapper_options_get_whole": ["int", "address", "int"],
+    "ritual_cute_lightmapper_options_set_whole": [
+      "nothing", "address", "int", "int"
+    ],
+    "ritual_cute_lightmapper_options_get_choice": ["bool", "address", "int"],
+    "ritual_cute_lightmapper_options_set_choice": [
+      "nothing", "address", "int", "bool"
+    ],
+    "ritual_cute_lightmapper_options_source": ["text", "address"],
+    "ritual_cute_lightmapper_options_set_source": [
+      "nothing", "address", "text"
+    ]
+  }
+}

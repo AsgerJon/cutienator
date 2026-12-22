@@ -1,0 +1,135 @@
+{
+  "about": [
+    "Written by hand on 2026-12-22, whole (the ledger's P197): the",
+    "sigils of the extensions of Qt Quick 3D, and of the helpers and",
+    "the frame data that go with them; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_render_graph_object_type": ["unsigned int", "address"],
+    "ritual_cute_render_graph_object_flags": ["unsigned int", "address"],
+    "ritual_cute_render_graph_object_set_flags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_render_graph_object_has_graphics_resources": [
+      "bool", "address"
+    ],
+    "ritual_cute_render_graph_object_drop": ["nothing", "address"],
+    "ritual_cute_render_extension_make": ["address", "address"],
+    "ritual_cute_render_extension_make_of": [
+      "address", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_render_texture_provider_make": ["address", "address"],
+    "ritual_take_QSSGRenderExtension": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_take_QSSGRenderTextureProviderExtension": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_cute_render_extensions_over": ["nothing"],
+    "ritual_cute_render_extension_prepare_data": [
+      "bool", "address", "address"
+    ],
+    "ritual_cute_render_extension_prepare_render": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_render_extension_render": ["nothing", "address", "address"],
+    "ritual_cute_render_extension_reset_for_frame": ["nothing", "address"],
+    "ritual_cute_render_extension_mode": ["int", "address"],
+    "ritual_cute_render_extension_stage": ["int", "address"],
+    "ritual_cute_render_texture_provider_mode": ["int", "address"],
+    "ritual_cute_render_texture_provider_stage": ["int", "address"],
+    "ritual_cute_render_ask_fronts": ["nothing", "address"],
+    "ritual_cute_render_id_type": ["unsigned int", "unsigned long long"],
+    "ritual_cute_render_id_type_call": ["address"],
+    "ritual_cute_render_is_prepared": [
+      "bool", "unsigned long long", "address"
+    ],
+    "ritual_cute_render_is_extension": ["bool", "unsigned long long"],
+    "ritual_cute_frame_data_is_here": ["bool", "address"],
+    "ritual_cute_frame_data_schedule_render_results": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_cute_frame_data_get_render_result": [
+      "address", "address", "unsigned int"
+    ],
+    "ritual_cute_frame_data_get_pass_result": [
+      "address", "address", "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_frame_data_get_attachment_count": [
+      "long long", "address", "unsigned long long"
+    ],
+    "ritual_cute_frame_data_get_pipeline_state": ["address", "address"],
+    "ritual_cute_frame_data_active_camera": [
+      "unsigned long long", "address"
+    ],
+    "ritual_cute_frame_data_context_interface": ["address", "address"],
+    "ritual_cute_frame_data_get_layer_nodes": [
+      "address", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_cute_frame_data_get_camera_nodes": [
+      "address", "address", "unsigned long long", "unsigned int"
+    ],
+    "ritual_cute_frame_result_make": ["address"],
+    "ritual_cute_frame_result_copy": ["address", "address"],
+    "ritual_cute_frame_result_drop": ["nothing", "address"],
+    "ritual_cute_frame_result_texture": ["address", "address"],
+    "ritual_cute_frame_result_set_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_frame_result_buffer": ["address", "address"],
+    "ritual_cute_frame_result_set_buffer": ["nothing", "address", "address"],
+    "ritual_cute_render_helpers_prepare_for_render": [
+      "unsigned long long", "address", "address", "unsigned long long",
+      "unsigned int"
+    ],
+    "ritual_cute_render_helpers_create_renderables": [
+      "unsigned long long", "address", "unsigned long long", "address",
+      "unsigned int"
+    ],
+    "ritual_cute_render_helpers_commit": [
+      "unsigned long long", "address", "unsigned long long",
+      "unsigned long long", "float"
+    ],
+    "ritual_cute_render_helpers_prepare_renderables": [
+      "nothing", "address", "unsigned long long", "address", "address",
+      "unsigned int"
+    ],
+    "ritual_cute_render_helpers_render_renderables": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_cute_model_helpers_set_model_materials": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_model_helpers_set_all_materials": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_model_helpers_get_global_transform": [
+      "address", "address", "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_model_helpers_get_local_transform": [
+      "address", "address", "unsigned long long"
+    ],
+    "ritual_cute_model_helpers_get_global_opacity": [
+      "float", "address", "unsigned long long", "unsigned long long"
+    ],
+    "ritual_cute_model_helpers_get_local_opacity": [
+      "float", "address", "unsigned long long"
+    ],
+    "ritual_cute_model_helpers_set_global_transform": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "address"
+    ],
+    "ritual_cute_model_helpers_set_global_opacity": [
+      "nothing", "address", "unsigned long long", "unsigned long long",
+      "float"
+    ],
+    "ritual_cute_camera_helpers_get_view_projection_matrix": [
+      "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_extension_helpers_register_render_result": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_cute_extension_helpers_take_back": ["nothing", "address"]
+  }
+}

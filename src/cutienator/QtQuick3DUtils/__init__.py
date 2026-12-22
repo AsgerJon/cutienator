@@ -1,20 +1,36 @@
 """
-cutienator has no cute class of the part of Qt named QtQuick3DUtils, and
-no namespace of it, so the package lists nothing. A name asked of it
-raises AttributeError, and 'from cutienator.QtQuick3DUtils import' of
-one raises ImportError.
+The 'cutienator.QtQuick3DUtils' package provides the cute classes of
+the part of Qt named QtQuick3DUtils.
+
+  from cutienator.QtQuick3DUtils import QSSGNodeId
+
+A class is brought in the first time it is asked for, with the files it
+needs and no others. So bringing in the package costs nothing, and a
+program pays for the classes it uses.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by hand on 2026-12-22, whole, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import importlib
 from typing import TYPE_CHECKING
 
-__all__ = ()
+__all__ = (
+    'QSSGNodeId',
+    'QSSGResourceId',
+    'QSSGCameraId',
+    'QSSGExtensionId',
+)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
+
+  from ._q_s_s_g_node_id import QSSGNodeId
+  from ._q_s_s_g_resource_id import QSSGResourceId
+  from ._q_s_s_g_camera_id import QSSGCameraId
+  from ._q_s_s_g_extension_id import QSSGExtensionId
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -24,7 +40,12 @@ else:
   __class_files__ = {}
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
-  __enumerating_files__ = {}
+  __enumerating_files__ = {
+      'QSSGNodeId': '_q_s_s_g_node_id',
+      'QSSGResourceId': '_q_s_s_g_resource_id',
+      'QSSGCameraId': '_q_s_s_g_camera_id',
+      'QSSGExtensionId': '_q_s_s_g_extension_id',
+  }
   #  The enumerating class of each member that C++ has as a name of this
   #  package itself, as 'Qt::AlignLeft' is the 'AlignLeft' of
   #  'Qt::AlignmentFlag'.
@@ -39,16 +60,15 @@ else:
   #  names it; see 'MetaCute.getLateName'.
   __late_names__ = {}
 
-
   def __getattr__(name: str) -> Any:
     """
     Brings in a name of this package the first time it is asked for, as by
-    'from cutienator.QtQuick3DUtils import QWidget'. Python calls this for a
-    name the package does not hold yet. A class is brought in with its file,
-    which brings in the files that class needs and no others. A namespace is
-    a package of its own. A member of an enumerating class is taken from that
-    class: C++ has it as a name of the package itself. What this gives is
-    kept here for the next time.
+    'from cutienator.QtQuick3DUtils import QSSGNodeId'. Python calls this for
+    a name the package does not hold yet. A class is brought in with its
+    file, which brings in the files that class needs and no others. A
+    namespace is a package of its own. A member of an enumerating class is
+    taken from that class: C++ has it as a name of the package itself. What
+    this gives is kept here for the next time.
 
     Raises
     ------

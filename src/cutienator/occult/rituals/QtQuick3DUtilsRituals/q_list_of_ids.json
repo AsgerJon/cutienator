@@ -22,6 +22,10 @@
     "ritual_cute_resource_id_list_at": [
       "unsigned long long", "address", "long long"
     ],
-    "ritual_cute_resource_id_list_drop": ["nothing", "address"]
+    "ritual_cute_resource_id_list_drop": ["nothing", "address"],
+    "ritual_cute_node_id_list_meta_type": ["address"],
+    "ritual_cute_node_id_list_meta_sequence": ["address"],
+    "ritual_cute_resource_id_list_meta_type": ["address"],
+    "ritual_cute_resource_id_list_meta_sequence": ["address"]
   }
 }

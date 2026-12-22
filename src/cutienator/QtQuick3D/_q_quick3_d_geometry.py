@@ -7,7 +7,8 @@ QQuick3DGeometry binding of the Qt C++
 #  QtQuick3D/qquick3dgeometry.h, Qt 6.12.0. Changes made here are lost, save
 #  'addAttribute', 'addTargetAttribute', written by hand on 2026-12-17, and
 #  'attribute', 'targetAttribute', 'setVertexData', 'setIndexData',
-#  'setTargetData', written by hand on 2026-12-18, and kept by hand; see
+#  'setTargetData', written by hand on 2026-12-18, 'updateSpatialNode',
+#  written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -28,12 +29,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QMetaObject
   from ..QtGui import QVector3D
+  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QVector3D = WAIT['QVector3D']
+  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -71,10 +74,10 @@ class QQuick3DGeometry(QQuick3DObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DGeometry::~QQuick3DGeometry()': the destructor: Python
     never removes a C++ QQuick3DGeometry.
-  - Qt's 'QSSGRenderGraphObject
-    *QQuick3DGeometry::updateSpatialNode(QSSGRenderGraphObject *node)': not a
-    gap: names 'QSSGRenderGraphObject', which Qt keeps out of its public API,
-    and cutienator covers that alone.
+
+  Written by hand on 2026-12-22, beside those: 'updateSpatialNode', which Qt
+  calls for what it draws for the object, and which takes and gives a
+  QSSGRenderGraphObject, an eldritch class.
 
   What has no ritual
   ------------------
@@ -1347,6 +1350,55 @@ class QQuick3DGeometry(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSSGRenderGraphObject)
+  @overload(NoneType)
+  def updateSpatialNode(
+      self, node: Optional[QSSGRenderGraphObject],
+  ) -> Optional[QSSGRenderGraphObject]:
+    """
+    Calls Qt's 'QSSGRenderGraphObject
+    *QQuick3DGeometry::updateSpatialNode(QSSGRenderGraphObject *node)': gives
+    what Qt Quick 3D draws for the object.
+
+    What Qt runs itself brings what is drawn up to date with the vertices,
+    and makes it where 'node' is None. Give back what
+    'super().updateSpatialNode(node)' gave, or None.
+
+    Qt calls it on the thread it draws on, as it brings its scene up to date,
+    while the thread of the program waits. A program calls it from there
+    alone, as 'super().updateSpatialNode(node)'. Written by hand on
+    2026-12-22.
+
+    Parameters
+    ----------
+
+    node : Optional[QSSGRenderGraphObject]
+      What the last call gave, which Qt owns; None the first time, and after
+      the object was out of the scene.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderGraphObject]
+      What Qt is to draw from now on, which Qt owns. It removes 'node' where
+      this is another one or None.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt is not in its call of this function.
+
+    ValueError
+      'node' is not what Qt handed over.
+    """
+    #  QSSGRenderGraphObject
+    #      *QQuick3DGeometry::updateSpatialNode(QSSGRenderGraphObject *node)
+    return self._ownSpatialNode(
+        'ritual_own_ZN16QQuick3DGeometry17updateSpatialNodeEP21QSSG'
+        'RenderGraphObject',
+        node)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

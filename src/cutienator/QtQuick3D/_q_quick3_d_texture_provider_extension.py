@@ -5,7 +5,8 @@ QQuick3DTextureProviderExtension binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3D/qquick3dtextureproviderextension.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'updateSpatialNode', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,11 +22,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
+  from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
+  QSSGRenderGraphObject = WAIT['QSSGRenderGraphObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -60,10 +63,10 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
     'QQuick3DTextureProviderExtension::~QQuick3DTextureProviderExtension()':
     the destructor: Python never removes a C++
     QQuick3DTextureProviderExtension.
-  - Qt's 'QSSGRenderGraphObject
-    *QQuick3DTextureProviderExtension::updateSpatialNode(
-    QSSGRenderGraphObject *node)': not a gap: names 'QSSGRenderGraphObject',
-    which Qt keeps out of its public API, and cutienator covers that alone.
+
+  Written by hand on 2026-12-22, beside those: 'updateSpatialNode', which Qt
+  calls for what it draws for the object, and which takes and gives a
+  QSSGRenderGraphObject, an eldritch class.
 
   What has no ritual
   ------------------
@@ -311,6 +314,58 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QSSGRenderGraphObject)
+  @overload(NoneType)
+  def updateSpatialNode(
+      self, node: Optional[QSSGRenderGraphObject],
+  ) -> Optional[QSSGRenderGraphObject]:
+    """
+    Calls Qt's 'QSSGRenderGraphObject
+    *QQuick3DTextureProviderExtension::updateSpatialNode(
+    QSSGRenderGraphObject *node)': gives what Qt Quick 3D draws for the
+    object.
+
+    A class of a program writes it to give Qt its
+    QSSGRenderTextureProviderExtension: 'return node or Drawing()'. What Qt
+    runs itself gives 'node' back as it is, which is None at first: nothing
+    is drawn.
+
+    Qt calls it on the thread it draws on, as it brings its scene up to date,
+    while the thread of the program waits. A program calls it from there
+    alone, as 'super().updateSpatialNode(node)'. Written by hand on
+    2026-12-22.
+
+    Parameters
+    ----------
+
+    node : Optional[QSSGRenderGraphObject]
+      What the last call gave, which Qt owns; None the first time, and after
+      the object was out of the scene.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderGraphObject]
+      What Qt is to draw from now on, which Qt owns. It removes 'node' where
+      this is another one or None.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt is not in its call of this function.
+
+    ValueError
+      'node' is not what Qt handed over.
+    """
+    #  QSSGRenderGraphObject
+    #      *QQuick3DTextureProviderExtension::updateSpatialNode(
+    #      QSSGRenderGraphObject *node)
+    return self._ownSpatialNode(
+        'ritual_own_ZN32QQuick3DTextureProviderExtension17updateSpa'
+        'tialNodeEP21QSSGRenderGraphObject',
+        node)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

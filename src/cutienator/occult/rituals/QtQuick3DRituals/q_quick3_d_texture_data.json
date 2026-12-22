@@ -1,10 +1,17 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQuick3D/qquick3dtexturedata.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtQuick3D/qquick3dtexturedata.h, Qt 6.12.0. Edited by hand on",
+    "2026-12-22: ritual_cute_placed_size_QQuick3DTextureData and",
+    "ritual_cute_place_QQuick3DTextureData added, for a class of Python",
+    "that is a type of QML (the ledger's P197). Kept as they are when",
+    "RitualGenerator writes the file again."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QQuick3DTextureData": ["int", "address"],
+    "ritual_cute_place_QQuick3DTextureData": [
+      "address", "address", "address"
+    ],
     "ritual_ZNK19QQuick3DTextureData10metaObjectEv": ["address", "address"],
     "ritual_ZN19QQuick3DTextureData11qt_metacastEPKc": [
       "address", "address", "chars"

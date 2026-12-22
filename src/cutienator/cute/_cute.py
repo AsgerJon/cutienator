@@ -5,6 +5,7 @@ Cute is the metaclass of the enums of Qt.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.keenum import KeeMeta, Kee
@@ -46,6 +47,10 @@ class Cute(ShortNameMeta, KeeMeta):
     member. It is in the enum, 'isinstance' says so, but it is not
     listed and not counted: going through the enum gives the members
     Qt named.
+  - Numbers that come and go. Qt gives an id of 'QSSGPrepContextId' anew
+    at every frame, so its members without a name are kept for as long as
+    the program has them and no longer, which its class statement says
+    with 'passing=True'.
 
   Everything else is worktoy's 'KeeMeta', unchanged.
   """
@@ -80,6 +85,15 @@ class Cute(ShortNameMeta, KeeMeta):
     if nameless is None:
       return False
     return True if nameless.get(member.value, None) is member else False
+
+  def isPassing(cls) -> bool:
+    """
+    Says whether the members Qt gave no name are kept only while the
+    program has them. Provided by you, as 'passing=True' on the class
+    statement. Only the enum itself says so, no enum built on it.
+    """
+    keywords = cls.__dict__.get('__keyword_arguments__', None) or dict()
+    return True if keywords.get('passing', False) else False
 
   def _getNameless(cls, number: int) -> Any:
     """
@@ -137,7 +151,8 @@ class Cute(ShortNameMeta, KeeMeta):
       del lowered[key]
     type.__setattr__(cls, '__named_members__', lowered)
     type.__setattr__(cls, '__exact_members__', exact)
-    type.__setattr__(cls, '__nameless_members__', dict())
+    nameless = weakref.WeakValueDictionary() if cls.isPassing() else dict()
+    type.__setattr__(cls, '__nameless_members__', nameless)
 
   def _resolveFromName(cls, identifier: str) -> Any:
     """
