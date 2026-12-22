@@ -8,7 +8,8 @@ QStateMachine binding of the Qt C++
 #  save 'bindableAnimated', 'bindableErrorString',
 #  'bindableGlobalRestorePolicy', 'started', 'stopped', written by hand on
 #  2026-12-04, and 'postEvent', 'postDelayedEvent', written by hand on
-#  2026-12-21, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-21, and 'WrappedEvent.event', 'WrappedEvent.__init__', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +20,8 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, PostedEvents, Signal, WAIT
+from ..cute import CuteMixin, CuteNum, EventClasses, PostedEvents, Signal
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QEvent, QList, QObject, QSet
 from . import QAbstractState, QState
@@ -503,14 +505,25 @@ class QStateMachine(QState):
       -------
 
       Optional[QEvent]
-        The cute object standing for what Qt gave back. None when Qt gave
+        The event the program wrapped, where it is of a class of the
+        program. Else a cute object of the class its type says, standing for
+        the event inside this one, which goes with it. None when Qt gave
         back no object.
       """
       #  QEvent *QStateMachine::WrappedEvent::event() const
       address = self.uglySide.call(
           'ritual_ZNK13QStateMachine12WrappedEvent5eventEv',
       )
-      return QEvent._cuteAt(address)
+      if address is None:
+        return None
+      wrapped = PostedEvents.findEvent(address)
+      if isinstance(wrapped, QEvent):
+        return wrapped
+      #  The use of what is read here ends with that of this event.
+      if self.__members_read__ is None:
+        self.__members_read__ = []
+      real = EventClasses.findRealClass(QEvent, address)
+      return real._cuteInside(address, self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -565,8 +578,9 @@ class QStateMachine(QState):
         object.
 
       event : Optional[QEvent]
-        Passed on as the address of its C++ object. None is passed on as no
-        object.
+        Qt is handed a copy, which goes with this event; see
+        'PostedEvents.hand'. None is refused with 'TypeError': Qt reads the
+        event of one without looking whether there is any.
       """
       #  QStateMachine::WrappedEvent::WrappedEvent(QObject *object, QEvent
       #      *event)
@@ -574,16 +588,18 @@ class QStateMachine(QState):
           QStateMachine.WrappedEvent, lambda: Rituals.callFrom(
               'QtStateMachine',
               'ritual_ZN13QStateMachine12WrappedEventC1EP7QObjectP6QEvent',
-              self._addressOf(object), self._addressOf(event),
+              self._addressOf(object),
+              PostedEvents.hand(event, 'QStateMachine.WrappedEvent'),
           ))
       self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QStateMachine.WrappedEvent) -> None:
       """
-      Calls Qt's 'QStateMachine::WrappedEvent::WrappedEvent(const
-      QStateMachine::WrappedEvent &other)' at once, as C++ does: Qt reads
-      what it is handed as it is now.
+      Makes a new event wrapping a copy of the event another one wraps, for
+      the same object. Qt's own 'QStateMachine::WrappedEvent::WrappedEvent(
+      const QStateMachine::WrappedEvent &other)' has both hold the one event,
+      which each deletes as it goes.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qstatemachine-wrappedevent.html#WrappedEvent
@@ -592,16 +608,16 @@ class QStateMachine(QState):
       ----------
 
       other : QStateMachine.WrappedEvent
-        Passed on as a value: Qt reads the C++ QStateMachine::WrappedEvent,
-        which stays Python's own.
+        Its 'object' and its 'event' are read; it stays as it is.
       """
-      #  QStateMachine::WrappedEvent::WrappedEvent(const
-      #      QStateMachine::WrappedEvent &other)
+      #  QStateMachine::WrappedEvent::WrappedEvent(QObject *object, QEvent
+      #      *event)
       self._noteCreation(
           QStateMachine.WrappedEvent, lambda: Rituals.callFrom(
               'QtStateMachine',
-              'ritual_ZN13QStateMachine12WrappedEventC1ERKS0_',
-              self._valueOf(other),
+              'ritual_ZN13QStateMachine12WrappedEventC1EP7QObjectP6QEvent',
+              self._addressOf(other.object()),
+              PostedEvents.hand(other.event(), 'QStateMachine.WrappedEvent'),
           ))
       self._getUglySide()
 

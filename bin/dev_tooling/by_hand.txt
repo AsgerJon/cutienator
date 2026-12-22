@@ -3786,3 +3786,66 @@ QtCore - cute_posted_events EDITED written whole by hand on 2026-12-21 (the ledg
 QtGui - cute_posted_gui_events EDITED written whole by hand on 2026-12-21 (the ledger's P190 and his order of 2026-12-14): the copies of the event classes of QtGui
 QtWidgets - cute_posted_widget_events EDITED written whole by hand on 2026-12-21 (the ledger's P190 and his order of 2026-12-14): the copy of a QGestureEvent, and the ritual of its assignment, which q_gesture_event lacks
 QtCore package __init__ EDITED by hand on 2026-12-21: QPostEvent and QPostEventList in __all__, in the imports for the hints and in the table of the class files
+QtCore QChildEvent _q_child_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtCore QDynamicPropertyChangeEvent _q_dynamic_property_change_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtCore QTimerEvent _q_timer_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QActionEvent _q_action_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QApplicationStateChangeEvent _q_application_state_change_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QChildWindowEvent _q_child_window_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QCloseEvent _q_close_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QContextMenuEvent _q_context_menu_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QDragEnterEvent _q_drag_enter_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QDragLeaveEvent _q_drag_leave_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QDragMoveEvent _q_drag_move_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QDropEvent _q_drop_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QEnterEvent _q_enter_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QExposeEvent _q_expose_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QFileOpenEvent _q_file_open_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QFocusEvent _q_focus_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QHelpEvent _q_help_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QHideEvent _q_hide_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QHoverEvent _q_hover_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QIconDragEvent _q_icon_drag_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QInputEvent _q_input_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QInputMethodEvent _q_input_method_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QInputMethodQueryEvent _q_input_method_query_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QKeyEvent _q_key_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QMouseEvent _q_mouse_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QMoveEvent _q_move_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QNativeGestureEvent _q_native_gesture_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QPaintEvent _q_paint_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QPlatformSurfaceEvent _q_platform_surface_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QPointerEvent _q_pointer_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QResizeEvent _q_resize_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QScreenOrientationChangeEvent _q_screen_orientation_change_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QScrollEvent _q_scroll_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QScrollPrepareEvent _q_scroll_prepare_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QShortcutEvent _q_shortcut_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QShowEvent _q_show_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QSinglePointEvent _q_single_point_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QStatusTipEvent _q_status_tip_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QTabletEvent _q_tablet_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QToolBarChangeEvent _q_tool_bar_change_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QTouchEvent _q_touch_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QWhatsThisClickedEvent _q_whats_this_clicked_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QWheelEvent _q_wheel_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtGui QWindowStateChangeEvent _q_window_state_change_event EDITED 'clone' by hand on 2026-12-22 (the ledger's P193): the copy is Python's own
+QtCore QEvent _q_event EDITED 'clone', '_setT', '__looks_first__' and '_lookBeforeHanding' by hand on 2026-12-22 (the ledger's P191 and P193): an event is looked at before Qt is handed it
+QtWidgets QGraphicsSceneEvent _q_graphics_scene_event EDITED '_lookBeforeHanding' by hand on 2026-12-22 (the ledger's P191): a 'GraphicsSceneLeave' has to name the viewport
+QtStateMachine QStateMachine _q_state_machine EDITED 'WrappedEvent.event' and 'WrappedEvent.__init__' by hand on 2026-12-22 (the ledger's P191 and P193): the wrapper holds a copy of the event
+QtStateMachine QState _q_state EDITED 'addTransition' by hand on 2026-12-22 (the ledger's P195): the form taking a signal; the others as ClassGenerator wrote them
+QtStateMachine QSignalTransition _q_signal_transition EDITED '__init__' (the form taking a signal) and '_readSignal' by hand on 2026-12-22 (the ledger's P195)
+QtCore QMetaObject _q_meta_object EDITED '__holds_no_class__', '__init__' and '_getUglySide' by hand on 2026-12-22 (the ledger's P192): one made by 'QMetaObject()' is refused at every use
+QtCore QScopedPropertyUpdateGroup _q_scoped_property_update_group EDITED '__doc__', '__init__', '_endGroup', '__enter__', '__exit__', 'ELSEWHERE', '__group_end__' and '__group_thread__' by hand on 2026-12-22 (the ledger's P192): made at once, a 'with' block, ended in its own thread
+QtCore beginPropertyUpdateGroup _begin_property_update_group EDITED by hand on 2026-12-22 (the ledger's P192): counts the groups of each thread
+QtCore endPropertyUpdateGroup _end_property_update_group EDITED by hand on 2026-12-22 (the ledger's P192): refused where no group is left to end
+QtCore QReadLocker _q_read_locker EDITED '__enter__' and '__exit__' by hand on 2026-12-22 (the ledger's P194)
+QtCore QWriteLocker _q_write_locker EDITED '__enter__' and '__exit__' by hand on 2026-12-22 (the ledger's P194)
+QtCore QSignalBlocker _q_signal_blocker EDITED '__enter__' and '__exit__' by hand on 2026-12-22 (the ledger's P194)
+QtGui QPainterStateGuard _q_painter_state_guard EDITED '__enter__' and '__exit__' by hand on 2026-12-22 (the ledger's P194)
+QtGui QPainter _q_painter EDITED '__enter__' and '__exit__' by hand on 2026-12-22 (the ledger's P194)
+QtOpenGL QOpenGLVertexArrayObject _q_open_g_l_vertex_array_object EDITED 'Binder.__enter__' and 'Binder.__exit__' by hand on 2026-12-22 (the ledger's P194)
+QtCore QMutexLocker _q_mutex_locker EDITED written whole by hand on 2026-12-22 (the ledger's P194): Qt's class template, in Python on 'lock' and 'unlock' of the mutex
+QtSql QSqlRelationalDelegate _q_sql_relational_delegate EDITED written whole by hand on 2026-12-22 (the ledger's P196): Qt writes it in its header alone; built on the cute QStyledItemDelegate, no ritual
+QtCore package __init__ EDITED by hand on 2026-12-22: QMutexLocker in __all__, in the imports for the hints and in the table of the class files
+QtSql package __init__ EDITED by hand on 2026-12-22: QSqlRelationalDelegate in __all__, in the imports for the hints and in the table of the class files

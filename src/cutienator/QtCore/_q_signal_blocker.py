@@ -5,8 +5,8 @@ QSignalBlocker binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost, save '__init__',
-#  written by hand on 2026-12-19 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-19, and '__enter__', '__exit__', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from . import QObject
 else:
@@ -122,6 +122,29 @@ class QSignalBlocker(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __enter__(self) -> QSignalBlocker:
+    """
+    Begins a 'with' block: gives this object.
+    It blocked the signals as it was made.
+
+    Raises
+    ------
+
+    RuntimeError
+      The block of this object ended before.
+    """
+    _ = self.uglySide.getAddress()
+    return self
+
+  def __exit__(self, *_: Any) -> None:
+    """
+    Ends the 'with' block: removes the C++ object now, whose destructor has
+    the signals be as they were before, as the end of a block of C++ does. An
+    exception of the block goes on.
+    """
+    self.uglySide.removeNow(
+        "its 'with' block ended, and the signals are as they were")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

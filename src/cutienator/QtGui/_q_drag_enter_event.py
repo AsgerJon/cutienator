@@ -4,7 +4,8 @@ QDragEnterEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qevent.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'clone', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -124,15 +125,14 @@ class QDragEnterEvent(QDragMoveEvent):
     -------
 
     Optional[QDragEnterEvent]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A new cute object around the copy Qt made, which Python owns.
     """
     #  QDragEnterEvent *QDragEnterEvent::clone() const
     ritual = 'ritual_ZNK15QDragEnterEvent5cloneEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK15QDragEnterEvent5cloneEv'
     address = self.uglySide.call(ritual)
-    return QDragEnterEvent._cuteAt(address)
+    return QDragEnterEvent._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

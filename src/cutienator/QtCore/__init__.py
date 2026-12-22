@@ -118,6 +118,7 @@ __all__ = (
     'QMetaAssociation',
     'QMetaSequence',
     'QMutex',
+    'QMutexLocker',
     'QOperatingSystemVersion',
     'QRect',
     'QSemaphoreReleaser',
@@ -486,6 +487,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_meta_association import QMetaAssociation
   from ._q_meta_sequence import QMetaSequence
   from ._q_mutex import QMutex
+  from ._q_mutex_locker import QMutexLocker
   from ._q_operating_system_version import QOperatingSystemVersion
   from ._q_rect import QRect
   from ._q_semaphore_releaser import QSemaphoreReleaser
@@ -862,6 +864,7 @@ else:
       'QMetaAssociation': '_q_meta_association',
       'QMetaSequence': '_q_meta_sequence',
       'QMutex': '_q_mutex',
+      'QMutexLocker': '_q_mutex_locker',
       'QOperatingSystemVersion': '_q_operating_system_version',
       'QRect': '_q_rect',
       'QSemaphoreReleaser': '_q_semaphore_releaser',

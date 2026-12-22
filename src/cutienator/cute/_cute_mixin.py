@@ -81,6 +81,8 @@ class CuteMixin(BaseObject):
     """
     if cuteSide is None:
       return None
+    if cuteSide.__looks_first__:
+      cuteSide._lookBeforeHanding()
     uglySide = cuteSide.uglySide
     lent = qtClass is None and cuteSide._isLentClass()
     borrowed = lent or qtClass in CuteMixin.__borrowed_classes__
@@ -117,6 +119,8 @@ class CuteMixin(BaseObject):
     """
     if cuteSide is None:
       return None
+    if cuteSide.__looks_first__:
+      cuteSide._lookBeforeHanding()
     cuteSide.uglySide.disown()
     if qtClass is None:
       return cuteSide.uglySide.getAddress()
@@ -181,6 +185,8 @@ class CuteMixin(BaseObject):
       raise TypeException('holder', holder, CuteMixin)
     if cuteSide is None:
       return None
+    if cuteSide.__looks_first__:
+      cuteSide._lookBeforeHanding()
     if holder is not None:
       holder.__lent_objects__ = (*(holder.__lent_objects__ or ()), cuteSide)
       #  Removed after the holder, whichever of the two goes first.
@@ -2419,7 +2425,10 @@ class CuteMixin(BaseObject):
   #  The classes of Qt whose objects Qt never removes, and reads or
   #  writes for the call alone where it is handed one by its address:
   #  no header of Qt's public API shows one kept, but for what
-  #  '_keptAddressOf' and '_giveAddress' are called for. A class built on
+  #  '_keptAddressOf' and '_giveAddress' are called for. A QEvent is one
+  #  (2026-12-22, the ledger's P193): what Qt deletes, it is handed by
+  #  'PostedEvents.hand', a copy, by 'postEvent' and its like and in a
+  #  'QStateMachine.WrappedEvent'. A class built on
   #  one of them, as QStyleOptionButton, is one too. Not in here, as Qt
   #  keeps one or removes it: the items, the events, QPointF
   #  ('QGlyphRun::setRawData'), QMatrix4x4
@@ -2431,11 +2440,15 @@ class CuteMixin(BaseObject):
       'QCborParserError', 'QJsonParseError', 'QRegularExpressionMatch',
       'QOpenGLPixelTransferOptions', 'QOpenGLFramebufferObject',
       'QByteArray', 'QString', 'QImage', 'QRegion', 'QPalette', 'QRect',
-      'QRectF', 'QPoint', 'QSize', 'QTransform',
+      'QRectF', 'QPoint', 'QSize', 'QTransform', 'QEvent',
   )
   #  Whether the class is one of those, as '_isLentClass' found at the
   #  first object of it handed to Qt. None until then.
   __lent_by_address__: Optional[bool] = None
+  #  Whether an object of the class is looked at before Qt is handed it by
+  #  its address: '_addressOf' and its like call '_lookBeforeHanding' then.
+  #  An event says so until it was looked at.
+  __looks_first__: bool = False
   #  The classes of which an object only views memory of others: a copy of
   #  one views the same memory, which C++ lets go of after the call it was
   #  lent for. See '_standAlone'.
@@ -4044,6 +4057,13 @@ class CuteMixin(BaseObject):
     self.__borrowed_objects__ = own.__borrowed_objects__
     self.__stands_on__ = own.__stands_on__
     self.__held_inside__ = None
+
+  def _lookBeforeHanding(self) -> None:
+    """
+    Raises where Qt cannot be handed this object by its address, before
+    anything else is done about it. Called where '__looks_first__' says
+    so; an event looks here whether it is of the class its type says.
+    """
 
   @classmethod
   def _isLentClass(cls) -> bool:

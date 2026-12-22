@@ -5,7 +5,8 @@ QWheelEvent binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qevent.h,
 #  Qt 6.12.0. Changes made here are lost, save 'DeltaStep', written by hand
-#  on 2026-12-13 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-13, and 'clone', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -189,15 +190,14 @@ class QWheelEvent(QSinglePointEvent):
     -------
 
     Optional[QWheelEvent]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A new cute object around the copy Qt made, which Python owns.
     """
     #  QWheelEvent *QWheelEvent::clone() const
     ritual = 'ritual_ZNK11QWheelEvent5cloneEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QWheelEvent5cloneEv'
     address = self.uglySide.call(ritual)
-    return QWheelEvent._cuteAt(address)
+    return QWheelEvent._cuteOwning(address)
 
   def pixelDelta(self) -> QPoint:
     """

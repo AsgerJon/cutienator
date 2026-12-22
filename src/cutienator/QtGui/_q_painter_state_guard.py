@@ -5,8 +5,9 @@ QPainterStateGuard binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpainterstateguard.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', 'swap', '__doc__', written by hand on 2026-12-15 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', 'swap', '__doc__', written by hand on 2026-12-15, and
+#  '__enter__', '__exit__', written by hand on 2026-12-22, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,6 +20,8 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
+
   from . import QPainter
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -129,6 +132,29 @@ class QPainterStateGuard(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __enter__(self) -> QPainterStateGuard:
+    """
+    Begins a 'with' block: gives this object.
+    It saved the state of the painter as it was made.
+
+    Raises
+    ------
+
+    RuntimeError
+      The block of this object ended before.
+    """
+    _ = self.uglySide.getAddress()
+    return self
+
+  def __exit__(self, *_: Any) -> None:
+    """
+    Ends the 'with' block: removes the C++ object now, whose destructor
+    restores each state of the painter this one saved, as the end of a block
+    of C++ does. An exception of the block goes on.
+    """
+    self.uglySide.removeNow(
+        "its 'with' block ended, and the state of the painter was restored")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,8 +7,9 @@ QState binding of the Qt C++
 #  QtStateMachine/qstate.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableChildMode', 'bindableErrorState', 'bindableInitialState',
 #  'finished', 'propertiesAssigned', 'childModeChanged',
-#  'initialStateChanged', 'errorStateChanged', written by hand on 2026-12-04
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'initialStateChanged', 'errorStateChanged', written by hand on 2026-12-04,
+#  and 'addTransition', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -502,6 +503,45 @@ class QState(QAbstractState):
     )
     from . import QSignalTransition
     return QSignalTransition._cuteAt(address)
+
+  @overload(Signal, QAbstractState)
+  @overload(Signal, NoneType)
+  def addTransition(
+      self,
+      signal: Signal,
+      target: Optional[QAbstractState],
+  ) -> Optional[QSignalTransition]:
+    """
+    Adds a transition a signal sets off, as Qt's public template
+    'QSignalTransition *QState::addTransition(const typename
+    FunctionPointer<Func>::Object *obj, Func signal, QAbstractState
+    *target)' does; what C++ gives as two, 'button, &QPushButton::clicked',
+    is one here:
+
+      state.addTransition(button.clicked, other)
+
+    Qt's own words: https://doc.qt.io/qt-6/qstate.html#addTransition-1
+
+    Parameters
+    ----------
+
+    signal : Signal
+      The signal, read off its sender. Of one with several forms, the first,
+      or the one chosen, as 'box.activated[int]'.
+
+    target : Optional[QAbstractState]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Optional[QSignalTransition]
+      The transition, which this state holds.
+    """
+    from . import QSignalTransition
+    sender, text = QSignalTransition._readSignal(signal)
+    return self.addTransition(sender, text, target)
 
   @overload(QAbstractState)
   def addTransition(

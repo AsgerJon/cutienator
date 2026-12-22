@@ -30,6 +30,7 @@ __all__ = (
     'QSqlQuery',
     'QSqlQueryModel',
     'QSqlTableModel',
+    'QSqlRelationalDelegate',
     'QSqlRelationalTableModel',
     'QSql',
 )
@@ -52,6 +53,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_sql_query import QSqlQuery
   from ._q_sql_query_model import QSqlQueryModel
   from ._q_sql_table_model import QSqlTableModel
+  from ._q_sql_relational_delegate import QSqlRelationalDelegate
   from ._q_sql_relational_table_model import QSqlRelationalTableModel
   from . import QSql
 else:
@@ -76,6 +78,7 @@ else:
       'QSqlQuery': '_q_sql_query',
       'QSqlQueryModel': '_q_sql_query_model',
       'QSqlTableModel': '_q_sql_table_model',
+      'QSqlRelationalDelegate': '_q_sql_relational_delegate',
       'QSqlRelationalTableModel': '_q_sql_relational_table_model',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for

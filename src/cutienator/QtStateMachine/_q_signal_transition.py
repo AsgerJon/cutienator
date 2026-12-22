@@ -4,10 +4,11 @@ QSignalTransition binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtStateMachine/qsignaltransition.h, Qt 6.12.0. Changes made here are
-#  lost, save 'bindableSenderObject', 'bindableSignal',
-#  'senderObjectChanged', 'signalChanged', written by hand on 2026-12-04 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  QtStateMachine/qsignaltransition.h, Qt 6.12.0. Changes made here are lost,
+#  save 'bindableSenderObject', 'bindableSignal', 'senderObjectChanged',
+#  'signalChanged', written by hand on 2026-12-04, and '_readSignal',
+#  '__init__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +21,7 @@ from ..QtCore import QObject
 from . import QAbstractTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QBindable, QByteArray, QEvent, QMetaObject
   from . import QState
@@ -91,6 +92,23 @@ class QSignalTransition(QAbstractTransition):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _readSignal(signal: Signal) -> Tuple[QObject, str]:
+    """
+    Gives the sender of a signal read off an object, as 'button.clicked',
+    and the text Qt's functions of C take for the signal, as
+    '2clicked(bool)', which 'SIGNAL(clicked(bool))' makes in C++.
+
+    Raises
+    ------
+
+    TypeError
+      The signal is read off no object, as 'QPushButton.clicked'.
+    """
+    sender = signal._getTiedObject()
+    method = signal._findMethods(sender)[0]
+    return sender, '2%s' % bytes(method.methodSignature()).decode()
 
   @staticmethod
   @overload(str)
@@ -355,6 +373,45 @@ class QSignalTransition(QAbstractTransition):
         'QtStateMachine',
         'ritual_ZN17QSignalTransitionC1EPK7QObjectPKcP6QState',
         self._addressOf(sender), self._bytesOf(signal),
+        self._addressOf(sourceState),
+    ))
+
+  @overload(Signal)
+  @overload(Signal, QState)
+  @overload(Signal, NoneType)
+  def __init__(
+      self,
+      signal: Signal,
+      sourceState: Optional[QState] = None,
+  ) -> None:
+    """
+    Makes a transition a signal sets off, as Qt's template of a pointer to a
+    signal does; what C++ gives as two, 'button, &QPushButton::clicked', is
+    one here:
+
+      transition = QSignalTransition(button.clicked, state)
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsignaltransition.html#QSignalTransition-2
+
+    Parameters
+    ----------
+
+    signal : Signal
+      The signal, read off its sender. Of one with several forms, the first,
+      or the one chosen, as 'box.activated[int]'.
+
+    sourceState : Optional[QState]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    sender, text = QSignalTransition._readSignal(signal)
+    #  QSignalTransition::QSignalTransition(const QObject *sender, const char
+    #      *signal, QState *sourceState)
+    self._noteCreation(QSignalTransition, lambda: Rituals.callFrom(
+        'QtStateMachine',
+        'ritual_ZN17QSignalTransitionC1EPK7QObjectPKcP6QState',
+        self._addressOf(sender), self._bytesOf(text),
         self._addressOf(sourceState),
     ))
 

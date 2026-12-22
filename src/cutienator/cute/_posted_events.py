@@ -12,6 +12,7 @@ import sys
 from typing import TYPE_CHECKING
 
 from ..occult import Rituals
+from ._event_classes import EventClasses
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional
@@ -177,8 +178,9 @@ class PostedEvents:
       holds in Python could not go with it.
 
     ValueError
-      The event is Qt's own, and Qt copies none of its class: Qt would
-      delete it twice.
+      The event is not of the class Qt reads an event of its type as; see
+      'EventClasses.refuse'. Or it is Qt's own, and Qt copies none of its
+      class: Qt would delete it twice.
 
     RuntimeError
       The use of the event has ended, as that of one Qt lent for a call.
@@ -188,6 +190,8 @@ class PostedEvents:
       event without looking whether there is one."""
       raise TypeError(' '.join((infoSpec % name).split()))
     cls.settle()
+    EventClasses.refuse(event, posted=True)
+    event._lookBeforeHanding()
     qtClass = cls._findQtClass(event)
     address = event.uglySide.getAddress()
     ritual = cls.COPYING.get(qtClass._getPartName(), None)

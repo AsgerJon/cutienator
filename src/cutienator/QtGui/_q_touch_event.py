@@ -5,7 +5,8 @@ QTouchEvent binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qevent.h,
 #  Qt 6.12.0. Changes made here are lost, save 'TouchPoint', written by hand
-#  on 2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-17, and 'clone', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -170,15 +171,14 @@ class QTouchEvent(QPointerEvent):
     -------
 
     Optional[QTouchEvent]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A new cute object around the copy Qt made, which Python owns.
     """
     #  QTouchEvent *QTouchEvent::clone() const
     ritual = 'ritual_ZNK11QTouchEvent5cloneEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QTouchEvent5cloneEv'
     address = self.uglySide.call(ritual)
-    return QTouchEvent._cuteAt(address)
+    return QTouchEvent._cuteOwning(address)
 
   def target(self) -> Optional[QObject]:
     """

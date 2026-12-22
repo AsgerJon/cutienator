@@ -5,8 +5,9 @@ QOpenGLVertexArrayObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpenGL/qopenglvertexarrayobject.h, Qt 6.12.0. Changes made here are
-#  lost, save '__init__', written by hand on 2026-12-19 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  lost, save '__init__', written by hand on 2026-12-19, and
+#  'Binder.__enter__', 'Binder.__exit__', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject
 
@@ -178,6 +179,29 @@ class QOpenGLVertexArrayObject(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __enter__(self) -> Binder:
+      """
+      Begins a 'with' block: gives this object.
+      It bound the vertex array object as it was made.
+
+      Raises
+      ------
+
+      RuntimeError
+        The block of this object ended before.
+      """
+      _ = self.uglySide.getAddress()
+      return self
+
+    def __exit__(self, *_: Any) -> None:
+      """
+      Ends the 'with' block: removes the C++ object now, whose destructor
+      releases the vertex array object, as the end of a block of C++ does. An
+      exception of the block goes on.
+      """
+      self.uglySide.removeNow(
+          "its 'with' block ended, and the vertex array object was released")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

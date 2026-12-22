@@ -4,7 +4,9 @@ QGraphicsSceneEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicssceneevent.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicssceneevent.h, Qt 6.12.0. Changes made here are lost,
+#  save '_lookBeforeHanding', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -131,6 +133,24 @@ class QGraphicsSceneEvent(QEvent):
     """
     #  quint64 QGraphicsSceneEvent::timestamp() const
     return self.uglySide.call('ritual_ZNK19QGraphicsSceneEvent9timestampEv')
+
+  def _lookBeforeHanding(self) -> None:
+    """
+    Raises 'ValueError' as every event does, see
+    'QEvent._lookBeforeHanding', and for a 'GraphicsSceneLeave' that does not
+    say which view is left: Qt reads the widget of one without looking
+    whether there is any. 'setWidget' may change that, so one of those is
+    looked at each time.
+    """
+    QEvent._lookBeforeHanding(self)
+    number = self.uglySide.call('ritual_ZNK6QEvent4typeEv')
+    if number != QEvent.Type.GraphicsSceneLeave.value:
+      return
+    self.__looks_first__ = True
+    if self.widget() is None:
+      raise ValueError(
+          "An event of the type 'GraphicsSceneLeave' needs the viewport of "
+          "the view that is left: call its 'setWidget' first.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

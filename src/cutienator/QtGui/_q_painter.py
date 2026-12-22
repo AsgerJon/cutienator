@@ -6,8 +6,9 @@ QPainter binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpainter.h, Qt 6.12.0. Changes made here are lost, save 'begin',
 #  'end', written by hand on 2026-12-12 (the first again on 2026-12-15), and
-#  '__init__', '__doc__', written by hand on 2026-12-15, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__init__', '__doc__', written by hand on 2026-12-15, and '__enter__',
+#  '__exit__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -24,7 +25,7 @@ from ..QtCore import Qt, QList
 from . import QGradient
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QLine, QLineF, QPoint, QPointF, QRect, QRectF
   from . import QBrush, QColor, QFont, QFontInfo, QFontMetrics, QGlyphRun
@@ -1902,6 +1903,25 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __enter__(self) -> QPainter:
+    """
+    Begins a 'with' block: gives this painter.
+
+      with QPainter(self) as painter:
+        painter.drawLine(0, 0, 9, 9)
+    """
+    _ = self.uglySide.getAddress()
+    return self
+
+  def __exit__(self, *_: Any) -> None:
+    """
+    Ends the 'with' block: the painter ends, see 'end', where it has not
+    ended yet. An exception of the block goes on. The painter may 'begin'
+    again.
+    """
+    if self.isActive():
+      self.end()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -130,15 +130,14 @@ to fix' below, of each gap row in the tables after it.
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13; ClassGenerator leaves the rest to Python since 2026-12-20) | 278 | the class files: a sample run on gcheap, his word; see the entry |
-| P192 | fault | 'QMetaObject.newInstance()' and a lone 'endPropertyUpdateGroup()' end the program | - | see the entry |
-| P191 | fault | An event whose type belongs to another class, 'QEvent(KeyPress)', ends the program as it is sent | - | see the entry |
 | P188 | fault | A child handed to a container in a list, the container let go of: the child stands for freed memory | - | in the core; see the entry |
 | P189 | fault | An object of a class of a program handed to Qt and named by nothing loses what the program wrote | - | CuteClassExpert, over 100 ritual files: his word; see the entry |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 89 gaps in 13 rows, and 22 problems (at about 02:03 on
+In all: 89 gaps in 13 rows, and 22 problems (P191 to P196 found and
+struck by 00:20 on 2026-12-22; at about 02:03 on
 2026-12-20
 P58, P103, P104, P109, P161, P173 struck,
 P188 and P189 new; at about 00:18 on
@@ -1289,18 +1288,62 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
-- P192. Found 2026-12-21 by the test of every class, older, not built. Two
-  functions of QtCore end the program where they are called with nothing (1
-  of 1 each, signal 11): 'QMetaObject.newInstance()', and Qt's function
-  'endPropertyUpdateGroup()' with no 'beginPropertyUpdateGroup()' before.
-- P191. Found 2026-12-21, older, not built. An event of a class of Qt too
-  small for its type: 'QCoreApplication.sendEvent(line,
-  QEvent(QEvent.Type.KeyPress))' on a QLineEdit ends the program (1 of 1,
-  signal 11), as Qt casts an event of that type to a QKeyEvent. The road:
-  'EventClasses' already knows the class of each type, so 'sendEvent',
-  'postEvent' and 'notify' refuse an event of another one, and the types
-  Qt has private classes for ('MetaCall', 'DeferredDelete',
-  'UpdateLater'), before Qt is asked.
+- P196. Found and built 2026-12-22, by hand: 'QSqlRelationalDelegate' was not
+  there, a class Qt writes whole in its header ('qsqlrelationaldelegate.h').
+  Built on the cute QStyledItemDelegate, with no ritual. Found by comparing
+  the names of PySide6 6.12 with cutienator's (tmp/keep/pyside_names/): of
+  1,508 names in 51 packages, 134 are not here under PySide6's name; most are
+  PySide6's own words for what is here ('QIntList' is 'QList[int]'). QtTest,
+  HTTP, Bluetooth, NFC, QtPdf and Qt WebEngine were not compared.
+- P195. Found and built 2026-12-22, by hand: 'state.addTransition(
+  button.clicked, target)' and 'QSignalTransition(button.clicked, state)',
+  Qt's templates of a pointer to a signal, which PySide6 takes so.
+- P194. Found and built 2026-12-22, by hand: 'with QPainter(self) as p:'. Of
+  9 classes of PySide6 made for a 'with' block, QReadLocker, QWriteLocker,
+  QSignalBlocker, QPainterStateGuard, QOpenGLVertexArrayObject.Binder,
+  QPainter and QStylePainter had none here, and QMutexLocker, a class
+  template of a few lines in Qt's header, was not there. The end of the block
+  removes the C++ object at once ('Ugly.removeNow'); a painter ends.
+  QMutexLocker is written in Python on 'lock' and 'unlock' of the mutex, for
+  a QMutex and a QRecursiveMutex. The 9th, 'QOverrideCursorGuard', no header
+  of Qt has.
+- P193. Found and built 2026-12-22, by hand: events nobody removed. 'clone'
+  of the 45 event classes gave an object that belonged to nobody (92 bytes a
+  QKeyEvent, measured over 60,000), and an event handed to 'event',
+  'eventFilter' and their like was Python's no more, though Qt only borrows
+  it (240 bytes). A clone is Python's own now, and QEvent is one of
+  '__lent_classes__': 0 bytes each. What Qt does delete, the event of a
+  'QStateMachine.WrappedEvent', is a copy ('PostedEvents.hand'); a copy of a
+  WrappedEvent holds a copy of its own, where Qt's has two delete one event.
+- P192. Found 2026-12-21 by the test of every class, built 2026-12-22, by
+  hand. (1) A QMetaObject made by 'QMetaObject()' holds no class, and Qt reads
+  it without a look: 16 of 20 functions tried ended the program, not
+  'newInstance' alone. Every use of one raises ValueError. (2)
+  'endPropertyUpdateGroup()' with no group begun in that thread raises
+  RuntimeError. (3) Found on the way: 'QScopedPropertyUpdateGroup()' did
+  nothing, as its C++ object was made at the first use and it has no function
+  to use; it is made at once now, works as a 'with' block, and let go of in
+  another thread, which ended the program (1 of 1, signal 11), says so and
+  leaves the group open.
+- P191. Found 2026-12-21, built 2026-12-22, by hand, in the core. An event of
+  a class of Qt too small for its type: 'QCoreApplication.sendEvent(line,
+  QEvent(QEvent.Type.KeyPress))' on a QLineEdit ended the program (1 of 1,
+  signal 11), as Qt casts an event of that type to a QKeyEvent.
+  'EventClasses.refuse' looks at an event of the program the first time any
+  function hands it to Qt ('_addressOf' and its like), and raises ValueError
+  saying what to make. A plain 'Close', 'Show', 'Hide', 'IconDrag' and
+  'DragLeave' pass, as their classes hold nothing more than a QEvent; so do a
+  QSinglePointEvent as 'Enter' and a QDragMoveEvent as 'DragEnter'. Refused
+  as well: the types Qt has private classes for ('MetaCall', 'UpdateLater',
+  'FutureCallOut', 'ZeroTimerEvent', and 'DeferredDelete' where it is posted;
+  sent, it deletes the object, as before), an event made with a tag by which
+  Qt reads it as one of a mouse, a type written into 't', and a
+  'GraphicsSceneLeave' that names no viewport. What Qt makes passes, also
+  through a 'notify' of the program. With it 'EventClasses.CLASSES' has
+  'GraphicsSceneLeave', 'StateMachineSignal' and 'StateMachineWrapped': the
+  'eventTest' and 'onTransition' of a program's transition are handed a
+  'QStateMachine.SignalEvent', with 'sender()' and 'arguments()', where they
+  got a plain QEvent.
 - P190. Found and built 2026-12-21, by hand, in the core. An event a
   program posts: 'postEvent(receiver, Own(7))' arrived as a plain QEvent
   without the 7, where the program held the event nowhere; one it held read
@@ -3384,6 +3427,19 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-22, 00:20: P191 and P192 built, and P193 to P196 found on the way
+  and built, all by hand, in class files and the core: no ritual file is
+  changed, so no Summon. 64 class files (45 of them for 'clone' alone), two
+  new ones (QMutexLocker, QSqlRelationalDelegate), 5 files of the core. New
+  tests: test_ledger_event_types (19 tests), test_ledger_p192_nothing_there
+  (6), test_ledger_p194_with_blocks (7), test_ledger_p196_relational_delegate
+  (4). A new event that is sent takes 86 microseconds, 73 before. The suite
+  on his PC, 18m37s: 295 of 296 test files pass; the other,
+  test_ledger_eldritch_window, handed a window a plain 'QEvent(Enter)',
+  which is refused now, and passes with a QEnterEvent. The 5 example checks
+  OK. The test of every class, on the 61 class files changed or new: 288
+  functions of 72 classes, none ends the program or hangs.
 
 - 2026-12-21, 23:32: QPostEventList and QPostEvent (private header
   'qthread_p.h'), which Qt hands 'QCoreApplication.compressEvent' (his order

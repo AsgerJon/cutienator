@@ -7,6 +7,8 @@ Qt's function 'Qt::beginPropertyUpdateGroup', which belongs to no class.
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import threading
+
 from worktoy.dispatch import overload
 from worktoy.mcls import BaseObject
 
@@ -18,6 +20,11 @@ class _Function(BaseObject, metaclass=MetaCute):
   """What stands behind the function of this file: each form of it takes the
   arguments it names."""
 
+  #  How many groups the program began in each thread and has not ended yet:
+  #  Qt keeps the groups of each thread apart, and looks at none of this
+  #  itself; see 'endPropertyUpdateGroup'.
+  BEGUN = threading.local()
+
   @staticmethod
   @overload()
   def beginPropertyUpdateGroup() -> None:
@@ -26,13 +33,16 @@ class _Function(BaseObject, metaclass=MetaCute):
     bindings of Qt's bindable properties calculate, until
     'endPropertyUpdateGroup'.
 
-    Every begin needs its end: 'try' and 'finally' see to it.
+    Every begin needs its end, in the same thread: 'try' and 'finally' see
+    to it, or 'with QScopedPropertyUpdateGroup():' in its place.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qproperty.html#beginPropertyUpdateGroup
     """
     #  void Qt::beginPropertyUpdateGroup()
     Rituals.callFrom('QtCore', 'ritual_cute_begin_property_update_group')
+    begun = _Function.BEGUN
+    begun.count = getattr(begun, 'count', 0) + 1
 
 
 beginPropertyUpdateGroup = _Function.beginPropertyUpdateGroup

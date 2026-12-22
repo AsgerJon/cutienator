@@ -12,8 +12,9 @@ QMetaObject binding of the Qt C++
 #  and 'SuperData.link', written by hand on 2026-12-12, and 'connect',
 #  'disconnect', 'disconnectOne', 'connectSlotsByName', 'activate',
 #  'metacall', written by hand on 2026-12-16, and 'invokeMethod',
-#  'newInstance', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'newInstance', written by hand on 2026-12-17, and '__holds_no_class__',
+#  '__init__', '_getUglySide', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2249,6 +2250,11 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMetaObject'
 
+  #  Whether it was made by 'QMetaObject()', which holds no class and is
+  #  never given one; see '_getUglySide'. By hand on 2026-12-22 (the ledger's
+  #  P192).
+  __holds_no_class__ = False
+
   #  Qt's '~QMetaObject()'. Naming it makes this a value class: Python owns
   #  every C++ QMetaObject behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QMetaObjectD1Ev'
@@ -2949,6 +2955,26 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _getUglySide(self, **kwargs) -> object:
+    """
+    Gives what stands between this object and the C++ one, as for every cute
+    object.
+
+    Raises
+    ------
+
+    ValueError
+      It was made by 'QMetaObject()' and holds no class. Asked for the name
+      of its class, its methods or its properties, Qt read through nothing,
+      which ended the program.
+    """
+    if self.__holds_no_class__:
+      raise ValueError(
+          "This QMetaObject was made by 'QMetaObject()' and holds no class. "
+          "Ask an object for its 'metaObject()', or "
+          "'QMetaObject.staticMetaObject' for that of a class.")
+    return CuteMixin._getUglySide(self, **kwargs)
+
   def __copy__(self) -> QMetaObject:
     """
     Gives a new QMetaObject made by Qt's copy constructor: a C++ QMetaObject
@@ -3004,15 +3030,14 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QMetaObject::QMetaObject()', which is
-    called at the first use.
+    Makes one that holds no class, as Qt's 'QMetaObject::QMetaObject()'
+    does. Qt reads the class of one without looking whether there is any, so
+    every use of this one raises 'ValueError'; see '_getUglySide'.
 
     Qt's own words: https://doc.qt.io/qt-6/qmetaobject.html#QMetaObject
     """
     #  QMetaObject::QMetaObject()
-    self._noteCreation(QMetaObject, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QMetaObjectC1Ev',
-    ))
+    self.__holds_no_class__ = True
 
   @overload(THIS)
   def __init__(self, other: QMetaObject) -> None:

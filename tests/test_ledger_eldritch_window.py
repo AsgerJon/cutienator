@@ -235,8 +235,8 @@ class TestLedgerEldritchWindow(BaseTest):
   def test_every_change_is_taken(self) -> None:
     """Each function that changes a window takes what Qt takes; the
     platform 'offscreen' does little of it and says so."""
-    from cutienator.QtCore import QEvent, Qt
-    from cutienator.QtGui import QIcon, QRegion
+    from cutienator.QtCore import QPointF, Qt
+    from cutienator.QtGui import QEnterEvent, QIcon, QRegion
     self._needOffscreen()
     window = self._getWindow()
     handle = window.handle()
@@ -265,7 +265,7 @@ class TestLedgerEldritchWindow(BaseTest):
         handle.startSystemResize(edges.LeftEdge | edges.TopEdge),
         handle.startSystemMove(), handle.frameStrutEventsEnabled(),
         handle.isAlertState(), handle.isActive(),
-        handle.windowEvent(QEvent(QEvent.Type.Enter))):
+        handle.windowEvent(QEnterEvent(QPointF(), QPointF(), QPointF()))):
       self.assertIs(answer, False)
     self.assertTrue(handle.allowsIndependentThreadedRendering())
 

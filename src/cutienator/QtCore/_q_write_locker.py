@@ -4,7 +4,9 @@ QWriteLocker binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qreadwritelock.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qreadwritelock.h, Qt 6.12.0. Changes made here are lost, save
+#  '__enter__', '__exit__', written by hand on 2026-12-22, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from . import QReadWriteLock
 else:
@@ -132,6 +134,29 @@ class QWriteLocker(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __enter__(self) -> QWriteLocker:
+    """
+    Begins a 'with' block: gives this object.
+    It locked as it was made.
+
+    Raises
+    ------
+
+    RuntimeError
+      The block of this object ended before.
+    """
+    _ = self.uglySide.getAddress()
+    return self
+
+  def __exit__(self, *_: Any) -> None:
+    """
+    Ends the 'with' block: removes the C++ object now, whose destructor lets
+    go of the lock where this one holds it, as the end of a block of C++
+    does. An exception of the block goes on.
+    """
+    self.uglySide.removeNow(
+        "its 'with' block ended, and the lock was let go of")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

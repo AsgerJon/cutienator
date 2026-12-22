@@ -4,7 +4,9 @@ QChildEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcoreevent.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcoreevent.h, Qt 6.12.0. Changes made here are lost, save 'clone',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -140,15 +142,14 @@ class QChildEvent(QEvent):
     -------
 
     Optional[QChildEvent]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A new cute object around the copy Qt made, which Python owns.
     """
     #  QChildEvent *QChildEvent::clone() const
     ritual = 'ritual_ZNK11QChildEvent5cloneEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QChildEvent5cloneEv'
     address = self.uglySide.call(ritual)
-    return QChildEvent._cuteAt(address)
+    return QChildEvent._cuteOwning(address)
 
   def child(self) -> Optional[QObject]:
     """

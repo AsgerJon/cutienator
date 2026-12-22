@@ -846,6 +846,35 @@ class Ugly:
       raise RuntimeError(' '.join(info.split()))
     self.__emptied_reason__ = reason
 
+  def removeNow(self, reason: str) -> None:
+    """
+    Removes the C++ object Python owns now, where it would go with this
+    Ugly otherwise: at the end of a 'with' block, which is what the end of
+    a block is in C++. Whatever keeps the removal back goes on doing so, see
+    'standOn' and 'readFrom'. From here on 'getAddress', 'call' and 'disown'
+    raise RuntimeError, as after 'setEmptied'.
+
+    Parameters
+    ----------
+
+    reason : str
+      Why there is no C++ object any more, said in the error, as "its 'with'
+      block ended, and the lock was let go of".
+
+    Raises
+    ------
+
+    RuntimeError
+      It was removed or emptied before, or Python does not own it.
+    """
+    self._refuseEmptied()
+    if self.__delete_watch__ is None or not self.isOwned():
+      raise RuntimeError(
+          'Python does not own the C++ object at %s, and removes none but '
+          'its own.' % hex(self.getAddress()))
+    self.setEmptied(reason)
+    self.__delete_watch__()
+
   def endLoan(self, reason: str) -> None:
     """
     Tells this Ugly that the C++ object it stands for was lent by Qt for a

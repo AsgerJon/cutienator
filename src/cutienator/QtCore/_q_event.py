@@ -4,7 +4,9 @@ QEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcoreevent.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcoreevent.h, Qt 6.12.0. Changes made here are lost, save 'clone',
+#  '_setT', '__looks_first__', '_lookBeforeHanding', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +17,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, EventClasses, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -788,6 +790,11 @@ class QEvent(CuteMixin, metaclass=MetaCute):
 
   #  Private Variables
 
+  #  Qt reads an event it is handed as the class its type says, so one a
+  #  program made is looked at first, once; see '_lookBeforeHanding'. By
+  #  hand on 2026-12-22 (the ledger's P191).
+  __looks_first__ = True
+
   #  Public Variables
   #  The data members of Qt's QEvent, each read and written by rituals of its
   #  own. A member that is a value of a class is read in place: what reading
@@ -881,15 +888,14 @@ class QEvent(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QEvent]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A new cute object around the copy Qt made, which Python owns.
     """
     #  QEvent *QEvent::clone() const
     ritual = 'ritual_ZNK6QEvent5cloneEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK6QEvent5cloneEv'
     address = self.uglySide.call(ritual)
-    return QEvent._cuteAt(address)
+    return QEvent._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -899,10 +905,13 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   def _setT(self, value: int) -> None:
     """
     Writes Qt's data member 'quint16 QEvent::t'. Anything but what the member
-    holds is refused with 'TypeException'.
+    holds is refused with 'TypeException', and a type Qt reads as another
+    class than this event is of with 'ValueError'; see
+    'EventClasses.refuse'.
     """
     if not isinstance(value, int):
       raise TypeException('t', value, int)
+    EventClasses.refuse(self, value)
     #  writes the data member quint16 QEvent::t
     self.uglySide.call('ritual_set_6QEvent1t', value)
 
@@ -932,6 +941,16 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _lookBeforeHanding(self) -> None:
+    """
+    Raises 'ValueError' where this event is not of the class Qt reads an
+    event of its type as, as 'QEvent(QEvent.Type.KeyPress)', which is no
+    QKeyEvent; see 'EventClasses.refuse'. Its type stays as it is, so it is
+    looked at once.
+    """
+    EventClasses.refuse(self)
+    self.__looks_first__ = False
 
   def __copy__(self) -> QEvent:
     """

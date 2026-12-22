@@ -5,7 +5,8 @@ QPointerEvent binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qevent.h,
 #  Qt 6.12.0. Changes made here are lost, save 'passiveGrabbers', written by
-#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06, and 'clone', written by hand on 2026-12-22, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -180,15 +181,14 @@ class QPointerEvent(QInputEvent):
     -------
 
     Optional[QPointerEvent]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A new cute object around the copy Qt made, which Python owns.
     """
     #  QPointerEvent *QPointerEvent::clone() const
     ritual = 'ritual_ZNK13QPointerEvent5cloneEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK13QPointerEvent5cloneEv'
     address = self.uglySide.call(ritual)
-    return QPointerEvent._cuteAt(address)
+    return QPointerEvent._cuteOwning(address)
 
   def pointingDevice(self) -> Optional[QPointingDevice]:
     """
