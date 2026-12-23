@@ -20,10 +20,14 @@ QAbstractItemModel binding of the Qt C++
 #  'beginMoveColumns', 'endMoveColumns', '_openChange', '_closeChange',
 #  '__open_changes__', written by hand on 2026-12-22, and 'createIndex',
 #  written by hand on 2026-12-22, and 'createIndex', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and '_checkPlaces', '_announce', '_sendChange',
+#  '__sent_changes__', 'layoutChanged', 'layoutAboutToBeChanged',
+#  'headerDataChanged', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+import re
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -35,7 +39,7 @@ from ..occult import IndexUgly, Rituals
 from . import Qt, QHash, QList, QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import List, Optional
+  from typing import Any, List, Optional
 
   from . import QByteArray, QCollator, QDataStream, QMetaObject, QMimeData
   from . import QModelIndex, QModelRoleDataSpan, QPersistentModelIndex, QSize
@@ -111,9 +115,10 @@ class QAbstractItemModel(QObject):
     once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAbstractItemModel.
   - Qt tells when it has removed the C++ QAbstractItemModel. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -609,6 +614,15 @@ class QAbstractItemModel(QObject):
   #  The changes a program has begun and not ended, the last one at the end;
   #  see '_closeChange'.
   __open_changes__ = None  # type: Optional[List[str]]
+  #  The changes it said are about to come, by a signal it sent itself, and
+  #  not yet that they have; see '_announce'.
+  __sent_changes__ = None  # type: Optional[List[Any]]
+  #  The signal each change ends with.
+  __begun_signals__ = {
+      'InsertRows': 'rowsInserted', 'InsertColumns': 'columnsInserted',
+      'RemoveRows': 'rowsRemoved', 'RemoveColumns': 'columnsRemoved',
+      'MoveRows': 'rowsMoved', 'MoveColumns': 'columnsMoved',
+  }
 
   #  Public Variables
 
@@ -1239,10 +1253,9 @@ class QAbstractItemModel(QObject):
     return QMimeData._cuteAt(address)
 
   @overload(QMimeData, Qt.DropAction, int, int, QModelIndex)
-  @overload(NoneType, Qt.DropAction, int, int, QModelIndex)
   def canDropMimeData(
       self,
-      data: Optional[QMimeData],
+      data: QMimeData,
       action: Qt.DropAction,
       row: int,
       column: int,
@@ -1259,9 +1272,8 @@ class QAbstractItemModel(QObject):
     Parameters
     ----------
 
-    data : Optional[QMimeData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    data : QMimeData
+      Passed on as the address of its C++ object.
 
     action : Qt.DropAction
       Passed on as its number.
@@ -1834,7 +1846,7 @@ class QAbstractItemModel(QObject):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def _openChange(self, change: str, *numbers: int) -> None:
+  def _openChange(self, change: str, *places: Any) -> None:
     """
     Notes that a program begins a change of its model, as 'InsertRows', right
     before Qt does: Qt takes the last one noted as the change ends. Written
@@ -1846,13 +1858,137 @@ class QAbstractItemModel(QObject):
     OverflowError
       A number of the change does not fit an int of C++, so that Qt will not
       begin it.
+
+    ValueError
+      The numbers cannot be true; see '_checkPlaces'.
     """
-    for number in numbers:
-      self._checkWhole(
-          ctypes.c_int, number, "'begin%s' was handed" % change, 'int')
+    for number in places:
+      if isinstance(number, int):
+        self._checkWhole(
+            ctypes.c_int, number, "'begin%s' was handed" % change, 'int')
+    self._checkPlaces('begin%s' % change, *places)
     if self.__open_changes__ is None:
       self.__open_changes__ = []
     self.__open_changes__.append(change)
+
+  def _checkPlaces(
+      self,
+      name: str,
+      parent: Any,
+      first: int,
+      last: int,
+      destination: Any = None,
+      place: int = 0,
+  ) -> None:
+    """
+    Looks whether the numbers a program tells of a change can be true, as
+    'beginInsertRows' or the signal 'rowsInserted' takes them. Qt looks at
+    none of them, and a QSortFilterProxyModel reads and writes its own tables
+    by them. A change of nothing, 'from 4 to 3', is let through, and so is
+    one past the end: programs tell of rows a moment late, or of one too
+    many, and the proxies look at that themselves; see 'CuteFilterEar'. Only
+    rows cannot go to a place that is not there. Written by hand on
+    2026-12-23 (the ledger's P242).
+
+    Parameters
+    ----------
+
+    name : str
+      What was called or sent, as 'beginInsertRows'.
+
+    parent : QModelIndex
+      Above the rows or columns.
+
+    first, last : int
+      From where to where they stand.
+
+    destination : Optional[QModelIndex]
+      Above the place they are moved to.
+
+    place : int
+      Before which one they are moved.
+
+    Raises
+    ------
+
+    ValueError
+      The last one comes before the first, or there is no such place.
+    """
+    what = 'columns' if 'olumn' in name else 'rows'
+    if first < 0 or last < first - 1 or place < 0:
+      infoSpec = """'%s' of a '%s' was told of the %s from %d to %d%s: they
+      are counted from 0 on, and the last one does not come before the
+      first."""
+      more = ', to go before %d' % place if destination is not None else ''
+      info = infoSpec % (name, type(self).__name__, what, first, last, more)
+      raise ValueError(' '.join(info.split()))
+    if destination is None:
+      return
+    count = 'rowCount' if what == 'rows' else 'columnCount'
+    for above, number in ((parent, first), (destination, place)):
+      #  At the very front there is always a place.
+      if not number:
+        continue
+      known = self._askVirtual(count, above)
+      if number > known:
+        infoSpec = """'%s' of a '%s' was told of %s from %d on, where '%s'
+        says that there are %d."""
+        info = infoSpec % (
+            name, type(self).__name__, what, number, count, known)
+        raise ValueError(' '.join(info.split()))
+
+  def _announce(self, name: str, *numbers: int) -> bool:
+    """
+    Says whether Qt is to be told first that a change is about to come, as a
+    program sends the signal that it has come, 'rowsInserted' or
+    'layoutChanged': what a view or a proxy keeps while the model changes it
+    saves at the first of the two, and a QSortFilterProxyModel that heard
+    the second alone left the selection of its view with addresses it had
+    given back. Written by hand on 2026-12-23 (the ledger's P242).
+
+    Parameters
+    ----------
+
+    name : str
+      The signal the program sends: the first of such a pair is noted, until
+      the second is sent.
+
+    *numbers : int
+      The numbers of the change.
+    """
+    sent = self.__sent_changes__
+    if sent is None:
+      sent = self.__sent_changes__ = []
+    if 'AboutToBe' in name:
+      sent.append((name.replace('AboutToBe', ''), numbers))
+      #  Some programs send the first alone.
+      del sent[:-20]
+      return False
+    if sent and sent[-1] == (name, numbers):
+      sent.pop()
+      return False
+    #  Qt has sent the first one for a 'beginInsertRows'.
+    begun = self.__open_changes__
+    return not (begun and self.__begun_signals__[begun[-1]] == name)
+
+  def _sendChange(self, name: str, *places: Any) -> None:
+    """
+    Sends a signal of a change for the program, as 'rowsInserted', and before
+    it the one that says the change is about to come, where the program did
+    not. Written by hand on 2026-12-23 (the ledger's P242).
+
+    Raises
+    ------
+
+    ValueError
+      The numbers cannot be true; see '_checkPlaces'.
+    """
+    self._checkPlaces(name, *places)
+    numbers = (*(each for each in places if isinstance(each, int)),)
+    if self._announce(name, *numbers):
+      about = re.sub('(?=[A-Z])', 'AboutToBe', name, count=1)
+      Signal.emitThroughMeta(self, about, *places)
+    Signal.emitThroughMeta(self, name, *places)
 
   def _closeChange(self, change: str) -> None:
     """
@@ -2657,9 +2793,30 @@ class QAbstractItemModel(QObject):
 
     last : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      A number is below 0, or the last comes before the first: a
+      QSortFilterProxyModel reads its own table by them. One past the end is
+      taken as the last there is. By hand since 2026-12-23 (the ledger's
+      P242).
     """
     #  void QAbstractItemModel::headerDataChanged(Qt::Orientation
     #      orientation, int first, int last)
+    if first < 0 or last < first - 1:
+      infoSpec = """'headerDataChanged' of a '%s' was told of %d to %d: they
+      are counted from 0 on, and the last one does not come before the
+      first."""
+      info = infoSpec % (type(self).__name__, first, last)
+      raise ValueError(' '.join(info.split()))
+    #  Up to the last there is: many a program names one more.
+    last = min(last, self._askVirtual(
+        'rowCount' if orientation is Qt.Orientation.Vertical
+        else 'columnCount', QModelIndex()) - 1)
+    if last < first:
+      return
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel17headerDataChangedEN2Qt11Orientation'
         'Eii',
@@ -2682,6 +2839,10 @@ class QAbstractItemModel(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#layoutChanged
 
+    A program that sends this one alone, as many do once their rows are
+    others, has 'layoutAboutToBeChanged' sent first where a proxy hears it;
+    see '_announce'. By hand since 2026-12-23 (the ledger's P242).
+
     Parameters
     ----------
 
@@ -2701,10 +2862,18 @@ class QAbstractItemModel(QObject):
     if parents is None:
       from . import QPersistentModelIndex
       parents = QList[QPersistentModelIndex]()
+    given = self._valueOf(parents)
+    if self._announce('layoutChanged') and self.uglySide.call(
+        'ritual_cute_model_hears_model'):
+      self.uglySide.call(
+          'ritual_ZN18QAbstractItemModel22layoutAboutToBeChangedERK5QListI2'
+          '1QPersistentModelIndexENS_16LayoutChangeHintE',
+          given, hint.value,
+      )
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel13layoutChangedERK5QListI21QPersisten'
         'tModelIndexENS_16LayoutChangeHintE',
-        self._valueOf(parents), hint.value,
+        given, hint.value,
     )
 
   @overload()
@@ -2742,10 +2911,12 @@ class QAbstractItemModel(QObject):
     if parents is None:
       from . import QPersistentModelIndex
       parents = QList[QPersistentModelIndex]()
+    given = self._valueOf(parents)
+    self._announce('layoutAboutToBeChanged')
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel22layoutAboutToBeChangedERK5QListI21Q'
         'PersistentModelIndexENS_16LayoutChangeHintE',
-        self._valueOf(parents), hint.value,
+        given, hint.value,
     )
 
   @overload(QModelIndex, int, int)
@@ -2778,8 +2949,7 @@ class QAbstractItemModel(QObject):
     last : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(
-        self, 'rowsAboutToBeInserted', parent, first, last)
+    self._sendChange('rowsAboutToBeInserted', parent, first, last)
 
   @overload(QModelIndex, int, int)
   def rowsInserted(self, parent: QModelIndex, first: int, last: int) -> None:
@@ -2806,7 +2976,7 @@ class QAbstractItemModel(QObject):
     last : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(self, 'rowsInserted', parent, first, last)
+    self._sendChange('rowsInserted', parent, first, last)
 
   @overload(QModelIndex, int, int)
   def rowsAboutToBeRemoved(
@@ -2838,7 +3008,7 @@ class QAbstractItemModel(QObject):
     last : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(self, 'rowsAboutToBeRemoved', parent, first, last)
+    self._sendChange('rowsAboutToBeRemoved', parent, first, last)
 
   @overload(QModelIndex, int, int)
   def rowsRemoved(self, parent: QModelIndex, first: int, last: int) -> None:
@@ -2865,7 +3035,7 @@ class QAbstractItemModel(QObject):
     last : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(self, 'rowsRemoved', parent, first, last)
+    self._sendChange('rowsRemoved', parent, first, last)
 
   @overload(QModelIndex, int, int)
   def columnsAboutToBeInserted(
@@ -2897,8 +3067,7 @@ class QAbstractItemModel(QObject):
     last : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(
-        self, 'columnsAboutToBeInserted', parent, first, last)
+    self._sendChange('columnsAboutToBeInserted', parent, first, last)
 
   @overload(QModelIndex, int, int)
   def columnsInserted(
@@ -2930,7 +3099,7 @@ class QAbstractItemModel(QObject):
     last : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(self, 'columnsInserted', parent, first, last)
+    self._sendChange('columnsInserted', parent, first, last)
 
   @overload(QModelIndex, int, int)
   def columnsAboutToBeRemoved(
@@ -2962,8 +3131,7 @@ class QAbstractItemModel(QObject):
     last : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(
-        self, 'columnsAboutToBeRemoved', parent, first, last)
+    self._sendChange('columnsAboutToBeRemoved', parent, first, last)
 
   @overload(QModelIndex, int, int)
   def columnsRemoved(
@@ -2995,7 +3163,7 @@ class QAbstractItemModel(QObject):
     last : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(self, 'columnsRemoved', parent, first, last)
+    self._sendChange('columnsRemoved', parent, first, last)
 
   def modelAboutToBeReset(self) -> None:
     """
@@ -3062,8 +3230,8 @@ class QAbstractItemModel(QObject):
     destinationRow : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(
-        self, 'rowsAboutToBeMoved', sourceParent, sourceStart, sourceEnd,
+    self._sendChange(
+        'rowsAboutToBeMoved', sourceParent, sourceStart, sourceEnd,
         destinationParent, destinationRow)
 
   @overload(QModelIndex, int, int, QModelIndex, int)
@@ -3105,8 +3273,8 @@ class QAbstractItemModel(QObject):
     destinationRow : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(
-        self, 'rowsMoved', sourceParent, sourceStart, sourceEnd,
+    self._sendChange(
+        'rowsMoved', sourceParent, sourceStart, sourceEnd,
         destinationParent, destinationRow)
 
   @overload(QModelIndex, int, int, QModelIndex, int)
@@ -3149,8 +3317,8 @@ class QAbstractItemModel(QObject):
     destinationColumn : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(
-        self, 'columnsAboutToBeMoved', sourceParent, sourceStart, sourceEnd,
+    self._sendChange(
+        'columnsAboutToBeMoved', sourceParent, sourceStart, sourceEnd,
         destinationParent, destinationColumn)
 
   @overload(QModelIndex, int, int, QModelIndex, int)
@@ -3193,8 +3361,8 @@ class QAbstractItemModel(QObject):
     destinationColumn : int
       Passed on as it is.
     """
-    Signal.emitThroughMeta(
-        self, 'columnsMoved', sourceParent, sourceStart, sourceEnd,
+    self._sendChange(
+        'columnsMoved', sourceParent, sourceStart, sourceEnd,
         destinationParent, destinationColumn)
 
   def submit(self) -> bool:
@@ -3335,7 +3503,7 @@ class QAbstractItemModel(QObject):
     #  void QAbstractItemModel::beginInsertRows(const QModelIndex &parent,
     #      int first, int last)
     parentAt = self._valueOf(parent)
-    self._openChange('InsertRows', first, last)
+    self._openChange('InsertRows', parent, first, last)
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel15beginInsertRowsERK11QModelIndexii',
         parentAt, first, last,
@@ -3389,7 +3557,7 @@ class QAbstractItemModel(QObject):
     #  void QAbstractItemModel::beginRemoveRows(const QModelIndex &parent,
     #      int first, int last)
     parentAt = self._valueOf(parent)
-    self._openChange('RemoveRows', first, last)
+    self._openChange('RemoveRows', parent, first, last)
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel15beginRemoveRowsERK11QModelIndexii',
         parentAt, first, last,
@@ -3455,7 +3623,9 @@ class QAbstractItemModel(QObject):
     #      &destinationParent, int destinationRow)
     sourceParentAt = self._valueOf(sourceParent)
     destinationParentAt = self._valueOf(destinationParent)
-    self._openChange('MoveRows', sourceFirst, sourceLast, destinationRow)
+    self._openChange(
+        'MoveRows', sourceParent, sourceFirst, sourceLast,
+        destinationParent, destinationRow)
     isOpen = True
     try:
       isOpen = self.uglySide.call(
@@ -3517,7 +3687,7 @@ class QAbstractItemModel(QObject):
     #  void QAbstractItemModel::beginInsertColumns(const QModelIndex &parent,
     #      int first, int last)
     parentAt = self._valueOf(parent)
-    self._openChange('InsertColumns', first, last)
+    self._openChange('InsertColumns', parent, first, last)
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel18beginInsertColumnsERK11QModelIndexi'
         'i',
@@ -3572,7 +3742,7 @@ class QAbstractItemModel(QObject):
     #  void QAbstractItemModel::beginRemoveColumns(const QModelIndex &parent,
     #      int first, int last)
     parentAt = self._valueOf(parent)
-    self._openChange('RemoveColumns', first, last)
+    self._openChange('RemoveColumns', parent, first, last)
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel18beginRemoveColumnsERK11QModelIndexi'
         'i',
@@ -3640,7 +3810,8 @@ class QAbstractItemModel(QObject):
     sourceParentAt = self._valueOf(sourceParent)
     destinationParentAt = self._valueOf(destinationParent)
     self._openChange(
-        'MoveColumns', sourceFirst, sourceLast, destinationColumn)
+        'MoveColumns', sourceParent, sourceFirst, sourceLast,
+        destinationParent, destinationColumn)
     isOpen = True
     try:
       isOpen = self.uglySide.call(

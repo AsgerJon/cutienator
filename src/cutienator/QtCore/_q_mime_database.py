@@ -75,9 +75,10 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
     'QMimeDatabase(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python removes the C++ QMimeDatabase a program made when its cute object
     goes, unless Qt was handed its address. One Qt made and handed out is
     Qt's, and stays.
@@ -292,8 +293,7 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
     return QMimeType._cuteOwning(address)
 
   @overload(QIODevice)
-  @overload(NoneType)
-  def mimeTypeForData(self, device: Optional[QIODevice]) -> QMimeType:
+  def mimeTypeForData(self, device: QIODevice) -> QMimeType:
     """
     Calls Qt's 'QMimeType QMimeDatabase::mimeTypeForData(QIODevice *device)
     const'.
@@ -303,9 +303,9 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
+    device : QIODevice
       Passed on as the address of its C++ object, which Qt reads for the call
-      alone: it stays Python's own. None is passed on as no object.
+      alone: it stays Python's own.
 
     Returns
     -------

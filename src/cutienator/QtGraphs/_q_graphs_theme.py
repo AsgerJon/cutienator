@@ -4,7 +4,10 @@ QGraphsTheme binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qgraphstheme.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qgraphstheme.h, Qt 6.12.0. Changes made here are lost, save
+#  'handleBaseColorUpdate', written by hand on 2026-12-23, and
+#  'handleBaseGradientUpdate', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1961,6 +1964,12 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qgraphstheme.html#handleBaseColorUpdate
     """
     #  void QGraphsTheme::handleBaseColorUpdate()
+    sender = self.sender()
+    if sender is None or not sender.inherits('QQuickGraphsColor'):
+      #  By hand on 2026-12-23 (the ledger's P246).
+      infoSpec = """'handleBaseColorUpdate' is what a color of the theme calls as it changes: Qt
+      reads through the one that does."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     self.uglySide.call('ritual_ZN12QGraphsTheme21handleBaseColorUpdateEv')
 
   def handleBaseGradientUpdate(self) -> None:
@@ -1971,6 +1980,12 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qgraphstheme.html#handleBaseGradientUpdate
     """
     #  void QGraphsTheme::handleBaseGradientUpdate()
+    sender = self.sender()
+    if sender is None or not sender.inherits('QQuickGradient'):
+      #  By hand on 2026-12-23 (the ledger's P246).
+      infoSpec = """'handleBaseGradientUpdate' is what a gradient of the theme calls as it changes: Qt
+      reads through the one that does."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     self.uglySide.call('ritual_ZN12QGraphsTheme24handleBaseGradientUpdateEv')
 
   def classBegin(self) -> None:

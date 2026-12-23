@@ -106,9 +106,10 @@ class QQuickWidget(QWidget):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QQuickWidget.
   - Qt tells when it has removed the C++ QQuickWidget. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -830,6 +831,7 @@ class QQuickWidget(QWidget):
       object.
     """
     #  void QQuickWidget::resizeEvent(QResizeEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN12QQuickWidget11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWidget11resizeEventEP12QResizeEvent'
@@ -857,8 +859,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::keyPressEvent(QKeyEvent *a0)'.
 
@@ -867,9 +868,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::keyPressEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget13keyPressEventEP9QKeyEvent'
@@ -878,8 +878,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::keyReleaseEvent(QKeyEvent *a0)'.
 
@@ -888,9 +887,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::keyReleaseEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget15keyReleaseEventEP9QKeyEvent'
@@ -899,8 +897,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::mousePressEvent(QMouseEvent *a0)'.
 
@@ -909,9 +906,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::mousePressEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget15mousePressEventEP11QMouseEvent'
@@ -920,8 +916,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -931,9 +926,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::mouseReleaseEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget17mouseReleaseEventEP11QMouseEvent'
@@ -943,8 +937,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -953,9 +946,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::mouseMoveEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget14mouseMoveEventEP11QMouseEvent'
@@ -964,8 +956,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::mouseDoubleClickEvent(QMouseEvent *a0)'.
 
@@ -975,9 +966,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::mouseDoubleClickEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget21mouseDoubleClickEventEP11QMouseEvent'
@@ -1045,6 +1035,7 @@ class QQuickWidget(QWidget):
       object.
     """
     #  void QQuickWidget::focusInEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN12QQuickWidget12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWidget12focusInEventEP11QFocusEvent'
@@ -1066,14 +1057,14 @@ class QQuickWidget(QWidget):
       object.
     """
     #  void QQuickWidget::focusOutEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN12QQuickWidget13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWidget13focusOutEventEP11QFocusEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, e: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, e: QWheelEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::wheelEvent(QWheelEvent *a0)'.
 
@@ -1082,9 +1073,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::wheelEvent(QWheelEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget10wheelEventEP11QWheelEvent'
@@ -1093,8 +1083,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragEnterEvent)
-  @overload(NoneType)
-  def dragEnterEvent(self, e: Optional[QDragEnterEvent]) -> None:
+  def dragEnterEvent(self, e: QDragEnterEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::dragEnterEvent(QDragEnterEvent *a0)'.
 
@@ -1103,9 +1092,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDragEnterEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragEnterEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::dragEnterEvent(QDragEnterEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget14dragEnterEventEP15QDragEnterEvent'
@@ -1115,8 +1103,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragMoveEvent)
-  @overload(NoneType)
-  def dragMoveEvent(self, e: Optional[QDragMoveEvent]) -> None:
+  def dragMoveEvent(self, e: QDragMoveEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::dragMoveEvent(QDragMoveEvent *a0)'.
 
@@ -1125,9 +1112,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDragMoveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragMoveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::dragMoveEvent(QDragMoveEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget13dragMoveEventEP14QDragMoveEvent'
@@ -1136,8 +1122,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragLeaveEvent)
-  @overload(NoneType)
-  def dragLeaveEvent(self, e: Optional[QDragLeaveEvent]) -> None:
+  def dragLeaveEvent(self, e: QDragLeaveEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::dragLeaveEvent(QDragLeaveEvent *a0)'.
 
@@ -1146,9 +1131,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDragLeaveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragLeaveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::dragLeaveEvent(QDragLeaveEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget14dragLeaveEventEP15QDragLeaveEvent'
@@ -1158,8 +1142,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, e: Optional[QDropEvent]) -> None:
+  def dropEvent(self, e: QDropEvent) -> None:
     """
     Calls Qt's 'void QQuickWidget::dropEvent(QDropEvent *a0)'.
 
@@ -1168,9 +1151,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickWidget::dropEvent(QDropEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget9dropEventEP10QDropEvent'
@@ -1179,8 +1161,7 @@ class QQuickWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QQuickWidget::event(QEvent *a0)'.
 
@@ -1189,9 +1170,8 @@ class QQuickWidget(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QQuickWidget::event(QEvent *a0)
     ritual = 'ritual_ZN12QQuickWidget5eventEP6QEvent'
@@ -1215,6 +1195,7 @@ class QQuickWidget(QWidget):
       object.
     """
     #  void QQuickWidget::paintEvent(QPaintEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN12QQuickWidget10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QQuickWidget10paintEventEP11QPaintEvent'

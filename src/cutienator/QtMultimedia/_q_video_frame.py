@@ -92,9 +92,10 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QVideoFrame back gives a copy the ritual made for
     Python, in a new cute QVideoFrame.
   """
@@ -1225,10 +1226,9 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN11QVideoFrame5unmapEv')
 
   @overload(QPainter, QRectF, PaintOptions)
-  @overload(NoneType, QRectF, PaintOptions)
   def paint(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRectF,
       options: PaintOptions,
   ) -> None:
@@ -1241,9 +1241,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's

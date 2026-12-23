@@ -11,6 +11,8 @@
     "ritual_cute_object_is_above": [
       "bool", "address", "address", "bool"
     ],
+    "ritual_cute_model_shows": ["bool", "address", "address"],
+    "ritual_cute_model_hears_model": ["bool", "address"],
     "ritual_cute_top_that_stays": ["address", "address"],
     "ritual_cute_list_begin": ["address", "address"],
     "ritual_cute_index_models": ["int", "address", "address", "int"]

@@ -117,9 +117,10 @@ class QHeaderView(QAbstractItemView):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QHeaderView.
   - Qt tells when it has removed the C++ QHeaderView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -2143,8 +2144,7 @@ class QHeaderView(QAbstractItemView):
     self.uglySide.call(ritual, self._valueOf(current), self._valueOf(old))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QHeaderView::event(QEvent *e)'.
 
@@ -2153,9 +2153,8 @@ class QHeaderView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QHeaderView::event(QEvent *e)
     ritual = 'ritual_ZN11QHeaderView5eventEP6QEvent'
@@ -2179,14 +2178,14 @@ class QHeaderView(QAbstractItemView):
       object.
     """
     #  void QHeaderView::paintEvent(QPaintEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN11QHeaderView10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QHeaderView10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QHeaderView::mousePressEvent(QMouseEvent *e)'.
 
@@ -2195,9 +2194,8 @@ class QHeaderView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QHeaderView::mousePressEvent(QMouseEvent *e)
     ritual = 'ritual_ZN11QHeaderView15mousePressEventEP11QMouseEvent'
@@ -2206,8 +2204,7 @@ class QHeaderView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QHeaderView::mouseMoveEvent(QMouseEvent *e)'.
 
@@ -2216,9 +2213,8 @@ class QHeaderView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QHeaderView::mouseMoveEvent(QMouseEvent *e)
     ritual = 'ritual_ZN11QHeaderView14mouseMoveEventEP11QMouseEvent'
@@ -2227,8 +2223,7 @@ class QHeaderView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QHeaderView::mouseReleaseEvent(QMouseEvent *e)'.
 
@@ -2237,9 +2232,8 @@ class QHeaderView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QHeaderView::mouseReleaseEvent(QMouseEvent *e)
     ritual = 'ritual_ZN11QHeaderView17mouseReleaseEventEP11QMouseEvent'
@@ -2248,8 +2242,7 @@ class QHeaderView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QHeaderView::mouseDoubleClickEvent(QMouseEvent *e)'.
 
@@ -2259,9 +2252,8 @@ class QHeaderView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QHeaderView::mouseDoubleClickEvent(QMouseEvent *e)
     ritual = 'ritual_ZN11QHeaderView21mouseDoubleClickEventEP11QMouseEvent'
@@ -2271,8 +2263,7 @@ class QHeaderView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def viewportEvent(self, e: Optional[QEvent]) -> bool:
+  def viewportEvent(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QHeaderView::viewportEvent(QEvent *e)'.
 
@@ -2281,9 +2272,8 @@ class QHeaderView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QHeaderView::viewportEvent(QEvent *e)
     ritual = 'ritual_ZN11QHeaderView13viewportEventEP6QEvent'
@@ -2292,10 +2282,9 @@ class QHeaderView(QAbstractItemView):
     return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QPainter, QRect, int)
-  @overload(NoneType, QRect, int)
   def paintSection(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRect,
       logicalIndex: int,
   ) -> None:
@@ -2308,9 +2297,8 @@ class QHeaderView(QAbstractItemView):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.

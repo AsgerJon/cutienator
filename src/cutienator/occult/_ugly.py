@@ -427,13 +427,14 @@ class Ugly:
       'end': ('remove', 'uninstall', 'unregister', 'detach', 'unpolish'),
   }
   #  The names of the functions that put a widget or a layout they are handed
-  #  inside of this one; see '_refuseCircle'.
+  #  inside of this one, or make a model the source of it; see
+  #  '_refuseCircle'.
   __placing_words__ = re.compile(
       r'\d(?:(?:add|insert|set|replace)(?:Widget|Layout|PermanentWidget)|'
       r'(?:add|insert)(?:Tab|Row|Item|ToolBar|DockWidget)|addSubWindow|'
       r'addChild(?:Widget|Layout)|addScrollBarWidget|addPage|'
       r'set(?:Central|Menu|Corner|TitleBar|Side|Item|Index|Cell)Widget|'
-      r'set(?:Viewport|MenuBar|StatusBar|Page))E')
+      r'set(?:Viewport|MenuBar|StatusBar|Page)|(?:set|add)SourceModel)E')
   __placing_rituals__ = dict()  # type: Dict[str, bool]
   #  The parts whose Cute++ classes that are no QObject tell of their end,
   #  the function each was handed for it, and the lock it is handed under;
@@ -1363,6 +1364,15 @@ class Ugly:
     return None if ugly is None else ugly._liveSide()
 
   @staticmethod
+  def heldAt(address: int) -> Any:
+    """Gives the cute object the program holds of a QObject that is being
+    removed at an address, or None where it holds none. Only while that one
+    goes, as for 'endedAt'. Written by hand on 2026-12-23 (the ledger's
+    P245)."""
+    ugly = Ugly.__by_address__.get(address, None)
+    return None if ugly is None else ugly._liveSide()
+
+  @staticmethod
   def _removedBefore() -> None:
     """What is run in the place of a delete ritual once Qt has removed the
     C++ object: nothing."""
@@ -1659,6 +1669,9 @@ class Ugly:
     if side is None:
       from ..QtCore import QObject
       side = QObject._cuteAt(parent)
+      if side is None:
+        #  It goes this very moment, in another thread.
+        return None
       ugly = side.uglySide
     if ugly.isEmptied():
       return None
@@ -2182,7 +2195,8 @@ class Ugly:
     goes around for ever, or ends the program, where this one is inside of
     one of them, or is it, as in 'area.setWidget(window)' with the area in
     the window. The very widget a layout is for Qt refuses itself, with a
-    warning. Written by hand on 2026-12-23 (the ledger's P231).
+    warning. Written by hand on 2026-12-23 (the ledger's P231). So is a model
+    that shows what this one has, as the source of this one (P241).
 
     Parameters
     ----------
@@ -2200,24 +2214,29 @@ class Ugly:
     ValueError
       One may not be put there.
     """
-    from ..QtCore import QObject
-    from ..QtWidgets import QLayout, QWidget
+    from ..QtCore import QAbstractItemModel, QObject
     side = self._liveSide()
-    if not isinstance(side, (QWidget, QLayout)):
-      return
+    ritual, more = 'ritual_cute_model_shows', ()
+    infoSpec = """A %s cannot be a source of this %s: it is this very one, or
+    shows what this one has, and Qt would go around for ever."""
+    if not isinstance(side, QAbstractItemModel):
+      from ..QtWidgets import QLayout, QWidget
+      if not isinstance(side, (QWidget, QLayout)):
+        return
+      ritual = 'ritual_cute_object_is_above'
+      more = (isinstance(side, QLayout),)
+      infoSpec = """A %s cannot be put inside of this %s: it is this very
+      one, or this one is inside of it, and Qt would go around for ever."""
     for address in args:
       if type(address) is not int:
         continue
       other = Ugly.__by_address__.get(address, None)
       if other is None or not isinstance(
           other._liveSide(), QObject) or not Rituals.callFrom(
-              'QtCore', 'ritual_cute_object_is_above', address,
-              int(self.getAddress()), isinstance(side, QLayout)):
+              'QtCore', ritual, address, int(self.getAddress()), *more):
         continue
       for ugly in taken:
         ugly.keepFor()
-      infoSpec = """A %s cannot be put inside of this %s: it is this very
-      one, or this one is inside of it, and Qt would go around for ever."""
       info = infoSpec % (
           type(other._liveSide()).__name__, type(side).__name__)
       raise ValueError(' '.join(info.split()))
@@ -2286,6 +2305,29 @@ class Ugly:
         stays = True
     if stays:
       Ugly.releaseGone()
+
+  def _hearInLayout(self, args: Tuple[Any, ...]) -> None:
+    """
+    Has this one, where it is a layout, let go of the widgets it was handed
+    as they end: in a window Qt does so, and a layout that is in none yet is
+    told by nobody. Written by hand on 2026-12-23 (the ledger's P243).
+
+    Parameters
+    ----------
+
+    args : Tuple[Any, ...]
+      What the ritual took after the address of this one.
+    """
+    from ..QtWidgets import QLayout, QWidget
+    if not isinstance(self._liveSide(), QLayout):
+      return
+    for address in args:
+      other = Ugly.__by_address__.get(address, None) if (
+          type(address) is int) else None
+      if other is not None and isinstance(other._liveSide(), QWidget):
+        Rituals.callFrom(
+            'QtWidgets', 'ritual_cute_layout_hears', self.getAddress(),
+            address)
 
   def letGo(self) -> None:
     """
@@ -2465,6 +2507,8 @@ class Ugly:
       self._refuseCircle(args, taken or [])
     out = Rituals.callFrom(
         self.__part_name__, ritualName, self.getAddress(), *args)
+    if isPlacing and self.__part_name__ == 'QtWidgets':
+      self._hearInLayout(args)
     if taken or ritualName in Ugly.__replacing_rituals__:
       self._settleHanded(ritualName, args, taken or [])
     if loose:

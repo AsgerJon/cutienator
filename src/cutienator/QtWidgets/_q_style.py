@@ -95,9 +95,10 @@ class QStyle(QObject):
     then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QStyle.
   - Qt tells when it has removed the C++ QStyle. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -2760,12 +2761,10 @@ class QStyle(QObject):
     self.uglySide.call(ritual, self._addressOf(application))
 
   @overload(QPainter, QRect, int, QPalette, bool, str)
-  @overload(NoneType, QRect, int, QPalette, bool, str)
   @overload(QPainter, QRect, int, QPalette, bool, str, QPalette.ColorRole)
-  @overload(NoneType, QRect, int, QPalette, bool, str, QPalette.ColorRole)
   def drawItemText(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRect,
       flags: int,
       pal: QPalette,
@@ -2783,9 +2782,8 @@ class QStyle(QObject):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
@@ -2824,10 +2822,9 @@ class QStyle(QObject):
     )
 
   @overload(QPainter, QRect, int, QPixmap)
-  @overload(NoneType, QRect, int, QPixmap)
   def drawItemPixmap(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRect,
       alignment: int,
       pixmap: QPixmap,
@@ -2841,9 +2838,8 @@ class QStyle(QObject):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
@@ -2871,18 +2867,12 @@ class QStyle(QObject):
 
   @overload(PrimitiveElement, QStyleOption, QPainter, QWidget)
   @overload(PrimitiveElement, QStyleOption, QPainter, NoneType)
-  @overload(PrimitiveElement, QStyleOption, NoneType, QWidget)
-  @overload(PrimitiveElement, QStyleOption, NoneType, NoneType)
-  @overload(PrimitiveElement, NoneType, QPainter, QWidget)
-  @overload(PrimitiveElement, NoneType, QPainter, NoneType)
-  @overload(PrimitiveElement, NoneType, NoneType, QWidget)
-  @overload(PrimitiveElement, NoneType, NoneType, NoneType)
   @AbstractCute
   def drawPrimitive(
       self,
       pe: PrimitiveElement,
-      opt: Optional[QStyleOption],
-      p: Optional[QPainter],
+      opt: QStyleOption,
+      p: QPainter,
       w: Optional[QWidget],
   ) -> None:
     """
@@ -2901,13 +2891,11 @@ class QStyle(QObject):
     pe : PrimitiveElement
       Passed on as its number.
 
-    opt : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOption
+      Passed on as the address of its C++ object.
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -2936,14 +2924,11 @@ class QStyle(QObject):
     )
 
   @overload(PrimitiveElement, QStyleOption, QPainter)
-  @overload(PrimitiveElement, QStyleOption, NoneType)
-  @overload(PrimitiveElement, NoneType, QPainter)
-  @overload(PrimitiveElement, NoneType, NoneType)
   def drawPrimitive(
       self,
       pe: PrimitiveElement,
-      opt: Optional[QStyleOption],
-      p: Optional[QPainter],
+      opt: QStyleOption,
+      p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
     """
@@ -2957,13 +2942,11 @@ class QStyle(QObject):
     pe : PrimitiveElement
       Passed on as its number.
 
-    opt : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOption
+      Passed on as the address of its C++ object.
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -2980,18 +2963,14 @@ class QStyle(QObject):
 
   @overload(ControlElement, QStyleOption, QPainter, QWidget)
   @overload(ControlElement, QStyleOption, QPainter, NoneType)
-  @overload(ControlElement, QStyleOption, NoneType, QWidget)
-  @overload(ControlElement, QStyleOption, NoneType, NoneType)
   @overload(ControlElement, NoneType, QPainter, QWidget)
   @overload(ControlElement, NoneType, QPainter, NoneType)
-  @overload(ControlElement, NoneType, NoneType, QWidget)
-  @overload(ControlElement, NoneType, NoneType, NoneType)
   @AbstractCute
   def drawControl(
       self,
       element: ControlElement,
       opt: Optional[QStyleOption],
-      p: Optional[QPainter],
+      p: QPainter,
       w: Optional[QWidget],
   ) -> None:
     """
@@ -3014,9 +2993,8 @@ class QStyle(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -3045,14 +3023,12 @@ class QStyle(QObject):
     )
 
   @overload(ControlElement, QStyleOption, QPainter)
-  @overload(ControlElement, QStyleOption, NoneType)
   @overload(ControlElement, NoneType, QPainter)
-  @overload(ControlElement, NoneType, NoneType)
   def drawControl(
       self,
       element: ControlElement,
       opt: Optional[QStyleOption],
-      p: Optional[QPainter],
+      p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
     """
@@ -3070,9 +3046,8 @@ class QStyle(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -3089,18 +3064,12 @@ class QStyle(QObject):
 
   @overload(ComplexControl, QStyleOptionComplex, QPainter, QWidget)
   @overload(ComplexControl, QStyleOptionComplex, QPainter, NoneType)
-  @overload(ComplexControl, QStyleOptionComplex, NoneType, QWidget)
-  @overload(ComplexControl, QStyleOptionComplex, NoneType, NoneType)
-  @overload(ComplexControl, NoneType, QPainter, QWidget)
-  @overload(ComplexControl, NoneType, QPainter, NoneType)
-  @overload(ComplexControl, NoneType, NoneType, QWidget)
-  @overload(ComplexControl, NoneType, NoneType, NoneType)
   @AbstractCute
   def drawComplexControl(
       self,
       cc: ComplexControl,
-      opt: Optional[QStyleOptionComplex],
-      p: Optional[QPainter],
+      opt: QStyleOptionComplex,
+      p: QPainter,
       widget: Optional[QWidget],
   ) -> None:
     """
@@ -3119,13 +3088,11 @@ class QStyle(QObject):
     cc : ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -3155,14 +3122,11 @@ class QStyle(QObject):
     )
 
   @overload(ComplexControl, QStyleOptionComplex, QPainter)
-  @overload(ComplexControl, QStyleOptionComplex, NoneType)
-  @overload(ComplexControl, NoneType, QPainter)
-  @overload(ComplexControl, NoneType, NoneType)
   def drawComplexControl(
       self,
       cc: ComplexControl,
-      opt: Optional[QStyleOptionComplex],
-      p: Optional[QPainter],
+      opt: QStyleOptionComplex,
+      p: QPainter,
       widget: Optional[QWidget] = None,
   ) -> None:
     """
@@ -3176,13 +3140,11 @@ class QStyle(QObject):
     cc : ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no

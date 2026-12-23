@@ -98,9 +98,10 @@ class QLayout(QObject, QLayoutItem):
     from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QLayout.
   - Qt tells when it has removed the C++ QLayout. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1313,8 +1314,7 @@ class QLayout(QObject, QLayoutItem):
     self.uglySide.call('ritual_ZN7QLayout6updateEv')
 
   @overload(QWidget)
-  @overload(NoneType)
-  def addWidget(self, w: Optional[QWidget]) -> None:
+  def addWidget(self, w: QWidget) -> None:
     """
     Calls Qt's 'void QLayout::addWidget(QWidget *w)'.
 
@@ -1323,9 +1323,8 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    w : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    w : QWidget
+      Passed on as the address of its C++ object.
     """
     #  void QLayout::addWidget(QWidget *w)
     self.uglySide.call(
@@ -1539,8 +1538,7 @@ class QLayout(QObject, QLayoutItem):
     return QLayout._cuteAt(address)
 
   @overload(QEvent)
-  @overload(NoneType)
-  def widgetEvent(self, e: Optional[QEvent]) -> None:
+  def widgetEvent(self, e: QEvent) -> None:
     """
     Calls Qt's 'void QLayout::widgetEvent(QEvent *a0)'.
 
@@ -1549,9 +1547,8 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLayout::widgetEvent(QEvent *a0)
     self.uglySide.call(
@@ -1574,6 +1571,7 @@ class QLayout(QObject, QLayoutItem):
       object.
     """
     #  void QLayout::childEvent(QChildEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN7QLayout10childEventEP11QChildEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QLayout10childEventEP11QChildEvent'

@@ -81,9 +81,10 @@ class QTimeLine(QObject):
   - The C++ QTimeLine is created at the first use, not by 'QTimeLine(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QTimeLine.
   - Qt tells when it has removed the C++ QTimeLine. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -719,6 +720,7 @@ class QTimeLine(QObject):
       object.
     """
     #  void QTimeLine::timerEvent(QTimerEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN9QTimeLine10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTimeLine10timerEventEP11QTimerEvent'

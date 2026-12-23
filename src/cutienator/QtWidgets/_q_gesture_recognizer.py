@@ -60,9 +60,10 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     'QGestureRecognizer(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGestureRecognizer.
   """
 
@@ -288,19 +289,15 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     return QGesture._cuteAt(address)
 
   @overload(QGesture, QObject, QEvent)
-  @overload(QGesture, QObject, NoneType)
   @overload(QGesture, NoneType, QEvent)
-  @overload(QGesture, NoneType, NoneType)
   @overload(NoneType, QObject, QEvent)
-  @overload(NoneType, QObject, NoneType)
   @overload(NoneType, NoneType, QEvent)
-  @overload(NoneType, NoneType, NoneType)
   @AbstractCute
   def recognize(
       self,
       state: Optional[QGesture],
       watched: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> Result:
     """
     Qt's 'Result QGestureRecognizer::recognize(QGesture *state, QObject
@@ -323,9 +320,8 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
 
     Returns
     -------

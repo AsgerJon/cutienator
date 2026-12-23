@@ -102,9 +102,10 @@ class QCoreApplication(QObject):
     since nearly every other object of Qt can only be made after it.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QCoreApplication.
   - Qt tells when it has removed the C++ QCoreApplication. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -623,12 +624,10 @@ class QCoreApplication(QObject):
 
   @staticmethod
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def sendEvent(
       receiver: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QCoreApplication::sendEvent(QObject *receiver, QEvent
@@ -643,9 +642,8 @@ class QCoreApplication(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QCoreApplication::sendEvent(QObject *receiver, QEvent *event)
     return Rituals.callFrom(
@@ -655,16 +653,12 @@ class QCoreApplication(QObject):
 
   @staticmethod
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   @overload(QObject, QEvent, int)
-  @overload(QObject, NoneType, int)
   @overload(NoneType, QEvent, int)
-  @overload(NoneType, NoneType, int)
   def postEvent(
       receiver: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
       priority: int = 0,
   ) -> None:
     """
@@ -680,7 +674,7 @@ class QCoreApplication(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
+    event : QEvent
       Qt is handed a copy, which it deletes once it was sent, and the event
       stays the program's own. Where Qt hands the copy to a function of the
       program, as 'event' of the receiver, the function is given this very
@@ -1362,13 +1356,11 @@ class QCoreApplication(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def notify(
       self,
       receiver: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QCoreApplication::notify(QObject *a0, QEvent *a1)'.
@@ -1382,9 +1374,8 @@ class QCoreApplication(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QCoreApplication::notify(QObject *a0, QEvent *a1)
     ritual = 'ritual_ZN16QCoreApplication6notifyEP7QObjectP6QEvent'
@@ -1615,8 +1606,7 @@ class QCoreApplication(QObject):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QCoreApplication::event(QEvent *a0)'.
 
@@ -1625,9 +1615,8 @@ class QCoreApplication(QObject):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QCoreApplication::event(QEvent *a0)
     ritual = 'ritual_ZN16QCoreApplication5eventEP6QEvent'

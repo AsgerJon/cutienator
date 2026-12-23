@@ -4,7 +4,9 @@ QLCDNumber binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qlcdnumber.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qlcdnumber.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -74,9 +76,10 @@ class QLCDNumber(QFrame):
     it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QLCDNumber.
   - Qt tells when it has removed the C++ QLCDNumber. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -488,6 +491,11 @@ class QLCDNumber(QFrame):
       object. May be left out, as in Qt: it is then None.
     """
     #  QLCDNumber::QLCDNumber(uint numDigits, QWidget *parent)
+    if not numDigits:
+      #  By hand on 2026-12-23 (the ledger's P246).
+      infoSpec = """A QLCDNumber of 0 digits: Qt writes its first number into
+      the last of them."""
+      raise ValueError(' '.join(infoSpec.split()))
     self._noteCreation(QLCDNumber, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QLCDNumberC1EjP7QWidget',
         numDigits, self._addressOf(parent),
@@ -571,8 +579,7 @@ class QLCDNumber(QFrame):
     self.uglySide.call('ritual_ZN10QLCDNumber8overflowEv')
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QLCDNumber::event(QEvent *e)'.
 
@@ -581,9 +588,8 @@ class QLCDNumber(QFrame):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QLCDNumber::event(QEvent *e)
     ritual = 'ritual_ZN10QLCDNumber5eventEP6QEvent'

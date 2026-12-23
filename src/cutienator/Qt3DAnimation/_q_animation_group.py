@@ -65,9 +65,10 @@ class QAnimationGroup(QObject):
     on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Qt3DAnimation::QAnimationGroup.
   - Qt tells when it has removed the C++ Qt3DAnimation::QAnimationGroup.
     Every call on the cute object, and every use of it as an argument, then
@@ -367,10 +368,9 @@ class QAnimationGroup(QObject):
     return QList[Qt3DAnimation.QAbstractAnimation]._cuteOwning(address)
 
   @overload(WAIT['Qt3DAnimation.QAbstractAnimation'])
-  @overload(NoneType)
   def addAnimation(
       self,
-      animation: Optional[Qt3DAnimation.QAbstractAnimation],
+      animation: Qt3DAnimation.QAbstractAnimation,
   ) -> None:
     """
     Calls Qt's 'void
@@ -383,9 +383,8 @@ class QAnimationGroup(QObject):
     Parameters
     ----------
 
-    animation : Optional[Qt3DAnimation.QAbstractAnimation]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    animation : Qt3DAnimation.QAbstractAnimation
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DAnimation::QAnimationGroup::addAnimation(Qt3DAnimation::
     #      QAbstractAnimation *animation)
@@ -396,10 +395,9 @@ class QAnimationGroup(QObject):
     )
 
   @overload(WAIT['Qt3DAnimation.QAbstractAnimation'])
-  @overload(NoneType)
   def removeAnimation(
       self,
-      animation: Optional[Qt3DAnimation.QAbstractAnimation],
+      animation: Qt3DAnimation.QAbstractAnimation,
   ) -> None:
     """
     Calls Qt's 'void
@@ -412,9 +410,8 @@ class QAnimationGroup(QObject):
     Parameters
     ----------
 
-    animation : Optional[Qt3DAnimation.QAbstractAnimation]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    animation : Qt3DAnimation.QAbstractAnimation
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DAnimation::QAnimationGroup::removeAnimation(Qt3DAnimation::
     #      QAbstractAnimation *animation)

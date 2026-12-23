@@ -91,9 +91,10 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python removes the C++ QImageReader a program made when its cute object
     goes, unless Qt was handed its address. One Qt made and handed out is
     Qt's, and stays.
@@ -460,8 +461,7 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QIODevice)
-  @overload(NoneType)
-  def imageFormat(device: Optional[QIODevice]) -> QByteArray:
+  def imageFormat(device: QIODevice) -> QByteArray:
     """
     Calls Qt's 'QByteArray QImageReader::imageFormat(QIODevice *device)'.
 
@@ -470,9 +470,9 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
+    device : QIODevice
       Passed on as the address of its C++ object, which Qt reads for the call
-      alone: it stays Python's own. None is passed on as no object.
+      alone: it stays Python's own.
 
     Returns
     -------
@@ -490,7 +490,6 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
 
   @overload(str)
   @overload(QIODevice)
-  @overload(NoneType)
   def imageFormat(self, *args: object, **kwargs: object) -> QByteArray:
     """
     Qt lets a static function be called through an object as well as through

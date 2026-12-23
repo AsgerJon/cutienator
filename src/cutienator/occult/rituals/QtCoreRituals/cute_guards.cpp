@@ -4,10 +4,13 @@
 //  A guard watches each of a list with a QPointer, all in one call, and says
 //  which are gone. See 'QList._holdGiven'.
 #include <QtCore/qabstractitemmodel.h>
+#include <QtCore/qabstractproxymodel.h>
+#include <QtCore/qconcatenatetablesproxymodel.h>
 #include <QtCore/qhash.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qobject.h>
 #include <QtCore/qpointer.h>
+#include <QtCore/private/qobject_p.h>
 
 struct CuteObjectGuard {
   QHash<const void *, QPointer<QObject>> held;
@@ -59,6 +62,44 @@ bool ritual_cute_object_is_above(
   }
   return false;
 }
+
+//  Whether another model hears of a change of the layout of one, as a proxy
+//  does: such a one, or a filter over it, keeps what is to be moved. A view
+//  alone needs no word before the change, and one with much selected takes
+//  long for it (by hand on 2026-12-23, the ledger's P242).
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_model_hears_model(QAbstractItemModel *model) {
+  const QObjectList hearing = QObjectPrivate::get(model)->receiverList(
+      "layoutChanged(QList<QPersistentModelIndex>,"
+      "QAbstractItemModel::LayoutChangeHint)");
+  for (const QObject *each : hearing)
+    if (each != model && qobject_cast<const QAbstractItemModel *>(each))
+      return true;
+  return false;
+}
+
+#if QT_CONFIG(proxymodel)
+//  Whether a model is another, or shows what that has: as the source of that
+//  it would close a circle (by hand on 2026-12-23, the ledger's P241).
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_model_shows(const QObject *model, const QObject *other) {
+  if (model == other)
+    return true;
+  if (const auto *proxy = qobject_cast<const QAbstractProxyModel *>(model))
+    return proxy->sourceModel() &&
+        ritual_cute_model_shows(proxy->sourceModel(), other);
+#if QT_CONFIG(concatenatetablesproxymodel)
+  if (const auto *joined =
+          qobject_cast<const QConcatenateTablesProxyModel *>(model)) {
+    const QList<QAbstractItemModel *> sources = joined->sourceModels();
+    for (const QAbstractItemModel *each : sources)
+      if (ritual_cute_model_shows(each, other))
+        return true;
+  }
+#endif  // QT_CONFIG(concatenatetablesproxymodel)
+  return false;
+}
+#endif  // QT_CONFIG(proxymodel)
 
 //  Opens to this file the mark Qt sets on an object as 'deleteLater' is
 //  called for it, by a program or by Qt itself: 'QObjectData' is public, and

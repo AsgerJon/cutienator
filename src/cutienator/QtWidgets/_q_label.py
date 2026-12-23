@@ -90,9 +90,10 @@ class QLabel(QFrame):
   - The C++ QLabel is created at the first use, not by 'QLabel(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QLabel.
   - Qt tells when it has removed the C++ QLabel. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1013,8 +1014,7 @@ class QLabel(QFrame):
     self.uglySide.call('ritual_ZN6QLabel11linkHoveredERK7QString', link)
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QLabel::event(QEvent *e)'.
 
@@ -1023,9 +1023,8 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QLabel::event(QEvent *e)
     ritual = 'ritual_ZN6QLabel5eventEP6QEvent'
@@ -1034,8 +1033,7 @@ class QLabel(QFrame):
     return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, ev: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, ev: QKeyEvent) -> None:
     """
     Calls Qt's 'void QLabel::keyPressEvent(QKeyEvent *ev)'.
 
@@ -1044,9 +1042,8 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    ev : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLabel::keyPressEvent(QKeyEvent *ev)
     ritual = 'ritual_ZN6QLabel13keyPressEventEP9QKeyEvent'
@@ -1076,8 +1073,7 @@ class QLabel(QFrame):
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, ev: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: QEvent) -> None:
     """
     Calls Qt's 'void QLabel::changeEvent(QEvent *a0)'.
 
@@ -1086,9 +1082,8 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    ev : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLabel::changeEvent(QEvent *a0)
     ritual = 'ritual_ZN6QLabel11changeEventEP6QEvent'
@@ -1097,8 +1092,7 @@ class QLabel(QFrame):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QLabel::mousePressEvent(QMouseEvent *ev)'.
 
@@ -1107,9 +1101,8 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLabel::mousePressEvent(QMouseEvent *ev)
     ritual = 'ritual_ZN6QLabel15mousePressEventEP11QMouseEvent'
@@ -1118,8 +1111,7 @@ class QLabel(QFrame):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QLabel::mouseMoveEvent(QMouseEvent *ev)'.
 
@@ -1128,9 +1120,8 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLabel::mouseMoveEvent(QMouseEvent *ev)
     ritual = 'ritual_ZN6QLabel14mouseMoveEventEP11QMouseEvent'
@@ -1139,8 +1130,7 @@ class QLabel(QFrame):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QLabel::mouseReleaseEvent(QMouseEvent *ev)'.
 
@@ -1149,9 +1139,8 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLabel::mouseReleaseEvent(QMouseEvent *ev)
     ritual = 'ritual_ZN6QLabel17mouseReleaseEventEP11QMouseEvent'
@@ -1160,8 +1149,7 @@ class QLabel(QFrame):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QContextMenuEvent)
-  @overload(NoneType)
-  def contextMenuEvent(self, ev: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, ev: QContextMenuEvent) -> None:
     """
     Calls Qt's 'void QLabel::contextMenuEvent(QContextMenuEvent *ev)'.
 
@@ -1170,9 +1158,8 @@ class QLabel(QFrame):
     Parameters
     ----------
 
-    ev : Optional[QContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLabel::contextMenuEvent(QContextMenuEvent *ev)
     ritual = 'ritual_ZN6QLabel16contextMenuEventEP17QContextMenuEvent'

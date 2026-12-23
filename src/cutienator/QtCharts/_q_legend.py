@@ -93,9 +93,10 @@ class QLegend(QGraphicsWidget):
     from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QLegend.
   - Qt tells when it has removed the C++ QLegend. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -670,19 +671,13 @@ class QLegend(QGraphicsWidget):
 
   @overload(QPainter, QStyleOptionGraphicsItem)
   @overload(QPainter, NoneType)
-  @overload(NoneType, QStyleOptionGraphicsItem)
-  @overload(NoneType, NoneType)
   @overload(QPainter, QStyleOptionGraphicsItem, QWidget)
   @overload(QPainter, QStyleOptionGraphicsItem, NoneType)
   @overload(QPainter, NoneType, QWidget)
   @overload(QPainter, NoneType, NoneType)
-  @overload(NoneType, QStyleOptionGraphicsItem, QWidget)
-  @overload(NoneType, QStyleOptionGraphicsItem, NoneType)
-  @overload(NoneType, NoneType, QWidget)
-  @overload(NoneType, NoneType, NoneType)
   def paint(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       option: Optional[QStyleOptionGraphicsItem],
       widget: Optional[QWidget] = None,
   ) -> None:
@@ -695,9 +690,8 @@ class QLegend(QGraphicsWidget):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     option : Optional[QStyleOptionGraphicsItem]
       Passed on as the address of its C++ object. None is passed on as no
@@ -808,6 +802,7 @@ class QLegend(QGraphicsWidget):
       object.
     """
     #  void QLegend::hideEvent(QHideEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN7QLegend9hideEventEP10QHideEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QLegend9hideEventEP10QHideEvent'
@@ -829,6 +824,7 @@ class QLegend(QGraphicsWidget):
       object.
     """
     #  void QLegend::showEvent(QShowEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN7QLegend9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QLegend9showEventEP10QShowEvent'

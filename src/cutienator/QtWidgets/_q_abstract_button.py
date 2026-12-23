@@ -89,9 +89,10 @@ class QAbstractButton(QWidget):
     Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAbstractButton.
   - Qt tells when it has removed the C++ QAbstractButton. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -772,8 +773,7 @@ class QAbstractButton(QWidget):
     self.uglySide.call(ritual)
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QAbstractButton::event(QEvent *e)'.
 
@@ -782,9 +782,8 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QAbstractButton::event(QEvent *e)
     ritual = 'ritual_ZN15QAbstractButton5eventEP6QEvent'
@@ -793,8 +792,7 @@ class QAbstractButton(QWidget):
     return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QAbstractButton::keyPressEvent(QKeyEvent *e)'.
 
@@ -803,9 +801,8 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractButton::keyPressEvent(QKeyEvent *e)
     ritual = 'ritual_ZN15QAbstractButton13keyPressEventEP9QKeyEvent'
@@ -814,8 +811,7 @@ class QAbstractButton(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QAbstractButton::keyReleaseEvent(QKeyEvent *e)'.
 
@@ -825,9 +821,8 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractButton::keyReleaseEvent(QKeyEvent *e)
     ritual = 'ritual_ZN15QAbstractButton15keyReleaseEventEP9QKeyEvent'
@@ -836,8 +831,7 @@ class QAbstractButton(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstractButton::mousePressEvent(QMouseEvent *e)'.
 
@@ -847,9 +841,8 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractButton::mousePressEvent(QMouseEvent *e)
     ritual = 'ritual_ZN15QAbstractButton15mousePressEventEP11QMouseEvent'
@@ -859,8 +852,7 @@ class QAbstractButton(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstractButton::mouseReleaseEvent(QMouseEvent *e)'.
 
@@ -870,9 +862,8 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractButton::mouseReleaseEvent(QMouseEvent *e)
     ritual = 'ritual_ZN15QAbstractButton17mouseReleaseEventEP11QMouseEvent'
@@ -882,8 +873,7 @@ class QAbstractButton(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstractButton::mouseMoveEvent(QMouseEvent *e)'.
 
@@ -893,9 +883,8 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractButton::mouseMoveEvent(QMouseEvent *e)
     ritual = 'ritual_ZN15QAbstractButton14mouseMoveEventEP11QMouseEvent'
@@ -941,14 +930,14 @@ class QAbstractButton(QWidget):
       object.
     """
     #  void QAbstractButton::focusOutEvent(QFocusEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN15QAbstractButton13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QAbstractButton13focusOutEventEP11QFocusEvent'
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, e: Optional[QEvent]) -> None:
+  def changeEvent(self, e: QEvent) -> None:
     """
     Calls Qt's 'void QAbstractButton::changeEvent(QEvent *e)'.
 
@@ -957,9 +946,8 @@ class QAbstractButton(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractButton::changeEvent(QEvent *e)
     ritual = 'ritual_ZN15QAbstractButton11changeEventEP6QEvent'
@@ -983,6 +971,7 @@ class QAbstractButton(QWidget):
       object.
     """
     #  void QAbstractButton::timerEvent(QTimerEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN15QAbstractButton10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QAbstractButton10timerEventEP11QTimerEvent'

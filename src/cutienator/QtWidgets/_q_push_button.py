@@ -81,9 +81,10 @@ class QPushButton(QAbstractButton):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QPushButton.
   - Qt tells when it has removed the C++ QPushButton. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -497,8 +498,7 @@ class QPushButton(QAbstractButton):
     self.uglySide.call('ritual_ZN11QPushButton8showMenuEv')
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QPushButton::event(QEvent *e)'.
 
@@ -507,9 +507,8 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QPushButton::event(QEvent *e)
     ritual = 'ritual_ZN11QPushButton5eventEP6QEvent'
@@ -539,8 +538,7 @@ class QPushButton(QAbstractButton):
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QPushButton::keyPressEvent(QKeyEvent *a0)'.
 
@@ -549,9 +547,8 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QPushButton::keyPressEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN11QPushButton13keyPressEventEP9QKeyEvent'
@@ -575,6 +572,7 @@ class QPushButton(QAbstractButton):
       object.
     """
     #  void QPushButton::focusInEvent(QFocusEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN11QPushButton12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QPushButton12focusInEventEP11QFocusEvent'
@@ -596,14 +594,14 @@ class QPushButton(QAbstractButton):
       object.
     """
     #  void QPushButton::focusOutEvent(QFocusEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN11QPushButton13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QPushButton13focusOutEventEP11QFocusEvent'
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QPushButton::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -612,9 +610,8 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QPushButton::mouseMoveEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN11QPushButton14mouseMoveEventEP11QMouseEvent'
@@ -623,8 +620,7 @@ class QPushButton(QAbstractButton):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QStyleOptionButton)
-  @overload(NoneType)
-  def initStyleOption(self, option: Optional[QStyleOptionButton]) -> None:
+  def initStyleOption(self, option: QStyleOptionButton) -> None:
     """
     Calls Qt's 'void QPushButton::initStyleOption(QStyleOptionButton *option)
     const'.
@@ -634,9 +630,8 @@ class QPushButton(QAbstractButton):
     Parameters
     ----------
 
-    option : Optional[QStyleOptionButton]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionButton
+      Passed on as the address of its C++ object.
     """
     #  void QPushButton::initStyleOption(QStyleOptionButton *option) const
     ritual = 'ritual_ZNK11QPushButton15initStyleOptionEP18QStyleOptionButton'

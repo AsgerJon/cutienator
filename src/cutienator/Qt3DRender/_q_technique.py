@@ -70,9 +70,10 @@ class QTechnique(Qt3DCore.QNode):
     'Qt3DRender::QTechnique(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Qt3DRender::QTechnique.
   - Qt tells when it has removed the C++ Qt3DRender::QTechnique. Every call
     on the cute object, and every use of it as an argument, then raises
@@ -296,8 +297,7 @@ class QTechnique(Qt3DCore.QNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DRender.QFilterKey'])
-  @overload(NoneType)
-  def addFilterKey(self, filterKey: Optional[Qt3DRender.QFilterKey]) -> None:
+  def addFilterKey(self, filterKey: Qt3DRender.QFilterKey) -> None:
     """
     Calls Qt's 'void Qt3DRender::QTechnique::addFilterKey(QFilterKey
     *filterKey)'.
@@ -308,9 +308,8 @@ class QTechnique(Qt3DCore.QNode):
     Parameters
     ----------
 
-    filterKey : Optional[Qt3DRender.QFilterKey]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    filterKey : Qt3DRender.QFilterKey
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DRender::QTechnique::addFilterKey(QFilterKey *filterKey)
     self.uglySide.call(
@@ -346,8 +345,7 @@ class QTechnique(Qt3DCore.QNode):
     )
 
   @overload(WAIT['Qt3DRender.QParameter'])
-  @overload(NoneType)
-  def addParameter(self, p: Optional[Qt3DRender.QParameter]) -> None:
+  def addParameter(self, p: Qt3DRender.QParameter) -> None:
     """
     Calls Qt's 'void Qt3DRender::QTechnique::addParameter(QParameter *p)'.
 
@@ -357,9 +355,8 @@ class QTechnique(Qt3DCore.QNode):
     Parameters
     ----------
 
-    p : Optional[Qt3DRender.QParameter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : Qt3DRender.QParameter
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DRender::QTechnique::addParameter(QParameter *p)
     self.uglySide.call(
@@ -391,8 +388,7 @@ class QTechnique(Qt3DCore.QNode):
     )
 
   @overload(WAIT['Qt3DRender.QRenderPass'])
-  @overload(NoneType)
-  def addRenderPass(self, pass_: Optional[Qt3DRender.QRenderPass]) -> None:
+  def addRenderPass(self, pass_: Qt3DRender.QRenderPass) -> None:
     """
     Calls Qt's 'void Qt3DRender::QTechnique::addRenderPass(QRenderPass
     *pass)'.
@@ -403,9 +399,8 @@ class QTechnique(Qt3DCore.QNode):
     Parameters
     ----------
 
-    pass_ : Optional[Qt3DRender.QRenderPass]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    pass_ : Qt3DRender.QRenderPass
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DRender::QTechnique::addRenderPass(QRenderPass *pass)
     self.uglySide.call(

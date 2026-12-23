@@ -71,9 +71,10 @@ class QPieLegendMarker(QLegendMarker):
     as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QPieLegendMarker.
   - Qt tells when it has removed the C++ QPieLegendMarker. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -189,34 +190,13 @@ class QPieLegendMarker(QLegendMarker):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPieSeries, QPieSlice, QLegend)
-  @overload(QPieSeries, QPieSlice, NoneType)
-  @overload(QPieSeries, NoneType, QLegend)
-  @overload(QPieSeries, NoneType, NoneType)
-  @overload(NoneType, QPieSlice, QLegend)
-  @overload(NoneType, QPieSlice, NoneType)
-  @overload(NoneType, NoneType, QLegend)
-  @overload(NoneType, NoneType, NoneType)
   @overload(QPieSeries, QPieSlice, QLegend, QObject)
   @overload(QPieSeries, QPieSlice, QLegend, NoneType)
-  @overload(QPieSeries, QPieSlice, NoneType, QObject)
-  @overload(QPieSeries, QPieSlice, NoneType, NoneType)
-  @overload(QPieSeries, NoneType, QLegend, QObject)
-  @overload(QPieSeries, NoneType, QLegend, NoneType)
-  @overload(QPieSeries, NoneType, NoneType, QObject)
-  @overload(QPieSeries, NoneType, NoneType, NoneType)
-  @overload(NoneType, QPieSlice, QLegend, QObject)
-  @overload(NoneType, QPieSlice, QLegend, NoneType)
-  @overload(NoneType, QPieSlice, NoneType, QObject)
-  @overload(NoneType, QPieSlice, NoneType, NoneType)
-  @overload(NoneType, NoneType, QLegend, QObject)
-  @overload(NoneType, NoneType, QLegend, NoneType)
-  @overload(NoneType, NoneType, NoneType, QObject)
-  @overload(NoneType, NoneType, NoneType, NoneType)
   def __init__(
       self,
-      series: Optional[QPieSeries],
-      slice: Optional[QPieSlice],
-      legend: Optional[QLegend],
+      series: QPieSeries,
+      slice: QPieSlice,
+      legend: QLegend,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -230,17 +210,14 @@ class QPieLegendMarker(QLegendMarker):
     Parameters
     ----------
 
-    series : Optional[QPieSeries]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    series : QPieSeries
+      Passed on as the address of its C++ object.
 
-    slice : Optional[QPieSlice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    slice : QPieSlice
+      Passed on as the address of its C++ object.
 
-    legend : Optional[QLegend]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    legend : QLegend
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no

@@ -1,5 +1,6 @@
-//  Written by hand on 2026-12-23, whole, and kept by hand (the ledger's P239
-//  and P240): two things of QObjects and loops that Qt has no function for.
+//  Written by hand on 2026-12-23, whole, and kept by hand (the ledger's
+//  P239, P240 and P245): three things of QObjects and loops that Qt has no
+//  function for.
 #include <QtCore/qabstracteventdispatcher.h>
 #include <QtCore/qcoreapplication.h>
 #include <QtCore/qeventloop.h>
@@ -8,10 +9,12 @@
 #include <QtCore/qmutex.h>
 #include <QtCore/qobject.h>
 #include <QtCore/qpointer.h>
+#include <QtCore/qset.h>
 #include <QtCore/qthread.h>
 #include <QtCore/private/qcoreapplication_p.h>
 #include <QtCore/private/qeventloop_p.h>
 #include <QtCore/private/qhooks_p.h>
+#include <QtCore/private/qglobal_p.h>
 #include <QtCore/private/qthread_p.h>
 #include <atomic>
 
@@ -188,11 +191,64 @@ static QRecursiveMutex &cuteEndsLock() {
 void cuteObjectCame(const QObject *object);
 void cuteObjectWent(const QObject *object);
 
+//  What q_concatenate_tables_proxy_model.cpp has called as one goes, once a
+//  source was added to a joining proxy (P241).
+std::atomic<void (*)(const QObject *)> cuteSourceWentCall{nullptr};
+
 //  What was hooked in before, as by a debugger of Qt's.
 static quintptr cuteCameBefore = 0;
 static quintptr cuteEndsBefore = 0;
 
+//  P245. Which objects there are, each from the end of the constructor of
+//  QObject until near the end of its destructor. Many a class of Qt keeps
+//  the bare address of an object it was handed, as a QStyleOption that of its
+//  widget, and hands it out once that is gone: Python asks here before it
+//  looks at an object it does not know. Kept in many parts, each with a lock
+//  of its own, as every thread makes objects.
+struct CuteLiving {
+  QBasicMutex lock;
+  QSet<const void *> objects;
+};
+
+static CuteLiving &cuteLivingAt(const void *object) {
+  static CuteLiving *const all = new CuteLiving[64];
+  return all[(reinterpret_cast<quintptr>(object) >> 6) % 64];
+}
+
+static void cuteLives(const void *object, bool isThere) {
+  CuteLiving &living = cuteLivingAt(object);
+  const QMutexLocker locker(&living.lock);
+  if (isThere)
+    living.objects.insert(object);
+  else
+    living.objects.remove(object);
+}
+
+//  Whether an application was there before this file: then others are of
+//  whose coming nobody was told.
+static bool cuteCameLate = false;
+
+//  Whether there is a QObject at an address.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_is_object(const void *address) {
+  if (cuteCameLate)
+    return true;
+  CuteLiving &living = cuteLivingAt(address);
+  const QMutexLocker locker(&living.lock);
+  return living.objects.contains(address);
+}
+
+//  Qt tells the parent of a new child before the hook tells of it: every
+//  event passes here first.
+static bool cuteEventComes(void **data) {
+  const auto *event = static_cast<const QEvent *>(data[1]);
+  if (event && event->type() == QEvent::ChildAdded)
+    cuteLives(static_cast<const QChildEvent *>(event)->child(), true);
+  return false;
+}
+
 static void cuteObjectBegins(QObject *object) {
+  cuteLives(object, true);
   cuteObjectCame(object);
   if (cuteCameBefore)
     reinterpret_cast<QHooks::AddQObjectCallback>(cuteCameBefore)(object);
@@ -201,12 +257,18 @@ static void cuteObjectBegins(QObject *object) {
 static void cuteObjectEnds(QObject *object) {
   cuteEndsLock().lock();
   cuteEndsLock().unlock();
+  if (const auto call = cuteSourceWentCall.load(std::memory_order_acquire))
+    call(object);
   cuteObjectWent(object);
+  cuteLives(object, false);
   if (cuteEndsBefore)
     reinterpret_cast<QHooks::RemoveQObjectCallback>(cuteEndsBefore)(object);
 }
 
 static const bool cuteHooked = [] {
+  cuteCameLate = QCoreApplication::instance() != nullptr;
+  QInternal::registerCallback(
+      QInternal::EventNotifyCallback, &cuteEventComes);
   cuteCameBefore = qtHookData[QHooks::AddQObject];
   cuteEndsBefore = qtHookData[QHooks::RemoveQObject];
   qtHookData[QHooks::AddQObject] =

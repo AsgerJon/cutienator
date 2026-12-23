@@ -85,9 +85,10 @@ class QPdfDocument(QObject):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QPdfDocument.
   - Qt tells when it has removed the C++ QPdfDocument. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -498,8 +499,7 @@ class QPdfDocument(QObject):
     ))
 
   @overload(QIODevice)
-  @overload(NoneType)
-  def load(self, device: Optional[QIODevice]) -> None:
+  def load(self, device: QIODevice) -> None:
     """
     Calls Qt's 'void QPdfDocument::load(QIODevice *device)'.
 
@@ -508,11 +508,10 @@ class QPdfDocument(QObject):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
+    device : QIODevice
       Passed on as the address of its C++ object, which Qt goes on reading as
       pages are drawn: it stays Python's own, and the QPdfDocument holds it
-      until another one is loaded, or 'close', or goes. None is passed on as
-      no object.
+      until another one is loaded, or 'close', or goes.
     """
     #  void QPdfDocument::load(QIODevice *device)
     self.uglySide.call(

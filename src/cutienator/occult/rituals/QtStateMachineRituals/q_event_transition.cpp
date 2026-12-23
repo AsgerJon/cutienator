@@ -320,6 +320,16 @@ void ritual_ZN16QEventTransition14setEventSourceEP7QObject(
     QEventTransition *self,
     QObject *object) {
   self->setEventSource(object);
+  //  By hand on 2026-12-23 (the ledger's P245): Qt reads through the address
+  //  of a source that is gone, as the machine stops.
+  if (object)
+    QObject::connect(
+        object, &QObject::destroyed, self,
+        [self](const QObject *gone) {
+          if (self->eventSource() == gone)
+            self->setEventSource(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  QEvent::Type QEventTransition::eventType() const

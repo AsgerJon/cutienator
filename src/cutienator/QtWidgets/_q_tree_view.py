@@ -113,9 +113,10 @@ class QTreeView(QAbstractItemView):
     it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QTreeView.
   - Qt tells when it has removed the C++ QTreeView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -874,10 +875,9 @@ class QTreeView(QAbstractItemView):
     self.uglySide.call(ritual, self._valueOf(index))
 
   @overload(QItemSelectionModel)
-  @overload(NoneType)
   def setSelectionModel(
       self,
-      selectionModel: Optional[QItemSelectionModel],
+      selectionModel: QItemSelectionModel,
   ) -> None:
     """
     Calls Qt's 'void QTreeView::setSelectionModel(QItemSelectionModel
@@ -888,9 +888,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    selectionModel : Optional[QItemSelectionModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    selectionModel : QItemSelectionModel
+      Passed on as the address of its C++ object.
     """
     #  void QTreeView::setSelectionModel(QItemSelectionModel *selectionModel)
     ritual = 'ritual_ZN9QTreeView17setSelectionModelEP19QItemSelectionModel'
@@ -1933,8 +1932,7 @@ class QTreeView(QAbstractItemView):
     return QModelIndex._cuteOwning(address)
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, event: Optional[QEvent]) -> None:
+  def changeEvent(self, event: QEvent) -> None:
     """
     Calls Qt's 'void QTreeView::changeEvent(QEvent *event)'.
 
@@ -1943,9 +1941,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTreeView::changeEvent(QEvent *event)
     ritual = 'ritual_ZN9QTreeView11changeEventEP6QEvent'
@@ -1969,6 +1966,7 @@ class QTreeView(QAbstractItemView):
       object.
     """
     #  void QTreeView::timerEvent(QTimerEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN9QTreeView10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTreeView10timerEventEP11QTimerEvent'
@@ -1990,14 +1988,14 @@ class QTreeView(QAbstractItemView):
       object.
     """
     #  void QTreeView::paintEvent(QPaintEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN9QTreeView10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTreeView10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QPainter, QRegion)
-  @overload(NoneType, QRegion)
-  def drawTree(self, painter: Optional[QPainter], region: QRegion) -> None:
+  def drawTree(self, painter: QPainter, region: QRegion) -> None:
     """
     Calls Qt's 'void QTreeView::drawTree(QPainter *painter, const QRegion
     &region) const'.
@@ -2007,9 +2005,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     region : QRegion
       Passed on as a value: Qt reads the C++ QRegion, which stays Python's
@@ -2023,10 +2020,9 @@ class QTreeView(QAbstractItemView):
     )
 
   @overload(QPainter, QStyleOptionViewItem, QModelIndex)
-  @overload(NoneType, QStyleOptionViewItem, QModelIndex)
   def drawRow(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       options: QStyleOptionViewItem,
       index: QModelIndex,
   ) -> None:
@@ -2039,9 +2035,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     options : QStyleOptionViewItem
       Passed on as a value: Qt reads the C++ QStyleOptionViewItem, which
@@ -2067,10 +2062,9 @@ class QTreeView(QAbstractItemView):
     )
 
   @overload(QPainter, QRect, QModelIndex)
-  @overload(NoneType, QRect, QModelIndex)
   def drawBranches(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRect,
       index: QModelIndex,
   ) -> None:
@@ -2083,9 +2077,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
@@ -2109,8 +2102,7 @@ class QTreeView(QAbstractItemView):
     )
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTreeView::mousePressEvent(QMouseEvent *event)'.
 
@@ -2119,9 +2111,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTreeView::mousePressEvent(QMouseEvent *event)
     ritual = 'ritual_ZN9QTreeView15mousePressEventEP11QMouseEvent'
@@ -2130,8 +2121,7 @@ class QTreeView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTreeView::mouseReleaseEvent(QMouseEvent *event)'.
 
@@ -2140,9 +2130,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTreeView::mouseReleaseEvent(QMouseEvent *event)
     ritual = 'ritual_ZN9QTreeView17mouseReleaseEventEP11QMouseEvent'
@@ -2151,8 +2140,7 @@ class QTreeView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTreeView::mouseDoubleClickEvent(QMouseEvent *event)'.
 
@@ -2162,9 +2150,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTreeView::mouseDoubleClickEvent(QMouseEvent *event)
     ritual = 'ritual_ZN9QTreeView21mouseDoubleClickEventEP11QMouseEvent'
@@ -2174,8 +2161,7 @@ class QTreeView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTreeView::mouseMoveEvent(QMouseEvent *event)'.
 
@@ -2184,9 +2170,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTreeView::mouseMoveEvent(QMouseEvent *event)
     ritual = 'ritual_ZN9QTreeView14mouseMoveEventEP11QMouseEvent'
@@ -2195,8 +2180,7 @@ class QTreeView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QTreeView::keyPressEvent(QKeyEvent *event)'.
 
@@ -2205,9 +2189,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTreeView::keyPressEvent(QKeyEvent *event)
     ritual = 'ritual_ZN9QTreeView13keyPressEventEP9QKeyEvent'
@@ -2216,8 +2199,7 @@ class QTreeView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragMoveEvent)
-  @overload(NoneType)
-  def dragMoveEvent(self, event: Optional[QDragMoveEvent]) -> None:
+  def dragMoveEvent(self, event: QDragMoveEvent) -> None:
     """
     Calls Qt's 'void QTreeView::dragMoveEvent(QDragMoveEvent *event)'.
 
@@ -2226,9 +2208,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    event : Optional[QDragMoveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDragMoveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTreeView::dragMoveEvent(QDragMoveEvent *event)
     ritual = 'ritual_ZN9QTreeView13dragMoveEventEP14QDragMoveEvent'
@@ -2237,8 +2218,7 @@ class QTreeView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def viewportEvent(self, event: Optional[QEvent]) -> bool:
+  def viewportEvent(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QTreeView::viewportEvent(QEvent *event)'.
 
@@ -2247,9 +2227,8 @@ class QTreeView(QAbstractItemView):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QTreeView::viewportEvent(QEvent *event)
     ritual = 'ritual_ZN9QTreeView13viewportEventEP6QEvent'

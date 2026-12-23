@@ -3,6 +3,8 @@
 #include <QtCharts/qchartglobal.h>
 #if QT_CONFIG(charts_boxplot_chart)
 #include <QtCharts/qboxplotseries.h>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qpointer.h>
 #include <QtCore/qstring.h>
 #include <QtCharts/qboxset.h>
 #include <QtGui/qbrush.h>
@@ -288,12 +290,38 @@ void ritual_ZN14QBoxPlotSeriesD1Ev(QBoxPlotSeries *self) {
   delete self;
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): a set a program removes by
+//  'deleteLater' is taken out of its series first, as the event that removes
+//  it comes. Qt left it there, and the next look at the series read freed
+//  memory. As in q_pie_series.cpp.
+namespace {
+class CuteSetGoing final : public QObject {
+public:
+  CuteSetGoing(QBoxSet *set, QBoxPlotSeries *series) : m_series(series) {
+    set->installEventFilter(this);
+    connect(set, &QObject::destroyed, this, &QObject::deleteLater);
+  }
+
+  bool eventFilter(QObject *object, QEvent *event) override {
+    if (event->type() == QEvent::DeferredDelete && m_series)
+      m_series->take(static_cast<QBoxSet *>(object));
+    return false;
+  }
+
+private:
+  const QPointer<QBoxPlotSeries> m_series;
+};
+}  // namespace
+
 //  bool QBoxPlotSeries::append(QBoxSet *box)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN14QBoxPlotSeries6appendEP7QBoxSet(
     QBoxPlotSeries *self,
     QBoxSet *box) {
-  return self->append(box);
+  const bool isIn = self->append(box);
+  if (isIn)
+    new CuteSetGoing(box, self);
+  return isIn;
 }
 
 //  bool QBoxPlotSeries::remove(QBoxSet *box)
@@ -317,7 +345,11 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN14QBoxPlotSeries6appendERK5QListIP7QBoxSetE(
     QBoxPlotSeries *self,
     const QList<QBoxSet *> *boxes) {
-  return self->append(*boxes);
+  const bool isIn = self->append(*boxes);
+  if (isIn)
+    for (QBoxSet *each : *boxes)
+      new CuteSetGoing(each, self);
+  return isIn;
 }
 
 //  bool QBoxPlotSeries::insert(int index, QBoxSet *box)
@@ -326,7 +358,10 @@ bool ritual_ZN14QBoxPlotSeries6insertEiP7QBoxSet(
     QBoxPlotSeries *self,
     int index,
     QBoxSet *box) {
-  return self->insert(index, box);
+  const bool isIn = self->insert(index, box);
+  if (isIn)
+    new CuteSetGoing(box, self);
+  return isIn;
 }
 
 //  int QBoxPlotSeries::count() const

@@ -77,9 +77,10 @@ class QSlider(QAbstractSlider):
     from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QSlider.
   - Qt tells when it has removed the C++ QSlider. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -397,8 +398,7 @@ class QSlider(QAbstractSlider):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QSlider::event(QEvent *event)'.
 
@@ -407,9 +407,8 @@ class QSlider(QAbstractSlider):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QSlider::event(QEvent *event)
     ritual = 'ritual_ZN7QSlider5eventEP6QEvent'
@@ -439,8 +438,7 @@ class QSlider(QAbstractSlider):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QSlider::mousePressEvent(QMouseEvent *ev)'.
 
@@ -449,9 +447,8 @@ class QSlider(QAbstractSlider):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QSlider::mousePressEvent(QMouseEvent *ev)
     ritual = 'ritual_ZN7QSlider15mousePressEventEP11QMouseEvent'
@@ -460,8 +457,7 @@ class QSlider(QAbstractSlider):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QSlider::mouseReleaseEvent(QMouseEvent *ev)'.
 
@@ -470,9 +466,8 @@ class QSlider(QAbstractSlider):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QSlider::mouseReleaseEvent(QMouseEvent *ev)
     ritual = 'ritual_ZN7QSlider17mouseReleaseEventEP11QMouseEvent'
@@ -481,8 +476,7 @@ class QSlider(QAbstractSlider):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QSlider::mouseMoveEvent(QMouseEvent *ev)'.
 
@@ -491,9 +485,8 @@ class QSlider(QAbstractSlider):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QSlider::mouseMoveEvent(QMouseEvent *ev)
     ritual = 'ritual_ZN7QSlider14mouseMoveEventEP11QMouseEvent'

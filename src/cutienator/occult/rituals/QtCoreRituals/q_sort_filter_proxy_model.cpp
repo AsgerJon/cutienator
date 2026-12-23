@@ -4,8 +4,8 @@
 //  class of Python and for what QML adds to one object, and
 //  'ritual_cute_placed_size_QSortFilterProxyModel' and
 //  'ritual_cute_place_QSortFilterProxyModel' added, for a class of Python
-//  that is a type of QML. Kept as it is when RitualGenerator writes the file
-//  again.
+//  that is a type of QML; and on 2026-12-23, 'CuteFilterEar' (P242). Kept as
+//  it is when RitualGenerator writes the file again.
 #include <QtCore/qglobal.h>
 #include <new>
 #if QT_CONFIG(proxymodel) && QT_CONFIG(sortfilterproxymodel)
@@ -20,7 +20,10 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qpointer.h>
 #include <cstring>
+#include <typeinfo>
+#include <utility>
 #include <QtCore/QBindable>
 #include <QtCore/QRegularExpression>
 #include <QtCore/Qt>
@@ -268,6 +271,181 @@ typedef void (*CuteQSortFilterProxyModelCall50)(const void *, const QMetaMethod 
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQSortFilterProxyModelCall51)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  By hand on 2026-12-23 (the ledger's P242): hears the source of a filter
+//  before the filter does. Qt keeps a table there of the rows and columns of
+//  the source, and reads and writes it by the numbers the source tells. Where
+//  these do not fit it, as after a change with the signals of the source
+//  blocked, it wrote beside the table, or gave the table back while the
+//  selection of a view had its address. The table is made anew then, first.
+//  For the topmost rows: those of a row of a tree are not counted here.
+//
+//  A program may put in all its rows at once and tell of them one by one, or
+//  a moment late. So where the source has others than it told of, that is
+//  looked at once the program is back in the loop, and not in the middle.
+//
+//  What a view holds of the filter is an address in that table as well. The
+//  filter gives the table back as the layout of the source has changed, and
+//  moves what is held to the new one by what it saved as that was announced.
+//  Where nobody announced it, or rows came or went in between, it would be
+//  left where it is: it is let go of then, and the selection with it.
+class CuteFilterEar {
+public:
+  explicit CuteFilterEar(QSortFilterProxyModel *filter) : m_filter(filter) {}
+
+  void listen(QAbstractItemModel *source) {
+    using Model = QAbstractItemModel;
+    using Index = QModelIndex;
+    if (source == m_source)
+      return;
+    for (QObject *ear : {&m_ear, &m_earAfter})
+      if (m_source)
+        QObject::disconnect(m_source, nullptr, ear, nullptr);
+    m_source = source;
+    m_rows = m_columns = -1;
+    m_isLaying = m_isMixed = m_isRenewed = false;
+    if (!source)
+      return;
+    //  A model of a program may make its filter before it has its rows, so
+    //  that is not asked how many there are: its first change has the table
+    //  made anew.
+    if (!std::strstr(typeid(*source).name(), "CuteQAbstract"))
+      count();
+    const auto on = [this, source](auto signal, auto call) {
+      QObject::connect(source, signal, &m_ear, call, Qt::DirectConnection);
+    };
+    const auto about = [this](int &known, bool isIn) {
+      return [this, &known, isIn](const Index &parent, int first, int last) {
+        m_isMixed = m_isLaying;
+        if (parent.isValid())
+          return;
+        if (known < 0 || (isIn ? first > known : last >= known))
+          renew();
+      };
+    };
+    const auto done = [this](int &known, int way) {
+      return [this, &known, way](const Index &parent, int first, int last) {
+        if (parent.isValid() || known < 0)
+          return;
+        known += way * (last - first + 1);
+        lookLater();
+      };
+    };
+    on(&Model::rowsAboutToBeInserted, about(m_rows, true));
+    on(&Model::rowsAboutToBeRemoved, about(m_rows, false));
+    on(&Model::columnsAboutToBeInserted, about(m_columns, true));
+    on(&Model::columnsAboutToBeRemoved, about(m_columns, false));
+    on(&Model::rowsInserted, done(m_rows, 1));
+    on(&Model::rowsRemoved, done(m_rows, -1));
+    on(&Model::columnsInserted, done(m_columns, 1));
+    on(&Model::columnsRemoved, done(m_columns, -1));
+    on(&Model::headerDataChanged, [this](
+           Qt::Orientation orientation, int, int last) {
+      if (last >= (orientation == Qt::Vertical ? m_rows : m_columns)) {
+        renew();
+        m_isRenewed = false;
+      }
+    });
+    //  Qt makes the table anew itself after these, as it is asked for.
+    const auto lays = [this] {
+      m_isLaying = true;
+      m_isMixed = false;
+    };
+    const auto laid = [this] {
+      if (!m_isLaying || m_isMixed)
+        CuteOpenedFilter::dropHeld(m_filter);
+      m_isLaying = m_isMixed = false;
+      count();
+    };
+    on(&Model::layoutAboutToBeChanged, lays);
+    on(&Model::rowsAboutToBeMoved, lays);
+    on(&Model::columnsAboutToBeMoved, lays);
+    on(&Model::layoutChanged, laid);
+    on(&Model::rowsMoved, laid);
+    on(&Model::columnsMoved, laid);
+    on(&Model::modelReset, [this] {
+      m_isLaying = m_isMixed = false;
+      count();
+    });
+  }
+
+  //  Hears the source after the filter did as well: a table made anew before
+  //  a change has what that told of already, where it was told late.
+  void listenAfter() {
+    using Model = QAbstractItemModel;
+    if (!m_source)
+      return;
+    QObject::disconnect(m_source, nullptr, &m_earAfter, nullptr);
+    const auto on = [this](auto signal) {
+      QObject::connect(m_source.data(), signal, &m_earAfter, [this] {
+        if (std::exchange(m_isRenewed, false) && isOther()) {
+          renew();
+          m_isRenewed = false;
+        }
+      }, Qt::DirectConnection);
+    };
+    on(&Model::rowsInserted);
+    on(&Model::rowsRemoved);
+    on(&Model::columnsInserted);
+    on(&Model::columnsRemoved);
+  }
+
+private:
+  //  Opens two protected functions of a model.
+  struct CuteOpenedFilter : QSortFilterProxyModel {
+    static void dropHeld(QSortFilterProxyModel *filter) {
+      const QModelIndexList held =
+          (filter->*&CuteOpenedFilter::persistentIndexList)();
+      if (!held.isEmpty())
+        (filter->*&CuteOpenedFilter::changePersistentIndexList)(
+            held, QModelIndexList(held.size()));
+    }
+  };
+
+  void count() {
+    m_rows = m_source->rowCount();
+    m_columns = m_source->columnCount();
+  }
+
+  //  Whether the source has other rows or columns than the table.
+  bool isOther() const {
+    return m_source &&
+        ((m_rows >= 0 && m_rows != m_source->rowCount()) ||
+         (m_columns >= 0 && m_columns != m_source->columnCount()));
+  }
+
+  void renew() {
+    m_filter->invalidate();
+    count();
+    m_isRenewed = true;
+  }
+
+  //  Once for many changes: a model of a program counts its rows in Python,
+  //  which takes longer than all the filter does.
+  void lookLater() {
+    if (m_isWaiting)
+      return;
+    m_isWaiting = true;
+    QMetaObject::invokeMethod(m_filter, [this] {
+      m_isWaiting = false;
+      if (!m_isLaying && isOther()) {
+        renew();
+        m_isRenewed = false;
+      }
+    }, Qt::QueuedConnection);
+  }
+
+  QSortFilterProxyModel *const m_filter;
+  QPointer<QAbstractItemModel> m_source;
+  int m_rows = -1;  //  as many as the table has, or -1: not known
+  int m_columns = -1;
+  bool m_isLaying = false;   //  the layout is about to change
+  bool m_isMixed = false;    //  rows came or went meanwhile
+  bool m_isRenewed = false;  //  the table was made anew for a change
+  bool m_isWaiting = false;
+  QObject m_ear;
+  QObject m_earAfter;
+};
+
 class CuteQSortFilterProxyModel : public QSortFilterProxyModel {
 public:
   using QSortFilterProxyModel::QSortFilterProxyModel;
@@ -676,8 +854,16 @@ public:
       cuteCall(this, sourceModel, &cuteHandled);
       if (cuteHandled) return;
     }
-    QSortFilterProxyModel::setSourceModel(sourceModel);
+    cuteSetSource(sourceModel);
   }
+
+  //  Qt's own, heard by 'CuteFilterEar' before Qt hears it.
+  void cuteSetSource(QAbstractItemModel *sourceModel) {
+    cuteEar.listen(sourceModel);
+    QSortFilterProxyModel::setSourceModel(sourceModel);
+    cuteEar.listenAfter();
+  }
+  CuteFilterEar cuteEar{this};
 #endif  // QT_CONFIG(sortfilterproxymodel)
 #endif  // QT_CONFIG(proxymodel)
 
@@ -2434,7 +2620,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN21QSortFilterProxyModel14setSourceModelEP18QAbstractItemModel(
     QSortFilterProxyModel *self,
     QAbstractItemModel *sourceModel) {
-  self->QSortFilterProxyModel::setSourceModel(sourceModel);
+  static_cast<CuteQSortFilterProxyModel *>(self)->cuteSetSource(sourceModel);
   cuteFilterRemade(self);
 }
 

@@ -4,7 +4,9 @@ QColumnView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qcolumnview.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qcolumnview.h, Qt 6.12.0. Changes made here are lost, save
+#  'createColumn', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -82,9 +84,10 @@ class QColumnView(QAbstractItemView):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QColumnView.
   - Qt tells when it has removed the C++ QColumnView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -438,10 +441,9 @@ class QColumnView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(model))
 
   @overload(QItemSelectionModel)
-  @overload(NoneType)
   def setSelectionModel(
       self,
-      selectionModel: Optional[QItemSelectionModel],
+      selectionModel: QItemSelectionModel,
   ) -> None:
     """
     Calls Qt's 'void QColumnView::setSelectionModel(QItemSelectionModel
@@ -452,9 +454,8 @@ class QColumnView(QAbstractItemView):
     Parameters
     ----------
 
-    selectionModel : Optional[QItemSelectionModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    selectionModel : QItemSelectionModel
+      Passed on as the address of its C++ object.
     """
     #  void QColumnView::setSelectionModel(QItemSelectionModel
     #      *selectionModel)
@@ -778,6 +779,7 @@ class QColumnView(QAbstractItemView):
       object.
     """
     #  void QColumnView::resizeEvent(QResizeEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN11QColumnView11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QColumnView11resizeEventEP12QResizeEvent'
@@ -893,6 +895,11 @@ class QColumnView(QAbstractItemView):
     """
     #  QAbstractItemView *QColumnView::createColumn(const QModelIndex
     #      &rootIndex)
+    if self.model() is None:
+      #  By hand on 2026-12-23 (the ledger's P246).
+      infoSpec = """This %s has no model: Qt asks that for the rows of a new
+      column. Call 'setModel' first."""
+      raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
     ritual = 'ritual_ZN11QColumnView12createColumnERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QColumnView12createColumnERK11QModelIndex'
@@ -900,8 +907,7 @@ class QColumnView(QAbstractItemView):
     return QAbstractItemView._cuteAt(address)
 
   @overload(QAbstractItemView)
-  @overload(NoneType)
-  def initializeColumn(self, column: Optional[QAbstractItemView]) -> None:
+  def initializeColumn(self, column: QAbstractItemView) -> None:
     """
     Calls Qt's 'void QColumnView::initializeColumn(QAbstractItemView *column)
     const'.
@@ -911,9 +917,8 @@ class QColumnView(QAbstractItemView):
     Parameters
     ----------
 
-    column : Optional[QAbstractItemView]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    column : QAbstractItemView
+      Passed on as the address of its C++ object.
     """
     #  void QColumnView::initializeColumn(QAbstractItemView *column) const
     self.uglySide.call(

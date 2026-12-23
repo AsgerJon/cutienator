@@ -13,6 +13,7 @@
 #include <QtCore/qhash.h>
 #include <QtCore/qmutex.h>
 #include <QtCore/qpointer.h>
+#include <QtWidgets/qformlayout.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlayoutitem.h>
 #include <QtWidgets/qwidget.h>
@@ -84,6 +85,52 @@ bool ritual_cute_layout_item_has_widget(const QLayoutItem *item) {
   return !cuteLacksWidget(item);
 }
 
+//  Takes a widget that goes out of a layout, or of one inside of it, as Qt
+//  does where the layout is in a window: by the window, which is told of it.
+static bool cuteTakeWidgetOut(QLayout *layout, const QObject *widget) {
+#if QT_CONFIG(menubar)
+  if (layout->menuBar() == widget) {
+    layout->setMenuBar(nullptr);
+    return true;
+  }
+#endif  // QT_CONFIG(menubar)
+  for (int place = 0; QLayoutItem *item = layout->itemAt(place); ++place) {
+    if (item->widget() == widget) {
+      delete layout->takeAt(place);
+      layout->invalidate();
+      return true;
+    }
+    QLayout *inner = item->layout();
+    if (inner && cuteTakeWidgetOut(inner, widget))
+      return true;
+  }
+  return false;
+}
+
+//  Has a layout that is in no window yet let go of a widget it was handed,
+//  and of the label Qt made for it in a QFormLayout, as they go. Nobody told
+//  it, whatever parent the widget has: the next use of the layout read freed
+//  memory. By hand on 2026-12-23 (the ledger's P243). See 'Ugly.call'.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_layout_hears(QLayout *layout, QWidget *widget) {
+  if (layout->parentWidget())
+    return;
+  const auto hear = [layout](QWidget *each) {
+    if (!each)
+      return;
+    //  One put in twice is heard twice, and taken out once.
+    QObject::connect(
+        each, &QObject::destroyed, layout,
+        [layout](const QObject *gone) { cuteTakeWidgetOut(layout, gone); },
+        Qt::DirectConnection);
+  };
+  hear(widget);
+#if QT_CONFIG(formlayout)
+  if (const auto *form = qobject_cast<const QFormLayout *>(layout))
+    hear(form->labelForField(widget));
+#endif  // QT_CONFIG(formlayout)
+}
+
 //  Looks at an item, which is no layout, before a layout is handed it, and
 //  does what 'QLayout::addWidget' does with the widget of one: it is taken
 //  out of the layout it was in, and shown with the others. Gives
@@ -107,6 +154,7 @@ int ritual_cute_layout_look_at_new(QLayout *layout, QLayoutItem *item) {
       return 3;
   }
   CuteOpenedLayout::addChild(layout, widget);
+  ritual_cute_layout_hears(layout, widget);
   return 0;
 }
 

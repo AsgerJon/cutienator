@@ -146,9 +146,10 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     'QGraphicsItem(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGraphicsItem.
   """
 
@@ -5063,17 +5064,11 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
 
   @overload(QPainter, QStyleOptionGraphicsItem, QWidget)
   @overload(QPainter, QStyleOptionGraphicsItem, NoneType)
-  @overload(QPainter, NoneType, QWidget)
-  @overload(QPainter, NoneType, NoneType)
-  @overload(NoneType, QStyleOptionGraphicsItem, QWidget)
-  @overload(NoneType, QStyleOptionGraphicsItem, NoneType)
-  @overload(NoneType, NoneType, QWidget)
-  @overload(NoneType, NoneType, NoneType)
   @AbstractCute
   def paint(
       self,
-      painter: Optional[QPainter],
-      option: Optional[QStyleOptionGraphicsItem],
+      painter: QPainter,
+      option: QStyleOptionGraphicsItem,
       widget: Optional[QWidget],
   ) -> None:
     """
@@ -5089,13 +5084,11 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
-    option : Optional[QStyleOptionGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionGraphicsItem
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -5125,13 +5118,10 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QPainter, QStyleOptionGraphicsItem)
-  @overload(QPainter, NoneType)
-  @overload(NoneType, QStyleOptionGraphicsItem)
-  @overload(NoneType, NoneType)
   def paint(
       self,
-      painter: Optional[QPainter],
-      option: Optional[QStyleOptionGraphicsItem],
+      painter: QPainter,
+      option: QStyleOptionGraphicsItem,
       widget: Optional[QWidget] = None,
   ) -> None:
     """
@@ -5142,13 +5132,11 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
-    option : Optional[QStyleOptionGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionGraphicsItem
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -5320,13 +5308,11 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(THIS, QEvent)
-  @overload(THIS, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def sceneEventFilter(
       self,
       watched: Optional[QGraphicsItem],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QGraphicsItem::sceneEventFilter(QGraphicsItem *watched,
@@ -5342,9 +5328,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsItem::sceneEventFilter(QGraphicsItem *watched, QEvent
     #      *event)
@@ -5357,8 +5342,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def sceneEvent(self, event: Optional[QEvent]) -> bool:
+  def sceneEvent(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QGraphicsItem::sceneEvent(QEvent *event)'.
 
@@ -5367,9 +5351,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsItem::sceneEvent(QEvent *event)
     ritual = 'ritual_ZN13QGraphicsItem10sceneEventEP6QEvent'
@@ -5378,10 +5361,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     return self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneContextMenuEvent)
-  @overload(NoneType)
   def contextMenuEvent(
       self,
-      event: Optional[QGraphicsSceneContextMenuEvent],
+      event: QGraphicsSceneContextMenuEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -5393,9 +5375,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::contextMenuEvent(QGraphicsSceneContextMenuEvent
     #      *event)
@@ -5409,10 +5390,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragEnterEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -5423,9 +5403,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::dragEnterEvent(QGraphicsSceneDragDropEvent *event)
     ritual = (
@@ -5438,10 +5417,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragLeaveEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -5452,9 +5430,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::dragLeaveEvent(QGraphicsSceneDragDropEvent *event)
     ritual = (
@@ -5467,10 +5444,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragMoveEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsItem::dragMoveEvent(QGraphicsSceneDragDropEvent
@@ -5481,9 +5457,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
     ritual = (
@@ -5496,8 +5471,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, event: Optional[QGraphicsSceneDragDropEvent]) -> None:
+  def dropEvent(self, event: QGraphicsSceneDragDropEvent) -> None:
     """
     Calls Qt's 'void QGraphicsItem::dropEvent(QGraphicsSceneDragDropEvent
     *event)'.
@@ -5507,9 +5481,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::dropEvent(QGraphicsSceneDragDropEvent *event)
     ritual = (
@@ -5536,6 +5509,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QGraphicsItem::focusInEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN13QGraphicsItem12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QGraphicsItem12focusInEventEP11QFocusEvent'
@@ -5557,16 +5531,16 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QGraphicsItem::focusOutEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent'
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHoverEvent)
-  @overload(NoneType)
   def hoverEnterEvent(
       self,
-      event: Optional[QGraphicsSceneHoverEvent],
+      event: QGraphicsSceneHoverEvent,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsItem::hoverEnterEvent(QGraphicsSceneHoverEvent
@@ -5577,9 +5551,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHoverEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHoverEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
     ritual = (
@@ -5592,10 +5565,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHoverEvent)
-  @overload(NoneType)
   def hoverMoveEvent(
       self,
-      event: Optional[QGraphicsSceneHoverEvent],
+      event: QGraphicsSceneHoverEvent,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsItem::hoverMoveEvent(QGraphicsSceneHoverEvent
@@ -5606,9 +5578,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHoverEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHoverEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::hoverMoveEvent(QGraphicsSceneHoverEvent *event)
     ritual = (
@@ -5621,10 +5592,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHoverEvent)
-  @overload(NoneType)
   def hoverLeaveEvent(
       self,
-      event: Optional[QGraphicsSceneHoverEvent],
+      event: QGraphicsSceneHoverEvent,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsItem::hoverLeaveEvent(QGraphicsSceneHoverEvent
@@ -5635,9 +5605,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHoverEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHoverEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::hoverLeaveEvent(QGraphicsSceneHoverEvent *event)
     ritual = (
@@ -5650,8 +5619,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsItem::keyPressEvent(QKeyEvent *event)'.
 
@@ -5660,9 +5628,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::keyPressEvent(QKeyEvent *event)
     ritual = 'ritual_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent'
@@ -5671,8 +5638,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsItem::keyReleaseEvent(QKeyEvent *event)'.
 
@@ -5681,9 +5647,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::keyReleaseEvent(QKeyEvent *event)
     ritual = 'ritual_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent'
@@ -5692,10 +5657,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mousePressEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsItem::mousePressEvent(QGraphicsSceneMouseEvent
@@ -5706,9 +5670,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::mousePressEvent(QGraphicsSceneMouseEvent *event)
     ritual = (
@@ -5721,10 +5684,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseMoveEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsItem::mouseMoveEvent(QGraphicsSceneMouseEvent
@@ -5735,9 +5697,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
     ritual = (
@@ -5750,10 +5711,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseReleaseEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -5765,9 +5725,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
     ritual = (
@@ -5780,10 +5739,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseDoubleClickEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -5795,9 +5753,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::mouseDoubleClickEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -5811,8 +5768,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, event: Optional[QGraphicsSceneWheelEvent]) -> None:
+  def wheelEvent(self, event: QGraphicsSceneWheelEvent) -> None:
     """
     Calls Qt's 'void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent
     *event)'.
@@ -5822,9 +5778,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent *event)
     ritual = (
@@ -5836,8 +5791,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     self._callAs('QGraphicsItem', ritual, self._addressOf(event))
 
   @overload(QInputMethodEvent)
-  @overload(NoneType)
-  def inputMethodEvent(self, event: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, event: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QGraphicsItem::inputMethodEvent(QInputMethodEvent
     *event)'.
@@ -5848,9 +5802,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QInputMethodEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QInputMethodEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsItem::inputMethodEvent(QInputMethodEvent *event)
     ritual = (

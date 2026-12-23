@@ -2821,6 +2821,11 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7QWidget19overrideWindowFlagsE6QFlagsIN2Qt10WindowTypeEE(
     QWidget *self,
     int type) {
+  //  By hand on 2026-12-23 (the ledger's P246): a widget with no parent is a
+  //  window, as 'setWindowFlags' has it too. With flags that say otherwise
+  //  Qt read through the parent it has not as it was shown.
+  if (!self->parentWidget())
+    type |= Qt::Window;
   self->overrideWindowFlags(QFlags<Qt::WindowType>::fromInt(type));
 }
 

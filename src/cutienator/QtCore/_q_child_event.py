@@ -5,7 +5,8 @@ QChildEvent binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcoreevent.h, Qt 6.12.0. Changes made here are lost, save 'clone',
-#  written by hand on 2026-12-22, and kept by hand; see
+#  written by hand on 2026-12-22, and 'child', written by hand on 2026-12-23,
+#  and '_findMade', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -16,8 +17,8 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
-from ..occult import Rituals
+from ..cute import CuteMixin, WAIT
+from ..occult import Rituals, Ugly
 from . import QEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -167,7 +168,42 @@ class QChildEvent(QEvent):
     #  QObject *QChildEvent::child() const
     address = self.uglySide.call('ritual_ZNK11QChildEvent5childEv')
     from . import QObject
-    return QObject._cuteAt(address)
+    out = self._findMade(address) or QObject._cuteAt(address)
+    if out is None and address is not None:
+      #  One that goes just now: the object the program has of it, which it
+      #  may take out of a list of its own. By hand on 2026-12-23 (the
+      #  ledger's P245).
+      out = Ugly.heldAt(address)
+    return out
+
+  @staticmethod
+  def _findMade(address: Optional[int]) -> Optional[QObject]:
+    """
+    Gives the object a program is making right now, where the child at an
+    address is that one: 'QLabel('a', panel)' has Qt tell the panel of its
+    child before the constructor is through, and the panel shall get the very
+    label. None for any other child. Written by hand on 2026-12-23 (the
+    ledger's P245).
+
+    Parameters
+    ----------
+
+    address : Optional[int]
+      Where the child is.
+    """
+    side, ugly = CuteMixin._makingNow() or (None, None)
+    if address is None or side is None or not side.__watched_by_qt__ or (
+        side.__half_classes__ or ugly.__cpp_address__ is not None):
+      return None
+    from . import QObject
+    #  What the constructor makes beside is of another class.
+    if not isinstance(side, QObject._findRealClass(address)):
+      return None
+    ugly.setAddress(address)
+    ugly.watch()
+    ugly.setCuteSide(side)
+    side.__ugly_side__ = ugly
+    return side
 
   def added(self) -> bool:
     """

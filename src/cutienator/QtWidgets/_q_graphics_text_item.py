@@ -105,9 +105,10 @@ class QGraphicsTextItem(QGraphicsObject):
     'QGraphicsTextItem(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGraphicsTextItem.
   - Qt tells when it has removed the C++ QGraphicsTextItem. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -928,16 +929,10 @@ class QGraphicsTextItem(QGraphicsObject):
 
   @overload(QPainter, QStyleOptionGraphicsItem, QWidget)
   @overload(QPainter, QStyleOptionGraphicsItem, NoneType)
-  @overload(QPainter, NoneType, QWidget)
-  @overload(QPainter, NoneType, NoneType)
-  @overload(NoneType, QStyleOptionGraphicsItem, QWidget)
-  @overload(NoneType, QStyleOptionGraphicsItem, NoneType)
-  @overload(NoneType, NoneType, QWidget)
-  @overload(NoneType, NoneType, NoneType)
   def paint(
       self,
-      painter: Optional[QPainter],
-      option: Optional[QStyleOptionGraphicsItem],
+      painter: QPainter,
+      option: QStyleOptionGraphicsItem,
       widget: Optional[QWidget],
   ) -> None:
     """
@@ -949,13 +944,11 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
-    option : Optional[QStyleOptionGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionGraphicsItem
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1023,8 +1016,7 @@ class QGraphicsTextItem(QGraphicsObject):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def sceneEvent(self, event: Optional[QEvent]) -> bool:
+  def sceneEvent(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QGraphicsTextItem::sceneEvent(QEvent *event)'.
 
@@ -1033,9 +1025,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsTextItem::sceneEvent(QEvent *event)
     ritual = 'ritual_ZN17QGraphicsTextItem10sceneEventEP6QEvent'
@@ -1044,10 +1035,9 @@ class QGraphicsTextItem(QGraphicsObject):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mousePressEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1059,9 +1049,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::mousePressEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -1075,10 +1064,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseMoveEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1090,9 +1078,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::mouseMoveEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -1106,10 +1093,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseReleaseEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1121,9 +1107,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::mouseReleaseEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -1137,10 +1122,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseDoubleClickEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1153,9 +1137,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::mouseDoubleClickEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -1169,10 +1152,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneContextMenuEvent)
-  @overload(NoneType)
   def contextMenuEvent(
       self,
-      event: Optional[QGraphicsSceneContextMenuEvent],
+      event: QGraphicsSceneContextMenuEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1185,9 +1167,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void
     #      QGraphicsTextItem::contextMenuEvent(QGraphicsSceneContextMenuEvent
@@ -1202,8 +1183,7 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsTextItem::keyPressEvent(QKeyEvent *event)'.
 
@@ -1213,9 +1193,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::keyPressEvent(QKeyEvent *event)
     ritual = 'ritual_ZN17QGraphicsTextItem13keyPressEventEP9QKeyEvent'
@@ -1224,8 +1203,7 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsTextItem::keyReleaseEvent(QKeyEvent *event)'.
 
@@ -1235,9 +1213,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::keyReleaseEvent(QKeyEvent *event)
     ritual = 'ritual_ZN17QGraphicsTextItem15keyReleaseEventEP9QKeyEvent'
@@ -1263,6 +1240,7 @@ class QGraphicsTextItem(QGraphicsObject):
       object.
     """
     #  void QGraphicsTextItem::focusInEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN17QGraphicsTextItem12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = (
@@ -1293,10 +1271,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragEnterEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1308,9 +1285,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::dragEnterEvent(QGraphicsSceneDragDropEvent
     #      *event)
@@ -1324,10 +1300,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragLeaveEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1339,9 +1314,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::dragLeaveEvent(QGraphicsSceneDragDropEvent
     #      *event)
@@ -1355,10 +1329,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragMoveEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1370,9 +1343,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::dragMoveEvent(QGraphicsSceneDragDropEvent
     #      *event)
@@ -1386,8 +1358,7 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, event: Optional[QGraphicsSceneDragDropEvent]) -> None:
+  def dropEvent(self, event: QGraphicsSceneDragDropEvent) -> None:
     """
     Calls Qt's 'void QGraphicsTextItem::dropEvent(QGraphicsSceneDragDropEvent
     *event)'.
@@ -1397,9 +1368,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::dropEvent(QGraphicsSceneDragDropEvent *event)
     ritual = (
@@ -1412,8 +1382,7 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QInputMethodEvent)
-  @overload(NoneType)
-  def inputMethodEvent(self, event: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, event: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QGraphicsTextItem::inputMethodEvent(QInputMethodEvent
     *event)'.
@@ -1424,9 +1393,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QInputMethodEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QInputMethodEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::inputMethodEvent(QInputMethodEvent *event)
     ritual = (
@@ -1439,10 +1407,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHoverEvent)
-  @overload(NoneType)
   def hoverEnterEvent(
       self,
-      event: Optional[QGraphicsSceneHoverEvent],
+      event: QGraphicsSceneHoverEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1454,9 +1421,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHoverEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHoverEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::hoverEnterEvent(QGraphicsSceneHoverEvent
     #      *event)
@@ -1470,10 +1436,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHoverEvent)
-  @overload(NoneType)
   def hoverMoveEvent(
       self,
-      event: Optional[QGraphicsSceneHoverEvent],
+      event: QGraphicsSceneHoverEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1485,9 +1450,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHoverEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHoverEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::hoverMoveEvent(QGraphicsSceneHoverEvent
     #      *event)
@@ -1501,10 +1465,9 @@ class QGraphicsTextItem(QGraphicsObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHoverEvent)
-  @overload(NoneType)
   def hoverLeaveEvent(
       self,
-      event: Optional[QGraphicsSceneHoverEvent],
+      event: QGraphicsSceneHoverEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1516,9 +1479,8 @@ class QGraphicsTextItem(QGraphicsObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHoverEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHoverEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsTextItem::hoverLeaveEvent(QGraphicsSceneHoverEvent
     #      *event)

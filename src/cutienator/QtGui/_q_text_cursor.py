@@ -41,10 +41,6 @@ else:
   QTextImageFormat = WAIT['QTextImageFormat']
   QTextTableFormat = WAIT['QTextTableFormat']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QTextCursor(CuteMixin, metaclass=MetaCute):
   """
@@ -100,9 +96,10 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QTextCursor back gives a copy the ritual made for
     Python, in a new cute QTextCursor.
   """
@@ -900,8 +897,7 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QTextDocument)
-  @overload(NoneType)
-  def __init__(self, document: Optional[QTextDocument]) -> None:
+  def __init__(self, document: QTextDocument) -> None:
     """
     Calls Qt's 'QTextCursor::QTextCursor(QTextDocument *document)' at once,
     as C++ does: Qt reads what it is handed as it is now.
@@ -911,10 +907,10 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    document : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    document : QTextDocument
+      Passed on as the address of its C++ object. Qt goes on reading it, so
+      the object made holds it for as long as it lives itself; the program
+      may let go of it.
     """
     #  QTextCursor::QTextCursor(QTextDocument *document)
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(

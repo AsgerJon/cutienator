@@ -82,9 +82,10 @@ class QAbstractSlider(QWidget):
     Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAbstractSlider.
   - Qt tells when it has removed the C++ QAbstractSlider. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -781,8 +782,7 @@ class QAbstractSlider(QWidget):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QAbstractSlider::event(QEvent *e)'.
 
@@ -791,9 +791,8 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QAbstractSlider::event(QEvent *e)
     ritual = 'ritual_ZN15QAbstractSlider5eventEP6QEvent'
@@ -822,8 +821,7 @@ class QAbstractSlider(QWidget):
     self.uglySide.call(ritual, change.value)
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, ev: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, ev: QKeyEvent) -> None:
     """
     Calls Qt's 'void QAbstractSlider::keyPressEvent(QKeyEvent *ev)'.
 
@@ -832,9 +830,8 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    ev : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractSlider::keyPressEvent(QKeyEvent *ev)
     ritual = 'ritual_ZN15QAbstractSlider13keyPressEventEP9QKeyEvent'
@@ -858,14 +855,14 @@ class QAbstractSlider(QWidget):
       object.
     """
     #  void QAbstractSlider::timerEvent(QTimerEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN15QAbstractSlider10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QAbstractSlider10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, e: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, e: QWheelEvent) -> None:
     """
     Calls Qt's 'void QAbstractSlider::wheelEvent(QWheelEvent *e)'.
 
@@ -874,9 +871,8 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    e : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractSlider::wheelEvent(QWheelEvent *e)
     ritual = 'ritual_ZN15QAbstractSlider10wheelEventEP11QWheelEvent'
@@ -885,8 +881,7 @@ class QAbstractSlider(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, e: Optional[QEvent]) -> None:
+  def changeEvent(self, e: QEvent) -> None:
     """
     Calls Qt's 'void QAbstractSlider::changeEvent(QEvent *e)'.
 
@@ -895,9 +890,8 @@ class QAbstractSlider(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractSlider::changeEvent(QEvent *e)
     ritual = 'ritual_ZN15QAbstractSlider11changeEventEP6QEvent'

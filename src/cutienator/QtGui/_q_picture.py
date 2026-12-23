@@ -36,10 +36,6 @@ else:
   QPainter = WAIT['QPainter']
   QRect = WAIT['QRect']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QPicture(QPaintDevice):
   """
@@ -89,9 +85,10 @@ class QPicture(QPaintDevice):
   - The C++ QPicture is created at the first use, not by 'QPicture(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QPicture back gives a copy the ritual made for
     Python, in a new cute QPicture.
   - Each name of Qt's QPicture that has no cute function yet, 'data_ptr',
@@ -448,8 +445,7 @@ class QPicture(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPainter)
-  @overload(NoneType)
-  def play(self, p: Optional[QPainter]) -> bool:
+  def play(self, p: QPainter) -> bool:
     """
     Calls Qt's 'bool QPicture::play(QPainter *p)'.
 
@@ -458,9 +454,8 @@ class QPicture(QPaintDevice):
     Parameters
     ----------
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
     """
     #  bool QPicture::play(QPainter *p)
     return self.uglySide.call(
@@ -468,8 +463,7 @@ class QPicture(QPaintDevice):
     )
 
   @overload(QIODevice)
-  @overload(NoneType)
-  def load(self, dev: Optional[QIODevice]) -> bool:
+  def load(self, dev: QIODevice) -> bool:
     """
     Calls Qt's 'bool QPicture::load(QIODevice *dev)'.
 
@@ -478,9 +472,9 @@ class QPicture(QPaintDevice):
     Parameters
     ----------
 
-    dev : Optional[QIODevice]
+    dev : QIODevice
       Passed on as the address of its C++ object, which Qt reads for the call
-      alone: it stays Python's own. None is passed on as no object.
+      alone: it stays Python's own.
 
     Raises
     ------
@@ -520,8 +514,7 @@ class QPicture(QPaintDevice):
     return self.uglySide.call('ritual_ZN8QPicture4loadERK7QString', fileName)
 
   @overload(QIODevice)
-  @overload(NoneType)
-  def save(self, dev: Optional[QIODevice]) -> bool:
+  def save(self, dev: QIODevice) -> bool:
     """
     Calls Qt's 'bool QPicture::save(QIODevice *dev)'.
 
@@ -530,9 +523,9 @@ class QPicture(QPaintDevice):
     Parameters
     ----------
 
-    dev : Optional[QIODevice]
+    dev : QIODevice
       Passed on as the address of its C++ object, which Qt writes into for
-      the call alone: it stays Python's own. None is passed on as no object.
+      the call alone: it stays Python's own.
     """
     #  bool QPicture::save(QIODevice *dev)
     return self.uglySide.call(

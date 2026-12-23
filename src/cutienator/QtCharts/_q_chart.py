@@ -4,7 +4,9 @@ QChart binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qchart.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qchart.h, Qt 6.12.0. Changes made here are lost, save '__init__',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -96,9 +98,10 @@ class QChart(QGraphicsWidget):
     then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QChart.
   - Qt tells when it has removed the C++ QChart. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -685,14 +688,11 @@ class QChart(QGraphicsWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstractAxis)
-  @overload(NoneType)
   @overload(QAbstractAxis, QAbstractSeries)
   @overload(QAbstractAxis, NoneType)
-  @overload(NoneType, QAbstractSeries)
-  @overload(NoneType, NoneType)
   def setAxisX(
       self,
-      axis: Optional[QAbstractAxis],
+      axis: QAbstractAxis,
       series: Optional[QAbstractSeries] = None,
   ) -> None:
     """
@@ -704,9 +704,8 @@ class QChart(QGraphicsWidget):
     Parameters
     ----------
 
-    axis : Optional[QAbstractAxis]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    axis : QAbstractAxis
+      Passed on as the address of its C++ object.
 
     series : Optional[QAbstractSeries]
       Passed on as the address of its C++ object. None is passed on as no
@@ -719,14 +718,11 @@ class QChart(QGraphicsWidget):
     )
 
   @overload(QAbstractAxis)
-  @overload(NoneType)
   @overload(QAbstractAxis, QAbstractSeries)
   @overload(QAbstractAxis, NoneType)
-  @overload(NoneType, QAbstractSeries)
-  @overload(NoneType, NoneType)
   def setAxisY(
       self,
-      axis: Optional[QAbstractAxis],
+      axis: QAbstractAxis,
       series: Optional[QAbstractSeries] = None,
   ) -> None:
     """
@@ -738,9 +734,8 @@ class QChart(QGraphicsWidget):
     Parameters
     ----------
 
-    axis : Optional[QAbstractAxis]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    axis : QAbstractAxis
+      Passed on as the address of its C++ object.
 
     series : Optional[QAbstractSeries]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1181,6 +1176,11 @@ class QChart(QGraphicsWidget):
     """
     #  QChart::QChart(QChart::ChartType type, QGraphicsItem *parent,
     #      Qt::WindowFlags wFlags)
+    if type is QChart.ChartType.ChartTypeUndefined:
+      #  By hand on 2026-12-23 (the ledger's P246).
+      infoSpec = """A QChart is made as a cartesian or a polar one: Qt has
+      nothing to draw another by."""
+      raise ValueError(' '.join(infoSpec.split()))
     self._noteCreation(QChart, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN6QChartC1ENS_9ChartTypeEP13QGraphicsItem6QFlagsIN2Qt10Win'
@@ -1209,8 +1209,7 @@ class QChart(QGraphicsWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstractSeries)
-  @overload(NoneType)
-  def addSeries(self, series: Optional[QAbstractSeries]) -> None:
+  def addSeries(self, series: QAbstractSeries) -> None:
     """
     Calls Qt's 'void QChart::addSeries(QAbstractSeries *series)'.
 
@@ -1219,9 +1218,8 @@ class QChart(QGraphicsWidget):
     Parameters
     ----------
 
-    series : Optional[QAbstractSeries]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    series : QAbstractSeries
+      Passed on as the address of its C++ object.
     """
     #  void QChart::addSeries(QAbstractSeries *series)
     self.uglySide.call(
@@ -1260,10 +1258,9 @@ class QChart(QGraphicsWidget):
     self.uglySide.call('ritual_ZN6QChart15removeAllSeriesEv')
 
   @overload(QAbstractAxis, Qt.Alignment)
-  @overload(NoneType, Qt.Alignment)
   def addAxis(
       self,
-      axis: Optional[QAbstractAxis],
+      axis: QAbstractAxis,
       alignment: Qt.Alignment,
   ) -> None:
     """
@@ -1275,9 +1272,8 @@ class QChart(QGraphicsWidget):
     Parameters
     ----------
 
-    axis : Optional[QAbstractAxis]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    axis : QAbstractAxis
+      Passed on as the address of its C++ object.
 
     alignment : Qt.Alignment
       Passed on as its number.

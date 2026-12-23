@@ -109,9 +109,10 @@ class QWebEngineView(QWidget):
     'QWebEngineView(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWebEngineView.
   - Qt tells when it has removed the C++ QWebEngineView. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -1313,8 +1314,7 @@ class QWebEngineView(QWidget):
     return QWebEngineView._cuteAt(address)
 
   @overload(QContextMenuEvent)
-  @overload(NoneType)
-  def contextMenuEvent(self, event: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, event: QContextMenuEvent) -> None:
     """
     Calls Qt's 'void QWebEngineView::contextMenuEvent(QContextMenuEvent
     *a0)'.
@@ -1325,9 +1325,8 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    event : Optional[QContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWebEngineView::contextMenuEvent(QContextMenuEvent *a0)
     ritual = (
@@ -1339,8 +1338,7 @@ class QWebEngineView(QWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, ev: Optional[QEvent]) -> bool:
+  def event(self, ev: QEvent) -> bool:
     """
     Calls Qt's 'bool QWebEngineView::event(QEvent *a0)'.
 
@@ -1349,9 +1347,8 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    ev : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QWebEngineView::event(QEvent *a0)
     ritual = 'ritual_ZN14QWebEngineView5eventEP6QEvent'
@@ -1375,6 +1372,7 @@ class QWebEngineView(QWidget):
       object.
     """
     #  void QWebEngineView::showEvent(QShowEvent *a0)
+    self._needEvent(event)
     ritual = 'ritual_ZN14QWebEngineView9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWebEngineView9showEventEP10QShowEvent'
@@ -1396,14 +1394,14 @@ class QWebEngineView(QWidget):
       object.
     """
     #  void QWebEngineView::hideEvent(QHideEvent *a0)
+    self._needEvent(event)
     ritual = 'ritual_ZN14QWebEngineView9hideEventEP10QHideEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWebEngineView9hideEventEP10QHideEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QCloseEvent)
-  @overload(NoneType)
-  def closeEvent(self, event: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, event: QCloseEvent) -> None:
     """
     Calls Qt's 'void QWebEngineView::closeEvent(QCloseEvent *a0)'.
 
@@ -1412,9 +1410,8 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    event : Optional[QCloseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QCloseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWebEngineView::closeEvent(QCloseEvent *a0)
     ritual = 'ritual_ZN14QWebEngineView10closeEventEP11QCloseEvent'
@@ -1423,8 +1420,7 @@ class QWebEngineView(QWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragEnterEvent)
-  @overload(NoneType)
-  def dragEnterEvent(self, e: Optional[QDragEnterEvent]) -> None:
+  def dragEnterEvent(self, e: QDragEnterEvent) -> None:
     """
     Calls Qt's 'void QWebEngineView::dragEnterEvent(QDragEnterEvent *e)'.
 
@@ -1433,9 +1429,8 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDragEnterEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragEnterEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWebEngineView::dragEnterEvent(QDragEnterEvent *e)
     ritual = 'ritual_ZN14QWebEngineView14dragEnterEventEP15QDragEnterEvent'
@@ -1445,8 +1440,7 @@ class QWebEngineView(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragLeaveEvent)
-  @overload(NoneType)
-  def dragLeaveEvent(self, e: Optional[QDragLeaveEvent]) -> None:
+  def dragLeaveEvent(self, e: QDragLeaveEvent) -> None:
     """
     Calls Qt's 'void QWebEngineView::dragLeaveEvent(QDragLeaveEvent *e)'.
 
@@ -1455,9 +1449,8 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDragLeaveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragLeaveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWebEngineView::dragLeaveEvent(QDragLeaveEvent *e)
     ritual = 'ritual_ZN14QWebEngineView14dragLeaveEventEP15QDragLeaveEvent'
@@ -1467,8 +1460,7 @@ class QWebEngineView(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragMoveEvent)
-  @overload(NoneType)
-  def dragMoveEvent(self, e: Optional[QDragMoveEvent]) -> None:
+  def dragMoveEvent(self, e: QDragMoveEvent) -> None:
     """
     Calls Qt's 'void QWebEngineView::dragMoveEvent(QDragMoveEvent *e)'.
 
@@ -1477,9 +1469,8 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDragMoveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragMoveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWebEngineView::dragMoveEvent(QDragMoveEvent *e)
     ritual = 'ritual_ZN14QWebEngineView13dragMoveEventEP14QDragMoveEvent'
@@ -1489,8 +1480,7 @@ class QWebEngineView(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, e: Optional[QDropEvent]) -> None:
+  def dropEvent(self, e: QDropEvent) -> None:
     """
     Calls Qt's 'void QWebEngineView::dropEvent(QDropEvent *e)'.
 
@@ -1499,9 +1489,8 @@ class QWebEngineView(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWebEngineView::dropEvent(QDropEvent *e)
     ritual = 'ritual_ZN14QWebEngineView9dropEventEP10QDropEvent'

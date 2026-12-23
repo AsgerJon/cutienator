@@ -80,9 +80,10 @@ class QDockWidget(QWidget):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QDockWidget.
   - Qt tells when it has removed the C++ QDockWidget. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -685,8 +686,7 @@ class QDockWidget(QWidget):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, event: Optional[QEvent]) -> None:
+  def changeEvent(self, event: QEvent) -> None:
     """
     Calls Qt's 'void QDockWidget::changeEvent(QEvent *event)'.
 
@@ -695,9 +695,8 @@ class QDockWidget(QWidget):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QDockWidget::changeEvent(QEvent *event)
     ritual = 'ritual_ZN11QDockWidget11changeEventEP6QEvent'
@@ -706,8 +705,7 @@ class QDockWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QCloseEvent)
-  @overload(NoneType)
-  def closeEvent(self, event: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, event: QCloseEvent) -> None:
     """
     Calls Qt's 'void QDockWidget::closeEvent(QCloseEvent *event)'.
 
@@ -716,9 +714,8 @@ class QDockWidget(QWidget):
     Parameters
     ----------
 
-    event : Optional[QCloseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QCloseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QDockWidget::closeEvent(QCloseEvent *event)
     ritual = 'ritual_ZN11QDockWidget10closeEventEP11QCloseEvent'
@@ -748,8 +745,7 @@ class QDockWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QDockWidget::event(QEvent *event)'.
 
@@ -758,9 +754,8 @@ class QDockWidget(QWidget):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QDockWidget::event(QEvent *event)
     ritual = 'ritual_ZN11QDockWidget5eventEP6QEvent'

@@ -1344,12 +1344,23 @@ void ritual_ZN9QComboBox11setEditableEb(QComboBox *self, bool editable) {
   self->setEditable(editable);
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): a
+//  box whose field goes can be written in no more.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
 //  void QComboBox::setLineEdit(QLineEdit *edit)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN9QComboBox11setLineEditEP9QLineEdit(
     QComboBox *self,
     QLineEdit *edit) {
   self->setLineEdit(edit);
+  cuteBeforeRemoval(edit, self, [self, edit] {
+    if (self->lineEdit() == edit)
+      self->setEditable(false);
+    return false;
+  });
 }
 
 //  QLineEdit *QComboBox::lineEdit() const

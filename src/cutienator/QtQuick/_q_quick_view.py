@@ -86,9 +86,10 @@ class QQuickView(QQuickWindow):
     it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QQuickView.
   - Qt tells when it has removed the C++ QQuickView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -709,6 +710,7 @@ class QQuickView(QQuickWindow):
       object.
     """
     #  void QQuickView::resizeEvent(QResizeEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN10QQuickView11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QQuickView11resizeEventEP12QResizeEvent'
@@ -736,8 +738,7 @@ class QQuickView(QQuickWindow):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QQuickView::keyPressEvent(QKeyEvent *a0)'.
 
@@ -746,9 +747,8 @@ class QQuickView(QQuickWindow):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickView::keyPressEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN10QQuickView13keyPressEventEP9QKeyEvent'
@@ -757,8 +757,7 @@ class QQuickView(QQuickWindow):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QQuickView::keyReleaseEvent(QKeyEvent *a0)'.
 
@@ -767,9 +766,8 @@ class QQuickView(QQuickWindow):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickView::keyReleaseEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN10QQuickView15keyReleaseEventEP9QKeyEvent'
@@ -778,8 +776,7 @@ class QQuickView(QQuickWindow):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QQuickView::mousePressEvent(QMouseEvent *a0)'.
 
@@ -788,9 +785,8 @@ class QQuickView(QQuickWindow):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickView::mousePressEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN10QQuickView15mousePressEventEP11QMouseEvent'
@@ -799,8 +795,7 @@ class QQuickView(QQuickWindow):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QQuickView::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -809,9 +804,8 @@ class QQuickView(QQuickWindow):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickView::mouseReleaseEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN10QQuickView17mouseReleaseEventEP11QMouseEvent'
@@ -820,8 +814,7 @@ class QQuickView(QQuickWindow):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QQuickView::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -830,9 +823,8 @@ class QQuickView(QQuickWindow):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QQuickView::mouseMoveEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN10QQuickView14mouseMoveEventEP11QMouseEvent'

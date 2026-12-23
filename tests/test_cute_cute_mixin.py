@@ -693,6 +693,7 @@ class TestCuteCuteMixin(BaseTest):
     until Qt removes the C++ object."""
     self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
     self.calls.answers[Ugly.__parent_ritual__] = self._address()
+    self.calls.answers['ritual_cute_is_object'] = True
     with mock.patch.object(Ugly, '__kept_uglies__', dict()):
       cute = self._made(_Watched)
       ugly = cute.uglySide
@@ -1799,7 +1800,8 @@ class TestCuteCuteMixin(BaseTest):
 
   def test_a_new_object_around_an_address(self) -> None:
     """A new object of the class, its '__init__' not run, standing for
-    the address; a QObject is of its real class and watched."""
+    the address; a QObject is of its real class and watched, and None where
+    there is none any more."""
     at = self._address()
     anew = _Base._cuteAnew(at)
     self.assertIs(type(anew), _Base)
@@ -1807,6 +1809,9 @@ class TestCuteCuteMixin(BaseTest):
     self.assertIs(anew.uglySide.isWatched(), False)
     self._metaChain('RealWatched')
     self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
+    self.calls.answers['ritual_cute_is_object'] = False
+    self.assertIsNone(_Watched._cuteAnew(self._address()))
+    self.calls.answers['ritual_cute_is_object'] = True
     with mock.patch.object(Rituals, 'getComponents',
                            return_value=('QtFake',)):
       watched = _Watched._cuteAnew(self._address())

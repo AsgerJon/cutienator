@@ -75,9 +75,10 @@ class QPropertyAnimation(QVariantAnimation):
     'QPropertyAnimation(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QPropertyAnimation.
   - Qt tells when it has removed the C++ QPropertyAnimation. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -375,8 +376,7 @@ class QPropertyAnimation(QVariantAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QPropertyAnimation::event(QEvent *event)'.
 
@@ -385,9 +385,8 @@ class QPropertyAnimation(QVariantAnimation):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QPropertyAnimation::event(QEvent *event)
     ritual = 'ritual_ZN18QPropertyAnimation5eventEP6QEvent'

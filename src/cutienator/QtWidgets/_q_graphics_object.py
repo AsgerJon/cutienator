@@ -74,9 +74,10 @@ class QGraphicsObject(QObject, QGraphicsItem):
     Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGraphicsObject.
   - Qt tells when it has removed the C++ QGraphicsObject. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -422,8 +423,7 @@ class QGraphicsObject(QObject, QGraphicsItem):
     self.uglySide.call('ritual_ZN15QGraphicsObject13heightChangedEv')
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, ev: Optional[QEvent]) -> bool:
+  def event(self, ev: QEvent) -> bool:
     """
     Calls Qt's 'bool QGraphicsObject::event(QEvent *ev)'.
 
@@ -432,9 +432,8 @@ class QGraphicsObject(QObject, QGraphicsItem):
     Parameters
     ----------
 
-    ev : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsObject::event(QEvent *ev)
     ritual = 'ritual_ZN15QGraphicsObject5eventEP6QEvent'

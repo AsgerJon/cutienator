@@ -74,9 +74,10 @@ class QRadioButton(QAbstractButton):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QRadioButton.
   - Qt tells when it has removed the C++ QRadioButton. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -333,8 +334,7 @@ class QRadioButton(QAbstractButton):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QRadioButton::event(QEvent *e)'.
 
@@ -343,9 +343,8 @@ class QRadioButton(QAbstractButton):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QRadioButton::event(QEvent *e)
     ritual = 'ritual_ZN12QRadioButton5eventEP6QEvent'
@@ -375,8 +374,7 @@ class QRadioButton(QAbstractButton):
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QRadioButton::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -385,9 +383,8 @@ class QRadioButton(QAbstractButton):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QRadioButton::mouseMoveEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN12QRadioButton14mouseMoveEventEP11QMouseEvent'

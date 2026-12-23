@@ -12,8 +12,8 @@ from worktoy.waitaminute import MissingVariable, TypeException
 
 from . import RitualGenerator
 from .class_tables import (
-    BINARY_OPERATORS, CTYPES_NUMBERS, IN_PLACE_OPERATORS, PYTHON_NUMBERS,
-    UNARY_OPERATORS)
+    BINARY_OPERATORS, CTYPES_NUMBERS, IN_PLACE_OPERATORS, NEVER_NONE,
+    PYTHON_NUMBERS, QUIET_EVENTS, TAKES_NO_EVENT, UNARY_OPERATORS)
 from .ritual_experts import NumberExpert, ValueExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -365,12 +365,18 @@ class FunctionPlan:
       if default is None:
         break
       parameter['default'] = default
+    shown = [p for p in parameters if not p.get('hidden')]
     for parameter in parameters:
       #  C++ lets nothing be given wherever an address is taken; a
       #  reference always names an object.
       if parameter['kind'] in ('address', 'chars') and not parameter.get(
           'reference'):
-        parameter['nullable'] = True
+        place = shown.index(parameter) if parameter in shown else -1
+        never = self.isNeverNone(plan, place, parameter)
+        #  Of these events None is refused inside, where it is.
+        parameter['needed'] = never and plan['name'] in QUIET_EVENTS
+        parameter['neverNone'] = never and not parameter['needed']
+        parameter['nullable'] = not parameter['neverNone']
       elif (parameter['default'] or dict()).get('null'):
         #  Text Qt fills in as a null QString: None stands for it, and
         #  only where it is left out; no signature takes None for it.
@@ -382,6 +388,37 @@ class FunctionPlan:
         parameters=parameters, gives=gives, operator=operator,
         selfPassed=selfPassed, inPlace=plan.get('inPlace', False),
     )
+
+  @staticmethod
+  def isNeverNone(plan: Record, place: int, parameter: Record) -> bool:
+    """
+    Says whether an argument C++ takes by its address is never None, as Qt
+    reads through it without a look: what 'never_none.txt' names, an event,
+    and a QPainter. One that Qt itself fills in may be None as there (the
+    ledger's P244).
+
+    Parameters
+    ----------
+
+    plan : Record
+      The plan of the ritual.
+
+    place : int
+      Which of the arguments a program hands over it is, from 0 on.
+
+    parameter : Record
+      What 'findFunction' knows of it so far.
+    """
+    if parameter['default'] is not None:
+      return False
+    symbol = re.sub('^ritual_(?:own_)?', '', plan.get('ritualName') or '')
+    named = '%s::%s' % (plan.get('className', ''), plan['name'])
+    if place in NEVER_NONE.get(symbol, NEVER_NONE.get(named, ())):
+      return True
+    if plan['name'] in TAKES_NO_EVENT or plan['name'] in QUIET_EVENTS:
+      return False
+    holder = (parameter.get('holder') or '').rpartition('.')[2]
+    return holder == 'QPainter' or holder.endswith('Event')
 
   @staticmethod
   def _isSizeOf(argument: Record) -> bool:

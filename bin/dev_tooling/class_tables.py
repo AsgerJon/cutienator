@@ -5,6 +5,56 @@ every class, kept apart from the generators that read it, as
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import os
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Dict, Tuple
+
+
+def readNeverNone(neverNoneFile: str) -> Dict[str, Tuple[int, ...]]:
+  """
+  Gives which arguments of which functions of Qt are never None, by the name
+  of the function: 'never_none.txt' beside this file says how it is written
+  and where it comes from (the ledger's P244).
+
+  Parameters
+  ----------
+
+  neverNoneFile : str
+    Where such a file is.
+  """
+  out = dict()  # type: Dict[str, Tuple[int, ...]]
+  with open(neverNoneFile, 'r', encoding='utf-8') as file:
+    for line in file:
+      if line.startswith('#') or not line.strip():
+        continue
+      name, places = line.split()
+      out[name] = (*(int(place) for place in places.split(',')),)
+  return out
+
+
+NEVER_NONE = readNeverNone(
+    os.path.join(os.path.dirname(__file__), 'never_none.txt'))
+
+#  The functions that take an event or a QPainter, and are handed None by Qt
+#  itself, or do nothing with it: a class of a program that writes one hands
+#  it on with 'super()'.
+TAKES_NO_EVENT = frozenset((
+    'edit', 'grabChanged', 'textRectangle', 'seatFor', 'isOwner', 'onEntry',
+    'onExit', 'onTransition', 'beginSelectTransitions',
+    'endSelectTransitions', 'beginMicrostep', 'endMicrostep',
+    'beginMacrostep', 'endMacrostep'))
+
+#  The functions for an event most classes of Qt have nothing to do in:
+#  'self.resizeEvent(None)' lays out what a widget has. None is taken there,
+#  and a class whose function of Qt reads the event, as 'never_none.txt'
+#  says, refuses it by 'CuteMixin._needEvent'.
+QUIET_EVENTS = frozenset((
+    'resizeEvent', 'moveEvent', 'showEvent', 'hideEvent', 'enterEvent',
+    'leaveEvent', 'actionEvent', 'customEvent', 'childEvent', 'paintEvent',
+    'timerEvent', 'focusInEvent', 'focusOutEvent'))
+
 #  The name Python has for each operator of C++ that takes two: the one
 #  asked of what stands on the left, and the one asked of what stands on
 #  the right when the left has said it cannot. For a comparison the

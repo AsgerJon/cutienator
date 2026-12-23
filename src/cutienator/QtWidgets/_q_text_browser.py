@@ -84,9 +84,10 @@ class QTextBrowser(QTextEdit):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QTextBrowser.
   - Qt tells when it has removed the C++ QTextBrowser. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -726,8 +727,7 @@ class QTextBrowser(QTextEdit):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QTextBrowser::event(QEvent *e)'.
 
@@ -736,9 +736,8 @@ class QTextBrowser(QTextEdit):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QTextBrowser::event(QEvent *e)
     ritual = 'ritual_ZN12QTextBrowser5eventEP6QEvent'
@@ -747,8 +746,7 @@ class QTextBrowser(QTextEdit):
     return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, ev: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, ev: QKeyEvent) -> None:
     """
     Calls Qt's 'void QTextBrowser::keyPressEvent(QKeyEvent *ev)'.
 
@@ -757,9 +755,8 @@ class QTextBrowser(QTextEdit):
     Parameters
     ----------
 
-    ev : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextBrowser::keyPressEvent(QKeyEvent *ev)
     ritual = 'ritual_ZN12QTextBrowser13keyPressEventEP9QKeyEvent'
@@ -768,8 +765,7 @@ class QTextBrowser(QTextEdit):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTextBrowser::mouseMoveEvent(QMouseEvent *ev)'.
 
@@ -778,9 +774,8 @@ class QTextBrowser(QTextEdit):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextBrowser::mouseMoveEvent(QMouseEvent *ev)
     ritual = 'ritual_ZN12QTextBrowser14mouseMoveEventEP11QMouseEvent'
@@ -789,8 +784,7 @@ class QTextBrowser(QTextEdit):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTextBrowser::mousePressEvent(QMouseEvent *ev)'.
 
@@ -799,9 +793,8 @@ class QTextBrowser(QTextEdit):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextBrowser::mousePressEvent(QMouseEvent *ev)
     ritual = 'ritual_ZN12QTextBrowser15mousePressEventEP11QMouseEvent'
@@ -810,8 +803,7 @@ class QTextBrowser(QTextEdit):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTextBrowser::mouseReleaseEvent(QMouseEvent *ev)'.
 
@@ -821,9 +813,8 @@ class QTextBrowser(QTextEdit):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextBrowser::mouseReleaseEvent(QMouseEvent *ev)
     ritual = 'ritual_ZN12QTextBrowser17mouseReleaseEventEP11QMouseEvent'
@@ -848,6 +839,7 @@ class QTextBrowser(QTextEdit):
       object.
     """
     #  void QTextBrowser::focusOutEvent(QFocusEvent *ev)
+    self._needEvent(ev)
     ritual = 'ritual_ZN12QTextBrowser13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QTextBrowser13focusOutEventEP11QFocusEvent'
@@ -889,6 +881,7 @@ class QTextBrowser(QTextEdit):
       object.
     """
     #  void QTextBrowser::paintEvent(QPaintEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN12QTextBrowser10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QTextBrowser10paintEventEP11QPaintEvent'

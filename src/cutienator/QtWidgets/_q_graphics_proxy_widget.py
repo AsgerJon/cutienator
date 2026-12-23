@@ -103,9 +103,10 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     'QGraphicsProxyWidget(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGraphicsProxyWidget.
   - Qt tells when it has removed the C++ QGraphicsProxyWidget. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -502,13 +503,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
   @overload(QPainter, QStyleOptionGraphicsItem, NoneType)
   @overload(QPainter, NoneType, QWidget)
   @overload(QPainter, NoneType, NoneType)
-  @overload(NoneType, QStyleOptionGraphicsItem, QWidget)
-  @overload(NoneType, QStyleOptionGraphicsItem, NoneType)
-  @overload(NoneType, NoneType, QWidget)
-  @overload(NoneType, NoneType, NoneType)
   def paint(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       option: Optional[QStyleOptionGraphicsItem],
       widget: Optional[QWidget],
   ) -> None:
@@ -521,9 +518,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     option : Optional[QStyleOptionGraphicsItem]
       Passed on as the address of its C++ object. None is passed on as no
@@ -549,10 +545,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     )
 
   @overload(QWidget)
-  @overload(NoneType)
   def createProxyForChildWidget(
       self,
-      child: Optional[QWidget],
+      child: QWidget,
   ) -> Optional[QGraphicsProxyWidget]:
     """
     Calls Qt's 'QGraphicsProxyWidget
@@ -564,9 +559,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    child : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    child : QWidget
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -627,8 +621,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     return QVariant._cuteOwning(address)
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QGraphicsProxyWidget::event(QEvent *event)'.
 
@@ -637,9 +630,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsProxyWidget::event(QEvent *event)
     ritual = 'ritual_ZN20QGraphicsProxyWidget5eventEP6QEvent'
@@ -648,13 +640,10 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
-  @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
-      object: Optional[QObject],
-      event: Optional[QEvent],
+      object: QObject,
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QGraphicsProxyWidget::eventFilter(QObject *object,
@@ -666,13 +655,11 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    object : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    object : QObject
+      Passed on as the address of its C++ object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsProxyWidget::eventFilter(QObject *object, QEvent *event)
     ritual = 'ritual_ZN20QGraphicsProxyWidget11eventFilterEP7QObjectP6QEvent'
@@ -729,10 +716,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneContextMenuEvent)
-  @overload(NoneType)
   def contextMenuEvent(
       self,
-      event: Optional[QGraphicsSceneContextMenuEvent],
+      event: QGraphicsSceneContextMenuEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -745,9 +731,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::contextMenuEvent(
     #      QGraphicsSceneContextMenuEvent *event)
@@ -761,10 +746,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragEnterEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -777,9 +761,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::dragEnterEvent(QGraphicsSceneDragDropEvent
     #      *event)
@@ -793,10 +776,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragLeaveEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -809,9 +791,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::dragLeaveEvent(QGraphicsSceneDragDropEvent
     #      *event)
@@ -825,10 +806,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragMoveEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -840,9 +820,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::dragMoveEvent(QGraphicsSceneDragDropEvent
     #      *event)
@@ -856,8 +835,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, event: Optional[QGraphicsSceneDragDropEvent]) -> None:
+  def dropEvent(self, event: QGraphicsSceneDragDropEvent) -> None:
     """
     Calls Qt's 'void
     QGraphicsProxyWidget::dropEvent(QGraphicsSceneDragDropEvent *event)'.
@@ -868,9 +846,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::dropEvent(QGraphicsSceneDragDropEvent
     #      *event)
@@ -884,10 +861,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHoverEvent)
-  @overload(NoneType)
   def hoverEnterEvent(
       self,
-      event: Optional[QGraphicsSceneHoverEvent],
+      event: QGraphicsSceneHoverEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -899,9 +875,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHoverEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHoverEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::hoverEnterEvent(QGraphicsSceneHoverEvent
     #      *event)
@@ -915,10 +890,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHoverEvent)
-  @overload(NoneType)
   def hoverLeaveEvent(
       self,
-      event: Optional[QGraphicsSceneHoverEvent],
+      event: QGraphicsSceneHoverEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -930,9 +904,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHoverEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHoverEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::hoverLeaveEvent(QGraphicsSceneHoverEvent
     #      *event)
@@ -946,10 +919,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHoverEvent)
-  @overload(NoneType)
   def hoverMoveEvent(
       self,
-      event: Optional[QGraphicsSceneHoverEvent],
+      event: QGraphicsSceneHoverEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -961,9 +933,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHoverEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHoverEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::hoverMoveEvent(QGraphicsSceneHoverEvent
     #      *event)
@@ -977,8 +948,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def grabMouseEvent(self, event: Optional[QEvent]) -> None:
+  def grabMouseEvent(self, event: QEvent) -> None:
     """
     Calls Qt's 'void QGraphicsProxyWidget::grabMouseEvent(QEvent *event)'.
 
@@ -988,9 +958,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::grabMouseEvent(QEvent *event)
     ritual = 'ritual_ZN20QGraphicsProxyWidget14grabMouseEventEP6QEvent'
@@ -999,8 +968,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def ungrabMouseEvent(self, event: Optional[QEvent]) -> None:
+  def ungrabMouseEvent(self, event: QEvent) -> None:
     """
     Calls Qt's 'void QGraphicsProxyWidget::ungrabMouseEvent(QEvent *event)'.
 
@@ -1010,9 +978,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::ungrabMouseEvent(QEvent *event)
     ritual = 'ritual_ZN20QGraphicsProxyWidget16ungrabMouseEventEP6QEvent'
@@ -1022,10 +989,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseMoveEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1037,9 +1003,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::mouseMoveEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -1053,10 +1018,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mousePressEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1068,9 +1032,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::mousePressEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -1084,10 +1047,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseReleaseEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1100,9 +1062,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::mouseReleaseEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -1116,10 +1077,9 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseDoubleClickEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1132,9 +1092,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::mouseDoubleClickEvent(
     #      QGraphicsSceneMouseEvent *event)
@@ -1148,8 +1107,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, event: Optional[QGraphicsSceneWheelEvent]) -> None:
+  def wheelEvent(self, event: QGraphicsSceneWheelEvent) -> None:
     """
     Calls Qt's 'void
     QGraphicsProxyWidget::wheelEvent(QGraphicsSceneWheelEvent *event)'.
@@ -1160,9 +1118,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::wheelEvent(QGraphicsSceneWheelEvent *event)
     ritual = (
@@ -1175,8 +1132,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsProxyWidget::keyPressEvent(QKeyEvent *event)'.
 
@@ -1186,9 +1142,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::keyPressEvent(QKeyEvent *event)
     ritual = 'ritual_ZN20QGraphicsProxyWidget13keyPressEventEP9QKeyEvent'
@@ -1198,8 +1153,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsProxyWidget::keyReleaseEvent(QKeyEvent
     *event)'.
@@ -1210,9 +1164,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::keyReleaseEvent(QKeyEvent *event)
     ritual = 'ritual_ZN20QGraphicsProxyWidget15keyReleaseEventEP9QKeyEvent'
@@ -1238,6 +1191,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
       object.
     """
     #  void QGraphicsProxyWidget::focusInEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN20QGraphicsProxyWidget12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = (
@@ -1290,8 +1244,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     return self.uglySide.call(ritual, next)
 
   @overload(QInputMethodEvent)
-  @overload(NoneType)
-  def inputMethodEvent(self, event: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, event: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QGraphicsProxyWidget::inputMethodEvent(QInputMethodEvent
     *event)'.
@@ -1302,9 +1255,8 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     Parameters
     ----------
 
-    event : Optional[QInputMethodEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QInputMethodEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsProxyWidget::inputMethodEvent(QInputMethodEvent *event)
     ritual = (

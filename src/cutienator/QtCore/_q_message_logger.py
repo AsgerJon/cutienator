@@ -56,9 +56,10 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     'QMessageLogger(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QMessageLogger.
   - Qt's two forms of 'noDebug', which take any number of arguments, are
     written by hand as one function: 'logger.noDebug("text", ...)', with
@@ -139,8 +140,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     return QDebug._cuteOwning(address)
 
   @overload(int)
-  @overload(NoneType)
-  def debug(self, catFunc: Optional[int]) -> QDebug:
+  def debug(self, catFunc: int) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::debug(CategoryFunction catFunc)
     const'.
@@ -150,7 +150,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    catFunc : Optional[int]
+    catFunc : int
       The address of a 'const QLoggingCategory &(*)()', which no cute class
       stands for, as a number: an int, passed on as it is. None is passed on
       as no address.
@@ -216,8 +216,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     return QDebug._cuteOwning(address)
 
   @overload(int)
-  @overload(NoneType)
-  def info(self, catFunc: Optional[int]) -> QDebug:
+  def info(self, catFunc: int) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::info(CategoryFunction catFunc) const'.
 
@@ -226,7 +225,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    catFunc : Optional[int]
+    catFunc : int
       The address of a 'const QLoggingCategory &(*)()', which no cute class
       stands for, as a number: an int, passed on as it is. None is passed on
       as no address.
@@ -448,8 +447,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     return QDebug._cuteOwning(address)
 
   @overload(int)
-  @overload(NoneType)
-  def fatal(self, catFunc: Optional[int]) -> QDebug:
+  def fatal(self, catFunc: int) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::fatal(CategoryFunction catFunc)
     const'.
@@ -459,7 +457,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    catFunc : Optional[int]
+    catFunc : int
       The address of a 'const QLoggingCategory &(*)()', which no cute class
       stands for, as a number: an int, passed on as it is. None is passed on
       as no address.

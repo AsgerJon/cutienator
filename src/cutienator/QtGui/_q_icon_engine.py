@@ -35,10 +35,6 @@ else:
   QRect = WAIT['QRect']
   QSize = WAIT['QSize']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QIconEngine(CuteMixin, metaclass=MetaCute):
   """
@@ -74,9 +70,10 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QIconEngine.
   - A class of a program built on QIconEngine writes a function of
     '__virtual_functions__' in the shape of the cute function of its name.
@@ -710,11 +707,10 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPainter, QRect, QIcon.Mode, QIcon.State)
-  @overload(NoneType, QRect, QIcon.Mode, QIcon.State)
   @AbstractCute
   def paint(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRect,
       mode: QIcon.Mode,
       state: QIcon.State,
@@ -732,9 +728,8 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.

@@ -71,9 +71,10 @@ class QButtonGroup(QObject):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QButtonGroup.
   - Qt tells when it has removed the C++ QButtonGroup. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -375,12 +376,10 @@ class QButtonGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstractButton)
-  @overload(NoneType)
   @overload(QAbstractButton, int)
-  @overload(NoneType, int)
   def addButton(
       self,
-      button: Optional[QAbstractButton],
+      button: QAbstractButton,
       id: int = -1,
   ) -> None:
     """
@@ -391,9 +390,8 @@ class QButtonGroup(QObject):
     Parameters
     ----------
 
-    button : Optional[QAbstractButton]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    button : QAbstractButton
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
@@ -405,8 +403,7 @@ class QButtonGroup(QObject):
     )
 
   @overload(QAbstractButton)
-  @overload(NoneType)
-  def removeButton(self, button: Optional[QAbstractButton]) -> None:
+  def removeButton(self, button: QAbstractButton) -> None:
     """
     Calls Qt's 'void QButtonGroup::removeButton(QAbstractButton *a0)'.
 
@@ -415,9 +412,8 @@ class QButtonGroup(QObject):
     Parameters
     ----------
 
-    button : Optional[QAbstractButton]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    button : QAbstractButton
+      Passed on as the address of its C++ object.
     """
     #  void QButtonGroup::removeButton(QAbstractButton *a0)
     self.uglySide.call(

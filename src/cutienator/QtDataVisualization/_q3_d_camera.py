@@ -4,13 +4,16 @@ Q3DCamera binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDataVisualization/q3dcamera.h, Qt 6.12.0. Changes made here are lost.
+#  QtDataVisualization/q3dcamera.h, Qt 6.12.0. Changes made here are lost,
+#  save 'copyValuesFrom', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -574,6 +577,10 @@ class Q3DCamera(Q3DObject):
       change: the change is seen in the object.
     """
     #  void Q3DCamera::copyValuesFrom(const Q3DObject &source)
+    if not isinstance(source, Q3DCamera):
+      #  Qt reads it as one without a look: by hand on 2026-12-23 (the
+      #  ledger's P246).
+      raise TypeException('source', source, Q3DCamera)
     ritual = 'ritual_ZN9Q3DCamera14copyValuesFromERK9Q3DObject'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9Q3DCamera14copyValuesFromERK9Q3DObject'

@@ -68,9 +68,10 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
   - The C++ QQmlFile is created at the first use, not by 'QQmlFile(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QQmlFile.
   """
 
@@ -434,8 +435,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(QQmlEngine, str)
-  @overload(NoneType, str)
-  def __init__(self, engine: Optional[QQmlEngine], url: str) -> None:
+  def __init__(self, engine: QQmlEngine, url: str) -> None:
     """
     Calls Qt's 'QQmlFile::QQmlFile(QQmlEngine *engine, const QString &url)'
     at once, as C++ does: Qt reads what it is handed as it is now.
@@ -445,10 +445,10 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object. Qt goes on reading it, so
+      the object made holds it for as long as it lives itself; the program
+      may let go of it.
 
     url : str
       Passed on as it is: a QString is made of it for the call.
@@ -505,8 +505,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QQmlEngine, str)
-  @overload(NoneType, str)
-  def load(self, engine: Optional[QQmlEngine], url: str) -> None:
+  def load(self, engine: QQmlEngine, url: str) -> None:
     """
     Calls Qt's 'void QQmlFile::load(QQmlEngine *a0, const QString &a1)'.
 
@@ -515,9 +514,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object.
 
     url : str
       Passed on as it is: a QString is made of it for the call.

@@ -134,9 +134,10 @@ class QAbstractItemView(QAbstractScrollArea):
     as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAbstractItemView.
   - Qt tells when it has removed the C++ QAbstractItemView. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -1742,10 +1743,9 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(model))
 
   @overload(QItemSelectionModel)
-  @overload(NoneType)
   def setSelectionModel(
       self,
-      selectionModel: Optional[QItemSelectionModel],
+      selectionModel: QItemSelectionModel,
   ) -> None:
     """
     Calls Qt's 'void QAbstractItemView::setSelectionModel(QItemSelectionModel
@@ -1757,9 +1757,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    selectionModel : Optional[QItemSelectionModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    selectionModel : QItemSelectionModel
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::setSelectionModel(QItemSelectionModel
     #      *selectionModel)
@@ -3380,10 +3379,9 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, supportedActions.value)
 
   @overload(QStyleOptionViewItem)
-  @overload(NoneType)
   def initViewItemOption(
       self,
-      option: Optional[QStyleOptionViewItem],
+      option: QStyleOptionViewItem,
   ) -> None:
     """
     Calls Qt's 'void
@@ -3396,9 +3394,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    option : Optional[QStyleOptionViewItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionViewItem
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::initViewItemOption(QStyleOptionViewItem
     #      *option) const
@@ -3508,8 +3505,7 @@ class QAbstractItemView(QAbstractScrollArea):
     return self.uglySide.call(ritual, next)
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QAbstractItemView::event(QEvent *event)'.
 
@@ -3518,9 +3514,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QAbstractItemView::event(QEvent *event)
     ritual = 'ritual_ZN17QAbstractItemView5eventEP6QEvent'
@@ -3529,8 +3524,7 @@ class QAbstractItemView(QAbstractScrollArea):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def viewportEvent(self, event: Optional[QEvent]) -> bool:
+  def viewportEvent(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QAbstractItemView::viewportEvent(QEvent *event)'.
 
@@ -3540,9 +3534,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QAbstractItemView::viewportEvent(QEvent *event)
     ritual = 'ritual_ZN17QAbstractItemView13viewportEventEP6QEvent'
@@ -3551,8 +3544,7 @@ class QAbstractItemView(QAbstractScrollArea):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::mousePressEvent(QMouseEvent *event)'.
 
@@ -3562,9 +3554,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::mousePressEvent(QMouseEvent *event)
     ritual = 'ritual_ZN17QAbstractItemView15mousePressEventEP11QMouseEvent'
@@ -3574,8 +3565,7 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::mouseMoveEvent(QMouseEvent *event)'.
 
@@ -3585,9 +3575,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::mouseMoveEvent(QMouseEvent *event)
     ritual = 'ritual_ZN17QAbstractItemView14mouseMoveEventEP11QMouseEvent'
@@ -3597,8 +3586,7 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::mouseReleaseEvent(QMouseEvent
     *event)'.
@@ -3609,9 +3597,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::mouseReleaseEvent(QMouseEvent *event)
     ritual = 'ritual_ZN17QAbstractItemView17mouseReleaseEventEP11QMouseEvent'
@@ -3622,8 +3609,7 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::mouseDoubleClickEvent(QMouseEvent
     *event)'.
@@ -3634,9 +3620,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::mouseDoubleClickEvent(QMouseEvent *event)
     ritual = (
@@ -3648,8 +3633,7 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragEnterEvent)
-  @overload(NoneType)
-  def dragEnterEvent(self, event: Optional[QDragEnterEvent]) -> None:
+  def dragEnterEvent(self, event: QDragEnterEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::dragEnterEvent(QDragEnterEvent
     *event)'.
@@ -3660,9 +3644,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QDragEnterEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDragEnterEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::dragEnterEvent(QDragEnterEvent *event)
     ritual = (
@@ -3674,8 +3657,7 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragMoveEvent)
-  @overload(NoneType)
-  def dragMoveEvent(self, event: Optional[QDragMoveEvent]) -> None:
+  def dragMoveEvent(self, event: QDragMoveEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::dragMoveEvent(QDragMoveEvent
     *event)'.
@@ -3686,9 +3668,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QDragMoveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDragMoveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::dragMoveEvent(QDragMoveEvent *event)
     ritual = 'ritual_ZN17QAbstractItemView13dragMoveEventEP14QDragMoveEvent'
@@ -3699,8 +3680,7 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragLeaveEvent)
-  @overload(NoneType)
-  def dragLeaveEvent(self, event: Optional[QDragLeaveEvent]) -> None:
+  def dragLeaveEvent(self, event: QDragLeaveEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::dragLeaveEvent(QDragLeaveEvent
     *event)'.
@@ -3711,9 +3691,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QDragLeaveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDragLeaveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::dragLeaveEvent(QDragLeaveEvent *event)
     ritual = (
@@ -3725,8 +3704,7 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, event: Optional[QDropEvent]) -> None:
+  def dropEvent(self, event: QDropEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::dropEvent(QDropEvent *event)'.
 
@@ -3735,9 +3713,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::dropEvent(QDropEvent *event)
     ritual = 'ritual_ZN17QAbstractItemView9dropEventEP10QDropEvent'
@@ -3762,6 +3739,7 @@ class QAbstractItemView(QAbstractScrollArea):
       object.
     """
     #  void QAbstractItemView::focusInEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN17QAbstractItemView12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = (
@@ -3785,6 +3763,7 @@ class QAbstractItemView(QAbstractScrollArea):
       object.
     """
     #  void QAbstractItemView::focusOutEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN17QAbstractItemView13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = (
@@ -3792,8 +3771,7 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::keyPressEvent(QKeyEvent *event)'.
 
@@ -3803,9 +3781,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::keyPressEvent(QKeyEvent *event)
     ritual = 'ritual_ZN17QAbstractItemView13keyPressEventEP9QKeyEvent'
@@ -3829,6 +3806,7 @@ class QAbstractItemView(QAbstractScrollArea):
       object.
     """
     #  void QAbstractItemView::resizeEvent(QResizeEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN17QAbstractItemView11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = (
@@ -3851,14 +3829,14 @@ class QAbstractItemView(QAbstractScrollArea):
       object.
     """
     #  void QAbstractItemView::timerEvent(QTimerEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN17QAbstractItemView10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QAbstractItemView10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QInputMethodEvent)
-  @overload(NoneType)
-  def inputMethodEvent(self, event: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, event: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QAbstractItemView::inputMethodEvent(QInputMethodEvent
     *event)'.
@@ -3869,9 +3847,8 @@ class QAbstractItemView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QInputMethodEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QInputMethodEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractItemView::inputMethodEvent(QInputMethodEvent *event)
     ritual = (
@@ -3884,13 +3861,11 @@ class QAbstractItemView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
       object: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QAbstractItemView::eventFilter(QObject *object, QEvent
@@ -3905,9 +3880,8 @@ class QAbstractItemView(QAbstractScrollArea):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QAbstractItemView::eventFilter(QObject *object, QEvent *event)
     ritual = 'ritual_ZN17QAbstractItemView11eventFilterEP7QObjectP6QEvent'

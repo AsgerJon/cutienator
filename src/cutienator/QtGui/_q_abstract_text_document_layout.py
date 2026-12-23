@@ -93,9 +93,10 @@ class QAbstractTextDocumentLayout(QObject):
     on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAbstractTextDocumentLayout.
   - Qt tells when it has removed the C++ QAbstractTextDocumentLayout. Every
     call on the cute object, and every use of it as an argument, then raises
@@ -1376,9 +1377,8 @@ class QAbstractTextDocumentLayout(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPainter, PaintContext)
-  @overload(NoneType, PaintContext)
   @AbstractCute
-  def draw(self, painter: Optional[QPainter], context: PaintContext) -> None:
+  def draw(self, painter: QPainter, context: PaintContext) -> None:
     """
     Qt's 'void QAbstractTextDocumentLayout::draw(QPainter *painter, const
     PaintContext &context)', an abstract method: a class built on
@@ -1393,9 +1393,8 @@ class QAbstractTextDocumentLayout(QObject):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     context : PaintContext
       Passed on as a value: Qt reads the C++
@@ -1749,10 +1748,9 @@ class QAbstractTextDocumentLayout(QObject):
     )
 
   @overload(QPainter, QRectF, QTextInlineObject, int, QTextFormat)
-  @overload(NoneType, QRectF, QTextInlineObject, int, QTextFormat)
   def drawInlineObject(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRectF,
       object: QTextInlineObject,
       posInDocument: int,
@@ -1769,9 +1767,8 @@ class QAbstractTextDocumentLayout(QObject):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's

@@ -82,9 +82,10 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QMetaProperty back gives a copy the ritual made for
     Python, in a new cute QMetaProperty.
   """
@@ -498,8 +499,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QObject)
-  @overload(NoneType)
-  def bindable(self, object: Optional[QObject]) -> QUntypedBindable:
+  def bindable(self, object: QObject) -> QUntypedBindable:
     """
     Calls Qt's 'QUntypedBindable QMetaProperty::bindable(QObject *object)
     const'.
@@ -509,9 +509,8 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    object : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    object : QObject
+      Passed on as the address of its C++ object.
 
     Returns
     -------

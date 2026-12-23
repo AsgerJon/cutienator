@@ -84,9 +84,10 @@ class QSplitter(QFrame):
     it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QSplitter.
   - Qt tells when it has removed the C++ QSplitter. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -649,8 +650,7 @@ class QSplitter(QFrame):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWidget)
-  @overload(NoneType)
-  def addWidget(self, widget: Optional[QWidget]) -> None:
+  def addWidget(self, widget: QWidget) -> None:
     """
     Calls Qt's 'void QSplitter::addWidget(QWidget *widget)'.
 
@@ -659,9 +659,8 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    widget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    widget : QWidget
+      Passed on as the address of its C++ object.
     """
     #  void QSplitter::addWidget(QWidget *widget)
     self.uglySide.call(
@@ -669,8 +668,7 @@ class QSplitter(QFrame):
     )
 
   @overload(int, QWidget)
-  @overload(int, NoneType)
-  def insertWidget(self, index: int, widget: Optional[QWidget]) -> None:
+  def insertWidget(self, index: int, widget: QWidget) -> None:
     """
     Calls Qt's 'void QSplitter::insertWidget(int index, QWidget *widget)'.
 
@@ -682,9 +680,8 @@ class QSplitter(QFrame):
     index : int
       Passed on as it is.
 
-    widget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    widget : QWidget
+      Passed on as the address of its C++ object.
     """
     #  void QSplitter::insertWidget(int index, QWidget *widget)
     self.uglySide.call(
@@ -842,14 +839,14 @@ class QSplitter(QFrame):
       object.
     """
     #  void QSplitter::childEvent(QChildEvent *a0)
+    self._needEvent(c)
     ritual = 'ritual_ZN9QSplitter10childEventEP11QChildEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSplitter10childEventEP11QChildEvent'
     self.uglySide.call(ritual, self._addressOf(c))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QSplitter::event(QEvent *a0)'.
 
@@ -858,9 +855,8 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QSplitter::event(QEvent *a0)
     ritual = 'ritual_ZN9QSplitter5eventEP6QEvent'
@@ -890,8 +886,7 @@ class QSplitter(QFrame):
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, ev: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: QEvent) -> None:
     """
     Calls Qt's 'void QSplitter::changeEvent(QEvent *a0)'.
 
@@ -900,9 +895,8 @@ class QSplitter(QFrame):
     Parameters
     ----------
 
-    ev : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QSplitter::changeEvent(QEvent *a0)
     ritual = 'ritual_ZN9QSplitter11changeEventEP6QEvent'

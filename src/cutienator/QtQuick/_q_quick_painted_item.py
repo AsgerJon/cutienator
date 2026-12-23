@@ -86,9 +86,10 @@ class QQuickPaintedItem(QQuickItem):
     as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QQuickPaintedItem.
   - Qt tells when it has removed the C++ QQuickPaintedItem. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -729,9 +730,8 @@ class QQuickPaintedItem(QQuickItem):
     self.uglySide.call('ritual_ZN17QQuickPaintedItem17resetContentsSizeEv')
 
   @overload(QPainter)
-  @overload(NoneType)
   @AbstractCute
-  def paint(self, painter: Optional[QPainter]) -> None:
+  def paint(self, painter: QPainter) -> None:
     """
     Qt's 'void QQuickPaintedItem::paint(QPainter *painter)', an abstract
     method: a class built on QQuickPaintedItem writes it, and Qt calls what
@@ -744,9 +744,8 @@ class QQuickPaintedItem(QQuickItem):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     Raises
     ------

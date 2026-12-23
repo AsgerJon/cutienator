@@ -64,9 +64,10 @@ class QMorphTarget(QObject):
     on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Qt3DAnimation::QMorphTarget.
   - Qt tells when it has removed the C++ Qt3DAnimation::QMorphTarget. Every
     call on the cute object, and every use of it as an argument, then raises
@@ -123,9 +124,8 @@ class QMorphTarget(QObject):
 
   @staticmethod
   @overload(WAIT['Qt3DCore.QGeometry'], QStringList)
-  @overload(NoneType, QStringList)
   def fromGeometry(
-      geometry: Optional[Qt3DCore.QGeometry],
+      geometry: Qt3DCore.QGeometry,
       attributes: QStringList,
   ) -> Optional[QMorphTarget]:
     """
@@ -139,9 +139,8 @@ class QMorphTarget(QObject):
     Parameters
     ----------
 
-    geometry : Optional[Qt3DCore.QGeometry]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    geometry : Qt3DCore.QGeometry
+      Passed on as the address of its C++ object.
 
     attributes : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
@@ -344,8 +343,7 @@ class QMorphTarget(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DCore.QAttribute'])
-  @overload(NoneType)
-  def addAttribute(self, attribute: Optional[Qt3DCore.QAttribute]) -> None:
+  def addAttribute(self, attribute: Qt3DCore.QAttribute) -> None:
     """
     Calls Qt's 'void
     Qt3DAnimation::QMorphTarget::addAttribute(Qt3DCore::QAttribute
@@ -357,9 +355,8 @@ class QMorphTarget(QObject):
     Parameters
     ----------
 
-    attribute : Optional[Qt3DCore.QAttribute]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    attribute : Qt3DCore.QAttribute
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DAnimation::QMorphTarget::addAttribute(Qt3DCore::QAttribute
     #      *attribute)

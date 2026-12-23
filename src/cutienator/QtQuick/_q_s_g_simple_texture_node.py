@@ -25,10 +25,6 @@ else:
   #  see 'WAIT'.
   QRectF = WAIT['QRectF']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QSGSimpleTextureNode(QSGGeometryNode):
   """
@@ -66,9 +62,10 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     'QSGSimpleTextureNode(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QSGSimpleTextureNode.
   """
 
@@ -332,8 +329,7 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     )
 
   @overload(QSGTexture)
-  @overload(NoneType)
-  def setTexture(self, texture: Optional[QSGTexture]) -> None:
+  def setTexture(self, texture: QSGTexture) -> None:
     """
     Calls Qt's 'void QSGSimpleTextureNode::setTexture(QSGTexture *texture)'.
 
@@ -343,9 +339,8 @@ class QSGSimpleTextureNode(QSGGeometryNode):
     Parameters
     ----------
 
-    texture : Optional[QSGTexture]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    texture : QSGTexture
+      Passed on as the address of its C++ object.
     """
     #  void QSGSimpleTextureNode::setTexture(QSGTexture *texture)
     self.uglySide.call(

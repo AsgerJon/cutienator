@@ -91,9 +91,10 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   - The C++ QIcon is created at the first use, not by 'QIcon(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QIcon back gives a copy the ritual made for Python,
     in a new cute QIcon.
   - Each name of Qt's QIcon that has no cute function yet, 'data_ptr', holds
@@ -1252,16 +1253,12 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN5QIcon4swapERS_', self._valueOf(other))
 
   @overload(QPainter, QRect)
-  @overload(NoneType, QRect)
   @overload(QPainter, QRect, Qt.Alignment)
-  @overload(NoneType, QRect, Qt.Alignment)
   @overload(QPainter, QRect, Qt.Alignment, Mode)
-  @overload(NoneType, QRect, Qt.Alignment, Mode)
   @overload(QPainter, QRect, Qt.Alignment, Mode, State)
-  @overload(NoneType, QRect, Qt.Alignment, Mode, State)
   def paint(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRect,
       alignment: Qt.Alignment = Qt.Alignment.AlignCenter,
       mode: Mode = Mode.Normal,
@@ -1276,9 +1273,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
@@ -1305,16 +1301,12 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QPainter, int, int, int, int)
-  @overload(NoneType, int, int, int, int)
   @overload(QPainter, int, int, int, int, Qt.Alignment)
-  @overload(NoneType, int, int, int, int, Qt.Alignment)
   @overload(QPainter, int, int, int, int, Qt.Alignment, Mode)
-  @overload(NoneType, int, int, int, int, Qt.Alignment, Mode)
   @overload(QPainter, int, int, int, int, Qt.Alignment, Mode, State)
-  @overload(NoneType, int, int, int, int, Qt.Alignment, Mode, State)
   def paint(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       x: int,
       y: int,
       w: int,
@@ -1332,9 +1324,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     x : int
       Passed on as it is.

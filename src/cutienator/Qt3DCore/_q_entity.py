@@ -66,9 +66,10 @@ class QEntity(Qt3DCore.QNode):
     'Qt3DCore::QEntity(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Qt3DCore::QEntity.
   - Qt tells when it has removed the C++ Qt3DCore::QEntity. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -266,8 +267,7 @@ class QEntity(Qt3DCore.QNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DCore.QComponent'])
-  @overload(NoneType)
-  def addComponent(self, comp: Optional[Qt3DCore.QComponent]) -> None:
+  def addComponent(self, comp: Qt3DCore.QComponent) -> None:
     """
     Calls Qt's 'void Qt3DCore::QEntity::addComponent(QComponent *comp)'.
 
@@ -276,9 +276,8 @@ class QEntity(Qt3DCore.QNode):
     Parameters
     ----------
 
-    comp : Optional[Qt3DCore.QComponent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    comp : Qt3DCore.QComponent
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DCore::QEntity::addComponent(QComponent *comp)
     self.uglySide.call(
@@ -287,8 +286,7 @@ class QEntity(Qt3DCore.QNode):
     )
 
   @overload(WAIT['Qt3DCore.QComponent'])
-  @overload(NoneType)
-  def removeComponent(self, comp: Optional[Qt3DCore.QComponent]) -> None:
+  def removeComponent(self, comp: Qt3DCore.QComponent) -> None:
     """
     Calls Qt's 'void Qt3DCore::QEntity::removeComponent(QComponent *comp)'.
 
@@ -298,9 +296,8 @@ class QEntity(Qt3DCore.QNode):
     Parameters
     ----------
 
-    comp : Optional[Qt3DCore.QComponent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    comp : Qt3DCore.QComponent
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DCore::QEntity::removeComponent(QComponent *comp)
     self.uglySide.call(

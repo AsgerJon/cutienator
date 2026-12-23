@@ -432,6 +432,10 @@ public:
       const QVariant * cuteGiven = cuteCall(this, &index, role, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    //  By hand on 2026-12-23 (the ledger's P246): Qt reads the link of the
+    //  row without a look, here for 'itemData' of what is no row.
+    if (index.row() < 0 || index.row() >= QPdfLinkModel::rowCount(QModelIndex()))
+      return QVariant();
     return QPdfLinkModel::data(index, role);
   }
 #endif  // QT_CONFIG(itemmodel)

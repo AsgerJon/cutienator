@@ -4,6 +4,7 @@
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(scrollarea)
 #include <QtWidgets/qabstractscrollarea.h>
+#include <QtWidgets/qscrollbar.h>
 #include <QtCore/qstring.h>
 #include <QtWidgets/qwidget.h>
 #include <QtCore/qsize.h>
@@ -1221,12 +1222,25 @@ QScrollBar *ritual_ZNK19QAbstractScrollArea17verticalScrollBarEv(
   return self->verticalScrollBar();
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): the
+//  widget in the corner is let go of before it goes, and a viewport gives
+//  way to a new one, as Qt removes the one before itself then.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
 //  void QAbstractScrollArea::setVerticalScrollBar(QScrollBar *scrollbar)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN19QAbstractScrollArea20setVerticalScrollBarEP10QScrollBar(
     QAbstractScrollArea *self,
     QScrollBar *scrollbar) {
   self->setVerticalScrollBar(scrollbar);
+  cuteBeforeRemoval(scrollbar, self, [self, scrollbar] {
+    if (self->verticalScrollBar() != scrollbar)
+      return false;
+    self->setVerticalScrollBar(new QScrollBar(Qt::Vertical));
+    return true;
+  });
 }
 
 //  Qt::ScrollBarPolicy QAbstractScrollArea::horizontalScrollBarPolicy()
@@ -1260,6 +1274,12 @@ void ritual_ZN19QAbstractScrollArea22setHorizontalScrollBarEP10QScrollBar(
     QAbstractScrollArea *self,
     QScrollBar *scrollbar) {
   self->setHorizontalScrollBar(scrollbar);
+  cuteBeforeRemoval(scrollbar, self, [self, scrollbar] {
+    if (self->horizontalScrollBar() != scrollbar)
+      return false;
+    self->setHorizontalScrollBar(new QScrollBar(Qt::Horizontal));
+    return true;
+  });
 }
 
 //  QWidget *QAbstractScrollArea::cornerWidget() const
@@ -1275,6 +1295,11 @@ void ritual_ZN19QAbstractScrollArea15setCornerWidgetEP7QWidget(
     QAbstractScrollArea *self,
     QWidget *widget) {
   self->setCornerWidget(widget);
+  cuteBeforeRemoval(widget, self, [self, widget] {
+    if (self->cornerWidget() == widget)
+      self->setCornerWidget(nullptr);
+    return false;
+  });
 }
 
 //  void QAbstractScrollArea::addScrollBarWidget(QWidget *widget,
@@ -1313,6 +1338,12 @@ void ritual_ZN19QAbstractScrollArea11setViewportEP7QWidget(
     QAbstractScrollArea *self,
     QWidget *widget) {
   self->setViewport(widget);
+  cuteBeforeRemoval(widget, self, [self, widget] {
+    if (self->viewport() != widget)
+      return false;
+    self->setViewport(nullptr);
+    return true;
+  });
 }
 
 //  QSize QAbstractScrollArea::maximumViewportSize() const

@@ -93,9 +93,10 @@ class QMainWindow(QWidget):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QMainWindow.
   - Qt tells when it has removed the C++ QMainWindow. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1058,11 +1059,10 @@ class QMainWindow(QWidget):
     )
 
   @overload(Qt.ToolBarArea, QToolBar)
-  @overload(Qt.ToolBarArea, NoneType)
   def addToolBar(
       self,
       area: Qt.ToolBarArea,
-      toolbar: Optional[QToolBar],
+      toolbar: QToolBar,
   ) -> None:
     """
     Calls Qt's 'void QMainWindow::addToolBar(Qt::ToolBarArea area, QToolBar
@@ -1076,9 +1076,8 @@ class QMainWindow(QWidget):
     area : Qt.ToolBarArea
       Passed on as its number.
 
-    toolbar : Optional[QToolBar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    toolbar : QToolBar
+      Passed on as the address of its C++ object.
     """
     #  void QMainWindow::addToolBar(Qt::ToolBarArea area, QToolBar *toolbar)
     self.uglySide.call(
@@ -1087,8 +1086,7 @@ class QMainWindow(QWidget):
     )
 
   @overload(QToolBar)
-  @overload(NoneType)
-  def addToolBar(self, toolbar: Optional[QToolBar]) -> None:
+  def addToolBar(self, toolbar: QToolBar) -> None:
     """
     Calls Qt's 'void QMainWindow::addToolBar(QToolBar *toolbar)'.
 
@@ -1097,9 +1095,8 @@ class QMainWindow(QWidget):
     Parameters
     ----------
 
-    toolbar : Optional[QToolBar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    toolbar : QToolBar
+      Passed on as the address of its C++ object.
     """
     #  void QMainWindow::addToolBar(QToolBar *toolbar)
     self.uglySide.call(
@@ -1135,13 +1132,11 @@ class QMainWindow(QWidget):
     return QToolBar._cuteAt(address)
 
   @overload(QToolBar, QToolBar)
-  @overload(QToolBar, NoneType)
   @overload(NoneType, QToolBar)
-  @overload(NoneType, NoneType)
   def insertToolBar(
       self,
       before: Optional[QToolBar],
-      toolbar: Optional[QToolBar],
+      toolbar: QToolBar,
   ) -> None:
     """
     Calls Qt's 'void QMainWindow::insertToolBar(QToolBar *before, QToolBar
@@ -1156,9 +1151,8 @@ class QMainWindow(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    toolbar : Optional[QToolBar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    toolbar : QToolBar
+      Passed on as the address of its C++ object.
     """
     #  void QMainWindow::insertToolBar(QToolBar *before, QToolBar *toolbar)
     self.uglySide.call(
@@ -1210,11 +1204,10 @@ class QMainWindow(QWidget):
     )
 
   @overload(Qt.DockWidgetArea, QDockWidget)
-  @overload(Qt.DockWidgetArea, NoneType)
   def addDockWidget(
       self,
       area: Qt.DockWidgetArea,
-      dockwidget: Optional[QDockWidget],
+      dockwidget: QDockWidget,
   ) -> None:
     """
     Calls Qt's 'void QMainWindow::addDockWidget(Qt::DockWidgetArea area,
@@ -1228,9 +1221,8 @@ class QMainWindow(QWidget):
     area : Qt.DockWidgetArea
       Passed on as its number.
 
-    dockwidget : Optional[QDockWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    dockwidget : QDockWidget
+      Passed on as the address of its C++ object.
     """
     #  void QMainWindow::addDockWidget(Qt::DockWidgetArea area, QDockWidget
     #      *dockwidget)
@@ -1241,11 +1233,10 @@ class QMainWindow(QWidget):
     )
 
   @overload(Qt.DockWidgetArea, QDockWidget, Qt.Orientation)
-  @overload(Qt.DockWidgetArea, NoneType, Qt.Orientation)
   def addDockWidget(
       self,
       area: Qt.DockWidgetArea,
-      dockwidget: Optional[QDockWidget],
+      dockwidget: QDockWidget,
       orientation: Qt.Orientation,
   ) -> None:
     """
@@ -1260,9 +1251,8 @@ class QMainWindow(QWidget):
     area : Qt.DockWidgetArea
       Passed on as its number.
 
-    dockwidget : Optional[QDockWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    dockwidget : QDockWidget
+      Passed on as the address of its C++ object.
 
     orientation : Qt.Orientation
       Passed on as its number.
@@ -1276,13 +1266,10 @@ class QMainWindow(QWidget):
     )
 
   @overload(QDockWidget, QDockWidget, Qt.Orientation)
-  @overload(QDockWidget, NoneType, Qt.Orientation)
-  @overload(NoneType, QDockWidget, Qt.Orientation)
-  @overload(NoneType, NoneType, Qt.Orientation)
   def splitDockWidget(
       self,
-      after: Optional[QDockWidget],
-      dockwidget: Optional[QDockWidget],
+      after: QDockWidget,
+      dockwidget: QDockWidget,
       orientation: Qt.Orientation,
   ) -> None:
     """
@@ -1294,13 +1281,11 @@ class QMainWindow(QWidget):
     Parameters
     ----------
 
-    after : Optional[QDockWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    after : QDockWidget
+      Passed on as the address of its C++ object.
 
-    dockwidget : Optional[QDockWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    dockwidget : QDockWidget
+      Passed on as the address of its C++ object.
 
     orientation : Qt.Orientation
       Passed on as its number.
@@ -1369,8 +1354,7 @@ class QMainWindow(QWidget):
     )
 
   @overload(QDockWidget)
-  @overload(NoneType)
-  def restoreDockWidget(self, dockwidget: Optional[QDockWidget]) -> bool:
+  def restoreDockWidget(self, dockwidget: QDockWidget) -> bool:
     """
     Calls Qt's 'bool QMainWindow::restoreDockWidget(QDockWidget
     *dockwidget)'.
@@ -1380,9 +1364,8 @@ class QMainWindow(QWidget):
     Parameters
     ----------
 
-    dockwidget : Optional[QDockWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    dockwidget : QDockWidget
+      Passed on as the address of its C++ object.
     """
     #  bool QMainWindow::restoreDockWidget(QDockWidget *dockwidget)
     return self.uglySide.call(
@@ -1545,8 +1528,7 @@ class QMainWindow(QWidget):
     )
 
   @overload(QContextMenuEvent)
-  @overload(NoneType)
-  def contextMenuEvent(self, event: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, event: QContextMenuEvent) -> None:
     """
     Calls Qt's 'void QMainWindow::contextMenuEvent(QContextMenuEvent
     *event)'.
@@ -1556,9 +1538,8 @@ class QMainWindow(QWidget):
     Parameters
     ----------
 
-    event : Optional[QContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMainWindow::contextMenuEvent(QContextMenuEvent *event)
     ritual = 'ritual_ZN11QMainWindow16contextMenuEventEP17QContextMenuEvent'
@@ -1569,8 +1550,7 @@ class QMainWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QMainWindow::event(QEvent *event)'.
 
@@ -1579,9 +1559,8 @@ class QMainWindow(QWidget):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QMainWindow::event(QEvent *event)
     ritual = 'ritual_ZN11QMainWindow5eventEP6QEvent'

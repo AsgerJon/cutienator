@@ -101,9 +101,10 @@ class QTableWidget(QTableView):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QTableWidget.
   - Qt tells when it has removed the C++ QTableWidget. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -2114,8 +2115,7 @@ class QTableWidget(QTableView):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QTableWidget::event(QEvent *e)'.
 
@@ -2124,9 +2124,8 @@ class QTableWidget(QTableView):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QTableWidget::event(QEvent *e)
     ritual = 'ritual_ZN12QTableWidget5eventEP6QEvent'
@@ -2179,8 +2178,7 @@ class QTableWidget(QTableView):
     )
 
   @overload(QDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, event: Optional[QDropEvent]) -> None:
+  def dropEvent(self, event: QDropEvent) -> None:
     """
     Calls Qt's 'void QTableWidget::dropEvent(QDropEvent *event)'.
 
@@ -2189,9 +2187,8 @@ class QTableWidget(QTableView):
     Parameters
     ----------
 
-    event : Optional[QDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTableWidget::dropEvent(QDropEvent *event)
     ritual = 'ritual_ZN12QTableWidget9dropEventEP10QDropEvent'

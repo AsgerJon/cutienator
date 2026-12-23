@@ -86,9 +86,10 @@ class QOpenGLContext(QObject):
     'QOpenGLContext(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QOpenGLContext.
   - What 'functions' and 'extraFunctions' give belongs to the context: it
     holds the cute context, and raises 'RuntimeError' once Qt has removed
@@ -187,12 +188,9 @@ class QOpenGLContext(QObject):
 
   @staticmethod
   @overload(THIS, THIS)
-  @overload(THIS, NoneType)
-  @overload(NoneType, THIS)
-  @overload(NoneType, NoneType)
   def areSharing(
-      first: Optional[QOpenGLContext],
-      second: Optional[QOpenGLContext],
+      first: QOpenGLContext,
+      second: QOpenGLContext,
   ) -> bool:
     """
     Calls Qt's 'bool QOpenGLContext::areSharing(QOpenGLContext *first,
@@ -203,13 +201,11 @@ class QOpenGLContext(QObject):
     Parameters
     ----------
 
-    first : Optional[QOpenGLContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    first : QOpenGLContext
+      Passed on as the address of its C++ object.
 
-    second : Optional[QOpenGLContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    second : QOpenGLContext
+      Passed on as the address of its C++ object.
     """
     #  bool QOpenGLContext::areSharing(QOpenGLContext *first, QOpenGLContext
     #      *second)

@@ -5,7 +5,8 @@ Q3DSurfaceWidgetItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphsWidgets/q3dsurfacewidgetitem.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_needWidget', 'setAxisX', 'setAxisY', 'setAxisZ', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -80,9 +81,10 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Q3DSurfaceWidgetItem.
   - Qt tells when it has removed the C++ Q3DSurfaceWidgetItem. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -335,6 +337,7 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DSurfaceWidgetItem::setAxisX(QValue3DAxis *axis)
+    self._needWidget('setAxisX')
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem8setAxisXEP12QValue3DAxis',
         self._addressOf(axis),
@@ -356,6 +359,7 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DSurfaceWidgetItem::setAxisY(QValue3DAxis *axis)
+    self._needWidget('setAxisY')
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem8setAxisYEP12QValue3DAxis',
         self._addressOf(axis),
@@ -377,6 +381,7 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DSurfaceWidgetItem::setAxisZ(QValue3DAxis *axis)
+    self._needWidget('setAxisZ')
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem8setAxisZEP12QValue3DAxis',
         self._addressOf(axis),
@@ -453,13 +458,30 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _needWidget(self, name: str) -> None:
+    """
+    Looks whether the graph is in a widget: what draws it is made there, and
+    Qt reads through nothing where a function wants it sooner. Written by
+    hand on 2026-12-23 (the ledger's P246).
+
+    Raises
+    ------
+
+    RuntimeError
+      It is in none yet.
+    """
+    if self.widget() is None:
+      infoSpec = """'%s' needs the widget the graph is shown in: call
+      'setWidget' of this %s first."""
+      info = infoSpec % (name, type(self).__name__)
+      raise RuntimeError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QSurface3DSeries)
-  @overload(NoneType)
-  def addSeries(self, series: Optional[QSurface3DSeries]) -> None:
+  def addSeries(self, series: QSurface3DSeries) -> None:
     """
     Calls Qt's 'void Q3DSurfaceWidgetItem::addSeries(QSurface3DSeries
     *series)'.
@@ -470,9 +492,8 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     Parameters
     ----------
 
-    series : Optional[QSurface3DSeries]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    series : QSurface3DSeries
+      Passed on as the address of its C++ object.
     """
     #  void Q3DSurfaceWidgetItem::addSeries(QSurface3DSeries *series)
     self.uglySide.call(
@@ -481,8 +502,7 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     )
 
   @overload(QSurface3DSeries)
-  @overload(NoneType)
-  def removeSeries(self, series: Optional[QSurface3DSeries]) -> None:
+  def removeSeries(self, series: QSurface3DSeries) -> None:
     """
     Calls Qt's 'void Q3DSurfaceWidgetItem::removeSeries(QSurface3DSeries
     *series)'.
@@ -493,9 +513,8 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     Parameters
     ----------
 
-    series : Optional[QSurface3DSeries]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    series : QSurface3DSeries
+      Passed on as the address of its C++ object.
     """
     #  void Q3DSurfaceWidgetItem::removeSeries(QSurface3DSeries *series)
     self.uglySide.call(
@@ -504,8 +523,7 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     )
 
   @overload(QValue3DAxis)
-  @overload(NoneType)
-  def addAxis(self, axis: Optional[QValue3DAxis]) -> None:
+  def addAxis(self, axis: QValue3DAxis) -> None:
     """
     Calls Qt's 'void Q3DSurfaceWidgetItem::addAxis(QValue3DAxis *axis)'.
 
@@ -514,9 +532,8 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     Parameters
     ----------
 
-    axis : Optional[QValue3DAxis]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    axis : QValue3DAxis
+      Passed on as the address of its C++ object.
     """
     #  void Q3DSurfaceWidgetItem::addAxis(QValue3DAxis *axis)
     self.uglySide.call(
@@ -525,8 +542,7 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     )
 
   @overload(QValue3DAxis)
-  @overload(NoneType)
-  def releaseAxis(self, axis: Optional[QValue3DAxis]) -> None:
+  def releaseAxis(self, axis: QValue3DAxis) -> None:
     """
     Calls Qt's 'void Q3DSurfaceWidgetItem::releaseAxis(QValue3DAxis *axis)'.
 
@@ -536,9 +552,8 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     Parameters
     ----------
 
-    axis : Optional[QValue3DAxis]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    axis : QValue3DAxis
+      Passed on as the address of its C++ object.
     """
     #  void Q3DSurfaceWidgetItem::releaseAxis(QValue3DAxis *axis)
     self.uglySide.call(
@@ -581,8 +596,7 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool Q3DSurfaceWidgetItem::event(QEvent *event)'.
 
@@ -591,9 +605,8 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool Q3DSurfaceWidgetItem::event(QEvent *event)
     ritual = 'ritual_ZN20Q3DSurfaceWidgetItem5eventEP6QEvent'

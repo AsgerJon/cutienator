@@ -6,6 +6,7 @@
 #if QT_CONFIG(textedit)
 #if QT_CONFIG(textedit)
 #include <QtWidgets/qplaintextedit.h>
+#include <QtCore/private/qobject_p.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qtextcursor.h>
 #include <QtGui/qtextformat.h>
@@ -1403,6 +1404,18 @@ void ritual_ZN14QPlainTextEdit11setDocumentEP13QTextDocument(
     QPlainTextEdit *self,
     QTextDocument *document) {
   self->setDocument(document);
+  //  By hand on 2026-12-23 (the ledger's P245): Qt reads through the address
+  //  of a document that is gone. With none, an editor makes one of its own.
+  if (document)
+    QObject::connect(
+        document, &QObject::destroyed, self,
+        [self](const QObject *gone) {
+          //  One that goes itself has let go of what knows its document.
+          if (!QObjectPrivate::get(self)->isDeletingChildren &&
+              self->document() == gone)
+            self->setDocument(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  QTextDocument *QPlainTextEdit::document() const

@@ -135,9 +135,10 @@ class QTextEdit(QAbstractScrollArea):
     it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QTextEdit.
   - Qt tells when it has removed the C++ QTextEdit. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1185,8 +1186,7 @@ class QTextEdit(QAbstractScrollArea):
     return QMimeData._cuteAt(address)
 
   @overload(QMimeData)
-  @overload(NoneType)
-  def canInsertFromMimeData(self, source: Optional[QMimeData]) -> bool:
+  def canInsertFromMimeData(self, source: QMimeData) -> bool:
     """
     Calls Qt's 'bool QTextEdit::canInsertFromMimeData(const QMimeData
     *source) const'.
@@ -1197,9 +1197,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    source : Optional[QMimeData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    source : QMimeData
+      Passed on as the address of its C++ object.
     """
     #  bool QTextEdit::canInsertFromMimeData(const QMimeData *source) const
     ritual = 'ritual_ZNK9QTextEdit21canInsertFromMimeDataEPK9QMimeData'
@@ -2349,8 +2348,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call('ritual_ZN9QTextEdit21cursorPositionChangedEv')
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QTextEdit::event(QEvent *e)'.
 
@@ -2359,9 +2357,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QTextEdit::event(QEvent *e)
     ritual = 'ritual_ZN9QTextEdit5eventEP6QEvent'
@@ -2385,14 +2382,14 @@ class QTextEdit(QAbstractScrollArea):
       object.
     """
     #  void QTextEdit::timerEvent(QTimerEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QTextEdit10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTextEdit10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::keyPressEvent(QKeyEvent *e)'.
 
@@ -2401,9 +2398,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::keyPressEvent(QKeyEvent *e)
     ritual = 'ritual_ZN9QTextEdit13keyPressEventEP9QKeyEvent'
@@ -2412,8 +2408,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::keyReleaseEvent(QKeyEvent *e)'.
 
@@ -2422,9 +2417,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::keyReleaseEvent(QKeyEvent *e)
     ritual = 'ritual_ZN9QTextEdit15keyReleaseEventEP9QKeyEvent'
@@ -2448,6 +2442,7 @@ class QTextEdit(QAbstractScrollArea):
       object.
     """
     #  void QTextEdit::resizeEvent(QResizeEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QTextEdit11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTextEdit11resizeEventEP12QResizeEvent'
@@ -2469,14 +2464,14 @@ class QTextEdit(QAbstractScrollArea):
       object.
     """
     #  void QTextEdit::paintEvent(QPaintEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QTextEdit10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTextEdit10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::mousePressEvent(QMouseEvent *e)'.
 
@@ -2485,9 +2480,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::mousePressEvent(QMouseEvent *e)
     ritual = 'ritual_ZN9QTextEdit15mousePressEventEP11QMouseEvent'
@@ -2496,8 +2490,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::mouseMoveEvent(QMouseEvent *e)'.
 
@@ -2506,9 +2499,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::mouseMoveEvent(QMouseEvent *e)
     ritual = 'ritual_ZN9QTextEdit14mouseMoveEventEP11QMouseEvent'
@@ -2517,8 +2509,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::mouseReleaseEvent(QMouseEvent *e)'.
 
@@ -2527,9 +2518,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::mouseReleaseEvent(QMouseEvent *e)
     ritual = 'ritual_ZN9QTextEdit17mouseReleaseEventEP11QMouseEvent'
@@ -2538,8 +2528,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::mouseDoubleClickEvent(QMouseEvent *e)'.
 
@@ -2549,9 +2538,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::mouseDoubleClickEvent(QMouseEvent *e)
     ritual = 'ritual_ZN9QTextEdit21mouseDoubleClickEventEP11QMouseEvent'
@@ -2580,8 +2568,7 @@ class QTextEdit(QAbstractScrollArea):
     return self.uglySide.call(ritual, next)
 
   @overload(QContextMenuEvent)
-  @overload(NoneType)
-  def contextMenuEvent(self, e: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, e: QContextMenuEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::contextMenuEvent(QContextMenuEvent *e)'.
 
@@ -2590,9 +2577,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::contextMenuEvent(QContextMenuEvent *e)
     ritual = 'ritual_ZN9QTextEdit16contextMenuEventEP17QContextMenuEvent'
@@ -2602,8 +2588,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragEnterEvent)
-  @overload(NoneType)
-  def dragEnterEvent(self, e: Optional[QDragEnterEvent]) -> None:
+  def dragEnterEvent(self, e: QDragEnterEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::dragEnterEvent(QDragEnterEvent *e)'.
 
@@ -2612,9 +2597,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QDragEnterEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragEnterEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::dragEnterEvent(QDragEnterEvent *e)
     ritual = 'ritual_ZN9QTextEdit14dragEnterEventEP15QDragEnterEvent'
@@ -2623,8 +2607,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragLeaveEvent)
-  @overload(NoneType)
-  def dragLeaveEvent(self, e: Optional[QDragLeaveEvent]) -> None:
+  def dragLeaveEvent(self, e: QDragLeaveEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::dragLeaveEvent(QDragLeaveEvent *e)'.
 
@@ -2633,9 +2616,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QDragLeaveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragLeaveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::dragLeaveEvent(QDragLeaveEvent *e)
     ritual = 'ritual_ZN9QTextEdit14dragLeaveEventEP15QDragLeaveEvent'
@@ -2644,8 +2626,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragMoveEvent)
-  @overload(NoneType)
-  def dragMoveEvent(self, e: Optional[QDragMoveEvent]) -> None:
+  def dragMoveEvent(self, e: QDragMoveEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::dragMoveEvent(QDragMoveEvent *e)'.
 
@@ -2654,9 +2635,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QDragMoveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragMoveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::dragMoveEvent(QDragMoveEvent *e)
     ritual = 'ritual_ZN9QTextEdit13dragMoveEventEP14QDragMoveEvent'
@@ -2665,8 +2645,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, e: Optional[QDropEvent]) -> None:
+  def dropEvent(self, e: QDropEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::dropEvent(QDropEvent *e)'.
 
@@ -2675,9 +2654,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::dropEvent(QDropEvent *e)
     ritual = 'ritual_ZN9QTextEdit9dropEventEP10QDropEvent'
@@ -2701,6 +2679,7 @@ class QTextEdit(QAbstractScrollArea):
       object.
     """
     #  void QTextEdit::focusInEvent(QFocusEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QTextEdit12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTextEdit12focusInEventEP11QFocusEvent'
@@ -2722,6 +2701,7 @@ class QTextEdit(QAbstractScrollArea):
       object.
     """
     #  void QTextEdit::focusOutEvent(QFocusEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QTextEdit13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTextEdit13focusOutEventEP11QFocusEvent'
@@ -2749,8 +2729,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, e: Optional[QEvent]) -> None:
+  def changeEvent(self, e: QEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::changeEvent(QEvent *e)'.
 
@@ -2759,9 +2738,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::changeEvent(QEvent *e)
     ritual = 'ritual_ZN9QTextEdit11changeEventEP6QEvent'
@@ -2770,8 +2748,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, e: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, e: QWheelEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::wheelEvent(QWheelEvent *e)'.
 
@@ -2780,9 +2757,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::wheelEvent(QWheelEvent *e)
     ritual = 'ritual_ZN9QTextEdit10wheelEventEP11QWheelEvent'
@@ -2812,8 +2788,7 @@ class QTextEdit(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(source))
 
   @overload(QInputMethodEvent)
-  @overload(NoneType)
-  def inputMethodEvent(self, e: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, e: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QTextEdit::inputMethodEvent(QInputMethodEvent *a0)'.
 
@@ -2822,9 +2797,8 @@ class QTextEdit(QAbstractScrollArea):
     Parameters
     ----------
 
-    e : Optional[QInputMethodEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QInputMethodEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTextEdit::inputMethodEvent(QInputMethodEvent *a0)
     ritual = 'ritual_ZN9QTextEdit16inputMethodEventEP17QInputMethodEvent'

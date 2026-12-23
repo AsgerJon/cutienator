@@ -5,7 +5,8 @@ QConcatenateTablesProxyModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qconcatenatetablesproxymodel.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'addSourceModel', 'removeSourceModel', 'mimeData', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -607,9 +608,24 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     Optional[QMimeData]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    ValueError
+      The places are of several sources, or one of them has no source: Qt
+      hands them all to the source of the first, which knows only its own.
+      Checked by hand since 2026-12-23 (the ledger's P241).
     """
     #  QMimeData *QConcatenateTablesProxyModel::mimeData(const
     #      QModelIndexList &indexes) const
+    given = self._valueOf(indexes)
+    if not self.uglySide.call('ritual_cute_joined_one_source', given):
+      infoSpec = """The rows of several sources of this %s cannot be dragged
+      together, nor can one that is in no source: Qt hands all of them to
+      the source of the first. Write 'mimeData' in a class of your own to
+      have them all."""
+      raise ValueError(' '.join((infoSpec % type(self).__name__).split()))
     ritual = (
         'ritual_ZNK28QConcatenateTablesProxyModel8mimeDataERK5QListI11QMode'
         'lIndexE')
@@ -617,7 +633,7 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
       ritual = (
           'ritual_own_ZNK28QConcatenateTablesProxyModel8mimeDataERK5QListI1'
           '1QModelIndexE')
-    address = self.uglySide.call(ritual, self._valueOf(indexes))
+    address = self.uglySide.call(ritual, given)
     from . import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -874,15 +890,15 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstractItemModel)
-  @overload(NoneType)
-  def addSourceModel(
-      self,
-      sourceModel: Optional[QAbstractItemModel],
-  ) -> None:
+  def addSourceModel(self, sourceModel: QAbstractItemModel) -> None:
     """
     Calls Qt's 'void
     QConcatenateTablesProxyModel::addSourceModel(QAbstractItemModel
     *sourceModel)'.
+
+    Written by hand on 2026-12-23 (the ledger's P241). Once the source is
+    removed, by 'deleteLater' or with its parent, its rows leave the proxy.
+    Qt has the proxy keep them, and the program ends as they are read.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconcatenatetablesproxymodel.html#addSourceModel
@@ -890,28 +906,36 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     Parameters
     ----------
 
-    sourceModel : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    sourceModel : QAbstractItemModel
+      Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      It is a source of this proxy already, which Qt has no place for twice;
+      or it is this proxy itself, or shows what that has.
     """
     #  void QConcatenateTablesProxyModel::addSourceModel(QAbstractItemModel
     #      *sourceModel)
-    self.uglySide.call(
+    if not self.uglySide.call(
         'ritual_ZN28QConcatenateTablesProxyModel14addSourceModelEP18QAbstra'
         'ctItemModel',
         self._addressOf(sourceModel),
-    )
+    ):
+      infoSpec = """This %s is a source of the %s already, and Qt has no
+      place for it twice."""
+      info = infoSpec % (type(sourceModel).__name__, type(self).__name__)
+      raise ValueError(' '.join(info.split()))
 
   @overload(QAbstractItemModel)
-  @overload(NoneType)
-  def removeSourceModel(
-      self,
-      sourceModel: Optional[QAbstractItemModel],
-  ) -> None:
+  def removeSourceModel(self, sourceModel: QAbstractItemModel) -> None:
     """
     Calls Qt's 'void
     QConcatenateTablesProxyModel::removeSourceModel(QAbstractItemModel
     *sourceModel)'.
+
+    Written by hand on 2026-12-23 (the ledger's P241).
 
     Qt's own words:
     https://doc.qt.io/qt-6/qconcatenatetablesproxymodel.html
@@ -919,18 +943,25 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     Parameters
     ----------
 
-    sourceModel : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    sourceModel : QAbstractItemModel
+      Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      It is no source of this proxy.
     """
-    #  void
-    #      QConcatenateTablesProxyModel::removeSourceModel(QAbstractItemModel
+    #  void QConcatenateTablesProxyModel::removeSourceModel(QAbstractItemModel
     #      *sourceModel)
-    self.uglySide.call(
+    if not self.uglySide.call(
         'ritual_ZN28QConcatenateTablesProxyModel17removeSourceModelEP18QAbs'
         'tractItemModel',
         self._addressOf(sourceModel),
-    )
+    ):
+      infoSpec = """This %s is no source of the %s."""
+      info = infoSpec % (type(sourceModel).__name__, type(self).__name__)
+      raise ValueError(info)
 
   @overload(QMimeData, Qt.DropAction, int, int, QModelIndex)
   @overload(NoneType, Qt.DropAction, int, int, QModelIndex)

@@ -72,9 +72,10 @@ class QAspectEngine(QObject):
     'Qt3DCore::QAspectEngine(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Qt3DCore::QAspectEngine.
   - Qt tells when it has removed the C++ Qt3DCore::QAspectEngine. Every call
     on the cute object, and every use of it as an argument, then raises
@@ -527,10 +528,9 @@ class QAspectEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DCore.QAbstractAspect'])
-  @overload(NoneType)
   def registerAspect(
       self,
-      aspect: Optional[Qt3DCore.QAbstractAspect],
+      aspect: Qt3DCore.QAbstractAspect,
   ) -> None:
     """
     Calls Qt's 'void Qt3DCore::QAspectEngine::registerAspect(QAbstractAspect
@@ -542,9 +542,8 @@ class QAspectEngine(QObject):
     Parameters
     ----------
 
-    aspect : Optional[Qt3DCore.QAbstractAspect]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    aspect : Qt3DCore.QAbstractAspect
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DCore::QAspectEngine::registerAspect(QAbstractAspect *aspect)
     self.uglySide.call(

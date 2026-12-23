@@ -3,6 +3,8 @@
 #include <QtCharts/qchartglobal.h>
 #if QT_CONFIG(charts_bar_chart)
 #include <QtCharts/qabstractbarseries.h>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qpointer.h>
 #include <QtCore/qstring.h>
 #include <QtCharts/qbarset.h>
 #include <QtCore/qmetaobject.h>
@@ -296,12 +298,38 @@ qreal ritual_ZNK18QAbstractBarSeries8barWidthEv(
   return self->barWidth();
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): a set a program removes by
+//  'deleteLater' is taken out of its series first, as the event that removes
+//  it comes. Qt left it there, and the next look at the series read freed
+//  memory. As in q_pie_series.cpp.
+namespace {
+class CuteSetGoing final : public QObject {
+public:
+  CuteSetGoing(QBarSet *set, QAbstractBarSeries *series) : m_series(series) {
+    set->installEventFilter(this);
+    connect(set, &QObject::destroyed, this, &QObject::deleteLater);
+  }
+
+  bool eventFilter(QObject *object, QEvent *event) override {
+    if (event->type() == QEvent::DeferredDelete && m_series)
+      m_series->take(static_cast<QBarSet *>(object));
+    return false;
+  }
+
+private:
+  const QPointer<QAbstractBarSeries> m_series;
+};
+}  // namespace
+
 //  bool QAbstractBarSeries::append(QBarSet *set)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QAbstractBarSeries6appendEP7QBarSet(
     QAbstractBarSeries *self,
     QBarSet *set) {
-  return self->append(set);
+  const bool isIn = self->append(set);
+  if (isIn)
+    new CuteSetGoing(set, self);
+  return isIn;
 }
 
 //  bool QAbstractBarSeries::remove(QBarSet *set)
@@ -325,7 +353,11 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QAbstractBarSeries6appendERK5QListIP7QBarSetE(
     QAbstractBarSeries *self,
     const QList<QBarSet *> *sets) {
-  return self->append(*sets);
+  const bool isIn = self->append(*sets);
+  if (isIn)
+    for (QBarSet *each : *sets)
+      new CuteSetGoing(each, self);
+  return isIn;
 }
 
 //  bool QAbstractBarSeries::insert(int index, QBarSet *set)
@@ -334,7 +366,10 @@ bool ritual_ZN18QAbstractBarSeries6insertEiP7QBarSet(
     QAbstractBarSeries *self,
     int index,
     QBarSet *set) {
-  return self->insert(index, set);
+  const bool isIn = self->insert(index, set);
+  if (isIn)
+    new CuteSetGoing(set, self);
+  return isIn;
 }
 
 //  int QAbstractBarSeries::count() const

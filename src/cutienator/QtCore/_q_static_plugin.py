@@ -22,10 +22,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from . import QJsonObject
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QStaticPlugin(CuteMixin, metaclass=MetaCute):
   """
@@ -61,9 +57,10 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QStaticPlugin back gives a copy the ritual made for
     Python, in a new cute QStaticPlugin.
   """
@@ -178,10 +175,7 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(int, int)
-  @overload(int, NoneType)
-  @overload(NoneType, int)
-  @overload(NoneType, NoneType)
-  def __init__(self, i: Optional[int], m: Optional[int]) -> None:
+  def __init__(self, i: int, m: int) -> None:
     """
     Notes what was given, for Qt's
     'QStaticPlugin::QStaticPlugin(QtPluginInstanceFunction i,
@@ -192,11 +186,11 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    i : Optional[int]
+    i : int
       The address of a 'QObject *(*)()', which no cute class stands for, as a
       number: an int, passed on as it is. None is passed on as no address.
 
-    m : Optional[int]
+    m : int
       The address of a 'QPluginMetaData (*)()', which no cute class stands
       for, as a number: an int, passed on as it is. None is passed on as no
       address.

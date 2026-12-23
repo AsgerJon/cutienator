@@ -95,9 +95,10 @@ class QMdiSubWindow(QWidget):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QMdiSubWindow.
   - Qt tells when it has removed the C++ QMdiSubWindow. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -638,13 +639,11 @@ class QMdiSubWindow(QWidget):
     self.uglySide.call('ritual_ZN13QMdiSubWindow10showShadedEv')
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
       object: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QMdiSubWindow::eventFilter(QObject *object, QEvent
@@ -659,9 +658,8 @@ class QMdiSubWindow(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QMdiSubWindow::eventFilter(QObject *object, QEvent *event)
     ritual = 'ritual_ZN13QMdiSubWindow11eventFilterEP7QObjectP6QEvent'
@@ -672,8 +670,7 @@ class QMdiSubWindow(QWidget):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QMdiSubWindow::event(QEvent *event)'.
 
@@ -682,9 +679,8 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QMdiSubWindow::event(QEvent *event)
     ritual = 'ritual_ZN13QMdiSubWindow5eventEP6QEvent'
@@ -735,8 +731,7 @@ class QMdiSubWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(hideEvent))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, changeEvent: Optional[QEvent]) -> None:
+  def changeEvent(self, changeEvent: QEvent) -> None:
     """
     Calls Qt's 'void QMdiSubWindow::changeEvent(QEvent *changeEvent)'.
 
@@ -745,9 +740,8 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    changeEvent : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    changeEvent : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMdiSubWindow::changeEvent(QEvent *changeEvent)
     ritual = 'ritual_ZN13QMdiSubWindow11changeEventEP6QEvent'
@@ -756,8 +750,7 @@ class QMdiSubWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(changeEvent))
 
   @overload(QCloseEvent)
-  @overload(NoneType)
-  def closeEvent(self, closeEvent: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, closeEvent: QCloseEvent) -> None:
     """
     Calls Qt's 'void QMdiSubWindow::closeEvent(QCloseEvent *closeEvent)'.
 
@@ -766,9 +759,8 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    closeEvent : Optional[QCloseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    closeEvent : QCloseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMdiSubWindow::closeEvent(QCloseEvent *closeEvent)
     ritual = 'ritual_ZN13QMdiSubWindow10closeEventEP11QCloseEvent'
@@ -834,6 +826,7 @@ class QMdiSubWindow(QWidget):
       object.
     """
     #  void QMdiSubWindow::timerEvent(QTimerEvent *timerEvent)
+    self._needEvent(timerEvent)
     ritual = 'ritual_ZN13QMdiSubWindow10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QMdiSubWindow10timerEventEP11QTimerEvent'
@@ -882,8 +875,7 @@ class QMdiSubWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(paintEvent))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, mouseEvent: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, mouseEvent: QMouseEvent) -> None:
     """
     Calls Qt's 'void QMdiSubWindow::mousePressEvent(QMouseEvent
     *mouseEvent)'.
@@ -893,9 +885,8 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    mouseEvent : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    mouseEvent : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMdiSubWindow::mousePressEvent(QMouseEvent *mouseEvent)
     ritual = 'ritual_ZN13QMdiSubWindow15mousePressEventEP11QMouseEvent'
@@ -904,8 +895,7 @@ class QMdiSubWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(mouseEvent))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, mouseEvent: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, mouseEvent: QMouseEvent) -> None:
     """
     Calls Qt's 'void QMdiSubWindow::mouseDoubleClickEvent(QMouseEvent
     *mouseEvent)'.
@@ -916,9 +906,8 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    mouseEvent : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    mouseEvent : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMdiSubWindow::mouseDoubleClickEvent(QMouseEvent *mouseEvent)
     ritual = 'ritual_ZN13QMdiSubWindow21mouseDoubleClickEventEP11QMouseEvent'
@@ -929,8 +918,7 @@ class QMdiSubWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(mouseEvent))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, mouseEvent: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, mouseEvent: QMouseEvent) -> None:
     """
     Calls Qt's 'void QMdiSubWindow::mouseReleaseEvent(QMouseEvent
     *mouseEvent)'.
@@ -941,9 +929,8 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    mouseEvent : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    mouseEvent : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMdiSubWindow::mouseReleaseEvent(QMouseEvent *mouseEvent)
     ritual = 'ritual_ZN13QMdiSubWindow17mouseReleaseEventEP11QMouseEvent'
@@ -953,8 +940,7 @@ class QMdiSubWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(mouseEvent))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, mouseEvent: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, mouseEvent: QMouseEvent) -> None:
     """
     Calls Qt's 'void QMdiSubWindow::mouseMoveEvent(QMouseEvent *mouseEvent)'.
 
@@ -963,9 +949,8 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    mouseEvent : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    mouseEvent : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMdiSubWindow::mouseMoveEvent(QMouseEvent *mouseEvent)
     ritual = 'ritual_ZN13QMdiSubWindow14mouseMoveEventEP11QMouseEvent'
@@ -974,8 +959,7 @@ class QMdiSubWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(mouseEvent))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, keyEvent: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, keyEvent: QKeyEvent) -> None:
     """
     Calls Qt's 'void QMdiSubWindow::keyPressEvent(QKeyEvent *keyEvent)'.
 
@@ -984,9 +968,8 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    keyEvent : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    keyEvent : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMdiSubWindow::keyPressEvent(QKeyEvent *keyEvent)
     ritual = 'ritual_ZN13QMdiSubWindow13keyPressEventEP9QKeyEvent'
@@ -995,10 +978,9 @@ class QMdiSubWindow(QWidget):
     self.uglySide.call(ritual, self._addressOf(keyEvent))
 
   @overload(QContextMenuEvent)
-  @overload(NoneType)
   def contextMenuEvent(
       self,
-      contextMenuEvent: Optional[QContextMenuEvent],
+      contextMenuEvent: QContextMenuEvent,
   ) -> None:
     """
     Calls Qt's 'void QMdiSubWindow::contextMenuEvent(QContextMenuEvent
@@ -1010,9 +992,8 @@ class QMdiSubWindow(QWidget):
     Parameters
     ----------
 
-    contextMenuEvent : Optional[QContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    contextMenuEvent : QContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMdiSubWindow::contextMenuEvent(QContextMenuEvent
     #      *contextMenuEvent)
@@ -1040,6 +1021,7 @@ class QMdiSubWindow(QWidget):
       object.
     """
     #  void QMdiSubWindow::focusInEvent(QFocusEvent *focusInEvent)
+    self._needEvent(focusInEvent)
     ritual = 'ritual_ZN13QMdiSubWindow12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QMdiSubWindow12focusInEventEP11QFocusEvent'
@@ -1083,6 +1065,7 @@ class QMdiSubWindow(QWidget):
       object.
     """
     #  void QMdiSubWindow::childEvent(QChildEvent *childEvent)
+    self._needEvent(childEvent)
     ritual = 'ritual_ZN13QMdiSubWindow10childEventEP11QChildEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QMdiSubWindow10childEventEP11QChildEvent'

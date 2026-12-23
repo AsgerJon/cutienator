@@ -76,9 +76,10 @@ class QFontDialog(QDialog):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QFontDialog.
   - Qt tells when it has removed the C++ QFontDialog. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -608,8 +609,7 @@ class QFontDialog(QDialog):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, event: Optional[QEvent]) -> None:
+  def changeEvent(self, event: QEvent) -> None:
     """
     Calls Qt's 'void QFontDialog::changeEvent(QEvent *event)'.
 
@@ -618,9 +618,8 @@ class QFontDialog(QDialog):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QFontDialog::changeEvent(QEvent *event)
     ritual = 'ritual_ZN11QFontDialog11changeEventEP6QEvent'
@@ -648,13 +647,10 @@ class QFontDialog(QDialog):
     self.uglySide.call(ritual, result)
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
-  @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
-      object: Optional[QObject],
-      event: Optional[QEvent],
+      object: QObject,
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QFontDialog::eventFilter(QObject *object, QEvent
@@ -665,13 +661,11 @@ class QFontDialog(QDialog):
     Parameters
     ----------
 
-    object : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    object : QObject
+      Passed on as the address of its C++ object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QFontDialog::eventFilter(QObject *object, QEvent *event)
     ritual = 'ritual_ZN11QFontDialog11eventFilterEP7QObjectP6QEvent'

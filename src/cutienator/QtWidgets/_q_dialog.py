@@ -82,9 +82,10 @@ class QDialog(QWidget):
     from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QDialog.
   - Qt tells when it has removed the C++ QDialog. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -545,8 +546,7 @@ class QDialog(QWidget):
     self.uglySide.call(ritual)
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QDialog::keyPressEvent(QKeyEvent *a0)'.
 
@@ -555,9 +555,8 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QDialog::keyPressEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN7QDialog13keyPressEventEP9QKeyEvent'
@@ -566,8 +565,7 @@ class QDialog(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QCloseEvent)
-  @overload(NoneType)
-  def closeEvent(self, e: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, e: QCloseEvent) -> None:
     """
     Calls Qt's 'void QDialog::closeEvent(QCloseEvent *a0)'.
 
@@ -576,9 +574,8 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    e : Optional[QCloseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QCloseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QDialog::closeEvent(QCloseEvent *a0)
     ritual = 'ritual_ZN7QDialog10closeEventEP11QCloseEvent'
@@ -602,6 +599,7 @@ class QDialog(QWidget):
       object.
     """
     #  void QDialog::showEvent(QShowEvent *a0)
+    self._needEvent(event)
     ritual = 'ritual_ZN7QDialog9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QDialog9showEventEP10QShowEvent'
@@ -629,8 +627,7 @@ class QDialog(QWidget):
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QContextMenuEvent)
-  @overload(NoneType)
-  def contextMenuEvent(self, e: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, e: QContextMenuEvent) -> None:
     """
     Calls Qt's 'void QDialog::contextMenuEvent(QContextMenuEvent *a0)'.
 
@@ -639,9 +636,8 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    e : Optional[QContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QDialog::contextMenuEvent(QContextMenuEvent *a0)
     ritual = 'ritual_ZN7QDialog16contextMenuEventEP17QContextMenuEvent'
@@ -650,10 +646,7 @@ class QDialog(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
-  @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
-  def eventFilter(self, o: Optional[QObject], e: Optional[QEvent]) -> bool:
+  def eventFilter(self, o: QObject, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QDialog::eventFilter(QObject *a0, QEvent *a1)'.
 
@@ -662,13 +655,11 @@ class QDialog(QWidget):
     Parameters
     ----------
 
-    o : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    o : QObject
+      Passed on as the address of its C++ object.
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QDialog::eventFilter(QObject *a0, QEvent *a1)
     ritual = 'ritual_ZN7QDialog11eventFilterEP7QObjectP6QEvent'

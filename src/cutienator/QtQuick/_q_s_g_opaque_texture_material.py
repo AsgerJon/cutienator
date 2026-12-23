@@ -55,9 +55,10 @@ class QSGOpaqueTextureMaterial(QSGMaterial):
     'QSGOpaqueTextureMaterial(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QSGOpaqueTextureMaterial.
   """
 
@@ -241,8 +242,7 @@ class QSGOpaqueTextureMaterial(QSGMaterial):
     return QSGMaterialShader._cuteAt(address)
 
   @overload(QSGMaterial)
-  @overload(NoneType)
-  def compare(self, other: Optional[QSGMaterial]) -> int:
+  def compare(self, other: QSGMaterial) -> int:
     """
     Calls Qt's 'int QSGOpaqueTextureMaterial::compare(const QSGMaterial
     *other) const'.
@@ -253,9 +253,8 @@ class QSGOpaqueTextureMaterial(QSGMaterial):
     Parameters
     ----------
 
-    other : Optional[QSGMaterial]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    other : QSGMaterial
+      Passed on as the address of its C++ object.
     """
     #  int QSGOpaqueTextureMaterial::compare(const QSGMaterial *other) const
     ritual = 'ritual_ZNK24QSGOpaqueTextureMaterial7compareEPK11QSGMaterial'

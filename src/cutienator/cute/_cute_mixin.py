@@ -318,6 +318,24 @@ class CuteMixin(BaseObject):
     return CuteMixin._valueOf(given)
 
   @staticmethod
+  def _needEvent(event: Any) -> None:
+    """
+    Refuses None in the place of an event, in a class whose function of Qt
+    reads through it. Most have nothing to do in 'resizeEvent' and its like,
+    and take None there: programs call 'self.resizeEvent(None)' to lay out
+    what they have. Written by hand on 2026-12-23 (the ledger's P244).
+
+    Raises
+    ------
+
+    TypeException
+      It is None.
+    """
+    if event is None:
+      from ..QtCore import QEvent
+      raise TypeException('event', event, QEvent)
+
+  @staticmethod
   def _bytesOf(text: Optional[str]) -> Optional[bytes]:
     """
     Gives what a ritual takes in the place of text: the text as bytes,
@@ -4455,6 +4473,12 @@ class CuteMixin(BaseObject):
     '_cuteAt' ends with this when no cute object stands for the C++
     object yet.
 
+    Where a QObject was, and is gone, the cute object of that one is given,
+    which says so at its next use, or None where the program holds none: many
+    a class of Qt hands out an address it kept, as 'styleObject' of a
+    QStyleOption that of its widget. By hand since 2026-12-23 (the ledger's
+    P245).
+
     Parameters
     ----------
 
@@ -4462,6 +4486,8 @@ class CuteMixin(BaseObject):
       Where the C++ object is.
     """
     if cls.__watched_by_qt__:
+      if not Rituals.callFrom('QtCore', 'ritual_cute_is_object', address):
+        return Ugly.endedAt(address)
       cls = cls._findRealClass(address)
     elif any(part.__dict__.get('__qt_class__', None) == 'QEvent'
              for part in cls.__mro__):
@@ -4534,7 +4560,33 @@ class CuteMixin(BaseObject):
     #  'compressEvent' of a program about it.
     if cuteSide is None:
       return cls._cuteAnew(address)
+    if cls.__watched_by_qt__ and not isinstance(cuteSide, cls):
+      cuteSide._growInto(cls, address)
     return cuteSide
+
+  def _growInto(self, cls: type, address: int) -> None:
+    """
+    Gives a cute object the class its C++ object has by now, where it was
+    made while C++ was still at its constructor: a filter on the application
+    sees a QMenuBar as Qt gives it its parent, when it is a QWidget and no
+    more, and 'window.menuBar()' gave that QWidget from then on. Written by
+    hand on 2026-12-23 (the ledger's P246).
+
+    Parameters
+    ----------
+
+    cls : type
+      The class a function of Qt says the object is of.
+
+    address : int
+      Where it is.
+    """
+    now = type(self)
+    if not now.__watched_by_qt__ or not issubclass(cls, now):
+      return
+    real = cls._findRealClass(address)
+    if issubclass(real, now):
+      object.__setattr__(self, '__class__', real)
 
   @staticmethod
   def _makingNow() -> Optional[Tuple[Any, Any]]:

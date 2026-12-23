@@ -2337,12 +2337,28 @@ QHeaderView *ritual_ZNK10QTableView14verticalHeaderEv(
   return self->verticalHeader();
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): a
+//  header that goes gives way to one as Qt makes it, which removes the one
+//  before itself.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
 //  void QTableView::setHorizontalHeader(QHeaderView *header)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QTableView19setHorizontalHeaderEP11QHeaderView(
     QTableView *self,
     QHeaderView *header) {
   self->setHorizontalHeader(header);
+  cuteBeforeRemoval(header, self, [self, header] {
+    if (self->horizontalHeader() != header)
+      return false;
+    auto *other = new QHeaderView(Qt::Horizontal, self);
+    other->setSectionsClickable(true);
+    other->setHighlightSections(true);
+    self->setHorizontalHeader(other);
+    return true;
+  });
 }
 
 //  void QTableView::setVerticalHeader(QHeaderView *header)
@@ -2351,6 +2367,15 @@ void ritual_ZN10QTableView17setVerticalHeaderEP11QHeaderView(
     QTableView *self,
     QHeaderView *header) {
   self->setVerticalHeader(header);
+  cuteBeforeRemoval(header, self, [self, header] {
+    if (self->verticalHeader() != header)
+      return false;
+    auto *other = new QHeaderView(Qt::Vertical, self);
+    other->setSectionsClickable(true);
+    other->setHighlightSections(true);
+    self->setVerticalHeader(other);
+    return true;
+  });
 }
 
 //  int QTableView::rowViewportPosition(int row) const

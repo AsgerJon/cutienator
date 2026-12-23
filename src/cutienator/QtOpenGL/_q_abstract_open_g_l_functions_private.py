@@ -71,9 +71,10 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     by 'QAbstractOpenGLFunctionsPrivate(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QAbstractOpenGLFunctionsPrivate back gives a copy the
     ritual made for Python, in a new cute QAbstractOpenGLFunctionsPrivate.
   - Qt's 'functionsBackend', which Qt's library has no name for, is
@@ -93,12 +94,9 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QOpenGLContext, QAbstractOpenGLFunctions)
-  @overload(QOpenGLContext, NoneType)
-  @overload(NoneType, QAbstractOpenGLFunctions)
-  @overload(NoneType, NoneType)
   def insertExternalFunctions(
-      context: Optional[QOpenGLContext],
-      f: Optional[QAbstractOpenGLFunctions],
+      context: QOpenGLContext,
+      f: QAbstractOpenGLFunctions,
   ) -> None:
     """
     Calls Qt's 'void
@@ -111,13 +109,11 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    context : Optional[QOpenGLContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    context : QOpenGLContext
+      Passed on as the address of its C++ object.
 
-    f : Optional[QAbstractOpenGLFunctions]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    f : QAbstractOpenGLFunctions
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractOpenGLFunctionsPrivate::insertExternalFunctions(
     #      QOpenGLContext *context, QAbstractOpenGLFunctions *f)
@@ -130,12 +126,9 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QOpenGLContext, QAbstractOpenGLFunctions)
-  @overload(QOpenGLContext, NoneType)
-  @overload(NoneType, QAbstractOpenGLFunctions)
-  @overload(NoneType, NoneType)
   def removeExternalFunctions(
-      context: Optional[QOpenGLContext],
-      f: Optional[QAbstractOpenGLFunctions],
+      context: QOpenGLContext,
+      f: QAbstractOpenGLFunctions,
   ) -> None:
     """
     Calls Qt's 'void
@@ -148,13 +141,11 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    context : Optional[QOpenGLContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    context : QOpenGLContext
+      Passed on as the address of its C++ object.
 
-    f : Optional[QAbstractOpenGLFunctions]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    f : QAbstractOpenGLFunctions
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractOpenGLFunctionsPrivate::removeExternalFunctions(
     #      QOpenGLContext *context, QAbstractOpenGLFunctions *f)
@@ -167,9 +158,8 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QAbstractOpenGLFunctions)
-  @overload(NoneType)
   def get(
-      q: Optional[QAbstractOpenGLFunctions],
+      q: QAbstractOpenGLFunctions,
   ) -> Optional[QAbstractOpenGLFunctionsPrivate]:
     """
     Calls Qt's 'QAbstractOpenGLFunctionsPrivate
@@ -181,9 +171,8 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    q : Optional[QAbstractOpenGLFunctions]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    q : QAbstractOpenGLFunctions
+      Passed on as the address of its C++ object.
 
     Returns
     -------

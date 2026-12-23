@@ -6,7 +6,8 @@ QValue3DAxisFormatter binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qvalue3daxisformatter.h, Qt 6.12.0. Changes made here
 #  are lost, save 'gridPositions', 'labelPositions', 'labelStrings',
-#  'subGridPositions', written by hand on 2026-12-07 and kept by hand; see
+#  'subGridPositions', written by hand on 2026-12-07, and 'recalculate',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -519,6 +520,12 @@ class QValue3DAxisFormatter(QObject):
     https://doc.qt.io/qt-6/qvalue3daxisformatter.html#recalculate
     """
     #  void QValue3DAxisFormatter::recalculate()
+    if self.axis() is None:
+      #  By hand on 2026-12-23 (the ledger's P246).
+      infoSpec = """A %s works out the lines of the axis it was handed to,
+      and this one is in none: hand it to 'setFormatter' of one first."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
     ritual = 'ritual_ZN21QValue3DAxisFormatter11recalculateEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QValue3DAxisFormatter11recalculateEv'

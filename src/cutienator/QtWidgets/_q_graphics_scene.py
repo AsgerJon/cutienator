@@ -137,9 +137,10 @@ class QGraphicsScene(QObject):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGraphicsScene.
   - Qt tells when it has removed the C++ QGraphicsScene. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -1890,16 +1891,12 @@ class QGraphicsScene(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPainter)
-  @overload(NoneType)
   @overload(QPainter, QRectF)
-  @overload(NoneType, QRectF)
   @overload(QPainter, QRectF, QRectF)
-  @overload(NoneType, QRectF, QRectF)
   @overload(QPainter, QRectF, QRectF, Qt.AspectRatioMode)
-  @overload(NoneType, QRectF, QRectF, Qt.AspectRatioMode)
   def render(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       target: Optional[QRectF] = None,
       source: Optional[QRectF] = None,
       aspectRatioMode: Qt.AspectRatioMode = (
@@ -1914,9 +1911,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     target : Optional[QRectF]
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
@@ -1990,8 +1986,7 @@ class QGraphicsScene(QObject):
     return QGraphicsItemGroup._cuteAt(address)
 
   @overload(QGraphicsItemGroup)
-  @overload(NoneType)
-  def destroyItemGroup(self, group: Optional[QGraphicsItemGroup]) -> None:
+  def destroyItemGroup(self, group: QGraphicsItemGroup) -> None:
     """
     Calls Qt's 'void QGraphicsScene::destroyItemGroup(QGraphicsItemGroup
     *group)'.
@@ -2002,9 +1997,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    group : Optional[QGraphicsItemGroup]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    group : QGraphicsItemGroup
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::destroyItemGroup(QGraphicsItemGroup *group)
     self.uglySide.call(
@@ -2785,13 +2779,11 @@ class QGraphicsScene(QObject):
     )
 
   @overload(QGraphicsItem, QEvent)
-  @overload(QGraphicsItem, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def sendEvent(
       self,
       item: Optional[QGraphicsItem],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QGraphicsScene::sendEvent(QGraphicsItem *item, QEvent
@@ -2806,9 +2798,8 @@ class QGraphicsScene(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsScene::sendEvent(QGraphicsItem *item, QEvent *event)
     return self.uglySide.call(
@@ -2844,8 +2835,7 @@ class QGraphicsScene(QObject):
     self.uglySide.call('ritual_ZN14QGraphicsScene5clearEv')
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QGraphicsScene::event(QEvent *event)'.
 
@@ -2854,9 +2844,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsScene::event(QEvent *event)
     ritual = 'ritual_ZN14QGraphicsScene5eventEP6QEvent'
@@ -2865,13 +2854,11 @@ class QGraphicsScene(QObject):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
       watched: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QGraphicsScene::eventFilter(QObject *watched, QEvent
@@ -2886,9 +2873,8 @@ class QGraphicsScene(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsScene::eventFilter(QObject *watched, QEvent *event)
     ritual = 'ritual_ZN14QGraphicsScene11eventFilterEP7QObjectP6QEvent'
@@ -2899,10 +2885,9 @@ class QGraphicsScene(QObject):
     )
 
   @overload(QGraphicsSceneContextMenuEvent)
-  @overload(NoneType)
   def contextMenuEvent(
       self,
-      event: Optional[QGraphicsSceneContextMenuEvent],
+      event: QGraphicsSceneContextMenuEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -2914,9 +2899,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::contextMenuEvent(QGraphicsSceneContextMenuEvent
     #      *event)
@@ -2930,10 +2914,9 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragEnterEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -2944,9 +2927,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::dragEnterEvent(QGraphicsSceneDragDropEvent
     #      *event)
@@ -2960,10 +2942,9 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragMoveEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -2974,9 +2955,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
     ritual = (
@@ -2989,10 +2969,9 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
   def dragLeaveEvent(
       self,
-      event: Optional[QGraphicsSceneDragDropEvent],
+      event: QGraphicsSceneDragDropEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -3003,9 +2982,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::dragLeaveEvent(QGraphicsSceneDragDropEvent
     #      *event)
@@ -3019,8 +2997,7 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneDragDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, event: Optional[QGraphicsSceneDragDropEvent]) -> None:
+  def dropEvent(self, event: QGraphicsSceneDragDropEvent) -> None:
     """
     Calls Qt's 'void QGraphicsScene::dropEvent(QGraphicsSceneDragDropEvent
     *event)'.
@@ -3030,9 +3007,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneDragDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneDragDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::dropEvent(QGraphicsSceneDragDropEvent *event)
     ritual = (
@@ -3059,6 +3035,7 @@ class QGraphicsScene(QObject):
       object.
     """
     #  void QGraphicsScene::focusInEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN14QGraphicsScene12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QGraphicsScene12focusInEventEP11QFocusEvent'
@@ -3080,14 +3057,14 @@ class QGraphicsScene(QObject):
       object.
     """
     #  void QGraphicsScene::focusOutEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN14QGraphicsScene13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QGraphicsScene13focusOutEventEP11QFocusEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneHelpEvent)
-  @overload(NoneType)
-  def helpEvent(self, event: Optional[QGraphicsSceneHelpEvent]) -> None:
+  def helpEvent(self, event: QGraphicsSceneHelpEvent) -> None:
     """
     Calls Qt's 'void QGraphicsScene::helpEvent(QGraphicsSceneHelpEvent
     *event)'.
@@ -3097,9 +3074,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneHelpEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneHelpEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::helpEvent(QGraphicsSceneHelpEvent *event)
     ritual = 'ritual_ZN14QGraphicsScene9helpEventEP23QGraphicsSceneHelpEvent'
@@ -3110,8 +3086,7 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsScene::keyPressEvent(QKeyEvent *event)'.
 
@@ -3120,9 +3095,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::keyPressEvent(QKeyEvent *event)
     ritual = 'ritual_ZN14QGraphicsScene13keyPressEventEP9QKeyEvent'
@@ -3131,8 +3105,7 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsScene::keyReleaseEvent(QKeyEvent *event)'.
 
@@ -3142,9 +3115,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::keyReleaseEvent(QKeyEvent *event)
     ritual = 'ritual_ZN14QGraphicsScene15keyReleaseEventEP9QKeyEvent'
@@ -3153,10 +3125,9 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mousePressEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsScene::mousePressEvent(QGraphicsSceneMouseEvent
@@ -3168,9 +3139,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::mousePressEvent(QGraphicsSceneMouseEvent *event)
     ritual = (
@@ -3183,10 +3153,9 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseMoveEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsScene::mouseMoveEvent(QGraphicsSceneMouseEvent
@@ -3197,9 +3166,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
     ritual = (
@@ -3212,10 +3180,9 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseReleaseEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -3227,9 +3194,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::mouseReleaseEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -3243,10 +3209,9 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneMouseEvent)
-  @overload(NoneType)
   def mouseDoubleClickEvent(
       self,
-      event: Optional[QGraphicsSceneMouseEvent],
+      event: QGraphicsSceneMouseEvent,
   ) -> None:
     """
     Calls Qt's 'void
@@ -3258,9 +3223,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::mouseDoubleClickEvent(QGraphicsSceneMouseEvent
     #      *event)
@@ -3274,8 +3238,7 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QGraphicsSceneWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, event: Optional[QGraphicsSceneWheelEvent]) -> None:
+  def wheelEvent(self, event: QGraphicsSceneWheelEvent) -> None:
     """
     Calls Qt's 'void QGraphicsScene::wheelEvent(QGraphicsSceneWheelEvent
     *event)'.
@@ -3285,9 +3248,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QGraphicsSceneWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QGraphicsSceneWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::wheelEvent(QGraphicsSceneWheelEvent *event)
     ritual = (
@@ -3299,8 +3261,7 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QInputMethodEvent)
-  @overload(NoneType)
-  def inputMethodEvent(self, event: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, event: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QGraphicsScene::inputMethodEvent(QInputMethodEvent
     *event)'.
@@ -3311,9 +3272,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    event : Optional[QInputMethodEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QInputMethodEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsScene::inputMethodEvent(QInputMethodEvent *event)
     ritual = (
@@ -3325,10 +3285,9 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QPainter, QRectF)
-  @overload(NoneType, QRectF)
   def drawBackground(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRectF,
   ) -> None:
     """
@@ -3340,9 +3299,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
@@ -3358,10 +3316,9 @@ class QGraphicsScene(QObject):
     self.uglySide.call(ritual, self._addressOf(painter), self._valueOf(rect))
 
   @overload(QPainter, QRectF)
-  @overload(NoneType, QRectF)
   def drawForeground(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRectF,
   ) -> None:
     """
@@ -3373,9 +3330,8 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
@@ -3470,7 +3426,7 @@ class QGraphicsScene(QObject):
     """Called by Qt in the place of the 'drawItems' a program wrote, which it
     calls with lists in the place of the two arrays; see
     '__virtual_turns__'."""
-    self._askVirtual('drawItems',
+    self._askVirtual('drawItems', 
         painter, numItems, *self._cuteItemsAt(numItems, items, options),
         widget)
 

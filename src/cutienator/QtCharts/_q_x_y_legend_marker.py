@@ -70,9 +70,10 @@ class QXYLegendMarker(QLegendMarker):
     Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QXYLegendMarker.
   - Qt tells when it has removed the C++ QXYLegendMarker. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -187,19 +188,13 @@ class QXYLegendMarker(QLegendMarker):
 
   @overload(QXYSeries, QLegend)
   @overload(QXYSeries, NoneType)
-  @overload(NoneType, QLegend)
-  @overload(NoneType, NoneType)
   @overload(QXYSeries, QLegend, QObject)
   @overload(QXYSeries, QLegend, NoneType)
   @overload(QXYSeries, NoneType, QObject)
   @overload(QXYSeries, NoneType, NoneType)
-  @overload(NoneType, QLegend, QObject)
-  @overload(NoneType, QLegend, NoneType)
-  @overload(NoneType, NoneType, QObject)
-  @overload(NoneType, NoneType, NoneType)
   def __init__(
       self,
-      series: Optional[QXYSeries],
+      series: QXYSeries,
       legend: Optional[QLegend],
       parent: Optional[QObject] = None,
   ) -> None:
@@ -213,9 +208,8 @@ class QXYLegendMarker(QLegendMarker):
     Parameters
     ----------
 
-    series : Optional[QXYSeries]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    series : QXYSeries
+      Passed on as the address of its C++ object.
 
     legend : Optional[QLegend]
       Passed on as the address of its C++ object. None is passed on as no

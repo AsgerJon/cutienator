@@ -83,9 +83,10 @@ class Q3DScene(QObject):
     from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Q3DScene.
   - Qt tells when it has removed the C++ Q3DScene. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -496,8 +497,7 @@ class Q3DScene(QObject):
     )
 
   @overload(Q3DCamera)
-  @overload(NoneType)
-  def setActiveCamera(self, camera: Optional[Q3DCamera]) -> None:
+  def setActiveCamera(self, camera: Q3DCamera) -> None:
     """
     Calls Qt's 'void Q3DScene::setActiveCamera(Q3DCamera *camera)'.
 
@@ -506,9 +506,8 @@ class Q3DScene(QObject):
     Parameters
     ----------
 
-    camera : Optional[Q3DCamera]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    camera : Q3DCamera
+      Passed on as the address of its C++ object.
     """
     #  void Q3DScene::setActiveCamera(Q3DCamera *camera)
     self.uglySide.call(
@@ -517,8 +516,7 @@ class Q3DScene(QObject):
     )
 
   @overload(Q3DLight)
-  @overload(NoneType)
-  def setActiveLight(self, light: Optional[Q3DLight]) -> None:
+  def setActiveLight(self, light: Q3DLight) -> None:
     """
     Calls Qt's 'void Q3DScene::setActiveLight(Q3DLight *light)'.
 
@@ -527,9 +525,8 @@ class Q3DScene(QObject):
     Parameters
     ----------
 
-    light : Optional[Q3DLight]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    light : Q3DLight
+      Passed on as the address of its C++ object.
     """
     #  void Q3DScene::setActiveLight(Q3DLight *light)
     self.uglySide.call(

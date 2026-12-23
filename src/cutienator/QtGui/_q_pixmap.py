@@ -111,9 +111,10 @@ class QPixmap(QPaintDevice):
   - The C++ QPixmap is created at the first use, not by 'QPixmap(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QPixmap back gives a copy the ritual made for Python,
     in a new cute QPixmap.
   - Each name of Qt's QPixmap that has no cute function yet, 'data_ptr',
@@ -219,11 +220,9 @@ class QPixmap(QPaintDevice):
 
   @staticmethod
   @overload(QImageReader)
-  @overload(NoneType)
   @overload(QImageReader, Qt.ImageConversionFlags)
-  @overload(NoneType, Qt.ImageConversionFlags)
   def fromImageReader(
-      imageReader: Optional[QImageReader],
+      imageReader: QImageReader,
       flags: Qt.ImageConversionFlags = Qt.ImageConversionFlags.AutoColor,
   ) -> QPixmap:
     """
@@ -235,9 +234,8 @@ class QPixmap(QPaintDevice):
     Parameters
     ----------
 
-    imageReader : Optional[QImageReader]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    imageReader : QImageReader
+      Passed on as the address of its C++ object.
 
     flags : Qt.ImageConversionFlags
       Passed on as its number. May be left out, as in Qt: it is then

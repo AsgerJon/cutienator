@@ -1244,12 +1244,30 @@ void ritual_ZN7QWizardD1Ev(QWizard *self) {
   delete self;
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): a
+//  page, a button and the widget at the side are let go of before they go.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+static void cutePageHears(QWizard *wizard, QWizardPage *page) {
+  cuteBeforeRemoval(page, wizard, [wizard, page] {
+    const QList<int> ids = wizard->pageIds();
+    for (const int id : ids)
+      if (wizard->page(id) == page)
+        wizard->removePage(id);
+    return false;
+  });
+}
+
 //  int QWizard::addPage(QWizardPage *page)
 extern "C" Q_DECL_EXPORT
 int ritual_ZN7QWizard7addPageEP11QWizardPage(
     QWizard *self,
     QWizardPage *page) {
-  return self->addPage(page);
+  const int id = self->addPage(page);
+  cutePageHears(self, page);
+  return id;
 }
 
 //  void QWizard::setPage(int id, QWizardPage *page)
@@ -1259,6 +1277,7 @@ void ritual_ZN7QWizard7setPageEiP11QWizardPage(
     int id,
     QWizardPage *page) {
   self->setPage(id, page);
+  cutePageHears(self, page);
 }
 
 //  void QWizard::removePage(int id)
@@ -1421,6 +1440,13 @@ void ritual_ZN7QWizard9setButtonENS_12WizardButtonEP15QAbstractButton(
     QWizard::WizardButton which,
     QAbstractButton *button) {
   self->setButton(which, button);
+  //  Qt removes the one before itself, and makes one of its own.
+  cuteBeforeRemoval(button, self, [self, which, button] {
+    if (self->button(which) != button)
+      return false;
+    self->setButton(which, nullptr);
+    return true;
+  });
 }
 
 //  QAbstractButton *QWizard::button(WizardButton which) const
@@ -1482,6 +1508,11 @@ void ritual_ZN7QWizard13setSideWidgetEP7QWidget(
     QWizard *self,
     QWidget *widget) {
   self->setSideWidget(widget);
+  cuteBeforeRemoval(widget, self, [self, widget] {
+    if (self->sideWidget() == widget)
+      self->setSideWidget(nullptr);
+    return false;
+  });
 }
 
 //  QWidget *QWizard::sideWidget() const

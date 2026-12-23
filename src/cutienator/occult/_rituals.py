@@ -1337,6 +1337,13 @@ class Rituals:
     if opened is None:
       if kwargs.get('_recursion', False):
         raise RecursionError
+      #  That of QtCore first: from then on it is told of each QObject as
+      #  that comes, and of the application (by hand on 2026-12-23, the
+      #  ledger's P245).
+      core = cls.__text_part__
+      if partName != core and core not in cls.__opened_targets__ and (
+          os.path.isfile(cls.getTargetFile(core))):
+        cls.getOpened(core)
       cls._createOpened(partName)
       return cls.getOpened(partName, _recursion=True)
     return opened

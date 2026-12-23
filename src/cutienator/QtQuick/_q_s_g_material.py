@@ -23,10 +23,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from . import QSGMaterialShader, QSGMaterialType
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QSGMaterial(CuteMixin, metaclass=MetaCute):
   """
@@ -59,9 +55,10 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     'QSGMaterial(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QSGMaterial.
   - Qt removes a material together with its node, where a flag of that says
     so. Every use of the cute object raises 'RuntimeError' from then on.
@@ -237,8 +234,7 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     return QSGMaterialShader._cuteAt(address)
 
   @overload(THIS)
-  @overload(NoneType)
-  def compare(self, other: Optional[QSGMaterial]) -> int:
+  def compare(self, other: QSGMaterial) -> int:
     """
     Calls Qt's 'int QSGMaterial::compare(const QSGMaterial *other) const'.
 
@@ -247,9 +243,8 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    other : Optional[QSGMaterial]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    other : QSGMaterial
+      Passed on as the address of its C++ object.
     """
     #  int QSGMaterial::compare(const QSGMaterial *other) const
     ritual = 'ritual_ZNK11QSGMaterial7compareEPKS_'

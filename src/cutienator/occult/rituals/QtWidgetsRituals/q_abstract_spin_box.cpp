@@ -5,6 +5,7 @@
 #if QT_CONFIG(spinbox)
 #if QT_CONFIG(spinbox)
 #include <QtWidgets/qabstractspinbox.h>
+#include <QtWidgets/qlineedit.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
@@ -1644,12 +1645,25 @@ QLineEdit *ritual_ZNK16QAbstractSpinBox8lineEditEv(
   return self->lineEdit();
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): a
+//  field that goes gives way to another.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
 //  void QAbstractSpinBox::setLineEdit(QLineEdit *edit)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN16QAbstractSpinBox11setLineEditEP9QLineEdit(
     QAbstractSpinBox *self,
     QLineEdit *edit) {
   self->setLineEdit(edit);
+  //  Qt removes the one before itself.
+  cuteBeforeRemoval(edit, self, [self, edit] {
+    if (self->lineEdit() != edit)
+      return false;
+    self->setLineEdit(new QLineEdit(self));
+    return true;
+  });
 }
 
 //  StepEnabled QAbstractSpinBox::stepEnabled() const

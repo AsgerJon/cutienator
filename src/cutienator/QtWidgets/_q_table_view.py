@@ -101,9 +101,10 @@ class QTableView(QAbstractItemView):
     it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QTableView.
   - Qt tells when it has removed the C++ QTableView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -736,10 +737,9 @@ class QTableView(QAbstractItemView):
     self.uglySide.call(ritual, self._valueOf(index))
 
   @overload(QItemSelectionModel)
-  @overload(NoneType)
   def setSelectionModel(
       self,
-      selectionModel: Optional[QItemSelectionModel],
+      selectionModel: QItemSelectionModel,
   ) -> None:
     """
     Calls Qt's 'void QTableView::setSelectionModel(QItemSelectionModel
@@ -750,9 +750,8 @@ class QTableView(QAbstractItemView):
     Parameters
     ----------
 
-    selectionModel : Optional[QItemSelectionModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    selectionModel : QItemSelectionModel
+      Passed on as the address of its C++ object.
     """
     #  void QTableView::setSelectionModel(QItemSelectionModel
     #      *selectionModel)
@@ -1559,10 +1558,9 @@ class QTableView(QAbstractItemView):
     self.uglySide.call(ritual, dx, dy)
 
   @overload(QStyleOptionViewItem)
-  @overload(NoneType)
   def initViewItemOption(
       self,
-      option: Optional[QStyleOptionViewItem],
+      option: QStyleOptionViewItem,
   ) -> None:
     """
     Calls Qt's 'void QTableView::initViewItemOption(QStyleOptionViewItem
@@ -1573,9 +1571,8 @@ class QTableView(QAbstractItemView):
     Parameters
     ----------
 
-    option : Optional[QStyleOptionViewItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionViewItem
+      Passed on as the address of its C++ object.
     """
     #  void QTableView::initViewItemOption(QStyleOptionViewItem *option)
     #      const
@@ -1624,14 +1621,14 @@ class QTableView(QAbstractItemView):
       object.
     """
     #  void QTableView::timerEvent(QTimerEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN10QTableView10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTableView10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, event: Optional[QDropEvent]) -> None:
+  def dropEvent(self, event: QDropEvent) -> None:
     """
     Calls Qt's 'void QTableView::dropEvent(QDropEvent *event)'.
 
@@ -1640,9 +1637,8 @@ class QTableView(QAbstractItemView):
     Parameters
     ----------
 
-    event : Optional[QDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QTableView::dropEvent(QDropEvent *event)
     ritual = 'ritual_ZN10QTableView9dropEventEP10QDropEvent'

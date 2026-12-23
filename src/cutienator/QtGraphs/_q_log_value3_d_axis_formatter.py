@@ -5,12 +5,15 @@ QLogValue3DAxisFormatter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qlogvalue3daxisformatter.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'recalculate', written by hand on 2026-12-23, and
+#  'populateCopy', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -464,6 +467,12 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     https://doc.qt.io/qt-6/qlogvalue3daxisformatter.html#recalculate
     """
     #  void QLogValue3DAxisFormatter::recalculate()
+    if self.axis() is None:
+      #  By hand on 2026-12-23 (the ledger's P246).
+      infoSpec = """A %s works out the lines of the axis it was handed to,
+      and this one is in none: hand it to 'setFormatter' of one first."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
     ritual = 'ritual_ZN24QLogValue3DAxisFormatter11recalculateEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN24QLogValue3DAxisFormatter11recalculateEv'
@@ -487,6 +496,10 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     """
     #  void QLogValue3DAxisFormatter::populateCopy(QValue3DAxisFormatter
     #      &copy)
+    if not isinstance(copy, QLogValue3DAxisFormatter):
+      #  Qt writes to it as to one, beside what another has: by hand on
+      #  2026-12-23 (the ledger's P246).
+      raise TypeException('copy', copy, QLogValue3DAxisFormatter)
     ritual = (
         'ritual_ZN24QLogValue3DAxisFormatter12populateCopyER21QValue3DAxisF'
         'ormatter')

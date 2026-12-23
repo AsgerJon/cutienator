@@ -89,9 +89,10 @@ class QQmlComponent(QObject):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QQmlComponent.
   - Qt tells when it has removed the C++ QQmlComponent. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -571,14 +572,11 @@ class QQmlComponent(QObject):
     ))
 
   @overload(QQmlEngine, str)
-  @overload(NoneType, str)
   @overload(QQmlEngine, str, QObject)
   @overload(QQmlEngine, str, NoneType)
-  @overload(NoneType, str, QObject)
-  @overload(NoneType, str, NoneType)
   def __init__(
       self,
-      engine: Optional[QQmlEngine],
+      engine: QQmlEngine,
       fileName: str,
       parent: Optional[QObject] = None,
   ) -> None:
@@ -591,10 +589,10 @@ class QQmlComponent(QObject):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. It is kept until Qt removes it: what the component creates goes
-      on using it after the component is gone.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object. It is kept until Qt removes
+      it: what the component creates goes on using it after the component is
+      gone.
 
     fileName : str
       Passed on as it is: a QString is made of it for the call.
@@ -612,14 +610,11 @@ class QQmlComponent(QObject):
     ))
 
   @overload(QQmlEngine, str, CompilationMode)
-  @overload(NoneType, str, CompilationMode)
   @overload(QQmlEngine, str, CompilationMode, QObject)
   @overload(QQmlEngine, str, CompilationMode, NoneType)
-  @overload(NoneType, str, CompilationMode, QObject)
-  @overload(NoneType, str, CompilationMode, NoneType)
   def __init__(
       self,
-      engine: Optional[QQmlEngine],
+      engine: QQmlEngine,
       fileName: str,
       mode: CompilationMode,
       parent: Optional[QObject] = None,
@@ -634,10 +629,10 @@ class QQmlComponent(QObject):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. It is kept until Qt removes it: what the component creates goes
-      on using it after the component is gone.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object. It is kept until Qt removes
+      it: what the component creates goes on using it after the component is
+      gone.
 
     fileName : str
       Passed on as it is: a QString is made of it for the call.
@@ -750,14 +745,11 @@ class QQmlComponent(QObject):
     ))
 
   @overload(QQmlEngine, str, str)
-  @overload(NoneType, str, str)
   @overload(QQmlEngine, str, str, QObject)
   @overload(QQmlEngine, str, str, NoneType)
-  @overload(NoneType, str, str, QObject)
-  @overload(NoneType, str, str, NoneType)
   def __init__(
       self,
-      engine: Optional[QQmlEngine],
+      engine: QQmlEngine,
       uri: str,
       typeName: str,
       parent: Optional[QObject] = None,
@@ -772,10 +764,10 @@ class QQmlComponent(QObject):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. It is kept until Qt removes it: what the component creates goes
-      on using it after the component is gone.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object. It is kept until Qt removes
+      it: what the component creates goes on using it after the component is
+      gone.
 
     uri : str
       Passed on as it is: a QString is made of it for the call.
@@ -797,14 +789,11 @@ class QQmlComponent(QObject):
     ))
 
   @overload(QQmlEngine, str, str, CompilationMode)
-  @overload(NoneType, str, str, CompilationMode)
   @overload(QQmlEngine, str, str, CompilationMode, QObject)
   @overload(QQmlEngine, str, str, CompilationMode, NoneType)
-  @overload(NoneType, str, str, CompilationMode, QObject)
-  @overload(NoneType, str, str, CompilationMode, NoneType)
   def __init__(
       self,
-      engine: Optional[QQmlEngine],
+      engine: QQmlEngine,
       uri: str,
       typeName: str,
       mode: CompilationMode,
@@ -820,10 +809,10 @@ class QQmlComponent(QObject):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. It is kept until Qt removes it: what the component creates goes
-      on using it after the component is gone.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object. It is kept until Qt removes
+      it: what the component creates goes on using it after the component is
+      gone.
 
     uri : str
       Passed on as it is: a QString is made of it for the call.
@@ -987,8 +976,7 @@ class QQmlComponent(QObject):
     return QObject._cuteAt(address)
 
   @overload(QQmlContext)
-  @overload(NoneType)
-  def beginCreate(self, context: Optional[QQmlContext]) -> Optional[QObject]:
+  def beginCreate(self, context: QQmlContext) -> Optional[QObject]:
     """
     Calls Qt's 'QObject *QQmlComponent::beginCreate(QQmlContext *a0)'.
 
@@ -997,9 +985,8 @@ class QQmlComponent(QObject):
     Parameters
     ----------
 
-    context : Optional[QQmlContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    context : QQmlContext
+      Passed on as the address of its C++ object.
 
     Returns
     -------

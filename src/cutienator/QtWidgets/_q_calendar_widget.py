@@ -95,9 +95,10 @@ class QCalendarWidget(QWidget):
     Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QCalendarWidget.
   - Qt tells when it has removed the C++ QCalendarWidget. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -1062,8 +1063,7 @@ class QCalendarWidget(QWidget):
     self.uglySide.call('ritual_ZN15QCalendarWidget16clearMaximumDateEv')
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QCalendarWidget::event(QEvent *event)'.
 
@@ -1072,9 +1072,8 @@ class QCalendarWidget(QWidget):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QCalendarWidget::event(QEvent *event)
     ritual = 'ritual_ZN15QCalendarWidget5eventEP6QEvent'
@@ -1083,13 +1082,10 @@ class QCalendarWidget(QWidget):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
-  @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
-      watched: Optional[QObject],
-      event: Optional[QEvent],
+      watched: QObject,
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QCalendarWidget::eventFilter(QObject *watched, QEvent
@@ -1100,13 +1096,11 @@ class QCalendarWidget(QWidget):
     Parameters
     ----------
 
-    watched : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    watched : QObject
+      Passed on as the address of its C++ object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QCalendarWidget::eventFilter(QObject *watched, QEvent *event)
     ritual = 'ritual_ZN15QCalendarWidget11eventFilterEP7QObjectP6QEvent'
@@ -1118,8 +1112,7 @@ class QCalendarWidget(QWidget):
     )
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QCalendarWidget::mousePressEvent(QMouseEvent *event)'.
 
@@ -1129,9 +1122,8 @@ class QCalendarWidget(QWidget):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QCalendarWidget::mousePressEvent(QMouseEvent *event)
     ritual = 'ritual_ZN15QCalendarWidget15mousePressEventEP11QMouseEvent'
@@ -1162,8 +1154,7 @@ class QCalendarWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QCalendarWidget::keyPressEvent(QKeyEvent *event)'.
 
@@ -1172,9 +1163,8 @@ class QCalendarWidget(QWidget):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QCalendarWidget::keyPressEvent(QKeyEvent *event)
     ritual = 'ritual_ZN15QCalendarWidget13keyPressEventEP9QKeyEvent'
@@ -1183,10 +1173,9 @@ class QCalendarWidget(QWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QPainter, QRect, QDate)
-  @overload(NoneType, QRect, QDate)
   def paintCell(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRect,
       date: QDate,
   ) -> None:
@@ -1199,9 +1188,8 @@ class QCalendarWidget(QWidget):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.

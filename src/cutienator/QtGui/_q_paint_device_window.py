@@ -74,9 +74,10 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
     once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QPaintDeviceWindow.
   - Qt tells when it has removed the C++ QPaintDeviceWindow. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -313,8 +314,7 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
     self.uglySide.call('ritual_ZN18QPaintDeviceWindow6updateEv')
 
   @overload(QExposeEvent)
-  @overload(NoneType)
-  def exposeEvent(self, exposeEvent: Optional[QExposeEvent]) -> None:
+  def exposeEvent(self, exposeEvent: QExposeEvent) -> None:
     """
     Calls Qt's 'void QPaintDeviceWindow::exposeEvent(QExposeEvent *a0)'.
 
@@ -324,9 +324,8 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
     Parameters
     ----------
 
-    exposeEvent : Optional[QExposeEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    exposeEvent : QExposeEvent
+      Passed on as the address of its C++ object.
     """
     #  void QPaintDeviceWindow::exposeEvent(QExposeEvent *a0)
     ritual = 'ritual_ZN18QPaintDeviceWindow11exposeEventEP12QExposeEvent'
@@ -351,14 +350,14 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
       object.
     """
     #  void QPaintDeviceWindow::paintEvent(QPaintEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN18QPaintDeviceWindow10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QPaintDeviceWindow10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QPaintDeviceWindow::event(QEvent *event)'.
 
@@ -367,9 +366,8 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QPaintDeviceWindow::event(QEvent *event)
     ritual = 'ritual_ZN18QPaintDeviceWindow5eventEP6QEvent'

@@ -79,9 +79,10 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     'QPlainTextDocumentLayout(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QPlainTextDocumentLayout.
   - Qt tells when it has removed the C++ QPlainTextDocumentLayout. Every call
     on the cute object, and every use of it as an argument, then raises
@@ -419,10 +420,9 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPainter, QAbstractTextDocumentLayout.PaintContext)
-  @overload(NoneType, QAbstractTextDocumentLayout.PaintContext)
   def draw(
       self,
-      a0: Optional[QPainter],
+      a0: QPainter,
       a1: QAbstractTextDocumentLayout.PaintContext,
   ) -> None:
     """
@@ -434,9 +434,8 @@ class QPlainTextDocumentLayout(QAbstractTextDocumentLayout):
     Parameters
     ----------
 
-    a0 : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    a0 : QPainter
+      Passed on as the address of its C++ object.
 
     a1 : QAbstractTextDocumentLayout.PaintContext
       Passed on as a value: Qt reads the C++

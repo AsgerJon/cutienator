@@ -141,9 +141,10 @@ class Q3DGraphsWidgetItem(QObject):
     'Q3DGraphsWidgetItem(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Q3DGraphsWidgetItem.
   - Qt tells when it has removed the C++ Q3DGraphsWidgetItem. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -2251,8 +2252,7 @@ class Q3DGraphsWidgetItem(QObject):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool Q3DGraphsWidgetItem::event(QEvent *event)'.
 
@@ -2261,9 +2261,8 @@ class Q3DGraphsWidgetItem(QObject):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool Q3DGraphsWidgetItem::event(QEvent *event)
     ritual = 'ritual_ZN19Q3DGraphsWidgetItem5eventEP6QEvent'
@@ -2272,13 +2271,11 @@ class Q3DGraphsWidgetItem(QObject):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
       obj: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool Q3DGraphsWidgetItem::eventFilter(QObject *obj, QEvent
@@ -2294,9 +2291,8 @@ class Q3DGraphsWidgetItem(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool Q3DGraphsWidgetItem::eventFilter(QObject *obj, QEvent *event)
     ritual = 'ritual_ZN19Q3DGraphsWidgetItem11eventFilterEP7QObjectP6QEvent'
@@ -3082,8 +3078,7 @@ class Q3DGraphsWidgetItem(QObject):
     )
 
   @overload(QWheelEvent)
-  @overload(NoneType)
-  def wheel(self, event: Optional[QWheelEvent]) -> None:
+  def wheel(self, event: QWheelEvent) -> None:
     """
     Calls Qt's 'void Q3DGraphsWidgetItem::wheel(QWheelEvent *event)'.
 
@@ -3092,9 +3087,8 @@ class Q3DGraphsWidgetItem(QObject):
     Parameters
     ----------
 
-    event : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void Q3DGraphsWidgetItem::wheel(QWheelEvent *event)
     self.uglySide.call(

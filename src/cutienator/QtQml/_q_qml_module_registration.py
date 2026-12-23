@@ -17,10 +17,6 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
   """
@@ -59,9 +55,10 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
     'QQmlModuleRegistration(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python removes the C++ QQmlModuleRegistration a program made when its
     cute object goes, unless Qt was handed its address. One Qt made and
     handed out is Qt's, and stays.
@@ -114,13 +111,10 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, int)
-  @overload(str, NoneType)
-  @overload(NoneType, int)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      uri: Optional[str],
-      registerFunction: Optional[int],
+      uri: str,
+      registerFunction: int,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -133,10 +127,10 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    uri : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    uri : str
+      Passed on as the bytes of the text.
 
-    registerFunction : Optional[int]
+    registerFunction : int
       The address of a 'void (*)()', which no cute class stands for, as a
       number: an int, passed on as it is. None is passed on as no address.
     """
@@ -148,14 +142,11 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(str, int, int)
-  @overload(str, int, NoneType)
-  @overload(NoneType, int, int)
-  @overload(NoneType, int, NoneType)
   def __init__(
       self,
-      uri: Optional[str],
+      uri: str,
       majorVersion: int,
-      registerFunction: Optional[int],
+      registerFunction: int,
   ) -> None:
     """
     Notes what was given, for Qt's
@@ -169,13 +160,13 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    uri : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    uri : str
+      Passed on as the bytes of the text.
 
     majorVersion : int
       Passed on as it is.
 
-    registerFunction : Optional[int]
+    registerFunction : int
       The address of a 'void (*)()', which no cute class stands for, as a
       number: an int, passed on as it is. None is passed on as no address.
     """

@@ -84,9 +84,10 @@ class QProgressDialog(QDialog):
     Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QProgressDialog.
   - Qt tells when it has removed the C++ QProgressDialog. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -725,8 +726,7 @@ class QProgressDialog(QDialog):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QCloseEvent)
-  @overload(NoneType)
-  def closeEvent(self, event: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, event: QCloseEvent) -> None:
     """
     Calls Qt's 'void QProgressDialog::closeEvent(QCloseEvent *event)'.
 
@@ -735,9 +735,8 @@ class QProgressDialog(QDialog):
     Parameters
     ----------
 
-    event : Optional[QCloseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QCloseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QProgressDialog::closeEvent(QCloseEvent *event)
     ritual = 'ritual_ZN15QProgressDialog10closeEventEP11QCloseEvent'
@@ -746,8 +745,7 @@ class QProgressDialog(QDialog):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, event: Optional[QEvent]) -> None:
+  def changeEvent(self, event: QEvent) -> None:
     """
     Calls Qt's 'void QProgressDialog::changeEvent(QEvent *event)'.
 
@@ -756,9 +754,8 @@ class QProgressDialog(QDialog):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QProgressDialog::changeEvent(QEvent *event)
     ritual = 'ritual_ZN15QProgressDialog11changeEventEP6QEvent'
@@ -782,6 +779,7 @@ class QProgressDialog(QDialog):
       object.
     """
     #  void QProgressDialog::showEvent(QShowEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN15QProgressDialog9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QProgressDialog9showEventEP10QShowEvent'

@@ -72,9 +72,10 @@ class QTouch3DInputHandler(Q3DInputHandler):
     once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QTouch3DInputHandler.
   - Qt tells when it has removed the C++ QTouch3DInputHandler. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -246,8 +247,7 @@ class QTouch3DInputHandler(Q3DInputHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QTouchEvent)
-  @overload(NoneType)
-  def touchEvent(self, event: Optional[QTouchEvent]) -> None:
+  def touchEvent(self, event: QTouchEvent) -> None:
     """
     Calls Qt's 'void QTouch3DInputHandler::touchEvent(QTouchEvent *event)'.
 
@@ -257,7 +257,7 @@ class QTouch3DInputHandler(Q3DInputHandler):
     Parameters
     ----------
 
-    event : Optional[QTouchEvent]
+    event : QTouchEvent
       Passed on as the address of its C++ object. None is refused.
 
     Raises

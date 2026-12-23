@@ -118,9 +118,10 @@ class QComboBox(QWidget):
   - The C++ QComboBox is created at the first use, not by 'QComboBox(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QComboBox.
   - Qt tells when it has removed the C++ QComboBox. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1844,8 +1845,7 @@ class QComboBox(QWidget):
     self.uglySide.call(ritual)
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QComboBox::event(QEvent *event)'.
 
@@ -1854,9 +1854,8 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QComboBox::event(QEvent *event)
     ritual = 'ritual_ZN9QComboBox5eventEP6QEvent'
@@ -2039,8 +2038,7 @@ class QComboBox(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, e: Optional[QEvent]) -> None:
+  def changeEvent(self, e: QEvent) -> None:
     """
     Calls Qt's 'void QComboBox::changeEvent(QEvent *e)'.
 
@@ -2049,9 +2047,8 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QComboBox::changeEvent(QEvent *e)
     ritual = 'ritual_ZN9QComboBox11changeEventEP6QEvent'
@@ -2144,8 +2141,7 @@ class QComboBox(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QComboBox::mousePressEvent(QMouseEvent *e)'.
 
@@ -2154,9 +2150,8 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QComboBox::mousePressEvent(QMouseEvent *e)
     ritual = 'ritual_ZN9QComboBox15mousePressEventEP11QMouseEvent'
@@ -2165,8 +2160,7 @@ class QComboBox(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QComboBox::mouseReleaseEvent(QMouseEvent *e)'.
 
@@ -2175,9 +2169,8 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QComboBox::mouseReleaseEvent(QMouseEvent *e)
     ritual = 'ritual_ZN9QComboBox17mouseReleaseEventEP11QMouseEvent'
@@ -2186,8 +2179,7 @@ class QComboBox(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QComboBox::keyPressEvent(QKeyEvent *e)'.
 
@@ -2196,9 +2188,8 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QComboBox::keyPressEvent(QKeyEvent *e)
     ritual = 'ritual_ZN9QComboBox13keyPressEventEP9QKeyEvent'
@@ -2207,8 +2198,7 @@ class QComboBox(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QComboBox::keyReleaseEvent(QKeyEvent *e)'.
 
@@ -2217,9 +2207,8 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QComboBox::keyReleaseEvent(QKeyEvent *e)
     ritual = 'ritual_ZN9QComboBox15keyReleaseEventEP9QKeyEvent'
@@ -2228,8 +2217,7 @@ class QComboBox(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, e: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, e: QWheelEvent) -> None:
     """
     Calls Qt's 'void QComboBox::wheelEvent(QWheelEvent *e)'.
 
@@ -2238,9 +2226,8 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    e : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QComboBox::wheelEvent(QWheelEvent *e)
     ritual = 'ritual_ZN9QComboBox10wheelEventEP11QWheelEvent'
@@ -2249,8 +2236,7 @@ class QComboBox(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QContextMenuEvent)
-  @overload(NoneType)
-  def contextMenuEvent(self, e: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, e: QContextMenuEvent) -> None:
     """
     Calls Qt's 'void QComboBox::contextMenuEvent(QContextMenuEvent *e)'.
 
@@ -2259,9 +2245,8 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    e : Optional[QContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QComboBox::contextMenuEvent(QContextMenuEvent *e)
     ritual = 'ritual_ZN9QComboBox16contextMenuEventEP17QContextMenuEvent'
@@ -2271,8 +2256,7 @@ class QComboBox(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QInputMethodEvent)
-  @overload(NoneType)
-  def inputMethodEvent(self, e: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, e: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QComboBox::inputMethodEvent(QInputMethodEvent *a0)'.
 
@@ -2281,9 +2265,8 @@ class QComboBox(QWidget):
     Parameters
     ----------
 
-    e : Optional[QInputMethodEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QInputMethodEvent
+      Passed on as the address of its C++ object.
     """
     #  void QComboBox::inputMethodEvent(QInputMethodEvent *a0)
     ritual = 'ritual_ZN9QComboBox16inputMethodEventEP17QInputMethodEvent'

@@ -79,9 +79,10 @@ class QFrame(QWidget):
     then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QFrame.
   - Qt tells when it has removed the C++ QFrame. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -499,8 +500,7 @@ class QFrame(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QFrame::event(QEvent *e)'.
 
@@ -509,9 +509,8 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QFrame::event(QEvent *e)
     ritual = 'ritual_ZN6QFrame5eventEP6QEvent'
@@ -541,8 +540,7 @@ class QFrame(QWidget):
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, ev: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: QEvent) -> None:
     """
     Calls Qt's 'void QFrame::changeEvent(QEvent *a0)'.
 
@@ -551,9 +549,8 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    ev : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QFrame::changeEvent(QEvent *a0)
     ritual = 'ritual_ZN6QFrame11changeEventEP6QEvent'
@@ -562,8 +559,7 @@ class QFrame(QWidget):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QPainter)
-  @overload(NoneType)
-  def drawFrame(self, p: Optional[QPainter]) -> None:
+  def drawFrame(self, p: QPainter) -> None:
     """
     Calls Qt's 'void QFrame::drawFrame(QPainter *a0)'.
 
@@ -572,9 +568,8 @@ class QFrame(QWidget):
     Parameters
     ----------
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
     """
     #  void QFrame::drawFrame(QPainter *a0)
     self.uglySide.call(

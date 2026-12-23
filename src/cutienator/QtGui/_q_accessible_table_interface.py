@@ -25,10 +25,6 @@ else:
   #  see 'WAIT'.
   QAccessibleTableModelChangeEvent = WAIT['QAccessibleTableModelChangeEvent']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
   """
@@ -65,9 +61,10 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     'QAccessibleTableInterface(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAccessibleTableInterface.
   """
 
@@ -991,11 +988,10 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QAccessibleTableModelChangeEvent)
-  @overload(NoneType)
   @AbstractCute
   def modelChange(
       self,
-      event: Optional[QAccessibleTableModelChangeEvent],
+      event: QAccessibleTableModelChangeEvent,
   ) -> None:
     """
     Qt's 'void
@@ -1012,9 +1008,8 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QAccessibleTableModelChangeEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QAccessibleTableModelChangeEvent
+      Passed on as the address of its C++ object.
 
     Raises
     ------

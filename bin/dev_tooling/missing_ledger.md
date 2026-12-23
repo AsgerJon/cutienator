@@ -1301,6 +1301,102 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P246. Found and mended 2026-12-23, by hand, by the walks of P244 and P245:
+  17 calls that ended the program each by itself. 'QLCDNumber(0)',
+  'QAudioEngine(0)', a QChart of the type 'ChartTypeUndefined',
+  'QColumnView().createColumn(...)' and 'setPreviewColumnVisible' before
+  there is a model, 'action.setMenu(...)' of what is no menu,
+  'QQmlEngine().urlInterceptor()', 'recalculate' of the four formatters in no
+  axis, four functions of QtGraphs that ask who calls them,
+  'Q3DCamera.copyValuesFrom(light)', 'populateCopy' of a logarithmic
+  formatter to a plain one, 'QPdfLinkModel().itemData(...)' of no row, an
+  axis for a 'Q3DBarsWidgetItem' and its like before 'setWidget', and a
+  window shown after 'overrideWindowFlags(Qt.WindowType.Widget)'.
+  ValueError, TypeError or RuntimeError say what is wrong; what can be done
+  is done.
+  OPEN: a 'QItemModelBarDataProxy' of QtGraphs, and those for scatter and
+  surface, with a model and no series as the events turn: Qt reads through
+  the series in many places. Handed to its series before that, it is fine.
+  Found by a reader beside: with a filter on the application that hands on by
+  'super().eventFilter(watched, event)', as many do, 'window.menuBar()' was a
+  plain QWidget for good, made as Qt was still at its constructor. A cute
+  object grows into the class its C++ object has by then ('_growInto').
+- P245. Found and mended 2026-12-23, by hand: what Qt kept of an object that
+  is gone. A walk hands an object to each of 1,696 functions that take one,
+  removes it, and calls all the class has: 12 places ended the program.
+  - What a function hands out is looked at first: C++ knows which QObjects
+    there are, by the hook of P239 ('ritual_cute_is_object'), and an address
+    where one was is None. So 'styleObject' of a QStyleOption, 'source' of a
+    drop event, 'shareContext', 'registeredObjects', and any other.
+  - The target file of QtCore is opened before that of any other part: the
+    application came first, and the hook of P239 missed it.
+  - A corner widget of a QTabWidget or a scroll area, a viewport, the widget
+    at the side of a QWizard, its pages and buttons, the preview of a
+    QColumnView, headers, scroll bars, the field of a box, the button on a
+    tab, one Qt made too, and the slices and sets of charts are taken out as
+    the event comes that removes them ('cute_before_removal.cpp'); an editor
+    whose QTextDocument goes, alone or with its parent, goes on with one of
+    its own; a QEventTransition lets go of its source.
+  - 'event.child()' in a 'childEvent' is the object of the program, as it is
+    made and as it goes: a list kept by it loses the child that went.
+- P244. Found and mended 2026-12-23: None where Qt reads through what it is
+  handed. Every function of 1,521 classes in 45 parts that takes None was
+  called with it, and 762 calls ended the program, as 'stack.addWidget(None)',
+  'splitter.addWidget(None)', 'chart.addSeries(None)' and
+  'entity.addComponent(None)', and 'widget.event(None)' in nearly every
+  class. TypeError now, as for any other wrong argument.
+  - ClassGenerator takes None out of these signatures: by a table of 321
+    functions ('bin/dev_tooling/never_none.txt'), and of every event and
+    QPainter ('FunctionPlan.isNeverNone'). The class files were changed to
+    match by a script, 303 of them; a sample run writes the same.
+  - Left as they were: where Qt itself hands None on, as the event of
+    'QAbstractItemView.edit', which a program passes to 'super()'. And
+    'self.resizeEvent(None)' and twelve of its like, by which programs lay
+    out what they have: only the 112 functions of Qt that read the event
+    refuse it there ('CuteMixin._needEvent').
+  Not walked: QtNetwork, QtSql, QtPrintSupport, QtWebEngine, QtBluetooth and
+  the like, as before.
+- P243. Found and mended 2026-12-23, by hand, the point P227 left open: a
+  layout in no window yet, and a widget in it goes. The window tells its
+  layout, and here nobody did: 37 of 60 ways ended the program, as
+  'layout.addWidget(label); label.deleteLater()' and then 'sizeHint()' or
+  'window.setLayout(layout)'. It lets go of the widget now, also of an item,
+  a menu bar, the label Qt makes in a QFormLayout, and in a layout inside of
+  another, whatever parent the widget has ('Ugly._hearInLayout').
+- P242. Found and mended 2026-12-23, by hand: a program changes the rows of its
+  model and says 'self.layoutChanged.emit()', as many do. With a
+  QSortFilterProxyModel over it and anything chosen in the view, all of 28 ways
+  ended the program, in C++ as well: the filter saves what the view holds at
+  'layoutAboutToBeChanged', which was never sent.
+  - The first of the two is sent before the second where the program did not
+    and a proxy hears it: also for 'rowsInserted' and its like, which ended it
+    below the proxies that hand changes on (72 of 434 ways, with other signals
+    sent by hand). The selection stays where it was.
+  - 'beginInsertRows(parent, 3, 1)' and its like, and numbers below 0, raise
+    ValueError. One past the end goes through, as programs tell of rows late,
+    all at once, or of one too many: the proxies look at that themselves.
+  - A filter whose table does not fit the numbers makes it anew first, and
+    looks once more as the program is back in the loop ('CuteFilterEar'). What
+    a view holds of it is let go of where rows came or went in the middle of a
+    change of the layout, which ended the program too.
+  OPEN: rows of a tree that go with the signals of the model blocked, or its
+  'clear()', under a proxy whose view has them chosen.
+- P241. Found and mended 2026-12-23, by hand, the point P237 left open: a source
+  of a QConcatenateTablesProxyModel goes, by 'deleteLater' or with its parent.
+  Qt keeps its address: 32 of 41 ways ended the program, some with no source
+  gone, as a header past the last row or 'removeSourceModel' of a stranger.
+  - Its rows leave the proxy as it goes, with the signals of rows, so that views
+    and proxies above follow. Qt asks the source for its rows then, which is no
+    model any more: another object answers in its place for that moment
+    ('CuteJoinedTables' in q_concatenate_tables_proxy_model.cpp).
+  - Rows a source got or lost with its signals blocked are counted anew at its
+    next word.
+  - ValueError for a source put in twice, a stranger taken out, rows of several
+    sources dragged together where the first is no model of the program, and a
+    model that would show itself, by way of any proxies: 33 of 36 such circles
+    ended the program.
+  Two agents tried to break P241 to P246 and found 17 faults, 9 of them new
+  with these, two of those crashes. All are mended, each with a test.
 - P240. Found and mended 2026-12-23, by hand: an exception a slot raised, and
   the program caught, ended the application without a word. 'try:
   signal.emit() except ValueError: ...' in a slot, the same around
@@ -1358,9 +1454,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     QListWidget knows that the widget is gone.
   - No slower: 1,000 indexes made or read take what they took, within 5%.
   OPEN: a model of a program with an 'index' of its own that uses
-  'createIndex' has nobody look inside its indexes. A source that is removed
-  under a QConcatenateTablesProxyModel ends the program at the next use of
-  that, as in C++.
+  'createIndex' has nobody look inside its indexes. (The other one, of a
+  QConcatenateTablesProxyModel, is P241.)
   Two agents tried to break these four and found 12 faults, 5 of them there
   before. All are mended, 11 with a test; the twelfth was memory that indexes
   let go of on another thread left behind.
@@ -1614,9 +1709,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   - A list of indexes compares and copies them whatever became of their
     model, and is refused where Qt would read them.
   OPEN: an item 'removeItem' takes out of a scene is never removed, as every
-  graphics item a program makes and drops (P65); and a layout with no window
-  ends the program where it is asked for its size once the widget of one of
-  its items is gone.
+  graphics item a program makes and drops (P65). (A layout with no window is
+  P243.)
 - P222, seen a third time on 2026-12-23: nine faults one agent found in it,
   mended by hand, each with a test (test_ledger_p227_halves_again.py).
   - Ended the program: a list or a map of two halves a function of the

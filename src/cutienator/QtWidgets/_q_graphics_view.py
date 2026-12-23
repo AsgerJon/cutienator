@@ -126,9 +126,10 @@ class QGraphicsView(QAbstractScrollArea):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGraphicsView.
   - Qt tells when it has removed the C++ QGraphicsView. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -1991,8 +1992,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call('ritual_ZN13QGraphicsView8centerOnEdd', x, y)
 
   @overload(QGraphicsItem)
-  @overload(NoneType)
-  def centerOn(self, item: Optional[QGraphicsItem]) -> None:
+  def centerOn(self, item: QGraphicsItem) -> None:
     """
     Calls Qt's 'void QGraphicsView::centerOn(const QGraphicsItem *item)'.
 
@@ -2001,9 +2001,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    item : Optional[QGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    item : QGraphicsItem
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::centerOn(const QGraphicsItem *item)
     self.uglySide.call(
@@ -2093,14 +2092,11 @@ class QGraphicsView(QAbstractScrollArea):
     )
 
   @overload(QGraphicsItem)
-  @overload(NoneType)
   @overload(QGraphicsItem, int)
-  @overload(NoneType, int)
   @overload(QGraphicsItem, int, int)
-  @overload(NoneType, int, int)
   def ensureVisible(
       self,
-      item: Optional[QGraphicsItem],
+      item: QGraphicsItem,
       xmargin: int = 50,
       ymargin: int = 50,
   ) -> None:
@@ -2113,9 +2109,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    item : Optional[QGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    item : QGraphicsItem
+      Passed on as the address of its C++ object.
 
     xmargin : int
       Passed on as it is. May be left out, as in Qt: it is then 50.
@@ -2206,12 +2201,10 @@ class QGraphicsView(QAbstractScrollArea):
     )
 
   @overload(QGraphicsItem)
-  @overload(NoneType)
   @overload(QGraphicsItem, Qt.AspectRatioMode)
-  @overload(NoneType, Qt.AspectRatioMode)
   def fitInView(
       self,
-      item: Optional[QGraphicsItem],
+      item: QGraphicsItem,
       aspectRadioMode: Qt.AspectRatioMode = (
           Qt.AspectRatioMode.IgnoreAspectRatio),
   ) -> None:
@@ -2224,9 +2217,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    item : Optional[QGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    item : QGraphicsItem
+      Passed on as the address of its C++ object.
 
     aspectRadioMode : Qt.AspectRatioMode
       Passed on as its number. May be left out, as in Qt: it is then
@@ -2241,16 +2233,12 @@ class QGraphicsView(QAbstractScrollArea):
     )
 
   @overload(QPainter)
-  @overload(NoneType)
   @overload(QPainter, QRectF)
-  @overload(NoneType, QRectF)
   @overload(QPainter, QRectF, QRect)
-  @overload(NoneType, QRectF, QRect)
   @overload(QPainter, QRectF, QRect, Qt.AspectRatioMode)
-  @overload(NoneType, QRectF, QRect, Qt.AspectRatioMode)
   def render(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       target: Optional[QRectF] = None,
       source: Optional[QRect] = None,
       aspectRatioMode: Qt.AspectRatioMode = (
@@ -2265,9 +2253,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     target : Optional[QRectF]
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
@@ -2432,8 +2419,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(widget))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QGraphicsView::event(QEvent *event)'.
 
@@ -2442,9 +2428,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsView::event(QEvent *event)
     ritual = 'ritual_ZN13QGraphicsView5eventEP6QEvent'
@@ -2453,8 +2438,7 @@ class QGraphicsView(QAbstractScrollArea):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def viewportEvent(self, event: Optional[QEvent]) -> bool:
+  def viewportEvent(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QGraphicsView::viewportEvent(QEvent *event)'.
 
@@ -2463,9 +2447,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QGraphicsView::viewportEvent(QEvent *event)
     ritual = 'ritual_ZN13QGraphicsView13viewportEventEP6QEvent'
@@ -2474,8 +2457,7 @@ class QGraphicsView(QAbstractScrollArea):
     return self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QContextMenuEvent)
-  @overload(NoneType)
-  def contextMenuEvent(self, event: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, event: QContextMenuEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::contextMenuEvent(QContextMenuEvent
     *event)'.
@@ -2486,9 +2468,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::contextMenuEvent(QContextMenuEvent *event)
     ritual = (
@@ -2500,8 +2481,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragEnterEvent)
-  @overload(NoneType)
-  def dragEnterEvent(self, event: Optional[QDragEnterEvent]) -> None:
+  def dragEnterEvent(self, event: QDragEnterEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::dragEnterEvent(QDragEnterEvent *event)'.
 
@@ -2510,9 +2490,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QDragEnterEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDragEnterEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::dragEnterEvent(QDragEnterEvent *event)
     ritual = 'ritual_ZN13QGraphicsView14dragEnterEventEP15QDragEnterEvent'
@@ -2522,8 +2501,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragLeaveEvent)
-  @overload(NoneType)
-  def dragLeaveEvent(self, event: Optional[QDragLeaveEvent]) -> None:
+  def dragLeaveEvent(self, event: QDragLeaveEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::dragLeaveEvent(QDragLeaveEvent *event)'.
 
@@ -2532,9 +2510,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QDragLeaveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDragLeaveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::dragLeaveEvent(QDragLeaveEvent *event)
     ritual = 'ritual_ZN13QGraphicsView14dragLeaveEventEP15QDragLeaveEvent'
@@ -2544,8 +2521,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDragMoveEvent)
-  @overload(NoneType)
-  def dragMoveEvent(self, event: Optional[QDragMoveEvent]) -> None:
+  def dragMoveEvent(self, event: QDragMoveEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::dragMoveEvent(QDragMoveEvent *event)'.
 
@@ -2554,9 +2530,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QDragMoveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDragMoveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::dragMoveEvent(QDragMoveEvent *event)
     ritual = 'ritual_ZN13QGraphicsView13dragMoveEventEP14QDragMoveEvent'
@@ -2566,8 +2541,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, event: Optional[QDropEvent]) -> None:
+  def dropEvent(self, event: QDropEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::dropEvent(QDropEvent *event)'.
 
@@ -2576,9 +2550,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::dropEvent(QDropEvent *event)
     ritual = 'ritual_ZN13QGraphicsView9dropEventEP10QDropEvent'
@@ -2649,8 +2622,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::keyPressEvent(QKeyEvent *event)'.
 
@@ -2659,9 +2631,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::keyPressEvent(QKeyEvent *event)
     ritual = 'ritual_ZN13QGraphicsView13keyPressEventEP9QKeyEvent'
@@ -2670,8 +2641,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::keyReleaseEvent(QKeyEvent *event)'.
 
@@ -2680,9 +2650,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::keyReleaseEvent(QKeyEvent *event)
     ritual = 'ritual_ZN13QGraphicsView15keyReleaseEventEP9QKeyEvent'
@@ -2691,8 +2660,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::mouseDoubleClickEvent(QMouseEvent
     *event)'.
@@ -2703,9 +2671,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::mouseDoubleClickEvent(QMouseEvent *event)
     ritual = 'ritual_ZN13QGraphicsView21mouseDoubleClickEventEP11QMouseEvent'
@@ -2716,8 +2683,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::mousePressEvent(QMouseEvent *event)'.
 
@@ -2726,9 +2692,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::mousePressEvent(QMouseEvent *event)
     ritual = 'ritual_ZN13QGraphicsView15mousePressEventEP11QMouseEvent'
@@ -2737,8 +2702,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::mouseMoveEvent(QMouseEvent *event)'.
 
@@ -2747,9 +2711,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::mouseMoveEvent(QMouseEvent *event)
     ritual = 'ritual_ZN13QGraphicsView14mouseMoveEventEP11QMouseEvent'
@@ -2758,8 +2721,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::mouseReleaseEvent(QMouseEvent *event)'.
 
@@ -2769,9 +2731,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::mouseReleaseEvent(QMouseEvent *event)
     ritual = 'ritual_ZN13QGraphicsView17mouseReleaseEventEP11QMouseEvent'
@@ -2781,8 +2742,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, event: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, event: QWheelEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::wheelEvent(QWheelEvent *event)'.
 
@@ -2791,9 +2751,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::wheelEvent(QWheelEvent *event)
     ritual = 'ritual_ZN13QGraphicsView10wheelEventEP11QWheelEvent'
@@ -2888,8 +2847,7 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QInputMethodEvent)
-  @overload(NoneType)
-  def inputMethodEvent(self, event: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, event: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QGraphicsView::inputMethodEvent(QInputMethodEvent
     *event)'.
@@ -2900,9 +2858,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    event : Optional[QInputMethodEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QInputMethodEvent
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsView::inputMethodEvent(QInputMethodEvent *event)
     ritual = (
@@ -2914,10 +2871,9 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QPainter, QRectF)
-  @overload(NoneType, QRectF)
   def drawBackground(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRectF,
   ) -> None:
     """
@@ -2929,9 +2885,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
@@ -2946,10 +2901,9 @@ class QGraphicsView(QAbstractScrollArea):
     self.uglySide.call(ritual, self._addressOf(painter), self._valueOf(rect))
 
   @overload(QPainter, QRectF)
-  @overload(NoneType, QRectF)
   def drawForeground(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRectF,
   ) -> None:
     """
@@ -2961,9 +2915,8 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's

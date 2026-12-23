@@ -81,9 +81,10 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     'QAccessible(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QAccessible back gives a copy the ritual made for
     Python, in a new cute QAccessible.
   - Qt's 'qAccessibleTextBoundaryHelper', which gives a std::pair, is
@@ -1744,8 +1745,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QAccessibleInterface)
-  @overload(NoneType)
-  def uniqueId(iface: Optional[QAccessibleInterface]) -> int:
+  def uniqueId(iface: QAccessibleInterface) -> int:
     """
     Calls Qt's 'Id QAccessible::uniqueId(QAccessibleInterface *iface)'.
 
@@ -1754,9 +1754,8 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    iface : Optional[QAccessibleInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    iface : QAccessibleInterface
+      Passed on as the address of its C++ object.
     """
     #  Id QAccessible::uniqueId(QAccessibleInterface *iface)
     return Rituals.callFrom(
@@ -1796,9 +1795,8 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QAccessibleInterface)
-  @overload(NoneType)
   def registerAccessibleInterface(
-      iface: Optional[QAccessibleInterface],
+      iface: QAccessibleInterface,
   ) -> int:
     """
     Calls Qt's 'Id
@@ -1810,9 +1808,8 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    iface : Optional[QAccessibleInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    iface : QAccessibleInterface
+      Passed on as the address of its C++ object.
     """
     #  Id QAccessible::registerAccessibleInterface(QAccessibleInterface
     #      *iface)
@@ -1846,8 +1843,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QAccessibleEvent)
-  @overload(NoneType)
-  def updateAccessibility(event: Optional[QAccessibleEvent]) -> None:
+  def updateAccessibility(event: QAccessibleEvent) -> None:
     """
     Calls Qt's 'void QAccessible::updateAccessibility(QAccessibleEvent
     *event)'.
@@ -1858,9 +1854,8 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    event : Optional[QAccessibleEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QAccessibleEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAccessible::updateAccessibility(QAccessibleEvent *event)
     Rituals.callFrom(

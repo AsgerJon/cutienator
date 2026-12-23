@@ -28,7 +28,7 @@ from ..QtCore import QList
 from . import QTextLayout
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple
+  from typing import Tuple
 
   from ..QtCore import QPointF, QRectF
   from . import QGlyphRun, QPainter, QTextLayout
@@ -38,10 +38,6 @@ else:
   #  see 'WAIT'.
   QPainter = WAIT['QPainter']
   QPointF = WAIT['QPointF']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QTextLine(CuteMixin, metaclass=MetaCute):
@@ -83,9 +79,10 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QTextLine back gives a copy the ritual made for
     Python, in a new cute QTextLine.
   """
@@ -874,8 +871,7 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPainter, QPointF)
-  @overload(NoneType, QPointF)
-  def draw(self, painter: Optional[QPainter], position: QPointF) -> None:
+  def draw(self, painter: QPainter, position: QPointF) -> None:
     """
     Calls Qt's 'void QTextLine::draw(QPainter *painter, const QPointF
     &position) const'.
@@ -885,9 +881,8 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     position : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's

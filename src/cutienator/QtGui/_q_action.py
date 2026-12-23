@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -88,9 +89,10 @@ class QAction(QObject):
   - The C++ QAction is created at the first use, not by 'QAction(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAction.
   - Qt tells when it has removed the C++ QAction. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1133,8 +1135,7 @@ class QAction(QObject):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QAction::event(QEvent *a0)'.
 
@@ -1143,9 +1144,8 @@ class QAction(QObject):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QAction::event(QEvent *a0)
     ritual = 'ritual_ZN7QAction5eventEP6QEvent'
@@ -1345,6 +1345,10 @@ class QAction(QObject):
     """
     #  void QAction::setMenu<QObject *>(QObject *m), by a ritual written by
     #      hand
+    if menu is not None:
+      from ..QtWidgets import QMenu
+      if not isinstance(menu, QMenu):
+        raise TypeException('menu', menu, QMenu, NoneType)
     self.uglySide.call('ritual_cute_action_set_menu', self._addressOf(menu))
 
 

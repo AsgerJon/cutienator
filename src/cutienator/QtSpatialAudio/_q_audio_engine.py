@@ -6,7 +6,8 @@ QAudioEngine binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSpatialAudio/qaudioengine.h, Qt 6.12.0. Changes made here are lost, save
 #  'DistanceScaleCentimeter', 'DistanceScaleMeter', written by hand on
-#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and '__init__', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -468,6 +469,11 @@ class QAudioEngine(QObject):
       object. May be left out, as in Qt: it is then None.
     """
     #  QAudioEngine::QAudioEngine(int sampleRate, QObject *parent)
+    if sampleRate < 1:
+      #  By hand on 2026-12-23 (the ledger's P246).
+      infoSpec = """A QAudioEngine plays so many samples a second, as 44100,
+      not %d."""
+      raise ValueError(' '.join((infoSpec % sampleRate).split()))
     self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1EiP7QObject',
         sampleRate, self._addressOf(parent),

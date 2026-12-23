@@ -91,9 +91,10 @@ class QThread(QObject):
   - The C++ QThread is created at the first use, not by 'QThread(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QThread.
   - A thread that runs holds its QThread, as a thread of Python that runs
     holds its 'threading.Thread': from 'start' until the thread has
@@ -671,8 +672,7 @@ class QThread(QObject):
     self.uglySide.call('ritual_ZN7QThread19requestInterruptionEv')
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QThread::event(QEvent *event)'.
 
@@ -681,9 +681,8 @@ class QThread(QObject):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QThread::event(QEvent *event)
     ritual = 'ritual_ZN7QThread5eventEP6QEvent'

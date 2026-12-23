@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCharts/qpieseries.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCharts/qchartglobal.h>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qpointer.h>
 #if QT_CONFIG(charts_pie_chart)
 #include <QtCharts/qpieseries.h>
 #include <QtCore/qstring.h>
@@ -293,12 +295,43 @@ QAbstractSeries::SeriesType ritual_ZNK10QPieSeries4typeEv(
   return self->type();
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): a slice a program removes by
+//  'deleteLater' is taken out of its series first, as the event that removes
+//  it comes. Qt left it there, and the next look at the series read freed
+//  memory.
+namespace {
+class CuteSliceGoing final : public QObject {
+public:
+  CuteSliceGoing(QPieSlice *slice, QPieSeries *series) : m_series(series) {
+    slice->installEventFilter(this);
+    connect(slice, &QObject::destroyed, this, &QObject::deleteLater);
+  }
+
+  bool eventFilter(QObject *object, QEvent *event) override {
+    if (event->type() == QEvent::DeferredDelete && m_series)
+      m_series->take(static_cast<QPieSlice *>(object));
+    return false;
+  }
+
+private:
+  const QPointer<QPieSeries> m_series;
+};
+}  // namespace
+
+static void cuteSliceHears(QPieSeries *series, QPieSlice *slice) {
+  if (slice && slice->series() == series)
+    new CuteSliceGoing(slice, series);
+}
+
 //  bool QPieSeries::append(QPieSlice *slice)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QPieSeries6appendEP9QPieSlice(
     QPieSeries *self,
     QPieSlice *slice) {
-  return self->append(slice);
+  const bool isIn = self->append(slice);
+  if (isIn)
+    cuteSliceHears(self, slice);
+  return isIn;
 }
 
 //  bool QPieSeries::append(const QList<QPieSlice *> &slices)
@@ -306,7 +339,11 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QPieSeries6appendERK5QListIP9QPieSliceE(
     QPieSeries *self,
     const QList<QPieSlice *> *slices) {
-  return self->append(*slices);
+  const bool isIn = self->append(*slices);
+  if (isIn)
+    for (QPieSlice *slice : *slices)
+      cuteSliceHears(self, slice);
+  return isIn;
 }
 
 //  QPieSeries &QPieSeries::operator<<(QPieSlice *slice)
@@ -314,7 +351,9 @@ extern "C" Q_DECL_EXPORT
 QPieSeries *ritual_ZN10QPieSerieslsEP9QPieSlice(
     QPieSeries *self,
     QPieSlice *slice) {
-  return &(self->operator<<(slice));
+  self->operator<<(slice);
+  cuteSliceHears(self, slice);
+  return self;
 }
 
 //  QPieSlice *QPieSeries::append(const QString &label, qreal value)
@@ -323,7 +362,9 @@ QPieSlice *ritual_ZN10QPieSeries6appendERK7QStringd(
     QPieSeries *self,
     const QString *label,
     qreal value) {
-  return self->append(*label, value);
+  QPieSlice *const slice = self->append(*label, value);
+  cuteSliceHears(self, slice);
+  return slice;
 }
 
 //  bool QPieSeries::insert(int index, QPieSlice *slice)
@@ -332,7 +373,10 @@ bool ritual_ZN10QPieSeries6insertEiP9QPieSlice(
     QPieSeries *self,
     int index,
     QPieSlice *slice) {
-  return self->insert(index, slice);
+  const bool isIn = self->insert(index, slice);
+  if (isIn)
+    cuteSliceHears(self, slice);
+  return isIn;
 }
 
 //  bool QPieSeries::remove(QPieSlice *slice)

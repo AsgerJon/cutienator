@@ -67,9 +67,10 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QSGNodeVisitor back gives a copy the ritual made for
     Python, in a new cute QSGNodeVisitor.
   """
@@ -460,8 +461,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual, self._addressOf(o))
 
   @overload(QSGNode)
-  @overload(NoneType)
-  def visitNode(self, n: Optional[QSGNode]) -> None:
+  def visitNode(self, n: QSGNode) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::visitNode(QSGNode *n)'.
 
@@ -470,9 +470,8 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    n : Optional[QSGNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    n : QSGNode
+      Passed on as the address of its C++ object.
     """
     #  void QSGNodeVisitor::visitNode(QSGNode *n)
     ritual = 'ritual_ZN14QSGNodeVisitor9visitNodeEP7QSGNode'
@@ -481,8 +480,7 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(ritual, self._addressOf(n))
 
   @overload(QSGNode)
-  @overload(NoneType)
-  def visitChildren(self, n: Optional[QSGNode]) -> None:
+  def visitChildren(self, n: QSGNode) -> None:
     """
     Calls Qt's 'void QSGNodeVisitor::visitChildren(QSGNode *n)'.
 
@@ -491,9 +489,8 @@ class QSGNodeVisitor(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    n : Optional[QSGNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    n : QSGNode
+      Passed on as the address of its C++ object.
     """
     #  void QSGNodeVisitor::visitChildren(QSGNode *n)
     ritual = 'ritual_ZN14QSGNodeVisitor13visitChildrenEP7QSGNode'

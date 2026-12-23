@@ -89,9 +89,10 @@ class QWaylandSeat(QWaylandObject):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandSeat.
   - Qt tells when it has removed the C++ QWaylandSeat. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -723,8 +724,7 @@ class QWaylandSeat(QWaylandObject):
     )
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def sendFullKeyEvent(self, event: Optional[QKeyEvent]) -> None:
+  def sendFullKeyEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QWaylandSeat::sendFullKeyEvent(QKeyEvent *event)'.
 
@@ -733,9 +733,8 @@ class QWaylandSeat(QWaylandObject):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandSeat::sendFullKeyEvent(QKeyEvent *event)
     self.uglySide.call(
@@ -1001,13 +1000,11 @@ class QWaylandSeat(QWaylandObject):
     )
 
   @overload(QWaylandSurface, QTouchEvent)
-  @overload(QWaylandSurface, NoneType)
   @overload(NoneType, QTouchEvent)
-  @overload(NoneType, NoneType)
   def sendFullTouchEvent(
       self,
       surface: Optional[QWaylandSurface],
-      event: Optional[QTouchEvent],
+      event: QTouchEvent,
   ) -> None:
     """
     Calls Qt's 'void QWaylandSeat::sendFullTouchEvent(QWaylandSurface
@@ -1023,9 +1020,8 @@ class QWaylandSeat(QWaylandObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QTouchEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QTouchEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandSeat::sendFullTouchEvent(QWaylandSurface *surface,
     #      QTouchEvent *event)

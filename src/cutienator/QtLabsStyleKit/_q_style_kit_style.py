@@ -87,9 +87,10 @@ class QStyleKitStyle(QCommonStyle):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QStyleKitStyle.
   - Qt tells when it has removed the C++ QStyleKitStyle. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -733,22 +734,16 @@ class QStyleKitStyle(QCommonStyle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QStyle.PrimitiveElement, QStyleOption, QPainter)
-  @overload(QStyle.PrimitiveElement, QStyleOption, NoneType)
   @overload(QStyle.PrimitiveElement, NoneType, QPainter)
-  @overload(QStyle.PrimitiveElement, NoneType, NoneType)
   @overload(QStyle.PrimitiveElement, QStyleOption, QPainter, QWidget)
   @overload(QStyle.PrimitiveElement, QStyleOption, QPainter, NoneType)
-  @overload(QStyle.PrimitiveElement, QStyleOption, NoneType, QWidget)
-  @overload(QStyle.PrimitiveElement, QStyleOption, NoneType, NoneType)
   @overload(QStyle.PrimitiveElement, NoneType, QPainter, QWidget)
   @overload(QStyle.PrimitiveElement, NoneType, QPainter, NoneType)
-  @overload(QStyle.PrimitiveElement, NoneType, NoneType, QWidget)
-  @overload(QStyle.PrimitiveElement, NoneType, NoneType, NoneType)
   def drawPrimitive(
       self,
       pe: QStyle.PrimitiveElement,
       opt: Optional[QStyleOption],
-      p: Optional[QPainter],
+      p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
     """
@@ -767,9 +762,8 @@ class QStyleKitStyle(QCommonStyle):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -791,22 +785,16 @@ class QStyleKitStyle(QCommonStyle):
     )
 
   @overload(QStyle.ControlElement, QStyleOption, QPainter)
-  @overload(QStyle.ControlElement, QStyleOption, NoneType)
   @overload(QStyle.ControlElement, NoneType, QPainter)
-  @overload(QStyle.ControlElement, NoneType, NoneType)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, QWidget)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, NoneType)
-  @overload(QStyle.ControlElement, QStyleOption, NoneType, QWidget)
-  @overload(QStyle.ControlElement, QStyleOption, NoneType, NoneType)
   @overload(QStyle.ControlElement, NoneType, QPainter, QWidget)
   @overload(QStyle.ControlElement, NoneType, QPainter, NoneType)
-  @overload(QStyle.ControlElement, NoneType, NoneType, QWidget)
-  @overload(QStyle.ControlElement, NoneType, NoneType, NoneType)
   def drawControl(
       self,
       element: QStyle.ControlElement,
       opt: Optional[QStyleOption],
-      p: Optional[QPainter],
+      p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
     """
@@ -825,9 +813,8 @@ class QStyleKitStyle(QCommonStyle):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -849,22 +836,16 @@ class QStyleKitStyle(QCommonStyle):
     )
 
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPainter)
-  @overload(QStyle.ComplexControl, QStyleOptionComplex, NoneType)
   @overload(QStyle.ComplexControl, NoneType, QPainter)
-  @overload(QStyle.ComplexControl, NoneType, NoneType)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPainter, QWidget)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPainter, NoneType)
-  @overload(QStyle.ComplexControl, QStyleOptionComplex, NoneType, QWidget)
-  @overload(QStyle.ComplexControl, QStyleOptionComplex, NoneType, NoneType)
   @overload(QStyle.ComplexControl, NoneType, QPainter, QWidget)
   @overload(QStyle.ComplexControl, NoneType, QPainter, NoneType)
-  @overload(QStyle.ComplexControl, NoneType, NoneType, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, NoneType, NoneType)
   def drawComplexControl(
       self,
       cc: QStyle.ComplexControl,
       opt: Optional[QStyleOptionComplex],
-      p: Optional[QPainter],
+      p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
     """
@@ -884,9 +865,8 @@ class QStyleKitStyle(QCommonStyle):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     w : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1010,13 +990,11 @@ class QStyleKitStyle(QCommonStyle):
     self.uglySide.call(ritual, self._addressOf(application))
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
       watched: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QStyleKitStyle::eventFilter(QObject *watched, QEvent
@@ -1031,9 +1009,8 @@ class QStyleKitStyle(QCommonStyle):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QStyleKitStyle::eventFilter(QObject *watched, QEvent *event)
     ritual = 'ritual_ZN14QStyleKitStyle11eventFilterEP7QObjectP6QEvent'
@@ -1044,8 +1021,7 @@ class QStyleKitStyle(QCommonStyle):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QStyleKitStyle::event(QEvent *event)'.
 
@@ -1054,9 +1030,8 @@ class QStyleKitStyle(QCommonStyle):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QStyleKitStyle::event(QEvent *event)
     ritual = 'ritual_ZN14QStyleKitStyle5eventEP6QEvent'

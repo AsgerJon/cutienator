@@ -4,6 +4,7 @@
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 #include <QtWidgets/qgraphicsitem.h>
+#include <QtCore/private/qobject_p.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qfont.h>
 #include <QtGui/qcolor.h>
@@ -1268,6 +1269,18 @@ void ritual_ZN17QGraphicsTextItem11setDocumentEP13QTextDocument(
     QGraphicsTextItem *self,
     QTextDocument *document) {
   self->setDocument(document);
+  //  By hand on 2026-12-23 (the ledger's P245): Qt reads through the address
+  //  of a document that is gone. With none, an item makes one of its own.
+  if (document)
+    QObject::connect(
+        document, &QObject::destroyed, self,
+        [self](const QObject *gone) {
+          //  One that goes itself has let go of what knows its document.
+          if (!QObjectPrivate::get(self)->isDeletingChildren &&
+              self->document() == gone)
+            self->setDocument(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  QTextDocument *QGraphicsTextItem::document() const

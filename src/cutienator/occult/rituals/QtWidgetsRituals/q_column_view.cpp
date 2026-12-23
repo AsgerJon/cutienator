@@ -4,6 +4,7 @@
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(columnview)
 #if QT_CONFIG(columnview)
+#include <QtCore/qstringlistmodel.h>
 #include <QtWidgets/qcolumnview.h>
 #include <QtCore/qstring.h>
 #if QT_CONFIG(itemmodel)
@@ -2356,7 +2357,17 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QColumnView23setPreviewColumnVisibleEb(
     QColumnView *self,
     bool visible) {
+  if (self->model()) {
+    self->setPreviewColumnVisible(visible);
+    return;
+  }
+  //  By hand on 2026-12-23 (the ledger's P246): with no model there are no
+  //  columns, and Qt reads the last of them. With an empty one for the
+  //  moment there is one, and what is said here holds for the next model.
+  QStringListModel none;
+  self->QColumnView::setModel(&none);
   self->setPreviewColumnVisible(visible);
+  self->QColumnView::setModel(nullptr);
 }
 
 //  bool QColumnView::isPreviewColumnVisible() const
@@ -2372,12 +2383,23 @@ QWidget *ritual_ZNK11QColumnView13previewWidgetEv(const QColumnView *self) {
   return self->previewWidget();
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): the
+//  preview widget is let go of before it goes.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
 //  void QColumnView::setPreviewWidget(QWidget *widget)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QColumnView16setPreviewWidgetEP7QWidget(
     QColumnView *self,
     QWidget *widget) {
   self->setPreviewWidget(widget);
+  cuteBeforeRemoval(widget, self, [self, widget] {
+    if (self->previewWidget() == widget)
+      self->setPreviewWidget(nullptr);
+    return false;
+  });
 }
 
 //  void QColumnView::setColumnWidths(const QList<int> &list)

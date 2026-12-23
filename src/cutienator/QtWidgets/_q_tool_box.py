@@ -76,9 +76,10 @@ class QToolBox(QFrame):
     from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QToolBox.
   - Qt tells when it has removed the C++ QToolBox. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -717,8 +718,7 @@ class QToolBox(QFrame):
     self.uglySide.call('ritual_ZN8QToolBox14currentChangedEi', index)
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QToolBox::event(QEvent *e)'.
 
@@ -727,9 +727,8 @@ class QToolBox(QFrame):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QToolBox::event(QEvent *e)
     ritual = 'ritual_ZN8QToolBox5eventEP6QEvent'
@@ -797,8 +796,7 @@ class QToolBox(QFrame):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, ev: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: QEvent) -> None:
     """
     Calls Qt's 'void QToolBox::changeEvent(QEvent *a0)'.
 
@@ -807,9 +805,8 @@ class QToolBox(QFrame):
     Parameters
     ----------
 
-    ev : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QToolBox::changeEvent(QEvent *a0)
     ritual = 'ritual_ZN8QToolBox11changeEventEP6QEvent'

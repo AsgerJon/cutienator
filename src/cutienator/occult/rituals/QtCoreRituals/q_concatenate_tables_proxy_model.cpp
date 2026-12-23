@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qconcatenatetablesproxymodel.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save CuteJoinedTables and all that is made of it, written by hand
+//  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(concatenatetablesproxymodel) && QT_CONFIG(proxymodel)
 #if QT_CONFIG(concatenatetablesproxymodel)
@@ -14,8 +15,670 @@
 #include <QtCore/qlist.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
+#include <QtCore/qabstractproxymodel.h>
+#include <QtCore/qmimedata.h>
+#include <QtCore/qmutex.h>
+#include <QtCore/qpointer.h>
+#include <atomic>
 #include <iterator>
 #include <cstring>
+#include <limits>
+#include <typeinfo>
+#include <utility>
+
+//  By hand on 2026-12-23 (the ledger's P241): the joining proxy looks before
+//  Qt reads. Qt keeps the bare address of each source, and is never told as
+//  one goes: the next use of the proxy ended the program. Nor does it look
+//  whether there is a source for a row, as there is none where one lost rows
+//  with its signals blocked.
+
+//  What cute_loops.cpp calls as a QObject goes, once a source was added.
+extern std::atomic<void (*)(const QObject *)> cuteSourceWentCall;
+
+namespace {
+
+//  A source that is taken out as it goes, with the rows and columns the
+//  proxy knows of it, before those that were gone about earlier.
+struct CuteGoing {
+  const QAbstractItemModel *source;
+  int rows;
+  int columns;
+  const CuteGoing *before;
+};
+thread_local const CuteGoing *cuteGoing = nullptr;
+
+//  What answers for a source as it goes. By then it is a QObject and nothing
+//  more, and has no functions of a model; Qt asks it for its rows, though,
+//  to take it out. It has nothing of its own: it stands in for another.
+class CuteGoingSource final : public QAbstractItemModel {
+public:
+  int rowCount(const QModelIndex &parent = QModelIndex()) const override {
+    const CuteGoing *mine = parent.isValid() ? nullptr : known();
+    return mine ? mine->rows : 0;
+  }
+  int columnCount(const QModelIndex &parent = QModelIndex()) const override {
+    const CuteGoing *mine = parent.isValid() ? nullptr : known();
+    return mine ? mine->columns : 0;
+  }
+  QModelIndex index(
+      int row,
+      int column,
+      const QModelIndex &parent = QModelIndex()) const override {
+    if (parent.isValid() || row < 0 || column < 0)
+      return QModelIndex();
+    return createIndex(row, column);
+  }
+  QModelIndex parent(const QModelIndex &) const override {
+    return QModelIndex();
+  }
+  QVariant data(const QModelIndex &, int) const override {
+    return QVariant();
+  }
+  QVariant headerData(int, Qt::Orientation, int) const override {
+    return QVariant();
+  }
+  Qt::ItemFlags flags(const QModelIndex &) const override {
+    return Qt::NoItemFlags;
+  }
+  QHash<int, QByteArray> roleNames() const override { return {}; }
+  QStringList mimeTypes() const override { return {}; }
+  QMimeData *mimeData(const QModelIndexList &) const override {
+    return nullptr;
+  }
+  bool canDropMimeData(const QMimeData *, Qt::DropAction, int, int,
+                       const QModelIndex &) const override {
+    return false;
+  }
+  bool dropMimeData(const QMimeData *, Qt::DropAction, int, int,
+                    const QModelIndex &) override {
+    return false;
+  }
+
+private:
+  const CuteGoing *known() const {
+    for (const CuteGoing *each = cuteGoing; each; each = each->before)
+      if (each->source == this)
+        return each;
+    return nullptr;
+  }
+};
+
+//  Has a CuteGoingSource answer for a source that goes, for as long as this
+//  is there: the first bytes of an object give the address of the table of
+//  its virtual functions. See also cute_ends.cpp of QtGui.
+class CuteStandIn {
+public:
+  CuteStandIn(QAbstractItemModel *source, int rows, int columns)
+      : m_going{source, rows, columns, cuteGoing},
+        m_place(static_cast<void *>(source)) {
+    static void *const table = [] {
+      void *found = nullptr;
+      std::memcpy(&found, static_cast<void *>(new CuteGoingSource),
+                  sizeof(found));
+      return found;
+    }();
+    std::memcpy(&m_was, m_place, sizeof(m_was));
+    std::memcpy(m_place, &table, sizeof(table));
+    cuteGoing = &m_going;
+  }
+  ~CuteStandIn() {
+    cuteGoing = m_going.before;
+    std::memcpy(m_place, &m_was, sizeof(m_was));
+  }
+  Q_DISABLE_COPY_MOVE(CuteStandIn)
+
+private:
+  const CuteGoing m_going;
+  void *const m_place;
+  void *m_was = nullptr;
+};
+
+//  A source with no rows that says it was reset: that has the proxy count
+//  the rows of every source anew, for which Qt has no function.
+class CuteNoRows final : public QAbstractTableModel {
+public:
+  int rowCount(const QModelIndex & = QModelIndex()) const override {
+    return 0;
+  }
+  int columnCount(const QModelIndex & = QModelIndex()) const override {
+    return std::numeric_limits<int>::max();
+  }
+  QVariant data(const QModelIndex &, int) const override {
+    return QVariant();
+  }
+  QHash<int, QByteArray> roleNames() const override { return {}; }
+  void tell() {
+    beginResetModel();
+    endResetModel();
+  }
+};
+
+class CuteJoinedTables;
+
+//  The proxies each source is in, by its address.
+struct CuteJoins {
+  QBasicMutex lock;
+  QHash<const QObject *, QList<CuteJoinedTables *>> proxies;
+};
+CuteJoins &cuteJoins() {
+  static CuteJoins *const joins = new CuteJoins;
+  return *joins;
+}
+
+//  Qt's joining proxy, which takes a source out as it goes.
+class CuteJoinedTables : public QConcatenateTablesProxyModel {
+public:
+  explicit CuteJoinedTables(QObject *parent = nullptr)
+      : QConcatenateTablesProxyModel(parent) {}
+  ~CuteJoinedTables() override {
+    for (const Source &each : std::as_const(m_sources))
+      note(each.source, false);
+  }
+
+  //  Adds a source, and says whether it did: not where it is one already.
+  bool takeIn(QAbstractItemModel *source) {
+    dropGoing();
+    if (sourceModels().contains(source))
+      return false;
+    if (isStale())
+      shake();
+    cuteSourceWentCall.store(&CuteJoinedTables::sourceWent);
+    note(source, true);
+    m_sources.append({source, source, source->rowCount(), ++m_count});
+    listen(source, true);
+    QConcatenateTablesProxyModel::addSourceModel(source);
+    listen(source, false);
+    settle();
+    return true;
+  }
+
+  //  Takes a source out, and says whether it was one.
+  bool takeOut(QAbstractItemModel *source) {
+    dropGoing();
+    Source *const mine = find(source);
+    if (!mine || mine->isLeaving)
+      return false;
+    if (isStale())
+      shake();
+    mine->isLeaving = true;
+    mine->isChanging = false;
+    const quint64 number = mine->number;
+    if (isAnyChanging())
+      shake();
+    QObject::disconnect(source, nullptr, &m_ear, nullptr);
+    QConcatenateTablesProxyModel::removeSourceModel(source);
+    forget(source, number);
+    settle();
+    return true;
+  }
+
+  //  Takes out each source that goes just now. It is safe to use until the
+  //  end of its destructor, where 'sourceWent' calls this at the latest.
+  void dropGoing() const {
+    for (const Source &each : m_sources)
+      if (!each.there && !each.isLeaving) {
+        const_cast<CuteJoinedTables *>(this)->drop(each);
+        return;
+      }
+  }
+
+  //  Gives the sources there are, without one that is on its way out.
+  QList<QAbstractItemModel *> sourcesThere() const {
+    dropGoing();
+    QList<QAbstractItemModel *> out;
+    for (const Source &each : m_sources)
+      if (each.there && !each.isLeaving)
+        out.append(each.source);
+    return out;
+  }
+
+  //  Gives the place in its source, or none where there is no source.
+  QModelIndex placeInSource(const QModelIndex &index) const {
+    dropGoing();
+    const QModelIndex out = mapToSource(index);
+    for (const Source &each : m_sources)
+      if (each.source == out.model() && each.there)
+        return out;
+    return QModelIndex();
+  }
+
+  //  Whether some places are all there, and of one source: Qt takes it to be
+  //  so where they are dragged.
+  bool isOfOneSource(const QModelIndexList &indexes) const {
+    dropGoing();
+    const QAbstractItemModel *source = nullptr;
+    for (const QModelIndex &index : indexes) {
+      const QModelIndex inner = mapToSource(index);
+      if (!inner.isValid() || (source && inner.model() != source &&
+                               !isWrittenInPython(source)))
+        return false;
+      if (!source)
+        source = inner.model();
+    }
+    return true;
+  }
+
+  //  Whether a model is of a class a program built on one with no rows of
+  //  its own: such a one reads what an index says, and nothing behind it,
+  //  so it may be handed those of another.
+  static bool isWrittenInPython(const QAbstractItemModel *model) {
+    return std::strstr(typeid(*model).name(), "CuteQAbstract");
+  }
+
+  QVariant data(const QModelIndex &index, int role) const override {
+    dropGoing();
+    return QConcatenateTablesProxyModel::data(index, role);
+  }
+  bool setData(const QModelIndex &index, const QVariant &value,
+               int role) override {
+    dropGoing();
+    return mapToSource(index).isValid() &&
+        QConcatenateTablesProxyModel::setData(index, value, role);
+  }
+  QMap<int, QVariant> itemData(const QModelIndex &index) const override {
+    dropGoing();
+    if (!mapToSource(index).isValid())
+      return {};
+    return QConcatenateTablesProxyModel::itemData(index);
+  }
+  bool setItemData(const QModelIndex &index,
+                   const QMap<int, QVariant> &roles) override {
+    dropGoing();
+    return mapToSource(index).isValid() &&
+        QConcatenateTablesProxyModel::setItemData(index, roles);
+  }
+  Qt::ItemFlags flags(const QModelIndex &index) const override {
+    dropGoing();
+    if (!index.isValid())
+      return QConcatenateTablesProxyModel::flags(index);
+    //  As Qt's own, which looks for the source as well.
+    const QModelIndex inner = mapToSource(index);
+    return inner.isValid() ? inner.flags() : Qt::NoItemFlags;
+  }
+  QModelIndex index(int row, int column,
+                    const QModelIndex &parent) const override {
+    dropGoing();
+    if (!hasIndex(row, column, parent))
+      return QModelIndex();
+    const At at = sourceAt(row);
+    if (!at.source)
+      return QModelIndex();
+    return mapFromSource(at.source->index(at.row, column));
+  }
+  QVariant headerData(int section, Qt::Orientation orientation,
+                      int role) const override {
+    dropGoing();
+    if (orientation == Qt::Vertical && !sourceAt(section).source)
+      return QVariant();
+    return QConcatenateTablesProxyModel::headerData(
+        section, orientation, role);
+  }
+  QStringList mimeTypes() const override {
+    dropGoing();
+    return QConcatenateTablesProxyModel::mimeTypes();
+  }
+  QMimeData *mimeData(const QModelIndexList &indexes) const override {
+    if (isOfOneSource(indexes))
+      return QConcatenateTablesProxyModel::mimeData(indexes);
+    qWarning("QConcatenateTablesProxyModel: rows of several sources cannot "
+             "be dragged together");
+    return nullptr;
+  }
+  bool canDropMimeData(const QMimeData *data, Qt::DropAction action, int row,
+                       int column, const QModelIndex &parent) const override {
+    dropGoing();
+    return canLand(row, parent) &&
+        QConcatenateTablesProxyModel::canDropMimeData(
+            data, action, row, column, parent);
+  }
+  bool dropMimeData(const QMimeData *data, Qt::DropAction action, int row,
+                    int column, const QModelIndex &parent) override {
+    dropGoing();
+    return canLand(row, parent) &&
+        QConcatenateTablesProxyModel::dropMimeData(
+            data, action, row, column, parent);
+  }
+  QSize span(const QModelIndex &index) const override {
+    dropGoing();
+    if (!mapToSource(index).isValid())
+      return QSize();
+    return QConcatenateTablesProxyModel::span(index);
+  }
+  QHash<int, QByteArray> roleNames() const override {
+    dropGoing();
+    return QConcatenateTablesProxyModel::roleNames();
+  }
+
+private:
+  //  What is known of one source.
+  struct Source {
+    QAbstractItemModel *source;
+    QPointer<QAbstractItemModel> there;
+    int rows;                 //  as many as Qt's proxy has of it
+    quint64 number;
+    bool isChanging = false;  //  it said it is about to, and not yet that
+    bool isLeaving = false;   //  Qt takes it out
+    bool isLaying = false;    //  as isChanging, for its layout
+  };
+  struct At {
+    QAbstractItemModel *source = nullptr;
+    int row = -1;
+  };
+
+  Source *find(const QAbstractItemModel *source) {
+    for (Source &each : m_sources)
+      if (each.source == source)
+        return &each;
+    return nullptr;
+  }
+
+  bool isAnyChanging() const {
+    for (const Source &each : m_sources)
+      if (each.isChanging || each.isLaying)
+        return true;
+    return false;
+  }
+
+  //  Whether a source, but for one, has other rows than Qt's proxy heard of,
+  //  as after a change with its signals blocked: the numbers of what comes
+  //  next would not fit.
+  bool isStale(const QAbstractItemModel *but = nullptr) const {
+    for (const Source &each : m_sources)
+      if (each.source != but && each.there &&
+          each.source->rowCount() != each.rows)
+        return true;
+    return false;
+  }
+
+  //  Gives the source a row is of, as Qt finds it, or none.
+  At sourceAt(int row) const {
+    if (row < 0)
+      return {};
+    const QList<QAbstractItemModel *> sources = sourceModels();
+    for (QAbstractItemModel *source : sources) {
+      const int rows = source->rowCount();
+      if (row < rows)
+        return {source, row};
+      row -= rows;
+    }
+    return {};
+  }
+
+  //  Whether something can be dropped there, as Qt reads the place: into a
+  //  row, before one, or behind the last.
+  bool canLand(int row, const QModelIndex &parent) const {
+    if (parent.isValid())
+      return mapToSource(parent).isValid();
+    return row == -1 || row == QConcatenateTablesProxyModel::rowCount() ||
+        sourceAt(row).source;
+  }
+
+  //  Notes that a source is in this proxy, or is not any more.
+  void note(const QAbstractItemModel *source, bool isIn) {
+    CuteJoins &joins = cuteJoins();
+    const QMutexLocker locker(&joins.lock);
+    QList<CuteJoinedTables *> &proxies = joins.proxies[source];
+    if (isIn)
+      proxies.append(this);
+    else
+      proxies.removeOne(this);
+    if (proxies.isEmpty())
+      joins.proxies.remove(source);
+  }
+
+  void forget(const QAbstractItemModel *source, quint64 number) {
+    note(source, false);
+    m_sources.removeIf(
+        [number](const Source &each) { return each.number == number; });
+  }
+
+  //  Takes out one source that goes, and with it any other that does.
+  void drop(const Source &given) {
+    Source &mine = *find(given.source);
+    QAbstractItemModel *const source = mine.source;
+    const quint64 number = mine.number;
+    mine.isLeaving = true;
+    mine.isChanging = false;
+    if (isAnyChanging() || isStale())
+      shake();
+    {
+      const CuteStandIn standIn(source, mine.rows,
+                                QConcatenateTablesProxyModel::columnCount());
+      dropGoing();
+      QConcatenateTablesProxyModel::removeSourceModel(source);
+    }
+    forget(source, number);
+    settle();
+  }
+
+  //  What comes next is in the middle of a change of a source, which Qt goes
+  //  on with by the numbers it had before, or is counted by numbers nobody
+  //  heard of: nobody hears of it, and everybody is told to look anew.
+  void shake() {
+    if (m_isShaken)
+      return;
+    m_isShaken = true;
+    m_wasBlocked = blockSignals(true);
+  }
+
+  void settle() {
+    if (!m_isShaken || isAnyChanging())
+      return;
+    m_isShaken = false;
+    blockSignals(m_wasBlocked);
+    recount();
+  }
+
+  //  Whether the sources have other rows or columns than Qt's proxy.
+  bool isOther() const {
+    int columns = std::numeric_limits<int>::max();
+    for (const Source &each : m_sources)
+      if (each.there)
+        columns = qMin(columns, each.source->columnCount());
+    return isStale() ||
+        (!m_sources.isEmpty() &&
+         columns != QConcatenateTablesProxyModel::columnCount());
+  }
+
+  //  Looks at that once the program is back in the loop: it may have put in
+  //  all its rows at once, and tell of them one by one.
+  void lookLater() {
+    if (m_isWaiting)
+      return;
+    m_isWaiting = true;
+    QMetaObject::invokeMethod(this, [this] {
+      m_isWaiting = false;
+      dropGoing();
+      if (!isAnyChanging() && isOther())
+        recount();
+    }, Qt::QueuedConnection);
+  }
+
+  void recount() {
+    dropGoing();
+    if (m_sources.isEmpty() || m_isRecounting)
+      return;
+    m_isRecounting = true;
+    CuteNoRows none;
+    QConcatenateTablesProxyModel::addSourceModel(&none);
+    none.tell();
+    QConcatenateTablesProxyModel::removeSourceModel(&none);
+    countAll();
+    m_isRecounting = false;
+  }
+
+  void countAll() {
+    for (Source &each : m_sources)
+      if (each.there)
+        each.rows = each.source->rowCount();
+  }
+
+  //  A source says that it is about to have rows put in or taken out. Some
+  //  programs say so a moment late, with the rows there or gone already.
+  void hearRows(QAbstractItemModel *source, const QModelIndex &parent,
+                int first, int last, bool isIn) {
+    dropGoing();
+    const Source *const mine = find(source);
+    if (mine && !parent.isValid() && !isAnyChanging() &&
+        (isStale(source) || (isIn ? first > mine->rows
+                                  : last >= mine->rows))) {
+      recount();
+      m_isRecounted = true;
+    }
+    hearAbout(source);
+  }
+
+  //  The same for columns, of which the proxy has as many as the source with
+  //  the fewest.
+  void hearColumns(QAbstractItemModel *source, const QModelIndex &parent,
+                   int first, int last) {
+    dropGoing();
+    if (!parent.isValid() && !isAnyChanging()) {
+      int live = std::numeric_limits<int>::max();
+      for (const Source &each : std::as_const(m_sources))
+        if (each.there)
+          live = qMin(live, each.source->columnCount());
+      const int known = QConcatenateTablesProxyModel::columnCount();
+      if (qAbs(live - known) > last - first + 1) {
+        recount();
+        m_isRecounted = true;
+      }
+    }
+    hearAbout(source);
+  }
+
+  void hearAbout(const QAbstractItemModel *source) {
+    dropGoing();
+    if (Source *const mine = find(source))
+      mine->isChanging = true;
+  }
+
+  //  One says that it has changed, and Qt's proxy has not heard it yet:
+  //  how many rows more it has by that.
+  void hearDone(const QAbstractItemModel *source, int more) {
+    dropGoing();
+    if (Source *const mine = find(source)) {
+      mine->isChanging = false;
+      mine->rows += more;
+    }
+  }
+
+  //  Hears a source before Qt's proxy does, or after it.
+  void listen(QAbstractItemModel *source, bool isBefore) {
+    using Model = QAbstractItemModel;
+    using Index = QModelIndex;
+    const auto on = [this, source, isBefore](auto signal, auto call) {
+      if (isBefore)
+        connect(source, signal, &m_ear, call, Qt::DirectConnection);
+      else
+        connect(source, signal, &m_ear, [this] {
+          settle();
+          if (isAnyChanging())
+            return;
+          if (std::exchange(m_isRecounted, false) && isOther())
+            recount();
+          else
+            lookLater();
+        }, Qt::DirectConnection);
+    };
+    const auto done = [this, source] { hearDone(source, 0); };
+    on(&Model::rowsInserted,
+       [this, source](const Index &parent, int first, int last) {
+         hearDone(source, parent.isValid() ? 0 : last - first + 1);
+       });
+    on(&Model::rowsRemoved,
+       [this, source](const Index &parent, int first, int last) {
+         hearDone(source, parent.isValid() ? 0 : first - last - 1);
+       });
+    on(&Model::rowsMoved, done);
+    on(&Model::columnsInserted, done);
+    on(&Model::columnsRemoved, done);
+    on(&Model::columnsMoved, done);
+    on(&Model::modelReset, [this, source] {
+      hearDone(source, 0);
+      countAll();
+    });
+    //  One in the middle of a change of rows ends nothing of that.
+    on(&Model::layoutChanged, [this, source] {
+      dropGoing();
+      if (Source *const mine = find(source))
+        mine->isLaying = false;
+      if (!isAnyChanging() && isStale())
+        recount();
+    });
+    if (!isBefore)
+      return;
+    const auto about = [this, source] { hearAbout(source); };
+    on(&Model::rowsAboutToBeInserted,
+       [this, source](const Index &parent, int first, int last) {
+         hearRows(source, parent, first, last, true);
+       });
+    on(&Model::rowsAboutToBeRemoved,
+       [this, source](const Index &parent, int first, int last) {
+         hearRows(source, parent, first, last, false);
+       });
+    on(&Model::rowsAboutToBeMoved, [this, source](
+           const Index &from, int, int last, const Index &, int row) {
+      Source *const mine = find(source);
+      if (mine && !from.isValid() && !isAnyChanging() &&
+          (last >= mine->rows || row > mine->rows || isStale()))
+        recount();
+      hearAbout(source);
+    });
+    const auto columns = [this, source](
+        const Index &parent, int first, int last) {
+      hearColumns(source, parent, first, last);
+    };
+    on(&Model::columnsAboutToBeInserted, columns);
+    on(&Model::columnsAboutToBeRemoved, columns);
+    on(&Model::columnsAboutToBeMoved, about);
+    on(&Model::layoutAboutToBeChanged, [this, source] {
+      dropGoing();
+      if (Source *const mine = find(source))
+        mine->isLaying = true;
+    });
+    on(&Model::modelAboutToBeReset, about);
+    on(&Model::dataChanged, [this] { dropGoing(); });
+  }
+
+  //  A QObject has come to the end of its destructor; see cute_loops.cpp.
+  static void sourceWent(const QObject *object) {
+    QList<QPointer<QObject>> proxies;
+    {
+      CuteJoins &joins = cuteJoins();
+      const QMutexLocker locker(&joins.lock);
+      const auto found = joins.proxies.constFind(object);
+      if (found == joins.proxies.constEnd())
+        return;
+      for (CuteJoinedTables *each : *found)
+        proxies.append(QPointer<QObject>(each));
+    }
+    for (const QPointer<QObject> &each : std::as_const(proxies))
+      if (each)
+        static_cast<CuteJoinedTables *>(each.data())->dropGoing();
+  }
+
+  QList<Source> m_sources;
+  quint64 m_count = 0;
+  bool m_isShaken = false;
+  bool m_wasBlocked = false;
+  bool m_isRecounting = false;
+  bool m_isRecounted = false;  //  for the change that goes on
+  bool m_isWaiting = false;
+  //  What hears the sources: gone before the rest of the proxy is.
+  QObject m_ear;
+};
+
+//  Every joining proxy is one Python made.
+CuteJoinedTables *cuteJoined(QConcatenateTablesProxyModel *self) {
+  return static_cast<CuteJoinedTables *>(self);
+}
+const CuteJoinedTables *cuteJoined(const QConcatenateTablesProxyModel *self) {
+  return static_cast<const CuteJoinedTables *>(self);
+}
+
+}  // namespace
+
 
 //  A QConcatenateTablesProxyModel that Python can take functions over in. Every QConcatenateTablesProxyModel
 //  Python makes is one. Each function below asks the Python
@@ -184,9 +847,9 @@ typedef void (*CuteQConcatenateTablesProxyModelCall42)(const void *, const QMeta
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQConcatenateTablesProxyModelCall43)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-class CuteQConcatenateTablesProxyModel : public QConcatenateTablesProxyModel {
+class CuteQConcatenateTablesProxyModel : public CuteJoinedTables {
 public:
-  using QConcatenateTablesProxyModel::QConcatenateTablesProxyModel;
+  using CuteJoinedTables::CuteJoinedTables;
   void *taken[44] = {};
 
   bool take(const char *key, void *call) {
@@ -500,7 +1163,7 @@ public:
       const QVariant * cuteGiven = cuteCall(this, &index, role, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return QConcatenateTablesProxyModel::data(index, role);
+    return CuteJoinedTables::data(index, role);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -519,7 +1182,7 @@ public:
       bool cuteGiven = cuteCall(this, &index, &value, role, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
-    return QConcatenateTablesProxyModel::setData(index, value, role);
+    return CuteJoinedTables::setData(index, value, role);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -536,7 +1199,7 @@ public:
       const QMap<int, QVariant> * cuteGiven = cuteCall(this, &proxyIndex, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return QConcatenateTablesProxyModel::itemData(proxyIndex);
+    return CuteJoinedTables::itemData(proxyIndex);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -554,7 +1217,7 @@ public:
       bool cuteGiven = cuteCall(this, &index, &roles, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
-    return QConcatenateTablesProxyModel::setItemData(index, roles);
+    return CuteJoinedTables::setItemData(index, roles);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -570,7 +1233,7 @@ public:
       int cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled) return QFlags<Qt::ItemFlag>::fromInt(cuteGiven);
     }
-    return QConcatenateTablesProxyModel::flags(index);
+    return CuteJoinedTables::flags(index);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -589,7 +1252,7 @@ public:
       const QModelIndex * cuteGiven = cuteCall(this, row, column, &parent, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return QConcatenateTablesProxyModel::index(row, column, parent);
+    return CuteJoinedTables::index(row, column, parent);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -640,7 +1303,7 @@ public:
       const QVariant * cuteGiven = cuteCall(this, section, static_cast<int>(orientation), role, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return QConcatenateTablesProxyModel::headerData(section, orientation, role);
+    return CuteJoinedTables::headerData(section, orientation, role);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -671,7 +1334,7 @@ public:
       const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return QConcatenateTablesProxyModel::mimeTypes();
+    return CuteJoinedTables::mimeTypes();
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -687,7 +1350,7 @@ public:
       void * cuteGiven = cuteCall(this, &indexes, &cuteHandled);
       if (cuteHandled) return static_cast<QMimeData *>(cuteGiven);
     }
-    return QConcatenateTablesProxyModel::mimeData(indexes);
+    return CuteJoinedTables::mimeData(indexes);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -709,7 +1372,7 @@ public:
       bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
-    return QConcatenateTablesProxyModel::canDropMimeData(data, action, row, column, parent);
+    return CuteJoinedTables::canDropMimeData(data, action, row, column, parent);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -731,7 +1394,7 @@ public:
       bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
-    return QConcatenateTablesProxyModel::dropMimeData(data, action, row, column, parent);
+    return CuteJoinedTables::dropMimeData(data, action, row, column, parent);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -747,7 +1410,7 @@ public:
       const QSize * cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return QConcatenateTablesProxyModel::span(index);
+    return CuteJoinedTables::span(index);
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -763,7 +1426,7 @@ public:
       const QHash<int, QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return QConcatenateTablesProxyModel::roleNames();
+    return CuteJoinedTables::roleNames();
   }
 #endif  // QT_CONFIG(concatenatetablesproxymodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -1281,25 +1944,27 @@ void ritual_ZN28QConcatenateTablesProxyModelD1Ev(
 extern "C" Q_DECL_EXPORT
 QList<QAbstractItemModel *> *ritual_ZNK28QConcatenateTablesProxyModel12sourceModelsEv(
     const QConcatenateTablesProxyModel *self) {
-  return new QList<QAbstractItemModel *>(self->sourceModels());
+  return new QList<QAbstractItemModel *>(cuteJoined(self)->sourcesThere());
 }
 
 //  void QConcatenateTablesProxyModel::addSourceModel(QAbstractItemModel
 //      *sourceModel)
+//  Says whether it was added: not where it is a source already.
 extern "C" Q_DECL_EXPORT
-void ritual_ZN28QConcatenateTablesProxyModel14addSourceModelEP18QAbstractItemModel(
+bool ritual_ZN28QConcatenateTablesProxyModel14addSourceModelEP18QAbstractItemModel(
     QConcatenateTablesProxyModel *self,
     QAbstractItemModel *sourceModel) {
-  self->addSourceModel(sourceModel);
+  return cuteJoined(self)->takeIn(sourceModel);
 }
 
 //  void QConcatenateTablesProxyModel::removeSourceModel(QAbstractItemModel
 //      *sourceModel)
+//  Says whether it was one of its sources.
 extern "C" Q_DECL_EXPORT
-void ritual_ZN28QConcatenateTablesProxyModel17removeSourceModelEP18QAbstractItemModel(
+bool ritual_ZN28QConcatenateTablesProxyModel17removeSourceModelEP18QAbstractItemModel(
     QConcatenateTablesProxyModel *self,
     QAbstractItemModel *sourceModel) {
-  self->removeSourceModel(sourceModel);
+  return cuteJoined(self)->takeOut(sourceModel);
 }
 
 //  QModelIndex QConcatenateTablesProxyModel::mapFromSource(const QModelIndex
@@ -1308,6 +1973,7 @@ extern "C" Q_DECL_EXPORT
 QModelIndex *ritual_ZNK28QConcatenateTablesProxyModel13mapFromSourceERK11QModelIndex(
     const QConcatenateTablesProxyModel *self,
     const QModelIndex *sourceIndex) {
+  cuteJoined(self)->dropGoing();
   return new QModelIndex(self->mapFromSource(*sourceIndex));
 }
 
@@ -1317,7 +1983,7 @@ extern "C" Q_DECL_EXPORT
 QModelIndex *ritual_ZNK28QConcatenateTablesProxyModel11mapToSourceERK11QModelIndex(
     const QConcatenateTablesProxyModel *self,
     const QModelIndex *proxyIndex) {
-  return new QModelIndex(self->mapToSource(*proxyIndex));
+  return new QModelIndex(cuteJoined(self)->placeInSource(*proxyIndex));
 }
 
 //  QVariant QConcatenateTablesProxyModel::data(const QModelIndex &index, int
@@ -1477,6 +2143,14 @@ QHash<int, QByteArray> *ritual_ZNK28QConcatenateTablesProxyModel9roleNamesEv(
   return new QHash<int, QByteArray>(self->roleNames());
 }
 
+//  Whether some rows are all there, and of one source; see 'isOfOneSource'.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_joined_one_source(
+    const QConcatenateTablesProxyModel *self,
+    const QList<QModelIndex> *indexes) {
+  return cuteJoined(self)->isOfOneSource(*indexes);
+}
+
 //  a Python function taken by a CuteQConcatenateTablesProxyModel, for the
 //      function named by the key
 extern "C" Q_DECL_EXPORT
@@ -1502,7 +2176,7 @@ QVariant *ritual_own_ZNK28QConcatenateTablesProxyModel4dataERK11QModelIndexi(
     const QModelIndex *index,
     int role) {
   return new QVariant(
-      self->QConcatenateTablesProxyModel::data(
+      cuteJoined(self)->CuteJoinedTables::data(
           *index,
           role));
 }
@@ -1515,7 +2189,7 @@ bool ritual_own_ZN28QConcatenateTablesProxyModel7setDataERK11QModelIndexRK8QVari
     const QModelIndex *index,
     const QVariant *value,
     int role) {
-  return self->QConcatenateTablesProxyModel::setData(*index, *value, role);
+  return cuteJoined(self)->CuteJoinedTables::setData(*index, *value, role);
 }
 
 //  QMap<int, QVariant> QConcatenateTablesProxyModel::itemData(const
@@ -1525,7 +2199,7 @@ QMap<int, QVariant> *ritual_own_ZNK28QConcatenateTablesProxyModel8itemDataERK11Q
     const QConcatenateTablesProxyModel *self,
     const QModelIndex *proxyIndex) {
   return new QMap<int, QVariant>(
-      self->QConcatenateTablesProxyModel::itemData(
+      cuteJoined(self)->CuteJoinedTables::itemData(
           *proxyIndex));
 }
 
@@ -1536,7 +2210,7 @@ bool ritual_own_ZN28QConcatenateTablesProxyModel11setItemDataERK11QModelIndexRK4
     QConcatenateTablesProxyModel *self,
     const QModelIndex *index,
     const QMap<int, QVariant> *roles) {
-  return self->QConcatenateTablesProxyModel::setItemData(*index, *roles);
+  return cuteJoined(self)->CuteJoinedTables::setItemData(*index, *roles);
 }
 
 //  Qt::ItemFlags QConcatenateTablesProxyModel::flags(const QModelIndex
@@ -1546,7 +2220,7 @@ int ritual_own_ZNK28QConcatenateTablesProxyModel5flagsERK11QModelIndex(
     const QConcatenateTablesProxyModel *self,
     const QModelIndex *index) {
   return static_cast<int>(
-      self->QConcatenateTablesProxyModel::flags(
+      cuteJoined(self)->CuteJoinedTables::flags(
           *index).toInt());
 }
 
@@ -1559,7 +2233,7 @@ QModelIndex *ritual_own_ZNK28QConcatenateTablesProxyModel5indexEiiRK11QModelInde
     int column,
     const QModelIndex *parent) {
   return new QModelIndex(
-      self->QConcatenateTablesProxyModel::index(
+      cuteJoined(self)->CuteJoinedTables::index(
           row,
           column,
           *parent));
@@ -1592,7 +2266,7 @@ QVariant *ritual_own_ZNK28QConcatenateTablesProxyModel10headerDataEiN2Qt11Orient
     Qt::Orientation orientation,
     int role) {
   return new QVariant(
-      self->QConcatenateTablesProxyModel::headerData(
+      cuteJoined(self)->CuteJoinedTables::headerData(
           section,
           orientation,
           role));
@@ -1611,7 +2285,7 @@ int ritual_own_ZNK28QConcatenateTablesProxyModel11columnCountERK11QModelIndex(
 extern "C" Q_DECL_EXPORT
 QList<QString> *ritual_own_ZNK28QConcatenateTablesProxyModel9mimeTypesEv(
     const QConcatenateTablesProxyModel *self) {
-  return new QList<QString>(self->QConcatenateTablesProxyModel::mimeTypes());
+  return new QList<QString>(cuteJoined(self)->CuteJoinedTables::mimeTypes());
 }
 
 //  QMimeData *QConcatenateTablesProxyModel::mimeData(const QModelIndexList
@@ -1620,7 +2294,7 @@ extern "C" Q_DECL_EXPORT
 QMimeData *ritual_own_ZNK28QConcatenateTablesProxyModel8mimeDataERK5QListI11QModelIndexE(
     const QConcatenateTablesProxyModel *self,
     const QList<QModelIndex> *indexes) {
-  return self->QConcatenateTablesProxyModel::mimeData(*indexes);
+  return cuteJoined(self)->CuteJoinedTables::mimeData(*indexes);
 }
 
 //  bool QConcatenateTablesProxyModel::canDropMimeData(const QMimeData *data,
@@ -1634,7 +2308,7 @@ bool ritual_own_ZNK28QConcatenateTablesProxyModel15canDropMimeDataEPK9QMimeDataN
     int row,
     int column,
     const QModelIndex *parent) {
-  return self->QConcatenateTablesProxyModel::canDropMimeData(
+  return cuteJoined(self)->CuteJoinedTables::canDropMimeData(
       data,
       action,
       row,
@@ -1653,7 +2327,7 @@ bool ritual_own_ZN28QConcatenateTablesProxyModel12dropMimeDataEPK9QMimeDataN2Qt1
     int row,
     int column,
     const QModelIndex *parent) {
-  return self->QConcatenateTablesProxyModel::dropMimeData(
+  return cuteJoined(self)->CuteJoinedTables::dropMimeData(
       data,
       action,
       row,
@@ -1666,7 +2340,7 @@ extern "C" Q_DECL_EXPORT
 QSize *ritual_own_ZNK28QConcatenateTablesProxyModel4spanERK11QModelIndex(
     const QConcatenateTablesProxyModel *self,
     const QModelIndex *index) {
-  return new QSize(self->QConcatenateTablesProxyModel::span(*index));
+  return new QSize(cuteJoined(self)->CuteJoinedTables::span(*index));
 }
 
 //  QHash<int, QByteArray> QConcatenateTablesProxyModel::roleNames() const
@@ -1674,7 +2348,7 @@ extern "C" Q_DECL_EXPORT
 QHash<int, QByteArray> *ritual_own_ZNK28QConcatenateTablesProxyModel9roleNamesEv(
     const QConcatenateTablesProxyModel *self) {
   return new QHash<int, QByteArray>(
-      self->QConcatenateTablesProxyModel::roleNames());
+      cuteJoined(self)->CuteJoinedTables::roleNames());
 }
 
 #endif  // QT_CONFIG(concatenatetablesproxymodel)

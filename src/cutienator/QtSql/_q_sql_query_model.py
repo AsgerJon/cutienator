@@ -916,7 +916,7 @@ class QSqlQueryModel(QAbstractTableModel):
     #  void QSqlQueryModel::beginInsertRows(const QModelIndex &parent, int
     #      first, int last)
     parentAt = self._valueOf(parent)
-    self._openChange('InsertRows', first, last)
+    self._openChange('InsertRows', parent, first, last)
     self.uglySide.call(
         'ritual_ZN14QSqlQueryModel15beginInsertRowsERK11QModelIndexii',
         parentAt, first, last,
@@ -969,7 +969,7 @@ class QSqlQueryModel(QAbstractTableModel):
     #  void QSqlQueryModel::beginRemoveRows(const QModelIndex &parent, int
     #      first, int last)
     parentAt = self._valueOf(parent)
-    self._openChange('RemoveRows', first, last)
+    self._openChange('RemoveRows', parent, first, last)
     self.uglySide.call(
         'ritual_ZN14QSqlQueryModel15beginRemoveRowsERK11QModelIndexii',
         parentAt, first, last,
@@ -1022,7 +1022,7 @@ class QSqlQueryModel(QAbstractTableModel):
     #  void QSqlQueryModel::beginInsertColumns(const QModelIndex &parent, int
     #      first, int last)
     parentAt = self._valueOf(parent)
-    self._openChange('InsertColumns', first, last)
+    self._openChange('InsertColumns', parent, first, last)
     self.uglySide.call(
         'ritual_ZN14QSqlQueryModel18beginInsertColumnsERK11QModelIndexii',
         parentAt, first, last,
@@ -1076,7 +1076,7 @@ class QSqlQueryModel(QAbstractTableModel):
     #  void QSqlQueryModel::beginRemoveColumns(const QModelIndex &parent, int
     #      first, int last)
     parentAt = self._valueOf(parent)
-    self._openChange('RemoveColumns', first, last)
+    self._openChange('RemoveColumns', parent, first, last)
     self.uglySide.call(
         'ritual_ZN14QSqlQueryModel18beginRemoveColumnsERK11QModelIndexii',
         parentAt, first, last,

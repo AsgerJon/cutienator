@@ -67,9 +67,10 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Qt3DRender::QRenderPassFilter.
   - Qt tells when it has removed the C++ Qt3DRender::QRenderPassFilter. Every
     call on the cute object, and every use of it as an argument, then raises
@@ -276,8 +277,7 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DRender.QFilterKey'])
-  @overload(NoneType)
-  def addMatch(self, filterKey: Optional[Qt3DRender.QFilterKey]) -> None:
+  def addMatch(self, filterKey: Qt3DRender.QFilterKey) -> None:
     """
     Calls Qt's 'void Qt3DRender::QRenderPassFilter::addMatch(QFilterKey
     *filterKey)'.
@@ -288,9 +288,8 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     Parameters
     ----------
 
-    filterKey : Optional[Qt3DRender.QFilterKey]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    filterKey : Qt3DRender.QFilterKey
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DRender::QRenderPassFilter::addMatch(QFilterKey *filterKey)
     self.uglySide.call(
@@ -324,8 +323,7 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     )
 
   @overload(WAIT['Qt3DRender.QParameter'])
-  @overload(NoneType)
-  def addParameter(self, parameter: Optional[Qt3DRender.QParameter]) -> None:
+  def addParameter(self, parameter: Qt3DRender.QParameter) -> None:
     """
     Calls Qt's 'void Qt3DRender::QRenderPassFilter::addParameter(QParameter
     *parameter)'.
@@ -336,9 +334,8 @@ class QRenderPassFilter(Qt3DRender.QFrameGraphNode):
     Parameters
     ----------
 
-    parameter : Optional[Qt3DRender.QParameter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    parameter : Qt3DRender.QParameter
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DRender::QRenderPassFilter::addParameter(QParameter
     #      *parameter)

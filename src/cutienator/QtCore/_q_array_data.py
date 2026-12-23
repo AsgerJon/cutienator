@@ -53,9 +53,10 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
   - The C++ QArrayData is created at the first use, not by 'QArrayData(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QArrayData.
   - Qt's function giving a std::pair, 'reallocateUnaligned', is written
     by hand, on its ritual of 2026-11-25: the pair is a tuple, of the
@@ -278,9 +279,8 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(THIS, int, int)
-  @overload(NoneType, int, int)
   def deallocate(
-      data: Optional[QArrayData],
+      data: QArrayData,
       objectSize: int,
       alignment: int,
   ) -> None:
@@ -293,9 +293,8 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[QArrayData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    data : QArrayData
+      Passed on as the address of its C++ object.
 
     objectSize : int
       Passed on as it is.

@@ -8,8 +8,8 @@ QQmlEngine binding of the Qt C++
 #  'singletonInstance', written by hand on 2026-12-06, and
 #  'contextForObject', written by hand on 2026-12-16, and 'addImportPath',
 #  'addPluginPath', written by hand on 2026-12-17, and 'importPlugin',
-#  written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-22, and 'urlInterceptor', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import os
@@ -97,9 +97,10 @@ class QQmlEngine(QJSEngine):
   - The C++ QQmlEngine is created at the first use, not by 'QQmlEngine(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QQmlEngine.
   - Qt tells when it has removed the C++ QQmlEngine. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -379,6 +380,10 @@ class QQmlEngine(QJSEngine):
       no object.
     """
     #  QQmlAbstractUrlInterceptor *QQmlEngine::urlInterceptor() const
+    if not len(self.urlInterceptors()):
+      #  Qt gives the last one without a look whether there is any: by hand
+      #  on 2026-12-23 (the ledger's P246).
+      return None
     address = self.uglySide.call('ritual_ZNK10QQmlEngine14urlInterceptorEv')
     return QQmlAbstractUrlInterceptor._cuteAt(address)
 
@@ -1142,8 +1147,7 @@ class QQmlEngine(QJSEngine):
     self.uglySide.call('ritual_ZN10QQmlEngine25offlineStoragePathChangedEv')
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QQmlEngine::event(QEvent *a0)'.
 
@@ -1152,9 +1156,8 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QQmlEngine::event(QEvent *a0)
     ritual = 'ritual_ZN10QQmlEngine5eventEP6QEvent'

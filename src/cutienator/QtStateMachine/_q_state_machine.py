@@ -101,9 +101,10 @@ class QStateMachine(QState):
     'QStateMachine(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QStateMachine.
   - Qt tells when it has removed the C++ QStateMachine. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -1137,12 +1138,10 @@ class QStateMachine(QState):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
   @overload(QEvent, EventPriority)
-  @overload(NoneType, EventPriority)
   def postEvent(
       self,
-      event: Optional[QEvent],
+      event: QEvent,
       priority: EventPriority = EventPriority.NormalPriority,
   ) -> None:
     """
@@ -1154,7 +1153,7 @@ class QStateMachine(QState):
     Parameters
     ----------
 
-    event : Optional[QEvent]
+    event : QEvent
       Qt is handed a copy, which it deletes once the machine is done with it,
       and the event stays the program's own: a transition of the program is
       given this very object; see 'PostedEvents'. None is refused with
@@ -1171,8 +1170,7 @@ class QStateMachine(QState):
     )
 
   @overload(QEvent, int)
-  @overload(NoneType, int)
-  def postDelayedEvent(self, event: Optional[QEvent], delay: int) -> int:
+  def postDelayedEvent(self, event: QEvent, delay: int) -> int:
     """
     Calls Qt's 'int QStateMachine::postDelayedEvent(QEvent *event, int
     delay)'.
@@ -1183,7 +1181,7 @@ class QStateMachine(QState):
     Parameters
     ----------
 
-    event : Optional[QEvent]
+    event : QEvent
       Qt is handed a copy, which it deletes once the machine is done with it,
       and the event stays the program's own: a transition of the program is
       given this very object; see 'PostedEvents'. None is refused with
@@ -1218,13 +1216,11 @@ class QStateMachine(QState):
     )
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
       watched: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QStateMachine::eventFilter(QObject *watched, QEvent
@@ -1239,9 +1235,8 @@ class QStateMachine(QState):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QStateMachine::eventFilter(QObject *watched, QEvent *event)
     ritual = 'ritual_ZN13QStateMachine11eventFilterEP7QObjectP6QEvent'
@@ -1437,8 +1432,7 @@ class QStateMachine(QState):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QStateMachine::event(QEvent *e)'.
 
@@ -1447,9 +1441,8 @@ class QStateMachine(QState):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QStateMachine::event(QEvent *e)
     ritual = 'ritual_ZN13QStateMachine5eventEP6QEvent'

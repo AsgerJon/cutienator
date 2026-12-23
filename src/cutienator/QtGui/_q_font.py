@@ -32,10 +32,6 @@ else:
   QDebug = WAIT['QDebug']
   QPaintDevice = WAIT['QPaintDevice']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QFont(CuteMixin, metaclass=MetaCute):
   """
@@ -100,9 +96,10 @@ class QFont(CuteMixin, metaclass=MetaCute):
     C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QFont back gives a copy the ritual made for Python,
     in a new cute QFont.
   """
@@ -2237,8 +2234,7 @@ class QFont(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(THIS, QPaintDevice)
-  @overload(THIS, NoneType)
-  def __init__(self, font: QFont, pd: Optional[QPaintDevice]) -> None:
+  def __init__(self, font: QFont, pd: QPaintDevice) -> None:
     """
     Calls Qt's 'QFont::QFont(const QFont &font, const QPaintDevice *pd)' at
     once, as C++ does: Qt reads what it is handed as it is now.
@@ -2251,9 +2247,8 @@ class QFont(CuteMixin, metaclass=MetaCute):
     font : QFont
       Passed on as a value: Qt reads the C++ QFont, which stays Python's own.
 
-    pd : Optional[QPaintDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    pd : QPaintDevice
+      Passed on as the address of its C++ object.
     """
     #  QFont::QFont(const QFont &font, const QPaintDevice *pd)
     self._noteCreation(QFont, lambda: Rituals.callFrom(

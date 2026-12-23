@@ -79,9 +79,10 @@ class QKeySequenceEdit(QWidget):
     as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QKeySequenceEdit.
   - Qt tells when it has removed the C++ QKeySequenceEdit. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -475,8 +476,7 @@ class QKeySequenceEdit(QWidget):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QKeySequenceEdit::event(QEvent *a0)'.
 
@@ -485,9 +485,8 @@ class QKeySequenceEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QKeySequenceEdit::event(QEvent *a0)
     ritual = 'ritual_ZN16QKeySequenceEdit5eventEP6QEvent'
@@ -496,8 +495,7 @@ class QKeySequenceEdit(QWidget):
     return self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QKeySequenceEdit::keyPressEvent(QKeyEvent *a0)'.
 
@@ -507,9 +505,8 @@ class QKeySequenceEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QKeySequenceEdit::keyPressEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN16QKeySequenceEdit13keyPressEventEP9QKeyEvent'
@@ -518,8 +515,7 @@ class QKeySequenceEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QKeySequenceEdit::keyReleaseEvent(QKeyEvent *a0)'.
 
@@ -529,9 +525,8 @@ class QKeySequenceEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QKeySequenceEdit::keyReleaseEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN16QKeySequenceEdit15keyReleaseEventEP9QKeyEvent'
@@ -555,6 +550,7 @@ class QKeySequenceEdit(QWidget):
       object.
     """
     #  void QKeySequenceEdit::timerEvent(QTimerEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN16QKeySequenceEdit10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QKeySequenceEdit10timerEventEP11QTimerEvent'
@@ -577,6 +573,7 @@ class QKeySequenceEdit(QWidget):
       object.
     """
     #  void QKeySequenceEdit::focusOutEvent(QFocusEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN16QKeySequenceEdit13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = (

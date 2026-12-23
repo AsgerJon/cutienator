@@ -82,9 +82,10 @@ class QSvgRenderer(QObject):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QSvgRenderer.
   - Qt tells when it has removed the C++ QSvgRenderer. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -677,11 +678,9 @@ class QSvgRenderer(QObject):
   @overload(QXmlStreamReader)
   @overload(QXmlStreamReader, QObject)
   @overload(QXmlStreamReader, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      contents: Optional[QXmlStreamReader],
+      contents: QXmlStreamReader,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -693,9 +692,8 @@ class QSvgRenderer(QObject):
     Parameters
     ----------
 
-    contents : Optional[QXmlStreamReader]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    contents : QXmlStreamReader
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -767,8 +765,7 @@ class QSvgRenderer(QObject):
     )
 
   @overload(QXmlStreamReader)
-  @overload(NoneType)
-  def load(self, contents: Optional[QXmlStreamReader]) -> bool:
+  def load(self, contents: QXmlStreamReader) -> bool:
     """
     Calls Qt's 'bool QSvgRenderer::load(QXmlStreamReader *contents)'.
 
@@ -777,9 +774,8 @@ class QSvgRenderer(QObject):
     Parameters
     ----------
 
-    contents : Optional[QXmlStreamReader]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    contents : QXmlStreamReader
+      Passed on as the address of its C++ object.
     """
     #  bool QSvgRenderer::load(QXmlStreamReader *contents)
     return self.uglySide.call(
@@ -788,8 +784,7 @@ class QSvgRenderer(QObject):
     )
 
   @overload(QPainter)
-  @overload(NoneType)
-  def render(self, p: Optional[QPainter]) -> None:
+  def render(self, p: QPainter) -> None:
     """
     Calls Qt's 'void QSvgRenderer::render(QPainter *p)'.
 
@@ -798,9 +793,8 @@ class QSvgRenderer(QObject):
     Parameters
     ----------
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
     """
     #  void QSvgRenderer::render(QPainter *p)
     self.uglySide.call(
@@ -808,8 +802,7 @@ class QSvgRenderer(QObject):
     )
 
   @overload(QPainter, QRectF)
-  @overload(NoneType, QRectF)
-  def render(self, p: Optional[QPainter], bounds: QRectF) -> None:
+  def render(self, p: QPainter, bounds: QRectF) -> None:
     """
     Calls Qt's 'void QSvgRenderer::render(QPainter *p, const QRectF
     &bounds)'.
@@ -819,9 +812,8 @@ class QSvgRenderer(QObject):
     Parameters
     ----------
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     bounds : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
@@ -834,12 +826,10 @@ class QSvgRenderer(QObject):
     )
 
   @overload(QPainter, str)
-  @overload(NoneType, str)
   @overload(QPainter, str, QRectF)
-  @overload(NoneType, str, QRectF)
   def render(
       self,
-      p: Optional[QPainter],
+      p: QPainter,
       elementId: str,
       bounds: Optional[QRectF] = None,
   ) -> None:
@@ -852,9 +842,8 @@ class QSvgRenderer(QObject):
     Parameters
     ----------
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     elementId : str
       Passed on as it is: a QString is made of it for the call.

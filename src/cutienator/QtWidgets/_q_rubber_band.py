@@ -80,9 +80,10 @@ class QRubberBand(QWidget):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QRubberBand.
   - Qt tells when it has removed the C++ QRubberBand. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -405,8 +406,7 @@ class QRubberBand(QWidget):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QRubberBand::event(QEvent *e)'.
 
@@ -415,9 +415,8 @@ class QRubberBand(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QRubberBand::event(QEvent *e)
     ritual = 'ritual_ZN11QRubberBand5eventEP6QEvent'
@@ -441,14 +440,14 @@ class QRubberBand(QWidget):
       object.
     """
     #  void QRubberBand::paintEvent(QPaintEvent *a0)
+    self._needEvent(a0)
     ritual = 'ritual_ZN11QRubberBand10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRubberBand10paintEventEP11QPaintEvent'
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, e: Optional[QEvent]) -> None:
+  def changeEvent(self, e: QEvent) -> None:
     """
     Calls Qt's 'void QRubberBand::changeEvent(QEvent *a0)'.
 
@@ -457,9 +456,8 @@ class QRubberBand(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QRubberBand::changeEvent(QEvent *a0)
     ritual = 'ritual_ZN11QRubberBand11changeEventEP6QEvent'
@@ -483,6 +481,7 @@ class QRubberBand(QWidget):
       object.
     """
     #  void QRubberBand::showEvent(QShowEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN11QRubberBand9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRubberBand9showEventEP10QShowEvent'
@@ -504,6 +503,7 @@ class QRubberBand(QWidget):
       object.
     """
     #  void QRubberBand::resizeEvent(QResizeEvent *a0)
+    self._needEvent(a0)
     ritual = 'ritual_ZN11QRubberBand11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRubberBand11resizeEventEP12QResizeEvent'
@@ -525,6 +525,7 @@ class QRubberBand(QWidget):
       object.
     """
     #  void QRubberBand::moveEvent(QMoveEvent *a0)
+    self._needEvent(a0)
     ritual = 'ritual_ZN11QRubberBand9moveEventEP10QMoveEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRubberBand9moveEventEP10QMoveEvent'

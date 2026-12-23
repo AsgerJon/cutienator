@@ -89,9 +89,10 @@ class QProxyStyle(QCommonStyle):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QProxyStyle.
   - Qt tells when it has removed the C++ QProxyStyle. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1001,22 +1002,13 @@ class QProxyStyle(QCommonStyle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QStyle.PrimitiveElement, QStyleOption, QPainter)
-  @overload(QStyle.PrimitiveElement, QStyleOption, NoneType)
-  @overload(QStyle.PrimitiveElement, NoneType, QPainter)
-  @overload(QStyle.PrimitiveElement, NoneType, NoneType)
   @overload(QStyle.PrimitiveElement, QStyleOption, QPainter, QWidget)
   @overload(QStyle.PrimitiveElement, QStyleOption, QPainter, NoneType)
-  @overload(QStyle.PrimitiveElement, QStyleOption, NoneType, QWidget)
-  @overload(QStyle.PrimitiveElement, QStyleOption, NoneType, NoneType)
-  @overload(QStyle.PrimitiveElement, NoneType, QPainter, QWidget)
-  @overload(QStyle.PrimitiveElement, NoneType, QPainter, NoneType)
-  @overload(QStyle.PrimitiveElement, NoneType, NoneType, QWidget)
-  @overload(QStyle.PrimitiveElement, NoneType, NoneType, NoneType)
   def drawPrimitive(
       self,
       element: QStyle.PrimitiveElement,
-      option: Optional[QStyleOption],
-      painter: Optional[QPainter],
+      option: QStyleOption,
+      painter: QPainter,
       widget: Optional[QWidget] = None,
   ) -> None:
     """
@@ -1032,13 +1024,11 @@ class QProxyStyle(QCommonStyle):
     element : QStyle.PrimitiveElement
       Passed on as its number.
 
-    option : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOption
+      Passed on as the address of its C++ object.
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1061,22 +1051,16 @@ class QProxyStyle(QCommonStyle):
     )
 
   @overload(QStyle.ControlElement, QStyleOption, QPainter)
-  @overload(QStyle.ControlElement, QStyleOption, NoneType)
   @overload(QStyle.ControlElement, NoneType, QPainter)
-  @overload(QStyle.ControlElement, NoneType, NoneType)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, QWidget)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, NoneType)
-  @overload(QStyle.ControlElement, QStyleOption, NoneType, QWidget)
-  @overload(QStyle.ControlElement, QStyleOption, NoneType, NoneType)
   @overload(QStyle.ControlElement, NoneType, QPainter, QWidget)
   @overload(QStyle.ControlElement, NoneType, QPainter, NoneType)
-  @overload(QStyle.ControlElement, NoneType, NoneType, QWidget)
-  @overload(QStyle.ControlElement, NoneType, NoneType, NoneType)
   def drawControl(
       self,
       element: QStyle.ControlElement,
       option: Optional[QStyleOption],
-      painter: Optional[QPainter],
+      painter: QPainter,
       widget: Optional[QWidget] = None,
   ) -> None:
     """
@@ -1095,9 +1079,8 @@ class QProxyStyle(QCommonStyle):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1120,22 +1103,13 @@ class QProxyStyle(QCommonStyle):
     )
 
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPainter)
-  @overload(QStyle.ComplexControl, QStyleOptionComplex, NoneType)
-  @overload(QStyle.ComplexControl, NoneType, QPainter)
-  @overload(QStyle.ComplexControl, NoneType, NoneType)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPainter, QWidget)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPainter, NoneType)
-  @overload(QStyle.ComplexControl, QStyleOptionComplex, NoneType, QWidget)
-  @overload(QStyle.ComplexControl, QStyleOptionComplex, NoneType, NoneType)
-  @overload(QStyle.ComplexControl, NoneType, QPainter, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, QPainter, NoneType)
-  @overload(QStyle.ComplexControl, NoneType, NoneType, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, NoneType, NoneType)
   def drawComplexControl(
       self,
       control: QStyle.ComplexControl,
-      option: Optional[QStyleOptionComplex],
-      painter: Optional[QPainter],
+      option: QStyleOptionComplex,
+      painter: QPainter,
       widget: Optional[QWidget] = None,
   ) -> None:
     """
@@ -1152,13 +1126,11 @@ class QProxyStyle(QCommonStyle):
     control : QStyle.ComplexControl
       Passed on as its number.
 
-    option : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1181,12 +1153,10 @@ class QProxyStyle(QCommonStyle):
     )
 
   @overload(QPainter, QRect, int, QPalette, bool, str)
-  @overload(NoneType, QRect, int, QPalette, bool, str)
   @overload(QPainter, QRect, int, QPalette, bool, str, QPalette.ColorRole)
-  @overload(NoneType, QRect, int, QPalette, bool, str, QPalette.ColorRole)
   def drawItemText(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRect,
       flags: int,
       pal: QPalette,
@@ -1204,9 +1174,8 @@ class QProxyStyle(QCommonStyle):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
@@ -1245,10 +1214,9 @@ class QProxyStyle(QCommonStyle):
     )
 
   @overload(QPainter, QRect, int, QPixmap)
-  @overload(NoneType, QRect, int, QPixmap)
   def drawItemPixmap(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       rect: QRect,
       alignment: int,
       pixmap: QPixmap,
@@ -1262,9 +1230,8 @@ class QProxyStyle(QCommonStyle):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     rect : QRect
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
@@ -1394,8 +1361,7 @@ class QProxyStyle(QCommonStyle):
     self.uglySide.call(ritual, self._addressOf(app))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QProxyStyle::event(QEvent *e)'.
 
@@ -1404,9 +1370,8 @@ class QProxyStyle(QCommonStyle):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QProxyStyle::event(QEvent *e)
     ritual = 'ritual_ZN11QProxyStyle5eventEP6QEvent'

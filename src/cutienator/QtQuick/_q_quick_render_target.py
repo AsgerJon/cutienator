@@ -79,9 +79,10 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     'QQuickRenderTarget(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QQuickRenderTarget back gives a copy the ritual made
     for Python, in a new cute QQuickRenderTarget.
   - 'fromVulkanImage' is written by hand, on its 3 rituals, one for each
@@ -509,8 +510,7 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QPaintDevice)
-  @overload(NoneType)
-  def fromPaintDevice(device: Optional[QPaintDevice]) -> QQuickRenderTarget:
+  def fromPaintDevice(device: QPaintDevice) -> QQuickRenderTarget:
     """
     Calls Qt's 'QQuickRenderTarget
     QQuickRenderTarget::fromPaintDevice(QPaintDevice *device)'.
@@ -521,9 +521,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    device : Optional[QPaintDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    device : QPaintDevice
+      Passed on as the address of its C++ object.
 
     Returns
     -------

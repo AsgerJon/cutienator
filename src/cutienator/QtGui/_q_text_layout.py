@@ -100,9 +100,10 @@ class QTextLayout(TextPart, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python removes the C++ QTextLayout a program made when its cute object
     goes, unless Qt was handed its address. One Qt made and handed out is
     Qt's, and stays.
@@ -1470,14 +1471,11 @@ class QTextLayout(TextPart, metaclass=MetaCute):
     return QTextLine._cuteOf(address, self)
 
   @overload(QPainter, QPointF)
-  @overload(NoneType, QPointF)
   @overload(QPainter, QPointF, QList[FormatRange])
-  @overload(NoneType, QPointF, QList[FormatRange])
   @overload(QPainter, QPointF, QList[FormatRange], QRectF)
-  @overload(NoneType, QPointF, QList[FormatRange], QRectF)
   def draw(
       self,
-      p: Optional[QPainter],
+      p: QPainter,
       pos: QPointF,
       selections: Optional[QList[FormatRange]] = None,
       clip: Optional[QRectF] = None,
@@ -1491,9 +1489,8 @@ class QTextLayout(TextPart, metaclass=MetaCute):
     Parameters
     ----------
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
@@ -1524,10 +1521,9 @@ class QTextLayout(TextPart, metaclass=MetaCute):
     )
 
   @overload(QPainter, QPointF, int)
-  @overload(NoneType, QPointF, int)
   def drawCursor(
       self,
-      p: Optional[QPainter],
+      p: QPainter,
       pos: QPointF,
       cursorPosition: int,
   ) -> None:
@@ -1540,9 +1536,8 @@ class QTextLayout(TextPart, metaclass=MetaCute):
     Parameters
     ----------
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
@@ -1559,10 +1554,9 @@ class QTextLayout(TextPart, metaclass=MetaCute):
     )
 
   @overload(QPainter, QPointF, int, int)
-  @overload(NoneType, QPointF, int, int)
   def drawCursor(
       self,
-      p: Optional[QPainter],
+      p: QPainter,
       pos: QPointF,
       cursorPosition: int,
       width: int,
@@ -1576,9 +1570,8 @@ class QTextLayout(TextPart, metaclass=MetaCute):
     Parameters
     ----------
 
-    p : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    p : QPainter
+      Passed on as the address of its C++ object.
 
     pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's

@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Never, Tuple
 
   from . import QVector3D, QVector4D
 else:
@@ -33,10 +33,6 @@ else:
   #  see 'WAIT'.
   QVector3D = WAIT['QVector3D']
   QVector4D = WAIT['QVector4D']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QQuaternion(CuteMixin, metaclass=MetaCute):
@@ -84,9 +80,10 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     'QQuaternion(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QQuaternion back gives a copy the ritual made for
     Python, in a new cute QQuaternion.
   - Qt's 'fromRotationMatrix' and 'toRotationMatrix' take and give a
@@ -1925,8 +1922,7 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN11QQuaternion9normalizeEv')
 
   @overload(QVector3D)
-  @overload(NoneType)
-  def getAxisAndAngle(self, axis: Optional[QVector3D]) -> float:
+  def getAxisAndAngle(self, axis: QVector3D) -> float:
     """
     Calls Qt's 'void QQuaternion::getAxisAndAngle(QVector3D *axis, float
     *angle) const'.
@@ -1936,9 +1932,8 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    axis : Optional[QVector3D]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    axis : QVector3D
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -2007,18 +2002,11 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     return pitch.value, yaw.value, roll.value
 
   @overload(QVector3D, QVector3D, QVector3D)
-  @overload(QVector3D, QVector3D, NoneType)
-  @overload(QVector3D, NoneType, QVector3D)
-  @overload(QVector3D, NoneType, NoneType)
-  @overload(NoneType, QVector3D, QVector3D)
-  @overload(NoneType, QVector3D, NoneType)
-  @overload(NoneType, NoneType, QVector3D)
-  @overload(NoneType, NoneType, NoneType)
   def getAxes(
       self,
-      xAxis: Optional[QVector3D],
-      yAxis: Optional[QVector3D],
-      zAxis: Optional[QVector3D],
+      xAxis: QVector3D,
+      yAxis: QVector3D,
+      zAxis: QVector3D,
   ) -> None:
     """
     Calls Qt's 'void QQuaternion::getAxes(QVector3D *xAxis, QVector3D *yAxis,
@@ -2029,17 +2017,14 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    xAxis : Optional[QVector3D]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    xAxis : QVector3D
+      Passed on as the address of its C++ object.
 
-    yAxis : Optional[QVector3D]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    yAxis : QVector3D
+      Passed on as the address of its C++ object.
 
-    zAxis : Optional[QVector3D]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    zAxis : QVector3D
+      Passed on as the address of its C++ object.
     """
     #  void QQuaternion::getAxes(QVector3D *xAxis, QVector3D *yAxis,
     #      QVector3D *zAxis) const

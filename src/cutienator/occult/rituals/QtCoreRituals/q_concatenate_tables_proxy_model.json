@@ -2,7 +2,8 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCore/qconcatenatetablesproxymodel.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost, save three, by hand on 2026-12-23; see",
+    "bin/dev_tooling/by_hand.txt."
   ],
   "sigils": {
     "ritual_ZNK28QConcatenateTablesProxyModel10metaObjectEv": [
@@ -25,10 +26,10 @@
       "address", "address"
     ],
     "ritual_ZN28QConcatenateTablesProxyModel14addSourceModelEP18QAbstractItemModel": [
-      "nothing", "address", "address"
+      "bool", "address", "address"
     ],
     "ritual_ZN28QConcatenateTablesProxyModel17removeSourceModelEP18QAbstractItemModel": [
-      "nothing", "address", "address"
+      "bool", "address", "address"
     ],
     "ritual_ZNK28QConcatenateTablesProxyModel13mapFromSourceERK11QModelIndex": [
       "address", "address", "address"
@@ -84,6 +85,7 @@
     "ritual_ZNK28QConcatenateTablesProxyModel9roleNamesEv": [
       "address", "address"
     ],
+    "ritual_cute_joined_one_source": ["bool", "address", "address"],
     "ritual_take_QConcatenateTablesProxyModel": [
       "bool", "address", "chars", "address"
     ],

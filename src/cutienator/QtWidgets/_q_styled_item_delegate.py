@@ -83,9 +83,10 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QStyledItemDelegate.
   - Qt tells when it has removed the C++ QStyledItemDelegate. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -371,10 +372,9 @@ class QStyledItemDelegate(QAbstractItemDelegate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWidget, QModelIndex)
-  @overload(NoneType, QModelIndex)
   def setEditorData(
       self,
-      editor: Optional[QWidget],
+      editor: QWidget,
       index: QModelIndex,
   ) -> None:
     """
@@ -387,9 +387,8 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     Parameters
     ----------
 
-    editor : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    editor : QWidget
+      Passed on as the address of its C++ object.
 
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
@@ -407,13 +406,10 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     self.uglySide.call(ritual, self._addressOf(editor), self._valueOf(index))
 
   @overload(QWidget, QAbstractItemModel, QModelIndex)
-  @overload(QWidget, NoneType, QModelIndex)
-  @overload(NoneType, QAbstractItemModel, QModelIndex)
-  @overload(NoneType, NoneType, QModelIndex)
   def setModelData(
       self,
-      editor: Optional[QWidget],
-      model: Optional[QAbstractItemModel],
+      editor: QWidget,
+      model: QAbstractItemModel,
       index: QModelIndex,
   ) -> None:
     """
@@ -426,13 +422,11 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     Parameters
     ----------
 
-    editor : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    editor : QWidget
+      Passed on as the address of its C++ object.
 
-    model : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    model : QAbstractItemModel
+      Passed on as the address of its C++ object.
 
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
@@ -538,10 +532,9 @@ class QStyledItemDelegate(QAbstractItemDelegate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPainter, QStyleOptionViewItem, QModelIndex)
-  @overload(NoneType, QStyleOptionViewItem, QModelIndex)
   def paint(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       option: QStyleOptionViewItem,
       index: QModelIndex,
   ) -> None:
@@ -554,9 +547,8 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     option : QStyleOptionViewItem
       Passed on as a value: Qt reads the C++ QStyleOptionViewItem, which
@@ -627,10 +619,9 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     )
 
   @overload(QStyleOptionViewItem, QModelIndex)
-  @overload(NoneType, QModelIndex)
   def initStyleOption(
       self,
-      option: Optional[QStyleOptionViewItem],
+      option: QStyleOptionViewItem,
       index: QModelIndex,
   ) -> None:
     """
@@ -644,9 +635,8 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     Parameters
     ----------
 
-    option : Optional[QStyleOptionViewItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionViewItem
+      Passed on as the address of its C++ object.
 
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
@@ -664,13 +654,11 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     self.uglySide.call(ritual, self._addressOf(option), self._valueOf(index))
 
   @overload(QObject, QEvent)
-  @overload(QObject, NoneType)
   @overload(NoneType, QEvent)
-  @overload(NoneType, NoneType)
   def eventFilter(
       self,
       object: Optional[QObject],
-      event: Optional[QEvent],
+      event: QEvent,
   ) -> bool:
     """
     Calls Qt's 'bool QStyledItemDelegate::eventFilter(QObject *object, QEvent
@@ -686,9 +674,8 @@ class QStyledItemDelegate(QAbstractItemDelegate):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QStyledItemDelegate::eventFilter(QObject *object, QEvent *event)
     ritual = 'ritual_ZN19QStyledItemDelegate11eventFilterEP7QObjectP6QEvent'
@@ -702,11 +689,9 @@ class QStyledItemDelegate(QAbstractItemDelegate):
 
   @overload(QEvent, QAbstractItemModel, QStyleOptionViewItem, QModelIndex)
   @overload(QEvent, NoneType, QStyleOptionViewItem, QModelIndex)
-  @overload(NoneType, QAbstractItemModel, QStyleOptionViewItem, QModelIndex)
-  @overload(NoneType, NoneType, QStyleOptionViewItem, QModelIndex)
   def editorEvent(
       self,
-      event: Optional[QEvent],
+      event: QEvent,
       model: Optional[QAbstractItemModel],
       option: QStyleOptionViewItem,
       index: QModelIndex,
@@ -722,9 +707,8 @@ class QStyledItemDelegate(QAbstractItemDelegate):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
 
     model : Optional[QAbstractItemModel]
       Passed on as the address of its C++ object. None is passed on as no

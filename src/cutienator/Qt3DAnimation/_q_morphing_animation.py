@@ -77,9 +77,10 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
     then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Qt3DAnimation::QMorphingAnimation.
   - Qt tells when it has removed the C++ Qt3DAnimation::QMorphingAnimation.
     Every call on the cute object, and every use of it as an argument, then
@@ -564,10 +565,9 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DAnimation.QMorphTarget'])
-  @overload(NoneType)
   def addMorphTarget(
       self,
-      target: Optional[Qt3DAnimation.QMorphTarget],
+      target: Qt3DAnimation.QMorphTarget,
   ) -> None:
     """
     Calls Qt's 'void
@@ -580,9 +580,8 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
     Parameters
     ----------
 
-    target : Optional[Qt3DAnimation.QMorphTarget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    target : Qt3DAnimation.QMorphTarget
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DAnimation::QMorphingAnimation::addMorphTarget(Qt3DAnimation::
     #      QMorphTarget *target)

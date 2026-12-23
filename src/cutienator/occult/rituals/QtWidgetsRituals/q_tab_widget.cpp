@@ -1377,6 +1377,12 @@ bool ritual_ZNK10QTabWidget17hasHeightForWidthEv(const QTabWidget *self) {
   return self->hasHeightForWidth();
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): the
+//  widget in a corner is let go of before it goes.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
 //  void QTabWidget::setCornerWidget(QWidget *w, Qt::Corner corner)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QTabWidget15setCornerWidgetEP7QWidgetN2Qt6CornerE(
@@ -1384,6 +1390,12 @@ void ritual_ZN10QTabWidget15setCornerWidgetEP7QWidgetN2Qt6CornerE(
     QWidget *w,
     Qt::Corner corner) {
   self->setCornerWidget(w, corner);
+  cuteBeforeRemoval(w, self, [self, w] {
+    for (const Qt::Corner each : {Qt::TopLeftCorner, Qt::TopRightCorner})
+      if (self->cornerWidget(each) == w)
+        self->setCornerWidget(nullptr, each);
+    return false;
+  });
 }
 
 //  QWidget *QTabWidget::cornerWidget(Qt::Corner corner) const

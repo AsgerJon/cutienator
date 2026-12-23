@@ -83,9 +83,10 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     'QJSManagedValue(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QJSManagedValue.
   - 'prototype', 'jsMetaType' and 'jsMetaInstantiate' are written by hand:
     each gives the QJSManagedValue Qt gives, moved into one made for Python.
@@ -1038,8 +1039,7 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(str, QJSEngine)
-  @overload(str, NoneType)
-  def __init__(self, string: str, engine: Optional[QJSEngine]) -> None:
+  def __init__(self, string: str, engine: QJSEngine) -> None:
     """
     Calls Qt's 'QJSManagedValue::QJSManagedValue(const QString &string,
     QJSEngine *engine)' at once, as C++ does: Qt reads what it is handed as
@@ -1054,10 +1054,10 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     string : str
       Passed on as it is: a QString is made of it for the call.
 
-    engine : Optional[QJSEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    engine : QJSEngine
+      Passed on as the address of its C++ object. Qt goes on reading it, so
+      the object made holds it for as long as it lives itself; the program
+      may let go of it.
     """
     #  QJSManagedValue::QJSManagedValue(const QString &string, QJSEngine
     #      *engine)

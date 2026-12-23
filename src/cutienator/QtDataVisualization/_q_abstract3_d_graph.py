@@ -113,9 +113,10 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAbstract3DGraph.
   - Qt tells when it has removed the C++ QAbstract3DGraph. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -1346,8 +1347,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     return QImage._cuteOwning(address)
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, event: Optional[QEvent]) -> bool:
+  def event(self, event: QEvent) -> bool:
     """
     Calls Qt's 'bool QAbstract3DGraph::event(QEvent *event)'.
 
@@ -1356,9 +1356,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QAbstract3DGraph::event(QEvent *event)
     ritual = 'ritual_ZN16QAbstract3DGraph5eventEP6QEvent'
@@ -1382,14 +1381,14 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
       object.
     """
     #  void QAbstract3DGraph::resizeEvent(QResizeEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN16QAbstract3DGraph11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QAbstract3DGraph11resizeEventEP12QResizeEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QExposeEvent)
-  @overload(NoneType)
-  def exposeEvent(self, event: Optional[QExposeEvent]) -> None:
+  def exposeEvent(self, event: QExposeEvent) -> None:
     """
     Calls Qt's 'void QAbstract3DGraph::exposeEvent(QExposeEvent *event)'.
 
@@ -1398,9 +1397,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    event : Optional[QExposeEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QExposeEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstract3DGraph::exposeEvent(QExposeEvent *event)
     ritual = 'ritual_ZN16QAbstract3DGraph11exposeEventEP12QExposeEvent'
@@ -1409,8 +1407,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstract3DGraph::mouseDoubleClickEvent(QMouseEvent
     *event)'.
@@ -1421,9 +1418,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstract3DGraph::mouseDoubleClickEvent(QMouseEvent *event)
     ritual = (
@@ -1435,8 +1431,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QTouchEvent)
-  @overload(NoneType)
-  def touchEvent(self, event: Optional[QTouchEvent]) -> None:
+  def touchEvent(self, event: QTouchEvent) -> None:
     """
     Calls Qt's 'void QAbstract3DGraph::touchEvent(QTouchEvent *event)'.
 
@@ -1445,9 +1440,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    event : Optional[QTouchEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QTouchEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstract3DGraph::touchEvent(QTouchEvent *event)
     ritual = 'ritual_ZN16QAbstract3DGraph10touchEventEP11QTouchEvent'
@@ -1456,8 +1450,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstract3DGraph::mousePressEvent(QMouseEvent *event)'.
 
@@ -1467,9 +1460,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstract3DGraph::mousePressEvent(QMouseEvent *event)
     ritual = 'ritual_ZN16QAbstract3DGraph15mousePressEventEP11QMouseEvent'
@@ -1479,8 +1471,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstract3DGraph::mouseReleaseEvent(QMouseEvent
     *event)'.
@@ -1491,9 +1482,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstract3DGraph::mouseReleaseEvent(QMouseEvent *event)
     ritual = 'ritual_ZN16QAbstract3DGraph17mouseReleaseEventEP11QMouseEvent'
@@ -1504,8 +1494,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QAbstract3DGraph::mouseMoveEvent(QMouseEvent *event)'.
 
@@ -1515,9 +1504,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstract3DGraph::mouseMoveEvent(QMouseEvent *event)
     ritual = 'ritual_ZN16QAbstract3DGraph14mouseMoveEventEP11QMouseEvent'
@@ -1527,8 +1515,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, event: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, event: QWheelEvent) -> None:
     """
     Calls Qt's 'void QAbstract3DGraph::wheelEvent(QWheelEvent *event)'.
 
@@ -1537,9 +1524,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    event : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QAbstract3DGraph::wheelEvent(QWheelEvent *event)
     ritual = 'ritual_ZN16QAbstract3DGraph10wheelEventEP11QWheelEvent'

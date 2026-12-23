@@ -1505,6 +1505,32 @@ void ritual_ZN7QTabBar15setTabsClosableEb(QTabBar *self, bool closable) {
   self->setTabsClosable(closable);
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): the
+//  widget on a tab is let go of before it goes, one a program gave, and one Qt
+//  made for a tab that can be closed, as the program asks for it.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+#include <QtCore/qset.h>
+static QWidget *cuteTabButtonHears(QTabBar *bar, QWidget *widget) {
+  static QSet<const QObject *> heard;
+  if (!widget || heard.contains(widget))
+    return widget;
+  heard.insert(widget);
+  QObject::connect(widget, &QObject::destroyed, [](const QObject *gone) {
+    heard.remove(gone);
+  });
+  cuteBeforeRemoval(widget, bar, [bar, widget] {
+    for (int tab = 0; tab < bar->count(); ++tab)
+      for (const auto side : {QTabBar::LeftSide, QTabBar::RightSide})
+        if (bar->tabButton(tab, side) == widget)
+          bar->setTabButton(tab, side, nullptr);
+    return false;
+  });
+  return widget;
+}
+
 //  void QTabBar::setTabButton(int index, ButtonPosition position, QWidget
 //      *widget)
 extern "C" Q_DECL_EXPORT
@@ -1514,6 +1540,7 @@ void ritual_ZN7QTabBar12setTabButtonEiNS_14ButtonPositionEP7QWidget(
     QTabBar::ButtonPosition position,
     QWidget *widget) {
   self->setTabButton(index, position, widget);
+  cuteTabButtonHears(self, widget);
 }
 
 //  QWidget *QTabBar::tabButton(int index, ButtonPosition position) const
@@ -1522,7 +1549,8 @@ QWidget *ritual_ZNK7QTabBar9tabButtonEiNS_14ButtonPositionE(
     const QTabBar *self,
     int index,
     QTabBar::ButtonPosition position) {
-  return self->tabButton(index, position);
+  return cuteTabButtonHears(
+      const_cast<QTabBar *>(self), self->tabButton(index, position));
 }
 
 //  SelectionBehavior QTabBar::selectionBehaviorOnRemove() const

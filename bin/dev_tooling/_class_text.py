@@ -530,6 +530,12 @@ class ClassText:
     infoSpec = """None is taken wherever Qt takes an object by its
     address, or text as C has it, and is passed on as nothing. Whether
     Qt can do with nothing there is as in C++."""
+    if any(parameter.get('neverNone') for function in functions
+           for parameter in function['parameters']):
+      infoSpec = """None is taken where Qt takes an object by its address,
+      or text as C has it, and is passed on as nothing. Whether Qt can do
+      with nothing there is as in C++; where it is known to end the program,
+      as for an event, None is refused."""
     expected.append(infoSpec)
     if owned and viewer.isLeftToPython() and (
         viewer.getRitualGenerator().hasVirtuals()):
@@ -1180,6 +1186,10 @@ class ClassText:
     plan, className = function['plan'], viewer.getLocalName()
     kind, gives = function['kind'], function['gives']
     lines = self._wrapCpp(plan['function'], '    #  ', '    #      ')
+    for parameter in function['parameters']:
+      if parameter.get('needed'):
+        #  Qt reads through it: see 'FunctionPlan.isNeverNone'.
+        lines.append('    self._needEvent(%s)' % parameter['name'])
     if self._findOwnPure(function) is not None:
       #  Qt has no function of its own here: for an object of a Cute++
       #  class the call would come back to Python; see '_isAbstract'.

@@ -70,9 +70,10 @@ class QAreaLegendMarker(QLegendMarker):
     as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAreaLegendMarker.
   - Qt tells when it has removed the C++ QAreaLegendMarker. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -189,19 +190,13 @@ class QAreaLegendMarker(QLegendMarker):
 
   @overload(QAreaSeries, QLegend)
   @overload(QAreaSeries, NoneType)
-  @overload(NoneType, QLegend)
-  @overload(NoneType, NoneType)
   @overload(QAreaSeries, QLegend, QObject)
   @overload(QAreaSeries, QLegend, NoneType)
   @overload(QAreaSeries, NoneType, QObject)
   @overload(QAreaSeries, NoneType, NoneType)
-  @overload(NoneType, QLegend, QObject)
-  @overload(NoneType, QLegend, NoneType)
-  @overload(NoneType, NoneType, QObject)
-  @overload(NoneType, NoneType, NoneType)
   def __init__(
       self,
-      series: Optional[QAreaSeries],
+      series: QAreaSeries,
       legend: Optional[QLegend],
       parent: Optional[QObject] = None,
   ) -> None:
@@ -216,9 +211,8 @@ class QAreaLegendMarker(QLegendMarker):
     Parameters
     ----------
 
-    series : Optional[QAreaSeries]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    series : QAreaSeries
+      Passed on as the address of its C++ object.
 
     legend : Optional[QLegend]
       Passed on as the address of its C++ object. None is passed on as no

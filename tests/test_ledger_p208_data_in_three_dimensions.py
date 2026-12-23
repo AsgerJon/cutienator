@@ -523,12 +523,13 @@ class TestDataInThreeDimensions(unittest.TestCase):
           handler.mouseMoveEvent(self._mouse(move, right), spot)
         for call in (lambda: handler.mousePressEvent(None, spot),
                      lambda: handler.wheelEvent(None)):
-          with self.assertRaises(ValueError):
+          with self.assertRaises(TypeError):
             call()
     handler = package.QTouch3DInputHandler()
-    for given in (touch, None):
-      with self.assertRaises(ValueError):
-        handler.touchEvent(given)
+    with self.assertRaises(ValueError):
+      handler.touchEvent(touch)
+    with self.assertRaises(TypeError):
+      handler.touchEvent(None)
     handler.setScene(package.Q3DScene())
     handler.touchEvent(touch)
 

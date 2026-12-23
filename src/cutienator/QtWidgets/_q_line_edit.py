@@ -117,9 +117,10 @@ class QLineEdit(QWidget):
     it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QLineEdit.
   - Qt tells when it has removed the C++ QLineEdit. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1537,8 +1538,7 @@ class QLineEdit(QWidget):
     self.uglySide.call('ritual_ZN9QLineEdit13inputRejectedEv')
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::mousePressEvent(QMouseEvent *a0)'.
 
@@ -1547,9 +1547,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::mousePressEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN9QLineEdit15mousePressEventEP11QMouseEvent'
@@ -1558,8 +1557,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -1568,9 +1566,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::mouseMoveEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN9QLineEdit14mouseMoveEventEP11QMouseEvent'
@@ -1579,8 +1576,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -1589,9 +1585,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::mouseReleaseEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN9QLineEdit17mouseReleaseEventEP11QMouseEvent'
@@ -1600,8 +1595,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::mouseDoubleClickEvent(QMouseEvent *a0)'.
 
@@ -1611,9 +1605,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::mouseDoubleClickEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN9QLineEdit21mouseDoubleClickEventEP11QMouseEvent'
@@ -1623,8 +1616,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::keyPressEvent(QKeyEvent *a0)'.
 
@@ -1633,9 +1625,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::keyPressEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN9QLineEdit13keyPressEventEP9QKeyEvent'
@@ -1644,8 +1635,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, e: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, e: QKeyEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::keyReleaseEvent(QKeyEvent *a0)'.
 
@@ -1654,9 +1644,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::keyReleaseEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN9QLineEdit15keyReleaseEventEP9QKeyEvent'
@@ -1680,6 +1669,7 @@ class QLineEdit(QWidget):
       object.
     """
     #  void QLineEdit::focusInEvent(QFocusEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QLineEdit12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QLineEdit12focusInEventEP11QFocusEvent'
@@ -1701,6 +1691,7 @@ class QLineEdit(QWidget):
       object.
     """
     #  void QLineEdit::focusOutEvent(QFocusEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QLineEdit13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QLineEdit13focusOutEventEP11QFocusEvent'
@@ -1728,8 +1719,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(a0))
 
   @overload(QDragEnterEvent)
-  @overload(NoneType)
-  def dragEnterEvent(self, e: Optional[QDragEnterEvent]) -> None:
+  def dragEnterEvent(self, e: QDragEnterEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::dragEnterEvent(QDragEnterEvent *a0)'.
 
@@ -1738,9 +1728,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDragEnterEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragEnterEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::dragEnterEvent(QDragEnterEvent *a0)
     ritual = 'ritual_ZN9QLineEdit14dragEnterEventEP15QDragEnterEvent'
@@ -1749,8 +1738,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragMoveEvent)
-  @overload(NoneType)
-  def dragMoveEvent(self, e: Optional[QDragMoveEvent]) -> None:
+  def dragMoveEvent(self, e: QDragMoveEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::dragMoveEvent(QDragMoveEvent *e)'.
 
@@ -1759,9 +1747,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDragMoveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragMoveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::dragMoveEvent(QDragMoveEvent *e)
     ritual = 'ritual_ZN9QLineEdit13dragMoveEventEP14QDragMoveEvent'
@@ -1770,8 +1757,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragLeaveEvent)
-  @overload(NoneType)
-  def dragLeaveEvent(self, e: Optional[QDragLeaveEvent]) -> None:
+  def dragLeaveEvent(self, e: QDragLeaveEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::dragLeaveEvent(QDragLeaveEvent *e)'.
 
@@ -1780,9 +1766,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDragLeaveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragLeaveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::dragLeaveEvent(QDragLeaveEvent *e)
     ritual = 'ritual_ZN9QLineEdit14dragLeaveEventEP15QDragLeaveEvent'
@@ -1791,8 +1776,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, e: Optional[QDropEvent]) -> None:
+  def dropEvent(self, e: QDropEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::dropEvent(QDropEvent *a0)'.
 
@@ -1801,9 +1785,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::dropEvent(QDropEvent *a0)
     ritual = 'ritual_ZN9QLineEdit9dropEventEP10QDropEvent'
@@ -1812,8 +1795,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, ev: Optional[QEvent]) -> None:
+  def changeEvent(self, ev: QEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::changeEvent(QEvent *a0)'.
 
@@ -1822,9 +1804,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    ev : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::changeEvent(QEvent *a0)
     ritual = 'ritual_ZN9QLineEdit11changeEventEP6QEvent'
@@ -1833,8 +1814,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QContextMenuEvent)
-  @overload(NoneType)
-  def contextMenuEvent(self, event: Optional[QContextMenuEvent]) -> None:
+  def contextMenuEvent(self, event: QContextMenuEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::contextMenuEvent(QContextMenuEvent *a0)'.
 
@@ -1843,9 +1823,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    event : Optional[QContextMenuEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QContextMenuEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::contextMenuEvent(QContextMenuEvent *a0)
     ritual = 'ritual_ZN9QLineEdit16contextMenuEventEP17QContextMenuEvent'
@@ -1855,8 +1834,7 @@ class QLineEdit(QWidget):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QInputMethodEvent)
-  @overload(NoneType)
-  def inputMethodEvent(self, e: Optional[QInputMethodEvent]) -> None:
+  def inputMethodEvent(self, e: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QLineEdit::inputMethodEvent(QInputMethodEvent *a0)'.
 
@@ -1865,9 +1843,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QInputMethodEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QInputMethodEvent
+      Passed on as the address of its C++ object.
     """
     #  void QLineEdit::inputMethodEvent(QInputMethodEvent *a0)
     ritual = 'ritual_ZN9QLineEdit16inputMethodEventEP17QInputMethodEvent'
@@ -1915,14 +1892,14 @@ class QLineEdit(QWidget):
       object.
     """
     #  void QLineEdit::timerEvent(QTimerEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QLineEdit10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QLineEdit10timerEventEP11QTimerEvent'
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QLineEdit::event(QEvent *a0)'.
 
@@ -1931,9 +1908,8 @@ class QLineEdit(QWidget):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QLineEdit::event(QEvent *a0)
     ritual = 'ritual_ZN9QLineEdit5eventEP6QEvent'

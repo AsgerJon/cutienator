@@ -3,6 +3,8 @@
 #include <QtCharts/qchartglobal.h>
 #if QT_CONFIG(charts_candlestick_chart)
 #include <QtCharts/qcandlestickseries.h>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qpointer.h>
 #include <QtCore/qstring.h>
 #include <QtCharts/qcandlestickset.h>
 #include <QtGui/qcolor.h>
@@ -291,12 +293,38 @@ void ritual_ZN18QCandlestickSeriesD1Ev(QCandlestickSeries *self) {
   delete self;
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): a set a program removes by
+//  'deleteLater' is taken out of its series first, as the event that removes
+//  it comes. Qt left it there, and the next look at the series read freed
+//  memory. As in q_pie_series.cpp.
+namespace {
+class CuteSetGoing final : public QObject {
+public:
+  CuteSetGoing(QCandlestickSet *set, QCandlestickSeries *series) : m_series(series) {
+    set->installEventFilter(this);
+    connect(set, &QObject::destroyed, this, &QObject::deleteLater);
+  }
+
+  bool eventFilter(QObject *object, QEvent *event) override {
+    if (event->type() == QEvent::DeferredDelete && m_series)
+      m_series->take(static_cast<QCandlestickSet *>(object));
+    return false;
+  }
+
+private:
+  const QPointer<QCandlestickSeries> m_series;
+};
+}  // namespace
+
 //  bool QCandlestickSeries::append(QCandlestickSet *set)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QCandlestickSeries6appendEP15QCandlestickSet(
     QCandlestickSeries *self,
     QCandlestickSet *set) {
-  return self->append(set);
+  const bool isIn = self->append(set);
+  if (isIn)
+    new CuteSetGoing(set, self);
+  return isIn;
 }
 
 //  bool QCandlestickSeries::remove(QCandlestickSet *set)
@@ -312,7 +340,11 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QCandlestickSeries6appendERK5QListIP15QCandlestickSetE(
     QCandlestickSeries *self,
     const QList<QCandlestickSet *> *sets) {
-  return self->append(*sets);
+  const bool isIn = self->append(*sets);
+  if (isIn)
+    for (QCandlestickSet *each : *sets)
+      new CuteSetGoing(each, self);
+  return isIn;
 }
 
 //  bool QCandlestickSeries::remove(const QList<QCandlestickSet *> &sets)
@@ -329,7 +361,10 @@ bool ritual_ZN18QCandlestickSeries6insertEiP15QCandlestickSet(
     QCandlestickSeries *self,
     int index,
     QCandlestickSet *set) {
-  return self->insert(index, set);
+  const bool isIn = self->insert(index, set);
+  if (isIn)
+    new CuteSetGoing(set, self);
+  return isIn;
 }
 
 //  bool QCandlestickSeries::take(QCandlestickSet *set)

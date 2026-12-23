@@ -73,9 +73,10 @@ class QValue3DAxis(QAbstract3DAxis):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QValue3DAxis.
   - Qt tells when it has removed the C++ QValue3DAxis. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -298,8 +299,7 @@ class QValue3DAxis(QAbstract3DAxis):
     )
 
   @overload(QValue3DAxisFormatter)
-  @overload(NoneType)
-  def setFormatter(self, formatter: Optional[QValue3DAxisFormatter]) -> None:
+  def setFormatter(self, formatter: QValue3DAxisFormatter) -> None:
     """
     Calls Qt's 'void QValue3DAxis::setFormatter(QValue3DAxisFormatter
     *formatter)'.
@@ -309,9 +309,8 @@ class QValue3DAxis(QAbstract3DAxis):
     Parameters
     ----------
 
-    formatter : Optional[QValue3DAxisFormatter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    formatter : QValue3DAxisFormatter
+      Passed on as the address of its C++ object.
     """
     #  void QValue3DAxis::setFormatter(QValue3DAxisFormatter *formatter)
     self.uglySide.call(

@@ -143,9 +143,10 @@ class QWindow(QObject, QSurface):
   - The C++ QWindow is created at the first use, not by 'QWindow(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWindow.
   - 'handle' gives what the platform of Qt has behind the window, as its
     frame and its place in the pixels of the screen; see 'QPlatformWindow'.
@@ -815,12 +816,10 @@ class QWindow(QObject, QSurface):
     return QWindow._cuteAt(address)
 
   @overload(THIS)
-  @overload(NoneType)
   @overload(THIS, AncestorMode)
-  @overload(NoneType, AncestorMode)
   def isAncestorOf(
       self,
-      child: Optional[QWindow],
+      child: QWindow,
       mode: AncestorMode = AncestorMode.IncludeTransients,
   ) -> bool:
     """
@@ -832,9 +831,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    child : Optional[QWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    child : QWindow
+      Passed on as the address of its C++ object.
 
     mode : AncestorMode
       Passed on as its number. May be left out, as in Qt: it is then
@@ -2818,8 +2816,7 @@ class QWindow(QObject, QSurface):
     )
 
   @overload(QExposeEvent)
-  @overload(NoneType)
-  def exposeEvent(self, ev: Optional[QExposeEvent]) -> None:
+  def exposeEvent(self, ev: QExposeEvent) -> None:
     """
     Calls Qt's 'void QWindow::exposeEvent(QExposeEvent *a0)'.
 
@@ -2828,9 +2825,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QExposeEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QExposeEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::exposeEvent(QExposeEvent *a0)
     ritual = 'ritual_ZN7QWindow11exposeEventEP12QExposeEvent'
@@ -2854,6 +2850,7 @@ class QWindow(QObject, QSurface):
       object.
     """
     #  void QWindow::resizeEvent(QResizeEvent *a0)
+    self._needEvent(ev)
     ritual = 'ritual_ZN7QWindow11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWindow11resizeEventEP12QResizeEvent'
@@ -2875,6 +2872,7 @@ class QWindow(QObject, QSurface):
       object.
     """
     #  void QWindow::paintEvent(QPaintEvent *a0)
+    self._needEvent(ev)
     ritual = 'ritual_ZN7QWindow10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWindow10paintEventEP11QPaintEvent'
@@ -2896,6 +2894,7 @@ class QWindow(QObject, QSurface):
       object.
     """
     #  void QWindow::moveEvent(QMoveEvent *a0)
+    self._needEvent(ev)
     ritual = 'ritual_ZN7QWindow9moveEventEP10QMoveEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWindow9moveEventEP10QMoveEvent'
@@ -2917,6 +2916,7 @@ class QWindow(QObject, QSurface):
       object.
     """
     #  void QWindow::focusInEvent(QFocusEvent *a0)
+    self._needEvent(ev)
     ritual = 'ritual_ZN7QWindow12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWindow12focusInEventEP11QFocusEvent'
@@ -2938,6 +2938,7 @@ class QWindow(QObject, QSurface):
       object.
     """
     #  void QWindow::focusOutEvent(QFocusEvent *a0)
+    self._needEvent(ev)
     ritual = 'ritual_ZN7QWindow13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWindow13focusOutEventEP11QFocusEvent'
@@ -2959,6 +2960,7 @@ class QWindow(QObject, QSurface):
       object.
     """
     #  void QWindow::showEvent(QShowEvent *a0)
+    self._needEvent(ev)
     ritual = 'ritual_ZN7QWindow9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWindow9showEventEP10QShowEvent'
@@ -2980,14 +2982,14 @@ class QWindow(QObject, QSurface):
       object.
     """
     #  void QWindow::hideEvent(QHideEvent *a0)
+    self._needEvent(ev)
     ritual = 'ritual_ZN7QWindow9hideEventEP10QHideEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QWindow9hideEventEP10QHideEvent'
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QCloseEvent)
-  @overload(NoneType)
-  def closeEvent(self, ev: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, ev: QCloseEvent) -> None:
     """
     Calls Qt's 'void QWindow::closeEvent(QCloseEvent *a0)'.
 
@@ -2996,9 +2998,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QCloseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QCloseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::closeEvent(QCloseEvent *a0)
     ritual = 'ritual_ZN7QWindow10closeEventEP11QCloseEvent'
@@ -3007,8 +3008,7 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, ev: Optional[QEvent]) -> bool:
+  def event(self, ev: QEvent) -> bool:
     """
     Calls Qt's 'bool QWindow::event(QEvent *a0)'.
 
@@ -3017,9 +3017,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QWindow::event(QEvent *a0)
     ritual = 'ritual_ZN7QWindow5eventEP6QEvent'
@@ -3028,8 +3027,7 @@ class QWindow(QObject, QSurface):
     return self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, ev: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, ev: QKeyEvent) -> None:
     """
     Calls Qt's 'void QWindow::keyPressEvent(QKeyEvent *a0)'.
 
@@ -3038,9 +3036,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::keyPressEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN7QWindow13keyPressEventEP9QKeyEvent'
@@ -3049,8 +3046,7 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyReleaseEvent(self, ev: Optional[QKeyEvent]) -> None:
+  def keyReleaseEvent(self, ev: QKeyEvent) -> None:
     """
     Calls Qt's 'void QWindow::keyReleaseEvent(QKeyEvent *a0)'.
 
@@ -3059,9 +3055,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::keyReleaseEvent(QKeyEvent *a0)
     ritual = 'ritual_ZN7QWindow15keyReleaseEventEP9QKeyEvent'
@@ -3070,8 +3065,7 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QWindow::mousePressEvent(QMouseEvent *a0)'.
 
@@ -3080,9 +3074,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::mousePressEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN7QWindow15mousePressEventEP11QMouseEvent'
@@ -3091,8 +3084,7 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QWindow::mouseReleaseEvent(QMouseEvent *a0)'.
 
@@ -3101,9 +3093,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::mouseReleaseEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN7QWindow17mouseReleaseEventEP11QMouseEvent'
@@ -3112,8 +3103,7 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseDoubleClickEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mouseDoubleClickEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QWindow::mouseDoubleClickEvent(QMouseEvent *a0)'.
 
@@ -3122,9 +3112,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::mouseDoubleClickEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN7QWindow21mouseDoubleClickEventEP11QMouseEvent'
@@ -3133,8 +3122,7 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, ev: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, ev: QMouseEvent) -> None:
     """
     Calls Qt's 'void QWindow::mouseMoveEvent(QMouseEvent *a0)'.
 
@@ -3143,9 +3131,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::mouseMoveEvent(QMouseEvent *a0)
     ritual = 'ritual_ZN7QWindow14mouseMoveEventEP11QMouseEvent'
@@ -3154,8 +3141,7 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, ev: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, ev: QWheelEvent) -> None:
     """
     Calls Qt's 'void QWindow::wheelEvent(QWheelEvent *a0)'.
 
@@ -3164,9 +3150,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::wheelEvent(QWheelEvent *a0)
     ritual = 'ritual_ZN7QWindow10wheelEventEP11QWheelEvent'
@@ -3175,8 +3160,7 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QTouchEvent)
-  @overload(NoneType)
-  def touchEvent(self, ev: Optional[QTouchEvent]) -> None:
+  def touchEvent(self, ev: QTouchEvent) -> None:
     """
     Calls Qt's 'void QWindow::touchEvent(QTouchEvent *a0)'.
 
@@ -3185,9 +3169,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QTouchEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QTouchEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::touchEvent(QTouchEvent *a0)
     ritual = 'ritual_ZN7QWindow10touchEventEP11QTouchEvent'
@@ -3196,8 +3179,7 @@ class QWindow(QObject, QSurface):
     self.uglySide.call(ritual, self._addressOf(ev))
 
   @overload(QTabletEvent)
-  @overload(NoneType)
-  def tabletEvent(self, ev: Optional[QTabletEvent]) -> None:
+  def tabletEvent(self, ev: QTabletEvent) -> None:
     """
     Calls Qt's 'void QWindow::tabletEvent(QTabletEvent *a0)'.
 
@@ -3206,9 +3188,8 @@ class QWindow(QObject, QSurface):
     Parameters
     ----------
 
-    ev : Optional[QTabletEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    ev : QTabletEvent
+      Passed on as the address of its C++ object.
     """
     #  void QWindow::tabletEvent(QTabletEvent *a0)
     ritual = 'ritual_ZN7QWindow11tabletEventEP12QTabletEvent'

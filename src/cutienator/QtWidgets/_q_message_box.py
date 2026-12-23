@@ -116,9 +116,10 @@ class QMessageBox(QDialog):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QMessageBox.
   - Qt tells when it has removed the C++ QMessageBox. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -2221,8 +2222,7 @@ class QMessageBox(QDialog):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QMessageBox::event(QEvent *e)'.
 
@@ -2231,9 +2231,8 @@ class QMessageBox(QDialog):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QMessageBox::event(QEvent *e)
     ritual = 'ritual_ZN11QMessageBox5eventEP6QEvent'
@@ -2278,14 +2277,14 @@ class QMessageBox(QDialog):
       object.
     """
     #  void QMessageBox::showEvent(QShowEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN11QMessageBox9showEventEP10QShowEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QMessageBox9showEventEP10QShowEvent'
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QCloseEvent)
-  @overload(NoneType)
-  def closeEvent(self, event: Optional[QCloseEvent]) -> None:
+  def closeEvent(self, event: QCloseEvent) -> None:
     """
     Calls Qt's 'void QMessageBox::closeEvent(QCloseEvent *event)'.
 
@@ -2294,9 +2293,8 @@ class QMessageBox(QDialog):
     Parameters
     ----------
 
-    event : Optional[QCloseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QCloseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMessageBox::closeEvent(QCloseEvent *event)
     ritual = 'ritual_ZN11QMessageBox10closeEventEP11QCloseEvent'
@@ -2305,8 +2303,7 @@ class QMessageBox(QDialog):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QKeyEvent)
-  @overload(NoneType)
-  def keyPressEvent(self, event: Optional[QKeyEvent]) -> None:
+  def keyPressEvent(self, event: QKeyEvent) -> None:
     """
     Calls Qt's 'void QMessageBox::keyPressEvent(QKeyEvent *event)'.
 
@@ -2315,9 +2312,8 @@ class QMessageBox(QDialog):
     Parameters
     ----------
 
-    event : Optional[QKeyEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QKeyEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMessageBox::keyPressEvent(QKeyEvent *event)
     ritual = 'ritual_ZN11QMessageBox13keyPressEventEP9QKeyEvent'
@@ -2326,8 +2322,7 @@ class QMessageBox(QDialog):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QEvent)
-  @overload(NoneType)
-  def changeEvent(self, event: Optional[QEvent]) -> None:
+  def changeEvent(self, event: QEvent) -> None:
     """
     Calls Qt's 'void QMessageBox::changeEvent(QEvent *event)'.
 
@@ -2336,9 +2331,8 @@ class QMessageBox(QDialog):
     Parameters
     ----------
 
-    event : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QEvent
+      Passed on as the address of its C++ object.
     """
     #  void QMessageBox::changeEvent(QEvent *event)
     ritual = 'ritual_ZN11QMessageBox11changeEventEP6QEvent'

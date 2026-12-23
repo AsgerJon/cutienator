@@ -74,9 +74,10 @@ class QChartView(QGraphicsView):
   - The C++ QChartView is created at the first use, not by 'QChartView(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QChartView.
   - Qt tells when it has removed the C++ QChartView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -232,8 +233,7 @@ class QChartView(QGraphicsView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QChart)
-  @overload(NoneType)
-  def setChart(self, chart: Optional[QChart]) -> None:
+  def setChart(self, chart: QChart) -> None:
     """
     Calls Qt's 'void QChartView::setChart(QChart *chart)'.
 
@@ -242,9 +242,8 @@ class QChartView(QGraphicsView):
     Parameters
     ----------
 
-    chart : Optional[QChart]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    chart : QChart
+      Passed on as the address of its C++ object.
     """
     #  void QChartView::setChart(QChart *chart)
     self.uglySide.call(
@@ -361,8 +360,7 @@ class QChartView(QGraphicsView):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mousePressEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mousePressEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QChartView::mousePressEvent(QMouseEvent *event)'.
 
@@ -371,9 +369,8 @@ class QChartView(QGraphicsView):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QChartView::mousePressEvent(QMouseEvent *event)
     ritual = 'ritual_ZN10QChartView15mousePressEventEP11QMouseEvent'
@@ -382,8 +379,7 @@ class QChartView(QGraphicsView):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QChartView::mouseMoveEvent(QMouseEvent *event)'.
 
@@ -392,9 +388,8 @@ class QChartView(QGraphicsView):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QChartView::mouseMoveEvent(QMouseEvent *event)
     ritual = 'ritual_ZN10QChartView14mouseMoveEventEP11QMouseEvent'
@@ -403,8 +398,7 @@ class QChartView(QGraphicsView):
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, event: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, event: QMouseEvent) -> None:
     """
     Calls Qt's 'void QChartView::mouseReleaseEvent(QMouseEvent *event)'.
 
@@ -413,9 +407,8 @@ class QChartView(QGraphicsView):
     Parameters
     ----------
 
-    event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    event : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QChartView::mouseReleaseEvent(QMouseEvent *event)
     ritual = 'ritual_ZN10QChartView17mouseReleaseEventEP11QMouseEvent'

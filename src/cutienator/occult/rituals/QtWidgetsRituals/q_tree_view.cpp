@@ -2413,12 +2413,29 @@ QHeaderView *ritual_ZNK9QTreeView6headerEv(const QTreeView *self) {
   return self->header();
 }
 
+//  By hand on 2026-12-23 (the ledger's P245): a
+//  header that goes gives way to one as Qt makes it, which removes the one
+//  before itself.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
 //  void QTreeView::setHeader(QHeaderView *header)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN9QTreeView9setHeaderEP11QHeaderView(
     QTreeView *self,
     QHeaderView *header) {
   self->setHeader(header);
+  cuteBeforeRemoval(header, self, [self, header] {
+    if (self->header() != header)
+      return false;
+    auto *other = new QHeaderView(Qt::Horizontal, self);
+    other->setSectionsMovable(true);
+    other->setStretchLastSection(true);
+    other->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    self->setHeader(other);
+    return true;
+  });
 }
 
 //  int QTreeView::autoExpandDelay() const

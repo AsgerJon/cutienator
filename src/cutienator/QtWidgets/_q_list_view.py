@@ -105,9 +105,10 @@ class QListView(QAbstractItemView):
     it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QListView.
   - Qt tells when it has removed the C++ QListView. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -1167,8 +1168,7 @@ class QListView(QAbstractItemView):
     )
 
   @overload(QEvent)
-  @overload(NoneType)
-  def event(self, e: Optional[QEvent]) -> bool:
+  def event(self, e: QEvent) -> bool:
     """
     Calls Qt's 'bool QListView::event(QEvent *e)'.
 
@@ -1177,9 +1177,8 @@ class QListView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QEvent
+      Passed on as the address of its C++ object.
     """
     #  bool QListView::event(QEvent *e)
     ritual = 'ritual_ZN9QListView5eventEP6QEvent'
@@ -1340,8 +1339,7 @@ class QListView(QAbstractItemView):
     self.uglySide.call(ritual, self._valueOf(parent), start, end)
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseMoveEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseMoveEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QListView::mouseMoveEvent(QMouseEvent *e)'.
 
@@ -1350,9 +1348,8 @@ class QListView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QListView::mouseMoveEvent(QMouseEvent *e)
     ritual = 'ritual_ZN9QListView14mouseMoveEventEP11QMouseEvent'
@@ -1361,8 +1358,7 @@ class QListView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QMouseEvent)
-  @overload(NoneType)
-  def mouseReleaseEvent(self, e: Optional[QMouseEvent]) -> None:
+  def mouseReleaseEvent(self, e: QMouseEvent) -> None:
     """
     Calls Qt's 'void QListView::mouseReleaseEvent(QMouseEvent *e)'.
 
@@ -1371,9 +1367,8 @@ class QListView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QMouseEvent
+      Passed on as the address of its C++ object.
     """
     #  void QListView::mouseReleaseEvent(QMouseEvent *e)
     ritual = 'ritual_ZN9QListView17mouseReleaseEventEP11QMouseEvent'
@@ -1382,8 +1377,7 @@ class QListView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QWheelEvent)
-  @overload(NoneType)
-  def wheelEvent(self, e: Optional[QWheelEvent]) -> None:
+  def wheelEvent(self, e: QWheelEvent) -> None:
     """
     Calls Qt's 'void QListView::wheelEvent(QWheelEvent *e)'.
 
@@ -1392,9 +1386,8 @@ class QListView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QWheelEvent
+      Passed on as the address of its C++ object.
     """
     #  void QListView::wheelEvent(QWheelEvent *e)
     ritual = 'ritual_ZN9QListView10wheelEventEP11QWheelEvent'
@@ -1418,6 +1411,7 @@ class QListView(QAbstractItemView):
       object.
     """
     #  void QListView::timerEvent(QTimerEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QListView10timerEventEP11QTimerEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QListView10timerEventEP11QTimerEvent'
@@ -1445,8 +1439,7 @@ class QListView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragMoveEvent)
-  @overload(NoneType)
-  def dragMoveEvent(self, e: Optional[QDragMoveEvent]) -> None:
+  def dragMoveEvent(self, e: QDragMoveEvent) -> None:
     """
     Calls Qt's 'void QListView::dragMoveEvent(QDragMoveEvent *e)'.
 
@@ -1455,9 +1448,8 @@ class QListView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QDragMoveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragMoveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QListView::dragMoveEvent(QDragMoveEvent *e)
     ritual = 'ritual_ZN9QListView13dragMoveEventEP14QDragMoveEvent'
@@ -1466,8 +1458,7 @@ class QListView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDragLeaveEvent)
-  @overload(NoneType)
-  def dragLeaveEvent(self, e: Optional[QDragLeaveEvent]) -> None:
+  def dragLeaveEvent(self, e: QDragLeaveEvent) -> None:
     """
     Calls Qt's 'void QListView::dragLeaveEvent(QDragLeaveEvent *e)'.
 
@@ -1476,9 +1467,8 @@ class QListView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QDragLeaveEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDragLeaveEvent
+      Passed on as the address of its C++ object.
     """
     #  void QListView::dragLeaveEvent(QDragLeaveEvent *e)
     ritual = 'ritual_ZN9QListView14dragLeaveEventEP15QDragLeaveEvent'
@@ -1487,8 +1477,7 @@ class QListView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(QDropEvent)
-  @overload(NoneType)
-  def dropEvent(self, e: Optional[QDropEvent]) -> None:
+  def dropEvent(self, e: QDropEvent) -> None:
     """
     Calls Qt's 'void QListView::dropEvent(QDropEvent *e)'.
 
@@ -1497,9 +1486,8 @@ class QListView(QAbstractItemView):
     Parameters
     ----------
 
-    e : Optional[QDropEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    e : QDropEvent
+      Passed on as the address of its C++ object.
     """
     #  void QListView::dropEvent(QDropEvent *e)
     ritual = 'ritual_ZN9QListView9dropEventEP10QDropEvent'
@@ -1527,10 +1515,9 @@ class QListView(QAbstractItemView):
     self.uglySide.call(ritual, supportedActions.value)
 
   @overload(QStyleOptionViewItem)
-  @overload(NoneType)
   def initViewItemOption(
       self,
-      option: Optional[QStyleOptionViewItem],
+      option: QStyleOptionViewItem,
   ) -> None:
     """
     Calls Qt's 'void QListView::initViewItemOption(QStyleOptionViewItem
@@ -1541,9 +1528,8 @@ class QListView(QAbstractItemView):
     Parameters
     ----------
 
-    option : Optional[QStyleOptionViewItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionViewItem
+      Passed on as the address of its C++ object.
     """
     #  void QListView::initViewItemOption(QStyleOptionViewItem *option) const
     ritual = (
@@ -1570,6 +1556,7 @@ class QListView(QAbstractItemView):
       object.
     """
     #  void QListView::paintEvent(QPaintEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QListView10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QListView10paintEventEP11QPaintEvent'
