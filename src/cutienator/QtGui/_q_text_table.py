@@ -8,7 +8,8 @@ QTextTable binding of the Qt C++
 #  written by hand on 2026-12-17, and 'cellAt', written by hand on
 #  2026-12-17, and 'removeRows', 'removeColumns', 'splitCell', 'resize',
 #  'insertRows', 'insertColumns', 'appendRows', 'appendColumns', written by
-#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-18, and '__init__', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -387,8 +388,7 @@ class QTextTable(QTextFrame):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QTextDocument)
-  @overload(NoneType)
-  def __init__(self, doc: Optional[QTextDocument]) -> None:
+  def __init__(self, doc: QTextDocument) -> None:
     """
     Calls Qt's 'QTextTable::QTextTable(QTextDocument *doc)' at once: Qt
     watches the object from then on.
@@ -398,9 +398,9 @@ class QTextTable(QTextFrame):
     Parameters
     ----------
 
-    doc : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    doc : QTextDocument
+      Passed on as the address of its C++ object. None is refused: Qt
+      reads the document without a look.
     """
     #  QTextTable::QTextTable(QTextDocument *doc)
     self._noteCreation(QTextTable, lambda: Rituals.callFrom(

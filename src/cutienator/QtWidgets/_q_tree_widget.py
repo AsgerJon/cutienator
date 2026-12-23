@@ -1223,10 +1223,7 @@ class QTreeWidget(QTreeView):
         'ritual_ZN11QTreeWidget16takeTopLevelItemEi', index,
     )
     from . import QTreeWidgetItem
-    taken = QTreeWidgetItem._cuteAt(address)
-    if taken is not None:
-      taken.uglySide.takeBack(type(taken).__delete_ritual__)
-    return taken
+    return self._takenOut(address, QTreeWidgetItem)
 
   @overload(int, QList[QTreeWidgetItem])
   def insertTopLevelItems(
@@ -1260,14 +1257,12 @@ class QTreeWidget(QTreeView):
     """
     #  void QTreeWidget::insertTopLevelItems(int index, const
     #      QList<QTreeWidgetItem *> &items)
+    self._handedIn(items, QTreeWidgetItem)
     self.uglySide.call(
         'ritual_ZN11QTreeWidget19insertTopLevelItemsEiRK5QListIP15QTreeWidg'
         'etItemE',
         index, self._valueOf(items),
     )
-    for item in items:
-      if item is not None:
-        item.uglySide.disown()
 
   @overload(QList[QTreeWidgetItem])
   def addTopLevelItems(self, items: QList[QTreeWidgetItem]) -> None:
@@ -1293,14 +1288,12 @@ class QTreeWidget(QTreeView):
     """
     #  void QTreeWidget::addTopLevelItems(const QList<QTreeWidgetItem *>
     #      &items)
+    self._handedIn(items, QTreeWidgetItem)
     self.uglySide.call(
         'ritual_ZN11QTreeWidget16addTopLevelItemsERK5QListIP15QTreeWidgetIt'
         'emE',
         self._valueOf(items),
     )
-    for item in items:
-      if item is not None:
-        item.uglySide.disown()
 
   @overload(int, Qt.SortOrder)
   def sortItems(self, column: int, order: Qt.SortOrder) -> None:

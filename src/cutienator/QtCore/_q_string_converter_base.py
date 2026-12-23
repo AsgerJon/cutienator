@@ -6,7 +6,9 @@ QStringConverterBase binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qstringconverter_base.h, Qt 6.12.0. Changes made here are lost,
 #  save 'State.__init__' (both forms), 'State.__doc__', written by hand on
-#  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-12, and 'State.flags', 'State._getFlags', 'State._setFlags',
+#  'State.__doc__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -92,8 +94,8 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     that Python can call so far, 2 names in all: 'clear', 'reset'. It can be
     made from Python, in 2 ways, written by hand; see '__init__'. The data
     members of Qt's QStringConverterBase::State that Python can read are
-    attributes, 4 in all: 'internalState', 'remainingChars', 'invalidChars',
-    'clearFn'; see the section 'NAMESPACE'.
+    attributes, 5 in all: 'flags', 'internalState', 'remainingChars',
+    'invalidChars', 'clearFn'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -103,9 +105,6 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
       no other.
     - Qt's 'State &QStringConverterBase::State::operator=(State &&other)':
       assignment: Python binds a name and has no operator for it.
-    - Qt's 'reads the data member Flags QStringConverterBase::State::flags':
-      gives the enum 'QStringConverterBase::Flag', whose class cannot be
-      named here.
     - Qt's 'writes the data member ClearDataFn
       QStringConverterBase::State::clearFn': a data member of a type Python
       has no way to hand over yet.
@@ -165,6 +164,7 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
     remainingChars = Field()
     invalidChars = Field()
     clearFn = Field()
+    flags = Field()
 
     #  Virtual Variables
 
@@ -219,9 +219,35 @@ class QStringConverterBase(CuteMixin, metaclass=MetaCute):
           'ritual_get_20QStringConverterBase5State7clearFn',
       )
 
+    @flags.GET
+    def _getFlags(self) -> QStringConverterBase.Flags:
+      """
+      Reads Qt's data member 'Flags QStringConverterBase::State::flags'.
+      Written by hand on 2026-12-22.
+      """
+      #  reads the data member Flags QStringConverterBase::State::flags
+      return QStringConverterBase.Flags(self.uglySide.call(
+          'ritual_get_20QStringConverterBase5State5flags',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @flags.SET
+    def _setFlags(self, value: QStringConverterBase.Flags) -> None:
+      """
+      Writes Qt's data member 'Flags QStringConverterBase::State::flags'.
+      Anything but a member of 'QStringConverterBase.Flag', or a combination
+      of them, is refused with 'TypeException'. Written by hand on
+      2026-12-22.
+      """
+      if not isinstance(value, QStringConverterBase.Flags):
+        raise TypeException('flags', value, QStringConverterBase.Flags)
+      #  writes the data member Flags QStringConverterBase::State::flags
+      self.uglySide.call(
+          'ritual_set_20QStringConverterBase5State5flags', value.value,
+      )
 
     @internalState.SET
     def _setInternalState(self, value: int) -> None:

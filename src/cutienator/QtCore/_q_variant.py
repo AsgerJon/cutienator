@@ -15,7 +15,9 @@ QVariant binding of the Qt C++
 #  'fromValue', '__cast_as__', 'value', 'emplace', '_placeOf',
 #  '_findInPlace', written by hand on 2026-12-17, and 'value', written by
 #  hand on 2026-12-17, and 'fromMetaType', 'create', 'convert', 'view',
-#  written by hand on 2026-12-19, and kept by hand; see
+#  written by hand on 2026-12-19, and 'fromValue', '_ofQt', '__cast_as__',
+#  '__carry_as__', written by hand on 2026-12-22, and '__reduce_ex__',
+#  written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1962,6 +1964,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       owns it.
     """
     #  QPersistentModelIndex QVariant::toPersistentModelIndex() const
+    self._needModel()
     address = self.uglySide.call(
         'ritual_ZNK8QVariant22toPersistentModelIndexEv',
     )
@@ -3043,6 +3046,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QVariant::convert(QMetaType type)
+    self._needModel()
     return self.uglySide.call(
         'ritual_ZN8QVariant7convertE9QMetaType', self._valueOf(type),
     )
@@ -3061,6 +3065,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  bool QVariant::convert(int targetTypeId)
+    self._needModel()
     return self.uglySide.call('ritual_ZN8QVariant7convertEi', targetTypeId)
 
   @overload(int, object)
@@ -3528,12 +3533,6 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     QVariant
       A new QVariant of the type of the value, as 'fromValue' makes it;
       for None one that holds nothing. Python owns it.
-
-    Raises
-    ------
-
-    TypeError
-      Qt has no QVariant of such a value; see 'fromValue'.
     """
     if value is None:
       return QVariant()
@@ -3568,6 +3567,11 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       or a dict it is its number, as C++ puts it into a QVariantList, and
       'QVariant(member)' is an 'int' as in C++.
     - A QVariant: itself.
+    - None: nothing, as 'QVariant()'.
+    - Any other object, as one of a class of the program, a set, a function
+      or a 'datetime.date': the object itself, which 'value()' gives back.
+      It is held until the last copy Qt makes of the QVariant goes. Qt, QML
+      and a QSettings see nothing of it.
 
     Parameters
     ----------
@@ -3580,6 +3584,18 @@ class QVariant(CuteMixin, metaclass=MetaCute):
 
     QVariant
       A new QVariant, which Python owns.
+    """
+    try:
+      return QVariant._ofQt(value)
+    except TypeError:
+      return QVariant.__carry_as__(value)
+
+  @staticmethod
+  def _ofQt(value: Any) -> QVariant:
+    """
+    Gives a new QVariant of a value Qt has one of, for 'fromValue' and
+    '__cast_as__'. Written by hand on 2026-12-22 (the ledger's P221); it was
+    'fromValue' itself.
 
     Raises
     ------
@@ -3755,6 +3771,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       infoSpec = """A QVariant cannot give a '%s': it is no class of Qt
       and none of bool, int, float, str, bytes, list or dict."""
       raise TypeError(' '.join((infoSpec % cls.__name__).split()))
+    if (self.typeName() or '').endswith('*'):
+      return self._findPointed(cls)
     box = self._findConverted(qtClass, cls)
     holder = (ctypes.c_void_p * 1)(box.constData())
     address = Rituals.callFrom(
@@ -3801,6 +3819,58 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (self.typeName(), qtType)
       raise TypeError(' '.join(info.split()))
     return box
+
+  def _needModel(self) -> None:
+    """Looks at the model of a QModelIndex the QVariant holds, which Qt reads
+    as it makes a QPersistentModelIndex of it. Written by hand on 2026-12-23
+    (the ledger's P225).
+
+    Raises
+    ------
+
+    RuntimeError
+      The model is gone."""
+    if self.typeName() == 'QModelIndex':
+      from . import QModelIndex
+      self.value(QModelIndex).uglySide.needModel()
+
+  def _findPointed(self, cls: type) -> Any:
+    """
+    Gives the cute object of an object that is no QObject and that the
+    QVariant holds the address of, or None for no object, when it is a 'cls':
+    the item 'itemChange' is told of, a 'QGraphicsItem *' in C++. Written by
+    hand on 2026-12-23 (the ledger's P225), for 'value'.
+
+    Raises
+    ------
+
+    TypeError
+      The object is no 'cls', or cutienator has no class for it.
+
+    RuntimeError
+      Qt has removed the object since.
+    """
+    from ..cute import Signal
+    from ..occult import Ugly
+    pointed = Signal._findPythonType(self.typeId())
+    address = ctypes.c_void_p.from_address(self.constData()).value
+    if address is not None and Ugly.sideAt(address) is None and (
+        Ugly.endedAt(address) is not None):
+      infoSpec = """The QVariant holds the address of a '%s' that Qt has
+      removed, so there is no '%s' to give."""
+      info = infoSpec % (self.typeName(), cls.__name__)
+      raise RuntimeError(' '.join(info.split()))
+    if not isinstance(pointed, type) or not issubclass(pointed, CuteMixin):
+      infoSpec = """The QVariant holds a '%s', of which Python has no '%s' to
+      give."""
+      info = infoSpec % (self.typeName(), cls.__name__)
+      raise TypeError(' '.join(info.split()))
+    found = pointed._cuteAt(address)
+    if found is not None and not isinstance(found, cls):
+      infoSpec = """The QVariant holds a '%s', which is no '%s'."""
+      info = infoSpec % (type(found).__name__, cls.__name__)
+      raise TypeError(' '.join(info.split()))
+    return found
 
   def _findObject(self, cls: type) -> Any:
     """
@@ -3862,9 +3932,30 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     if isinstance(value, (CuteNum, CuteFlags, type(None))):
       return NotImplemented
     try:
-      return cls.fromValue(value)
+      return cls._ofQt(value)
     except TypeError:
       return NotImplemented
+
+  @classmethod
+  def __carry_as__(cls, value: Any) -> QVariant:
+    """
+    Gives a new QVariant that carries any object of Python as it is, where a
+    QVariant is taken and nothing else fits: 'item.setData(node, role)'. For
+    None one that holds nothing. Asked after '__cast_as__' of every form of a
+    function; see 'CuteSpace._fitImplicit'. Written by hand on 2026-12-22
+    (the ledger's P221).
+    """
+    from ..cute import CuteValue
+    return cls() if value is None else CuteValue._pythonVariant(value)
+
+  def __reduce_ex__(self, protocol: int) -> tuple:
+    """As every value, by the bytes Qt writes, but for one that carries an
+    object of Python: 'pickle' stores that. See 'CuteMixin.__reduce_ex__'.
+    Written by hand on 2026-12-22 (the ledger's P221)."""
+    from ..cute import CuteValue
+    if CuteValue.isCarrying(self):
+      return QVariant.fromValue, (self.value(),)
+    return CuteMixin.__reduce_ex__(self, protocol)
 
   def _refuseUnsuitable(self, cls: type) -> None:
     """

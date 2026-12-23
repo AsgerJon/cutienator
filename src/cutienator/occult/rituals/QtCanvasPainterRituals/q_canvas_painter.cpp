@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCanvasPainter/qcanvaspainter.h, Qt 6.12.0. Changes made here are lost.
+//  QtCanvasPainter/qcanvaspainter.h, Qt 6.12.0. Changes made here are lost,
+//  save the one at the end, for 'addImage' of a QRhiTexture, written by hand
+//  on 2026-12-22.
 #include <QtCanvasPainter/qcanvaspainter.h>
 #include <QtGui/qcolor.h>
 #include <QtCanvasPainter/qcanvasbrush.h>
@@ -991,4 +993,19 @@ void ritual_ZN14QCanvasPainter13destroyCanvasER22QCanvasOffscreenCanvas(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QCanvasPainter() {
   return new QMetaType(QMetaType::fromType<QCanvasPainter>());
+}
+
+//  QCanvasImage QCanvasPainter::addImage(QRhiTexture *texture,
+//      QCanvasPainter::ImageFlags flags)
+//  Written by hand on 2026-12-22: QRhiTexture is an eldritch class, which Qt
+//  takes here.
+extern "C" Q_DECL_EXPORT
+QCanvasImage *ritual_cute_canvas_painter_add_texture(
+    QCanvasPainter *self,
+    QRhiTexture *texture,
+    int flags) {
+  return new QCanvasImage(
+      self->addImage(
+          texture,
+          QFlags<QCanvasPainter::ImageFlag>::fromInt(flags)));
 }

@@ -5,8 +5,9 @@ QQuick3DTextureData binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3D/qquick3dtexturedata.h, Qt 6.12.0. Changes made here are lost,
-#  save 'updateSpatialNode', written by hand on 2026-12-22, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  save 'updateSpatialNode', written by hand on 2026-12-22, and
+#  '__spatial_signal__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -208,6 +209,9 @@ class QQuick3DTextureData(QQuick3DObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  The signal by which Qt has a Texture ask anew for what this gives; see
+  #  'QQuick3DObject'.
+  __spatial_signal__ = 'textureDataNodeDirty'
 
   #  Public Variables
 

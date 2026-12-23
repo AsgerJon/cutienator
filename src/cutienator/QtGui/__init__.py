@@ -21,6 +21,13 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QMatrix3x3',
+    'QMatrix2x2',
+    'QMatrix2x3',
+    'QMatrix2x4',
+    'QMatrix3x2',
+    'QMatrix3x4',
+    'QMatrix4x2',
+    'QMatrix4x3',
     'QAbstractUndoItem',
     'QAccessibleHyperlinkInterface',
     'QAccessibleImageInterface',
@@ -344,6 +351,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._q_matrix3x3 import QMatrix3x3
+  from ._q_matrix2x2 import QMatrix2x2
+  from ._q_matrix2x3 import QMatrix2x3
+  from ._q_matrix2x4 import QMatrix2x4
+  from ._q_matrix3x2 import QMatrix3x2
+  from ._q_matrix3x4 import QMatrix3x4
+  from ._q_matrix4x2 import QMatrix4x2
+  from ._q_matrix4x3 import QMatrix4x3
   from ._q_abstract_undo_item import QAbstractUndoItem
   from ._q_accessible_hyperlink_interface import (
       QAccessibleHyperlinkInterface)
@@ -689,6 +703,13 @@ else:
   #  class is asked for.
   __class_files__ = {
       'QMatrix3x3': '_q_matrix3x3',
+      'QMatrix2x2': '_q_matrix2x2',
+      'QMatrix2x3': '_q_matrix2x3',
+      'QMatrix2x4': '_q_matrix2x4',
+      'QMatrix3x2': '_q_matrix3x2',
+      'QMatrix3x4': '_q_matrix3x4',
+      'QMatrix4x2': '_q_matrix4x2',
+      'QMatrix4x3': '_q_matrix4x3',
       'QAbstractUndoItem': '_q_abstract_undo_item',
       'QAccessibleHyperlinkInterface': '_q_accessible_hyperlink_interface',
       'QAccessibleImageInterface': '_q_accessible_image_interface',

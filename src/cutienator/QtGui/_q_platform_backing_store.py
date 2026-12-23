@@ -257,9 +257,6 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
       return None
     from . import QRhi
     rhi = QRhi._cuteAt(address)
-    if rhi.__ugly_side__.isEmptied():
-      #  The one 'graphicsDeviceReportedLost' removed stood here before.
-      rhi = QRhi._cuteAnew(address)
     rhi.__held_inside__ = self
     return rhi
 
@@ -723,12 +720,15 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
       the window without looking.
     """
     rhi = self.rhi(window)
+    if rhi is not None:
+      #  What is said as Qt tells of its end; see 'QRhi._endAt'.
+      rhi.__end_reason__ = (
+          "Qt removed it: 'graphicsDeviceReportedLost' was called")
     #  void QPlatformBackingStore::graphicsDeviceReportedLost(QWindow
     #      *window)
     self.uglySide.call(
         'ritual_cute_platform_backing_store_graphics_device_reported_lost',
         self._lentAddressOf(window),
     )
-    if rhi is not None:
-      rhi.uglySide.setEmptied(
-          "Qt removed it: 'graphicsDeviceReportedLost' was called")
+    if rhi is not None and not rhi.uglySide.isEmptied():
+      rhi._endLoan(rhi.__end_reason__)

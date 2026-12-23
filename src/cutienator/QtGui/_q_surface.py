@@ -8,7 +8,8 @@ QSurface binding of the Qt C++
 #  written by hand on 2026-12-12, and 'surfaceHandle',
 #  '__virtual_functions__' and '__virtual_left_out__', written by hand on
 #  2026-12-14, and '__platform_side__', written by hand on 2026-12-15, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'supportsOpenGL', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -309,7 +310,15 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'bool QSurface::supportsOpenGL() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qsurface.html#supportsOpenGL
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication, which Qt asks without a look.
     """
+    from . import QGuiApplication
+    QGuiApplication._refuseMissing('QSurface::supportsOpenGL')
     #  bool QSurface::supportsOpenGL() const
     return self._callAs('QSurface', 'ritual_ZNK8QSurface14supportsOpenGLEv')
 

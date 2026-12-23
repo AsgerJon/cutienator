@@ -57,6 +57,30 @@ class CuteNum(Cute.keeNum, strictCase=False):
     class here under a name cutienator invented, which its class
     statement says with 'invented=True', as 'QGraphicsItem.ItemType';
     'QGraphicsItem.UserType' is its member. See 'ShortNameMeta'.
+  - Written in the body of a class of a program built on QObject, it goes
+    into the meta-object of that class by itself, as C++ has it by
+    'Q_ENUM', and a 'CuteFlags' as by 'Q_FLAG' (the ledger's P210). QML
+    reads its members once the class is a type of QML:
+
+      class Item(QObject):
+
+        class Kind(CuteNum):
+          One = Kee[int](1)
+          Two = Kee[int](2)
+
+      qmlRegisterType(Item, 'Own', 1, 0, 'Item')
+
+      Item { property int a: Item.Two; property int b: Item.Kind.Two }
+
+    QML finds a member by its name where it begins with a capital letter,
+    and that of one with 'scoped=True' without 'Kind' as well, as in C++.
+    One with a member that is no whole number, or none 64 bits hold, stays
+    with Python: C++ has no such. QML itself, as for a class of C++, keeps
+    the lower 32 bits of a number alone: '1 << 40' is 0 there. A class
+    with one has a meta-object of its own, as one with a signal has, so Qt
+    draws the background a style sheet gives a class built on QWidget
+    itself only with 'Qt.WidgetAttribute.WA_StyledBackground' set, as in
+    C++.
 
   Everything else is worktoy's 'KeeNum': members are made once and
   never changed, the enum is gone through in the order written, and an

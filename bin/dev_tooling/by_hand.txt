@@ -3917,3 +3917,530 @@ QtGui QFont::Tag _q_font EDITED Tag.__init__ of a text and Tag.__implicit_from__
 QtGui QImage _q_image EDITED __init__ and _cuteXpmFits: bytes are the name of a file, and no int or plain memory is read as lines of XPM, by hand on 2026-12-22 (the ledger's P201)
 QtGui QPixmap _q_pixmap EDITED __init__, as QImage's, by hand on 2026-12-22 (the ledger's P201)
 QtWidgets QFormLayout _q_form_layout EDITED getItemPosition, getWidgetPosition and getLayoutPosition give the row and the role; they took an int as the address of the role, by hand on 2026-12-22 (the ledger's P201)
+QtCore QList _q_list EDITED items converted as C++ converts them ('_fitElement', '_makeOfPython'), by hand on 2026-12-22 (the ledger's P212)
+QtCore QSet _q_set EDITED items converted as C++ converts them ('_fitElement', '_makeOfPython'), by hand on 2026-12-22 (the ledger's P212)
+QtQuick3DUtils QSSGBounds3 _q_s_s_g_bounds3 EDITED written whole by hand on 2026-12-22 (the ledger's P213): a box along the axes of a 3D scene, of a private header of Qt
+QtQuick3DUtils - cute_bounds EDITED written whole by hand on 2026-12-22 (the ledger's P213): the 30 rituals of QSSGBounds3; boundsOfPoints and basisExtent as Qt's source writes them, as its library exports neither
+QtQuick3DRuntimeRender QSSGDebugDrawSystem _q_s_s_g_debug_draw_system EDITED written whole by hand on 2026-12-22 (the ledger's P213): an eldritch class, of a private header of Qt; prepareGeometry and recordRenderDebugObjects left out, by which Qt draws
+QtQuick3DRuntimeRender - cute_debug_drawing EDITED written whole by hand on 2026-12-22 (the ledger's P213): the 6 rituals of QSSGDebugDrawSystem and the one that gives it
+QtQuick3DRuntimeRender QSSGRenderContextInterface _q_s_s_g_render_context_interface EDITED debugDrawSystem, by hand on 2026-12-22 (the ledger's P213)
+QtQuick3DRuntimeRender QSSGFrameData _q_s_s_g_frame_data EDITED Result.__init__ of another Result, Result.texture and Result.buffer (with _giveInside, _handIn and __handed_in__), Result.__copy__ and _passNumber, by hand on 2026-12-22 (the ledger's P202): a result ends with its call however it was copied, and gives back the very object a program put there; the id of a pass is that of a 'RenderPass'
+QtQuick3DRuntimeRender QSSGRhiContext _q_s_s_g_rhi_context EDITED sampler, dummyTexture, _checkDummy and _stayWithRhi, by hand on 2026-12-22 (the ledger's P202): the QRhi holds the C++ object of a context that gave a texture or a sampler; a filter for minFilter and magFilter; the layers the flags have, and room for each, and for each mip level, on the Null backend
+QtQuick3DRuntimeRender QSSGRhiSamplerDescription _q_s_s_g_rhi_sampler_description EDITED __init__ of six values and _numberOf, by hand on 2026-12-22 (the ledger's P202): a value Qt has no name for is refused, as by the attributes
+QtGui QRhi _q_rhi EDITED __kept_contexts__, _keepContext and _endContexts, by hand on 2026-12-22 (the ledger's P202): what QSSGRhiContext._stayWithRhi has it hold until it goes, by a cleanup function where Qt removes the QRhi, as that of a window
+QtGui QRhiResource _q_rhi_resource EDITED _refuseLent, called by destroy and deleteLater, by hand on 2026-12-22 (the ledger's P202): a resource that belongs to what gave it is not the program's to remove
+QtGui QRhiRenderTarget _q_rhi_render_target EDITED renderPassDescriptor, by hand on 2026-12-22 (the ledger's P202): that of a render target Qt lent for a call ends with the call
+QtCore CuteMixin _cute_mixin EDITED __lent_classes__ and the docstrings of _addressOf and _endLoan, by hand on 2026-12-22 (the ledger's P202): QRhiResource and QRhiResourceUpdateBatch are only borrowed by whom they are handed to
+occult Ugly _ugly EDITED endLoan, by hand on 2026-12-22 (the ledger's P202): one emptied before keeps its reason and is found at its address no more, so that the others Qt lent for the call end too
+QtQuick3DRuntimeRender QSSGRenderExtension _q_s_s_g_render_extension EDITED the object of the scene holds the extension ('_giveToScene', '_itemGone', '__kept_for_qt__'), 'mode' and 'stage' give a member Qt has a name for ('_runNamed'), and when 'weakref.finalize' runs, by hand on 2026-12-22 (the ledger's P203)
+QtQuick3DRuntimeRender QSSGRenderExtensionHelpers _q_s_s_g_render_extension_helpers EDITED 'registerRenderResult' refuses a texture of another QRhi, one of Qt's own, another thread and the id 'Invalid'; '_noteRemoval' and '_takeBack', by hand on 2026-12-22 (the ledger's P203)
+QtQuick3DRuntimeRender QSSGRenderHelpers _q_s_s_g_render_helpers EDITED 'createRenderables' refuses a model Qt does not draw in the frame, and what the camera of 'prepareForRender' does, by hand on 2026-12-22 (the ledger's P203)
+QtQuick3DRuntimeRender QSSGCameraHelpers _q_s_s_g_camera_helpers EDITED the docstring of 'getViewProjectionMatrix': a camera in a moved node, and one nothing was drawn with, by hand on 2026-12-22 (the ledger's P203)
+QtQuick3DRuntimeRender QSSGRenderPickResult _q_s_s_g_render_pick_result EDITED 'm_subset' and 'm_instanceIndex' refuse a number no 'int' of C++ holds, by hand on 2026-12-22 (the ledger's P203)
+QtQuick3DRuntimeRender QSSGLightmapperOptions _q_s_s_g_lightmapper_options EDITED the three whole numbers refuse one no 'int' of C++ holds, and what 'opacityThreshold' does, by hand on 2026-12-22 (the ledger's P203)
+QtQuick3DRuntimeRender - _scene_ids EDITED a 'Skin' is no material, and 'wholeNumber', by hand on 2026-12-22 (the ledger's P203)
+QtQml QQmlListReference _q_qml_list_reference EDITED '_writeInto', called by 'append' and 'replace', by hand on 2026-12-22 (the ledger's P203): the object whose list it is holds what is written into it
+QtQuick3DRuntimeRender - cute_render_extensions EDITED changed by hand on 2026-12-22 (the ledger's P203): ritual_cute_render_extension_given, ritual_cute_render_is_drawn and ritual_cute_extension_helpers_why_not added, ritual_cute_render_is_extension taken out, textures noted for each window
+QtCore QMargins _q_margins EDITED __pos__, __neg__, __doc__, by hand on 2026-12-22 (the ledger's P204): the two signs of margins, which Qt's header writes outside of the class
+QtCore QMarginsF _q_margins_f EDITED __add__, __radd__, __sub__, __rsub__, __mul__, __rmul__, __truediv__, __or__, __ror__, __pos__, __neg__, __doc__, by hand on 2026-12-22 (the ledger's P204): the operators Qt's header writes outside of the class, on the ones that change it, and a QMargins on the left
+QtCore QRect _q_rect EDITED __add__, __radd__, __sub__, __doc__, by hand on 2026-12-22 (the ledger's P204): a rectangle plus and minus margins, by marginsAdded and marginsRemoved
+QtCore QRectF _q_rect_f EDITED __add__, __radd__, __sub__, __doc__, by hand on 2026-12-22 (the ledger's P204): a rectangle plus and minus margins, by marginsAdded and marginsRemoved
+QtCore QPointF _q_point_f EDITED __radd__, __rsub__, __doc__, by hand on 2026-12-22 (the ledger's P204): a QPoint on the left of '+' and '-', as C++ takes it
+QtCore QSizeF _q_size_f EDITED __radd__, __rsub__, __doc__, by hand on 2026-12-22 (the ledger's P204): a QSize on the left of '+' and '-', as C++ takes it
+QtCore QByteArray _q_byte_array EDITED number, fromPercentEncoding, indexOf, lastIndexOf, contains, count, startsWith, endsWith, leftJustified, rightJustified, split, toHex, toPercentEncoding, percentDecoded, setNum, __init__, resize, fill, prepend, append, assign, insert, replace, push_back, push_front, setRawData, erase, FromBase64Result.decodingStatus, FromBase64Result._getDecodingStatus, FromBase64Result._setDecodingStatus, FromBase64Result.__doc__, __doc__, by hand on 2026-12-22 (the ledger's P204): one 'char' is a letter, a number from 0 to 255 or one byte, by cute.char; the format of number and setNum is a number only with a precision after it; erase takes places in the array and setRawData any bytes; the data member decodingStatus of FromBase64Result
+QtCore QByteArrayView _q_byte_array_view EDITED startsWith, endsWith, indexOf, contains, lastIndexOf, count, by hand on 2026-12-22 (the ledger's P204): one 'char' is a letter, a number from 0 to 255 or one byte, by cute.char
+QtCore QIODevice _q_i_o_device EDITED ungetChar, putChar, by hand on 2026-12-22 (the ledger's P204): one 'char' is a letter, a number from 0 to 255 or one byte, by cute.char
+QtCore QProcess _q_process EDITED UnixProcessParameters.flags, UnixProcessParameters._getFlags, UnixProcessParameters._setFlags, UnixProcessParameters.__doc__, by hand on 2026-12-22 (the ledger's P204): the data member flags of UnixProcessParameters
+QtCore QStringConverterBase _q_string_converter_base EDITED State.flags, State._getFlags, State._setFlags, State.__doc__, by hand on 2026-12-22 (the ledger's P204): the data member flags of State
+QtCore QStringDecoder _q_string_decoder EDITED appendToBuffer, by hand on 2026-12-22 (the ledger's P204): it takes memory as large as requiredSpace says; one QChar was taken, and Qt wrote past its end
+QtCore QNativeIpcKey _q_native_ipc_key EDITED DefaultTypeForOs, by hand on 2026-12-22 (the ledger's P204): Qt's constant, chosen by the system
+QtCore QJsonArray _q_json_array EDITED __init__, __setitem__, __implicit_from__, __doc__, by hand on 2026-12-22 (the ledger's P204): made of a list or a tuple of its values, also where one is taken, and array[i] = value
+QtCore QJsonObject _q_json_object EDITED __init__, __setitem__, __implicit_from__, __doc__, by hand on 2026-12-22 (the ledger's P204): made of a dict of its values, also where one is taken, and object[key] = value
+QtCore QJsonValue _q_json_value EDITED __init__, __implicit_from__, by hand on 2026-12-22 (the ledger's P204): a list and a tuple stand for a QJsonArray, a dict for a QJsonObject
+QtCore QCborArray _q_cbor_array EDITED __init__, __setitem__, __implicit_from__, __doc__, by hand on 2026-12-22 (the ledger's P204): made of a list or a tuple of its values, also where one is taken, and array[i] = value
+QtCore QCborMap _q_cbor_map EDITED __init__, __setitem__, __implicit_from__, __doc__, by hand on 2026-12-22 (the ledger's P204): made of a dict of its values, also where one is taken, and map[key] = value
+QtCore QCborValue _q_cbor_value EDITED __init__, __implicit_from__, by hand on 2026-12-22 (the ledger's P204): a list and a tuple stand for a QCborArray, a dict for a QCborMap
+QtGui QTransform _q_transform EDITED __mul__, __rmul__, __truediv__, __add__, __sub__, __doc__, by hand on 2026-12-22 (the ledger's P204): '*', '/', '+' and '-' with a number, and 'point * transform' for every shape Qt's headers write it for
+QtMultimedia QMediaTimeRange _q_media_time_range EDITED __add__, __radd__, __sub__, __rsub__, __doc__, by hand on 2026-12-22 (the ledger's P204): '+' and '-' of two ranges, or of one and an Interval
+QtQml QJSPrimitiveValue _q_j_s_primitive_value EDITED __init__, __radd__, __rsub__, __rmul__, __rtruediv__, __rmod__, __doc__, by hand on 2026-12-22 (the ledger's P204): a number beside an operator on either side; __init__ of a QMetaType and a value takes the value itself, and no int as an address
+QtCore QT_TR_NOOP _qt_tr_noop EDITED written by hand on 2026-12-22, whole (the ledger's P204): a macro of Qt that marks a text for lupdate and gives it back
+QtCore QT_TR_NOOP_UTF8 _qt_tr_noop_utf8 EDITED written by hand on 2026-12-22, whole (the ledger's P204): a macro of Qt that marks a text for lupdate and gives it back
+QtCore QT_TRANSLATE_NOOP _qt_translate_noop EDITED written by hand on 2026-12-22, whole (the ledger's P204): a macro of Qt that marks a text for lupdate and gives it back
+QtCore QT_TRANSLATE_NOOP_UTF8 _qt_translate_noop_utf8 EDITED written by hand on 2026-12-22, whole (the ledger's P204): a macro of Qt that marks a text for lupdate and gives it back
+QtCore QT_TRANSLATE_NOOP3 _qt_translate_noop3 EDITED written by hand on 2026-12-22, whole (the ledger's P204): a macro of Qt that marks a text for lupdate and gives it back
+QtCore package __init__ EDITED by hand on 2026-12-22 (the ledger's P204): the five markers 'QT_TR_NOOP', 'QT_TR_NOOP_UTF8', 'QT_TRANSLATE_NOOP', 'QT_TRANSLATE_NOOP_UTF8' and 'QT_TRANSLATE_NOOP3' exported (in __all__, the TYPE_CHECKING imports and __class_files__) and named in the docstring
+QtCore ContainerPart _container_part EDITED _valueFor, by hand on 2026-12-22 (the ledger's P204): the QJsonValue or QCborValue for what a program writes into one of the four containers
+QtCore CuteMixin _cute_mixin EDITED _memberOf new, by hand on 2026-12-22 (the ledger's P205): the member of an enumerating class a value stands for, for a function of a class written inside another, whose signature cannot name an enumerating class beside it
+QtCore CuteArray _cute_array EDITED written whole by hand on 2026-12-22 (the ledger's P205), no class of Qt: an array of C++ objects inside another object, of which a function of Qt gives the first address, as QSGGeometry::vertexDataAsPoint2D
+QtGui QTextOption::Tab _q_text_option EDITED Tab.type, and Tab.__init__ of a position and a type, by hand on 2026-12-22 (the ledger's P205): the enumerating class stands beside Tab in QTextOption
+QtGui QInputMethodEvent::Attribute _q_input_method_event EDITED Attribute.type, and Attribute.__init__ of a type with and without a value, by hand on 2026-12-22 (the ledger's P205): as QTextOption::Tab
+QtGui QPainterPath::Element _q_painter_path EDITED Element.type, by hand on 2026-12-22 (the ledger's P205): as QTextOption::Tab
+QtGui QAbstractTextDocumentLayout::PaintContext _q_abstract_text_document_layout EDITED PaintContext.selections, by hand on 2026-12-22 (the ledger's P205): a list of the class Selection beside it, read in place
+QtGui QQuaternion::Axes _q_quaternion EDITED Axes.x, Axes.y and Axes.z, by hand on 2026-12-22 (the ledger's P205): each of the class Axis beside it, read in place
+QtSerialBus QCanFrameProcessor::ParseResult _q_can_frame_processor EDITED ParseResult.uniqueId, by hand on 2026-12-22 (the ledger's P205): a number of 32 bits, looked at as prepareFrame looks at it
+QtTaskTree QtTaskTree::GroupItem::GroupData _group_item EDITED GroupData.m_groupHandler, by hand on 2026-12-22 (the ledger's P205): of the class GroupHandler beside it, read in place
+QtQuick3D QQuick3DGeometry::TargetAttribute _q_quick3_d_geometry EDITED TargetAttribute.attr, by hand on 2026-12-22 (the ledger's P205): of the class Attribute beside it, read in place
+QtQuick QSGGeometry _q_s_g_geometry EDITED Attribute.attributeType, AttributeSet.attributes and AttributeSet.__init__ (a copy), the constructor, allocate, the functions giving the vertices, the indexes and the attributes, setVertexCount, setIndexCount, the three writing a rectangle, and the functions beginning with _cute, by hand on 2026-12-22 (the ledger's P205): vertices as a CuteArray, memory as a memoryview, both ended by allocate; what Qt reads or writes without a look is looked at
+QtQuick QSGGeometry q_s_g_geometry EDITED CuteAttributes, CuteAttributesHeld and CuteQSGGeometry, which the ritual of the constructor makes, by hand on 2026-12-22 (the ledger's P205): a geometry holds the attribute set Qt keeps a reference to, Qt's own or a copy, one for all equal sets, as Qt draws geometries at one go only where they read the same
+QtQuick QSGBasicGeometryNode _q_s_g_basic_geometry_node EDITED setGeometry, by hand on 2026-12-22 (the ledger's P205): a geometry Qt's renderer has no format for is refused, and what was read of the one Qt removes for it ends
+QtQuick QSGImageNode _q_s_g_image_node EDITED rebuildGeometry, by hand on 2026-12-22 (the ledger's P205): the geometry is looked at first
+QtQuick QSGNinePatchNode _q_s_g_nine_patch_node EDITED rebuildGeometry and update, by hand on 2026-12-22 (the ledger's P205): the geometry is looked at first, and what was read of its memory ends
+QtWidgets QGraphicsLayoutItem _q_graphics_layout_item EDITED sizeHint without the constraint, and _cuteSizeHint, by hand on 2026-12-22 (the ledger's P205)
+QtWidgets QGraphicsScene _q_graphics_scene EDITED drawItems, __virtual_functions__ (its options), __virtual_turns__, _cuteHandItems, _cuteItemsAt and _cuteLayItems, by hand on 2026-12-22 (the ledger's P205): lists of items and options, for an override and in a call
+QtWidgets QGraphicsView _q_graphics_view EDITED drawItems, __virtual_functions__ (its options), __virtual_turns__ and _cuteHandItems, by hand on 2026-12-22 (the ledger's P205): as QGraphicsScene
+QtWidgets QStyleOptionGraphicsItem q_style_option_graphics_item EDITED ritual_cute_style_options_start added by hand on 2026-12-22 (the ledger's P205): where the options of a list begin
+QtCore QPermission _q_permission EDITED __init__ of each of the six permission classes, __implicit_from__ and the docstring, by hand on 2026-12-22 (the ledger's P206): app.checkPermission(QCameraPermission())
+QtCore QPermission q_permission EDITED ritual_ZN11QPermissionC1I19QCalendarPermissionLb1EERKT_, by hand on 2026-12-22 (the ledger's P206): the constructor of a QCalendarPermission; those of the other five were there
+QtCore QIODevice _q_i_o_device EDITED skipData and _checkOpen, by hand on 2026-12-22 (the ledger's P206): a device not open for it is refused; Qt ended the program
+QtCore QFileDevice _q_file_device EDITED readData and readLineData refuse a closed device, and writeData one not open for writing, by hand on 2026-12-22 (the ledger's P206)
+QtCore QSaveFile _q_save_file EDITED writeData refuses a device not open for writing, by hand on 2026-12-22 (the ledger's P206)
+QtCore QProcess _q_process EDITED writeData refuses a device not open for writing, by hand on 2026-12-22 (the ledger's P206)
+QtCore QXmlStreamReader _q_xml_stream_reader EDITED __init__ and addData of a QByteArray, and the docstring, by hand on 2026-12-22 (the ledger's P206): XML in the encoding it names; the rituals were there
+QtCore QUuid _q_uuid EDITED createUuidV3 and createUuidV5 of a text, and the docstring, by hand on 2026-12-22 (the ledger's P206); the rituals were there
+QtCore QDataStream _q_data_stream EDITED __rshift__ asks a class that reads itself, as QWebEngineHistory, by hand on 2026-12-22 (the ledger's P206)
+QtNetwork QRestAccessManager _q_rest_access_manager EDITED _sendCalling, the form of each request that takes an object and a function, None as the data of post and put, and the docstring, by hand on 2026-12-22 (the ledger's P206)
+QtNetwork QHttpHeaderRangeSpec _q_http_header_range_spec EDITED __init__ of a start and an end, _setStart, _setEnd, _writeEdge and the docstring, by hand on 2026-12-22 (the ledger's P206)
+QtNetwork QHttpHeaderRangeSet _q_http_header_range_set EDITED __init__ of a list, __implicit_from__, setRanges taking (0, 499) for a range, and the docstring, by hand on 2026-12-22 (the ledger's P206)
+QtNetwork QLocalSocket _q_local_socket EDITED writeData takes bytes, as every other device, by hand on 2026-12-22 (the ledger's P206); it took a text and a count
+QtNetwork QSslSocket _q_ssl_socket EDITED readData and skipData refuse a closed socket, and writeData one not open for writing, by QIODevice._checkOpen, by hand on 2026-12-22 (the ledger's P206)
+QtNetwork QSslCertificate _q_ssl_certificate EDITED importPkcs12 fills a QList[QSslCertificate], by hand on 2026-12-22 (the ledger's P206); it took an int as its address
+QtPositioning QGeoAreaMonitorSource _q_geo_area_monitor_source EDITED requestUpdate takes a QGeoAreaMonitorInfo and no other object, by hand on 2026-12-22 (the ledger's P206)
+QtQml QQmlEngine _q_qml_engine EDITED importPlugin fills a QList[QQmlError], by hand on 2026-12-22 (the ledger's P206); it took an int as its address
+QtQml QJSEngine _q_j_s_engine EDITED evaluate fills a QStringList, by hand on 2026-12-22 (the ledger's P206); it took an int as its address
+QtSerialPort QSerialPort _q_serial_port EDITED writeData refuses a port not open for writing, by hand on 2026-12-22 (the ledger's P206)
+QtWebEngineCore QWebEngineHistory _q_web_engine_history EDITED __rlshift__, __rrshift__, _findFault, _findFaultIn and the docstring, by hand on 2026-12-22 (the ledger's P206): a history is saved and loaded by a QDataStream, a damaged one is refused; the rituals were there
+QtXml QDomDocument _q_dom_document EDITED setContent of a QByteArray with options, and the docstring, by hand on 2026-12-22 (the ledger's P206); the ritual was there
+QtCore QList _q_list EDITED _bytesToOwn by hand on 2026-12-22 (the ledger's P208): the address of a new QList<uchar> of the bytes a program hands over, which a function of Qt takes for its own
+QtCore QList<quint8> q_list_of_numbers EDITED ritual_cute_list_of_bytes and ritual_cute_list_copy_quint8 added by hand on 2026-12-22 (the ledger's P208): a list of a piece of memory in one step, and a copy of a list
+QtGui QGuiApplication _q_gui_application EDITED _refuseMissing by hand on 2026-12-22 (the ledger's P208): RuntimeError where a function of Qt asks for the platform and there is no QGuiApplication
+QtDataVisualization QBarDataProxy _q_bar_data_proxy EDITED addRow, insertRow, setRow, resetArray by hand on 2026-12-22 (the ledger's P208): a row, or an array of rows, of Python or of Qt, copied into one of Qt's own; no int as an address; and rowAt, itemAt, setItem, removeRows look at the place first, and itemAt gives a copy, as the item goes with its row; with _barDataRowOf, _newBarDataRow, _newBarDataArray, _barRowSize; _barDataKinds shorter
+QtDataVisualization QSurfaceDataProxy _q_surface_data_proxy EDITED addRow, insertRow, setRow, resetArray, itemAt, setItem, removeRows by hand on 2026-12-22 (the ledger's P208), as QBarDataProxy, itemAt a copy too; a row of another length than the others, and None for a row, refused; with _surfaceDataRowOf, _newSurfaceDataRow, _newSurfaceDataArray, _refuseSurfaceRowLengths, _surfaceRowSize; _surfaceDataKinds shorter
+QtDataVisualization QScatterDataProxy _q_scatter_data_proxy EDITED resetArray by hand on 2026-12-22 (the ledger's P208): the points, copied into an array of Qt's own; and itemAt, setItem, setItems, insertItem, insertItems, removeItems look at the place first, and itemAt gives a copy
+QtDataVisualization QBarDataItem _q_bar_data_item EDITED QBarDataRow and QBarDataArray completed at the end of the file by hand on 2026-12-22 (the ledger's P208), which QBarDataProxy did before
+QtDataVisualization QSurfaceDataItem _q_surface_data_item EDITED QSurfaceDataRow and QSurfaceDataArray completed at the end of the file by hand on 2026-12-22 (the ledger's P208), which QSurfaceDataProxy did before
+QtDataVisualization QBarDataRow/QBarDataArray/QSurfaceDataRow/QSurfaceDataArray q_list_of_data_rows EDITED the first comment by hand on 2026-12-22 (the ledger's P208): which class files complete the lists; no ritual changed
+QtDataVisualization QCustom3DVolume _q_custom3_d_volume EDITED setTextureData, __init__ by hand on 2026-12-22 (the ledger's P208): the bytes of the texture, copied into a list of Qt's own; and renderSlice, setSubTextureData look whether the texture holds as much as its sizes say, and setSubTextureData whether an image holds a whole slice; with _cuteTextureFits, _cuteTextureNeed, _cuteSliceNeed, _cuteImageFits
+QtDataVisualization QCustom3DLabel _q_custom3_d_label EDITED __init__ by hand on 2026-12-22 (the ledger's P208): RuntimeError where the platform has no OpenGL, which Qt asks without a look; with _refuseNoOpenGL, __opengl_there__
+QtDataVisualization Q3DInputHandler _q3_d_input_handler EDITED mousePressEvent, mouseMoveEvent, wheelEvent by hand on 2026-12-22 (the ledger's P208): ValueError where Qt reads a scene the handler has not, or an event of None; with _cuteSceneThere, _cuteEventThere
+QtDataVisualization QTouch3DInputHandler _q_touch3_d_input_handler EDITED touchEvent by hand on 2026-12-22 (the ledger's P208), as Q3DInputHandler
+QtDataVisualization qDefaultSurfaceFormat _q_default_surface_format EDITED written by hand on 2026-12-22, whole (the ledger's P208): a function of Qt that belongs to no class
+QtDataVisualization - functions_of_no_class EDITED written by hand on 2026-12-22, whole (the ledger's P208): the ritual of qDefaultSurfaceFormat, with its sigil file
+QtDataVisualization package __init__ EDITED by hand on 2026-12-22 (the ledger's P208): qDefaultSurfaceFormat, QBarDataRow, QBarDataArray, QSurfaceDataRow and QSurfaceDataArray named (in __all__, the TYPE_CHECKING imports and __class_files__)
+QtGraphs QCustom3DVolume _q_custom3_d_volume EDITED setTextureData, __init__, renderSlice, setSubTextureData, _cuteTextureFits, _cuteTextureNeed, _cuteSliceNeed, _cuteImageFits by hand on 2026-12-22 (the ledger's P208), as that of QtDataVisualization
+QtGraphs qDefaultSurfaceFormat _q_default_surface_format EDITED written by hand on 2026-12-22, whole (the ledger's P208): a function of Qt that belongs to no class, by QQuick3D.idealSurfaceFormat, as Qt writes it in its header
+QtGraphs package __init__ EDITED by hand on 2026-12-22 (the ledger's P208): qDefaultSurfaceFormat named (in __all__, the TYPE_CHECKING imports and __class_files__)
+Qt3DExtras setupWindowSurface _setup_window_surface EDITED written by hand on 2026-12-22, whole (the ledger's P208): a function of Qt that belongs to no class
+Qt3DExtras - functions_of_no_class EDITED written by hand on 2026-12-22, whole (the ledger's P208): the ritual of setupWindowSurface, with its sigil file
+Qt3DExtras package __init__ EDITED by hand on 2026-12-22 (the ledger's P208): setupWindowSurface named (in __all__, the TYPE_CHECKING imports and __class_files__)
+Qt3DInput Qt3DInput::QKeyEvent _q_key_event EDITED __init__ by hand on 2026-12-22 (the ledger's P208): Qt3DInput.QKeyEvent(event) with a QKeyEvent of QtGui (any other event refused with TypeException), on the hand ritual ritual_cute_input_key_event
+Qt3DInput Qt3DInput::QKeyEvent qt3_d_input__q_key_event EDITED ritual_cute_input_key_event added by hand on 2026-12-22 (the ledger's P208; sigil in qt3_d_input__q_key_event.json): the constructor of Qt3DInput::QKeyEvent from const ::QKeyEvent &, the event of QtGui written with ::
+Qt3DCore Qt3DCore::QAspectJob _q_aspect_job EDITED _shareAnew, _refuseCircle, addDependency and the words of removeDependency by hand on 2026-12-22 (the ledger's P208): a job a program made is waited for by another, by a QSharedPointer the cute job holds of itself; jobs that wait for each other are refused
+Qt3DCore Qt3DCore::QAspectJob qt3_d_core__q_aspect_job EDITED ritual_cute_share_aspect_job by hand on 2026-12-22 (the ledger's P208; sigil unchanged): with no function to call the pointer goes without telling anybody
+occult GlUgly _gl_ugly EDITED written whole by hand on 2026-12-22 (the ledger's P207): the Ugly of an object whose functions call OpenGL, which asks C++ before each of them whether it can, and raises RuntimeError
+occult - __init__ EDITED GlUgly among the names of the package, by hand on 2026-12-22 (the ledger's P207)
+QtCore CuteMixin _cute_mixin EDITED '__ugly_class__' new, which _createUgly makes the Ugly of; and _memoryOf, with _isOneText new: one text by itself, and an int, refused where a list of texts is read, by hand on 2026-12-22 (the ledger's P207)
+QtCore GlMemory _gl_memory EDITED '__ugly_class__', _callAs and _cuteOfContext new, by hand on 2026-12-22 (the ledger's P207): GL is looked for before each call, and what a context gives goes with it
+QtGui QOpenGLContext _q_open_g_l_context EDITED functions and extraFunctions (what they give belongs to the context, GlMemory._cuteOfContext), create (ends what it gave before, after Qt has) and the docstring, by hand on 2026-12-22 (the ledger's P207)
+QtGui QOpenGLFunctions _q_open_g_l_functions EDITED glShaderSource takes a list of texts, as its text says and as the classes of QtOpenGL do, by hand on 2026-12-22 (the ledger's P207)
+QtOpenGL QAbstractOpenGLFunctions _q_abstract_open_g_l_functions EDITED _findVersionClass new and the docstring, by hand on 2026-12-22 (the ledger's P207): the cute class of the version of OpenGL an object is of
+QtOpenGL QOpenGLVersionFunctionsFactory _q_open_g_l_version_functions_factory EDITED get gives an object of the class of the version, which belongs to the context, by hand on 2026-12-22 (the ledger's P207)
+QtOpenGL QOpenGLShaderProgram _q_open_g_l_shader_program EDITED setUniformValue (the form of a whole number before that of a float for a name; rows of numbers for a matrix, with _cuteMatrixOf), setUniformValueArray (the two forms of the address of a QMatrix2x2 taken out), '__ugly_class__' and the docstring, by hand on 2026-12-22 (the ledger's P207)
+QtOpenGL QOpenGLShader _q_open_g_l_shader EDITED __init__ asks for a context for the kinds of shader Qt asks it for, '__ugly_class__' and the docstring, by hand on 2026-12-22 (the ledger's P207)
+QtOpenGL QOpenGLFramebufferObject _q_open_g_l_framebuffer_object EDITED _createUglySide new and hasOpenGLFramebufferObjects, which ask for a context, '__ugly_class__' and the docstring, by hand on 2026-12-22 (the ledger's P207)
+QtOpenGL QOpenGLTexture _q_open_g_l_texture EDITED '__ugly_class__' and the docstring, by hand on 2026-12-22 (the ledger's P207): GlUgly looks before OpenGL is called
+QtOpenGL QOpenGLBuffer _q_open_g_l_buffer EDITED '__ugly_class__' and the docstring, by hand on 2026-12-22 (the ledger's P207): GlUgly looks before OpenGL is called
+QtOpenGL QOpenGLVertexArrayObject _q_open_g_l_vertex_array_object EDITED '__ugly_class__', '__init__', 'release' and 'rebind' of the Binder (by the object it binds) and the docstring, by hand on 2026-12-22 (the ledger's P207): GlUgly looks before OpenGL is called
+QtOpenGL QOpenGLTextureBlitter _q_open_g_l_texture_blitter EDITED '__ugly_class__' and the docstring, by hand on 2026-12-22 (the ledger's P207): GlUgly looks before OpenGL is called
+QtOpenGL QOpenGLTimerQuery _q_open_g_l_timer_query EDITED '__ugly_class__' and the docstring, by hand on 2026-12-22 (the ledger's P207): GlUgly looks before OpenGL is called
+QtOpenGL QOpenGLTimeMonitor _q_open_g_l_time_monitor EDITED '__ugly_class__', 'waitForSamples' and 'waitForIntervals' (which ask for a context) and the docstring, by hand on 2026-12-22 (the ledger's P207): GlUgly looks before OpenGL is called
+QtGui - cute_gl_looks EDITED written whole by hand on 2026-12-22 (the ledger's P207): whether a function of a QOpenGLFunctions can call OpenGL
+QtOpenGL - cute_gl_looks EDITED written whole by hand on 2026-12-22 (the ledger's P207): whether the functions of the classes of QtOpenGL can call OpenGL, a ritual for each class, and the name of the class a QAbstractOpenGLFunctions really is of
+QtQuick3D QQuick3DObject _q_quick3_d_object EDITED ItemChangeData (built on CuteUnion), itemChange, _handSpatialNode, _handItemChange, _createUglySide's docstring, __change_members__, __spatial_signal__, __virtual_turns__ and the class docstring, by hand on 2026-12-22 (the ledger's P209): a node is lent for the call also where the program raises, whoever draws with one that goes is told, and a number is never read as the address of an object
+QtQuick3D QQuick3DGeometry _q_quick3_d_geometry EDITED __spatial_signal__, by hand on 2026-12-22 (the ledger's P209): a Model asks anew for the node of its geometry
+QtQuick3D QQuick3DInstancing _q_quick3_d_instancing EDITED __spatial_signal__, by hand on 2026-12-22 (the ledger's P209): a Model asks anew for the node of its instancing
+QtQuick3D QQuick3DTextureData _q_quick3_d_texture_data EDITED __spatial_signal__, by hand on 2026-12-22 (the ledger's P209): a Texture asks anew for the node of its data
+QtQuick3D QQuick3DExtensionHelpers _q_quick3_d_extension_helpers EDITED getNodeIdType refuses an id that is not known, by hand on 2026-12-22 (the ledger's P209)
+QtQuick3D QQuick3DExtensionHelpers q_quick3_d_extension_helpers EDITED the comment of ritual_cute_extension_helpers_node_id_type, by hand on 2026-12-22 (the ledger's P209)
+QtQuick3D - cute_scene_items EDITED ritual_cute_scene_item_watch and ritual_cute_scene_view_note, by hand on 2026-12-22 (the ledger's P209): every object of a scene Python made leaves the list 'extensions' of a View3D as it goes, also where the View3D is drawn into a texture alone or is in no window
+QtQuick QQuickItem _q_quick_item EDITED ItemChangeData (built on CuteUnion), itemChange, _handItemChange, _checkItemChange, _startStanding, __change_members__ and __virtual_turns__, by hand on 2026-12-22 (the ledger's P209): a number is never read as the address of an object, and a View3D the program holds is noted
+QtQuick QQuickPaintedItem _q_quick_painted_item EDITED itemChange, by hand on 2026-12-22 (the ledger's P209): as that of QQuickItem
+QtCore CuteUnion _cute_union EDITED written whole by hand on 2026-12-22 (the ledger's P209), no class of Qt: what the cute class of a union of C++ is built on
+QtCore Cute _cute EDITED _getNameless and __passing_lock__, by hand on 2026-12-22 (the ledger's P209), no class of Qt: one number is one member for all threads
+QtCore QMetaEnum _q_meta_enum EDITED fromType, by hand on 2026-12-22 (the ledger's P210): an enumerating class of a class of a program is found in the method list that holds it, and one no list holds is refused in words
+QtCore QMetaObject _q_meta_object EDITED '_keptForGood' and '__kept_for_good__' added, 'staticMetaObject' giving what it gives through them, by hand on 2026-12-22 (the ledger's P210): one that lives as long as the program is told from one that may go
+QtQml QQmlIncubationController _q_qml_incubation_controller EDITED incubateWhile, by hand on 2026-12-22 (the ledger's P210): it takes a ctypes.c_bool; it took any int as the address of the flag, and None as no address, which Qt reads
+QtQml PythonTypes _python_types EDITED by hand on 2026-12-22 (the ledger's P210): QQmlParserStatus and QQmlPropertyValueSource beside the class of Qt ('_findPartCalls'), attached objects ('findAttaching', 'giveAttached', '_findAttached', '_findAttachedClass', '_setAttach', '_attach', '_checkAttached'); '_checkNumber' is 'checkNumber'
+QtQml qmlRegisterType _qml_register_type EDITED the docstring of the form taking a class of Python by hand on 2026-12-22 (the ledger's P210)
+QtQml qmlAttachedPropertiesObject _qml_attached_properties_object EDITED by hand on 2026-12-22 (the ledger's P210): a class of a program with a function 'qmlAttachedProperties'
+QtQml qmlRegisterUncreatableMetaObject _qml_register_uncreatable_meta_object EDITED written by hand on 2026-12-22, whole (the ledger's P210): a function of Qt that belongs to no class
+QtQml - __init__ EDITED 'qmlRegisterUncreatableMetaObject' by hand on 2026-12-22 (the ledger's P210)
+QtCore CuteSlotObject cute_slot_object EDITED 'cuteAddEnumerator' by hand on 2026-12-22 (the ledger's P210): a line 'e' of a method list names an enumerating class of a class of Python
+QtQml - cute_python_types EDITED by hand on 2026-12-22 (the ledger's P210): the QQmlParserStatus and the QQmlPropertyValueSource of an object QML makes, behind it in its memory ('CuteStatusPart', 'CuteSourcePart', 'cuteElementEnd'), three more arguments of 'ritual_cute_register_python_type' for them and two for attached objects, ritual_cute_set_python_attach, ritual_cute_python_attached_of and ritual_cute_goes_later added
+QtQml - functions_of_no_class EDITED ritual_cute_qml_register_uncreatable_meta_object added by hand on 2026-12-22 (the ledger's P210)
+QtGui QPlatformBackingStore _q_platform_backing_store EDITED rhi and graphicsDeviceReportedLost: the cute QRhi of before ends as Qt tells of its end, by hand on 2026-12-22 (the ledger's P214)
+QtGui QPlatformTextureList _q_platform_texture_list EDITED texture and textureExtra give the very object that was handed over, by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhi _q_rhi EDITED _startStanding, _watch, _endAt, _keepContext, _noteContext, _madeOne, _addCleanup, _cleanupUnderWay, _cuteRhiEnd, addCleanupCallback, removeCleanupCallback and every function making or taking something: a QRhi of Qt's own ends with the C++ one, and all it gave with it; its cleanup functions are not changed while Qt walks them; a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiBuffer _q_rhi_buffer EDITED create notes what Qt answered and of what size (_noteMade, _getMeasures); beginFullDynamicBufferUpdateForCurrentFrame and fullDynamicBufferUpdateForCurrentFrame look whether the buffer was made and is of the size it says; a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiColorAttachment _q_rhi_color_attachment EDITED texture, renderBuffer and resolveTexture give the very object that was handed over, their setters, the constructors and a copy note it, by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiCommandBuffer _q_rhi_command_buffer EDITED _checkRunnable looks at what a batch names before it is run, beginPass at what the target draws into, setShaderResources at what is bound; a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiComputePipeline _q_rhi_compute_pipeline EDITED shaderResourceBindings gives the very object that was handed over, and create looks whether it is still there; a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiDriverInfo _q_rhi_driver_info EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiGraphicsPipeline _q_rhi_graphics_pipeline EDITED shaderResourceBindings and renderPassDescriptor give the very objects that were handed over, and create looks whether they are still there; a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiReadbackDescription _q_rhi_readback_description EDITED texture gives the very object that was handed over, setTexture, the constructors and a copy note it, by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiReadbackResult _q_rhi_readback_result EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiRenderBuffer _q_rhi_render_buffer EDITED create and createFrom note what Qt answered (_noteMade); a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiRenderPassDescriptor _q_rhi_render_pass_descriptor EDITED _cuteMade: a descriptor made for the program is the program's to remove, by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiRenderTarget _q_rhi_render_target EDITED renderPassDescriptor gives the very object setRenderPassDescriptor was handed; pixelSize looks whether what the target draws into is there, by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiResource _q_rhi_resource EDITED _startStanding, _endLoan, _endGiven, _handOver, _refuseLent, _noteMade, _getMeasures, _checkMade, _endReading, destroy and deleteLater: a resource ends with its QRhi, and what it gave with it; one of the program is still removed after that, and no other is removed by the program, by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiResourceUpdateBatch _q_rhi_resource_update_batch EDITED _useOf, _checkUsed, _checkBytes, merge, release, and every function that writes or reads a buffer or a texture: a batch looks whether the bytes, the layers, the levels and what it names are there, as it is told and again before it is run, by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiSampler _q_rhi_sampler EDITED _checkFilter and the setters: no 'Filter.NULL' for magFilter and minFilter; a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiShaderResourceBinding _q_rhi_shader_resource_binding EDITED _made holds the cute buffers, textures and samplers that are bound, and a copy does, so that bindings of a removed one are refused; a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiShaderResourceBindings _q_rhi_shader_resource_bindings EDITED setBindings and bindingAt note what is bound; create and updateResources look whether it is there, and create notes what Qt answered (_noteMade); a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiShaderStage _q_rhi_shader_stage EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiShadingRateMap _q_rhi_shading_rate_map EDITED createFrom notes what Qt answered (_noteMade), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiSwapChain _q_rhi_swap_chain EDITED depthStencil, renderPassDescriptor and shadingRateMap give the very objects that were handed over, createOrResize looks whether they are still there and notes what it was made with, and its command buffer and its targets end with it (_keptPart); a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiSwapChainHdrInfo _q_rhi_swap_chain_hdr_info EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiSwapChainRenderTarget _q_rhi_swap_chain_render_target EDITED __kept_swap_chain__ is declared; _giveHanded and _lookAtHanded: the descriptor is the one the swap chain was made with, by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiTexture _q_rhi_texture EDITED _checkPlaces, _checkMakeable, _checkMade, _getMeasures, create, createFrom and the setters: no texture of an unknown format, of no layers or of one dimension and more than one row; a layer and a level are looked at; a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiTextureRenderTarget _q_rhi_texture_render_target EDITED description gives what was handed over, setDescription, create and newCompatibleRenderPassDescriptor look whether it is still there; a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiTextureRenderTargetDescription _q_rhi_texture_render_target_description EDITED its getters give the very objects that were handed over, colorAttachmentAt too; the setters, the constructors and a copy note them, by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiVertexInputAttribute _q_rhi_vertex_input_attribute EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QRhiVertexInputBinding _q_rhi_vertex_input_binding EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QShader _q_shader EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QShaderDescription _q_shader_description EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QShaderKey _q_shader_key EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtGui QShaderVersion _q_shader_version EDITED a number Qt has no name for is refused with ValueError (_namedNumber), by hand on 2026-12-22 (the ledger's P214)
+QtQuick QQuickRenderTarget _q_quick_render_target EDITED depthTexture gives the very object setDepthTexture was handed, and a copy gives the same, by hand on 2026-12-22 (the ledger's P214)
+QtQuick QQuickWindow _q_quick_window EDITED rhi, _watchLater and __rhi_awaited__: a QRhi asked for on another thread than Qt draws on ends with the C++ one as well; createTextureFromRhiTexture: the texture ends with the QSGTexture, and is neither removed nor handed over twice, by hand on 2026-12-22 (the ledger's P214)
+QtQuick QSGTexture _q_s_g_texture EDITED rhiTexture: the texture ends with this QSGTexture, and is Qt's to remove, by hand on 2026-12-22 (the ledger's P214)
+QtQuick3DRuntimeRender QSSGFrameData _q_s_s_g_frame_data EDITED Result notes what it was handed by the helper of CuteMixin; scheduleRenderResults takes named results alone, by hand on 2026-12-22 (the ledger's P214)
+QtQuick3DRuntimeRender QSSGRenderContextInterface _q_s_s_g_render_context_interface EDITED one of the program ends with its QRhi, and is removed before it, by hand on 2026-12-22 (the ledger's P214)
+QtQuick3DRuntimeRender QSSGRenderExtensionHelpers _q_s_s_g_render_extension_helpers EDITED registerRenderResult takes a texture the program had made alone, and none of a QSGTexture, by hand on 2026-12-22 (the ledger's P214)
+QtQuick3DRuntimeRender QSSGRhiContext _q_s_s_g_rhi_context EDITED one of the program ends with its QRhi, asked for a texture or not, and is removed before it, by hand on 2026-12-22 (the ledger's P214)
+QtQuick3DRuntimeRender QSSGRhiGraphicsPipelineState _q_s_s_g_rhi_graphics_pipeline_state EDITED _writeNamed and flags by the helper of CuteMixin, by hand on 2026-12-22 (the ledger's P214)
+QtQuick3DRuntimeRender QSSGRhiSamplerDescription _q_s_s_g_rhi_sampler_description EDITED _numberOf by the helper of CuteMixin, by hand on 2026-12-22 (the ledger's P214)
+QtCore CuteMixin _cute_mixin EDITED _namedNumber, _noteMember, _noteHanded, _giveHanded, _lookAtHanded, __handed_in__ and __members_room__, by hand on 2026-12-22 (the ledger's P214), no class of Qt: what a program handed over is given back as it is, and what belongs to an object ends with it
+QtGui QRhi q_rhi EDITED ritual_cute_rhi_watch, and that the cleanup functions are not changed while Qt walks them (ritual_cute_rhi_add_cleanup_callback, ritual_cute_rhi_add_keyed_cleanup_callback and ritual_cute_rhi_remove_cleanup_callback give a bool), by hand on 2026-12-22 (the ledger's P214); the sigils in q_rhi.json
+QtGui QMatrix2x2 _q_matrix2x2 EDITED the whole class file, by hand on 2026-12-22 (the ledger's P211): the cute class QMatrix2x2 for Qt's QGenericMatrix<2, 2, float>, 2 columns and 2 rows, made from the class file of QMatrix3x3 by out/make_matrices.py of that day; products with a matrix of 2 rows, and its QList; on the hand rituals of q_matrix2x2.cpp
+QtGui QMatrix2x2 q_matrix2x2 EDITED the whole ritual file, by hand on 2026-12-22 (the ledger's P211) (sigils in q_matrix2x2.json): ritual_cute_matrix2x2_..., made from that of QMatrix3x3 by the same script
+QtGui QMatrix2x3 _q_matrix2x3 EDITED the whole class file, by hand on 2026-12-22 (the ledger's P211): the cute class QMatrix2x3 for Qt's QGenericMatrix<2, 3, float>, 2 columns and 3 rows, made from the class file of QMatrix3x3 by out/make_matrices.py of that day; products with a matrix of 2 rows, and its QList; on the hand rituals of q_matrix2x3.cpp
+QtGui QMatrix2x3 q_matrix2x3 EDITED the whole ritual file, by hand on 2026-12-22 (the ledger's P211) (sigils in q_matrix2x3.json): ritual_cute_matrix2x3_..., made from that of QMatrix3x3 by the same script
+QtGui QMatrix2x4 _q_matrix2x4 EDITED the whole class file, by hand on 2026-12-22 (the ledger's P211): the cute class QMatrix2x4 for Qt's QGenericMatrix<2, 4, float>, 2 columns and 4 rows, made from the class file of QMatrix3x3 by out/make_matrices.py of that day; products with a matrix of 2 rows, and its QList; on the hand rituals of q_matrix2x4.cpp
+QtGui QMatrix2x4 q_matrix2x4 EDITED the whole ritual file, by hand on 2026-12-22 (the ledger's P211) (sigils in q_matrix2x4.json): ritual_cute_matrix2x4_..., made from that of QMatrix3x3 by the same script
+QtGui QMatrix3x2 _q_matrix3x2 EDITED the whole class file, by hand on 2026-12-22 (the ledger's P211): the cute class QMatrix3x2 for Qt's QGenericMatrix<3, 2, float>, 3 columns and 2 rows, made from the class file of QMatrix3x3 by out/make_matrices.py of that day; products with a matrix of 3 rows, and its QList; on the hand rituals of q_matrix3x2.cpp
+QtGui QMatrix3x2 q_matrix3x2 EDITED the whole ritual file, by hand on 2026-12-22 (the ledger's P211) (sigils in q_matrix3x2.json): ritual_cute_matrix3x2_..., made from that of QMatrix3x3 by the same script
+QtGui QMatrix3x4 _q_matrix3x4 EDITED the whole class file, by hand on 2026-12-22 (the ledger's P211): the cute class QMatrix3x4 for Qt's QGenericMatrix<3, 4, float>, 3 columns and 4 rows, made from the class file of QMatrix3x3 by out/make_matrices.py of that day; products with a matrix of 3 rows, and its QList; on the hand rituals of q_matrix3x4.cpp
+QtGui QMatrix3x4 q_matrix3x4 EDITED the whole ritual file, by hand on 2026-12-22 (the ledger's P211) (sigils in q_matrix3x4.json): ritual_cute_matrix3x4_..., made from that of QMatrix3x3 by the same script
+QtGui QMatrix4x2 _q_matrix4x2 EDITED the whole class file, by hand on 2026-12-22 (the ledger's P211): the cute class QMatrix4x2 for Qt's QGenericMatrix<4, 2, float>, 4 columns and 2 rows, made from the class file of QMatrix3x3 by out/make_matrices.py of that day; products with a matrix of 4 rows, and its QList; on the hand rituals of q_matrix4x2.cpp
+QtGui QMatrix4x2 q_matrix4x2 EDITED the whole ritual file, by hand on 2026-12-22 (the ledger's P211) (sigils in q_matrix4x2.json): ritual_cute_matrix4x2_..., made from that of QMatrix3x3 by the same script
+QtGui QMatrix4x3 _q_matrix4x3 EDITED the whole class file, by hand on 2026-12-22 (the ledger's P211): the cute class QMatrix4x3 for Qt's QGenericMatrix<4, 3, float>, 4 columns and 3 rows, made from the class file of QMatrix3x3 by out/make_matrices.py of that day; products with a matrix of 4 rows, and its QList; on the hand rituals of q_matrix4x3.cpp
+QtGui QMatrix4x3 q_matrix4x3 EDITED the whole ritual file, by hand on 2026-12-22 (the ledger's P211) (sigils in q_matrix4x3.json): ritual_cute_matrix4x3_..., made from that of QMatrix3x3 by the same script
+QtGui package __init__ EDITED by hand on 2026-12-22 (the ledger's P211): the seven matrices QMatrix2x2 to QMatrix4x3 exported, after QMatrix3x3
+QtGui QMatrix3x3 _q_matrix3x3 EDITED __mul__ with a QMatrix2x3 or a QMatrix4x3, __matrix_size__, its QList, and __init__ of another QMatrix3x3, which copied at the first use and not at once, by hand on 2026-12-22 (the ledger's P211)
+QtGui QMatrix3x3 q_matrix3x3 EDITED 2 rituals for the products and 7 for its QList, by hand on 2026-12-22 (the ledger's P211)
+QtGui QMatrix4x4 _q_matrix4x4 EDITED __init__ of each matrix from QMatrix2x2 to QMatrix4x3, toGenericMatrix for each of their sizes, and __doc__, by hand on 2026-12-22 (the ledger's P211)
+QtGui QMatrix4x4 q_matrix4x4 EDITED 8 rituals: the constructor and toGenericMatrix for QMatrix2x3, QMatrix2x4, QMatrix3x2 and QMatrix4x2, by hand on 2026-12-22 (the ledger's P211)
+QtOpenGL QOpenGLShaderProgram _q_open_g_l_shader_program EDITED setUniformValue of the seven matrices, setUniformValueArray of a list of each of the eight, and __doc__, by hand on 2026-12-22 (the ledger's P211)
+QtOpenGL QOpenGLShaderProgram q_open_g_l_shader_program EDITED 16 rituals: setUniformValueArray of a QList of each matrix from QMatrix2x2 to QMatrix4x3, by location and by name, by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasPainterFactory _q_canvas_painter_factory EDITED create and sharedInstance, which take a QRhi; destroy, painter and paintDriver; and what holds the QRhi and ends what the factory gave (_giveOut, _holdRhi, _loseRhi, _checkRhi, _checkFrame, _checkNoPaint, _loseWaiting, _endGiven), by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasPainterFactory q_canvas_painter_factory EDITED 2 rituals, for create and sharedInstance, by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasRhiPaintDriver _q_canvas_rhi_paint_driver EDITED the three forms of beginPaint; endPaint, renderPaint, resetForNewFrame and grabCanvas refuse what ends the program (_readyFactory, _paintOn, _openPaint, _checkOpen, _dropPaint, _forgetImages, _isGrabbing, _holdGrab, _callGrabbed), by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasRhiPaintDriver q_canvas_rhi_paint_driver EDITED 3 rituals, for beginPaint, by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasOffscreenCanvas _q_canvas_offscreen_canvas EDITED texture; swap and __init__ of another canvas hold the painter; _textureAddress, _belongTo, _texturesOf, _emptyAll, by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasOffscreenCanvas q_canvas_offscreen_canvas EDITED 1 ritual, for texture, by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasPainter _q_canvas_painter EDITED addImage of a QRhiTexture, and of the others on a painter with no renderer; createCanvas and destroyCanvas; the images of a texture end with it (_noteImage, _textureGoes, _checkImages, _takeBackImages, _forgetGone, _endLoan); fill, stroke, fillRect, clearRect, strokeRect, drawBoxShadow, drawImage and fillText call _drawOn, so that 'renderPaint' draws nothing half made; _checkRenderer, by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasPainter q_canvas_painter EDITED 1 ritual, for addImage of a QRhiTexture, by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasCustomBrush _q_canvas_custom_brush EDITED setFragmentShader and setVertexShader of a QShader, _checkStage, by hand on 2026-12-22 (the ledger's P211)
+QtCanvasPainter QCanvasCustomBrush q_canvas_custom_brush EDITED 2 rituals, for setFragmentShader and setVertexShader of a QShader, by hand on 2026-12-22 (the ledger's P211)
+QtCore CuteMixin _cute_mixin EDITED _memoryHolds refuses a number below 4096 given for memory, where Qt reads or writes, but for OpenGL, by hand on 2026-12-22 (the ledger's P211), no class of Qt
+Qt3DCore Qt3DCore::QAspectEngine _q_aspect_engine EDITED rootEntity, setRootEntity, _letRootsGo, _shareAlone and the class docstring, by hand on 2026-12-22 (the ledger's P215): a root entity outlives its engine where the program holds it, and goes with an engine Qt made
+QtCore QList _q_list EDITED __lent_elements__ and _handOver, by hand on 2026-12-22 (the ledger's P215): a list of addresses holds what stays Python's, as each QImage of a QList[QImage]
+QtDataVisualization QBarDataItem _q_bar_data_item EDITED the '__ugly_class__' of QBarDataRow, by hand on 2026-12-22 (the ledger's P215): SoughtUgly
+QtDataVisualization QBarDataProxy _q_bar_data_proxy EDITED array, rowAt, _barRowsHeld, _barRowHeld, _barRowCopy, _barRowsGiven, _barDataArrayOf, addRows, insertRows, setRows and the class docstring, by hand on 2026-12-22 (the ledger's P215): 'array' and 'rowAt' give copies, no address, and a row handed over is looked for in the proxy before each use
+QtDataVisualization QCustom3DVolume _q_custom3_d_volume EDITED textureData, createTextureData, _cuteImagesFit and _cuteTextureFits, by hand on 2026-12-22 (the ledger's P215): the bytes are given, no address, and images of different sizes refused
+QtDataVisualization QScatterDataProxy _q_scatter_data_proxy EDITED array, by hand on 2026-12-22 (the ledger's P215): gives a copy of the points, no address
+QtDataVisualization QSurfaceDataItem _q_surface_data_item EDITED the '__ugly_class__' of QSurfaceDataRow, by hand on 2026-12-22 (the ledger's P215): SoughtUgly
+QtDataVisualization QSurfaceDataProxy _q_surface_data_proxy EDITED array, _surfaceRowsHeld, _surfaceRowCopy, _surfaceRowsGiven, _surfaceDataArrayOf, addRows, insertRows, setRows and the class docstring, by hand on 2026-12-22 (the ledger's P215): as QBarDataProxy
+QtDataVisualization QTouch3DInputHandler _q_touch3_d_input_handler EDITED __init__ and _startStanding, by hand on 2026-12-22 (the ledger's P215): Qt's clock of a finger held down is stopped as the scene goes
+QtGraphs QCustom3DVolume _q_custom3_d_volume EDITED textureData, createTextureData, _cuteImagesFit and _cuteTextureFits, by hand on 2026-12-22 (the ledger's P215): the bytes are given, no address, and images of different sizes refused
+QtGui QInputMethodEvent _q_input_method_event EDITED Attribute.__eq__ and Attribute.__ne__, by hand on 2026-12-22 (the ledger's P215): Qt's operator==, by its meta-type
+QtGui QOffscreenSurface _q_offscreen_surface EDITED create, by hand on 2026-12-22 (the ledger's P215): refused where there is no QGuiApplication
+QtGui QOpenGLContext _q_open_g_l_context EDITED create and supportsThreadedOpenGL, by hand on 2026-12-22 (the ledger's P215): refused where there is no QGuiApplication
+QtGui QSurface _q_surface EDITED supportsOpenGL, by hand on 2026-12-22 (the ledger's P215): refused where there is no QGuiApplication
+QtGui QWindow _q_window EDITED _createUglySide, by hand on 2026-12-22 (the ledger's P215): a window is refused where there is no QGuiApplication
+QtQuick QQuickFramebufferObject _q_quick_framebuffer_object EDITED updatePaintNode, by hand on 2026-12-22 (the ledger's P215): as that of QQuickItem
+QtQuick QQuickItem _q_quick_item EDITED UpdatePaintNodeData.transformNode, __init__ and _cuteEndCall, _handPaintNode, __virtual_turns__ and updatePaintNode, by hand on 2026-12-22 (the ledger's P215): what Qt lends 'updatePaintNode' ends with the call, and the node Qt's own gave tells of its end
+QtQuick QQuickPaintedItem _q_quick_painted_item EDITED updatePaintNode, by hand on 2026-12-22 (the ledger's P215): as that of QQuickItem
+QtQuick QQuickRenderControl _q_quick_render_control EDITED __init__, by hand on 2026-12-22 (the ledger's P215): refused where there is no QGuiApplication
+QtQuick QQuickRhiItem _q_quick_rhi_item EDITED updatePaintNode, by hand on 2026-12-22 (the ledger's P215): as that of QQuickItem
+QtQuick QQuickWindow _q_quick_window EDITED createRectangleNode, createImageNode, createNinePatchNode and createTextNode, by hand on 2026-12-22 (the ledger's P215): the node Qt makes is given a child that tells of its end
+QtQuick QSGBasicGeometryNode _q_s_g_basic_geometry_node EDITED geometry and clipList, by hand on 2026-12-22 (the ledger's P215): what they give of Qt's is looked for in the node, or above it, before each use; None for the address 1 of the renderer in software
+QtQuick QSGGeometry _q_s_g_geometry EDITED __ugly_class__ of it and of its three vertices, __init__, _cuteView, _cuteVertexAt, _cuteMoves, _cuteEndVertices, _cuteTakeBack, _endLoan and the docstrings of the class, vertexData and indexData, by hand on 2026-12-22 (the ledger's P215): a geometry Qt has removed raises, with what was read of its memory; one a program made, of whose memory a piece is in use, is taken back from its node, and the bytes of any other are a copy
+QtQuick QSGGeometryNode _q_s_g_geometry_node EDITED material, opaqueMaterial and activeMaterial, by hand on 2026-12-22 (the ledger's P215): as geometry of QSGBasicGeometryNode
+QtQuick QSGMaterial _q_s_g_material EDITED __ugly_class__ and the class docstring, by hand on 2026-12-22 (the ledger's P215): a material Qt has removed raises
+QtQuick QSGMaterialShader _q_s_g_material_shader EDITED __ugly_class__ and the class docstring, by hand on 2026-12-22 (the ledger's P215): a shader Qt has removed raises
+QtQuick QSGNinePatchNode _q_s_g_nine_patch_node EDITED setTexture and update, by hand on 2026-12-22 (the ledger's P215): 'update' with no texture, which Qt reads without a look, and a texture a node has already are refused
+QtQuick QSGNode _q_s_g_node EDITED __ugly_class__, parent, childAtIndex, firstChild, lastChild, nextSibling, previousSibling, _cuteBeside and the class docstring, by hand on 2026-12-22 (the ledger's P215): a node Qt has removed raises, by SceneUgly
+QtQuick QSGRenderNode _q_s_g_render_node EDITED clipList, by hand on 2026-12-22 (the ledger's P215): the node Qt noted is looked for above this one
+QtQuick3D QQuick3D _q_quick3_d EDITED idealSurfaceFormat, by hand on 2026-12-22 (the ledger's P215): refused where there is no QGuiApplication
+QtQuick3D QQuick3DObject _q_quick3_d_object EDITED _handSpatialNode, by hand on 2026-12-22 (the ledger's P215): what Qt's own 'updateSpatialNode' made and Qt is not given is removed
+QtTaskTree QtTaskTree::GroupItem _group_item EDITED GroupData.m_parallelLimit and GroupData.m_workflowPolicy, by hand on 2026-12-22 (the ledger's P215): both can be written, by rituals that were there
+QtWaylandCompositor QWaylandQuickItem _q_wayland_quick_item EDITED updatePaintNode, by hand on 2026-12-22 (the ledger's P215): as that of QQuickItem
+QtWidgets QApplication _q_application EDITED _refuseMissing, by hand on 2026-12-22 (the ledger's P215): says that there is no QApplication
+QtWidgets QWidget _q_widget EDITED _createUglySide, by hand on 2026-12-22 (the ledger's P215): a widget is refused where there is no QApplication
+QtCore CuteMixin _cute_mixin EDITED _cuteOfLent and _createTakenCall, by hand on 2026-12-22 (the ledger's P215): a node of Qt a function of the program is handed, and a shader of Qt it gives back, are known for that call alone
+occult - __init__ EDITED SoughtUgly and SceneUgly, by hand on 2026-12-22 (the ledger's P215)
+occult SceneUgly _scene_ugly EDITED written whole by hand on 2026-12-22 (the ledger's P215), no class of Qt: the Ugly of a node, a geometry, a material or a shader of the scene graph, which C++ tells of its end
+occult SoughtUgly _sought_ugly EDITED written whole by hand on 2026-12-22 (the ledger's P215), no class of Qt: an Ugly that looks for its C++ object where the program found it before each use
+occult Ugly _ugly EDITED isLoose, which SceneUgly answers anew, and endTaken, by hand on 2026-12-22 (the ledger's P215): nodes tell of their end no more once Python ends
+Qt3DCore - qt3_d_core__q_aspect_engine EDITED cuteLetRootsGo and the destructor of CuteQt3DCore_QAspectEngine, by hand on 2026-12-22 (the ledger's P215): each root entity leaves the engine as that goes
+QtCore - q_list_of_numbers EDITED ritual_cute_list_data_quint8 added by hand on 2026-12-22 (the ledger's P215)
+QtDataVisualization - q_list_of_data_rows EDITED ritual_cute_bar_data_row_copy, ritual_cute_surface_data_row_copy, ritual_cute_scatter_data_array_copy and ritual_cute_data_row_is_there added by hand on 2026-12-22 (the ledger's P215)
+QtDataVisualization - q_touch3_d_input_handler EDITED ritual_cute_touch_handler_watch added by hand on 2026-12-22 (the ledger's P215)
+QtQuick - cute_scene_ends EDITED written whole by hand on 2026-12-22 (the ledger's P215): how Python is told that an object of the scene graph goes, the child a node of Qt is given for that, and the look for any other
+QtQuick - q_s_g_basic_geometry_node EDITED the destructor of CuteQSGBasicGeometryNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_clip_node EDITED the destructor of CuteQSGClipNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_flat_color_material EDITED the destructor of CuteQSGFlatColorMaterial, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_geometry EDITED the destructor of CuteQSGGeometry, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_geometry_node EDITED the destructor of CuteQSGGeometryNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_image_node EDITED the destructor of CuteQSGImageNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_material EDITED the destructor of CuteQSGMaterial, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_material_shader EDITED the destructor of CuteQSGMaterialShader, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_nine_patch_node EDITED the destructor of CuteQSGNinePatchNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_node EDITED the destructor of CuteQSGNode, childCount, childAtIndex, firstChild, lastChild, nextSibling, previousSibling, removeAllChildNodes and reparentChildNodesTo, by hand on 2026-12-22 (the ledger's P215): they pass over a CuteSceneMark
+QtQuick - q_s_g_node_visitor EDITED visitNode of CuteQSGNodeVisitor, by hand on 2026-12-22 (the ledger's P215): it passes over a CuteSceneMark
+QtQuick - q_s_g_opacity_node EDITED the destructor of CuteQSGOpacityNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_opaque_texture_material EDITED the destructor of CuteQSGOpaqueTextureMaterial, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_rectangle_node EDITED the destructor of CuteQSGRectangleNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_render_node EDITED the destructor of CuteQSGRenderNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_root_node EDITED the destructor of CuteQSGRootNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_simple_rect_node EDITED the destructor of CuteQSGSimpleRectNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_simple_texture_node EDITED the destructor of CuteQSGSimpleTextureNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_text_node EDITED the destructor of CuteQSGTextNode and the ritual of clear, by hand on 2026-12-22 (the ledger's P215): it keeps the CuteSceneMark
+QtQuick - q_s_g_texture_material EDITED the destructor of CuteQSGTextureMaterial, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_transform_node EDITED the destructor of CuteQSGTransformNode, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtQuick - q_s_g_vertex_color_material EDITED the destructor of CuteQSGVertexColorMaterial, by hand on 2026-12-22 (the ledger's P215): it tells Python; see cute_scene_ends
+QtCore QTranslator _q_translator EDITED _handTranslation, in '__virtual_turns__', and __doc__, by hand on 2026-12-22 (the ledger's P216): a 'translate' of a program that gives '' or None has no translation
+QtCore QTranslator q_translator EDITED translate of CuteQTranslator gives QString() where Python gave no text, by hand on 2026-12-22 (the ledger's P216)
+occult NoText _no_text EDITED written whole by hand on 2026-12-22 (the ledger's P216), no class of Qt: the text handed to Qt as no text, QString()
+occult Rituals _rituals EDITED giveText, by hand on 2026-12-22 (the ledger's P216): None for a NoText
+QtQuick QSGRenderNode _q_s_g_render_node EDITED matrix and projectionMatrix, by hand on 2026-12-22 (the ledger's P215): copies, and an index there is none at refused
+QtQuick QSGRenderNode q_s_g_render_node EDITED ritual_cute_sg_render_node_matrix_count added by hand on 2026-12-22 (the ledger's P215)
+QtQuick QSGBasicGeometryNode _q_s_g_basic_geometry_node EDITED matrix gives a copy, by hand on 2026-12-22 (the ledger's P215)
+occult SceneUgly _scene_ugly EDITED __held_sides__, disown, takeBack, letGo, __owned_by__, noteOwner and noteFreed, by hand on 2026-12-22 (the ledger's P218): what Qt was handed is held until it goes, and a part a node owns is owned once
+QtQuick QQuickItem _q_quick_item EDITED _handPaintNode, by hand on 2026-12-22 (the ledger's P218): the node another one takes the place of goes, and one with a parent is refused
+QtQuick QSGNode _q_s_g_node EDITED appendChildNode, prependChildNode, insertChildNodeBefore, insertChildNodeAfter, removeChildNode, removeAllChildNodes, reparentChildNodesTo, setFlag, setFlags, _refuseTaken, _refuseStranger and _noteOwning, by hand on 2026-12-22 (the ledger's P218): a tree stays a tree
+QtQuick QSGBasicGeometryNode _q_s_g_basic_geometry_node EDITED setGeometry, __geometry_held__, _endLoan, _partsOwned, _noteOwning and _noteGiven, by hand on 2026-12-22 (the ledger's P218): a geometry the node does not own is Python's, and the node holds it
+QtQuick QSGGeometryNode _q_s_g_geometry_node EDITED setMaterial, setOpaqueMaterial and _partsOwned, by hand on 2026-12-22 (the ledger's P218)
+QtQuick - cute_scene_ends EDITED ritual_cute_scene_may_take added, by hand on 2026-12-22 (the ledger's P218)
+QtNetwork QSslPreSharedKeyAuthenticator _q_ssl_pre_shared_key_authenticator EDITED identityHint, by hand on 2026-12-22 (the ledger's P216): a copy of what the TLS library has
+occult AppGuard _app_guard EDITED written whole by hand on 2026-12-22 (the ledger's P219), no class of Qt: refuses what ends the program where there is no application
+occult Rituals _rituals EDITED _runIn asks AppGuard, by hand on 2026-12-22 (the ledger's P219)
+QtCore QCoreApplication q_core_application EDITED ritual_cute_application_there added by hand on 2026-12-22 (the ledger's P219)
+QtCore QByteArray _q_byte_array EDITED fromRawData, which copies the bytes by Qt's 'detach', setRawData, which takes over such a copy by Qt's 'swap', __add__ and __iadd__ (one 'char' as a number), __radd__ (its docstring), insert (its form for a 'char' on Qt's own ritual) and the class docstring, by hand on 2026-12-22 (the ledger's P216)
+QtCore - q_byte_array EDITED ritual_cute_byte_array_list_join and ritual_cute_byte_array_list_join_size added by hand on 2026-12-22 (the ledger's P216), at the end, for QByteArrayList.join, and <QtCore/qbytearraylist.h> among the headers
+QtCore ByteArrayJoins _byte_array_joins EDITED written by hand on 2026-12-22, whole (the ledger's P216), no class of its own in Qt: what QList[QByteArray] is built on, with 'join' of Qt's QByteArrayList
+QtCore QList _q_list EDITED _createNamedSpecialization builds QList[QByteArray] on ByteArrayJoins, and the class docstring, by hand on 2026-12-22 (the ledger's P216)
+QtCore QString _q_string EDITED number, setNum and arg (the letter of a format as one 'char'), setRawData, which takes over a copy of the letters by Qt's 'swap' and refuses a size below 0, erase, which takes places, and the class docstring, by hand on 2026-12-22 (the ledger's P216)
+QtCore QLocale _q_locale EDITED toString (the letter of a format as one 'char'), by hand on 2026-12-22 (the ledger's P216)
+QtCore QChar _q_char EDITED fromLatin1 (one 'char'), by hand on 2026-12-22 (the ledger's P216)
+QtCore QLatin1Char _q_latin1_char EDITED __init__ (its form for one 'char'), by hand on 2026-12-22 (the ledger's P216)
+QtCore QDebug _q_debug EDITED maybeQuote (one 'char'), by hand on 2026-12-22 (the ledger's P216)
+QtCore QNoDebug _q_no_debug EDITED maybeQuote (one 'char'), by hand on 2026-12-22 (the ledger's P216)
+QtCore QRect _q_rect EDITED __add__, __radd__ and __sub__ (their forms for a QMarginsF, which give a QRectF) and the class docstring, by hand on 2026-12-22 (the ledger's P216)
+QtCore QMargins _q_margins EDITED __truediv__ and __itruediv__ (their forms for a whole number) and _checkDivisor new, by hand on 2026-12-22 (the ledger's P216): 0 is refused, and -1 where a side has no negative
+QtCore QCborValue _q_cbor_value EDITED __init__ (its form for None, on Qt's form for a nullptr), __implicit_from__ and the class docstring, by hand on 2026-12-22 (the ledger's P216)
+QtCore QJsonValue _q_json_value EDITED __init__ (its form for None, the null of JSON), __implicit_from__ and the class docstring, by hand on 2026-12-22 (the ledger's P216)
+QtCore QResource _q_resource EDITED uncompressedData, by hand on 2026-12-22 (the ledger's P216): the QByteArray has bytes of its own, by Qt's 'detach'
+QtCore QObject _q_object EDITED tr (its docstring alone), by hand on 2026-12-22 (the ledger's P216)
+QtXml QDomDocument _q_dom_document EDITED setContent (its three forms for a QIODevice), by hand on 2026-12-22 (the ledger's P216): None is refused, where Qt reads a device with no look
+QtCore QT_TRANSLATE_NOOP3_UTF8 _qt_translate_noop3_utf8 EDITED written by hand on 2026-12-22, whole (the ledger's P216): a macro of Qt that marks a text for lupdate and gives it back
+QtCore QT_TR_N_NOOP _qt_tr_n_noop EDITED written by hand on 2026-12-22, whole (the ledger's P216): a macro of Qt that marks a text for lupdate and gives it back
+QtCore QT_TRANSLATE_N_NOOP _qt_translate_n_noop EDITED written by hand on 2026-12-22, whole (the ledger's P216): a macro of Qt that marks a text for lupdate and gives it back
+QtCore QT_TRANSLATE_N_NOOP3 _qt_translate_n_noop3 EDITED written by hand on 2026-12-22, whole (the ledger's P216): a macro of Qt that marks a text for lupdate and gives it back
+QtCore QT_TRID_NOOP _qt_trid_noop EDITED written by hand on 2026-12-22, whole (the ledger's P216): a macro of Qt that marks a text for lupdate and gives it back
+QtCore QT_TRID_N_NOOP _qt_trid_n_noop EDITED written by hand on 2026-12-22, whole (the ledger's P216): a macro of Qt that marks a text for lupdate and gives it back
+QtCore package __init__ EDITED by hand on 2026-12-22 (the ledger's P216): the six markers 'QT_TRANSLATE_NOOP3_UTF8', 'QT_TR_N_NOOP', 'QT_TRANSLATE_N_NOOP', 'QT_TRANSLATE_N_NOOP3', 'QT_TRID_NOOP' and 'QT_TRID_N_NOOP' exported (in __all__, the TYPE_CHECKING imports and __class_files__)
+QtCore ProgramTr _program_tr EDITED written by hand on 2026-12-22, whole (the ledger's P216), no class of Qt: 'tr' of a class of a program, in the context of the class
+QtCore MetaCute _meta_cute EDITED __init__ puts a ProgramTr at 'tr' of a class of a program, by hand on 2026-12-22 (the ledger's P216)
+QtCore CuteSpace _cute_space EDITED __converting_operators__ with '|', '&' and '^', _definesPlainly new, by which a ProgramTr hides no overload, and the class docstring, by hand on 2026-12-22 (the ledger's P216)
+QtCore CuteMixin _cute_mixin EDITED a comment alone, at __kept_bytes__, by hand on 2026-12-22 (the ledger's P216)
+cute - __init__ EDITED ProgramTr among the names of the package, by hand on 2026-12-22 (the ledger's P216)
+QtGui QTextObject _q_text_object EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtGui QTextFrame _q_text_frame EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtGui QTextTable _q_text_table EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtGui QTextBlockGroup _q_text_block_group EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtGui QTextList _q_text_list EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtWidgets QPlainTextDocumentLayout _q_plain_text_document_layout EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtWidgets QAccessibleWidget _q_accessible_widget EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtWidgets QAccessibleWidgetV2 _q_accessible_widget_v2 EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtWidgets QWidgetItem _q_widget_item EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtWidgets QWidgetItemV2 _q_widget_item_v2 EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtQml QQmlFileSelector _q_qml_file_selector EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtQuick QQuickTextDocument _q_quick_text_document EDITED __init__ takes no None, by hand on 2026-12-22 (the ledger's P220)
+QtCore QAbstractItemModel _q_abstract_item_model EDITED the begin and the end of the six changes, _openChange and _closeChange, by hand on 2026-12-22 (the ledger's P220): an end belongs to its begin
+QtSql QSqlQueryModel _q_sql_query_model EDITED the begin and the end of its four changes, by hand on 2026-12-22 (the ledger's P220)
+QtGui QTextCharFormat _q_text_char_format EDITED fontFamily of one with none, by hand on 2026-12-22 (the ledger's P220)
+QtGui QTextBlock _q_text_block EDITED textDirection of one that stands for none, by hand on 2026-12-22 (the ledger's P220)
+QtGui QTextCursor _q_text_cursor EDITED document of a null one, by hand on 2026-12-22 (the ledger's P220)
+QtGui QTextInlineObject _q_text_inline_object EDITED _refuseInvalid, in every function but isValid, by hand on 2026-12-22 (the ledger's P220)
+QtGui QEventPoint _q_event_point EDITED the four normalized places of one with no device, by hand on 2026-12-22 (the ledger's P220)
+QtSvg QSvgRenderer _q_svg_renderer EDITED currentFrame, setCurrentFrame and animationDuration with nothing loaded, by hand on 2026-12-22 (the ledger's P220)
+QtQml QQmlIncubationController q_qml_incubation_controller EDITED the ritual of engine gives none where there is none, by hand on 2026-12-22 (the ledger's P220)
+QtCore IndexObjects _index_objects EDITED written whole by hand on 2026-12-22 (the ledger's P221), no class of Qt: finds the object a QModelIndex was made with
+QtCore QAbstractItemModel _q_abstract_item_model EDITED createIndex takes any object of the program, by hand on 2026-12-22 (the ledger's P221)
+QtCore QModelIndex _q_model_index EDITED internalPointer and constInternalPointer give the object back, by hand on 2026-12-22 (the ledger's P221)
+QtCore QPersistentModelIndex _q_persistent_model_index EDITED internalPointer and constInternalPointer, by hand on 2026-12-22 (the ledger's P221)
+QtCore QVariant _q_variant EDITED fromValue, _ofQt, __carry_as__ and __reduce_ex__, by hand on 2026-12-22 (the ledger's P221): any object of Python is carried
+QtCore CuteSpace _cute_space EDITED _fitImplicit asks '__carry_as__' last, by hand on 2026-12-22 (the ledger's P221)
+QtCore CuteMixin _cute_mixin EDITED __reduce_ex__ and _cuteUnpickled, by hand on 2026-12-22 (the ledger's P221): values are pickled
+QtGui QImage _q_image EDITED bits, constBits, scanLine, constScanLine, _pixelsView and _dropPixels, by hand on 2026-12-22 (the ledger's P221): memory that stays there
+QtGui QImage q_image EDITED CutePixels, with ritual_cute_image_share_pixels, _drop_pixels and _memory_number, by hand on 2026-12-22 (the ledger's P221)
+occult GlUgly _gl_ugly EDITED _look, _createLook's rules, _refuse and the docstring, with _isRefused, _remove, _removeAfter, setDeleteRitual, askBefore, _needFunction and _namesIn new, by hand on 2026-12-22 (the ledger's P217): a removal is looked at as a call is, a QOpenGLTimeMonitor has as many samples as timers, and a function the context has not is refused
+QtCore CuteMixin _cute_mixin EDITED _memoryHolds takes 'address': an int is refused where a program hands a buffer of its own, by hand on 2026-12-22 (the ledger's P217)
+QtCore QIODevice _q_i_o_device EDITED _lookBeforeOpening new, asked by open and setOpenMode; read, readLine, peek, getChar, readData and readLineData refuse an int, by hand on 2026-12-22 (the ledger's P217)
+QtCore QFileDevice _q_file_device EDITED _lookBeforeOpening new (a closed file is not said to be open); readData and readLineData refuse an int, by hand on 2026-12-22 (the ledger's P217)
+QtCore QBuffer _q_buffer EDITED readData refuses an int, by hand on 2026-12-22 (the ledger's P217)
+QtCore QProcess _q_process EDITED readData refuses an int, by hand on 2026-12-22 (the ledger's P217)
+QtCore QDataStream _q_data_stream EDITED readRawData refuses an int, by hand on 2026-12-22 (the ledger's P217)
+QtNetwork QSslSocket _q_ssl_socket EDITED _lookBeforeOpening new (no socket under it, no 'open'), readData refuses an int, and the docstring, by hand on 2026-12-22 (the ledger's P217)
+QtNetwork QSslSocket q_ssl_socket EDITED ritual_cute_ssl_socket_has_socket, by hand on 2026-12-22 (the ledger's P217): whether Qt made the socket under it
+QtNetwork QAbstractSocket _q_abstract_socket EDITED readData and readLineData refuse an int, by hand on 2026-12-22 (the ledger's P217)
+QtNetwork QLocalSocket _q_local_socket EDITED readData and readLineData refuse an int, by hand on 2026-12-22 (the ledger's P217)
+QtNetwork QSctpSocket _q_sctp_socket EDITED readData and readLineData refuse an int, by hand on 2026-12-22 (the ledger's P217)
+QtNetwork QUdpSocket _q_udp_socket EDITED readDatagram refuses an int for its memory, by hand on 2026-12-22 (the ledger's P217)
+QtNetwork QRestAccessManager _q_rest_access_manager EDITED __init__ notes the QNetworkAccessManager (__manager_ugly__), and _requestSide, new, looks whether Qt has removed it before every request and networkAccessManager, by hand on 2026-12-22 (the ledger's P217)
+QtSerialPort QSerialPort _q_serial_port EDITED readData and readLineData refuse an int, by hand on 2026-12-22 (the ledger's P217)
+QtBluetooth QBluetoothSocket _q_bluetooth_socket EDITED readData refuses an int, by hand on 2026-12-22 (the ledger's P217)
+QtCoap QCoapReply _q_coap_reply EDITED readData refuses an int, by hand on 2026-12-22 (the ledger's P217)
+QtMultimedia QWaveDecoder _q_wave_decoder EDITED readData refuses an int, by hand on 2026-12-22 (the ledger's P217)
+QtRemoteObjects QIOQnxSource _q_i_o_qnx_source EDITED readData refuses an int, by hand on 2026-12-22 (the ledger's P217)
+QtRemoteObjects QQnxNativeIo _q_qnx_native_io EDITED readData refuses an int, by hand on 2026-12-22 (the ledger's P217)
+QtGui - cute_gl_looks EDITED ritual_cute_gl_has_function, by hand on 2026-12-22 (the ledger's P217): whether the current context has a function of OpenGL
+QtOpenGL - cute_gl_looks EDITED ritual_cute_gl_look_QOpenGLTimeMonitor went to q_open_g_l_time_monitor.cpp, by hand on 2026-12-22 (the ledger's P217)
+QtOpenGL QOpenGLTimerQuery q_open_g_l_timer_query EDITED cuteLeave to the end of the Cute++ class and the ritual of 'create', by hand on 2026-12-22 (the ledger's P217): how one is removed; compiled by C++20
+QtOpenGL QOpenGLTimeMonitor q_open_g_l_time_monitor EDITED cuteLeave to the end of the Cute++ class, the rituals of 'create', 'recordSample' and 'reset', and ritual_cute_gl_look_QOpenGLTimeMonitor, by hand on 2026-12-22 (the ledger's P217): how one is removed, and which timers have a sample; compiled by C++20
+QtOpenGL QOpenGLTimerQuery _q_open_g_l_timer_query EDITED the docstring, by hand on 2026-12-22 (the ledger's P217): it goes with or without a context
+QtOpenGL QOpenGLTimeMonitor _q_open_g_l_time_monitor EDITED create (asks for the room), waitForSamples and waitForIntervals (which ask Qt's own 'isCreated'), and the docstrings of recordSample and isResultAvailable, which GlUgly refuses past the timers, by hand on 2026-12-22 (the ledger's P217)
+QtOpenGL QOpenGLTexture _q_open_g_l_texture EDITED the docstring, by hand on 2026-12-22 (the ledger's P217): how one is removed, which GlUgly looks at
+QtOpenGL QOpenGLVertexArrayObject _q_open_g_l_vertex_array_object EDITED the Binder: '__ugly_class__', __init__ (None refused; the removal looks at what it binds), __exit__ (raises where nothing can be released) and the docstring, by hand on 2026-12-22 (the ledger's P217)
+QtOpenGL QOpenGLFramebufferObject _q_open_g_l_framebuffer_object EDITED _refuseBelowFirst new, asked by takeTexture and toImage: an index below 0, by hand on 2026-12-22 (the ledger's P217)
+QtCore CuteMixin _cute_mixin EDITED __repr__, by hand on 2026-12-22 (the ledger's P221): a value is shown by Qt's debug text
+QtCore CuteValue _cute_value EDITED isCarrying and _itemOf new, fromVariant gives None for the null of JSON and an empty item, by hand on 2026-12-22 (the ledger's P221); _insideOf takes None in a list or a dict as an empty QVariant, by hand on 2026-12-23
+QtCore CuteContainer _cute_container EDITED _convertItem and _fitPlain refuse a QVariant that only carries an object of Python (asCarried=False), by hand on 2026-12-22 (the ledger's P221)
+QtCore - _container_part EDITED the look at an item handed to a container, asCarried=False, by hand on 2026-12-22 (the ledger's P221)
+QtCore QDebug _q_debug EDITED asks QVariant._ofQt in the place of fromValue, by hand on 2026-12-22 (the ledger's P221): what only carries an object of Python is none here
+QtCore QMetaObject _q_meta_object EDITED asks QVariant._ofQt in the place of fromValue, by hand on 2026-12-22 (the ledger's P221): what only carries an object of Python is none here
+QtCore QMetaType _q_meta_type EDITED asks QVariant._ofQt in the place of fromValue, by hand on 2026-12-22 (the ledger's P221): what only carries an object of Python is none here
+QtCore NamedCall _named_call EDITED asks QVariant._ofQt in the place of fromValue, by hand on 2026-12-22 (the ledger's P221): what only carries an object of Python is none here
+QtGui QTextDocument _q_text_document EDITED asks QVariant._ofQt in the place of fromValue, by hand on 2026-12-22 (the ledger's P221): what only carries an object of Python is none here
+QtQml QJSEngine _q_j_s_engine EDITED asks QVariant._ofQt in the place of fromValue, by hand on 2026-12-22 (the ledger's P221): what only carries an object of Python is none here
+QtWidgets QLabel _q_label EDITED asks QVariant._ofQt in the place of fromValue, by hand on 2026-12-22 (the ledger's P221): what only carries an object of Python is none here
+QtCore QModelRoleData _q_model_role_data EDITED setData takes None and any object of Python, by hand on 2026-12-23 (the ledger's P221)
+QtNetwork QSslSocket _q_ssl_socket EDITED startServerEncryption is refused with no socket under it, by hand on 2026-12-23 (the ledger's P217)
+QtCore CuteHalves _cute_halves EDITED written whole by hand on 2026-12-23 (the ledger's P222), no class of Qt: a class of a program built on several classes of Qt
+occult HalfAddress _half_address EDITED written whole by hand on 2026-12-23 (the ledger's P222), no class of Qt: the address of an object with several halves, settled by the ritual's name
+occult RitualPlaces _ritual_places EDITED written whole by hand on 2026-12-23 (the ledger's P222), no class of Qt: reads off the name of a ritual which classes it takes
+QtCore CuteMixin _cute_mixin EDITED __half_classes__, _mainOrder, _mainClass, _halfClasses, _halfAs, _halfOn, _frontSide and _makeOfNothing new; _addressOf and its like, _addressAs, _findWritten, _createUglySide and _noteCreation know of the halves, by hand on 2026-12-23 (the ledger's P222)
+QtCore MetaCute _meta_cute EDITED CuteHalves in the place of _checkHalves, by hand on 2026-12-23 (the ledger's P222)
+QtCore CuteContainer _cute_container EDITED an item with several halves is held by the one of the class held, by hand on 2026-12-23 (the ledger's P222)
+QtCore Signal _signal EDITED the method list of Qt is that of the first half, by hand on 2026-12-23 (the ledger's P222)
+QtCore PostedEvents _posted_events EDITED the class of an event is that of the first half, by hand on 2026-12-23 (the ledger's P222)
+QtQml - _python_types EDITED the class of Qt of a class of a program is that of the first half, by hand on 2026-12-23 (the ledger's P222)
+QtCore QMetaType _q_meta_type EDITED the class of Qt of a class of a program is that of the first half, by hand on 2026-12-23 (the ledger's P222)
+occult Ugly _ugly EDITED call settles which half a ritual takes, by hand on 2026-12-23 (the ledger's P222); noteEnd, startTelling, haveTell, stopTelling, endByQt, endedAt and settleIn new, and takeLoose sweeps only when what it holds has doubled (the ledger's P223)
+occult Rituals _rituals EDITED callFrom settles which half a ritual takes, by hand on 2026-12-23 (the ledger's P222)
+QtGui - cute_text_objects EDITED written whole by hand on 2026-12-23 (the ledger's P222): objects a program draws inside a text
+QtGui QAbstractTextDocumentLayout _q_abstract_text_document_layout EDITED registerHandler, unregisterHandler and handlerForObject take and give an object of a class built on QObject and QTextObjectInterface, by hand on 2026-12-23 (the ledger's P222)
+occult IndexUgly _index_ugly EDITED written whole by hand on 2026-12-23 (the ledger's P223), no class of Qt: a QModelIndex knows when its model is gone
+occult SoughtUgly _sought_ugly EDITED reachFrom, stopSeeking and settleIn new, with the way of layout items, by hand on 2026-12-23 (the ledger's P223)
+QtCore CuteMixin _cute_mixin EDITED _takenOut, _takenList and _handedIn new, by hand on 2026-12-23 (the ledger's P223): items Qt hands to the caller for good, and items handed over in a list
+QtCore - cute_ends EDITED written whole by hand on 2026-12-23 (the ledger's P223): how Python is told of an end
+QtGui - cute_ends EDITED written whole by hand on 2026-12-23 (the ledger's P223): how Python is told of an end, and how an item Qt made is made to tell
+QtWidgets - cute_ends EDITED written whole by hand on 2026-12-23 (the ledger's P223): how Python is told of an end, and how an item Qt made is made to tell
+QtCore QModelIndex _q_model_index EDITED __ugly_class__, by hand on 2026-12-23 (the ledger's P223)
+QtCore QPersistentModelIndex _q_persistent_model_index EDITED __init__ refuses an index whose model is gone, by hand on 2026-12-23 (the ledger's P223)
+QtGui QStandardItem _q_standard_item EDITED _startStanding, and the functions that take items out or are handed a list of them, by hand on 2026-12-23 (the ledger's P223); __lt__ (P225)
+QtGui QStandardItemModel _q_standard_item_model EDITED the functions that take items out or are handed a list of them, by hand on 2026-12-23 (the ledger's P223)
+QtGui QUndoCommand _q_undo_command EDITED _startStanding, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsScene _q_graphics_scene EDITED addEllipse, addRect, addLine, addPath, addPolygon, addPixmap, addSimpleText and createItemGroup make items that tell of their end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QLayout _q_layout EDITED _foundItem and _takenItem new, asked by itemAt, takeAt, replaceWidget and removeItem, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QBoxLayout _q_box_layout EDITED itemAt and takeAt, as in QLayout, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QFormLayout _q_form_layout EDITED itemAt and takeAt, as in QLayout, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGridLayout _q_grid_layout EDITED itemAt, itemAtPosition and takeAt, as in QLayout, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QStackedLayout _q_stacked_layout EDITED itemAt and takeAt, as in QLayout, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QLayoutItem _q_layout_item EDITED __ugly_class__ and _startStanding, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QListWidget _q_list_widget EDITED takeItem by CuteMixin._takenOut, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QListWidgetItem _q_list_widget_item EDITED _startStanding, and clone by CuteMixin._takenOut, by hand on 2026-12-23 (the ledger's P223); __lt__ (P225)
+QtWidgets QTableWidget _q_table_widget EDITED takeItem and those of the headers give an item that is Python's, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QTableWidgetItem _q_table_widget_item EDITED _startStanding, and clone by CuteMixin._takenOut, by hand on 2026-12-23 (the ledger's P223); __lt__ (P225)
+QtWidgets QTreeWidget _q_tree_widget EDITED takeTopLevelItem, addTopLevelItems and insertTopLevelItems by the helpers of CuteMixin, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QTreeWidgetItem _q_tree_widget_item EDITED _startStanding, removeChild, and the others by the helpers of CuteMixin, by hand on 2026-12-23 (the ledger's P223); __lt__ (P225)
+QtCore QRunnable q_runnable EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtGui QStandardItem q_standard_item EDITED the destructor of the Cute++ class tells of the end, clone gives one of ours, and cuteTellsEnd, by hand on 2026-12-23 (the ledger's P223)
+QtGui QUndoCommand q_undo_command EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtGui QIconEngine q_icon_engine EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtGui QVulkanWindowRenderer q_vulkan_window_renderer EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtGui QAccessibleInterface q_accessible_interface EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtGui QAccessibleObject q_accessible_object EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtGui QAccessibleApplication q_accessible_application EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsItem q_graphics_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QAbstractGraphicsShapeItem q_abstract_graphics_shape_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsRectItem q_graphics_rect_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsEllipseItem q_graphics_ellipse_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsPathItem q_graphics_path_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsPolygonItem q_graphics_polygon_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsLineItem q_graphics_line_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsPixmapItem q_graphics_pixmap_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsSimpleTextItem q_graphics_simple_text_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsItemGroup q_graphics_item_group EDITED the destructor of the Cute++ class tells of the end, and ritual_cute_scene_create_item_group, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsLayoutItem q_graphics_layout_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsLayout q_graphics_layout EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsLinearLayout q_graphics_linear_layout EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsGridLayout q_graphics_grid_layout EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGraphicsAnchorLayout q_graphics_anchor_layout EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QLayoutItem q_layout_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QSpacerItem q_spacer_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QWidgetItem q_widget_item EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QWidgetItemV2 q_widget_item_v2 EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QListWidgetItem q_list_widget_item EDITED the destructor of the Cute++ class tells of the end, clone gives one of ours, and cuteTellsEnd, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QTableWidgetItem q_table_widget_item EDITED the destructor of the Cute++ class tells of the end, clone gives one of ours, and cuteTellsEnd, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QTreeWidgetItem q_tree_widget_item EDITED the destructor of the Cute++ class tells of the end, clone gives ones of ours by cuteCopy, and cuteTellsEnd, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QItemEditorCreatorBase q_item_editor_creator_base EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QItemEditorFactory q_item_editor_factory EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QGestureRecognizer q_gesture_recognizer EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QAccessibleWidget q_accessible_widget EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtWidgets QAccessibleWidgetV2 q_accessible_widget_v2 EDITED the destructor of the Cute++ class tells of the end, by hand on 2026-12-23 (the ledger's P223)
+QtCore QRegularExpressionMatchIterator _q_regular_expression_match_iterator EDITED __iter__ and __next__ new, by hand on 2026-12-23 (the ledger's P221)
+QtCore QDirIterator _q_dir_iterator EDITED __iter__ and __next__ new, by hand on 2026-12-23 (the ledger's P221)
+QtCore CuteHalves _cute_halves EDITED _findTurning, _turnForms and _isOwn new: what cutienator has between two classes of Qt is turned too, and a function CuteMixin has for its own working is that of the first half, by hand on 2026-12-23 (the ledger's P225)
+occult HalfAddress _half_address EDITED made without asking whether the first C++ object is there, and settled by what the ritual file declares, by hand on 2026-12-23 (the ledger's P225)
+occult RitualPlaces _ritual_places EDITED declaredAt new, by hand on 2026-12-23 (the ledger's P225)
+QtCore CuteMixin _cute_mixin EDITED _halfAs knows lists by their template, _findTaker takes an object of the program alone, _equalInQt asks for the class of Qt, NotImplemented of an operator leaves the call to Qt, by hand on 2026-12-23 (the ledger's P225)
+QtCore CuteContainer _cute_container EDITED _cuteOwning and _holdGiven new: a container Qt gave holds the cute objects of the addresses in it, by hand on 2026-12-23 (the ledger's P225)
+QtCore QList _q_list EDITED _walk new, and what is put in by its address is held, by hand on 2026-12-23 (the ledger's P225)
+QtCore PostedEvents _posted_events EDITED _eventSide new: the half that is the event, by hand on 2026-12-23 (the ledger's P225)
+QtCore QDataStream _q_data_stream EDITED _halfToStream new: the half Qt writes and reads, by hand on 2026-12-23 (the ledger's P225)
+QtCore Signal _signal EDITED _isByAddress new: a class of Qt nobody copies goes by its address, and None for no object, by hand on 2026-12-23 (the ledger's P225)
+QtCore - cute_slot_object EDITED ritual_cute_pointer_type new, by hand on 2026-12-23 (the ledger's P225)
+QtCore - cute_animation EDITED written whole by hand on 2026-12-23 (the ledger's P225): how an animation goes from one whole number to another
+QtCore QRunnable _q_runnable EDITED create has C++ tell of the end, by hand on 2026-12-23 (the ledger's P225)
+QtCore QRunnable q_runnable EDITED ritual_cute_runnable_create makes a runnable that tells of its end, by hand on 2026-12-23 (the ledger's P225)
+QtCore QCborArray _q_cbor_array EDITED pop_back and pop_front refuse an empty array, by hand on 2026-12-23 (the ledger's P225)
+QtCore QModelIndex _q_model_index EDITED __repr__ new, for one whose model is gone, by hand on 2026-12-23 (the ledger's P225)
+QtCore QDebug _q_debug EDITED _needModels new, asked by _streamBy, by hand on 2026-12-23 (the ledger's P225)
+QtCore QVariant _q_variant EDITED _findPointed and _needModel new, asked by value, convert and toPersistentModelIndex, by hand on 2026-12-23 (the ledger's P225)
+QtCore QItemSelection _q_item_selection EDITED contains, __init__ and select refuse an index whose model is gone, by hand on 2026-12-23 (the ledger's P225)
+QtCore QItemSelectionRange _q_item_selection_range EDITED contains and __init__ refuse an index whose model is gone, by hand on 2026-12-23 (the ledger's P225)
+QtGui QStandardItem q_standard_item EDITED operator< asks the program, and ritual_own of it, by hand on 2026-12-23 (the ledger's P225)
+QtWidgets QListWidgetItem q_list_widget_item EDITED operator< asks the program, and ritual_own of it, by hand on 2026-12-23 (the ledger's P225)
+QtWidgets QTableWidgetItem q_table_widget_item EDITED operator< asks the program, and ritual_own of it, by hand on 2026-12-23 (the ledger's P225)
+QtWidgets QTreeWidgetItem q_tree_widget_item EDITED operator< asks the program, and ritual_own of it, by hand on 2026-12-23 (the ledger's P225)
+QtWidgets QTableWidget _q_table_widget EDITED setItem and those of the two headers leave an item for a place that is not there to the program, by hand on 2026-12-23 (the ledger's P225)
+QtWidgets QGraphicsItem _q_graphics_item EDITED _cuteAnew knows an item whose destructor runs, by hand on 2026-12-23 (the ledger's P223)
+QtCore LentMemory _lent_memory EDITED written whole by hand on 2026-12-23 (the ledger's P226), no class of Qt: memory Qt lends for a while, as a memoryview released before Qt takes it away
+QtCore QFileDevice _q_file_device EDITED map by LentMemory, unmap takes the view it gave, close and _endMapped (in the place of _holdMappedFile) release them, by hand on 2026-12-23 (the ledger's P226)
+QtCore QFile _q_file EDITED remove, rename and moveToTrash release the views of the file first, by hand on 2026-12-23 (the ledger's P226)
+QtCore QSharedMemory _q_shared_memory EDITED data and constData give a memoryview, _lendMemory and _endMemory new, create and attach note whether it may be written, detach, setKey and setNativeKey release the views, by hand on 2026-12-23 (the ledger's P226)
+QtCore QResource _q_resource EDITED data gives the bytes, by hand on 2026-12-23 (the ledger's P226)
+QtMultimedia QVideoFrame _q_video_frame EDITED bits gives a memoryview, map and unmap count how often a frame is mapped, _placeOf new, by hand on 2026-12-23 (the ledger's P226)

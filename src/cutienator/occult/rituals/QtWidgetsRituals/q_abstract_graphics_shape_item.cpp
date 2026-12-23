@@ -121,10 +121,14 @@ typedef void (*CuteQAbstractGraphicsShapeItemCall33)(const void *, int, const QV
 #if QT_CONFIG(graphicsview)
 typedef const QVariant * (*CuteQAbstractGraphicsShapeItemCall34)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQAbstractGraphicsShapeItem : public QAbstractGraphicsShapeItem {
 public:
   using QAbstractGraphicsShapeItem::QAbstractGraphicsShapeItem;
   void *taken[35] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQAbstractGraphicsShapeItem() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)

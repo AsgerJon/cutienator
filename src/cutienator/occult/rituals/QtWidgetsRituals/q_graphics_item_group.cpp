@@ -4,6 +4,7 @@
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 #include <QtWidgets/qgraphicsitem.h>
+#include <QtWidgets/qgraphicsscene.h>
 #include <QtCore/qrect.h>
 #include <QtGui/qpainterpath.h>
 #include <QtCore/qpoint.h>
@@ -119,10 +120,14 @@ typedef void (*CuteQGraphicsItemGroupCall33)(const void *, int, const QVariant *
 #if QT_CONFIG(graphicsview)
 typedef const QVariant * (*CuteQGraphicsItemGroupCall34)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQGraphicsItemGroup : public QGraphicsItemGroup {
 public:
   using QGraphicsItemGroup::QGraphicsItemGroup;
   void *taken[35] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQGraphicsItemGroup() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -941,6 +946,47 @@ int ritual_own_ZNK18QGraphicsItemGroup4typeEv(
     const QGraphicsItemGroup *self) {
   return self->QGraphicsItemGroup::type();
 }
+
+//  QGraphicsItemGroup *QGraphicsScene::createItemGroup(const
+//      QList<QGraphicsItem *> &items), as Qt does it, by hand on 2026-12-23
+//  (the ledger's P223): the group is of the Cute++ class, and tells of its end.
+extern "C" Q_DECL_EXPORT
+QGraphicsItemGroup *ritual_cute_scene_create_item_group(
+    QGraphicsScene *self,
+    const QList<QGraphicsItem *> *items) {
+  //  The items above the first, and the nearest of them that every other one
+  //  is in as well.
+  QList<QGraphicsItem *> above;
+  qsizetype n = 0;
+  if (!items->isEmpty()) {
+    QGraphicsItem *each = items->at(n++);
+    while (each && (each = each->parentItem()))
+      above.append(each);
+  }
+  QGraphicsItem *common = nullptr;
+  while (!above.isEmpty() && n < items->size()) {
+    qsizetype place = -1;
+    QGraphicsItem *each = items->at(n++);
+    while (each && place == -1) {
+      place = above.indexOf(each);
+      each = each->parentItem();
+    }
+    if (place == -1) {
+      common = nullptr;
+      break;
+    }
+    common = above.at(place);
+  }
+  auto *group = new CuteQGraphicsItemGroup(common);
+  if (!common)
+    self->addItem(group);
+  for (QGraphicsItem *item : *items) {
+    if (item)
+      group->addToGroup(item);
+  }
+  return group;
+}
+
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DInput/qkeyevent.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DInput/qkeyevent.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_input_key_event, written by hand on 2026-12-22 and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <Qt3DInput/qkeyevent.h>
 #include <QtCore/qstring.h>
@@ -274,6 +276,18 @@ Qt3DInput::QKeyEvent *ritual_ZN9Qt3DInput9QKeyEventC1EN6QEvent4TypeEi6QFlagsIN2Q
       *text,
       autorep,
       count);
+}
+
+//  Qt3DInput::QKeyEvent::QKeyEvent(const ::QKeyEvent &ke), written by hand
+//  on 2026-12-22 (the ledger's P208), as 'ritual_cute_input_mouse_event' of
+//  QMouseEvent: inside the namespace Qt3DInput the name QKeyEvent is the
+//  class itself, and Qt's header means the event of QtGui, of the global
+//  namespace, by 'QT_PREPEND_NAMESPACE(QKeyEvent)'. Here it is written
+//  '::QKeyEvent'. Qt's constructor keeps a copy of the event (its
+//  'clone()'), so Python keeps its own.
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QKeyEvent *ritual_cute_input_key_event(const ::QKeyEvent *ke) {
+  return new CuteQt3DInput_QKeyEvent(*ke);
 }
 
 //  Qt3DInput::QKeyEvent::~QKeyEvent()

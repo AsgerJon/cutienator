@@ -8,8 +8,9 @@ QGridLayout binding of the Qt C++
 #  'rowStretch', 'columnStretch', 'rowMinimumHeight', 'columnMinimumWidth',
 #  'setRowStretch', 'setColumnStretch', 'setRowMinimumHeight',
 #  'setColumnMinimumWidth', 'setDefaultPositioning', 'addWidget',
-#  'addLayout', 'addItem', written by hand on 2026-12-18 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'addLayout', 'addItem', written by hand on 2026-12-18, and 'itemAt',
+#  'itemAtPosition', 'takeAt', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -533,7 +534,7 @@ class QGridLayout(QLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QGridLayout6itemAtEi'
     address = self.uglySide.call(ritual, index)
-    return QLayoutItem._cuteAt(address)
+    return self._foundItem(QLayoutItem._cuteAt(address))
 
   @overload(int, int)
   def itemAtPosition(self, row: int, column: int) -> Optional[QLayoutItem]:
@@ -563,7 +564,7 @@ class QGridLayout(QLayout):
     address = self.uglySide.call(
         'ritual_ZNK11QGridLayout14itemAtPositionEii', row, column,
     )
-    return QLayoutItem._cuteAt(address)
+    return self._foundItem(QLayoutItem._cuteAt(address))
 
   def count(self) -> int:
     """
@@ -1220,7 +1221,7 @@ class QGridLayout(QLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QGridLayout6takeAtEi'
     address = self.uglySide.call(ritual, index)
-    return QLayoutItem._cuteAt(address)
+    return self._takenItem(QLayoutItem._cuteAt(address))
 
   @overload(QLayoutItem, int, int)
   @overload(NoneType, int, int)

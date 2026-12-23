@@ -19,6 +19,7 @@ from ..occult import Rituals
 
 from . import BytesLike, DoorNumber, CuteFlags, CuteJoin, CuteNum
 from . import CuteLoadHook, ReadSpace
+from ._program_tr import ProgramTr
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Sequence
@@ -35,7 +36,8 @@ class CuteSpace(ReadSpace, ABCSpace):
   It is worktoy's 'ABCSpace' with two things added: every overloaded
   name of the class gets a door, the function its dispatcher calls when no
   signature takes a call as it is written; and a form that takes a
-  QByteArray takes Python's bytes as well, see 'addOverload'.
+  QByteArray, a QByteArrayView or a QCborValue takes Python's bytes as well,
+  see 'addOverload'.
 
   You never make one and seldom meet one. 'MetaCute.__prepare__' makes
   it, the class body runs in it, and it stays with the class:
@@ -95,6 +97,12 @@ class CuteSpace(ReadSpace, ABCSpace):
   that conversion is the very call tried already, it is not tried
   again: a function that refused the call would run twice.
 
+  An operator has a fallback of its own, '@overload.fallback', which tells
+  Python to ask the other side. At '+', '-', '*', '/', '%', at '|', '&',
+  '^' and at '<', '>', '<=', '>=' a door stands before it, and tries there
+  what C++ converts unasked, as in 'QPointF(1, 2) + QPoint(3, 4)'. '==' and
+  '!=' convert nothing; see '_createOperatorDoor'.
+
   What to expect
   --------------
 
@@ -103,7 +111,8 @@ class CuteSpace(ReadSpace, ABCSpace):
     file, as in any class of worktoy.
   - A name that holds an overload, in the body or in a class the body
     is built on, has a door, unless the class or a class it is built on
-    declares a fallback of its own with '@overload.fallback'.
+    declares a fallback of its own with '@overload.fallback'. The operators
+    named above have one before that fallback.
   - A call the door cannot place either is refused with
     'DispatchException', naming the call as it was written, members and
     all. A try that no signature takes comes back to the door with the
@@ -144,6 +153,17 @@ class CuteSpace(ReadSpace, ABCSpace):
   #  The overloaded names that have a form for Python's bytes; see
   #  'addOverload'.
   __bytes_names__: Optional[set] = None
+
+  #  The operators at which a door stands before the fallback the class
+  #  declares: those of arithmetic and '|', '&' and '^', for this object on
+  #  the left, on the right and changed itself, and those of order. See
+  #  '_createOperatorDoor'.
+  __converting_operators__ = (
+      *('__%s%s__' % (side, name) for side in ('', 'r', 'i')
+        for name in ('add', 'sub', 'mul', 'truediv', 'mod', 'or', 'and',
+                     'xor')),
+      '__lt__', '__gt__', '__le__', '__ge__',
+  )
 
   #  Public Variables
 
@@ -348,6 +368,41 @@ class CuteSpace(ReadSpace, ABCSpace):
       raise DispatchException(dispatcher, given, kwargs)
 
     return door
+
+  def _createOperatorDoor(self, name: str, fallback: Callable) -> Callable:
+    """
+    Makes the function the dispatcher of an operator calls when no signature
+    takes what stands on the other side: it hands the operator what C++
+    makes of that by itself, as a QMarginsF of a QMargins in 'QRectF() +
+    QMargins()', see 'findImplicit', or else calls the fallback the class
+    declares, by which Python asks the other side.
+
+    A member of an enumerating class is never made its number here, as it is
+    for a function: 'point * Qt.AlignmentFlag.AlignLeft' is refused.
+
+    Parameters
+    ----------
+
+    name : str
+      The operator, as '__add__'.
+
+    fallback : Callable
+      The fallback declared, which gives NotImplemented.
+    """
+    space = self
+
+    @functools.wraps(fallback)
+    def operate(receiver: Any, *given: Any) -> Any:
+      owner = space.getCuteClass()
+      CuteSpace.makeLateClasses(owner, name)
+      dispatcher = owner.__dict__[name]
+      converted = CuteSpace.findImplicit(dispatcher, given)
+      if converted is None or any(
+          isinstance(one, DoorNumber) for one in converted):
+        return fallback(receiver, *given)
+      return dispatcher.__get__(receiver, owner)(*converted)
+
+    return operate
 
   @staticmethod
   def _getTries() -> List[Tuple[Any, ...]]:
@@ -588,9 +643,9 @@ class CuteSpace(ReadSpace, ABCSpace):
   def _findBytesLike(self, taken: Any) -> Any:
     """
     Gives the type that takes Python's bytes in the place of a type of a
-    signature that stands for QByteArray or QByteArrayView: the class
-    itself, the placeholder of 'WAIT' until it is made, or 'THIS' in the
-    body of the one or the other. None for any other type.
+    signature that stands for QByteArray, QByteArrayView or QCborValue: the
+    class itself, the placeholder of 'WAIT' until it is made, or 'THIS' in
+    the body of one of them. None for any other type.
     """
     name = getattr(taken, '__name__', None)
     if taken is THIS:
@@ -674,7 +729,8 @@ class CuteSpace(ReadSpace, ABCSpace):
     flags or a join of them is swapped for its number, 'DoorNumber', at
     each position whose type takes the number and not the member, and
     kept as it is at the others; bytes, and a QByteArray, are text where
-    a signature takes text; see '_fitImplicit'.
+    a signature takes text and no signature takes the call with bytes left
+    bytes; see '_fitImplicit'.
 
     Parameters
     ----------
@@ -685,24 +741,32 @@ class CuteSpace(ReadSpace, ABCSpace):
     given : Tuple
       The arguments, as the call wrote them.
     """
-    for signature in dispatcher._getDeclaredSigs():
-      types = tuple(signature)
-      if len(types) != len(given):
-        continue
-      made, changed = [], False
-      for wanted, arg in zip(types, given):
-        fitting = CuteSpace._fitImplicit(wanted, arg)
-        if fitting is None:
-          break
-        made.append(fitting[0])
-        changed = changed or fitting[1]
-      else:
-        if changed:
-          return made
+    hasBytes = any(BytesLike.isBytes(arg) or BytesLike._isOf(
+        type(arg), ('QByteArray',)) for arg in given)
+    for asText in (False, True) if hasBytes else (False,):
+      for signature in dispatcher._getDeclaredSigs():
+        types = tuple(signature)
+        if len(types) != len(given):
+          continue
+        made, changed = [], False
+        for wanted, arg in zip(types, given):
+          fitting = CuteSpace._fitImplicit(wanted, arg, asText)
+          if fitting is None:
+            break
+          made.append(fitting[0])
+          changed = changed or fitting[1]
+        else:
+          if changed:
+            return made
     return None
 
   @staticmethod
-  def _fitImplicit(wanted: Any, arg: Any) -> Optional[Tuple[Any, bool]]:
+  def _fitImplicit(
+      wanted: Any,
+      arg: Any,
+      asText: bool = True,
+      asCarried: bool = True,
+  ) -> Optional[Tuple[Any, bool]]:
     """
     Gives what an argument is where a signature takes a type, and
     whether it was made anew, or None when it does not fit: itself when
@@ -712,11 +776,21 @@ class CuteSpace(ReadSpace, ABCSpace):
     member of an enum, a value of flags or a join of them, its number,
     'DoorNumber', when the type takes that number, as 'int' does.
 
+    What is taken as a QVariant may be any object of Python: one Qt has no
+    QVariant of is carried in one as it is, once nothing else fits, unless
+    'asCarried' is False, as for the items of a list or a map; see
+    '__carry_as__' of QVariant.
+
+    A list, a set or a map of Python fits one of Qt where C++ would make
+    each of its items one the container holds; see '__convert_as__' of
+    'CuteContainer'.
+
     So a member is swapped for its number only where the signature
     takes a number and not the member: in 'headerData(0, Horizontal,
     DisplayRole)' the role is swapped and 'Horizontal' is handed in as
     it is, to the parameter of its own enum, which refuses a number
-    that came off a member.
+    that came off a member. Bytes, and a QByteArray, are made text where
+    text is taken, unless 'asText' is False.
     """
     if isinstance(arg, wanted):
       return arg, False
@@ -730,11 +804,19 @@ class CuteSpace(ReadSpace, ABCSpace):
     sources = wanted.__dict__.get('__implicit_from__', ())
     if CuteSpace._isImplicitSource(arg, sources):
       return wanted(arg), True
+    convert = getattr(wanted, '__convert_as__', None)
+    if convert is not None:
+      value = convert(arg)
+      return None if value is NotImplemented else (value, True)
     if wanted is str:
-      text = CuteSpace._textOf(arg)
+      text = CuteSpace._textOf(arg) if asText else None
       return None if text is None else (text, True)
     if not isinstance(arg, (CuteNum, CuteFlags, CuteJoin)):
-      return None
+      #  A QVariant holds any object, where nothing else fits.
+      carry = getattr(wanted, '__carry_as__', None)
+      if carry is None or not asCarried:
+        return None
+      return carry(arg), True
     number = DoorNumber(arg.value)
     if isinstance(number, wanted) or wanted is float:
       return number, True
@@ -801,6 +883,18 @@ class CuteSpace(ReadSpace, ABCSpace):
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _definesPlainly(cls: type, name: str) -> bool:
+    """
+    Says whether a class holds at a name what hides the overloads behind it,
+    as worktoy asks where it gathers those a class inherits. A 'ProgramTr'
+    hides none: it stands where worktoy put a dispatcher, and a class of a
+    program may add a form to the 'tr' of Qt. Written by hand on 2026-12-22.
+    """
+    if isinstance(vars(cls).get(name), ProgramTr):
+      return False
+    return ABCSpace._definesPlainly(cls, name)
+
   def _getInheritedSpaces(self, name: str) -> List[Any]:
     """
     Gives the namespaces of the classes this one inherits overloads of
@@ -842,8 +936,10 @@ class CuteSpace(ReadSpace, ABCSpace):
   def addOverload(self, name: str, sig: Any, func: Callable) -> None:
     """
     Takes one form of an overloaded name, as worktoy does, and puts
-    beside a form that names QByteArray or QByteArrayView a second one,
-    in which Python's bytes stand there as well; see 'BytesLike'. worktoy
+    beside a form that names QByteArray, QByteArrayView or QCborValue a
+    second one, in which Python's bytes stand there as well; see
+    'BytesLike'. '==' and '!=' make no QCborValue of bytes, as they make
+    none of a number. worktoy
     takes a form whose types a call has before it converts anything, so
     the second form takes bytes before one for text does, to which
     worktoy would convert them. It stands after every form the class body
@@ -869,8 +965,10 @@ class CuteSpace(ReadSpace, ABCSpace):
     places = {}  # type: Dict[int, Any]
     for place, each in enumerate(types):
       stands = self._findBytesLike(each)
-      if stands is not None:
-        places[place] = stands
+      if stands is None or name in ('__eq__', '__ne__') and (
+          stands is BytesLike.typeFor('QCborValue')):
+        continue
+      places[place] = stands
     if places and not isinstance(func, abstract):
       self._addBytesForm(name, types, func, places)
     if name in (self.__bytes_names__ or ()):
@@ -916,11 +1014,14 @@ class CuteSpace(ReadSpace, ABCSpace):
     -------
 
     Optional[Callable]
-      The declared fallback, or the door, or None for a name with
+      The declared fallback, for some operators behind a door of its own,
+      see '_createOperatorDoor'; or the door, or None for a name with
       nothing on record.
     """
     fallback = ABCSpace.collectFallback(self, name)
     if fallback is not None:
+      if name in self.__converting_operators__:
+        return self._createOperatorDoor(name, fallback)
       return fallback
     registries = (
       self.collectOverloads(name),

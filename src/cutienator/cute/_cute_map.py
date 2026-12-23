@@ -424,11 +424,18 @@ class CuteMap(CuteContainer):
       for anything else, and for a dict with a key or a value the template
       class does not hold, a number too large for its type among them.
     """
+    return cls._makeOfPython(value, True)
+
+  @classmethod
+  def _makeOfPython(cls, value: Any, asItIs: bool) -> Any:
+    """Makes a map of the specialization of one of Python, each item as it
+    is or converted as C++ does; 'NotImplemented' where it cannot be. See
+    '__cast_as__' and '__convert_as__'."""
     if cls.__value_name__ is None or not isinstance(
         value, (dict, list, tuple)):
       return NotImplemented
     try:
-      return cls(value)
+      return cls._takeAsItIs(value) if asItIs else cls(value)
     except (TypeError, OverflowError):
       return NotImplemented
 
@@ -783,10 +790,13 @@ class CuteMap(CuteContainer):
   def _fitSide(self, side: str, given: Any) -> Any:
     """Gives the QByteArray Python's bytes stand for as a key or a value,
     as 'side' says, where the map holds those there, a plain value as a
-    QVariant where it holds QVariant, and anything else as it is; see
-    '_fitPlain'. The caller keeps it until Qt has copied it."""
+    QVariant where it holds QVariant, what C++ makes of anything else by
+    itself, and else what was given; see '_fitPlain' and '_convertItem'.
+    The caller keeps it until Qt has copied it."""
     kind = self._getMadeSpecialization()
-    return self._fitPlain(getattr(kind, '__%s_class__' % side), given)
+    wanted = getattr(kind, '__%s_class__' % side)
+    return self._convertItem(getattr(kind, '__%s_crossing__' % side),
+                             wanted, self._fitPlain(wanted, given))
 
   def _handSide(self, side: str, given: Any, kept: bool = True) -> Any:
     """

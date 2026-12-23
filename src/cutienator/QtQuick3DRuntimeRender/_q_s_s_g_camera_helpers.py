@@ -66,16 +66,22 @@ class QSSGCameraHelpers(CuteMixin, metaclass=MetaCute):
       extension.
 
     globalTransform : Optional[QMatrix4x4]
-      Where to have the camera be instead of where it is. May be left out, as
-      in Qt.
+      Where the camera is in the scene, or is to be. May be left out, as in
+      Qt, which then takes the place of the camera in the node it is in, and
+      not in the scene, against its own words: for a camera inside a node
+      that is moved, turned or scaled, hand over the property of its object,
+      'camera.property('sceneTransform').value()'.
 
     Returns
     -------
 
     QMatrix4x4
       What brings a place of the scene to where the camera shows it. Multiply
-      it with 'QRhi.clipSpaceCorrMatrix()' before it goes to a shader. An
-      identity for 'QSSGCameraId.Invalid'.
+      it with 'QRhi.clipSpaceCorrMatrix()' before it goes to a shader. Qt
+      works out how a camera shows depth and width as it draws the scene with
+      it, or in 'QSSGRenderHelpers.commit' of a preparation with it: for any
+      other camera the matrix says where a place is from the camera, and no
+      more. An identity for 'QSSGCameraId.Invalid'.
 
     Raises
     ------

@@ -5,7 +5,9 @@ QPersistentModelIndex binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'data', written by hand on 2026-12-07 and kept by hand; see
+#  'data', written by hand on 2026-12-07, and 'internalPointer',
+#  'constInternalPointer', written by hand on 2026-12-22, and '__init__',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -16,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, IndexObjects, MetaCute, WAIT
 from ..occult import Rituals
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -24,7 +26,7 @@ NoneType = type(None)
 from . import Qt, QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from . import QAbstractItemModel, QDebug, QModelIndex, QModelRoleDataSpan
   from . import QVariant
@@ -166,7 +168,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #  int QPersistentModelIndex::column() const
     return self.uglySide.call('ritual_ZNK21QPersistentModelIndex6columnEv')
 
-  def internalPointer(self) -> Optional[int]:
+  def internalPointer(self) -> Any:
     """
     Calls Qt's 'void *QPersistentModelIndex::internalPointer() const'.
 
@@ -176,16 +178,17 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'void *', as a number; None when Qt gave
-      back no address.
+    Any
+      The object the model made the index with; see 'createIndex' of
+      QAbstractItemModel. The address, a number, for what is no object of
+      Python, or is gone; None where there is none.
     """
     #  void *QPersistentModelIndex::internalPointer() const
-    return self.uglySide.call(
+    return IndexObjects.find(self.uglySide.call(
         'ritual_ZNK21QPersistentModelIndex15internalPointerEv',
-    )
+    ))
 
-  def constInternalPointer(self) -> Optional[int]:
+  def constInternalPointer(self) -> Any:
     """
     Calls Qt's 'const void *QPersistentModelIndex::constInternalPointer()
     const'.
@@ -196,14 +199,15 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const void *', as a number; None when Qt
-      gave back no address.
+    Any
+      The object the model made the index with; see 'createIndex' of
+      QAbstractItemModel. The address, a number, for what is no object of
+      Python, or is gone; None where there is none.
     """
     #  const void *QPersistentModelIndex::constInternalPointer() const
-    return self.uglySide.call(
+    return IndexObjects.find(self.uglySide.call(
         'ritual_ZNK21QPersistentModelIndex20constInternalPointerEv',
-    )
+    ))
 
   def internalId(self) -> int:
     """
@@ -813,8 +817,16 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      The model of the index is gone.
     """
     #  QPersistentModelIndex::QPersistentModelIndex(const QModelIndex &index)
+    #  Qt reads the model of the index (2026-12-23, the ledger's P223).
+    index.uglySide.needModel()
     self._noteCreation(QPersistentModelIndex, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QPersistentModelIndexC1ERK11QModelIndex',
         self._valueOf(index),

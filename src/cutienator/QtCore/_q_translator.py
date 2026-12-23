@@ -5,8 +5,9 @@ QTranslator binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qtranslator.h, Qt 6.12.0. Changes made here are lost, save 'load',
-#  written by hand on 2026-12-15 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-15, and '_handTranslation',
+#  '__virtual_turns__', '__doc__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -15,7 +16,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
-from ..occult import Rituals
+from ..occult import NoText, Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -75,6 +76,11 @@ class QTranslator(QObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTranslator.
+  - A class of a program that writes 'translate' gives '', None, or what
+    'super().translate(...)' gave for a text it does not know, where it has
+    no translation: Qt then asks the next translator, and shows the text as
+    it is where none has one. Written by hand on 2026-12-22: an empty text
+    was a translation, and hid every text the program did not know.
   - Qt tells when it has removed the C++ QTranslator. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
@@ -145,6 +151,10 @@ class QTranslator(QObject):
   #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTranslator'
+
+  #  What Qt calls in the place of the 'translate' a class of a program
+  #  writes; see there.
+  __virtual_turns__ = {'translate': '_handTranslation'}
 
   #  The functions Qt calls itself that QTranslator is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
@@ -348,6 +358,23 @@ class QTranslator(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _handTranslation(
+      self,
+      context: Optional[str],
+      sourceText: Optional[str],
+      disambiguation: Optional[str],
+      n: int,
+  ) -> str:
+    """
+    What Qt calls where a class of a program writes 'translate': gives Qt
+    what that gives, and no text at all for an empty one or for None. Python
+    has one empty text, and Qt two: 'QString()' says that this translator has
+    no translation, and any other text is one. Written by hand on 2026-12-22
+    (the ledger's P216).
+    """
+    found = self.translate(context, sourceText, disambiguation, n)
+    return NoText() if found is None or found == '' else found
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,6 +18,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ._scene_ids import wholeNumber
 
 
 
@@ -84,7 +85,8 @@ class QSSGLightmapperOptions(CuteMixin, metaclass=MetaCute):
   def _getOpacityThreshold(self) -> float:
     """
     Reads Qt's data member 'float QSSGLightmapperOptions::opacityThreshold':
-    how opaque a surface has to be to be baked.
+    how opaque a surface has to be to stop light and throw a shadow. One
+    below it is baked all the same.
     """
     #  reads the data member float QSSGLightmapperOptions::opacityThreshold
     return self.uglySide.call(
@@ -261,12 +263,11 @@ class QSSGLightmapperOptions(CuteMixin, metaclass=MetaCute):
     Writes Qt's data member 'int
     QSSGLightmapperOptions::indirectLightSamples'.
     """
-    if isinstance(value, bool) or not isinstance(value, int):
-      raise TypeException('indirectLightSamples', value, int)
     #  writes the data member int
     #      QSSGLightmapperOptions::indirectLightSamples
     self.uglySide.call(
-        'ritual_cute_lightmapper_options_set_whole', 0, value)
+        'ritual_cute_lightmapper_options_set_whole', 0,
+        wholeNumber('indirectLightSamples', value))
 
   @indirectLightWorkgroupSize.SET
   def _setIndirectLightWorkgroupSize(self, value: int) -> None:
@@ -274,12 +275,11 @@ class QSSGLightmapperOptions(CuteMixin, metaclass=MetaCute):
     Writes Qt's data member 'int
     QSSGLightmapperOptions::indirectLightWorkgroupSize'.
     """
-    if isinstance(value, bool) or not isinstance(value, int):
-      raise TypeException('indirectLightWorkgroupSize', value, int)
     #  writes the data member int
     #      QSSGLightmapperOptions::indirectLightWorkgroupSize
     self.uglySide.call(
-        'ritual_cute_lightmapper_options_set_whole', 1, value)
+        'ritual_cute_lightmapper_options_set_whole', 1,
+        wholeNumber('indirectLightWorkgroupSize', value))
 
   @indirectLightBounces.SET
   def _setIndirectLightBounces(self, value: int) -> None:
@@ -287,12 +287,11 @@ class QSSGLightmapperOptions(CuteMixin, metaclass=MetaCute):
     Writes Qt's data member 'int
     QSSGLightmapperOptions::indirectLightBounces'.
     """
-    if isinstance(value, bool) or not isinstance(value, int):
-      raise TypeException('indirectLightBounces', value, int)
     #  writes the data member int
     #      QSSGLightmapperOptions::indirectLightBounces
     self.uglySide.call(
-        'ritual_cute_lightmapper_options_set_whole', 2, value)
+        'ritual_cute_lightmapper_options_set_whole', 2,
+        wholeNumber('indirectLightBounces', value))
 
   @useAdaptiveBias.SET
   def _setUseAdaptiveBias(self, value: bool) -> None:

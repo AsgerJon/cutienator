@@ -1,10 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgimagenode.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgimagenode.h, Qt 6.12.0. Edited by hand on 2026-12-22 (the
+//  ledger's P215): the Cute++ class tells Python of its end.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgimagenode.h>
 #include <QtCore/qrect.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  Tells Python that an object of the scene graph goes; written by hand in
+//  cute_scene_ends.cpp.
+void cuteSceneEndOf(QSGBasicGeometryNode *node);
 
 //  A QSGImageNode that Python can take functions over in. Every QSGImageNode
 //  Python makes is one. Each function below asks the Python
@@ -31,6 +36,7 @@ class CuteQSGImageNode : public QSGImageNode {
 public:
   using QSGImageNode::QSGImageNode;
   void *taken[18] = {};
+  ~CuteQSGImageNode() override { cuteSceneEndOf(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN12QSGImageNode7setRectERK6QRectF")) {

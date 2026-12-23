@@ -9,8 +9,10 @@ QStandardItemModel binding of the Qt C++
 #  'setSortRole', written by hand on 2026-12-07, and 'insertRows',
 #  'insertColumns', 'removeRows', 'removeColumns', '__init__', 'setRowCount',
 #  'setColumnCount', 'setHorizontalHeaderItem', 'setVerticalHeaderItem',
-#  'setItem', written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'setItem', written by hand on 2026-12-18, and 'takeItem', 'takeRow',
+#  'takeColumn', 'takeHorizontalHeaderItem', 'takeVerticalHeaderItem',
+#  'appendRow', 'insertRow', 'appendColumn', 'insertColumn', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1842,6 +1844,7 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  void QStandardItemModel::appendRow(const QList<QStandardItem *>
     #      &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel9appendRowERK5QListIP13QStandardItemE',
         self._valueOf(items),
@@ -1887,6 +1890,7 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  void QStandardItemModel::appendColumn(const QList<QStandardItem *>
     #      &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel12appendColumnERK5QListIP13QStandardI'
         'temE',
@@ -1914,6 +1918,7 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  void QStandardItemModel::insertRow(int row, const QList<QStandardItem
     #      *> &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel9insertRowEiRK5QListIP13QStandardItem'
         'E',
@@ -2000,6 +2005,7 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  void QStandardItemModel::insertColumn(int column, const
     #      QList<QStandardItem *> &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel12insertColumnEiRK5QListIP13QStandard'
         'ItemE',
@@ -2071,7 +2077,7 @@ class QStandardItemModel(QAbstractItemModel):
         'ritual_ZN18QStandardItemModel8takeItemEii', row, column,
     )
     from . import QStandardItem
-    return QStandardItem._cuteAt(address)
+    return self._takenOut(address, QStandardItem)
 
   @overload(int)
   def takeRow(self, row: int) -> QList[QStandardItem]:
@@ -2097,7 +2103,7 @@ class QStandardItemModel(QAbstractItemModel):
         'ritual_ZN18QStandardItemModel7takeRowEi', row,
     )
     from . import QStandardItem
-    return QList[QStandardItem]._cuteOwning(address)
+    return self._takenList(address, QList[QStandardItem], QStandardItem)
 
   @overload(int)
   def takeColumn(self, column: int) -> QList[QStandardItem]:
@@ -2124,7 +2130,7 @@ class QStandardItemModel(QAbstractItemModel):
         'ritual_ZN18QStandardItemModel10takeColumnEi', column,
     )
     from . import QStandardItem
-    return QList[QStandardItem]._cuteOwning(address)
+    return self._takenList(address, QList[QStandardItem], QStandardItem)
 
   @overload(int)
   def takeHorizontalHeaderItem(self, column: int) -> Optional[QStandardItem]:
@@ -2154,7 +2160,7 @@ class QStandardItemModel(QAbstractItemModel):
         'ritual_ZN18QStandardItemModel24takeHorizontalHeaderItemEi', column,
     )
     from . import QStandardItem
-    return QStandardItem._cuteAt(address)
+    return self._takenOut(address, QStandardItem)
 
   @overload(int)
   def takeVerticalHeaderItem(self, row: int) -> Optional[QStandardItem]:
@@ -2183,7 +2189,7 @@ class QStandardItemModel(QAbstractItemModel):
         'ritual_ZN18QStandardItemModel22takeVerticalHeaderItemEi', row,
     )
     from . import QStandardItem
-    return QStandardItem._cuteAt(address)
+    return self._takenOut(address, QStandardItem)
 
   @overload(QMimeData, Qt.DropAction, int, int, QModelIndex)
   @overload(NoneType, Qt.DropAction, int, int, QModelIndex)

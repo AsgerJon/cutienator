@@ -9,8 +9,9 @@ QDataStream binding of the Qt C++
 #  written by hand on 2026-12-12 (the first again on 2026-12-16 and
 #  2026-12-17), 'setDevice', '__init__', written by hand on 2026-12-15, and
 #  '__rshift__', '_findStreamed', '_loadInto', written by hand on 2026-12-17,
-#  and 'readRawData', written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  and 'readRawData', written by hand on 2026-12-18, and '__rshift__',
+#  written by hand on 2026-12-22, and 'readRawData', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -605,7 +606,12 @@ class QDataStream(QIODeviceBase):
       The object is a picture a QPainter is at work on. C++ ends the program
       at the painter's next line then.
     """
+    target = self._halfToStream(target)
     metaType = self._findStreamed(type(target))
+    if metaType is None and isinstance(target, CuteMixin) and hasattr(
+        type(target), '__rrshift__'):
+      #  A class that reads itself, as QWebEngineHistory: Python asks it.
+      return NotImplemented
     if metaType is None or not isinstance(target, CuteMixin):
       infoSpec = """A QDataStream cannot fill a '%s': name the type for a new
       value, as 'number = stream >> quint16', or give an object of a class of
@@ -827,7 +833,8 @@ class QDataStream(QIODeviceBase):
     """
     if len(args) != 1:
       return NotImplemented
-    value, cls = args[0], type(args[0])
+    value = self._halfToStream(args[0])
+    cls = type(value)
     from ..cute import CuteFlags, CuteNum
     from ..cute._signal import ENUMS
     if issubclass(cls, CuteFlags):
@@ -853,6 +860,17 @@ class QDataStream(QIODeviceBase):
         self._lentAddressOf(self), address,
     )
     return self
+
+  @staticmethod
+  def _halfToStream(value: Any) -> Any:
+    """Gives the half of an object of a class with several that Qt writes
+    into a QDataStream; see 'CuteHalves'. Any other value is given back as it
+    is. Written by hand on 2026-12-23 (the ledger's P222)."""
+    if isinstance(value, CuteMixin):
+      for one in type(value).__half_classes__ or ():
+        if QDataStream._findStreamed(one) is not None:
+          return value._halfOn(one)
+    return value
 
   @staticmethod
   def _findStreamed(cls: type) -> Optional[QMetaType]:
@@ -1034,9 +1052,9 @@ class QDataStream(QIODeviceBase):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least 'len'
       bytes: Qt writes up to so many there without a look, and a smaller one
-      is refused. Qt is handed where it begins. An int is taken as an address
-      and passed on as it is, as in C++. None is refused where 'len' is above
-      0.
+      is refused. Qt is handed where it begins. An int is refused with
+      TypeError: Qt would write at whatever address it is. None is refused
+      where 'len' is above 0.
 
     len : int
       Passed on as it is.
@@ -1050,7 +1068,7 @@ class QDataStream(QIODeviceBase):
     """
     #  qint64 QDataStream::readRawData(char *a0, qint64 len)
     s = self._memoryOf(s, ctypes.c_char, True)
-    self._memoryHolds(s, len, 1, 'QDataStream::readRawData')
+    self._memoryHolds(s, len, 1, 'QDataStream::readRawData', address=False)
     return self.uglySide.call(
         'ritual_ZN11QDataStream11readRawDataEPcx', s[0], len,
     )

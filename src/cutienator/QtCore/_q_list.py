@@ -9,6 +9,7 @@ import importlib
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.waitaminute import TypeException
 
 from ..cute import BytesLike, CuteContainer, CuteMixin, CuteNumber
 from ..cute import CuteSpace, MetaCute, ShortNameMeta
@@ -81,6 +82,8 @@ class QList(CuteContainer):
   - Qt has names of its own for a few more specializations, as
     'QModelIndexList' for 'QList[QModelIndex]'. Each is a second name for
     the same class.
+  - 'QList[QByteArray]', Qt's QByteArrayList, can do one thing more, 'join':
+    it is built on 'ByteArrayJoins', in a file of its own.
 
   What to expect
   --------------
@@ -214,6 +217,10 @@ class QList(CuteContainer):
   #  Private Variables
   #  What a list was made of, kept until its C++ list is made.
   __kept_elements__: Optional[list] = None
+  #  What was put into a list of addresses and stays Python's own, as each
+  #  QImage of a 'QList[QImage]': kept as long as the list is there; see
+  #  '_handOver'.
+  __lent_elements__: Optional[list] = None
 
   #  Public Variables
 
@@ -421,7 +428,8 @@ class QList(CuteContainer):
     """
     Says what a signature naming one specialization of a list takes in the
     place of a list of that specialization: a list or tuple of Python whose
-    every element fits. worktoy asks this when a call hands a function
+    every element fits as it is; '__convert_as__' converts. worktoy
+    asks this when a call hands a function
     something else than a list of the specialization.
 
     Returns
@@ -432,12 +440,19 @@ class QList(CuteContainer):
       'NotImplemented' for anything else, and for a list or tuple with an
       element the specialization does not hold.
     """
+    return cls._makeOfPython(value, True)
+
+  @classmethod
+  def _makeOfPython(cls, value: Any, asItIs: bool) -> Any:
+    """Makes a list of the specialization of one of Python, each item as it
+    is or converted as C++ does; 'NotImplemented' where it cannot be. See
+    '__cast_as__' and '__convert_as__'."""
     if cls.__element_name__ is None:
       return NotImplemented
     if not isinstance(value, (list, tuple)):
       return NotImplemented
     try:
-      return cls(value)
+      return cls._takeAsItIs(value) if asItIs else cls(value)
     except TypeError:
       return NotImplemented
 
@@ -625,7 +640,12 @@ class QList(CuteContainer):
     it holds, 'inner'. 'createSpecialization' completes it."""
     if inner is None:
       space = dict(__qt_class__='QList<%s>' % name, __element_name__=name)
-      return type(cls)('QList[%s]' % name, (cls,), space)
+      bases = (cls,)
+      if name == 'QByteArray':
+        #  Qt's 'QListSpecialMethods<QByteArray>': what this one has more.
+        from ._byte_array_joins import ByteArrayJoins
+        bases = (ByteArrayJoins,)
+      return type(cls)('QList[%s]' % name, bases, space)
     space = dict(
         __qt_class__='QList<%s>' % inner.__qt_class__,
         __element_name__=name, __inner_specialization__=inner)
@@ -777,6 +797,75 @@ class QList(CuteContainer):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _bytesToOwn(
+      data: Any,
+      function: str,
+      least: int = 0,
+  ) -> Optional[int]:
+    """
+    Gives the address of a new C++ 'QList<uchar>' of the bytes handed over,
+    for a function of Qt that takes such a list by its address and removes
+    it itself, as 'QCustom3DVolume::setTextureData'. What was handed over
+    stays the program's.
+
+    Parameters
+    ----------
+
+    data : Any
+      The bytes: any object with the buffer protocol, as bytes, a bytearray
+      or an array of numpy, a list or tuple of numbers from 0 to 255, or a
+      'QList['uchar']'. None gives None, no list.
+
+    function : str
+      The function of Qt, for the words of an error; see
+      'CuteMixin._roomFor'.
+
+    least : int
+      How many bytes Qt reads there without a look, where that is known.
+
+    Raises
+    ------
+
+    TypeException
+      'data' holds no bytes, as an int, which is no address here.
+
+    TypeError
+      A list or tuple of Python holds something else than numbers.
+
+    ValueError
+      A number of a list or tuple is no byte, or the bytes are fewer than Qt
+      reads.
+
+    MemoryError
+      The system has no room for so many.
+    """
+    if data is None:
+      return None
+    kind = QList['quint8']
+    if isinstance(data, (list, tuple)):
+      data = bytes(data)
+    #  A class a program built on 'bytes' may say another length than it has.
+    if type(data) is not bytes and not isinstance(data, kind):
+      try:
+        data = memoryview(data).tobytes()
+      except TypeError:
+        raise TypeException(
+            'data', data, kind, bytes, bytearray, memoryview, list,
+            tuple) from None
+    if len(data) < least:
+      infoSpec = """Qt's '%s' reads %d bytes, without a look, and %d were
+      handed over."""
+      info = infoSpec % (function, least, len(data))
+      raise ValueError(' '.join(info.split()))
+    if isinstance(data, kind):
+      return Rituals.callFrom(
+          'QtCore', 'ritual_cute_list_copy_quint8', CuteMixin._valueOf(data))
+    CuteMixin._roomFor(len(data), 1, function)
+    address, _ = CuteMixin._memoryOf(data)
+    return Rituals.callFrom(
+        'QtCore', 'ritual_cute_list_of_bytes', address, len(data))
+
   def _copyToKeep(self) -> Any:
     """Gives a list of the specialization made of the elements of this one;
     see 'CuteMixin._copyToKeep'."""
@@ -787,11 +876,14 @@ class QList(CuteContainer):
     for, made of its elements: 'QList[QList[QUrl]]([[url], []])', and a
     QList[QByteArray] the QByteArray Python's bytes stand for, and a
     QList[QVariant] the QVariant a plain value stands for; see
-    '_fitPlain'. The caller keeps it for as long as its address is used.
+    '_fitPlain'. What C++ makes an element of by itself is made one; see
+    '_convertItem'. The caller keeps it for as long as its address is used.
     Anything else is given back as it is."""
     kind = self._getMadeSpecialization()
-    if kind.__element_crossing__ != 'list':
-      return self._fitPlain(kind.__element_class__, element)
+    crossing, wanted = kind.__element_crossing__, kind.__element_class__
+    if crossing != 'list':
+      return self._convertItem(
+          crossing, wanted, self._fitPlain(wanted, element))
     if not isinstance(element, (list, tuple)):
       return element
     return kind.__element_class__(element)
@@ -829,7 +921,16 @@ class QList(CuteContainer):
     if crossing in ('value', 'list'):
       return CuteMixin._valueOf(element)
     if crossing == 'address':
-      return self._partOf(element, wanted, kept)
+      if kept and element._isLentClass():
+        #  Nobody takes it over, and the list has its address alone.
+        self.__lent_elements__ = self.__lent_elements__ or []
+        self.__lent_elements__.append(element)
+      address = self._partOf(element, wanted, kept)
+      if kept:
+        #  Held as in a list of Python; see 'CuteContainer._holdGiven'.
+        self.__held_elements__ = self.__held_elements__ or dict()
+        self.__held_elements__[address] = element
+      return address
     if crossing == 'enum':
       return element.value
     return element
@@ -923,11 +1024,19 @@ class QList(CuteContainer):
       Rituals.callFrom(
           'QtCore', 'ritual_cute_sequence_erase', self._findMeta(),
           self.uglySide.getAddress(), place, count)
+      if self.__held_elements__ and not self.size():
+        self.__held_elements__ = None
 
   def _read(self, place: int) -> Any:
     """Gives the element at a place that is there."""
     ritual = self._getMadeSpecialization().__list_rituals__['at']
     return self._takeBack(self.uglySide.call(ritual, place))
+
+  def _walk(self, side: str, bare: bool = False) -> List[Any]:
+    """Gives every element, as 'CuteContainer._walk' does for a set."""
+    ritual = self._getMadeSpecialization().__list_rituals__['at']
+    found = [self.uglySide.call(ritual, k) for k in range(self.size())]
+    return found if bare else [self._takeBack(one) for one in found]
 
   def _blank(self) -> Any:
     """Gives an element made from nothing, as C++ makes one: 0, an empty

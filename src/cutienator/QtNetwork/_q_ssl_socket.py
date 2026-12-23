@@ -8,7 +8,11 @@ QSslSocket binding of the Qt C++
 #  '_createSslEnumLists', 'implementedClasses', 'supportedFeatures',
 #  'supportedProtocols', written by hand on 2026-12-07, and 'skipData',
 #  written by hand on 2026-12-18, and 'readData', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and 'readData', 'skipData', 'writeData', written by hand on
+#  2026-12-22, and '_lookBeforeOpening', written by hand on 2026-12-22, and
+#  '__doc__', written by hand on 2026-12-22, and 'startServerEncryption',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -111,6 +115,9 @@ class QSslSocket(QTcpSocket):
   - Qt tells when it has removed the C++ QSslSocket. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - 'open' and 'setOpenMode' raise 'ValueError' before the QSslSocket has a
+    socket under it, which 'connectToHostEncrypted', 'connectToHost', 'bind'
+    and 'setSocketDescriptor' make.
   - Qt's functions giving a list of an enum Qt declares in its namespace
     'QSsl', 'implementedClasses', 'supportedFeatures' and
     'supportedProtocols', are written by hand, on the rituals of the lists
@@ -1236,6 +1243,29 @@ class QSslSocket(QTcpSocket):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _lookBeforeOpening(self, function: str) -> None:
+    """
+    Refuses 'open' and 'setOpenMode' where no socket is under this one; see
+    'QIODevice._lookBeforeOpening'. Qt makes one, a QTcpSocket, as this one
+    connects, is bound or is given a socket descriptor, and 'write', 'read'
+    and their like hand on to it without a look. By hand on 2026-12-22 (the
+    ledger's P217).
+
+    Raises
+    ------
+
+    ValueError
+      There is no socket under this one yet.
+    """
+    if self.uglySide.call('ritual_cute_ssl_socket_has_socket'):
+      return
+    infoSpec = """'QIODevice.%s' says that a device is open and opens
+    nothing: this '%s' has no socket under it yet, and Qt would read through
+    nothing. 'connectToHostEncrypted', 'connectToHost', 'bind' and
+    'setSocketDescriptor' make one, and open the device themselves."""
+    info = infoSpec % (function, type(self).__name__)
+    raise ValueError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1631,8 +1661,21 @@ class QSslSocket(QTcpSocket):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsslsocket.html#startServerEncryption
+
+    Raises
+    ------
+
+    ValueError
+      There is no socket under this one yet, as 'setSocketDescriptor' makes
+      one, and Qt would read through nothing. By hand on 2026-12-23 (the
+      ledger's P217). 'startClientEncryption' looks for itself, and warns.
     """
     #  void QSslSocket::startServerEncryption()
+    if not self.uglySide.call('ritual_cute_ssl_socket_has_socket'):
+      infoSpec = """This '%s' has no socket under it yet, and Qt would
+      read through nothing: hand it the connection first, by
+      'setSocketDescriptor'."""
+      raise ValueError(' '.join((infoSpec % type(self).__name__).split()))
     self.uglySide.call('ritual_ZN10QSslSocket21startServerEncryptionEv')
 
   def encrypted(self) -> None:
@@ -1862,9 +1905,9 @@ class QSslSocket(QTcpSocket):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -1874,11 +1917,13 @@ class QSslSocket(QTcpSocket):
 
     ValueError
       The memory holds fewer bytes than the count says, which Qt writes up
-      to, or None is given with a count above 0.
+      to, or None is given with a count above 0. Or the device is not open;
+      see 'QIODevice._checkOpen'.
     """
     #  qint64 QSslSocket::readData(char *data, qint64 maxlen)
+    self._checkOpen('QSslSocket::readData')
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QSslSocket::readData')
+    self._memoryHolds(data, maxlen, 1, 'QSslSocket::readData', address=False)
     ritual = 'ritual_ZN10QSslSocket8readDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSslSocket8readDataEPcx'
@@ -1905,10 +1950,7 @@ class QSslSocket(QTcpSocket):
       under it, which Qt reads, and C++ ends the program.
     """
     #  qint64 QSslSocket::skipData(qint64 maxSize)
-    if not self.isOpen():
-      infoSpec = """Qt's 'QSslSocket::skipData' reads the socket under
-      it, which a socket that never connected has not: open it first."""
-      raise ValueError(' '.join(infoSpec.split()))
+    self._checkOpen('QSslSocket::skipData')
     ritual = 'ritual_ZN10QSslSocket8skipDataEx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSslSocket8skipDataEx'
@@ -1927,8 +1969,15 @@ class QSslSocket(QTcpSocket):
     data : bytes
       Passed on as Qt takes them: where the bytes begin, and how many there
       are.
+
+    Raises
+    ------
+
+    ValueError
+      The device is not open for writing; see 'QIODevice._checkOpen'.
     """
     #  qint64 QSslSocket::writeData(const char *data, qint64 len)
+    self._checkOpen('QSslSocket::writeData', 'writable')
     ritual = 'ritual_ZN10QSslSocket9writeDataEPKcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSslSocket9writeDataEPKcx'

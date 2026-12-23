@@ -26,11 +26,15 @@ typedef QString * (*CuteQIconEngineCall10)(const void *, int *);
 typedef bool (*CuteQIconEngineCall11)(const void *, int *);
 typedef const QPixmap * (*CuteQIconEngineCall12)(const void *, const QSize *, int, int, qreal, int *);
 typedef void (*CuteQIconEngineCall13)(const void *, int, void *, int *);
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtGui(const void *object);
 class CuteQIconEngine : public QIconEngine {
 public:
   using QIconEngine::QIconEngine;
   CuteQIconEngine(const QIconEngine & other) : QIconEngine(other) {}
   void *taken[14] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQIconEngine() override { cuteEndOfQtGui(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN11QIconEngine5paintEP8QPainterRK5QRectN5QIcon4ModeENS5_5StateE")) {

@@ -3,7 +3,8 @@
     "Written by hand on 2026-12-07, whole: the rituals of the",
     "rows of QtDataVisualization, QBarDataRow and",
     "QSurfaceDataRow, and of the arrays of their addresses,",
-    "QBarDataArray and QSurfaceDataArray. See",
+    "QBarDataArray and QSurfaceDataArray, with four added by hand",
+    "on 2026-12-22 (the ledger's P215). See",
     "q_list_of_data_rows.cpp."
   ],
   "sigils": {
@@ -38,6 +39,12 @@
     ],
     "ritual_list_drop_QList_QSurfaceDataItem_ptr": ["nothing", "address"],
     "ritual_list_meta_type_QList_QSurfaceDataItem_ptr": ["address"],
-    "ritual_list_meta_sequence_QList_QSurfaceDataItem_ptr": ["address"]
+    "ritual_list_meta_sequence_QList_QSurfaceDataItem_ptr": ["address"],
+    "ritual_cute_bar_data_row_copy": ["address", "address"],
+    "ritual_cute_surface_data_row_copy": ["address", "address"],
+    "ritual_cute_scatter_data_array_copy": ["address", "address"],
+    "ritual_cute_data_row_is_there": [
+      "bool", "address", "address", "int"
+    ]
   }
 }

@@ -4,7 +4,9 @@ QTextOption binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextoption.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextoption.h, Qt 6.12.0. Changes made here are lost, save
+#  'Tab.type', 'Tab.__init__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import QChar, Qt, QList
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
 
 
 class QTextOption(CuteMixin, metaclass=MetaCute):
@@ -120,20 +125,15 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QTextOption::Tab that has a ritual and that Python
     can call so far, 2 names in all: '__eq__', '__ne__'. It can be made from
-    Python, in 2 ways; see '__init__'. The data members of Qt's
-    QTextOption::Tab that Python can read are attributes, 2 in all:
-    'position', 'delimiter'; see the section 'NAMESPACE'.
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QTextOption::Tab that Python can read are attributes, 3 in all:
+    'position', 'type', 'delimiter'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QTextOption::Tab::Tab(qreal pos, TabType tabType, QChar delim)':
-      names the enum 'QTextOption::TabType', whose class cannot be named
-      here.
     - Qt's 'QTextOption::Tab::~Tab()': the destructor: Python removes its C++
       QTextOption::Tab by it, and has no other use for it.
-    - Qt's 'reads the data member TabType QTextOption::Tab::type': gives the
-      enum 'QTextOption::TabType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -178,6 +178,7 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     #  made through it changes this object, as in C++. One that cannot be
     #  changed has no function writing it, and writing it is refused.
     position = Field()
+    type = Field()
     delimiter = Field()
 
     #  Virtual Variables
@@ -194,6 +195,16 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
       #  reads the data member qreal QTextOption::Tab::position
       return self.uglySide.call('ritual_get_11QTextOption3Tab8position')
 
+    @type.GET
+    def _getType(self) -> QTextOption.TabType:
+      """
+      Reads Qt's data member 'TabType QTextOption::Tab::type'.
+      """
+      #  reads the data member TabType QTextOption::Tab::type
+      return QTextOption.TabType(self.uglySide.call(
+          'ritual_get_11QTextOption3Tab4type',
+      ))
+
     @delimiter.GET
     def _getDelimiter(self) -> QChar:
       """
@@ -204,7 +215,6 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
       """
       #  reads the data member QChar QTextOption::Tab::delimiter
       address = self.uglySide.call('ritual_get_11QTextOption3Tab9delimiter')
-      from ..QtCore import QChar
       return QChar._cuteInside(address, self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,13 +232,23 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
       #  writes the data member qreal QTextOption::Tab::position
       self.uglySide.call('ritual_set_11QTextOption3Tab8position', value)
 
+    @type.SET
+    def _setType(self, value: QTextOption.TabType) -> None:
+      """
+      Writes Qt's data member 'TabType QTextOption::Tab::type'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QTextOption.TabType):
+        raise TypeException('type', value, QTextOption.TabType)
+      #  writes the data member TabType QTextOption::Tab::type
+      self.uglySide.call('ritual_set_11QTextOption3Tab4type', value.value)
+
     @delimiter.SET
     def _setDelimiter(self, value: QChar) -> None:
       """
       Writes Qt's data member 'QChar QTextOption::Tab::delimiter'. Anything
       but what the member holds is refused with 'TypeException'.
       """
-      from ..QtCore import QChar
       if not isinstance(value, QChar):
         raise TypeException('delimiter', value, QChar)
       #  writes the data member QChar QTextOption::Tab::delimiter
@@ -328,6 +348,50 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QTextOption.Tab, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN11QTextOption3TabC1Ev',
       ))
+
+    @overload(float, object)
+    @overload(float, object, QChar)
+    def __init__(
+        self,
+        pos: float,
+        tabType: QTextOption.TabType,
+        delim: Optional[QChar] = None,
+    ) -> None:
+      """
+      Calls Qt's 'QTextOption::Tab::Tab(qreal pos, TabType tabType, QChar
+      delim)' at once, as C++ does: Qt reads what it is handed as it is now.
+
+      Qt's own words: https://doc.qt.io/qt-6/qtextoption-tab.html#Tab-1
+
+      Parameters
+      ----------
+
+      pos : float
+        Passed on as it is.
+
+      tabType : QTextOption.TabType
+        A member, or its name or number; see '_memberOf'. Passed on as its
+        number.
+
+      delim : Optional[QChar]
+        Passed on as a value: Qt reads the C++ QChar, which stays Python's
+        own. May be left out, as in Qt: it is then 'QChar()', which is no
+        character.
+
+      Raises
+      ------
+
+      TypeException
+        'tabType' stands for no member of 'QTextOption.TabType'.
+      """
+      member = self._memberOf(QTextOption.TabType, tabType, 'tabType')
+      delim = QChar() if delim is None else delim
+      #  QTextOption::Tab::Tab(qreal pos, TabType tabType, QChar delim)
+      self._noteCreation(QTextOption.Tab, lambda: Rituals.callFrom(
+          'QtGui', 'ritual_ZN11QTextOption3TabC1EdNS_7TabTypeE5QChar',
+          pos, member.value, self._valueOf(delim),
+      ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QTextOption.Tab) -> None:

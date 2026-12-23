@@ -7,7 +7,8 @@ QTextCursor binding of the Qt C++
 #  QtGui/qtextcursor.h, Qt 6.12.0. Changes made here are lost, save
 #  'insertTable', written by hand on 2026-12-18, and 'movePosition', written
 #  by hand on 2026-12-18, and '__init__', written by hand on 2026-12-19, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'document', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -539,6 +540,8 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    if QTextCursor.isNull(self):
+      return None
     #  QTextDocument *QTextCursor::document() const
     address = self.uglySide.call('ritual_ZNK11QTextCursor8documentEv')
     return QTextDocument._cuteAt(address)

@@ -1,13 +1,25 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/qopengltimerquery.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-06: ritual_cute_time_monitor_samples and
-//  ritual_cute_time_monitor_intervals.
+//  ritual_cute_time_monitor_intervals. And on 2026-12-22 (the ledger's
+//  P217): how a QOpenGLTimeMonitor is removed, and which of its timers have
+//  a sample, 'cuteLeave' to the end of its Cute++ class, the rituals of
+//  'create', 'recordSample' and 'reset', and the look before the calls,
+//  ritual_cute_gl_look_QOpenGLTimeMonitor.
+//  Summon: -std=c++20
 #include <QtGui/qtguiglobal.h>
 #include <QtOpenGL/qtopenglglobal.h>
 #if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
 #include <QtOpenGL/qopengltimerquery.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qpointer.h>
+#include <QtCore/qthread.h>
+#include <QtGui/qguiapplication.h>
+#include <QtGui/qoffscreensurface.h>
+#include <QtGui/qopenglcontext.h>
+#include <new>
+#include <utility>
 #include <cstring>
 #include <QtCore/QList>
 
@@ -224,6 +236,109 @@ public:
     }
     return QOpenGLTimeMonitor::qt_metacall(cuteKind, cuteIndex, cuteArguments);
   }
+
+  //  By hand on 2026-12-22 (the ledger's P217), from here to 'private'. Has
+  //  OpenGL remove the timers in the context they were made in, which is
+  //  made current for that where it is not, as Qt's QOpenGLVertexArrayObject
+  //  does it: on a QOffscreenSurface, whose format fits. That can be done in
+  //  the main thread alone, and in that of the context: elsewhere OpenGL
+  //  removes them with the context.
+  void cuteLeave() {
+    QOpenGLContext *context = cuteContext;
+    cuteContext = nullptr;
+    disconnect(cuteContextEnds);
+    if (!context || !isCreated())
+      return;
+    QOpenGLContext *before = QOpenGLContext::currentContext();
+    if (before == context) {
+      destroy();
+      return;
+    }
+    QThread *here = QThread::currentThread();
+    if (context->thread() != here || !qGuiApp || qGuiApp->thread() != here)
+      return;
+    QSurface *surface = before ? before->surface() : nullptr;
+    QOffscreenSurface offscreen;
+    offscreen.setFormat(context->format());
+    offscreen.create();
+    if (context->makeCurrent(&offscreen)) {
+      destroy();
+      context->doneCurrent();
+    }
+    if (before && surface && surface->surfaceHandle())
+      before->makeCurrent(surface);
+  }
+
+  //  Notes the context they were made in, and leaves it before it goes: Qt
+  //  keeps its bare address. 'isCreated' then gives false, where 'cuteLeave'
+  //  could make the context current.
+  void cuteNoteContext(QOpenGLContext *context) {
+    disconnect(cuteContextEnds);
+    cuteContext = context;
+    cuteContextEnds = connect(
+        context, &QOpenGLContext::aboutToBeDestroyed, this,
+        [this] { cuteLeave(); }, Qt::DirectConnection);
+  }
+
+  //  'create', which notes the context. New timers have no samples: Qt keeps
+  //  the place of the last one, and would go on from there, past them.
+  bool cuteCreate() {
+    if (isCreated() && objectIds().size() == sampleCount())
+      return create();
+    QOpenGLContext *now = QOpenGLContext::currentContext();
+    if (!create())
+      return false;
+    cuteNoteContext(now);
+    cuteReset();
+    //  Whether Qt measures by 'GL_EXT_timer_query', as its 'create' asks.
+    cuteByElapsed =
+        now->format().version() <= std::pair(3, 2)
+        && !now->hasExtension(QByteArrayLiteral("GL_ARB_timer_query"))
+        && now->hasExtension(QByteArrayLiteral("GL_EXT_timer_query"));
+    return true;
+  }
+
+  int cuteRecordSample() { return cuteSample = recordSample(); }
+
+  void cuteReset() {
+    reset();
+    cuteSample = -1;
+  }
+
+  //  32 where every timer has its sample, and Qt would read past them for
+  //  the next one; not where it measures by 'GL_EXT_timer_query', which ends
+  //  the last measurement then. 64 where none has, and Qt would read before
+  //  them for the last one.
+  int cuteLookAtSample() const {
+    if (cuteSample < 0)
+      return 64;
+    return cuteByElapsed || cuteSample + 1 < objectIds().size() ? 0 : 32;
+  }
+
+  //  What C++ runs in the place of the destructor, whoever deletes the
+  //  object: its parent, 'deleteLater' or Python ('destroying delete' of
+  //  C++20, which this file is compiled by for that). Qt's own destructor
+  //  asks the context the timers were made in, and the current one, and
+  //  looks at neither: it ends the program where no context is current,
+  //  where there are no timers and one is, and where their own is gone. So
+  //  the timers go as 'cuteLeave' says, and of Qt's destructors '~QObject()'
+  //  alone is run, as '~QOpenGLTimeMonitor()' has nothing else to do.
+  static void operator delete(CuteQOpenGLTimeMonitor *self,
+                              std::destroying_delete_t) {
+    std::memset(self->taken, 0, sizeof(self->taken));
+    self->cuteClassMeta = nullptr;
+    self->cuteLeave();
+    self->cuteContextEnds.~Connection();
+    self->cuteContext.~QPointer();
+    self->QObject::~QObject();
+    ::operator delete(self);
+  }
+
+private:
+  QPointer<QOpenGLContext> cuteContext;
+  QMetaObject::Connection cuteContextEnds;
+  int cuteSample = -1;
+  bool cuteByElapsed = false;
 };
 
 //  const QMetaObject *QOpenGLTimeMonitor::metaObject() const
@@ -292,6 +407,9 @@ int ritual_ZNK18QOpenGLTimeMonitor11sampleCountEv(
 //  bool QOpenGLTimeMonitor::create()
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QOpenGLTimeMonitor6createEv(QOpenGLTimeMonitor *self) {
+  //  By hand on 2026-12-22 (the ledger's P217).
+  if (auto *cute = dynamic_cast<CuteQOpenGLTimeMonitor *>(self))
+    return cute->cuteCreate();
   return self->create();
 }
 
@@ -318,6 +436,9 @@ QList<GLuint> *ritual_ZNK18QOpenGLTimeMonitor9objectIdsEv(
 //  int QOpenGLTimeMonitor::recordSample()
 extern "C" Q_DECL_EXPORT
 int ritual_ZN18QOpenGLTimeMonitor12recordSampleEv(QOpenGLTimeMonitor *self) {
+  //  By hand on 2026-12-22 (the ledger's P217).
+  if (auto *cute = dynamic_cast<CuteQOpenGLTimeMonitor *>(self))
+    return cute->cuteRecordSample();
   return self->recordSample();
 }
 
@@ -345,7 +466,11 @@ QList<GLuint64> *ritual_ZNK18QOpenGLTimeMonitor16waitForIntervalsEv(
 //  void QOpenGLTimeMonitor::reset()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN18QOpenGLTimeMonitor5resetEv(QOpenGLTimeMonitor *self) {
-  self->reset();
+  //  By hand on 2026-12-22 (the ledger's P217).
+  if (auto *cute = dynamic_cast<CuteQOpenGLTimeMonitor *>(self))
+    cute->cuteReset();
+  else
+    self->reset();
 }
 
 
@@ -409,6 +534,20 @@ QList<quint64> *ritual_cute_time_monitor_intervals(
   for (const GLuint64 interval : intervals)
     copied->append(quint64(interval));
   return copied;
+}
+
+//  Whether 'recordSample' and 'isResultAvailable' can call OpenGL, by hand
+//  on 2026-12-22 (the ledger's P217): see cute_gl_looks.cpp, where those of
+//  the other classes are, for 1, 2 and 3, and 'cuteLookAtSample' for 32 and
+//  64.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_gl_look_QOpenGLTimeMonitor(
+    const QOpenGLTimeMonitor *self,
+    const QPointer<QObject> *) {
+  const int answer = (self && self->isCreated() ? 0 : 1)
+      | (QOpenGLContext::currentContext() ? 0 : 2);
+  const auto *cute = dynamic_cast<const CuteQOpenGLTimeMonitor *>(self);
+  return answer || !cute ? answer : cute->cuteLookAtSample();
 }
 
 #endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)

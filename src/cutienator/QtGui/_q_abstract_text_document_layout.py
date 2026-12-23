@@ -5,7 +5,9 @@ QAbstractTextDocumentLayout binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qabstracttextdocumentlayout.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'PaintContext.selections', written by hand on 2026-12-22, and
+#  'registerHandler', 'unregisterHandler', 'handlerForObject', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -120,8 +122,8 @@ class QAbstractTextDocumentLayout(QObject):
     No function of Qt's QAbstractTextDocumentLayout::PaintContext yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QAbstractTextDocumentLayout::PaintContext that Python can read are
-    attributes, 3 in all: 'cursorPosition', 'palette', 'clip'; see the
-    section 'NAMESPACE'.
+    attributes, 4 in all: 'cursorPosition', 'palette', 'clip', 'selections';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -130,12 +132,6 @@ class QAbstractTextDocumentLayout(QObject):
       destructor: Python removes its C++
       QAbstractTextDocumentLayout::PaintContext by it, and has no other use
       for it.
-    - Qt's 'reads the data member QList<Selection>
-      QAbstractTextDocumentLayout::PaintContext::selections': a list of
-      'QAbstractTextDocumentLayout::Selection': names
-      'QAbstractTextDocumentLayout::Selection', which stands beside this
-      class inside 'QAbstractTextDocumentLayout' and cannot be named from
-      here.
 
     What to expect
     --------------
@@ -187,6 +183,7 @@ class QAbstractTextDocumentLayout(QObject):
     cursorPosition = Field()
     palette = Field()
     clip = Field()
+    selections = Field()
 
     #  Virtual Variables
 
@@ -241,6 +238,24 @@ class QAbstractTextDocumentLayout(QObject):
       from ..QtCore import QRectF
       return QRectF._cuteInside(address, self)
 
+    @selections.GET
+    def _getSelections(self) -> QList[Selection]:
+      """
+      Reads Qt's data member 'QList<Selection>
+      QAbstractTextDocumentLayout::PaintContext::selections' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QAbstractTextDocumentLayout::PaintContext. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<Selection>
+      #      QAbstractTextDocumentLayout::PaintContext::selections
+      address = self.uglySide.call(
+          'ritual_get_27QAbstractTextDocumentLayout12PaintContext10selectio'
+          'ns',
+      )
+      Selection = QAbstractTextDocumentLayout.Selection
+      return QList[Selection]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,6 +308,27 @@ class QAbstractTextDocumentLayout(QObject):
       #      QAbstractTextDocumentLayout::PaintContext::clip
       self.uglySide.call(
           'ritual_set_27QAbstractTextDocumentLayout12PaintContext4clip',
+          self._valueOf(value),
+      )
+
+    @selections.SET
+    def _setSelections(self, value: QList[Selection]) -> None:
+      """
+      Writes Qt's data member 'QList<Selection>
+      QAbstractTextDocumentLayout::PaintContext::selections'. A list of
+      Python is made a list of Qt first. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      Selection = QAbstractTextDocumentLayout.Selection
+      if isinstance(value, (list, tuple)):
+        value = QList[Selection](value)
+      if not isinstance(value, QList[Selection]):
+        raise TypeException('selections', value, QList[Selection])
+      #  writes the data member QList<Selection>
+      #      QAbstractTextDocumentLayout::PaintContext::selections
+      self.uglySide.call(
+          'ritual_set_27QAbstractTextDocumentLayout12PaintContext10selectio'
+          'ns',
           self._valueOf(value),
       )
 
@@ -1247,10 +1283,10 @@ class QAbstractTextDocumentLayout(QObject):
     #  QTextObjectInterface
     #      *QAbstractTextDocumentLayout::handlerForObject(int objectType)
     #      const
+    #  By a ritual by hand, which gives an object of the program itself; see
+    #  'registerHandler' (2026-12-23, the ledger's P222).
     address = self.uglySide.call(
-        'ritual_ZNK27QAbstractTextDocumentLayout16handlerForObjectEi',
-        objectType,
-    )
+        'ritual_cute_text_object_handler', objectType)
     from . import QTextObjectInterface
     return QTextObjectInterface._cuteAt(address)
 
@@ -1407,8 +1443,18 @@ class QAbstractTextDocumentLayout(QObject):
       Passed on as it is.
 
     component : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      What draws them: an object of a class of the program built on both, as
+      'class Star(QObject, QTextObjectInterface)', which writes
+      'intrinsicSize' and 'drawObject'. None is passed on as no object, and
+      Qt then does nothing.
+
+    Raises
+    ------
+
+    TypeError
+      'component' is no QTextObjectInterface: Qt passes over such a one
+      without a word, and nothing would be drawn. Written by hand on
+      2026-12-23 (the ledger's P222).
     """
     #  void QAbstractTextDocumentLayout::registerHandler(int objectType,
     #      QObject *component)
@@ -1416,6 +1462,22 @@ class QAbstractTextDocumentLayout(QObject):
         'ritual_ZN27QAbstractTextDocumentLayout15registerHandlerEiP7QObject',
         objectType, self._addressOf(component),
     )
+    if component is None:
+      return
+    #  Called for what cutienator notes of an object Qt goes on using; Qt
+    #  does nothing there for one whose QTextObjectInterface is an object
+    #  apart.
+    drawing = component._halfAs('QTextObjectInterface')
+    if drawing is component:
+      drawing = None
+    if not self.uglySide.call(
+        'ritual_cute_text_object_register', objectType,
+        component._addressAs('QObject'), self._giveAddress(drawing)):
+      infoSpec = """A '%s' is no QTextObjectInterface, and Qt would draw
+      nothing by it: build its class on both, as 'class Star(QObject,
+      QTextObjectInterface)'."""
+      info = infoSpec % type(component).__name__
+      raise TypeError(' '.join(info.split()))
 
   @overload(int)
   @overload(int, QObject)
@@ -1449,6 +1511,11 @@ class QAbstractTextDocumentLayout(QObject):
         'ct',
         objectType, self._addressOf(component),
     )
+    if component is not None:
+      #  By what Qt was given for it; see 'registerHandler'.
+      self.uglySide.call(
+          'ritual_cute_text_object_unregister', objectType,
+          component._addressAs('QObject'))
 
   @overload()
   @overload(QRectF)

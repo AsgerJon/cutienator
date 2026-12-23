@@ -20,6 +20,16 @@
       "bool", "address", "address", "address", "address", "address",
       "address"
     ],
-    "ritual_meta_type_QCanvasRhiPaintDriver": ["address"]
+    "ritual_meta_type_QCanvasRhiPaintDriver": ["address"],
+    "ritual_cute_canvas_rhi_paint_driver_begin_paint": [
+      "nothing", "address", "address", "address", "address", "address",
+      "double", "int"
+    ],
+    "ritual_cute_canvas_rhi_paint_driver_begin_paint_matrix": [
+      "nothing", "address", "address", "address", "address", "int"
+    ],
+    "ritual_cute_canvas_rhi_paint_driver_begin_paint_canvas": [
+      "nothing", "address", "address", "address", "int"
+    ]
   }
 }

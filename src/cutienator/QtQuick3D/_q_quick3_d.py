@@ -4,7 +4,9 @@ QQuick3D binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick3D/qquick3d.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick3D/qquick3d.h, Qt 6.12.0. Changes made here are lost, save
+#  'idealSurfaceFormat', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -80,7 +82,15 @@ class QQuick3D(CuteMixin, metaclass=MetaCute):
 
     QSurfaceFormat
       A new cute QSurfaceFormat around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication, which Qt asks without a look.
     """
+    from ..QtGui import QGuiApplication
+    QGuiApplication._refuseMissing('QQuick3D::idealSurfaceFormat')
     #  QSurfaceFormat QQuick3D::idealSurfaceFormat(int samples)
     address = Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN8QQuick3D18idealSurfaceFormatEi', samples,

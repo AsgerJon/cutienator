@@ -716,7 +716,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
   def setStage(self, stage: Stage) -> None:
     """Calls Qt's 'void QShader::setStage(Stage stage)'."""
     #  void QShader::setStage(Stage stage)
-    self.uglySide.call('ritual_cute_shader_set_stage', stage.value)
+    self.uglySide.call(
+        'ritual_cute_shader_set_stage', self._namedNumber('stage', stage))
 
   @overload(QShaderDescription)
   def setDescription(self, desc: QShaderDescription) -> None:
@@ -898,7 +899,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QShader::serialized(SerializedFormatVersion version) const
     address = self.uglySide.call(
-        'ritual_cute_shader_serialized', version.value)
+        'ritual_cute_shader_serialized',
+        self._namedNumber('version', version))
     return QByteArray._cuteOwning(address)
 
   def availableShaders(self) -> QList[QShaderKey]:

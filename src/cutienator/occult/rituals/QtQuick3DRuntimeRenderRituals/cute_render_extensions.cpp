@@ -12,13 +12,21 @@
 //  reads without a look. So each id is looked for first: among the nodes of
 //  the layer Qt is drawing, or by the object of the program it was asked of;
 //  see 'cuteTypeAt'.
+//
+//  Changed by hand on 2026-12-22 (the ledger's P203): the textures
+//  registered are noted for each window they are registered in, and taken
+//  back before the context of the window goes ('CuteResult'); a model Qt
+//  does not draw is told from the others ('ritual_cute_render_is_drawn').
 #include <QtQuick3DRuntimeRender/ssg/qssgrenderextensions.h>
 #include <QtQuick3DRuntimeRender/ssg/qssgrenderhelpers.h>
 #include <QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
 #include <QtQuick3DRuntimeRender/ssg/qssgrendercontextcore.h>
 #include <QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qthread.h>
+#include <QtGui/qguiapplication.h>
 #include <QtGui/qmatrix4x4.h>
+#include <QtQuick/qquickwindow.h>
 #include <algorithm>
 #include <atomic>
 #include <cstring>
@@ -41,20 +49,30 @@ struct CuteCameraSlot {
   unsigned int given;
 };
 
-//  The texture registered as what an extension draws, and the frame data it
-//  was registered with, by which it is taken back.
-struct CuteResultTexture {
+//  The texture registered as what an extension draws, in one window: the
+//  frame data it was registered with, by which it is taken back, the QRhi
+//  and the thread of the window, and the window. Null stands for a window
+//  that is not known; see 'cuteFindWindow'.
+struct CuteResult {
+  const void *extension;
   QSSGFrameData data;
   const QRhiTexture *texture;
+  const QRhi *rhi;
+  const QThread *thread;
+  const QQuickWindow *window;
 };
 
-//  What is known of the extensions Python made, by their addresses. Never
-//  removed: Qt may delete the last of them after everything else.
+//  What is known of the extensions Python made, by their addresses: the
+//  thread each was given to Qt on, null until then, the slots of its cameras
+//  and the textures registered for it. And the windows that tell when their
+//  context goes. Never removed: Qt may delete the last extension after
+//  everything else.
 struct CuteExtensions {
   std::mutex mutex;
-  std::unordered_set<const void *> there;
+  std::unordered_map<const void *, const QThread *> there;
   std::unordered_map<const void *, std::vector<CuteCameraSlot>> cameras;
-  std::unordered_map<const void *, CuteResultTexture> results;
+  std::vector<CuteResult> results;
+  std::unordered_set<const QQuickWindow *> watched;
   std::atomic<bool> over{false};
 };
 
@@ -65,11 +83,15 @@ static CuteExtensions &cuteExtensions() {
 
 //  The frame data Qt has handed an extension of this thread right now, and
 //  the nodes of its layer, read once in each call and only when an id is
-//  looked for: no node is removed while Qt is in that call.
+//  looked for: no node is removed while Qt is in that call. And the
+//  preparation that lists the models Qt draws, looked for once in each call
+//  as well; see 'cuteListDrawn'.
 struct CuteFrame {
   const QSSGFrameData *data = nullptr;
   bool read = false;
   std::unordered_set<CuteId> nodes;
+  bool listed = false;
+  QSSGPrepContextId drawn = QSSGPrepContextId::Invalid;
 };
 
 static thread_local CuteFrame cuteFrame;
@@ -156,33 +178,121 @@ static unsigned int cuteSlotOf(
   return given;
 }
 
+//  Takes the registered textures a function picks out of what is known, in
+//  one look under one lock, and gives them.
+template <class CutePick>
+static std::vector<CuteResult> cuteTakeResults(CutePick pick) {
+  CuteExtensions &all = cuteExtensions();
+  const std::lock_guard<std::mutex> lock(all.mutex);
+  const auto first = std::partition(
+      all.results.begin(), all.results.end(),
+      [&pick](const CuteResult &one) { return !pick(one); });
+  const std::vector<CuteResult> taken(first, all.results.end());
+  all.results.erase(first, all.results.end());
+  return taken;
+}
+
+//  Has Qt read the textures no more. Each was taken out of what is known
+//  before, where one is only while the context of its window is there.
+static void cuteUnregister(const std::vector<CuteResult> &taken) {
+  for (const CuteResult &one : taken) {
+    QSSGRenderExtensionHelpers::registerRenderResult(
+        one.data, QSSGExtensionId(quintptr(one.extension)), nullptr);
+  }
+}
+
+//  The window whose frame is begun on this thread, of those watched.
+static thread_local const QQuickWindow *cuteDrawn = nullptr;
+
+//  The scene graph of a window goes, and right after this the context the
+//  frame data of the window names: what is registered there is taken back
+//  while it can be. Where a window is not known it is one of the same QRhi.
+static void cuteWindowOver(const QQuickWindow *window) {
+  if (cuteDrawn == window) cuteDrawn = nullptr;
+  const QRhi *rhi = window->rhi();
+  cuteUnregister(cuteTakeResults([window, rhi](const CuteResult &one) {
+    return one.window ? one.window == window : one.rhi == rhi;
+  }));
+}
+
+//  Finds the window that is drawn right now, by its QRhi, and has it tell
+//  when its context goes. An extension may be listed in the View3D of
+//  another window than the one its object is in, and only the context of
+//  that one is sure to be there for as long as the extension is.
+//
+//  Null on a thread Qt has for drawing one window alone: that is the window
+//  of the object, see 'ritual_cute_extension_helpers_why_not', and the list
+//  of windows is read on the thread of the program alone. Null as well at
+//  the first look at several windows of one QRhi, as those of QQuickWidgets
+//  in one window are; see 'cuteSettleWindow'.
+static const QQuickWindow *cuteFindWindow(const QRhi *rhi) {
+  if (QThread::currentThread() != qApp->thread()) return nullptr;
+  CuteExtensions &all = cuteExtensions();
+  const QQuickWindow *found = nullptr;
+  int count = 0;
+  bool isNew = false;
+  const QWindowList windows = QGuiApplication::allWindows();
+  for (QWindow *one : windows) {
+    const QQuickWindow *window = qobject_cast<QQuickWindow *>(one);
+    if (!window || window->rhi() != rhi) continue;
+    found = window;
+    ++count;
+    {
+      const std::lock_guard<std::mutex> lock(all.mutex);
+      if (!all.watched.insert(window).second) continue;
+    }
+    isNew = true;
+    QObject::connect(window, &QQuickWindow::beforeFrameBegin, [window] {
+      cuteDrawn = window;
+    });
+    QObject::connect(window, &QQuickWindow::afterFrameEnd, [] {
+      cuteDrawn = nullptr;
+    });
+    QObject::connect(window, &QQuickWindow::sceneGraphInvalidated, [window] {
+      cuteWindowOver(window);
+    });
+    QObject::connect(window, &QObject::destroyed, [window] {
+      CuteExtensions &known = cuteExtensions();
+      const std::lock_guard<std::mutex> lock(known.mutex);
+      known.watched.erase(window);
+    });
+  }
+  if (count == 1) return found;
+  return isNew ? nullptr : cuteDrawn;
+}
+
+//  Notes the window of what an extension registered in the frame in which
+//  several windows were first looked at, as one of them is drawn again.
+static void cuteSettleWindow(
+    const void *extension, const QSSGFrameData &data) {
+  if (!cuteDrawn) return;
+  CuteExtensions &all = cuteExtensions();
+  const std::lock_guard<std::mutex> lock(all.mutex);
+  for (CuteResult &one : all.results) {
+    if (!one.window && one.extension == extension &&
+        one.data.contextInterface() == data.contextInterface()) {
+      one.window = cuteDrawn;
+    }
+  }
+}
+
 //  Told by the destructor of an extension Python made, on the thread that
 //  deletes it: Python lets go of the object of the program.
 typedef void (*CuteExtensionEnd)(const void *);
 
 //  Takes an extension out of what is known. Qt drops the texture of an
-//  extension of its own type 'RenderExtension' by itself, and of no other,
-//  so it is taken back here: Qt deletes an extension that has one while the
-//  context the frame data names is there.
+//  extension of its own type 'RenderExtension' by itself, in the window of
+//  its object, and no other, so each is taken back here.
 static void cuteExtensionGone(
     const QSSGRenderGraphObject *extension, CuteExtensionEnd end) {
   CuteExtensions &all = cuteExtensions();
-  bool hasResult = false;
   {
     const std::lock_guard<std::mutex> lock(all.mutex);
     all.there.erase(extension);
-    hasResult = all.results.count(extension) != 0;
   }
-  if (hasResult) {
-    std::unique_lock<std::mutex> lock(all.mutex);
-    const CuteResultTexture held = all.results.at(extension);
-    all.results.erase(extension);
-    lock.unlock();
-    if (extension->type != QSSGRenderGraphObject::Type::RenderExtension) {
-      QSSGRenderExtensionHelpers::registerRenderResult(
-          held.data, QSSGExtensionId(quintptr(extension)), nullptr);
-    }
-  }
+  cuteUnregister(cuteTakeResults([extension](const CuteResult &one) {
+    return one.extension == extension;
+  }));
   if (end && !all.over.load()) end(extension);
 }
 
@@ -207,7 +317,8 @@ public:
       : ExtensionClass(given...), cuteEnd(end) {
     CuteExtensions &all = cuteExtensions();
     const std::lock_guard<std::mutex> lock(all.mutex);
-    all.there.insert(static_cast<const QSSGRenderGraphObject *>(this));
+    all.there.emplace(
+        static_cast<const QSSGRenderGraphObject *>(this), nullptr);
   }
   ~CuteExtensionOf() override { cuteExtensionGone(this, cuteEnd); }
 
@@ -244,6 +355,7 @@ public:
 
   //  bool QSSGRenderExtension::prepareData(QSSGFrameData &data)
   bool prepareData(QSSGFrameData &data) override {
+    cuteSettleWindow(static_cast<const QSSGRenderGraphObject *>(this), data);
     if (void *call = cuteCallAt(0)) {
       const CuteFrameNote note(&data);
       int cuteHandled = 0;
@@ -306,6 +418,92 @@ public:
   RenderMode mode() const override { return RenderMode::Main; }
   RenderStage stage() const override { return RenderStage::PostColor; }
 };
+
+//  Marks a model in a preparation of 'cuteListDrawn', and says whether it is
+//  in it: by an opacity the model does not have in the scene. Of a model the
+//  preparation has not, Qt gives the opacity it has in the scene.
+static bool cuteMarkModel(
+    const QSSGFrameData &data, QSSGPrepContextId prepId, QSSGNodeId model,
+    bool write) {
+  const float own = QSSGModelHelpers::getGlobalOpacity(
+      data, model, QSSGPrepContextId::Invalid);
+  const float mark = own == 0.5f ? 0.25f : 0.5f;
+  if (write) {
+    QSSGModelHelpers::setGlobalOpacity(
+        data, static_cast<QSSGRenderablesId>(prepId), model, mark);
+  }
+  return QSSGModelHelpers::getGlobalOpacity(data, model, prepId) == mark;
+}
+
+//  Has Qt list the models of its layer it draws in this frame: those that
+//  are visible, with every node above them, and in a layer of the camera. Of
+//  any other Qt loads no mesh, keeps the address of the one it had, and
+//  frees that once nothing drew it for a frame. Nothing Qt declares for a
+//  program tells, but one function goes by it: asked for the models below a
+//  node, 'createRenderables' takes those it draws alone. So it is asked once
+//  in a frame for all below the nodes at the top of the layer, in the name
+//  of an extension of no scene. Gives the id of that preparation, 'Invalid'
+//  where the scene has no camera, and nothing is drawn.
+//
+//  Qt lists the nodes of an 'importScene' first, and not what it hangs them
+//  below in the layer, so each node before the root of the scene itself is
+//  taken for one at the top. A model there with no node but models above it
+//  is below nothing Qt lists, and counts as one Qt does not draw.
+//
+//  Whether it was asked in this frame is told by the preparation itself, in
+//  which a model is marked then: Qt empties it with each frame, while the
+//  number of a frame and the address of its data come again in the next
+//  window.
+static QSSGPrepContextId cuteListDrawn() {
+  static const QSSGRenderExtension *const asker = new CuteGoneExtension;
+  CuteFrame &frame = cuteFrame;
+  if (!frame.data || frame.listed) return frame.drawn;
+  frame.listed = true;
+  const QSSGFrameData &data = *frame.data;
+  const QSSGCameraId camera = data.activeCamera();
+  if (camera == QSSGCameraId::Invalid) return frame.drawn;
+  const QSSGPrepContextId prepId =
+      QSSGRenderHelpers::prepareForRender(data, *asker, camera);
+  frame.drawn = prepId;
+  if (prepId == QSSGPrepContextId::Invalid) return prepId;
+  QSSGNodeIdList tops;
+  QSSGNodeIdList models;
+  bool isBelowRoot = false;
+  const QSSGNodeIdList nodes = data.getLayerNodes(
+      ~quint32(0), QSSGFrameData::TypeMask(0));
+  for (const QSSGNodeId &node : nodes) {
+    const QSSGRenderGraphObject::Type type =
+        reinterpret_cast<const QSSGRenderGraphObject *>(
+            quintptr(node))->type;
+    if (type == QSSGRenderGraphObject::Type::Model) {
+      models.push_back(node);
+      continue;
+    }
+    const bool isRoot = type == QSSGRenderGraphObject::Type::SceneRoot;
+    if (isRoot || !isBelowRoot || QSSGRenderGraphObject::isCamera(type)) {
+      tops.push_back(node);
+    }
+    isBelowRoot = isBelowRoot || isRoot;
+  }
+  for (const QSSGNodeId &model : std::as_const(models)) {
+    if (cuteMarkModel(data, prepId, model, false)) return prepId;
+  }
+  QSSGRenderHelpers::createRenderables(
+      data, prepId, tops, QSSGRenderHelpers::CreateFlag::Recurse);
+  for (const QSSGNodeId &model : std::as_const(models)) {
+    if (cuteMarkModel(data, prepId, model, true)) break;
+  }
+  return prepId;
+}
+
+//  Whether Qt draws a model in this frame, by its id: whether it is in the
+//  preparation of 'cuteListDrawn'.
+static bool cuteIsDrawn(CuteId id) {
+  const QSSGPrepContextId prepId = cuteListDrawn();
+  return prepId != QSSGPrepContextId::Invalid &&
+         cuteMarkModel(
+             *cuteFrame.data, prepId, static_cast<QSSGNodeId>(id), true);
+}
 
 struct CuteRooms {
   std::mutex mutex;
@@ -446,6 +644,18 @@ QSSGRenderGraphObject *ritual_cute_render_texture_provider_make(void *end) {
       reinterpret_cast<CuteExtensionEnd>(end));
 }
 
+//  Has an extension take a Python function, or let go of one, while it is
+//  sure to be there: Python lets go on a thread of its own, as Qt may be
+//  deleting the extension.
+template <class CuteExtension>
+static bool cuteTake(
+    QSSGRenderGraphObject *self, const char *key, void *call) {
+  CuteExtensions &all = cuteExtensions();
+  const std::lock_guard<std::mutex> lock(all.mutex);
+  return all.there.count(self) &&
+         static_cast<CuteExtension *>(self)->take(key, call);
+}
+
 //  a Python function taken by a CuteQSSGRenderExtension, for the function
 //  named by the key
 extern "C" Q_DECL_EXPORT
@@ -453,7 +663,7 @@ bool ritual_take_QSSGRenderExtension(
     QSSGRenderGraphObject *self,
     const char *key,
     void *call) {
-  return static_cast<CuteQSSGRenderExtension *>(self)->take(key, call);
+  return cuteTake<CuteQSSGRenderExtension>(self, key, call);
 }
 
 //  a Python function taken by a CuteQSSGRenderTextureProviderExtension, for
@@ -463,8 +673,15 @@ bool ritual_take_QSSGRenderTextureProviderExtension(
     QSSGRenderGraphObject *self,
     const char *key,
     void *call) {
-  return static_cast<CuteQSSGRenderTextureProviderExtension *>(self)->take(
-      key, call);
+  return cuteTake<CuteQSSGRenderTextureProviderExtension>(self, key, call);
+}
+
+//  An extension is given to Qt, on the thread Qt draws its object on
+extern "C" Q_DECL_EXPORT
+void ritual_cute_render_extension_given(const QSSGRenderGraphObject *self) {
+  CuteExtensions &all = cuteExtensions();
+  const std::lock_guard<std::mutex> lock(all.mutex);
+  all.there[self] = QThread::currentThread();
 }
 
 //  Python is over: no extension runs Python from here on
@@ -562,12 +779,12 @@ bool ritual_cute_render_is_prepared(
       id, static_cast<const void *>(frameData))) != 0;
 }
 
-//  Whether an address is that of an extension Python made that is there
+//  Whether an id stands for something else than a model, or for a model Qt
+//  draws in the frame an extension is called for on this thread
 extern "C" Q_DECL_EXPORT
-bool ritual_cute_render_is_extension(CuteId id) {
-  CuteExtensions &all = cuteExtensions();
-  const std::lock_guard<std::mutex> lock(all.mutex);
-  return all.there.count(reinterpret_cast<const void *>(quintptr(id))) != 0;
+bool ritual_cute_render_is_drawn(CuteId id) {
+  return cuteTypeAt(id) != static_cast<unsigned int>(
+      QSSGRenderGraphObject::Type::Model) || cuteIsDrawn(id);
 }
 
 //  --------------------------------------------------------------------
@@ -751,15 +968,21 @@ CuteId ritual_cute_render_helpers_prepare_for_render(
 //  static QSSGRenderablesId QSSGRenderHelpers::createRenderables(const
 //      QSSGFrameData &frameData, QSSGPrepContextId prepId, const
 //      QSSGNodeIdList &nodes, CreateFlags flags)
+//  With both flags Qt takes the models out of those it draws, so these are
+//  listed before.
 extern "C" Q_DECL_EXPORT
 CuteId ritual_cute_render_helpers_create_renderables(
     const QSSGFrameData *frameData,
     CuteId prepId,
     const QSSGNodeIdList *nodes,
     unsigned int flags) {
+  const auto given = QSSGRenderHelpers::CreateFlags::fromInt(flags);
+  if (given.testFlag(QSSGRenderHelpers::CreateFlag::Recurse) &&
+      given.testFlag(QSSGRenderHelpers::CreateFlag::Steal)) {
+    cuteListDrawn();
+  }
   return static_cast<CuteId>(QSSGRenderHelpers::createRenderables(
-      *frameData, static_cast<QSSGPrepContextId>(prepId), *nodes,
-      QSSGRenderHelpers::CreateFlags::fromInt(flags)));
+      *frameData, static_cast<QSSGPrepContextId>(prepId), *nodes, given));
 }
 
 //  static QSSGPrepResultId QSSGRenderHelpers::commit(const QSSGFrameData
@@ -918,48 +1141,93 @@ QMatrix4x4 *ritual_cute_camera_helpers_get_view_projection_matrix(
       static_cast<QSSGCameraId>(cameraId), globalTransform));
 }
 
+//  What keeps an extension from registering a texture in the window whose
+//  frame data this is: 0 for nothing, or
+//  1  Qt has no extension of the program by this id;
+//  2  Qt draws the object of the extension in another window, on a thread of
+//     its own;
+//  3  the extension is made without 'Flags::HasGraphicsResources';
+//  4  the texture is of another QRhi than the window;
+//  5  the texture is one Qt Quick 3D draws the scene into in this frame.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_extension_helpers_why_not(
+    const QSSGFrameData *frameData,
+    CuteId extension,
+    const QRhiTexture *texture) {
+  CuteExtensions &all = cuteExtensions();
+  const QSSGRenderGraphObject *owner =
+      reinterpret_cast<const QSSGRenderGraphObject *>(quintptr(extension));
+  const QSSGRenderContextInterface *context = frameData->contextInterface();
+  const QThread *here = QThread::currentThread();
+  {
+    const std::lock_guard<std::mutex> lock(all.mutex);
+    const auto found = all.there.find(owner);
+    if (found == all.there.end() || !found->second) return 1;
+    if (found->second != here) return 2;
+    if (here != qApp->thread()) {
+      for (const CuteResult &one : all.results) {
+        if (one.extension == owner &&
+            one.data.contextInterface() != context) return 2;
+      }
+    }
+  }
+  if (!owner->hasGraphicsResources()) return 3;
+  if (!texture) return 0;
+  if (texture->rhi() != context->rhiContext()->rhi()) return 4;
+  for (const QSSGFrameData::RenderResult id : {
+           QSSGFrameData::RenderResult::AoTexture,
+           QSSGFrameData::RenderResult::DepthTexture,
+           QSSGFrameData::RenderResult::ScreenTexture,
+           QSSGFrameData::RenderResult::NormalTexture,
+           QSSGFrameData::RenderResult::MotionVectorTexture}) {
+    if (frameData->getRenderResult(id).texture == texture) return 5;
+  }
+  return 0;
+}
+
 //  static void QSSGRenderExtensionHelpers::registerRenderResult(const
 //      QSSGFrameData &frameData, QSSGExtensionId extension, QRhiTexture
 //      *texture)
 //  Qt keeps the texture by its address and reads it at each frame, so it is
-//  noted for the end of the extension and for that of the texture.
+//  noted for the end of the extension, of the texture and of the context.
 extern "C" Q_DECL_EXPORT
 void ritual_cute_extension_helpers_register_render_result(
     const QSSGFrameData *frameData,
     CuteId extension,
     QRhiTexture *texture) {
-  CuteExtensions &all = cuteExtensions();
   const void *owner = reinterpret_cast<const void *>(quintptr(extension));
-  {
+  const QSSGRenderContextInterface *context = frameData->contextInterface();
+  cuteTakeResults([owner, context](const CuteResult &one) {
+    return one.extension == owner && one.data.contextInterface() == context;
+  });
+  if (texture) {
+    const QRhi *rhi = context->rhiContext()->rhi();
+    const QQuickWindow *window = cuteFindWindow(rhi);
+    CuteExtensions &all = cuteExtensions();
     const std::lock_guard<std::mutex> lock(all.mutex);
-    all.results.erase(owner);
-    if (texture) {
-      all.results.emplace(owner, CuteResultTexture{*frameData, texture});
-    }
+    all.results.push_back(CuteResult{
+        owner, *frameData, texture, rhi, QThread::currentThread(), window});
   }
   QSSGRenderExtensionHelpers::registerRenderResult(
       *frameData, static_cast<QSSGExtensionId>(extension), texture);
 }
 
-//  Takes a texture back from every extension it is registered for, as the
-//  program removes it
+//  Takes a texture back from every window it is registered in, as the
+//  program removes it, and gives how many there were. Gives -1, and takes
+//  back none, on another thread than the one Qt draws one of them on: Qt may
+//  be reading what it has registered.
 extern "C" Q_DECL_EXPORT
-void ritual_cute_extension_helpers_take_back(const QRhiTexture *texture) {
+int ritual_cute_extension_helpers_take_back(const QRhiTexture *texture) {
   CuteExtensions &all = cuteExtensions();
-  std::vector<std::pair<const void *, QSSGFrameData>> found;
+  const QThread *here = QThread::currentThread();
   {
     const std::lock_guard<std::mutex> lock(all.mutex);
-    for (auto it = all.results.begin(); it != all.results.end();) {
-      if (it->second.texture == texture) {
-        found.emplace_back(it->first, it->second.data);
-        it = all.results.erase(it);
-      } else {
-        ++it;
-      }
+    for (const CuteResult &one : all.results) {
+      if (one.texture == texture && one.thread != here) return -1;
     }
   }
-  for (const auto &one : found) {
-    QSSGRenderExtensionHelpers::registerRenderResult(
-        one.second, QSSGExtensionId(quintptr(one.first)), nullptr);
-  }
+  const std::vector<CuteResult> taken = cuteTakeResults(
+      [texture](const CuteResult &one) { return one.texture == texture; });
+  cuteUnregister(taken);
+  return static_cast<int>(taken.size());
 }

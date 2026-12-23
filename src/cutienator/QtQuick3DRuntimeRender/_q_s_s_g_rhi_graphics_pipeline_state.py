@@ -322,12 +322,9 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
     """
     if not isinstance(value, wanted):
       raise TypeException(name, value, wanted)
-    if wanted.isNameless(value):
-      infoSpec = """'%s' takes one of the names of QRhiGraphicsPipeline.%s,
-      and %d has none."""
-      info = infoSpec % (name, wanted.__name__, value.value)
-      raise ValueError(' '.join(info.split()))
-    self.uglySide.call('ritual_cute_pipeline_state_set', place, value.value)
+    self.uglySide.call(
+        'ritual_cute_pipeline_state_set', place,
+        self._namedNumber(name, value))
 
   def _writeWhole(
       self, name: str, place: int, value: Any, low: int, high: int) -> None:
@@ -551,7 +548,9 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
     if not isinstance(value, wanted):
       raise TypeException('flags', value, wanted)
     #  writes the data member Flags QSSGRhiGraphicsPipelineState::flags
-    self.uglySide.call('ritual_cute_pipeline_state_set', 9, value.value)
+    self.uglySide.call(
+        'ritual_cute_pipeline_state_set', 9,
+        self._namedNumber('flags', value))
 
   @userSetCullMode.SET
   def _setUserSetCullMode(self, value: bool) -> None:

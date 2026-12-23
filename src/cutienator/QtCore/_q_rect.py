@@ -4,7 +4,10 @@ QRect binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qrect.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save '__add__', '__radd__',
+#  '__sub__', written by hand on 2026-12-22, and '__doc__', written by hand
+#  on 2026-12-22, and '__add__', '__radd__', '__sub__', '__doc__', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -20,12 +23,13 @@ from . import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Tuple
 
-  from . import QMargins, QPoint, QRectF, QSize
+  from . import QMargins, QMarginsF, QPoint, QRectF, QSize
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMargins = WAIT['QMargins']
+  QMarginsF = WAIT['QMarginsF']
   QPoint = WAIT['QPoint']
   QSize = WAIT['QSize']
 
@@ -80,6 +84,9 @@ class QRect(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRect back gives a copy the ritual made for Python,
     in a new cute QRect.
+  - 'rect + margins', 'margins + rect' and 'rect - margins' are written by
+    hand, as Qt's header writes them outside of the class. With a QMarginsF
+    they give a QRectF, as in C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1145,6 +1152,144 @@ class QRect(CuteMixin, metaclass=MetaCute):
 
   @overload.fallback
   def __isub__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QMargins)
+  def __add__(self, margins: QMargins) -> QRect:
+    """
+    Gives what Qt's 'QRect operator+(const QRect &rectangle, const QMargins
+    &margins)' gives, this rectangle grown by the margins, as 'marginsAdded'
+    does. Written by hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrect.html#operator-2b
+
+    Parameters
+    ----------
+
+    margins : QMargins
+      How far each side moves out.
+
+    Returns
+    -------
+
+    QRect
+      A new rectangle. Python owns it, and this one is not changed.
+    """
+    return self.marginsAdded(margins)
+
+  @overload(QMarginsF)
+  def __add__(self, margins: QMarginsF) -> QRectF:
+    """
+    Gives what Qt's 'QRectF operator+(const QRectF &lhs, const QMarginsF
+    &rhs)' gives: C++ makes a QRectF of this rectangle first. Written by hand
+    on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrectf.html#operator-2b
+
+    Parameters
+    ----------
+
+    margins : QMarginsF
+      How far each side moves out.
+
+    Returns
+    -------
+
+    QRectF
+      A new rectangle. Python owns it, and this one is not changed.
+    """
+    return QRect.toRectF(self).marginsAdded(margins)
+
+  @overload.fallback
+  def __add__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QMargins)
+  def __radd__(self, margins: QMargins) -> QRect:
+    """
+    Gives what Qt's 'QRect operator+(const QMargins &margins, const QRect
+    &rectangle)' gives; see '__add__'.
+
+    Parameters
+    ----------
+
+    margins : QMargins
+      What stands on the left.
+    """
+    return self.marginsAdded(margins)
+
+  @overload(QMarginsF)
+  def __radd__(self, margins: QMarginsF) -> QRectF:
+    """
+    Gives what Qt's 'QRectF operator+(const QMarginsF &lhs, const QRectF
+    &rhs)' gives; see '__add__'.
+
+    Parameters
+    ----------
+
+    margins : QMarginsF
+      What stands on the left.
+    """
+    return QRect.toRectF(self).marginsAdded(margins)
+
+  @overload.fallback
+  def __radd__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QMargins)
+  def __sub__(self, margins: QMargins) -> QRect:
+    """
+    Gives what Qt's 'QRect operator-(const QRect &lhs, const QMargins &rhs)'
+    gives, this rectangle without the margins, as 'marginsRemoved' does.
+    Written by hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrect.html#operator-
+
+    Parameters
+    ----------
+
+    margins : QMargins
+      How far each side moves in.
+
+    Returns
+    -------
+
+    QRect
+      A new rectangle. Python owns it, and this one is not changed.
+    """
+    return self.marginsRemoved(margins)
+
+  @overload(QMarginsF)
+  def __sub__(self, margins: QMarginsF) -> QRectF:
+    """
+    Gives what Qt's 'QRectF operator-(const QRectF &lhs, const QMarginsF
+    &rhs)' gives; see '__add__'.
+
+    Parameters
+    ----------
+
+    margins : QMarginsF
+      How far each side moves in.
+    """
+    return QRect.toRectF(self).marginsRemoved(margins)
+
+  @overload.fallback
+  def __sub__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the

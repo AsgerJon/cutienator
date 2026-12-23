@@ -7,7 +7,8 @@ QOpenGLTexture binding of the Qt C++
 #  QtOpenGL/qopengltexture.h, Qt 6.12.0. Changes made here are lost, save
 #  'levelOfDetailRange', 'minMagFilters', 'mipLevelRange', written by hand on
 #  2026-12-06, and 'setData', 'setCompressedData', '_cuteDataFits', written
-#  by hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-18, and '__ugly_class__', '__doc__', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +17,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 from ..QtCore import QMultiHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -70,8 +71,8 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QOpenGLTexture::~QOpenGLTexture()': the destructor: Python never
-    removes a C++ QOpenGLTexture.
+  - Qt's 'QOpenGLTexture::~QOpenGLTexture()': the destructor: Python removes
+    its C++ QOpenGLTexture by it, and has no other use for it.
   - Qt's 'void QOpenGLTexture::setBorderColor(uint r, uint g, uint b, uint
     a)': takes in Python what 'void QOpenGLTexture::setBorderColor(int r, int
     g, int b, int a)' takes.
@@ -96,10 +97,21 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     'QOpenGLTexture(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
+  - What calls OpenGL raises 'RuntimeError' where no QOpenGLContext is
+    current on this thread, or the one the texture was made in is gone: Qt
+    does not look at either. So do 'bind', 'release', 'isBound',
+    'generateMipMaps' and handing it pixels where it is not made yet. What
+    sets something of it, as 'setWrapMode' or 'setSize', makes it first, as
+    in C++, and so does a QImage.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QOpenGLTexture.
+  - Python removes the C++ QOpenGLTexture a program made when its cute object
+    goes, by its destructor, which has OpenGL remove the texture where a
+    context sharing with its own is current. Once its own is gone while
+    another one is current, Qt would ask the one that is gone: the C++
+    QOpenGLTexture stays then, of a few hundred bytes. 'destroy' in time
+    leaves nothing.
   - Qt's functions giving a std::pair, 'levelOfDetailRange',
     'minMagFilters', 'mipLevelRange', are written by hand, on hand rituals
     writing the two members to two numbers Python hands over: each gives a
@@ -588,6 +600,10 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLTexture'
+
+  #  What stands for its C++ object looks whether OpenGL can be called
+  #  before a function of Qt that does not; see 'GlUgly'.
+  __ugly_class__ = GlUgly
 
   #  Qt's '~QOpenGLTexture()'. C++ cannot copy the class, and nothing of Qt
   #  takes one over, so Python owns the C++ QOpenGLTexture behind a cute one

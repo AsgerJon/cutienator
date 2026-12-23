@@ -5,9 +5,13 @@ QCanvasOffscreenCanvas binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCanvasPainter/qcanvasoffscreencanvas.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'texture', 'swap', '__init__', '_textureAddress', '_belongTo',
+#  '_texturesOf', '_emptyAll', '__living_canvases__', '__given_textures__',
+#  '__doc__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -17,8 +21,10 @@ from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, FrozenSet, MutableMapping, Optional
+
   from ..QtCore import QSize
-  from ..QtGui import QColor
+  from ..QtGui import QColor, QRhiTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -39,9 +45,9 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasOffscreenCanvas that has a ritual and that
-  Python can call so far, 10 names in all: 'swap', 'isNull', 'width',
-  'height', 'size', 'flags', 'fillColor', 'setFillColor', '__eq__', '__ne__'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 11 names in all: 'swap', 'isNull', 'width',
+  'height', 'size', 'flags', 'fillColor', 'setFillColor', '__eq__', '__ne__',
+  'texture'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +68,7 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 21 functions Qt declares: 5 not a gap.
+  4 of the 21 functions Qt declares: 4 not a gap.
 
   What to expect
   --------------
@@ -78,6 +84,10 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasOffscreenCanvas back gives a copy the ritual
     made for Python, in a new cute QCanvasOffscreenCanvas.
+  - What is painted on a canvas is its painter's. A canvas holds the painter
+    that made it, and every canvas standing for the same picture, a copy with
+    another fill color too, is a null canvas once 'destroyCanvas' or
+    'QCanvasPainterFactory.destroy' took it away.
   """
 
   #  The enums Qt writes inside QCanvasOffscreenCanvas, each a class in here
@@ -116,6 +126,12 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  The living canvases a painter made, and their copies, each by its id.
+  __living_canvases__: MutableMapping[int, Any] = (
+      weakref.WeakValueDictionary())
+  #  The living cute textures 'texture' gave, each by the address.
+  __given_textures__: MutableMapping[int, Any] = (
+      weakref.WeakValueDictionary())
 
   #  Public Variables
 
@@ -205,6 +221,38 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
+
+  def texture(self) -> Optional[QRhiTexture]:
+    """
+    Calls Qt's 'QRhiTexture *QCanvasOffscreenCanvas::texture() const': the
+    texture the canvas is painted into. Written by hand on 2026-12-22.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasoffscreencanvas.html#texture
+
+    Returns
+    -------
+
+    Optional[QRhiTexture]
+      The cute object standing for the texture, holding the painter of the
+      canvas, which removes it: its 'destroy' and 'deleteLater' are refused
+      with 'RuntimeError', as of every resource that is not of the program,
+      and it is ended where 'QCanvasPainter.destroyCanvas' takes it away.
+      None for a null canvas.
+    """
+    address = self._textureAddress()
+    if address is None:
+      return None
+    from ..QtGui import QRhiTexture
+    given = QCanvasOffscreenCanvas.__given_textures__
+    texture = given.get(address, None)
+    if texture is None:
+      #  Not '_cuteAt': a texture the program removed may have been there,
+      #  and its cute object still be.
+      texture = given[address] = QRhiTexture._cuteAnew(address)
+    if self.__held_inside__ is not None:
+      texture.__held_inside__ = self.__held_inside__
+    return texture
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,10 +406,66 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
         self._valueOf(canvas),
     ))
     self._getUglySide()
+    self._belongTo(canvas.__held_inside__)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _textureAddress(self) -> Optional[int]:
+    """Gives where the texture of this canvas is, or None for a null
+    canvas."""
+    #  QRhiTexture *QCanvasOffscreenCanvas::texture() const
+    return self.uglySide.call('ritual_cute_canvas_offscreen_canvas_texture')
+
+  def _belongTo(self, painter: Optional[Any]) -> None:
+    """Holds the painter whose picture this canvas stands for, and notes the
+    canvas, for the day the picture goes. None for a canvas of no painter."""
+    self.__held_inside__ = painter
+    living = QCanvasOffscreenCanvas.__living_canvases__
+    if painter is None:
+      living.pop(id(self), None)
+    else:
+      living[id(self)] = self
+
+  @staticmethod
+  def _texturesOf(factory: Any) -> FrozenSet[int]:
+    """Gives where the textures of the living canvases are that the painter
+    of a QCanvasPainterFactory made."""
+    living = [*QCanvasOffscreenCanvas.__living_canvases__.values()]
+    return frozenset(
+        canvas._textureAddress() for canvas in living
+        if canvas.__held_inside__.__held_inside__ is factory) - {None}
+
+  @staticmethod
+  def _emptyAll(textures: FrozenSet[int], reason: str) -> None:
+    """
+    Makes every living canvas a null canvas whose texture is one of those Qt
+    has just removed, and ends the cute textures given for them. Qt does so
+    for the canvases sharing their data alone, and goes on reading the
+    texture by the others, as a copy whose fill color was changed.
+
+    Parameters
+    ----------
+
+    textures : FrozenSet[int]
+      Where the textures were.
+
+    reason : str
+      What took them away, for the message of a texture used after it.
+    """
+    from ..QtGui import QRhiResource
+    for canvas in [*QCanvasOffscreenCanvas.__living_canvases__.values()]:
+      if canvas._textureAddress() in textures:
+        empty = QCanvasOffscreenCanvas()
+        canvas.uglySide.call(
+            'ritual_ZN22QCanvasOffscreenCanvas4swapERS_',
+            canvas._valueOf(empty))
+    for address in textures:
+      QRhiResource.__removal_calls__.pop(address, None)
+      texture = QCanvasOffscreenCanvas.__given_textures__.pop(address, None)
+      if texture is not None:
+        texture._endLoan(reason)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,3 +502,6 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN22QCanvasOffscreenCanvas4swapERS_', self._valueOf(other),
     )
+    mine = self.__held_inside__
+    self._belongTo(other.__held_inside__)
+    other._belongTo(mine)

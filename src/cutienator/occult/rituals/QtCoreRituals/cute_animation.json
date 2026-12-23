@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: how an animation goes from one whole",
+    "number to another. See cute_animation.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_animations_told": ["bool"]
+  }
+}

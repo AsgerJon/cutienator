@@ -5,8 +5,10 @@ QCanvasCustomBrush binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCanvasPainter/qcanvascustombrush.h, Qt 6.12.0. Changes made here are
-#  lost, save '__doc__', the class docstring, written by hand on 2026-12-12
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save '__doc__', the class docstring, written by hand on 2026-12-12,
+#  and 'setFragmentShader', 'setVertexShader', '_checkStage', '__doc__',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,13 +23,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QDataStream, QDebug
-  from ..QtGui import QVector4D
+  from ..QtGui import QShader, QVector4D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDataStream = WAIT['QDataStream']
   QDebug = WAIT['QDebug']
+  QShader = WAIT['QShader']
   QVector4D = WAIT['QVector4D']
 
 
@@ -70,7 +73,7 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 26 functions Qt declares: 4 not a gap.
+  2 of the 26 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -158,6 +161,38 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
         fragmentShader,
     )
 
+  @overload(QShader)
+  def setFragmentShader(self, fragmentShader: QShader) -> None:
+    """
+    Calls Qt's 'void QCanvasCustomBrush::setFragmentShader(const QShader
+    &fragmentShader)'. Written by hand on 2026-12-22.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvascustombrush.html#setFragmentShader
+
+    Parameters
+    ----------
+
+    fragmentShader : QShader
+      Passed on as a value: Qt reads the C++ QShader, which stays Python's
+      own. One that holds no shader has Qt's own drawn with. It has to have a
+      variant for what the painter draws by, as one in SPIR-V for Vulkan (see
+      'QShader.availableShaders'): Qt ends the program as it draws with one
+      that has none, and a brush does not know its painter.
+
+    Raises
+    ------
+
+    ValueError
+      It is a shader of another stage; see '_checkStage'.
+    """
+    self._checkStage(fragmentShader, 'FragmentStage')
+    #  void QCanvasCustomBrush::setFragmentShader(const QShader
+    #      &fragmentShader)
+    self.uglySide.call(
+        'ritual_cute_canvas_custom_brush_set_fragment_shader',
+        self._valueOf(fragmentShader))
+
   @overload(str)
   def setVertexShader(self, vertexShader: str) -> None:
     """
@@ -178,6 +213,55 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QCanvasCustomBrush15setVertexShaderERK7QString',
         vertexShader,
     )
+
+  @overload(QShader)
+  def setVertexShader(self, vertexShader: QShader) -> None:
+    """
+    Calls Qt's 'void QCanvasCustomBrush::setVertexShader(const QShader
+    &vertexShader)'. Written by hand on 2026-12-22.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvascustombrush.html#setVertexShader
+
+    Parameters
+    ----------
+
+    vertexShader : QShader
+      Passed on as a value: Qt reads the C++ QShader, which stays Python's
+      own. One that holds no shader has Qt's own drawn with. It has to have a
+      variant for what the painter draws by, as one in SPIR-V for Vulkan (see
+      'QShader.availableShaders'): Qt ends the program as it draws with one
+      that has none, and a brush does not know its painter.
+
+    Raises
+    ------
+
+    ValueError
+      It is a shader of another stage; see '_checkStage'.
+    """
+    self._checkStage(vertexShader, 'VertexStage')
+    #  void QCanvasCustomBrush::setVertexShader(const QShader &vertexShader)
+    self.uglySide.call(
+        'ritual_cute_canvas_custom_brush_set_vertex_shader',
+        self._valueOf(vertexShader))
+
+  @staticmethod
+  def _checkStage(shader: QShader, wanted: str) -> None:
+    """
+    Looks whether a shader is one of the stage it is handed for: Qt makes no
+    pipeline with another, and draws with the pipeline it does not have.
+
+    Raises
+    ------
+
+    ValueError
+      It is one of another stage.
+    """
+    if shader.isValid() and shader.stage().name != wanted:
+      infoSpec = """A QCanvasCustomBrush was handed a shader of the stage %s
+      where one of %s is taken."""
+      info = infoSpec % (shader.stage().name, wanted)
+      raise ValueError(' '.join(info.split()))
 
   @overload(bool)
   def setAnimationRunning(self, running: bool) -> None:

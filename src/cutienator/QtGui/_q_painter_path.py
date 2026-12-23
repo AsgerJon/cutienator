@@ -7,7 +7,8 @@ QPainterPath binding of the Qt C++
 #  QtGui/qpainterpath.h, Qt 6.12.0. Changes made here are lost, save
 #  'Element.__doc__', the docstring of the class Element, written by hand on
 #  2026-12-07, and 'elementAt', 'setElementPositionAt', 'reserve', written by
-#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-18, and 'Element.type', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -131,8 +132,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     Python can call so far, 5 names in all: 'isMoveTo', 'isLineTo',
     'isCurveTo', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
     see '__init__'. The data members of Qt's QPainterPath::Element that
-    Python can read are attributes, 2 in all: 'x', 'y'; see the section
-    'NAMESPACE'.
+    Python can read are attributes, 3 in all: 'x', 'y', 'type'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -140,9 +141,6 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     - Qt's 'QPainterPath::Element::~Element()': the destructor: Python
       removes its C++ QPainterPath::Element by it, and has no other use for
       it.
-    - Qt's 'reads the data member ElementType QPainterPath::Element::type':
-      gives the enum 'QPainterPath::ElementType', whose class cannot be named
-      here.
 
     What to expect
     --------------
@@ -191,6 +189,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  changed has no function writing it, and writing it is refused.
     x = Field()
     y = Field()
+    type = Field()
 
     #  Virtual Variables
 
@@ -213,6 +212,16 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
       """
       #  reads the data member qreal QPainterPath::Element::y
       return self.uglySide.call('ritual_get_12QPainterPath7Element1y')
+
+    @type.GET
+    def _getType(self) -> QPainterPath.ElementType:
+      """
+      Reads Qt's data member 'ElementType QPainterPath::Element::type'.
+      """
+      #  reads the data member ElementType QPainterPath::Element::type
+      return QPainterPath.ElementType(self.uglySide.call(
+          'ritual_get_12QPainterPath7Element4type',
+      ))
 
     def isMoveTo(self) -> bool:
       """
@@ -275,6 +284,19 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
         raise TypeException('y', value, int, float)
       #  writes the data member qreal QPainterPath::Element::y
       self.uglySide.call('ritual_set_12QPainterPath7Element1y', value)
+
+    @type.SET
+    def _setType(self, value: QPainterPath.ElementType) -> None:
+      """
+      Writes Qt's data member 'ElementType QPainterPath::Element::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QPainterPath.ElementType):
+        raise TypeException('type', value, QPainterPath.ElementType)
+      #  writes the data member ElementType QPainterPath::Element::type
+      self.uglySide.call(
+          'ritual_set_12QPainterPath7Element4type', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

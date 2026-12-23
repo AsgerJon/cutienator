@@ -23,7 +23,7 @@ from ..QtCore import QByteArray
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional, Tuple
 
 
 class QRhiBuffer(QRhiResource):
@@ -392,13 +392,15 @@ class QRhiBuffer(QRhiResource):
   def setType(self, t: Type) -> None:
     """Calls Qt's 'void QRhiBuffer::setType(Type t)'."""
     #  void QRhiBuffer::setType(Type t)
-    self.uglySide.call('ritual_cute_rhi_buffer_set_type', t.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_buffer_set_type', self._namedNumber('t', t))
 
   @overload(UsageFlags)
   def setUsage(self, u: UsageFlags) -> None:
     """Calls Qt's 'void QRhiBuffer::setUsage(UsageFlags u)'."""
     #  void QRhiBuffer::setUsage(UsageFlags u)
-    self.uglySide.call('ritual_cute_rhi_buffer_set_usage', u.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_buffer_set_usage', self._namedNumber('u', u))
 
   @overload(int)
   def setSize(self, sz: int) -> None:
@@ -451,7 +453,8 @@ class QRhiBuffer(QRhiResource):
       Whether Qt made it.
     """
     #  bool QRhiBuffer::create()
-    return self.uglySide.call('ritual_cute_rhi_buffer_create')
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_buffer_create'))
 
   def nativeBuffer(self) -> NativeBuffer:
     """
@@ -471,6 +474,10 @@ class QRhiBuffer(QRhiResource):
     #  NativeBuffer QRhiBuffer::nativeBuffer()
     address = self.uglySide.call('ritual_cute_rhi_buffer_native_buffer')
     return QRhiBuffer.NativeBuffer._cuteOwning(address)
+
+  def _getMeasures(self) -> Tuple[Any, ...]:
+    """Gives the size the buffer is made of; see 'QRhiResource'."""
+    return (self.size(),)
 
   def beginFullDynamicBufferUpdateForCurrentFrame(
       self,
@@ -492,7 +499,15 @@ class QRhiBuffer(QRhiResource):
       good until 'endFullDynamicBufferUpdateForCurrentFrame()', which
       has to follow: nothing may be read from or written into the view
       after it, as with Qt's pointer.
+
+    Raises
+    ------
+
+    ValueError
+      The buffer was not made, or 'setSize' was called since: the bytes are
+      not there.
     """
+    self._checkMade()
     #  char *QRhiBuffer::beginFullDynamicBufferUpdateForCurrentFrame()
     address = self.uglySide.call('ritual_cute_rhi_buffer_begin_full_update')
     size = self.size()
@@ -544,8 +559,10 @@ class QRhiBuffer(QRhiResource):
     ValueError
       'size' is not from 1 to the number of bytes of 'data', or is more
       than the buffer holds: Qt checks neither, and would read or write
-      memory that is not there.
+      memory that is not there. Or the buffer was not made, or 'setSize' was
+      called since.
     """
+    self._checkMade()
     #  void QRhiBuffer::fullDynamicBufferUpdateForCurrentFrame(const void
     #      *data, quint32 size)
     held = data.data() if isinstance(data, QByteArray) else data

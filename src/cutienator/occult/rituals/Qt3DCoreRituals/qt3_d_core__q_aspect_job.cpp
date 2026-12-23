@@ -10,6 +10,8 @@
 //  made of it (a QWeakPointer read at that address took the job for its
 //  count of references); written by hand and kept by hand; see
 //  bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-22: ritual_cute_share_aspect_job takes no
+//  function to call as well (the ledger's P208).
 #include <Qt3DCore/qaspectjob.h>
 #include <cstring>
 #include <vector>
@@ -210,7 +212,10 @@ void ritual_drop_Qt3DCore_QAspectJob__qsp_Qt3DCore_QAspectJob(
 //  copy of this pointer is gone, so Python lets go of the cute job it held
 //  for as long as Qt might call its 'run'. The C++ job is not removed, as
 //  Python never removes a C++ QAspectJob: so two pointers made of one job
-//  never remove it twice. No job gives a pointer to none.
+//  never remove it twice. No job gives a pointer to none. Without a 'letGo'
+//  (since 2026-12-22, the ledger's P208) nobody is told: such a pointer is
+//  the one the cute job holds itself, for the weak pointers other jobs
+//  wait for it by; see QAspectJob._shareAnew.
 typedef void (*CuteAspectJobLetGo)(Qt3DCore::QAspectJob *);
 
 extern "C" Q_DECL_EXPORT
@@ -222,7 +227,10 @@ QSharedPointer<Qt3DCore::QAspectJob> *ritual_cute_share_aspect_job(
   const CuteAspectJobLetGo call =
       reinterpret_cast<CuteAspectJobLetGo>(letGo);
   return new QSharedPointer<Qt3DCore::QAspectJob>(
-      job, [call](Qt3DCore::QAspectJob *gone) { call(gone); });
+      job, [call](Qt3DCore::QAspectJob *gone) {
+        if (call)
+          call(gone);
+      });
 }
 
 //  Written by hand on 2026-12-06, for QAspectJob._shareAspectJob: a new

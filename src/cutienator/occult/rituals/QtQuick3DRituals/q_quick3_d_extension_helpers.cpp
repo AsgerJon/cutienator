@@ -145,7 +145,9 @@ CuteId ritual_cute_extension_helpers_extension_id(
 
 //  static QSSGRenderGraphObject::Type
 //      QQuick3DExtensionHelpers::getNodeIdType(QSSGNodeId nodeId)
-//  0, Qt's 'Unknown', for an id nothing that is there has.
+//  0, Qt's 'Unknown', for an id that is neither one of the scene Qt is
+//  drawing, in a call of an extension, nor one an object of the program
+//  gives now: the class file refuses that.
 extern "C" Q_DECL_EXPORT
 unsigned int ritual_cute_extension_helpers_node_id_type(CuteId nodeId) {
   void *call = cuteTypeAt.load();

@@ -1,8 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDataVisualization/qtouch3dinputhandler.h, Qt 6.12.0. Changes made here
-//  are lost.
+//  QtDataVisualization/qtouch3dinputhandler.h, Qt 6.12.0. Edited by hand on
+//  2026-12-22 (the ledger's P215): ritual_cute_touch_handler_watch added.
 #include <QtGui/qtguiglobal.h>
 #include <QtDataVisualization/qtouch3dinputhandler.h>
+#include <QtDataVisualization/q3dscene.h>
+#include <QtGui/qevent.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qmetaobject.h>
@@ -410,4 +412,28 @@ void ritual_own_ZN20QTouch3DInputHandler10touchEventEP11QTouchEvent(
     QTouch3DInputHandler *self,
     QTouchEvent *event) {
   self->QTouch3DInputHandler::touchEvent(event);
+}
+
+//  Written by hand on 2026-12-22 (the ledger's P215): has the clock of a
+//  finger that is held down stopped as the handler loses its scene, by
+//  'setScene' or by the graph it is taken out of. Qt lets it run on, and
+//  reads the scene without a look as it runs out. An event of no finger
+//  stops it, which Qt reads with a scene alone, so the handler is given one
+//  for that, and nobody is told of it.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_touch_handler_watch(QTouch3DInputHandler *self) {
+  static const char noted[] = "_cute_touch_handler_watched";
+  if (self->property(noted).toBool()) return;
+  self->setProperty(noted, true);
+  QObject::connect(
+      self, &QAbstract3DInputHandler::sceneChanged, self,
+      [self](Q3DScene *scene) {
+        if (scene) return;
+        const QSignalBlocker quiet(self);
+        Q3DScene aside;
+        self->setScene(&aside);
+        QTouchEvent none(QEvent::TouchCancel);
+        self->QTouch3DInputHandler::touchEvent(&none);
+        self->setScene(nullptr);
+      });
 }

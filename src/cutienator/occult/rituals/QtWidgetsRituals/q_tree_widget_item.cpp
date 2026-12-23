@@ -12,6 +12,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
+#include <utility>
 #include <cstring>
 #include <QtCore/qmetatype.h>
 
@@ -37,11 +38,17 @@ typedef void (*CuteQTreeWidgetItemCall3)(const void *, QDataStream *, int *);
 typedef void (*CuteQTreeWidgetItemCall4)(const void *, QDataStream *, int *);
 #endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(treewidget)
+//  By hand on 2026-12-23 (the ledger's P225): sorting asks the program.
+typedef bool (*CuteQTreeWidgetItemCallLess)(const void *, const void *, int *);
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQTreeWidgetItem : public QTreeWidgetItem {
 public:
   using QTreeWidgetItem::QTreeWidgetItem;
   CuteQTreeWidgetItem(const QTreeWidgetItem & other) : QTreeWidgetItem(other) {}
-  void *taken[5] = {};
+  void *taken[6] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQTreeWidgetItem() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(treewidget)
@@ -78,10 +85,45 @@ public:
     }
 #endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(treewidget)
+    if (!std::strcmp(key, "_ZNK15QTreeWidgetItemltERKS_")) {
+      taken[5] = call;
+      return true;
+    }
     return false;
   }
 
+  //  bool QTreeWidgetItem::operator<(const QTreeWidgetItem &other) const, by
+  //  hand on 2026-12-23 (the ledger's P225): the '__lt__' of the program.
+  bool operator<(const QTreeWidgetItem &other) const override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      auto cuteCall = reinterpret_cast<CuteQTreeWidgetItemCallLess>(taken[5]);
+      const bool cuteGiven = cuteCall(this, &other, &cuteHandled);
+      if (cuteHandled)
+        return cuteGiven;
+    }
+    return QTreeWidgetItem::operator<(other);
+  }
+
 #if QT_CONFIG(treewidget)
+  //  A copy with its children, as Qt's 'clone' makes it, of items that tell of
+  //  their end. By hand on 2026-12-23 (the ledger's P223).
+  static QTreeWidgetItem *cuteCopy(const QTreeWidgetItem &from) {
+    QTreeWidgetItem *root = new CuteQTreeWidgetItem(from);
+    QList<std::pair<const QTreeWidgetItem *, QTreeWidgetItem *>> left;
+    left.append(std::make_pair(&from, root));
+    while (!left.isEmpty()) {
+      const auto [each, copy] = left.takeLast();
+      for (int i = 0; i < each->childCount(); ++i) {
+        QTreeWidgetItem *child = new CuteQTreeWidgetItem(*each->child(i));
+        copy->addChild(child);
+        left.append(std::make_pair(
+            const_cast<const QTreeWidgetItem *>(each->child(i)), child));
+      }
+    }
+    return root;
+  }
+
   //  QTreeWidgetItem *QTreeWidgetItem::clone() const
   QTreeWidgetItem *clone() const override {
     if (taken[0]) {
@@ -90,7 +132,8 @@ public:
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QTreeWidgetItem *>(cuteGiven);
     }
-    return QTreeWidgetItem::clone();
+    //  By hand on 2026-12-23 (the ledger's P223): one that tells of its end.
+    return cuteCopy(*this);
   }
 #endif  // QT_CONFIG(treewidget)
 
@@ -151,6 +194,12 @@ public:
 #endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(treewidget)
 };
+
+//  Whether an item is of the class above, and so tells of its end. By hand on
+//  2026-12-23 (the ledger's P223), for cute_ends.cpp.
+bool cuteTellsEnd(const QTreeWidgetItem *item) {
+  return dynamic_cast<const CuteQTreeWidgetItem *>(item);
+}
 
 //  QTreeWidgetItem::QTreeWidgetItem(int type)
 extern "C" Q_DECL_EXPORT
@@ -602,6 +651,14 @@ bool ritual_ZNK15QTreeWidgetItemltERKS_(
   return self->operator<(*other);
 }
 
+//  The same, of just the class of Qt, by hand on 2026-12-23 (the ledger's
+//  P225): what 'super().__lt__(other)' runs.
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK15QTreeWidgetItemltERKS_(
+    const QTreeWidgetItem *self, const QTreeWidgetItem *other) {
+  return self->QTreeWidgetItem::operator<(*other);
+}
+
 #if !defined(QT_NO_DATASTREAM)
 //  void QTreeWidgetItem::read(QDataStream &in)
 extern "C" Q_DECL_EXPORT
@@ -765,7 +822,8 @@ QMetaType *ritual_meta_type_QTreeWidgetItem() {
 extern "C" Q_DECL_EXPORT
 QTreeWidgetItem *ritual_own_ZNK15QTreeWidgetItem5cloneEv(
     const QTreeWidgetItem *self) {
-  return self->QTreeWidgetItem::clone();
+  //  By hand on 2026-12-23 (the ledger's P223): one that tells of its end.
+  return CuteQTreeWidgetItem::cuteCopy(*self);
 }
 
 //  QVariant QTreeWidgetItem::data(int column, int role) const

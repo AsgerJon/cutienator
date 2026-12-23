@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCanvasPainter/qcanvaspainterfactory.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost. Edited by hand on 2026-12-22: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN21QCanvasPainterFactoryC1Ev": ["address"],
@@ -13,6 +13,12 @@
     "ritual_ZN21QCanvasPainterFactory11paintDriverEv": [
       "address", "address"
     ],
-    "ritual_meta_type_QCanvasPainterFactory": ["address"]
+    "ritual_meta_type_QCanvasPainterFactory": ["address"],
+    "ritual_cute_canvas_painter_factory_create": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_canvas_painter_factory_shared_instance": [
+      "address", "address"
+    ]
   }
 }

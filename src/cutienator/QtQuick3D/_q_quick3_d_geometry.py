@@ -8,8 +8,9 @@ QQuick3DGeometry binding of the Qt C++
 #  'addAttribute', 'addTargetAttribute', written by hand on 2026-12-17, and
 #  'attribute', 'targetAttribute', 'setVertexData', 'setIndexData',
 #  'setTargetData', written by hand on 2026-12-18, 'updateSpatialNode',
-#  written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-22, and 'TargetAttribute.attr', written by hand
+#  on 2026-12-22, and '__spatial_signal__', written by hand on 2026-12-22,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -420,8 +421,8 @@ class QQuick3DGeometry(QQuick3DObject):
 
     No function of Qt's QQuick3DGeometry::TargetAttribute yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QQuick3DGeometry::TargetAttribute that Python can read are attributes, 2
-    in all: 'targetId', 'stride'; see the section 'NAMESPACE'.
+    QQuick3DGeometry::TargetAttribute that Python can read are attributes, 3
+    in all: 'targetId', 'attr', 'stride'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -429,10 +430,6 @@ class QQuick3DGeometry(QQuick3DObject):
     - Qt's 'QQuick3DGeometry::TargetAttribute::~TargetAttribute()': the
       destructor: Python removes its C++ QQuick3DGeometry::TargetAttribute by
       it, and has no other use for it.
-    - Qt's 'reads the data member Attribute
-      QQuick3DGeometry::TargetAttribute::attr': names
-      'QQuick3DGeometry::Attribute', which stands beside this class inside
-      'QQuick3DGeometry' and cannot be named from here.
 
     What to expect
     --------------
@@ -480,6 +477,7 @@ class QQuick3DGeometry(QQuick3DObject):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     targetId = Field()
+    attr = Field()
     stride = Field()
 
     #  Virtual Variables
@@ -499,6 +497,22 @@ class QQuick3DGeometry(QQuick3DObject):
       return self.uglySide.call(
           'ritual_get_16QQuick3DGeometry15TargetAttribute8targetId',
       )
+
+    @attr.GET
+    def _getAttr(self) -> QQuick3DGeometry.Attribute:
+      """
+      Reads Qt's data member 'Attribute
+      QQuick3DGeometry::TargetAttribute::attr' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQuick3DGeometry::TargetAttribute. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member Attribute
+      #      QQuick3DGeometry::TargetAttribute::attr
+      address = self.uglySide.call(
+          'ritual_get_16QQuick3DGeometry15TargetAttribute4attr',
+      )
+      return QQuick3DGeometry.Attribute._cuteInside(address, self)
 
     @stride.GET
     def _getStride(self) -> int:
@@ -527,6 +541,22 @@ class QQuick3DGeometry(QQuick3DObject):
       #      QQuick3DGeometry::TargetAttribute::targetId
       self.uglySide.call(
           'ritual_set_16QQuick3DGeometry15TargetAttribute8targetId', value,
+      )
+
+    @attr.SET
+    def _setAttr(self, value: QQuick3DGeometry.Attribute) -> None:
+      """
+      Writes Qt's data member 'Attribute
+      QQuick3DGeometry::TargetAttribute::attr'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQuick3DGeometry.Attribute):
+        raise TypeException('attr', value, QQuick3DGeometry.Attribute)
+      #  writes the data member Attribute
+      #      QQuick3DGeometry::TargetAttribute::attr
+      self.uglySide.call(
+          'ritual_set_16QQuick3DGeometry15TargetAttribute4attr',
+          self._valueOf(value),
       )
 
     @stride.SET
@@ -697,6 +727,9 @@ class QQuick3DGeometry(QQuick3DObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  The signal by which Qt has a Model ask anew for what this gives; see
+  #  'QQuick3DObject'.
+  __spatial_signal__ = 'geometryNodeDirty'
 
   #  Public Variables
 

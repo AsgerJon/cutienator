@@ -260,6 +260,7 @@
     "ritual_cute_supported_feature_list_drop": ["nothing", "address"],
     "ritual_own_ZN10QSslSocket9writeDataEPKcx": [
       "long long", "address", "chars", "long long"
-    ]
+    ],
+    "ritual_cute_ssl_socket_has_socket": ["bool", "address"]
   }
 }

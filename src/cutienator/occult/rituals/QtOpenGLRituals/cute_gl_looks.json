@@ -1,0 +1,32 @@
+{
+  "about": [
+    "Written by hand: whether the functions of the classes of QtOpenGL can",
+    "call OpenGL, and which class a QAbstractOpenGLFunctions really is of.",
+    "See cute_gl_looks.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_gl_look_QAbstractOpenGLFunctions": [
+      "int", "address", "address"
+    ],
+    "ritual_cute_gl_look_QOpenGLShaderProgram": [
+      "int", "address", "address"
+    ],
+    "ritual_cute_gl_look_made_QOpenGLShaderProgram": [
+      "int", "address", "address"
+    ],
+    "ritual_cute_gl_look_QOpenGLShader": ["int", "address", "address"],
+    "ritual_cute_gl_look_QOpenGLTexture": ["int", "address", "address"],
+    "ritual_cute_gl_look_QOpenGLBuffer": ["int", "address", "address"],
+    "ritual_cute_gl_look_QOpenGLFramebufferObject": [
+      "int", "address", "address"
+    ],
+    "ritual_cute_gl_look_QOpenGLVertexArrayObject": [
+      "int", "address", "address"
+    ],
+    "ritual_cute_gl_look_QOpenGLTextureBlitter": [
+      "int", "address", "address"
+    ],
+    "ritual_cute_gl_look_QOpenGLTimerQuery": ["int", "address", "address"],
+    "ritual_cute_class_name_QAbstractOpenGLFunctions": ["chars", "address"]
+  }
+}

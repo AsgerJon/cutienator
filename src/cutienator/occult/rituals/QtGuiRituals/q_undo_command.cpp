@@ -22,10 +22,14 @@ typedef int (*CuteQUndoCommandCall2)(const void *, int *);
 #if QT_CONFIG(undocommand)
 typedef bool (*CuteQUndoCommandCall3)(const void *, const QUndoCommand *, int *);
 #endif  // QT_CONFIG(undocommand)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtGui(const void *object);
 class CuteQUndoCommand : public QUndoCommand {
 public:
   using QUndoCommand::QUndoCommand;
   void *taken[4] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQUndoCommand() override { cuteEndOfQtGui(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(undocommand)
@@ -107,6 +111,12 @@ public:
   }
 #endif  // QT_CONFIG(undocommand)
 };
+
+//  Whether an item is of the class above, and so tells of its end. By hand on
+//  2026-12-23 (the ledger's P223), for cute_ends.cpp.
+bool cuteTellsEnd(const QUndoCommand *item) {
+  return dynamic_cast<const CuteQUndoCommand *>(item);
+}
 
 //  QUndoCommand::QUndoCommand(QUndoCommand *parent)
 extern "C" Q_DECL_EXPORT

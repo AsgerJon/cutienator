@@ -3,7 +3,8 @@ What the classes of Qt Quick 3D's extensions share to look before Qt does:
 an id of Qt Quick 3D is the address of an object of the scene, and Qt reads
 what is there without a look. So each id a program hands over is asked for
 first, among the nodes of the scene Qt is drawing and of the objects of the
-program ids were asked of.
+program ids were asked of. And a whole number for a data member of a struct
+is looked at, as C++ would cut it down.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -12,6 +13,8 @@ program ids were asked of.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 
@@ -27,6 +30,10 @@ NODE = 0x1000
 CAMERA = 0x4000
 RESOURCE = 0x10000
 MATERIAL = 0x20000
+
+#  Qt's type 'Skin', which has the bit of a material and is none: Qt draws
+#  nothing with one, and reads what it made for it all the same.
+_SKIN = 0x30004
 
 #  What each bit says, for the words of an error.
 _CALLED = {
@@ -82,7 +89,7 @@ def sceneNumber(function: str, identifier: Any, bit: int) -> int:
   if not number:
     return number
   found = Rituals.callFrom(PART, 'ritual_cute_render_id_type', number)
-  if found & bit:
+  if found & bit and not (bit == MATERIAL and found == _SKIN):
     return number
   name = type(identifier).__name__
   if found:
@@ -96,6 +103,37 @@ def sceneNumber(function: str, identifier: Any, bit: int) -> int:
     program, and 'QSSGFrameData' those of the scene."""
     info = infoSpec % (function, name)
   raise ValueError(' '.join(info.split()))
+
+
+def wholeNumber(name: str, value: Any) -> int:
+  """
+  Gives a number for a data member of the type 'int' of C++, once it is known
+  to hold it.
+
+  Parameters
+  ----------
+
+  name : str
+    The name of the data member, for the words of the error.
+
+  value : Any
+    What the program gives.
+
+  Raises
+  ------
+
+  TypeException
+    It is no 'int'.
+
+  ValueError
+    C++ would read it as another number, 2 ** 31 as -2 ** 31.
+  """
+  if isinstance(value, bool) or not isinstance(value, int):
+    raise TypeException(name, value, int)
+  if -2147483648 <= value <= 2147483647:
+    return value
+  infoSpec = "'%s' is from -2147483648 to 2147483647, and cannot be %d."
+  raise ValueError(infoSpec % (name, value))
 
 
 def preparedNumber(function: str, identifier: Any, address: int) -> int:

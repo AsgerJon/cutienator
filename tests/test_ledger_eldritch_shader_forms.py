@@ -156,8 +156,8 @@ class TestLedgerEldritchShaderForms(BaseTest):
   def test_shader_versions_are_compared_as_qt_does(self) -> None:
     """Two versions are equal where the number and the flags are; one
     is less by the number first, and with the same number where it has
-    no flags and the other has. Anything else is not equal, and has no
-    order with it."""
+    no flags and the other has. Anything else is not equal. A number is
+    made a version for the order alone, as C++ does (the ledger's P204)."""
     from cutienator.QtGui import QShaderVersion
     flag = QShaderVersion.Flag
     low, high = QShaderVersion(300), QShaderVersion(440)
@@ -180,8 +180,10 @@ class TestLedgerEldritchShaderForms(BaseTest):
         [one.version() for one in sorted([high, embedded, low])],
         [300, 300, 440])
     self.assertEqual(sorted([high, embedded, low])[0].flags().value, 0)
+    self.assertTrue(low < 440)
+    self.assertFalse(low < 300)
     with self.assertRaises(TypeError):
-      low < 300
+      low < 'x'
     with self.assertRaises(TypeError):
       low <= high
 

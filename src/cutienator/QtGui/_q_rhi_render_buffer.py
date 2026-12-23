@@ -348,7 +348,8 @@ class QRhiRenderBuffer(QRhiResource):
   def setType(self, t: Type) -> None:
     """Calls Qt's 'void QRhiRenderBuffer::setType(Type t)'."""
     #  void QRhiRenderBuffer::setType(Type t)
-    self.uglySide.call('ritual_cute_rhi_render_buffer_set_type', t.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_render_buffer_set_type', self._namedNumber('t', t))
 
   @overload(QSize)
   def setPixelSize(self, sz: QSize) -> None:
@@ -377,7 +378,8 @@ class QRhiRenderBuffer(QRhiResource):
   def setFlags(self, f: Flags) -> None:
     """Calls Qt's 'void QRhiRenderBuffer::setFlags(Flags f)'."""
     #  void QRhiRenderBuffer::setFlags(Flags f)
-    self.uglySide.call('ritual_cute_rhi_render_buffer_set_flags', f.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_render_buffer_set_flags', self._namedNumber('f', f))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,7 +426,8 @@ class QRhiRenderBuffer(QRhiResource):
       Whether Qt made it.
     """
     #  bool QRhiRenderBuffer::create()
-    return self.uglySide.call('ritual_cute_rhi_render_buffer_create')
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_render_buffer_create'))
 
   @overload(NativeRenderBuffer)
   def createFrom(self, src: NativeRenderBuffer) -> bool:
@@ -454,5 +457,5 @@ class QRhiRenderBuffer(QRhiResource):
       hold, as with every graphics API but OpenGL.
     """
     #  bool QRhiRenderBuffer::createFrom(NativeRenderBuffer src)
-    return self.uglySide.call(
-        'ritual_cute_rhi_render_buffer_create_from', self._valueOf(src))
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_render_buffer_create_from', self._valueOf(src)))

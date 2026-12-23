@@ -59,7 +59,9 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     largest.
   - It holds addresses: as in C++, it keeps no texture and no render
     buffer alive. A program removes those, with 'deleteLater()', after
-    what draws into them.
+    what draws into them. What it gives back is the very cute object it was
+    handed, which refuses every use once its C++ object is gone; a copy
+    gives the same.
   - Qt has no '==' for the class: two cute objects are equal when they
     are the same object.
   """
@@ -108,11 +110,12 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhiTexture]
-      The cute QRhiTexture standing for it, or None where none is set.
+      The very cute QRhiTexture the attachment was handed, or None where none
+      is set.
     """
     #  QRhiTexture *QRhiColorAttachment::texture() const
     address = self.uglySide.call('ritual_cute_rhi_color_attachment_texture')
-    return QRhiTexture._cuteAt(address)
+    return self._giveHanded('texture', QRhiTexture, address)
 
   def renderBuffer(self) -> Optional[QRhiRenderBuffer]:
     """
@@ -123,12 +126,13 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhiRenderBuffer]
-      The cute QRhiRenderBuffer standing for it, or None where none is set.
+      The very cute QRhiRenderBuffer the attachment was handed, or None where
+      none is set.
     """
     #  QRhiRenderBuffer *QRhiColorAttachment::renderBuffer() const
     address = self.uglySide.call(
         'ritual_cute_rhi_color_attachment_render_buffer')
-    return QRhiRenderBuffer._cuteAt(address)
+    return self._giveHanded('renderBuffer', QRhiRenderBuffer, address)
 
   def layer(self) -> int:
     """Calls Qt's 'int QRhiColorAttachment::layer() const': the layer that is
@@ -151,12 +155,13 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhiTexture]
-      The cute QRhiTexture standing for it, or None where none is set.
+      The very cute QRhiTexture the attachment was handed, or None where none
+      is set.
     """
     #  QRhiTexture *QRhiColorAttachment::resolveTexture() const
     address = self.uglySide.call(
         'ritual_cute_rhi_color_attachment_resolve_texture')
-    return QRhiTexture._cuteAt(address)
+    return self._giveHanded('resolveTexture', QRhiTexture, address)
 
   def resolveLayer(self) -> int:
     """Calls Qt's 'int QRhiColorAttachment::resolveLayer() const': the layer
@@ -202,6 +207,7 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     #  void QRhiColorAttachment::setTexture(QRhiTexture *tex)
     self.uglySide.call(
         'ritual_cute_rhi_color_attachment_set_texture', self._addressOf(tex))
+    self._noteHanded(texture=tex)
 
   @overload(QRhiRenderBuffer)
   @overload(NoneType)
@@ -222,6 +228,7 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_color_attachment_set_render_buffer',
         self._addressOf(rb))
+    self._noteHanded(renderBuffer=rb)
 
   @overload(int)
   def setLayer(self, layer: int) -> None:
@@ -255,6 +262,7 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_color_attachment_set_resolve_texture',
         self._addressOf(tex))
+    self._noteHanded(resolveTexture=tex)
 
   @overload(int)
   def setResolveLayer(self, layer: int) -> None:
@@ -335,6 +343,7 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
         self._addressOf(texture),
     ))
     self._getUglySide()
+    self._noteHanded(texture=texture)
 
   @overload(QRhiRenderBuffer)
   def __init__(self, renderBuffer: QRhiRenderBuffer) -> None:
@@ -356,6 +365,7 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
         self._addressOf(renderBuffer),
     ))
     self._getUglySide()
+    self._noteHanded(renderBuffer=renderBuffer)
 
   @overload(THIS)
   def __init__(self, other: QRhiColorAttachment) -> None:
@@ -376,6 +386,7 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
     self._getUglySide()
+    self.__handed_in__ = other.__handed_in__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

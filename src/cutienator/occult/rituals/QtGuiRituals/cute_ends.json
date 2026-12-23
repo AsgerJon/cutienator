@@ -1,0 +1,11 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: how Python is told that Qt has removed an",
+    "object. See cute_ends.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_tell_ends": ["nothing", "address"],
+    "ritual_cute_have_tell_QStandardItem": ["bool", "address"],
+    "ritual_cute_have_tell_QUndoCommand": ["bool", "address"]
+  }
+}

@@ -4,9 +4,17 @@ QCanvasPainter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCanvasPainter/qcanvaspainter.h, Qt 6.12.0. Changes made here are lost.
+#  QtCanvasPainter/qcanvaspainter.h, Qt 6.12.0. Changes made here are lost,
+#  save 'addImage', 'createCanvas', 'destroyCanvas', 'fill', 'stroke',
+#  'fillRect', 'clearRect', 'strokeRect', 'drawBoxShadow', 'drawImage',
+#  'fillText', '_checkRenderer', '_drawOn', '_noteImage', '_textureGoes',
+#  '_checkImages', '_takeBackImages', '_forgetGone', '_endLoan',
+#  '__texture_images__', '__gone_images__', '__doc__', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import functools
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -17,10 +25,11 @@ from ..occult import Rituals
 from . import QCanvasOffscreenCanvas
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Dict, Optional, Tuple
 
   from ..QtCore import QPointF, QRectF, QSize
-  from ..QtGui import QColor, QFont, QImage, QPainterPath, QTransform
+  from ..QtGui import QColor, QFont, QImage, QPainterPath, QRhiTexture
+  from ..QtGui import QTransform
   from . import QCanvasBoxShadow, QCanvasBrush, QCanvasImage, QCanvasPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -36,6 +45,7 @@ else:
   QPainterPath = WAIT['QPainterPath']
   QPointF = WAIT['QPointF']
   QRectF = WAIT['QRectF']
+  QRhiTexture = WAIT['QRhiTexture']
   QSize = WAIT['QSize']
   QTransform = WAIT['QTransform']
 
@@ -83,7 +93,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 112 functions Qt declares: 4 forbidden; 3 not a gap.
+  6 of the 112 functions Qt declares: 4 forbidden; 2 not a gap.
 
   What to expect
   --------------
@@ -254,6 +264,12 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  For each texture this painter has an image of, by the address: an image
+  #  of it, and the living ones it gave, each by its id.
+  __texture_images__: Optional[Dict[int, Tuple[Any, Any]]] = None
+  #  An image of each texture that is gone, by the number Qt has for it,
+  #  until the next paint begins; see '_forgetGone'.
+  __gone_images__: Optional[Dict[int, QCanvasImage]] = None
 
   #  Public Variables
 
@@ -1024,6 +1040,150 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _checkRenderer(self, function: str) -> None:
+    """
+    Looks whether this painter has something to draw with, which Qt reads
+    without a look.
+
+    Raises
+    ------
+
+    RuntimeError
+      A program made it, by 'QCanvasPainter()'.
+    """
+    if self.uglySide.isOwned():
+      infoSpec = """%s was called on a painter made by 'QCanvasPainter()',
+      which has nothing to draw with: a painter comes from
+      'QCanvasPainterFactory.create', or to 'paint' of a QCanvasPainterWidget
+      or a QCanvasPainterItemRenderer."""
+      raise RuntimeError(' '.join((infoSpec % function).split()))
+
+  def _drawOn(self, image: Optional[QCanvasImage] = None) -> None:
+    """
+    Notes that this painter draws something more. What an 'endPaint' that
+    recorded no pass left for 'renderPaint' is lost with it: Qt would draw
+    this there as well, with no pipeline made for it.
+
+    Parameters
+    ----------
+
+    image : Optional[QCanvasImage]
+      The image that is drawn, where it is one.
+
+    Raises
+    ------
+
+    RuntimeError
+      The image is one of a texture the program has removed.
+    """
+    factory = self.__held_inside__
+    if factory is not None:
+      factory._loseWaiting('the painter has drawn more')
+    if image is not None:
+      for texture in image.__borrowed_objects__ or ():
+        texture.uglySide.getAddress()
+
+  def _noteImage(self, texture: QRhiTexture, image: QCanvasImage) -> None:
+    """
+    Notes an image this painter made of a texture, which it goes on reading
+    by its address: the image is taken back as the texture is removed. It
+    holds the cute texture, and this painter.
+    """
+    from ..QtGui import QRhiResource
+    from . import QCanvasImage
+    if self.__texture_images__ is None:
+      self.__texture_images__, self.__gone_images__ = dict(), dict()
+    calls, address = (
+        QRhiResource.__removal_calls__, texture.uglySide.getAddress())
+    call = calls.get(address, None)
+    if getattr(call, 'func', None) is not QCanvasPainter._textureGoes:
+      call = calls[address] = functools.partial(
+          QCanvasPainter._textureGoes, address, weakref.WeakSet(), call)
+    call.args[1].add(self)
+    image.__held_inside__, image.__borrowed_objects__ = self, (texture,)
+    _, given = self.__texture_images__.get(
+        address, (None, weakref.WeakValueDictionary()))
+    given[id(image)] = image
+    #  The last one is the one Qt knows: it gives another after
+    #  'removeImage'. The number of one that is gone may come again.
+    self.__texture_images__[address] = (QCanvasImage(image), given)
+    self.__gone_images__.pop(image.id(), None)
+
+  @staticmethod
+  def _textureGoes(address: int, painters: Any, before: Any) -> None:
+    """
+    Has every painter that is still there take back its images of a texture
+    the program is removing, and whoever read the texture before do so; see
+    'QRhiResource.__removal_calls__'.
+
+    Raises
+    ------
+
+    RuntimeError
+      One of them refuses, and the texture stays: a painter that may be
+      drawing it; see '_checkImages'.
+    """
+    try:
+      for painter in [*painters]:
+        painter._checkImages(
+            address, "'destroy' or 'deleteLater' of a QRhiTexture")
+      if before is not None:
+        before()
+    except BaseException:
+      from ..QtGui import QRhiResource
+      QRhiResource.__removal_calls__[address] = functools.partial(
+          QCanvasPainter._textureGoes, address, painters, before)
+      raise
+    for painter in [*painters]:
+      painter._takeBackImages(address, 'its QRhiTexture was removed')
+
+  def _checkImages(self, address: int, function: str) -> None:
+    """
+    Looks whether this painter may take back its images of a texture now.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has some, and is painting: 'endPaint' reads the texture of each
+      that was drawn.
+    """
+    factory = self.__held_inside__
+    if factory is not None and address in (self.__texture_images__ or ()):
+      factory._checkNoPaint(
+          '%s the painter has an image of' % function)
+
+  def _takeBackImages(self, address: int, reason: str) -> None:
+    """Ends the images this painter gave of a texture that goes, and has the
+    paint driver of a factory tell Qt so in time; see '_forgetGone'."""
+    known = (self.__texture_images__ or dict()).pop(address, None)
+    if known is None:
+      return
+    factory = self.__held_inside__
+    if factory is not None:
+      factory._loseWaiting(reason)
+      self.__gone_images__[known[0].id()] = known[0]
+    for image in [*known[1].values()]:
+      image._endLoan(reason)
+
+  def _forgetGone(self) -> None:
+    """
+    Has Qt let go of the images whose texture is gone. Called right before a
+    paint begins, and no sooner: Qt does so as the paint begins, by their
+    numbers, and gives the next texture at the same address the same number
+    until then, whose image it would let go of instead.
+    """
+    gone, self.__gone_images__ = self.__gone_images__, dict()
+    for image in (gone or dict()).values():
+      self.removeImage(image)
+
+  def _endLoan(self, reason: str) -> None:
+    """As in every cute object. The images of textures end with their
+    painter."""
+    for address in [*(self.__texture_images__ or ())]:
+      self._takeBackImages(address, reason)
+    super()._endLoan(reason)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2107,6 +2267,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#fill
     """
     #  void QCanvasPainter::fill()
+    self._drawOn()
     self.uglySide.call('ritual_ZN14QCanvasPainter4fillEv')
 
   @overload(FillRule)
@@ -2123,6 +2284,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QCanvasPainter::fill(FillRule fillRule)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter4fillENS_8FillRuleE', fillRule.value,
     )
@@ -2147,6 +2309,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  void QCanvasPainter::fill(const QCanvasPath &path, int pathGroup)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter4fillERK11QCanvasPathi',
         self._valueOf(path), pathGroup,
@@ -2181,6 +2344,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::fill(const QCanvasPath &path, FillRule fillRule,
     #      int pathGroup)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter4fillERK11QCanvasPathNS_8FillRuleEi',
         self._valueOf(path), fillRule.value, pathGroup,
@@ -2194,6 +2358,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#stroke
     """
     #  void QCanvasPainter::stroke()
+    self._drawOn()
     self.uglySide.call('ritual_ZN14QCanvasPainter6strokeEv')
 
   @overload(QCanvasPath)
@@ -2216,6 +2381,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  void QCanvasPainter::stroke(const QCanvasPath &path, int pathGroup)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter6strokeERK11QCanvasPathi',
         self._valueOf(path), pathGroup,
@@ -2252,6 +2418,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::fillRect(qreal x, qreal y, qreal width, qreal
     #      height)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter8fillRectEdddd', x, y, width, height,
     )
@@ -2271,6 +2438,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QCanvasPainter::fillRect(const QRectF &rect)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter8fillRectERK6QRectF', self._valueOf(rect),
     )
@@ -2306,6 +2474,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::clearRect(qreal x, qreal y, qreal width, qreal
     #      height)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter9clearRectEdddd', x, y, width, height,
     )
@@ -2325,6 +2494,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QCanvasPainter::clearRect(const QRectF &rect)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter9clearRectERK6QRectF', self._valueOf(rect),
     )
@@ -2360,6 +2530,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::strokeRect(qreal x, qreal y, qreal width, qreal
     #      height)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter10strokeRectEdddd', x, y, width, height,
     )
@@ -2379,6 +2550,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QCanvasPainter::strokeRect(const QRectF &rect)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter10strokeRectERK6QRectF',
         self._valueOf(rect),
@@ -2400,6 +2572,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  void QCanvasPainter::drawBoxShadow(const QCanvasBoxShadow &shadow)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter13drawBoxShadowERK16QCanvasBoxShadow',
         self._valueOf(shadow),
@@ -2428,6 +2601,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::drawImage(const QCanvasImage &image, qreal x,
     #      qreal y)
+    self._drawOn(image)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter9drawImageERK12QCanvasImagedd',
         self._valueOf(image), x, y,
@@ -2469,6 +2643,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::drawImage(const QCanvasImage &image, qreal x,
     #      qreal y, qreal width, qreal height)
+    self._drawOn(image)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter9drawImageERK12QCanvasImagedddd',
         self._valueOf(image), x, y, width, height,
@@ -2495,6 +2670,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::drawImage(const QCanvasImage &image, const QRectF
     #      &destinationRect)
+    self._drawOn(image)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter9drawImageERK12QCanvasImageRK6QRectF',
         self._valueOf(image), self._valueOf(destinationRect),
@@ -2530,6 +2706,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::drawImage(const QCanvasImage &image, const QRectF
     #      &sourceRect, const QRectF &destinationRect)
+    self._drawOn(image)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter9drawImageERK12QCanvasImageRK6QRectFS5_',
         self._valueOf(image), self._valueOf(sourceRect),
@@ -2568,6 +2745,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::fillText(const QString &text, qreal x, qreal y,
     #      qreal maxWidth)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter8fillTextERK7QStringddd',
         text, x, y, maxWidth,
@@ -2602,6 +2780,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasPainter::fillText(const QString &text, QPointF point,
     #      qreal maxWidth)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter8fillTextERK7QString7QPointFd',
         text, self._valueOf(point), maxWidth,
@@ -2626,6 +2805,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  void QCanvasPainter::fillText(const QString &text, const QRectF &rect)
+    self._drawOn()
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter8fillTextERK7QStringRK6QRectF',
         text, self._valueOf(rect),
@@ -2661,6 +2841,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     QCanvasImage
       A new cute QCanvasImage around the copy Qt gave back. Python owns it.
     """
+    self._checkRenderer('QCanvasPainter.addImage')
     #  QCanvasImage QCanvasPainter::addImage(const QImage &image,
     #      QCanvasPainter::ImageFlags flags)
     address = self.uglySide.call(
@@ -2701,6 +2882,11 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     QCanvasImage
       A new cute QCanvasImage around the copy Qt gave back. Python owns it.
     """
+    self._checkRenderer('QCanvasPainter.addImage')
+    factory = self.__held_inside__
+    texture = None if factory is None else canvas.texture()
+    if texture is not None:
+      factory._checkRhi(texture, 'QCanvasPainter.addImage')
     #  QCanvasImage QCanvasPainter::addImage(const QCanvasOffscreenCanvas
     #      &canvas, QCanvasPainter::ImageFlags flags)
     address = self.uglySide.call(
@@ -2709,7 +2895,68 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
         self._valueOf(canvas), flags.value,
     )
     from . import QCanvasImage
-    return QCanvasImage._cuteOwning(address)
+    image = QCanvasImage._cuteOwning(address)
+    if texture is not None:
+      self._noteImage(texture, image)
+    return image
+
+  @overload(QRhiTexture)
+  @overload(QRhiTexture, ImageFlags)
+  def addImage(
+      self,
+      texture: QRhiTexture,
+      flags: ImageFlags = ImageFlags(),
+  ) -> QCanvasImage:
+    """
+    Calls Qt's 'QCanvasImage QCanvasPainter::addImage(QRhiTexture *texture,
+    QCanvasPainter::ImageFlags flags)': has the painter draw a texture the
+    program filled itself. Written by hand on 2026-12-22.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#addImage
+
+    Parameters
+    ----------
+
+    texture : QRhiTexture
+      Passed on as the address of its C++ object, which Qt goes on reading.
+      The image is taken back as the program removes the texture, by
+      'deleteLater()' or 'destroy()', and every use of it is refused then.
+      With the painter of a QCanvasPainterFactory both raise 'RuntimeError'
+      between 'beginPaint' and 'endPaint'. With that of a widget or an item a
+      copy or a pattern made of the image is to go before the texture.
+
+    flags : ImageFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      ImageFlags().
+
+    Returns
+    -------
+
+    QCanvasImage
+      A new cute QCanvasImage around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The texture is of another QRhi than the painter.
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
+    """
+    self._checkRenderer('QCanvasPainter.addImage')
+    factory = self.__held_inside__
+    if factory is not None:
+      factory._checkRhi(texture, 'QCanvasPainter.addImage')
+    #  QCanvasImage QCanvasPainter::addImage(QRhiTexture *texture,
+    #      QCanvasPainter::ImageFlags flags)
+    address = self.uglySide.call(
+        'ritual_cute_canvas_painter_add_texture', self._valueOf(texture),
+        flags.value)
+    from . import QCanvasImage
+    image = QCanvasImage._cuteOwning(address)
+    self._noteImage(texture, image)
+    return image
 
   @overload(QCanvasImage)
   def removeImage(self, image: QCanvasImage) -> None:
@@ -2793,7 +3040,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
 
     QCanvasOffscreenCanvas
       A new cute QCanvasOffscreenCanvas around the copy Qt gave back. Python
-      owns it.
+      owns it. It holds this painter, whose the picture is.
     """
     #  QCanvasOffscreenCanvas QCanvasPainter::createCanvas(QSize pixelSize,
     #      int sampleCount, QCanvasOffscreenCanvas::Flags flags)
@@ -2802,7 +3049,9 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
         'ffscreenCanvas4FlagEE',
         self._valueOf(pixelSize), sampleCount, flags.value,
     )
-    return QCanvasOffscreenCanvas._cuteOwning(address)
+    canvas = QCanvasOffscreenCanvas._cuteOwning(address)
+    canvas._belongTo(self)
+    return canvas
 
   @overload(QCanvasOffscreenCanvas)
   def destroyCanvas(self, canvas: QCanvasOffscreenCanvas) -> None:
@@ -2816,11 +3065,42 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     ----------
 
     canvas : QCanvasOffscreenCanvas
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
+      Passed on as the address of its C++ object, which Qt reads and changes:
+      it is a null canvas from then on, and so is every other canvas standing
+      for the same picture.
+
+    Raises
+    ------
+
+    ValueError
+      Another painter made the canvas, and would remove its picture again.
+
+    RuntimeError
+      The canvas is being painted on, or this painter has an image of it and
+      is painting: 'endPaint' comes first.
     """
+    texture, factory = canvas._textureAddress(), self.__held_inside__
+    #  One Qt handed back, as by a QVariant, does not say whose it is.
+    maker = canvas.__held_inside__
+    if texture is not None and maker is not None and (
+        maker.uglySide.getAddress() != self.uglySide.getAddress()):
+      infoSpec = """QCanvasPainter.destroyCanvas was handed a canvas another
+      painter made, which would remove its picture a second time."""
+      raise ValueError(' '.join(infoSpec.split()))
+    if texture is not None:
+      reason = "'QCanvasPainter.destroyCanvas' was called"
+      if factory is not None:
+        if texture in (factory.__open_paint__ or ()):
+          factory._checkNoPaint('QCanvasPainter.destroyCanvas')
+        if texture in (factory.__waiting_paint__ or ()):
+          factory._loseWaiting(reason)
+      self._checkImages(
+          texture, 'QCanvasPainter.destroyCanvas of a canvas')
+      self._takeBackImages(texture, reason)
     #  void QCanvasPainter::destroyCanvas(QCanvasOffscreenCanvas &canvas)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter13destroyCanvasER22QCanvasOffscreenCanvas',
-        self._addressOf(canvas),
+        self._valueOf(canvas),
     )
+    if texture is not None:
+      QCanvasOffscreenCanvas._emptyAll(frozenset((texture,)), reason)

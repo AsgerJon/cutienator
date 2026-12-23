@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvasoffscreencanvas.h, Qt 6.12.0. Changes made here
-//  are lost.
+//  are lost, save the one at the end, for 'texture', which gives a
+//  QRhiTexture, written by hand on 2026-12-22.
 #include <QtCanvasPainter/qcanvasoffscreencanvas.h>
 #include <QtCore/qsize.h>
 #include <QtGui/qcolor.h>
@@ -139,4 +140,13 @@ QMetaType *ritual_meta_type_QCanvasOffscreenCanvas() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QCanvasOffscreenCanvas() {
   return &QCanvasOffscreenCanvas::staticMetaObject;
+}
+
+//  QRhiTexture *QCanvasOffscreenCanvas::texture() const
+//  Written by hand on 2026-12-22: QRhiTexture is an eldritch class, which Qt
+//  hands out here.
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_cute_canvas_offscreen_canvas_texture(
+    const QCanvasOffscreenCanvas *self) {
+  return self->texture();
 }

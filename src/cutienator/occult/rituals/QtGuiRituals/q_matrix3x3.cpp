@@ -1,4 +1,5 @@
-//  Written by hand on 2026-12-07, whole: the rituals of the cute class
+//  Written by hand on 2026-12-07, whole, and on 2026-12-22 the products with
+//  a matrix of another size and the list: the rituals of the cute class
 //  QMatrix3x3 (src/cutienator/QtGui/_q_matrix3x3.py), Qt's name for
 //  QGenericMatrix<3, 3, float> of QtGui/qgenericmatrix.h, Qt 6.12.0.
 //  RitualGenerator writes no ritual file for a class template, and
@@ -8,6 +9,9 @@
 //  bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtGui/qgenericmatrix.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetacontainer.h>
+#include <QtCore/qmetatype.h>
 
 //  QGenericMatrix<3, 3, float>::QGenericMatrix()
 extern "C" Q_DECL_EXPORT
@@ -177,6 +181,26 @@ QMatrix3x3 *ritual_cute_matrix3x3_multiply(
   return new QMatrix3x3(*m1 * *m2);
 }
 
+//  QGenericMatrix<2, 3, float> operator*(
+//      const QGenericMatrix<3, 3, float> &m1,
+//      const QGenericMatrix<2, 3, float> &m2)
+extern "C" Q_DECL_EXPORT
+QMatrix2x3 *ritual_cute_matrix3x3_times_matrix2x3(
+    const QMatrix3x3 *m1,
+    const QMatrix2x3 *m2) {
+  return new QMatrix2x3(*m1 * *m2);
+}
+
+//  QGenericMatrix<4, 3, float> operator*(
+//      const QGenericMatrix<3, 3, float> &m1,
+//      const QGenericMatrix<4, 3, float> &m2)
+extern "C" Q_DECL_EXPORT
+QMatrix4x3 *ritual_cute_matrix3x3_times_matrix4x3(
+    const QMatrix3x3 *m1,
+    const QMatrix4x3 *m2) {
+  return new QMatrix4x3(*m1 * *m2);
+}
+
 //  QGenericMatrix<3, 3, float> operator-(
 //      const QGenericMatrix<3, 3, float> &matrix)
 extern "C" Q_DECL_EXPORT
@@ -233,4 +257,52 @@ const float *ritual_cute_matrix3x3_data(const QMatrix3x3 *self) {
 extern "C" Q_DECL_EXPORT
 const float *ritual_cute_matrix3x3_const_data(const QMatrix3x3 *self) {
   return self->constData();
+}
+
+//  QList<QMatrix3x3>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMatrix3x3> *ritual_cute_matrix3x3_list_make() {
+  return new QList<QMatrix3x3>();
+}
+
+//  void QList<QMatrix3x3>::append(const QMatrix3x3 &value)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_matrix3x3_list_add(
+    QList<QMatrix3x3> *self,
+    const QMatrix3x3 *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QMatrix3x3>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_matrix3x3_list_size(const QList<QMatrix3x3> *self) {
+  return self->size();
+}
+
+//  const QMatrix3x3 &QList<QMatrix3x3>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QMatrix3x3 *ritual_cute_matrix3x3_list_at(
+    const QList<QMatrix3x3> *self,
+    long long index) {
+  return new QMatrix3x3(self->at(index));
+}
+
+//  QList<QMatrix3x3>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_cute_matrix3x3_list_drop(QList<QMatrix3x3> *self) {
+  delete self;
+}
+
+//  the QMetaType of QList<QMatrix3x3>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_cute_matrix3x3_list_meta_type() {
+  return new QMetaType(QMetaType::fromType<QList<QMatrix3x3>>());
+}
+
+//  the QMetaSequence of QList<QMatrix3x3>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_cute_matrix3x3_list_meta_sequence() {
+  return new QMetaSequence(
+      QMetaSequence::fromContainer<QList<QMatrix3x3>>());
 }

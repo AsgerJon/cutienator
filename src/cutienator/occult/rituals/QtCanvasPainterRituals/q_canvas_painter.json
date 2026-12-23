@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCanvasPainter/qcanvaspainter.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "lost. Edited by hand on 2026-12-22: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN14QCanvasPainterC1Ev": ["address"],
@@ -290,6 +290,9 @@
     "ritual_ZN14QCanvasPainter13destroyCanvasER22QCanvasOffscreenCanvas": [
       "nothing", "address", "address"
     ],
-    "ritual_meta_type_QCanvasPainter": ["address"]
+    "ritual_meta_type_QCanvasPainter": ["address"],
+    "ritual_cute_canvas_painter_add_texture": [
+      "address", "address", "address", "int"
+    ]
   }
 }

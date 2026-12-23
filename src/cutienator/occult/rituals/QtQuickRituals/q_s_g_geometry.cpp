@@ -1,10 +1,97 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/qsggeometry.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, rituals for functions the generator leaves out: 2. Kept as it is
-//  when the generator runs again.
+//  when the generator runs again. Edited by hand on 2026-12-22 (the ledger's
+//  P205): the ritual of the constructor makes a CuteQSGGeometry. Edited by
+//  hand on 2026-12-22 (the ledger's P215): the Cute++ class tells Python of
+//  its end.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsggeometry.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmutex.h>
 #include <QtCore/qrect.h>
+#include <cstring>
+#include <memory>
+#include <utility>
+
+//  Tells Python that an object of the scene graph goes; written by hand in
+//  cute_scene_ends.cpp.
+void cuteSceneEnd(const void *object);
+
+//  A copy of an attribute set and of the attributes it names.
+struct CuteAttributes {
+  explicit CuteAttributes(const QSGGeometry::AttributeSet &given)
+      : attributes(given.attributes, given.attributes + given.count),
+        set{given.count, given.stride, attributes.constData()} {}
+
+  bool holds(const QSGGeometry::AttributeSet &given) const {
+    return set.count == given.count && set.stride == given.stride
+        && !std::memcmp(set.attributes, given.attributes,
+                        given.count * sizeof(QSGGeometry::Attribute));
+  }
+
+  const QList<QSGGeometry::Attribute> attributes;
+  const QSGGeometry::AttributeSet set;
+};
+
+//  What a geometry Python makes reads in the place of the set it is given:
+//  Qt's own set where it is one of those, which stay, and else a copy, which
+//  goes with the last geometry reading it. Equal sets are one and the same
+//  here, as Qt's renderer draws geometries at one go only where the address
+//  of their attributes is the same (Renderer::prepareAlphaBatches in
+//  qsgbatchrenderer.cpp), and one it takes for the same has to have the same
+//  stride. Nodes are made in the threads of their windows, hence the mutex.
+struct CuteAttributesHeld {
+  explicit CuteAttributesHeld(const QSGGeometry::AttributeSet &given) {
+    for (const QSGGeometry::AttributeSet *own : {
+             &QSGGeometry::defaultAttributes_Point2D(),
+             &QSGGeometry::defaultAttributes_TexturedPoint2D(),
+             &QSGGeometry::defaultAttributes_ColoredPoint2D()}) {
+      if (own->attributes == given.attributes && own->count == given.count
+          && own->stride == given.stride) {
+        read = own;
+        return;
+      }
+    }
+    static QMutex mutex;
+    static QList<std::weak_ptr<const CuteAttributes>> known;
+    const QMutexLocker locker(&mutex);
+    known.removeIf([](const std::weak_ptr<const CuteAttributes> &each) {
+      return each.expired();
+    });
+    for (const auto &each : std::as_const(known)) {
+      held = each.lock();
+      if (held && held->holds(given)) break;
+      held.reset();
+    }
+    if (!held) {
+      held = std::make_shared<const CuteAttributes>(given);
+      known.append(held);
+    }
+    read = &held->set;
+  }
+
+  std::shared_ptr<const CuteAttributes> held;
+  const QSGGeometry::AttributeSet *read = nullptr;
+};
+
+//  A QSGGeometry reads its attribute set as long as it lives, and keeps no
+//  more than a reference. One Python makes holds what it reads, from before
+//  it is made until after it is removed, whoever removes it: Python, or a
+//  node of Qt that owns its geometry.
+class CuteQSGGeometry : private CuteAttributesHeld, public QSGGeometry {
+ public:
+  CuteQSGGeometry(
+      const QSGGeometry::AttributeSet &given,
+      int vertexCount,
+      int indexCount,
+      int indexType)
+      : CuteAttributesHeld(given),
+        QSGGeometry(*read, vertexCount, indexCount, indexType) {}
+  ~CuteQSGGeometry() override {
+    cuteSceneEnd(static_cast<const QSGGeometry *>(this));
+  }
+};
 
 //  const AttributeSet &QSGGeometry::defaultAttributes_Point2D()
 extern "C" Q_DECL_EXPORT
@@ -35,7 +122,7 @@ QSGGeometry *ritual_ZN11QSGGeometryC1ERKNS_12AttributeSetEiii(
     int vertexCount,
     int indexCount,
     int indexType) {
-  return new QSGGeometry(*attribs, vertexCount, indexCount, indexType);
+  return new CuteQSGGeometry(*attribs, vertexCount, indexCount, indexType);
 }
 
 //  QSGGeometry::~QSGGeometry()

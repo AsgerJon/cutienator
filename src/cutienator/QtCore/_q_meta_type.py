@@ -2634,7 +2634,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
 
     TypeError
       'cls' is built on no class of Qt."""
-    for holder in cls.__mro__:
+    for holder in getattr(cls, '_mainOrder', lambda: cls.__mro__)():
       if '__qt_class__' in vars(holder):
         return holder
       if any(getattr(holder, name, None) for name in (
@@ -2734,7 +2734,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       made = function(box.value(fromClass))
       if made is None:
         return False
-      made = QVariant.fromValue(made)
+      made = QVariant._ofQt(made)
       if made.typeId() != key[1] and not made.convert(toType):
         infoSpec = """The converter to '%s' gave a '%s', which Qt
         cannot convert to it."""
@@ -3036,7 +3036,7 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
           made = qint32(made)
         elif issubclass(toClass, CuteNumber):
           made = toClass(made)
-      made = QVariant.fromValue(made)
+      made = QVariant._ofQt(made)
       if made.typeId() != key[1] and not made.convert(toType):
         infoSpec = """The mutable view to '%s' gave a '%s', which Qt
         cannot convert to it."""

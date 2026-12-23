@@ -4,7 +4,10 @@ QMarginsF binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmargins.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmargins.h, Qt 6.12.0. Changes made here are lost, save '__add__',
+#  '__radd__', '__sub__', '__rsub__', '__mul__', '__rmul__', '__truediv__',
+#  '__or__', '__ror__', '__pos__', '__neg__', '__doc__', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,6 +19,8 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Union
+
   from . import QMargins
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -39,8 +44,11 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QMarginsF that has a ritual and that Python can call
   so far, 16 names in all: 'isNull', 'left', 'top', 'right', 'bottom',
   'setLeft', 'setTop', 'setRight', 'setBottom', '__iadd__', '__isub__',
-  '__imul__', '__itruediv__', 'toMargins', '__eq__', '__ne__'. It can be made
-  from Python, in 4 ways; see '__init__'.
+  '__imul__', '__itruediv__', 'toMargins', '__eq__', '__ne__'. Those Qt's
+  header writes outside of the class are written by hand on these, 11 names
+  in all: '__add__', '__radd__', '__sub__', '__rsub__', '__mul__',
+  '__rmul__', '__truediv__', '__or__', '__ror__', '__pos__', '__neg__'. It
+  can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -391,6 +399,296 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     other side of the operator.
     """
     return NotImplemented
+
+  @overload(THIS)
+  @overload(float)
+  def __add__(self, other: Union[QMarginsF, float]) -> QMarginsF:
+    """
+    Gives what Qt's 'QMarginsF operator+(const QMarginsF &lhs, const
+    QMarginsF &rhs)' and its form with a number, 'qreal rhs', give: a copy of
+    these margins with '+=' of the other. Written by hand on 2026-12-22, on
+    no ritual of its own. A QMargins is made a QMarginsF first, as in C++.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmarginsf.html#operator-2b
+
+    Parameters
+    ----------
+
+    other : Union[QMarginsF, float]
+      What is added, side by side, or to each of the four sides.
+
+    Returns
+    -------
+
+    QMarginsF
+      New margins. Python owns them, and neither side is changed.
+    """
+    made = QMarginsF(self)
+    made += other
+    return made
+
+  @overload.fallback
+  def __add__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(float)
+  @overload(QMargins)
+  def __radd__(self, other: Union[QMargins, float]) -> QMarginsF:
+    """
+    Gives what Qt's 'QMarginsF operator+(qreal lhs, const QMarginsF &rhs)'
+    gives, and the sum with a QMargins on the left, which C++ makes a
+    QMarginsF of; see '__add__'.
+
+    Parameters
+    ----------
+
+    other : Union[QMargins, float]
+      What stands on the left.
+    """
+    return self + other
+
+  @overload.fallback
+  def __radd__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(THIS)
+  @overload(float)
+  def __sub__(self, other: Union[QMarginsF, float]) -> QMarginsF:
+    """
+    Gives what Qt's 'QMarginsF operator-(const QMarginsF &lhs, const
+    QMarginsF &rhs)' and its form with a number, 'qreal rhs', give: a copy of
+    these margins with '-=' of the other. Written by hand on 2026-12-22, on
+    no ritual of its own. A QMargins is made a QMarginsF first, as in C++.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmarginsf.html#operator-
+
+    Parameters
+    ----------
+
+    other : Union[QMarginsF, float]
+      What is taken away, side by side, or from each of the four sides.
+
+    Returns
+    -------
+
+    QMarginsF
+      New margins. Python owns them, and neither side is changed.
+    """
+    made = QMarginsF(self)
+    made -= other
+    return made
+
+  @overload.fallback
+  def __sub__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QMargins)
+  def __rsub__(self, other: QMargins) -> QMarginsF:
+    """
+    Gives the difference with a QMargins on the left, which C++ makes a
+    QMarginsF of; see '__sub__'.
+
+    Parameters
+    ----------
+
+    other : QMargins
+      What stands on the left.
+    """
+    return QMarginsF(other) - self
+
+  @overload.fallback
+  def __rsub__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(float)
+  def __mul__(self, factor: float) -> QMarginsF:
+    """
+    Gives what Qt's 'QMarginsF operator*(const QMarginsF &lhs, qreal rhs)'
+    gives: a copy of these margins with '*=' of the number. Written by hand
+    on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmarginsf.html#operator-2a
+
+    Parameters
+    ----------
+
+    factor : float
+      What each of the four sides is multiplied by.
+
+    Returns
+    -------
+
+    QMarginsF
+      New margins. Python owns them, and these are not changed.
+    """
+    made = QMarginsF(self)
+    made *= factor
+    return made
+
+  @overload.fallback
+  def __mul__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(float)
+  def __rmul__(self, factor: float) -> QMarginsF:
+    """
+    Gives what Qt's 'QMarginsF operator*(qreal lhs, const QMarginsF &rhs)'
+    gives; see '__mul__'.
+
+    Parameters
+    ----------
+
+    factor : float
+      What stands on the left.
+    """
+    return self * factor
+
+  @overload.fallback
+  def __rmul__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(float)
+  def __truediv__(self, divisor: float) -> QMarginsF:
+    """
+    Gives what Qt's 'QMarginsF operator/(const QMarginsF &lhs, qreal
+    divisor)' gives: a copy of these margins with '/=' of the number. Written
+    by hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmarginsf.html#operator-2f
+
+    Parameters
+    ----------
+
+    divisor : float
+      What each of the four sides is divided by.
+
+    Returns
+    -------
+
+    QMarginsF
+      New margins. Python owns them, and these are not changed.
+    """
+    made = QMarginsF(self)
+    made /= divisor
+    return made
+
+  @overload.fallback
+  def __truediv__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(THIS)
+  @overload(QMargins)
+  def __or__(self, other: Union[QMarginsF, QMargins]) -> QMarginsF:
+    """
+    Gives what Qt's 'QMarginsF operator|(const QMarginsF &m1, const QMarginsF
+    &m2)' gives, the larger of both on each of the four sides. Written by
+    hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmarginsf.html#operator-7c
+
+    Parameters
+    ----------
+
+    other : Union[QMarginsF, QMargins]
+      The other margins.
+
+    Returns
+    -------
+
+    QMarginsF
+      New margins. Python owns them, and neither side is changed.
+    """
+    return QMarginsF(
+        max(self.left(), other.left()), max(self.top(), other.top()),
+        max(self.right(), other.right()),
+        max(self.bottom(), other.bottom()))
+
+  @overload.fallback
+  def __or__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QMargins)
+  def __ror__(self, other: QMargins) -> QMarginsF:
+    """
+    Gives the larger sides with a QMargins on the left, which C++ makes a
+    QMarginsF of; see '__or__'.
+
+    Parameters
+    ----------
+
+    other : QMargins
+      What stands on the left.
+    """
+    return self | other
+
+  @overload.fallback
+  def __ror__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  def __pos__(self) -> QMarginsF:
+    """
+    Gives what Qt's 'QMarginsF operator+(const QMarginsF &margins)' gives, a
+    copy of these margins. Written by hand on 2026-12-22, on no ritual of its
+    own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmarginsf.html#operator-2b
+    """
+    return QMarginsF(self)
+
+  def __neg__(self) -> QMarginsF:
+    """
+    Gives what Qt's 'QMarginsF operator-(const QMarginsF &margins)' gives,
+    new margins with each of the four numbers of the other sign: '-margins'.
+    Written by hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmarginsf.html#operator-
+    """
+    return QMarginsF(self) * -1
 
   @overload(THIS)
   def __eq__(self, rhs: QMarginsF) -> bool:

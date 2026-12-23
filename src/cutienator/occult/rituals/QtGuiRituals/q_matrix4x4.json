@@ -187,6 +187,30 @@
     "ritual_ZNK10QMatrix4x415toGenericMatrixILi4ELi3EEE14QGenericMatrixIXT_EXT0_EfEv": [
       "address", "address"
     ],
+    "ritual_ZN10QMatrix4x4C2ILi2ELi3EEERK14QGenericMatrixIXT_EXT0_EfE": [
+      "address", "address"
+    ],
+    "ritual_ZNK10QMatrix4x415toGenericMatrixILi2ELi3EEE14QGenericMatrixIXT_EXT0_EfEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10QMatrix4x4C2ILi2ELi4EEERK14QGenericMatrixIXT_EXT0_EfE": [
+      "address", "address"
+    ],
+    "ritual_ZNK10QMatrix4x415toGenericMatrixILi2ELi4EEE14QGenericMatrixIXT_EXT0_EfEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10QMatrix4x4C2ILi3ELi2EEERK14QGenericMatrixIXT_EXT0_EfE": [
+      "address", "address"
+    ],
+    "ritual_ZNK10QMatrix4x415toGenericMatrixILi3ELi2EEE14QGenericMatrixIXT_EXT0_EfEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10QMatrix4x4C2ILi4ELi2EEERK14QGenericMatrixIXT_EXT0_EfE": [
+      "address", "address"
+    ],
+    "ritual_ZNK10QMatrix4x415toGenericMatrixILi4ELi2EEE14QGenericMatrixIXT_EXT0_EfEv": [
+      "address", "address"
+    ],
     "ritual_ZN10QMatrix4x4clEii": ["address", "address", "int", "int"],
     "ritual_ZN10QMatrix4x44dataEv": ["address", "address"],
     "ritual_ZN10QMatrix4x4C1ERKS_": ["address", "address"],

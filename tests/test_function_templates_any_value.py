@@ -132,10 +132,13 @@ class TestFunctionTemplatesAnyValue(BaseTest):
     self.assertFalse(held.data().isValid())
     held.setData(2.5)
     self.assertEqual(held.data().value(), 2.5)
-    with self.assertRaises(TypeError):
-      held.setData(None)
-    with self.assertRaises(TypeError):
-      held.setData(object())
+    #  Nothing, and any object of Python, since the ledger's P221.
+    thing = object()
+    held.setData(thing)
+    self.assertIs(held.data().value(), thing)
+    held.setData(None)
+    self.assertFalse(held.data().isValid())
+    held.setData(2.5)
     with self.assertRaises(OverflowError):
       held.setData(-2 ** 63 - 1)
     with self.assertRaises(OverflowError):

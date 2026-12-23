@@ -5,8 +5,8 @@ QUndoCommand binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qundostack.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-20 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-20, and '_startStanding', written
+#  by hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -329,6 +329,15 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _startStanding(self) -> None:
+    """
+    What is to be done as a new cute object stands in front of a command
+    Python did not make, as that of a macro of a QUndoStack: C++ tells of its
+    end from here on; see 'Ugly.haveTell'. Written by hand on 2026-12-23 (the
+    ledger's P223).
+    """
+    self.uglySide.haveTell('QUndoCommand')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

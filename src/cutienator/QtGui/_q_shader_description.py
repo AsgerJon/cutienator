@@ -532,7 +532,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  writes the data member VariableType
       #      QShaderDescription::BlockVariable::type
       self.uglySide.call(
-          'ritual_cute_shader_block_var_set_type', value.value,
+          'ritual_cute_shader_block_var_set_type',
+          self._namedNumber('type', value),
       )
 
     @offset.SET
@@ -1029,7 +1030,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  writes the data member VariableType
       #      QShaderDescription::InOutVariable::type
       self.uglySide.call(
-          'ritual_cute_shader_in_out_var_set_type', value.value,
+          'ritual_cute_shader_in_out_var_set_type',
+          self._namedNumber('type', value),
       )
 
     @location.SET
@@ -1090,7 +1092,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  writes the data member ImageFormat
       #      QShaderDescription::InOutVariable::imageFormat
       self.uglySide.call(
-          'ritual_cute_shader_in_out_var_set_image_format', value.value,
+          'ritual_cute_shader_in_out_var_set_image_format',
+          self._namedNumber('imageFormat', value),
       )
 
     @imageFlags.SET
@@ -1106,7 +1109,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  writes the data member ImageFlags
       #      QShaderDescription::InOutVariable::imageFlags
       self.uglySide.call(
-          'ritual_cute_shader_in_out_var_set_image_flags', value.value,
+          'ritual_cute_shader_in_out_var_set_image_flags',
+          self._namedNumber('imageFlags', value),
       )
 
     @arrayDims.SET
@@ -2320,7 +2324,7 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #      QShaderDescription::StorageBlock::qualifierFlags
       self.uglySide.call(
           'ritual_cute_shader_storage_block_set_qualifier_flags',
-          value.value,
+          self._namedNumber('qualifierFlags', value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2593,7 +2597,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  writes the data member BuiltinType
       #      QShaderDescription::BuiltinVariable::type
       self.uglySide.call(
-          'ritual_cute_shader_builtin_var_set_type', value.value,
+          'ritual_cute_shader_builtin_var_set_type',
+          self._namedNumber('type', value),
       )
 
     @varType.SET
@@ -2609,7 +2614,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       #  writes the data member VariableType
       #      QShaderDescription::BuiltinVariable::varType
       self.uglySide.call(
-          'ritual_cute_shader_builtin_var_set_var_type', value.value,
+          'ritual_cute_shader_builtin_var_set_var_type',
+          self._namedNumber('varType', value),
       )
 
     @arrayDims.SET

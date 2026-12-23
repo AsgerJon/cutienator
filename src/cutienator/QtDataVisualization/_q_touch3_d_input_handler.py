@@ -5,7 +5,9 @@ QTouch3DInputHandler binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qtouch3dinputhandler.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'touchEvent', written by hand on 2026-12-22, and
+#  '__init__', '_startStanding', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -211,6 +213,17 @@ class QTouch3DInputHandler(Q3DInputHandler):
         'QtDataVisualization', 'ritual_ZN20QTouch3DInputHandlerC1EP7QObject',
         self._addressOf(parent),
     ))
+    self._startStanding()
+
+  def _startStanding(self) -> None:
+    """
+    Has Qt's clock of a finger that is held down stopped as the handler
+    loses its scene, whoever takes that away: Qt reads the scene without a
+    look as the clock runs out. Called as well as a new cute object stands in
+    front of a handler Qt made, as the one of a graph. Written by hand on
+    2026-12-22 (the ledger's P215).
+    """
+    self.uglySide.call('ritual_cute_touch_handler_watch')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,12 +258,20 @@ class QTouch3DInputHandler(Q3DInputHandler):
     ----------
 
     event : Optional[QTouchEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object. None is refused.
+
+    Raises
+    ------
+
+    ValueError
+      'event' is None, or the handler has no scene, as one in no graph: Qt
+      reads both without a look.
     """
     #  void QTouch3DInputHandler::touchEvent(QTouchEvent *event)
     ritual = 'ritual_ZN20QTouch3DInputHandler10touchEventEP11QTouchEvent'
     if self.uglySide.isOurs():
       ritual = (
           'ritual_own_ZN20QTouch3DInputHandler10touchEventEP11QTouchEvent')
+    self._cuteEventThere(event, 'touchEvent')
+    self._cuteSceneThere('touchEvent')
     self.uglySide.call(ritual, self._addressOf(event))

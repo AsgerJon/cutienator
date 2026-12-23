@@ -847,7 +847,7 @@ class QLabel(QFrame):
         made = waiting[key](given)
         if made is None:
           return
-        made = QVariant.fromValue(made)
+        made = QVariant._ofQt(made)
         #  QVariant &QVariant::operator=(const QVariant &other)
         Rituals.callFrom(
             'QtCore', 'ritual_ZN8QVariantaSERKS_', answer,

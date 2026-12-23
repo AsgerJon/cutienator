@@ -118,7 +118,8 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
   def setType(self, t: Type) -> None:
     """Calls Qt's 'void QRhiShaderStage::setType(Type t)'."""
     #  void QRhiShaderStage::setType(Type t)
-    self.uglySide.call('ritual_cute_rhi_shader_stage_set_type', t.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_shader_stage_set_type', self._namedNumber('t', t))
 
   @overload(QShader)
   def setShader(self, s: QShader) -> None:
@@ -142,7 +143,8 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
     v)'."""
     #  void QRhiShaderStage::setShaderVariant(QShader::Variant v)
     self.uglySide.call(
-        'ritual_cute_rhi_shader_stage_set_shader_variant', v.value)
+        'ritual_cute_rhi_shader_stage_set_shader_variant',
+        self._namedNumber('v', v))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,9 +253,11 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderStage::QRhiShaderStage(Type type, const QShader &shader,
     #      QShader::Variant v)
+    number = self._namedNumber('type', type)
+    variant = self._namedNumber('v', v)
     self._noteCreation(QRhiShaderStage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_cute_rhi_shader_stage_new_of', type.value,
-        self._valueOf(shader), v.value,
+        'QtGui', 'ritual_cute_rhi_shader_stage_new_of', number,
+        self._valueOf(shader), variant,
     ))
 
   @overload(THIS)

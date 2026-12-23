@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvascustombrush.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save the two at the end, for 'setFragmentShader' and
+//  'setVertexShader' of a QShader, written by hand on 2026-12-22.
 #include <QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/qcanvascustombrush.h>
 #include <QtCanvasPainter/qcanvasbrush.h>
@@ -273,4 +274,23 @@ QDebug *ritual_Zls6QDebugRK18QCanvasCustomBrush(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QCanvasCustomBrush() {
   return new QMetaType(QMetaType::fromType<QCanvasCustomBrush>());
+}
+
+//  void QCanvasCustomBrush::setFragmentShader(const QShader &fragmentShader)
+//  Written by hand on 2026-12-22, as the one below: Qt declares QShader in
+//  'rhi/qshader.h', a folder of headers RitualGenerator writes no ritual
+//  for.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_canvas_custom_brush_set_fragment_shader(
+    QCanvasCustomBrush *self,
+    const QShader *fragmentShader) {
+  self->setFragmentShader(*fragmentShader);
+}
+
+//  void QCanvasCustomBrush::setVertexShader(const QShader &vertexShader)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_canvas_custom_brush_set_vertex_shader(
+    QCanvasCustomBrush *self,
+    const QShader *vertexShader) {
+  self->setVertexShader(*vertexShader);
 }

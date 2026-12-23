@@ -20,6 +20,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtGui import QVector2D, QVector3D
 from . import QSSGRenderGraphObject
+from ._scene_ids import wholeNumber
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -279,22 +280,20 @@ class QSSGRenderPickResult(CuteMixin, metaclass=MetaCute):
   @m_subset.SET
   def _setSubset(self, value: int) -> None:
     """Writes Qt's data member 'int QSSGRenderPickResult::m_subset'."""
-    if isinstance(value, bool) or not isinstance(value, int):
-      raise TypeException('m_subset', value, int)
     #  writes the data member int QSSGRenderPickResult::m_subset
     self.uglySide.call(
-        'ritual_cute_pick_result_set_index', 0, value)
+        'ritual_cute_pick_result_set_index', 0,
+        wholeNumber('m_subset', value))
 
   @m_instanceIndex.SET
   def _setInstanceIndex(self, value: int) -> None:
     """
     Writes Qt's data member 'int QSSGRenderPickResult::m_instanceIndex'.
     """
-    if isinstance(value, bool) or not isinstance(value, int):
-      raise TypeException('m_instanceIndex', value, int)
     #  writes the data member int QSSGRenderPickResult::m_instanceIndex
     self.uglySide.call(
-        'ritual_cute_pick_result_set_index', 1, value)
+        'ritual_cute_pick_result_set_index', 1,
+        wholeNumber('m_instanceIndex', value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

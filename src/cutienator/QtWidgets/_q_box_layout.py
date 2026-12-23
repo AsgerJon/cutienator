@@ -4,7 +4,9 @@ QBoxLayout binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qboxlayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qboxlayout.h, Qt 6.12.0. Changes made here are lost, save
+#  'itemAt', 'takeAt', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -393,7 +395,7 @@ class QBoxLayout(QLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK10QBoxLayout6itemAtEi'
     address = self.uglySide.call(ritual, index)
-    return QLayoutItem._cuteAt(address)
+    return self._foundItem(QLayoutItem._cuteAt(address))
 
   def count(self) -> int:
     """
@@ -967,4 +969,4 @@ class QBoxLayout(QLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QBoxLayout6takeAtEi'
     address = self.uglySide.call(ritual, index)
-    return QLayoutItem._cuteAt(address)
+    return self._takenItem(QLayoutItem._cuteAt(address))

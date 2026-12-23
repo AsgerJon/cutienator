@@ -12,8 +12,8 @@ QLocale binding of the Qt C++
 #  hand on 2026-12-16, and '__eq__', '__ne__', '__doc__', written by hand on
 #  2026-12-13, and 'Territory', written by hand on 2026-12-17, and
 #  'DefaultTwoDigitBaseYear', written by hand on 2026-12-17, and 'toString',
-#  written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-18, and 'toString', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -23,12 +23,12 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT, char
 from ..occult import Rituals
 from . import Qt, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Never, Optional, Tuple, Union
 
   from . import QCalendar, QDate, QDateTime, QTime
 else:
@@ -2206,11 +2206,11 @@ class QLocale(CuteMixin, metaclass=MetaCute):
 
   @overload(float)
   @overload(float, str)
-  @overload(float, str, int)
+  @overload(float, char, int)
   def toString(
       self,
       f: float,
-      format: str = 'g',
+      format: Union[str, int, bytes] = 'g',
       precision: int = 6,
   ) -> str:
     """
@@ -2226,10 +2226,11 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     f : float
       Passed on as it is.
 
-    format : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError. May be left out, as in
-      Qt: it is then 'g'.
+    format : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError. May be left out, as in Qt: it is then 'g'.
+      A number is taken only with a precision after it.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.
@@ -2253,11 +2254,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QString QLocale::toString(double f, char format, int precision) const
     self._digitsFor(precision, 'QLocale::toString')
-    if len(format) != 1:
-      raise ValueError("'format' takes a 'str' of one letter.")
+    format = char.byteOf('format', format)
     return self.uglySide.call(
-        'ritual_ZNK7QLocale8toStringEdci',
-        f, format.encode('latin-1'), precision,
+        'ritual_ZNK7QLocale8toStringEdci', f, format, precision,
     )
 
   @overload(QDate, str)

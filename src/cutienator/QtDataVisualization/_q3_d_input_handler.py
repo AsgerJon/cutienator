@@ -5,7 +5,9 @@ Q3DInputHandler binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/q3dinputhandler.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'mousePressEvent', 'mouseMoveEvent', 'wheelEvent',
+#  '_cuteSceneThere', '_cuteEventThere', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,11 +16,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import Qt, QObject
 from . import QAbstract3DInputHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject, QPoint
   from ..QtGui import QMouseEvent, QWheelEvent
@@ -349,6 +351,41 @@ class Q3DInputHandler(QAbstract3DInputHandler):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _cuteSceneThere(self, function: str) -> None:
+    """
+    Looks whether the handler has a scene, for the functions of Qt that read
+    it without a look: one in no graph has none, and C++ ends the program.
+    Written by hand on 2026-12-22 (the ledger's P208).
+
+    Parameters
+    ----------
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    Raises
+    ------
+
+    ValueError
+      The handler has no scene.
+    """
+    if self.scene() is not None:
+      return
+    infoSpec = """Qt's '%s' reads the scene of the handler, and this '%s' has
+    none: hand it one by 'setScene', or hand the handler to a graph by
+    'addInputHandler'."""
+    info = infoSpec % (function, type(self).__name__)
+    raise ValueError(' '.join(info.split()))
+
+  @staticmethod
+  def _cuteEventThere(event: Optional[Any], function: str) -> None:
+    """Looks whether there is an event, for the functions of Qt that read it
+    without a look. ValueError for None. Written by hand on 2026-12-22 (the
+    ledger's P208)."""
+    if event is None:
+      infoSpec = """Qt's '%s' reads the event, and None was given."""
+      raise ValueError(infoSpec % function)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,12 +420,20 @@ class Q3DInputHandler(QAbstract3DInputHandler):
     ----------
 
     event : Optional[QMouseEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object. None is refused.
 
     mousePos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'event' is None, which Qt reads without a look. Or the handler has no
+      scene, as one in no graph, and Qt reads that: at a press of the left
+      button where 'isSelectionEnabled', and of the right one where
+      'isRotationEnabled'.
     """
     #  void Q3DInputHandler::mousePressEvent(QMouseEvent *event, const QPoint
     #      &mousePos)
@@ -399,6 +444,12 @@ class Q3DInputHandler(QAbstract3DInputHandler):
       ritual = (
           'ritual_own_ZN15Q3DInputHandler15mousePressEventEP11QMouseEventRK'
           '6QPoint')
+    self._cuteEventThere(event, 'mousePressEvent')
+    button = event.button()
+    if button is Qt.MouseButton.LeftButton and self.isSelectionEnabled():
+      self._cuteSceneThere('mousePressEvent')
+    if button is Qt.MouseButton.RightButton and self.isRotationEnabled():
+      self._cuteSceneThere('mousePressEvent')
     self.uglySide.call(
         ritual, self._addressOf(event), self._valueOf(mousePos),
     )
@@ -465,6 +516,14 @@ class Q3DInputHandler(QAbstract3DInputHandler):
     mousePos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      The handler has no scene, as one in no graph, and 'isRotationEnabled':
+      Qt reads the scene without a look where the right button was pressed
+      before.
     """
     #  void Q3DInputHandler::mouseMoveEvent(QMouseEvent *event, const QPoint
     #      &mousePos)
@@ -474,6 +533,8 @@ class Q3DInputHandler(QAbstract3DInputHandler):
       ritual = (
           'ritual_own_ZN15Q3DInputHandler14mouseMoveEventEP11QMouseEventRK6'
           'QPoint')
+    if self.isRotationEnabled():
+      self._cuteSceneThere('mouseMoveEvent')
     self.uglySide.call(
         ritual, self._addressOf(event), self._valueOf(mousePos),
     )
@@ -490,13 +551,22 @@ class Q3DInputHandler(QAbstract3DInputHandler):
     ----------
 
     event : Optional[QWheelEvent]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object. None is refused.
+
+    Raises
+    ------
+
+    ValueError
+      'event' is None, which Qt reads without a look. Or the handler has no
+      scene, as one in no graph, and 'isZoomEnabled', where Qt reads that.
     """
     #  void Q3DInputHandler::wheelEvent(QWheelEvent *event)
     ritual = 'ritual_ZN15Q3DInputHandler10wheelEventEP11QWheelEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15Q3DInputHandler10wheelEventEP11QWheelEvent'
+    self._cuteEventThere(event, 'wheelEvent')
+    if self.isZoomEnabled():
+      self._cuteSceneThere('wheelEvent')
     self.uglySide.call(ritual, self._addressOf(event))
 
   @overload(bool)

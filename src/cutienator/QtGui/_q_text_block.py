@@ -15,7 +15,8 @@ QTextBlock binding of the Qt C++
 #  'iterator._fragmentOf', 'iterator.__eq__', '__eq__', 'iterator.__ne__',
 #  '__ne__', 'isValid', 'begin', 'end', 'next', 'previous', '_findPlace',
 #  '_iteratorAt', '_standAlone', '__init__', written by hand on 2026-12-17,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'textDirection', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -635,6 +636,9 @@ class QTextBlock(TextPart, metaclass=MetaCute):
       no name it is the member without a name that
       'Qt.LayoutDirection(number)' gives.
     """
+    if not QTextBlock.isValid(self):
+      #  As for a text with no letters: Qt reads the text without a look.
+      return Qt.LayoutDirection.LeftToRight
     #  Qt::LayoutDirection QTextBlock::textDirection() const
     return Qt.LayoutDirection(self.uglySide.call(
         'ritual_ZNK10QTextBlock13textDirectionEv',

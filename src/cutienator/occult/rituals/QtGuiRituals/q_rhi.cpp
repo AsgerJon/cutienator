@@ -1,7 +1,9 @@
 //  Written by hand on 2026-12-14, on his order of that day: the rituals
 //  of QRhi, an eldritch class. Qt declares it in 'rhi/qrhi.h' and hands
 //  out its objects through public functions, as 'QQuickWindow::rhi()'.
-//  The dev tooling writes no ritual file for a class of that folder.
+//  The dev tooling writes no ritual file for a class of that folder. The
+//  end of a QRhi Qt removes, 'ritual_cute_rhi_watch', and how far Qt is
+//  with its cleanup functions were written by hand on 2026-12-22.
 #include <QtGui/rhi/qrhi.h>
 #include <QtGui/rhi/qrhi_platform.h>
 #include <QtGui/qmatrix4x4.h>
@@ -352,6 +354,78 @@ QList<QSize> *ritual_cute_rhi_supported_shading_rates(
   return new QList<QSize>(self->supportedShadingRates(sampleCount));
 }
 
+//  How far Qt is with the cleanup functions of a QRhi: it has not begun; it
+//  runs one a program added without a key; or it has begun, and may be
+//  running any other. Qt walks those without a key first, then those with
+//  one, and a function added to or taken out of the list it is walking ends
+//  the program.
+enum class CuteRhiStage { Open, Plain, Closing };
+
+//  That of every QRhi whose end Python is told of, by
+//  'ritual_cute_rhi_watch', which is not gone. The guard is that above.
+static QHash<QRhi *, CuteRhiStage> &cuteRhiStages() {
+  static auto *all = new QHash<QRhi *, CuteRhiStage>;
+  return *all;
+}
+
+static void cuteRhiStageIs(QRhi *self, CuteRhiStage stage) {
+  const QMutexLocker locker(&cuteRhiGuard);
+  const auto found = cuteRhiStages().find(self);
+  if (found != cuteRhiStages().end())
+    *found = stage;
+}
+
+//  Whether the list of functions without a key, or that of those with one,
+//  may be changed now.
+static bool cuteRhiMayChange(QRhi *self, bool keyed) {
+  const QMutexLocker locker(&cuteRhiGuard);
+  const CuteRhiStage stage =
+      cuteRhiStages().value(self, CuteRhiStage::Open);
+  return stage == CuteRhiStage::Open
+      || (keyed && stage == CuteRhiStage::Plain);
+}
+
+//  What tells our function from every other under a key: its own address.
+static const char cuteRhiKey = 0;
+
+//  Tells Python of the end of a QRhi, by the two functions 'QRhi::
+//  addCleanupCallback(const CleanupCallback &callback)' and 'QRhi::
+//  addCleanupCallback(const void *key, const CleanupCallback &callback)':
+//  'ended' is called with the QRhi once Qt has run the last cleanup function
+//  of it, those of the program among them, and before it removes anything.
+//  Neither of the two functors does more than hold 'last', and Qt lets go of
+//  the second together with all it holds under a key, after it ran them. The
+//  first adds the second only as Qt calls it, so that this may be called
+//  while Qt walks those with a key too, as in the 'releaseResources' of a
+//  QRhiWidget: Qt lets go of it with the QRhi then.
+//  Gives false, and does nothing, on another thread than that of the QRhi,
+//  which may be changing the same lists, but for 'anyThread'. Gives true
+//  where it was called for this QRhi before.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_rhi_watch(
+    QRhi *self, void (*ended)(void *), bool anyThread) {
+  if (!anyThread && self->thread() != QThread::currentThread())
+    return false;
+  {
+    const QMutexLocker locker(&cuteRhiGuard);
+    if (cuteRhiStages().contains(self))
+      return true;
+    cuteRhiStages().insert(self, CuteRhiStage::Open);
+  }
+  const std::shared_ptr<QRhi> last(self, [ended](QRhi *gone) {
+    {
+      const QMutexLocker locker(&cuteRhiGuard);
+      cuteRhiStages().remove(gone);
+    }
+    ended(gone);
+  });
+  self->addCleanupCallback([last](QRhi *rhi) {
+    cuteRhiStageIs(rhi, CuteRhiStage::Closing);
+    rhi->addCleanupCallback(&cuteRhiKey, [last](QRhi *) {});
+  });
+  return true;
+}
+
 //  void QRhi::addCleanupCallback(const CleanupCallback &callback), with a
 //  functor of C++ around two functions of C that Python hands over. Qt
 //  calls the functor as the QRhi is removed: 'call' gets 'held' and the
@@ -359,37 +433,59 @@ QList<QSize> *ritual_cute_rhi_supported_shading_rates(
 //  Python its function as long: 'drop' is called with 'held' when the
 //  last copy of the functor goes, called or not. The shared pointer counts
 //  the copies, as C++ copies a functor on its way in.
+//  Gives false, and adds nothing, where Qt has begun to call the functions
+//  of the QRhi; see 'CuteRhiStage'. The QRhi was handed to
+//  'ritual_cute_rhi_watch' before.
 extern "C" Q_DECL_EXPORT
-void ritual_cute_rhi_add_cleanup_callback(
+bool ritual_cute_rhi_add_cleanup_callback(
     QRhi *self,
     void (*call)(void *, QRhi *),
     void (*drop)(void *),
     void *held) {
-  std::shared_ptr<void> kept(held, drop);
-  self->addCleanupCallback(
-      [call, kept](QRhi *rhi) { call(kept.get(), rhi); });
+  if (!cuteRhiMayChange(self, false))
+    return false;
+  const std::shared_ptr<void> kept(held, drop);
+  self->addCleanupCallback([call, kept](QRhi *rhi) {
+    cuteRhiStageIs(rhi, CuteRhiStage::Plain);
+    call(kept.get(), rhi);
+    cuteRhiStageIs(rhi, CuteRhiStage::Closing);
+  });
+  return true;
 }
 
 //  void QRhi::addCleanupCallback(const void *key, const CleanupCallback
 //      &callback); see 'ritual_cute_rhi_add_cleanup_callback'. Qt reads
 //  nothing at 'key': it tells the functors apart by it. A functor Qt held
 //  under the same key goes as this one takes its place.
+//  Gives false, and adds nothing, where Qt has begun to call the functions
+//  of the QRhi, but for inside one the program added without a key: Qt
+//  comes to those with a key after it.
 extern "C" Q_DECL_EXPORT
-void ritual_cute_rhi_add_keyed_cleanup_callback(
+bool ritual_cute_rhi_add_keyed_cleanup_callback(
     QRhi *self,
     const void *key,
     void (*call)(void *, QRhi *),
     void (*drop)(void *),
     void *held) {
-  std::shared_ptr<void> kept(held, drop);
-  self->addCleanupCallback(
-      key, [call, kept](QRhi *rhi) { call(kept.get(), rhi); });
+  if (!cuteRhiMayChange(self, true))
+    return false;
+  const std::shared_ptr<void> kept(held, drop);
+  self->addCleanupCallback(key, [call, kept](QRhi *rhi) {
+    cuteRhiStageIs(rhi, CuteRhiStage::Closing);
+    call(kept.get(), rhi);
+  });
+  return true;
 }
 
 //  void QRhi::removeCleanupCallback(const void *key)
+//  Gives false, and does nothing, where
+//  'ritual_cute_rhi_add_keyed_cleanup_callback' does.
 extern "C" Q_DECL_EXPORT
-void ritual_cute_rhi_remove_cleanup_callback(QRhi *self, const void *key) {
+bool ritual_cute_rhi_remove_cleanup_callback(QRhi *self, const void *key) {
+  if (!cuteRhiMayChange(self, true))
+    return false;
   self->removeCleanupCallback(key);
+  return true;
 }
 
 //  QRhiRenderBuffer *QRhi::newRenderBuffer(QRhiRenderBuffer::Type type,

@@ -5,9 +5,10 @@ QMatrix3x3 binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by hand on 2026-12-07, whole, after QtGui/qgenericmatrix.h, Qt
 #  6.12.0, in the shape of the QMatrix4x4 ClassGenerator writes:
-#  ClassGenerator writes no class for a class template, and Qt's
-#  QMatrix3x3 is the specialization QGenericMatrix<3, 3, float> of one.
-#  Kept by hand; see bin/dev_tooling/by_hand.txt.
+#  ClassGenerator writes no class for a class template, and Qt's QMatrix3x3
+#  is the specialization QGenericMatrix<3, 3, float> of one. On 2026-12-22,
+#  by hand: the products with a matrix of another size, and the list. Kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -17,12 +18,20 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import QList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, List, Sequence, Tuple
+  from typing import Any, List, Sequence, Tuple, Union
+
+  from . import QMatrix2x3, QMatrix4x3
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMatrix2x3 = WAIT['QMatrix2x3']
+  QMatrix4x3 = WAIT['QMatrix4x3']
 
 #  The 9 numbers of a QMatrix3x3, as C has them, for a call that reads or
 #  writes all of them at once.
@@ -61,14 +70,12 @@ class QMatrix3x3(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDebug operator<<(QDebug dbg, const QGenericMatrix<N, M, T> &m)'
     and the two operators of QDataStream: templates over every
     QGenericMatrix, not written for QMatrix3x3.
-  - Qt's operator* of a 3 by 3 matrix and a matrix of another size: what it
-    gives is a QGenericMatrix with no cute class.
 
   What to expect
   --------------
 
   - The C++ QMatrix3x3 is created at the first use, not by
-    'QMatrix3x3(...)'.
+    'QMatrix3x3(...)'; a copy of another one at once, as C++ does.
   - A wrong argument is refused in Python, with 'DispatchException' or
     'TypeException', and never reaches C++.
   - Qt only asserts that a row and a column lie in 0, 1, 2; Python refuses
@@ -145,6 +152,9 @@ class QMatrix3x3(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for: Qt's name for
   #  QGenericMatrix<3, 3, float>.
   __qt_class__ = 'QMatrix3x3'
+
+  #  Its columns and its rows, 'N' and 'M' of Qt's class template.
+  __matrix_size__ = (3, 3)
 
   #  Qt's '~QGenericMatrix()' for QMatrix3x3. Naming it makes this a value
   #  class: Python owns every C++ QMatrix3x3 behind a cute one, and removes
@@ -670,6 +680,46 @@ class QMatrix3x3(CuteMixin, metaclass=MetaCute):
     )
     return QMatrix3x3._cuteOwning(address)
 
+  @overload(QMatrix2x3)
+  @overload(QMatrix4x3)
+  def __mul__(
+      self,
+      m2: Union[QMatrix2x3, QMatrix4x3],
+  ) -> Union[QMatrix2x3, QMatrix4x3]:
+    """
+    Calls Qt's 'QGenericMatrix<M1, M2, T> operator*(const QGenericMatrix<N,
+    M2, T> &m1, const QGenericMatrix<M1, N, T> &m2)' with N 3, M2 3 and T
+    float: the product with a matrix of 3 rows, which has the columns of that
+    one and the 3 rows of this one.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgenericmatrix.html#operator*
+
+    Parameters
+    ----------
+
+    m2 : Union[QMatrix2x3, QMatrix4x3]
+      Passed on as a value: Qt reads the C++ matrix, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Union[QMatrix2x3, QMatrix4x3]
+      A QMatrix2x3 for a QMatrix2x3, a QMatrix4x3 for a QMatrix4x3, around
+      the copy Qt gave back. Python owns it.
+    """
+    #  QGenericMatrix<M1, M2, T> operator*(const QGenericMatrix<N, M2,
+    #      T> &m1, const QGenericMatrix<M1, N, T> &m2)
+    columns, _ = m2.__matrix_size__
+    address = Rituals.callFrom(
+        'QtGui',
+        'ritual_cute_matrix3x3_times_matrix%dx3' % columns,
+        CuteMixin._valueOf(self), CuteMixin._valueOf(m2),
+    )
+    from . import QMatrix2x3, QMatrix4x3
+    made = {2: QMatrix2x3, 4: QMatrix4x3}[columns]
+    return made._cuteOwning(address)
+
   @overload(float)
   def __mul__(self, factor: float) -> QMatrix3x3:
     """
@@ -842,8 +892,9 @@ class QMatrix3x3(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QMatrix3x3) -> None:
     """
-    Notes what was given, for the copy constructor C++ writes for
-    QGenericMatrix<3, 3, float>, which is called at the first use.
+    Calls the copy constructor C++ writes for QGenericMatrix<3, 3, float>
+    at once, as C++ does: a change made to the other one later does not
+    reach this one.
 
     Parameters
     ----------
@@ -857,6 +908,7 @@ class QMatrix3x3(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMatrix3x3, lambda: Rituals.callFrom(
         'QtGui', 'ritual_cute_matrix3x3_copy', self._valueOf(other),
     ))
+    self._getUglySide()
 
   @overload(list)
   @overload(tuple)
@@ -884,3 +936,16 @@ class QMatrix3x3(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_cute_matrix3x3_new_values',
         ctypes.addressof(numbers),
     ))
+
+
+#  Qt's 'QList<QMatrix3x3>': the list of QMatrix3x3, which
+#  'QList[QMatrix3x3]' gives. It is made here, so that there is one as soon
+#  as there can be a QMatrix3x3.
+QList.createSpecialization(
+    QMatrix3x3, 'value',
+    make='ritual_cute_matrix3x3_list_make',
+    add='ritual_cute_matrix3x3_list_add',
+    size='ritual_cute_matrix3x3_list_size',
+    at='ritual_cute_matrix3x3_list_at',
+    drop='ritual_cute_matrix3x3_list_drop',
+)

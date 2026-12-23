@@ -5,8 +5,8 @@ QTextBlockGroup binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
-#  'blockList', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'blockList', written by hand on 2026-12-17, and '__init__', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -241,8 +241,7 @@ class QTextBlockGroup(QTextObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QTextDocument)
-  @overload(NoneType)
-  def __init__(self, doc: Optional[QTextDocument]) -> None:
+  def __init__(self, doc: QTextDocument) -> None:
     """
     Calls Qt's 'QTextBlockGroup::QTextBlockGroup(QTextDocument *doc)' at
     once: Qt watches the object from then on.
@@ -253,9 +252,9 @@ class QTextBlockGroup(QTextObject):
     Parameters
     ----------
 
-    doc : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    doc : QTextDocument
+      Passed on as the address of its C++ object. None is refused: Qt
+      reads the document without a look.
     """
     #  QTextBlockGroup::QTextBlockGroup(QTextDocument *doc)
     self._noteCreation(QTextBlockGroup, lambda: Rituals.callFrom(

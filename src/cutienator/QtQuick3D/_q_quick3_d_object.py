@@ -5,10 +5,12 @@ QQuick3DObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3D/qquick3dobject.h, Qt 6.12.0. Changes made here are lost, save
-#  '__doc__', the class docstring, written by hand on 2026-12-12,
-#  '__init__', written by hand on 2026-12-19, and 'updateSpatialNode',
+#  '__doc__', the class docstring, written by hand on 2026-12-12, '__init__',
+#  written by hand on 2026-12-19, and 'updateSpatialNode',
 #  '_handSpatialNode', '_ownSpatialNode' and '_createUglySide', written by
-#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-22, and 'ItemChangeData', 'itemChange', '_handItemChange',
+#  '__change_members__', '__spatial_signal__', '__virtual_turns__', written
+#  by hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, CuteUnion, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
@@ -82,8 +84,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   What to expect
   --------------
 
-  - The C++ QQuick3DObject is created at the first use, not by
-    'QQuick3DObject(...)'.
+  - The C++ QQuick3DObject is created by 'QQuick3DObject(...)' at once.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -93,10 +94,12 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QQuick3DObject. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - A class of a program built on QQuick3DObject writes 'updateSpatialNode'
-    to say what Qt draws for it: a QSSGRenderExtension of the program, or
-    what Qt's own gave. Anything else is refused, as Qt goes by the class of
-    the object when it reads what is in it.
+  - A class of a program writes 'updateSpatialNode' to say what Qt draws for
+    an object: one built on QQuick3DRenderExtension gives a
+    QSSGRenderExtension of the program, any other what Qt's own gave, or
+    None. Anything else is refused, as Qt goes by the class of the object
+    when it reads what is in it. For a class built on QQuick3DObject itself
+    Qt's own gives None: nothing is drawn for it.
   """
 
   #  The enums Qt writes inside QQuick3DObject, each a class in here as in
@@ -123,7 +126,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   #  The classes Qt writes inside QQuick3DObject, each a class in here as in
   #  C++.
 
-  class ItemChangeData(CuteMixin, metaclass=MetaCute):
+  class ItemChangeData(CuteUnion, metaclass=MetaCute):
     """
     The cute side of Qt's QQuick3DObject::ItemChangeData: a plain Python
     object standing in front of one C++ QQuick3DObject::ItemChangeData.
@@ -139,7 +142,11 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     No function of Qt's QQuick3DObject::ItemChangeData yet. It can be made
     from Python, in 4 ways; see '__init__'. The data members of Qt's
     QQuick3DObject::ItemChangeData that Python can read are attributes, 3 in
-    all: 'item', 'realValue', 'boolValue'; see the section 'NAMESPACE'.
+    all: 'item', 'realValue', 'boolValue'; see the section 'NAMESPACE'. C++
+    keeps them in one place, so it holds one of them, the one written last,
+    and reading another one raises ValueError; see 'CuteUnion'. For
+    'ItemSceneChange' Qt writes a further one, 'sceneManager', whose class it
+    keeps to itself: none of the three can be read then.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -203,6 +210,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     #  Fallback Variables
 
     #  Private Variables
+    #  The members that hold the address of an object; see 'CuteUnion'.
+    __object_members__ = ('item',)
 
     #  Public Variables
     #  The data members of Qt's QQuick3DObject::ItemChangeData, each read and
@@ -232,7 +241,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       address = self.uglySide.call(
           'ritual_get_14QQuick3DObject14ItemChangeData4item',
       )
-      return QQuick3DObject._cuteAt(address)
+      return self._objectIn('item', QQuick3DObject, address)
 
     @realValue.GET
     def _getRealValue(self) -> float:
@@ -242,6 +251,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       """
       #  reads the data member qreal
       #      QQuick3DObject::ItemChangeData::realValue
+      self._checkMember('realValue')
       return self.uglySide.call(
           'ritual_get_14QQuick3DObject14ItemChangeData9realValue',
       )
@@ -253,6 +263,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       QQuick3DObject::ItemChangeData::boolValue'.
       """
       #  reads the data member bool QQuick3DObject::ItemChangeData::boolValue
+      self._checkMember('boolValue')
       return self.uglySide.call(
           'ritual_get_14QQuick3DObject14ItemChangeData9boolValue',
       )
@@ -276,6 +287,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
           'ritual_set_14QQuick3DObject14ItemChangeData4item',
           self._addressOf(value),
       )
+      self._noteMember('item', value)
 
     @realValue.SET
     def _setRealValue(self, value: float) -> None:
@@ -291,6 +303,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       self.uglySide.call(
           'ritual_set_14QQuick3DObject14ItemChangeData9realValue', value,
       )
+      self._noteMember('realValue')
 
     @boolValue.SET
     def _setBoolValue(self, value: bool) -> None:
@@ -306,6 +319,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       self.uglySide.call(
           'ritual_set_14QQuick3DObject14ItemChangeData9boolValue', value,
       )
+      self._noteMember('boolValue')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,6 +371,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
               self._madeOnAddress(v),
           ))
       self._getUglySide()
+      self._noteMember('item', v)
 
     @overload(float)
     def __init__(self, v: float) -> None:
@@ -380,6 +395,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
               'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1Ed',
               v,
           ))
+      self._noteMember('realValue')
 
     @overload(bool)
     def __init__(self, v: bool) -> None:
@@ -403,6 +419,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
               'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1Eb',
               v,
           ))
+      self._noteMember('boolValue')
 
     @overload(THIS)
     def __init__(self, other: QQuick3DObject.ItemChangeData) -> None:
@@ -430,6 +447,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
               self._valueOf(other),
           ))
       self._getUglySide()
+      self._noteCopied(other)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,8 +577,11 @@ class QQuick3DObject(QObject, QQmlParserStatus):
 
   #  What Qt calls in the place of a function a class of a program writes:
   #  '_handSpatialNode' looks at what 'updateSpatialNode' gives before Qt is
-  #  handed it.
-  __virtual_turns__ = {'updateSpatialNode': '_handSpatialNode'}
+  #  handed it, and '_handItemChange' says which member of its data Qt wrote.
+  __virtual_turns__ = {
+      'updateSpatialNode': '_handSpatialNode',
+      'itemChange': '_handItemChange',
+  }
 
   #  Fallback Variables
 
@@ -568,6 +589,25 @@ class QQuick3DObject(QObject, QQmlParserStatus):
   #  What Qt handed 'updateSpatialNode' and what Qt's own gave in the call
   #  Qt is in; None outside of one.
   __spatial_call__ = None
+  #  The signal by which Qt has whatever draws with the object ask anew for
+  #  what 'updateSpatialNode' gave, as a Model for its geometry, which keeps
+  #  the address of it. Named by the classes that have one.
+  __spatial_signal__ = None
+  #  The member of ItemChangeData Qt writes for each change. No function of
+  #  Python reads 'sceneManager': Qt keeps the class of it to itself.
+  __change_members__ = {
+      'ItemChildAddedChange': 'item',
+      'ItemChildRemovedChange': 'item',
+      'ItemSceneChange': 'sceneManager',
+      'ItemVisibleHasChanged': 'boolValue',
+      'ItemParentHasChanged': 'item',
+      'ItemOpacityHasChanged': 'realValue',
+      'ItemActiveFocusHasChanged': 'boolValue',
+      'ItemRotationHasChanged': 'realValue',
+      'ItemAntialiasingHasChanged': 'boolValue',
+      'ItemDevicePixelRatioHasChanged': 'realValue',
+      'ItemEnabledHasChanged': 'boolValue',
+  }
 
   #  Public Variables
 
@@ -742,7 +782,9 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     """
     Makes the C++ object as 'CuteMixin' does, and has it leave the list
     'extensions' of every View3D as it goes: Qt keeps its address there and
-    reads it afterwards. Written by hand on 2026-12-22.
+    reads it afterwards. A View3D is found where it hangs together with a
+    window or with a scene the object had a place in, and where the program
+    has held it. Written by hand on 2026-12-22.
     """
     super()._createUglySide()
     Rituals.callFrom(
@@ -753,8 +795,11 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       self, node: Optional[QSSGRenderGraphObject]) -> Optional[int]:
     """
     What Qt calls where a class of a program writes 'updateSpatialNode':
-    runs that, and hands Qt what it gave once Qt can do with it. Written by
-    hand on 2026-12-22.
+    runs that, and hands Qt what it gave once Qt can do with it. Where it
+    gives None for a node Qt has, whoever draws with the object is told by
+    the signal '__spatial_signal__' names. What Qt's own made in the call and
+    Qt is not given is removed, as nobody has it. Written by hand on
+    2026-12-22.
 
     Returns
     -------
@@ -777,35 +822,63 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     from . import QQuick3DRenderExtension
     before, call = self.__spatial_call__, [node]
     self.__spatial_call__ = call
+    drawn = node
     try:
       given = self.updateSpatialNode(node)
-    finally:
-      self.__spatial_call__ = before
-    made = [one for one in call[1:] if one is not None and one is not node]
-    if given is None:
-      address = None
-    elif not isinstance(given, QSSGRenderGraphObject):
-      raise TypeException(
-          'updateSpatialNode', given, QSSGRenderGraphObject, type(None))
-    elif given is node or any(given is one for one in made):
-      address = given.uglySide.getAddress()
-    elif isinstance(given, QSSGRenderExtension) and isinstance(
-        self, QQuick3DRenderExtension):
-      address = given._giveToScene(self)
-    else:
+      if given is None:
+        if node is not None and self.__spatial_signal__ is not None:
+          #  Qt removes 'node' now and tells nobody: its own functions give
+          #  back each node they have. What draws with it keeps its address.
+          getattr(self, self.__spatial_signal__).emit()
+        return None
+      if not isinstance(given, QSSGRenderGraphObject):
+        raise TypeException(
+            'updateSpatialNode', given, QSSGRenderGraphObject, type(None))
+      if any(given is one for one in call):
+        drawn = given
+        return given.uglySide.getAddress()
+      if isinstance(given, QSSGRenderExtension) and isinstance(
+          self, QQuick3DRenderExtension):
+        return given._giveToScene(self)
       infoSpec = """'updateSpatialNode' of '%s' gave a %s that is not Qt's
       for this object. Give back what Qt handed over, what
       'super().updateSpatialNode(node)' gave, or None. An extension of the
       program is given by a class built on QQuick3DRenderExtension."""
       info = infoSpec % (type(self).__name__, type(given).__name__)
       raise ValueError(' '.join(info.split()))
-    #  What Qt made is Qt's, and is known here for this call alone.
-    for one in (node, *made):
-      if one is None or isinstance(one, QSSGRenderExtension):
-        continue
-      if not one.uglySide.isEmptied():
-        one._endLoan("Qt lent it to 'updateSpatialNode' for that call alone")
-    return address
+    finally:
+      self.__spatial_call__ = before
+      #  What Qt made is Qt's, and is known here for this call alone, also
+      #  where the program raised: Qt goes on with 'node' then and removes
+      #  it later.
+      for one in call:
+        if one is None or isinstance(one, QSSGRenderExtension):
+          continue
+        if one.uglySide.isEmptied():
+          continue
+        address = one.uglySide.getAddress()
+        one._endLoan(
+            "Qt lent it to 'updateSpatialNode' for that call alone")
+        if one is not node and one is not drawn:
+          Rituals.callFrom(
+              'QtQuick3DRuntimeRender',
+              'ritual_cute_render_graph_object_drop', address)
+
+  def _handItemChange(
+      self,
+      change: QQuick3DObject.ItemChange,
+      data: QQuick3DObject.ItemChangeData,
+  ) -> None:
+    """
+    What Qt calls where a class of a program writes 'itemChange': runs that,
+    with 'data' knowing which of its members Qt wrote. Written by hand on
+    2026-12-22.
+    """
+    data._startCall(self.__change_members__.get(change.name, None))
+    try:
+      self.itemChange(change, data)
+    finally:
+      data._endCall()
 
   def _ownSpatialNode(
       self, ritualName: str, node: Optional[QSSGRenderGraphObject],
@@ -973,9 +1046,20 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     a1 : ItemChangeData
       Passed on as a value: Qt reads the C++ QQuick3DObject::ItemChangeData,
       which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'a1' holds another member than the one Qt reads for the change; see
+      '__change_members__'.
+
+    RuntimeError
+      Qt has removed the object 'a1' names.
     """
     #  void QQuick3DObject::itemChange(ItemChange a0, const ItemChangeData
     #      &a1)
+    a1._checkFor(self.__change_members__.get(ItemChange.name, None))
     ritual = (
         'ritual_ZN14QQuick3DObject10itemChangeENS_10ItemChangeERKNS_14ItemC'
         'hangeDataE')

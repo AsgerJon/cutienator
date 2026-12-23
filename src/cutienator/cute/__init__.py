@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from ._door_number import DoorNumber
 from ._bytes_like import BytesLike
+from ._char_like import CharLike, char
 from ._unsupported_meta import UnsupportedMeta
 from ._short_name_meta import ShortNameMeta
 from ._read_space import ReadSpace
@@ -32,6 +33,9 @@ from ._cute_space import CuteSpace
 from ._named_call import NamedCall
 from ._eldritch_error import EldritchError
 from ._abstract_cute import AbstractCute
+from ._index_objects import IndexObjects
+from ._program_tr import ProgramTr
+from ._cute_halves import CuteHalves
 from ._meta_cute import MetaCute
 
 #  worktoy's 'WAIT' read through 'MetaCute': 'WAIT['QThread']' stands in
@@ -42,7 +46,10 @@ WAIT = MetaCute.WAIT
 from ._event_classes import EventClasses
 from ._posted_events import PostedEvents
 from ._cute_mixin import CuteMixin
+from ._cute_union import CuteUnion
 from ._gl_memory import GlMemory
+from ._lent_memory import LentMemory
+from ._cute_array import CuteArray
 from ._cute_container import CuteContainer
 from ._cute_map import CuteMap
 from ._cute_multi_map import CuteMultiMap
@@ -50,6 +57,8 @@ from ._cute_multi_map import CuteMultiMap
 __all__ = (
     'DoorNumber',
     'BytesLike',
+    'CharLike',
+    'char',
     'UnsupportedMeta',
     'ShortNameMeta',
     'ReadSpace',
@@ -80,12 +89,18 @@ __all__ = (
     'NamedCall',
     'EldritchError',
     'AbstractCute',
+    'IndexObjects',
+    'ProgramTr',
+    'CuteHalves',
     'EventClasses',
     'PostedEvents',
     'MetaCute',
     'WAIT',
     'CuteMixin',
+    'CuteUnion',
     'GlMemory',
+    'LentMemory',
+    'CuteArray',
     'CuteContainer',
     'CuteMap',
     'CuteMultiMap',

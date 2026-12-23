@@ -8,7 +8,8 @@ QChar binding of the Qt C++
 #  2026-12-06, and '__init__', its forms taking a letter, a number, a special
 #  character and a QLatin1Char, '_isOneLetter', '__cast_as__' and '__doc__',
 #  written by hand on 2026-12-16, and '_oneAt', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'fromLatin1', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,14 +20,14 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT, char
 from ..occult import Rituals
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Union
 
   from . import QLatin1Char
 else:
@@ -512,8 +513,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return QChar._cuteOwning(address)
 
   @staticmethod
-  @overload(str)
-  def fromLatin1(c: str) -> QChar:
+  @overload(char)
+  def fromLatin1(c: Union[str, int, bytes]) -> QChar:
     """
     Calls Qt's 'QChar QChar::fromLatin1(char c)'.
 
@@ -522,9 +523,10 @@ class QChar(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    c : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
 
     Returns
     -------
@@ -533,10 +535,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
       A new cute QChar around the copy Qt gave back. Python owns it.
     """
     #  QChar QChar::fromLatin1(char c)
-    if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar10fromLatin1Ec', c.encode('latin-1'),
+        'QtCore', 'ritual_ZN5QChar10fromLatin1Ec', char.byteOf('c', c),
     )
     return QChar._cuteOwning(address)
 

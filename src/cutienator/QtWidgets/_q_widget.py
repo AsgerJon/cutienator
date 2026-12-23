@@ -8,8 +8,9 @@ QWidget binding of the Qt C++
 #  'setParent', 'render', written by hand on 2026-12-12, and
 #  '__virtual_turns__', '_paintToTheEnd', written by hand on 2026-12-15, and
 #  'setTabOrder', written by hand on 2026-12-16, and 'addAction',
-#  '_triggering', 'setTabOrder', written by hand on 2026-12-17, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '_triggering', 'setTabOrder', written by hand on 2026-12-17, and
+#  '_createUglySide', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -4301,6 +4302,22 @@ class QWidget(QObject, QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _createUglySide(self) -> None:
+    """
+    Makes the C++ object, as 'CuteMixin._createUglySide' does, where there is
+    a QApplication: Qt ends the program without one. Written by hand on
+    2026-12-22 (the ledger's P215).
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QApplication.
+    """
+    from . import QApplication
+    QApplication._refuseMissing('QWidget::QWidget')
+    super()._createUglySide()
 
   def _paintToTheEnd(self, event: Optional[QPaintEvent]) -> None:
     """

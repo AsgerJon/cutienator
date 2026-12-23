@@ -5,8 +5,10 @@ QSharedMemory binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qsharedmemory.h, Qt 6.12.0. Changes made here are lost, save
-#  'legacyNativeKey', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'legacyNativeKey', written by hand on 2026-12-17, and 'data',
+#  'constData', '_lendMemory', '_endMemory', 'create', 'attach', 'detach',
+#  'setKey', 'setNativeKey', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +16,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum
+from ..cute import CuteMixin, CuteNum, LentMemory
 from ..occult import Rituals
 from . import QNativeIpcKey, QObject
 
@@ -280,6 +282,12 @@ class QSharedMemory(QObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  Where the memory begins that views were given of, whether '_endMemory'
+  #  is told of the end of this object, and whether the program may write
+  #  into the memory. By hand on 2026-12-23 (the ledger's P226).
+  __memory_place__ = None
+  __ending_watched__ = False
+  __attached_writable__ = True
 
   #  Public Variables
 
@@ -371,21 +379,22 @@ class QSharedMemory(QObject):
     #  bool QSharedMemory::isAttached() const
     return self.uglySide.call('ritual_ZNK13QSharedMemory10isAttachedEv')
 
-  def constData(self) -> Optional[int]:
+  def constData(self) -> Optional[memoryview]:
     """
-    Calls Qt's 'const void *QSharedMemory::constData() const'.
+    Calls Qt's 'const void *QSharedMemory::constData() const', and gives the
+    'size()' bytes there to read; see 'data'. Written by hand on 2026-12-23
+    (the ledger's P226): it gave their address, a number.
 
     Qt's own words: https://doc.qt.io/qt-6/qsharedmemory.html#constData
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const void *', as a number; None when Qt
-      gave back no address.
+    Optional[memoryview]
+      The bytes, which cannot be written. None where nothing is attached.
     """
     #  const void *QSharedMemory::constData() const
-    return self.uglySide.call('ritual_ZNK13QSharedMemory9constDataEv')
+    return self._lendMemory(False)
 
   def error(self) -> SharedMemoryError:
     """
@@ -439,6 +448,7 @@ class QSharedMemory(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QSharedMemory::setKey(const QString &key)
+    self._endMemory()
     self.uglySide.call('ritual_ZN13QSharedMemory6setKeyERK7QString', key)
 
   @overload(QNativeIpcKey)
@@ -456,6 +466,7 @@ class QSharedMemory(QObject):
       Python's own.
     """
     #  void QSharedMemory::setNativeKey(const QNativeIpcKey &key)
+    self._endMemory()
     self.uglySide.call(
         'ritual_ZN13QSharedMemory12setNativeKeyERK13QNativeIpcKey',
         self._valueOf(key),
@@ -480,6 +491,7 @@ class QSharedMemory(QObject):
     """
     #  void QSharedMemory::setNativeKey(const QString &key,
     #      QNativeIpcKey::Type type)
+    self._endMemory()
     self.uglySide.call(
         'ritual_ZN13QSharedMemory12setNativeKeyERK7QStringN13QNativeIpcKey4'
         'TypeE',
@@ -622,10 +634,14 @@ class QSharedMemory(QObject):
       AccessMode.ReadWrite.
     """
     #  bool QSharedMemory::create(qsizetype size, AccessMode mode)
-    return self.uglySide.call(
+    made = self.uglySide.call(
         'ritual_ZN13QSharedMemory6createExNS_10AccessModeE',
         size, mode.value,
     )
+    if made:
+      self.__attached_writable__ = (
+          mode is QSharedMemory.AccessMode.ReadWrite)
+    return made
 
   @overload()
   @overload(AccessMode)
@@ -643,9 +659,13 @@ class QSharedMemory(QObject):
       AccessMode.ReadWrite.
     """
     #  bool QSharedMemory::attach(AccessMode mode)
-    return self.uglySide.call(
+    attached = self.uglySide.call(
         'ritual_ZN13QSharedMemory6attachENS_10AccessModeE', mode.value,
     )
+    if attached:
+      self.__attached_writable__ = (
+          mode is QSharedMemory.AccessMode.ReadWrite)
+    return attached
 
   def detach(self) -> bool:
     """
@@ -654,23 +674,63 @@ class QSharedMemory(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qsharedmemory.html#detach
     """
     #  bool QSharedMemory::detach()
+    self._endMemory()
     return self.uglySide.call('ritual_ZN13QSharedMemory6detachEv')
 
-  def data(self) -> Optional[int]:
+  def data(self) -> Optional[memoryview]:
     """
-    Calls Qt's 'void *QSharedMemory::data()'.
+    Calls Qt's 'void *QSharedMemory::data()', and gives the 'size()' bytes
+    there, which the programs attached to them share:
+
+      memory.lock()
+      memory.data()[:5] = b'hello'
+      memory.unlock()
+
+    The view is released before 'detach'; see 'LentMemory'. Written by hand
+    on 2026-12-23 (the ledger's P226): it gave their address, a number.
 
     Qt's own words: https://doc.qt.io/qt-6/qsharedmemory.html#data
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'void *', as a number; None when Qt gave
-      back no address.
+    Optional[memoryview]
+      The bytes, to read and write, or to read alone where they were attached
+      as 'AccessMode.ReadOnly': the system ends a program that writes into
+      these. None where nothing is attached.
     """
     #  void *QSharedMemory::data()
-    return self.uglySide.call('ritual_ZN13QSharedMemory4dataEv')
+    return self._lendMemory(True)
+
+  def _lendMemory(self, writing: bool) -> Optional[memoryview]:
+    """Gives a view of the memory for 'data' and 'constData', and has it
+    released as Qt removes this object. Written by hand on 2026-12-23 (the
+    ledger's P226)."""
+    address = self.uglySide.call('ritual_ZNK13QSharedMemory9constDataEv')
+    if not address:
+      return None
+    if not self.__ending_watched__:
+      self.__ending_watched__ = True
+      self.destroyed.connect(self._endMemory)
+    self.__memory_place__ = address
+    return LentMemory.lend(
+        self, address, QSharedMemory.size(self),
+        writing and self.__attached_writable__)
+
+  def _endMemory(self, *args: object) -> None:
+    """
+    Releases the views of the memory, before Qt lets go of that. Written by
+    hand on 2026-12-23 (the ledger's P226).
+
+    Raises
+    ------
+
+    BufferError
+      A piece of one is still held; see 'LentMemory.end'.
+    """
+    if self.__memory_place__ is not None:
+      LentMemory.end(self.__memory_place__)
+      self.__memory_place__ = None
 
   def lock(self) -> bool:
     """

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQml/qqmlincubator.h, Qt 6.12.0. Changes made here are lost.
+//  QtQml/qqmlincubator.h, Qt 6.12.0. Changes made here are lost, save the
+//  ritual of 'engine', written by hand on 2026-12-22 (the ledger's P220),
+//  with 'cuteHasEngine' for it.
 #include <QtQml/QtQml>
 #include <QtQml/qqmlincubator.h>
 #include <cstring>
@@ -53,11 +55,23 @@ void ritual_ZN24QQmlIncubationControllerD1Ev(
   delete self;
 }
 
+//  Says whether a controller has an engine: Qt's 'engine()' reads it without
+//  a look, and keeps it in a private member. C++ lets a template that is
+//  instantiated by its name be handed one.
+bool cuteHasEngine(const QQmlIncubationController *self);
+template <auto Member>
+struct CuteControllerEngine {
+  friend bool cuteHasEngine(const QQmlIncubationController *self) {
+    return self->*Member != nullptr;
+  }
+};
+template struct CuteControllerEngine<&QQmlIncubationController::d>;
+
 //  QQmlEngine *QQmlIncubationController::engine() const
 extern "C" Q_DECL_EXPORT
 QQmlEngine *ritual_ZNK24QQmlIncubationController6engineEv(
     const QQmlIncubationController *self) {
-  return self->engine();
+  return cuteHasEngine(self) ? self->engine() : nullptr;
 }
 
 //  int QQmlIncubationController::incubatingObjectCount() const

@@ -7,7 +7,10 @@ QOpenGLVertexArrayObject binding of the Qt C++
 #  QtOpenGL/qopenglvertexarrayobject.h, Qt 6.12.0. Changes made here are
 #  lost, save '__init__', written by hand on 2026-12-19, and
 #  'Binder.__enter__', 'Binder.__exit__', written by hand on 2026-12-22, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__ugly_class__', '__doc__', 'Binder.__init__', 'Binder.release',
+#  'Binder.rebind', written by hand on 2026-12-22, and
+#  'Binder.__ugly_class__', 'Binder.__doc__', written by hand on 2026-12-22,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -66,6 +69,10 @@ class QOpenGLVertexArrayObject(QObject):
     'QOpenGLVertexArrayObject(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
+  - 'bind' and 'release' of one that was made once raise 'RuntimeError' where
+    no QOpenGLContext is current on this thread, or the one it was made in is
+    gone, and so do those of a 'Binder' of it. On one that never was made
+    they do nothing, as in C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
@@ -117,12 +124,16 @@ class QOpenGLVertexArrayObject(QObject):
       reads what it is handed as it is then.
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
-    - None is taken wherever Qt takes an object by its address, or text as C
-      has it, and is passed on as nothing. Whether Qt can do with nothing
-      there is as in C++.
+    - None is refused in the place of the QOpenGLVertexArrayObject, which Qt
+      asks at once.
     - Python removes the C++ QOpenGLVertexArrayObject::Binder a program made
       when its cute object goes, unless Qt was handed its address. One Qt
       made and handed out is Qt's, and stays.
+    - Its destructor runs 'release' of the QOpenGLVertexArrayObject. Where
+      that cannot be, as Qt has removed the object, its context is gone, or
+      none is current, the C++ QOpenGLVertexArrayObject::Binder stays, of a
+      few bytes, and nothing is released. The end of a 'with' block raises
+      'RuntimeError' then, as 'release' does.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -149,6 +160,10 @@ class QOpenGLVertexArrayObject(QObject):
     #  where a QOpenGLVertexArrayObject::Binder is taken makes one of it; see
     #  'CuteSpace'.
     __implicit_from__ = ('QOpenGLVertexArrayObject',)
+
+    #  What stands for its C++ object looks at the QOpenGLVertexArrayObject
+    #  before the removal; see 'GlUgly.askBefore'.
+    __ugly_class__ = GlUgly
 
     #  Qt's '~QOpenGLVertexArrayObject::Binder()'. C++ cannot copy the class,
     #  and nothing of Qt takes one over, so Python owns the C++
@@ -194,22 +209,32 @@ class QOpenGLVertexArrayObject(QObject):
       _ = self.uglySide.getAddress()
       return self
 
-    def __exit__(self, *_: Any) -> None:
+    def __exit__(self, error: Any = None, *_: Any) -> None:
       """
-      Ends the 'with' block: removes the C++ object now, whose destructor
-      releases the vertex array object, as the end of a block of C++ does. An
-      exception of the block goes on.
+      Ends the 'with' block: releases the vertex array object, see 'release',
+      and removes the C++ object now, whose destructor does that at the end
+      of a block of C++. An exception of the block goes on.
+
+      Raises
+      ------
+
+      RuntimeError
+        The vertex array object cannot be released: no QOpenGLContext is
+        current, its own is gone, or Qt has removed the object. Nothing is
+        said of that where an exception of the block goes on.
       """
-      self.uglySide.removeNow(
-          "its 'with' block ended, and the vertex array object was released")
+      try:
+        if error is None:
+          QOpenGLVertexArrayObject.Binder.release(self)
+      finally:
+        self.uglySide.removeNow("its 'with' block ended")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
     @overload(QOpenGLVertexArrayObject)
-    @overload(NoneType)
-    def __init__(self, v: Optional[QOpenGLVertexArrayObject]) -> None:
+    def __init__(self, v: QOpenGLVertexArrayObject) -> None:
       """
       Calls Qt's
       'QOpenGLVertexArrayObject::Binder::Binder(QOpenGLVertexArrayObject *v)'
@@ -221,19 +246,27 @@ class QOpenGLVertexArrayObject(QObject):
       Parameters
       ----------
 
-      v : Optional[QOpenGLVertexArrayObject]
-        Passed on as the address of its C++ object. None is passed on as no
-        object. Qt goes on reading it, so the object made holds it for as
-        long as it lives itself; the program may let go of it.
+      v : QOpenGLVertexArrayObject
+        Passed on as the address of its C++ object. Qt goes on reading it, so
+        the object made holds it for as long as it lives itself; the program
+        may let go of it. None is refused: Qt reads through nothing there,
+        and C++ ends the program.
+
+      Raises
+      ------
+
+      RuntimeError
+        'v' was made before, and no QOpenGLContext is current on this thread.
       """
       #  QOpenGLVertexArrayObject::Binder::Binder(QOpenGLVertexArrayObject
       #      *v)
       self._noteCreation(
-          QOpenGLVertexArrayObject.Binder, lambda: Rituals.callFrom(
-              'QtOpenGL', 'ritual_ZN24QOpenGLVertexArrayObject6BinderC1EPS_',
+          QOpenGLVertexArrayObject.Binder, lambda: v.uglySide.callAt(
               self._madeOnAddress(v),
+              'ritual_ZN24QOpenGLVertexArrayObject6BinderC1EPS_',
           ))
-      self._getUglySide()
+      self._getUglySide().askBefore(
+          v.uglySide, 'ritual_ZN24QOpenGLVertexArrayObject7releaseEv')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,10 +295,11 @@ class QOpenGLVertexArrayObject(QObject):
       Qt's own words:
       https://doc.qt.io/qt-6/qopenglvertexarrayobject-binder.html#release
       """
-      #  void QOpenGLVertexArrayObject::Binder::release()
-      self.uglySide.call(
-          'ritual_ZN24QOpenGLVertexArrayObject6Binder7releaseEv',
-      )
+      #  void QOpenGLVertexArrayObject::Binder::release(), which is
+      #  'release' of the object it binds: that one looks first.
+      _ = self.uglySide.getAddress()
+      for bound in self.__borrowed_objects__ or ():
+        QOpenGLVertexArrayObject.release(bound)
 
     def rebind(self) -> None:
       """
@@ -274,10 +308,11 @@ class QOpenGLVertexArrayObject(QObject):
       Qt's own words:
       https://doc.qt.io/qt-6/qopenglvertexarrayobject-binder.html#rebind
       """
-      #  void QOpenGLVertexArrayObject::Binder::rebind()
-      self.uglySide.call(
-          'ritual_ZN24QOpenGLVertexArrayObject6Binder6rebindEv',
-      )
+      #  void QOpenGLVertexArrayObject::Binder::rebind(), which is 'bind' of
+      #  the object it binds: that one looks first.
+      _ = self.uglySide.getAddress()
+      for bound in self.__borrowed_objects__ or ():
+        QOpenGLVertexArrayObject.bind(bound)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,6 +369,10 @@ class QOpenGLVertexArrayObject(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLVertexArrayObject'
+
+  #  What stands for its C++ object looks whether OpenGL can be called
+  #  before a function of Qt that does not; see 'GlUgly'.
+  __ugly_class__ = GlUgly
 
   #  A C++ QOpenGLVertexArrayObject Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see

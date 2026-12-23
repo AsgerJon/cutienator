@@ -18,6 +18,7 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
+    'QSSGBounds3',
     'QSSGNodeId',
     'QSSGResourceId',
     'QSSGCameraId',
@@ -27,6 +28,7 @@ __all__ = (
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
+  from ._q_s_s_g_bounds3 import QSSGBounds3
   from ._q_s_s_g_node_id import QSSGNodeId
   from ._q_s_s_g_resource_id import QSSGResourceId
   from ._q_s_s_g_camera_id import QSSGCameraId
@@ -37,7 +39,9 @@ else:
   __qt_space__ = ''
   #  Where each class is: the file that is brought in the first time the
   #  class is asked for.
-  __class_files__ = {}
+  __class_files__ = {
+      'QSSGBounds3': '_q_s_s_g_bounds3',
+  }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.
   __enumerating_files__ = {

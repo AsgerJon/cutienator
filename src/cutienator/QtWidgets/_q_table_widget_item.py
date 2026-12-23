@@ -5,8 +5,9 @@ QTableWidgetItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qtablewidget.h, Qt 6.12.0. Changes made here are lost, save
-#  'data', 'setData', 'setTextAlignment', written by hand on 2026-12-07,
-#  and 'clone', written by hand on 2026-12-14, and kept by hand; see
+#  'data', 'setData', 'setTextAlignment', written by hand on 2026-12-07, and
+#  'clone', written by hand on 2026-12-14, and
+#  '_startStanding', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -132,6 +133,13 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      '__lt__': (
+          ('_ZNK16QTableWidgetItemltERKS_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtWidgets:QTableWidgetItem'),
+           )),
+      ),
       'clone': (
           ('_ZNK16QTableWidgetItem5cloneEv',
            ('address', 'address', 'QtWidgets:QTableWidgetItem'),
@@ -205,13 +213,10 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QTableWidgetItem5cloneEv'
     address = self.uglySide.call(ritual)
-    made = QTableWidgetItem._cuteAt(address)
-    if made is not None:
-      #  Written by hand on 2026-12-14: Qt hands the copy to the caller,
-      #  so it is Python's own until it is handed to Qt; see
-      #  'Ugly.takeBack'.
-      made.uglySide.takeBack(type(made).__delete_ritual__)
-    return made
+    #  Written by hand on 2026-12-14: Qt hands the copy to the caller,
+    #  so it is Python's own until it is handed to Qt; see
+    #  'Ugly.takeBack'.
+    return self._takenOut(address, QTableWidgetItem)
 
   def tableWidget(self) -> Optional[QTableWidget]:
     """
@@ -913,9 +918,11 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QTableWidgetItem::operator<(const QTableWidgetItem &other) const
-    return self.uglySide.call(
-        'ritual_ZNK16QTableWidgetItemltERKS_', self._valueOf(other),
-    )
+    ritual = 'ritual_ZNK16QTableWidgetItemltERKS_'
+    if self.uglySide.isOurs():
+      #  Qt's own, and not the one of the program again (2026-12-23, P225).
+      ritual = 'ritual_own_ZNK16QTableWidgetItemltERKS_'
+    return self.uglySide.call(ritual, self._valueOf(other))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1032,6 +1039,14 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _startStanding(self) -> None:
+    """
+    What is to be done as a new cute object stands in front of an item Python
+    did not make: C++ tells of its end from here on; see 'Ugly.haveTell'.
+    Written by hand on 2026-12-23 (the ledger's P223).
+    """
+    self.uglySide.haveTell('QTableWidgetItem')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,7 +5,9 @@ QDomDocument binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtXml/qdom.h, Qt
 #  6.12.0. Changes made here are lost, save 'setContent', written by hand on
-#  2026-12-15 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-15, and 'setContent', '__doc__', written by hand on 2026-12-22,
+#  and 'setContent', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -78,7 +80,7 @@ class QDomDocument(QDomNode):
   What has no ritual
   ------------------
 
-  3 of the 39 functions Qt declares: 2 not a gap; 1 a template.
+  2 of the 39 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -560,6 +562,48 @@ class QDomDocument(QDomNode):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QByteArray)
+  @overload(QByteArray, ParseOptions)
+  def setContent(
+      self,
+      data: QByteArray,
+      options: ParseOptions = ParseOptions.Default,
+  ) -> ParseResult:
+    """
+    Calls Qt's 'ParseResult QDomDocument::setContent(const QByteArray &data,
+    ParseOptions options)', which reads the bytes in the encoding their XML
+    names. Written by hand: Qt marks it 'Q_WEAK_OVERLOAD', which makes a
+    function template of it.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomdocument.html#setContent
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    options : ParseOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      ParseOptions.Default.
+
+    Returns
+    -------
+
+    ParseResult
+      A new cute QDomDocument::ParseResult around the copy Qt gave back.
+      Python owns it.
+    """
+    #  ParseResult QDomDocument::setContent<void>(const QByteArray &data,
+    #      ParseOptions options)
+    address = self.uglySide.call(
+        'ritual_ZN12QDomDocument10setContentIvEENS_11ParseResultERK10QByteA'
+        'rray6QFlagsINS_11ParseOptionEE',
+        self._valueOf(data), options.value,
+    )
+    return QDomDocument.ParseResult._cuteOwning(address)
+
   @overload(QByteArray, bool)
   @overload(QByteArray, bool, QString)
   @overload(QByteArray, bool, NoneType)
@@ -656,14 +700,11 @@ class QDomDocument(QDomNode):
     return given, errorLine.value, errorColumn.value
 
   @overload(QIODevice, bool)
-  @overload(NoneType, bool)
   @overload(QIODevice, bool, QString)
   @overload(QIODevice, bool, NoneType)
-  @overload(NoneType, bool, QString)
-  @overload(NoneType, bool, NoneType)
   def setContent(
       self,
-      dev: Optional[QIODevice],
+      dev: QIODevice,
       namespaceProcessing: bool,
       errorMsg: Optional[QString] = None,
   ) -> Tuple[bool, int, int]:
@@ -677,9 +718,10 @@ class QDomDocument(QDomNode):
     Parameters
     ----------
 
-    dev : Optional[QIODevice]
+    dev : QIODevice
       Passed on as the address of its C++ object, which Qt reads for the call
-      alone: it stays Python's own. None is passed on as no object.
+      alone: it stays Python's own. None is refused: Qt reads the device
+      without a look, and ends the program where there is none.
 
     namespaceProcessing : bool
       Passed on as it is.
@@ -790,11 +832,9 @@ class QDomDocument(QDomNode):
 
   @overload(QIODevice, QString)
   @overload(QIODevice, NoneType)
-  @overload(NoneType, QString)
-  @overload(NoneType, NoneType)
   def setContent(
       self,
-      dev: Optional[QIODevice],
+      dev: QIODevice,
       errorMsg: Optional[QString],
   ) -> Tuple[bool, int, int]:
     """
@@ -806,9 +846,10 @@ class QDomDocument(QDomNode):
     Parameters
     ----------
 
-    dev : Optional[QIODevice]
+    dev : QIODevice
       Passed on as the address of its C++ object, which Qt reads for the call
-      alone: it stays Python's own. None is passed on as no object.
+      alone: it stays Python's own. None is refused: Qt reads the device
+      without a look, and ends the program where there is none.
 
     errorMsg : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -921,12 +962,10 @@ class QDomDocument(QDomNode):
     return QDomDocument.ParseResult._cuteOwning(address)
 
   @overload(QIODevice)
-  @overload(NoneType)
   @overload(QIODevice, ParseOptions)
-  @overload(NoneType, ParseOptions)
   def setContent(
       self,
-      device: Optional[QIODevice],
+      device: QIODevice,
       options: ParseOptions = ParseOptions.Default,
   ) -> ParseResult:
     """
@@ -938,9 +977,10 @@ class QDomDocument(QDomNode):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
+    device : QIODevice
       Passed on as the address of its C++ object, which Qt reads for the call
-      alone: it stays Python's own. None is passed on as no object.
+      alone: it stays Python's own. None is refused: Qt reads the device
+      without a look, and ends the program where there is none.
 
     options : ParseOptions
       Passed on as its number. May be left out, as in Qt: it is then

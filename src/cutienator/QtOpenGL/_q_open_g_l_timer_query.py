@@ -4,7 +4,10 @@ QOpenGLTimerQuery binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopengltimerquery.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopengltimerquery.h, Qt 6.12.0. Changes made here are lost, save
+#  '__ugly_class__', '__doc__', written by hand on 2026-12-22, and '__doc__',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,7 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,6 +67,13 @@ class QOpenGLTimerQuery(QObject):
     as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
+  - What calls OpenGL raises 'RuntimeError' where 'create' has not given True
+    yet, or no QOpenGLContext is current on this thread: Qt does not look at
+    either.
+  - The query goes with the QOpenGLContext it was made in, and 'isCreated'
+    gives False then; in another thread than the main one only where that
+    context is current as it goes. Qt can remove the C++ QOpenGLTimerQuery
+    whether or not a context is current.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
@@ -127,6 +137,10 @@ class QOpenGLTimerQuery(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLTimerQuery'
+
+  #  What stands for its C++ object looks whether OpenGL can be called
+  #  before a function of Qt that does not; see 'GlUgly'.
+  __ugly_class__ = GlUgly
 
   #  A C++ QOpenGLTimerQuery Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see

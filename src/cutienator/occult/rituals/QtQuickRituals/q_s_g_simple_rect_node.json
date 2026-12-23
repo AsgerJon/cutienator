@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQuick/qsgsimplerectnode.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtQuick/qsgsimplerectnode.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN17QSGSimpleRectNodeC1ERK6QRectFRK6QColor": [

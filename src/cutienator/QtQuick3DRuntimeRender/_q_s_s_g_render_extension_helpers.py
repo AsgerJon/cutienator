@@ -28,6 +28,32 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 #  object.
 NoneType = type(None)
 
+#  Why a texture is not registered, by what the ritual
+#  'ritual_cute_extension_helpers_why_not' gives.
+_QT_OWN = 5
+_REASONS = {
+    1: """QSSGRenderExtensionHelpers.registerRenderResult was handed a
+    QSSGExtensionId that no extension of the program has now. Ask for it in
+    each call, by 'QQuick3DExtensionHelpers.getExtensionId' of the object
+    that gave the extension to Qt.""",
+    2: """An extension registers a texture in the window its object is in,
+    and Qt draws that one on another thread than this. Put an object of its
+    own into the 'extensions' of each window.""",
+    3: """An extension that registers a texture is made with
+    'Flags.HasGraphicsResources': Qt would remove this one while the texture
+    is still drawn with.""",
+    4: """The texture is of another QRhi than the one this window is drawn
+    with, which cannot read it. Each window has a QRhi of its own: make a
+    texture for each, by the 'rhi()' of 'contextInterface().rhiContext()' of
+    this frame data.""",
+    _QT_OWN: """The texture is one Qt made or was given, as that of
+    'QSSGFrameData.getRenderResult' or 'QSGTexture.rhiTexture()': Qt removes
+    it without a word, and would go on reading it. The type
+    'RenderOutputProvider' of QtQuick3D.Helpers shows a texture of the scene
+    in a material. Else register a texture of your own, from
+    'QRhi.newTexture'.""",
+}
+
 
 class QSSGRenderExtensionHelpers(CuteMixin, metaclass=MetaCute):
   """
@@ -71,48 +97,78 @@ class QSSGRenderExtensionHelpers(CuteMixin, metaclass=MetaCute):
       'QQuick3DExtensionHelpers.getExtensionId'.
 
     texture : Optional[QRhiTexture]
-      The texture, in the place of the one registered before. None for no
-      texture. Qt reads it in every frame from here on, so it is taken back
-      as the program removes it, by 'deleteLater()' or 'destroy()', and as
-      Qt removes the extension.
+      The texture, in the place of the one registered before in the same
+      window: one the program had its QRhi make, as
+      'data.contextInterface().rhiContext().rhi().newTexture(...)'. None for
+      no texture. Qt reads it in every frame from here on, so it is taken
+      back as the program removes it, by 'deleteLater()' or 'destroy()', as
+      Qt removes the extension, and as the scene of the window goes. Under
+      Qt's threaded loop, remove it on the thread Qt draws on, as in a
+      function of the extension: 'deleteLater()' raises 'RuntimeError' on
+      another while the texture is registered.
 
     Raises
     ------
 
     ValueError
-      The id is not that of an extension of the program that is there, or
-      the extension was made without 'Flags.HasGraphicsResources'.
+      The id is not that of an extension of the program Qt has now, as
+      'QSSGExtensionId.Invalid'; or the extension was made without
+      'Flags.HasGraphicsResources'. Or its object is in another window, which
+      Qt draws on another thread. Or the texture is of another QRhi than the
+      window that is drawn, or none the program had made, as one of
+      'QSSGFrameData.getRenderResult' or 'QSGTexture.rhiTexture()': Qt
+      removes that when it sees fit.
     """
     data = dataAddress(frameData)
-    number = extension.value
-    if not number:
-      return
-    if not Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_cute_render_is_extension', number):
-      infoSpec = """QSSGRenderExtensionHelpers.registerRenderResult was
-      handed a QSSGExtensionId that no extension of the program has now. Ask
-      for it in each call, by 'QQuick3DExtensionHelpers.getExtensionId'."""
-      raise ValueError(' '.join(infoSpec.split()))
-    if not Rituals.callFrom(
-        'QtQuick3DRuntimeRender',
-        'ritual_cute_render_graph_object_has_graphics_resources', number):
-      infoSpec = """An extension that registers a texture is made with
-      'Flags.HasGraphicsResources': Qt would remove this one while the
-      texture is still drawn with."""
-      raise ValueError(' '.join(infoSpec.split()))
-    address = None
+    address = None if texture is None else CuteMixin._valueOf(texture)
+    if texture is not None and not texture.__of_program__:
+      reason = _QT_OWN
+    else:
+      reason = Rituals.callFrom(
+          'QtQuick3DRuntimeRender', 'ritual_cute_extension_helpers_why_not',
+          data, extension.value, address)
+    if reason:
+      raise ValueError(' '.join(_REASONS[reason].split()))
     if texture is not None:
-      address = CuteMixin._valueOf(texture)
-      QRhiResource.__removal_calls__[address] = functools.partial(
-          Rituals.callFrom, 'QtQuick3DRuntimeRender',
-          'ritual_cute_extension_helpers_take_back', address)
+      QSSGRenderExtensionHelpers._noteRemoval(address)
     #  static void QSSGRenderExtensionHelpers::registerRenderResult(const
     #      QSSGFrameData &frameData, QSSGExtensionId extension, QRhiTexture
     #      *texture)
     Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_cute_extension_helpers_register_render_result',
-        data, number, address)
+        data, extension.value, address)
+
+  @staticmethod
+  def _noteRemoval(address: int) -> None:
+    """Has the texture at an address taken back before the program removes
+    or empties it; see 'QRhiResource.__removal_calls__'."""
+    QRhiResource.__removal_calls__[address] = functools.partial(
+        QSSGRenderExtensionHelpers._takeBack, address)
+
+  @staticmethod
+  def _takeBack(address: int) -> None:
+    """
+    Takes the texture at an address back from every window it is registered
+    in.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt draws one of the windows on another thread, and may be reading the
+      texture: it stays registered, and is not removed.
+    """
+    if Rituals.callFrom(
+        'QtQuick3DRuntimeRender', 'ritual_cute_extension_helpers_take_back',
+        address) >= 0:
+      return
+    QSSGRenderExtensionHelpers._noteRemoval(address)
+    infoSpec = """This texture is registered by
+    'QSSGRenderExtensionHelpers.registerRenderResult', and Qt draws with it
+    on another thread. Remove it in a function of the extension, as
+    'prepareRender', which Qt calls on that thread."""
+    raise RuntimeError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

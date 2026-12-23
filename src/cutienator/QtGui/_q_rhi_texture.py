@@ -8,6 +8,8 @@ QRhiTexture binding of the Qt C++
 #  a folder of headers ClassGenerator writes no class file for.
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from worktoy.core.sentinels import THIS
 from worktoy.desc import Field
 from worktoy.dispatch import overload
@@ -18,6 +20,9 @@ from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QSize
 from . import QRhiResource
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Tuple
 
 
 class QRhiTexture(QRhiResource):
@@ -460,7 +465,8 @@ class QRhiTexture(QRhiResource):
       #  writes the data member QRhiTexture::Format
       #      QRhiTexture::ViewFormat::format
       self.uglySide.call(
-          'ritual_cute_rhi_view_format_set_format', value.value,
+          'ritual_cute_rhi_view_format_set_format',
+          self._namedNumber('format', value),
       )
 
     @srgb.SET
@@ -575,6 +581,9 @@ class QRhiTexture(QRhiResource):
   #  Fallback Variables
 
   #  Private Variables
+  #  Whether Qt's Null backend took the texture by 'createFrom', and has no
+  #  picture of it; see '_checkMade'.
+  __lacks_picture__: bool = False
 
   #  Public Variables
 
@@ -691,7 +700,8 @@ class QRhiTexture(QRhiResource):
   def setFormat(self, fmt: Format) -> None:
     """Calls Qt's 'void QRhiTexture::setFormat(Format fmt)'."""
     #  void QRhiTexture::setFormat(Format fmt)
-    self.uglySide.call('ritual_cute_rhi_texture_set_format', fmt.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_texture_set_format', self._namedNumber('fmt', fmt))
 
   @overload(QSize)
   def setPixelSize(self, sz: QSize) -> None:
@@ -733,7 +743,8 @@ class QRhiTexture(QRhiResource):
   def setFlags(self, f: Flags) -> None:
     """Calls Qt's 'void QRhiTexture::setFlags(Flags f)'."""
     #  void QRhiTexture::setFlags(Flags f)
-    self.uglySide.call('ritual_cute_rhi_texture_set_flags', f.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_texture_set_flags', self._namedNumber('f', f))
 
   @overload(int)
   def setSampleCount(self, s: int) -> None:
@@ -821,6 +832,90 @@ class QRhiTexture(QRhiResource):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _getMeasures(self) -> Tuple[Any, ...]:
+    """Gives what the texture is made of; see 'QRhiResource'."""
+    size = self.pixelSize()
+    return (self.format().value, self.flags().value, size.width(),
+            size.height(), self.depth(), self.arraySize())
+
+  def _checkMade(self) -> None:
+    """
+    As in every resource, and refuses one that has no picture.
+
+    Raises
+    ------
+
+    ValueError
+      'createFrom' had Qt's Null backend take the texture, which draws
+      nothing and makes no picture of it, and does not look before it writes
+      into one or reads it.
+    """
+    super()._checkMade()
+    if self.__lacks_picture__:
+      info = """Qt's Null backend has no picture of a QRhiTexture that
+      'createFrom' made, to write into or to read: 'create()' makes one."""
+      raise ValueError(' '.join(info.split()))
+
+  def _checkPlaces(self, *places: Tuple[int, int]) -> None:
+    """
+    Looks whether this texture has each pair of a layer, a face of a cube or
+    a slice of a 3D texture, and a mip level: a batch writes and reads there
+    without a look.
+
+    Raises
+    ------
+
+    IndexError
+      It has not.
+    """
+    flags, Flag = self.flags(), QRhiTexture.Flag
+    layers = levels = 1
+    if Flag.ThreeDimensional in flags:
+      layers = max(1, self.depth())
+    elif Flag.CubeMap in flags:
+      layers = 6
+    elif Flag.TextureArray in flags:
+      layers = self.arraySize()
+    if Flag.MipMapped in flags:
+      from . import QRhi
+      levels = QRhi.mipLevelsForSize(self.pixelSize())
+    for layer, level in places:
+      if not (0 <= layer < layers and 0 <= level < levels):
+        infoSpec = """This QRhiTexture has layers from 0 to %d and levels
+        from 0 to %d, and no level %d of a layer %d."""
+        info = infoSpec % (layers - 1, levels - 1, level, layer)
+        raise IndexError(' '.join(info.split()))
+
+  def _checkMakeable(self) -> None:
+    """
+    Refuses a texture Qt's Null backend ends the program with, as it makes
+    one or as a batch writes into it, and every other makes none of.
+
+    Raises
+    ------
+
+    ValueError
+      The format is 'Format.UnknownFormat', or the texture is a
+      'TextureArray' of no layers, or a 'OneDimensional' one of more than
+      one row: Qt makes one row, and goes by the height as it writes there.
+    """
+    if self.format() is QRhiTexture.Format.UnknownFormat:
+      info = """The format of this QRhiTexture is 'Format.UnknownFormat', of
+      which Qt makes no texture: 'setFormat' takes another."""
+      raise ValueError(' '.join(info.split()))
+    isArray = QRhiTexture.Flag.TextureArray in self.flags()
+    if isArray and self.arraySize() < 1:
+      infoSpec = """This QRhiTexture is a 'TextureArray' of %d layers, and Qt
+      makes one of 1 or more: 'setArraySize' says how many, or
+      'QRhi.newTextureArray', which takes the number."""
+      raise ValueError(' '.join((infoSpec % self.arraySize()).split()))
+    rows = self.pixelSize().height()
+    if QRhiTexture.Flag.OneDimensional in self.flags() and rows > 1:
+      infoSpec = """This QRhiTexture is 'OneDimensional', and Qt makes one
+      row of it, not the %d its 'pixelSize()' says: the height of such a one
+      is 0."""
+      raise ValueError(' '.join((infoSpec % rows).split()))
+
   def create(self) -> bool:
     """
     Calls Qt's 'bool QRhiTexture::create()': makes what the texture has
@@ -831,9 +926,22 @@ class QRhiTexture(QRhiResource):
 
     bool
       Whether Qt made it.
+
+    Raises
+    ------
+
+    ValueError
+      The format is 'Format.UnknownFormat', or the texture is a
+      'TextureArray' of no layers, as
+      'QRhi.newTexture(format, size, 1, QRhiTexture.Flag.TextureArray)' has
+      none before 'setArraySize'. Or it is a 'OneDimensional' one whose
+      height is more than 1.
     """
+    self._checkMakeable()
+    self.__lacks_picture__ = False
     #  bool QRhiTexture::create()
-    return self.uglySide.call('ritual_cute_rhi_texture_create')
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_texture_create'))
 
   @overload(NativeTexture)
   def createFrom(self, src: NativeTexture) -> bool:
@@ -860,10 +968,20 @@ class QRhiTexture(QRhiResource):
 
     bool
       Whether Qt took the texture.
+
+    Raises
+    ------
+
+    ValueError
+      As of 'create()'.
     """
+    self._checkMakeable()
     #  bool QRhiTexture::createFrom(NativeTexture src)
-    return self.uglySide.call(
-        'ritual_cute_rhi_texture_create_from', self._valueOf(src))
+    made = self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_texture_create_from', self._valueOf(src)))
+    rhi = self.rhi()
+    self.__lacks_picture__ = rhi.backend() is rhi.Implementation.Null
+    return made
 
   def nativeTexture(self) -> NativeTexture:
     """

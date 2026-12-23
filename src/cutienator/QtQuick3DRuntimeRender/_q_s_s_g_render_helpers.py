@@ -43,6 +43,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
   - An id is looked for before Qt reads it: one that nothing in the scene
     has, or one of another frame, raises 'ValueError'. 'Invalid' is passed
     on: Qt then draws nothing, warns, and gives 'Invalid' back.
+  - Only a model Qt draws in this frame itself can be drawn by an extension:
+    of a hidden one it has no mesh. 'CreateFlag.Steal' has Qt not draw it.
   - A slot of an extension can be prepared with another camera at any time.
     Qt itself goes on with the first camera a slot was given, also after its
     removal, so each camera is given a slot of its own here.
@@ -91,7 +93,12 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
       The extension that draws, which is 'self' there.
 
     cameraId : QSSGCameraId
-      The camera it draws with, as 'frameData.activeCamera()'.
+      The camera the models are seen by, as 'frameData.activeCamera()'. With
+      another one Qt orders the models by their distance from that one, and
+      places by it only those 'QSSGModelHelpers.setGlobalTransform' was
+      called for, be it with the place they have. Every other is placed by
+      the camera of the scene, by which light and reflections are worked out
+      for all of them.
 
     slot : int
       Tells several preparations of one extension apart. May be left out, as
@@ -146,7 +153,13 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
       The preparation.
 
     nodes : QList[QSSGNodeId]
-      The nodes, also as a list or tuple of Python. Only models are drawn.
+      The nodes, also as a list or tuple of Python. Only models are drawn,
+      and each has to be one Qt draws in this frame: visible, with every node
+      above it, and in a layer of the camera of the scene. Of the models
+      below a node, 'Recurse' takes those alone. In the 'importScene' of a
+      'View3D' a model needs a Node above it that is in a layer itself, as Qt
+      tells of no other whether it draws it: put a model that is to be the
+      'importScene' into a Node.
 
     flags : CreateFlags
       'Recurse' to take the models below each node as well, 'Steal' to have
@@ -164,7 +177,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
 
     ValueError
       Nothing in the scene has the id of one of the nodes, or the preparation
-      is of another frame.
+      is of another frame. Or a model is not drawn in this frame, where Qt
+      would read a mesh it has freed, or nothing tells whether it is.
     """
     #  static QSSGRenderablesId QSSGRenderHelpers::createRenderables(const
     #      QSSGFrameData &frameData, QSSGPrepContextId prepId, const
@@ -172,7 +186,15 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     name = 'QSSGRenderHelpers.createRenderables'
     data = dataAddress(frameData)
     for node in nodes:
-      sceneNumber(name, node, NODE)
+      number = sceneNumber(name, node, NODE)
+      if number and not Rituals.callFrom(
+          'QtQuick3DRuntimeRender', 'ritual_cute_render_is_drawn', number):
+        infoSpec = """%s was handed the id of a model Qt does not draw in
+        this frame, so that it has no mesh: the model or a node above it is
+        hidden, or it is in no layer of the camera of the scene. Or it is in
+        an 'importScene' with no Node of a layer above it, where Qt does not
+        tell."""
+        raise ValueError(' '.join((infoSpec % name).split()))
     return QSSGRenderablesId(Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_cute_render_helpers_create_renderables',

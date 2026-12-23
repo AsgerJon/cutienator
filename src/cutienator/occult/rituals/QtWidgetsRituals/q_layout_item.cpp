@@ -23,10 +23,14 @@ typedef void * (*CuteQLayoutItemCall11)(const void *, int *);
 typedef void * (*CuteQLayoutItemCall12)(const void *, int *);
 typedef void * (*CuteQLayoutItemCall13)(const void *, int *);
 typedef int (*CuteQLayoutItemCall14)(const void *, int *);
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQLayoutItem : public QLayoutItem {
 public:
   using QLayoutItem::QLayoutItem;
   void *taken[15] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQLayoutItem() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLayoutItem8sizeHintEv")) {
@@ -256,6 +260,12 @@ public:
     return QLayoutItem::controlTypes();
   }
 };
+
+//  Whether an item is of the class above, and so tells of its end. By hand on
+//  2026-12-23 (the ledger's P223), for cute_ends.cpp.
+bool cuteTellsEnd(const QLayoutItem *item) {
+  return dynamic_cast<const CuteQLayoutItem *>(item);
+}
 
 //  QLayoutItem::QLayoutItem(Qt::Alignment alignment)
 extern "C" Q_DECL_EXPORT

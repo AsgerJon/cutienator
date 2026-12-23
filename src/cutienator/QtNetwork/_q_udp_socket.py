@@ -5,8 +5,8 @@ QUdpSocket binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qudpsocket.h, Qt 6.12.0. Changes made here are lost, save
-#  'readDatagram', written by hand on 2026-12-18 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'readDatagram', written by hand on 2026-12-18, and 'readDatagram', written
+#  by hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -494,9 +494,9 @@ class QUdpSocket(QAbstractSocket):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -521,7 +521,8 @@ class QUdpSocket(QAbstractSocket):
     #  qint64 QUdpSocket::readDatagram(char *data, qint64 maxlen,
     #      QHostAddress *host, quint16 *port)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QUdpSocket::readDatagram')
+    self._memoryHolds(
+        data, maxlen, 1, 'QUdpSocket::readDatagram', address=False)
     port = ctypes.c_ushort()
     given = self.uglySide.call(
         'ritual_ZN10QUdpSocket12readDatagramEPcxP12QHostAddressPt',

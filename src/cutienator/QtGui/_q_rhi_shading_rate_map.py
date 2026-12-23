@@ -320,8 +320,8 @@ class QRhiShadingRateMap(QRhiResource):
       the others take a texture.
     """
     #  bool QRhiShadingRateMap::createFrom(NativeShadingRateMap src)
-    return self.uglySide.call(
-        'ritual_cute_rhi_shading_rate_map_create_from', self._valueOf(src))
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_shading_rate_map_create_from', self._valueOf(src)))
 
   @overload(QRhiTexture)
   def createFrom(self, src: QRhiTexture) -> bool:
@@ -350,6 +350,6 @@ class QRhiShadingRateMap(QRhiResource):
       QRhi.Feature.VariableRateShadingMapWithTexture)' does not hold.
     """
     #  bool QRhiShadingRateMap::createFrom(QRhiTexture *src)
-    return self.uglySide.call(
+    return self._noteMade(self.uglySide.call(
         'ritual_cute_rhi_shading_rate_map_create_from_texture',
-        self._addressOf(src))
+        self._addressOf(src)))

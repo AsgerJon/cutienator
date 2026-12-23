@@ -37,11 +37,17 @@ typedef void (*CuteQTableWidgetItemCall3)(const void *, QDataStream *, int *);
 typedef void (*CuteQTableWidgetItemCall4)(const void *, QDataStream *, int *);
 #endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(tablewidget)
+//  By hand on 2026-12-23 (the ledger's P225): sorting asks the program.
+typedef bool (*CuteQTableWidgetItemCallLess)(const void *, const void *, int *);
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQTableWidgetItem : public QTableWidgetItem {
 public:
   using QTableWidgetItem::QTableWidgetItem;
   CuteQTableWidgetItem(const QTableWidgetItem & other) : QTableWidgetItem(other) {}
-  void *taken[5] = {};
+  void *taken[6] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQTableWidgetItem() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(tablewidget)
@@ -78,7 +84,24 @@ public:
     }
 #endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(tablewidget)
+    if (!std::strcmp(key, "_ZNK16QTableWidgetItemltERKS_")) {
+      taken[5] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  bool QTableWidgetItem::operator<(const QTableWidgetItem &other) const, by
+  //  hand on 2026-12-23 (the ledger's P225): the '__lt__' of the program.
+  bool operator<(const QTableWidgetItem &other) const override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      auto cuteCall = reinterpret_cast<CuteQTableWidgetItemCallLess>(taken[5]);
+      const bool cuteGiven = cuteCall(this, &other, &cuteHandled);
+      if (cuteHandled)
+        return cuteGiven;
+    }
+    return QTableWidgetItem::operator<(other);
   }
 
 #if QT_CONFIG(tablewidget)
@@ -90,7 +113,8 @@ public:
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QTableWidgetItem *>(cuteGiven);
     }
-    return QTableWidgetItem::clone();
+    //  By hand on 2026-12-23 (the ledger's P223): one that tells of its end.
+    return new CuteQTableWidgetItem(*this);
   }
 #endif  // QT_CONFIG(tablewidget)
 
@@ -150,6 +174,12 @@ public:
 #endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(tablewidget)
 };
+
+//  Whether an item is of the class above, and so tells of its end. By hand on
+//  2026-12-23 (the ledger's P223), for cute_ends.cpp.
+bool cuteTellsEnd(const QTableWidgetItem *item) {
+  return dynamic_cast<const CuteQTableWidgetItem *>(item);
+}
 
 //  QTableWidgetItem::QTableWidgetItem(int type)
 extern "C" Q_DECL_EXPORT
@@ -460,6 +490,14 @@ bool ritual_ZNK16QTableWidgetItemltERKS_(
   return self->operator<(*other);
 }
 
+//  The same, of just the class of Qt, by hand on 2026-12-23 (the ledger's
+//  P225): what 'super().__lt__(other)' runs.
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK16QTableWidgetItemltERKS_(
+    const QTableWidgetItem *self, const QTableWidgetItem *other) {
+  return self->QTableWidgetItem::operator<(*other);
+}
+
 #if !defined(QT_NO_DATASTREAM)
 //  void QTableWidgetItem::read(QDataStream &in)
 extern "C" Q_DECL_EXPORT
@@ -515,7 +553,8 @@ QMetaType *ritual_meta_type_QTableWidgetItem() {
 extern "C" Q_DECL_EXPORT
 QTableWidgetItem *ritual_own_ZNK16QTableWidgetItem5cloneEv(
     const QTableWidgetItem *self) {
-  return self->QTableWidgetItem::clone();
+  //  By hand on 2026-12-23 (the ledger's P223): one that tells of its end.
+  return new CuteQTableWidgetItem(*self);
 }
 
 //  QVariant QTableWidgetItem::data(int role) const

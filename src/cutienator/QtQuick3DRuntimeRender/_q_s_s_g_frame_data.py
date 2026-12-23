@@ -23,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQuick3DUtils import QSSGCameraId, QSSGNodeId, QSSGResourceId
 from . import QSSGRenderGraphObject
-from ._scene_ids import CAMERA, RESOURCE, dataAddress, sceneNumber
+from ._scene_ids import CAMERA, PART, RESOURCE, dataAddress, sceneNumber
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Optional, Union
@@ -94,7 +94,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     -----------
 
     The attributes 'texture' and 'buffer'. It can be made from Python, in 2
-    ways; see '__init__'.
+    ways; see '__init__'. One a program fills gives back the very objects it
+    was handed, and a texture Qt lent is good for its call there too.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,13 +131,14 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    def _giveInside(self, wanted: type, address: Optional[int]) -> Any:
-      """Gives the cute object of an address held here: one that ends with
-      the call of the frame data, where there is one."""
-      if address is None:
-        return None
-      if self.__frame_data__ is None:
-        return wanted._cuteAt(address)
+    def _giveInside(
+        self, name: str, wanted: type, address: Optional[int]) -> Any:
+      """Gives the cute object of an address held here: the very one a
+      program put there, or one that ends with the call of the frame
+      data."""
+      handed = self.__handed_in__ or {}
+      if address is None or name in handed:
+        return handed.get(name, None)
       return wanted._cuteInside(address, self.__frame_data__)
 
     @texture.GET
@@ -145,7 +147,7 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
       *QSSGFrameData::Result::texture'."""
       from ..QtGui import QRhiTexture
       #  reads the data member QRhiTexture *QSSGFrameData::Result::texture
-      return self._giveInside(QRhiTexture, self.uglySide.call(
+      return self._giveInside('texture', QRhiTexture, self.uglySide.call(
           'ritual_cute_frame_result_texture'))
 
     @buffer.GET
@@ -155,12 +157,20 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
       from ..QtGui import QRhiRenderBuffer
       #  reads the data member QRhiRenderBuffer
       #      *QSSGFrameData::Result::buffer
-      return self._giveInside(QRhiRenderBuffer, self.uglySide.call(
-          'ritual_cute_frame_result_buffer'))
+      return self._giveInside(
+          'buffer', QRhiRenderBuffer, self.uglySide.call(
+              'ritual_cute_frame_result_buffer'))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def _handIn(self, name: str, ritualName: str, value: Any) -> None:
+      """Has Qt keep the address of the texture or the buffer a program puts
+      here, and holds the cute object in the place of the one before. Python
+      removes neither: the program says when one it had made goes."""
+      self.uglySide.call(ritualName, self._lentAddressOf(value))
+      self._noteHanded(**{name: value})
 
     @texture.SET
     def _setTexture(self, value: Optional[QRhiTexture]) -> None:
@@ -171,8 +181,7 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
       if value is not None and not isinstance(value, QRhiTexture):
         raise TypeException('texture', value, QRhiTexture, type(None))
       #  writes the data member QRhiTexture *QSSGFrameData::Result::texture
-      self.uglySide.call(
-          'ritual_cute_frame_result_set_texture', self._keptAddressOf(value))
+      self._handIn('texture', 'ritual_cute_frame_result_set_texture', value)
 
     @buffer.SET
     def _setBuffer(self, value: Optional[QRhiRenderBuffer]) -> None:
@@ -184,8 +193,7 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
         raise TypeException('buffer', value, QRhiRenderBuffer, type(None))
       #  writes the data member QRhiRenderBuffer
       #      *QSSGFrameData::Result::buffer
-      self.uglySide.call(
-          'ritual_cute_frame_result_set_buffer', self._keptAddressOf(value))
+      self._handIn('buffer', 'ritual_cute_frame_result_set_buffer', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,10 +206,7 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     def __copy__(self) -> QSSGFrameData.Result:
       """Gives a new Result made by C++'s copy constructor, good for as long
       as this one is."""
-      out = QSSGFrameData.Result(self)
-      if self.__frame_data__ is not None:
-        self.__frame_data__._noteResult(out)
-      return out
+      return QSSGFrameData.Result(self)
 
     def __deepcopy__(self, memo: dict) -> QSSGFrameData.Result:
       """As '__copy__': the texture and the buffer are named by their
@@ -223,12 +228,15 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     @overload(THIS)
     def __init__(self, other: QSSGFrameData.Result) -> None:
       """Makes a Result naming the texture and the buffer another one names
-      now."""
+      now, good for as long as that one is."""
       #  QSSGFrameData::Result::Result(const Result &other)
       self._noteCreation(QSSGFrameData.Result, lambda: Rituals.callFrom(
           'QtQuick3DRuntimeRender', 'ritual_cute_frame_result_copy',
           self._valueOf(other)))
       self._getUglySide()
+      self.__handed_in__ = other.__handed_in__
+      if other.__frame_data__ is not None:
+        other.__frame_data__._noteResult(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,7 +368,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     ------
 
     ValueError
-      Nothing in the scene has the id, or 'attachment' has no name in Qt.
+      No 'RenderPass' in the scene has the id, or 'attachment' has no name
+      in Qt.
     """
     if attachment.value not in (0, 1, 2, 3):
       infoSpec = """Qt names 4 attachments, from 0 to 3, and none is %d."""
@@ -376,12 +385,19 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def _passNumber(name: str, userPassId: QSSGResourceId) -> int:
     """Gives the number of the id of a pass, once it is known to be there.
-    Qt reads the object of the id 'Invalid' too, so that one is refused."""
+    Qt reads the object of the id 'Invalid' too, so that one is refused, and
+    so is that of another resource, for which Qt answers nothing."""
     if not userPassId.value:
       infoSpec = """QSSGFrameData.%s takes the id of a 'RenderPass', and
       'QSSGResourceId.Invalid' stands for none."""
       raise ValueError(' '.join((infoSpec % name).split()))
-    return sceneNumber('QSSGFrameData.%s' % name, userPassId, RESOURCE)
+    number = sceneNumber('QSSGFrameData.%s' % name, userPassId, RESOURCE)
+    found = Rituals.callFrom(PART, 'ritual_cute_render_id_type', number)
+    if found != QSSGRenderGraphObject.Type.RenderPass.value:
+      infoSpec = """QSSGFrameData.%s takes the id of a 'RenderPass', and the
+      QSSGResourceId it was handed is that of another resource."""
+      raise ValueError(' '.join((infoSpec % name).split()))
+    return number
 
   @overload(QSSGResourceId)
   def getAttachmentCount(self, userPassId: QSSGResourceId) -> int:
@@ -395,7 +411,7 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     ------
 
     ValueError
-      Nothing in the scene has the id.
+      No 'RenderPass' in the scene has the id.
     """
     #  qsizetype QSSGFrameData::getAttachmentCount(QSSGResourceId
     #      userPassId) const
@@ -550,7 +566,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     #  void QSSGFrameData::scheduleRenderResults(RenderResults results)
     #      const
     self._callHere(
-        'ritual_cute_frame_data_schedule_render_results', results.value)
+        'ritual_cute_frame_data_schedule_render_results',
+        self._namedNumber('results', results))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,7 +12,9 @@ QTreeWidgetItem binding of the Qt C++
 #  2026-12-14, and 'setText', 'setIcon', 'setStatusTip', 'setToolTip',
 #  'setWhatsThis', 'setFont', 'setTextAlignment', 'setBackground',
 #  'setForeground', 'setCheckState', 'setSizeHint', 'setData', written by
-#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-18, and '_startStanding', written by
+#  hand on 2026-12-23, and 'removeChild', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -168,6 +170,13 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      '__lt__': (
+          ('_ZNK15QTreeWidgetItemltERKS_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtWidgets:QTreeWidgetItem'),
+           )),
+      ),
       'clone': (
           ('_ZNK15QTreeWidgetItem5cloneEv',
            ('address', 'address', 'QtWidgets:QTreeWidgetItem'),
@@ -243,13 +252,10 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK15QTreeWidgetItem5cloneEv'
     address = self.uglySide.call(ritual)
-    made = QTreeWidgetItem._cuteAt(address)
-    if made is not None:
-      #  Written by hand on 2026-12-14: Qt hands the copy to the caller,
-      #  so it is Python's own until it is handed to Qt; see
-      #  'Ugly.takeBack'.
-      made.uglySide.takeBack(type(made).__delete_ritual__)
-    return made
+    #  Written by hand on 2026-12-14: Qt hands the copy to the caller,
+    #  so it is Python's own until it is handed to Qt; see
+    #  'Ugly.takeBack'.
+    return self._takenOut(address, QTreeWidgetItem)
 
   def treeWidget(self) -> Optional[QTreeWidget]:
     """
@@ -1537,9 +1543,11 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QTreeWidgetItem::operator<(const QTreeWidgetItem &other) const
-    return self.uglySide.call(
-        'ritual_ZNK15QTreeWidgetItemltERKS_', self._valueOf(other),
-    )
+    ritual = 'ritual_ZNK15QTreeWidgetItemltERKS_'
+    if self.uglySide.isOurs():
+      #  Qt's own, and not the one of the program again (2026-12-23, P225).
+      ritual = 'ritual_own_ZNK15QTreeWidgetItemltERKS_'
+    return self.uglySide.call(ritual, self._valueOf(other))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1918,6 +1926,20 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _startStanding(self) -> None:
+    """
+    What is to be done as a new cute object stands in front of an item Python
+    did not make: C++ tells of its end from here on; see 'Ugly.haveTell'. One
+    in no view goes with the item it is in, which is held until this one
+    goes. Written by hand on 2026-12-23 (the ledger's P223).
+    """
+    self.uglySide.haveTell('QTreeWidgetItem')
+    if self.uglySide.call(
+        'ritual_ZNK15QTreeWidgetItem10treeWidgetEv') is None:
+      above = self.parent()
+      if above is not None:
+        vars(self).setdefault('__handed_to__', []).append(above)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2050,8 +2072,14 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     )
     if child is None:
       return
-    if child.parent() is None and child.treeWidget() is None:
-      child.uglySide.takeBack(type(child).__delete_ritual__)
+    side = child._halfOn(QTreeWidgetItem)
+    if side.uglySide.isEmptied():
+      #  A slot of the program had Qt remove it.
+      return
+    #  One of another item stays where it is.
+    if QTreeWidgetItem.parent(side) is None and (
+        QTreeWidgetItem.treeWidget(side) is None):
+      side.uglySide.takeBack(type(side).__delete_ritual__)
 
   @overload(int)
   def takeChild(self, index: int) -> Optional[QTreeWidgetItem]:
@@ -2082,10 +2110,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem9takeChildEi', index,
     )
-    taken = QTreeWidgetItem._cuteAt(address)
-    if taken is not None:
-      taken.uglySide.takeBack(type(taken).__delete_ritual__)
-    return taken
+    return self._takenOut(address, QTreeWidgetItem)
 
   @overload(QList[WAIT['QTreeWidgetItem']])
   def addChildren(self, children: QList[QTreeWidgetItem]) -> None:
@@ -2111,13 +2136,11 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QTreeWidgetItem::addChildren(const QList<QTreeWidgetItem *>
     #      &children)
+    self._handedIn(children, QTreeWidgetItem)
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem11addChildrenERK5QListIPS_E',
         self._valueOf(children),
     )
-    for child in children:
-      if child is not None:
-        child.uglySide.disown()
 
   @overload(int, QList[WAIT['QTreeWidgetItem']])
   def insertChildren(
@@ -2151,13 +2174,11 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QTreeWidgetItem::insertChildren(int index, const
     #      QList<QTreeWidgetItem *> &children)
+    self._handedIn(children, QTreeWidgetItem)
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem14insertChildrenEiRK5QListIPS_E',
         index, self._valueOf(children),
     )
-    for child in children:
-      if child is not None:
-        child.uglySide.disown()
 
   def takeChildren(self) -> QList[QTreeWidgetItem]:
     """
@@ -2167,9 +2188,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     out and hands them to the caller, who removes them in C++, so each is
     Python's again ('Ugly.takeBack') and is removed when its cute object
     goes. They were left to nobody: a leak. The list given back keeps the
-    cute items ('__taken_items__'), so an item lives as long as the list
-    or anything else of the program holds it; a copy of the list keeps
-    none.
+    cute items, so an item lives as long as the list or anything else of the
+    program holds it; a copy of the list keeps none.
 
     Qt's own words: https://doc.qt.io/qt-6/qtreewidgetitem.html#takeChildren
 
@@ -2184,12 +2204,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem12takeChildrenEv',
     )
-    taken = QList[QTreeWidgetItem]._cuteOwning(address)
-    items = (*taken,)
-    for item in items:
-      item.uglySide.takeBack(type(item).__delete_ritual__)
-    taken.__taken_items__ = items
-    return taken
+    return self._takenList(address, QList[QTreeWidgetItem], QTreeWidgetItem)
 
   @overload(int, Qt.SortOrder)
   def sortChildren(self, column: int, order: Qt.SortOrder) -> None:

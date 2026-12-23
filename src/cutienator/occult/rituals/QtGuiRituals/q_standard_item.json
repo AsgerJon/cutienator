@@ -185,6 +185,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK13QStandardItemltERKS_": ["bool", "address", "address"],
+    "ritual_own_ZNK13QStandardItemltERKS_": ["bool", "address", "address"],
     "ritual_ZN13QStandardItemC1ERKS_": ["address", "address"],
     "ritual_ZN13QStandardItemaSERKS_": ["address", "address", "address"],
     "ritual_ZN13QStandardItem15emitDataChangedEv": ["nothing", "address"],

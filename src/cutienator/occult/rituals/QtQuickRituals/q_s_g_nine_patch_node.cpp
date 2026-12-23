@@ -1,11 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgninepatchnode.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgninepatchnode.h, Qt 6.12.0. Edited by hand on 2026-12-22 (the
+//  ledger's P215): the Cute++ class tells Python of its end.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgninepatchnode.h>
 #include <QtCore/qrect.h>
 #include <QtGui/qvectornd.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  Tells Python that an object of the scene graph goes; written by hand in
+//  cute_scene_ends.cpp.
+void cuteSceneEndOf(QSGBasicGeometryNode *node);
 
 //  A QSGNinePatchNode that Python can take functions over in. Every QSGNinePatchNode
 //  Python makes is one. Each function below asks the Python
@@ -21,6 +26,7 @@ class CuteQSGNinePatchNode : public QSGNinePatchNode {
 public:
   using QSGNinePatchNode::QSGNinePatchNode;
   void *taken[7] = {};
+  ~CuteQSGNinePatchNode() override { cuteSceneEndOf(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN16QSGNinePatchNode10setTextureEP10QSGTexture")) {

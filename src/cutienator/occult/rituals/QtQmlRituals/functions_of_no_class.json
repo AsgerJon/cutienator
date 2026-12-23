@@ -1,6 +1,8 @@
 {
   "about": [
-    "Written by hand on 2026-12-16, whole, for the ritual file beside it."
+    "Written by hand on 2026-12-16, whole, for the ritual file beside it;",
+    "'qmlRegisterUncreatableMetaObject' by hand on 2026-12-22 (the ledger's",
+    "P210)."
   ],
   "sigils": {
     "ritual_cute_qml_engine": ["address", "address"],
@@ -14,6 +16,9 @@
     ],
     "ritual_cute_qml_register_type_not_available": [
       "int", "chars", "int", "int", "chars", "text"
+    ],
+    "ritual_cute_qml_register_uncreatable_meta_object": [
+      "int", "address", "chars", "int", "int", "chars", "text"
     ],
     "ritual_cute_qml_type_id": ["int", "chars", "int", "int", "chars"],
     "ritual_cute_qml_protect_module": ["bool", "chars", "int"],

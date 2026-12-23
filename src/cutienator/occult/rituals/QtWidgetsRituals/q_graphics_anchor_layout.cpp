@@ -48,10 +48,14 @@ typedef void (*CuteQGraphicsAnchorLayoutCall8)(const void *, QEvent *, int *);
 #if QT_CONFIG(graphicsview)
 typedef bool (*CuteQGraphicsAnchorLayoutCall9)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQGraphicsAnchorLayout : public QGraphicsAnchorLayout {
 public:
   using QGraphicsAnchorLayout::QGraphicsAnchorLayout;
   void *taken[10] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQGraphicsAnchorLayout() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)

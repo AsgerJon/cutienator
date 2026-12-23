@@ -129,10 +129,14 @@ typedef const QVariant * (*CuteQGraphicsLineItemCall33)(const void *, int, int *
 #if QT_CONFIG(graphicsview)
 typedef const QVariant * (*CuteQGraphicsLineItemCall34)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQGraphicsLineItem : public QGraphicsLineItem {
 public:
   using QGraphicsLineItem::QGraphicsLineItem;
   void *taken[35] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQGraphicsLineItem() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)

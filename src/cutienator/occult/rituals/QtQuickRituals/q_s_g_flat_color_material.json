@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtQuick/qsgflatcolormaterial.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "QtQuick/qsgflatcolormaterial.h, Qt 6.12.0. Edited by hand: see the",
+    "ritual file."
   ],
   "sigils": {
     "ritual_ZN20QSGFlatColorMaterialC1Ev": ["address"],

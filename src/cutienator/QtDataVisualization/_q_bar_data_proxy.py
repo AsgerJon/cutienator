@@ -6,8 +6,13 @@ QBarDataProxy binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qbardataproxy.h, Qt 6.12.0. Changes made here are
 #  lost, save '_barDataArrayOf', '_barDataKinds', '_refuseBarRowPlace',
-#  'addRows', 'insertRows', 'setRows', written by hand on 2026-12-07 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'addRows', 'insertRows', 'setRows', written by hand on 2026-12-07, and
+#  'addRow', 'insertRow', 'setRow', 'resetArray', 'rowAt', 'itemAt',
+#  'setItem', 'removeRows', '_barDataRowOf', '_newBarDataRow',
+#  '_newBarDataArray', '_barRowSize', written by hand on 2026-12-22, and
+#  'array', '_barRowsHeld', '_barRowCopy', '_barRowsGiven', '_barRowHeld',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,15 +20,15 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly, Ugly
 from ..QtCore import QObject, QStringList
 from . import QAbstractDataProxy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional, Tuple, Union
+  from typing import Any, List, Never, Optional, Tuple, Union
 
   from ..QtCore import QList, QMetaObject, QPoint
-  from . import QBar3DSeries, QBarDataItem
+  from . import QBar3DSeries, QBarDataItem, QBarDataRow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -93,6 +98,18 @@ class QBarDataProxy(QAbstractDataProxy):
     twice, or one the proxy holds already, is refused with 'ValueError',
     and a place with no room for the rows with 'IndexError', where Qt only
     asserts.
+  - 'addRow', 'insertRow' and 'setRow' take one such row, and 'resetArray'
+    such rows, and give Qt new ones of its own: a QBarDataRow handed to one
+    of these stays the program's, and may be handed over again. An int is
+    refused: no function takes an address. In a list a number is a bar, as
+    C++ makes one of it: 'proxy.addRow([1.0, 2.5])'.
+  - A row or an item there is none at is refused with 'IndexError', where Qt
+    only asserts.
+  - A QBarDataRow the program handed to 'addRows', 'insertRows' or
+    'setRows' stands at Qt's own row. It is looked for among those of the
+    proxy before each use, and raises 'RuntimeError' once Qt has removed it.
+  - 'array' and 'rowAt' give copies, which outlast the rows of the proxy.
+    Both written by hand on 2026-12-22 (the ledger's P215).
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,7 +270,7 @@ class QBarDataProxy(QAbstractDataProxy):
     address = self.uglySide.call('ritual_ZNK13QBarDataProxy12columnLabelsEv')
     return QStringList._cuteOwning(address)
 
-  def array(self) -> Optional[int]:
+  def array(self) -> Tuple[Optional[QBarDataRow], ...]:
     """
     Calls Qt's 'const QBarDataArray *QBarDataProxy::array() const'.
 
@@ -262,15 +279,16 @@ class QBarDataProxy(QAbstractDataProxy):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const QBarDataArray *', as a number; None
-      when Qt gave back no address.
+    Tuple[Optional[QBarDataRow], ...]
+      A copy of each row, a QBarDataRow, or None for one with no bars.
+      Python owns them: a change of one changes nothing of the graph, and it
+      stays as it is when Qt removes the row.
     """
     #  const QBarDataArray *QBarDataProxy::array() const
-    return self.uglySide.call('ritual_ZNK13QBarDataProxy5arrayEv')
+    return (*(self._barRowCopy(row) for row in self._barRowsHeld()),)
 
   @overload(int)
-  def rowAt(self, rowIndex: int) -> Optional[int]:
+  def rowAt(self, rowIndex: int) -> Optional[QBarDataRow]:
     """
     Calls Qt's 'const QBarDataRow *QBarDataProxy::rowAt(int rowIndex) const'.
 
@@ -285,19 +303,25 @@ class QBarDataProxy(QAbstractDataProxy):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const QBarDataRow *', as a number; None
-      when Qt gave back no address.
+    Optional[QBarDataRow]
+      A copy of the row, which Python owns, or None for one with no bars; see
+      'array'.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, where C++ reads memory that is not its own.
     """
     #  const QBarDataRow *QBarDataProxy::rowAt(int rowIndex) const
-    return self.uglySide.call('ritual_ZNK13QBarDataProxy5rowAtEi', rowIndex)
+    return self._barRowCopy(self._barRowHeld(rowIndex))
 
   @overload(int, int)
   def itemAt(
       self,
       rowIndex: int,
       columnIndex: int,
-  ) -> Optional[QBarDataItem]:
+  ) -> QBarDataItem:
     """
     Calls Qt's 'const QBarDataItem *QBarDataProxy::itemAt(int rowIndex, int
     columnIndex) const'.
@@ -316,20 +340,29 @@ class QBarDataProxy(QAbstractDataProxy):
     Returns
     -------
 
-    Optional[QBarDataItem]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    QBarDataItem
+      A copy of the item, which Python owns. Qt gives the place of the item
+      in its row, to read and not to write, which is gone once the row is; an
+      item is changed by 'setItem'.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, or no such item in it, where C++ reads memory
+      that is not its own.
     """
     #  const QBarDataItem *QBarDataProxy::itemAt(int rowIndex, int
     #      columnIndex) const
+    self._placeAt(columnIndex, self._barRowSize(rowIndex))
     address = self.uglySide.call(
         'ritual_ZNK13QBarDataProxy6itemAtEii', rowIndex, columnIndex,
     )
     from . import QBarDataItem
-    return QBarDataItem._cuteAt(address)
+    return QBarDataItem(QBarDataItem._cuteInside(address, self))
 
   @overload(QPoint)
-  def itemAt(self, position: QPoint) -> Optional[QBarDataItem]:
+  def itemAt(self, position: QPoint) -> QBarDataItem:
     """
     Calls Qt's 'const QBarDataItem *QBarDataProxy::itemAt(const QPoint
     &position) const'.
@@ -346,18 +379,27 @@ class QBarDataProxy(QAbstractDataProxy):
     Returns
     -------
 
-    Optional[QBarDataItem]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    QBarDataItem
+      A copy of the item, which Python owns. Qt gives the place of the item
+      in its row, to read and not to write, which is gone once the row is; an
+      item is changed by 'setItem'.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, or no such item in it, where C++ reads memory
+      that is not its own.
     """
     #  const QBarDataItem *QBarDataProxy::itemAt(const QPoint &position)
     #      const
+    self._placeAt(position.y(), self._barRowSize(position.x()))
     address = self.uglySide.call(
         'ritual_ZNK13QBarDataProxy6itemAtERK6QPoint',
         self._valueOf(position),
     )
     from . import QBarDataItem
-    return QBarDataItem._cuteAt(address)
+    return QBarDataItem(QBarDataItem._cuteInside(address, self))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,9 +448,15 @@ class QBarDataProxy(QAbstractDataProxy):
         self._valueOf(labels),
     )
 
-  @overload(int, int)
+  @overload(int, list)
+  @overload(int, tuple)
+  @overload(int, CuteMixin)
   @overload(int, NoneType)
-  def setRow(self, rowIndex: int, row: Optional[int]) -> None:
+  def setRow(
+      self,
+      rowIndex: int,
+      row: Optional[Union[QList, list, tuple]],
+  ) -> None:
     """
     Calls Qt's 'void QBarDataProxy::setRow(int rowIndex, QBarDataRow *row)'.
 
@@ -420,19 +468,41 @@ class QBarDataProxy(QAbstractDataProxy):
     rowIndex : int
       Passed on as it is.
 
-    row : Optional[int]
-      The address of a 'QBarDataRow', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    row : Optional[Union[QList, list, tuple]]
+      The row: a QBarDataRow, 'QList[QBarDataItem]', or a list or tuple of
+      QBarDataItem. Qt is given a new row of its own holding them, so what
+      is handed over stays the program's. None is a row with no bars.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type, as an int, which is no address here.
+
+    TypeError
+      'row' holds something else than QBarDataItem.
+
+    IndexError
+      The proxy has no such row, where C++ reads and writes memory that is
+      not its own.
     """
     #  void QBarDataProxy::setRow(int rowIndex, QBarDataRow *row)
+    self._refuseBarRowPlace(rowIndex, 1, False)
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy6setRowEiP5QListI12QBarDataItemE',
-        rowIndex, row,
+        rowIndex, self._barDataRowOf(row),
     )
 
-  @overload(int, int, str)
+  @overload(int, list, str)
+  @overload(int, tuple, str)
+  @overload(int, CuteMixin, str)
   @overload(int, NoneType, str)
-  def setRow(self, rowIndex: int, row: Optional[int], label: str) -> None:
+  def setRow(
+      self,
+      rowIndex: int,
+      row: Optional[Union[QList, list, tuple]],
+      label: str,
+  ) -> None:
     """
     Calls Qt's 'void QBarDataProxy::setRow(int rowIndex, QBarDataRow *row,
     const QString &label)'.
@@ -445,18 +515,33 @@ class QBarDataProxy(QAbstractDataProxy):
     rowIndex : int
       Passed on as it is.
 
-    row : Optional[int]
-      The address of a 'QBarDataRow', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    row : Optional[Union[QList, list, tuple]]
+      The row: a QBarDataRow, 'QList[QBarDataItem]', or a list or tuple of
+      QBarDataItem. Qt is given a new row of its own holding them, so what
+      is handed over stays the program's. None is a row with no bars.
 
     label : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type, as an int, which is no address here.
+
+    TypeError
+      'row' holds something else than QBarDataItem.
+
+    IndexError
+      The proxy has no such row, where C++ reads and writes memory that is
+      not its own.
     """
     #  void QBarDataProxy::setRow(int rowIndex, QBarDataRow *row, const
     #      QString &label)
+    self._refuseBarRowPlace(rowIndex, 1, False)
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy6setRowEiP5QListI12QBarDataItemERK7QString',
-        rowIndex, row, label,
+        rowIndex, self._barDataRowOf(row), label,
     )
 
   @overload(int, int, QBarDataItem)
@@ -484,9 +569,17 @@ class QBarDataProxy(QAbstractDataProxy):
     item : QBarDataItem
       Passed on as a value: Qt reads the C++ QBarDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, or no such item in it, where C++ writes memory
+      that is not its own.
     """
     #  void QBarDataProxy::setItem(int rowIndex, int columnIndex, const
     #      QBarDataItem &item)
+    self._placeAt(columnIndex, self._barRowSize(rowIndex))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setItemEiiRK12QBarDataItem',
         rowIndex, columnIndex, self._valueOf(item),
@@ -510,9 +603,17 @@ class QBarDataProxy(QAbstractDataProxy):
     item : QBarDataItem
       Passed on as a value: Qt reads the C++ QBarDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, or no such item in it, where C++ writes memory
+      that is not its own.
     """
     #  void QBarDataProxy::setItem(const QPoint &position, const QBarDataItem
     #      &item)
+    self._placeAt(position.y(), self._barRowSize(position.x()))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setItemERK6QPointRK12QBarDataItem',
         self._valueOf(position), self._valueOf(item),
@@ -521,53 +622,14 @@ class QBarDataProxy(QAbstractDataProxy):
   @staticmethod
   def _barDataKinds() -> Tuple[type, type]:
     """
-    Gives the cute classes of Qt's 'QBarDataRow', its
-    'QList<QBarDataItem>', and of its 'QBarDataArray', its
-    'QList<QBarDataRow *>', completing them at the first call. Python
-    names them 'QList[QBarDataItem]' and 'QList[QList[QBarDataItem]]',
-    with the QBarDataItem of QtDataVisualization. Their rituals are
-    written by hand in 'q_list_of_data_rows.cpp'. Written by hand on
-    2026-12-07: no class file of the part completes them, as the file of
-    QBarDataItem completes the lists of other classes.
-
-    Raises
-    ------
-
-    TypeError
-      'QList[QList[QBarDataItem]]' was completed elsewhere as a list of
-      rows by value, which is not Qt's QBarDataArray.
+    Gives the cute classes of Qt's 'QBarDataRow', its 'QList<QBarDataItem>',
+    and of its 'QBarDataArray', its 'QList<QBarDataRow *>'. The file of
+    QBarDataItem completes them. Written by hand on 2026-12-07, and shorter
+    since 2026-12-22 (the ledger's P208): it completed them itself, so that
+    no program had them before a proxy took one.
     """
-    from ..QtCore import QList
-    from . import QBarDataItem
-    try:
-      rowKind = QList[QBarDataItem]
-    except TypeError:
-      rowKind = QList.createSpecialization(
-          QBarDataItem, 'value',
-          name='QBarDataRow',
-          make='ritual_list_make_QBarDataItem',
-          add='ritual_list_add_QBarDataItem',
-          size='ritual_list_size_QBarDataItem',
-          at='ritual_list_at_QBarDataItem',
-          drop='ritual_list_drop_QBarDataItem',
-      )
-    try:
-      arrayKind = QList[rowKind]
-    except TypeError:
-      arrayKind = QList.createSpecialization(
-          rowKind, 'address',
-          name='QBarDataArray',
-          make='ritual_list_make_QList_QBarDataItem_ptr',
-          add='ritual_list_add_QList_QBarDataItem_ptr',
-          size='ritual_list_size_QList_QBarDataItem_ptr',
-          at='ritual_list_at_QList_QBarDataItem_ptr',
-          drop='ritual_list_drop_QList_QBarDataItem_ptr',
-      )
-    if arrayKind.__element_crossing__ != 'address':
-      infoSpec = """'%s' holds rows by value, but Qt's QBarDataArray
-      holds the addresses of rows."""
-      raise TypeError(' '.join((infoSpec % arrayKind.__name__).split()))
-    return rowKind, arrayKind
+    from . import QBarDataArray, QBarDataRow
+    return QBarDataRow, QBarDataArray
 
   def _barDataArrayOf(
       self,
@@ -611,7 +673,7 @@ class QBarDataProxy(QAbstractDataProxy):
       A row of Python holds something else than QBarDataItem.
 
     ValueError
-      A row is handed twice, or the proxy holds it already.
+      A row is handed twice, or a proxy holds it already.
 
     IndexError
       The place has no room for the rows; see '_refuseBarRowPlace'.
@@ -632,9 +694,7 @@ class QBarDataProxy(QAbstractDataProxy):
       raise TypeException('rows', rows, arrayKind, list, tuple)
     if rowIndex is not None:
       self._refuseBarRowPlace(rowIndex, len(given), not setting)
-    held = arrayKind._cuteAt(self.array())
-    heldAddresses = [] if held is None else [
-        None if row is None else self._valueOf(row) for row in held]
+    heldAddresses = self._barRowsHeld()
     seen = set()
     for index, row in enumerate(given):
       address = self._valueOf(row)
@@ -644,6 +704,10 @@ class QBarDataProxy(QAbstractDataProxy):
         raise ValueError(' '.join((infoSpec % index).split()))
       seen.add(address)
       if address not in heldAddresses:
+        if row.uglySide.isSought():
+          infoSpec = """The row at place %d is held by another proxy already:
+          Qt takes each row for its own, and would remove it twice."""
+          raise ValueError(' '.join((infoSpec % index).split()))
         continue
       if setting and heldAddresses[rowIndex + index] == address:
         continue
@@ -655,6 +719,146 @@ class QBarDataProxy(QAbstractDataProxy):
     if isinstance(rows, arrayKind):
       return rows
     return arrayKind(given)
+
+  def _barDataRowOf(self, row: Any) -> Optional[int]:
+    """
+    Gives the address of a new QBarDataRow holding the bars of the one
+    handed to 'addRow', 'insertRow' or 'setRow', for Qt to take for its own
+    and to remove. What was handed over stays the program's: it can be
+    handed over again, and Qt removes nothing the program still uses.
+    Written by hand on 2026-12-22 (the ledger's P208).
+
+    Parameters
+    ----------
+
+    row : Any
+      A QBarDataRow, or a list or tuple of QBarDataItem. None gives None, a
+      row with no bars.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type, as an int, which is no address here.
+
+    TypeError
+      'row' holds something else than QBarDataItem.
+    """
+    if row is None:
+      return None
+    return self._giveAddress(self._newBarDataRow(row))
+
+  def _newBarDataRow(self, row: Any) -> Any:
+    """Gives a new QBarDataRow, Python's own, holding the bars of 'row'; see
+    '_barDataRowOf'. Written by hand on 2026-12-22 (the ledger's P208)."""
+    from worktoy.waitaminute import TypeException
+    rowKind = self._barDataKinds()[0]
+    if not isinstance(row, (rowKind, list, tuple)):
+      raise TypeException('row', row, rowKind, list, tuple)
+    return rowKind(row)
+
+  def _newBarDataArray(self, rows: Any) -> Optional[int]:
+    """
+    Gives the address of a new QBarDataArray of new rows, holding the bars
+    of the one handed to 'resetArray', for Qt to take for its own, as
+    '_barDataRowOf' gives a row. Written by hand on 2026-12-22 (the ledger's
+    P208).
+
+    Parameters
+    ----------
+
+    rows : Any
+      A QBarDataArray, or a list or tuple of rows, each a QBarDataRow or a
+      list or tuple of QBarDataItem. None gives None, an array with no
+      rows.
+
+    Raises
+    ------
+
+    TypeException
+      'rows', or one row in it, is of another type, as an int, which is no
+      address here.
+
+    TypeError
+      A row holds something else than QBarDataItem.
+    """
+    from worktoy.waitaminute import TypeException
+    if rows is None:
+      return None
+    arrayKind = self._barDataKinds()[1]
+    if not isinstance(rows, (arrayKind, list, tuple)):
+      raise TypeException('rows', rows, arrayKind, list, tuple)
+    return self._giveAddress(
+        arrayKind([self._newBarDataRow(row) for row in rows]))
+
+  def _barRowsHeld(self) -> List[Optional[int]]:
+    """Gives the address of each row the proxy holds now, None for one
+    with no bars. Written by hand on 2026-12-22 (the ledger's P215)."""
+    #  const QBarDataArray *QBarDataProxy::array() const
+    held = self.uglySide.call('ritual_ZNK13QBarDataProxy5arrayEv')
+    if held is None:
+      return []
+    part, name = 'QtDataVisualization', 'QList_QBarDataItem_ptr'
+    size = Rituals.callFrom(part, 'ritual_list_size_%s' % name, held)
+    return [Rituals.callFrom(part, 'ritual_list_at_%s' % name, held, place)
+            for place in range(size)]
+
+  def _barRowCopy(self, row: Optional[int]) -> Optional[QBarDataRow]:
+    """Gives a copy of the row at an address, which Python owns, or None for
+    none. Written by hand on 2026-12-22 (the ledger's P215)."""
+    if row is None:
+      return None
+    return self._barDataKinds()[0]._cuteOwning(Rituals.callFrom(
+        'QtDataVisualization', 'ritual_cute_bar_data_row_copy', row))
+
+  def _barRowsGiven(self, rows: Any, array: Any) -> None:
+    """
+    Notes that Qt has the rows of an array from here on. 'addRows' and its
+    like call it just before they hand them over, as a function connected to
+    a signal of the proxy may have Qt remove them in the very call. The
+    QBarDataRow of the program that stands for one is looked for in this
+    proxy before each use then, as Qt removes the row when it leaves the
+    proxy; see 'SoughtUgly'. A QBarDataArray of the program has the addresses
+    of the rows alone, and is of no use any more. Written by hand on
+    2026-12-22 (the ledger's P215).
+
+    Parameters
+    ----------
+
+    rows : Any
+      What the program handed over.
+
+    array : Any
+      The QBarDataArray made of it, or that itself.
+    """
+    for place in range(len(array)):
+      address = array.uglySide.call(
+          'ritual_list_at_QList_QBarDataItem_ptr', place)
+      row = Ugly.sideAt(address)
+      if row is not None and isinstance(row.uglySide, SoughtUgly):
+        row.uglySide.reachThrough(self, 'bar row')
+    if rows is array:
+      rows._endLoan(
+          "Qt has the rows of it now, and 'array' of the proxy gives them")
+
+  def _barRowHeld(self, rowIndex: int) -> Optional[int]:
+    """Gives the address of a row of the proxy, None for one with no bars.
+    IndexError where there is no such row. Written by hand on 2026-12-22 (the
+    ledger's P215)."""
+    #  const QBarDataRow *QBarDataProxy::rowAt(int rowIndex) const
+    self._placeAt(rowIndex, self.rowCount())
+    return self.uglySide.call('ritual_ZNK13QBarDataProxy5rowAtEi', rowIndex)
+
+  def _barRowSize(self, rowIndex: int) -> int:
+    """Gives how many bars a row has, 0 for one that is no row, for the
+    functions of Qt that read or write a bar without a look. IndexError
+    where the proxy has no such row. Written by hand on 2026-12-22 (the
+    ledger's P208)."""
+    row = self._barRowHeld(rowIndex)
+    if row is None:
+      return 0
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_list_size_QBarDataItem', row)
 
   def _refuseBarRowPlace(
       self,
@@ -751,9 +955,14 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::resetArray()
     self.uglySide.call('ritual_ZN13QBarDataProxy10resetArrayEv')
 
-  @overload(int)
+  @overload(list)
+  @overload(tuple)
+  @overload(CuteMixin)
   @overload(NoneType)
-  def resetArray(self, newArray: Optional[int]) -> None:
+  def resetArray(
+      self,
+      newArray: Optional[Union[QList, list, tuple]],
+  ) -> None:
     """
     Calls Qt's 'void QBarDataProxy::resetArray(QBarDataArray *newArray)'.
 
@@ -762,21 +971,35 @@ class QBarDataProxy(QAbstractDataProxy):
     Parameters
     ----------
 
-    newArray : Optional[int]
-      The address of a 'QBarDataArray', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    newArray : Optional[Union[QList, list, tuple]]
+      The rows: a QBarDataArray, 'QList[QList[QBarDataItem]]', or a list or
+      tuple of rows, each a QBarDataRow or a list or tuple of QBarDataItem.
+      Qt is given a new array of new rows, so what is handed over stays the
+      program's. None is an array with no rows.
+
+    Raises
+    ------
+
+    TypeException
+      'newArray', or one row in it, is of another type, as an int, which is
+      no address here.
+
+    TypeError
+      A row holds something else than QBarDataItem.
     """
     #  void QBarDataProxy::resetArray(QBarDataArray *newArray)
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy10resetArrayEP5QListIPS0_I12QBarDataItemEE',
-        newArray,
+        self._newBarDataArray(newArray),
     )
 
-  @overload(int, QStringList, QStringList)
+  @overload(list, QStringList, QStringList)
+  @overload(tuple, QStringList, QStringList)
+  @overload(CuteMixin, QStringList, QStringList)
   @overload(NoneType, QStringList, QStringList)
   def resetArray(
       self,
-      newArray: Optional[int],
+      newArray: Optional[Union[QList, list, tuple]],
       rowLabels: QStringList,
       columnLabels: QStringList,
   ) -> None:
@@ -789,9 +1012,11 @@ class QBarDataProxy(QAbstractDataProxy):
     Parameters
     ----------
 
-    newArray : Optional[int]
-      The address of a 'QBarDataArray', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    newArray : Optional[Union[QList, list, tuple]]
+      The rows: a QBarDataArray, 'QList[QList[QBarDataItem]]', or a list or
+      tuple of rows, each a QBarDataRow or a list or tuple of QBarDataItem.
+      Qt is given a new array of new rows, so what is handed over stays the
+      program's. None is an array with no rows.
 
     rowLabels : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
@@ -802,18 +1027,31 @@ class QBarDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    TypeException
+      'newArray', or one row in it, is of another type, as an int, which is
+      no address here.
+
+    TypeError
+      A row holds something else than QBarDataItem.
     """
     #  void QBarDataProxy::resetArray(QBarDataArray *newArray, const
     #      QStringList &rowLabels, const QStringList &columnLabels)
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy10resetArrayEP5QListIPS0_I12QBarDataItemEE'
         'RKS0_I7QStringES9_',
-        newArray, self._valueOf(rowLabels), self._valueOf(columnLabels),
+        self._newBarDataArray(newArray), self._valueOf(rowLabels),
+        self._valueOf(columnLabels),
     )
 
-  @overload(int)
+  @overload(list)
+  @overload(tuple)
+  @overload(CuteMixin)
   @overload(NoneType)
-  def addRow(self, row: Optional[int]) -> int:
+  def addRow(self, row: Optional[Union[QList, list, tuple]]) -> int:
     """
     Calls Qt's 'int QBarDataProxy::addRow(QBarDataRow *row)'.
 
@@ -822,18 +1060,35 @@ class QBarDataProxy(QAbstractDataProxy):
     Parameters
     ----------
 
-    row : Optional[int]
-      The address of a 'QBarDataRow', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    row : Optional[Union[QList, list, tuple]]
+      The row: a QBarDataRow, 'QList[QBarDataItem]', or a list or tuple of
+      QBarDataItem. Qt is given a new row of its own holding them, so what
+      is handed over stays the program's. None is a row with no bars.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type, as an int, which is no address here.
+
+    TypeError
+      'row' holds something else than QBarDataItem.
     """
     #  int QBarDataProxy::addRow(QBarDataRow *row)
     return self.uglySide.call(
-        'ritual_ZN13QBarDataProxy6addRowEP5QListI12QBarDataItemE', row,
+        'ritual_ZN13QBarDataProxy6addRowEP5QListI12QBarDataItemE',
+        self._barDataRowOf(row),
     )
 
-  @overload(int, str)
+  @overload(list, str)
+  @overload(tuple, str)
+  @overload(CuteMixin, str)
   @overload(NoneType, str)
-  def addRow(self, row: Optional[int], label: str) -> int:
+  def addRow(
+      self,
+      row: Optional[Union[QList, list, tuple]],
+      label: str,
+  ) -> int:
     """
     Calls Qt's 'int QBarDataProxy::addRow(QBarDataRow *row, const QString
     &label)'.
@@ -843,22 +1098,38 @@ class QBarDataProxy(QAbstractDataProxy):
     Parameters
     ----------
 
-    row : Optional[int]
-      The address of a 'QBarDataRow', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    row : Optional[Union[QList, list, tuple]]
+      The row: a QBarDataRow, 'QList[QBarDataItem]', or a list or tuple of
+      QBarDataItem. Qt is given a new row of its own holding them, so what
+      is handed over stays the program's. None is a row with no bars.
 
     label : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type, as an int, which is no address here.
+
+    TypeError
+      'row' holds something else than QBarDataItem.
     """
     #  int QBarDataProxy::addRow(QBarDataRow *row, const QString &label)
     return self.uglySide.call(
         'ritual_ZN13QBarDataProxy6addRowEP5QListI12QBarDataItemERK7QString',
-        row, label,
+        self._barDataRowOf(row), label,
     )
 
-  @overload(int, int)
+  @overload(int, list)
+  @overload(int, tuple)
+  @overload(int, CuteMixin)
   @overload(int, NoneType)
-  def insertRow(self, rowIndex: int, row: Optional[int]) -> None:
+  def insertRow(
+      self,
+      rowIndex: int,
+      row: Optional[Union[QList, list, tuple]],
+  ) -> None:
     """
     Calls Qt's 'void QBarDataProxy::insertRow(int rowIndex, QBarDataRow
     *row)'.
@@ -871,19 +1142,41 @@ class QBarDataProxy(QAbstractDataProxy):
     rowIndex : int
       Passed on as it is.
 
-    row : Optional[int]
-      The address of a 'QBarDataRow', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    row : Optional[Union[QList, list, tuple]]
+      The row: a QBarDataRow, 'QList[QBarDataItem]', or a list or tuple of
+      QBarDataItem. Qt is given a new row of its own holding them, so what
+      is handed over stays the program's. None is a row with no bars.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type, as an int, which is no address here.
+
+    TypeError
+      'row' holds something else than QBarDataItem.
+
+    IndexError
+      'rowIndex' is before the first row or after the last, where C++ writes
+      into memory that is not its own.
     """
     #  void QBarDataProxy::insertRow(int rowIndex, QBarDataRow *row)
+    self._refuseBarRowPlace(rowIndex, 1, True)
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy9insertRowEiP5QListI12QBarDataItemE',
-        rowIndex, row,
+        rowIndex, self._barDataRowOf(row),
     )
 
-  @overload(int, int, str)
+  @overload(int, list, str)
+  @overload(int, tuple, str)
+  @overload(int, CuteMixin, str)
   @overload(int, NoneType, str)
-  def insertRow(self, rowIndex: int, row: Optional[int], label: str) -> None:
+  def insertRow(
+      self,
+      rowIndex: int,
+      row: Optional[Union[QList, list, tuple]],
+      label: str,
+  ) -> None:
     """
     Calls Qt's 'void QBarDataProxy::insertRow(int rowIndex, QBarDataRow *row,
     const QString &label)'.
@@ -896,19 +1189,34 @@ class QBarDataProxy(QAbstractDataProxy):
     rowIndex : int
       Passed on as it is.
 
-    row : Optional[int]
-      The address of a 'QBarDataRow', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    row : Optional[Union[QList, list, tuple]]
+      The row: a QBarDataRow, 'QList[QBarDataItem]', or a list or tuple of
+      QBarDataItem. Qt is given a new row of its own holding them, so what
+      is handed over stays the program's. None is a row with no bars.
 
     label : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type, as an int, which is no address here.
+
+    TypeError
+      'row' holds something else than QBarDataItem.
+
+    IndexError
+      'rowIndex' is before the first row or after the last, where C++ writes
+      into memory that is not its own.
     """
     #  void QBarDataProxy::insertRow(int rowIndex, QBarDataRow *row, const
     #      QString &label)
+    self._refuseBarRowPlace(rowIndex, 1, True)
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy9insertRowEiP5QListI12QBarDataItemERK7QStr'
         'ing',
-        rowIndex, row, label,
+        rowIndex, self._barDataRowOf(row), label,
     )
 
   @overload(int, int)
@@ -936,9 +1244,19 @@ class QBarDataProxy(QAbstractDataProxy):
 
     removeLabels : bool
       Passed on as it is. May be left out, as in Qt: it is then True.
+
+    Raises
+    ------
+
+    IndexError
+      'rowIndex' is below 0, where C++ writes before its rows.
     """
     #  void QBarDataProxy::removeRows(int rowIndex, int removeCount, bool
     #      removeLabels)
+    if rowIndex < 0:
+      infoSpec = """There is no row %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % rowIndex).split()))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy10removeRowsEiib',
         rowIndex, removeCount, removeLabels,
@@ -1134,7 +1452,8 @@ class QBarDataProxy(QAbstractDataProxy):
       'QList[QBarDataItem]', or a list or tuple of QBarDataItem, which a
       QBarDataRow is made of. Qt takes each row for its own, as in C++: a
       QBarDataRow handed over stands at the row Qt holds from then on, and
-      is not to be used once Qt removed the row.
+      raises 'RuntimeError' once Qt has removed that. So does a QBarDataArray
+      handed over, at once, as it has the addresses of the rows alone.
 
     Returns
     -------
@@ -1157,9 +1476,11 @@ class QBarDataProxy(QAbstractDataProxy):
     """
     #  int QBarDataProxy::addRows(const QBarDataArray &rows)
     array = self._barDataArrayOf(rows)
+    given = self._valueOf(array)
+    self._barRowsGiven(rows, array)
     return self.uglySide.call(
         'ritual_ZN13QBarDataProxy7addRowsERK5QListIPS0_I12QBarDataItemEE',
-        self._valueOf(array),
+        given,
     )
 
   @overload(list, QStringList)
@@ -1185,7 +1506,8 @@ class QBarDataProxy(QAbstractDataProxy):
       'QList[QBarDataItem]', or a list or tuple of QBarDataItem, which a
       QBarDataRow is made of. Qt takes each row for its own, as in C++: a
       QBarDataRow handed over stands at the row Qt holds from then on, and
-      is not to be used once Qt removed the row.
+      raises 'RuntimeError' once Qt has removed that. So does a QBarDataArray
+      handed over, at once, as it has the addresses of the rows alone.
 
     labels : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays
@@ -1214,10 +1536,12 @@ class QBarDataProxy(QAbstractDataProxy):
     #  int QBarDataProxy::addRows(const QBarDataArray &rows, const
     #      QStringList &labels)
     array = self._barDataArrayOf(rows)
+    given = self._valueOf(array)
+    self._barRowsGiven(rows, array)
     return self.uglySide.call(
         'ritual_ZN13QBarDataProxy7addRowsERK5QListIPS0_I12QBarDataItemEE'
         'RKS0_I7QStringE',
-        self._valueOf(array), self._valueOf(labels),
+        given, self._valueOf(labels),
     )
 
   @overload(int, list)
@@ -1246,7 +1570,8 @@ class QBarDataProxy(QAbstractDataProxy):
       'QList[QBarDataItem]', or a list or tuple of QBarDataItem, which a
       QBarDataRow is made of. Qt takes each row for its own, as in C++: a
       QBarDataRow handed over stands at the row Qt holds from then on, and
-      is not to be used once Qt removed the row.
+      raises 'RuntimeError' once Qt has removed that. So does a QBarDataArray
+      handed over, at once, as it has the addresses of the rows alone.
 
     Raises
     ------
@@ -1267,10 +1592,12 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::insertRows(int rowIndex, const QBarDataArray
     #      &rows)
     array = self._barDataArrayOf(rows, rowIndex, False)
+    given = self._valueOf(array)
+    self._barRowsGiven(rows, array)
     self.uglySide.call(
-        'ritual_ZN13QBarDataProxy10insertRowsEiRK5QListIPS0_I12QBarDataItem'
-        'EE',
-        rowIndex, self._valueOf(array),
+        'ritual_ZN13QBarDataProxy10insertRowsEiRK5QListIPS0_I12QBarData'
+        'ItemEE',
+        rowIndex, given,
     )
 
   @overload(int, list, QStringList)
@@ -1300,7 +1627,8 @@ class QBarDataProxy(QAbstractDataProxy):
       'QList[QBarDataItem]', or a list or tuple of QBarDataItem, which a
       QBarDataRow is made of. Qt takes each row for its own, as in C++: a
       QBarDataRow handed over stands at the row Qt holds from then on, and
-      is not to be used once Qt removed the row.
+      raises 'RuntimeError' once Qt has removed that. So does a QBarDataArray
+      handed over, at once, as it has the addresses of the rows alone.
 
     labels : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays
@@ -1326,10 +1654,12 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::insertRows(int rowIndex, const QBarDataArray
     #      &rows, const QStringList &labels)
     array = self._barDataArrayOf(rows, rowIndex, False)
+    given = self._valueOf(array)
+    self._barRowsGiven(rows, array)
     self.uglySide.call(
-        'ritual_ZN13QBarDataProxy10insertRowsEiRK5QListIPS0_I12QBarDataItem'
-        'EERKS0_I7QStringE',
-        rowIndex, self._valueOf(array), self._valueOf(labels),
+        'ritual_ZN13QBarDataProxy10insertRowsEiRK5QListIPS0_I12QBarData'
+        'ItemEERKS0_I7QStringE',
+        rowIndex, given, self._valueOf(labels),
     )
 
   @overload(int, list)
@@ -1358,7 +1688,8 @@ class QBarDataProxy(QAbstractDataProxy):
       'QList[QBarDataItem]', or a list or tuple of QBarDataItem, which a
       QBarDataRow is made of. Qt takes each row for its own, as in C++: a
       QBarDataRow handed over stands at the row Qt holds from then on, and
-      is not to be used once Qt removed the row.
+      raises 'RuntimeError' once Qt has removed that. So does a QBarDataArray
+      handed over, at once, as it has the addresses of the rows alone.
 
     Raises
     ------
@@ -1379,9 +1710,11 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::setRows(int rowIndex, const QBarDataArray
     #      &rows)
     array = self._barDataArrayOf(rows, rowIndex, True)
+    given = self._valueOf(array)
+    self._barRowsGiven(rows, array)
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setRowsEiRK5QListIPS0_I12QBarDataItemEE',
-        rowIndex, self._valueOf(array),
+        rowIndex, given,
     )
 
   @overload(int, list, QStringList)
@@ -1411,7 +1744,8 @@ class QBarDataProxy(QAbstractDataProxy):
       'QList[QBarDataItem]', or a list or tuple of QBarDataItem, which a
       QBarDataRow is made of. Qt takes each row for its own, as in C++: a
       QBarDataRow handed over stands at the row Qt holds from then on, and
-      is not to be used once Qt removed the row.
+      raises 'RuntimeError' once Qt has removed that. So does a QBarDataArray
+      handed over, at once, as it has the addresses of the rows alone.
 
     labels : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays
@@ -1437,8 +1771,10 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::setRows(int rowIndex, const QBarDataArray
     #      &rows, const QStringList &labels)
     array = self._barDataArrayOf(rows, rowIndex, True)
+    given = self._valueOf(array)
+    self._barRowsGiven(rows, array)
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setRowsEiRK5QListIPS0_I12QBarDataItemEE'
         'RKS0_I7QStringE',
-        rowIndex, self._valueOf(array), self._valueOf(labels),
+        rowIndex, given, self._valueOf(labels),
     )

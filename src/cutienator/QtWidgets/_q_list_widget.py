@@ -1108,10 +1108,7 @@ class QListWidget(QListView):
     #  QListWidgetItem *QListWidget::takeItem(int row)
     address = self.uglySide.call('ritual_ZN11QListWidget8takeItemEi', row)
     from . import QListWidgetItem
-    taken = QListWidgetItem._cuteAt(address)
-    if taken is not None:
-      taken.uglySide.takeBack(type(taken).__delete_ritual__)
-    return taken
+    return self._takenOut(address, QListWidgetItem)
 
   @overload()
   @overload(Qt.SortOrder)

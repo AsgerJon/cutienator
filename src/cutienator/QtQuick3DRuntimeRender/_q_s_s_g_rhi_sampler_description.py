@@ -150,28 +150,28 @@ class QSSGRhiSamplerDescription(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def _write(self, name: str, place: int, value: Any, wanted: type) -> None:
+  @staticmethod
+  def _numberOf(name: str, value: Any, wanted: type) -> int:
     """
-    Writes the data member at a place.
+    Gives the number of what a data member is to hold.
 
     Raises
     ------
 
     TypeException
-      What is given is not of the enum the member holds.
+      What is given is not of the enumerating class of the data member.
 
     ValueError
       It is a member without a name, which stands for nothing in Qt.
     """
     if not isinstance(value, wanted):
       raise TypeException(name, value, wanted)
-    if wanted.isNameless(value):
-      infoSpec = """'%s' takes one of the names of QRhiSampler.%s, and %d has
-      none."""
-      info = infoSpec % (name, wanted.__name__, value.value)
-      raise ValueError(' '.join(info.split()))
-    self.uglySide.call(
-        'ritual_cute_sampler_description_set', place, value.value)
+    return CuteMixin._namedNumber(name, value)
+
+  def _write(self, name: str, place: int, value: Any, wanted: type) -> None:
+    """Writes the data member at a place. Raises what '_numberOf' does."""
+    number = self._numberOf(name, value, wanted)
+    self.uglySide.call('ritual_cute_sampler_description_set', place, number)
 
   @minFilter.SET
   def _setMinFilter(self, value: QRhiSampler.Filter) -> None:
@@ -277,12 +277,20 @@ class QSSGRhiSamplerDescription(CuteMixin, metaclass=MetaCute):
       zTiling: QRhiSampler.AddressMode,
   ) -> None:
     """Makes a description of six values, as C++'s
-    'QSSGRhiSamplerDescription{...}'; see the attributes of these names."""
+    'QSSGRhiSamplerDescription{...}'; see the attributes of these names. A
+    value without a name in Qt is refused with 'ValueError', as there."""
+    Filter, Mode = QRhiSampler.Filter, QRhiSampler.AddressMode
+    numbers = (
+        self._numberOf('minFilter', minFilter, Filter),
+        self._numberOf('magFilter', magFilter, Filter),
+        self._numberOf('mipmap', mipmap, Filter),
+        self._numberOf('hTiling', hTiling, Mode),
+        self._numberOf('vTiling', vTiling, Mode),
+        self._numberOf('zTiling', zTiling, Mode))
     self._noteCreation(
         QSSGRhiSamplerDescription, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender', 'ritual_cute_sampler_description_make',
-            minFilter.value, magFilter.value, mipmap.value,
-            hTiling.value, vTiling.value, zTiling.value))
+            *numbers))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiSamplerDescription) -> None:

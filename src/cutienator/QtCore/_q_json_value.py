@@ -8,8 +8,10 @@ QJsonValue binding of the Qt C++
 #  '__init__', '__implicit_from__', written by hand on 2026-12-07 (the first,
 #  its form taking an int, again on 2026-12-16), and '__doc__', written by
 #  hand on 2026-12-16, and '__iter__', written by hand on 2026-12-17, and
-#  'JsonFormat', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'JsonFormat', written by hand on 2026-12-17, and '__init__',
+#  '__implicit_from__', written by hand on 2026-12-22, and '__init__',
+#  '__implicit_from__', '__doc__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -76,6 +78,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     way to hand over yet.
   - Qt's 'QJsonValue::QJsonValue(QJsonObject &&o)': takes a type Python has
     no way to hand over yet.
+  - Qt's 'QJsonValue::QJsonValue(const char *s)': takes in Python what
+    'QJsonValue::QJsonValue(const QString &s)' takes.
   - Qt's 'QJsonValue::~QJsonValue()': the destructor: Python removes its C++
     QJsonValue by it, and has no other use for it.
   - Qt's 'QJsonValue &QJsonValue::operator=(const QJsonValue &other)':
@@ -102,6 +106,9 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
+  - None is the null of JSON, also where a function takes a QJsonValue:
+    'QJsonValue(None)' and 'array.append(None)'. C++ makes an empty text of
+    a 'nullptr' there. Written by hand.
   - A function giving a QJsonValue back gives a copy the ritual made for
     Python, in a new cute QJsonValue.
   - Qt's references to a value in a QJsonArray or a QJsonObject,
@@ -217,6 +224,7 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   __implicit_from__ = (
       'QJsonValue.Type', 'bool', 'float', 'int', 'str', 'QLatin1String',
       'QJsonArray', 'QJsonObject', 'QJsonValueConstRef', 'QJsonValueRef',
+      'list', 'tuple', 'dict', 'NoneType',
   )
 
   #  Qt's '~QJsonValue()'. Naming it makes this a value class: Python owns
@@ -984,25 +992,32 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(NoneType)
-  def __init__(self, s: Optional[str]) -> None:
+  def __init__(self, a0: None) -> None:
     """
-    Notes what was given, for Qt's 'QJsonValue::QJsonValue(const char *s)',
-    which is called at the first use.
+    Notes what was given, for Qt's 'QJsonValue::QJsonValue(Type a0)' with
+    'Null', which is called at the first use: None is the null of JSON, as in
+    a list or a dict that is made a QJsonArray or a QJsonObject. Written by
+    hand on 2026-12-22: it was an empty text, what C++ makes of a 'nullptr'
+    by Qt's form for a 'const char *', as QJsonValue has none for a
+    'nullptr'.
 
     Qt's own words: https://doc.qt.io/qt-6/qjsonvalue.html#QJsonValue
 
     Parameters
     ----------
 
-    s : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    a0 : None
+      Nothing is passed on.
     """
-    #  QJsonValue::QJsonValue(const char *s)
+    #  QJsonValue::QJsonValue(Type a0)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1EPKc', self._bytesOf(s),
+        'QtCore', 'ritual_ZN10QJsonValueC1ENS_4TypeE',
+        QJsonValue.Type.Null.value,
     ))
 
   @overload(QJsonArray)
+  @overload(list)
+  @overload(tuple)
   def __init__(self, a: QJsonArray) -> None:
     """
     Notes what was given, for Qt's 'QJsonValue::QJsonValue(const QJsonArray
@@ -1015,14 +1030,17 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
 
     a : QJsonArray
       Passed on as a value: Qt reads the C++ QJsonArray, which stays Python's
-      own.
+      own. A list or a tuple of values is made one first.
     """
+    if not isinstance(a, QJsonArray):
+      a = QJsonArray(a)
     #  QJsonValue::QJsonValue(const QJsonArray &a)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QJsonValueC1ERK10QJsonArray', self._valueOf(a),
     ))
 
   @overload(QJsonObject)
+  @overload(dict)
   def __init__(self, o: QJsonObject) -> None:
     """
     Notes what was given, for Qt's 'QJsonValue::QJsonValue(const QJsonObject
@@ -1035,8 +1053,10 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
 
     o : QJsonObject
       Passed on as a value: Qt reads the C++ QJsonObject, which stays
-      Python's own.
+      Python's own. A dict of values is made one first.
     """
+    if not isinstance(o, QJsonObject):
+      o = QJsonObject(o)
     #  QJsonValue::QJsonValue(const QJsonObject &o)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QJsonValueC1ERK11QJsonObject',

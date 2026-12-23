@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import TypeException
 
-from . import Linux, Summon, System
+from . import AppGuard, HalfAddress, Linux, NoText, Summon, System
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
@@ -1696,11 +1696,11 @@ class Rituals:
     return cls._readText(address)
 
   @classmethod
-  def giveText(cls, text: str) -> int:
+  def giveText(cls, text: str) -> Optional[int]:
     """
     Makes a text of Qt from what a Python function called by Qt gave
     back, as the 'str' a program gives from 'textFromValue', and gives
-    its address.
+    its address, or None for a 'NoText'.
 
     The Cute++ class that asked copies the QString and removes
     it, so nothing of Python removes it.
@@ -1717,6 +1717,8 @@ class Rituals:
     TypeException
       'text' is not a 'str'.
     """
+    if isinstance(text, NoText):
+      return None
     return cls._makeText(text)
 
   @classmethod
@@ -2235,7 +2237,8 @@ class Rituals:
   def _runIn(cls, partName: str, ritualName: str, args: Tuple) -> Any:
     """
     Runs a ritual in the target file of a part, as 'callFrom' does once
-    it found the part.
+    it found the part. One that ends the program where there is no
+    application raises 'RuntimeError' there; see 'AppGuard'.
     """
     opened = cls.__opened_targets__.get(partName, None)
     if opened is None:
@@ -2288,6 +2291,12 @@ class Rituals:
       checks = cls._createNumberChecks(partName, ritualName, sigil)
     if checks:
       cls._checkNumbers(ritualName, checks, args)
+    need = AppGuard.__needs__.get(ritualName, None)
+    if need is None:
+      need = AppGuard.findNeed(ritualName)
+    if need and cls._runIn(
+        'QtCore', 'ritual_cute_application_there', ()) < need:
+      raise AppGuard.createRefusal(ritualName, need)
     ritual = getattr(opened, ritualName)
     try:
       if 'text' in sigil:
@@ -2409,6 +2418,8 @@ class Rituals:
       if keeper is not None:
         keeper.extend(
             arg for arg in args if isinstance(arg, (bytes, bytearray)))
+    if HalfAddress.__in_use__ and HalfAddress in map(type, args):
+      args = HalfAddress.settle(partName, name, args)
     return cls._runIn(cls._findPart(name, partName), name, args)
 
   @classmethod

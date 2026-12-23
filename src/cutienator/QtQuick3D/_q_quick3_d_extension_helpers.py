@@ -210,15 +210,32 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     -------
 
     QSSGRenderGraphObject.Type
-      What the node is, as 'Type.Model', or 'Type.Unknown' where nothing has
-      the id now. C++ reads what was there before.
+      What the node is, as 'Type.Model'. 'Type.Unknown' for 'Invalid', as in
+      C++.
+
+    Raises
+    ------
+
+    ValueError
+      The id is not known to be that of a node there is, where C++ reads
+      whatever is at that address. One of 'getNodeId' is known for as long as
+      its object gives it, and one of the frame data, as 'getLayerNodes'
+      gives, in the call of the extension alone: Qt tells of no end of a
+      node.
     """
     #  static QSSGRenderGraphObject::Type
     #      QQuick3DExtensionHelpers::getNodeIdType(QSSGNodeId nodeId)
     QQuick3DExtensionHelpers._meetLayer()
-    return QSSGRenderGraphObject.Type(Rituals.callFrom(
+    found = Rituals.callFrom(
         'QtQuick3D', 'ritual_cute_extension_helpers_node_id_type',
-        nodeId.value))
+        nodeId.value)
+    if nodeId.value and not found:
+      infoSpec = """'getNodeIdType' was handed a QSSGNodeId that is not known
+      to be that of a node there is. One of 'getNodeId' is good for as long
+      as its object gives it, and one of a QSSGFrameData in the call of the
+      extension alone."""
+      raise ValueError(' '.join(infoSpec.split()))
+    return QSSGRenderGraphObject.Type(found)
 
   @staticmethod
   @overload(CuteNum)

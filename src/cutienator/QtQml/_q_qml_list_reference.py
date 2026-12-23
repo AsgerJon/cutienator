@@ -6,7 +6,8 @@ QQmlListReference binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qqmllist.h, Qt 6.12.0. Changes made here are lost, save 'append',
 #  'replace', written by hand on 2026-12-16, and '__init__', written by hand
-#  on 2026-12-19, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-19, and '_writeInto', written by hand on 2026-12-22, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +16,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -76,6 +77,9 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlListReference back gives a copy the ritual made
     for Python, in a new cute QQmlListReference.
+  - An object 'append' or 'replace' writes into the list need not be kept by
+    the program: the object whose list it is holds it for as long as Qt has
+    that one, unless Qt gave it a parent, which holds it then.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,10 +254,8 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  bool QQmlListReference::append(QObject *a0) const
-    return self.uglySide.call(
-        'ritual_ZNK17QQmlListReference6appendEP7QObject',
-        self._giveAddress(object),
-    )
+    return self._writeInto(
+        'ritual_ZNK17QQmlListReference6appendEP7QObject', object)
 
   @overload(int)
   def at(self, index: int) -> Optional[QObject]:
@@ -327,10 +329,8 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  bool QQmlListReference::replace(qsizetype a0, QObject *a1) const
-    return self.uglySide.call(
-        'ritual_ZNK17QQmlListReference7replaceExP7QObject',
-        index, self._giveAddress(object),
-    )
+    return self._writeInto(
+        'ritual_ZNK17QQmlListReference7replaceExP7QObject', object, index)
 
   def removeLast(self) -> bool:
     """
@@ -575,6 +575,34 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _writeInto(
+      self, ritualName: str, object: Optional[QObject], *place: int) -> bool:
+    """
+    Runs a ritual that writes an object into the list. The list keeps its
+    address and does not own it, so the object whose list it is uses it from
+    here on, as a view its model: the cute side of that one holds it until Qt
+    removes that one, where Qt gave it no parent. One the list does not take
+    is held as before. Written by hand on 2026-12-22.
+
+    The use is noted by a text of its own, which no other call on the owner
+    ends: 'owner.removeEventFilter(object)' leaves it in the list. See
+    'Ugly.settleMade', which does so for what an object is made with.
+    """
+    address = self._addressOf(object)
+    taken = Ugly.takeHanded(address)
+    done = self.uglySide.call(ritualName, *place, address)
+    owner = self.object() if done and taken else None
+    for one in taken:
+      user = None if owner is None else owner.uglySide.getAddress()
+      if user is None or one._outlives(user):
+        one.keepFor()
+      elif one.hasParent():
+        one._keepWhereHeld()
+      else:
+        owner.uglySide._noteUser(user)
+        one.keepFor(user, 'QQmlListReference %d' % address)
+    return done
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4,12 +4,18 @@
 //  ritual_cute_sg_render_node_command_buffer added, for
 //  QSGRenderNode.renderTarget and commandBuffer, which give a
 //  QRhiRenderTarget and a QRhiCommandBuffer, eldritch classes. Kept as it is
-//  when RitualGenerator writes the file again.
+//  when RitualGenerator writes the file again. Edited by hand on 2026-12-22
+//  (the ledger's P215): the Cute++ class tells Python of its end.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgrendernode.h>
+#include <QtQuick/private/qsgrendernode_p.h>
 #include <QtCore/qrect.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  Tells Python that an object of the scene graph goes; written by hand in
+//  cute_scene_ends.cpp.
+void cuteSceneEnd(const void *object);
 
 //  A QSGRenderNode that Python can take functions over in. Every QSGRenderNode
 //  Python makes is one. Each function below asks the Python
@@ -26,6 +32,7 @@ class CuteQSGRenderNode : public QSGRenderNode {
 public:
   using QSGRenderNode::QSGRenderNode;
   void *taken[8] = {};
+  ~CuteQSGRenderNode() override { cuteSceneEnd(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK13QSGRenderNode13changedStatesEv")) {
@@ -300,4 +307,12 @@ extern "C" Q_DECL_EXPORT
 QRhiCommandBuffer *ritual_cute_sg_render_node_command_buffer(
     const QSGRenderNode *self) {
   return self->commandBuffer();
+}
+
+//  How many projection matrices the node has now, which Qt keeps to itself:
+//  'QSGRenderNode::projectionMatrix(qsizetype index)' reads one without a
+//  look. Added by hand on 2026-12-22 (the ledger's P215).
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_sg_render_node_matrix_count(QSGRenderNode *self) {
+  return QSGRenderNodePrivate::get(self)->m_projectionMatrix.size();
 }

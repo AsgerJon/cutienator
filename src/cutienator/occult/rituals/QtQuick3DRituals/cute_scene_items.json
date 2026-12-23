@@ -1,10 +1,11 @@
 {
   "about": [
-    "Written by hand on 2026-12-22, whole (the ledger's P197): the",
-    "sigil of what watches an object of a 3D scene; see the ritual",
-    "file."
+    "Written by hand on 2026-12-22, whole (the ledger's P197 and",
+    "P209): the sigils of what watches an object of a 3D scene and",
+    "notes a View3D; see the ritual file."
   ],
   "sigils": {
-    "ritual_cute_scene_item_watch": ["nothing", "address"]
+    "ritual_cute_scene_item_watch": ["nothing", "address"],
+    "ritual_cute_scene_view_note": ["nothing", "address"]
   }
 }

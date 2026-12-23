@@ -7,7 +7,12 @@ QSurfaceDataProxy binding of the Qt C++
 #  QtDataVisualization/qsurfacedataproxy.h, Qt 6.12.0. Changes made here are
 #  lost, save '_refuseSurfaceRowPlace', '_surfaceDataArrayOf',
 #  '_surfaceDataKinds', 'addRows', 'insertRows', 'setRows', written by hand
-#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-07, and 'addRow', 'insertRow', 'setRow', 'resetArray',
+#  'itemAt', 'setItem', 'removeRows', '_surfaceDataRowOf',
+#  '_newSurfaceDataRow', '_newSurfaceDataArray', '_refuseSurfaceRowLengths',
+#  '_surfaceRowSize', written by hand on 2026-12-22, and 'array',
+#  '_surfaceRowsHeld', '_surfaceRowCopy', '_surfaceRowsGiven', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,15 +20,15 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly, Ugly
 from ..QtCore import QObject
 from . import QAbstractDataProxy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional, Tuple, Union
+  from typing import Any, List, Never, Optional, Tuple, Union
 
   from ..QtCore import QList, QMetaObject, QPoint
-  from . import QSurface3DSeries, QSurfaceDataItem
+  from . import QSurface3DSeries, QSurfaceDataItem, QSurfaceDataRow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -93,6 +98,19 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     length than the rows of the proxy is refused with 'ValueError', and a
     place with no room for the rows with 'IndexError', where Qt only
     asserts.
+  - 'addRow', 'insertRow' and 'setRow' take one such row, and 'resetArray'
+    such rows, and give Qt new ones of its own: a QSurfaceDataRow handed to
+    one of these stays the program's, and may be handed over again. An int
+    is refused: no function takes an address. So is None for a row, which Qt
+    reads without a look. In a list a QVector3D is an item, as C++ makes
+    one of it.
+  - A row or an item there is none at is refused with 'IndexError', where Qt
+    only asserts.
+  - A QSurfaceDataRow the program handed to 'addRows', 'insertRows' or
+    'setRows' stands at Qt's own row. It is looked for among those of the
+    proxy before each use, and raises 'RuntimeError' once Qt has removed it.
+  - 'array' gives copies, which outlast the rows of the proxy.
+    Both written by hand on 2026-12-22 (the ledger's P215).
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,7 +250,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  int QSurfaceDataProxy::columnCount() const
     return self.uglySide.call('ritual_ZNK17QSurfaceDataProxy11columnCountEv')
 
-  def array(self) -> Optional[int]:
+  def array(self) -> Tuple[QSurfaceDataRow, ...]:
     """
     Calls Qt's 'const QSurfaceDataArray *QSurfaceDataProxy::array() const'.
 
@@ -241,19 +259,20 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const QSurfaceDataArray *', as a number;
-      None when Qt gave back no address.
+    Tuple[QSurfaceDataRow, ...]
+      A copy of each row, a QSurfaceDataRow. Python owns them: a change of
+      one changes nothing of the graph, and it stays as it is when Qt removes
+      the row.
     """
     #  const QSurfaceDataArray *QSurfaceDataProxy::array() const
-    return self.uglySide.call('ritual_ZNK17QSurfaceDataProxy5arrayEv')
+    return (*(self._surfaceRowCopy(row) for row in self._surfaceRowsHeld()),)
 
   @overload(int, int)
   def itemAt(
       self,
       rowIndex: int,
       columnIndex: int,
-  ) -> Optional[QSurfaceDataItem]:
+  ) -> QSurfaceDataItem:
     """
     Calls Qt's 'const QSurfaceDataItem *QSurfaceDataProxy::itemAt(int
     rowIndex, int columnIndex) const'.
@@ -272,20 +291,29 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     Returns
     -------
 
-    Optional[QSurfaceDataItem]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    QSurfaceDataItem
+      A copy of the item, which Python owns. Qt gives the place of the item
+      in its row, to read and not to write, which is gone once the row is; an
+      item is changed by 'setItem'.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, or no such item in it, where C++ reads memory
+      that is not its own.
     """
     #  const QSurfaceDataItem *QSurfaceDataProxy::itemAt(int rowIndex, int
     #      columnIndex) const
+    self._placeAt(columnIndex, self._surfaceRowSize(rowIndex))
     address = self.uglySide.call(
         'ritual_ZNK17QSurfaceDataProxy6itemAtEii', rowIndex, columnIndex,
     )
     from . import QSurfaceDataItem
-    return QSurfaceDataItem._cuteAt(address)
+    return QSurfaceDataItem(QSurfaceDataItem._cuteInside(address, self))
 
   @overload(QPoint)
-  def itemAt(self, position: QPoint) -> Optional[QSurfaceDataItem]:
+  def itemAt(self, position: QPoint) -> QSurfaceDataItem:
     """
     Calls Qt's 'const QSurfaceDataItem *QSurfaceDataProxy::itemAt(const
     QPoint &position) const'.
@@ -302,26 +330,40 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     Returns
     -------
 
-    Optional[QSurfaceDataItem]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    QSurfaceDataItem
+      A copy of the item, which Python owns. Qt gives the place of the item
+      in its row, to read and not to write, which is gone once the row is; an
+      item is changed by 'setItem'.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, or no such item in it, where C++ reads memory
+      that is not its own.
     """
     #  const QSurfaceDataItem *QSurfaceDataProxy::itemAt(const QPoint
     #      &position) const
+    self._placeAt(position.y(), self._surfaceRowSize(position.x()))
     address = self.uglySide.call(
         'ritual_ZNK17QSurfaceDataProxy6itemAtERK6QPoint',
         self._valueOf(position),
     )
     from . import QSurfaceDataItem
-    return QSurfaceDataItem._cuteAt(address)
+    return QSurfaceDataItem(QSurfaceDataItem._cuteInside(address, self))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(int, int)
-  @overload(int, NoneType)
-  def setRow(self, rowIndex: int, row: Optional[int]) -> None:
+  @overload(int, list)
+  @overload(int, tuple)
+  @overload(int, CuteMixin)
+  def setRow(
+      self,
+      rowIndex: int,
+      row: Union[QList, list, tuple],
+  ) -> None:
     """
     Calls Qt's 'void QSurfaceDataProxy::setRow(int rowIndex, QSurfaceDataRow
     *row)'.
@@ -334,14 +376,35 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     rowIndex : int
       Passed on as it is.
 
-    row : Optional[int]
-      The address of a 'QSurfaceDataRow', which no cute class stands for, as
-      a number: an int, passed on as it is. None is passed on as no address.
+    row : Union[QList, list, tuple]
+      The row: a QSurfaceDataRow, 'QList[QSurfaceDataItem]', or a list or
+      tuple of QSurfaceDataItem, as long as the other rows of the surface.
+      Qt is given a new row of its own holding them, so what is handed over
+      stays the program's. None is not taken: Qt reads each row without a
+      look.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type.
+
+    TypeError
+      'row' holds something else than QSurfaceDataItem.
+
+    ValueError
+      'row' is of another length than the rows of the surface, which Qt reads
+      as if each were as long as the first.
+
+    IndexError
+      The proxy has no such row, where C++ reads and writes memory that is
+      not its own.
     """
     #  void QSurfaceDataProxy::setRow(int rowIndex, QSurfaceDataRow *row)
+    self._refuseSurfaceRowPlace(rowIndex, 1, False)
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy6setRowEiP5QListI16QSurfaceDataItemE',
-        rowIndex, row,
+        rowIndex, self._surfaceDataRowOf(row),
     )
 
   @overload(int, int, QSurfaceDataItem)
@@ -369,9 +432,17 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     item : QSurfaceDataItem
       Passed on as a value: Qt reads the C++ QSurfaceDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, or no such item in it, where C++ writes memory
+      that is not its own.
     """
     #  void QSurfaceDataProxy::setItem(int rowIndex, int columnIndex, const
     #      QSurfaceDataItem &item)
+    self._placeAt(columnIndex, self._surfaceRowSize(rowIndex))
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7setItemEiiRK16QSurfaceDataItem',
         rowIndex, columnIndex, self._valueOf(item),
@@ -395,9 +466,17 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     item : QSurfaceDataItem
       Passed on as a value: Qt reads the C++ QSurfaceDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such row, or no such item in it, where C++ writes memory
+      that is not its own.
     """
     #  void QSurfaceDataProxy::setItem(const QPoint &position, const
     #      QSurfaceDataItem &item)
+    self._placeAt(position.y(), self._surfaceRowSize(position.x()))
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7setItemERK6QPointRK16QSurfaceDataItem',
         self._valueOf(position), self._valueOf(item),
@@ -408,52 +487,13 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     """
     Gives the cute classes of Qt's 'QSurfaceDataRow', its
     'QList<QSurfaceDataItem>', and of its 'QSurfaceDataArray', its
-    'QList<QSurfaceDataRow *>', completing them at the first call. Python
-    names them 'QList[QSurfaceDataItem]' and
-    'QList[QList[QSurfaceDataItem]]', with the QSurfaceDataItem of
-    QtDataVisualization. Their rituals are written by hand in
-    'q_list_of_data_rows.cpp'. Written by hand on 2026-12-07: no class
-    file of the part completes them, as the file of QSurfaceDataItem
-    completes the lists of other classes.
-
-    Raises
-    ------
-
-    TypeError
-      'QList[QList[QSurfaceDataItem]]' was completed elsewhere as a list
-      of rows by value, which is not Qt's QSurfaceDataArray.
+    'QList<QSurfaceDataRow *>'. The file of QSurfaceDataItem completes them.
+    Written by hand on 2026-12-07, and shorter since 2026-12-22 (the
+    ledger's P208): it completed them itself, so that no program had them
+    before a proxy took one.
     """
-    from ..QtCore import QList
-    from . import QSurfaceDataItem
-    try:
-      rowKind = QList[QSurfaceDataItem]
-    except TypeError:
-      rowKind = QList.createSpecialization(
-          QSurfaceDataItem, 'value',
-          name='QSurfaceDataRow',
-          make='ritual_list_make_QSurfaceDataItem',
-          add='ritual_list_add_QSurfaceDataItem',
-          size='ritual_list_size_QSurfaceDataItem',
-          at='ritual_list_at_QSurfaceDataItem',
-          drop='ritual_list_drop_QSurfaceDataItem',
-      )
-    try:
-      arrayKind = QList[rowKind]
-    except TypeError:
-      arrayKind = QList.createSpecialization(
-          rowKind, 'address',
-          name='QSurfaceDataArray',
-          make='ritual_list_make_QList_QSurfaceDataItem_ptr',
-          add='ritual_list_add_QList_QSurfaceDataItem_ptr',
-          size='ritual_list_size_QList_QSurfaceDataItem_ptr',
-          at='ritual_list_at_QList_QSurfaceDataItem_ptr',
-          drop='ritual_list_drop_QList_QSurfaceDataItem_ptr',
-      )
-    if arrayKind.__element_crossing__ != 'address':
-      infoSpec = """'%s' holds rows by value, but Qt's QSurfaceDataArray
-      holds the addresses of rows."""
-      raise TypeError(' '.join((infoSpec % arrayKind.__name__).split()))
-    return rowKind, arrayKind
+    from . import QSurfaceDataArray, QSurfaceDataRow
+    return QSurfaceDataRow, QSurfaceDataArray
 
   def _surfaceDataArrayOf(
       self,
@@ -502,7 +542,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       A row of Python holds something else than QSurfaceDataItem.
 
     ValueError
-      A row is handed twice, or the proxy holds it already, or a row is
+      A row is handed twice, or a proxy holds it already, or a row is
       of another length than the others.
 
     IndexError
@@ -525,17 +565,8 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     if rowIndex is not None:
       self._refuseSurfaceRowPlace(rowIndex, len(given), not setting)
     width = self.columnCount() if self.rowCount() else None
-    for index, row in enumerate(given):
-      if width is None:
-        width = len(row)
-      if len(row) != width:
-        infoSpec = """The row at place %d holds %d items, but every row
-        of the surface holds %d."""
-        info = infoSpec % (index, len(row), width)
-        raise ValueError(' '.join(info.split()))
-    held = arrayKind._cuteAt(self.array())
-    heldAddresses = [] if held is None else [
-        None if row is None else self._valueOf(row) for row in held]
+    self._refuseSurfaceRowLengths(given, width)
+    heldAddresses = self._surfaceRowsHeld()
     seen = set()
     for index, row in enumerate(given):
       address = self._valueOf(row)
@@ -545,6 +576,10 @@ class QSurfaceDataProxy(QAbstractDataProxy):
         raise ValueError(' '.join((infoSpec % index).split()))
       seen.add(address)
       if address not in heldAddresses:
+        if row.uglySide.isSought():
+          infoSpec = """The row at place %d is held by another proxy already:
+          Qt takes each row for its own, and would remove it twice."""
+          raise ValueError(' '.join((infoSpec % index).split()))
         continue
       if setting and heldAddresses[rowIndex + index] == address:
         continue
@@ -556,6 +591,177 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     if isinstance(rows, arrayKind):
       return rows
     return arrayKind(given)
+
+  def _surfaceDataRowOf(self, row: Any) -> int:
+    """
+    Gives the address of a new QSurfaceDataRow holding the items of the one
+    handed to 'addRow', 'insertRow' or 'setRow', for Qt to take for its own
+    and to remove. What was handed over stays the program's: it can be
+    handed over again, and Qt removes nothing the program still uses.
+    Written by hand on 2026-12-22 (the ledger's P208).
+
+    Parameters
+    ----------
+
+    row : Any
+      A QSurfaceDataRow, or a list or tuple of QSurfaceDataItem.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type.
+
+    TypeError
+      'row' holds something else than QSurfaceDataItem.
+
+    ValueError
+      'row' is of another length than the rows of the surface.
+    """
+    made = self._newSurfaceDataRow(row)
+    if self.rowCount():
+      self._refuseSurfaceRowLengths([made], self.columnCount())
+    return self._giveAddress(made)
+
+  def _newSurfaceDataRow(self, row: Any) -> Any:
+    """Gives a new QSurfaceDataRow, Python's own, holding the items of
+    'row'; see '_surfaceDataRowOf'. Written by hand on 2026-12-22 (the
+    ledger's P208)."""
+    from worktoy.waitaminute import TypeException
+    rowKind = self._surfaceDataKinds()[0]
+    if not isinstance(row, (rowKind, list, tuple)):
+      raise TypeException('row', row, rowKind, list, tuple)
+    return rowKind(row)
+
+  def _newSurfaceDataArray(self, rows: Any) -> Optional[int]:
+    """
+    Gives the address of a new QSurfaceDataArray of new rows, holding the
+    items of the one handed to 'resetArray', for Qt to take for its own, as
+    '_surfaceDataRowOf' gives a row. Written by hand on 2026-12-22 (the
+    ledger's P208).
+
+    Parameters
+    ----------
+
+    rows : Any
+      A QSurfaceDataArray, or a list or tuple of rows, each a
+      QSurfaceDataRow or a list or tuple of QSurfaceDataItem. None gives
+      None, an array with no rows.
+
+    Raises
+    ------
+
+    TypeException
+      'rows', or one row in it, is of another type, as an int, which is no
+      address here.
+
+    TypeError
+      A row holds something else than QSurfaceDataItem.
+
+    ValueError
+      A row is of another length than the first.
+    """
+    from worktoy.waitaminute import TypeException
+    if rows is None:
+      return None
+    arrayKind = self._surfaceDataKinds()[1]
+    if not isinstance(rows, (arrayKind, list, tuple)):
+      raise TypeException('rows', rows, arrayKind, list, tuple)
+    made = [self._newSurfaceDataRow(row) for row in rows]
+    self._refuseSurfaceRowLengths(made, None)
+    return self._giveAddress(arrayKind(made))
+
+  @staticmethod
+  def _refuseSurfaceRowLengths(
+      rows: List[Any],
+      width: Optional[int],
+  ) -> None:
+    """
+    Refuses a row of another length than the others: Qt asserts that every
+    row is as long as the first, and a build of Qt without assertions reads
+    outside a shorter one. Written by hand on 2026-12-07, in a function of
+    its own since 2026-12-22 (the ledger's P208).
+
+    Parameters
+    ----------
+
+    rows : List[Any]
+      The rows handed over, each a QSurfaceDataRow.
+
+    width : Optional[int]
+      How many items each row of the proxy holds. None where it has no rows:
+      then as many as the first of 'rows'.
+
+    Raises
+    ------
+
+    ValueError
+      A row is of another length.
+    """
+    for index, row in enumerate(rows):
+      if width is None:
+        width = len(row)
+      if len(row) != width:
+        infoSpec = """The row at place %d holds %d items, but every row
+        of the surface holds %d."""
+        info = infoSpec % (index, len(row), width)
+        raise ValueError(' '.join(info.split()))
+
+  def _surfaceRowsHeld(self) -> List[int]:
+    """Gives the address of each row the proxy holds now. Written by hand on
+    2026-12-22 (the ledger's P215)."""
+    #  const QSurfaceDataArray *QSurfaceDataProxy::array() const
+    held = self.uglySide.call('ritual_ZNK17QSurfaceDataProxy5arrayEv')
+    if held is None:
+      return []
+    part, name = 'QtDataVisualization', 'QList_QSurfaceDataItem_ptr'
+    size = Rituals.callFrom(part, 'ritual_list_size_%s' % name, held)
+    return [Rituals.callFrom(part, 'ritual_list_at_%s' % name, held, place)
+            for place in range(size)]
+
+  def _surfaceRowCopy(self, row: int) -> QSurfaceDataRow:
+    """Gives a copy of the row at an address, which Python owns.
+    Written by hand on 2026-12-22 (the ledger's P215)."""
+    return self._surfaceDataKinds()[0]._cuteOwning(Rituals.callFrom(
+        'QtDataVisualization', 'ritual_cute_surface_data_row_copy', row))
+
+  def _surfaceRowsGiven(self, rows: Any, array: Any) -> None:
+    """
+    Notes that Qt has the rows of an array from here on. 'addRows' and its
+    like call it just before they hand them over, as a function connected to
+    a signal of the proxy may have Qt remove them in the very call. The
+    QSurfaceDataRow of the program that stands for one is looked for in this
+    proxy before each use then, as Qt removes the row when it leaves the
+    proxy; see 'SoughtUgly'. A QSurfaceDataArray of the program has the
+    addresses of the rows alone, and is of no use any more. Written by hand
+    on 2026-12-22 (the ledger's P215).
+
+    Parameters
+    ----------
+
+    rows : Any
+      What the program handed over.
+
+    array : Any
+      The QSurfaceDataArray made of it, or that itself.
+    """
+    for place in range(len(array)):
+      address = array.uglySide.call(
+          'ritual_list_at_QList_QSurfaceDataItem_ptr', place)
+      row = Ugly.sideAt(address)
+      if row is not None and isinstance(row.uglySide, SoughtUgly):
+        row.uglySide.reachThrough(self, 'surface row')
+    if rows is array:
+      rows._endLoan(
+          "Qt has the rows of it now, and 'array' of the proxy gives them")
+
+  def _surfaceRowSize(self, rowIndex: int) -> int:
+    """Gives how many items a row holds, for the functions of Qt that read
+    or write an item without a look. IndexError where the proxy has no such
+    row. Written by hand on 2026-12-22 (the ledger's P208)."""
+    row = self._surfaceRowsHeld()[self._placeAt(rowIndex, self.rowCount())]
+    return Rituals.callFrom(
+        'QtDataVisualization', 'ritual_list_size_QSurfaceDataItem', row)
 
   def _refuseSurfaceRowPlace(
       self,
@@ -643,9 +849,14 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(int)
+  @overload(list)
+  @overload(tuple)
+  @overload(CuteMixin)
   @overload(NoneType)
-  def resetArray(self, newArray: Optional[int]) -> None:
+  def resetArray(
+      self,
+      newArray: Optional[Union[QList, list, tuple]],
+  ) -> None:
     """
     Calls Qt's 'void QSurfaceDataProxy::resetArray(QSurfaceDataArray
     *newArray)'.
@@ -655,21 +866,38 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     Parameters
     ----------
 
-    newArray : Optional[int]
-      The address of a 'QSurfaceDataArray', which no cute class stands for,
-      as a number: an int, passed on as it is. None is passed on as no
-      address.
+    newArray : Optional[Union[QList, list, tuple]]
+      The rows: a QSurfaceDataArray, 'QList[QList[QSurfaceDataItem]]', or a
+      list or tuple of rows, each a QSurfaceDataRow or a list or tuple of
+      QSurfaceDataItem, and each as long as the others. Qt is given a new
+      array of new rows, so what is handed over stays the program's. None is
+      an array with no rows.
+
+    Raises
+    ------
+
+    TypeException
+      'newArray', or one row in it, is of another type, as an int, which is
+      no address here.
+
+    TypeError
+      A row holds something else than QSurfaceDataItem.
+
+    ValueError
+      A row is of another length than the first, which Qt reads all of them
+      as.
     """
     #  void QSurfaceDataProxy::resetArray(QSurfaceDataArray *newArray)
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy10resetArrayEP5QListIPS0_I16QSurfaceDa'
         'taItemEE',
-        newArray,
+        self._newSurfaceDataArray(newArray),
     )
 
-  @overload(int)
-  @overload(NoneType)
-  def addRow(self, row: Optional[int]) -> int:
+  @overload(list)
+  @overload(tuple)
+  @overload(CuteMixin)
+  def addRow(self, row: Union[QList, list, tuple]) -> int:
     """
     Calls Qt's 'int QSurfaceDataProxy::addRow(QSurfaceDataRow *row)'.
 
@@ -678,19 +906,40 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     Parameters
     ----------
 
-    row : Optional[int]
-      The address of a 'QSurfaceDataRow', which no cute class stands for, as
-      a number: an int, passed on as it is. None is passed on as no address.
+    row : Union[QList, list, tuple]
+      The row: a QSurfaceDataRow, 'QList[QSurfaceDataItem]', or a list or
+      tuple of QSurfaceDataItem, as long as the other rows of the surface.
+      Qt is given a new row of its own holding them, so what is handed over
+      stays the program's. None is not taken: Qt reads each row without a
+      look.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type.
+
+    TypeError
+      'row' holds something else than QSurfaceDataItem.
+
+    ValueError
+      'row' is of another length than the rows of the surface, which Qt reads
+      as if each were as long as the first.
     """
     #  int QSurfaceDataProxy::addRow(QSurfaceDataRow *row)
     return self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy6addRowEP5QListI16QSurfaceDataItemE',
-        row,
+        self._surfaceDataRowOf(row),
     )
 
-  @overload(int, int)
-  @overload(int, NoneType)
-  def insertRow(self, rowIndex: int, row: Optional[int]) -> None:
+  @overload(int, list)
+  @overload(int, tuple)
+  @overload(int, CuteMixin)
+  def insertRow(
+      self,
+      rowIndex: int,
+      row: Union[QList, list, tuple],
+  ) -> None:
     """
     Calls Qt's 'void QSurfaceDataProxy::insertRow(int rowIndex,
     QSurfaceDataRow *row)'.
@@ -703,15 +952,36 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     rowIndex : int
       Passed on as it is.
 
-    row : Optional[int]
-      The address of a 'QSurfaceDataRow', which no cute class stands for, as
-      a number: an int, passed on as it is. None is passed on as no address.
+    row : Union[QList, list, tuple]
+      The row: a QSurfaceDataRow, 'QList[QSurfaceDataItem]', or a list or
+      tuple of QSurfaceDataItem, as long as the other rows of the surface.
+      Qt is given a new row of its own holding them, so what is handed over
+      stays the program's. None is not taken: Qt reads each row without a
+      look.
+
+    Raises
+    ------
+
+    TypeException
+      'row' is of another type.
+
+    TypeError
+      'row' holds something else than QSurfaceDataItem.
+
+    ValueError
+      'row' is of another length than the rows of the surface, which Qt reads
+      as if each were as long as the first.
+
+    IndexError
+      'rowIndex' is before the first row or after the last, where C++ writes
+      into memory that is not its own.
     """
     #  void QSurfaceDataProxy::insertRow(int rowIndex, QSurfaceDataRow *row)
+    self._refuseSurfaceRowPlace(rowIndex, 1, True)
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy9insertRowEiP5QListI16QSurfaceDataItem'
         'E',
-        rowIndex, row,
+        rowIndex, self._surfaceDataRowOf(row),
     )
 
   @overload(int, int)
@@ -730,8 +1000,18 @@ class QSurfaceDataProxy(QAbstractDataProxy):
 
     removeCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'rowIndex' is below 0, where C++ writes before its rows.
     """
     #  void QSurfaceDataProxy::removeRows(int rowIndex, int removeCount)
+    if rowIndex < 0:
+      infoSpec = """There is no row %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % rowIndex).split()))
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy10removeRowsEii', rowIndex, removeCount,
     )
@@ -938,7 +1218,9 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       which a QSurfaceDataRow is made of. Every row is as long as the rows
       of the proxy. Qt takes each row for its own, as in C++: a
       QSurfaceDataRow handed over stands at the row Qt holds from then on,
-      and is not to be used once Qt removed the row.
+      and raises 'RuntimeError' once Qt has removed that. So does a
+      QSurfaceDataArray handed over, at once, as it has the addresses of the
+      rows alone.
 
     Returns
     -------
@@ -962,10 +1244,12 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     """
     #  int QSurfaceDataProxy::addRows(const QSurfaceDataArray &rows)
     array = self._surfaceDataArrayOf(rows)
+    given = self._valueOf(array)
+    self._surfaceRowsGiven(rows, array)
     return self.uglySide.call(
-        'ritual_ZN17QSurfaceDataProxy7addRowsERK5QListIPS0_I16QSurfaceDataI'
-        'temEE',
-        self._valueOf(array),
+        'ritual_ZN17QSurfaceDataProxy7addRowsERK5QListIPS0_I16QSurfaceD'
+        'ataItemEE',
+        given,
     )
 
   @overload(int, list)
@@ -995,7 +1279,9 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       which a QSurfaceDataRow is made of. Every row is as long as the rows
       of the proxy. Qt takes each row for its own, as in C++: a
       QSurfaceDataRow handed over stands at the row Qt holds from then on,
-      and is not to be used once Qt removed the row.
+      and raises 'RuntimeError' once Qt has removed that. So does a
+      QSurfaceDataArray handed over, at once, as it has the addresses of the
+      rows alone.
 
     Raises
     ------
@@ -1017,10 +1303,12 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  void QSurfaceDataProxy::insertRows(int rowIndex, const
     #      QSurfaceDataArray &rows)
     array = self._surfaceDataArrayOf(rows, rowIndex, False)
+    given = self._valueOf(array)
+    self._surfaceRowsGiven(rows, array)
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy10insertRowsEiRK5QListIPS0_I16QSur'
         'faceDataItemEE',
-        rowIndex, self._valueOf(array),
+        rowIndex, given,
     )
 
   @overload(int, list)
@@ -1050,7 +1338,9 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       which a QSurfaceDataRow is made of. Every row is as long as the rows
       of the proxy. Qt takes each row for its own, as in C++: a
       QSurfaceDataRow handed over stands at the row Qt holds from then on,
-      and is not to be used once Qt removed the row.
+      and raises 'RuntimeError' once Qt has removed that. So does a
+      QSurfaceDataArray handed over, at once, as it has the addresses of the
+      rows alone.
 
     Raises
     ------
@@ -1072,8 +1362,10 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  void QSurfaceDataProxy::setRows(int rowIndex, const
     #      QSurfaceDataArray &rows)
     array = self._surfaceDataArrayOf(rows, rowIndex, True)
+    given = self._valueOf(array)
+    self._surfaceRowsGiven(rows, array)
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7setRowsEiRK5QListIPS0_I16QSurfaceD'
         'ataItemEE',
-        rowIndex, self._valueOf(array),
+        rowIndex, given,
     )

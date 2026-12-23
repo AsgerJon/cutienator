@@ -94,10 +94,14 @@ typedef QString * (*CuteQAccessibleWidgetV2Call23)(const void *, const QString *
 #if QT_CONFIG(accessibility)
 typedef QString * (*CuteQAccessibleWidgetV2Call24)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQAccessibleWidgetV2 : public QAccessibleWidgetV2 {
 public:
   using QAccessibleWidgetV2::QAccessibleWidgetV2;
   void *taken[25] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQAccessibleWidgetV2() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)

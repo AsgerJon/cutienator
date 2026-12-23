@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SceneUgly
 from ..QtCore import Qt
 from . import QWaylandSurface
 from ..QtQuick import QQuickItem
@@ -1460,4 +1460,4 @@ class QWaylandQuickItem(QQuickItem):
         ritual, self._addressOf(oldNode), self._addressOf(data),
     )
     from ..QtQuick import QSGNode
-    return QSGNode._cuteAt(address)
+    return SceneUgly.marked(QSGNode, address)

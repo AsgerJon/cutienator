@@ -89,7 +89,15 @@ class QRhiRenderTarget(QRhiResource):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      A texture or a render buffer the target draws into was removed: Qt
+      reads each to answer.
     """
+    self._lookAtHanded()
     #  QSize QRhiRenderTarget::pixelSize() const
     address = self.uglySide.call(
         'ritual_cute_rhi_render_target_pixel_size')
@@ -118,15 +126,21 @@ class QRhiRenderTarget(QRhiResource):
     -------
 
     Optional[QRhiRenderPassDescriptor]
-      The cute QRhiRenderPassDescriptor standing for the descriptor the
-      render target has, or None where it has none.
+      The descriptor the render target has: the very cute object the program
+      handed it, or the one standing for what Qt gave it. None where it has
+      none. That of a render target Qt lent for a call, as the one of a
+      scene, is good for that call.
     """
     #  QRhiRenderPassDescriptor *QRhiRenderTarget::renderPassDescriptor()
     #      const
     address = self.uglySide.call(
         'ritual_cute_rhi_render_target_render_pass')
     from . import QRhiRenderPassDescriptor
-    return QRhiRenderPassDescriptor._cuteAt(address)
+    handed = self.__handed_in__ is not None
+    if address is None or self.__held_inside__ is None or handed:
+      return self._giveHanded(
+          'renderPassDescriptor', QRhiRenderPassDescriptor, address)
+    return QRhiRenderPassDescriptor._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +168,7 @@ class QRhiRenderTarget(QRhiResource):
     self.uglySide.call(
         'ritual_cute_rhi_render_target_set_render_pass',
         self._addressOf(desc))
+    self._noteHanded(renderPassDescriptor=desc)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

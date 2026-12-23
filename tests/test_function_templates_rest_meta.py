@@ -271,8 +271,9 @@ class TestFunctionTemplatesRestMeta(BaseTest):
     empty = QVariant.fromStdVariant(None)
     self.assertFalse(empty.isValid())
     self.assertEqual(QVariant.fromStdVariant(True).typeName(), 'bool')
-    with self.assertRaises(TypeError):
-      QVariant.fromStdVariant(object())
+    #  As 'fromValue', any object of Python since the ledger's P221.
+    thing = object()
+    self.assertIs(QVariant.fromStdVariant(thing).value(), thing)
     with self.assertRaises(TypeError):
       QVariant.fromStdVariant()
 

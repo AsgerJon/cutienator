@@ -13,8 +13,9 @@ QMetaObject binding of the Qt C++
 #  'disconnect', 'disconnectOne', 'connectSlotsByName', 'activate',
 #  'metacall', written by hand on 2026-12-16, and 'invokeMethod',
 #  'newInstance', written by hand on 2026-12-17, and '__holds_no_class__',
-#  '__init__', '_getUglySide', written by hand on 2026-12-22, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', '_getUglySide', written by hand on 2026-12-22, and
+#  'staticMetaObject', '_keptForGood', '__kept_for_good__', written by hand
+#  on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1980,7 +1981,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
             'QtCore', 'ritual_cute_variant_of', variantId,
             CuteMixin._valueOf(arg)))
       else:
-        box = QVariant.fromValue(arg)
+        box = QVariant._ofQt(arg)
         if isinstance(arg, CuteNumber):
           cls = arg.__class__
         elif not isinstance(arg, QObject) and isinstance(
@@ -2049,7 +2050,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
                 'QtCore', 'ritual_cute_slot_give', ctypes.addressof(handed),
                 givenId, ctypes.addressof(written))
             return
-          made = QVariant.fromValue(given)
+          made = QVariant._ofQt(given)
           if givenId == variantId:
             made = QVariant._cuteOwning(Rituals.callFrom(
                 'QtCore', 'ritual_cute_variant_of', variantId,
@@ -2254,6 +2255,13 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   #  never given one; see '_getUglySide'. By hand on 2026-12-22 (the ledger's
   #  P192).
   __holds_no_class__ = False
+
+  #  Whether 'staticMetaObject' gave it: Qt keeps it as long as the program
+  #  runs. One an object gives may go with the QML engine that made it, so
+  #  what Qt is to keep has to be such a one, as for
+  #  'qmlRegisterUncreatableMetaObject'. By hand on 2026-12-22 (the ledger's
+  #  P210).
+  __kept_for_good__ = False
 
   #  Qt's '~QMetaObject()'. Naming it makes this a value class: Python owns
   #  every C++ QMetaObject behind a cute one, and removes it by this ritual.
@@ -3127,8 +3135,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     from . import QObject
     if issubclass(cls, QObject):
       if '__qt_class__' not in vars(cls) and Signal._hasEntries(cls):
-        return QMetaObject._cuteAt(Signal._findClassList(cls)[0])
-      return QMetaObject._cuteAt(Signal._findQtMethodList(cls))
+        return QMetaObject._keptForGood(Signal._findClassList(cls)[0])
+      return QMetaObject._keptForGood(Signal._findQtMethodList(cls))
     qtName = vars(cls).get('__qt_class__', None)
     if isinstance(qtName, str):
       partName = cls._getPartName()
@@ -3140,7 +3148,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       infoSpec = """Qt has no meta-object of '%s': it marks it neither
       Q_OBJECT nor Q_GADGET nor Q_NAMESPACE."""
       raise TypeError(' '.join((infoSpec % qtName).split()))
-    return QMetaObject._cuteAt(Rituals.callFrom(partName, ritualName))
+    return QMetaObject._keptForGood(Rituals.callFrom(partName, ritualName))
 
   @staticmethod
   @overload(ModuleType)
@@ -3170,7 +3178,16 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       infoSpec = """Qt has no meta-object of '%s': it marks it no
       Q_NAMESPACE."""
       raise TypeError(' '.join((infoSpec % qtName).split()))
-    return QMetaObject._cuteAt(Rituals.callFrom(partName, ritualName))
+    return QMetaObject._keptForGood(Rituals.callFrom(partName, ritualName))
+
+  @classmethod
+  def _keptForGood(cls, address: int) -> QMetaObject:
+    """Gives the cute object standing for the meta-object of a class or
+    namespace, which is there as long as the program runs, noted as such;
+    see '__kept_for_good__'."""
+    found = cls._cuteAt(address)
+    found.__kept_for_good__ = True
+    return found
 
 
 #  Qt's 'QList<QMetaObject>': the list of QMetaObject, which

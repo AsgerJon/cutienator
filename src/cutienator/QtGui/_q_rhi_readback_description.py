@@ -102,13 +102,13 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhiTexture]
-      The cute QRhiTexture standing for the texture that is read, or None
-      where there is none, as at first.
+      The texture that is read, the very cute QRhiTexture that was handed
+      over, or None where there is none, as at first.
     """
     #  QRhiTexture *QRhiReadbackDescription::texture() const
     address = self.uglySide.call(
         'ritual_cute_rhi_readback_description_texture')
-    return QRhiTexture._cuteAt(address)
+    return self._giveHanded('texture', QRhiTexture, address)
 
   def layer(self) -> int:
     """Calls Qt's 'int QRhiReadbackDescription::layer() const': the layer
@@ -162,6 +162,7 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_readback_description_set_texture',
         self._addressOf(tex))
+    self._noteHanded(texture=tex)
 
   @overload(int)
   def setLayer(self, layer: int) -> None:
@@ -250,6 +251,7 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
         QRhiReadbackDescription, lambda: Rituals.callFrom(
             'QtGui', 'ritual_cute_rhi_readback_description_new_texture',
             self._addressOf(texture)))
+    self._noteHanded(texture=texture)
 
   @overload(THIS)
   def __init__(self, other: QRhiReadbackDescription) -> None:
@@ -270,6 +272,7 @@ class QRhiReadbackDescription(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
     self._getUglySide()
+    self.__handed_in__ = other.__handed_in__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

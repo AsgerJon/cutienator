@@ -1,0 +1,15 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: objects a program draws inside a text.",
+    "See cute_text_objects.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_text_object_register": [
+      "bool", "address", "int", "address", "address"
+    ],
+    "ritual_cute_text_object_unregister": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_cute_text_object_handler": ["address", "address", "int"]
+  }
+}

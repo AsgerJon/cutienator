@@ -17,8 +17,9 @@ QJsonArray binding of the Qt C++
 #  'iterator.__sub__', 'iterator.__add__', 'iterator.__isub__',
 #  'iterator.__iadd__', 'insert', 'erase', 'const_iterator', 'iterator',
 #  '__getitem__', 'const_iterator.__getitem__', 'iterator.__getitem__',
-#  'replace', written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'replace', written by hand on 2026-12-18, and '__init__', '__setitem__',
+#  '__implicit_from__', '__doc__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,7 +33,7 @@ from ._container_part import ContainerPart
 from . import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, Optional
+  from typing import Iterator, Optional, Union
 
   from . import QDebug, QJsonValue, QJsonValueConstRef, QJsonValueRef
   from . import QVariant
@@ -68,14 +69,13 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
   'insert', 'replace', 'contains', '__getitem__', 'swap', 'begin',
   'constBegin', 'cbegin', 'end', 'constEnd', 'cend', 'erase', '__add__',
   '__iadd__', '__lshift__', 'push_back', 'push_front', 'pop_front',
-  'pop_back', 'empty', '__rlshift__', '__eq__', '__ne__'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'pop_back', 'empty', '__rlshift__', '__eq__', '__ne__'. 'array[i] = value'
+  is written by hand. It can be made from Python, in 3 ways, of a list or a
+  tuple of values too; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QJsonArray::QJsonArray(std::initializer_list<QJsonValue> args)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QJsonArray::~QJsonArray()': the destructor: Python removes its C++
     QJsonArray by it, and has no other use for it.
   - Qt's 'QJsonArray &QJsonArray::operator=(const QJsonArray &other)':
@@ -1445,6 +1445,13 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJsonArray'
 
+  #  What C++ makes a QJsonArray of, unasked, where a QJsonArray is taken: Qt
+  #  does not declare its constructor taking the values one by one
+  #  'explicit', and a list or a tuple of Python is what holds them. A call
+  #  given one where a QJsonArray is taken makes one of it; see 'CuteSpace'.
+  #  Written by hand on 2026-12-22.
+  __implicit_from__ = ('list', 'tuple')
+
   #  Qt's '~QJsonArray()'. Naming it makes this a value class: Python owns
   #  every C++ QJsonArray behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN10QJsonArrayD1Ev'
@@ -1725,6 +1732,40 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     from . import QJsonValueRef
     return QJsonValueRef._cuteIn(address, self)
 
+  @overload(int, object)
+  def __setitem__(self, i: int, value: object) -> None:
+    """
+    Puts a value in the place of the one that stands at a place, as C++
+    writes it with Qt's 'QJsonValueRef QJsonArray::operator[](qsizetype i)':
+    'array[0] = 5'. Written by hand on 2026-12-22.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonarray.html#operator-5b-5d
+
+    Parameters
+    ----------
+
+    i : int
+      The place. A negative one is counted from the end, as in a list of
+      Python.
+
+    value : object
+      What C++ makes a QJsonValue of by itself, None for null, or a dict,
+      list or tuple of such values.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place; 'append' puts a value at the end.
+
+    TypeException
+      The value is none JSON has.
+    """
+    from . import QJsonValue
+    place = self._placeFromEnd(i, self.size())
+    given = ContainerPart._valueFor(QJsonValue, 'value', value)
+    QJsonArray.replace(self, place, given)
+
   def __len__(self) -> int:
     """Gives how many values it holds, as 'size()'. Written by hand."""
     return self.size()
@@ -1984,6 +2025,39 @@ class QJsonArray(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QJsonArray, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QJsonArrayC1Ev',
     ))
+
+  @overload(list)
+  @overload(tuple)
+  def __init__(self, args: Union[list, tuple]) -> None:
+    """
+    Does what Qt's 'QJsonArray::QJsonArray(std::initializer_list<QJsonValue>
+    args)' does, 'QJsonArray([1, "a", None, [2.5]])': a new QJsonArray with
+    each value put in at the end, at once. Written by hand on 2026-12-22.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonarray.html#QJsonArray-1
+
+    Parameters
+    ----------
+
+    args : Union[list, tuple]
+      The values: what C++ makes a QJsonValue of by itself, None for null,
+      and dicts, lists and tuples of such values.
+
+    Raises
+    ------
+
+    TypeException
+      One of them is no such value.
+    """
+    from . import QJsonValue
+    values = [ContainerPart._valueFor(QJsonValue, 'args', one)
+              for one in args]
+    #  QJsonArray::QJsonArray(), and what Qt's own constructor of a list does
+    self._noteCreation(QJsonArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QJsonArrayC1Ev',
+    ))
+    for one in values:
+      QJsonArray.append(self, one)
 
   @overload(THIS)
   def __init__(self, other: QJsonArray) -> None:

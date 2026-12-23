@@ -4,9 +4,14 @@ Qt3DCore::QAspectEngine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qaspectengine.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qaspectengine.h, Qt 6.12.0. Changes made here are lost, save
+#  '__doc__', 'rootEntity', written by hand on 2026-12-22, and
+#  'setRootEntity', '_letRootsGo', written by hand on 2026-12-22, and
+#  '_shareAlone', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,7 +23,7 @@ from ..QtCore import QList, QObject
 from .. import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Dict, Optional
 
   from ..QtCore import QMetaObject, QVariant
 
@@ -74,6 +79,13 @@ class QAspectEngine(QObject):
   - Qt tells when it has removed the C++ Qt3DCore::QAspectEngine. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+
+  Written by hand on 2026-12-22 (the ledger's P215): the root entity outlives
+  the engine where the program still holds it. As the engine goes, the entity
+  leaves its scene and is the program's again, to hand to another engine. In
+  C++ the program lets go of every QEntityPtr first, and ends where it does
+  not. An engine Qt made, as that of a QQmlAspectEngine, goes with nobody
+  asked, and takes its root entity with it.
   """
 
   #  The enums Qt writes inside Qt3DCore::QAspectEngine, each a class in here
@@ -91,6 +103,18 @@ class QAspectEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _letRootsGo(address: int) -> None:
+    """
+    The engine at an address has gone, and its root entities are out of its
+    scene. Each cute object it held is held by the program alone again, and
+    goes where the program names it no more. Written by hand on 2026-12-22
+    (the ledger's P215).
+    """
+    for ugly in [*QAspectEngine.__roots_given__.pop(address, ())]:
+      if not ugly.isGone() and not ugly.hasParent():
+        ugly._endKeeping()
 
   @staticmethod
   @overload(str)
@@ -152,6 +176,9 @@ class QAspectEngine(QObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  The Uglies of the root entities given to each engine that is there, by
+  #  the address of the engine; see '_letRootsGo'.
+  __roots_given__: Dict[int, Any] = dict()
 
   #  Public Variables
 
@@ -196,16 +223,20 @@ class QAspectEngine(QObject):
     Optional[Qt3DCore.QEntity]
       The cute object the QSharedPointer<Qt3DCore::QEntity> Qt gave back
       points at, which holds a copy of it, so the object lives as long as
-      Python holds it; None when it points at none.
+      Python holds it; None when it points at none. The root entity of an
+      engine Qt made, as that of a QQmlAspectEngine, goes with the engine,
+      and no copy is held.
     """
     #  QEntityPtr Qt3DCore::QAspectEngine::rootEntity() const
     address = self.uglySide.call(
         'ritual_ZNK8Qt3DCore13QAspectEngine10rootEntityEv',
     )
-    return Qt3DCore.QEntity._cuteShared(
-        address,
-        'Qt3DCore',
-        'Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity')
+    tag = 'Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity'
+    if self.uglySide.isOurs():
+      return Qt3DCore.QEntity._cuteShared(address, 'Qt3DCore', tag)
+    root = Rituals.callFrom('Qt3DCore', 'ritual_get_%s' % tag, address)
+    Rituals.callFrom('Qt3DCore', 'ritual_drop_%s' % tag, address)
+    return Qt3DCore.QEntity._cuteAt(root)
 
   def runMode(self) -> RunMode:
     """
@@ -360,14 +391,40 @@ class QAspectEngine(QObject):
       Passed on as a QSharedPointer<Qt3DCore::QEntity> Qt shares the object
       by: the one the object holds, or, for an object Python owned alone, a
       first one, which takes the object over. None is passed on as no object.
+      The engine holds the cute object too, from here on until it goes. An
+      engine Qt made holds the one shared pointer there is; see
+      '_shareAlone'.
+
+    Raises
+    ------
+
+    TypeError
+      Another engine or a parent has the entity.
     """
-    #  void Qt3DCore::QAspectEngine::setRootEntity(QEntityPtr root)
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore13QAspectEngine13setRootEntityE14QSharedPointerI'
-        'NS_7QEntityEE',
-        self._sharedOf(root, 'Qt3DCore',
-        'Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity'),
-    )
+    tag = 'Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity'
+    alone = root is not None and not self.uglySide.isOurs()
+    if alone and self.rootEntity() is root:
+      return
+    if alone:
+      shared = self._shareAlone(root, tag)
+    else:
+      shared = self._sharedOf(root, 'Qt3DCore', tag)
+    try:
+      #  void Qt3DCore::QAspectEngine::setRootEntity(QEntityPtr root)
+      self.uglySide.call(
+          'ritual_ZN8Qt3DCore13QAspectEngine13setRootEntityE14QShared'
+          'PointerINS_7QEntityEE', shared,
+      )
+    finally:
+      if alone:
+        Rituals.callFrom('Qt3DCore', 'ritual_drop_%s' % tag, shared)
+    if root is not None:
+      root.uglySide.keepCuteSide()
+      address, given = self.uglySide.getAddress(), self.__roots_given__
+      if address not in given:
+        given[address] = weakref.WeakSet()
+        self._tellEnd(QAspectEngine._letRootsGo, address)
+      given[address].add(root.uglySide)
 
   @overload(RunMode)
   def setRunMode(self, mode: RunMode) -> None:
@@ -428,6 +485,30 @@ class QAspectEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _shareAlone(root: Qt3DCore.QEntity, tag: str) -> int:
+    """
+    Gives the address of the first QSharedPointer<Qt3DCore::QEntity> to a
+    root entity, for an engine Qt made. Python keeps no copy of it: Qt
+    removes such an engine with nobody asked, and an entity still held then
+    would be removed a second time. Written by hand on 2026-12-22 (the
+    ledger's P215).
+
+    Raises
+    ------
+
+    TypeError
+      Another engine or a parent has the entity.
+    """
+    ugly = root.uglySide
+    if root.__smart_holds__ or ugly.hasParent():
+      infoSpec = """An engine Qt made takes its root entity for its own, and
+      another engine or a parent has this %s already: hand it a new one."""
+      raise TypeError(' '.join((infoSpec % type(root).__name__).split()))
+    address = ugly.getAddress()
+    ugly.disown()
+    return Rituals.callFrom('Qt3DCore', 'ritual_share_%s' % tag, address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

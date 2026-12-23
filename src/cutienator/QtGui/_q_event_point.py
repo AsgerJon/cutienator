@@ -5,8 +5,9 @@ QEventPoint binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qeventpoint.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-19 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-19, and 'normalizedPosition',
+#  'startNormalizedPos', 'normalizedPos', 'lastNormalizedPos', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -369,6 +370,10 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
+    if QEventPoint.device(self) is None:
+      #  Qt asks the device for its area without a look.
+      from ..QtCore import QPointF
+      return QPointF()
     #  QPointF QEventPoint::normalizedPosition() const
     address = self.uglySide.call(
         'ritual_ZNK11QEventPoint18normalizedPositionEv',
@@ -491,6 +496,10 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
+    if QEventPoint.device(self) is None:
+      #  Qt asks the device for its area without a look.
+      from ..QtCore import QPointF
+      return QPointF()
     #  QPointF QEventPoint::startNormalizedPos() const
     address = self.uglySide.call(
         'ritual_ZNK11QEventPoint18startNormalizedPosEv',
@@ -510,6 +519,10 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
+    if QEventPoint.device(self) is None:
+      #  Qt asks the device for its area without a look.
+      from ..QtCore import QPointF
+      return QPointF()
     #  QPointF QEventPoint::normalizedPos() const
     address = self.uglySide.call('ritual_ZNK11QEventPoint13normalizedPosEv')
     from ..QtCore import QPointF
@@ -578,6 +591,10 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     QPointF
       A new cute QPointF around the copy Qt gave back. Python owns it.
     """
+    if QEventPoint.device(self) is None:
+      #  Qt asks the device for its area without a look.
+      from ..QtCore import QPointF
+      return QPointF()
     #  QPointF QEventPoint::lastNormalizedPos() const
     address = self.uglySide.call(
         'ritual_ZNK11QEventPoint17lastNormalizedPosEv',

@@ -5,8 +5,10 @@ QSGRenderNode binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qsgrendernode.h, Qt 6.12.0. Changes made here are lost, save
-#  'renderTarget', 'commandBuffer', written by hand on 2026-12-14, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  'renderTarget', 'commandBuffer', written by hand on 2026-12-14, and
+#  'clipList', written by hand on 2026-12-22, and 'matrix',
+#  'projectionMatrix', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +16,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, CuteFlags, MetaCute
-from ..occult import Rituals
+from ..occult import Rituals, SceneUgly
 from . import QSGNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -650,15 +652,16 @@ class QSGRenderNode(QSGNode):
     -------
 
     Optional[QMatrix4x4]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A copy of the numbers it has now, which Python owns. None when Qt gave
+      back no object.
     """
     #  const QMatrix4x4 *QSGRenderNode::projectionMatrix() const
     address = self.uglySide.call(
         'ritual_ZNK13QSGRenderNode16projectionMatrixEv',
     )
     from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteAt(address)
+    return None if address is None else QMatrix4x4(
+        QMatrix4x4._cuteAt(address))
 
   @overload(int)
   def projectionMatrix(self, index: int) -> Optional[QMatrix4x4]:
@@ -673,22 +676,31 @@ class QSGRenderNode(QSGNode):
     ----------
 
     index : int
-      Passed on as it is.
+      Which one: 0, or more where Qt draws for more than one eye at once.
 
     Returns
     -------
 
     Optional[QMatrix4x4]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A copy of the numbers it has now, which Python owns. None when Qt gave
+      back no object.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such one, where C++ reads memory that is not its own.
     """
+    self._placeAt(index, self.uglySide.call(
+        'ritual_cute_sg_render_node_matrix_count'))
     #  const QMatrix4x4 *QSGRenderNode::projectionMatrix(qsizetype index)
     #      const
     address = self.uglySide.call(
         'ritual_ZNK13QSGRenderNode16projectionMatrixEx', index,
     )
     from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteAt(address)
+    return None if address is None else QMatrix4x4(
+        QMatrix4x4._cuteAt(address))
 
   def matrix(self) -> Optional[QMatrix4x4]:
     """
@@ -700,13 +712,14 @@ class QSGRenderNode(QSGNode):
     -------
 
     Optional[QMatrix4x4]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A copy of the numbers it has now, which Python owns. None when Qt gave
+      back no object.
     """
     #  const QMatrix4x4 *QSGRenderNode::matrix() const
     address = self.uglySide.call('ritual_ZNK13QSGRenderNode6matrixEv')
     from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteAt(address)
+    return None if address is None else QMatrix4x4(
+        QMatrix4x4._cuteAt(address))
 
   def clipList(self) -> Optional[QSGClipNode]:
     """
@@ -720,11 +733,17 @@ class QSGRenderNode(QSGNode):
     Optional[QSGClipNode]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    RuntimeError
+      What Qt noted here as it last drew the node is no more above it.
     """
     #  const QSGClipNode *QSGRenderNode::clipList() const
     address = self.uglySide.call('ritual_ZNK13QSGRenderNode8clipListEv')
     from . import QSGClipNode
-    return QSGClipNode._cuteAt(address)
+    return SceneUgly.reachedAbove(QSGClipNode, address, self)
 
   def inheritedOpacity(self) -> float:
     """

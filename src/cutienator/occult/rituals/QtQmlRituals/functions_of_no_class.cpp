@@ -1,7 +1,9 @@
 //  Written by hand on 2026-12-16, whole, and kept by hand; see
 //  bin/dev_tooling/by_hand.txt. Qt's functions that belong to no class, of
-//  QtQml: one ritual for each form.
+//  QtQml: one ritual for each form. 'qmlRegisterUncreatableMetaObject' by
+//  hand on 2026-12-22 (the ledger's P210).
 #include <QtQml/qqml.h>
+#include <QtCore/qobjectdefs.h>
 #include <QtCore/qurl.h>
 #include <QtQml/qqmlengine.h>
 #include <QtQml/qqmlcontext.h>
@@ -61,6 +63,21 @@ int ritual_cute_qml_register_type_not_available(
     const QString *message) {
   return qmlRegisterTypeNotAvailable(uri, versionMajor, versionMinor,
       qmlName, *message);
+}
+
+//  int qmlRegisterUncreatableMetaObject(const QMetaObject
+//      &staticMetaObject, const char *uri, int versionMajor, int
+//      versionMinor, const char *qmlName, const QString &reason)
+extern "C" Q_DECL_EXPORT
+int ritual_cute_qml_register_uncreatable_meta_object(
+    const QMetaObject *staticMetaObject,
+    const char *uri,
+    int versionMajor,
+    int versionMinor,
+    const char *qmlName,
+    const QString *reason) {
+  return qmlRegisterUncreatableMetaObject(*staticMetaObject, uri,
+      versionMajor, versionMinor, qmlName, *reason);
 }
 
 //  int qmlTypeId(const char *uri, int versionMajor, int versionMinor, const

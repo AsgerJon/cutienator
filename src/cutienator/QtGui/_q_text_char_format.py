@@ -7,7 +7,8 @@ QTextCharFormat binding of the Qt C++
 #  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost, save
 #  '_cuteTagMap', '_cuteTagMapOf', 'fontFeatures', 'fontVariableAxes',
 #  'setFontFeatures', 'setFontVariableAxes', written by hand on 2026-12-07,
-#  and '__rlshift__', written by hand on 2026-12-17, and kept by hand; see
+#  and '__rlshift__', written by hand on 2026-12-17, and 'fontFamily',
+#  written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -207,6 +208,10 @@ class QTextCharFormat(QTextFormat):
     str
       The text Qt gave back.
     """
+    #  Qt reads the first of the families without a look.
+    if not QTextCharFormat.hasProperty(
+        self, QTextFormat.Property.FontFamilies.value):
+      return ''
     #  QString QTextCharFormat::fontFamily() const
     return self.uglySide.call('ritual_ZNK15QTextCharFormat10fontFamilyEv')
 

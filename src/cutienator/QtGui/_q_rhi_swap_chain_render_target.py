@@ -14,6 +14,8 @@ from typing import TYPE_CHECKING
 from . import QRhiRenderTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Optional
+
   from . import QRhiSwapChain
 
 
@@ -57,6 +59,8 @@ class QRhiSwapChainRenderTarget(QRhiRenderTarget):
   #  Fallback Variables
 
   #  Private Variables
+  #  The cute QRhiSwapChain this target is part of, once that gave it.
+  __kept_swap_chain__ = None
 
   #  Public Variables
 
@@ -115,6 +119,26 @@ class QRhiSwapChainRenderTarget(QRhiRenderTarget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _giveHanded(
+      self, name: str, wanted: type, address: Optional[int]) -> Any:
+    """As in every cute object: the descriptor of this target is also the
+    one its swap chain was made with, which Qt puts here."""
+    chain = self.__kept_swap_chain__
+    given = None if chain is None else chain.__made_descriptor__
+    if given is not None and given.uglySide.__cpp_address__ == address:
+      return given
+    return super()._giveHanded(name, wanted, address)
+
+  def _lookAtHanded(self) -> None:
+    """As in every cute object, and at what its swap chain was handed: a
+    pass into the window reads that."""
+    super()._lookAtHanded()
+    chain = self.__kept_swap_chain__
+    if chain is not None:
+      chain._lookAtHanded()
+      if chain.__made_descriptor__ is not None:
+        chain.__made_descriptor__.uglySide.getAddress()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

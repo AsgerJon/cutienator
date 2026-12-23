@@ -8,8 +8,10 @@ QOpenGLShaderProgram binding of the Qt C++
 #  save 'setAttributeArray', written by hand on 2026-12-15, and
 #  'hasOpenGLShaderPrograms', written by hand on 2026-12-16, and
 #  'setUniformValue', written by hand on 2026-12-17, and 'setAttributeValue',
-#  'setUniformValueArray', written by hand on 2026-12-18, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'setUniformValueArray', written by hand on 2026-12-18, and
+#  '__ugly_class__', '_cuteMatrixOf', 'setUniformValue',
+#  'setUniformValueArray', '__doc__', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -18,16 +20,19 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 from ..QtCore import QList, QObject
 from . import QOpenGLShader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional, Tuple, Union
 
   from ..QtCore import QByteArray, QMetaObject, QPoint, QPointF, QSize
   from ..QtCore import QSizeF
-  from ..QtGui import QColor, QMatrix3x3, QMatrix4x4, QOpenGLContext
+  from ..QtGui import QColor, QMatrix2x2, QMatrix2x3, QMatrix2x4
+  from ..QtGui import QMatrix3x2, QMatrix3x3, QMatrix3x4
+  from ..QtGui import QMatrix4x2, QMatrix4x3, QMatrix4x4
+  from ..QtGui import QOpenGLContext
   from ..QtGui import QTransform
   from ..QtGui import QVector2D, QVector3D, QVector4D
 else:
@@ -36,7 +41,14 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QColor = WAIT['QColor']
+  QMatrix2x2 = WAIT['QMatrix2x2']
+  QMatrix2x3 = WAIT['QMatrix2x3']
+  QMatrix2x4 = WAIT['QMatrix2x4']
+  QMatrix3x2 = WAIT['QMatrix3x2']
   QMatrix3x3 = WAIT['QMatrix3x3']
+  QMatrix3x4 = WAIT['QMatrix3x4']
+  QMatrix4x2 = WAIT['QMatrix4x2']
+  QMatrix4x3 = WAIT['QMatrix4x3']
   QMatrix4x4 = WAIT['QMatrix4x4']
   QOpenGLContext = WAIT['QOpenGLContext']
   QPoint = WAIT['QPoint']
@@ -111,102 +123,18 @@ class QOpenGLShaderProgram(QObject):
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, GLuint
     value)': takes in Python what 'void
     QOpenGLShaderProgram::setUniformValue(int location, GLint value)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix2x2 &value)': names 'QMatrix2x2', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix2x3 &value)': names 'QMatrix2x3', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix2x4 &value)': names 'QMatrix2x4', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix3x2 &value)': names 'QMatrix3x2', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix3x4 &value)': names 'QMatrix3x4', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix4x2 &value)': names 'QMatrix4x2', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(int location, const
-    QMatrix4x3 &value)': names 'QMatrix4x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, GLuint
     value)': takes in Python what 'void
     QOpenGLShaderProgram::setUniformValue(const char *name, GLint value)'
     takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix2x2 &value)': names 'QMatrix2x2', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix2x3 &value)': names 'QMatrix2x3', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix2x4 &value)': names 'QMatrix2x4', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix3x2 &value)': names 'QMatrix3x2', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix3x4 &value)': names 'QMatrix3x4', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix4x2 &value)': names 'QMatrix4x2', which has no cute class yet.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name, const
-    QMatrix4x3 &value)': names 'QMatrix4x3', which has no cute class yet.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
     GLuint *values, int count)': takes in Python what 'void
     QOpenGLShaderProgram::setUniformValueArray(int location, const GLint
-    *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix2x3 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
-    *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix2x4 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
-    *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix3x2 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
-    *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix3x3 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
-    *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix3x4 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
-    *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix4x2 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
-    *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    QMatrix4x3 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(int location, const QMatrix2x2
     *values, int count)' takes.
   - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
     const GLuint *values, int count)': takes in Python what 'void
     QOpenGLShaderProgram::setUniformValueArray(const char *name, const GLint
     *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix2x3 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
-    QMatrix2x2 *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix2x4 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
-    QMatrix2x2 *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix3x2 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
-    QMatrix2x2 *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix3x3 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
-    QMatrix2x2 *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix3x4 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
-    QMatrix2x2 *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix4x2 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
-    QMatrix2x2 *values, int count)' takes.
-  - Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    const QMatrix4x3 *values, int count)': takes in Python what 'void
-    QOpenGLShaderProgram::setUniformValueArray(const char *name, const
-    QMatrix2x2 *values, int count)' takes.
 
   What has no ritual
   ------------------
@@ -224,6 +152,13 @@ class QOpenGLShaderProgram(QObject):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
+  - What sets a value at a location or a matrix, 'release', and what asks
+    for or sets a count of vertices, calls OpenGL without a look in Qt, and
+    raises 'RuntimeError' here where no QOpenGLContext is current on this
+    thread, or OpenGL has no program for the object. Once there was a
+    program, every other function that calls OpenGL, as 'link', raises it
+    too where no context is current. Before that, what Qt looks at itself
+    gives False, or does nothing, as in C++.
   - Python never removes the C++ QOpenGLShaderProgram.
   - Qt tells when it has removed the C++ QOpenGLShaderProgram. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -314,6 +249,10 @@ class QOpenGLShaderProgram(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLShaderProgram'
+
+  #  What stands for its C++ object looks whether OpenGL can be called
+  #  before a function of Qt that does not; see 'GlUgly'.
+  __ugly_class__ = GlUgly
 
   #  A C++ QOpenGLShaderProgram Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -2176,32 +2115,9 @@ class QOpenGLShaderProgram(QObject):
         location, self._valueOf(value),
     )
 
-  @overload(str, float)
-  @overload(NoneType, float)
-  def setUniformValue(self, name: Optional[str], value: float) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name,
-    GLfloat value)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValue
-
-    Parameters
-    ----------
-
-    name : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    value : float
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setUniformValue(const char *name, GLfloat
-    #      value)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram15setUniformValueEPKcf',
-        self._bytesOf(name), value,
-    )
-
+  #  Before the form of a float: where a name is given as bytes, the first
+  #  form that fits once they are a text is taken, and a float takes a whole
+  #  number too.
   @overload(str, int)
   @overload(NoneType, int)
   def setUniformValue(self, name: Optional[str], value: int) -> None:
@@ -2225,6 +2141,32 @@ class QOpenGLShaderProgram(QObject):
     #      value)
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram15setUniformValueEPKci',
+        self._bytesOf(name), value,
+    )
+
+  @overload(str, float)
+  @overload(NoneType, float)
+  def setUniformValue(self, name: Optional[str], value: float) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name,
+    GLfloat value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValue
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    value : float
+      Passed on as it is.
+    """
+    #  void QOpenGLShaderProgram::setUniformValue(const char *name, GLfloat
+    #      value)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram15setUniformValueEPKcf',
         self._bytesOf(name), value,
     )
 
@@ -2671,6 +2613,175 @@ class QOpenGLShaderProgram(QObject):
         self._bytesOf(name), self._valueOf(value),
     )
 
+  @overload(int, list)
+  @overload(int, tuple)
+  def setUniformValue(
+      self,
+      location: int,
+      value: Union[list, tuple],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValue(int location,
+    const GLfloat value[N][N])' for an N of 2, 3 or 4, by the count of the
+    rows. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValue
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    value : Union[list, tuple]
+      2, 3 or 4 lists or tuples of as many numbers, as '((1., 0.), (0.,
+      1.))', passed on in the order they are written in. As in C++, OpenGL
+      takes each of them as a column of the matrix.
+
+    Raises
+    ------
+
+    TypeError
+      One of them is no list or tuple, or holds something that is no number.
+
+    ValueError
+      There are fewer than 2 or more than 4 of them, or one holds another
+      count of numbers than there are of them.
+    """
+    #  void QOpenGLShaderProgram::setUniformValue(int location, const GLfloat
+    #      value[N][N]), N being 2, 3 or 4
+    size, memory = self._cuteMatrixOf(value)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram15setUniformValueEiPA%d_Kf' % size,
+        location, ctypes.addressof(memory),
+    )
+
+  @overload(str, list)
+  @overload(str, tuple)
+  @overload(NoneType, list)
+  @overload(NoneType, tuple)
+  def setUniformValue(
+      self,
+      name: Optional[str],
+      value: Union[list, tuple],
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name,
+    const GLfloat value[N][N])' for an N of 2, 3 or 4, by the count of the
+    rows. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValue
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    value : Union[list, tuple]
+      2, 3 or 4 lists or tuples of as many numbers, as '((1., 0.), (0.,
+      1.))', passed on in the order they are written in. As in C++, OpenGL
+      takes each of them as a column of the matrix.
+
+    Raises
+    ------
+
+    TypeError
+      One of them is no list or tuple, or holds something that is no number.
+
+    ValueError
+      There are fewer than 2 or more than 4 of them, or one holds another
+      count of numbers than there are of them.
+    """
+    #  void QOpenGLShaderProgram::setUniformValue(const char *name, const
+    #      GLfloat value[N][N]), N being 2, 3 or 4
+    size, memory = self._cuteMatrixOf(value)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram15setUniformValueEPKcPA%d_Kf' % size,
+        self._bytesOf(name), ctypes.addressof(memory),
+    )
+
+  @overload(int, QMatrix2x2)
+  @overload(int, QMatrix2x3)
+  @overload(int, QMatrix2x4)
+  @overload(int, QMatrix3x2)
+  @overload(int, QMatrix3x4)
+  @overload(int, QMatrix4x2)
+  @overload(int, QMatrix4x3)
+  def setUniformValue(self, location: int, value: Any) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValue(int location,
+    const QMatrix2x3 &value)', and the six like it for the other matrices
+    that are not 3 by 3. Written by hand on 2026-12-22.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValue
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    value : Any
+      A QMatrix2x2, QMatrix2x3, QMatrix2x4, QMatrix3x2, QMatrix3x4,
+      QMatrix4x2 or QMatrix4x3, for a uniform of the type 'mat2', 'mat2x3'
+      and so on. Passed on as a value: Qt reads the C++ matrix, which stays
+      Python's own.
+    """
+    #  void QOpenGLShaderProgram::setUniformValue(int location, const
+    #      QMatrix2x3 &value)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram15setUniformValueEiRK14QGeneric'
+        'MatrixILi%dELi%dEfE' % value.__matrix_size__,
+        location, self._valueOf(value),
+    )
+
+  @overload(str, QMatrix2x2)
+  @overload(NoneType, QMatrix2x2)
+  @overload(str, QMatrix2x3)
+  @overload(NoneType, QMatrix2x3)
+  @overload(str, QMatrix2x4)
+  @overload(NoneType, QMatrix2x4)
+  @overload(str, QMatrix3x2)
+  @overload(NoneType, QMatrix3x2)
+  @overload(str, QMatrix3x4)
+  @overload(NoneType, QMatrix3x4)
+  @overload(str, QMatrix4x2)
+  @overload(NoneType, QMatrix4x2)
+  @overload(str, QMatrix4x3)
+  @overload(NoneType, QMatrix4x3)
+  def setUniformValue(self, name: Optional[str], value: Any) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValue(const char *name,
+    const QMatrix2x3 &value)', and the six like it for the other matrices
+    that are not 3 by 3. Written by hand on 2026-12-22.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValue
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    value : Any
+      A QMatrix2x2, QMatrix2x3, QMatrix2x4, QMatrix3x2, QMatrix3x4,
+      QMatrix4x2 or QMatrix4x3, for a uniform of the type 'mat2', 'mat2x3'
+      and so on. Passed on as a value: Qt reads the C++ matrix, which stays
+      Python's own.
+    """
+    #  void QOpenGLShaderProgram::setUniformValue(const char *name, const
+    #      QMatrix2x3 &value)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLShaderProgram15setUniformValueEPKcRK14QGeneric'
+        'MatrixILi%dELi%dEfE' % value.__matrix_size__,
+        self._bytesOf(name), self._valueOf(value),
+    )
+
   @overload(int, QList[QVector2D])
   def setUniformValueArray(
       self,
@@ -2931,6 +3042,92 @@ class QOpenGLShaderProgram(QObject):
         self._bytesOf(name), self._valueOf(values),
     )
 
+  @overload(int, QList[QMatrix2x2])
+  @overload(int, QList[QMatrix2x3])
+  @overload(int, QList[QMatrix2x4])
+  @overload(int, QList[QMatrix3x2])
+  @overload(int, QList[QMatrix3x3])
+  @overload(int, QList[QMatrix3x4])
+  @overload(int, QList[QMatrix4x2])
+  @overload(int, QList[QMatrix4x3])
+  def setUniformValueArray(self, location: int, values: Any) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location,
+    const QMatrix2x3 *values, int count)', and the seven like it for the
+    other matrices smaller than 4 by 4. C++ takes their number; here the list
+    says it. Written by hand on 2026-12-22.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
+
+    Parameters
+    ----------
+
+    location : int
+      Passed on as it is.
+
+    values : Any
+      A list of one of the eight classes from QMatrix2x2 to QMatrix4x3, as
+      'QList[QMatrix2x3]'. Passed on as a list of Qt: Qt reads the C++ list,
+      which stays Python's own. A list or tuple of Python is made into one
+      first, and refused when an element does not fit.
+    """
+    #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+    #      QMatrix2x3 *values, int count)
+    held = values._getMadeSpecialization().__element_class__
+    self.uglySide.call(
+        'ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK'
+        '14QGenericMatrixILi%dELi%dEfEi' % held.__matrix_size__,
+        location, self._valueOf(values),
+    )
+
+  @overload(str, QList[QMatrix2x2])
+  @overload(NoneType, QList[QMatrix2x2])
+  @overload(str, QList[QMatrix2x3])
+  @overload(NoneType, QList[QMatrix2x3])
+  @overload(str, QList[QMatrix2x4])
+  @overload(NoneType, QList[QMatrix2x4])
+  @overload(str, QList[QMatrix3x2])
+  @overload(NoneType, QList[QMatrix3x2])
+  @overload(str, QList[QMatrix3x3])
+  @overload(NoneType, QList[QMatrix3x3])
+  @overload(str, QList[QMatrix3x4])
+  @overload(NoneType, QList[QMatrix3x4])
+  @overload(str, QList[QMatrix4x2])
+  @overload(NoneType, QList[QMatrix4x2])
+  @overload(str, QList[QMatrix4x3])
+  @overload(NoneType, QList[QMatrix4x3])
+  def setUniformValueArray(self, name: Optional[str], values: Any) -> None:
+    """
+    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char
+    *name, const QMatrix2x3 *values, int count)', and the seven like it for
+    the other matrices smaller than 4 by 4. C++ takes their number; here the
+    list says it. Written by hand on 2026-12-22.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    values : Any
+      A list of one of the eight classes from QMatrix2x2 to QMatrix4x3, as
+      'QList[QMatrix2x3]'. Passed on as a list of Qt: Qt reads the C++ list,
+      which stays Python's own. A list or tuple of Python is made into one
+      first, and refused when an element does not fit.
+    """
+    #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
+    #      const QMatrix2x3 *values, int count)
+    held = values._getMadeSpecialization().__element_class__
+    self.uglySide.call(
+        'ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK'
+        '14QGenericMatrixILi%dELi%dEfEi' % held.__matrix_size__,
+        self._bytesOf(name), self._valueOf(values),
+    )
+
   @overload(int, object, int, int)
   def setUniformValueArray(
       self,
@@ -2984,42 +3181,6 @@ class QOpenGLShaderProgram(QObject):
     self.uglySide.call(
         'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPKfii',
         location, values[0], count, tupleSize,
-    )
-
-  @overload(int, int, int)
-  @overload(int, NoneType, int)
-  def setUniformValueArray(
-      self,
-      location: int,
-      values: Optional[int],
-      count: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(int location,
-    const QMatrix2x2 *values, int count)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
-
-    Parameters
-    ----------
-
-    location : int
-      Passed on as it is.
-
-    values : Optional[int]
-      The address of a 'QMatrix2x2', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
-
-    count : int
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setUniformValueArray(int location, const
-    #      QMatrix2x2 *values, int count)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGeneri'
-        'cMatrixILi2ELi2EfEi',
-        location, values, count,
     )
 
   @overload(int, object, int)
@@ -3126,44 +3287,6 @@ class QOpenGLShaderProgram(QObject):
         self._bytesOf(name), values[0], count, tupleSize,
     )
 
-  @overload(str, int, int)
-  @overload(str, NoneType, int)
-  @overload(NoneType, int, int)
-  @overload(NoneType, NoneType, int)
-  def setUniformValueArray(
-      self,
-      name: Optional[str],
-      values: Optional[int],
-      count: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QOpenGLShaderProgram::setUniformValueArray(const char
-    *name, const QMatrix2x2 *values, int count)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglshaderprogram.html#setUniformValueArray
-
-    Parameters
-    ----------
-
-    name : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    values : Optional[int]
-      The address of a 'QMatrix2x2', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
-
-    count : int
-      Passed on as it is.
-    """
-    #  void QOpenGLShaderProgram::setUniformValueArray(const char *name,
-    #      const QMatrix2x2 *values, int count)
-    self.uglySide.call(
-        'ritual_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGene'
-        'ricMatrixILi2ELi2EfEi',
-        self._bytesOf(name), values, count,
-    )
-
   @overload(str, object, int)
   @overload(NoneType, object, int)
   def setUniformValueArray(
@@ -3252,6 +3375,40 @@ class QOpenGLShaderProgram(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _cuteMatrixOf(rows: Union[list, tuple]) -> Tuple[int, ctypes.Array]:
+    """
+    Gives what Qt is handed for a matrix written as lists or tuples of
+    numbers: how many there are, and their numbers one after the other, as
+    C has them. Written by hand on 2026-12-22 (the ledger's P207).
+
+    Raises
+    ------
+
+    TypeError
+      One of them is no list or tuple, or holds something that is no number.
+
+    ValueError
+      There are fewer than 2 or more than 4 of them, or one holds another
+      count of numbers than there are of them.
+    """
+    size = len(rows)
+    for row in rows:
+      if not isinstance(row, (list, tuple)):
+        infoSpec = """A matrix is written as 2, 3 or 4 lists or tuples of as
+        many numbers, as '((1., 0.), (0., 1.))', and one of these is a
+        '%s'."""
+        info = infoSpec % type(row).__name__
+        raise TypeError(' '.join(info.split()))
+    if not 2 <= size <= 4 or any(len(row) != size for row in rows):
+      infoSpec = """A matrix is written as 2, 3 or 4 lists or tuples of as
+      many numbers, as '((1., 0.), (0., 1.))', and these are %d, of %s
+      numbers."""
+      counts = ', '.join(str(len(row)) for row in rows) or 'no'
+      raise ValueError(' '.join((infoSpec % (size, counts)).split()))
+    numbers = [number for row in rows for number in row]
+    return size, (ctypes.c_float * len(numbers))(*numbers)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

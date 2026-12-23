@@ -5,8 +5,9 @@ QOffscreenSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qoffscreensurface.h, Qt 6.12.0. Changes made here are lost, save
-#  'nativeInterface', written by hand on 2026-12-06, and 'handle', written
-#  by hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'nativeInterface', written by hand on 2026-12-06, and 'handle', written by
+#  hand on 2026-12-15, and 'create', written by hand on 2026-12-22, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -483,7 +484,15 @@ class QOffscreenSurface(QObject, QSurface):
     Calls Qt's 'void QOffscreenSurface::create()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qoffscreensurface.html#create
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication, which Qt asks without a look.
     """
+    from . import QGuiApplication
+    QGuiApplication._refuseMissing('QOffscreenSurface::create')
     #  void QOffscreenSurface::create()
     self.uglySide.call('ritual_ZN17QOffscreenSurface6createEv')
 

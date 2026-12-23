@@ -6,7 +6,10 @@ QJSPrimitiveValue binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qjsprimitivevalue.h, Qt 6.12.0. Changes made here are lost, save
 #  'to', written by hand on 2026-12-06, and '__init__', written by hand on
-#  2026-12-19, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-19, and '__init__', '__radd__', '__rsub__', '__rmul__',
+#  '__rtruediv__', '__rmod__', written by hand on 2026-12-22, and '__doc__',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -18,7 +21,7 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, CuteSpace, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -91,6 +94,10 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   - Qt's template choosing a type at the call, 'to', is written by hand:
     the type is an argument, as 'to<QJSPrimitiveValue::Integer>()' is
     'to(QJSPrimitiveValue.Type.Integer)'.
+  - What C++ makes a QJSPrimitiveValue of by itself, a number or a text,
+    stands on either side of '+', '-', '*', '/', '%' and of '<', '>', '<=',
+    '>=', as in '1 - value'; but a text on the left of '%' is what Python
+    writes the value into. '==' makes nothing of it; 'equals' does.
   """
 
   #  The enums Qt writes inside QJSPrimitiveValue, each a class in here as in
@@ -518,6 +525,51 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     other side of the operator.
     """
     return NotImplemented
+
+  def __radd__(self, lhs: object) -> object:
+    """
+    The same as '__add__' with something else on the left, which C++
+    makes a QJSPrimitiveValue of by itself: '1 + value'. Written by
+    hand on 2026-12-22.
+    """
+    left = CuteSpace._fitImplicit(QJSPrimitiveValue, lhs)
+    return NotImplemented if left is None else left[0] + self
+
+  def __rsub__(self, lhs: object) -> object:
+    """
+    The same as '__sub__' with something else on the left, which C++
+    makes a QJSPrimitiveValue of by itself: '1 - value'. Written by
+    hand on 2026-12-22.
+    """
+    left = CuteSpace._fitImplicit(QJSPrimitiveValue, lhs)
+    return NotImplemented if left is None else left[0] - self
+
+  def __rmul__(self, lhs: object) -> object:
+    """
+    The same as '__mul__' with something else on the left, which C++
+    makes a QJSPrimitiveValue of by itself: '1 * value'. Written by
+    hand on 2026-12-22.
+    """
+    left = CuteSpace._fitImplicit(QJSPrimitiveValue, lhs)
+    return NotImplemented if left is None else left[0] * self
+
+  def __rtruediv__(self, lhs: object) -> object:
+    """
+    The same as '__truediv__' with something else on the left, which C++
+    makes a QJSPrimitiveValue of by itself: '1 / value'. Written by
+    hand on 2026-12-22.
+    """
+    left = CuteSpace._fitImplicit(QJSPrimitiveValue, lhs)
+    return NotImplemented if left is None else left[0] / self
+
+  def __rmod__(self, lhs: object) -> object:
+    """
+    The same as '__mod__' with something else on the left, which C++
+    makes a QJSPrimitiveValue of by itself: '1 % value'. Written by
+    hand on 2026-12-22.
+    """
+    left = CuteSpace._fitImplicit(QJSPrimitiveValue, lhs)
+    return NotImplemented if left is None else left[0] % self
 
   def __pos__(self) -> QJSPrimitiveValue:
     """
@@ -957,9 +1009,11 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   @overload(QMetaType, object)
   def __init__(self, type: QMetaType, value: object) -> None:
     """
-    Calls Qt's 'QJSPrimitiveValue::QJSPrimitiveValue(const QMetaType type,
-    const void *value)' at once, as C++ does: Qt reads what it is handed as
-    it is now.
+    Makes one of a value of the type named, as Qt's
+    'QJSPrimitiveValue::QJSPrimitiveValue(const QMetaType type, const void
+    *value)' does: 'QJSPrimitiveValue(QMetaType(QMetaType.Type.Int), 5)'.
+    Written by hand; since 2026-12-22 a number is the value and never the
+    address of one, where Qt read whatever lies there.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qjsprimitivevalue.html#QJSPrimitiveValue
@@ -972,39 +1026,46 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       own.
 
     value : object
-      Memory Qt reads as an object of the type, where it is a bool, an int, a
-      double or a QString (Qt reads nothing for another), without a look. For
-      a type of plain values (numbers, QPoint, QSize, a pointer...): any
-      object with the buffer protocol, as bytes, a bytearray, a memoryview or
-      an array.array, of at least 'sizeOf()' bytes of the type; a smaller one
-      is refused. For a type Qt copies, moves and removes by code of its own
-      (QString, QList...), only the address of one Qt made is taken, as an
-      int ('QMetaType.create()' gives one), and memory of Python is refused.
-      An int is taken as an address and passed on as it is, as in C++. None
-      is refused: Qt reads there without a look.
+      The value itself: a bool, an int, a float (an int is taken for one) or
+      a str, for the types Bool, Int, Double and QString. For the first three
+      also memory that holds one, where Qt reads it: any object with the
+      buffer protocol, as bytes, an array.array or 'ctypes.c_int(5)', of at
+      least 'sizeOf()' bytes of the type. For any other type Qt reads
+      nothing, and the value is null for Nullptr and else undefined, whatever
+      is given here.
 
     Raises
     ------
 
     TypeError
-      Memory of Python where Qt takes an object of a type it copies, moves
-      and removes by code of its own, or of a type Qt does not know: only an
-      address Qt gave is taken there.
+      The value is none of the type, or no memory.
 
     ValueError
-      The memory holds fewer bytes than the type, or None is given where Qt
-      reads or writes it without a look.
+      The memory holds fewer bytes than the type, or None is given for one of
+      the first three types.
     """
     #  QJSPrimitiveValue::QJSPrimitiveValue(const QMetaType type, const void
     #      *value)
-    value = self._memoryOf(value, None, False)
-    if type.id() in (1, 2, 6, 10):
-      #  Bool, Int, Double and QString: the types Qt reads there.
+    #  Bool, Int, Double and QString: the types Qt reads there.
+    wanted = {1: bool, 2: int, 6: float, 10: str}.get(type.id(), None)
+    if wanted is float and isinstance(value, int) and not isinstance(
+        value, bool):
+      value = float(value)
+    if wanted is not None and isinstance(value, wanted) and (
+        wanted is bool or not isinstance(value, bool)):
+      QJSPrimitiveValue.__init__(self, value)
+      self._getUglySide()
+      return
+    memory = None, None
+    if wanted is not None:
+      if wanted is str or isinstance(value, (int, float, str)):
+        raise TypeException('value', value, wanted)
+      memory = self._memoryOf(value, None, False)
       type._cuteHeld(
-          value, 'QJSPrimitiveValue::QJSPrimitiveValue', 'value', False)
+          memory, 'QJSPrimitiveValue::QJSPrimitiveValue', 'value', False)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E9QMetaTypePKv',
-        self._valueOf(type), value[0],
+        self._valueOf(type), memory[0],
     ))
     self._getUglySide()
 

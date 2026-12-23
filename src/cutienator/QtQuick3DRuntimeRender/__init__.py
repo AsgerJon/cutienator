@@ -32,6 +32,7 @@ __all__ = (
     'QSSGRenderExtensionHelpers',
     'QSSGRenderPickResult',
     'QSSGLightmapperOptions',
+    'QSSGDebugDrawSystem',
     'QSSGPrepContextId',
     'QSSGPrepResultId',
     'QSSGRenderablesId',
@@ -58,6 +59,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_s_s_g_render_extension_helpers import QSSGRenderExtensionHelpers
   from ._q_s_s_g_render_pick_result import QSSGRenderPickResult
   from ._q_s_s_g_lightmapper_options import QSSGLightmapperOptions
+  from ._q_s_s_g_debug_draw_system import QSSGDebugDrawSystem
   from ._q_s_s_g_prep_context_id import QSSGPrepContextId
   from ._q_s_s_g_prep_result_id import QSSGPrepResultId
   from ._q_s_s_g_renderables_id import QSSGRenderablesId
@@ -85,6 +87,7 @@ else:
       'QSSGRenderExtensionHelpers': '_q_s_s_g_render_extension_helpers',
       'QSSGRenderPickResult': '_q_s_s_g_render_pick_result',
       'QSSGLightmapperOptions': '_q_s_s_g_lightmapper_options',
+      'QSSGDebugDrawSystem': '_q_s_s_g_debug_draw_system',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

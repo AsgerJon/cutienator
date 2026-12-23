@@ -5,8 +5,9 @@ QXmlStreamReader binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qxmlstream.h, Qt 6.12.0. Changes made here are lost, save
-#  'setDevice', '__init__', written by hand on 2026-12-15 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'setDevice', '__init__', written by hand on 2026-12-15, and '__init__',
+#  'addData', '__doc__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,13 +22,14 @@ from . import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QIODevice, QXmlStreamAttributes, QXmlStreamEntityDeclaration
-  from . import QXmlStreamEntityResolver, QXmlStreamNamespaceDeclaration
-  from . import QXmlStreamNotationDeclaration
+  from . import QByteArray, QIODevice, QXmlStreamAttributes
+  from . import QXmlStreamEntityDeclaration, QXmlStreamEntityResolver
+  from . import QXmlStreamNamespaceDeclaration, QXmlStreamNotationDeclaration
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
   QXmlStreamEntityResolver = WAIT['QXmlStreamEntityResolver']
   QXmlStreamNamespaceDeclaration = WAIT['QXmlStreamNamespaceDeclaration']
@@ -69,7 +71,7 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   'entityDeclarations', 'dtdName', 'dtdPublicId', 'dtdSystemId',
   'entityExpansionLimit', 'setEntityExpansionLimit', 'raiseError',
   'errorString', 'error', 'hasError', 'setEntityResolver', 'entityResolver'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,7 +82,7 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 68 functions Qt declares: 4 not a gap; 2 a template; 2 forbidden.
+  6 of the 68 functions Qt declares: 4 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -915,6 +917,31 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
     self._holdDevice(device)
 
+  @overload(QByteArray)
+  def __init__(self, data: QByteArray) -> None:
+    """
+    Calls Qt's 'QXmlStreamReader::QXmlStreamReader(const QByteArray &data)'
+    at once, as C++ does: Qt reads what it is handed as it is now, and later
+    in the encoding its XML names. Written by hand: Qt marks it
+    'Q_WEAK_OVERLOAD', which makes a function template of it.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreader.html#QXmlStreamReader
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  QXmlStreamReader::QXmlStreamReader<void>(const QByteArray &data)
+    self._noteCreation(QXmlStreamReader, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QXmlStreamReaderC2IvEERK10QByteArray',
+        self._valueOf(data),
+    ))
+    self._getUglySide()
+
   @overload(str)
   def __init__(self, data: str) -> None:
     """
@@ -955,6 +982,28 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QByteArray)
+  def addData(self, data: QByteArray) -> None:
+    """
+    Calls Qt's 'void QXmlStreamReader::addData(const QByteArray &data)',
+    which reads the bytes in the encoding their XML names. Written by hand,
+    as the constructor taking a QByteArray.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlstreamreader.html#addData
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  void QXmlStreamReader::addData<void>(const QByteArray &data)
+    self.uglySide.call(
+        'ritual_ZN16QXmlStreamReader7addDataIvEEvRK10QByteArray',
+        self._valueOf(data),
+    )
 
   @overload(str)
   def addData(self, data: str) -> None:

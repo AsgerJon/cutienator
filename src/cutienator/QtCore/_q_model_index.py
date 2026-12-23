@@ -5,8 +5,10 @@ QModelIndex binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', 'data', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', 'data', written by hand on 2026-12-07, and 'internalPointer',
+#  'constInternalPointer', written by hand on 2026-12-22, and
+#  '__ugly_class__', '__repr__', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,15 +18,15 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..cute import CuteMixin, IndexObjects, MetaCute, WAIT
+from ..occult import IndexUgly, Rituals
 from . import Qt, QList
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from . import QAbstractItemModel, QModelRoleDataSpan, QVariant
 else:
@@ -103,6 +105,10 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   #  every C++ QModelIndex behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QModelIndexD1Ev'
 
+  #  What stands for its C++ object knows when its model is gone. By hand on
+  #  2026-12-23 (the ledger's P223).
+  __ugly_class__ = IndexUgly
+
   #  Fallback Variables
 
   #  Private Variables
@@ -142,7 +148,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     #  quintptr QModelIndex::internalId() const
     return self.uglySide.call('ritual_ZNK11QModelIndex10internalIdEv')
 
-  def internalPointer(self) -> Optional[int]:
+  def internalPointer(self) -> Any:
     """
     Calls Qt's 'void *QModelIndex::internalPointer() const'.
 
@@ -151,14 +157,16 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'void *', as a number; None when Qt gave
-      back no address.
+    Any
+      The object the model made the index with; see 'createIndex' of
+      QAbstractItemModel. The address, a number, for what is no object of
+      Python, or is gone; None where there is none.
     """
     #  void *QModelIndex::internalPointer() const
-    return self.uglySide.call('ritual_ZNK11QModelIndex15internalPointerEv')
+    return IndexObjects.find(
+        self.uglySide.call('ritual_ZNK11QModelIndex15internalPointerEv'))
 
-  def constInternalPointer(self) -> Optional[int]:
+  def constInternalPointer(self) -> Any:
     """
     Calls Qt's 'const void *QModelIndex::constInternalPointer() const'.
 
@@ -168,14 +176,15 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const void *', as a number; None when Qt
-      gave back no address.
+    Any
+      The object the model made the index with; see 'createIndex' of
+      QAbstractItemModel. The address, a number, for what is no object of
+      Python, or is gone; None where there is none.
     """
     #  const void *QModelIndex::constInternalPointer() const
-    return self.uglySide.call(
+    return IndexObjects.find(self.uglySide.call(
         'ritual_ZNK11QModelIndex20constInternalPointerEv',
-    )
+    ))
 
   def parent(self) -> QModelIndex:
     """
@@ -398,6 +407,15 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __repr__(self) -> str:
+    """Shows the index as Qt's debug output writes it, which reads its model;
+    one whose model is gone by its row and column alone. Written by hand on
+    2026-12-23 (the ledger's P225)."""
+    if self._halfOn(QModelIndex).uglySide.isModelGone():
+      infoSpec = '<%s(%d,%d) whose model is gone>'
+      return infoSpec % (type(self).__name__, self.row(), self.column())
+    return CuteMixin.__repr__(self)
 
   def __copy__(self) -> QModelIndex:
     """

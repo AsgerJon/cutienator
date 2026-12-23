@@ -8,7 +8,8 @@ QUuid binding of the Qt C++
 #  docstring of the class Id128Bytes, written by hand on 2026-12-07, and
 #  'fromUInt128', 'toUInt128', written by hand on 2026-12-12, and 'isNull',
 #  'variant', 'version', written by hand on 2026-12-17, and 'fromBytes',
-#  written by hand on 2026-12-18, and kept by hand; see
+#  written by hand on 2026-12-18, and 'createUuidV3', 'createUuidV5',
+#  '__doc__', written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -62,11 +63,6 @@ class QUuid(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QUuid::~QUuid()': the destructor: Python removes its C++ QUuid by
     it, and has no other use for it.
-
-  What has no ritual
-  ------------------
-
-  2 of the 33 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -398,6 +394,39 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     return QUuid._cuteOwning(address)
 
   @staticmethod
+  @overload(THIS, str)
+  def createUuidV5(ns: QUuid, baseData: str) -> QUuid:
+    """
+    Calls Qt's 'QUuid QUuid::createUuidV5(const QUuid &ns, const QString
+    &baseData)', which takes the UTF-8 of the text. Written by hand: Qt marks
+    it 'Q_WEAK_OVERLOAD', which makes a function template of it.
+
+    Qt's own words: https://doc.qt.io/qt-6/quuid.html#createUuidV5
+
+    Parameters
+    ----------
+
+    ns : QUuid
+      Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
+
+    baseData : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QUuid
+      A new cute QUuid around the copy Qt gave back. Python owns it.
+    """
+    #  QUuid QUuid::createUuidV5<void>(const QUuid &ns, const QString
+    #      &baseData)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid12createUuidV5IvEES_RKS_RK7QString',
+        CuteMixin._valueOf(ns), baseData,
+    )
+    return QUuid._cuteOwning(address)
+
+  @staticmethod
   @overload(THIS, QByteArrayView)
   def createUuidV5(ns: QUuid, baseData: QByteArrayView) -> QUuid:
     """
@@ -426,6 +455,39 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN5QUuid12createUuidV5ES_14QByteArrayView',
         CuteMixin._valueOf(ns), CuteMixin._valueOf(baseData),
+    )
+    return QUuid._cuteOwning(address)
+
+  @staticmethod
+  @overload(THIS, str)
+  def createUuidV3(ns: QUuid, baseData: str) -> QUuid:
+    """
+    Calls Qt's 'QUuid QUuid::createUuidV3(const QUuid &ns, const QString
+    &baseData)', which takes the UTF-8 of the text. Written by hand: Qt marks
+    it 'Q_WEAK_OVERLOAD', which makes a function template of it.
+
+    Qt's own words: https://doc.qt.io/qt-6/quuid.html#createUuidV3
+
+    Parameters
+    ----------
+
+    ns : QUuid
+      Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
+
+    baseData : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QUuid
+      A new cute QUuid around the copy Qt gave back. Python owns it.
+    """
+    #  QUuid QUuid::createUuidV3<void>(const QUuid &ns, const QString
+    #      &baseData)
+    address = Rituals.callFrom(
+        'QtCore', 'ritual_ZN5QUuid12createUuidV3IvEES_RKS_RK7QString',
+        CuteMixin._valueOf(ns), baseData,
     )
     return QUuid._cuteOwning(address)
 

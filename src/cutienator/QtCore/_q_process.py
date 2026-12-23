@@ -8,8 +8,12 @@ QProcess binding of the Qt C++
 #  'setChildProcessModifier', 'started', 'stateChanged',
 #  'readyReadStandardOutput', 'readyReadStandardError', written by hand on
 #  2026-12-06, and 'childProcessModifier', written by hand on 2026-12-12, and
-#  'readData', written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'readData', written by hand on 2026-12-18, and
+#  'UnixProcessParameters.flags', 'UnixProcessParameters._getFlags',
+#  'UnixProcessParameters._setFlags', 'UnixProcessParameters.__doc__',
+#  written by hand on 2026-12-22, and 'writeData', written by hand on
+#  2026-12-22, and 'readData', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -215,8 +219,8 @@ class QProcess(QIODevice):
 
     No function of Qt's QProcess::UnixProcessParameters yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QProcess::UnixProcessParameters that Python can read are attributes, 1 in
-    all: 'lowestFileDescriptorToClose'; see the section 'NAMESPACE'.
+    QProcess::UnixProcessParameters are attributes, 2 in all: 'flags' and
+    'lowestFileDescriptorToClose'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -224,9 +228,6 @@ class QProcess(QIODevice):
     - Qt's 'QProcess::UnixProcessParameters::~UnixProcessParameters()': the
       destructor: Python removes its C++ QProcess::UnixProcessParameters by
       it, and has no other use for it.
-    - Qt's 'reads the data member UnixProcessFlags
-      QProcess::UnixProcessParameters::flags': gives the enum
-      'QProcess::UnixProcessFlag', whose class cannot be named here.
 
     What to expect
     --------------
@@ -274,6 +275,7 @@ class QProcess(QIODevice):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     lowestFileDescriptorToClose = Field()
+    flags = Field()
 
     #  Virtual Variables
 
@@ -294,9 +296,38 @@ class QProcess(QIODevice):
           'rToClose',
       )
 
+    @flags.GET
+    def _getFlags(self) -> QProcess.UnixProcessFlags:
+      """
+      Reads Qt's data member 'UnixProcessFlags
+      QProcess::UnixProcessParameters::flags'. Written by hand on
+      2026-12-22.
+      """
+      #  reads the data member UnixProcessFlags
+      #      QProcess::UnixProcessParameters::flags
+      return QProcess.UnixProcessFlags(self.uglySide.call(
+          'ritual_get_8QProcess21UnixProcessParameters5flags',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @flags.SET
+    def _setFlags(self, value: QProcess.UnixProcessFlags) -> None:
+      """
+      Writes Qt's data member 'UnixProcessFlags
+      QProcess::UnixProcessParameters::flags'. Anything but a member of
+      'QProcess.UnixProcessFlag', or a combination of them, is refused with
+      'TypeException'. Written by hand on 2026-12-22.
+      """
+      if not isinstance(value, QProcess.UnixProcessFlags):
+        raise TypeException('flags', value, QProcess.UnixProcessFlags)
+      #  writes the data member UnixProcessFlags
+      #      QProcess::UnixProcessParameters::flags
+      self.uglySide.call(
+          'ritual_set_8QProcess21UnixProcessParameters5flags', value.value,
+      )
 
     @lowestFileDescriptorToClose.SET
     def _setLowestFileDescriptorToClose(self, value: int) -> None:
@@ -1763,9 +1794,9 @@ class QProcess(QIODevice):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -1779,7 +1810,7 @@ class QProcess(QIODevice):
     """
     #  qint64 QProcess::readData(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QProcess::readData')
+    self._memoryHolds(data, maxlen, 1, 'QProcess::readData', address=False)
     ritual = 'ritual_ZN8QProcess8readDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QProcess8readDataEPcx'
@@ -1798,8 +1829,15 @@ class QProcess(QIODevice):
     data : bytes
       Passed on as Qt takes them: where the bytes begin, and how many there
       are.
+
+    Raises
+    ------
+
+    ValueError
+      The device is not open for writing; see 'QIODevice._checkOpen'.
     """
     #  qint64 QProcess::writeData(const char *data, qint64 len)
+    self._checkOpen('QProcess::writeData', 'writable')
     ritual = 'ritual_ZN8QProcess9writeDataEPKcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QProcess9writeDataEPKcx'

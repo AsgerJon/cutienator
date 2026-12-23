@@ -68,10 +68,14 @@ typedef void (*CuteQAccessibleApplicationCall16)(const void *, int, void *, int 
 #if QT_CONFIG(accessibility)
 typedef void * (*CuteQAccessibleApplicationCall17)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtGui(const void *object);
 class CuteQAccessibleApplication : public QAccessibleApplication {
 public:
   using QAccessibleApplication::QAccessibleApplication;
   void *taken[18] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQAccessibleApplication() override { cuteEndOfQtGui(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)

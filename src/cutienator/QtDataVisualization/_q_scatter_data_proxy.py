@@ -5,7 +5,10 @@ QScatterDataProxy binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qscatterdataproxy.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'resetArray', 'itemAt', 'setItem', 'setItems', 'insertItem',
+#  'insertItems', 'removeItems', written by hand on 2026-12-22, and 'array',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,7 +24,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
-  from . import QScatter3DSeries, QScatterDataItem
+  from . import QScatter3DSeries, QScatterDataArray, QScatterDataItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -211,7 +214,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  int QScatterDataProxy::itemCount() const
     return self.uglySide.call('ritual_ZNK17QScatterDataProxy9itemCountEv')
 
-  def array(self) -> Optional[int]:
+  def array(self) -> QScatterDataArray:
     """
     Calls Qt's 'const QScatterDataArray *QScatterDataProxy::array() const'.
 
@@ -220,15 +223,20 @@ class QScatterDataProxy(QAbstractDataProxy):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const QScatterDataArray *', as a number;
-      None when Qt gave back no address.
+    QScatterDataArray
+      A copy of the points, 'QList[QScatterDataItem]', which Python owns: a
+      change of it changes nothing of the graph.
     """
     #  const QScatterDataArray *QScatterDataProxy::array() const
-    return self.uglySide.call('ritual_ZNK17QScatterDataProxy5arrayEv')
+    from . import QScatterDataArray
+    held = self.uglySide.call('ritual_ZNK17QScatterDataProxy5arrayEv')
+    if held is None:
+      return QScatterDataArray()
+    return QScatterDataArray._cuteOwning(Rituals.callFrom(
+        'QtDataVisualization', 'ritual_cute_scatter_data_array_copy', held))
 
   @overload(int)
-  def itemAt(self, index: int) -> Optional[QScatterDataItem]:
+  def itemAt(self, index: int) -> QScatterDataItem:
     """
     Calls Qt's 'const QScatterDataItem *QScatterDataProxy::itemAt(int index)
     const'.
@@ -244,16 +252,24 @@ class QScatterDataProxy(QAbstractDataProxy):
     Returns
     -------
 
-    Optional[QScatterDataItem]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    QScatterDataItem
+      A copy of the point, which Python owns. Qt gives the place of the
+      point in its array, to read and not to write, which is gone once the
+      array is; a point is changed by 'setItem'.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point, where C++ reads memory that is not its own.
     """
     #  const QScatterDataItem *QScatterDataProxy::itemAt(int index) const
+    self._placeAt(index, self.itemCount())
     address = self.uglySide.call(
         'ritual_ZNK17QScatterDataProxy6itemAtEi', index,
     )
     from . import QScatterDataItem
-    return QScatterDataItem._cuteAt(address)
+    return QScatterDataItem(QScatterDataItem._cuteInside(address, self))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,9 +292,16 @@ class QScatterDataProxy(QAbstractDataProxy):
     item : QScatterDataItem
       Passed on as a value: Qt reads the C++ QScatterDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such point, where C++ writes memory that is not its own.
     """
     #  void QScatterDataProxy::setItem(int index, const QScatterDataItem
     #      &item)
+    self._placeAt(index, self.itemCount())
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy7setItemEiRK16QScatterDataItem',
         index, self._valueOf(item),
@@ -302,9 +325,17 @@ class QScatterDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    IndexError
+      The points run past the last, where C++ writes into memory that is not
+      its own.
     """
     #  void QScatterDataProxy::setItems(int index, const QScatterDataArray
     #      &items)
+    self._checkPart(index, len(items), self.itemCount())
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy8setItemsEiRK5QListI16QScatterDataItem'
         'E',
@@ -367,9 +398,12 @@ class QScatterDataProxy(QAbstractDataProxy):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(int)
+  @overload(QList[QScatterDataItem])
   @overload(NoneType)
-  def resetArray(self, newArray: Optional[int]) -> None:
+  def resetArray(
+      self,
+      newArray: Optional[QList[QScatterDataItem]],
+  ) -> None:
     """
     Calls Qt's 'void QScatterDataProxy::resetArray(QScatterDataArray
     *newArray)'.
@@ -379,16 +413,20 @@ class QScatterDataProxy(QAbstractDataProxy):
     Parameters
     ----------
 
-    newArray : Optional[int]
-      The address of a 'QScatterDataArray', which no cute class stands for,
-      as a number: an int, passed on as it is. None is passed on as no
-      address.
+    newArray : Optional[QList[QScatterDataItem]]
+      The points: a QScatterDataArray, 'QList[QScatterDataItem]', or a list
+      or tuple of QScatterDataItem, which one is made of. Qt is given a new
+      array of its own holding them, so what is handed over stays the
+      program's. None is an array with no points.
     """
     #  void QScatterDataProxy::resetArray(QScatterDataArray *newArray)
+    given = None
+    if newArray is not None:
+      given = self._giveAddress(newArray._copyToKeep())
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy10resetArrayEP5QListI16QScatterDataIte'
         'mE',
-        newArray,
+        given,
     )
 
   @overload(QScatterDataItem)
@@ -451,9 +489,17 @@ class QScatterDataProxy(QAbstractDataProxy):
     item : QScatterDataItem
       Passed on as a value: Qt reads the C++ QScatterDataItem, which stays
       Python's own.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is before the first point or after the last, where C++ writes
+      into memory that is not its own.
     """
     #  void QScatterDataProxy::insertItem(int index, const QScatterDataItem
     #      &item)
+    self._checkPart(index, 0, self.itemCount())
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy10insertItemEiRK16QScatterDataItem',
         index, self._valueOf(item),
@@ -477,9 +523,17 @@ class QScatterDataProxy(QAbstractDataProxy):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is before the first point or after the last, where C++ writes
+      into memory that is not its own.
     """
     #  void QScatterDataProxy::insertItems(int index, const QScatterDataArray
     #      &items)
+    self._checkPart(index, 0, self.itemCount())
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy11insertItemsEiRK5QListI16QScatterData'
         'ItemE',
@@ -502,8 +556,24 @@ class QScatterDataProxy(QAbstractDataProxy):
 
     removeCount : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0, where C++ writes before its points.
+
+    ValueError
+      'removeCount' is below 0.
     """
     #  void QScatterDataProxy::removeItems(int index, int removeCount)
+    if index < 0:
+      infoSpec = """There is no point %d: Qt would write before its
+      first."""
+      raise IndexError(' '.join((infoSpec % index).split()))
+    if removeCount < 0:
+      infoSpec = """Qt cannot take %d points out."""
+      raise ValueError(infoSpec % removeCount)
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy11removeItemsEii', index, removeCount,
     )

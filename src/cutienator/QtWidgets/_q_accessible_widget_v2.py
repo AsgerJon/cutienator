@@ -5,8 +5,8 @@ QAccessibleWidgetV2 binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qaccessiblewidget.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-19 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-19, and '__init__', written by hand
+#  on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -190,12 +190,10 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWidget)
-  @overload(NoneType)
   @overload(QWidget, QAccessible.Role)
-  @overload(NoneType, QAccessible.Role)
   def __init__(
       self,
-      object: Optional[QWidget],
+      object: QWidget,
       role: QAccessible.Role = QAccessible.Role.Client,
   ) -> None:
     """
@@ -209,10 +207,9 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
     Parameters
     ----------
 
-    object : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    object : QWidget
+      Passed on as the address of its C++ object. None is refused: Qt
+      reads the widget without a look.
 
     role : QAccessible.Role
       Passed on as its number. May be left out, as in Qt: it is then
@@ -227,10 +224,9 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
     ))
 
   @overload(QWidget, QAccessible.Role, str)
-  @overload(NoneType, QAccessible.Role, str)
   def __init__(
       self,
-      object: Optional[QWidget],
+      object: QWidget,
       role: QAccessible.Role,
       name: str,
   ) -> None:
@@ -246,10 +242,9 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
     Parameters
     ----------
 
-    object : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    object : QWidget
+      Passed on as the address of its C++ object. None is refused: Qt
+      reads the widget without a look.
 
     role : QAccessible.Role
       Passed on as its number.

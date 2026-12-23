@@ -494,6 +494,54 @@
     ],
     "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK10QMatrix4x4i": [
       "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi2ELi2EfEi": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi2ELi3EfEi": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi2ELi4EfEi": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi3ELi2EfEi": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi3ELi3EfEi": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi3ELi4EfEi": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi4ELi2EfEi": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi4ELi3EfEi": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi2ELi2EfEi": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi2ELi3EfEi": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi2ELi4EfEi": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi3ELi2EfEi": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi3ELi3EfEi": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi3ELi4EfEi": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi4ELi2EfEi": [
+      "nothing", "address", "chars", "address"
+    ],
+    "ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi4ELi3EfEi": [
+      "nothing", "address", "chars", "address"
     ]
   }
 }

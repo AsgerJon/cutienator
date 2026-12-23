@@ -32,8 +32,9 @@ QString binding of the Qt C++
 #  'replace', 'arg', written by hand on 2026-12-18, and 'toShort',
 #  'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong',
 #  'toULongLong', written by hand on 2026-12-18, and 'fromUtf16', 'fromUcs4',
-#  'setUtf16', written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'setUtf16', written by hand on 2026-12-18, and 'number', 'setNum', 'arg',
+#  'setRawData', 'erase', '__doc__', written by hand on 2026-12-22, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -43,7 +44,7 @@ from worktoy.core.sentinels import ARGS, THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT, char
 from ..occult import Rituals
 from . import Qt, QChar, QList, QStringList, QArrayData
 
@@ -321,6 +322,12 @@ class QString(CuteMixin, metaclass=MetaCute):
     'arg', for a number with a fraction, for text and for several texts, are
     written by hand too: 'arg(2.5, 0, 'f', 2)', 'arg('text')', 'arg('a',
     'b')'.
+  - 'erase' takes places in the text for the iterators of C++, as 'erase(1,
+    3)', written by hand; and 'setRawData' copies the letter, which Python
+    removes by itself.
+  - The letter a number with a fraction is written by, one 'char' of C++, is
+    a letter, its number or its byte: 'number(2.5, 'f', 2)' and
+    'number(2.5, 102, 2)'. Written by hand, by 'cutienator.cute.char'.
   - Qt's conversion operator 'operator std::u16string_view()', which C++
     calls by itself wherever a std::u16string_view is taken, is '__str__',
     written by hand: 'str(QString("abc"))' gives 'abc', every letter.
@@ -1281,8 +1288,12 @@ class QString(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(float)
   @overload(float, str)
-  @overload(float, str, int)
-  def number(n: float, format: str = 'g', precision: int = 6) -> str:
+  @overload(float, char, int)
+  def number(
+      n: float,
+      format: Union[str, int, bytes] = 'g',
+      precision: int = 6,
+  ) -> str:
     """
     Calls Qt's 'QString QString::number(double a0, char format, int
     precision)'.
@@ -1298,10 +1309,13 @@ class QString(CuteMixin, metaclass=MetaCute):
     n : float
       Passed on as it is.
 
-    format : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError. May be left out, as in
-      Qt: it is then 'g'.
+    format : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError. May be left out, as in Qt: it is then 'g'.
+      A number is taken only with a precision after it: without one,
+      'number(2.0, 16)' writes the whole number 2 in base 16, and C++ calls
+      it ambiguous.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.
@@ -1325,11 +1339,10 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString QString::number(double a0, char format, int precision)
     QString._digitsFor(precision, 'QString::number')
-    if len(format) != 1:
-      raise ValueError("'format' takes a 'str' of one letter.")
+    format = char.byteOf('format', format)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QString6numberEdci',
-        n, format.encode('latin-1'), precision,
+        n, format, precision,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3874,8 +3887,10 @@ class QString(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, int)
   def setRawData(self, unicode: Optional[QChar], size: int) -> str:
     """
-    Calls Qt's 'QString &QString::setRawData(const QChar *unicode, qsizetype
-    size)'.
+    Does what Qt's 'QString &QString::setRawData(const QChar *unicode,
+    qsizetype size)' does, with a copy of the letters: a QString is made of
+    them, and Qt's 'swap' puts it here in one call. Written by hand on
+    2026-12-22.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#setRawData
 
@@ -3884,26 +3899,43 @@ class QString(CuteMixin, metaclass=MetaCute):
 
     unicode : Optional[QChar]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. The text holds a copy of the letter: in C++ it reads the letter
+      where it is, and so does every copy C++ makes of the text, as the one a
+      QVariant holds, while Python removes the letter by itself.
 
     size : int
-      Passed on as it is.
+      How many letters there are: 0 or 1 of a QChar a program made.
 
     Returns
     -------
 
     str
-      The text Qt gave back, read from its own QString.
+      The text the QString holds now.
+
+    Raises
+    ------
+
+    ValueError
+      The size is below 0, or more than there are; see 'QChar._oneAt'.
+
+    MemoryError
+      The system has no room for the copy: C++ would end the program.
     """
-    #  QString &QString::setRawData(const QChar *unicode, qsizetype size)
-    #  Qt goes on reading the letter where it is.
+    if size < 0:
+      infoSpec = """A size of %d is below 0, and Qt's 'QString::setRawData'
+      reads past the letters then."""
+      raise ValueError(' '.join((infoSpec % size).split()))
     from . import QChar as letters
-    letters._oneAt(unicode, size)
-    address = self.uglySide.call(
-        'ritual_ZN7QString10setRawDataEPK5QCharx',
-        self._keptAddressOf(unicode), size,
-    )
-    return Rituals.takeText(address)
+    if letters._oneAt(unicode, size) is None:
+      #  QString &QString::setRawData(const QChar *unicode, qsizetype size)
+      return Rituals.takeText(self.uglySide.call(
+          'ritual_ZN7QString10setRawDataEPK5QCharx', None, size,
+      ))
+    self._roomFor(size, 2, 'QString::setRawData')
+    held = QString(unicode, size)
+    #  void QString::swap(QString &other)
+    self.uglySide.call('ritual_ZN7QString4swapERS_', self._valueOf(held))
+    return Rituals.takeText(self._valueOf(self))
 
   @overload(QChar, int)
   @overload(NoneType, int)
@@ -4034,11 +4066,11 @@ class QString(CuteMixin, metaclass=MetaCute):
 
   @overload(float)
   @overload(float, str)
-  @overload(float, str, int)
+  @overload(float, char, int)
   def setNum(
       self,
       n: float,
-      format: str = 'g',
+      format: Union[str, int, bytes] = 'g',
       precision: int = 6,
   ) -> str:
     """
@@ -4057,10 +4089,13 @@ class QString(CuteMixin, metaclass=MetaCute):
     n : float
       Passed on as it is.
 
-    format : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError. May be left out, as in
-      Qt: it is then 'g'.
+    format : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError. May be left out, as in Qt: it is then 'g'.
+      A number is taken only with a precision after it: without one,
+      'setNum(2.0, 16)' writes the whole number 2 in base 16, and C++ calls
+      it ambiguous.
 
     precision : int
       Passed on as it is. May be left out, as in Qt: it is then 6.
@@ -4084,11 +4119,10 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString &QString::setNum(double a0, char format, int precision)
     self._digitsFor(precision, 'QString::setNum')
-    if len(format) != 1:
-      raise ValueError("'format' takes a 'str' of one letter.")
+    format = char.byteOf('format', format)
     address = self.uglySide.call(
         'ritual_ZN7QString6setNumEdci',
-        n, format.encode('latin-1'), precision,
+        n, format, precision,
     )
     return Rituals.takeText(address)
 
@@ -6889,73 +6923,52 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  void QString::shrink_to_fit()
     self.uglySide.call('ritual_ZN7QString13shrink_to_fitEv')
 
-  @overload(QChar, QChar)
-  @overload(QChar, NoneType)
-  @overload(NoneType, QChar)
-  @overload(NoneType, NoneType)
-  def erase(
-      self,
-      first: Optional[QChar],
-      last: Optional[QChar],
-  ) -> Optional[QChar]:
+  @overload(int)
+  @overload(int, int)
+  def erase(self, first: int, last: Optional[int] = None) -> int:
     """
-    Calls Qt's 'iterator QString::erase(const_iterator first, const_iterator
-    last)'.
+    Does what Qt's 'iterator QString::erase(const_iterator it)' and 'iterator
+    QString::erase(const_iterator first, const_iterator last)' do, with
+    places in the text for the iterators of C++, which are addresses inside
+    of it: 'erase(0)' for 'erase(begin())', and 'erase(1, 3)' for the letters
+    at 1 and 2. It calls Qt's 'remove', as Qt's own lines do. Written by hand
+    on 2026-12-22: any QChar was taken here, whose address lies in no text.
 
     Qt's own words: https://doc.qt.io/qt-6/qstring.html#erase
 
     Parameters
     ----------
 
-    first : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    first : int
+      The place of the first letter to erase, 0 for the first of all.
 
-    last : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[QChar]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  iterator QString::erase(const_iterator first, const_iterator last)
-    address = self.uglySide.call(
-        'ritual_ZN7QString5eraseEPK5QCharS2_',
-        self._addressOf(first), self._addressOf(last),
-    )
-    return QChar._cuteAt(address)
-
-  @overload(QChar)
-  @overload(NoneType)
-  def erase(self, it: Optional[QChar]) -> Optional[QChar]:
-    """
-    Calls Qt's 'iterator QString::erase(const_iterator it)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstring.html#erase
-
-    Parameters
-    ----------
-
-    it : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    last : Optional[int]
+      The place after the last letter to erase, at most 'size()'. May be left
+      out: one letter is then erased.
 
     Returns
     -------
 
-    Optional[QChar]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    int
+      The place of the letter that came after what was erased, where C++
+      gives an iterator to it: 'size()' where nothing came after it.
+
+    Raises
+    ------
+
+    IndexError
+      The text has no such place, or 'last' is before 'first'.
     """
-    #  iterator QString::erase(const_iterator it)
-    address = self.uglySide.call(
-        'ritual_ZN7QString5eraseEPK5QChar', self._addressOf(it),
-    )
-    return QChar._cuteAt(address)
+    size = self.size()
+    if last is None:
+      last = self._placeAt(first, size) + 1
+    elif not 0 <= first <= last <= size:
+      infoSpec = """This 'QString' holds %d and has no piece from %d to
+      %d."""
+      info = infoSpec % (size, first, last)
+      raise IndexError(' '.join(info.split()))
+    QString.remove(self, first, last - first)
+    return first
 
   @overload(int)
   @overload(int, int)
@@ -7056,13 +7069,13 @@ class QString(CuteMixin, metaclass=MetaCute):
   @overload(float)
   @overload(float, int)
   @overload(float, int, str)
-  @overload(float, int, str, int)
-  @overload(float, int, str, int, QChar)
+  @overload(float, int, char, int)
+  @overload(float, int, char, int, QChar)
   def arg(
       self,
       a: float,
       fieldWidth: int = 0,
-      format: str = 'g',
+      format: Union[str, int, bytes] = 'g',
       precision: int = -1,
       fillChar: Optional[QChar] = None,
   ) -> str:
@@ -7085,9 +7098,11 @@ class QString(CuteMixin, metaclass=MetaCute):
       The least number of letters, filled up in front, or behind where it is
       below 0. May be left out, as in Qt: it is then 0.
 
-    format : str
+    format : Union[str, int, bytes]
       One letter, 'e', 'E', 'f', 'F', 'g' or 'G', as in Qt's
-      'QString.number'. May be left out, as in Qt: it is then 'g'.
+      'QString.number', or its number or its byte. A number is taken only
+      with a precision after it: without one it would be the base of a whole
+      number. May be left out, as in Qt: it is then 'g'.
 
     precision : int
       The number of digits, as the format counts them. May be left out, as
@@ -7117,7 +7132,8 @@ class QString(CuteMixin, metaclass=MetaCute):
       'precision' is so near the largest int that Qt's count of the digits
       overflows.
     """
-    if len(format) != 1 or format not in 'eEfFgG':
+    letter = char.byteOf('format', format)
+    if letter not in b'eEfFgG':
       infoSpec = """Qt's 'QString::arg' writes a number with a fraction in
       one of the formats 'e', 'E', 'f', 'F', 'g' and 'G', not %r."""
       raise ValueError(' '.join((infoSpec % format).split()))
@@ -7128,8 +7144,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     #      int precision, QChar fillChar) const
     return self.uglySide.call(
         'ritual_ZNK7QString3argIdLb1EEES_T_ici5QChar',
-        a, fieldWidth, format.encode('latin-1'), precision,
-        self._valueOf(fill),
+        a, fieldWidth, letter, precision, self._valueOf(fill),
     )
 
   @overload(float, int, int)

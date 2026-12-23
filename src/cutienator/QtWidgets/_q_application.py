@@ -7,8 +7,9 @@ QApplication binding of the Qt C++
 #  QtWidgets/qapplication.h, Qt 6.12.0. Changes made here are lost, save
 #  'palette', 'font', 'setActiveWindow', 'alert', written by hand on
 #  2026-12-16, and 'palette', written by hand on 2026-12-17, and
-#  '__compress_ritual__', written by hand on 2026-12-21, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__compress_ritual__', written by hand on 2026-12-21, and
+#  '_refuseMissing', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -104,6 +105,32 @@ class QApplication(QGuiApplication):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseMissing(function: str) -> None:
+    """
+    Refuses a call where there is no QApplication, as
+    'QGuiApplication._refuseMissing' does where there is no QGuiApplication:
+    for a widget, which Qt makes with no other application. Written by hand
+    on 2026-12-22 (the ledger's P215).
+
+    Parameters
+    ----------
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QApplication.
+    """
+    if isinstance(QApplication.instance(), QApplication):
+      return
+    infoSpec = """Qt's '%s' needs a QApplication, and there is none: make a
+    QApplication first."""
+    raise RuntimeError(' '.join((infoSpec % function).split()))
 
   @staticmethod
   @overload(str)

@@ -12,7 +12,7 @@ import array
 import ctypes
 from typing import TYPE_CHECKING
 
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 from ._cute_mixin import CuteMixin
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -334,7 +334,61 @@ class GlMemory(CuteMixin):
   'glVertexPointer' does as it draws, what it reads is not looked at.
   Written by hand on 2026-12-18 (the ledger's P180): GL read and wrote past
   the memory it was handed.
+
+  Every function of GL needs a QOpenGLContext current on its thread, and an
+  object that was made ready by 'initializeOpenGLFunctions' in it. Qt does
+  not look, and ended the program. What stands for the C++ object looks
+  before each call ('GlUgly'), and RuntimeError is raised, saying what is
+  missing (2026-12-22, the ledger's P207). An object a context gives goes
+  with that context, and raises RuntimeError from then on; see
+  '_cuteOfContext'.
   """
+
+  #  What stands for the C++ object, which looks whether GL can be called.
+  __ugly_class__ = GlUgly
+
+  def _callAs(self, qtClass: str, ritualName: str, *args: Any) -> Any:
+    """
+    As 'CuteMixin._callAs', by which the functions of QOpenGLFunctions run
+    their rituals, by 'GlUgly.callAt', which looks whether GL can be
+    called.
+    """
+    address = self._addressAs(qtClass)
+    return self.__ugly_side__.callAt(address, ritualName, *args)
+
+  @classmethod
+  def _cuteOfContext(cls, address: Optional[int], context: Any) -> Any:
+    """
+    Gives the cute object standing for an object of GL's functions that
+    belongs to a QOpenGLContext, which removes it as it goes. It holds the
+    cute object of the context, and is of no use once Qt has removed that.
+
+    Parameters
+    ----------
+
+    address : Optional[int]
+      What the ritual gave back: an address, or None.
+
+    context : Any
+      The cute QOpenGLContext it was asked of.
+
+    Returns
+    -------
+
+    Any
+      The cute object, or None where 'address' is None.
+    """
+    found = cls._cuteAt(address)
+    if found is None:
+      return None
+    if not isinstance(found, cls):
+      #  It was handed over before as an object of a class this one is built
+      #  on, as a QOpenGLFunctions that is a QOpenGLExtraFunctions.
+      found = cls._cuteAnew(address)
+    if found.__held_inside__ is not context:
+      found.__held_inside__ = context
+      found.uglySide.setContext(context.uglySide)
+    return found
 
   @staticmethod
   def _glInts(*pnames: int) -> list:

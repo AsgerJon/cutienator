@@ -78,6 +78,7 @@
       "nothing", "address", "int", "address"
     ],
     "ritual_ZNK16QTableWidgetItemltERKS_": ["bool", "address", "address"],
+    "ritual_own_ZNK16QTableWidgetItemltERKS_": ["bool", "address", "address"],
     "ritual_ZN16QTableWidgetItem4readER11QDataStream": [
       "nothing", "address", "address"
     ],

@@ -170,6 +170,11 @@ class _Listed(CuteMixin):
     return iter([*self._held()])
 
   @classmethod
+  def __convert_as__(cls, value: Any) -> Any:
+    """Converts nothing: takes what '__cast_as__' takes."""
+    return cls.__cast_as__(value)
+
+  @classmethod
   def __cast_as__(cls, value: Any) -> Any:
     """A new made-up list of the whole numbers of a list or tuple of
     Python; NotImplemented for anything else."""
@@ -533,8 +538,8 @@ class TestCuteCuteMixin(BaseTest):
 
   def test_bytes_kept_before_the_creation_stay(self) -> None:
     """Bytes a function of the class kept on the object before its C++
-    object was made, as 'QByteArray.setRawData' may, stay beside those
-    of the creation."""
+    object was made, as 'QByteArrayMatcher' may, stay beside those of the
+    creation."""
     early, text = b'early', b'delta'
     address = self._address()
 

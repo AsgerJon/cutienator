@@ -4,7 +4,10 @@ QQuickPaintedItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qquickpainteditem.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qquickpainteditem.h, Qt 6.12.0. Changes made here are lost, save
+#  'itemChange', written by hand on 2026-12-22, and 'updatePaintNode',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,7 +16,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SceneUgly
 from . import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -862,7 +865,7 @@ class QQuickPaintedItem(QQuickItem):
         ritual, self._addressOf(oldNode), self._addressOf(data),
     )
     from . import QSGNode
-    return QSGNode._cuteAt(address)
+    return SceneUgly.marked(QSGNode, address)
 
   def releaseResources(self) -> None:
     """
@@ -898,9 +901,19 @@ class QQuickPaintedItem(QQuickItem):
     value : QQuickItem.ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'value' holds another member than the one Qt reads for the change.
+
+    RuntimeError
+      Qt has removed the object 'value' names.
     """
     #  void QQuickPaintedItem::itemChange(ItemChange a0, const ItemChangeData
     #      &a1)
+    self._checkItemChange(change, value)
     ritual = (
         'ritual_ZN17QQuickPaintedItem10itemChangeEN10QQuickItem10ItemChange'
         'ERKNS0_14ItemChangeDataE')

@@ -39,6 +39,7 @@
     "ritual_own_ZNK18QGraphicsItemGroup10opaqueAreaEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK18QGraphicsItemGroup4typeEv": ["int", "address"]
+    "ritual_own_ZNK18QGraphicsItemGroup4typeEv": ["int", "address"],
+    "ritual_cute_scene_create_item_group": ["address", "address", "address"]
   }
 }

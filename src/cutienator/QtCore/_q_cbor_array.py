@@ -19,8 +19,9 @@ QCborArray binding of the Qt C++
 #  'Iterator.__sub__', 'Iterator.__add__', 'Iterator.__isub__',
 #  'Iterator.__iadd__', 'insert', 'extract', 'erase', 'ConstIterator',
 #  'Iterator', '__getitem__', 'ConstIterator.__getitem__',
-#  'Iterator.__getitem__', written by hand on 2026-12-18, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'Iterator.__getitem__', written by hand on 2026-12-18, and '__init__',
+#  '__setitem__', '__implicit_from__', '__doc__', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -39,7 +40,7 @@ NoneType = type(None)
 from . import QList, QStringList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, Optional
+  from typing import Iterator, Optional, Union
 
   from . import QCborValue, QCborValueConstRef, QCborValueRef, QJsonArray
   from . import QVariant
@@ -74,8 +75,9 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   'pop_front', 'pop_back', 'empty', '__add__', '__iadd__', '__lshift__',
   'fromStringList', 'fromVariantList', 'fromJsonArray', 'toVariantList',
   'toJsonArray', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  'comparesEqual_helper', 'compareThreeWay_helper'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'comparesEqual_helper', 'compareThreeWay_helper'. 'array[i] = value' is
+  written by hand. It can be made from Python, in 4 ways, of a list or a
+  tuple of values too; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,8 +88,6 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCborArray &QCborArray::operator=(QCborArray &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QCborArray::QCborArray(std::initializer_list<QCborValue> args)':
-    takes a type Python has no way to hand over yet.
   - Qt's 'QCborArray::~QCborArray()': the destructor: Python removes its C++
     QCborArray by it, and has no other use for it.
   - Qt's 'QCborValueRef QCborArray::first()': takes in Python what
@@ -1428,6 +1428,13 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCborArray'
 
+  #  What C++ makes a QCborArray of, unasked, where a QCborArray is taken: Qt
+  #  does not declare its constructor taking the values one by one
+  #  'explicit', and a list or a tuple of Python is what holds them. A call
+  #  given one where a QCborArray is taken makes one of it; see 'CuteSpace'.
+  #  Written by hand on 2026-12-22.
+  __implicit_from__ = ('list', 'tuple')
+
   #  Qt's '~QCborArray()'. Naming it makes this a value class: Python owns
   #  every C++ QCborArray behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN10QCborArrayD1Ev'
@@ -1751,6 +1758,41 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK10QCborArrayixEx', i)
     from . import QCborValue
     return QCborValue._cuteOwning(address)
+
+  @overload(int, object)
+  def __setitem__(self, i: int, value: object) -> None:
+    """
+    Puts a value in the place of the one that stands at a place, as C++
+    writes it with Qt's 'QCborValueRef QCborArray::operator[](qsizetype i)':
+    'array[0] = 5'. Written by hand on 2026-12-22.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#operator-5b-5d
+
+    Parameters
+    ----------
+
+    i : int
+      The place. A negative one is counted from the end, as in a list of
+      Python.
+
+    value : object
+      What C++ makes a QCborValue of by itself, None for null, or a dict,
+      list or tuple of such values.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place; 'append' puts a value at the end.
+
+    TypeException
+      The value is none CBOR has.
+    """
+    from . import QCborValue
+    place = self._placeFromEnd(i, self.size())
+    given = ContainerPart._valueFor(QCborValue, 'value', value)
+    QCborArray.insert(self, place, given)
+    QCborArray.removeAt(self, place + 1)
 
   def __len__(self) -> int:
     """Gives how many values it holds, as 'size()'. Written by hand."""
@@ -2304,6 +2346,39 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborArray, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborArrayC1Ev',
     ))
+
+  @overload(list)
+  @overload(tuple)
+  def __init__(self, args: Union[list, tuple]) -> None:
+    """
+    Does what Qt's 'QCborArray::QCborArray(std::initializer_list<QCborValue>
+    args)' does, 'QCborArray([1, "a", None, [2.5]])': a new QCborArray with
+    each value put in at the end, at once. Written by hand on 2026-12-22.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#QCborArray-1
+
+    Parameters
+    ----------
+
+    args : Union[list, tuple]
+      The values: what C++ makes a QCborValue of by itself, None for null,
+      and bytes, dicts, lists and tuples of such values.
+
+    Raises
+    ------
+
+    TypeException
+      One of them is no such value.
+    """
+    from . import QCborValue
+    values = [ContainerPart._valueFor(QCborValue, 'args', one)
+              for one in args]
+    #  QCborArray::QCborArray(), and what Qt's own constructor of a list does
+    self._noteCreation(QCborArray, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN10QCborArrayC1Ev',
+    ))
+    for one in values:
+      QCborArray.append(self, one)
 
   @overload(THIS)
   def __init__(self, other: QCborArray) -> None:
@@ -2912,15 +2987,27 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QCborArray::pop_front()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#pop_front
+
+    Raises
+    ------
+
+    IndexError
+      The array is empty, where Qt reads what is not there.
     """
     #  void QCborArray::pop_front()
-    self.uglySide.call('ritual_ZN10QCborArray9pop_frontEv')
+    QCborArray.removeFirst(self)
 
   def pop_back(self) -> None:
     """
     Calls Qt's 'void QCborArray::pop_back()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborarray.html#pop_back
+
+    Raises
+    ------
+
+    IndexError
+      The array is empty, where Qt reads what is not there.
     """
     #  void QCborArray::pop_back()
-    self.uglySide.call('ritual_ZN10QCborArray8pop_backEv')
+    QCborArray.removeLast(self)

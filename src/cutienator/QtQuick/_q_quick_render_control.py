@@ -5,8 +5,9 @@ QQuickRenderControl binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickrendercontrol.h, Qt 6.12.0. Changes made here are lost, save
-#  'rhi', 'commandBuffer', written by hand on 2026-12-14, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'rhi', 'commandBuffer', written by hand on 2026-12-14, and '__init__',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -371,7 +372,16 @@ class QQuickRenderControl(QObject):
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication, which Qt asks without a look.
     """
+    from ..QtGui import QGuiApplication
+    QGuiApplication._refuseMissing(
+        'QQuickRenderControl::QQuickRenderControl')
     #  QQuickRenderControl::QQuickRenderControl(QObject *parent)
     self._noteCreation(QQuickRenderControl, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickRenderControlC1EP7QObject',

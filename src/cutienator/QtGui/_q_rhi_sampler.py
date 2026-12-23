@@ -26,7 +26,9 @@ class QRhiSampler(QRhiResource):
 
   An eldritch class: a program cannot make one by calling the class. Qt
   makes them, by 'QRhi.newSampler(...)'. Python never removes the C++
-  object by itself; see 'QRhiResource'.
+  object by itself; see 'QRhiResource'. A filter, an address mode or a
+  comparison Qt has no name for is refused with 'ValueError', and so is
+  'Filter.NULL' for 'magFilter' and 'minFilter'.
 
   What exists
   -----------
@@ -159,37 +161,48 @@ class QRhiSampler(QRhiResource):
   def setMagFilter(self, f: Filter) -> None:
     """Calls Qt's 'void QRhiSampler::setMagFilter(Filter f)'."""
     #  void QRhiSampler::setMagFilter(Filter f)
-    self.uglySide.call('ritual_cute_rhi_sampler_set_mag_filter', f.value)
+    self._checkFilter('magFilter', f)
+    self.uglySide.call(
+        'ritual_cute_rhi_sampler_set_mag_filter', self._namedNumber('f', f))
 
   @overload(Filter)
   def setMinFilter(self, f: Filter) -> None:
     """Calls Qt's 'void QRhiSampler::setMinFilter(Filter f)'."""
     #  void QRhiSampler::setMinFilter(Filter f)
-    self.uglySide.call('ritual_cute_rhi_sampler_set_min_filter', f.value)
+    self._checkFilter('minFilter', f)
+    self.uglySide.call(
+        'ritual_cute_rhi_sampler_set_min_filter', self._namedNumber('f', f))
 
   @overload(Filter)
   def setMipmapMode(self, f: Filter) -> None:
     """Calls Qt's 'void QRhiSampler::setMipmapMode(Filter f)'."""
     #  void QRhiSampler::setMipmapMode(Filter f)
-    self.uglySide.call('ritual_cute_rhi_sampler_set_mipmap_mode', f.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_sampler_set_mipmap_mode', self._namedNumber('f', f))
 
   @overload(AddressMode)
   def setAddressU(self, mode: AddressMode) -> None:
     """Calls Qt's 'void QRhiSampler::setAddressU(AddressMode mode)'."""
     #  void QRhiSampler::setAddressU(AddressMode mode)
-    self.uglySide.call('ritual_cute_rhi_sampler_set_address_u', mode.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_sampler_set_address_u',
+        self._namedNumber('mode', mode))
 
   @overload(AddressMode)
   def setAddressV(self, mode: AddressMode) -> None:
     """Calls Qt's 'void QRhiSampler::setAddressV(AddressMode mode)'."""
     #  void QRhiSampler::setAddressV(AddressMode mode)
-    self.uglySide.call('ritual_cute_rhi_sampler_set_address_v', mode.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_sampler_set_address_v',
+        self._namedNumber('mode', mode))
 
   @overload(AddressMode)
   def setAddressW(self, mode: AddressMode) -> None:
     """Calls Qt's 'void QRhiSampler::setAddressW(AddressMode mode)'."""
     #  void QRhiSampler::setAddressW(AddressMode mode)
-    self.uglySide.call('ritual_cute_rhi_sampler_set_address_w', mode.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_sampler_set_address_w',
+        self._namedNumber('mode', mode))
 
   @overload(CompareOp)
   def setTextureCompareOp(self, op: CompareOp) -> None:
@@ -197,7 +210,8 @@ class QRhiSampler(QRhiResource):
     op)'."""
     #  void QRhiSampler::setTextureCompareOp(CompareOp op)
     self.uglySide.call(
-        'ritual_cute_rhi_sampler_set_texture_compare_op', op.value)
+        'ritual_cute_rhi_sampler_set_texture_compare_op',
+        self._namedNumber('op', op))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,6 +245,24 @@ class QRhiSampler(QRhiResource):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _checkFilter(name: str, filter: Filter) -> None:
+    """
+    Refuses a filter Qt has for 'mipmapMode' alone where the texture itself
+    is read by one: a backend that draws does something undefined with it.
+
+    Raises
+    ------
+
+    ValueError
+      It is 'Filter.NULL'.
+    """
+    if filter is QRhiSampler.Filter.NULL:
+      infoSpec = """'%s' is 'Filter.Nearest' or 'Filter.Linear': Qt has
+      'Filter.NULL' for 'mipmapMode' alone, where it says that no smaller
+      copies are read."""
+      raise ValueError(' '.join((infoSpec % name).split()))
+
   def create(self) -> bool:
     """
     Calls Qt's 'bool QRhiSampler::create()': makes what the sampler has
@@ -243,4 +275,5 @@ class QRhiSampler(QRhiResource):
       Whether Qt made it.
     """
     #  bool QRhiSampler::create()
-    return self.uglySide.call('ritual_cute_rhi_sampler_create')
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_sampler_create'))

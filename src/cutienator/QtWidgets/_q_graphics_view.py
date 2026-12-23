@@ -5,11 +5,11 @@ QGraphicsView binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsview.h, Qt 6.12.0. Changes made here are lost, save
-#  'drawItems', written by hand on 2026-12-18 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'drawItems', written by hand on 2026-12-18, and '__virtual_functions__',
+#  '__virtual_turns__', 'drawItems', written by hand on 2026-12-22, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -22,7 +22,7 @@ from ..QtGui import QPainter
 from . import QAbstractScrollArea, QGraphicsScene, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Sequence, Union
 
   from ..QtCore import QEvent, QMetaObject, QPoint, QPointF, QRect, QRectF
   from ..QtCore import QSize, QVariant
@@ -298,10 +298,14 @@ class QGraphicsView(QAbstractScrollArea):
                ('address', 'address', 'QtGui:QPainter'),
                ('int', 'number', ''),
                ('address', 'memory', ''),
-               ('address', 'address', 'QtWidgets:QStyleOptionGraphicsItem'),
+               ('address', 'memory', ''),
            )),
       ),
   }
+
+  #  Qt hands 'drawItems' two arrays by their addresses. This makes lists of
+  #  them before the function a program wrote is called.
+  __virtual_turns__ = {'drawItems': '_cuteHandItems'}
 
   #  Fallback Variables
 
@@ -2972,16 +2976,14 @@ class QGraphicsView(QAbstractScrollArea):
           'ritual_own_ZN13QGraphicsView14drawForegroundEP8QPainterRK6QRectF')
     self.uglySide.call(ritual, self._addressOf(painter), self._valueOf(rect))
 
-  @overload(QPainter, int, object, QStyleOptionGraphicsItem)
-  @overload(QPainter, int, object, NoneType)
-  @overload(NoneType, int, object, QStyleOptionGraphicsItem)
-  @overload(NoneType, int, object, NoneType)
+  @overload(QPainter, int, object, object)
   def drawItems(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       numItems: int,
-      items: object,
-      options: Optional[QStyleOptionGraphicsItem],
+      items: Sequence[QGraphicsItem],
+      options: Union[
+          Sequence[QStyleOptionGraphicsItem], QStyleOptionGraphicsItem],
   ) -> None:
     """
     Calls Qt's 'void QGraphicsView::drawItems(QPainter *painter, int
@@ -2993,40 +2995,35 @@ class QGraphicsView(QAbstractScrollArea):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     numItems : int
-      Passed on as it is.
+      How many there are: Qt reads so many items and options without a look,
+      so more than the lists have are refused.
 
-    items : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array, of at least 'numItems'
-      addresses of items: Qt reads so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. A list or tuple
-      of numbers is made into numbers as C has them for the call. An int is
-      taken as an address and passed on as it is, as in C++. None is refused.
+    items : Sequence[QGraphicsItem]
+      The items, as an override of this function is handed them: a list, a
+      tuple, or a QList, as 'scene.items()' gives. Qt is handed their
+      addresses, one after the other.
 
-    options : Optional[QStyleOptionGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    options : Union[Sequence[QStyleOptionGraphicsItem], \
+        QStyleOptionGraphicsItem]
+      An option for each item, or the one alone where there is one item. Qt
+      is handed copies, one after the other.
 
     Raises
     ------
 
+    TypeException
+      Something in 'items' is no QGraphicsItem, or something in 'options' no
+      QStyleOptionGraphicsItem.
+
     ValueError
-      The memory of 'items' holds fewer addresses than 'numItems', or
-      'numItems' is above 1 where 'options' is one a program made, or None is
-      given for either: Qt reads so many there.
+      There are fewer items or options than 'numItems'.
     """
     #  void QGraphicsView::drawItems(QPainter *painter, int numItems,
     #      QGraphicsItem **items, const QStyleOptionGraphicsItem *options)
-    items = self._memoryOf(items, ctypes.c_void_p, True)
-    self._memoryHolds(
-        items, numItems, ctypes.sizeof(ctypes.c_void_p),
-        'QGraphicsView::drawItems')
-    self._oneThere(options, numItems, 'QGraphicsView::drawItems')
     ritual = (
         'ritual_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsItemPK2'
         '4QStyleOptionGraphicsItem')
@@ -3034,11 +3031,23 @@ class QGraphicsView(QAbstractScrollArea):
       ritual = (
           'ritual_own_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsI'
           'temPK24QStyleOptionGraphicsItem')
-    self.uglySide.call(
-        ritual,
-        self._addressOf(painter), numItems, items[0],
-        self._addressOf(options),
-    )
+    QGraphicsScene._cuteLayItems(
+        'QGraphicsView::drawItems', numItems, items, options,
+        lambda *laid: self.uglySide.call(
+            ritual, self._addressOf(painter), numItems, *laid))
+
+  def _cuteHandItems(
+      self,
+      painter: QPainter,
+      numItems: int,
+      items: int,
+      options: int,
+  ) -> None:
+    """Called by Qt in the place of the 'drawItems' a program wrote, which it
+    calls with lists in the place of the two arrays; see
+    '__virtual_turns__'."""
+    self.drawItems(painter, numItems, *QGraphicsScene._cuteItemsAt(
+        numItems, items, options))
 
 
 #  Qt's 'QList<QGraphicsView *>': the list of QGraphicsView, which

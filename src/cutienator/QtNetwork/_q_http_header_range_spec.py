@@ -4,7 +4,9 @@ QHttpHeaderRangeSpec binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', '_setStart', '_setEnd', '_writeEdge', '__doc__', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -13,6 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -26,6 +29,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDebug = WAIT['QDebug']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
@@ -42,7 +49,7 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHttpHeaderRangeSpec that has a ritual and that
   Python can call so far, 4 names in all: 'isValid', '__rlshift__', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'. The data
+  '__ne__'. It can be made from Python, in 3 ways; see '__init__'. The data
   members of Qt's QHttpHeaderRangeSpec that Python can read are attributes, 2
   in all: 'start', 'end'; see the section 'NAMESPACE'.
 
@@ -52,12 +59,6 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpHeaderRangeSpec::~QHttpHeaderRangeSpec()': the destructor:
     Python removes its C++ QHttpHeaderRangeSpec by it, and has no other use
     for it.
-  - Qt's 'writes the data member std::optional<qint64>
-    QHttpHeaderRangeSpec::start': a data member of a type Python has no way
-    to hand over yet.
-  - Qt's 'writes the data member std::optional<qint64>
-    QHttpHeaderRangeSpec::end': a data member of a type Python has no way to
-    hand over yet.
 
   What to expect
   --------------
@@ -148,6 +149,60 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @start.SET
+  def _setStart(self, value: Optional[int]) -> None:
+    """
+    Writes Qt's data member 'std::optional<qint64>
+    QHttpHeaderRangeSpec::start': an int, or None for none. Written by hand;
+    see '_writeEdge'.
+    """
+    self._writeEdge('start', value)
+
+  @end.SET
+  def _setEnd(self, value: Optional[int]) -> None:
+    """
+    Writes Qt's data member 'std::optional<qint64>
+    QHttpHeaderRangeSpec::end': an int, or None for none. Written by hand;
+    see '_writeEdge'.
+    """
+    self._writeEdge('end', value)
+
+  def _writeEdge(self, name: str, value: Optional[int]) -> None:
+    """
+    Writes 'start' or 'end', each a 'std::optional<qint64>' of C++. Written
+    by hand.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the data member.
+
+    value : Optional[int]
+      The number, or None for none.
+
+    Raises
+    ------
+
+    TypeException
+      'value' is neither None nor a whole number.
+
+    OverflowError
+      C++ cannot hold the number in the 64 bits of its 'qint64'.
+    """
+    place = None
+    if value is not None:
+      if not isinstance(value, int):
+        raise TypeException(name, value, int, NoneType)
+      self._checkWhole(ctypes.c_longlong, value, "'%s' is" % name)
+      place = ctypes.c_longlong(value)
+    #  writes the data member std::optional<qint64>
+    #      QHttpHeaderRangeSpec::start or QHttpHeaderRangeSpec::end
+    self.uglySide.call(
+        'ritual_set_20QHttpHeaderRangeSpec%d%s' % (len(name), name),
+        None if place is None else ctypes.addressof(place),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,6 +345,47 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpHeaderRangeSpec, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN20QHttpHeaderRangeSpecC1Ev',
     ))
+
+  @overload(int)
+  @overload(NoneType)
+  @overload(int, int)
+  @overload(int, NoneType)
+  @overload(NoneType, int)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      start: Optional[int],
+      end: Optional[int] = None,
+  ) -> None:
+    """
+    Makes a range with its two numbers, as C++'s 'QHttpHeaderRangeSpec{0,
+    499}' does: from the byte 'start' to the byte 'end', that one too.
+    Written by hand.
+
+    Parameters
+    ----------
+
+    start : Optional[int]
+      The first byte, or None for the last 'end' bytes.
+
+    end : Optional[int]
+      The last byte. None, as when it is left out, is to the end.
+
+    Raises
+    ------
+
+    TypeException
+      One of them is neither a whole number nor None.
+
+    OverflowError
+      C++ cannot hold one of them in the 64 bits of its 'qint64'.
+    """
+    #  QHttpHeaderRangeSpec{start, end}
+    self._noteCreation(QHttpHeaderRangeSpec, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN20QHttpHeaderRangeSpecC1Ev',
+    ))
+    self._writeEdge('start', start)
+    self._writeEdge('end', end)
 
   @overload(THIS)
   def __init__(self, other: QHttpHeaderRangeSpec) -> None:

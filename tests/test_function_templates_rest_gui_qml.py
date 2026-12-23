@@ -290,16 +290,17 @@ class TestFunctionTemplatesRestGuiQml(BaseTest):
 
   def test_what_stays_a_stub(self) -> None:
     """Where cutienator has no form of the type Qt gives or takes, the
-    function still says so: a QGenericMatrix of other sizes than 3 by 3,
-    which 'toGenericMatrix' gives, and QJSList, which the iterators of
-    QtQml take. 'toGenericMatrix(3, 3)' gives a QMatrix3x3, which has a
-    cute class since 2026-12-07."""
+    function still says so: a QGenericMatrix of a size Qt has no name for,
+    as 4 by 4, which 'toGenericMatrix' gives, and QJSList, which the
+    iterators of QtQml take. 'toGenericMatrix(3, 3)' gives a QMatrix3x3,
+    which has a cute class since 2026-12-07, and the seven others Qt names
+    since 2026-12-22."""
     from cutienator.QtGui import QMatrix3x3, QMatrix4x4
     from cutienator.QtQml import QJSListForInIterator, QJSListForOfIterator
     corner = QMatrix4x4().toGenericMatrix(3, 3)
     self.assertIsInstance(corner, QMatrix3x3)
     self.assertTrue(corner.isIdentity())
-    for columns, rows in ((2, 3), (2, 2), (4, 4)):
+    for columns, rows in ((1, 3), (2, 5), (4, 4)):
       with self.assertRaises(NotImplementedError) as caught:
         QMatrix4x4().toGenericMatrix(columns, rows)
       self.assertIn('has no cute class yet', str(caught.exception))

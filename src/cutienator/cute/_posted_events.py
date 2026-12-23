@@ -59,10 +59,18 @@ class PostedEvents:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  def _eventSide(event: Any) -> Any:
+    """Gives what has the C++ event of an event of the program: itself, but
+    for one of a class built on another class of Qt beside; see
+    'CuteHalves'."""
+    from ..QtCore import QEvent
+    return event._halfOn(QEvent)
+
+  @staticmethod
   def _findQtClass(event: Any) -> type:
     """Gives the cute class of Qt an event is of, or that its class of the
     program is built on."""
-    for one in type(event).__mro__:
+    for one in event._mainOrder():
       if '__qt_class__' in vars(one):
         return one
     raise TypeError("'%s' is no event of Qt" % type(event).__name__)
@@ -190,6 +198,7 @@ class PostedEvents:
       event without looking whether there is one."""
       raise TypeError(' '.join((infoSpec % name).split()))
     cls.settle()
+    whole, event = event, cls._eventSide(event)
     EventClasses.refuse(event, posted=True)
     event._lookBeforeHanding()
     qtClass = cls._findQtClass(event)
@@ -198,7 +207,7 @@ class PostedEvents:
     if ritual is not None:
       key = next(cls.__next_keys__)
       note = cls._getNoteAddress()
-      cls.__standing__[key] = qtClass if type(event) is qtClass else event
+      cls.__standing__[key] = qtClass if type(whole) is qtClass else whole
       copied = None
       try:
         copied = Rituals.callFrom(
@@ -213,13 +222,13 @@ class PostedEvents:
       infoSpec = """'%s' was given a %s that is Qt's own, and of a class Qt
       copies no event of: Qt would delete it twice. Make a new event and
       hand over that."""
-      info = infoSpec % (name, type(event).__name__)
+      info = infoSpec % (name, type(whole).__name__)
       raise ValueError(' '.join(info.split()))
-    if type(event) is not qtClass:
+    if type(whole) is not qtClass:
       infoSpec = """'%s' was given a '%s', a class of the program built on
       %s, and Qt copies no event of that class, so what the event holds in
       Python cannot go with it. Build the class on 'QEvent'."""
-      info = infoSpec % (name, type(event).__name__, qtClass.__name__)
+      info = infoSpec % (name, type(whole).__name__, qtClass.__name__)
       raise TypeError(' '.join(info.split()))
     event.uglySide.disown()
     event._endLoan(
@@ -258,7 +267,8 @@ class PostedEvents:
     event = cls.findEvent(address)
     if not isinstance(event, wanted):
       return None
-    cls._assign(event, event.uglySide.getAddress(), address)
+    side = cls._eventSide(event)
+    cls._assign(side, side.uglySide.getAddress(), address)
     if lentSides is not None:
       lentSides.append(functools.partial(cls._giveBack, event, address))
     return event
@@ -269,7 +279,8 @@ class PostedEvents:
     event is, unless Qt deleted the copy meanwhile, as 'compressEvent'
     does."""
     if cls.findEvent(address) is event:
-      cls._assign(event, address, event.uglySide.getAddress())
+      side = cls._eventSide(event)
+      cls._assign(side, address, side.uglySide.getAddress())
 
   @classmethod
   def _assign(cls, event: Any, to: int, other: int) -> None:

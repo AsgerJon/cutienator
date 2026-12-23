@@ -316,6 +316,9 @@
     "ritual_map_meta_type_QMap_int_QImage": ["address"],
     "ritual_map_meta_association_QMap_int_QImage": ["address"],
     "ritual_cute_image_set_drop": ["nothing", "address"],
-    "ritual_cute_image_cleanup": ["address"]
+    "ritual_cute_image_cleanup": ["address"],
+    "ritual_cute_image_share_pixels": ["address", "address", "bool"],
+    "ritual_cute_image_drop_pixels": ["nothing", "address"],
+    "ritual_cute_image_memory_number": ["long long", "address"]
   }
 }

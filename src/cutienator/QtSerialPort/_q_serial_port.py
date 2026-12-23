@@ -8,7 +8,9 @@ QSerialPort binding of the Qt C++
 #  'bindableDataBits', 'bindableError', 'bindableFlowControl',
 #  'bindableIsBreakEnabled', 'bindableParity', 'bindableStopBits', written by
 #  hand on 2026-12-04, and 'readData', 'readLineData', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and 'writeData', written by hand on 2026-12-22, and
+#  'readData', 'readLineData', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1262,9 +1264,9 @@ class QSerialPort(QIODevice):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxSize' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxSize' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxSize' is above 0.
 
     maxSize : int
       Passed on as it is.
@@ -1278,7 +1280,8 @@ class QSerialPort(QIODevice):
     """
     #  qint64 QSerialPort::readData(char *data, qint64 maxSize)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxSize, 1, 'QSerialPort::readData')
+    self._memoryHolds(
+        data, maxSize, 1, 'QSerialPort::readData', address=False)
     ritual = 'ritual_ZN11QSerialPort8readDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QSerialPort8readDataEPcx'
@@ -1299,9 +1302,9 @@ class QSerialPort(QIODevice):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxSize' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxSize' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxSize' is above 0.
 
     maxSize : int
       Passed on as it is.
@@ -1315,7 +1318,8 @@ class QSerialPort(QIODevice):
     """
     #  qint64 QSerialPort::readLineData(char *data, qint64 maxSize)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxSize, 1, 'QSerialPort::readLineData')
+    self._memoryHolds(
+        data, maxSize, 1, 'QSerialPort::readLineData', address=False)
     ritual = 'ritual_ZN11QSerialPort12readLineDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QSerialPort12readLineDataEPcx'
@@ -1335,8 +1339,15 @@ class QSerialPort(QIODevice):
     data : bytes
       Passed on as Qt takes them: where the bytes begin, and how many there
       are.
+
+    Raises
+    ------
+
+    ValueError
+      The device is not open for writing; see 'QIODevice._checkOpen'.
     """
     #  qint64 QSerialPort::writeData(const char *data, qint64 maxSize)
+    self._checkOpen('QSerialPort::writeData', 'writable')
     ritual = 'ritual_ZN11QSerialPort9writeDataEPKcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QSerialPort9writeDataEPKcx'

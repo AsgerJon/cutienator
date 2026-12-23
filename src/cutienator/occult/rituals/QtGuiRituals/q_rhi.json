@@ -1,7 +1,8 @@
 {
   "about": [
     "Written by hand on 2026-12-14: the sigils of the rituals of QRhi,",
-    "an eldritch class; see the ritual file."
+    "an eldritch class; see the ritual file. The end of a QRhi was written",
+    "by hand on 2026-12-22."
   ],
   "sigils": {
     "ritual_cute_rhi_create": [
@@ -58,14 +59,15 @@
       "address", "address", "int", "int", "int", "int", "int", "int"
     ],
     "ritual_cute_rhi_supported_shading_rates": ["address", "address", "int"],
+    "ritual_cute_rhi_watch": ["bool", "address", "address", "bool"],
     "ritual_cute_rhi_add_cleanup_callback": [
-      "nothing", "address", "address", "address", "address"
+      "bool", "address", "address", "address", "address"
     ],
     "ritual_cute_rhi_add_keyed_cleanup_callback": [
-      "nothing", "address", "address", "address", "address", "address"
+      "bool", "address", "address", "address", "address", "address"
     ],
     "ritual_cute_rhi_remove_cleanup_callback": [
-      "nothing", "address", "address"
+      "bool", "address", "address"
     ],
     "ritual_cute_rhi_new_render_buffer": [
       "address", "address", "int", "address", "int", "int", "int"

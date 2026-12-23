@@ -4,7 +4,10 @@ QMediaTimeRange binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qmediatimerange.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qmediatimerange.h, Qt 6.12.0. Changes made here are lost,
+#  save '__add__', '__radd__', '__sub__', '__rsub__', written by hand on
+#  2026-12-22, and '__doc__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -63,6 +66,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMediaTimeRange back gives a copy the ritual made for
     Python, in a new cute QMediaTimeRange.
+  - '+' and '-' of two of them, or of one and an Interval, are written by
+    hand, as Qt's header writes them outside of the class.
   """
 
   #  The classes Qt writes inside QMediaTimeRange, each a class in here as in
@@ -650,6 +655,126 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
 
   @overload.fallback
   def __isub__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(THIS)
+  def __add__(self, other: QMediaTimeRange) -> QMediaTimeRange:
+    """
+    Gives what Qt's 'QMediaTimeRange operator+(const QMediaTimeRange &r1,
+    const QMediaTimeRange &r2)' gives, every time of both: a copy with '+='
+    of the other, as Qt's own line has it. Written by hand on 2026-12-22, on
+    no ritual of its own. An Interval is made a QMediaTimeRange first, as in
+    C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediatimerange.html#operator-2b
+
+    Parameters
+    ----------
+
+    other : QMediaTimeRange
+      The other times.
+
+    Returns
+    -------
+
+    QMediaTimeRange
+      New times. Python owns them, and neither side is changed.
+    """
+    made = QMediaTimeRange(self)
+    made += other
+    return made
+
+  @overload.fallback
+  def __add__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(Interval)
+  def __radd__(self, other: Interval) -> QMediaTimeRange:
+    """
+    The same with an Interval on the left, which C++ makes a QMediaTimeRange
+    of; see '__add__'.
+
+    Parameters
+    ----------
+
+    other : Interval
+      What stands on the left.
+    """
+    return QMediaTimeRange(other) + self
+
+  @overload.fallback
+  def __radd__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(THIS)
+  def __sub__(self, other: QMediaTimeRange) -> QMediaTimeRange:
+    """
+    Gives what Qt's 'QMediaTimeRange operator-(const QMediaTimeRange &r1,
+    const QMediaTimeRange &r2)' gives, every time of this one that is not in
+    the other: a copy with '-=' of the other, as Qt's own line has it.
+    Written by hand on 2026-12-22, on no ritual of its own. An Interval is
+    made a QMediaTimeRange first, as in C++.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediatimerange.html#operator-2d
+
+    Parameters
+    ----------
+
+    other : QMediaTimeRange
+      The other times.
+
+    Returns
+    -------
+
+    QMediaTimeRange
+      New times. Python owns them, and neither side is changed.
+    """
+    made = QMediaTimeRange(self)
+    made -= other
+    return made
+
+  @overload.fallback
+  def __sub__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(Interval)
+  def __rsub__(self, other: Interval) -> QMediaTimeRange:
+    """
+    The same with an Interval on the left, which C++ makes a QMediaTimeRange
+    of; see '__sub__'.
+
+    Parameters
+    ----------
+
+    other : Interval
+      What stands on the left.
+    """
+    return QMediaTimeRange(other) - self
+
+  @overload.fallback
+  def __rsub__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the

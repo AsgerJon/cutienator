@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCanvasPainter/qcanvasoffscreencanvas.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "here are lost. Edited by hand on 2026-12-22: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN22QCanvasOffscreenCanvasC1Ev": ["address"],
@@ -34,6 +34,7 @@
       "bool", "address", "address"
     ],
     "ritual_meta_type_QCanvasOffscreenCanvas": ["address"],
-    "ritual_method_list_QCanvasOffscreenCanvas": ["address"]
+    "ritual_method_list_QCanvasOffscreenCanvas": ["address"],
+    "ritual_cute_canvas_offscreen_canvas_texture": ["address", "address"]
   }
 }

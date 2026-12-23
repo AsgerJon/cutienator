@@ -7,11 +7,18 @@ QQuickItem binding of the Qt C++
 #  QtQuick/qquickitem.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY', written by
 #  hand on 2026-12-04, and 'transform', written by hand on 2026-12-07, and
-#  '__init__', written by hand on 2026-12-19, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-19, and 'ItemChangeData',
+#  'itemChange', '_handItemChange', '_checkItemChange', '_startStanding',
+#  '__change_members__', '__virtual_turns__', written by hand on 2026-12-22,
+#  and 'UpdatePaintNodeData.transformNode', '_handPaintNode',
+#  'updatePaintNode', written by hand on 2026-12-22, and
+#  'UpdatePaintNodeData._cuteEndCall', written by hand on 2026-12-22, and
+#  'UpdatePaintNodeData.__init__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -20,13 +27,14 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..cute import CuteMixin, CuteFlags, CuteNum, CuteUnion
+from ..cute import MetaCute, WAIT
+from ..occult import Rituals, SceneUgly
 from ..QtCore import Qt, QList, QObject, QHash, QSet
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject, QPointF, QRectF, QSize, QSizeF
   from ..QtCore import QBindable, QVariant
@@ -234,7 +242,7 @@ class QQuickItem(QObject, QQmlParserStatus):
 
   #  The classes Qt writes inside QQuickItem, each a class in here as in C++.
 
-  class ItemChangeData(CuteMixin, metaclass=MetaCute):
+  class ItemChangeData(CuteUnion, metaclass=MetaCute):
     """
     The cute side of Qt's QQuickItem::ItemChangeData: a plain Python object
     standing in front of one C++ QQuickItem::ItemChangeData.
@@ -251,6 +259,8 @@ class QQuickItem(QObject, QQmlParserStatus):
     Python, in 5 ways; see '__init__'. The data members of Qt's
     QQuickItem::ItemChangeData that Python can read are attributes, 4 in all:
     'item', 'window', 'realValue', 'boolValue'; see the section 'NAMESPACE'.
+    C++ keeps them in one place, so it holds one of them, the one written
+    last, and reading another one raises ValueError; see 'CuteUnion'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -309,6 +319,8 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  Fallback Variables
 
     #  Private Variables
+    #  The members that hold the address of an object; see 'CuteUnion'.
+    __object_members__ = ('item', 'window')
 
     #  Public Variables
     #  The data members of Qt's QQuickItem::ItemChangeData, each read and
@@ -337,7 +349,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       address = self.uglySide.call(
           'ritual_get_10QQuickItem14ItemChangeData4item',
       )
-      return QQuickItem._cuteAt(address)
+      return self._objectIn('item', QQuickItem, address)
 
     @window.GET
     def _getWindow(self) -> Optional[QQuickWindow]:
@@ -351,7 +363,7 @@ class QQuickItem(QObject, QQmlParserStatus):
           'ritual_get_10QQuickItem14ItemChangeData6window',
       )
       from . import QQuickWindow
-      return QQuickWindow._cuteAt(address)
+      return self._objectIn('window', QQuickWindow, address)
 
     @realValue.GET
     def _getRealValue(self) -> float:
@@ -359,6 +371,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       Reads Qt's data member 'qreal QQuickItem::ItemChangeData::realValue'.
       """
       #  reads the data member qreal QQuickItem::ItemChangeData::realValue
+      self._checkMember('realValue')
       return self.uglySide.call(
           'ritual_get_10QQuickItem14ItemChangeData9realValue',
       )
@@ -369,6 +382,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       Reads Qt's data member 'bool QQuickItem::ItemChangeData::boolValue'.
       """
       #  reads the data member bool QQuickItem::ItemChangeData::boolValue
+      self._checkMember('boolValue')
       return self.uglySide.call(
           'ritual_get_10QQuickItem14ItemChangeData9boolValue',
       )
@@ -391,6 +405,7 @@ class QQuickItem(QObject, QQmlParserStatus):
           'ritual_set_10QQuickItem14ItemChangeData4item',
           self._addressOf(value),
       )
+      self._noteMember('item', value)
 
     @window.SET
     def _setWindow(self, value: QQuickWindow) -> None:
@@ -408,6 +423,7 @@ class QQuickItem(QObject, QQmlParserStatus):
           'ritual_set_10QQuickItem14ItemChangeData6window',
           self._addressOf(value),
       )
+      self._noteMember('window', value)
 
     @realValue.SET
     def _setRealValue(self, value: float) -> None:
@@ -421,6 +437,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       self.uglySide.call(
           'ritual_set_10QQuickItem14ItemChangeData9realValue', value,
       )
+      self._noteMember('realValue')
 
     @boolValue.SET
     def _setBoolValue(self, value: bool) -> None:
@@ -434,6 +451,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       self.uglySide.call(
           'ritual_set_10QQuickItem14ItemChangeData9boolValue', value,
       )
+      self._noteMember('boolValue')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,6 +501,7 @@ class QQuickItem(QObject, QQmlParserStatus):
           self._madeOnAddress(v),
       ))
       self._getUglySide()
+      self._noteMember('item', v)
 
     @overload(QQuickWindow)
     def __init__(self, v: Optional[QQuickWindow]) -> None:
@@ -508,6 +527,7 @@ class QQuickItem(QObject, QQmlParserStatus):
           self._madeOnAddress(v),
       ))
       self._getUglySide()
+      self._noteMember('window', v)
 
     @overload(float)
     def __init__(self, v: float) -> None:
@@ -529,6 +549,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1Ed', v,
       ))
+      self._noteMember('realValue')
 
     @overload(bool)
     def __init__(self, v: bool) -> None:
@@ -550,6 +571,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1Eb', v,
       ))
+      self._noteMember('boolValue')
 
     @overload(THIS)
     def __init__(self, other: QQuickItem.ItemChangeData) -> None:
@@ -575,6 +597,7 @@ class QQuickItem(QObject, QQmlParserStatus):
           self._valueOf(other),
       ))
       self._getUglySide()
+      self._noteCopied(other)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -672,6 +695,13 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  refused.
     transformNode = Field()
 
+    #  What 'transformNode' gave last; see '_cuteEndCall'.
+    __transform_read__ = None
+
+    #  Of a copy, what Qt lent 'updatePaintNode' and it was made of, itself
+    #  or by copies between: its transform node is known no longer.
+    __copy_of__ = None
+
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -683,6 +713,13 @@ class QQuickItem(QObject, QQmlParserStatus):
       """
       Reads Qt's data member 'QSGTransformNode *
       QQuickItem::UpdatePaintNodeData::transformNode'.
+
+      Raises
+      ------
+
+      RuntimeError
+        This is a copy a program made of what Qt lent 'updatePaintNode', that
+        call has ended, and nothing tells whether the node is still there.
       """
       #  reads the data member QSGTransformNode *
       #      QQuickItem::UpdatePaintNodeData::transformNode
@@ -690,7 +727,20 @@ class QQuickItem(QObject, QQmlParserStatus):
           'ritual_get_10QQuickItem19UpdatePaintNodeData13transformNode',
       )
       from . import QSGTransformNode
-      return QSGTransformNode._cuteAt(address)
+      if address is None:
+        return None
+      #  Known for the call of Qt, and after it as long as it is above the
+      #  node given; see '_cuteEndCall'.
+      given = SceneUgly.lent(QSGTransformNode, address)
+      lent = self if self.__copy_of__ is None else self.__copy_of__
+      if given.uglySide.isLoose():
+        if lent.uglySide.isEmptied():
+          infoSpec = """Qt lent the transform node of this copy to
+          'updatePaintNode' for that call alone, which has ended."""
+          given._endLoan('it was read after the call it was lent for')
+          raise RuntimeError(' '.join(infoSpec.split()))
+        lent.__transform_read__ = given
+      return given
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -734,6 +784,23 @@ class QQuickItem(QObject, QQmlParserStatus):
       """As '__copy__': C++ copies a QQuickItem::UpdatePaintNodeData whole."""
       return QQuickItem.UpdatePaintNodeData(self)
 
+    def _cuteEndCall(self, node: Any) -> None:
+      """
+      Ends the use of this object as the call of 'updatePaintNode' Qt lent it
+      for has ended. The transform node read of it goes on being known where
+      the node the program gave tells of its end: it is above that. Written
+      by hand on 2026-12-22.
+      """
+      above, self.__transform_read__ = self.__transform_read__, None
+      reason = "Qt lent it to 'updatePaintNode' for that call alone"
+      if above is not None and above.uglySide.isLoose():
+        from . import QSGNode
+        if isinstance(node, QSGNode) and node.uglySide.isTold():
+          above.uglySide.reachThrough(node, 'above')
+        else:
+          above._endLoan(reason)
+      self._endLoan(reason)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,6 +831,7 @@ class QQuickItem(QObject, QQmlParserStatus):
               self._valueOf(other),
           ))
       self._getUglySide()
+      self.__copy_of__ = other.__copy_of__ or other
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1094,9 +1162,34 @@ class QQuickItem(QObject, QQmlParserStatus):
       ),
   }
 
+  #  What Qt calls in the place of a function a class of a program writes:
+  #  '_handItemChange' says which member of its data Qt wrote, and
+  #  '_handPaintNode' ends the use of what Qt lends for the call, and has the
+  #  node go that another one takes the place of.
+  __virtual_turns__ = {
+      'itemChange': '_handItemChange',
+      'updatePaintNode': '_handPaintNode',
+  }
+
   #  Fallback Variables
 
   #  Private Variables
+  #  The member of ItemChangeData Qt writes for each change.
+  __change_members__ = {
+      'ItemChildAddedChange': 'item',
+      'ItemChildRemovedChange': 'item',
+      'ItemSceneChange': 'window',
+      'ItemVisibleHasChanged': 'boolValue',
+      'ItemParentHasChanged': 'item',
+      'ItemOpacityHasChanged': 'realValue',
+      'ItemActiveFocusHasChanged': 'boolValue',
+      'ItemRotationHasChanged': 'realValue',
+      'ItemAntialiasingHasChanged': 'boolValue',
+      'ItemDevicePixelRatioHasChanged': 'realValue',
+      'ItemEnabledHasChanged': 'boolValue',
+      'ItemScaleHasChanged': 'realValue',
+      'ItemTransformHasChanged': 'item',
+  }
 
   #  Public Variables
 
@@ -3222,6 +3315,119 @@ class QQuickItem(QObject, QQmlParserStatus):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _startStanding(self) -> None:
+    """
+    As a cute object first stands for a View3D of Qt Quick 3D, notes the
+    View3D: its list 'extensions' keeps addresses, and an object of the
+    program leaves that list as it goes, also where the View3D is in no
+    window; see 'QQuick3DObject._createUglySide'. Written by hand on
+    2026-12-22.
+    """
+    super()._startStanding()
+    if not self.inherits('QQuick3DViewport'):
+      return
+    #  Where cutienator has no target file for QtQuick3D, the program has no
+    #  object to put into the list.
+    if os.path.isfile(Rituals.getTargetFile('QtQuick3D')):
+      Rituals.callFrom(
+          'QtQuick3D', 'ritual_cute_scene_view_note', self._valueOf(self))
+
+  def _handItemChange(
+      self,
+      change: QQuickItem.ItemChange,
+      data: QQuickItem.ItemChangeData,
+  ) -> None:
+    """
+    What Qt calls where a class of a program writes 'itemChange': runs that,
+    with 'data' knowing which of its members Qt wrote. Written by hand on
+    2026-12-22.
+    """
+    data._startCall(self.__change_members__.get(change.name, None))
+    try:
+      self.itemChange(change, data)
+    finally:
+      data._endCall()
+
+  def _handPaintNode(
+      self,
+      oldNode: Optional[QSGNode],
+      data: Optional[UpdatePaintNodeData],
+  ) -> Optional[QSGNode]:
+    """
+    What Qt calls where a class of a program writes 'updatePaintNode': runs
+    that, and ends the use of 'data', which Qt lends for the call. Where the
+    program gives another node than the last one, or None, and has left the
+    last one where it was, that is removed: C++ writes 'delete oldNode'
+    there, which Python has no word for, and Qt would go on drawing it.
+    Written by hand on 2026-12-22.
+
+    Raises
+    ------
+
+    TypeException
+      The program gave something else than a node or None.
+
+    ValueError
+      The node it gave has a parent already.
+    """
+    from . import QSGNode
+    parentOf, place = 'ritual_ZNK7QSGNode6parentEv', None
+    if oldNode is not None:
+      place = oldNode.uglySide.call(parentOf)
+    given = None
+    try:
+      given = self.updatePaintNode(oldNode, data)
+      if given is not None:
+        if not isinstance(given, QSGNode):
+          raise TypeException(
+              'updatePaintNode', given, QSGNode, type(None))
+        address = given.uglySide.getAddress()
+        if oldNode is not None and not oldNode.uglySide.isEmptied():
+          if address == oldNode.uglySide.getAddress():
+            return given
+        if given.uglySide.call(parentOf) is not None:
+          infoSpec = """'updatePaintNode' of a '%s' gave a %s that has a
+          parent already: Qt takes the last one back, or one that has
+          none."""
+          info = infoSpec % (type(self).__name__, type(given).__name__)
+          raise ValueError(' '.join(info.split()))
+      if oldNode is not None and not oldNode.uglySide.isEmptied():
+        if oldNode.uglySide.call(parentOf) == place:
+          #  Qt's own function removes it, and gives none.
+          QQuickItem.updatePaintNode(self, oldNode, None)
+      return given
+    except BaseException as exception:
+      if oldNode is None or not oldNode.uglySide.isEmptied():
+        raise
+      #  Qt's own function would run in the place of this one, and remove
+      #  the last node, which is gone, once more.
+      Rituals.keepException(exception)
+      return None
+    finally:
+      if data is not None:
+        data._cuteEndCall(given)
+
+  def _checkItemChange(
+      self,
+      change: QQuickItem.ItemChange,
+      data: QQuickItem.ItemChangeData,
+  ) -> None:
+    """
+    Looks at what is handed to Qt's own 'itemChange', which reads the member
+    of the change without a look. Written by hand on 2026-12-22.
+
+    Raises
+    ------
+
+    ValueError
+      'data' holds another member than the one Qt reads for the change; see
+      '__change_members__'.
+
+    RuntimeError
+      Qt has removed the object 'data' names.
+    """
+    data._checkFor(self.__change_members__.get(change.name, None))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4000,8 +4206,18 @@ class QQuickItem(QObject, QQmlParserStatus):
     value : ItemChangeData
       Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
       which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'value' holds another member than the one Qt reads for the change.
+
+    RuntimeError
+      Qt has removed the object 'value' names.
     """
     #  void QQuickItem::itemChange(ItemChange a0, const ItemChangeData &a1)
+    self._checkItemChange(change, value)
     ritual = (
         'ritual_ZN10QQuickItem10itemChangeENS_10ItemChangeERKNS_14ItemChang'
         'eDataE')
@@ -4576,7 +4792,7 @@ class QQuickItem(QObject, QQmlParserStatus):
         self._addressOf(oldNode), self._addressOf(updatePaintNodeData),
     )
     from . import QSGNode
-    return QSGNode._cuteAt(address)
+    return SceneUgly.marked(QSGNode, address)
 
   def releaseResources(self) -> None:
     """

@@ -1,10 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DCore/qaspectengine.h, Qt 6.12.0. Changes made here are lost, save
-//  the ritual of 'setRootEntity', rewritten by hand on 2026-12-12 and kept
-//  by hand; see bin/dev_tooling/by_hand.txt. It takes the address of a
+//  Qt3DCore/qaspectengine.h, Qt 6.12.0. Changes made here are lost, save the
+//  ritual of 'setRootEntity', rewritten by hand on 2026-12-12 and kept by
+//  hand; see bin/dev_tooling/by_hand.txt. It takes the address of a
 //  QSharedPointer<QEntity>, or none, as the class file hands it over, and
 //  gives Qt a pointer to none for none (it read through the address, and
-//  None, no address, crashed Python).
+//  None, no address, crashed Python). Edited by hand on 2026-12-22 (the
+//  ledger's P215): each root entity leaves the engine as the engine goes;
+//  see 'cuteLetRootsGo'.
 #include <Qt3DCore/qaspectengine.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -13,6 +15,26 @@
 #include <cstring>
 #include <Qt3DCore/Qt3DCore>
 #include <QtCore/QList>
+
+//  Takes each root entity out of an engine that goes: the one it has, and
+//  those it had before, which Qt leaves in its scene. Written by hand on
+//  2026-12-22 (the ledger's P215). Qt goes by the last QEntityPtr removing
+//  the entity before that. One that is still there, as the program holds it,
+//  goes on naming the scene of the engine, which goes with it, and is a
+//  child of the engine, which removes it a second time. An entity leaves its
+//  scene as its parent is taken away, and a root has none that is a node, so
+//  it is given one first.
+static void cuteLetRootsGo(Qt3DCore::QAspectEngine *engine) {
+  const QObjectList children = engine->children();
+  for (QObject *child : children) {
+    Qt3DCore::QNode *root = qobject_cast<Qt3DCore::QNode *>(child);
+    if (!root) continue;
+    const QSignalBlocker quiet(root);
+    Qt3DCore::QNode aside;
+    root->setParent(&aside);
+    root->setParent(static_cast<Qt3DCore::QNode *>(nullptr));
+  }
+}
 
 //  A Qt3DCore::QAspectEngine that Python can take functions over in. Every Qt3DCore::QAspectEngine
 //  Python makes is one. Each function below asks the Python
@@ -42,6 +64,7 @@ class CuteQt3DCore_QAspectEngine : public Qt3DCore::QAspectEngine {
 public:
   using Qt3DCore::QAspectEngine::QAspectEngine;
   void *taken[7] = {};
+  ~CuteQt3DCore_QAspectEngine() override { cuteLetRootsGo(this); }
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_QOBJECT)

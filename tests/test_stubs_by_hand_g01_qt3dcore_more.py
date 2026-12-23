@@ -79,10 +79,6 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
       """An aspect of the program."""
 
     engine = self._orSkip(lambda: Qt3DCore.QAspectEngine())
-    #  Kept as long as the program runs: removing, from Python, an aspect
-    #  engine that has a root entity ends the program in a crash, job or
-    #  no job (seen on gcheap 2026-12-06), which is not of this group.
-    type(self).engineKept = engine
     engine.setRunMode(Qt3DCore.QAspectEngine.RunMode.Manual)
     aspect = Aspect()
     engine.registerAspect(aspect)
@@ -116,8 +112,6 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
       """An aspect of the program."""
 
     engine = self._orSkip(lambda: Qt3DCore.QAspectEngine())
-    #  Kept as long as the program runs, as in 'test_single_shot_job_runs'.
-    type(self).manyEngineKept = engine
     engine.setRunMode(Qt3DCore.QAspectEngine.RunMode.Manual)
     aspect = Aspect()
     engine.registerAspect(aspect)

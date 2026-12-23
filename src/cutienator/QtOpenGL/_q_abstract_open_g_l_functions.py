@@ -4,9 +4,12 @@ QAbstractOpenGLFunctions binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are lost,
+#  save '_findVersionClass', '__doc__', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -72,6 +75,10 @@ class QAbstractOpenGLFunctions(GlMemory, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
+  - Every function of OpenGL raises 'RuntimeError', before anything reaches
+    OpenGL, where no QOpenGLContext is current on this thread, or where
+    'initializeOpenGLFunctions' has not given True yet; and so does that one
+    without a current context. See 'GlMemory'.
   - Python never removes the C++ QAbstractOpenGLFunctions.
   """
 
@@ -247,6 +254,33 @@ class QAbstractOpenGLFunctions(GlMemory, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _findVersionClass(cls, address: int) -> type:
+    """
+    Gives the cute class of what C++ hands out as a QAbstractOpenGLFunctions:
+    that of the version of OpenGL it is of, as QOpenGLFunctions_3_3_Core,
+    whose name C++ is asked for; or this class for one that has no cute
+    class. Written by hand on 2026-12-22 (the ledger's P207).
+
+    Parameters
+    ----------
+
+    address : int
+      Where the C++ object is.
+    """
+    name = ctypes.string_at(Rituals.callFrom(
+        'QtOpenGL', 'ritual_cute_class_name_QAbstractOpenGLFunctions',
+        address)).decode()
+    #  '25QOpenGLFunctions_3_3_Core', or 'class QOpenGLFunctions_3_3_Core'
+    #  on Windows; one Python made is of the Cute++ class.
+    name = name.split()[-1].lstrip('0123456789')
+    if name.startswith('Cute'):
+      name = name[len('Cute'):]
+    found = cls._findBound('QtOpenGL', name)
+    if isinstance(found, type) and issubclass(found, cls):
+      return found
+    return cls
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

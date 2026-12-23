@@ -3,8 +3,11 @@
 //  rituals for functions the generator leaves out: 2. Kept as it is when the
 //  generator runs again. Edited by hand on 2026-12-15:
 //  ritual_cute_image_set_drop and ritual_cute_image_cleanup added at the
-//  end, for a QImage over memory of Python.
+//  end, for a QImage over memory of Python. Edited by hand on 2026-12-22
+//  (the ledger's P221): CutePixels and its three rituals, at the end.
 #include <QtGui/qimage.h>
+#include <QtGui/private/qimage_p.h>
+#include <QtCore/qmalloc.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -1630,4 +1633,56 @@ void ritual_cute_image_set_drop(void *drop) {
 extern "C" Q_DECL_EXPORT
 void *ritual_cute_image_cleanup() {
   return reinterpret_cast<void *>(&cuteImageCleanup);
+}
+
+//  The memory of the pixels Qt made for a picture, shared by the QImages
+//  over it and by the views Python reads it by: it goes with the last of
+//  them. Qt lets a picture say who removes its pixels ('cleanupFunction'),
+//  and 'own_data' that it does so itself.
+struct CutePixels {
+  std::atomic<int> users;
+  uchar *data;
+  size_t size;
+};
+
+static void cutePixelsDrop(void *held) {
+  CutePixels *pixels = static_cast<CutePixels *>(held);
+  if (pixels->users.fetch_sub(1) == 1) {
+    QtPrivate::sizedFree(pixels->data, pixels->size);
+    delete pixels;
+  }
+}
+
+//  Counts one user more of the pixels a picture has now, and gives what
+//  ritual_cute_image_drop_pixels takes back; null where they are not Qt's, or
+//  there are none. A picture about to be written into gets pixels of its own
+//  first, as by 'QImage::bits()'.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_image_share_pixels(QImage *self, bool writing) {
+  if (writing) self->detach();
+  QImageData *d = QImageData::get(*self);
+  if (!d || !d->data) return nullptr;
+  if (d->cleanupFunction == cutePixelsDrop) {
+    CutePixels *pixels = static_cast<CutePixels *>(d->cleanupInfo);
+    pixels->users.fetch_add(1);
+    return pixels;
+  }
+  if (!d->own_data || d->cleanupFunction) return nullptr;
+  CutePixels *pixels = new CutePixels{{2}, d->data, size_t(d->nbytes)};
+  d->cleanupInfo = pixels;
+  d->cleanupFunction = cutePixelsDrop;
+  d->own_data = false;
+  return pixels;
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_image_drop_pixels(void *held) { cutePixelsDrop(held); }
+
+//  Under which number Python keeps the memory a picture is read from, or 0
+//  where it is not Python's; see 'QImage._cuteOver'.
+extern "C" Q_DECL_EXPORT
+long long ritual_cute_image_memory_number(QImage *self) {
+  const QImageData *d = QImageData::get(*self);
+  if (!d || d->cleanupFunction != cuteImageCleanup) return 0;
+  return static_cast<long long>(reinterpret_cast<quintptr>(d->cleanupInfo));
 }

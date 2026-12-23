@@ -128,10 +128,14 @@ typedef const QVariant * (*CuteQGraphicsPolygonItemCall33)(const void *, int, in
 #if QT_CONFIG(graphicsview)
 typedef const QVariant * (*CuteQGraphicsPolygonItemCall34)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQGraphicsPolygonItem : public QGraphicsPolygonItem {
 public:
   using QGraphicsPolygonItem::QGraphicsPolygonItem;
   void *taken[35] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQGraphicsPolygonItem() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)

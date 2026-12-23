@@ -109,6 +109,11 @@ CALL_BITS = 0xf
 #  enum or flags of Qt, whose bits are taken with a sign or without.
 LONG_RANGE = (-(1 << 63), (1 << 63) - 1)
 ENUM_RANGE = (-(1 << 31), (1 << 32) - 1)
+#  The least and most number of an 'int' of C++, and the most of a whole
+#  number of 64 bits with no sign, which an enumerating class of a program
+#  may have; see '_findEnumerating'.
+INT_RANGE = (-(1 << 31), (1 << 31) - 1)
+ULONG_MOST = (1 << 64) - 1
 #  The names, without spaces, QMetaType gives QtRemoteObjects' pair
 #  QRemoteObjectSourceLocation, 'QPair<QString,
 #  QRemoteObjectSourceLocationInfo>': the name of the type itself, and
@@ -2596,10 +2601,10 @@ class Signal(Object):
   def _fitsArgument(arg: Any, given: Any) -> bool:
     """Says whether an argument of 'emit' is one of a type a form of a
     signal of a program names, by 'CuteValue.fits'; None also for a
-    QObject, as no object."""
+    QObject and for what else is handed by its address, as no object."""
     from ..QtCore import QObject
-    if arg is None and isinstance(given, type) and issubclass(
-        given, QObject):
+    if arg is None and isinstance(given, type) and (
+        issubclass(given, QObject) or Signal._isByAddress(given)):
       return True
     return CuteValue.fits(arg, given)
 
@@ -2680,8 +2685,10 @@ class Signal(Object):
       if arg is None:
         return ctypes.c_void_p(None)
       return ctypes.c_void_p(arg._addressAs('QObject'))
-    if CuteMixin._isEventClass(given):
+    if CuteMixin._isEventClass(given) or Signal._isByAddress(given):
       #  Handed by its address: Qt copies no event (the ledger's P161).
+      if arg is None:
+        return ctypes.c_void_p(None)
       return ctypes.c_void_p(arg._addressAs(given.__qt_class__))
     return arg._addressAs(given.__qt_class__)
 
@@ -2732,7 +2739,8 @@ class Signal(Object):
     Gives the name of the type of C++ a signal or slot of a program
     declares a parameter as: an event of Qt by its address, as 'const
     QKeyEvent*', as Qt's own signals hand one, since Qt copies no event
-    (the ledger's P161); every other type as '_typeNameOf' names it.
+    (the ledger's P161); an item by its address too, as 'QTreeWidgetItem*',
+    see '_isByAddress'; every other type as '_typeNameOf' names it.
 
     Raises
     ------
@@ -2745,7 +2753,39 @@ class Signal(Object):
     if isinstance(given, type) and isinstance(qtClass, str) and (
         CuteMixin._isEventClass(given)):
       return 'const %s*' % qtClass
+    if Signal._isByAddress(given):
+      name = '%s*' % qtClass
+      Rituals.callFrom('QtCore', 'ritual_cute_pointer_type', name.encode())
+      return name
     return Signal._typeNameOf(given)
+
+  @staticmethod
+  def _isByAddress(given: Any) -> bool:
+    """
+    Says whether an object of a class of Qt is handed over by its address in
+    a signal of a program, though it is no QObject and no event, which have
+    ways of their own: where Qt copies none, as a QGraphicsItem or a
+    QRunnable, or by 'clone' alone, as a QTreeWidgetItem, of which a class of
+    the program may have been built. Looked up once for each class. Written
+    by hand on 2026-12-23 (the ledger's P225).
+    """
+    from ..QtCore import QMetaType, QObject
+    from ._cute_mixin import CuteMixin
+    if not isinstance(given, type) or not issubclass(given, CuteMixin) or (
+        issubclass(given, QObject) or CuteMixin._isEventClass(given)):
+      return False
+    known = vars(given).get('__by_address__', None)
+    if known is None:
+      main = given._mainClass()
+      if hasattr(main, 'clone'):
+        known = True
+      else:
+        try:
+          known = not QMetaType.fromType(main).isCopyConstructible()
+        except (TypeError, NotImplementedError):
+          known = True
+      type.__setattr__(given, '__by_address__', known)
+    return known
 
   @classmethod
   def settleObject(cls, cuteObject: Any) -> None:
@@ -2777,16 +2817,24 @@ class Signal(Object):
         raise RuntimeError(' '.join(info.split()))
       address = cuteObject._addressAs('QObject')
       held = cls._findObjectList(cuteObject, address, held)
-      #  Of a class with properties alone no method is ever called.
-      if not Rituals.callFrom(
-          'QtCore', 'ritual_cute_set_class_meta', address, held[0]) and (
-              declared or Slot.findForms(type(cuteObject))
-              or not Property.isListed(held[0])):
+      #  Of a class with properties or enumerating classes alone no
+      #  method is ever called.
+      taken = Rituals.callFrom(
+          'QtCore', 'ritual_cute_set_class_meta', address, held[0])
+      if not taken and (
+          declared or Slot.findForms(type(cuteObject))
+          or (cls._hasClassInfo(type(cuteObject))
+              and not Property.isListed(held[0]))):
         infoSpec = """The signals and slots of '%s' cannot be given to its
         C++ object: it is no Cute++ object."""
         info = infoSpec % type(cuteObject).__name__
         raise RuntimeError(' '.join(info.split()))
       Property.settleObject(cuteObject, held[0])
+      if not taken and not Property.isListed(held[0]):
+        #  An object of no Cute++ class tells Qt of its enumerating
+        #  classes the way it tells of properties.
+        Rituals.callFrom('QtCore', 'ritual_cute_set_class_properties',
+                         address, held[0])
     for name, slotName in connected:
       getattr(cuteObject, name).connect(getattr(cuteObject, slotName))
 
@@ -2827,8 +2875,9 @@ class Signal(Object):
   def settleClass(cls, newClass: type) -> None:
     """
     Makes the extra method list of a class of a program as MetaCute
-    makes the class, when its objects have signals, slots or properties
-    of a program: a QObject of a class Qt does not declare. Where Qt's
+    makes the class, when its objects have signals, slots, properties or
+    enumerating classes of a program: a QObject of a class Qt does not
+    declare. Where Qt's
     library does not offer the method list it is built on, as for many
     private classes, the error is kept, and the list is built when the
     first object of the class is made, on the list that object tells Qt
@@ -2916,16 +2965,89 @@ class Signal(Object):
       lines.append('c%s\t%s' % (key, written))
     return lines
 
+  @staticmethod
+  def _findEnumerating(objectClass: type) -> Dict[str, type]:
+    """
+    Gives the enumerating classes of a program the objects of a class
+    have, by name: each 'CuteNum' and 'CuteFlags' written in the body of
+    a class of the program they are of. The extra method list holds them,
+    as moc's holds those C++ marks 'Q_ENUM' and 'Q_FLAG', so QML reads
+    'Item.Two' and 'Item.Kind.Two' (the ledger's P210).
+
+    One only bound to a name there, as 'Policy = QSizePolicy.Policy', is
+    written elsewhere and is left out, and so is one with no members, and
+    one C++ could not have: with a member that is no whole number, or one
+    no whole number of 64 bits holds. Those stay with Python.
+    """
+    from ._cute_flags import CuteFlags
+    from ._cute_num import CuteNum
+    found = {}  # type: Dict[str, type]
+    for holder in reversed(objectClass.__mro__):
+      if '__qt_class__' in vars(holder):
+        continue
+      for member in vars(holder).values():
+        if not isinstance(member, type) or not issubclass(
+            member, (CuteNum, CuteFlags)):
+          continue
+        if not member.isWrittenIn(holder):
+          continue
+        numbers = [each.value for each in member.getShortNames().values()]
+        if not numbers or any(type(each) is not int for each in numbers):
+          continue
+        if min(numbers) < LONG_RANGE[0] or max(numbers) > ULONG_MOST or (
+            min(numbers) < 0 and max(numbers) > LONG_RANGE[1]):
+          continue
+        found[member.__name__] = member
+    return found
+
+  @staticmethod
+  def _writeEnumeratingLine(member: type) -> str:
+    """
+    Gives the line of an enumerating class for the extra method list: 'e'
+    and its name, a letter for each thing said of it, 'f' for flags, 's'
+    for one whose names C++ keeps inside it ('scoped=True') and 'w' for
+    one of 64 bits, and each name with its number, as 'Two=2', parted by
+    tabs. A number is written as C++ keeps its bits, with no sign.
+    """
+    from ._cute_flags import CuteFlags
+    names = member.getShortNames()
+    numbers = [each.value for each in names.values()]
+    said = 'f' if issubclass(member, CuteFlags) else ''
+    if member.isScoped():
+      said += 's'
+    if min(numbers) < INT_RANGE[0] or max(numbers) > INT_RANGE[1]:
+      said += 'w'
+    parts = ['e%s' % member.__name__, said]
+    parts.extend('%s=%d' % (name, each.value & ULONG_MOST)
+                 for name, each in names.items())
+    return '\t'.join(parts)
+
+  @staticmethod
+  def findEnumeratingList(member: type) -> Optional[int]:
+    """Gives the address of the extra method list that holds an
+    enumerating class of a program: that of the class whose body it is
+    written in, or the first made where that is no QObject; None for one no
+    list holds, as one of Qt. 'QMetaEnum.fromType' asks this."""
+    return vars(member).get('__enumerating_list__', None)
+
+  @staticmethod
+  def _hasClassInfo(objectClass: type) -> bool:
+    """Says whether a class of a program has class infos, its own or
+    those of a class it is built on; see 'ClassInfo'."""
+    return any(vars(holder).get('__class_info__', None)
+               for holder in objectClass.__mro__)
+
   @classmethod
   def _hasEntries(cls, objectClass: type) -> bool:
     """Says whether the objects of a class have signals, slots,
-    properties or class infos of a program, which its extra method list
-    holds; see 'Slot', 'Property' and 'ClassInfo'."""
+    properties, class infos or enumerating classes of a program, which its
+    extra method list holds; see 'Slot', 'Property', 'ClassInfo' and
+    '_findEnumerating'."""
     return bool(cls._findDeclared(objectClass)
                 or Slot.findForms(objectClass)
                 or Property.findKnown(objectClass)
-                or any(vars(holder).get('__class_info__', None)
-                       for holder in objectClass.__mro__))
+                or cls._hasClassInfo(objectClass)
+                or cls._findEnumerating(objectClass))
 
   @classmethod
   def _getSlotCallFunction(cls) -> Any:
@@ -3122,7 +3244,7 @@ class Signal(Object):
     Qt's library does not offer it, as for many private classes, and an
     object of the class is given, from that object: the list it tells
     Qt of before it holds an extra one."""
-    for holder in objectClass.__mro__:
+    for holder in objectClass._mainOrder():
       qtClass = vars(holder).get('__qt_class__', None)
       if isinstance(qtClass, str):
         break
@@ -3148,8 +3270,9 @@ class Signal(Object):
     of a program its objects have, by name and form. The list holds the
     signals its parent's list does not, as their own; a signal a class
     declares again at a name of its parent's hides the parent's. After
-    them it holds the slots its parent's list does not, and its own
-    properties; see 'Slot' and 'Property'. With 'base', the list is built
+    them it holds the slots its parent's list does not, its own
+    properties and its own enumerating classes; see 'Slot', 'Property' and
+    '_findEnumerating'. With 'base', the list is built
     on that method list in the place of that of its class of Qt, as for
     an object telling Qt itself what it has; see '_findObjectList'.
 
@@ -3184,11 +3307,13 @@ class Signal(Object):
       indexes, inherited = {}, {}  # type: Dict, Dict
       inheritedSlots = {}  # type: Dict[str, List[Form]]
       inheritedProperties = {}  # type: Dict[str, Property]
+      inheritedEnumerating = {}  # type: Dict[str, type]
     else:
       superMeta, indexes = cls._findClassList(parent, address, base)
       inherited = cls._findDeclared(parent)
       inheritedSlots = Slot.findForms(parent)
       inheritedProperties = Property.findKnown(parent)
+      inheritedEnumerating = cls._findEnumerating(parent)
     lines, keys = [], []
     for name, signal in declared.items():
       if inherited.get(name, None) is signal:
@@ -3223,9 +3348,19 @@ class Signal(Object):
         if inheritedProperties.get(name, None) is not one]
     lines.extend(one.writeLine(objectClass, places) for one in properties)
     lines.extend(cls._findInfoLines(objectClass))
+    enumerating = [
+        one for name, one in cls._findEnumerating(objectClass).items()
+        if inheritedEnumerating.get(name, None) is not one]
+    lines.extend(cls._writeEnumeratingLine(one) for one in enumerating)
     meta = Rituals.callFrom(
         'QtCore', 'ritual_cute_class_meta', superMeta,
         objectClass.__name__.encode(), '\n'.join(lines).encode())
+    for one in enumerating:
+      #  That of the class whose body it is written in goes before others,
+      #  and one made anew for its class infos before the one it had.
+      if '__enumerating_list__' not in vars(one) or (
+          base is None and one.isWrittenIn(objectClass)):
+        type.__setattr__(one, '__enumerating_list__', meta)
     Property.noteList(objectClass, meta, properties)
     if slotKeys:
       cls._getSlotCallFunction()

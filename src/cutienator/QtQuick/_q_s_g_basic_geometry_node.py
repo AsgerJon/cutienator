@@ -4,7 +4,12 @@ QSGBasicGeometryNode binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgnode.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgnode.h, Qt 6.12.0. Changes made here are lost, save
+#  'setGeometry', written by hand on 2026-12-22, and 'geometry', 'clipList',
+#  written by hand on 2026-12-22, and 'setGeometry', '__geometry_held__',
+#  '_partsOwned', '_noteOwning', '_noteGiven', '_endLoan', written by hand on
+#  2026-12-22, and 'matrix', written by hand on 2026-12-22, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,11 +17,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SceneUgly, Ugly
 from . import QSGNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional, Tuple
 
   from ..QtGui import QMatrix4x4
   from . import QSGClipNode, QSGGeometry
@@ -101,6 +106,9 @@ class QSGBasicGeometryNode(QSGNode):
   #  Fallback Variables
 
   #  Private Variables
+  #  The geometry the program gave the node, held as long as this is: Qt goes
+  #  on reading it.
+  __geometry_held__ = None  # type: Optional[QSGGeometry]
 
   #  Public Variables
 
@@ -121,14 +129,15 @@ class QSGBasicGeometryNode(QSGNode):
 
     Optional[QSGGeometry]
       The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      no object, and for a node of Qt's renderer in software, which has no
+      geometry.
     """
     #  const QSGGeometry *QSGBasicGeometryNode::geometry() const
     address = self.uglySide.call(
         'ritual_ZNK20QSGBasicGeometryNode8geometryEv',
     )
     from . import QSGGeometry
-    return QSGGeometry._cuteAt(address)
+    return SceneUgly.reached(QSGGeometry, address, self, 'geometry')
 
   def matrix(self) -> Optional[QMatrix4x4]:
     """
@@ -140,13 +149,14 @@ class QSGBasicGeometryNode(QSGNode):
     -------
 
     Optional[QMatrix4x4]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A copy of the numbers it has now, which Python owns. None when Qt gave
+      back no object.
     """
     #  const QMatrix4x4 *QSGBasicGeometryNode::matrix() const
     address = self.uglySide.call('ritual_ZNK20QSGBasicGeometryNode6matrixEv')
     from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteAt(address)
+    return None if address is None else QMatrix4x4(
+        QMatrix4x4._cuteAt(address))
 
   def clipList(self) -> Optional[QSGClipNode]:
     """
@@ -160,13 +170,19 @@ class QSGBasicGeometryNode(QSGNode):
     Optional[QSGClipNode]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    RuntimeError
+      What Qt noted here as it last drew the node is no more above it.
     """
     #  const QSGClipNode *QSGBasicGeometryNode::clipList() const
     address = self.uglySide.call(
         'ritual_ZNK20QSGBasicGeometryNode8clipListEv',
     )
     from . import QSGClipNode
-    return QSGClipNode._cuteAt(address)
+    return SceneUgly.reachedAbove(QSGClipNode, address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,12 +204,43 @@ class QSGBasicGeometryNode(QSGNode):
     geometry : Optional[QSGGeometry]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Qt's renderer has no format for the attributes or the indexes of the
+      geometry; see 'QSGGeometry._cuteLookBeforeDrawing'. Or the node owns
+      its geometry, as 'OwnsGeometry' says, and this one is owned already, or
+      a part of a node Qt made; see 'SceneUgly.noteOwner'.
+
+    BufferError
+      Qt removes the geometry the node had, as 'OwnsGeometry' says, and an
+      array of numpy, or the like, still uses its memory; see
+      'QSGGeometry._cuteMoves'.
     """
+    if geometry is not None:
+      geometry._cuteLookBeforeDrawing()
+    #  A program may keep its geometry under the name 'geometry'.
+    removed = None
+    if QSGNode.flags(self).value & QSGNode.Flag.OwnsGeometry.value:
+      removed = QSGBasicGeometryNode.geometry(self)
+    if removed is geometry:
+      removed = None
+    if removed is not None:
+      removed._cuteMoves('QSGBasicGeometryNode::setGeometry')
+    #  Qt removes it with the node, or never: Python goes on owning it then,
+    #  and the node holds it.
+    owned = self._noteGiven(geometry, QSGNode.Flag.OwnsGeometry, 'geometry')
+    address = self._addressOf if owned else self._lentAddressOf
     #  void QSGBasicGeometryNode::setGeometry(QSGGeometry *geometry)
     self.uglySide.call(
         'ritual_ZN20QSGBasicGeometryNode11setGeometryEP11QSGGeometry',
-        self._addressOf(geometry),
+        address(geometry),
     )
+    self.__geometry_held__ = geometry
+    if removed is not None:
+      removed._endLoan('its node owned it, and was given another')
 
   @overload(QMatrix4x4)
   @overload(NoneType)
@@ -279,6 +326,59 @@ class QSGBasicGeometryNode(QSGNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _partsOwned(self) -> Tuple[Tuple[Any, Optional[int], str], ...]:
+    """Gives what the node removes with itself where a flag says so: the
+    flag, the address of what it has there now, and what that is. Written by
+    hand on 2026-12-22 (the ledger's P215)."""
+    return ((
+        QSGNode.Flag.OwnsGeometry,
+        self.uglySide.call('ritual_ZNK20QSGBasicGeometryNode8geometryEv'),
+        'geometry'),)
+
+  def _noteOwning(self, flags: int, enabled: bool) -> None:
+    """
+    Notes that the node removes a part with itself from here on, or does so
+    no more; see 'SceneUgly.noteOwner'. Written by hand on 2026-12-22 (the
+    ledger's P215).
+
+    Raises
+    ------
+
+    ValueError
+      Qt would remove twice what is there once.
+    """
+    for flag, address, role in self._partsOwned():
+      if not flags & flag.value:
+        continue
+      if enabled:
+        SceneUgly.noteOwner(self, address, role)
+      else:
+        SceneUgly.noteFreed(self, address, role)
+      #  A geometry is Python's to remove where no node owns it.
+      side = Ugly.sideAt(address) if role == 'geometry' else None
+      if side is None or not side.uglySide.isTold():
+        continue
+      if enabled:
+        side.uglySide.disown()
+      elif address not in SceneUgly.__owned_by__:
+        side.uglySide.takeBack(type(side).__delete_ritual__)
+
+  def _endLoan(self, reason: str) -> None:
+    """As in every cute object. The geometry the program gave the node is
+    held no more."""
+    super()._endLoan(reason)
+    self.__geometry_held__ = None
+
+  def _noteGiven(
+      self, part: Optional[Any], flag: QSGNode.Flag, role: str) -> bool:
+    """As '_noteOwning', for a part the node is given, before Qt has it:
+    says whether it is one Qt removes with the node, as the flag was set
+    before. Written by hand on 2026-12-22 (the ledger's P215)."""
+    if part is None or not QSGNode.flags(self).value & flag.value:
+      return False
+    SceneUgly.noteOwner(self, part.uglySide.getAddress(), role)
+    return True
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

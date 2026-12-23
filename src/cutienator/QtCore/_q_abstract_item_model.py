@@ -14,20 +14,28 @@ QAbstractItemModel binding of the Qt C++
 #  'columnCount', 'data', written by hand on 2026-12-17, and 'insertRows',
 #  'insertColumns', 'removeRows', 'removeColumns', 'removeRow',
 #  'removeColumn', 'moveRows', 'moveColumns', written by hand on 2026-12-18,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'beginInsertRows', 'endInsertRows', 'beginRemoveRows',
+#  'endRemoveRows', 'beginMoveRows', 'endMoveRows', 'beginInsertColumns',
+#  'endInsertColumns', 'beginRemoveColumns', 'endRemoveColumns',
+#  'beginMoveColumns', 'endMoveColumns', '_openChange', '_closeChange',
+#  '__open_changes__', written by hand on 2026-12-22, and 'createIndex',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, Signal, WAIT
+from ..cute import AbstractCute, BytesLike, CuteMixin, CuteFlags, CuteNum
+from ..cute import IndexObjects, Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QHash, QList, QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import List, Optional
 
   from . import QByteArray, QCollator, QDataStream, QMetaObject, QMimeData
   from . import QModelIndex, QModelRoleDataSpan, QPersistentModelIndex, QSize
@@ -598,6 +606,9 @@ class QAbstractItemModel(QObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  The changes a program has begun and not ended, the last one at the end;
+  #  see '_closeChange'.
+  __open_changes__ = None  # type: Optional[List[str]]
 
   #  Public Variables
 
@@ -1606,11 +1617,13 @@ class QAbstractItemModel(QObject):
       Passed on as it is.
 
     data : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address. May be left out, as in
-      Qt: it is then None.
+      What the model keeps of the place, as the node of a tree: any object of
+      a class of the program, a list, a dict or a set, which
+      'internalPointer()' of the index gives back. Qt hands its address on
+      and never reads there. The model keeps the object, as in C++; see
+      'IndexObjects'. An int is an address, passed on as it is; bytes and the
+      like stand for where they begin. May be left out, as in Qt: it is then
+      None. Written by hand on 2026-12-22.
 
     Returns
     -------
@@ -1620,10 +1633,13 @@ class QAbstractItemModel(QObject):
     """
     #  QModelIndex QAbstractItemModel::createIndex(int row, int column, const
     #      void *data) const
-    data = self._memoryOf(data, None, False)
+    if data is None or isinstance(data, int) or BytesLike.isBytes(data):
+      held = self._memoryOf(data, None, False)[0]
+    else:
+      held = IndexObjects.note(self, data)
     address = self.uglySide.call(
         'ritual_ZNK18QAbstractItemModel11createIndexEiiPKv',
-        row, column, data[0],
+        row, column, held,
     )
     from . import QModelIndex
     return QModelIndex._cuteOwning(address)
@@ -1815,6 +1831,51 @@ class QAbstractItemModel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _openChange(self, change: str, *numbers: int) -> None:
+    """
+    Notes that a program begins a change of its model, as 'InsertRows', right
+    before Qt does: Qt takes the last one noted as the change ends. Written
+    by hand on 2026-12-22 (the ledger's P220).
+
+    Raises
+    ------
+
+    OverflowError
+      A number of the change does not fit an int of C++, so that Qt will not
+      begin it.
+    """
+    for number in numbers:
+      self._checkWhole(
+          ctypes.c_int, number, "'begin%s' was handed" % change, 'int')
+    if self.__open_changes__ is None:
+      self.__open_changes__ = []
+    self.__open_changes__.append(change)
+
+  def _closeChange(self, change: str) -> None:
+    """
+    Looks whether the change that ends is the last one that began. Written
+    by hand on 2026-12-22 (the ledger's P220).
+
+    Raises
+    ------
+
+    RuntimeError
+      None is open, or the last one that began is another.
+    """
+    changes = self.__open_changes__
+    if changes and changes[-1] == change:
+      changes.pop()
+      return
+    if changes:
+      infoSpec = """'end%s' was called for a '%s' where 'begin%s' was called
+      last: that one ends first."""
+      info = infoSpec % (change, type(self).__name__, changes[-1])
+    else:
+      infoSpec = """'end%s' was called for a '%s' with no 'begin%s'
+      before."""
+      info = infoSpec % (change, type(self).__name__, change)
+    raise RuntimeError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3266,9 +3327,11 @@ class QAbstractItemModel(QObject):
     """
     #  void QAbstractItemModel::beginInsertRows(const QModelIndex &parent,
     #      int first, int last)
+    parentAt = self._valueOf(parent)
+    self._openChange('InsertRows', first, last)
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel15beginInsertRowsERK11QModelIndexii',
-        self._valueOf(parent), first, last,
+        parentAt, first, last,
     )
 
   def endInsertRows(self) -> None:
@@ -3277,8 +3340,16 @@ class QAbstractItemModel(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#endInsertRows
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginInsertRows' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QAbstractItemModel::endInsertRows()
+    self._closeChange('InsertRows')
     self.uglySide.call('ritual_ZN18QAbstractItemModel13endInsertRowsEv')
 
   @overload(QModelIndex, int, int)
@@ -3310,9 +3381,11 @@ class QAbstractItemModel(QObject):
     """
     #  void QAbstractItemModel::beginRemoveRows(const QModelIndex &parent,
     #      int first, int last)
+    parentAt = self._valueOf(parent)
+    self._openChange('RemoveRows', first, last)
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel15beginRemoveRowsERK11QModelIndexii',
-        self._valueOf(parent), first, last,
+        parentAt, first, last,
     )
 
   def endRemoveRows(self) -> None:
@@ -3321,8 +3394,16 @@ class QAbstractItemModel(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#endRemoveRows
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginRemoveRows' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QAbstractItemModel::endRemoveRows()
+    self._closeChange('RemoveRows')
     self.uglySide.call('ritual_ZN18QAbstractItemModel13endRemoveRowsEv')
 
   @overload(QModelIndex, int, int, QModelIndex, int)
@@ -3365,11 +3446,21 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::beginMoveRows(const QModelIndex
     #      &sourceParent, int sourceFirst, int sourceLast, const QModelIndex
     #      &destinationParent, int destinationRow)
-    return self.uglySide.call(
-        'ritual_ZN18QAbstractItemModel13beginMoveRowsERK11QModelIndexiiS2_i',
-        self._valueOf(sourceParent), sourceFirst, sourceLast,
-        self._valueOf(destinationParent), destinationRow,
-    )
+    sourceParentAt = self._valueOf(sourceParent)
+    destinationParentAt = self._valueOf(destinationParent)
+    self._openChange('MoveRows', sourceFirst, sourceLast, destinationRow)
+    isOpen = True
+    try:
+      isOpen = self.uglySide.call(
+          'ritual_ZN18QAbstractItemModel13beginMoveRowsERK11QModelIndexii'
+          'S2_i',
+          sourceParentAt, sourceFirst, sourceLast,
+          destinationParentAt, destinationRow,
+      )
+    finally:
+      if not isOpen:
+        self.__open_changes__.pop()
+    return isOpen
 
   def endMoveRows(self) -> None:
     """
@@ -3377,8 +3468,16 @@ class QAbstractItemModel(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#endMoveRows
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginMoveRows' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QAbstractItemModel::endMoveRows()
+    self._closeChange('MoveRows')
     self.uglySide.call('ritual_ZN18QAbstractItemModel11endMoveRowsEv')
 
   @overload(QModelIndex, int, int)
@@ -3410,10 +3509,12 @@ class QAbstractItemModel(QObject):
     """
     #  void QAbstractItemModel::beginInsertColumns(const QModelIndex &parent,
     #      int first, int last)
+    parentAt = self._valueOf(parent)
+    self._openChange('InsertColumns', first, last)
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel18beginInsertColumnsERK11QModelIndexi'
         'i',
-        self._valueOf(parent), first, last,
+        parentAt, first, last,
     )
 
   def endInsertColumns(self) -> None:
@@ -3422,8 +3523,16 @@ class QAbstractItemModel(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#endInsertColumns
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginInsertColumns' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QAbstractItemModel::endInsertColumns()
+    self._closeChange('InsertColumns')
     self.uglySide.call('ritual_ZN18QAbstractItemModel16endInsertColumnsEv')
 
   @overload(QModelIndex, int, int)
@@ -3455,10 +3564,12 @@ class QAbstractItemModel(QObject):
     """
     #  void QAbstractItemModel::beginRemoveColumns(const QModelIndex &parent,
     #      int first, int last)
+    parentAt = self._valueOf(parent)
+    self._openChange('RemoveColumns', first, last)
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel18beginRemoveColumnsERK11QModelIndexi'
         'i',
-        self._valueOf(parent), first, last,
+        parentAt, first, last,
     )
 
   def endRemoveColumns(self) -> None:
@@ -3467,8 +3578,16 @@ class QAbstractItemModel(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#endRemoveColumns
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginRemoveColumns' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QAbstractItemModel::endRemoveColumns()
+    self._closeChange('RemoveColumns')
     self.uglySide.call('ritual_ZN18QAbstractItemModel16endRemoveColumnsEv')
 
   @overload(QModelIndex, int, int, QModelIndex, int)
@@ -3511,12 +3630,22 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::beginMoveColumns(const QModelIndex
     #      &sourceParent, int sourceFirst, int sourceLast, const QModelIndex
     #      &destinationParent, int destinationColumn)
-    return self.uglySide.call(
-        'ritual_ZN18QAbstractItemModel16beginMoveColumnsERK11QModelIndexiiS'
-        '2_i',
-        self._valueOf(sourceParent), sourceFirst, sourceLast,
-        self._valueOf(destinationParent), destinationColumn,
-    )
+    sourceParentAt = self._valueOf(sourceParent)
+    destinationParentAt = self._valueOf(destinationParent)
+    self._openChange(
+        'MoveColumns', sourceFirst, sourceLast, destinationColumn)
+    isOpen = True
+    try:
+      isOpen = self.uglySide.call(
+          'ritual_ZN18QAbstractItemModel16beginMoveColumnsERK11QModelIndexii'
+          'S2_i',
+          sourceParentAt, sourceFirst, sourceLast,
+          destinationParentAt, destinationColumn,
+      )
+    finally:
+      if not isOpen:
+        self.__open_changes__.pop()
+    return isOpen
 
   def endMoveColumns(self) -> None:
     """
@@ -3524,8 +3653,16 @@ class QAbstractItemModel(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractitemmodel.html#endMoveColumns
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginMoveColumns' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QAbstractItemModel::endMoveColumns()
+    self._closeChange('MoveColumns')
     self.uglySide.call('ritual_ZN18QAbstractItemModel14endMoveColumnsEv')
 
   def beginResetModel(self) -> None:

@@ -4,7 +4,11 @@ QTextInlineObject binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextlayout.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextlayout.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseInvalid', 'rect', 'width', 'ascent', 'descent', 'height',
+#  'textDirection', 'textPosition', 'formatIndex', 'format', 'setWidth',
+#  'setAscent', 'setDescent', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -115,6 +119,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
+    self._refuseInvalid()
     #  QRectF QTextInlineObject::rect() const
     address = self.uglySide.call('ritual_ZNK17QTextInlineObject4rectEv')
     from ..QtCore import QRectF
@@ -126,6 +131,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qtextinlineobject.html#width
     """
+    self._refuseInvalid()
     #  qreal QTextInlineObject::width() const
     return self.uglySide.call('ritual_ZNK17QTextInlineObject5widthEv')
 
@@ -135,6 +141,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qtextinlineobject.html#ascent
     """
+    self._refuseInvalid()
     #  qreal QTextInlineObject::ascent() const
     return self.uglySide.call('ritual_ZNK17QTextInlineObject6ascentEv')
 
@@ -144,6 +151,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qtextinlineobject.html#descent
     """
+    self._refuseInvalid()
     #  qreal QTextInlineObject::descent() const
     return self.uglySide.call('ritual_ZNK17QTextInlineObject7descentEv')
 
@@ -153,6 +161,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qtextinlineobject.html#height
     """
+    self._refuseInvalid()
     #  qreal QTextInlineObject::height() const
     return self.uglySide.call('ritual_ZNK17QTextInlineObject6heightEv')
 
@@ -172,6 +181,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'Qt.LayoutDirection(number)' gives.
     """
+    self._refuseInvalid()
     #  Qt::LayoutDirection QTextInlineObject::textDirection() const
     return Qt.LayoutDirection(self.uglySide.call(
         'ritual_ZNK17QTextInlineObject13textDirectionEv',
@@ -184,6 +194,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     Qt's own words:
     https://doc.qt.io/qt-6/qtextinlineobject.html#textPosition
     """
+    self._refuseInvalid()
     #  int QTextInlineObject::textPosition() const
     return self.uglySide.call(
         'ritual_ZNK17QTextInlineObject12textPositionEv',
@@ -195,6 +206,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qtextinlineobject.html#formatIndex
     """
+    self._refuseInvalid()
     #  int QTextInlineObject::formatIndex() const
     return self.uglySide.call('ritual_ZNK17QTextInlineObject11formatIndexEv')
 
@@ -210,6 +222,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     QTextFormat
       A new cute QTextFormat around the copy Qt gave back. Python owns it.
     """
+    self._refuseInvalid()
     #  QTextFormat QTextInlineObject::format() const
     address = self.uglySide.call('ritual_ZNK17QTextInlineObject6formatEv')
     from . import QTextFormat
@@ -232,6 +245,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     w : float
       Passed on as it is.
     """
+    self._refuseInvalid()
     #  void QTextInlineObject::setWidth(qreal w)
     self.uglySide.call('ritual_ZN17QTextInlineObject8setWidthEd', w)
 
@@ -248,6 +262,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     a : float
       Passed on as it is.
     """
+    self._refuseInvalid()
     #  void QTextInlineObject::setAscent(qreal a)
     self.uglySide.call('ritual_ZN17QTextInlineObject9setAscentEd', a)
 
@@ -264,6 +279,7 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     d : float
       Passed on as it is.
     """
+    self._refuseInvalid()
     #  void QTextInlineObject::setDescent(qreal d)
     self.uglySide.call('ritual_ZN17QTextInlineObject10setDescentEd', d)
 
@@ -330,6 +346,23 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _refuseInvalid(self) -> None:
+    """
+    Refuses a use of an object that stands for nothing in a text, as one the
+    program made itself: Qt reads the text without a look. Written by hand on
+    2026-12-22 (the ledger's P220).
+
+    Raises
+    ------
+
+    ValueError
+      'isValid()' is False.
+    """
+    if not QTextInlineObject.isValid(self):
+      raise ValueError(
+          'This QTextInlineObject stands for nothing in a text: its '
+          "'isValid()' is False.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

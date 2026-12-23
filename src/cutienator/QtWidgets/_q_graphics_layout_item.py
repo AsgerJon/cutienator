@@ -6,7 +6,8 @@ QGraphicsLayoutItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicslayoutitem.h, Qt 6.12.0. Changes made here are lost,
 #  save '__init__', 'setOwnedByLayout', 'setParentLayoutItem', written by
-#  hand on 2026-12-20 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-20, and 'sizeHint', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -487,6 +488,16 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK19QGraphicsLayoutItem13ownedByLayoutEv',
     )
 
+  @overload(Qt.SizeHint)
+  def sizeHint(self, which: Qt.SizeHint) -> QSizeF:
+    """
+    As the form below, with the constraint Qt fills in where it is left out,
+    a new 'QSizeF()', which is none. This form is not abstract: a class built
+    on QGraphicsLayoutItem writes the one Qt calls, which takes both.
+    """
+    from ..QtCore import QSizeF
+    return self._cuteSizeHint(which, QSizeF())
+
   @overload(Qt.SizeHint, QSizeF)
   @AbstractCute
   def sizeHint(self, which: Qt.SizeHint, constraint: QSizeF) -> QSizeF:
@@ -524,6 +535,11 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
       QGraphicsLayoutItem, as 'super().sizeHint(which, constraint)': Qt has
       no 'sizeHint' of its own to run.
     """
+    return self._cuteSizeHint(which, constraint)
+
+  def _cuteSizeHint(self, which: Qt.SizeHint, constraint: QSizeF) -> QSizeF:
+    """What both forms of 'sizeHint' do: they call Qt for an object of a
+    class of Qt's own, and refuse one of a class of a program."""
     #  QSizeF QGraphicsLayoutItem::sizeHint(Qt::SizeHint which, const QSizeF
     #      &constraint) const
     if self.uglySide.isOurs():

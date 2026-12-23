@@ -1,9 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgvertexcolormaterial.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgvertexcolormaterial.h, Qt 6.12.0. Edited by hand on 2026-12-22
+//  (the ledger's P215): the Cute++ class tells Python of its end.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgvertexcolormaterial.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  Tells Python that an object of the scene graph goes; written by hand in
+//  cute_scene_ends.cpp.
+void cuteSceneEnd(const void *object);
 
 //  Only a class built on QSGVertexColorMaterial may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -22,6 +27,7 @@ class CuteQSGVertexColorMaterial : public QSGVertexColorMaterial {
 public:
   using QSGVertexColorMaterial::QSGVertexColorMaterial;
   void *taken[3] = {};
+  ~CuteQSGVertexColorMaterial() override { cuteSceneEnd(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QSGMaterial7compareEPKS_")) {

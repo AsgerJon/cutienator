@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtCanvasPainter/qcanvascustombrush.h, Qt 6.12.0. Changes made here are",
-    "lost."
+    "lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
     "ritual_ZN18QCanvasCustomBrushC1Ev": ["address"],
@@ -55,6 +55,12 @@
     "ritual_Zls6QDebugRK18QCanvasCustomBrush": [
       "address", "address", "address"
     ],
-    "ritual_meta_type_QCanvasCustomBrush": ["address"]
+    "ritual_meta_type_QCanvasCustomBrush": ["address"],
+    "ritual_cute_canvas_custom_brush_set_fragment_shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_canvas_custom_brush_set_vertex_shader": [
+      "nothing", "address", "address"
+    ]
   }
 }

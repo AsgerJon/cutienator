@@ -4,16 +4,19 @@
 //  QRunnable.create.
 #include <QtCore/qrunnable.h>
 #include <cstring>
-#include <memory>
 
 //  A QRunnable that Python can take functions over in. Every QRunnable
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQRunnableCall0)(const void *, int *);
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtCore(const void *object);
 class CuteQRunnable : public QRunnable {
 public:
   using QRunnable::QRunnable;
   void *taken[1] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQRunnable() override { cuteEndOfQtCore(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN9QRunnable3runEv")) {
@@ -115,20 +118,41 @@ void ritual_list_drop_QRunnable_ptr(QList<QRunnable *> *self) {
 }
 
 //  QRunnable::create<Callable>(Callable &&functionToRun), written by hand
-//  on 2026-12-06, for QRunnable.create: Qt's template with a functor of C++
-//  around two functions of C that Python hands over. 'run' of the runnable
-//  Qt makes calls 'call' with 'key', in the thread that runs it. Qt keeps
-//  the functor inside the runnable, and Python its function as long: 'drop'
-//  is called with 'key' when the last copy of the functor goes, which is
-//  when the runnable is removed, run or not. The shared pointer counts the
-//  copies, as C++ copies and moves a functor on its way in.
+//  on 2026-12-06, for QRunnable.create, around two functions of C that Python
+//  hands over. 'run' of the runnable calls 'call' with 'key', in the thread
+//  that runs it. Python holds its function as long: 'drop' is called with
+//  'key' when the runnable is removed, run or not. Written anew on 2026-12-23
+//  (the ledger's P225) as a class of its own, in the place of Qt's template,
+//  whose runnable tells nobody of its end: a QThreadPool removes it once it
+//  has run.
+namespace {
+
+class CuteFunctionRunnable final : public QRunnable {
+public:
+  CuteFunctionRunnable(
+      void (*toCall)(void *), void (*toDrop)(void *), void *itsKey)
+      : call(toCall), drop(toDrop), key(itsKey) {}
+  ~CuteFunctionRunnable() override {
+    cuteEndOfQtCore(this);
+    drop(key);
+  }
+
+  void run() override { call(key); }
+
+private:
+  void (*call)(void *);
+  void (*drop)(void *);
+  void *key;
+};
+
+}  // namespace
+
 extern "C" Q_DECL_EXPORT
 QRunnable *ritual_cute_runnable_create(
     void (*call)(void *),
     void (*drop)(void *),
     void *key) {
-  std::shared_ptr<void> held(key, drop);
-  return QRunnable::create([call, held]() { call(held.get()); });
+  return new CuteFunctionRunnable(call, drop, key);
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

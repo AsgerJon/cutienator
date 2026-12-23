@@ -121,6 +121,7 @@
       "nothing", "address", "int", "int", "address"
     ],
     "ritual_ZNK15QTreeWidgetItemltERKS_": ["bool", "address", "address"],
+    "ritual_own_ZNK15QTreeWidgetItemltERKS_": ["bool", "address", "address"],
     "ritual_ZN15QTreeWidgetItem4readER11QDataStream": [
       "nothing", "address", "address"
     ],

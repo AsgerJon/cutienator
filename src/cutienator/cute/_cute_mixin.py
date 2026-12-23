@@ -19,17 +19,22 @@ from typing import TYPE_CHECKING
 from worktoy.desc import Field
 from worktoy.dispatch import Dispatcher
 from worktoy.mcls import BaseObject, BaseSpace
+from worktoy.utilities import typeCast
 from worktoy.waitaminute import TypeException
+from worktoy.waitaminute.dispatch import DispatchException
 
-from ..occult import Rituals, Ugly
+from ..occult import HalfAddress, Rituals, Ugly
 from ._bytes_like import BytesLike
+from ._cute_flags import CuteFlags
+from ._cute_join import CuteJoin
+from ._cute_num import CuteNum
 from ._cute_space import CuteSpace
 from ._event_classes import EventClasses
 from ._posted_events import PostedEvents
 from ._signal import Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Any, Callable, Dict, List, Tuple
+  from typing import Optional, Any, Callable, Dict, Iterable, List, Tuple
 
 
 class CuteMixin(BaseObject):
@@ -66,7 +71,9 @@ class CuteMixin(BaseObject):
 
     An object of a class of Qt named in '__lent_classes__', as a
     QPainter or a QByteArray, is never removed by Qt, and read for the
-    call alone: Python goes on owning it. Handed to the ritual making a
+    call alone: Python goes on owning it. What a QRhi makes, as a
+    QRhiTexture, is named there too: Qt keeps its address and never
+    removes it, and nor does Python. Handed to the ritual making a
     C++ object, as 'QDataStream(data, mode)', the object made holds it
     as well, as below. The few functions of Qt that keep the address of
     one give '_keptAddressOf' or '_giveAddress' in the place of this.
@@ -82,10 +89,16 @@ class CuteMixin(BaseObject):
     """
     if cuteSide is None:
       return None
+    if cuteSide.__half_classes__:
+      half = cuteSide._halfAs(qtClass)
+      if half is None:
+        return HalfAddress.of(cuteSide, CuteMixin._addressOf)
+      cuteSide = half
     if cuteSide.__looks_first__:
       cuteSide._lookBeforeHanding()
     uglySide = cuteSide.uglySide
-    lent = qtClass is None and cuteSide._isLentClass()
+    lent = (qtClass is None or cuteSide.__half_classes__) and (
+        cuteSide._isLentClass())
     borrowed = lent or qtClass in CuteMixin.__borrowed_classes__
     keeper = CuteMixin.__borrow_keepers__.get(threading.get_ident(), None)
     if keeper is not None and borrowed:
@@ -120,6 +133,11 @@ class CuteMixin(BaseObject):
     """
     if cuteSide is None:
       return None
+    if cuteSide.__half_classes__:
+      half = cuteSide._halfAs(qtClass)
+      if half is None:
+        return HalfAddress.of(cuteSide, CuteMixin._giveAddress)
+      cuteSide = half
     if cuteSide.__looks_first__:
       cuteSide._lookBeforeHanding()
     cuteSide.uglySide.disown()
@@ -139,6 +157,11 @@ class CuteMixin(BaseObject):
     None for None. The object made holds it, as one of a class in
     '__borrowed_classes__'; see '_addressOf'.
     """
+    if cuteSide is not None and cuteSide.__half_classes__:
+      half = cuteSide._halfAs(qtClass)
+      if half is None:
+        return HalfAddress.of(cuteSide, CuteMixin._madeOnAddress)
+      cuteSide = half
     if cuteSide is not None:
       CuteMixin.__borrow_keepers__[threading.get_ident()].append(cuteSide)
     return CuteMixin._lentAddressOf(cuteSide, qtClass)
@@ -186,6 +209,13 @@ class CuteMixin(BaseObject):
       raise TypeException('holder', holder, CuteMixin)
     if cuteSide is None:
       return None
+    if cuteSide.__half_classes__:
+      half = cuteSide._halfAs(qtClass)
+      if half is None:
+        return HalfAddress.of(
+            cuteSide, lambda side, named: CuteMixin._lentAddressOf(
+                side, named, holder))
+      cuteSide = half
     if cuteSide.__looks_first__:
       cuteSide._lookBeforeHanding()
     if holder is not None:
@@ -215,9 +245,49 @@ class CuteMixin(BaseObject):
     C++ object, and no None is taken: there is no such thing as no
     value. A class of Qt is named as for '_addressOf'.
     """
-    if qtClass is None:
-      return cuteSide.uglySide.getAddress()
-    return cuteSide._addressAs(qtClass)
+    if qtClass is not None:
+      return cuteSide._addressAs(qtClass)
+    if cuteSide.__half_classes__:
+      return HalfAddress.of(cuteSide)
+    return cuteSide.uglySide.getAddress()
+
+  @staticmethod
+  def _filledOf(
+      name: str,
+      given: Optional[Any],
+      listClass: type,
+  ) -> Optional[int]:
+    """
+    Gives what a ritual takes in the place of a list Qt fills for the call
+    alone, as the 'QList<QQmlError> *errors' of 'QQmlEngine::importPlugin':
+    the address of the C++ list, or None for None.
+
+    A list of Python is refused, though it is taken wherever Qt reads a
+    list: what Qt puts into the C++ list made of it would be lost.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the argument, for the message.
+
+    given : Optional[Any]
+      What the program handed over.
+
+    listClass : type
+      The class of the list, as 'QList[QQmlError]'.
+
+    Raises
+    ------
+
+    TypeException
+      'given' is neither None nor a list of that class.
+    """
+    if given is None:
+      return None
+    if not isinstance(given, listClass):
+      raise TypeException(name, given, listClass)
+    return CuteMixin._valueOf(given)
 
   @staticmethod
   def _bytesOf(text: Optional[str]) -> Optional[bytes]:
@@ -238,6 +308,78 @@ class CuteMixin(BaseObject):
     the program runs in. So None stands for it.
     """
     return Path(text) if text else None
+
+  @staticmethod
+  def _memberOf(cuteClass: type, value: Any, name: str) -> Any:
+    """
+    Gives the member of an enumerating class that 'value' stands for, as
+    worktoy's dispatch casts it where a signature names the class: a member
+    as it is, or its name or its number. For a function of a class written
+    inside another, as 'QTextOption.Tab(50.0, QTextOption.TabType.RightTab)':
+    its body cannot name an enumerating class standing beside it, so its
+    signature takes any object there, and the function asks this before C++.
+
+    Parameters
+    ----------
+
+    cuteClass : type
+      The enumerating class.
+
+    value : Any
+      What the function was given.
+
+    name : str
+      The name of the argument, for the words of the error.
+
+    Raises
+    ------
+
+    TypeException
+      'value' stands for no member of the class.
+    """
+    try:
+      return typeCast(cuteClass, value)
+    except TypeError as cause:
+      raise TypeException(name, value, cuteClass) from cause
+
+  @staticmethod
+  def _namedNumber(name: str, member: Any) -> int:
+    """
+    Gives the number of a member of an enumerating class, or of a value of
+    flags, a function of Qt is handed that does something undefined with a
+    number it has no name for, as 'QRhi::newTexture' with a format: C++ takes
+    any number there, and so does an enumerating class here, as
+    'QRhiTexture.Format(999)'. Written by hand on 2026-12-22 (the ledger's
+    P214).
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the argument, for the words of the error.
+
+    member : Any
+      The member, or the value of flags.
+
+    Raises
+    ------
+
+    ValueError
+      Qt has no name for the number, or for one of the bits of the flags.
+    """
+    kind = type(member)
+    number = member.value
+    if isinstance(member, CuteFlags):
+      for flags in kind:
+        number &= ~flags.value
+      if not number:
+        return member.value
+    elif not kind.isNameless(member):
+      return number
+    infoSpec = """'%s' takes what Qt has a name for in '%s', and it has none
+    for %d."""
+    info = infoSpec % (name, kind.__name__, number)
+    raise ValueError(' '.join(info.split()))
 
   @staticmethod
   def _memoryOf(
@@ -265,7 +407,8 @@ class CuteMixin(BaseObject):
       which a list or tuple is made; or None, where no list is taken.
       For 'ctypes.c_char' a str is taken too, as its bytes in UTF-8
       with a zero byte after them; for 'ctypes.c_char_p' a list of
-      texts, each a str or bytes.
+      texts, each a str or bytes, and no text by itself, whose bytes Qt
+      would take for the addresses of texts.
 
     writable : bool
       Whether Qt writes there. Memory Qt writes is never made for the
@@ -287,6 +430,10 @@ class CuteMixin(BaseObject):
       return None, None
     if isinstance(memory, int) and not isinstance(memory, bool):
       return memory, None
+    if maker is ctypes.c_char_p and CuteMixin._isOneText(memory):
+      infoSpec = """Qt reads a list of texts here, and one text was given,
+      a '%s': hand it over in a list, as [text]."""
+      raise TypeError(' '.join((infoSpec % type(memory).__name__).split()))
     if isinstance(memory, (str, list, tuple)):
       if writable:
         infoSpec = """Qt writes into this memory, so it has to be a
@@ -301,18 +448,23 @@ class CuteMixin(BaseObject):
         items = memory
         if maker is ctypes.c_char_p:
           items = [i.encode() if isinstance(i, str) else i for i in memory]
+          for item in items:
+            if isinstance(item, int):
+              infoSpec = """Qt reads a text here, and an int, %d, was given
+              in the list, which would be taken for the address of one."""
+              raise TypeError(' '.join((infoSpec % item).split()))
         made = (maker * len(items))(*items)
         return ctypes.addressof(made), made
       infoSpec = """A '%s' is not taken for this memory: give an object
       with the buffer protocol, as bytes, a bytearray or an
-      array.array, or an address as an int."""
+      array.array. Most functions take an address, as an int, as well."""
       raise TypeError(' '.join((infoSpec % type(memory).__name__).split()))
     try:
       view = memoryview(memory)
     except TypeError:
       infoSpec = """A '%s' holds no memory to hand Qt: give an object
       with the buffer protocol, as bytes, a bytearray or an
-      array.array, or an address as an int."""
+      array.array. Most functions take an address, as an int, as well."""
       raise TypeError(' '.join((infoSpec % type(memory).__name__).split()))
     if not view.c_contiguous:
       raise ValueError('The memory handed to Qt is not one piece.')
@@ -333,20 +485,43 @@ class CuteMixin(BaseObject):
     return ctypes.addressof(made), made
 
   @staticmethod
+  def _isOneText(memory: Any) -> bool:
+    """
+    Says whether something handed over for a list of texts is one text by
+    itself: a str, or memory whose elements are smaller than the address of
+    a text, as bytes, a memoryview of them or what
+    'ctypes.create_string_buffer' gives. Written by hand on 2026-12-22 (the
+    ledger's P207).
+    """
+    if isinstance(memory, str):
+      return True
+    if isinstance(memory, (list, tuple)):
+      return False
+    try:
+      view = memoryview(memory)
+    except TypeError:
+      return False
+    return view.itemsize < ctypes.sizeof(ctypes.c_void_p)
+
+  @staticmethod
   def _memoryHolds(
       given: Tuple[Optional[int], Any],
       count: int,
       each: int,
       function: str,
       empty: bool = False,
+      address: bool = True,
   ) -> None:
     """
     Looks whether the memory '_memoryOf' gave for a call holds what a
     function of Qt reads or writes there without a look: 'count' things of
     'each' bytes, from where it begins. A count of 0 or less reads and
     writes nothing. An address given as an int is the program's word, as
-    in C++, and is not looked at. Written by hand on 2026-12-18 (the
-    ledger's P180): Qt read and wrote past the memory it was handed.
+    in C++, and is not looked at, save that one below 4096, where no
+    program has memory, is refused: 'QMatrix4x4(5)' ended the program. To
+    OpenGL such a number is a place in a buffer it holds, and is passed on.
+    Written by hand on 2026-12-18 (the ledger's P180): Qt read and wrote past
+    the memory it was handed.
 
     Parameters
     ----------
@@ -368,23 +543,41 @@ class CuteMixin(BaseObject):
       Whether Qt takes no memory, None, there and then reads and writes
       nothing; otherwise it reads or writes at an address of nothing.
 
+    address : bool
+      Whether an address given as an int is taken. A function a program
+      hands a buffer of its own takes none, as those of a device: any number
+      would do for one (the ledger's P217).
+
     Raises
     ------
 
+    TypeError
+      An int was given, and 'address' is False.
+
     ValueError
-      The memory holds less than Qt reads or writes there, or None was
-      given where Qt reads or writes.
+      The memory holds less than Qt reads or writes there, or None or a
+      number that is no address was given where Qt reads or writes.
     """
-    address, made = given
+    where, made = given
+    if made is None and where is not None and not address:
+      infoSpec = """Qt's '%s' writes into the memory it is handed, and an
+      int, %d, was given, whose address may be anywhere: hand it a writable
+      object with the buffer protocol, as a bytearray."""
+      raise TypeError(' '.join((infoSpec % (function, where)).split()))
     if count <= 0:
       return
     if made is None:
-      if address is not None or empty:
+      if where is None and empty:
+        return
+      if where is not None and (
+          where >= 4096 or function.startswith(('gl', 'QOpenGL'))):
         return
       infoSpec = """Qt's '%s' reaches %d %s in the memory it is handed,
-      without a look, and None was given: hand it memory."""
+      without a look, and %s was given, which is the address of none: hand
+      it memory."""
       need = count * each
-      info = infoSpec % (function, need, 'byte' if need == 1 else 'bytes')
+      unit = 'byte' if need == 1 else 'bytes'
+      info = infoSpec % (function, need, unit, where)
       raise ValueError(' '.join(info.split()))
     if isinstance(made, bytes):
       size = len(made)
@@ -937,6 +1130,29 @@ class CuteMixin(BaseObject):
     return getattr(owner, name)(self, *args)
 
   @staticmethod
+  def _boundTo(context: Optional[Any], function: Callable) -> Callable:
+    """
+    Gives a function of the class of an object, read through the class as
+    C++ writes '&Receiver::slot', read through the object, 'receiver.slot'
+    for 'Receiver.slot'; and any other function as it is. Qt's templates
+    taking a 'const QObject *context' call such a function on the context.
+
+    Parameters
+    ----------
+
+    context : Optional[QObject]
+      The object, or None for none.
+
+    function : Callable
+      The function.
+    """
+    name = getattr(function, '__name__', None)
+    if isinstance(name, str) and getattr(
+        type(context), name, None) is function:
+      return getattr(context, name)
+    return function
+
+  @staticmethod
   def _connectIn(
       signal: Any,
       context: Any,
@@ -994,10 +1210,7 @@ class CuteMixin(BaseObject):
     from ..QtCore import QObject, Qt
     if type_ is None:
       type_ = Qt.ConnectionType.AutoConnection
-    name = getattr(slot, '__name__', None)
-    if isinstance(name, str) and getattr(
-        type(context), name, None) is slot:
-      slot = getattr(context, name)
+    slot = CuteMixin._boundTo(context, slot)
     sender = signal._getTiedObject()
     signal._readConnectionType(type_)
     methods = signal._chooseMethods(
@@ -1352,9 +1565,10 @@ class CuteMixin(BaseObject):
     ----------
 
     how : str
-      'address' for an object handed by its address, of which an event alone
-      lives for the call; anything else for a value, a list or a map, which
-      does.
+      'address' for an object handed by its address, of which an event
+      lives for the call, and an object of the scene graph nothing tells the
+      end of (see 'SceneUgly.isLoose') is known for it alone; anything else
+      for a value, a list or a map, which does.
 
     wanted : type
       The cute class C++ says the object is of.
@@ -1381,7 +1595,8 @@ class CuteMixin(BaseObject):
       found = wanted._cuteAnew(handed)
     if lentSides is None or found is None or found is before:
       return found
-    if how != 'address' or CuteMixin._isEventClass(wanted):
+    lentAlone = CuteMixin._isEventClass(wanted) or found.uglySide.isLoose()
+    if how != 'address' or lentAlone:
       found.__members_read__ = []
       lentSides.append(weakref.ref(found))
     return found
@@ -1723,6 +1938,8 @@ class CuteMixin(BaseObject):
     wanted = CuteMixin._findListSpecialization(where)
     if not isinstance(value, wanted):
       cast = wanted.__cast_as__(value)
+      if cast is NotImplemented:
+        cast = wanted.__convert_as__(value)
       if cast is NotImplemented:
         taken = (list, tuple)
         if not where.startswith('QList|'):
@@ -2218,6 +2435,9 @@ class CuteMixin(BaseObject):
         wanted = float
       else:
         wanted = int
+        if isinstance(given, (CuteNum, CuteFlags, CuteJoin)):
+          #  As in C++: 'int type() const override { return Type; }'.
+          given = given.value
       fits = isinstance(given, (int, float) if wanted is float else wanted)
     elif how == 'text':
       wanted, fits = str, isinstance(given, str)
@@ -2228,6 +2448,8 @@ class CuteMixin(BaseObject):
         wanted = CuteMixin._findMapSpecialization(where)
       if not isinstance(given, wanted):
         cast = wanted.__cast_as__(given)
+        if cast is NotImplemented:
+          cast = wanted.__convert_as__(given)
         given = given if cast is NotImplemented else cast
       fits = isinstance(given, wanted)
     else:
@@ -2251,6 +2473,12 @@ class CuteMixin(BaseObject):
         made = cast(given)
         if made is not NotImplemented:
           given, fits = made, isinstance(made, wanted)
+      if not fits and how == 'value':
+        #  What C++ makes one of by itself: 'return QColor(Qt::red);' of a
+        #  function giving a QBrush.
+        fitting = CuteSpace._fitImplicit(wanted, given)
+        if fitting is not None:
+          given, fits = fitting[0], True
     if not fits:
       infoSpec = """'%s' has to give '%s', as Qt's own does, but gave
       '%s'."""
@@ -2434,7 +2662,10 @@ class CuteMixin(BaseObject):
   #  (2026-12-22, the ledger's P193): what Qt deletes, it is handed by
   #  'PostedEvents.hand', a copy, by 'postEvent' and its like and in a
   #  'QStateMachine.WrappedEvent'. A class built on
-  #  one of them, as QStyleOptionButton, is one too. Not in here, as Qt
+  #  one of them, as QStyleOptionButton, is one too. So are what a QRhi
+  #  makes and its batches (the same day, P202): Qt keeps the address of
+  #  one, and who made it alone removes it, so there is nothing to hand
+  #  over, nor to hold it by. Not in here, as Qt
   #  keeps one or removes it: the items, the events, QPointF
   #  ('QGlyphRun::setRawData'), QMatrix4x4
   #  ('QSGBasicGeometryNode::setRendererMatrix') and QXmlStreamReader
@@ -2446,6 +2677,7 @@ class CuteMixin(BaseObject):
       'QOpenGLPixelTransferOptions', 'QOpenGLFramebufferObject',
       'QByteArray', 'QString', 'QImage', 'QRegion', 'QPalette', 'QRect',
       'QRectF', 'QPoint', 'QSize', 'QTransform', 'QEvent',
+      'QRhiResource', 'QRhiResourceUpdateBatch',
   )
   #  Whether the class is one of those, as '_isLentClass' found at the
   #  first object of it handed to Qt. None until then.
@@ -2502,11 +2734,27 @@ class CuteMixin(BaseObject):
   #  the class has the table too; see '_createTakenCall'. None for a
   #  class with no such function.
   __virtual_turns__: Optional[Dict[str, str]] = None
+  #  The class of what stands for the C++ object of each object of the
+  #  class: 'GlUgly' in a class whose functions call OpenGL.
+  __ugly_class__: type = Ugly
+  #  In a class of a program built on several classes of Qt of which none is
+  #  built on another, as 'class Worker(QObject, QRunnable)': those classes,
+  #  that of the first half first; the classes of its MRO but those of the
+  #  other halves; and by the name of each class of Qt asked for so far the
+  #  class of its half. Nothing in every other class. See 'CuteHalves'.
+  __half_classes__: Tuple[type, ...] = ()
+  __main_order__: Optional[Tuple[type, ...]] = None
+  __half_names__: Optional[Dict[Optional[str], Optional[type]]] = None
 
   #  Fallback Variables
 
   #  Private Variables
   __ugly_side__: Optional[object] = None
+  #  What stands for each C++ object but the first of an object with several
+  #  halves, by the class of Qt; and, in such a one, the object of the
+  #  program, held weakly. See '_halfOn'.
+  __other_halves__: Optional[Dict[type, Any]] = None
+  __half_of__: Optional[Any] = None
   #  What makes the C++ object, noted by the '__init__' that was called
   #  and kept until the first use. None when nothing was noted.
   __creation_call__: Optional[Callable] = None
@@ -2520,8 +2768,8 @@ class CuteMixin(BaseObject):
   #  object lives: Qt may keep their address, as a QLatin1String does,
   #  and a QImage made on memory. See 'Rituals.keepBytesIn' and
   #  '_madeMemoryOf'. A function of a class may add bytes of its own
-  #  that Qt keeps the address of, as 'QByteArray.fromRawData' does,
-  #  before or after the C++ object is made: nothing here replaces them.
+  #  that Qt keeps the address of, as 'QByteArrayMatcher' does, before or
+  #  after the C++ object is made: nothing here replaces them.
   __kept_bytes__: Optional[Tuple[Any, ...]] = None
   #  The cute objects the ritual making the C++ object was handed as a
   #  class Qt only borrows, as the device of a QPainter: held so that
@@ -2546,9 +2794,16 @@ class CuteMixin(BaseObject):
   __held_inside__: Optional[Any] = None
   #  For an object standing for what C++ lent a Python function for a
   #  call: a weak reference to each cute object '_cuteInside' made for a
-  #  member of it since, as the 'rect' of a style option. None for every
-  #  other object. See '_settleSides'.
+  #  member of it since, as the 'rect' of a style option. A QRhi and what
+  #  it makes have it too, as what they give ends with them. None for every
+  #  other object. See '_settleSides' and '_noteMember'.
   __members_read__: Optional[List[Any]] = None
+  #  At how many of those '_noteMember' looks for the ones that are gone.
+  __members_room__: int = 64
+  #  The cute objects a program handed this one whose address Qt keeps and
+  #  gives back, by a name, as the texture of a QRhiColorAttachment, None
+  #  among them; see '_noteHanded'.
+  __handed_in__: Optional[Dict[str, Any]] = None
   #  The cute objects whose C++ objects the C++ object of this one reads
   #  for as long as it lives, its removal included, as an iterator reads
   #  its iterable: held so that they live as long as this one, and their
@@ -2567,6 +2822,130 @@ class CuteMixin(BaseObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _mainOrder(cls) -> Tuple[type, ...]:
+    """Gives the MRO of the class, without the classes of Qt of the halves
+    after the first where it has several; see 'CuteHalves'."""
+    if cls.__main_order__ is None:
+      return cls.__mro__
+    return cls.__main_order__
+
+  @classmethod
+  def _mainClass(cls) -> type:
+    """Gives the cute class of Qt the class is, or is built on: that of the
+    first half where it has several.
+
+    Raises
+    ------
+
+    TypeError
+      The class is built on no class of Qt."""
+    for one in cls._mainOrder():
+      if '__qt_class__' in vars(one):
+        return one
+    raise TypeError('%s is built on no class of Qt' % cls.__name__)
+
+  @classmethod
+  def _halfClasses(cls) -> Tuple[type, ...]:
+    """Gives the class of Qt of each C++ object an object of the class
+    stands for."""
+    return cls.__half_classes__ or (cls._mainClass(),)
+
+  def _halfAs(self, qtClass: Optional[str]) -> Optional[Any]:
+    """
+    Gives the cute side of the C++ object that is of a class of Qt: the
+    object itself, but for an object with several halves; see 'CuteHalves'.
+
+    Parameters
+    ----------
+
+    qtClass : Optional[str]
+      The class, as Qt names it: 'QGraphicsItem'. None where it is not
+      known.
+
+    Returns
+    -------
+
+    Optional[Any]
+      The object itself for the first half, what stands for the other, see
+      '_halfOn', or None where the class is not known, or of neither.
+    """
+    halves = self.__half_classes__
+    if not halves:
+      return self
+    known = type(self).__half_names__
+    try:
+      found = known[qtClass]
+    except KeyError:
+      found = None
+      for one in halves:
+        if qtClass is not None and any(
+            vars(each).get('__qt_class__', None) == qtClass
+            for each in one.__mro__):
+          found = one
+          break
+      else:
+        #  C++ names a QStringList 'QList<QString>', and a QList[quint32]
+        #  'QList<unsigned int>': no two halves are lists.
+        template = (qtClass or '').partition('<')
+        for one in halves if template[1] else ():
+          if any(each.__name__ == template[0] for each in one.__mro__):
+            found = one
+      known[qtClass] = found
+    return None if found is None else self._halfOn(found)
+
+  def _halfOn(self, cuteClass: type) -> Any:
+    """
+    Gives the cute side of the half of an object with several that is of a
+    cute class of Qt; see 'CuteHalves'. For the first it is the object
+    itself. For another it is a cute object of that very class, which has
+    the C++ object and is made as it is first asked for; to Qt this object
+    stands behind it.
+    """
+    halves = self.__half_classes__
+    if not halves or issubclass(halves[0], cuteClass):
+      return self
+    if self.__other_halves__ is None:
+      self.__other_halves__ = dict()
+    for one in halves[1:]:
+      if not issubclass(one, cuteClass):
+        continue
+      if one not in self.__other_halves__:
+        half = one.__new__(one)
+        half.__half_of__ = weakref.ref(self)
+        self.__other_halves__[one] = half
+      return self.__other_halves__[one]
+    return self
+
+  def _frontSide(self) -> Any:
+    """Gives the object of the program a half is of, and any other object
+    itself; see '_halfOn'."""
+    if self.__half_of__ is None:
+      return self
+    front = self.__half_of__()
+    return self if front is None else front
+
+  def _makeOfNothing(self) -> None:
+    """
+    Makes a half whose '__init__' the program did not call, as C++ does, of
+    nothing.
+
+    Raises
+    ------
+
+    TypeError
+      Its class has no constructor that takes nothing.
+    """
+    main = self._mainClass()
+    try:
+      main.__init__(self)
+    except DispatchException as error:
+      infoSpec = """A '%s' stands for a C++ %s as well, and that cannot be
+      made of nothing: call '%s.__init__(self, ...)' in its '__init__'."""
+      info = infoSpec % (
+          type(self._frontSide()).__name__, main.__name__, main.__name__)
+      raise TypeError(' '.join(info.split())) from error
 
   def _noteCreation(self, cuteClass: type, creationCall: Callable) -> None:
     """
@@ -2599,7 +2978,7 @@ class CuteMixin(BaseObject):
       The object is of a cute class standing for another class of Qt
       than 'cuteClass'.
     """
-    for cls in type(self).__mro__:
+    for cls in self._mainOrder():
       if '__qt_class__' in cls.__dict__:
         break
     else:
@@ -2628,7 +3007,7 @@ class CuteMixin(BaseObject):
     such class in '__cast_rituals__'. The part of a class that further
     class is built on begins where it begins.
     """
-    for cuteClass in type(self).__mro__:
+    for cuteClass in self._mainOrder():
       casts = cuteClass.__dict__.get('__cast_rituals__', None)
       if not casts:
         continue
@@ -2661,9 +3040,17 @@ class CuteMixin(BaseObject):
 
     int
       The address of that part. It is the address of the object for a
-      class the object is built on first, all the way up.
+      class the object is built on first, all the way up. Of an object with
+      several halves it is that of the half of the class; see 'CuteHalves'.
     """
-    address = self.uglySide.getAddress()
+    if self.__half_classes__:
+      half = self._halfAs(qtClass)
+      if half is not None and half is not self:
+        return half._addressAs(qtClass)
+      #  The first half: a plain number, which nobody has to settle.
+      address = int(self.uglySide.getAddress())
+    else:
+      address = self.uglySide.getAddress()
     ritualName = self._findCast(qtClass)
     if ritualName is None:
       return address
@@ -2700,8 +3087,8 @@ class CuteMixin(BaseObject):
     object that begins somewhere inside it, so that an address C++
     hands out for such a part leads back to this cute object.
     """
-    address = ugly.getAddress()
-    for cuteClass in type(self).__mro__:
+    address = int(ugly.getAddress())
+    for cuteClass in self._mainOrder():
       casts = cuteClass.__dict__.get('__cast_rituals__', None)
       for ritualName in (casts or dict()).values():
         ugly.addPartAddress(Rituals.callFrom(
@@ -2722,7 +3109,14 @@ class CuteMixin(BaseObject):
       as a plain 'QWidget'. None in the second place when the object
       is of no class of Qt.
     """
-    order = type(self).__mro__
+    front = self._frontSide()
+    if front is not self:
+      #  A half of an object of the program: what stands before the class of
+      #  Qt in its classes, and is none of Qt.
+      order, generated = type(front).__mro__, type(self)
+      return (*(one for one in order[:order.index(generated)]
+                if '__qt_class__' not in one.__dict__),), generated
+    order = self._mainOrder()
     for place, cuteClass in enumerate(order):
       if '__qt_class__' in cuteClass.__dict__:
         return order[:place], cuteClass
@@ -2826,7 +3220,7 @@ class CuteMixin(BaseObject):
       #  '_refuseLeftOut' before the C++ object was made.
       return
     ugly.setOurs()
-    address, partName = ugly.getAddress(), generated._getPartName()
+    address, partName = int(ugly.getAddress()), generated._getPartName()
     for holder in generated.__mro__:
       table = holder.__dict__.get('__virtual_functions__', None)
       for name, variants in (table or dict()).items():
@@ -2971,7 +3365,7 @@ class CuteMixin(BaseObject):
     ritual 'ritual_cute_place_...' of, which makes a C++ object in memory
     QML reserved. None for every other class.
     """
-    for cuteClass in cls.__mro__:
+    for cuteClass in cls._mainOrder():
       if '__qt_class__' in vars(cuteClass):
         break
     else:
@@ -3023,6 +3417,12 @@ class CuteMixin(BaseObject):
       cannot be handed to Python yet; see '_refuseLeftOut'.
     """
     creationCall = self.__creation_call__
+    if creationCall is None and (
+        self.__half_classes__ or self.__half_of__ is not None):
+      self._makeOfNothing()
+      if self.__ugly_side__ is not None:
+        return
+      creationCall = self.__creation_call__
     if creationCall is None:
       infoSpec = """A '%s' cannot be made from Python: no ritual makes
       one. One is given by a function of another class."""
@@ -3053,6 +3453,9 @@ class CuteMixin(BaseObject):
       #  Added to the bytes a function of the class may have kept there
       #  before the first use, which Qt keeps the address of as well.
       self.__kept_bytes__ = (*(self.__kept_bytes__ or ()), *kept)
+    if self.__half_classes__:
+      #  Of which half it is has to be said wherever it is used.
+      address = HalfAddress.of(self, None, address)
     ugly.setAddress(address)
     #  A QObject is removed by Qt alone, by 'deleteLater' or its parent;
     #  see 'Ugly.letGo'. A destructor ritual it has from a base that is
@@ -3084,7 +3487,7 @@ class CuteMixin(BaseObject):
           other.keepFor()
         else:
           taken.append(other)
-    ugly.setCuteSide(self)
+    ugly.setCuteSide(self._frontSide())
     self._notePartAddresses(ugly)
     self._takeOver(ugly)
     #  Only now is the object made: when a function the program wrote
@@ -3176,6 +3579,116 @@ class CuteMixin(BaseObject):
     """
     raise self._copyRefused('copy.deepcopy')
 
+  def __repr__(self) -> str:
+    """
+    Shows a value as Qt's debug output writes it: 'QPoint(1,2)', 'QRect(0,0
+    3x4)', 'QUrl("a:b")', and one of a class of the program with its name
+    before that. Anything else, as a widget, or a value Qt has no such words
+    for, is shown as Python shows an object. Written by hand on 2026-12-22
+    (the ledger's P221); see 'QDebug.toString'.
+    """
+    cls = type(self)
+    if cls.__delete_ritual__ is None or cls.__watched_by_qt__:
+      return object.__repr__(self)
+    try:
+      from ..QtCore import QDebug, QMetaType
+      kind = next(
+          one for one in cls.__mro__ if '__qt_class__' in one.__dict__)
+      if not QMetaType.fromType(kind).hasRegisteredDebugStreamOperator():
+        return object.__repr__(self)
+      text = QDebug.toString(self)
+    except Exception:
+      #  What shows an object never fails: as for one that is gone, or that
+      #  needs an application.
+      return object.__repr__(self)
+    return text if cls is kind else '<%s: %s>' % (cls.__name__, text)
+
+  def __reduce_ex__(self, protocol: int) -> tuple:
+    """
+    Says how 'pickle' stores a value and makes it anew: by the bytes Qt
+    writes it as into a QDataStream, for each class whose values Qt can write
+    so, as a QPoint, a QColor, a QFont or a QImage. What an object of a class
+    of the program holds besides goes along. Written by hand on 2026-12-22
+    (the ledger's P221).
+
+    Raises
+    ------
+
+    TypeError
+      It is no value, as a QObject or a widget, or Qt has no way to write it.
+    """
+    from ..QtCore import QByteArray, QDataStream, QIODeviceBase, QMetaType
+    cls = type(self)
+    kind = next(one for one in cls.__mro__ if '__qt_class__' in one.__dict__)
+    infoSpec = """A '%s' cannot be pickled: %s."""
+    if cls.__delete_ritual__ is None or cls.__watched_by_qt__:
+      raise TypeError(infoSpec % (
+          cls.__name__, 'it is no value, but stands for one object of Qt'))
+    if kind.__name__.endswith(']'):
+      #  A specialization has no name in a module, by which 'pickle' finds a
+      #  class again.
+      raise TypeError(infoSpec % (
+          cls.__name__, "store a list, a set or a dict made of it"))
+    try:
+      metaType = QMetaType.fromType(kind)
+    except TypeError:
+      metaType = None
+    if metaType is None or not metaType.hasRegisteredDataStreamOperators():
+      raise TypeError(infoSpec % (
+          cls.__name__, 'Qt has no way to write one into a QDataStream'))
+    data = QByteArray()
+    stream = QDataStream(data, QIODeviceBase.OpenModeFlag.WriteOnly)
+    isWritten = metaType.uglySide.call(
+        'ritual_ZNK9QMetaType4saveER11QDataStreamPKv',
+        stream.uglySide.getAddress(), self._addressAs(kind.__qt_class__))
+    if not isWritten or stream.status() is not QDataStream.Status.Ok:
+      raise TypeError(infoSpec % (
+          cls.__name__, 'Qt cannot write what this one holds'))
+    own = {key: value for key, value in vars(self).items()
+           if not (key.startswith('__') and key.endswith('__'))}
+    return CuteMixin._cuteUnpickled, (cls, kind, bytes(data), own)
+
+  @staticmethod
+  def _cuteUnpickled(cls: Any, kind: Any, data: bytes, own: dict) -> Any:
+    """
+    Makes a value anew that 'pickle' stored; see '__reduce_ex__'.
+
+    Parameters
+    ----------
+
+    cls : Any
+      Its class, one of Qt or of the program.
+
+    kind : Any
+      The cute class of Qt it is built on, or the same.
+
+    data : bytes
+      What Qt wrote.
+
+    own : dict
+      What the object of the program held besides.
+
+    Raises
+    ------
+
+    ValueError
+      The bytes are not what Qt writes for such a value.
+    """
+    from ..QtCore import QDataStream, QMetaType
+    metaType = QMetaType.fromType(kind)
+    stream = QDataStream(data)
+    address = metaType.uglySide.call(
+        'ritual_ZNK9QMetaType6createEPKv', None)
+    made = cls._cuteOwning(address)
+    isRead = metaType.uglySide.call(
+        'ritual_ZNK9QMetaType4loadER11QDataStreamPv',
+        stream.uglySide.getAddress(), address)
+    if not isRead or stream.status() is not QDataStream.Status.Ok:
+      infoSpec = """These are no bytes Qt writes for a '%s'."""
+      raise ValueError(infoSpec % kind.__name__)
+    vars(made).update(own)
+    return made
+
   def _copyRefused(self, copier: str) -> TypeError:
     """
     Gives the TypeError '__copy__' and '__deepcopy__' raise. A value, a
@@ -3232,7 +3745,7 @@ class CuteMixin(BaseObject):
     class a test builds on 'CuteMixin' alone.
     """
     root = __package__.rpartition('.')[0]
-    for holder in cls.__mro__:
+    for holder in cls._mainOrder():
       names = getattr(holder, '__module__', '').split('.')
       if len(names) > 2 and names[0] == root and names[1][:2] == 'Qt':
         return names[1]
@@ -3260,8 +3773,9 @@ class CuteMixin(BaseObject):
   def _createUgly(cls) -> Any:
     """Gives a new Ugly for an object of the class, told the part of
     Qt of the class when it has one, so that it runs each ritual as
-    that part sees it; see '_getPartName' and 'Ugly.setPartName'."""
-    ugly = Ugly()
+    that part sees it; see '_getPartName' and 'Ugly.setPartName'. It is
+    of the class the class names in '__ugly_class__'."""
+    ugly = cls.__ugly_class__()
     partName = cls._getPartName()
     if partName is not None:
       ugly.setPartName(partName)
@@ -3419,9 +3933,20 @@ class CuteMixin(BaseObject):
           CuteMixin._settleLent(name, lent, False)
           raise
         CuteMixin._settleLent(name, lent, True)
+        if given is NotImplemented:
+          #  An operator of the program that does not know the other: Qt's
+          #  own runs, as Python asks another one (2026-12-23, P225).
+          turned = given = None
+          CuteMixin._settleSides(name, lentSides)
+          return nothing
         given = CuteMixin._writeReferences(name, gives, takes, handed[:-1],
                                            given)
         back = CuteMixin._handBack(name, gives, given)
+        if isinstance(given, CuteMixin) and given.uglySide.isLoose():
+          #  A shader of Qt's own, as 'super().createShader' gives.
+          given._endLoan(
+              "Qt took it from '%s', and does not tell when it removes it"
+              % name)
         #  Nothing of this call holds them now: what still lives, the
         #  program keeps.
         turned = given = None
@@ -3491,7 +4016,8 @@ class CuteMixin(BaseObject):
         raise
       gone = error
     else:
-      if isinstance(cuteSide, cls):
+      if isinstance(cuteSide, cls) and (
+          '__qt_class__' not in vars(type(cuteSide))):
         return cuteSide
     infoSpec = """Qt called '%s' of a '%s' that Python has let go of.
     Its C++ object is still there and Qt still uses it, but the object
@@ -3734,6 +4260,32 @@ class CuteMixin(BaseObject):
     return cuteSide
 
   @classmethod
+  def _cuteGoing(cls, address: int) -> Any:
+    """
+    Gives the cute object of a C++ object that is being removed, and that Qt
+    tells of once more: the object of the program, whose use has ended
+    already, see 'Ugly.noteEnd'; or a new one that stands for nothing, where
+    the program holds none. Written by hand on 2026-12-23 (the ledger's
+    P223).
+
+    Parameters
+    ----------
+
+    address : int
+      Where it is.
+    """
+    ended = Ugly.endedAt(address)
+    if ended is not None:
+      return ended
+    cuteSide = cls.__new__(cls)
+    ugly = cls._createUgly()
+    ugly.setAddress(address)
+    ugly.setCuteSide(cuteSide)
+    cuteSide.__ugly_side__ = ugly
+    ugly.endByQt()
+    return cuteSide
+
+  @classmethod
   def _cuteOwning(cls, address: int) -> Any:
     """
     Gives a new cute object around a C++ object that a ritual has just
@@ -3867,6 +4419,9 @@ class CuteMixin(BaseObject):
     """
     if cuteSide is None:
       return None
+    if cuteSide.__half_classes__:
+      named = tag.partition('__')[0].replace('_', '::')
+      cuteSide = cuteSide._halfAs(named) or cuteSide
     anew = cuteSide._shareAnew(partName, tag)
     if anew is not None:
       return anew
@@ -3926,6 +4481,56 @@ class CuteMixin(BaseObject):
     cuteSide = cls._cuteAt(address)
     cuteSide._holdShared(partName, tag, held)
     return cuteSide
+
+  @staticmethod
+  def _takenOut(address: Optional[int], cuteClass: type) -> Optional[Any]:
+    """
+    Gives the cute object of an item Qt took out of a view, a model or
+    another item, or made, and handed to the caller for good, as by
+    'takeItem': Python owns it from here on, and it is removed as its cute
+    object goes; see 'Ugly.takeBack'. Written by hand on 2026-12-23 (the
+    ledger's P223).
+
+    Parameters
+    ----------
+
+    address : Optional[int]
+      What the ritual gave back, None for no item.
+
+    cuteClass : type
+      The cute class of Qt it is of, as QTreeWidgetItem.
+    """
+    cuteSide = cuteClass._cuteAt(address)
+    if cuteSide is not None:
+      side = cuteSide._halfOn(cuteClass)
+      side.uglySide.takeBack(type(side).__delete_ritual__)
+    return cuteSide
+
+  @staticmethod
+  def _takenList(address: int, listClass: type, cuteClass: type) -> Any:
+    """
+    Gives the cute list of the items a ritual took out, each Python's own as
+    by '_takenOut'. The list holds their cute objects, so that they live as
+    long as it does; see 'CuteContainer._holdGiven'. Written by hand on
+    2026-12-23 (the ledger's P223).
+    """
+    taken = listClass._cuteOwning(address)
+    for item in taken:
+      if item is not None:
+        side = item._halfOn(cuteClass)
+        side.uglySide.takeBack(type(side).__delete_ritual__)
+    return taken
+
+  def _handedIn(self, items: Iterable[Any], cuteClass: type) -> None:
+    """
+    Tells of items Qt is about to be handed in a list: Qt holds each from
+    here on, as one handed over alone; see 'Ugly.disown'. Called before Qt
+    is: a slot of the program may have it remove some of them before the call
+    has run. Written by hand on 2026-12-23 (the ledger's P223).
+    """
+    for item in items:
+      if item is not None:
+        item._halfOn(cuteClass).uglySide.disown()
 
   @classmethod
   def _cuteTaken(cls, address: Optional[int]) -> Optional[Any]:
@@ -3997,8 +4602,66 @@ class CuteMixin(BaseObject):
     cuteSide.__held_inside__ = holder
     if holder is not None and holder.__members_read__ is not None:
       cuteSide.__members_read__ = []
-      holder.__members_read__.append(weakref.ref(cuteSide))
+      holder._noteMember(cuteSide)
     return cuteSide
+
+  def _noteMember(self, member: Any) -> None:
+    """
+    Notes a cute object that ends with this one: '_endLoan' of this one ends
+    its use as well. It is held weakly. Those the program has let go of are
+    taken out as there come to be many, since a command buffer may give one
+    in each frame.
+    """
+    members = self.__members_read__
+    if len(members) >= self.__members_room__:
+      members[:] = [one for one in members if one() is not None]
+      self.__members_room__ = max(64, 2 * len(members))
+    members.append(weakref.ref(member))
+
+  def _noteHanded(self, **handed: Any) -> None:
+    """
+    Holds what a program hands this object under a name, where Qt keeps the
+    address of its C++ object and a function gives that back, as the texture
+    of 'QRhiColorAttachment.setTexture': the very cute object is given back
+    then, by '_giveHanded', which knows whether its C++ object is still
+    there. A new one made around the address does not, and Qt tells nobody
+    of the end of such an object. None is noted for None. Written by hand on
+    2026-12-22 (the ledger's P214).
+    """
+    self.__handed_in__ = {**(self.__handed_in__ or {}), **handed}
+
+  def _giveHanded(
+      self, name: str, wanted: type, address: Optional[int]) -> Any:
+    """Gives the cute object of an address Qt keeps: the very one a program
+    handed over under a name, see '_noteHanded', or the one standing for what
+    Qt has put there by itself, also since; None for no address."""
+    if address is None:
+      return None
+    given = (self.__handed_in__ or {}).get(name, None)
+    if given is None or given.uglySide.__cpp_address__ != address:
+      return wanted._cuteAt(address)
+    return given
+
+  def _lookAtHanded(self) -> None:
+    """
+    Looks whether all a program handed this object is still there, before a
+    function of Qt that reads it by its address without a look.
+
+    Raises
+    ------
+
+    RuntimeError
+      The C++ object of one is gone, or its use has ended.
+    """
+    waiting = [self.__handed_in__]
+    while waiting:
+      given = waiting.pop()
+      if isinstance(given, dict):
+        waiting.extend(given.values())
+      elif isinstance(given, tuple):
+        waiting.extend(given)
+      elif given is not None:
+        given.uglySide.getAddress()
 
   def _copyToKeep(self) -> Any:
     """
@@ -4013,7 +4676,8 @@ class CuteMixin(BaseObject):
     Ends the use of a C++ object Qt lent for a call and no copy can be
     made of, as an event: every use of this cute object, and of one read
     in place as a member of it, raises 'RuntimeError' from here on,
-    giving 'reason'. See 'Ugly.endLoan'.
+    giving 'reason'. One whose use ended before keeps the reason it had, so
+    that the others end all the same. See 'Ugly.endLoan'.
     """
     members, self.__members_read__ = self.__members_read__, None
     for reference in members or ():
@@ -4096,7 +4760,7 @@ class CuteMixin(BaseObject):
       return None
     from ..QtCore import QMetaType
     try:
-      metaType = QMetaType.fromType(type(self))
+      metaType = QMetaType.fromType(self._mainClass())
     except (TypeError, NotImplementedError):
       return None
     if not metaType.isEqualityComparable():
@@ -4107,7 +4771,7 @@ class CuteMixin(BaseObject):
   def _standsForOne(cls, qtClasses: Tuple[str, ...]) -> bool:
     """Says whether this class, or one it is built on, stands for one
     of the classes of Qt named."""
-    for base in cls.__mro__:
+    for base in cls._mainOrder():
       if base.__dict__.get('__qt_class__', None) in qtClasses:
         return True
     return False

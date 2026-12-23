@@ -271,15 +271,14 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
       What the QModelRoleData holds from here on, as a copy: bool, int,
       float, str, bytes, a list or a tuple, a dict with text keys, one of
       cutienator's sized numbers, a value of a class of Qt, or a QObject,
-      by its address. A QVariant is taken as it is.
+      by its address. A QVariant is taken as it is, None is nothing, as
+      'QVariant()', and any other object of Python is held itself.
 
     Raises
     ------
 
     TypeError
-      Qt has no QVariant of such a value: its type has no QMetaType, as
-      that of None, or Qt cannot copy a value of its class, where C++ does
-      not compile.
+      Qt cannot copy a value of its class, where C++ does not compile.
 
     OverflowError
       The value is an int that no 'qlonglong' holds, or holds one in a
@@ -288,7 +287,8 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
     from . import QVariant
     QModelRoleData._refuseWide(value)
     held = QVariant.fromValue(value)
-    if not held.isValid() and not isinstance(value, QVariant):
+    nothing = value is None or isinstance(value, QVariant)
+    if not (nothing or held.isValid()):
       infoSpec = """Qt cannot copy a '%s', so no QVariant holds one; C++
       does not compile it either."""
       info = infoSpec % type(value).__name__

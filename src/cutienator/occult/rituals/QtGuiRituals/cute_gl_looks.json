@@ -1,0 +1,10 @@
+{
+  "about": [
+    "Written by hand: whether a function of a QOpenGLFunctions can call",
+    "OpenGL. See cute_gl_looks.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_gl_look_QOpenGLFunctions": ["int", "address", "address"],
+    "ritual_cute_gl_has_function": ["bool", "chars"]
+  }
+}

@@ -289,16 +289,20 @@ class TestLedgerTwelveRecommended(BaseTest):
 
   def test_plain_values_in_lists_and_maps(self) -> None:
     """Plain values go where Qt takes a list or a map of QVariant, None
-    as an empty QVariant; an object of Python is refused there."""
+    as an empty QVariant; an object of Python is refused there, and goes in
+    a QVariant of its own."""
     listed = QList[QVariant]([1, 'a', 2.5, None])
     self.assertEqual([one.value() for one in listed], [1, 'a', 2.5, None])
     mapped = QMap[str, QVariant]({'a': 1, 'b': 'x'})
     self.assertEqual(mapped['a'].value(), 1)
     self.assertEqual(mapped['b'].value(), 'x')
+    thing = object()
     with self.assertRaises(TypeError):
-      QList[QVariant]([object()])
+      QList[QVariant]([thing])
     with self.assertRaises(TypeError):
-      QMap[str, QVariant]({'a': object()})
+      QMap[str, QVariant]({'a': thing})
+    #  Since the ledger's P221.
+    self.assertIs(QList[QVariant]([QVariant(thing)])[0].value(), thing)
 
   def test_data_giving_none(self) -> None:
     """A model whose 'data' gives None gives Qt an empty QVariant."""

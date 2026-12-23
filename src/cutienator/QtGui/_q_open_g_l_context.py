@@ -7,7 +7,9 @@ QOpenGLContext binding of the Qt C++
 #  QtGui/qopenglcontext.h, Qt 6.12.0. Changes made here are lost, save
 #  'nativeInterface', written by hand on 2026-12-06, and 'extraFunctions' and
 #  '_keepArray', written by hand on 2026-12-15, and 'areSharing', written by
-#  hand on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-16, and 'create', 'functions', '__doc__', written by hand
+#  on 2026-12-22, and 'supportsThreadedOpenGL', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +19,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -88,6 +90,9 @@ class QOpenGLContext(QObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOpenGLContext.
+  - What 'functions' and 'extraFunctions' give belongs to the context: it
+    holds the cute context, and raises 'RuntimeError' once Qt has removed
+    the context, or 'create' made it anew.
   - Qt tells when it has removed the C++ QOpenGLContext. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
@@ -241,7 +246,15 @@ class QOpenGLContext(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglcontext.html#supportsThreadedOpenGL
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication, which Qt asks without a look.
     """
+    from . import QGuiApplication
+    QGuiApplication._refuseMissing('QOpenGLContext::supportsThreadedOpenGL')
     #  bool QOpenGLContext::supportsThreadedOpenGL()
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN14QOpenGLContext22supportsThreadedOpenGLEv',
@@ -499,7 +512,7 @@ class QOpenGLContext(QObject):
     #  QOpenGLFunctions *QOpenGLContext::functions() const
     address = self.uglySide.call('ritual_ZNK14QOpenGLContext9functionsEv')
     from . import QOpenGLFunctions
-    return QOpenGLFunctions._cuteAt(address)
+    return QOpenGLFunctions._cuteOfContext(address, self)
 
   def extraFunctions(self) -> Optional[QOpenGLExtraFunctions]:
     """
@@ -520,12 +533,7 @@ class QOpenGLContext(QObject):
         'ritual_ZNK14QOpenGLContext14extraFunctionsEv',
     )
     from . import QOpenGLExtraFunctions
-    found = QOpenGLExtraFunctions._cuteAt(address)
-    if found is None or isinstance(found, QOpenGLExtraFunctions):
-      return found
-    #  'functions' handed the same object of Qt's over before, as a
-    #  QOpenGLFunctions.
-    return QOpenGLExtraFunctions._cuteAnew(address)
+    return QOpenGLExtraFunctions._cuteOfContext(address, self)
 
   def extensions(self) -> QSet[QByteArray]:
     """
@@ -781,9 +789,26 @@ class QOpenGLContext(QObject):
     Calls Qt's 'bool QOpenGLContext::create()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qopenglcontext.html#create
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication, which Qt asks without a look.
     """
+    from . import QGuiApplication
+    QGuiApplication._refuseMissing('QOpenGLContext::create')
     #  bool QOpenGLContext::create()
-    return self.uglySide.call('ritual_ZN14QOpenGLContext6createEv')
+    before = self.shareGroup() is not None
+    try:
+      return self.uglySide.call('ritual_ZN14QOpenGLContext6createEv')
+    finally:
+      if before:
+        #  Created before: Qt made it anew, and removed what it gave, after
+        #  the signal 'aboutToBeDestroyed', where that could be used still.
+        GlUgly.endContext(
+            self.uglySide, "the QOpenGLContext it belongs to was created "
+                           "anew, and gives another by the same function")
 
   @overload(QSurface)
   @overload(NoneType)

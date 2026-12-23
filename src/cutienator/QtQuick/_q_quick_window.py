@@ -6,7 +6,10 @@ QQuickWindow binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickwindow.h, Qt 6.12.0. Changes made here are lost, save 'rhi',
 #  'createTextureFromRhiTexture', 'swapChain', 'closing', written by hand on
-#  2026-12-14, the last two on 2026-12-15, and kept by hand; see
+#  2026-12-14, the last two on 2026-12-15, and '_watchLater' and
+#  '__rhi_awaited__', written by hand on 2026-12-22, and
+#  'createRectangleNode', 'createImageNode', 'createNinePatchNode',
+#  'createTextNode', written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -19,8 +22,8 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
-from ..QtCore import QObject
+from ..occult import Rituals, SceneUgly
+from ..QtCore import QObject, Qt
 from ..QtGui import QWindow
 from . import QSGRendererInterface
 
@@ -660,6 +663,9 @@ class QQuickWindow(QWindow):
   #  Fallback Variables
 
   #  Private Variables
+  #  Whether the QRhi is asked for as the scene graph goes; see
+  #  '_watchLater'.
+  __rhi_awaited__: bool = False
 
   #  Public Variables
 
@@ -976,12 +982,33 @@ class QQuickWindow(QWindow):
     Optional[QRhi]
       The cute QRhi standing for the rendering layer the window draws
       with, or None where the window has none: before its scene graph is
-      set up, and always where it draws by software. Qt owns it.
+      set up, and always where it draws by software. Qt owns it, and removes
+      it with the scene graph of the window: every use of it, and of what it
+      gave, raises 'RuntimeError' from then on.
     """
     #  QRhi *QQuickWindow::rhi() const
     address = self.uglySide.call('ritual_cute_quick_window_rhi')
     from ..QtGui import QRhi
-    return QRhi._cuteAt(address)
+    rhi = QRhi._cuteAt(address)
+    if rhi is not None and not rhi._watch():
+      self._watchLater()
+    return rhi
+
+  def _watchLater(self) -> None:
+    """
+    Has Qt tell of the end of the QRhi of this window where it was asked for
+    on another thread than the one Qt draws the window on, as in the main
+    thread of a program whose windows Qt draws on threads of their own: only
+    that thread may ask Qt to tell. It asks for the QRhi as the scene graph
+    goes, which is before the QRhi does. Written by hand on 2026-12-22.
+    """
+    if self.__rhi_awaited__:
+      return
+    self.__rhi_awaited__ = True
+    address = self.uglySide.getAddress()
+    self.sceneGraphInvalidated.connect(
+        lambda: QQuickWindow.rhi(QQuickWindow._cuteAt(address)),
+        Qt.ConnectionType.DirectConnection)
 
   def swapChain(self) -> Optional[QRhiSwapChain]:
     """
@@ -1028,8 +1055,9 @@ class QQuickWindow(QWindow):
       Passed on as the address of its C++ object. None is refused, with
       'DispatchException': Qt reads the texture without looking whether
       there is one. The QSGTexture Qt gives back owns it from then on: Qt
-      removes the C++ QRhiTexture together with that QSGTexture, and the
-      cute QRhiTexture must not be used after that.
+      removes the C++ QRhiTexture together with that QSGTexture. Every use
+      of the cute QRhiTexture raises 'RuntimeError' after that, and
+      'deleteLater()' of it does from now on.
 
     options : CreateTextureOptions
       Passed on as its number. May be left out, as in Qt: it is then
@@ -1042,7 +1070,16 @@ class QQuickWindow(QWindow):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object: Qt gives none before the scene graph of the window is set
       up.
+
+    Raises
+    ------
+
+    RuntimeError
+      'texture' is none the program had made, as that of
+      'QSGTexture.rhiTexture()', or was given to a QSGTexture before: Qt
+      would remove it twice.
     """
+    texture._refuseLent('QQuickWindow.createTextureFromRhiTexture')
     #  QSGTexture *QQuickWindow::createTextureFromRhiTexture(QRhiTexture
     #      *texture, CreateTextureOptions options) const
     address = self.uglySide.call(
@@ -1050,7 +1087,10 @@ class QQuickWindow(QWindow):
         self._addressOf(texture), options.value,
     )
     from . import QSGTexture
-    return QSGTexture._cuteAt(address)
+    given = QSGTexture._cuteAt(address)
+    if given is not None:
+      texture._handOver(given)
+    return given
 
   def rendererInterface(self) -> Optional[QSGRendererInterface]:
     """
@@ -1135,7 +1175,7 @@ class QQuickWindow(QWindow):
         'ritual_ZNK12QQuickWindow19createRectangleNodeEv',
     )
     from . import QSGRectangleNode
-    return QSGRectangleNode._cuteAt(address)
+    return SceneUgly.marked(QSGRectangleNode, address)
 
   def createImageNode(self) -> Optional[QSGImageNode]:
     """
@@ -1155,7 +1195,7 @@ class QQuickWindow(QWindow):
         'ritual_ZNK12QQuickWindow15createImageNodeEv',
     )
     from . import QSGImageNode
-    return QSGImageNode._cuteAt(address)
+    return SceneUgly.marked(QSGImageNode, address)
 
   def createNinePatchNode(self) -> Optional[QSGNinePatchNode]:
     """
@@ -1176,7 +1216,7 @@ class QQuickWindow(QWindow):
         'ritual_ZNK12QQuickWindow19createNinePatchNodeEv',
     )
     from . import QSGNinePatchNode
-    return QSGNinePatchNode._cuteAt(address)
+    return SceneUgly.marked(QSGNinePatchNode, address)
 
   def createTextNode(self) -> Optional[QSGTextNode]:
     """
@@ -1196,7 +1236,7 @@ class QQuickWindow(QWindow):
         'ritual_ZNK12QQuickWindow14createTextNodeEv',
     )
     from . import QSGTextNode
-    return QSGTextNode._cuteAt(address)
+    return SceneUgly.marked(QSGTextNode, address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

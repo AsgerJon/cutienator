@@ -5,9 +5,9 @@ QStringDecoder binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qstringconverter.h, Qt 6.12.0. Changes made here are lost, save
-#  'decode', written by hand on 2026-12-06, and 'decoderForHtml',
-#  'finalize', written by hand on 2026-12-12, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'decode', written by hand on 2026-12-06, and 'decoderForHtml', 'finalize',
+#  written by hand on 2026-12-12, and 'appendToBuffer', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -278,25 +278,35 @@ class QStringDecoder(QStringConverter):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QChar, QByteArrayView)
-  @overload(NoneType, QByteArrayView)
+  @overload(object, QByteArrayView)
   def appendToBuffer(
       self,
-      out: Optional[QChar],
+      out: object,
       ba: QByteArrayView,
-  ) -> Optional[QChar]:
+  ) -> Optional[int]:
     """
     Calls Qt's 'QChar *QStringDecoder::appendToBuffer(QChar *out,
-    QByteArrayView ba)'.
+    QByteArrayView ba)': decodes the bytes and writes the letters of UTF-16,
+    two bytes each, into memory of the program:
+
+      room = array.array('H', [0] * decoder.requiredSpace(len(data)))
+      after = decoder.appendToBuffer(room, data)
+      many = (after - room.buffer_info()[0]) // 2
+
+    Written by hand on 2026-12-22: one QChar was taken for the memory, and Qt
+    wrote past its end. 'decode' gives the text itself.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringdecoder.html#appendToBuffer
 
     Parameters
     ----------
 
-    out : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    out : object
+      Memory Qt writes: a writable object with the buffer protocol, as an
+      array.array, a bytearray or a writable memoryview, of at least two
+      bytes for each letter 'requiredSpace' gives for the bytes: Qt writes up
+      to so many there without a look, and a smaller one is refused. Qt is
+      handed where it begins.
 
     ba : QByteArrayView
       Passed on as a value: Qt reads the C++ QByteArrayView, which stays
@@ -305,17 +315,31 @@ class QStringDecoder(QStringConverter):
     Returns
     -------
 
-    Optional[QChar]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    Optional[int]
+      The address after the last letter Qt wrote, a 'QChar *', as a number.
+
+    Raises
+    ------
+
+    TypeError
+      'out' is no memory that can be written. A number is none: Qt would
+      write at whatever address it is.
+
+    ValueError
+      The memory holds fewer letters than 'requiredSpace' says the bytes may
+      take, which Qt writes up to, or None is given.
     """
     #  QChar *QStringDecoder::appendToBuffer(QChar *out, QByteArrayView ba)
-    address = self.uglySide.call(
+    if isinstance(out, int):
+      raise TypeException('out', out, bytearray, memoryview)
+    out = self._memoryOf(out, None, True)
+    self._memoryHolds(
+        out, self.requiredSpace(ba.size()), 2,
+        'QStringDecoder::appendToBuffer')
+    return self.uglySide.call(
         'ritual_ZN14QStringDecoder14appendToBufferEP5QChar14QByteArrayView',
-        self._addressOf(out), self._valueOf(ba),
+        out[0], self._valueOf(ba),
     )
-    from . import QChar
-    return QChar._cuteAt(address)
 
   @overload(QByteArrayView)
   def decode(self, ba: QByteArrayView) -> str:

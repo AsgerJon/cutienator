@@ -5,8 +5,9 @@ QOpenGLShader binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpenGL/qopenglshaderprogram.h, Qt 6.12.0. Changes made here are lost,
-#  save 'hasOpenGLShaders', written by hand on 2026-12-16 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  save 'hasOpenGLShaders', written by hand on 2026-12-16, and
+#  '__ugly_class__', '__init__', '__doc__', written by hand on 2026-12-22,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -76,6 +77,9 @@ class QOpenGLShader(QObject):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
+  - The kinds of shader Qt asks the context for, as 'Geometry', need one
+    current on this thread to be made; and so does a function that calls
+    OpenGL for a shader it has. 'RuntimeError' is raised where there is none.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
@@ -192,6 +196,10 @@ class QOpenGLShader(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLShader'
+
+  #  What stands for its C++ object looks whether OpenGL can be called
+  #  before a function of Qt that does not; see 'GlUgly'.
+  __ugly_class__ = GlUgly
 
   #  A C++ QOpenGLShader Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -334,9 +342,20 @@ class QOpenGLShader(QObject):
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    RuntimeError
+      No QOpenGLContext is current on this thread, for a type other than
+      Vertex and Fragment.
     """
     #  QOpenGLShader::QOpenGLShader(QOpenGLShader::ShaderType type, QObject
     #      *parent)
+    if type.value & 0x3C:
+      #  All but Vertex and Fragment: Qt asks the context whether it has
+      #  them, and does not look whether there is one.
+      GlUgly.needContext('QOpenGLShader')
     self._noteCreation(QOpenGLShader, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN13QOpenGLShaderC1E6QFlagsINS_13ShaderTypeBitEEP7QObject',

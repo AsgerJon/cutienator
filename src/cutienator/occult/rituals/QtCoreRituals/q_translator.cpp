@@ -2,7 +2,9 @@
 //  QtCore/qtranslator.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-15: ritual_cute_translator_load_data added at
 //  the end, with the member 'cuteWords' of CuteQTranslator and two includes,
-//  for the words of a translation that are in memory of Python.
+//  for the words of a translation that are in memory of Python. And on
+//  2026-12-22: 'translate' of CuteQTranslator gives no text, 'QString()',
+//  where the function of Python has none.
 #include <QtCore/qglobal.h>
 #if !defined(QT_NO_TRANSLATION)
 #include <QtCore/qtranslator.h>
@@ -121,6 +123,7 @@ public:
       int cuteHandled = 0;
       CuteQTranslatorCall0 cuteCall = reinterpret_cast<CuteQTranslatorCall0>(taken[0]);
       QString * cuteGiven = cuteCall(this, context, sourceText, disambiguation, n, &cuteHandled);
+      if (cuteHandled && !cuteGiven) return QString();
       if (cuteHandled && cuteGiven) {
         QString cuteBack(*cuteGiven);
         delete cuteGiven;

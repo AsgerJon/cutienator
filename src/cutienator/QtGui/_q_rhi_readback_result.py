@@ -184,7 +184,8 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
       raise TypeException('format', value, QRhiTexture.Format)
     #  writes the data member QRhiTexture::Format QRhiReadbackResult::format
     self.uglySide.call(
-        'ritual_cute_rhi_readback_result_set_format', value.value,
+        'ritual_cute_rhi_readback_result_set_format',
+        self._namedNumber('format', value),
     )
 
   @pixelSize.SET

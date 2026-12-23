@@ -145,6 +145,7 @@
       "nothing", "address", "address", "address", "address", "address",
       "address"
     ],
-    "ritual_cute_send_posted_events": ["int", "address", "int"]
+    "ritual_cute_send_posted_events": ["int", "address", "int"],
+    "ritual_cute_application_there": ["int"]
   }
 }

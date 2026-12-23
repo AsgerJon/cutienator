@@ -1,8 +1,9 @@
 //  Written by hand on 2026-11-30: the link from a signal of Qt to a
 //  function of Python, and the signals and slots a class of Python
 //  declares, for 'cute.Signal' and 'cute.Slot' (the slots on
-//  2026-12-03, the properties of 'cute.Property' on 2026-12-16). Kept as
-//  it is when the generator runs again.
+//  2026-12-03, the properties of 'cute.Property' on 2026-12-16, the
+//  enumerating classes on 2026-12-22). Kept as it is when the generator
+//  runs again.
 //
 //  'CuteSlotFunctor' is a functor handed to Qt's public template
 //  'QMetaObject::connect(sender, QMetaMethod signal, context, functor,
@@ -210,6 +211,29 @@ static void cuteAddProperty(QMetaObjectBuilder &builder,
   made.setFinal(said.contains('f'));
 }
 
+//  Adds an enumerating class written in a class of Python to its extra
+//  method list, as moc adds one C++ marks 'Q_ENUM' or 'Q_FLAG', from its
+//  line, parted at the tabs: "e" and its name, a letter for each thing said
+//  of it ('f' for flags, 's' for one whose names stay inside it, as those of
+//  an 'enum class', 'w' for one of 64 bits), and each name with its number,
+//  "Two=2", its bits read with no sign (2026-12-22, the ledger's P210).
+static void cuteAddEnumerator(QMetaObjectBuilder &builder,
+                              const QList<QByteArray> &line) {
+  const QByteArray said = line.value(1);
+  QMetaEnumBuilder made = builder.addEnumerator(line.value(0).mid(1));
+  made.setIsFlag(said.contains('f'));
+  made.setIsScoped(said.contains('s'));
+  for (qsizetype i = 2; i < line.size(); ++i) {
+    const QByteArray &each = line.at(i);
+    const qsizetype place = each.lastIndexOf('=');
+    const quint64 number = each.mid(place + 1).toULongLong();
+    if (said.contains('w'))
+      made.addKey(each.left(place), number);
+    else
+      made.addKey(each.left(place), static_cast<int>(number));
+  }
+}
+
 //  The place of a text among the texts of a method list, as its
 //  properties name them; 0, its class name, for one that is not there.
 static int cutePlaceOfText(const QMetaObject *meta, const QByteArray &text) {
@@ -267,6 +291,8 @@ static QMetaObject *cuteMakeClassMeta(const QMetaObject *superClass,
       builder.addClassInfo(head.mid(1), cuteInfoText(tail));
     } else if (head.startsWith('p')) {
       cuteAddProperty(builder, line.split('\t'), places);
+    } else if (head.startsWith('e')) {
+      cuteAddEnumerator(builder, line.split('\t'));
     }
   }
   return builder.toMetaObject();
@@ -283,7 +309,8 @@ static QMetaObject *cuteMakeClassMeta(const QMetaObject *superClass,
 //  "1volume()\tqlonglong". A
 //  line "c" names a class info, as Q_CLASSINFO does, its value after a
 //  tab: "cD-Bus Interface\torg.example.Player". A line "p" names a
-//  property; see 'cuteAddProperty'. The signals come first,
+//  property; see 'cuteAddProperty'; a line "e" names an enumerating class;
+//  see 'cuteAddEnumerator'. The signals come first,
 //  as moc orders them: Qt takes the place of a signal among the methods
 //  of its list for its place among the signals. One for each class of
 //  Python, kept as long as the program runs, as moc's are. Its object
@@ -433,6 +460,26 @@ QVariant *ritual_cute_variant_of(int typeId, const void *value) {
 extern "C" Q_DECL_EXPORT
 int ritual_cute_type_id(const char *name) {
   return QMetaType::fromName(name).id();
+}
+
+//  Gives the number of the meta-type of the address of an object of a class,
+//  by its name, as "QTreeWidgetItem*", which a signal of a program hands
+//  over. Qt knows one only where C++ code asked for it: one it does not know
+//  is made here, as the compiler makes each, by that of a 'void *'. It is
+//  there for good. Written by hand on 2026-12-23 (the ledger's P225).
+extern "C" Q_DECL_EXPORT
+int ritual_cute_pointer_type(const char *name) {
+  if (const int known = QMetaType::fromName(name).id())
+    return known;
+  const QtPrivate::QMetaTypeInterface *like =
+      QMetaType::fromType<void *>().iface();
+  const QByteArray *kept = new QByteArray(name);
+  return QMetaType(new QtPrivate::QMetaTypeInterface{
+      like->revision, like->alignment, like->size, like->flags, 0,
+      like->metaObjectFn, kept->constData(), like->defaultCtr, like->copyCtr,
+      like->moveCtr, like->dtor, like->equals, like->lessThan,
+      like->debugStream, like->dataStreamOut, like->dataStreamIn,
+      like->legacyRegisterOp}).id();
 }
 
 //  Gives the method list an object tells Qt of now: before it holds an

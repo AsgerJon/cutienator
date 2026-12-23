@@ -42,10 +42,14 @@ typedef bool (*CuteQGraphicsLayoutCall8)(const void *, int *);
 #if QT_CONFIG(graphicsview)
 typedef const QSizeF * (*CuteQGraphicsLayoutCall9)(const void *, int, const QSizeF *, int *);
 #endif  // QT_CONFIG(graphicsview)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQGraphicsLayout : public QGraphicsLayout {
 public:
   using QGraphicsLayout::QGraphicsLayout;
   void *taken[10] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQGraphicsLayout() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)

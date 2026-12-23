@@ -68,7 +68,8 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     texture is for depth a shader reads afterwards.
   - It holds addresses: as in C++, it keeps no texture and no render
     buffer alive. A program removes those, with 'deleteLater()', after
-    what draws into them.
+    what draws into them. What it gives back is the very cute object it was
+    handed, as of QRhiColorAttachment.
   - Qt has no '==' for the class: two cute objects are equal when they
     are the same object.
 
@@ -139,13 +140,14 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhiRenderBuffer]
-      The cute QRhiRenderBuffer standing for it, or None where none is set.
+      The very cute QRhiRenderBuffer the description was handed, or None
+      where none is set.
     """
     #  QRhiRenderBuffer
     #      *QRhiTextureRenderTargetDescription::depthStencilBuffer() const
     address = self.uglySide.call(
         'ritual_cute_rhi_target_description_depth_stencil_buffer')
-    return QRhiRenderBuffer._cuteAt(address)
+    return self._giveHanded('depthStencilBuffer', QRhiRenderBuffer, address)
 
   def depthTexture(self) -> Optional[QRhiTexture]:
     """
@@ -157,12 +159,13 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhiTexture]
-      The cute QRhiTexture standing for it, or None where none is set.
+      The very cute QRhiTexture the description was handed, or None
+      where none is set.
     """
     #  QRhiTexture *QRhiTextureRenderTargetDescription::depthTexture() const
     address = self.uglySide.call(
         'ritual_cute_rhi_target_description_depth_texture')
-    return QRhiTexture._cuteAt(address)
+    return self._giveHanded('depthTexture', QRhiTexture, address)
 
   def depthLayer(self) -> int:
     """Calls Qt's 'int QRhiTextureRenderTargetDescription::depthLayer()
@@ -182,13 +185,14 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhiTexture]
-      The cute QRhiTexture standing for it, or None where none is set.
+      The very cute QRhiTexture the description was handed, or None
+      where none is set.
     """
     #  QRhiTexture *QRhiTextureRenderTargetDescription::depthResolveTexture()
     #      const
     address = self.uglySide.call(
         'ritual_cute_rhi_target_description_depth_resolve_texture')
-    return QRhiTexture._cuteAt(address)
+    return self._giveHanded('depthResolveTexture', QRhiTexture, address)
 
   def shadingRateMap(self) -> Optional[QRhiShadingRateMap]:
     """
@@ -200,13 +204,14 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhiShadingRateMap]
-      The cute QRhiShadingRateMap standing for it, or None where none is set.
+      The very cute QRhiShadingRateMap the description was handed, or None
+      where none is set.
     """
     #  QRhiShadingRateMap
     #      *QRhiTextureRenderTargetDescription::shadingRateMap() const
     address = self.uglySide.call(
         'ritual_cute_rhi_target_description_shading_rate_map')
-    return QRhiShadingRateMap._cuteAt(address)
+    return self._giveHanded('shadingRateMap', QRhiShadingRateMap, address)
 
   def colorAttachmentCount(self) -> int:
     """Calls Qt's 'qsizetype
@@ -245,6 +250,7 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_target_description_set_depth_stencil_buffer',
         self._addressOf(renderBuffer))
+    self._noteHanded(depthStencilBuffer=renderBuffer)
 
   @overload(QRhiTexture)
   @overload(NoneType)
@@ -268,6 +274,7 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_target_description_set_depth_texture',
         self._addressOf(texture))
+    self._noteHanded(depthTexture=texture)
 
   @overload(int)
   def setDepthLayer(self, depthLayer: int) -> None:
@@ -299,6 +306,7 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_target_description_set_depth_resolve_texture',
         self._addressOf(tex))
+    self._noteHanded(depthResolveTexture=tex)
 
   @overload(QRhiShadingRateMap)
   @overload(NoneType)
@@ -321,6 +329,7 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_target_description_set_shading_rate_map',
         self._addressOf(map))
+    self._noteHanded(shadingRateMap=map)
 
   @overload(list)
   def setColorAttachments(self, list: List[QRhiColorAttachment]) -> None:
@@ -350,6 +359,8 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_rhi_target_description_set_color_attachments',
         ctypes.addressof(held), len(held))
+    self._noteHanded(
+        colorAttachments=(*(one.__handed_in__ for one in list),))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,6 +422,7 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
             'QtGui', 'ritual_cute_rhi_target_description_new_of_color',
             self._valueOf(colorAttachment)))
     self._getUglySide()
+    self._noteHanded(colorAttachments=(colorAttachment.__handed_in__,))
 
   @overload(QRhiColorAttachment, QRhiRenderBuffer)
   def __init__(
@@ -445,6 +457,9 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
             self._valueOf(colorAttachment),
             self._addressOf(depthStencilBuffer)))
     self._getUglySide()
+    self._noteHanded(
+        colorAttachments=(colorAttachment.__handed_in__,),
+        depthStencilBuffer=depthStencilBuffer)
 
   @overload(QRhiColorAttachment, QRhiTexture)
   def __init__(
@@ -479,6 +494,9 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
             self._valueOf(colorAttachment),
             self._addressOf(depthTexture)))
     self._getUglySide()
+    self._noteHanded(
+        colorAttachments=(colorAttachment.__handed_in__,),
+        depthTexture=depthTexture)
 
   @overload(THIS)
   def __init__(self, other: QRhiTextureRenderTargetDescription) -> None:
@@ -501,6 +519,7 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
             self._valueOf(other),
         ))
     self._getUglySide()
+    self.__handed_in__ = other.__handed_in__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,7 +572,10 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
       raise IndexError(' '.join(info.split()))
     address = self.uglySide.call(
         'ritual_cute_rhi_target_description_color_attachment_at', index)
-    return QRhiColorAttachment._cuteOwning(address)
+    attachment = QRhiColorAttachment._cuteOwning(address)
+    handed = (self.__handed_in__ or {}).get('colorAttachments', None)
+    attachment.__handed_in__ = None if handed is None else handed[index]
+    return attachment
 
   def _checkAttached(self) -> None:
     """

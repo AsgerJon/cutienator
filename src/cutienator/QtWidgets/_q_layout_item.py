@@ -4,7 +4,9 @@ QLayoutItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qlayoutitem.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qlayoutitem.h, Qt 6.12.0. Changes made here are lost, save
+#  '__ugly_class__', '_startStanding', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +16,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly
 from ..QtCore import Qt
 from . import QSizePolicy
 
@@ -82,6 +84,10 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
   #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QLayoutItem'
+
+  #  What stands for its C++ object knows when Qt has removed it. By hand on
+  #  2026-12-23 (the ledger's P223).
+  __ugly_class__ = SoughtUgly
 
   #  The functions Qt calls itself that QLayoutItem is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
@@ -623,6 +629,17 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _startStanding(self) -> None:
+    """
+    What is to be done as a new cute object stands in front of an item Python
+    did not make, as that of 'layout.addWidget(button)': C++ tells of its end
+    from here on; see 'Ugly.haveTell'. One that does not is looked for in its
+    layout; see 'QLayout._foundItem'. Written by hand on 2026-12-23 (the
+    ledger's P223).
+    """
+    if not self.__watched_by_qt__:
+      self.uglySide.haveTell('QLayoutItem')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

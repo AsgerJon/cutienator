@@ -4,7 +4,9 @@ QSGMaterial binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgmaterial.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgmaterial.h, Qt 6.12.0. Changes made here are lost, save
+#  '__ugly_class__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,7 +15,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, CuteFlags, MetaCute
-from ..occult import Rituals
+from ..occult import Rituals, SceneUgly
 from . import QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -61,6 +63,9 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGMaterial.
+  - Qt removes a material together with its node, where a flag of that says
+    so. Every use of the cute object raises 'RuntimeError' from then on.
+    Written by hand on 2026-12-22 (the ledger's P215); see 'SceneUgly'.
   """
 
   #  The enums Qt writes inside QSGMaterial, each a class in here as in C++,
@@ -95,6 +100,9 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGMaterial'
+
+  #  Knows when Qt has removed the C++ object.
+  __ugly_class__ = SceneUgly
 
   #  A C++ QSGMaterial Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see

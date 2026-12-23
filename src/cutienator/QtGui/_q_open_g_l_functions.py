@@ -4192,7 +4192,7 @@ class QOpenGLFunctions(GlMemory, metaclass=MetaCute):
     """
     #  void QOpenGLFunctions::glShaderSource(GLuint shader, GLsizei count,
     #      const char **string, const GLint *length)
-    string = self._memoryOf(string, ctypes.c_void_p, True)
+    string = self._memoryOf(string, ctypes.c_char_p, False)
     length = self._memoryOf(length, ctypes.c_int, False)
     self._memoryHolds(length, count, 4, 'glShaderSource', True)
     self._glTextsFit(string, count, length, 'glShaderSource')

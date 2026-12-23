@@ -126,7 +126,8 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
   def setSource(self, s: QShader.Source) -> None:
     """Calls Qt's 'void QShaderKey::setSource(QShader::Source s)'."""
     #  void QShaderKey::setSource(QShader::Source s)
-    self.uglySide.call('ritual_cute_shader_key_set_source', s.value)
+    self.uglySide.call(
+        'ritual_cute_shader_key_set_source', self._namedNumber('s', s))
 
   @overload(QShaderVersion)
   def setSourceVersion(self, sver: QShaderVersion) -> None:
@@ -151,7 +152,8 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
     svar)'."""
     #  void QShaderKey::setSourceVariant(QShader::Variant svar)
     self.uglySide.call(
-        'ritual_cute_shader_key_set_source_variant', svar.value)
+        'ritual_cute_shader_key_set_source_variant',
+        self._namedNumber('svar', svar))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,8 +285,8 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
     #  QShaderKey::QShaderKey(QShader::Source s, const QShaderVersion
     #      &sver, QShader::Variant svar)
     self._noteCreation(QShaderKey, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_cute_shader_key_new_of', s.value,
-        self._valueOf(sver), svar.value,
+        'QtGui', 'ritual_cute_shader_key_new_of', self._namedNumber('s', s),
+        self._valueOf(sver), self._namedNumber('svar', svar),
     ))
     self._getUglySide()
 

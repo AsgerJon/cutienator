@@ -20,7 +20,8 @@ QJsonObject binding of the Qt C++
 #  'iterator.__add__', 'erase', 'const_iterator', 'iterator', '__getitem__',
 #  'const_iterator.__getitem__', 'iterator.__getitem__',
 #  'const_iterator.value', 'iterator.value', written by hand on 2026-12-18,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and '__init__', '__setitem__', '__implicit_from__', '__doc__', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -36,7 +37,7 @@ from ._container_part import ContainerPart
 from . import QHash, QMap, QStringList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Iterator, Never, Optional
+  from typing import Any, Iterator, Never, Optional, Union
 
   from . import QDebug, QJsonValue, QJsonValueConstRef, QJsonValueRef
   from . import QLatin1String, QVariant
@@ -72,14 +73,13 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   'fromVariantHash', 'toVariantHash', 'keys', 'size', 'count', 'length',
   'isEmpty', 'value', '__getitem__', 'remove', 'take', 'contains', 'begin',
   'cbegin', 'constBegin', 'end', 'cend', 'constEnd', 'erase', 'find',
-  'constFind', 'insert', 'empty', '__eq__', '__ne__', '__rlshift__'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  'constFind', 'insert', 'empty', '__eq__', '__ne__', '__rlshift__'.
+  'object[key] = value' is written by hand. It can be made from Python, in 4
+  ways, of a dict of values too; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QJsonObject::QJsonObject(std::initializer_list<std::pair<QString,
-    QJsonValue>> args)': takes a type Python has no way to hand over yet.
   - Qt's 'QJsonObject::~QJsonObject()': the destructor: Python removes its
     C++ QJsonObject by it, and has no other use for it.
   - Qt's 'QJsonObject &QJsonObject::operator=(const QJsonObject &other)':
@@ -1652,7 +1652,7 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
   #  the one argument of each constructor Qt does not declare 'explicit'. A
   #  call given one of these where a QJsonObject is taken makes one of it;
   #  see 'CuteSpace'.
-  __implicit_from__ = ('QCborContainerPrivate',)
+  __implicit_from__ = ('QCborContainerPrivate', 'dict')
 
   #  Qt's '~QJsonObject()'. Naming it makes this a value class: Python owns
   #  every C++ QJsonObject behind a cute one, and removes it by this ritual.
@@ -2065,6 +2065,41 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     from . import QJsonValue
     return QJsonValue._cuteOwning(address)
 
+  @overload(str, object)
+  @overload(QLatin1String, object)
+  def __setitem__(
+      self,
+      key: Union[str, QLatin1String],
+      value: object,
+  ) -> None:
+    """
+    Puts a value at a key, a new one or one there is, as C++ writes it with
+    Qt's 'QJsonValueRef QJsonObject::operator[](const QString &key)':
+    'object["name"] = "Hero"'. It calls 'insert'. Written by hand on
+    2026-12-22.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonobject.html#operator-5b-5d
+
+    Parameters
+    ----------
+
+    key : Union[str, QLatin1String]
+      The key.
+
+    value : object
+      What C++ makes a QJsonValue of by itself, None for null, or a dict,
+      list or tuple of such values.
+
+    Raises
+    ------
+
+    TypeException
+      The value is none JSON has.
+    """
+    from . import QJsonValue
+    given = ContainerPart._valueFor(QJsonValue, 'value', value)
+    QJsonObject.insert(self, key, given)
+
   def __len__(self) -> int:
     """Gives how many keys it holds, as 'size()'. Written by hand."""
     return self.size()
@@ -2271,6 +2306,44 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QJsonObject, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QJsonObjectC1Ev',
     ))
+
+  @overload(dict)
+  def __init__(self, args: dict) -> None:
+    """
+    Does what Qt's 'QJsonObject::QJsonObject(std::initializer_list<
+    std::pair<QString, QJsonValue>> args)' does, 'QJsonObject({"a": 1, "b":
+    [None, {"c": 2.5}]})': a new QJsonObject with each value put in at its
+    key, at once. Written by hand on 2026-12-22.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonobject.html#QJsonObject-1
+
+    Parameters
+    ----------
+
+    args : dict
+      The values by their keys, each a text. A value is what C++ makes a
+      QJsonValue of by itself, None for null, or a dict, list or tuple of
+      such values.
+
+    Raises
+    ------
+
+    TypeException
+      A key is no text, or a value is none JSON has.
+    """
+    from . import QJsonValue
+    pairs = []
+    for key, value in args.items():
+      if not isinstance(key, str):
+        raise TypeException('key', key, str)
+      pairs.append((key, ContainerPart._valueFor(QJsonValue, key, value)))
+    #  QJsonObject::QJsonObject(), and what Qt's own constructor of a list
+    #  does
+    self._noteCreation(QJsonObject, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN11QJsonObjectC1Ev',
+    ))
+    for key, value in pairs:
+      QJsonObject.insert(self, key, value)
 
   @overload(THIS)
   def __init__(self, other: QJsonObject) -> None:

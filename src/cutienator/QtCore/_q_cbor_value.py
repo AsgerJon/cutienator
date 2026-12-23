@@ -9,7 +9,9 @@ QCborValue binding of the Qt C++
 #  on 2026-12-07 (the first, its form taking an int, again on 2026-12-16),
 #  and '__doc__', written by hand on 2026-12-16, and '__iter__', written by
 #  hand on 2026-12-17, and 'fromCbor', written by hand on 2026-12-18, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', '__implicit_from__', written by hand on 2026-12-22, and
+#  '__init__', '__implicit_from__', '__doc__', written by hand on 2026-12-22,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -82,13 +84,13 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QCborValue::QCborValue(std::nullptr_t a0)': takes in Python what
-    'QCborValue::QCborValue()' takes.
   - Qt's 'QCborValue::QCborValue(int i)': takes in Python what
     'QCborValue::QCborValue(qint64 i)' takes.
   - Qt's 'QCborValue::QCborValue(unsigned int u)': takes in Python what
     'QCborValue::QCborValue(qint64 i)' takes.
   - Qt's 'QCborValue::QCborValue(QStringView s)': takes in Python what
+    'QCborValue::QCborValue(const QString &s)' takes.
+  - Qt's 'QCborValue::QCborValue(const char *s)': takes in Python what
     'QCborValue::QCborValue(const QString &s)' takes.
   - Qt's 'QCborValue::QCborValue(QCborArray &&a)': takes a type Python has no
     way to hand over yet.
@@ -128,6 +130,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
+  - None is the null of CBOR, as C++'s 'nullptr' is, also where a function
+    takes a QCborValue: 'QCborValue(None)' and 'array.append(None)'. Written
+    by hand.
   - A function giving a QCborValue back gives a copy the ritual made for
     Python, in a new cute QCborValue.
   - A tag of CBOR, Qt's 'QCborTag', an enum with no names that only holds
@@ -440,6 +445,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
       'QCborValue.Type', 'bool', 'int', 'float', 'QCborSimpleType',
       'QByteArray', 'str', 'QLatin1String', 'QCborArray', 'QCborMap',
       'QCborKnownTags', 'QCborValueConstRef', 'QCborValueRef',
+      'list', 'tuple', 'dict', 'NoneType',
   )
 
   #  Qt's '~QCborValue()'. Naming it makes this a value class: Python owns
@@ -1757,25 +1763,28 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(NoneType)
-  def __init__(self, s: Optional[str]) -> None:
+  def __init__(self, a0: None) -> None:
     """
-    Notes what was given, for Qt's 'QCborValue::QCborValue(const char *s)',
-    which is called at the first use.
+    Notes what was given, for Qt's 'QCborValue::QCborValue(std::nullptr_t
+    a0)', which is called at the first use: the null of CBOR. Written by hand
+    on 2026-12-22: it was an empty text, by Qt's form for a 'const char *'.
 
     Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#QCborValue
 
     Parameters
     ----------
 
-    s : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    a0 : None
+      Nothing is passed on.
     """
-    #  QCborValue::QCborValue(const char *s)
+    #  QCborValue::QCborValue(std::nullptr_t a0)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1EPKc', self._bytesOf(s),
+        'QtCore', 'ritual_ZN10QCborValueC1EDn',
     ))
 
   @overload(QCborArray)
+  @overload(list)
+  @overload(tuple)
   def __init__(self, a: QCborArray) -> None:
     """
     Notes what was given, for Qt's 'QCborValue::QCborValue(const QCborArray
@@ -1788,14 +1797,17 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
 
     a : QCborArray
       Passed on as a value: Qt reads the C++ QCborArray, which stays Python's
-      own.
+      own. A list or a tuple of values is made one first.
     """
+    if not isinstance(a, QCborArray):
+      a = QCborArray(a)
     #  QCborValue::QCborValue(const QCborArray &a)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValueC1ERK10QCborArray', self._valueOf(a),
     ))
 
   @overload(QCborMap)
+  @overload(dict)
   def __init__(self, m: QCborMap) -> None:
     """
     Notes what was given, for Qt's 'QCborValue::QCborValue(const QCborMap
@@ -1808,8 +1820,10 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
 
     m : QCborMap
       Passed on as a value: Qt reads the C++ QCborMap, which stays Python's
-      own.
+      own. A dict of values is made one first.
     """
+    if not isinstance(m, QCborMap):
+      m = QCborMap(m)
     #  QCborValue::QCborValue(const QCborMap &m)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValueC1ERK8QCborMap', self._valueOf(m),

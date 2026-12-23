@@ -6,21 +6,27 @@ QGraphicsScene binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsscene.h, Qt 6.12.0. Changes made here are lost, save
 #  'setBspTreeDepth', written by hand on 2026-12-18, and 'drawItems', written
-#  by hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-18, and '__virtual_functions__', '__virtual_turns__',
+#  'drawItems', written by hand on 2026-12-22, and 'addEllipse', 'addRect',
+#  'addLine', 'addPath', 'addPolygon', 'addPixmap', 'addSimpleText',
+#  'createItemGroup', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+from collections.abc import Sized
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Callable, List, Optional, Sequence, Tuple, Union
 
   from ..QtCore import QEvent, QLineF, QMetaObject, QPointF, QRectF, QVariant
   from ..QtGui import QBrush, QFocusEvent, QFont, QInputMethodEvent
@@ -401,7 +407,7 @@ class QGraphicsScene(QObject):
                ('address', 'address', 'QtGui:QPainter'),
                ('int', 'number', ''),
                ('address', 'memory', ''),
-               ('address', 'address', 'QtWidgets:QStyleOptionGraphicsItem'),
+               ('address', 'memory', ''),
                ('address', 'address', 'QtWidgets:QWidget'),
            )),
       ),
@@ -413,6 +419,10 @@ class QGraphicsScene(QObject):
            )),
       ),
   }
+
+  #  Qt hands 'drawItems' two arrays by their addresses. This makes lists of
+  #  them before the function a program wrote is called.
+  __virtual_turns__ = {'drawItems': '_cuteHandItems'}
 
   #  Fallback Variables
 
@@ -1962,11 +1972,10 @@ class QGraphicsScene(QObject):
     """
     #  QGraphicsItemGroup *QGraphicsScene::createItemGroup(const
     #      QList<QGraphicsItem *> &items)
+    #  By a ritual by hand, as Qt does it: the group tells of its end; see
+    #  'Ugly.noteEnd' (2026-12-23, the ledger's P223).
     address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene15createItemGroupERK5QListIP13QGraphicsIt'
-        'emE',
-        self._valueOf(items),
-    )
+        'ritual_cute_scene_create_item_group', self._valueOf(items))
     from . import QGraphicsItemGroup
     return QGraphicsItemGroup._cuteAt(address)
 
@@ -2059,12 +2068,13 @@ class QGraphicsScene(QObject):
     if brush is None:
       from ..QtGui import QBrush
       brush = QBrush()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene10addEllipseERK6QRectFRK4QPenRK6QBrush',
-        self._valueOf(rect), self._valueOf(pen), self._valueOf(brush),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsEllipseItem
-    return QGraphicsEllipseItem._cuteAt(address)
+    item = QGraphicsEllipseItem(rect)
+    item.setPen(pen)
+    item.setBrush(brush)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QPen)
@@ -2122,12 +2132,13 @@ class QGraphicsScene(QObject):
     if brush is None:
       from ..QtGui import QBrush
       brush = QBrush()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene10addEllipseEddddRK4QPenRK6QBrush',
-        x, y, w, h, self._valueOf(pen), self._valueOf(brush),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsEllipseItem
-    return QGraphicsEllipseItem._cuteAt(address)
+    item = QGraphicsEllipseItem(x, y, w, h)
+    item.setPen(pen)
+    item.setBrush(brush)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(QLineF)
   @overload(QLineF, QPen)
@@ -2165,12 +2176,12 @@ class QGraphicsScene(QObject):
     if pen is None:
       from ..QtGui import QPen
       pen = QPen()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene7addLineERK6QLineFRK4QPen',
-        self._valueOf(line), self._valueOf(pen),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsLineItem
-    return QGraphicsLineItem._cuteAt(address)
+    item = QGraphicsLineItem(line)
+    item.setPen(pen)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QPen)
@@ -2219,12 +2230,12 @@ class QGraphicsScene(QObject):
     if pen is None:
       from ..QtGui import QPen
       pen = QPen()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene7addLineEddddRK4QPen',
-        x1, y1, x2, y2, self._valueOf(pen),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsLineItem
-    return QGraphicsLineItem._cuteAt(address)
+    item = QGraphicsLineItem(x1, y1, x2, y2)
+    item.setPen(pen)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(QPainterPath)
   @overload(QPainterPath, QPen)
@@ -2271,12 +2282,13 @@ class QGraphicsScene(QObject):
     if brush is None:
       from ..QtGui import QBrush
       brush = QBrush()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene7addPathERK12QPainterPathRK4QPenRK6QBrush',
-        self._valueOf(path), self._valueOf(pen), self._valueOf(brush),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsPathItem
-    return QGraphicsPathItem._cuteAt(address)
+    item = QGraphicsPathItem(path)
+    item.setPen(pen)
+    item.setBrush(brush)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(QPixmap)
   def addPixmap(self, pixmap: QPixmap) -> Optional[QGraphicsPixmapItem]:
@@ -2301,12 +2313,11 @@ class QGraphicsScene(QObject):
       no object.
     """
     #  QGraphicsPixmapItem *QGraphicsScene::addPixmap(const QPixmap &pixmap)
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene9addPixmapERK7QPixmap',
-        self._valueOf(pixmap),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsPixmapItem
-    return QGraphicsPixmapItem._cuteAt(address)
+    item = QGraphicsPixmapItem(pixmap)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(QPolygonF)
   @overload(QPolygonF, QPen)
@@ -2353,12 +2364,13 @@ class QGraphicsScene(QObject):
     if brush is None:
       from ..QtGui import QBrush
       brush = QBrush()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene10addPolygonERK9QPolygonFRK4QPenRK6QBrush',
-        self._valueOf(polygon), self._valueOf(pen), self._valueOf(brush),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsPolygonItem
-    return QGraphicsPolygonItem._cuteAt(address)
+    item = QGraphicsPolygonItem(polygon)
+    item.setPen(pen)
+    item.setBrush(brush)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(QRectF)
   @overload(QRectF, QPen)
@@ -2405,12 +2417,13 @@ class QGraphicsScene(QObject):
     if brush is None:
       from ..QtGui import QBrush
       brush = QBrush()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene7addRectERK6QRectFRK4QPenRK6QBrush',
-        self._valueOf(rect), self._valueOf(pen), self._valueOf(brush),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsRectItem
-    return QGraphicsRectItem._cuteAt(address)
+    item = QGraphicsRectItem(rect)
+    item.setPen(pen)
+    item.setBrush(brush)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QPen)
@@ -2468,12 +2481,13 @@ class QGraphicsScene(QObject):
     if brush is None:
       from ..QtGui import QBrush
       brush = QBrush()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene7addRectEddddRK4QPenRK6QBrush',
-        x, y, w, h, self._valueOf(pen), self._valueOf(brush),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsRectItem
-    return QGraphicsRectItem._cuteAt(address)
+    item = QGraphicsRectItem(x, y, w, h)
+    item.setPen(pen)
+    item.setBrush(brush)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(str)
   @overload(str, QFont)
@@ -2552,12 +2566,12 @@ class QGraphicsScene(QObject):
     if font is None:
       from ..QtGui import QFont
       font = QFont()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene13addSimpleTextERK7QStringRK5QFont',
-        text, self._valueOf(font),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsSimpleTextItem
-    return QGraphicsSimpleTextItem._cuteAt(address)
+    item = QGraphicsSimpleTextItem(text)
+    item.setFont(font)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(QWidget)
   @overload(NoneType)
@@ -3366,24 +3380,16 @@ class QGraphicsScene(QObject):
           'F')
     self.uglySide.call(ritual, self._addressOf(painter), self._valueOf(rect))
 
-  @overload(QPainter, int, object, QStyleOptionGraphicsItem)
-  @overload(QPainter, int, object, NoneType)
-  @overload(NoneType, int, object, QStyleOptionGraphicsItem)
-  @overload(NoneType, int, object, NoneType)
-  @overload(QPainter, int, object, QStyleOptionGraphicsItem, QWidget)
-  @overload(QPainter, int, object, QStyleOptionGraphicsItem, NoneType)
-  @overload(QPainter, int, object, NoneType, QWidget)
-  @overload(QPainter, int, object, NoneType, NoneType)
-  @overload(NoneType, int, object, QStyleOptionGraphicsItem, QWidget)
-  @overload(NoneType, int, object, QStyleOptionGraphicsItem, NoneType)
-  @overload(NoneType, int, object, NoneType, QWidget)
-  @overload(NoneType, int, object, NoneType, NoneType)
+  @overload(QPainter, int, object, object)
+  @overload(QPainter, int, object, object, QWidget)
+  @overload(QPainter, int, object, object, NoneType)
   def drawItems(
       self,
-      painter: Optional[QPainter],
+      painter: QPainter,
       numItems: int,
-      items: object,
-      options: Optional[QStyleOptionGraphicsItem],
+      items: Sequence[QGraphicsItem],
+      options: Union[
+          Sequence[QStyleOptionGraphicsItem], QStyleOptionGraphicsItem],
       widget: Optional[QWidget] = None,
   ) -> None:
     """
@@ -3396,24 +3402,22 @@ class QGraphicsScene(QObject):
     Parameters
     ----------
 
-    painter : Optional[QPainter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    painter : QPainter
+      Passed on as the address of its C++ object.
 
     numItems : int
-      Passed on as it is.
+      How many there are: Qt reads so many items and options without a look,
+      so more than the lists have are refused.
 
-    items : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array, of at least 'numItems'
-      addresses of items: Qt reads so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. A list or tuple
-      of numbers is made into numbers as C has them for the call. An int is
-      taken as an address and passed on as it is, as in C++. None is refused.
+    items : Sequence[QGraphicsItem]
+      The items, as an override of this function is handed them: a list, a
+      tuple, or a QList, as 'scene.items()' gives. Qt is handed their
+      addresses, one after the other.
 
-    options : Optional[QStyleOptionGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    options : Union[Sequence[QStyleOptionGraphicsItem], \
+        QStyleOptionGraphicsItem]
+      An option for each item, or the one alone where there is one item. Qt
+      is handed copies, one after the other.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -3422,19 +3426,16 @@ class QGraphicsScene(QObject):
     Raises
     ------
 
+    TypeException
+      Something in 'items' is no QGraphicsItem, or something in 'options' no
+      QStyleOptionGraphicsItem.
+
     ValueError
-      The memory of 'items' holds fewer addresses than 'numItems', or
-      'numItems' is above 1 where 'options' is one a program made, or None is
-      given for either: Qt reads so many there.
+      There are fewer items or options than 'numItems'.
     """
     #  void QGraphicsScene::drawItems(QPainter *painter, int numItems,
     #      QGraphicsItem **items, const QStyleOptionGraphicsItem *options,
     #      QWidget *widget)
-    items = self._memoryOf(items, ctypes.c_void_p, True)
-    self._memoryHolds(
-        items, numItems, ctypes.sizeof(ctypes.c_void_p),
-        'QGraphicsScene::drawItems')
-    self._oneThere(options, numItems, 'QGraphicsScene::drawItems')
     ritual = (
         'ritual_ZN14QGraphicsScene9drawItemsEP8QPainteriPP13QGraphicsItemPK'
         '24QStyleOptionGraphicsItemP7QWidget')
@@ -3442,11 +3443,136 @@ class QGraphicsScene(QObject):
       ritual = (
           'ritual_own_ZN14QGraphicsScene9drawItemsEP8QPainteriPP13QGraphics'
           'ItemPK24QStyleOptionGraphicsItemP7QWidget')
-    self.uglySide.call(
-        ritual,
-        self._addressOf(painter), numItems, items[0],
-        self._addressOf(options), self._addressOf(widget),
-    )
+    QGraphicsScene._cuteLayItems(
+        'QGraphicsScene::drawItems', numItems, items, options,
+        lambda *laid: self.uglySide.call(
+            ritual, self._addressOf(painter), numItems, *laid,
+            self._addressOf(widget)))
+
+  def _cuteHandItems(
+      self,
+      painter: QPainter,
+      numItems: int,
+      items: int,
+      options: int,
+      widget: Optional[QWidget],
+  ) -> None:
+    """Called by Qt in the place of the 'drawItems' a program wrote, which it
+    calls with lists in the place of the two arrays; see
+    '__virtual_turns__'."""
+    self.drawItems(
+        painter, numItems, *self._cuteItemsAt(numItems, items, options),
+        widget)
+
+  @staticmethod
+  def _cuteItemsAt(
+      count: int,
+      items: int,
+      options: int,
+  ) -> Tuple[List[QGraphicsItem], List[QStyleOptionGraphicsItem]]:
+    """
+    Gives the lists standing for the two arrays Qt hands 'drawItems', of the
+    scene or of a view: the items themselves, and a copy of each option,
+    which Qt hands over to be read alone and removes after the call.
+
+    Parameters
+    ----------
+
+    count : int
+      How many there are in each array.
+
+    items : int
+      Where the addresses of the items begin.
+
+    options : int
+      Where the options begin.
+    """
+    if count <= 0:
+      return [], []
+    from ..QtCore import QMetaType
+    from . import QStyleOptionGraphicsItem
+    size = QMetaType.fromType(QStyleOptionGraphicsItem).sizeOf()
+    return [
+        CuteMixin._cuteOfHanded('address', 'QtWidgets:QGraphicsItem', each)
+        for each in (ctypes.c_void_p * count).from_address(items)
+    ], [
+        QStyleOptionGraphicsItem._cuteOwning(Rituals.callFrom(
+            'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1ERKS_',
+            options + place * size))
+        for place in range(count)]
+
+  @staticmethod
+  def _cuteLayItems(
+      function: str,
+      count: int,
+      items: Sequence[QGraphicsItem],
+      options: Union[
+          Sequence[QStyleOptionGraphicsItem], QStyleOptionGraphicsItem],
+      call: Callable[[Optional[int], Optional[int]], None],
+  ) -> None:
+    """
+    Lays the first 'count' items and options out as the two arrays
+    'drawItems' of a scene or a view reads, and calls with where they begin.
+    The arrays are gone after the call, in which Qt lets go of them.
+
+    Parameters
+    ----------
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    count : int
+      How many Qt reads.
+
+    items, options
+      As 'drawItems' takes them.
+
+    call : Callable[[Optional[int], Optional[int]], None]
+      Called with the two addresses.
+
+    Raises
+    ------
+
+    TypeException
+      One of them is of no such class.
+
+    ValueError
+      There are fewer than 'count'.
+    """
+    from . import QGraphicsItem, QStyleOptionGraphicsItem
+    if isinstance(options, QStyleOptionGraphicsItem):
+      options = [options]
+    laid = []
+    for name, given, wanted in (
+        ('items', items, QGraphicsItem),
+        ('options', options, QStyleOptionGraphicsItem)):
+      #  What tells no length may have no end, as 'itertools.repeat'.
+      if not isinstance(given, Sized):
+        raise TypeException(name, given, list, tuple)
+      given = [*given]
+      if len(given) < count:
+        infoSpec = """Qt's '%s' reads %d %s without a look, and %d are
+        given."""
+        info = infoSpec % (function, count, name, len(given))
+        raise ValueError(' '.join(info.split()))
+      for each in given:
+        if not isinstance(each, wanted):
+          raise TypeException(name, each, wanted)
+      laid.append(given[:max(count, 0)])
+    places = (ctypes.c_void_p * len(laid[0]))(*(
+        CuteMixin._lentAddressOf(each, 'QGraphicsItem') for each in laid[0]))
+    held = Rituals.callFrom(
+        'QtWidgets', 'ritual_list_make_QStyleOptionGraphicsItem')
+    try:
+      for each in laid[1]:
+        Rituals.callFrom(
+            'QtWidgets', 'ritual_list_add_QStyleOptionGraphicsItem',
+            held, CuteMixin._valueOf(each))
+      call(ctypes.addressof(places), Rituals.callFrom(
+          'QtWidgets', 'ritual_cute_style_options_start', held))
+    finally:
+      Rituals.callFrom(
+          'QtWidgets', 'ritual_list_drop_QStyleOptionGraphicsItem', held)
 
   @overload(bool)
   def focusNextPrevChild(self, next: bool) -> bool:

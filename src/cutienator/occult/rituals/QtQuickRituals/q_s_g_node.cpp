@@ -1,10 +1,20 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgnode.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgnode.h, Qt 6.12.0. Edited by hand on 2026-12-22 (the ledger's
+//  P215): the Cute++ class tells Python of its end, and the rituals of the
+//  children of a node pass over a 'CuteSceneMark'; see cute_scene_ends.cpp.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgnode.h>
 #include <cstring>
+
+//  Tells Python that an object of the scene graph goes; written by hand in
+//  cute_scene_ends.cpp.
+void cuteSceneEnd(const void *object);
+
+//  The child that tells of the end of a node Qt made; see there.
+bool cuteIsSceneMark(const QSGNode *node);
+QSGNode *cuteTakeSceneMark(QSGNode *node);
 
 //  A QSGNode that Python can take functions over in. Every QSGNode
 //  Python makes is one. Each function below asks the Python
@@ -15,6 +25,7 @@ class CuteQSGNode : public QSGNode {
 public:
   using QSGNode::QSGNode;
   void *taken[2] = {};
+  ~CuteQSGNode() override { cuteSceneEnd(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
@@ -78,7 +89,9 @@ void ritual_ZN7QSGNode15removeChildNodeEPS_(QSGNode *self, QSGNode *node) {
 //  void QSGNode::removeAllChildNodes()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN7QSGNode19removeAllChildNodesEv(QSGNode *self) {
+  QSGNode *mark = cuteTakeSceneMark(self);
   self->removeAllChildNodes();
+  if (mark) self->appendChildNode(mark);
 }
 
 //  void QSGNode::prependChildNode(QSGNode *node)
@@ -116,43 +129,62 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7QSGNode20reparentChildNodesToEPS_(
     QSGNode *self,
     QSGNode *newParent) {
+  QSGNode *mark = cuteTakeSceneMark(self);
   self->reparentChildNodesTo(newParent);
+  if (mark) self->appendChildNode(mark);
 }
 
 //  int QSGNode::childCount() const
 extern "C" Q_DECL_EXPORT
 int ritual_ZNK7QSGNode10childCountEv(const QSGNode *self) {
-  return self->childCount();
+  int count = self->childCount();
+  for (const QSGNode *each = self->firstChild(); each;
+       each = each->nextSibling()) {
+    if (cuteIsSceneMark(each)) --count;
+  }
+  return count;
 }
 
 //  QSGNode *QSGNode::childAtIndex(int i) const
 extern "C" Q_DECL_EXPORT
 QSGNode *ritual_ZNK7QSGNode12childAtIndexEi(const QSGNode *self, int i) {
-  return self->childAtIndex(i);
+  for (QSGNode *each = self->firstChild(); each;
+       each = each->nextSibling()) {
+    if (!cuteIsSceneMark(each) && i-- == 0) return each;
+  }
+  return nullptr;
 }
 
 //  QSGNode *QSGNode::firstChild() const
 extern "C" Q_DECL_EXPORT
 QSGNode *ritual_ZNK7QSGNode10firstChildEv(const QSGNode *self) {
-  return self->firstChild();
+  QSGNode *found = self->firstChild();
+  while (found && cuteIsSceneMark(found)) found = found->nextSibling();
+  return found;
 }
 
 //  QSGNode *QSGNode::lastChild() const
 extern "C" Q_DECL_EXPORT
 QSGNode *ritual_ZNK7QSGNode9lastChildEv(const QSGNode *self) {
-  return self->lastChild();
+  QSGNode *found = self->lastChild();
+  while (found && cuteIsSceneMark(found)) found = found->previousSibling();
+  return found;
 }
 
 //  QSGNode *QSGNode::nextSibling() const
 extern "C" Q_DECL_EXPORT
 QSGNode *ritual_ZNK7QSGNode11nextSiblingEv(const QSGNode *self) {
-  return self->nextSibling();
+  QSGNode *found = self->nextSibling();
+  while (found && cuteIsSceneMark(found)) found = found->nextSibling();
+  return found;
 }
 
 //  QSGNode *QSGNode::previousSibling() const
 extern "C" Q_DECL_EXPORT
 QSGNode *ritual_ZNK7QSGNode15previousSiblingEv(const QSGNode *self) {
-  return self->previousSibling();
+  QSGNode *found = self->previousSibling();
+  while (found && cuteIsSceneMark(found)) found = found->previousSibling();
+  return found;
 }
 
 //  NodeType QSGNode::type() const

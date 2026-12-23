@@ -66,6 +66,9 @@ class CuteFlags(metaclass=MetaCuteFlags):
     is said out loud: 'setAlignment(AlignmentFlag(0x21))'.
   - A value is never changed, and neither is the name of a flag on its
     class.
+  - Written in the body of a class of a program built on QObject, it goes
+    into the meta-object of that class, as C++ has it by 'Q_FLAG'; see
+    'CuteNum'.
 
   A flags class is based on 'CuteFlags' and on no flags class that has
   flags of its own.

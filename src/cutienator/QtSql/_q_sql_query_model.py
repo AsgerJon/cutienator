@@ -7,7 +7,10 @@ QSqlQueryModel binding of the Qt C++
 #  QtSql/qsqlquerymodel.h, Qt 6.12.0. Changes made here are lost, save
 #  'data', written by hand on 2026-12-07, and 'query', written by hand on
 #  2026-12-17, and 'record', 'insertColumns', 'removeColumns', written by
-#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-18, and 'beginInsertRows', 'endInsertRows',
+#  'beginRemoveRows', 'endRemoveRows', 'beginInsertColumns',
+#  'endInsertColumns', 'beginRemoveColumns', 'endRemoveColumns', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -911,9 +914,11 @@ class QSqlQueryModel(QAbstractTableModel):
     """
     #  void QSqlQueryModel::beginInsertRows(const QModelIndex &parent, int
     #      first, int last)
+    parentAt = self._valueOf(parent)
+    self._openChange('InsertRows', first, last)
     self.uglySide.call(
         'ritual_ZN14QSqlQueryModel15beginInsertRowsERK11QModelIndexii',
-        self._valueOf(parent), first, last,
+        parentAt, first, last,
     )
 
   def endInsertRows(self) -> None:
@@ -921,8 +926,16 @@ class QSqlQueryModel(QAbstractTableModel):
     Calls Qt's 'void QSqlQueryModel::endInsertRows()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlquerymodel.html#endInsertRows
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginInsertRows' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QSqlQueryModel::endInsertRows()
+    self._closeChange('InsertRows')
     self.uglySide.call('ritual_ZN14QSqlQueryModel13endInsertRowsEv')
 
   @overload(QModelIndex, int, int)
@@ -954,9 +967,11 @@ class QSqlQueryModel(QAbstractTableModel):
     """
     #  void QSqlQueryModel::beginRemoveRows(const QModelIndex &parent, int
     #      first, int last)
+    parentAt = self._valueOf(parent)
+    self._openChange('RemoveRows', first, last)
     self.uglySide.call(
         'ritual_ZN14QSqlQueryModel15beginRemoveRowsERK11QModelIndexii',
-        self._valueOf(parent), first, last,
+        parentAt, first, last,
     )
 
   def endRemoveRows(self) -> None:
@@ -964,8 +979,16 @@ class QSqlQueryModel(QAbstractTableModel):
     Calls Qt's 'void QSqlQueryModel::endRemoveRows()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlquerymodel.html#endRemoveRows
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginRemoveRows' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QSqlQueryModel::endRemoveRows()
+    self._closeChange('RemoveRows')
     self.uglySide.call('ritual_ZN14QSqlQueryModel13endRemoveRowsEv')
 
   @overload(QModelIndex, int, int)
@@ -997,9 +1020,11 @@ class QSqlQueryModel(QAbstractTableModel):
     """
     #  void QSqlQueryModel::beginInsertColumns(const QModelIndex &parent, int
     #      first, int last)
+    parentAt = self._valueOf(parent)
+    self._openChange('InsertColumns', first, last)
     self.uglySide.call(
         'ritual_ZN14QSqlQueryModel18beginInsertColumnsERK11QModelIndexii',
-        self._valueOf(parent), first, last,
+        parentAt, first, last,
     )
 
   def endInsertColumns(self) -> None:
@@ -1008,8 +1033,16 @@ class QSqlQueryModel(QAbstractTableModel):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsqlquerymodel.html#endInsertColumns
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginInsertColumns' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QSqlQueryModel::endInsertColumns()
+    self._closeChange('InsertColumns')
     self.uglySide.call('ritual_ZN14QSqlQueryModel16endInsertColumnsEv')
 
   @overload(QModelIndex, int, int)
@@ -1041,9 +1074,11 @@ class QSqlQueryModel(QAbstractTableModel):
     """
     #  void QSqlQueryModel::beginRemoveColumns(const QModelIndex &parent, int
     #      first, int last)
+    parentAt = self._valueOf(parent)
+    self._openChange('RemoveColumns', first, last)
     self.uglySide.call(
         'ritual_ZN14QSqlQueryModel18beginRemoveColumnsERK11QModelIndexii',
-        self._valueOf(parent), first, last,
+        parentAt, first, last,
     )
 
   def endRemoveColumns(self) -> None:
@@ -1052,8 +1087,16 @@ class QSqlQueryModel(QAbstractTableModel):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsqlquerymodel.html#endRemoveColumns
+
+    Raises
+    ------
+
+    RuntimeError
+      No 'beginRemoveColumns' came before: Qt takes the change from where it
+      notes them, without a look.
     """
     #  void QSqlQueryModel::endRemoveColumns()
+    self._closeChange('RemoveColumns')
     self.uglySide.call('ritual_ZN14QSqlQueryModel16endRemoveColumnsEv')
 
   def beginResetModel(self) -> None:

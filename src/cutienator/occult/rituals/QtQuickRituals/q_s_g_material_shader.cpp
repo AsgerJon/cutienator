@@ -6,12 +6,17 @@
 //  QRhi and a QRhiResourceUpdateBatch, eldritch classes; and
 //  ritual_cute_sg_material_shader_set_shader, for
 //  QSGMaterialShader.setShader, which takes a QShader. Kept as it is when
-//  RitualGenerator writes the file again.
+//  RitualGenerator writes the file again. Edited by hand on 2026-12-22 (the
+//  ledger's P215): the Cute++ class tells Python of its end.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgmaterialshader.h>
 #include <QtCore/qstring.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  Tells Python that an object of the scene graph goes; written by hand in
+//  cute_scene_ends.cpp.
+void cuteSceneEnd(const void *object);
 
 //  A QSGMaterialShader that Python can take functions over in. Every QSGMaterialShader
 //  Python makes is one. Each function below asks the Python
@@ -23,6 +28,7 @@ class CuteQSGMaterialShader : public QSGMaterialShader {
 public:
   using QSGMaterialShader::QSGMaterialShader;
   void *taken[3] = {};
+  ~CuteQSGMaterialShader() override { cuteSceneEnd(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN17QSGMaterialShader17updateUniformDataERNS_11RenderStateEP11QSGMaterialS3_")) {

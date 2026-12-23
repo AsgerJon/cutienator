@@ -7,8 +7,8 @@ QIOQnxSource binding of the Qt C++
 #  QtRemoteObjects/qconnection_qnx_qiodevices.h, Qt 6.12.0. Changes made here
 #  are lost, save the docstrings of the stubs 'isValid', 'waitForConnected'
 #  and 'waitForDisconnected', written by hand on 2026-12-12, and 'readData',
-#  written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-18, and 'readData', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -411,9 +411,9 @@ class QIOQnxSource(QIODevice):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least 'size'
       bytes: Qt writes up to so many there without a look, and a smaller one
-      is refused. Qt is handed where it begins. An int is taken as an address
-      and passed on as it is, as in C++. None is refused where 'size' is
-      above 0.
+      is refused. Qt is handed where it begins. An int is refused with
+      TypeError: Qt would write at whatever address it is. None is refused
+      where 'size' is above 0.
 
     size : int
       Passed on as it is.
@@ -427,7 +427,7 @@ class QIOQnxSource(QIODevice):
     """
     #  qint64 QIOQnxSource::readData(char *a0, qint64 a1)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, size, 1, 'QIOQnxSource::readData')
+    self._memoryHolds(data, size, 1, 'QIOQnxSource::readData', address=False)
     ritual = 'ritual_ZN12QIOQnxSource8readDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QIOQnxSource8readDataEPcx'

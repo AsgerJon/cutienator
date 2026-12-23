@@ -53,10 +53,7 @@ class TestLedgerByHandQtDataVisualization1(BaseTest):
   @staticmethod
   def _barValues(proxy: Any) -> List[List[float]]:
     """Gives the values of every bar of the proxy, row by row."""
-    from cutienator.QtCore import QList
-    from cutienator.QtDataVisualization import QBarDataItem
-    rows = QList[QList[QBarDataItem]]._cuteAt(proxy.array())
-    return [[item.value() for item in row] for row in rows]
+    return [[item.value() for item in row] for row in proxy.array()]
 
   @staticmethod
   def _surfaceValues(proxy: Any) -> List[List[float]]:
@@ -188,8 +185,12 @@ class TestLedgerByHandQtDataVisualization1(BaseTest):
       proxy.insertRows(-1, [[QBarDataItem(1.0)]])
     with self.assertRaises(IndexError):
       proxy.setRows(1, [[QBarDataItem(1.0)], [QBarDataItem(1.0)]])
+    #  A number is a QBarDataItem by itself, as in C++ (P212); a text none.
+    self.assertEqual(proxy.addRows([[1.5]]), 2)
+    self.assertEqual(proxy.itemAt(2, 0).value(), 1.5)
+    proxy.removeRows(2, 1)
     with self.assertRaises(TypeError):
-      proxy.addRows([[1.0]])
+      proxy.addRows([['1.0']])
     with self.assertRaises(TypeException):
       proxy.addRows([None])
     with self.assertRaises(TypeException):

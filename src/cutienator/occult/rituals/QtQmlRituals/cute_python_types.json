@@ -1,6 +1,8 @@
 {
   "about": [
-    "Written by hand on 2026-12-16: classes of Python as types of QML.",
+    "Written by hand on 2026-12-16: classes of Python as types of QML;",
+    "by hand on 2026-12-22 (the ledger's P210) their QQmlParserStatus and",
+    "QQmlPropertyValueSource, and their attached objects.",
     "See the ritual file."
   ],
   "sigils": {
@@ -9,9 +11,15 @@
     ],
     "ritual_cute_qml_element_end": ["address"],
     "ritual_cute_register_python_type": [
-      "int", "address", "int", "address", "int", "int", "chars", "int",
-      "int", "chars", "text"
+      "int", "address", "int", "address", "int", "int", "address",
+      "address", "address", "int", "address", "chars", "int", "int",
+      "chars", "text"
     ],
+    "ritual_cute_set_python_attach": ["int", "address"],
+    "ritual_cute_python_attached_of": [
+      "address", "address", "int", "bool"
+    ],
+    "ritual_cute_goes_later": ["bool", "address"],
     "ritual_cute_register_python_singleton": [
       "int", "address", "int", "address", "chars", "int", "int", "chars"
     ],

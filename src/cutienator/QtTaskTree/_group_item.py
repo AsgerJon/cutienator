@@ -5,10 +5,12 @@ QtTaskTree::GroupItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
-#  'groupHandler', written by hand on 2026-12-06, and 'addChildren',
-#  written by hand on 2026-12-07, and '__init__' (its forms taking a
-#  storage and a list of items) and '__implicit_from__', written by hand
-#  on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'groupHandler', written by hand on 2026-12-06, and 'addChildren', written
+#  by hand on 2026-12-07, and '__init__' (its forms taking a storage and a
+#  list of items) and '__implicit_from__', written by hand on 2026-12-14, and
+#  'GroupData.m_groupHandler', written by hand on 2026-12-22, and
+#  'GroupData.m_parallelLimit', 'GroupData.m_workflowPolicy', written by hand
+#  on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -119,9 +121,9 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QtTaskTree::GroupItem::GroupData yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QtTaskTree::GroupItem::GroupData that Python can read are attributes, 2
-    in all: 'm_parallelLimit', 'm_workflowPolicy'; see the section
-    'NAMESPACE'.
+    QtTaskTree::GroupItem::GroupData that Python can read are attributes, 3
+    in all: 'm_groupHandler', 'm_parallelLimit', 'm_workflowPolicy'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -129,16 +131,6 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     - Qt's 'QtTaskTree::GroupItem::GroupData::~GroupData()': the destructor:
       Python removes its C++ QtTaskTree::GroupItem::GroupData by it, and has
       no other use for it.
-    - Qt's 'reads the data member GroupHandler
-      QtTaskTree::GroupItem::GroupData::m_groupHandler': names
-      'QtTaskTree::GroupItem::GroupHandler', which stands beside this class
-      inside 'QtTaskTree::GroupItem' and cannot be named from here.
-    - Qt's 'writes the data member std::optional<int>
-      QtTaskTree::GroupItem::GroupData::m_parallelLimit': a data member of a
-      type Python has no way to hand over yet.
-    - Qt's 'writes the data member std::optional<WorkflowPolicy>
-      QtTaskTree::GroupItem::GroupData::m_workflowPolicy': a data member of a
-      type Python has no way to hand over yet.
     - Qt's 'reads the data member std::optional<Iterator>
       QtTaskTree::GroupItem::GroupData::m_iterator': gives a value of
       'QtTaskTree::Iterator', which Python cannot own: no ritual removes one.
@@ -188,6 +180,7 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     #  so a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    m_groupHandler = Field()
     m_parallelLimit = Field()
     m_workflowPolicy = Field()
 
@@ -196,6 +189,22 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_groupHandler.GET
+    def _getM_groupHandler(self) -> GroupItem.GroupHandler:
+      """
+      Reads Qt's data member 'GroupHandler
+      QtTaskTree::GroupItem::GroupData::m_groupHandler' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QtTaskTree::GroupItem::GroupData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member GroupHandler
+      #      QtTaskTree::GroupItem::GroupData::m_groupHandler
+      address = self.uglySide.call(
+          'ritual_get_10QtTaskTree9GroupItem9GroupData14m_groupHandler',
+      )
+      return GroupItem.GroupHandler._cuteInside(address, self)
 
     @m_parallelLimit.GET
     def _getM_parallelLimit(self) -> Optional[int]:
@@ -232,6 +241,77 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_groupHandler.SET
+    def _setM_groupHandler(self, value: GroupItem.GroupHandler) -> None:
+      """
+      Writes Qt's data member 'GroupHandler
+      QtTaskTree::GroupItem::GroupData::m_groupHandler'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, GroupItem.GroupHandler):
+        raise TypeException('m_groupHandler', value, GroupItem.GroupHandler)
+      #  writes the data member GroupHandler
+      #      QtTaskTree::GroupItem::GroupData::m_groupHandler
+      self.uglySide.call(
+          'ritual_set_10QtTaskTree9GroupItem9GroupData14m_groupHandler',
+          self._valueOf(value),
+      )
+
+    @m_parallelLimit.SET
+    def _setM_parallelLimit(self, value: Optional[int]) -> None:
+      """
+      Writes Qt's data member 'std::optional<int>
+      QtTaskTree::GroupItem::GroupData::m_parallelLimit': a whole number, 0
+      for no limit, or None for none said. Written by hand on 2026-12-22.
+      Anything else is refused with 'TypeException', a number below 0 with
+      'ValueError', as Qt would start no task of such a group and wait for
+      them for ever, and one an int of C++ cannot hold with 'OverflowError'.
+      """
+      if value is None:
+        held = address = None
+      else:
+        if isinstance(value, bool) or not isinstance(value, int):
+          raise TypeException('m_parallelLimit', value, int, type(None))
+        if value < 0:
+          infoSpec = """'m_parallelLimit' is how many tasks run at once, or 0
+          for no limit, not %d."""
+          raise ValueError(' '.join((infoSpec % value).split()))
+        self._checkWhole(
+            ctypes.c_int, value, "'m_parallelLimit' is", 'int')
+        held = ctypes.c_longlong(value)
+        address = ctypes.addressof(held)
+      #  writes the data member std::optional<int>
+      #      QtTaskTree::GroupItem::GroupData::m_parallelLimit
+      self.uglySide.call(
+          'ritual_set_10QtTaskTree9GroupItem9GroupData15m_parallelLimit',
+          address,
+      )
+
+    @m_workflowPolicy.SET
+    def _setM_workflowPolicy(
+        self, value: Optional[QtTaskTree.WorkflowPolicy]) -> None:
+      """
+      Writes Qt's data member 'std::optional<QtTaskTree::WorkflowPolicy>
+      QtTaskTree::GroupItem::GroupData::m_workflowPolicy': a member of
+      'QtTaskTree.WorkflowPolicy', or None for none said. Written by hand on
+      2026-12-22. Anything else is refused with 'TypeException'.
+      """
+      if value is None:
+        held = address = None
+      else:
+        if not isinstance(value, QtTaskTree.WorkflowPolicy):
+          raise TypeException(
+              'm_workflowPolicy', value, QtTaskTree.WorkflowPolicy,
+              type(None))
+        held = ctypes.c_longlong(value.value)
+        address = ctypes.addressof(held)
+      #  writes the data member std::optional<WorkflowPolicy>
+      #      QtTaskTree::GroupItem::GroupData::m_workflowPolicy
+      self.uglySide.call(
+          'ritual_set_10QtTaskTree9GroupItem9GroupData16m_workflowPolicy',
+          address,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

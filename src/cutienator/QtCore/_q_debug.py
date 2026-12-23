@@ -11,8 +11,9 @@ QDebug binding of the Qt C++
 #  2026-12-15 and again on 2026-12-16, with its forms taking a number, and
 #  'maybeQuote', '__doc__', written by hand on 2026-12-12, and 'swap' and
 #  '__init__', its forms taking a QDebug and a QIODevice, on 2026-12-15, and
-#  '__lshift__', 'toString', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__lshift__', 'toString', written by hand on 2026-12-17, and 'maybeQuote',
+#  written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -24,12 +25,12 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute, WAIT, char
 from ..occult import Rituals
 from . import QtMsgType, QIODeviceBase, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple, Union
 
   from . import QByteArray, QByteArrayView, QChar, QIODevice, QLatin1String
   from . import QString, QTextStreamManipulator, qfloat16
@@ -1010,8 +1011,9 @@ class QDebug(QIODeviceBase):
     return QDebug._cuteAt(address)
 
   @overload()
-  @overload(str)
-  def maybeQuote(self, c: str = '"') -> Optional[QDebug]:
+  @overload(char)
+  def maybeQuote(
+      self, c: Union[str, int, bytes] = '"') -> Optional[QDebug]:
     """
     Calls Qt's 'QDebug &QDebug::maybeQuote(char c)'. Written by hand on
     2026-12-12: Qt's default of 'c', the letter '"', which ClassGenerator
@@ -1022,10 +1024,10 @@ class QDebug(QIODeviceBase):
     Parameters
     ----------
 
-    c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError. May be left out, as in
-      Qt: it is then '"'.
+    c : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError. May be left out, as in Qt: it is then '"'.
 
     Returns
     -------
@@ -1035,10 +1037,8 @@ class QDebug(QIODeviceBase):
       None when Qt gave back no object.
     """
     #  QDebug &QDebug::maybeQuote(char c)
-    if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
     address = self.uglySide.call(
-        'ritual_ZN6QDebug10maybeQuoteEc', c.encode('latin-1'),
+        'ritual_ZN6QDebug10maybeQuoteEc', char.byteOf('c', c),
     )
     return QDebug._cuteAt(address)
 
@@ -1069,7 +1069,7 @@ class QDebug(QIODeviceBase):
       target = QMetaType.fromType(type(value))
       place = value._addressAs(qtClass)
     else:
-      held = QVariant.fromValue(value)
+      held = QVariant._ofQt(value)
       target, place = held.metaType(), held.constData()
     if not (isinstance(value, QObject)
             or target.hasRegisteredDebugStreamOperator()):
@@ -1214,6 +1214,33 @@ class QDebug(QIODeviceBase):
       qint64(value)
 
   @staticmethod
+  def _needModels(value: Any) -> None:
+    """Looks at each QModelIndex in a value, itself or in a list, a dict or a
+    QVariant: Qt writes the class of its model, and would read through nothing
+    where that is gone. Written by hand on 2026-12-23 (the ledger's P225).
+
+    Raises
+    ------
+
+    RuntimeError
+      There is one whose model is gone."""
+    from . import QList, QModelIndex, QVariant
+    if isinstance(value, QModelIndex):
+      value._halfOn(QModelIndex).uglySide.needModel()
+    elif isinstance(value, QVariant):
+      name = value.typeName() or ''
+      if 'QModelIndex' in name or name in (
+          'QVariantList', 'QVariantMap', 'QVariantHash'):
+        QDebug._needModels(value.value())
+    elif isinstance(value, dict):
+      QDebug._needModels([*value.values()])
+    elif isinstance(value, (list, tuple)) or isinstance(value, QList) and (
+        value._getMadeSpecialization().__element_class__ in (
+            QModelIndex, QVariant)):
+      for each in value:
+        QDebug._needModels(each)
+
+  @staticmethod
   def _streamBy(which: int, object: Any) -> Any:
     """Gives what the ritual of 'toString' (0) or 'toBytes' (1) gives for
     a value: that of Qt's own instance of the template where the ritual
@@ -1235,6 +1262,7 @@ class QDebug(QIODeviceBase):
       An int in the value is one that no 'qlonglong' holds."""
     from . import QMetaType, QObject, QVariant
     QDebug._refuseWide(object)
+    QDebug._needModels(object)
     qtClass = getattr(type(object), '__qt_class__', None)
     if isinstance(qtClass, str) and not isinstance(object, QObject):
       held = object
@@ -1242,7 +1270,7 @@ class QDebug(QIODeviceBase):
       place = object._addressAs(qtClass)
     else:
       #  The QVariant is held until the ritual has read what is in it.
-      held = QVariant.fromValue(object)
+      held = QVariant._ofQt(object)
       target, place = held.metaType(), held.constData()
     own = QDebug.__stream_rituals__.get(target.name(), None)
     if own is not None:

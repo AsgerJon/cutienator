@@ -5,8 +5,10 @@ QOpenGLFramebufferObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpenGL/qopenglframebufferobject.h, Qt 6.12.0. Changes made here are
-#  lost, save '__doc__', written by hand on 2026-12-15 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  lost, save '__doc__', written by hand on 2026-12-15, and '__ugly_class__',
+#  '_createUglySide', 'hasOpenGLFramebufferObjects', written by hand on
+#  2026-12-22, and '_refuseBelowFirst', 'takeTexture', 'toImage', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -83,6 +85,11 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
+  - Making one, 'addColorAttachment' and 'hasOpenGLFramebufferObjects' call
+    OpenGL without a look in Qt, and raise 'RuntimeError' here where no
+    QOpenGLContext is current on this thread; so does 'addColorAttachment'
+    of one 'isValid' gives False for. What Qt looks at itself gives False or
+    an empty QImage, as in C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
@@ -140,8 +147,17 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglframebufferobject.html
+
+    Raises
+    ------
+
+    RuntimeError
+      No QOpenGLContext is current on this thread, which Qt asks without a
+      look.
     """
     #  bool QOpenGLFramebufferObject::hasOpenGLFramebufferObjects()
+    GlUgly.needContext(
+        'QOpenGLFramebufferObject.hasOpenGLFramebufferObjects')
     return Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN24QOpenGLFramebufferObject27hasOpenGLFramebufferObjectsEv',
@@ -447,6 +463,10 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLFramebufferObject'
 
+  #  What stands for its C++ object looks whether OpenGL can be called
+  #  before a function of Qt that does not; see 'GlUgly'.
+  __ugly_class__ = GlUgly
+
   #  Qt's '~QOpenGLFramebufferObject()'. C++ cannot copy the class, and
   #  nothing of Qt takes one over, so Python owns the C++
   #  QOpenGLFramebufferObject behind a cute one a program made, and removes
@@ -656,9 +676,17 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
 
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      'colorAttachmentIndex' is below 0, and Qt would read before its list of
+      attachments. For one past the last Qt gives an empty QImage itself.
     """
     #  QImage QOpenGLFramebufferObject::toImage(bool flipped, int
     #      colorAttachmentIndex) const
+    self._refuseBelowFirst('toImage', colorAttachmentIndex)
     address = self.uglySide.call(
         'ritual_ZNK24QOpenGLFramebufferObject7toImageEbi',
         flipped, colorAttachmentIndex,
@@ -960,6 +988,39 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _refuseBelowFirst(function: str, index: int) -> None:
+    """
+    Raises for the index of an attachment below 0, which Qt looks not for:
+    it reads at that place of its list, before the first. By hand on
+    2026-12-22 (the ledger's P217).
+
+    Raises
+    ------
+
+    IndexError
+      'index' is below 0.
+    """
+    if index < 0:
+      infoSpec = """Qt's 'QOpenGLFramebufferObject::%s' takes the index of a
+      color attachment, counted from 0, and %d was given."""
+      raise IndexError(' '.join((infoSpec % (function, index)).split()))
+
+  def _createUglySide(self) -> None:
+    """
+    As 'CuteMixin._createUglySide', where a QOpenGLContext is current: every
+    constructor of Qt's asks it for its functions without a look. Written by
+    hand on 2026-12-22 (the ledger's P207).
+
+    Raises
+    ------
+
+    RuntimeError
+      No QOpenGLContext is current on this thread.
+    """
+    GlUgly.needContext('QOpenGLFramebufferObject')
+    CuteMixin._createUglySide(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1084,8 +1145,16 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
 
     colorAttachmentIndex : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      'colorAttachmentIndex' is below 0, and Qt would read before its list of
+      attachments. For one past the last Qt gives 0 itself.
     """
     #  GLuint QOpenGLFramebufferObject::takeTexture(int colorAttachmentIndex)
+    self._refuseBelowFirst('takeTexture', colorAttachmentIndex)
     return self.uglySide.call(
         'ritual_ZN24QOpenGLFramebufferObject11takeTextureEi',
         colorAttachmentIndex,

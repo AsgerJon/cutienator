@@ -244,13 +244,14 @@ class TestLedgerByHandMatrix3x3(BaseTest):
         [1.0, 2.0, 3.0, 5.0, 6.0, 7.0, 9.0, 10.0, 11.0])
 
   def test_matrix4x4_to_generic_matrix_refused(self) -> None:
-    """Other sizes name the class missing; a size below 1 or a bool is
-    refused before C++."""
+    """A size Qt has no name for names the class missing (the seven others
+    Qt names have a cute class since 2026-12-22); a size below 1 or a bool
+    is refused before C++."""
     from cutienator.QtGui import QMatrix4x4
     matrix = QMatrix4x4()
     with self.assertRaises(NotImplementedError) as caught:
-      matrix.toGenericMatrix(2, 3)
-    self.assertIn('QMatrix2x3', str(caught.exception))
+      matrix.toGenericMatrix(2, 5)
+    self.assertIn('QGenericMatrix<2, 5, float>', str(caught.exception))
     with self.assertRaises(NotImplementedError) as caught:
       matrix.toGenericMatrix(4, 4)
     self.assertIn('QGenericMatrix<4, 4, float>', str(caught.exception))

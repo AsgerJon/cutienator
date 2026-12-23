@@ -5,8 +5,8 @@ QRunnable binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qrunnable.h, Qt 6.12.0. Changes made here are lost, save 'create',
-#  written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-06, and 'create', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute
-from ..occult import Rituals
+from ..occult import Rituals, Ugly
 from . import QList
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -242,9 +242,9 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
     -------
 
     QRunnable
-      The cute object standing for the runnable Qt made. Qt's own class of
-      it, 'QRunnable::QGenericRunnable', runs the function; 'run' of the
-      cute object stays the abstract method of QRunnable.
+      The cute object standing for the runnable, of a class of C++ that runs
+      the function; 'run' of the cute object stays the abstract method of
+      QRunnable. Once Qt has removed it every use raises 'RuntimeError'.
 
     Raises
     ------
@@ -294,6 +294,9 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
       #  made.
       state = globals().setdefault('__runnable_functions__', state)
     waiting, call, drop, keys = state
+    if 'QtCore' not in Ugly.__end_calls__:
+      #  A QThreadPool removes it once it has run, and it tells of that.
+      Ugly.startTelling('QtCore')
     key = next(keys)
     waiting[key] = functionToRun
     try:

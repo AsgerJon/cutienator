@@ -7,6 +7,8 @@
 //  'CuteOpenPosts', with 'notify' and 'compressEvent' of the Cute++ class and
 //  the ritual of Qt's own 'compressEvent', which gives an int: a function of
 //  Python that 'compressEvent' asks runs with the lock of the list open.
+//  Edited by hand on 2026-12-22 (the ledger's P219):
+//  ritual_cute_application_there, for 'AppGuard', at the end.
 #include <QtCore/qcoreapplication.h>
 #include <QtCore/qcoreevent.h>
 #include <QtCore/qstring.h>
@@ -1030,4 +1032,15 @@ int ritual_cute_send_posted_events(QObject *receiver, int event_type) {
   QCoreApplication::sendPostedEvents(receiver, event_type);
   application->removeEventFilter(&counter);
   return counter.m_seen;
+}
+
+//  Which application there is: 0 for none, 1 for a QCoreApplication, 2 for a
+//  QGuiApplication, 3 for a QApplication. QtCore knows neither of the last
+//  two, so their names are asked for.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_application_there() {
+  const QCoreApplication *app = QCoreApplication::instance();
+  if (!app) return 0;
+  if (app->inherits("QApplication")) return 3;
+  return app->inherits("QGuiApplication") ? 2 : 1;
 }

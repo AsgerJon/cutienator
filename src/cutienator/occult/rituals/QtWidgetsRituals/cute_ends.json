@@ -1,0 +1,15 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: how Python is told that Qt has removed an",
+    "object. See cute_ends.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_tell_ends": ["nothing", "address"],
+    "ritual_cute_have_tell_QListWidgetItem": ["bool", "address"],
+    "ritual_cute_have_tell_QTableWidgetItem": ["bool", "address"],
+    "ritual_cute_have_tell_QTreeWidgetItem": ["bool", "address"],
+    "ritual_cute_have_tell_QLayoutItem": ["bool", "address"],
+    "ritual_cute_layout_item_is_there": ["bool", "address", "address", "int"],
+    "ritual_cute_graphics_item_is_going": ["bool", "address"]
+  }
+}

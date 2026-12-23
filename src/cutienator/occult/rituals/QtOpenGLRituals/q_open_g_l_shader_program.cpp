@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/qopenglshaderprogram.h, Qt 6.12.0. Edited by hand on 2026-11-25:
 //  added by hand, rituals for functions the generator leaves out: 6. Kept as
-//  it is when the generator runs again.
+//  it is when the generator runs again. Also added by hand on 2026-12-22, at
+//  the end: 'setUniformValueArray' of a list of each matrix from QMatrix2x2
+//  to QMatrix4x3, 16.
 #include <QtOpenGL/qopenglshaderprogram.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -1988,4 +1990,180 @@ void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK10QMatrix
     const char *name,
     const QList<QMatrix4x4> *values) {
   self->setUniformValueArray(name, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+//      QList<QMatrix2x2> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi2ELi2EfEi(
+    QOpenGLShaderProgram *self,
+    int location,
+    const QList<QMatrix2x2> *values) {
+  self->setUniformValueArray(
+      location, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+//      QList<QMatrix2x3> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi2ELi3EfEi(
+    QOpenGLShaderProgram *self,
+    int location,
+    const QList<QMatrix2x3> *values) {
+  self->setUniformValueArray(
+      location, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+//      QList<QMatrix2x4> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi2ELi4EfEi(
+    QOpenGLShaderProgram *self,
+    int location,
+    const QList<QMatrix2x4> *values) {
+  self->setUniformValueArray(
+      location, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+//      QList<QMatrix3x2> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi3ELi2EfEi(
+    QOpenGLShaderProgram *self,
+    int location,
+    const QList<QMatrix3x2> *values) {
+  self->setUniformValueArray(
+      location, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+//      QList<QMatrix3x3> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi3ELi3EfEi(
+    QOpenGLShaderProgram *self,
+    int location,
+    const QList<QMatrix3x3> *values) {
+  self->setUniformValueArray(
+      location, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+//      QList<QMatrix3x4> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi3ELi4EfEi(
+    QOpenGLShaderProgram *self,
+    int location,
+    const QList<QMatrix3x4> *values) {
+  self->setUniformValueArray(
+      location, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+//      QList<QMatrix4x2> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi4ELi2EfEi(
+    QOpenGLShaderProgram *self,
+    int location,
+    const QList<QMatrix4x2> *values) {
+  self->setUniformValueArray(
+      location, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(int location, const
+//      QList<QMatrix4x3> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEiPK14QGenericMatrixILi4ELi3EfEi(
+    QOpenGLShaderProgram *self,
+    int location,
+    const QList<QMatrix4x3> *values) {
+  self->setUniformValueArray(
+      location, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+//      QList<QMatrix2x2> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi2ELi2EfEi(
+    QOpenGLShaderProgram *self,
+    const char *name,
+    const QList<QMatrix2x2> *values) {
+  self->setUniformValueArray(
+      name, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+//      QList<QMatrix2x3> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi2ELi3EfEi(
+    QOpenGLShaderProgram *self,
+    const char *name,
+    const QList<QMatrix2x3> *values) {
+  self->setUniformValueArray(
+      name, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+//      QList<QMatrix2x4> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi2ELi4EfEi(
+    QOpenGLShaderProgram *self,
+    const char *name,
+    const QList<QMatrix2x4> *values) {
+  self->setUniformValueArray(
+      name, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+//      QList<QMatrix3x2> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi3ELi2EfEi(
+    QOpenGLShaderProgram *self,
+    const char *name,
+    const QList<QMatrix3x2> *values) {
+  self->setUniformValueArray(
+      name, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+//      QList<QMatrix3x3> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi3ELi3EfEi(
+    QOpenGLShaderProgram *self,
+    const char *name,
+    const QList<QMatrix3x3> *values) {
+  self->setUniformValueArray(
+      name, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+//      QList<QMatrix3x4> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi3ELi4EfEi(
+    QOpenGLShaderProgram *self,
+    const char *name,
+    const QList<QMatrix3x4> *values) {
+  self->setUniformValueArray(
+      name, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+//      QList<QMatrix4x2> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi4ELi2EfEi(
+    QOpenGLShaderProgram *self,
+    const char *name,
+    const QList<QMatrix4x2> *values) {
+  self->setUniformValueArray(
+      name, values->constData(), int(values->size()));
+}
+
+//  void QOpenGLShaderProgram::setUniformValueArray(const char *name, const
+//      QList<QMatrix4x3> &values)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN20QOpenGLShaderProgram20setUniformValueArrayEPKcPK14QGenericMatrixILi4ELi3EfEi(
+    QOpenGLShaderProgram *self,
+    const char *name,
+    const QList<QMatrix4x3> *values) {
+  self->setUniformValueArray(
+      name, values->constData(), int(values->size()));
 }

@@ -1,8 +1,8 @@
 """
 TestCuteCuteMixinMemory tests 'CuteMixin._memoryOf', what a ritual is
 handed in the place of memory Qt reads or writes, as 'const void *data'
-or 'GLint *params'; that bytes Qt keeps the address of, as those of
-'QByteArray.setRawData', live as long as the cute object reading them;
+or 'GLint *params'; that a QByteArray made by 'QByteArray.setRawData' reads
+no bytes that are gone;
 and that the QObjects whose removal is posted as Python ends are all
 removed while Python is there, by 'CuteMixin._finishDeletes'.
 
@@ -184,9 +184,9 @@ class TestCuteCuteMixinMemory(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def test_raw_data_set_is_kept(self) -> None:
-    """The bytes of the text 'setRawData' hands Qt, which reads them
-    where they are, live as long as the QByteArray: each call's, also
-    when the call is the first use of the object."""
+    """What 'setRawData' is handed is read after the caller let go of it,
+    also when the call is the first use of the object. The array has a copy
+    since 2026-12-22 (the ledger's P216)."""
     from cutienator.QtCore import QByteArray
     for made in (True, False):
       with self.subTest(made=made):
@@ -199,11 +199,10 @@ class TestCuteCuteMixinMemory(BaseTest):
         raw.setRawData('vwxyz', 5)
         _churn()
         self.assertEqual(bytes(raw), b'vwxyz')
-        self.assertEqual(raw.__kept_raw_data__, (_RAW.encode(), b'vwxyz'))
 
   def test_raw_data_made_is_kept(self) -> None:
-    """The QByteArray 'fromRawData' gives keeps the bytes it reads where
-    they are, after the caller let go of them."""
+    """The QByteArray 'fromRawData' gives has the bytes after the caller let
+    go of them: a copy since 2026-12-22 (the ledger's P216)."""
     from cutienator.QtCore import QByteArray
 
     def made() -> Any:
@@ -212,7 +211,6 @@ class TestCuteCuteMixinMemory(BaseTest):
     raw = made()
     _churn()
     self.assertEqual(bytes(raw), _RAW.encode())
-    self.assertEqual(raw.__kept_bytes__, (_RAW.encode(),))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  REMOVALS AS PYTHON ENDS  # # # # # # # # # # # # # # # # # # # # # # # #

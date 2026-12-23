@@ -5,7 +5,9 @@ QSizeF binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qsize.h,
 #  Qt 6.12.0. Changes made here are lost, save 'rheight', 'rwidth', written
-#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-06, and '__radd__', '__rsub__', written by hand on
+#  2026-12-22, and '__doc__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -84,6 +86,8 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
     the C++ QSizeF, whose 'value' reads and writes it in place, as
     's.rwidth().value += 0.5'. It holds the QSizeF, which lives as long as
     it is held.
+  - A QSize is made a QSizeF on either side of '+' and '-', as C++ makes it:
+    '__radd__' and '__rsub__' are written by hand.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -689,6 +693,52 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
 
   @overload.fallback
   def __sub__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QSize)
+  def __radd__(self, other: QSize) -> QSizeF:
+    """
+    Gives the sum with a QSize on the left, which C++ makes a
+    QSizeF of by itself; see '__add__'. Written by hand on 2026-12-22.
+
+    Parameters
+    ----------
+
+    other : QSize
+      What stands on the left.
+    """
+    return QSizeF(other) + self
+
+  @overload.fallback
+  def __radd__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QSize)
+  def __rsub__(self, other: QSize) -> QSizeF:
+    """
+    Gives the difference with a QSize on the left, which C++ makes a
+    QSizeF of by itself; see '__sub__'. Written by hand on 2026-12-22.
+
+    Parameters
+    ----------
+
+    other : QSize
+      What stands on the left.
+    """
+    return QSizeF(other) - self
+
+  @overload.fallback
+  def __rsub__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the

@@ -133,6 +133,10 @@ def _sortRaised(exception: BaseException) -> Tuple[str, str]:
       return 'args', said
     if 'cannot be made' in text or 'is of one kind' in text:
       return 'nomake', said
+  if type(exception) is IndexError and (
+      'stands in no container' in str(exception)):
+    #  An iterator or a reference into a container, made with nothing.
+    return 'nomake', said
   if type(exception) in REFUSALS:
     return 'refused', said
   return 'raised', said
@@ -141,7 +145,9 @@ def _sortRaised(exception: BaseException) -> Tuple[str, str]:
 def _findClasses(module: Any) -> List[Tuple[str, type]]:
   """
   Gives every cute class a class file declares, the nested ones too,
-  each with its name as Python qualifies it.
+  each with its name as Python qualifies it. Left out is '_Function', which
+  stands behind a function of Qt that belongs to no class: no program makes
+  an object of it, and its functions have a test of their own (P125).
 
   Parameters
   ----------
@@ -153,7 +159,7 @@ def _findClasses(module: Any) -> List[Tuple[str, type]]:
   found, waiting = [], []
   for held in vars(module).values():
     if isinstance(held, MetaCute) and held.__module__ == module.__name__:
-      if '.' not in held.__qualname__:
+      if '.' not in held.__qualname__ and held.__name__ != '_Function':
         waiting.append(held)
   while waiting:
     cuteClass = waiting.pop(0)
@@ -382,7 +388,8 @@ def walkFile(partName: str, stem: str) -> int:
 def _readRituals(path: str) -> List[str]:
   """Gives the rituals a class file names, each once: every text in
   its code that is the name of a ritual and nothing more. Python reads
-  the file, so a name written in two pieces on two lines is one."""
+  the file, so a name written in two pieces on two lines is one. The
+  beginning of names, 'ritual_cute_q_abstract_form_builder_', is none."""
   with open(path, encoding='utf-8') as file:
     tree = ast.parse(file.read())
   names = set()
@@ -390,7 +397,8 @@ def _readRituals(path: str) -> List[str]:
     held = getattr(node, 'value', None)
     if not isinstance(node, ast.Constant) or not isinstance(held, str):
       continue
-    if RITUAL_NAME.match(held):
+    if RITUAL_NAME.match(held) and not (
+        held.startswith('ritual_cute_') and held.endswith('_')):
       names.add(held)
   return sorted(names)
 

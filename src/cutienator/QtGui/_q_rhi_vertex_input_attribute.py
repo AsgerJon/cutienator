@@ -158,7 +158,8 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
     """Calls Qt's 'void QRhiVertexInputAttribute::setFormat(Format f)'."""
     #  void QRhiVertexInputAttribute::setFormat(Format f)
     self.uglySide.call(
-        'ritual_cute_rhi_vertex_attribute_set_format', f.value)
+        'ritual_cute_rhi_vertex_attribute_set_format',
+        self._namedNumber('f', f))
 
   @overload(int)
   def setOffset(self, ofs: int) -> None:
@@ -295,9 +296,10 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiVertexInputAttribute::QRhiVertexInputAttribute(int binding, int
     #      location, Format format, quint32 offset, int matrixSlice)
+    number = self._namedNumber('format', format)
     self._noteCreation(QRhiVertexInputAttribute, lambda: Rituals.callFrom(
         'QtGui', 'ritual_cute_rhi_vertex_attribute_new_of', binding,
-        location, format.value, offset, matrixSlice,
+        location, number, offset, matrixSlice,
     ))
 
   @overload(THIS)

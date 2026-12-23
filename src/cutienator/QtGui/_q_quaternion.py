@@ -6,7 +6,8 @@ QQuaternion binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qquaternion.h, Qt 6.12.0. Changes made here are lost, save
 #  'eulerAngles', written by hand on 2026-12-06, and 'fromRotationMatrix',
-#  'toRotationMatrix', written by hand on 2026-12-07 and kept by hand; see
+#  'toRotationMatrix', written by hand on 2026-12-07, and 'Axes.x', 'Axes.y',
+#  'Axes.z', written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -113,22 +114,15 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQuaternion::Axes yet. It can be made from Python, in
-    2 ways; see '__init__'.
+    2 ways; see '__init__'. The data members of Qt's QQuaternion::Axes that
+    Python can read are attributes, 3 in all: 'x', 'y', 'z'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's 'QQuaternion::Axes::~Axes()': the destructor: Python removes its
       C++ QQuaternion::Axes by it, and has no other use for it.
-    - Qt's 'reads the data member Axis QQuaternion::Axes::x': names
-      'QQuaternion::Axis', which stands beside this class inside
-      'QQuaternion' and cannot be named from here.
-    - Qt's 'reads the data member Axis QQuaternion::Axes::y': names
-      'QQuaternion::Axis', which stands beside this class inside
-      'QQuaternion' and cannot be named from here.
-    - Qt's 'reads the data member Axis QQuaternion::Axes::z': names
-      'QQuaternion::Axis', which stands beside this class inside
-      'QQuaternion' and cannot be named from here.
 
     What to expect
     --------------
@@ -167,6 +161,13 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuaternion::Axes, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++.
+    x = Field()
+    y = Field()
+    z = Field()
 
     #  Virtual Variables
 
@@ -174,9 +175,84 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @x.GET
+    def _getX(self) -> QQuaternion.Axis:
+      """
+      Reads Qt's data member 'Axis QQuaternion::Axes::x' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuaternion::Axes. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member Axis QQuaternion::Axes::x
+      address = self.uglySide.call('ritual_get_11QQuaternion4Axes1x')
+      return QQuaternion.Axis._cuteInside(address, self)
+
+    @y.GET
+    def _getY(self) -> QQuaternion.Axis:
+      """
+      Reads Qt's data member 'Axis QQuaternion::Axes::y' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuaternion::Axes. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member Axis QQuaternion::Axes::y
+      address = self.uglySide.call('ritual_get_11QQuaternion4Axes1y')
+      return QQuaternion.Axis._cuteInside(address, self)
+
+    @z.GET
+    def _getZ(self) -> QQuaternion.Axis:
+      """
+      Reads Qt's data member 'Axis QQuaternion::Axes::z' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuaternion::Axes. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member Axis QQuaternion::Axes::z
+      address = self.uglySide.call('ritual_get_11QQuaternion4Axes1z')
+      return QQuaternion.Axis._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @x.SET
+    def _setX(self, value: QQuaternion.Axis) -> None:
+      """
+      Writes Qt's data member 'Axis QQuaternion::Axes::x'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQuaternion.Axis):
+        raise TypeException('x', value, QQuaternion.Axis)
+      #  writes the data member Axis QQuaternion::Axes::x
+      self.uglySide.call(
+          'ritual_set_11QQuaternion4Axes1x', self._valueOf(value),
+      )
+
+    @y.SET
+    def _setY(self, value: QQuaternion.Axis) -> None:
+      """
+      Writes Qt's data member 'Axis QQuaternion::Axes::y'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQuaternion.Axis):
+        raise TypeException('y', value, QQuaternion.Axis)
+      #  writes the data member Axis QQuaternion::Axes::y
+      self.uglySide.call(
+          'ritual_set_11QQuaternion4Axes1y', self._valueOf(value),
+      )
+
+    @z.SET
+    def _setZ(self, value: QQuaternion.Axis) -> None:
+      """
+      Writes Qt's data member 'Axis QQuaternion::Axes::z'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQuaternion.Axis):
+        raise TypeException('z', value, QQuaternion.Axis)
+      #  writes the data member Axis QQuaternion::Axes::z
+      self.uglySide.call(
+          'ritual_set_11QQuaternion4Axes1z', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

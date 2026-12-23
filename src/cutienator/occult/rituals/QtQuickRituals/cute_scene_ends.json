@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by hand on 2026-12-22, whole (the ledger's P215): the",
+    "sigils of how Python is told that an object of the scene graph",
+    "goes; see the ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_scene_tell": ["nothing", "address"],
+    "ritual_cute_scene_mark": ["nothing", "address"],
+    "ritual_cute_scene_may_take": ["int", "address", "address"],
+    "ritual_cute_scene_is_there": ["bool", "address", "address", "int"]
+  }
+}

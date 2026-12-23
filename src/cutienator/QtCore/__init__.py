@@ -10,7 +10,8 @@ program pays for the classes it uses.
 
 Qt's functions that belong to no class, as 'qVersion' and 'qCompress',
 are written by hand on 2026-12-16, each in a file of its own, and
-brought in as a class is.
+brought in as a class is. So are, on 2026-12-22, the macros that mark a
+text to be translated later, 'QT_TR_NOOP' and its likes.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -360,6 +361,17 @@ __all__ = (
     'qGlobalQHashSeed',
     'qSetGlobalQHashSeed',
     'qtTrId',
+    'QT_TR_NOOP',
+    'QT_TR_NOOP_UTF8',
+    'QT_TRANSLATE_NOOP',
+    'QT_TRANSLATE_NOOP_UTF8',
+    'QT_TRANSLATE_NOOP3',
+    'QT_TRANSLATE_NOOP3_UTF8',
+    'QT_TR_N_NOOP',
+    'QT_TRANSLATE_N_NOOP',
+    'QT_TRANSLATE_N_NOOP3',
+    'QT_TRID_NOOP',
+    'QT_TRID_N_NOOP',
     'QCborKnownTags',
     'QCborSimpleType',
     'QtMsgType',
@@ -735,6 +747,17 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_global_q_hash_seed import qGlobalQHashSeed
   from ._q_set_global_q_hash_seed import qSetGlobalQHashSeed
   from ._qt_tr_id import qtTrId
+  from ._qt_tr_noop import QT_TR_NOOP
+  from ._qt_tr_noop_utf8 import QT_TR_NOOP_UTF8
+  from ._qt_translate_noop import QT_TRANSLATE_NOOP
+  from ._qt_translate_noop_utf8 import QT_TRANSLATE_NOOP_UTF8
+  from ._qt_translate_noop3 import QT_TRANSLATE_NOOP3
+  from ._qt_translate_noop3_utf8 import QT_TRANSLATE_NOOP3_UTF8
+  from ._qt_tr_n_noop import QT_TR_N_NOOP
+  from ._qt_translate_n_noop import QT_TRANSLATE_N_NOOP
+  from ._qt_translate_n_noop3 import QT_TRANSLATE_N_NOOP3
+  from ._qt_trid_noop import QT_TRID_NOOP
+  from ._qt_trid_n_noop import QT_TRID_N_NOOP
   from ._q_cbor_known_tags import QCborKnownTags
   from ._q_cbor_simple_type import QCborSimpleType
   from ._qt_msg_type import QtMsgType
@@ -1109,6 +1132,17 @@ else:
       'qGlobalQHashSeed': '_q_global_q_hash_seed',
       'qSetGlobalQHashSeed': '_q_set_global_q_hash_seed',
       'qtTrId': '_qt_tr_id',
+      'QT_TR_NOOP': '_qt_tr_noop',
+      'QT_TR_NOOP_UTF8': '_qt_tr_noop_utf8',
+      'QT_TRANSLATE_NOOP': '_qt_translate_noop',
+      'QT_TRANSLATE_NOOP_UTF8': '_qt_translate_noop_utf8',
+      'QT_TRANSLATE_NOOP3': '_qt_translate_noop3',
+      'QT_TRANSLATE_NOOP3_UTF8': '_qt_translate_noop3_utf8',
+      'QT_TR_N_NOOP': '_qt_tr_n_noop',
+      'QT_TRANSLATE_N_NOOP': '_qt_translate_n_noop',
+      'QT_TRANSLATE_N_NOOP3': '_qt_translate_n_noop3',
+      'QT_TRID_NOOP': '_qt_trid_noop',
+      'QT_TRID_N_NOOP': '_qt_trid_n_noop',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

@@ -18,7 +18,8 @@ to no class, which is brought in as a class is.
 
 Qt's functions that belong to no class, as 'qmlRegisterType' and
 'qmlContext', are written by hand on 2026-12-16, each in a file of its
-own, and brought in as a class is.
+own, and brought in as a class is; 'qmlRegisterUncreatableMetaObject' on
+2026-12-22.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -82,6 +83,7 @@ __all__ = (
     'qmlRegisterSingletonType',
     'qmlRegisterSingletonInstance',
     'qmlRegisterUncreatableType',
+    'qmlRegisterUncreatableMetaObject',
     'qmlRegisterAnonymousType',
     'qmlRegisterTypeNotAvailable',
     'qmlTypeId',
@@ -156,6 +158,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._qml_register_singleton_instance import (
       qmlRegisterSingletonInstance)
   from ._qml_register_uncreatable_type import qmlRegisterUncreatableType
+  from ._qml_register_uncreatable_meta_object import (
+      qmlRegisterUncreatableMetaObject)
   from ._qml_register_anonymous_type import qmlRegisterAnonymousType
   from ._qml_register_type_not_available import (
       qmlRegisterTypeNotAvailable)
@@ -236,6 +240,8 @@ else:
       'qmlRegisterSingletonType': '_qml_register_singleton_type',
       'qmlRegisterSingletonInstance': '_qml_register_singleton_instance',
       'qmlRegisterUncreatableType': '_qml_register_uncreatable_type',
+      'qmlRegisterUncreatableMetaObject':
+          '_qml_register_uncreatable_meta_object',
       'qmlRegisterAnonymousType': '_qml_register_anonymous_type',
       'qmlRegisterTypeNotAvailable': '_qml_register_type_not_available',
       'qmlTypeId': '_qml_type_id',

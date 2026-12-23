@@ -5,9 +5,12 @@ QFileDevice binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qfiledevice.h, Qt 6.12.0. Changes made here are lost, save
-#  '_holdMappedFile', 'map', written by hand on 2026-12-06, and 'readData',
-#  'readLineData', written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'map', written by hand on 2026-12-06, and 'readData',
+#  'readLineData', written by hand on 2026-12-18, and 'readData',
+#  'readLineData', 'writeData', written by hand on 2026-12-22, and
+#  '_lookBeforeOpening', written by hand on 2026-12-22, and '_endMapped',
+#  'map', 'unmap', 'close', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -16,12 +19,12 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, LentMemory, WAIT
 from ..occult import Rituals
 from . import QIODevice, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Never, Optional
 
   from . import QDateTime, QMetaObject
 else:
@@ -86,8 +89,8 @@ class QFileDevice(QIODevice):
     mapped into, is written by hand, on the ritual written by hand on
     2026-11-25: 'file.map(offset, size)' gives a memoryview of the 'size'
     bytes, which can be written where Qt maps them for writing, and None
-    where Qt gives no address. It holds the file, and is good until the
-    memory is unmapped, by 'close' or as the file is removed, as in C++.
+    where Qt gives no address. It holds the file, and is released before the
+    memory is unmapped, by 'unmap' or as the file is closed.
   """
 
   #  The enums Qt writes inside QFileDevice, each a class in here as in C++,
@@ -271,6 +274,11 @@ class QFileDevice(QIODevice):
   #  Fallback Variables
 
   #  Private Variables
+  #  Where the memory begins that 'map' gave views of and Qt has not
+  #  unmapped, and whether '_endMapped' is told of the file being closed. By hand on
+  #  2026-12-23 (the ledger's P226).
+  __mapped_places__ = ()
+  __closing_watched__ = False
 
   #  Public Variables
 
@@ -539,6 +547,30 @@ class QFileDevice(QIODevice):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _lookBeforeOpening(self, function: str) -> None:
+    """
+    Refuses 'QIODevice.open' and 'setOpenMode' on a closed file; see
+    'QIODevice._lookBeforeOpening'. The file is opened by the 'open' of its
+    own class, and every function of Qt goes on to it once the device says
+    that it is open, 'close' as well. 'QIODevice.open' of a file C++ made is
+    'open' of its own class there. By hand on 2026-12-22 (the ledger's P217).
+
+    Raises
+    ------
+
+    ValueError
+      The file is closed.
+    """
+    if QIODevice.isOpen(self):
+      return
+    if function == 'open' and not self.uglySide.isOurs():
+      return
+    infoSpec = """'QIODevice.%s' says that a device is open and opens
+    nothing: this '%s' would have no file under it, and Qt would read through
+    nothing. Call its own 'open' first."""
+    info = infoSpec % (function, type(self).__name__)
+    raise ValueError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -571,6 +603,7 @@ class QFileDevice(QIODevice):
     Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#close
     """
     #  void QFileDevice::close()
+    self._endMapped()
     ritual = 'ritual_ZN11QFileDevice5closeEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFileDevice5closeEv'
@@ -623,24 +656,47 @@ class QFileDevice(QIODevice):
       ritual = 'ritual_own_ZN11QFileDevice6resizeEx'
     return self.uglySide.call(ritual, sz)
 
-  def unmap(self) -> Tuple[bool, int]:
+  @overload(object)
+  def unmap(self, address: object) -> bool:
     """
-    Calls Qt's 'bool QFileDevice::unmap(uchar *address)'.
+    Calls Qt's 'bool QFileDevice::unmap(uchar *address)' with the memory of a
+    view 'map' gave: 'file.unmap(view)'. The view is released first; see
+    'LentMemory'. Written by hand on 2026-12-23 (the ledger's P226): it took
+    nothing, and unmapped nothing.
 
     Qt's own words: https://doc.qt.io/qt-6/qfiledevice.html#unmap
+
+    Parameters
+    ----------
+
+    address : object
+      The memoryview.
 
     Returns
     -------
 
-    Tuple[bool, int]
-      What Qt gave back. Then what Qt left in 'address'.
+    bool
+      Whether the memory is unmapped. False for what 'map' of this file did
+      not give, and 'error' says so then, as in Qt.
+
+    Raises
+    ------
+
+    BufferError
+      Something else of the program still reads the memory, as a piece of the
+      view. It stays then.
     """
     #  bool QFileDevice::unmap(uchar *address)
-    address = ctypes.c_ubyte()
-    given = self.uglySide.call(
-        'ritual_ZN11QFileDevice5unmapEPh', ctypes.addressof(address),
-    )
-    return given, address.value
+    place = LentMemory.addressOf(address)
+    if place not in self.__mapped_places__:
+      #  Memory Qt did not map: it says so.
+      other = ctypes.c_ubyte()
+      return self.uglySide.call(
+          'ritual_ZN11QFileDevice5unmapEPh', ctypes.addressof(other))
+    LentMemory.end(place)
+    self.__mapped_places__ = (*(
+        one for one in self.__mapped_places__ if one != place),)
+    return self.uglySide.call('ritual_ZN11QFileDevice5unmapEPh', place)
 
   @overload(object, int)
   def readData(self, data: object, maxlen: int) -> int:
@@ -656,9 +712,9 @@ class QFileDevice(QIODevice):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -668,11 +724,14 @@ class QFileDevice(QIODevice):
 
     ValueError
       The memory holds fewer bytes than the count says, which Qt writes up
-      to, or None is given with a count above 0.
+      to, or None is given with a count above 0. Or the device is not open;
+      see 'QIODevice._checkOpen'.
     """
     #  qint64 QFileDevice::readData(char *data, qint64 maxlen)
+    self._checkOpen('QFileDevice::readData')
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QFileDevice::readData')
+    self._memoryHolds(
+        data, maxlen, 1, 'QFileDevice::readData', address=False)
     ritual = 'ritual_ZN11QFileDevice8readDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFileDevice8readDataEPcx'
@@ -691,8 +750,15 @@ class QFileDevice(QIODevice):
     data : bytes
       Passed on as Qt takes them: where the bytes begin, and how many there
       are.
+
+    Raises
+    ------
+
+    ValueError
+      The device is not open for writing; see 'QIODevice._checkOpen'.
     """
     #  qint64 QFileDevice::writeData(const char *data, qint64 len)
+    self._checkOpen('QFileDevice::writeData', 'writable')
     ritual = 'ritual_ZN11QFileDevice9writeDataEPKcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFileDevice9writeDataEPKcx'
@@ -712,9 +778,9 @@ class QFileDevice(QIODevice):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -724,11 +790,14 @@ class QFileDevice(QIODevice):
 
     ValueError
       The memory holds fewer bytes than the count says, which Qt writes up
-      to, or None is given with a count above 0.
+      to, or None is given with a count above 0. Or the device is not open;
+      see 'QIODevice._checkOpen'.
     """
     #  qint64 QFileDevice::readLineData(char *data, qint64 maxlen)
+    self._checkOpen('QFileDevice::readLineData')
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QFileDevice::readLineData')
+    self._memoryHolds(
+        data, maxlen, 1, 'QFileDevice::readLineData', address=False)
     ritual = 'ritual_ZN11QFileDevice12readLineDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFileDevice12readLineDataEPcx'
@@ -779,10 +848,10 @@ class QFileDevice(QIODevice):
       change shows in the file, unless 'MapPrivateOption' was given. It can
       be written where the file is open for writing or 'MapPrivateOption'
       was given, as Qt maps it; else it is read only, as writing would end
-      the whole program. It holds the cute file, but it is good only until
-      the memory is unmapped, when the file is closed or removed, as in
-      C++: reading it after that ends the whole program. The cute 'unmap'
-      takes no address yet, so it cannot unmap this memory.
+      the whole program. It holds the cute file, and is released before the
+      memory is unmapped, by 'unmap' or as the file is closed: using it then
+      raises ValueError; see 'LentMemory' (since 2026-12-23, the ledger's
+      P226: it ended the program).
       None where Qt gave no address, as for a file that is not open; then
       'error' says why.
 
@@ -793,9 +862,6 @@ class QFileDevice(QIODevice):
       'offset' or 'size' is a number that no 'qint64' holds. Nothing
       reaches C++ then.
     """
-    #  Brought in here: ClassGenerator keeps a function written by hand,
-    #  and not a line at the top of the file bringing in.
-    import weakref
     for name, number in (('offset', offset), ('size', size)):
       if not -2 ** 63 <= number <= 2 ** 63 - 1:
         infoSpec = """Qt's 'QFileDevice::map' takes '%s' as a 'qint64',
@@ -815,23 +881,26 @@ class QFileDevice(QIODevice):
     #  each system and for a file of Qt's resources too.
     private = flags.value & QFileDevice.MemoryMapFlag.MapPrivateOption.value
     writable = bool(private) or self.isWritable()
-    #  Python's own C function making a memoryview of memory at an
-    #  address: 0x200 asks for one that can be written, 0x100 for one
-    #  that is read only, as Python names them PyBUF_WRITE and PyBUF_READ.
-    making = ctypes.pythonapi.PyMemoryView_FromMemory
-    making.restype = ctypes.py_object
-    making.argtypes = (ctypes.c_void_p, ctypes.c_ssize_t, ctypes.c_int)
-    view = making(address, int(size), 0x200 if writable else 0x100)
-    #  The view holds the cute file for as long as it lives, so the file is
-    #  not removed, and its memory unmapped, under it.
-    holding = weakref.finalize(view, QFileDevice._holdMappedFile, self)
-    holding.atexit = False
-    return view
+    if not self.__closing_watched__:
+      self.__closing_watched__ = True
+      self.aboutToClose.connect(self._endMapped)
+    if address not in self.__mapped_places__:
+      self.__mapped_places__ = (*self.__mapped_places__, address)
+    return LentMemory.lend(self, address, int(size), writable)
 
-  @staticmethod
-  def _holdMappedFile(file: QFileDevice) -> None:
+  def _endMapped(self) -> None:
     """
-    Does nothing: 'map' hands it the cute file as the call made when a
-    memoryview of the file's memory goes, so the file lives as long as the
-    view, and is let go then. Written by hand.
+    Releases the views 'map' gave, before Qt takes their memory away: as the
+    file is closed, and once more as Qt tells that it closes it, by
+    'aboutToClose', where the program does not call 'close'. Written by hand
+    on 2026-12-23 (the ledger's P226).
+
+    Raises
+    ------
+
+    BufferError
+      A piece of one is still held; see 'LentMemory.end'.
     """
+    while self.__mapped_places__:
+      LentMemory.end(self.__mapped_places__[-1])
+      self.__mapped_places__ = self.__mapped_places__[:-1]

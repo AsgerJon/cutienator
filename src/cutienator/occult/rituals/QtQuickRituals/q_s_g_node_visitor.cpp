@@ -1,9 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgnode.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgnode.h, Qt 6.12.0. Edited by hand on 2026-12-22 (the ledger's
+//  P215): 'visitNode' passes over a 'CuteSceneMark'; see
+//  cute_scene_ends.cpp.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgnode.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  Says whether a node is the child that tells of the end of a node Qt made;
+//  written by hand in cute_scene_ends.cpp.
+bool cuteIsSceneMark(const QSGNode *node);
 
 //  Only a class built on QSGNodeVisitor may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -173,6 +179,7 @@ public:
 
   //  void QSGNodeVisitor::visitNode(QSGNode *n)
   void visitNode(QSGNode *n) override {
+    if (cuteIsSceneMark(n)) return;
     if (taken[8]) {
       int cuteHandled = 0;
       CuteQSGNodeVisitorCall8 cuteCall = reinterpret_cast<CuteQSGNodeVisitorCall8>(taken[8]);

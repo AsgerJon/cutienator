@@ -130,14 +130,15 @@ to fix' below, of each gap row in the tables after it.
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13; ClassGenerator leaves the rest to Python since 2026-12-20) | 278 | the class files: a sample run on gcheap, his word; see the entry |
-| P199 | gap | A class of a program built on two unrelated classes of Qt, as (QObject, QRunnable): refused since 2026-12-22, where it ended the program; PySide6 makes a C++ object for each | - | a design in the core; see the entry |
+| P224 | gap | A coroutine of 'asyncio' that works with windows, on Qt's own loop, as PySide6's QtAsyncio; 'NativeTasks' runs one beside it, in another thread | 1 class | his word on its name and shape; see the entry |
 | P188 | fault | A child handed to a container in a list, the container let go of: the child stands for freed memory | - | in the core; see the entry |
 | P189 | fault | An object of a class of a program handed to Qt and named by nothing loses what the program wrote | - | CuteClassExpert, over 100 ritual files: his word; see the entry |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 89 gaps in 13 rows, and 23 problems (P199 new, its crash cured;
+In all: 90 gaps in 14 rows, and 22 problems (P224 new, P199 struck by P222 on 2026-12-23;
+P199 new, its crash cured;
 P198, P200 and P201 found and struck by 10:00 on 2026-12-22; P197 found and struck by
 08:10 on 2026-12-22; P191 to P196 found and
 struck by 00:20 on 2026-12-22; at about 02:03 on
@@ -1258,8 +1259,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'graphScatter', 'graphSurface', 'handle', 'platformAudioBufferInput',
   'textureFunctions', 'setTextureFunctions') Qt declares 'private', so a
   program can neither make one nor reach one. Nothing to write.
-  QSSGRenderGraphObject was written the same day (P197). Open: the 7
-  classes QSSGRenderContextInterface gives, see P197.
+  QSSGRenderGraphObject was written the same day (P197). Of the 7 classes
+  QSSGRenderContextInterface gives, QSSGDebugDrawSystem is written and
+  the other 6 are left out by his word, see P213.
   Besides these, not there yet, known so far: the
   18 classes the class files call "kept out of Qt's public API" (12
   'Dom...' classes and QtResourceSet of QtDesigner, QPostEventList,
@@ -1300,6 +1302,496 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P224. Found 2026-12-23: a coroutine that works with windows. What there is:
+  'NativeTasks' ('cutienator.native') awaits beside Qt's loop, in a thread of
+  asyncio's own, and calls a function back in Qt's thread: so the coroutine
+  itself must not touch a widget. PySide6 runs coroutines in Qt's thread, on
+  Qt's loop, by a module of its own, QtAsyncio ('QtAsyncio.run(main())'). No
+  class of Qt is missing, so no list of Qt's names showed it. The road: a loop
+  of asyncio over Qt's, by a QTimer and a QSocketNotifier, handed to
+  'asyncio.run(main(), loop_factory=...)'. Its name and shape are his.
+- P226. Found and built 2026-12-23, by hand: memory Qt lends for a while. By
+  35 more pieces of everyday code, from areas not tried before
+  (idioms_f.py), of which this alone stopped one. 'QSharedMemory.data()',
+  'QVideoFrame.bits(plane)' and 'QResource.data()' gave a bare address, a
+  number; 'QFileDevice.unmap()' took nothing and unmapped nothing; and the
+  view 'QFile.map' gives ended the program where it was read after the file
+  was closed. Now each gives a memoryview ('LentMemory'), a resource its
+  bytes: it is released before Qt takes the memory away, by 'close',
+  'unmap', 'detach' or with the parent, and raises ValueError then. While a
+  piece of it is held, as 'view[2:6]', the call is refused with BufferError,
+  as Python's own 'mmap' does. Left as addresses: 'QOpenGLBuffer.map' and
+  the matrices' 'constData'.
+- P225. Found 2026-12-23 by two agents that tried to break P222 and P223, and
+  mended that night by hand, each run before and after, with a test each
+  (test_ledger_p225_findings_of_two_readers.py). 23 faults, 13 of them new
+  with P222 and P223, 10 there before.
+  - New, and ended the program: a list as the second class ('class
+    Shape(QObject, QPolygonF)'), whose functions ran on the QObject; one that
+    writes a function of CuteMixin's own working anew (QTextLayout); an item
+    Qt made let go of in another thread; 'appendRow([...])' where a slot
+    takes the row off; 'print(index)' of a model that is gone.
+  - New, and refused what works: 'postEvent', 'stream <<', 'setMenu' and
+    'setStringList' with an object of two halves; one whose first half is
+    gone; an item 'removeItem' or 'takeRow' gave back, one looked at in a
+    slot as Qt takes it out, and a child in a branch taken out. An item was a
+    bare QGraphicsItem in a slot told of its removal. A RecursionError stood
+    where the error of P189 belongs. A row went in or out fifty times slower
+    with many items held.
+  - There before, and ended the program: a list Qt gave ('scene.items()')
+    read after the items went; 'QCborArray().pop_back()'; an index of a gone
+    model in a QItemSelection or a QVariant; an item 'setItem' was given for a
+    cell that is not there, after the table; a runnable of 'QRunnable.create'
+    after its pool.
+  - There before: a 'Property(int)' was animated to 0, as Qt knows no way
+    between two 'qlonglong'; the '__lt__' of an item was not asked as Qt
+    sorts; 'value.value()' in 'itemChange' raised TypeError for an item, and
+    so did a 'Signal(QGraphicsItem)'; two objects of a class of the program
+    built on a QPolygonF could not be compared.
+- P223. Found and built 2026-12-23, by hand, beside P222: an object that is
+  no QObject and that Qt has removed. Nobody told Python, and its next use
+  read freed memory: of 25 ordinary ways, as 'scene.clear(); item.rect()', 20
+  ended the program, 4 gave a wrong answer or took it. All raise RuntimeError
+  now but one, where the item keeps its scene; what two readers then found
+  around them is P225. Not P189, which is about holding such an object:
+  nothing more is held than before.
+  - What Python makes tells of its end by the destructor of its Cute++ class,
+    in 35 ritual files ('cuteEndOf...', 'Ugly.noteEnd'): the items of a scene,
+    of lists, tables, trees and QStandardItemModel, layout items, commands,
+    runnables, and a few more. So do a 'clone' of one, and what
+    'scene.addRect' and its like make, as Qt's own lines do it.
+  - An item of a view, a model or a layout that Qt makes itself, and the
+    macro of a QUndoStack, is of Qt's own class. As the program first holds
+    one it is given the table of virtual functions of a class built on its
+    own that has another destructor and nothing else ('cuteHaveTell' in
+    cute_ends.cpp, 'Ugly.haveTell'), so it tells as those of Python do,
+    wherever it is by then. No class of Qt itself is built on these but
+    three of toolbars and main windows, whose items are looked for in their
+    layout before each use ('SoughtUgly'). (Until 03:00 a
+    QPersistentModelIndex watched each row; five of the findings of P225 came
+    of it.)
+  - A QModelIndex knows when its model is gone ('IndexUgly'), where a cute
+    object ever stood for the model.
+  Faults found on the way: items taken out of a table or a QStandardItemModel
+  stayed in memory for good; and handing over many items took a time that grew
+  with the square of how many, 6.4 seconds for 'addTopLevelItems' of 4,000,
+  0.16 now. OPEN: an index of the model inside a QListWidget and its like
+  after the widget; the renderers of Qt Quick; a QNetworkProxyFactory and a
+  QSqlResult Qt has replaced.
+- P222. Built 2026-12-23, by hand, the design P199 left open: 'class
+  Worker(QObject, QRunnable)'. An object of a class of a program built on
+  several classes of Qt has a C++ object of each, its halves, as in PySide6
+  ('CuteHalves'). The first is that of the class built on QObject, wherever it
+  is named; for each other one the object holds a cute object of that class,
+  and to Qt the object of the program stands behind it.
+  - A function of a class of Qt runs on the half of that class, called by the
+    object, by 'super()' or by the class: the functions of the second class
+    are turned once a program builds such a class.
+  - Which half a function of Qt takes as an argument, the name of its ritual
+    says ('RitualPlaces', which agrees with c++filt on 63,312 of the 63,455
+    names that have one, and says nothing of the others; 'HalfAddress'), and
+    for a ritual written by hand its declaration in the ritual file. Where
+    nothing says it, it is refused.
+  - Works in either order, with three, in QML and in threads: runnables, items
+    of scenes and views, commands, native event filters, a QImage, and
+    'class View(QOpenGLWidget, QOpenGLFunctions)' of Qt's own examples. Two
+    classes built on QObject stay refused, as in C++.
+  - 'class Star(QObject, QTextObjectInterface)' draws inside a text by
+    'registerHandler', which did nothing without a word: C++ hands Qt one
+    object that is both.
+- P221. Found and built 2026-12-22, by hand, by 86 short pieces of everyday
+  code of PySide6 (tmp/keep/pyside_parity/idioms/), each a program of its
+  own; what only its names and forms do ('toTuple', 'toPython', 'clicked=' in
+  a constructor, '@QmlElement') is no gap, by his word of 2026-12-17. Four
+  things a program could not do:
+  - Any object of Python where Qt takes a QVariant: 'item.setData(node,
+    role)', 'box.addItem('a', thing)', 'setProperty'. What Qt has no QVariant
+    of is carried as it is, by what P43 built for signals, once nothing else
+    fits, and 'value()' gives the very object; it goes with the last copy.
+    None is an empty QVariant, in a list or a dict as well: a slot giving
+    '{'y': None}' to QML raised TypeError. Where Qt, QML or a device reads
+    the value itself, and as an item of a list or a map of QVariant, an
+    object is refused as before, but for 'QVariant(thing)'. The null of JSON
+    and an empty item are None in Python.
+  - 'createIndex(row, column, node)' with a node of the program, which
+    'internalPointer()' gives back: the ordinary model of a tree. A tuple, a
+    text or a float, made for the call, is refused.
+  - 'pickle' of every value Qt can write into a QDataStream, as a QPoint, a
+    QColor, a QFont and a QImage. A QObject, a QList and what Qt cannot write
+    raise TypeError.
+  - 'QImage.constBits', 'scanLine' and 'constScanLine' gave an address, and
+    'bytes(image.constBits())' a MemoryError: views now, as 'bits' gave. And
+    a fault of 'bits': the view read and wrote freed memory once the picture
+    was converted, loaded or swapped. Qt's pixels are shared with the views
+    now, nothing is copied, and they go with the last of both.
+  - 'repr(QPoint(1, 2))' is Qt's own debug text, 'QPoint(1,2)', and
+    '<Dot: QPoint(1,2)>' for a class of a program; a QObject is shown as
+    before.
+  - 'for match in expression.globalMatch(text)' and 'for path in
+    QDirIterator(folder)', on 2026-12-23, by 38 whole programs after Qt's
+    examples and tutorials: all but these two loops and one item of a table
+    named by nothing (P189) ran as they are written.
+  Six older tests changed with it.
+  Open: a keyword is handed on as it is, 'addItem('a', userData=5)' raises
+  AttributeError, as worktoy picks the form by the others alone.
+- P220. Found and built 2026-12-22, by hand, by the walk of P219 with an
+  application there: 653 classes of eight packages, made of nothing or of
+  None, each function that takes nothing called, the inherited ones too.
+  What ended the program:
+  - 'endInsertRows()' and its five likes of every model with no 'begin...'
+    before, or after another one: RuntimeError. A begin that Qt refused, or
+    whose numbers do not fit, opens nothing.
+  - 'QTextCharFormat().fontFamily()' is '', 'QTextCursor().document()' None,
+    'QTextBlock().textDirection()' left to right, a QEventPoint of no device
+    has no place on it, a QSvgRenderer with nothing loaded no animation, a
+    QQmlIncubationController of no engine None. A QTextInlineObject that
+    stands for nothing raises ValueError.
+  - None for what 12 classes are made of, as 'QWidgetItem(None)' and
+    'QTextList(None)', is a TypeError.
+  Not walked: QtCore, QtNetwork, QtSql, QtTest and QtPrintSupport, as their
+  functions remove files and open doors; and what takes arguments.
+- P219. Found and built 2026-12-22, by hand, on P208 and P215: a program that
+  has made no application. Of 163 ordinary calls 55 ended it, as
+  'QPixmap(4, 4)', 'QFontMetrics(font).height()', 'QFontDatabase.families()',
+  'QAction('a')', 'QMessageBox.information(...)' and a text drawn on a
+  QImage: Qt says so in a line of its own and stops, or reads the application
+  at the address 0. Every class of seven packages was tried with none. Now
+  'Rituals' asks 'AppGuard' for each ritual which application it needs, by a
+  table of the names of the class and the function, and C++ which there is:
+  RuntimeError names the function and the application, and 0 of the 163 end
+  the program. What Qt can do without one, as a QImage or the clipboard,
+  goes on. A QCoreApplication does for QML alone.
+- P218. Found and built 2026-12-22, by hand, on P215 and as P189 says: a
+  node an item gave came back as a plain QSGNode. The ordinary
+  'updatePaintNode', 'node = old or QSGSimpleRectNode()' and then
+  'node.setRect(...)', failed at the second frame, where the program did not
+  keep the node itself; so did 'old.firstChild()', 'node.material()' and a
+  'preprocess' of the program. Now:
+  - What Qt was handed by its address, a node, a material or a shader, is
+    held until C++ tells that it goes ('SceneUgly.disown'), and Qt gives the
+    very object back. Taken out by 'removeChildNode' it is the program's.
+  - Where 'updatePaintNode' gives another node, or None, the last one goes,
+    by Qt's own function: C++ writes 'delete oldNode' there, for which Python
+    has no word, and it was drawn for good.
+  - Refused, where Qt only asserts and the program ended: a node with two
+    parents, itself or one above it as a child, None, 'removeChildNode' of a
+    stranger, a node given that has a parent; 'OwnsGeometry' and the like for
+    a part of a node Qt made, or for what another node owns.
+  - A geometry its node does not own stays Python's, and the node holds it:
+    it stayed in memory for ever. 3000 frames with 10 new nodes each do not
+    grow.
+  Left: a node taken out and named by nothing stays in memory (P65). A node
+  that uses a geometry another one owns, once that is gone.
+- P217. Found and built 2026-12-22, by hand: what ended a program at the end
+  of an object, and beside it. OpenGL tried with a stand-in alone.
+  - Qt removing a QOpenGLTimerQuery asked a context without a look: 9 of 11
+    states tried ended the program, one never made each time; of a
+    QOpenGLTimeMonitor 6 of 11. The Cute++ class of each now has a removal
+    of its own (C++20): the queries go in the context they were made in,
+    before it goes. The data of a QOpenGLTimerQuery never made in a context
+    stays, 350 bytes: Qt deletes a pointer it never set.
+  - A QOpenGLTexture and a 'QOpenGLVertexArrayObject.Binder' stay where their
+    destructor would ask a context that is gone; the 'with' block of such a
+    Binder raises. 'Binder(None)' is refused, and a texture made of a QImage
+    knows its context.
+  - Refused as well: 'recordSample' past the timers, 'isResultAvailable'
+    before a sample, an attachment below 0, and a function the context has
+    not, as 'glDispatchCompute' on macOS. New timers begin with no samples.
+  - 'QIODevice.open' and 'setOpenMode' are refused of a closed file and of a
+    QSslSocket with no socket under it, and 'startServerEncryption' of such a
+    one; an int for the memory a device writes to, in 26 functions; and every request of a QRestAccessManager whose
+    QNetworkAccessManager is gone.
+- P216. Found and built 2026-12-22, by hand: bytes and texts of QtCore.
+  - A copy of a QByteArray made by 'fromRawData' or 'setRawData' read freed
+    memory (a QVariant, a list, 'left', a QMimeData: each tried). Both copy
+    the bytes now, whole or not at all: one copy, in the place of memory kept
+    for ever. So does 'QString.setRawData' (a size below 0 is refused), and
+    so does 'QResource.uncompressedData' of memory of Python.
+  - 'self.tr(text)' in a class of a program looks in the context of the
+    class, then in those it is built on, Qt's last ('ProgramTr'), as
+    'lupdate' writes them down. 'QObject.tr' and a 'tr' of the program stay.
+  - 'QRect + QMarginsF' and '-' give a QRectF; '|', '&' and '^' convert what
+    stands on the right, as 'region | rect'. 'QMargins / 0' is refused, and
+    'least / -1', which ended the program.
+  - One 'char' as a number or a byte: QLatin1Char, 'QChar.fromLatin1',
+    'maybeQuote', the 'format' of 'number', 'setNum', 'arg' and
+    'QLocale.toString', 'array + 65', 'array += 65'. 'insert' puts in a
+    letter of Latin-1 as its one byte.
+  - 'QString.erase' takes places, not any QChar; None is null in QCborValue
+    and QJsonValue; 'QDomDocument.setContent(None)' is refused;
+    'QByteArrayList.join'; the six other markers of 'qttranslation.h'. 2 new
+    rituals. 65 on the left of an array stays refused ('sum' begins with 0).
+  - A QTranslator a program writes that gives '', None or what
+    'super().translate' gave has no translation now, and Qt asks the next
+    one: '' was a translation, and every text it did not know came out empty
+    ('NoText'). 'QSslPreSharedKeyAuthenticator.identityHint' gives a copy.
+  Left: a QVariant of a QByteArrayView reads what the view did, once that is
+  gone.
+- P215. Found and built 2026-12-22, by hand: what Qt removes while the
+  program still names it, which ended the program or gave freed memory.
+  - The scene graph of Qt Quick. The destructor of each Cute++ class of a
+    node, a geometry, a material and a shader tells Python. A node Qt makes
+    for the program ('createImageNode', 'super().updatePaintNode') gets a
+    child that tells as it goes, which no program sees. Any other, as a
+    'parent', is looked for where it was found before each use ('SceneUgly',
+    'SoughtUgly'), or known for one call alone: a node a 'QSGNodeVisitor' is
+    handed, the data of 'updatePaintNode', a shader of Qt 'createShader'
+    gives back. Each use afterwards raises RuntimeError. While a piece of a
+    'memoryview' uses a geometry a program made, Python takes that back from
+    its node; the bytes of any other geometry are a copy.
+  - A row handed to 'addRows' of QtDataVisualization is looked for as well.
+    'array', 'rowAt', 'textureData', 'createTextureData' give no address.
+  - A root entity outlives a QAspectEngine of the program. Refused or mended:
+    a nine patch with no texture or that of another, images of other sizes, a
+    finger down as its handler loses the scene, no application for QWindow,
+    QWidget and 6 functions. A 'QList[QImage]' holds its images.
+  Not covered: 'matrix' and 'projectionMatrix' of a node are Qt's own by
+  address; a program's geometry in use that a node of Qt owns: BufferError.
+- P214. Found by P202 and P203 and built 2026-12-22, by hand: a cute object
+  of QRhi that went on naming a C++ object Qt had removed.
+  - Qt tells of the end of a QRhi by its 'addCleanupCallback': the cute QRhi
+    of a window, all it gave and a QSSGRhiContext made for it then raise
+    RuntimeError, after the cleanup functions of the program. One of those
+    that changes the list Qt walks is refused.
+  - What a class of QRhi was handed is the very object it gives back, and a
+    removed one is refused where Qt would read it: attachments, targets,
+    pipelines, swap chains, bindings, QPlatformTextureList.
+  - A texture of a QSGTexture ends with it, and no resource Qt made is the
+    program's to remove, to hand over or to register.
+  - A number Qt has no name for is refused by all of QRhi and QShader.
+  - A batch looks at the bytes, the layers and the levels it writes or reads,
+    as it is told and as it is run, and at setters called since 'create()'.
+  Open: Qt tells of the end of no resource, so 'swapChain()' of a closed
+  window, a texture of a QRhiWidget or a QQuickRhiItem of another size and a
+  batch of 'RenderState' are named until the QRhi goes. 'endPass' and the
+  draws do not look whether a pass is under way.
+- P213. Built 2026-12-22, by hand, on his word of that day ("I accept your
+  recommendation for the debug tool"): QSSGDebugDrawSystem, which draws
+  lines, boxes and points into a 3D scene of Qt Quick 3D, given by
+  'QSSGRenderContextInterface.debugDrawSystem()', and QSSGBounds3, the box
+  'drawBounds' takes. 37 rituals ('cute_debug_drawing.cpp', 'cute_bounds.cpp'),
+  from two private headers of Qt. Drawn for real on gcheap by Mesa's Vulkan
+  for the processor (tmp/keep/cloud/pixels_there.sh, the driver in
+  ~/lavapipe there). The other six classes QSSGRenderContextInterface gives
+  (P95, P197) stay left out by the same word: with it they have 109
+  functions, and what they hand out reaches 176 classes, nearly all of Qt
+  Quick 3D's inside (tmp/keep/eldritch/inner_render/: closure.py, reach.py).
+  No example and no extension of Qt's own calls one; 3 benchmarks, a manual
+  test, 2 tools that make shaders and Qt Quick 3D Physics (the triangles of a
+  mesh, by 'QSSGBufferManager::loadMeshData') do.
+- P212. Built 2026-12-22, by hand, on his "ad 1: yes": the items of a list, a
+  set or a map of Python are converted as C++ converts them, as in
+  'action.setShortcuts(['Ctrl+B', 'Ctrl+C'])', 'mime.setUrls(['file:///a'])'
+  and 'model.dataChanged.emit(a, a, [Qt.ItemDataRole.DisplayRole])', which
+  was refused as well. A QList goes on holding only its own class. A list
+  that fits as it is comes first ('__cast_as__'), so 'drawPolyline' of
+  QPoints calls the form for whole numbers; '__convert_as__' of
+  CuteContainer is asked where nothing takes the call. What a function of a
+  program gives back to Qt is converted the same way: a list, a value, and a
+  member for an int, as in 'def type(self): return QGraphicsItem.UserType'.
+- P211. Built 2026-12-22, by hand: the seven matrices of Qt other than 3 by
+  3, QMatrix2x2 to QMatrix4x3 (columns first), made from QMatrix3x3 by a
+  script, with their products, their QList, 'QMatrix4x4.toGenericMatrix',
+  'QMatrix4x4(matrix)' and the forms of 'setUniformValue' and
+  'setUniformValueArray' of QOpenGLShaderProgram. And QtCanvasPainter with a
+  QRhi of the program's own: 'QCanvasPainterFactory.create' and
+  'sharedInstance', 'QCanvasRhiPaintDriver.beginPaint',
+  'QCanvasPainter.addImage' of a QRhiTexture, the two shaders of
+  QCanvasCustomBrush and 'QCanvasOffscreenCanvas.texture'; seen to draw, by
+  Vulkan on the processor. A fault met: 'QMatrix3x3(other)' copied at the
+  first use. What Qt does with no look, and what is done about it:
+  - The factory removes its painter, driver and canvases: each holds it, it
+    holds its QRhi, and 'destroy' ends them. A QRhi of Qt's own tells it.
+  - A driver of no factory, a paint outside of a frame, a thing of another
+    QRhi, 'renderPaint' with nothing to draw or what it draws gone, and
+    'grabCanvas' in a frame but outside of a paint are refused.
+  - An image is ended as its texture or its canvas goes, which is refused
+    between 'beginPaint' and 'endPaint'.
+  - An int given for memory is an address, as 'constData()' gives one: 0 to
+    4095, where no program has memory, ended the program, as in
+    'QMatrix4x4(5)', and is refused at the 66 places outside of OpenGL that
+    ask '_memoryHolds'. To OpenGL it is a place in its buffer, and passed on.
+  Left out: the products that are 4 by 4, which Qt has no name for. Open: a
+  canvas or painter of a QCanvasPainterItemRenderer used after its window has
+  gone, and a QShader with no variant for the graphics API in use.
+- P210. Built 2026-12-22, by hand: classes of a program in QML, on P128 to
+  P130. (1) Each enumerating class written in the body of a class built on
+  QObject goes into its meta-object, as by 'Q_ENUM', a CuteFlags as by
+  'Q_FLAG': 'Item.Two', 'Item.Kind.Two', 'QMetaEnum.fromType(Item.Kind)'.
+  Left with Python: one with a member that is no whole number of 64 bits. A
+  QWidget class with one draws a style sheet's background only with
+  'WA_StyledBackground' now, as one with a signal, and as in C++. (2) 'class
+  Dice(QObject, QQmlPropertyValueSource)' and 'class Page(QObject,
+  QQmlParserStatus)' are taken again, and QML calls 'setTarget', 'classBegin'
+  and 'componentComplete': the two are made behind an object of QML in the
+  memory it reserved, and go with it. (3) Attached properties, 'Host.level:
+  5', by '@staticmethod def qmlAttachedProperties(object: QObject) ->
+  HostAttached', at most 1,024 in a program;
+  'qmlAttachedPropertiesObject(Host, item)' reads them. QML keeps the
+  address, so one is a child of its object, and no widget or window. (4)
+  'qmlRegisterUncreatableMetaObject', for what 'QMetaObject.staticMetaObject'
+  gives alone, as QML keeps it. (5) 'QQmlIncubationController.incubateWhile'
+  takes a ctypes.c_bool: any int was an address to Qt, and None ended the
+  program. Not built: extension types ('qmlRegisterExtendedType'), as QML
+  makes objects of a program's classes alone here.
+- P209. Found and built 2026-12-22, by hand: faults of P197's code and of
+  'ItemChangeData', which is older. What was done:
+  - 'updateSpatialNode' giving None for a node Qt has left a Model or a
+    Texture reading its removed memory: 'geometryNodeDirty',
+    'instanceNodeDirty' or 'textureDataNodeDirty' is sent then.
+  - A node kept after the program raised in it is refused, as after a return.
+  - An object left the list 'extensions' of a View3D only as an extension
+    below the content of a window. Any object does now, also where the View3D
+    is the 'sourceItem' of another item or is in no window. A removal costs
+    0.8 ms in a window of 9000 objects.
+  - One new number of an id was two members for two threads.
+  - 'getNodeIdType' said 'Unknown' of nodes that are there: an id that is not
+    known raises ValueError.
+  - 'ItemChangeData' of QQuick3DObject and QQuickItem read a number as an
+    address. It holds the member written last, by the program or, in
+    'itemChange', by Qt; reading another raises ValueError ('CuteUnion').
+  Not covered: a View3D in no window, with nothing in it that leads to it,
+  made by QML alone and never held by the program. This takes the place of
+  the "Not covered" of P197.
+- P208. Found and built 2026-12-22, by hand: what a program hands a graph
+  of three dimensions and Qt 3D. 'addRow', 'insertRow' and 'setRow' of the
+  bar and surface proxies of QtDataVisualization, 'resetArray' of its three
+  proxies, and in it and QtGraphs 'setTextureData' and the constructor of
+  QCustom3DVolume took any int as an address and refused a list: they take
+  the rows, the points or the bytes now, copied into a list Qt owns, and no
+  int. 'QBarDataRow', 'QSurfaceDataRow' and their arrays are names of
+  QtDataVisualization too. Its proxies look at a place first, and 'itemAt'
+  gives a copy, as the item goes with its row. A volume whose bytes are
+  fewer than its sizes say gives and takes no slice, nor one of an image
+  that holds less than Qt copies. An event of the mouse or of touch to a
+  handler with no scene, and a QCustom3DLabel where there is no OpenGL,
+  ended the program: errors now. New: 'qDefaultSurfaceFormat' of both
+  packages, 'setupWindowSurface' of Qt3DExtras, 'Qt3DInput.QKeyEvent(event)'
+  of an event of QtGui, and a job a program made waits for another
+  ('addDependency'); jobs in a circle, whose frame never ended, are refused.
+  Open: 'array', 'rowAt' and 'textureData' still give an address;
+  'createTextureData' of images of other sizes ends the program.
+  'QAbstractAspect.jobsToExecute' stays out, by his decision of 2026-12-08.
+- P207. Found and built 2026-12-22, by hand: OpenGL. (1) A function of OpenGL
+  called with no current context, or on an object never made ready, ended the
+  program (signal 11), in the classes of all 26 versions, in QOpenGLFunctions
+  and in 9 other classes of QtOpenGL. 'GlUgly' ('occult/_gl_ugly.py') stands
+  for the objects of these classes and asks C++ before each call (one place;
+  0.3 to 1.1 of 6 to 11 microseconds a call), and RuntimeError says what is
+  missing. What Qt looks at itself gives False, and a texture is made by what
+  sets something of it, as in C++. (2) What a context gives ('functions',
+  'extraFunctions', 'QOpenGLVersionFunctionsFactory.get'), a texture, a
+  vertex array object and a blitter raise once their context is gone. (3)
+  That 'get' gives an object of the class of the version. (4)
+  'setUniformValue(b'texture', 0)' sent a float; it takes rows of numbers for
+  a matrix as well; an address handed to 'setUniformValueArray' was read as
+  matrices, 4 times too far. (5) 'QOpenGLFunctions.glShaderSource' takes a
+  list of texts; one text by itself is refused in every class. Tried with a
+  stand-in for OpenGL alone. Left, each ends the program: a QOpenGLTimerQuery
+  or QOpenGLTimeMonitor removed when its context is not current, a texture
+  removed after its context while another is current, and the like of a
+  'Binder'. And 'QOpenGLTimeMonitor.recordSample' called more often than
+  'sampleCount' reads past its timers.
+- P206. Found and built 2026-12-22, by hand: networking, XML, serial devices,
+  permissions and positioning, 11 causes. One new ritual, the constructor
+  'QPermission(QCalendarPermission)'; every other one was there, unused.
+  - One of Qt's six permission classes is a QPermission, and every request of
+    QRestAccessManager takes an object and a function: 23 templates of Qt in
+    7 functions, on '_sendCalling'. None as the data of 'post' or 'put' ended
+    the program.
+  - What Qt marks 'Q_WEAK_OVERLOAD' was left out as a template: XML in a
+    QByteArray for QDomDocument and QXmlStreamReader, a text for
+    'QUuid.createUuidV3' and 'V5'. Broken XML gave a tuple, always true.
+  - Ended the program, and refused now: another object as the monitor of
+    'QGeoAreaMonitorSource.requestUpdate'; 'readData', 'readLineData',
+    'writeData' and 'skipData' of a closed device, and the last two of one
+    open for the other way alone ('QIODevice._checkOpen').
+  - A list Qt fills is a QList, no address: 'importPkcs12', 'importPlugin',
+    'QJSEngine.evaluate' ('CuteMixin._filledOf'). One of Python is refused.
+  - A web history is saved and loaded by a QDataStream, a damaged one refused
+    ('_findFaultIn'). ParseResult has 'uniqueId'. QHttpHeaderRangeSpec takes
+    its numbers, its set a list, and 'QLocalSocket.writeData' bytes.
+  Open: a QSslSocket opened by a program's own 'open' has no socket under it.
+- P205. Found and built 2026-12-22, by hand: what a class written inside
+  another left out as it names a class beside it, outside QtCore: 12 data
+  members and 3 constructors of 10 such classes ('QTextOption.Tab(50.0,
+  QTextOption.TabType.RightTab)', 'QInputMethodEvent.Attribute', 'type' of
+  'QPainterPath.Element', 'PaintContext.selections', ...). Beside it:
+  - QSGGeometry read freed memory: Qt keeps a reference to the AttributeSet.
+    Each holds a copy now, one for equal sets, as Qt draws those at one go.
+  - 'vertexDataAsPoint2D()[1].set(x, y)' and its two sisters: a 'CuteArray'
+    of all vertices, not the first. The untyped data and the indexes are
+    each a memoryview, no address. 'allocate' ends them, and so does a node
+    that removes its geometry for another ('setGeometry').
+  - Refused before Qt: counts there is no memory for, a type of index Qt ends
+    the program for, attributes past the vertex or past those there are, a
+    rectangle written into another form or into fewer than four vertices, an
+    attribute Qt's renderer has no format for ('setGeometry').
+  - 'drawItems' of QGraphicsView and QGraphicsScene hands an override lists
+    of the items and their options, and takes them; an address no more.
+  - 'QGraphicsLayoutItem.sizeHint(which)', without the constraint.
+  Not covered: a geometry Qt removed with its node, which nobody tells Python
+  of; indexes naming a vertex there is not, which Qt hands the graphics card.
+- P204. Built 2026-12-22, by hand: the values of QtCore and their operators.
+  No new ritual. What a program can do since:
+  - '+', '-', '*', '/', '|' and the signs of margins; a rectangle plus and
+    minus margins; QTransform with a number; 'shape * transform';
+    QMediaTimeRange plus and minus another.
+  - At '+', '-', '*', '/', '%', '<', '>', '<=', '>=' what stands beside a
+    cute object is made one where C++ makes it by itself, in every class
+    ('CuteSpace._createOperatorDoor'); '==' makes nothing.
+  - One 'char' is a letter of Latin-1, a number from 0 to 255 or one byte:
+    'cutienator.cute.char', in QByteArray, QByteArrayView and QIODevice.
+    'number(2.0, 16)' stays base 16; 'number(2.0, 102, 3)' is the letter 'f'.
+  - QJsonObject and QCborMap are made of a dict, QJsonArray and QCborArray of
+    a list, also where a function takes one; 'object[key] = value'.
+  - 'flags' of QProcess.UnixProcessParameters and QStringConverterBase.State,
+    'decodingStatus' of QByteArray.FromBase64Result, 'QT_TR_NOOP' and its
+    four likes (in Python 'lupdate' finds it and 'QT_TRANSLATE_NOOP' alone),
+    QNativeIpcKey.DefaultTypeForOs.
+  Faults struck: bytes were a text as the key of a QCborMap;
+  QStringDecoder.appendToBuffer wrote past one QChar; QByteArray.erase took a
+  text for a place; QJSPrimitiveValue(type, 5) read at the address 5.
+- P203. Found by reading P197 again and built 2026-12-22, by hand: 14 faults
+  of the extensions of a 3D scene and their helpers.
+  - A texture registered in two windows was taken back through the context of
+    one that was gone (signal 11). It is noted for each window, and taken
+    back as the scene graph of that goes. One of another QRhi, or one Qt made
+    (getRenderResult), is refused, as is the id Invalid. Under Qt's threaded
+    loop an extension registers in the window of its object alone, and
+    deleteLater() of a registered texture on another thread raises.
+  - A hidden model, or one in no layer of the camera, ended the program in
+    commit: createRenderables refuses it. Qt's own Recurse tells which
+    models are drawn (1.1 ms in a scene of 1,000 models).
+  - A window its extension names stayed for good: the item holds the
+    extension, the object of a QML list what the program writes into it
+    (QQmlListReference), and Python's collector takes them all.
+  - Refused as well: a Skin as a material, a mode or stage with no name, a
+    whole number too large for an int. Four docstrings said what is not so.
+  Open: a model with no Node above it in an importScene is refused, as Qt
+  does not tell whether it draws it. An item made with the root of a scene as
+  its parent, and an object of a class of Python QML makes while no cute
+  object holds another, stay.
+- P202. Found and mended 2026-12-22, by hand: faults of P197, in what a
+  program draws into a 3D scene with. (1) A 'QSSGFrameData.Result' made of
+  another, or handed a texture Qt lent, gave the texture after the call; so
+  did 'renderPassDescriptor' of the scene's render target. Each ends with the
+  call. (2) A pipeline or bindings kept by an extension held the command
+  buffer of every frame (2,408 bytes a frame for 20 bindings, now about
+  100): QRhiResource and QRhiResourceUpdateBatch are of '__lent_classes__',
+  as Qt keeps their address and never removes one it was handed. (3)
+  'dummyTexture' refuses layers the flags have not (an array of 0 or 1, a 3D
+  texture of 2, a cube of 7), which Qt wrote outside of, and asks for the
+  room of every layer and mip level on the Null backend. (4) The C++ object
+  of a QSSGRhiContext of the program stays, once asked for a texture or a
+  sampler, until its QRhi goes, one of a window too: batches name them. (5)
+  'deleteLater' and 'destroy' of a resource Qt lent or a context keeps raise
+  RuntimeError, and a frame ends all it gave, whatever ended before. (6) A
+  sampler description takes named values alone, and 'sampler' a filter for
+  'minFilter' and 'magFilter'. (7) The id of a pass is that of a
+  'RenderPass'. Open: 'QRhi.newSampler', 'newTexture' and the setters of
+  QRhiSampler take numbers Qt has no name for. 'newTexture' of such a format,
+  or of 'TextureArray' with no layers, ends the program when it is used.
 - P201. Found and built 2026-12-22, by hand, faults and a gap of QtGui and
   QtWidgets. 'QImage(b'/tmp/a.png')' and 'QImage(5)' ended the program, as
   the bytes, or the number, were read as the addresses of the lines of a
@@ -1326,6 +1818,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   object of their own (QDBusContext, the interceptors of gRPC). OPEN: PySide6
   makes a C++ object for each base, and hands out the one a function belongs
   to; cutienator could, by a second object that hands on to the first.
+  Built 2026-12-23 as P222, and struck.
 - P198. Found and built 2026-12-22, by hand: calls C++ takes, as Qt declares
   a constructor without 'explicit', and cutienator refused, the first of them
   'action.setShortcut(Qt.Key.Key_F5)' and 'setShortcut(Qt.CTRL | Qt.Key_Q)'.

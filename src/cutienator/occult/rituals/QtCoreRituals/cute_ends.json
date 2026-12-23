@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: how Python is told that Qt has removed an",
+    "object. See cute_ends.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_tell_ends": ["nothing", "address"]
+  }
+}

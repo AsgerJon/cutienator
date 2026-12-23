@@ -8,7 +8,11 @@ QStandardItem binding of the Qt C++
 #  'data', 'setData', written by hand on 2026-12-07, and 'clone', written by
 #  hand on 2026-12-14, and 'setChild', 'setRowCount', 'setColumnCount',
 #  'insertRows', 'insertColumns', 'removeRows', 'removeColumns', written by
-#  hand on 2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-18, and '_startStanding', written by
+#  hand on 2026-12-23, and 'takeChild', 'takeRow', 'takeColumn', 'appendRow',
+#  'appendRows', 'insertRow', 'insertRows', 'appendColumn', 'insertColumn',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -143,6 +147,13 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      '__lt__': (
+          ('_ZNK13QStandardItemltERKS_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtGui:QStandardItem'),
+           )),
+      ),
       'data': (
           ('_ZNK13QStandardItem4dataEi',
            ('address', 'value', 'QtCore:QVariant'),
@@ -737,13 +748,10 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK13QStandardItem5cloneEv'
     address = self.uglySide.call(ritual)
-    made = QStandardItem._cuteAt(address)
-    if made is not None:
-      #  Written by hand on 2026-12-14: Qt hands the copy to the caller,
-      #  so it is Python's own until it is handed to Qt; see
-      #  'Ugly.takeBack'.
-      made.uglySide.takeBack(type(made).__delete_ritual__)
-    return made
+    #  Written by hand on 2026-12-14: Qt hands the copy to the caller,
+    #  so it is Python's own until it is handed to Qt; see
+    #  'Ugly.takeBack'.
+    return self._takenOut(address, QStandardItem)
 
   def type(self) -> int:
     """
@@ -1413,9 +1421,11 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QStandardItem::operator<(const QStandardItem &other) const
-    return self.uglySide.call(
-        'ritual_ZNK13QStandardItemltERKS_', self._valueOf(other),
-    )
+    ritual = 'ritual_ZNK13QStandardItemltERKS_'
+    if self.uglySide.isOurs():
+      #  Qt's own, and not the one of the program again (2026-12-23, P225).
+      ritual = 'ritual_own_ZNK13QStandardItemltERKS_'
+    return self.uglySide.call(ritual, self._valueOf(other))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1534,6 +1544,19 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _startStanding(self) -> None:
+    """
+    What is to be done as a new cute object stands in front of an item Python
+    did not make: C++ tells of its end from here on; see 'Ugly.haveTell'. One
+    in no view goes with the item it is in, which is held until this one
+    goes. Written by hand on 2026-12-23 (the ledger's P223).
+    """
+    self.uglySide.haveTell('QStandardItem')
+    if self.uglySide.call('ritual_ZNK13QStandardItem5modelEv') is None:
+      above = self.parent()
+      if above is not None:
+        vars(self).setdefault('__handed_to__', []).append(above)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1601,6 +1624,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QStandardItem::insertRow(int row, const QList<QStandardItem *>
     #      &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem9insertRowEiRK5QListIPS_E',
         row, self._valueOf(items),
@@ -1651,6 +1675,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QStandardItem::insertColumn(int column, const QList<QStandardItem
     #      *> &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem12insertColumnEiRK5QListIPS_E',
         column, self._valueOf(items),
@@ -1677,6 +1702,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QStandardItem::insertRows(int row, const QList<QStandardItem *>
     #      &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem10insertRowsEiRK5QListIPS_E',
         row, self._valueOf(items),
@@ -1837,6 +1863,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QStandardItem::appendRow(const QList<QStandardItem *> &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem9appendRowERK5QListIPS_E',
         self._valueOf(items),
@@ -1879,6 +1906,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QStandardItem::appendRows(const QList<QStandardItem *> &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem10appendRowsERK5QListIPS_E',
         self._valueOf(items),
@@ -1901,6 +1929,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       an element does not fit.
     """
     #  void QStandardItem::appendColumn(const QList<QStandardItem *> &items)
+    self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem12appendColumnERK5QListIPS_E',
         self._valueOf(items),
@@ -1935,7 +1964,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN13QStandardItem9takeChildEii', row, column,
     )
-    return QStandardItem._cuteAt(address)
+    return self._takenOut(address, QStandardItem)
 
   @overload(int)
   def takeRow(self, row: int) -> QList[QStandardItem]:
@@ -1958,7 +1987,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QStandardItem *> QStandardItem::takeRow(int row)
     address = self.uglySide.call('ritual_ZN13QStandardItem7takeRowEi', row)
-    return QList[QStandardItem]._cuteOwning(address)
+    return self._takenList(address, QList[QStandardItem], QStandardItem)
 
   @overload(int)
   def takeColumn(self, column: int) -> QList[QStandardItem]:
@@ -1984,7 +2013,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN13QStandardItem10takeColumnEi', column,
     )
-    return QList[QStandardItem]._cuteOwning(address)
+    return self._takenList(address, QList[QStandardItem], QStandardItem)
 
   @overload(int)
   @overload(int, Qt.SortOrder)

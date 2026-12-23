@@ -4,7 +4,9 @@ QTextObject binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -259,8 +261,7 @@ class QTextObject(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QTextDocument)
-  @overload(NoneType)
-  def __init__(self, doc: Optional[QTextDocument]) -> None:
+  def __init__(self, doc: QTextDocument) -> None:
     """
     Calls Qt's 'QTextObject::QTextObject(QTextDocument *doc)' at once: Qt
     watches the object from then on.
@@ -270,9 +271,9 @@ class QTextObject(QObject):
     Parameters
     ----------
 
-    doc : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    doc : QTextDocument
+      Passed on as the address of its C++ object. None is refused: Qt
+      reads the document without a look.
     """
     #  QTextObject::QTextObject(QTextDocument *doc)
     self._noteCreation(QTextObject, lambda: Rituals.callFrom(

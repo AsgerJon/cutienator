@@ -204,10 +204,13 @@ class TestLedgerByHandQtGui1(_ByHandTest):
         format_.setFontFeatures(bad)
       with self.assertRaises(TypeException):
         format_.setFontVariableAxes(bad)
-    for bad in ([liga], [(liga, 1, 2)], [('liga', 1)], [(liga, True)],
-                [(liga, 1.5)], [(liga, '1')]):
+    for bad in ([liga], [(liga, 1, 2)], [(liga, True)], [(liga, 1.5)],
+                [(liga, '1')]):
       with self.assertRaises(TypeError):
         format_.setFontFeatures(bad)
+    #  Four letters are a tag by themselves, as in C++ (P201, P212).
+    format_.setFontFeatures([('liga', 3)])
+    self.assertEqual(format_.fontFeatures()[liga], 3)
     for bad in ([(liga, -1)], [(liga, 2 ** 32)]):
       with self.assertRaises(OverflowError):
         format_.setFontFeatures(bad)

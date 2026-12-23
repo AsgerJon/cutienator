@@ -25,11 +25,15 @@ typedef void (*CuteQSpacerItemCall11)(const void *, int *);
 typedef void * (*CuteQSpacerItemCall12)(const void *, int *);
 typedef void * (*CuteQSpacerItemCall13)(const void *, int *);
 typedef int (*CuteQSpacerItemCall14)(const void *, int *);
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQSpacerItem : public QSpacerItem {
 public:
   using QSpacerItem::QSpacerItem;
   CuteQSpacerItem(const QSpacerItem & other) : QSpacerItem(other) {}
   void *taken[15] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQSpacerItem() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLayoutItem8sizeHintEv")) {
@@ -260,6 +264,12 @@ public:
     return QLayoutItem::controlTypes();
   }
 };
+
+//  Whether an item is of the class above, and so tells of its end. By hand on
+//  2026-12-23 (the ledger's P223), for cute_ends.cpp.
+bool cuteTellsEnd(const QSpacerItem *item) {
+  return dynamic_cast<const CuteQSpacerItem *>(item);
+}
 
 //  QSpacerItem::QSpacerItem(int w, int h, QSizePolicy::Policy hData,
 //      QSizePolicy::Policy vData)

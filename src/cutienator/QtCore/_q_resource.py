@@ -6,8 +6,9 @@ QResource binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qresource.h, Qt 6.12.0. Changes made here are lost, save
 #  'registerResource', 'unregisterResource', '_cuteRegistered', '_isWhole'
-#  and '__doc__', written by hand on 2026-12-15 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  and '__doc__', written by hand on 2026-12-15, and 'uncompressedData',
+#  written by hand on 2026-12-22, and 'data', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -387,21 +388,26 @@ class QResource(CuteMixin, metaclass=MetaCute):
     #  qint64 QResource::size() const
     return self.uglySide.call('ritual_ZNK9QResource4sizeEv')
 
-  def data(self) -> Optional[int]:
+  def data(self) -> Optional[bytes]:
     """
-    Calls Qt's 'const uchar *QResource::data() const'.
+    Calls Qt's 'const uchar *QResource::data() const', and gives the 'size()'
+    bytes there, as the resource holds them: compressed where
+    'compressionAlgorithm' says so, see 'uncompressedData'. Written by hand
+    on 2026-12-23 (the ledger's P226): it gave their address, a number.
 
     Qt's own words: https://doc.qt.io/qt-6/qresource.html#data
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const uchar *', as a number; None when Qt
-      gave back no address.
+    Optional[bytes]
+      The bytes; None for a resource that is not there, or is a directory.
     """
     #  const uchar *QResource::data() const
-    return self.uglySide.call('ritual_ZNK9QResource4dataEv')
+    address = self.uglySide.call('ritual_ZNK9QResource4dataEv')
+    if not address:
+      return None
+    return ctypes.string_at(address, QResource.size(self))
 
   def uncompressedSize(self) -> int:
     """
@@ -422,12 +428,26 @@ class QResource(CuteMixin, metaclass=MetaCute):
     -------
 
     QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      A new cute QByteArray around the copy Qt gave back. Python owns it. Of
+      a resource that is not compressed, Qt's array reads the bytes where the
+      resource is, which goes as it is unregistered: this one has its own, by
+      Qt's 'detach'. Written by hand on 2026-12-22.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for the bytes: C++ would end the program.
     """
     #  QByteArray QResource::uncompressedData() const
+    self._roomFor(QResource.uncompressedSize(self), 1,
+                  'QResource::uncompressedData')
     address = self.uglySide.call('ritual_ZNK9QResource16uncompressedDataEv')
     from . import QByteArray
-    return QByteArray._cuteOwning(address)
+    made = QByteArray._cuteOwning(address)
+    if not made.isNull():
+      made.detach()
+    return made
 
   def lastModified(self) -> QDateTime:
     """

@@ -13,8 +13,9 @@ QSGMaterialShader binding of the Qt C++
 #  'RenderState.determinant', 'RenderState.devicePixelRatio',
 #  'RenderState.uniformData', 'RenderState.rhi',
 #  'RenderState.resourceUpdateBatch', 'RenderState.__init__',
-#  'RenderState._cuteFramed', written by hand on 2026-12-18, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'RenderState._cuteFramed', written by hand on 2026-12-18, and
+#  '__ugly_class__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -27,7 +28,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SceneUgly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -87,6 +88,12 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGMaterialShader.
+  - Qt removes a shader that 'createShader' of a material of the program
+    gave it, with the window at the latest. Every use of the cute object
+    raises 'RuntimeError' from then on. One of Qt's own, which
+    'super().createShader' of such a material gave, does so as soon as Qt has
+    it back. Written by hand on 2026-12-22 (the ledger's P215); see
+    'SceneUgly'.
   - A class of a program built on QSGMaterialShader writes a function of
     '__virtual_functions__' in the shape of the cute function of its name.
     Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
@@ -1469,6 +1476,9 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGMaterialShader'
+
+  #  Knows when Qt has removed the C++ object.
+  __ugly_class__ = SceneUgly
 
   #  A C++ QSGMaterialShader Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see

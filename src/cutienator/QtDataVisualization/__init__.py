@@ -8,6 +8,12 @@ for it.
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
 program pays for the classes it uses.
+
+'qDefaultSurfaceFormat', a function of Qt that belongs to no class, is
+written by hand on 2026-12-22, in a file of its own, and brought in as a
+class is. So are named here, by hand on the same day, Qt's 'QBarDataRow',
+'QBarDataArray', 'QSurfaceDataRow' and 'QSurfaceDataArray', lists the files
+of QBarDataItem and QSurfaceDataItem complete.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -53,6 +59,11 @@ __all__ = (
     'QItemModelScatterDataProxy',
     'QItemModelSurfaceDataProxy',
     'QScatterDataArray',
+    'QBarDataRow',
+    'QBarDataArray',
+    'QSurfaceDataRow',
+    'QSurfaceDataArray',
+    'qDefaultSurfaceFormat',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -94,6 +105,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_item_model_scatter_data_proxy import QItemModelScatterDataProxy
   from ._q_item_model_surface_data_proxy import QItemModelSurfaceDataProxy
   from ._q_scatter_data_item import QScatterDataArray
+  from ._q_bar_data_item import QBarDataRow
+  from ._q_bar_data_item import QBarDataArray
+  from ._q_surface_data_item import QSurfaceDataRow
+  from ._q_surface_data_item import QSurfaceDataArray
+  from ._q_default_surface_format import qDefaultSurfaceFormat
 else:
   #  The namespace of Qt this package stands for, as Qt writes it; '' for a
   #  part of Qt that has no namespace of its own name.
@@ -137,6 +153,11 @@ else:
       'QItemModelScatterDataProxy': '_q_item_model_scatter_data_proxy',
       'QItemModelSurfaceDataProxy': '_q_item_model_surface_data_proxy',
       'QScatterDataArray': '_q_scatter_data_item',
+      'QBarDataRow': '_q_bar_data_item',
+      'QBarDataArray': '_q_bar_data_item',
+      'QSurfaceDataRow': '_q_surface_data_item',
+      'QSurfaceDataArray': '_q_surface_data_item',
+      'qDefaultSurfaceFormat': '_q_default_surface_format',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

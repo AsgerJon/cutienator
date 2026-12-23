@@ -245,16 +245,16 @@ class TestLedgerKeptMemory(BaseTest):
     data[0:4] = bytes([1, 2, 3, 255])
     self.assertEqual(copied.pixelColor(0, 0).getRgb(), (3, 2, 1, 255))
 
-  def test_a_changed_picture_leaves_the_address_good(self) -> None:
+  def test_a_changed_picture_leaves_the_view_good(self) -> None:
     """Qt copies the pixels as a picture is changed, and lets go of the
-    memory; an address 'constBits' gave is good while the QImage is there."""
+    memory; what 'constBits' gave is good as long as it is there."""
     image = self._getImage()
-    address = image.constBits()
-    image.setPixelColor(5, 5, image.pixelColor(0, 0))
-    self.assertNotEqual(image.constBits(), address)
+    view = image.constBits()
+    image.setPixelColor(5, 5, image.pixelColor(0, 0).darker())
+    self.assertNotEqual(image.constBits(), view)
+    del image
     stirred = self._stirMemory()
-    self.assertEqual(
-        ctypes.string_at(address, 4), bytes([10, 20, 30, 255]))
+    self.assertEqual(bytes(view[:4]), bytes([10, 20, 30, 255]))
     self.assertEqual(len(stirred), 400)
 
   def test_a_cleanup_function_of_the_program(self) -> None:
@@ -599,18 +599,17 @@ class TestLedgerKeptMemory(BaseTest):
           self.assertEqual(side.asked[-1][1][-1], address)
 
   def test_the_extra_functions_after_the_functions(self) -> None:
-    """Qt gives one object for both, and stand-ins give its address here:
-    the extra functions are there though the object was handed over as a
-    QOpenGLFunctions before."""
+    """Qt gives one object for both, which a context that has no OpenGL has
+    too: the extra functions are there though the object was handed over as
+    a QOpenGLFunctions before."""
     from cutienator.QtGui import QOpenGLContext, QOpenGLExtraFunctions
-    memory = ctypes.create_string_buffer(64)
-    context = QOpenGLContext.__new__(QOpenGLContext)
-    context.__ugly_side__ = _Side(ctypes.addressof(memory))
+    context = QOpenGLContext()
     functions = context.functions()
     self.assertNotIsInstance(functions, QOpenGLExtraFunctions)
     extra = context.extraFunctions()
     self.assertIsInstance(extra, QOpenGLExtraFunctions)
     self.assertIs(context.extraFunctions(), extra)
     self.assertIs(context.functions(), extra)
-    context.__ugly_side__.address = None
-    self.assertIsNone(context.extraFunctions())
+    with mock.patch.object(
+        type(context.uglySide), 'call', return_value=None):
+      self.assertIsNone(context.extraFunctions())

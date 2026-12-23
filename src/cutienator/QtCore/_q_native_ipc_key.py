@@ -4,9 +4,12 @@ QNativeIpcKey binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtipccommon.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qtipccommon.h, Qt 6.12.0. Changes made here are lost, save
+#  'DefaultTypeForOs', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import sys
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -156,6 +159,11 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  Qt's 'static constexpr Type DefaultTypeForOs', the type of a key made of
+  #  a name alone. Qt's header has it chosen as C++ is compiled: 'Windows' on
+  #  Windows, and 'PosixRealtime' on every other system.
+  DefaultTypeForOs = (
+      Type.Windows if sys.platform == 'win32' else Type.PosixRealtime)
 
   #  Virtual Variables
 

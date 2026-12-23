@@ -4,7 +4,9 @@ QSvgRenderer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSvg/qsvgrenderer.h, Qt 6.12.0. Changes made here are lost.
+#  QtSvg/qsvgrenderer.h, Qt 6.12.0. Changes made here are lost, save
+#  'currentFrame', 'animationDuration', 'setCurrentFrame', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -331,6 +333,9 @@ class QSvgRenderer(QObject):
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgrenderer.html#currentFrame
     """
+    if not QSvgRenderer.isValid(self):
+      #  Nothing was loaded: Qt reads the picture without a look.
+      return 0
     #  int QSvgRenderer::currentFrame() const
     return self.uglySide.call('ritual_ZNK12QSvgRenderer12currentFrameEv')
 
@@ -341,6 +346,9 @@ class QSvgRenderer(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qsvgrenderer.html#animationDuration
     """
+    if not QSvgRenderer.isValid(self):
+      #  Nothing was loaded: Qt reads the picture without a look.
+      return 0
     #  int QSvgRenderer::animationDuration() const
     return self.uglySide.call(
         'ritual_ZNK12QSvgRenderer17animationDurationEv',
@@ -544,6 +552,9 @@ class QSvgRenderer(QObject):
     frame : int
       Passed on as it is.
     """
+    if not QSvgRenderer.isValid(self):
+      #  Nothing was loaded: Qt reads the picture without a look.
+      return
     #  void QSvgRenderer::setCurrentFrame(int a0)
     self.uglySide.call('ritual_ZN12QSvgRenderer15setCurrentFrameEi', frame)
 

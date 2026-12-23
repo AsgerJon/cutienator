@@ -43,6 +43,7 @@
     "ritual_drop_QOpenGLTimeMonitor__QList_GLuint": ["nothing", "address"],
     "ritual_drop_QOpenGLTimeMonitor__QList_GLuint64": ["nothing", "address"],
     "ritual_cute_time_monitor_samples": ["address", "address"],
-    "ritual_cute_time_monitor_intervals": ["address", "address"]
+    "ritual_cute_time_monitor_intervals": ["address", "address"],
+    "ritual_cute_gl_look_QOpenGLTimeMonitor": ["int", "address", "address"]
   }
 }

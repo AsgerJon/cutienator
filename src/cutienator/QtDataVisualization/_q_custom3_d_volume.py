@@ -6,7 +6,11 @@ QCustom3DVolume binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qcustom3dvolume.h, Qt 6.12.0. Changes made here are
 #  lost, save 'setSubTextureData', '_cuteSliceFits', written by hand on
-#  2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and 'setTextureData', '__init__', 'renderSlice',
+#  '_cuteTextureFits', '_cuteTextureNeed', '_cuteSliceNeed',
+#  '_cuteImageFits', written by hand on 2026-12-22, and 'textureData',
+#  'createTextureData', '_cuteImagesFit', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -289,7 +293,7 @@ class QCustom3DVolume(QCustom3DItem):
     address = self.uglySide.call('ritual_ZNK15QCustom3DVolume10colorTableEv')
     return QList['quint32']._cuteOwning(address)
 
-  def textureData(self) -> Optional[int]:
+  def textureData(self) -> Optional[bytes]:
     """
     Calls Qt's 'QList<uchar> *QCustom3DVolume::textureData() const'.
 
@@ -298,12 +302,18 @@ class QCustom3DVolume(QCustom3DItem):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'QList<uchar> *', as a number; None when Qt
-      gave back no address.
+    Optional[bytes]
+      A copy of the bytes of the texture; None for a volume with no data.
     """
     #  QList<uchar> *QCustom3DVolume::textureData() const
-    return self.uglySide.call('ritual_ZNK15QCustom3DVolume11textureDataEv')
+    held = self.uglySide.call('ritual_ZNK15QCustom3DVolume11textureDataEv')
+    if held is None:
+      return None
+    size = Rituals.callFrom('QtCore', 'ritual_list_size_quint8', held)
+    if not size:
+      return b''
+    first = Rituals.callFrom('QtCore', 'ritual_cute_list_data_quint8', held)
+    return bytes((ctypes.c_ubyte * size).from_address(first))
 
   def textureFormat(self) -> QImage.Format:
     """
@@ -653,9 +663,8 @@ class QCustom3DVolume(QCustom3DItem):
         self._valueOf(colors),
     )
 
-  @overload(int)
-  @overload(NoneType)
-  def setTextureData(self, data: Optional[int]) -> None:
+  @overload(object)
+  def setTextureData(self, data: Optional[Any]) -> None:
     """
     Calls Qt's 'void QCustom3DVolume::setTextureData(QList<uchar> *data)'.
 
@@ -665,13 +674,30 @@ class QCustom3DVolume(QCustom3DItem):
     Parameters
     ----------
 
-    data : Optional[int]
-      The address of a 'QList<uchar>', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    data : Optional[Any]
+      The bytes of the texture, as many as 'textureDataWidth',
+      'textureHeight' and 'textureDepth' multiplied: any object with the
+      buffer protocol, as bytes, a bytearray or an array of numpy, a list or
+      tuple of numbers from 0 to 255, or a 'QList['uchar']'. Qt is given a
+      new list of its own holding them, so what is handed over stays the
+      program's. None is passed on as no data.
+
+    Raises
+    ------
+
+    TypeException
+      'data' holds no bytes, as an int, which is no address here.
+
+    TypeError
+      A list or tuple of Python holds something else than numbers.
+
+    ValueError
+      A number of a list or tuple is no byte.
     """
     #  void QCustom3DVolume::setTextureData(QList<uchar> *data)
     self.uglySide.call(
-        'ritual_ZN15QCustom3DVolume14setTextureDataEP5QListIhE', data,
+        'ritual_ZN15QCustom3DVolume14setTextureDataEP5QListIhE',
+        QList._bytesToOwn(data, 'QCustom3DVolume::setTextureData'),
     )
 
   @overload(Qt.Axis, int, QImage)
@@ -700,9 +726,19 @@ class QCustom3DVolume(QCustom3DItem):
     image : QImage
       Passed on as a value: Qt reads the C++ QImage, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      The volume has no texture data, or less than its sizes say, which Qt
+      reads and writes without a look, or the image holds fewer bytes than
+      Qt copies out of it; see '_cuteImageFits'.
     """
     #  void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int index,
     #      const QImage &image)
+    self._cuteTextureFits('QCustom3DVolume::setSubTextureData')
+    self._cuteImageFits(axis, image)
     self.uglySide.call(
         'ritual_ZN15QCustom3DVolume17setSubTextureDataEN2Qt4AxisEiRK6QImage',
         axis.value, index, self._valueOf(image),
@@ -746,8 +782,9 @@ class QCustom3DVolume(QCustom3DItem):
     ------
 
     ValueError
-      The volume has no texture data, which Qt reads without a look, or the
-      memory holds fewer bytes than a slice along the axis, which Qt copies.
+      The volume has no texture data, or less than its sizes say, which Qt
+      reads without a look, or the memory holds fewer bytes than a slice
+      along the axis, which Qt copies.
     """
     #  void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int index,
     #      const uchar *data)
@@ -997,27 +1034,15 @@ class QCustom3DVolume(QCustom3DItem):
     ))
 
   @overload(
-      QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
-      QList['quint32'],
-  )
-  @overload(
-      QVector3D, QVector3D, QQuaternion, int, int, int, NoneType,
+      QVector3D, QVector3D, QQuaternion, int, int, int, object,
       QImage.Format, QList['quint32'],
   )
   @overload(
-      QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
-      QList['quint32'], QObject,
-  )
-  @overload(
-      QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
-      QList['quint32'], NoneType,
-  )
-  @overload(
-      QVector3D, QVector3D, QQuaternion, int, int, int, NoneType,
+      QVector3D, QVector3D, QQuaternion, int, int, int, object,
       QImage.Format, QList['quint32'], QObject,
   )
   @overload(
-      QVector3D, QVector3D, QQuaternion, int, int, int, NoneType,
+      QVector3D, QVector3D, QQuaternion, int, int, int, object,
       QImage.Format, QList['quint32'], NoneType,
   )
   def __init__(
@@ -1028,7 +1053,7 @@ class QCustom3DVolume(QCustom3DItem):
       textureWidth: int,
       textureHeight: int,
       textureDepth: int,
-      textureData: Optional[int],
+      textureData: Optional[Any],
       textureFormat: QImage.Format,
       colorTable: QList['quint32'],
       parent: Optional[QObject] = None,
@@ -1067,9 +1092,13 @@ class QCustom3DVolume(QCustom3DItem):
     textureDepth : int
       Passed on as it is.
 
-    textureData : Optional[int]
-      The address of a 'QList<uchar>', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    textureData : Optional[Any]
+      The bytes of the texture, as many as 'textureDataWidth',
+      'textureHeight' and 'textureDepth' multiplied: any object with the
+      buffer protocol, as bytes, a bytearray or an array of numpy, a list or
+      tuple of numbers from 0 to 255, or a 'QList['uchar']'. Qt is given a
+      new list of its own holding them, so what is handed over stays the
+      program's. None is passed on as no data.
 
     textureFormat : QImage.Format
       Passed on as its number.
@@ -1082,19 +1111,36 @@ class QCustom3DVolume(QCustom3DItem):
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    TypeException
+      'textureData' holds no bytes, as an int, which is no address here.
+
+    TypeError
+      A list or tuple of Python holds something else than numbers.
+
+    ValueError
+      A number of a list or tuple is no byte, or the bytes are fewer than
+      the sizes say.
     """
     #  QCustom3DVolume::QCustom3DVolume(const QVector3D &position, const
     #      QVector3D &scaling, const QQuaternion &rotation, int textureWidth,
     #      int textureHeight, int textureDepth, QList<uchar> *textureData,
     #      QImage::Format textureFormat, const QList<QRgb> &colorTable,
     #      QObject *parent)
+    data = QList._bytesToOwn(
+        textureData, 'QCustom3DVolume::QCustom3DVolume',
+        self._cuteTextureNeed(
+            textureWidth, textureHeight, textureDepth, textureFormat))
     self._noteCreation(QCustom3DVolume, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN15QCustom3DVolumeC1ERK9QVector3DS2_RK11QQuaternioniiiP5QL'
         'istIhEN6QImage6FormatERKS6_IjEP7QObject',
         self._valueOf(position), self._valueOf(scaling),
         self._valueOf(rotation), textureWidth, textureHeight, textureDepth,
-        textureData, textureFormat.value, self._valueOf(colorTable),
+        data, textureFormat.value, self._valueOf(colorTable),
         self._addressOf(parent),
     ))
 
@@ -1128,26 +1174,161 @@ class QCustom3DVolume(QCustom3DItem):
     ------
 
     ValueError
-      The volume has no texture data, or the memory holds fewer bytes than
-      a slice.
+      The volume has no texture data, or less than its sizes say, or the
+      memory holds fewer bytes than a slice.
     """
     if given[0] is None:
       return
-    if self.textureData() is None:
-      info = """This volume has no texture data, whose size Qt reads
-      without a look before it copies a slice in: give it some first."""
-      raise ValueError(' '.join(info.split()))
-    each = 4
-    if self.textureFormat() is QImage.Format.Format_Indexed8:
-      each = 1
-    if axis is Qt.Axis.XAxis:
-      need = self.textureHeight() * self.textureDepth() * each
-    elif axis is Qt.Axis.YAxis:
-      need = self.textureDepth() * self.textureDataWidth()
-    else:
-      need = self.textureHeight() * self.textureDataWidth()
-    self._memoryHolds(given, need, 1, 'QCustom3DVolume::setSubTextureData')
+    self._cuteTextureFits('QCustom3DVolume::setSubTextureData')
+    self._memoryHolds(given, self._cuteSliceNeed(axis), 1,
+                      'QCustom3DVolume::setSubTextureData')
 
+  def _cuteSliceNeed(self, axis: Qt.Axis) -> int:
+    """Gives how many bytes Qt copies for a slice across an axis. Written by
+    hand on 2026-12-18, in a function of its own since 2026-12-22 (the
+    ledger's P208)."""
+    if axis is Qt.Axis.XAxis:
+      each = 4
+      if self.textureFormat() is QImage.Format.Format_Indexed8:
+        each = 1
+      return self.textureHeight() * self.textureDepth() * each
+    if axis is Qt.Axis.YAxis:
+      return self.textureDepth() * self.textureDataWidth()
+    return self.textureHeight() * self.textureDataWidth()
+
+  def _cuteImageFits(self, axis: Qt.Axis, image: QImage) -> None:
+    """
+    Looks whether an image handed to 'setSubTextureData' holds as many bytes
+    as Qt copies out of it. With one byte for a point Qt copies lines of
+    'textureDataWidth' bytes, 10 for a width of 7, while a line of the image
+    has 8: it reads past the image then. An image of other sizes or of
+    another format Qt itself leaves alone, or turns into one that fits.
+    Written by hand on 2026-12-22 (the ledger's P208).
+
+    Parameters
+    ----------
+
+    axis : Qt.Axis
+      The axis the slice is across.
+
+    image : QImage
+      The slice.
+
+    Raises
+    ------
+
+    ValueError
+      The image holds fewer bytes than Qt copies.
+    """
+    width, height = self.textureWidth(), self.textureHeight()
+    if axis is Qt.Axis.XAxis:
+      width = self.textureDepth()
+    elif axis is Qt.Axis.YAxis:
+      height = self.textureDepth()
+    if (image.width(), image.height()) != (width, height):
+      return
+    if image.format() is not self.textureFormat():
+      return
+    need, held = self._cuteSliceNeed(axis), image.sizeInBytes()
+    if held >= need:
+      return
+    infoSpec = """Qt's 'QCustom3DVolume::setSubTextureData' copies %d bytes
+    out of the image, without a look, and it holds %d: hand it the bytes of
+    the slice, in lines of 'textureDataWidth', in the place of the image."""
+    raise ValueError(' '.join((infoSpec % (need, held)).split()))
+
+  @staticmethod
+  def _cuteImagesFit(images: QList[QImage]) -> None:
+    """
+    Looks whether Qt can make a texture of images: it copies as many bytes
+    out of each as the first has, or, of images of the format
+    'Format_Indexed8', the last, and looks at the size of some alone. Written
+    by hand on 2026-12-22 (the ledger's P215).
+
+    Raises
+    ------
+
+    ValueError
+      The images are of different sizes, a line of one takes another room in
+      memory than that of the last, or all of them hold more bytes than Qt
+      counts in an int.
+    """
+    given = [*images]
+    if not given:
+      return
+    grey = QImage.Format.Format_Indexed8
+    sizes = [(image.width(), image.height()) for image in given]
+    for place, size in enumerate(sizes):
+      if size != sizes[0]:
+        infoSpec = """Qt makes a texture of images of one size: the first is
+        of %d by %d, and the one at place %d of %d by %d."""
+        info = infoSpec % (*sizes[0], place, *size)
+        raise ValueError(' '.join(info.split()))
+    line = 4 * sizes[0][0]
+    if all(image.format() is grey for image in given):
+      line = given[-1].bytesPerLine()
+      for place, image in enumerate(given):
+        if image.bytesPerLine() != line:
+          infoSpec = """Qt copies %d bytes for each line of an image, as the
+          last has them, and the image at place %d has %d."""
+          info = infoSpec % (line, place, image.bytesPerLine())
+          raise ValueError(' '.join(info.split()))
+    size = line * sizes[0][1] * len(given)
+    if size > 2 ** 31 - 1:
+      infoSpec = """Qt counts the bytes of a texture in an int, and these
+      images have %d."""
+      raise ValueError(' '.join((infoSpec % size).split()))
+    CuteMixin._roomFor(size, 1, 'QCustom3DVolume::createTextureData')
+
+  @staticmethod
+  def _cuteTextureNeed(
+      width: int,
+      height: int,
+      depth: int,
+      format: QImage.Format,
+  ) -> int:
+    """Gives how many bytes the texture of a volume of such sizes has, as
+    Qt counts them in 'textureDataWidth': a size below 0 is none, and each
+    format but one byte for a point has four. Written by hand on 2026-12-22
+    (the ledger's P208)."""
+    width, height, depth = max(width, 0), max(height, 0), max(depth, 0)
+    if format is QImage.Format.Format_Indexed8:
+      return (width + width % 4) * height * depth
+    return 4 * width * height * depth
+
+  def _cuteTextureFits(self, function: str) -> None:
+    """
+    Looks whether the texture data holds as much as the sizes of the
+    texture say, for the functions of Qt that read or write there by the
+    sizes alone. Written by hand on 2026-12-22 (the ledger's P208).
+
+    Parameters
+    ----------
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    Raises
+    ------
+
+    ValueError
+      The volume has no texture data, or less than its sizes say.
+    """
+    need = self._cuteTextureNeed(
+        self.textureWidth(), self.textureHeight(), self.textureDepth(),
+        self.textureFormat())
+    address, held = self.uglySide.call(
+        'ritual_ZNK15QCustom3DVolume11textureDataEv'), 0
+    if address is not None:
+      held = Rituals.callFrom('QtCore', 'ritual_list_size_quint8', address)
+      if held >= need:
+        return
+    infoSpec = """Qt's '%s' reads the texture data by the sizes of the
+    texture, without a look: %d bytes, and this volume holds %s: hand it
+    as many by 'setTextureData' first."""
+    said = 'none' if address is None else held
+    info = infoSpec % (function, need, said)
+    raise ValueError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1166,7 +1347,7 @@ class QCustom3DVolume(QCustom3DItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList[QImage])
-  def createTextureData(self, images: QList[QImage]) -> Optional[int]:
+  def createTextureData(self, images: QList[QImage]) -> Optional[bytes]:
     """
     Calls Qt's 'QList<uchar> *QCustom3DVolume::createTextureData(const
     QList<QImage *> &images)'.
@@ -1185,16 +1366,25 @@ class QCustom3DVolume(QCustom3DItem):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'QList<uchar> *', as a number; None when Qt
-      gave back no address.
+    Optional[bytes]
+      What 'textureData' gives then: a copy of the bytes, or None for no
+      images.
+
+    Raises
+    ------
+
+    ValueError
+      The images are not all of the same size, or hold fewer bytes than Qt
+      copies out of each; see '_cuteImagesFit'.
     """
+    self._cuteImagesFit(images)
     #  QList<uchar> *QCustom3DVolume::createTextureData(const QList<QImage *>
     #      &images)
-    return self.uglySide.call(
+    self.uglySide.call(
         'ritual_ZN15QCustom3DVolume17createTextureDataERK5QListIP6QImageE',
         self._valueOf(images),
     )
+    return QCustom3DVolume.textureData(self)
 
   @overload(Qt.Axis, int)
   def renderSlice(self, axis: Qt.Axis, index: int) -> QImage:
@@ -1218,8 +1408,22 @@ class QCustom3DVolume(QCustom3DItem):
 
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      The volume has such a slice, and no texture data, or less than its
+      sizes say, which Qt reads without a look.
     """
     #  QImage QCustom3DVolume::renderSlice(Qt::Axis axis, int index)
+    count = self.textureDepth()
+    if axis is Qt.Axis.XAxis:
+      count = self.textureWidth()
+    elif axis is Qt.Axis.YAxis:
+      count = self.textureHeight()
+    if 0 <= index < count:
+      self._cuteTextureFits('QCustom3DVolume::renderSlice')
     address = self.uglySide.call(
         'ritual_ZN15QCustom3DVolume11renderSliceEN2Qt4AxisEi',
         axis.value, index,

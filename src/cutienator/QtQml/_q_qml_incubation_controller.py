@@ -4,9 +4,12 @@ QQmlIncubationController binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlincubator.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlincubator.h, Qt 6.12.0. Changes made here are lost, save
+#  'incubateWhile', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -18,10 +21,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QQmlEngine
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
@@ -207,11 +206,9 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QQmlIncubationController11incubateForEi', msecs,
     )
 
-  @overload(int)
-  @overload(NoneType)
-  @overload(int, int)
-  @overload(NoneType, int)
-  def incubateWhile(self, flag: Optional[int], msecs: int = 0) -> None:
+  @overload(ctypes.c_bool)
+  @overload(ctypes.c_bool, int)
+  def incubateWhile(self, flag: ctypes.c_bool, msecs: int = 0) -> None:
     """
     Calls Qt's 'void
     QQmlIncubationController::incubateWhile(std::atomic<bool> *flag, int
@@ -223,10 +220,13 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    flag : Optional[int]
-      The address of a 'std::atomic<bool>', which no cute class stands for,
-      as a number: an int, passed on as it is. None is passed on as no
-      address.
+    flag : ctypes.c_bool
+      What Qt looks at between one step of the work and the next: it goes
+      on while the flag is True, and another thread may end that by
+      'flag.value = False'. The objects of one component are made in one
+      step, and its bindings are set one by one after it. The flag is the one
+      byte Qt's 'std::atomic<bool>' is, passed on by its address. No number
+      is taken as an address, and no None: Qt would read there.
 
     msecs : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -235,7 +235,7 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
     #      int msecs)
     self.uglySide.call(
         'ritual_ZN24QQmlIncubationController13incubateWhileEPSt6atomicIbEi',
-        flag, msecs,
+        ctypes.addressof(flag), msecs,
     )
 
   @overload(int)

@@ -197,7 +197,8 @@ class QRhiComputePipeline(QRhiResource):
     address = self.uglySide.call(
         'ritual_cute_rhi_compute_pipeline_shader_resource_bindings')
     from . import QRhiShaderResourceBindings
-    return QRhiShaderResourceBindings._cuteAt(address)
+    return self._giveHanded(
+        'shaderResourceBindings', QRhiShaderResourceBindings, address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,7 +209,8 @@ class QRhiComputePipeline(QRhiResource):
     """Calls Qt's 'void QRhiComputePipeline::setFlags(Flags f)'."""
     #  void QRhiComputePipeline::setFlags(Flags f)
     self.uglySide.call(
-        'ritual_cute_rhi_compute_pipeline_set_flags', f.value)
+        'ritual_cute_rhi_compute_pipeline_set_flags',
+        self._namedNumber('f', f))
 
   @overload(QRhiShaderStage)
   def setShaderStage(self, stage: QRhiShaderStage) -> None:
@@ -254,6 +256,7 @@ class QRhiComputePipeline(QRhiResource):
     self.uglySide.call(
         'ritual_cute_rhi_compute_pipeline_set_shader_resource_bindings',
         self._addressOf(srb))
+    self._noteHanded(shaderResourceBindings=srb)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,6 +311,9 @@ class QRhiComputePipeline(QRhiResource):
       that of a pipeline just made, or where no bindings are set. Not every
       backend of Qt looks, and the program ends then, here or as the
       pipeline is run.
+
+    RuntimeError
+      The bindings it was handed were removed.
     """
     stage = self.shaderStage()
     if stage.type() is not QRhiShaderStage.Type.Compute:
@@ -321,4 +327,6 @@ class QRhiComputePipeline(QRhiResource):
       'setShaderResourceBindings' some before."""
       raise ValueError(' '.join(info.split()))
     #  bool QRhiComputePipeline::create()
-    return self.uglySide.call('ritual_cute_rhi_compute_pipeline_create')
+    self._lookAtHanded()
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_compute_pipeline_create'))

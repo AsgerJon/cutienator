@@ -6,8 +6,9 @@ QGuiApplication binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qguiapplication.h, Qt 6.12.0. Changes made here are lost, save
 #  'platformNativeInterface', written by hand on 2026-12-15, and
-#  '__compress_ritual__', written by hand on 2026-12-21, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__compress_ritual__', written by hand on 2026-12-21, and
+#  '_refuseMissing', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -116,6 +117,32 @@ class QGuiApplication(QCoreApplication):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseMissing(function: str) -> None:
+    """
+    Refuses a call where there is no QGuiApplication, for the functions of
+    Qt that ask it for the platform the program runs on without a look, and
+    end the program where there is none. Written by hand on 2026-12-22 (the
+    ledger's P208).
+
+    Parameters
+    ----------
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication.
+    """
+    if isinstance(QCoreApplication.instance(), QGuiApplication):
+      return
+    infoSpec = """Qt's '%s' asks the QGuiApplication for the platform the
+    program runs on, and there is none: make a QGuiApplication first."""
+    raise RuntimeError(' '.join((infoSpec % function).split()))
 
   @staticmethod
   @overload(str)

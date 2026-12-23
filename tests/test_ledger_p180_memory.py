@@ -374,8 +374,10 @@ class TestLedgerP180Memory(BaseTest):
       QHostAddress(None).toString()
     self.assertEqual(QHostAddress(bytes(range(16))).toString(),
                      '1:203:405:607:809:a0b:c0d:e0f')
-    with self.assertRaises(ValueError):
-      QLocalSocket().writeData('abc', FAR)
+    #  Since P206 it takes bytes, as every other device, and counts them
+    #  itself: no count can be too great.
+    with self.assertRaises(TypeError):
+      QLocalSocket().writeData(b'abc', FAR)
 
   def test_audio_sample(self) -> None:
     """One sample is read as the format says."""

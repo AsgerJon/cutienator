@@ -5,6 +5,8 @@ QTransform binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtransform.h, Qt 6.12.0. Changes made here are lost, save 'map',
+#  written by hand on 2026-12-22, and '__mul__', '__rmul__', '__truediv__',
+#  '__add__', '__sub__', written by hand on 2026-12-22, and '__doc__',
 #  written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
@@ -96,6 +98,9 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTransform back gives a copy the ritual made for
     Python, in a new cute QTransform.
+  - '*', '/', '+' and '-' with a number, and 'shape * transform' for a point,
+    line, polygon, region or painter path, which gives it mapped, are written
+    by hand, as Qt's headers write them outside of the class.
   """
 
   #  The enums Qt writes inside QTransform, each a class in here as in C++,
@@ -1082,8 +1087,74 @@ class QTransform(CuteMixin, metaclass=MetaCute):
     )
     return QTransform._cuteOwning(address)
 
+  @overload(float)
+  def __mul__(self, n: float) -> QTransform:
+    """
+    Gives what Qt's 'QTransform operator *(const QTransform &a, qreal n)'
+    gives: a copy of this transform with '*=' of the number, as Qt's own
+    line has it. Written by hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#operator-2a
+
+    Parameters
+    ----------
+
+    n : float
+      The number.
+
+    Returns
+    -------
+
+    QTransform
+      A new transform. Python owns it, and this one is not changed.
+    """
+    made = QTransform(self)
+    made *= n
+    return made
+
   @overload.fallback
   def __mul__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QPoint)
+  @overload(QPointF)
+  @overload(QLine)
+  @overload(QLineF)
+  @overload(QPolygon)
+  @overload(QPolygonF)
+  @overload(QRegion)
+  @overload(QPainterPath)
+  def __rmul__(self, other: object) -> object:
+    """
+    Gives what Qt's 'QPoint operator*(const QPoint &p, const QTransform &m)'
+    gives, and its forms for the other shapes: 'point * transform' is
+    'transform.map(point)', as Qt's own line has it. Written by hand on
+    2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#map
+
+    Parameters
+    ----------
+
+    other : object
+      What stands on the left: a QPoint, QPointF, QLine, QLineF, QPolygon,
+      QPolygonF, QRegion or QPainterPath.
+
+    Returns
+    -------
+
+    object
+      A new one of the same class. Python owns it.
+    """
+    return self.map(other)
+
+  @overload.fallback
+  def __rmul__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the
@@ -1162,6 +1233,108 @@ class QTransform(CuteMixin, metaclass=MetaCute):
 
   @overload.fallback
   def __isub__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(float)
+  def __truediv__(self, n: float) -> QTransform:
+    """
+    Gives what Qt's 'QTransform operator /(const QTransform &a, qreal n)'
+    gives: a copy of this transform with '/=' of the number, as Qt's own
+    line has it. Written by hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#operator-2f
+
+    Parameters
+    ----------
+
+    n : float
+      The number.
+
+    Returns
+    -------
+
+    QTransform
+      A new transform. Python owns it, and this one is not changed.
+    """
+    made = QTransform(self)
+    made /= n
+    return made
+
+  @overload.fallback
+  def __truediv__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(float)
+  def __add__(self, n: float) -> QTransform:
+    """
+    Gives what Qt's 'QTransform operator +(const QTransform &a, qreal n)'
+    gives: a copy of this transform with '+=' of the number, as Qt's own
+    line has it. Written by hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#operator-2b
+
+    Parameters
+    ----------
+
+    n : float
+      The number.
+
+    Returns
+    -------
+
+    QTransform
+      A new transform. Python owns it, and this one is not changed.
+    """
+    made = QTransform(self)
+    made += n
+    return made
+
+  @overload.fallback
+  def __add__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(float)
+  def __sub__(self, n: float) -> QTransform:
+    """
+    Gives what Qt's 'QTransform operator -(const QTransform &a, qreal n)'
+    gives: a copy of this transform with '-=' of the number, as Qt's own
+    line has it. Written by hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtransform.html#operator-2d
+
+    Parameters
+    ----------
+
+    n : float
+      The number.
+
+    Returns
+    -------
+
+    QTransform
+      A new transform. Python owns it, and this one is not changed.
+    """
+    made = QTransform(self)
+    made -= n
+    return made
+
+  @overload.fallback
+  def __sub__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the

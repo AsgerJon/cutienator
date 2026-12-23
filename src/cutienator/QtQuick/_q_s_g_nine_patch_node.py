@@ -4,7 +4,10 @@ QSGNinePatchNode binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgninepatchnode.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgninepatchnode.h, Qt 6.12.0. Changes made here are lost, save
+#  'rebuildGeometry', 'update', written by hand on 2026-12-22, and
+#  'setTexture', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,7 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SceneUgly
 from . import QSGGeometryNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -76,12 +79,9 @@ class QSGNinePatchNode(QSGGeometryNode):
 
   @staticmethod
   @overload(QSGTexture, QSGGeometry, QVector4D, QRectF, float)
-  @overload(QSGTexture, NoneType, QVector4D, QRectF, float)
-  @overload(NoneType, QSGGeometry, QVector4D, QRectF, float)
-  @overload(NoneType, NoneType, QVector4D, QRectF, float)
   def rebuildGeometry(
-      texture: Optional[QSGTexture],
-      geometry: Optional[QSGGeometry],
+      texture: QSGTexture,
+      geometry: QSGGeometry,
       padding: QVector4D,
       bounds: QRectF,
       dpr: float,
@@ -97,13 +97,14 @@ class QSGNinePatchNode(QSGGeometryNode):
     Parameters
     ----------
 
-    texture : Optional[QSGTexture]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    texture : QSGTexture
+      Passed on as the address of its C++ object, which Qt reads.
 
-    geometry : Optional[QSGGeometry]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    geometry : QSGGeometry
+      Passed on as the address of its C++ object, which stays Python's own:
+      Qt gives it memory for 4 vertices, or for 16 and 28 indexes, writes
+      them and lets go of it. What was read of its vertices before is of no
+      use any more, as after 'QSGGeometry.allocate'.
 
     padding : QVector4D
       Passed on as a value: Qt reads the C++ QVector4D, which stays Python's
@@ -115,7 +116,22 @@ class QSGNinePatchNode(QSGGeometryNode):
 
     dpr : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The vertices are not of the form of
+      'QSGGeometry.defaultAttributes_TexturedPoint2D', or the indexes not of
+      'UnsignedShortType': Qt looks at neither.
+
+    BufferError
+      An array of numpy, or the like, still uses the memory of 'geometry'.
     """
+    function = 'QSGNinePatchNode::rebuildGeometry'
+    geometry._cuteLookAtForm('TexturedPoint2D', function)
+    geometry._cuteLookAtIndexes('UnsignedShortType')
+    geometry._cuteMoves(function)
     #  void QSGNinePatchNode::rebuildGeometry(QSGTexture *texture,
     #      QSGGeometry *geometry, const QVector4D &padding, const QRectF
     #      &bounds, qreal dpr)
@@ -123,7 +139,7 @@ class QSGNinePatchNode(QSGGeometryNode):
         'QtQuick',
         'ritual_ZN16QSGNinePatchNode15rebuildGeometryEP10QSGTextureP11QSGGe'
         'ometryRK9QVector4DRK6QRectFd',
-        CuteMixin._addressOf(texture), CuteMixin._addressOf(geometry),
+        CuteMixin._addressOf(texture), CuteMixin._lentAddressOf(geometry),
         CuteMixin._valueOf(padding), CuteMixin._valueOf(bounds), dpr,
     )
 
@@ -226,6 +242,11 @@ class QSGNinePatchNode(QSGGeometryNode):
       Called on an object of a class of a program built on QSGNinePatchNode,
       as 'super().setTexture(texture)': Qt has no 'setTexture' of its own to
       run.
+
+    ValueError
+      This node or another has this texture already. Qt removes the texture
+      a node has as it takes the next, and as the node goes, and would go on
+      with one that is gone.
     """
     #  void QSGNinePatchNode::setTexture(QSGTexture *texture)
     if self.uglySide.isOurs():
@@ -233,10 +254,16 @@ class QSGNinePatchNode(QSGGeometryNode):
       it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    if SceneUgly.isTextureHad(texture):
+      infoSpec = """A QSGNinePatchNode has this very texture already, and Qt
+      removes it with that node, or as that takes another: hand each texture
+      over once."""
+      raise ValueError(' '.join(infoSpec.split()))
     self.uglySide.call(
         'ritual_ZN16QSGNinePatchNode10setTextureEP10QSGTexture',
         self._addressOf(texture),
     )
+    self.uglySide.noteTexture(texture)
 
   @overload(QRectF)
   @AbstractCute
@@ -430,6 +457,13 @@ class QSGNinePatchNode(QSGGeometryNode):
     NotImplementedError
       Called on an object of a class of a program built on QSGNinePatchNode,
       as 'super().update()': Qt has no 'update' of its own to run.
+
+    ValueError
+      The node has no texture: Qt reads it without a look. Call 'setTexture'
+      first.
+
+    RuntimeError
+      Its texture has been removed since.
     """
     #  void QSGNinePatchNode::update()
     if self.uglySide.isOurs():
@@ -437,4 +471,14 @@ class QSGNinePatchNode(QSGGeometryNode):
       is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    #  Qt's own class gives its geometry other memory here.
+    geometry = self.geometry()
+    if geometry is not None:
+      texture = self.uglySide.getTexture()
+      if texture is None:
+        infoSpec = """Qt's 'QSGNinePatchNode::update' reads the texture of
+        the node, and this one has none: call 'setTexture' first."""
+        raise ValueError(' '.join(infoSpec.split()))
+      texture.uglySide.getAddress()
+      geometry._cuteMoves('QSGNinePatchNode::update')
     self.uglySide.call('ritual_ZN16QSGNinePatchNode6updateEv')

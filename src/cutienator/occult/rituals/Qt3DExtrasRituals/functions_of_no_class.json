@@ -1,0 +1,8 @@
+{
+  "about": [
+    "Written by hand on 2026-12-22, whole, for the ritual file beside it."
+  ],
+  "sigils": {
+    "ritual_cute_setup_window_surface": ["nothing", "address", "int"]
+  }
+}

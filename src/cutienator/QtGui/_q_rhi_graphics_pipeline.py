@@ -445,7 +445,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member ColorMask
       #      QRhiGraphicsPipeline::TargetBlend::colorWrite
       self.uglySide.call(
-          'ritual_cute_rhi_target_blend_set_color_write', value.value,
+          'ritual_cute_rhi_target_blend_set_color_write',
+          self._namedNumber('colorWrite', value),
       )
 
     @enable.SET
@@ -476,7 +477,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member BlendFactor
       #      QRhiGraphicsPipeline::TargetBlend::srcColor
       self.uglySide.call(
-          'ritual_cute_rhi_target_blend_set_src_color', value.value,
+          'ritual_cute_rhi_target_blend_set_src_color',
+          self._namedNumber('srcColor', value),
       )
 
     @dstColor.SET
@@ -492,7 +494,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member BlendFactor
       #      QRhiGraphicsPipeline::TargetBlend::dstColor
       self.uglySide.call(
-          'ritual_cute_rhi_target_blend_set_dst_color', value.value,
+          'ritual_cute_rhi_target_blend_set_dst_color',
+          self._namedNumber('dstColor', value),
       )
 
     @opColor.SET
@@ -507,7 +510,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member BlendOp
       #      QRhiGraphicsPipeline::TargetBlend::opColor
       self.uglySide.call(
-          'ritual_cute_rhi_target_blend_set_op_color', value.value,
+          'ritual_cute_rhi_target_blend_set_op_color',
+          self._namedNumber('opColor', value),
       )
 
     @srcAlpha.SET
@@ -523,7 +527,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member BlendFactor
       #      QRhiGraphicsPipeline::TargetBlend::srcAlpha
       self.uglySide.call(
-          'ritual_cute_rhi_target_blend_set_src_alpha', value.value,
+          'ritual_cute_rhi_target_blend_set_src_alpha',
+          self._namedNumber('srcAlpha', value),
       )
 
     @dstAlpha.SET
@@ -539,7 +544,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member BlendFactor
       #      QRhiGraphicsPipeline::TargetBlend::dstAlpha
       self.uglySide.call(
-          'ritual_cute_rhi_target_blend_set_dst_alpha', value.value,
+          'ritual_cute_rhi_target_blend_set_dst_alpha',
+          self._namedNumber('dstAlpha', value),
       )
 
     @opAlpha.SET
@@ -554,7 +560,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member BlendOp
       #      QRhiGraphicsPipeline::TargetBlend::opAlpha
       self.uglySide.call(
-          'ritual_cute_rhi_target_blend_set_op_alpha', value.value,
+          'ritual_cute_rhi_target_blend_set_op_alpha',
+          self._namedNumber('opAlpha', value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -775,7 +782,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member StencilOp
       #      QRhiGraphicsPipeline::StencilOpState::failOp
       self.uglySide.call(
-          'ritual_cute_rhi_stencil_op_set_fail_op', value.value,
+          'ritual_cute_rhi_stencil_op_set_fail_op',
+          self._namedNumber('failOp', value),
       )
 
     @depthFailOp.SET
@@ -791,7 +799,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member StencilOp
       #      QRhiGraphicsPipeline::StencilOpState::depthFailOp
       self.uglySide.call(
-          'ritual_cute_rhi_stencil_op_set_depth_fail_op', value.value,
+          'ritual_cute_rhi_stencil_op_set_depth_fail_op',
+          self._namedNumber('depthFailOp', value),
       )
 
     @passOp.SET
@@ -806,7 +815,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member StencilOp
       #      QRhiGraphicsPipeline::StencilOpState::passOp
       self.uglySide.call(
-          'ritual_cute_rhi_stencil_op_set_pass_op', value.value,
+          'ritual_cute_rhi_stencil_op_set_pass_op',
+          self._namedNumber('passOp', value),
       )
 
     @compareOp.SET
@@ -822,7 +832,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       #  writes the data member CompareOp
       #      QRhiGraphicsPipeline::StencilOpState::compareOp
       self.uglySide.call(
-          'ritual_cute_rhi_stencil_op_set_compare_op', value.value,
+          'ritual_cute_rhi_stencil_op_set_compare_op',
+          self._namedNumber('compareOp', value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1104,14 +1115,15 @@ class QRhiGraphicsPipeline(QRhiResource):
     -------
 
     Optional[QRhiShaderResourceBindings]
-      The cute QRhiShaderResourceBindings standing for the object the
-      pipeline was given, or None.
+      The very cute QRhiShaderResourceBindings the pipeline was handed, or
+      None.
     """
     #  QRhiShaderResourceBindings
     #      *QRhiGraphicsPipeline::shaderResourceBindings() const
     address = self.uglySide.call('ritual_cute_rhi_pipeline_bindings')
     from . import QRhiShaderResourceBindings
-    return QRhiShaderResourceBindings._cuteAt(address)
+    return self._giveHanded(
+        'shaderResourceBindings', QRhiShaderResourceBindings, address)
 
   def renderPassDescriptor(self) -> Optional[QRhiRenderPassDescriptor]:
     """
@@ -1122,15 +1134,16 @@ class QRhiGraphicsPipeline(QRhiResource):
     -------
 
     Optional[QRhiRenderPassDescriptor]
-      The cute QRhiRenderPassDescriptor standing for the descriptor the
-      pipeline was given, or None.
+      The very cute QRhiRenderPassDescriptor the pipeline was handed, or
+      None. That of a scene is good for the call it was given in.
     """
     #  QRhiRenderPassDescriptor
     #      *QRhiGraphicsPipeline::renderPassDescriptor() const
     address = self.uglySide.call(
         'ritual_cute_rhi_pipeline_render_pass_descriptor')
     from . import QRhiRenderPassDescriptor
-    return QRhiRenderPassDescriptor._cuteAt(address)
+    return self._giveHanded(
+        'renderPassDescriptor', QRhiRenderPassDescriptor, address)
 
   def patchControlPointCount(self) -> int:
     """Calls Qt's 'int QRhiGraphicsPipeline::patchControlPointCount()
@@ -1160,27 +1173,32 @@ class QRhiGraphicsPipeline(QRhiResource):
   def setFlags(self, f: Flags) -> None:
     """Calls Qt's 'void QRhiGraphicsPipeline::setFlags(Flags f)'."""
     #  void QRhiGraphicsPipeline::setFlags(Flags f)
-    self.uglySide.call('ritual_cute_rhi_pipeline_set_flags', f.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_pipeline_set_flags', self._namedNumber('f', f))
 
   @overload(Topology)
   def setTopology(self, t: Topology) -> None:
     """Calls Qt's 'void QRhiGraphicsPipeline::setTopology(Topology t)'."""
     #  void QRhiGraphicsPipeline::setTopology(Topology t)
-    self.uglySide.call('ritual_cute_rhi_pipeline_set_topology', t.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_pipeline_set_topology', self._namedNumber('t', t))
 
   @overload(CullMode)
   def setCullMode(self, mode: CullMode) -> None:
     """Calls Qt's 'void QRhiGraphicsPipeline::setCullMode(CullMode
     mode)'."""
     #  void QRhiGraphicsPipeline::setCullMode(CullMode mode)
-    self.uglySide.call('ritual_cute_rhi_pipeline_set_cull_mode', mode.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_pipeline_set_cull_mode',
+        self._namedNumber('mode', mode))
 
   @overload(FrontFace)
   def setFrontFace(self, f: FrontFace) -> None:
     """Calls Qt's 'void QRhiGraphicsPipeline::setFrontFace(FrontFace
     f)'."""
     #  void QRhiGraphicsPipeline::setFrontFace(FrontFace f)
-    self.uglySide.call('ritual_cute_rhi_pipeline_set_front_face', f.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_pipeline_set_front_face', self._namedNumber('f', f))
 
   @overload(list)
   def setTargetBlends(self, list: List[TargetBlend]) -> None:
@@ -1244,7 +1262,8 @@ class QRhiGraphicsPipeline(QRhiResource):
   def setDepthOp(self, op: CompareOp) -> None:
     """Calls Qt's 'void QRhiGraphicsPipeline::setDepthOp(CompareOp op)'."""
     #  void QRhiGraphicsPipeline::setDepthOp(CompareOp op)
-    self.uglySide.call('ritual_cute_rhi_pipeline_set_depth_op', op.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_pipeline_set_depth_op', self._namedNumber('op', op))
 
   @overload(bool)
   def setStencilTest(self, enable: bool) -> None:
@@ -1410,6 +1429,7 @@ class QRhiGraphicsPipeline(QRhiResource):
     #      QRhiShaderResourceBindings *srb)
     self.uglySide.call(
         'ritual_cute_rhi_pipeline_set_bindings', self._addressOf(srb))
+    self._noteHanded(shaderResourceBindings=srb)
 
   @overload(QRhiRenderPassDescriptor)
   @overload(NoneType)
@@ -1433,6 +1453,7 @@ class QRhiGraphicsPipeline(QRhiResource):
     self.uglySide.call(
         'ritual_cute_rhi_pipeline_set_render_pass_descriptor',
         self._addressOf(desc))
+    self._noteHanded(renderPassDescriptor=desc)
 
   @overload(int)
   def setPatchControlPointCount(self, count: int) -> None:
@@ -1448,7 +1469,8 @@ class QRhiGraphicsPipeline(QRhiResource):
     mode)'."""
     #  void QRhiGraphicsPipeline::setPolygonMode(PolygonMode mode)
     self.uglySide.call(
-        'ritual_cute_rhi_pipeline_set_polygon_mode', mode.value)
+        'ritual_cute_rhi_pipeline_set_polygon_mode',
+        self._namedNumber('mode', mode))
 
   @overload(int)
   def setMultiViewCount(self, count: int) -> None:
@@ -1562,6 +1584,15 @@ class QRhiGraphicsPipeline(QRhiResource):
       Whether Qt made it. False, with Qt's warning, where the pipeline
       has no stages, a stage whose shader is not valid, no vertex stage,
       no render pass descriptor or no shader resource bindings.
+
+    Raises
+    ------
+
+    RuntimeError
+      The descriptor or the bindings it was handed were removed, or lent for
+      a call that is over: Qt reads each without looking.
     """
     #  bool QRhiGraphicsPipeline::create()
-    return self.uglySide.call('ritual_cute_rhi_pipeline_create')
+    self._lookAtHanded()
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_pipeline_create'))

@@ -4,7 +4,9 @@ QDirIterator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qdiriterator.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qdiriterator.h, Qt 6.12.0. Changes made here are lost, save
+#  '__iter__', '__next__', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -199,6 +201,20 @@ class QDirIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __iter__(self) -> QDirIterator:
+    """
+    Lets a loop go over what is left: 'for path in QDirIterator(folder)'. It
+    is this object itself, and is at its end after. Written by hand on
+    2026-12-23 (the ledger's P221).
+    """
+    return self
+
+  def __next__(self) -> str:
+    """Gives the next one, as 'next' does, for a loop; see '__iter__'."""
+    if not QDirIterator.hasNext(self):
+      raise StopIteration
+    return QDirIterator.next(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

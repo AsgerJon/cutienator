@@ -16,10 +16,14 @@ typedef void * (*CuteQItemEditorCreatorBaseCall0)(const void *, QWidget *, int *
 #if QT_CONFIG(itemviews)
 typedef const QByteArray * (*CuteQItemEditorCreatorBaseCall1)(const void *, int *);
 #endif  // QT_CONFIG(itemviews)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQItemEditorCreatorBase : public QItemEditorCreatorBase {
 public:
   using QItemEditorCreatorBase::QItemEditorCreatorBase;
   void *taken[2] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQItemEditorCreatorBase() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)

@@ -95,7 +95,10 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'QAbstractOpenGLFunctions
     *QOpenGLVersionFunctionsFactory::get(const QOpenGLVersionProfile
-    &versionProfile, QOpenGLContext *context)'.
+    &versionProfile, QOpenGLContext *context)'. What comes back is of the
+    class of the version and the profile, as a QOpenGLFunctions_3_3_Core, as
+    of Qt's template 'get<QOpenGLFunctions_3_3_Core>(context)', and has the
+    functions that version of OpenGL has.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopenglversionfunctionsfactory.html#get
@@ -116,8 +119,9 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QAbstractOpenGLFunctions]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      The cute object standing for what Qt gave back, which belongs to the
+      context and goes with it. None when Qt gave back no object: there is
+      no context, or it has not the version and the profile.
     """
     #  QAbstractOpenGLFunctions *QOpenGLVersionFunctionsFactory::get(const
     #      QOpenGLVersionProfile &versionProfile, QOpenGLContext *context)
@@ -131,8 +135,14 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(versionProfile),
         CuteMixin._lentAddressOf(context),
     )
+    if address is None:
+      return None
+    if context is None:
+      from ..QtGui import QOpenGLContext
+      context = QOpenGLContext.currentContext()
     from . import QAbstractOpenGLFunctions
-    return QAbstractOpenGLFunctions._cuteAt(address)
+    cuteClass = QAbstractOpenGLFunctions._findVersionClass(address)
+    return cuteClass._cuteOfContext(address, context)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

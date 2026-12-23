@@ -6,13 +6,22 @@
 //  see bin/dev_tooling/by_hand.txt. Qt keeps the two functions private, and
 //  QSGTextNode.__init__ and the two functions a class of Python writes stand
 //  on them: without them the Cute++ class leaves two functions open and no
-//  QSGTextNode can be made.
+//  QSGTextNode can be made. Edited by hand on 2026-12-22 (the ledger's
+//  P215): the Cute++ class tells Python of its end, and the ritual of
+//  'clear' keeps the 'CuteSceneMark' of a node; see cute_scene_ends.cpp.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgtextnode.h>
 #include <QtGui/qcolor.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
 #include <cstring>
+
+//  Tells Python that an object of the scene graph goes; written by hand in
+//  cute_scene_ends.cpp.
+void cuteSceneEnd(const void *object);
+
+//  The child that tells of the end of a node Qt made; see there.
+QSGNode *cuteTakeSceneMark(QSGNode *node);
 
 //  A QSGTextNode that Python can take functions over in. Every QSGTextNode
 //  Python makes is one. Each function below asks the Python
@@ -46,6 +55,7 @@ class CuteQSGTextNode : public QSGTextNode {
 public:
   using QSGTextNode::QSGTextNode;
   void *taken[25] = {};
+  ~CuteQSGTextNode() override { cuteSceneEnd(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN11QSGTextNode8setColorE6QColor")) {
@@ -566,7 +576,9 @@ QSGTexture::Filtering ritual_ZNK11QSGTextNode9filteringEv(
 //  void QSGTextNode::clear()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QSGTextNode5clearEv(QSGTextNode *self) {
+  QSGNode *mark = cuteTakeSceneMark(self);
   self->clear();
+  if (mark) self->appendChildNode(mark);
 }
 
 //  void QSGTextNode::setViewport(const QRectF &viewport)

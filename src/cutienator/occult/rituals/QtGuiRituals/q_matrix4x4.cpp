@@ -2,7 +2,9 @@
 //  QtGui/qmatrix4x4.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 10. Kept as it is when the
 //  generator runs again. Also added by hand on 2026-11-25, rituals for
-//  functions the generator leaves out: 2.
+//  functions the generator leaves out: 2. And by hand on 2026-12-22, the
+//  instances of the two templates for 4 sizes more, QMatrix2x3, QMatrix2x4,
+//  QMatrix3x2 and QMatrix4x2: 8.
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_MATRIX4X4)
 #include <QtGui/qmatrix4x4.h>
@@ -812,6 +814,62 @@ extern "C" Q_DECL_EXPORT
 QGenericMatrix<4, 3, float> *ritual_ZNK10QMatrix4x415toGenericMatrixILi4ELi3EEE14QGenericMatrixIXT_EXT0_EfEv(
     const QMatrix4x4 *self) {
   return new QGenericMatrix<4, 3, float>(self->toGenericMatrix<4, 3>());
+}
+
+//  QMatrix4x4::QMatrix4x4<2, 3>(const QGenericMatrix<2, 3, float> &matrix)
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_ZN10QMatrix4x4C2ILi2ELi3EEERK14QGenericMatrixIXT_EXT0_EfE(
+    const QMatrix2x3 *matrix) {
+  return new QMatrix4x4(*matrix);
+}
+
+//  QGenericMatrix<2, 3, float> QMatrix4x4::toGenericMatrix<2, 3>() const
+extern "C" Q_DECL_EXPORT
+QMatrix2x3 *ritual_ZNK10QMatrix4x415toGenericMatrixILi2ELi3EEE14QGenericMatrixIXT_EXT0_EfEv(
+    const QMatrix4x4 *self) {
+  return new QMatrix2x3(self->toGenericMatrix<2, 3>());
+}
+
+//  QMatrix4x4::QMatrix4x4<2, 4>(const QGenericMatrix<2, 4, float> &matrix)
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_ZN10QMatrix4x4C2ILi2ELi4EEERK14QGenericMatrixIXT_EXT0_EfE(
+    const QMatrix2x4 *matrix) {
+  return new QMatrix4x4(*matrix);
+}
+
+//  QGenericMatrix<2, 4, float> QMatrix4x4::toGenericMatrix<2, 4>() const
+extern "C" Q_DECL_EXPORT
+QMatrix2x4 *ritual_ZNK10QMatrix4x415toGenericMatrixILi2ELi4EEE14QGenericMatrixIXT_EXT0_EfEv(
+    const QMatrix4x4 *self) {
+  return new QMatrix2x4(self->toGenericMatrix<2, 4>());
+}
+
+//  QMatrix4x4::QMatrix4x4<3, 2>(const QGenericMatrix<3, 2, float> &matrix)
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_ZN10QMatrix4x4C2ILi3ELi2EEERK14QGenericMatrixIXT_EXT0_EfE(
+    const QMatrix3x2 *matrix) {
+  return new QMatrix4x4(*matrix);
+}
+
+//  QGenericMatrix<3, 2, float> QMatrix4x4::toGenericMatrix<3, 2>() const
+extern "C" Q_DECL_EXPORT
+QMatrix3x2 *ritual_ZNK10QMatrix4x415toGenericMatrixILi3ELi2EEE14QGenericMatrixIXT_EXT0_EfEv(
+    const QMatrix4x4 *self) {
+  return new QMatrix3x2(self->toGenericMatrix<3, 2>());
+}
+
+//  QMatrix4x4::QMatrix4x4<4, 2>(const QGenericMatrix<4, 2, float> &matrix)
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_ZN10QMatrix4x4C2ILi4ELi2EEERK14QGenericMatrixIXT_EXT0_EfE(
+    const QMatrix4x2 *matrix) {
+  return new QMatrix4x4(*matrix);
+}
+
+//  QGenericMatrix<4, 2, float> QMatrix4x4::toGenericMatrix<4, 2>() const
+extern "C" Q_DECL_EXPORT
+QMatrix4x2 *ritual_ZNK10QMatrix4x415toGenericMatrixILi4ELi2EEE14QGenericMatrixIXT_EXT0_EfEv(
+    const QMatrix4x4 *self) {
+  return new QMatrix4x2(self->toGenericMatrix<4, 2>());
 }
 
 //  float &QMatrix4x4::operator()(int row, int column)

@@ -11,8 +11,8 @@ QObject binding of the Qt C++
 #  (the last on 2026-12-03), and 'bindableObjectName', written by hand on
 #  2026-12-04 and kept by hand, and 'setParent', 'deleteLater', written by
 #  hand on 2026-12-12, and '__getattr__', '__setattr__', '__made_by_qml__',
-#  written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-17, and 'tr', written by hand on 2026-12-22,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -135,7 +135,10 @@ class QObject(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, NoneType, int)
   def tr(s: Optional[str], c: Optional[str] = None, n: int = -1) -> str:
     """
-    Calls Qt's 'QString QObject::tr(const char *s, const char *c, int n)'.
+    Calls Qt's 'QString QObject::tr(const char *s, const char *c, int n)',
+    which looks for the text in the context 'QObject'. A class of a program
+    built on this one, or on another class of Qt, has a 'tr' of its own,
+    which looks in the context of the class first; see 'ProgramTr'.
 
     Qt's own words: https://doc.qt.io/qt-6/qobject.html#tr
 

@@ -5,7 +5,8 @@ QSurfaceDataItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qsurfacedataitem.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'QSurfaceDataRow', 'QSurfaceDataArray', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +15,8 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QVector3D
@@ -333,3 +335,33 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QSurfaceDataItem::createExtraData()
     self.uglySide.call('ritual_ZN16QSurfaceDataItem15createExtraDataEv')
+
+
+#  The lists of QSurfaceDataItem: 'QList<QSurfaceDataItem>', which
+#  'QList[QSurfaceDataItem]' gives, is a row, and 'QList<QSurfaceDataRow *>',
+#  which 'QList[QList[QSurfaceDataItem]]' gives, holds the addresses of rows.
+#  They are made here, so that there is one as soon as there can be a
+#  QSurfaceDataItem. Their rituals are written by hand in
+#  'q_list_of_data_rows.cpp'. Written by hand on 2026-12-22 (the ledger's
+#  P208).
+QSurfaceDataRow = QList.createSpecialization(
+    QSurfaceDataItem, 'value',
+    name='QSurfaceDataRow',
+    make='ritual_list_make_QSurfaceDataItem',
+    add='ritual_list_add_QSurfaceDataItem',
+    size='ritual_list_size_QSurfaceDataItem',
+    at='ritual_list_at_QSurfaceDataItem',
+    drop='ritual_list_drop_QSurfaceDataItem',
+)
+QSurfaceDataArray = QList.createSpecialization(
+    QSurfaceDataRow, 'address',
+    name='QSurfaceDataArray',
+    make='ritual_list_make_QList_QSurfaceDataItem_ptr',
+    add='ritual_list_add_QList_QSurfaceDataItem_ptr',
+    size='ritual_list_size_QList_QSurfaceDataItem_ptr',
+    at='ritual_list_at_QList_QSurfaceDataItem_ptr',
+    drop='ritual_list_drop_QList_QSurfaceDataItem_ptr',
+)
+#  A row Qt was handed is looked for in its proxy before each use; see
+#  'QSurfaceDataProxy.addRows'.
+type.__setattr__(QSurfaceDataRow, '__ugly_class__', SoughtUgly)

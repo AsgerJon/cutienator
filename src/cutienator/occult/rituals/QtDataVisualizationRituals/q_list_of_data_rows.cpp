@@ -5,16 +5,20 @@
 //  and the same of QSurfaceDataItem. ListExpert writes the rituals of a
 //  list only for a list a function of Qt takes or gives as a value, and
 //  the functions of this part take a row by its address alone. The
-//  cute classes of the four lists are completed by
-//  'QBarDataProxy._barDataKinds' and 'QSurfaceDataProxy._surfaceDataKinds'.
+//  cute classes of the four lists are completed by the class files of
+//  QBarDataItem and QSurfaceDataItem (since 2026-12-22, by hand, the
+//  ledger's P208; by those of their proxies before).
 //  A row crosses as a value does, by the address of its C++ list; an
 //  array holds the addresses of rows, as 'QList<QAction *>' does of
 //  actions, and Qt takes each row of an array handed to a proxy for its
-//  own.
+//  own. Added by hand on 2026-12-22 (the ledger's P215): the copies of a
+//  row and of the points of a scatter graph, and the look for a row of a
+//  proxy, at the end.
 #include <QtDataVisualization/qbardataproxy.h>
 #include <QtDataVisualization/qbardataitem.h>
 #include <QtDataVisualization/qsurfacedataproxy.h>
 #include <QtDataVisualization/qsurfacedataitem.h>
+#include <QtDataVisualization/qscatterdataproxy.h>
 #include <QtCore/qlist.h>
 
 //  QList<QBarDataItem>::QList()
@@ -188,4 +192,44 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QList_QSurfaceDataItem_ptr() {
   return new QMetaSequence(
       QMetaSequence::fromContainer<QList<QList<QSurfaceDataItem> *>>());
+}
+
+//  A copy of a row of bars, which Python owns: C++ shares the bars until one
+//  of the two is changed.
+extern "C" Q_DECL_EXPORT
+QBarDataRow *ritual_cute_bar_data_row_copy(const QBarDataRow *row) {
+  return new QBarDataRow(*row);
+}
+
+//  The same of a row of a surface.
+extern "C" Q_DECL_EXPORT
+QSurfaceDataRow *ritual_cute_surface_data_row_copy(
+    const QSurfaceDataRow *row) {
+  return new QSurfaceDataRow(*row);
+}
+
+//  The same of the points of a scatter graph.
+extern "C" Q_DECL_EXPORT
+QScatterDataArray *ritual_cute_scatter_data_array_copy(
+    const QScatterDataArray *points) {
+  return new QScatterDataArray(*points);
+}
+
+//  Says whether a row is among those of a proxy that is there: of a
+//  QBarDataProxy for 0, of a QSurfaceDataProxy for 1. Only the address of
+//  the row is looked at, as Qt may have removed it. The numbers are those of
+//  'SoughtUgly.__ways__'.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_data_row_is_there(
+    const void *proxy, const void *row, int way) {
+  if (way == 0) {
+    const QBarDataArray *rows =
+        static_cast<const QBarDataProxy *>(proxy)->array();
+    return rows && rows->contains(
+        const_cast<QBarDataRow *>(static_cast<const QBarDataRow *>(row)));
+  }
+  const QSurfaceDataArray *rows =
+      static_cast<const QSurfaceDataProxy *>(proxy)->array();
+  return rows && rows->contains(const_cast<QSurfaceDataRow *>(
+      static_cast<const QSurfaceDataRow *>(row)));
 }

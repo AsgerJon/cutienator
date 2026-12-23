@@ -43,10 +43,14 @@ typedef void (*CuteQVulkanWindowRendererCall6)(const void *, int *);
     defined(Q_QDOC)
 typedef void (*CuteQVulkanWindowRendererCall7)(const void *, int *);
 #endif
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtGui(const void *object);
 class CuteQVulkanWindowRenderer : public QVulkanWindowRenderer {
 public:
   using QVulkanWindowRenderer::QVulkanWindowRenderer;
   void *taken[8] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQVulkanWindowRenderer() override { cuteEndOfQtGui(this); }
 
   bool take(const char *key, void *call) {
 #if (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || \

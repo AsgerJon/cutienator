@@ -1,7 +1,8 @@
 {
   "about": [
-    "Written by hand on 2026-12-07, whole: the rituals of the cute class",
-    "QMatrix3x3, Qt's name for QGenericMatrix<3, 3, float>; see the",
+    "Written by hand on 2026-12-07, whole, and on 2026-12-22 the products",
+    "with a matrix of another size and the list: the rituals of the cute",
+    "class QMatrix3x3, Qt's name for QGenericMatrix<3, 3, float>; see the",
     "ritual file."
   ],
   "sigils": {
@@ -31,6 +32,12 @@
     "ritual_cute_matrix3x3_add": ["address", "address", "address"],
     "ritual_cute_matrix3x3_subtract": ["address", "address", "address"],
     "ritual_cute_matrix3x3_multiply": ["address", "address", "address"],
+    "ritual_cute_matrix3x3_times_matrix2x3": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_matrix3x3_times_matrix4x3": [
+      "address", "address", "address"
+    ],
     "ritual_cute_matrix3x3_negate": ["address", "address"],
     "ritual_cute_matrix3x3_factor_times": ["address", "float", "address"],
     "ritual_cute_matrix3x3_times_factor": ["address", "address", "float"],
@@ -39,6 +46,17 @@
       "nothing", "address", "address"
     ],
     "ritual_cute_matrix3x3_data": ["address", "address"],
-    "ritual_cute_matrix3x3_const_data": ["address", "address"]
+    "ritual_cute_matrix3x3_const_data": ["address", "address"],
+    "ritual_cute_matrix3x3_list_make": ["address"],
+    "ritual_cute_matrix3x3_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_matrix3x3_list_size": ["long long", "address"],
+    "ritual_cute_matrix3x3_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_matrix3x3_list_drop": ["nothing", "address"],
+    "ritual_cute_matrix3x3_list_meta_type": ["address"],
+    "ritual_cute_matrix3x3_list_meta_sequence": ["address"]
   }
 }

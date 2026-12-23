@@ -5,8 +5,10 @@ QLayout binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qlayout.h, Qt 6.12.0. Changes made here are lost, save
-#  'closestAcceptableSize', written by hand on 2026-12-16 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'closestAcceptableSize', written by hand on 2026-12-16, and 'itemAt',
+#  'takeAt', 'replaceWidget', written by hand on 2026-12-23, and
+#  '_foundItem', '_takenItem', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -577,7 +579,7 @@ class QLayout(QObject, QLayoutItem):
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
     address = self.uglySide.call('ritual_ZNK7QLayout6itemAtEi', index)
-    return QLayoutItem._cuteAt(address)
+    return self._foundItem(QLayoutItem._cuteAt(address))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -1118,6 +1120,30 @@ class QLayout(QObject, QLayoutItem):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _foundItem(self, item: Optional[QLayoutItem]) -> Optional[QLayoutItem]:
+    """
+    Gives an item Qt handed out of this layout. Nearly every one tells of its
+    end; see 'QLayoutItem._startStanding'. One of a class Qt keeps to itself,
+    as in the layout of a QMainWindow, does not: it is looked for here before
+    each use; see 'SoughtUgly'. Written by hand on 2026-12-23 (the ledger's
+    P223).
+    """
+    if item is not None:
+      ugly = item._halfOn(QLayoutItem).uglySide
+      if not ugly.isWatched():
+        ugly.reachFrom(self, 'layout item')
+    return item
+
+  @staticmethod
+  def _takenItem(item: Optional[QLayoutItem]) -> Optional[QLayoutItem]:
+    """Gives an item Qt took out of a layout and handed to the caller, which
+    is looked for there no more; see '_foundItem'."""
+    if item is not None:
+      ugly = item._halfOn(QLayoutItem).uglySide
+      if not ugly.isWatched():
+        ugly.stopSeeking('layout item')
+    return item
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1297,6 +1323,7 @@ class QLayout(QObject, QLayoutItem):
         'ritual_ZN7QLayout10removeItemEP11QLayoutItem',
         self._addressOf(item, 'QLayoutItem'),
     )
+    self._takenItem(item)
 
   @overload(int)
   @AbstractCute
@@ -1337,7 +1364,7 @@ class QLayout(QObject, QLayoutItem):
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
     address = self.uglySide.call('ritual_ZN7QLayout6takeAtEi', index)
-    return QLayoutItem._cuteAt(address)
+    return self._takenItem(QLayoutItem._cuteAt(address))
 
   @overload(QWidget, QWidget)
   @overload(QWidget, NoneType)
@@ -1394,7 +1421,7 @@ class QLayout(QObject, QLayoutItem):
     address = self.uglySide.call(
         ritual, self._addressOf(from_), self._addressOf(to), options.value,
     )
-    return QLayoutItem._cuteAt(address)
+    return self._takenItem(QLayoutItem._cuteAt(address))
 
   def layout(self) -> Optional[QLayout]:
     """

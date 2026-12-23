@@ -1,0 +1,63 @@
+{
+  "about": [
+    "Written by hand on 2026-12-22, whole: the rituals of the cute class",
+    "QMatrix3x2, Qt's name for QGenericMatrix<3, 2, float>; see the",
+    "ritual file."
+  ],
+  "sigils": {
+    "ritual_cute_matrix3x2_new": ["address"],
+    "ritual_cute_matrix3x2_new_initialization": ["address", "int"],
+    "ritual_cute_matrix3x2_new_values": ["address", "address"],
+    "ritual_cute_matrix3x2_copy": ["address", "address"],
+    "ritual_cute_matrix3x2_delete": ["nothing", "address"],
+    "ritual_cute_matrix3x2_at": ["float", "address", "int", "int"],
+    "ritual_cute_matrix3x2_set_at": [
+      "nothing", "address", "int", "int", "float"
+    ],
+    "ritual_cute_matrix3x2_is_identity": ["bool", "address"],
+    "ritual_cute_matrix3x2_set_to_identity": ["nothing", "address"],
+    "ritual_cute_matrix3x2_fill": ["nothing", "address", "float"],
+    "ritual_cute_matrix3x2_transposed": ["address", "address"],
+    "ritual_cute_matrix3x2_add_assign": ["nothing", "address", "address"],
+    "ritual_cute_matrix3x2_subtract_assign": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_matrix3x2_multiply_assign": [
+      "nothing", "address", "float"
+    ],
+    "ritual_cute_matrix3x2_divide_assign": ["nothing", "address", "float"],
+    "ritual_cute_matrix3x2_equal": ["bool", "address", "address"],
+    "ritual_cute_matrix3x2_not_equal": ["bool", "address", "address"],
+    "ritual_cute_matrix3x2_add": ["address", "address", "address"],
+    "ritual_cute_matrix3x2_subtract": ["address", "address", "address"],
+    "ritual_cute_matrix3x2_times_matrix2x3": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_matrix3x2_times_matrix3x3": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_matrix3x2_times_matrix4x3": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_matrix3x2_negate": ["address", "address"],
+    "ritual_cute_matrix3x2_factor_times": ["address", "float", "address"],
+    "ritual_cute_matrix3x2_times_factor": ["address", "address", "float"],
+    "ritual_cute_matrix3x2_divide": ["address", "address", "float"],
+    "ritual_cute_matrix3x2_copy_data_to": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_matrix3x2_data": ["address", "address"],
+    "ritual_cute_matrix3x2_const_data": ["address", "address"],
+    "ritual_cute_matrix3x2_list_make": ["address"],
+    "ritual_cute_matrix3x2_list_add": [
+      "nothing", "address", "address"
+    ],
+    "ritual_cute_matrix3x2_list_size": ["long long", "address"],
+    "ritual_cute_matrix3x2_list_at": [
+      "address", "address", "long long"
+    ],
+    "ritual_cute_matrix3x2_list_drop": ["nothing", "address"],
+    "ritual_cute_matrix3x2_list_meta_type": ["address"],
+    "ritual_cute_matrix3x2_list_meta_sequence": ["address"]
+  }
+}

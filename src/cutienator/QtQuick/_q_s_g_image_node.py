@@ -4,7 +4,9 @@ QSGImageNode binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgimagenode.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgimagenode.h, Qt 6.12.0. Changes made here are lost, save
+#  'rebuildGeometry', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -98,14 +100,8 @@ class QSGImageNode(QSGGeometryNode):
   @overload(
       QSGGeometry, NoneType, QRectF, QRectF, TextureCoordinatesTransformMode,
   )
-  @overload(
-      NoneType, QSGTexture, QRectF, QRectF, TextureCoordinatesTransformMode,
-  )
-  @overload(
-      NoneType, NoneType, QRectF, QRectF, TextureCoordinatesTransformMode,
-  )
   def rebuildGeometry(
-      g: Optional[QSGGeometry],
+      g: QSGGeometry,
       texture: Optional[QSGTexture],
       rect: QRectF,
       sourceRect: QRectF,
@@ -121,13 +117,13 @@ class QSGImageNode(QSGGeometryNode):
     Parameters
     ----------
 
-    g : Optional[QSGGeometry]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    g : QSGGeometry
+      Passed on as the address of its C++ object, which stays Python's own:
+      Qt writes its first four vertices and lets go of it.
 
     texture : Optional[QSGTexture]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object, and nothing is written.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
@@ -139,7 +135,17 @@ class QSGImageNode(QSGGeometryNode):
 
     texCoordMode : TextureCoordinatesTransformMode
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      The vertices are not of the form of
+      'QSGGeometry.defaultAttributes_TexturedPoint2D', or there are fewer
+      than four: Qt looks at neither.
     """
+    g._cuteLookAtForm(
+        'TexturedPoint2D', 'QSGImageNode::rebuildGeometry', 4)
     #  void QSGImageNode::rebuildGeometry(QSGGeometry *g, QSGTexture
     #      *texture, const QRectF &rect, QRectF sourceRect,
     #      TextureCoordinatesTransformMode texCoordMode)
@@ -147,7 +153,7 @@ class QSGImageNode(QSGGeometryNode):
         'QtQuick',
         'ritual_ZN12QSGImageNode15rebuildGeometryEP11QSGGeometryP10QSGTextu'
         'reRK6QRectFS4_6QFlagsINS_31TextureCoordinatesTransformFlagEE',
-        CuteMixin._addressOf(g), CuteMixin._addressOf(texture),
+        CuteMixin._lentAddressOf(g), CuteMixin._addressOf(texture),
         CuteMixin._valueOf(rect), CuteMixin._valueOf(sourceRect),
         texCoordMode.value,
     )

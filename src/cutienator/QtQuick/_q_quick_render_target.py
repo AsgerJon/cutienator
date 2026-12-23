@@ -7,8 +7,8 @@ QQuickRenderTarget binding of the Qt C++
 #  QtQuick/qquickrendertarget.h, Qt 6.12.0. Changes made here are lost, save
 #  '_fitVulkanHandle', '_fitVulkanInt', 'fromVulkanImage', written by hand on
 #  2026-12-06, and 'depthTexture', 'setDepthTexture', 'fromRhiRenderTarget',
-#  written by hand on 2026-12-14, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-14, and '__init__', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -612,14 +612,14 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRhiTexture]
-      The cute QRhiTexture standing for the texture 'setDepthTexture' was
-      given, or None where it was given none.
+      The very cute QRhiTexture 'setDepthTexture' was given, or None where it
+      was given none.
     """
     #  QRhiTexture *QQuickRenderTarget::depthTexture() const
     address = self.uglySide.call(
         'ritual_cute_quick_render_target_depth_texture')
     from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
+    return self._giveHanded('depthTexture', QRhiTexture, address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -687,6 +687,7 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
         'ritual_cute_quick_render_target_set_depth_texture',
         self._addressOf(texture),
     )
+    self._noteHanded(depthTexture=texture)
 
   @staticmethod
   def _fitVulkanHandle(image: int) -> int:
@@ -854,6 +855,7 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
     self._getUglySide()
+    self.__handed_in__ = other.__handed_in__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

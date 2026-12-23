@@ -4,7 +4,10 @@ QSGGeometryNode binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgnode.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgnode.h, Qt 6.12.0. Changes made here are lost, save 'material',
+#  'opaqueMaterial', 'activeMaterial', written by hand on 2026-12-22, and
+#  'setMaterial', 'setOpaqueMaterial', '_partsOwned', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -12,11 +15,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
-from ..occult import Rituals
-from . import QSGBasicGeometryNode
+from ..occult import Rituals, SceneUgly
+from . import QSGBasicGeometryNode, QSGNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional, Tuple
 
   from . import QSGMaterial
 else:
@@ -111,12 +114,13 @@ class QSGGeometryNode(QSGBasicGeometryNode):
 
     Optional[QSGMaterial]
       The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      no object, and for a node of Qt's renderer in software, which has no
+      material.
     """
     #  QSGMaterial *QSGGeometryNode::material() const
     address = self.uglySide.call('ritual_ZNK15QSGGeometryNode8materialEv')
     from . import QSGMaterial
-    return QSGMaterial._cuteAt(address)
+    return SceneUgly.reached(QSGMaterial, address, self, 'material')
 
   def opaqueMaterial(self) -> Optional[QSGMaterial]:
     """
@@ -130,14 +134,15 @@ class QSGGeometryNode(QSGBasicGeometryNode):
 
     Optional[QSGMaterial]
       The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      no object, and for a node of Qt's renderer in software, which has no
+      material.
     """
     #  QSGMaterial *QSGGeometryNode::opaqueMaterial() const
     address = self.uglySide.call(
         'ritual_ZNK15QSGGeometryNode14opaqueMaterialEv',
     )
     from . import QSGMaterial
-    return QSGMaterial._cuteAt(address)
+    return SceneUgly.reached(QSGMaterial, address, self, 'material')
 
   def activeMaterial(self) -> Optional[QSGMaterial]:
     """
@@ -151,14 +156,15 @@ class QSGGeometryNode(QSGBasicGeometryNode):
 
     Optional[QSGMaterial]
       The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      no object, and for a node of Qt's renderer in software, which has no
+      material.
     """
     #  QSGMaterial *QSGGeometryNode::activeMaterial() const
     address = self.uglySide.call(
         'ritual_ZNK15QSGGeometryNode14activeMaterialEv',
     )
     from . import QSGMaterial
-    return QSGMaterial._cuteAt(address)
+    return SceneUgly.reached(QSGMaterial, address, self, 'material')
 
   def renderOrder(self) -> int:
     """
@@ -193,6 +199,13 @@ class QSGGeometryNode(QSGBasicGeometryNode):
 
     Qt's own words: https://doc.qt.io/qt-6/qsggeometrynode.html#setMaterial
 
+    Raises
+    ------
+
+    ValueError
+      The node owns this material, as 'OwnsMaterial' says, and it is
+      owned already, or a part of a node Qt made; see 'SceneUgly.noteOwner'.
+
     Parameters
     ----------
 
@@ -200,6 +213,8 @@ class QSGGeometryNode(QSGBasicGeometryNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._noteGiven(
+        material, QSGNode.Flag.OwnsMaterial, 'material')
     #  void QSGGeometryNode::setMaterial(QSGMaterial *material)
     self.uglySide.call(
         'ritual_ZN15QSGGeometryNode11setMaterialEP11QSGMaterial',
@@ -216,6 +231,13 @@ class QSGGeometryNode(QSGBasicGeometryNode):
     Qt's own words:
     https://doc.qt.io/qt-6/qsggeometrynode.html#setOpaqueMaterial
 
+    Raises
+    ------
+
+    ValueError
+      The node owns this material, as 'OwnsOpaqueMaterial' says, and it is
+      owned already, or a part of a node Qt made; see 'SceneUgly.noteOwner'.
+
     Parameters
     ----------
 
@@ -223,6 +245,8 @@ class QSGGeometryNode(QSGBasicGeometryNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._noteGiven(
+        material, QSGNode.Flag.OwnsOpaqueMaterial, 'opaque material')
     #  void QSGGeometryNode::setOpaqueMaterial(QSGMaterial *material)
     self.uglySide.call(
         'ritual_ZN15QSGGeometryNode17setOpaqueMaterialEP11QSGMaterial',
@@ -294,6 +318,19 @@ class QSGGeometryNode(QSGBasicGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _partsOwned(self) -> Tuple[Tuple[Any, Optional[int], str], ...]:
+    """As that of QSGBasicGeometryNode, with the two materials. Written by
+    hand on 2026-12-22 (the ledger's P215)."""
+    call, flag = self.uglySide.call, QSGNode.Flag
+    return (
+        *QSGBasicGeometryNode._partsOwned(self),
+        (flag.OwnsMaterial, call('ritual_ZNK15QSGGeometryNode8materialEv'),
+         'material'),
+        (flag.OwnsOpaqueMaterial,
+         call('ritual_ZNK15QSGGeometryNode14opaqueMaterialEv'),
+         'opaque material'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

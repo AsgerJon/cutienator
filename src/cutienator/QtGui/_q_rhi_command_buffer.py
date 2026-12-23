@@ -323,7 +323,13 @@ class QRhiCommandBuffer(QRhiResource):
 
     ValueError
       An offset is below 0.
+
+    RuntimeError
+      A buffer, a texture or a sampler 'srb' binds was removed: Qt reads each
+      without looking.
     """
+    if srb is not None:
+      srb._lookAtHanded()
     bindings, offsets = [], []
     for pair in dynamicOffsets or ():
       if not isinstance(pair, (tuple, list)) or len(pair) != 2:
@@ -435,7 +441,7 @@ class QRhiCommandBuffer(QRhiResource):
         'ritual_cute_rhi_command_buffer_set_vertex_input',
         startBinding, len(addresses), ctypes.addressof(bufferArray),
         ctypes.addressof(offsetArray), self._addressOf(indexBuf),
-        indexOffset, indexFormat.value,
+        indexOffset, self._namedNumber('indexFormat', indexFormat),
     )
 
   @overload(QRhiViewport)
@@ -510,7 +516,9 @@ class QRhiCommandBuffer(QRhiResource):
     """
     Refuses a batch that reads back what a window shows where this command
     buffer draws into none. Qt then reads the swap chain of the frame
-    without looking whether the frame has one, which ends the program.
+    without looking whether the frame has one, which ends the program. And
+    one that names a texture or a buffer that is gone, or that has nothing on
+    the graphics card; see 'QRhiResourceUpdateBatch._checkUsed'.
 
     Raises
     ------
@@ -520,7 +528,10 @@ class QRhiCommandBuffer(QRhiResource):
       was not given by 'QRhiSwapChain.currentFrameCommandBuffer()', or no
       frame is under way. Nothing reaches C++ then.
     """
-    if batch is None or not batch.__reads_swap_chain__:
+    if batch is None:
+      return
+    batch._checkUsed()
+    if not batch.__reads_swap_chain__:
       return
     swapChain = self.__kept_swap_chain__
     if swapChain is not None and swapChain.rhi().isRecordingFrame():
@@ -602,17 +613,25 @@ class QRhiCommandBuffer(QRhiResource):
     flags : BeginPassFlags
       Passed on as its number. May be left out, as in Qt: it is then
       BeginPassFlags().
+
+    Raises
+    ------
+
+    RuntimeError
+      What 'rt' draws into, or its descriptor, was removed: Qt reads each
+      without looking.
     """
     #  void QRhiCommandBuffer::beginPass(QRhiRenderTarget *rt, const QColor
     #      &colorClearValue, const QRhiDepthStencilClearValue
     #      &depthStencilClearValue, QRhiResourceUpdateBatch
     #      *resourceUpdates, BeginPassFlags flags)
     self._checkRunnable(resourceUpdates)
+    rt._lookAtHanded()
     self.uglySide.call(
         'ritual_cute_rhi_command_buffer_begin_pass',
         self._addressOf(rt), self._valueOf(colorClearValue),
         self._valueOf(depthStencilClearValue),
-        self._addressOf(resourceUpdates), flags.value,
+        self._addressOf(resourceUpdates), self._namedNumber('flags', flags),
     )
 
   @overload()
@@ -822,7 +841,7 @@ class QRhiCommandBuffer(QRhiResource):
     self._checkRunnable(resourceUpdates)
     self.uglySide.call(
         'ritual_cute_rhi_command_buffer_begin_compute_pass',
-        self._addressOf(resourceUpdates), flags.value,
+        self._addressOf(resourceUpdates), self._namedNumber('flags', flags),
     )
 
   @overload()

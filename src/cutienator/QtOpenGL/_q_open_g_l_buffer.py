@@ -5,7 +5,8 @@ QOpenGLBuffer binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpenGL/qopenglbuffer.h, Qt 6.12.0. Changes made here are lost, save
-#  'read', 'write', 'allocate', written by hand on 2026-12-18 and kept by
+#  'read', 'write', 'allocate', written by hand on 2026-12-18, and
+#  '__ugly_class__', '__doc__', written by hand on 2026-12-22, and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -65,6 +66,10 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
+  - 'read' raises 'RuntimeError' where 'create' has not given True yet, and
+    so does what calls OpenGL where no QOpenGLContext is current on this
+    thread: Qt does not look at either. What Qt looks at itself does nothing
+    or gives False, as in C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
@@ -140,6 +145,10 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLBuffer'
+
+  #  What stands for its C++ object looks whether OpenGL can be called
+  #  before a function of Qt that does not; see 'GlUgly'.
+  __ugly_class__ = GlUgly
 
   #  Qt's '~QOpenGLBuffer()'. Naming it makes this a value class: Python owns
   #  every C++ QOpenGLBuffer behind a cute one, and removes it by this

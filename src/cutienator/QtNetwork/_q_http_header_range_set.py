@@ -5,8 +5,9 @@ QHttpHeaderRangeSet binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qhttpheaders.h, Qt 6.12.0. Changes made here are lost, save
-#  'ranges', 'setRanges', written by hand on 2026-12-06 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'ranges', 'setRanges', written by hand on 2026-12-06, and '__init__',
+#  '__implicit_from__', 'setRanges', '__doc__', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -43,7 +44,7 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHttpHeaderRangeSet that has a ritual and that
   Python can call so far, 6 names in all: 'swap', '__rlshift__', '__eq__',
-  '__ne__', 'ranges', 'setRanges'. It can be made from Python, in 2 ways; see
+  '__ne__', 'ranges', 'setRanges'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -52,11 +53,9 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpHeaderRangeSet::QHttpHeaderRangeSet(QHttpHeaderRangeSet
     &&a0)': takes a type Python has no way to hand over yet.
   - Qt's 'QHttpHeaderRangeSet::QHttpHeaderRangeSet(QSpan<const
-    QHttpHeaderRangeSpec> r)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QHttpHeaderRangeSet::QHttpHeaderRangeSet(std::
-    initializer_list<QHttpHeaderRangeSpec> r)': takes a type Python has no
-    way to hand over yet.
+    QHttpHeaderRangeSpec> r)' and 'QHttpHeaderRangeSet::QHttpHeaderRangeSet(
+    std::initializer_list<QHttpHeaderRangeSpec> r)': the form taking a list
+    or a tuple of Python calls 'setRanges' in their place.
   - Qt's 'QHttpHeaderRangeSet &QHttpHeaderRangeSet::operator=(const
     QHttpHeaderRangeSet &other)': assignment: Python binds a name and has no
     operator for it.
@@ -71,7 +70,7 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   --------------
 
   - The C++ QHttpHeaderRangeSet is created at the first use, not by
-    'QHttpHeaderRangeSet(...)'.
+    'QHttpHeaderRangeSet(...)', and at once where it is handed ranges.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -83,7 +82,9 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
     hand, on rituals written by hand: the span is a list of Python of
     copies of the ranges when given, and any iterable of
     QHttpHeaderRangeSpec objects when taken, as 'ranges.setRanges([first,
-    second])'.
+    second])'. A tuple of a start and an end is one, as '{0, 499}' in C++.
+  - A list or a tuple of ranges is taken wherever a QHttpHeaderRangeSet is,
+    as in C++: 'headers.setRangeValues([(0, 499), (500, None)])'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +103,11 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   #  Python owns every C++ QHttpHeaderRangeSet behind a cute one, and removes
   #  it by this ritual.
   __delete_ritual__ = 'ritual_ZN19QHttpHeaderRangeSetD1Ev'
+
+  #  What C++ makes a QHttpHeaderRangeSet of, unasked, where one is taken:
+  #  Qt marks its constructors of a span and of a list in braces
+  #  'Q_IMPLICIT'.
+  __implicit_from__ = ('list', 'tuple')
 
   #  Fallback Variables
 
@@ -261,6 +267,37 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN19QHttpHeaderRangeSetC1Ev',
     ))
 
+  @overload(list)
+  @overload(tuple)
+  def __init__(self, r: Iterable[QHttpHeaderRangeSpec]) -> None:
+    """
+    Makes a set of ranges, as Qt's
+    'QHttpHeaderRangeSet::QHttpHeaderRangeSet(QSpan<const
+    QHttpHeaderRangeSpec> r)' does: 'QHttpHeaderRangeSet([(0, 499), (500,
+    None)])'. Written by hand: an empty set, and then 'setRanges'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpheaderrangeset.html#QHttpHeaderRangeSet-3
+
+    Parameters
+    ----------
+
+    r : Iterable[QHttpHeaderRangeSpec]
+      The ranges, as 'setRanges' takes them.
+
+    Raises
+    ------
+
+    TypeException
+      'r' holds something that is no range.
+    """
+    #  QHttpHeaderRangeSet::QHttpHeaderRangeSet(QSpan<const
+    #      QHttpHeaderRangeSpec> r)
+    self._noteCreation(QHttpHeaderRangeSet, lambda: Rituals.callFrom(
+        'QtNetwork', 'ritual_ZN19QHttpHeaderRangeSetC1Ev',
+    ))
+    QHttpHeaderRangeSet.setRanges(self, r)
+
   @overload(THIS)
   def __init__(self, other: QHttpHeaderRangeSet) -> None:
     """
@@ -371,7 +408,8 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
 
     r : Iterable[QHttpHeaderRangeSpec]
       A list, a tuple, a generator or any other iterable of Python, holding
-      QHttpHeaderRangeSpec objects and nothing else. An empty one leaves
+      QHttpHeaderRangeSpec objects and nothing else, save that a tuple of
+      two is made one, as '(0, 499)' or '(500, None)'. An empty one leaves
       the set without ranges.
 
     Raises
@@ -392,7 +430,10 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
       iterator = iter(r)
     except TypeError as typeError:
       raise TypeException('r', r, IterableType) from typeError
-    items = [*iterator]
+    items = [
+        QHttpHeaderRangeSpec(*item)
+        if type(item) is tuple and len(item) == 2 else item
+        for item in iterator]
     for index, item in enumerate(items):
       if not isinstance(item, QHttpHeaderRangeSpec):
         raise TypeException('r[%d]' % index, item, QHttpHeaderRangeSpec)

@@ -5,8 +5,9 @@ QPermission binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qpermissions.h, Qt 6.12.0. Changes made here are lost, save
-#  'value', written by hand on 2026-12-06 and again on 2026-12-08, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  'value', written by hand on 2026-12-06 and again on 2026-12-08, and
+#  '__init__', '__implicit_from__', '__doc__', written by hand on 2026-12-22,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,13 +24,21 @@ from . import Qt
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
-  from . import QDebug, QMetaType
+  from . import QBluetoothPermission, QCalendarPermission
+  from . import QCameraPermission, QContactsPermission, QDebug
+  from . import QLocationPermission, QMetaType, QMicrophonePermission
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QBluetoothPermission = WAIT['QBluetoothPermission']
+  QCalendarPermission = WAIT['QCalendarPermission']
+  QCameraPermission = WAIT['QCameraPermission']
+  QContactsPermission = WAIT['QContactsPermission']
   QDebug = WAIT['QDebug']
+  QLocationPermission = WAIT['QLocationPermission']
   QMetaType = WAIT['QMetaType']
+  QMicrophonePermission = WAIT['QMicrophonePermission']
 
 
 class QPermission(CuteMixin, metaclass=MetaCute):
@@ -45,8 +54,9 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPermission that has a ritual and that Python can
-  call so far, 3 names in all: 'status', 'type', '__rlshift__'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  call so far, 4 names in all: 'status', 'type', '__rlshift__', 'value'. It
+  can be made from Python, in 8 ways, one of them for each permission class
+  of Qt; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,16 +64,11 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPermission::~QPermission()': the destructor: Python removes its
     C++ QPermission by it, and has no other use for it.
 
-  What has no ritual
-  ------------------
-
-  2 of the 9 functions Qt declares: 2 a template.
-
   What to expect
   --------------
 
   - The C++ QPermission is created at the first use, not by
-    'QPermission(...)'.
+    'QPermission(...)', and at once where it is handed a permission.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
@@ -74,6 +79,8 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   - Qt's templates choosing a type at the call, 'value', are written by hand:
     the type is an argument, as 'value<QCameraPermission>()' is
     'value(QCameraPermission)'.
+  - One of Qt's permission classes is taken wherever a QPermission is, as in
+    C++: 'app.checkPermission(QCameraPermission())'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,6 +98,13 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   #  Qt's '~QPermission()'. Naming it makes this a value class: Python owns
   #  every C++ QPermission behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QPermissionD1Ev'
+
+  #  What C++ makes a QPermission of, unasked, where a QPermission is taken:
+  #  Qt's constructor for each permission class is not 'explicit'.
+  __implicit_from__ = (
+      'QBluetoothPermission', 'QCalendarPermission', 'QCameraPermission',
+      'QContactsPermission', 'QLocationPermission',
+      'QMicrophonePermission')
 
   #  Fallback Variables
 
@@ -235,6 +249,36 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     #  QPermission::QPermission(const QPermission &other)
     self._noteCreation(QPermission, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QPermissionC1ERKS_', self._valueOf(other),
+    ))
+    self._getUglySide()
+
+  @overload(QBluetoothPermission)
+  @overload(QCalendarPermission)
+  @overload(QCameraPermission)
+  @overload(QContactsPermission)
+  @overload(QLocationPermission)
+  @overload(QMicrophonePermission)
+  def __init__(self, t: Any) -> None:
+    """
+    Calls Qt's 'QPermission::QPermission(const T &t)' at once, as C++ does: a
+    template with one ritual for each permission class of Qt, whose object it
+    copies as it is now. 'value' gives it back. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpermission.html#QPermission-1
+
+    Parameters
+    ----------
+
+    t : Any
+      An object of one of Qt's permission classes, passed on as a value: Qt
+      reads the C++ object, which stays Python's own.
+    """
+    #  QPermission::QPermission<QCameraPermission>(const QCameraPermission
+    #      &t), and its likes
+    name = t.__qt_class__
+    ritual = 'ritual_ZN11QPermissionC1I%d%sLb1EERKT_' % (len(name), name)
+    self._noteCreation(QPermission, lambda: Rituals.callFrom(
+        'QtCore', ritual, self._valueOf(t),
     ))
     self._getUglySide()
 

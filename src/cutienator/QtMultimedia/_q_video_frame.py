@@ -4,7 +4,9 @@ QVideoFrame binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qvideoframe.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qvideoframe.h, Qt 6.12.0. Changes made here are lost, save
+#  'bits', '_placeOf', 'map', 'unmap', '__mapped_times__', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +17,8 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteFlags, CuteNum, LentMemory, MetaCute
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from . import QtVideo, QVideoFrameFormat
@@ -429,6 +432,10 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  How many times each frame is mapped that is so more than once, by where
+  #  its bytes begin: copies of a frame share them. By hand on 2026-12-23
+  #  (the ledger's P226).
+  __mapped_times__ = dict()
 
   #  Public Variables
 
@@ -602,9 +609,12 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(int)
-  def bits(self, plane: int) -> Optional[int]:
+  def bits(self, plane: int) -> Optional[memoryview]:
     """
-    Calls Qt's 'const uchar *QVideoFrame::bits(int plane) const'.
+    Calls Qt's 'const uchar *QVideoFrame::bits(int plane) const', and gives
+    the 'mappedBytes(plane)' bytes there, between 'map' and 'unmap', which
+    releases the view; see 'LentMemory'. Written by hand on 2026-12-23 (the
+    ledger's P226): it gave their address, a number.
 
     Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#bits
 
@@ -617,11 +627,21 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const uchar *', as a number; None when Qt
-      gave back no address.
+    Optional[memoryview]
+      The bytes, to write too where the frame was mapped so. None where it is
+      not mapped, or has no such plane.
     """
     #  const uchar *QVideoFrame::bits(int plane) const
+    #  A copy holds the frame for the view: this object may be given another
+    #  by 'swap'.
+    return LentMemory.lend(
+        QVideoFrame(self), self._placeOf(plane),
+        QVideoFrame.mappedBytes(self, plane),
+        QVideoFrame.isWritable(self))
+
+  def _placeOf(self, plane: int) -> Optional[int]:
+    """Gives where the bytes of a plane begin, None where there are none.
+    Written by hand on 2026-12-23, for 'bits'."""
     return self.uglySide.call('ritual_ZNK11QVideoFrame4bitsEi', plane)
 
   @overload(int)
@@ -1177,9 +1197,15 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QVideoFrame::map(QVideoFrame::MapMode mode)
-    return self.uglySide.call(
+    before = QVideoFrame.isMapped(self)
+    mapped = self.uglySide.call(
         'ritual_ZN11QVideoFrame3mapENS_7MapModeE', mode.value,
     )
+    if mapped:
+      #  'unmap' ends what was given of the bytes only with the last one.
+      times, place = QVideoFrame.__mapped_times__, self._placeOf(0)
+      times[place] = times.get(place, 1) + 1 if before else 1
+    return mapped
 
   def unmap(self) -> None:
     """
@@ -1188,6 +1214,14 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qvideoframe.html#unmap
     """
     #  void QVideoFrame::unmap()
+    place, times = self._placeOf(0), QVideoFrame.__mapped_times__
+    left = times.pop(place, 1) - 1
+    if left > 0 and place is not None:
+      #  Mapped more than once: Qt keeps the memory until the last 'unmap'.
+      times[place] = left
+    else:
+      LentMemory.end(*(
+          self._placeOf(k) for k in range(QVideoFrame.planeCount(self))))
     self.uglySide.call('ritual_ZN11QVideoFrame5unmapEv')
 
   @overload(QPainter, QRectF, PaintOptions)

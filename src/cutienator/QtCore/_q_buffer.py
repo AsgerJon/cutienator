@@ -6,7 +6,8 @@ QBuffer binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qbuffer.h, Qt 6.12.0. Changes made here are lost, save 'setBuffer',
 #  written by hand on 2026-12-15, and 'readData', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and 'readData', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -521,9 +522,9 @@ class QBuffer(QIODevice):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -537,7 +538,7 @@ class QBuffer(QIODevice):
     """
     #  qint64 QBuffer::readData(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QBuffer::readData')
+    self._memoryHolds(data, maxlen, 1, 'QBuffer::readData', address=False)
     ritual = 'ritual_ZN7QBuffer8readDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QBuffer8readDataEPcx'

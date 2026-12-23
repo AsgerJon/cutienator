@@ -5,7 +5,8 @@ QMetaEnum binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost, save
-#  'fromType', written by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'fromType', written by hand on 2026-12-06, and 'fromType', written by hand
+#  on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -564,7 +565,8 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     As in C++, it is found in the meta-object of the class or namespace
     Qt writes the enum in ('QMetaObject.staticMetaObject'), by its name:
     the name of the enum, or for flags also that of their combinations,
-    as 'Alignment'.
+    as 'Alignment'. One written in a class of a program built on QObject
+    is found in the method list made for that class (the ledger's P210).
 
     Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#fromType
 
@@ -573,7 +575,7 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
 
     cls : type
       The cute enum or flags, as 'Qt.AlignmentFlag' or
-      'QLocale.Language'.
+      'QLocale.Language', or one of a class of a program, as 'Item.Kind'.
 
     Returns
     -------
@@ -587,13 +589,23 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
     TypeError
       The class is no enum of Qt, or Qt declares it without 'Q_ENUM' or
       'Q_FLAG', so its meta-object does not know it: C++ refuses
-      'fromType' of it when compiling.
+      'fromType' of it when compiling. Or it is one of the program that no
+      method list holds.
     """
     import sys
-    from ..cute import CuteFlags, CuteNum
+    from ..cute import CuteFlags, CuteNum, Signal
     from . import QMetaObject
     if not issubclass(cls, (CuteNum, CuteFlags)):
       raise TypeException('cls', cls, CuteNum, CuteFlags)
+    held = Signal.findEnumeratingList(cls)
+    if held is not None:
+      return QMetaObject._cuteAt(held).enumerator(
+          QMetaObject._cuteAt(held).indexOfEnumerator(cls.__name__))
+    if CuteMixin._findPartOf(cls) is None:
+      infoSpec = """No method list holds '%s': it is written in no class
+      of the program built on QObject, or has a member that is no whole
+      number of 64 bits."""
+      raise TypeError(' '.join((infoSpec % cls.__qualname__).split()))
     owner = sys.modules[cls.__module__]
     if cls.getSpaceName():
       #  An enum of a namespace has a file of its own in the package of

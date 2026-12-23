@@ -134,7 +134,8 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
   def setFlags(self, f: Flags) -> None:
     """Calls Qt's 'void QShaderVersion::setFlags(Flags f)'."""
     #  void QShaderVersion::setFlags(Flags f)
-    self.uglySide.call('ritual_cute_shader_version_set_flags', f.value)
+    self.uglySide.call(
+        'ritual_cute_shader_version_set_flags', self._namedNumber('f', f))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,8 +257,9 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
       flags.
     """
     #  QShaderVersion::QShaderVersion(int v, Flags f)
+    number = self._namedNumber('f', f)
     self._noteCreation(QShaderVersion, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_cute_shader_version_new_of', v, f.value,
+        'QtGui', 'ritual_cute_shader_version_new_of', v, number,
     ))
 
   @overload(THIS)

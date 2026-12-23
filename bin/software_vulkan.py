@@ -6,7 +6,8 @@ display and no graphics card, for a trial of what cutienator has of it.
 
 It needs Mesa's Vulkan for the processor, which Arch calls
 'vulkan-swrast', the compiler 'clang++', Qt's headers and those of Vulkan;
-where the latter lie in a folder of their own, CPLUS_INCLUDE_PATH names it.
+where the latter lie in a folder of their own, CPLUS_INCLUDE_PATH names it,
+and where Mesa's driver does, VK_DRIVER_FILES names its '.json' file.
 
 Qt's platform for a machine with no display, 'offscreen', has no Vulkan of
 its own. 'dev_tooling/software_vulkan.cpp' gives it one: it is built into
@@ -37,8 +38,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(ROOT, 'bin', 'dev_tooling', 'software_vulkan.cpp')
 TARGET = os.path.join(ROOT, 'tmp', 'software_vulkan')
-#  What tells Vulkan of Mesa's driver for the processor.
-DRIVER = '/usr/share/vulkan/icd.d/lvp_icd.json'
+#  What tells Vulkan of Mesa's driver for the processor: the file Vulkan's
+#  own variable names, for a driver in a folder of its own, or Arch's.
+DRIVER = os.environ.get(
+    'VK_DRIVER_FILES', '/usr/share/vulkan/icd.d/lvp_icd.json')
 
 
 def askQt(name: str) -> str:

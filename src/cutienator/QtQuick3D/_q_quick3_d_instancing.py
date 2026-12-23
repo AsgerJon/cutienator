@@ -7,7 +7,8 @@ QQuick3DInstancing binding of the Qt C++
 #  QtQuick3D/qquick3dinstancing.h, Qt 6.12.0. Changes made here are lost,
 #  save 'instancePosition', 'instanceScale', 'instanceRotation',
 #  'instanceColor', 'instanceCustomData', written by hand on 2026-12-18,
-#  'updateSpatialNode', written by hand on 2026-12-22, and kept by hand; see
+#  'updateSpatialNode', written by hand on 2026-12-22, and
+#  '__spatial_signal__', written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -771,6 +772,9 @@ class QQuick3DInstancing(QQuick3DObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  The signal by which Qt has a Model ask anew for what this gives; see
+  #  'QQuick3DObject'.
+  __spatial_signal__ = 'instanceNodeDirty'
 
   #  Public Variables
 

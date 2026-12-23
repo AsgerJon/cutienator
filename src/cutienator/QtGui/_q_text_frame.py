@@ -11,7 +11,8 @@ QTextFrame binding of the Qt C++
 #  written by hand on 2026-12-17, and 'iterator.__end_index__',
 #  'iterator.__of_cell__', 'iterator._cuteIn', 'iterator._cellAddress',
 #  'iterator._findPlace', 'iterator.__eq__', 'iterator.__ne__', written by
-#  hand on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-17, and '__init__', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -870,8 +871,7 @@ class QTextFrame(QTextObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QTextDocument)
-  @overload(NoneType)
-  def __init__(self, doc: Optional[QTextDocument]) -> None:
+  def __init__(self, doc: QTextDocument) -> None:
     """
     Calls Qt's 'QTextFrame::QTextFrame(QTextDocument *doc)' at once: Qt
     watches the object from then on.
@@ -881,9 +881,9 @@ class QTextFrame(QTextObject):
     Parameters
     ----------
 
-    doc : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    doc : QTextDocument
+      Passed on as the address of its C++ object. None is refused: Qt
+      reads the document without a look.
     """
     #  QTextFrame::QTextFrame(QTextDocument *doc)
     self._noteCreation(QTextFrame, lambda: Rituals.callFrom(

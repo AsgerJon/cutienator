@@ -7,7 +7,8 @@ QSslCertificate binding of the Qt C++
 #  QtNetwork/qsslcertificate.h, Qt 6.12.0. Changes made here are lost, save
 #  '_createAlternativeNameMap', 'subjectAlternativeNames', written by hand on
 #  2026-12-07, and 'fromDevice', 'importPkcs12', '__init__', written by hand
-#  on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-15, and 'importPkcs12', written by hand on 2026-12-22, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -343,43 +344,27 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QSslKey, NoneType)
   @overload(NoneType, NoneType, THIS)
   @overload(NoneType, NoneType, NoneType)
-  @overload(QIODevice, QSslKey, THIS, int)
-  @overload(QIODevice, QSslKey, THIS, NoneType)
-  @overload(QIODevice, QSslKey, NoneType, int)
-  @overload(QIODevice, QSslKey, NoneType, NoneType)
-  @overload(QIODevice, NoneType, THIS, int)
-  @overload(QIODevice, NoneType, THIS, NoneType)
-  @overload(QIODevice, NoneType, NoneType, int)
-  @overload(QIODevice, NoneType, NoneType, NoneType)
-  @overload(NoneType, QSslKey, THIS, int)
-  @overload(NoneType, QSslKey, THIS, NoneType)
-  @overload(NoneType, QSslKey, NoneType, int)
-  @overload(NoneType, QSslKey, NoneType, NoneType)
-  @overload(NoneType, NoneType, THIS, int)
-  @overload(NoneType, NoneType, THIS, NoneType)
-  @overload(NoneType, NoneType, NoneType, int)
-  @overload(NoneType, NoneType, NoneType, NoneType)
-  @overload(QIODevice, QSslKey, THIS, int, QByteArray)
-  @overload(QIODevice, QSslKey, THIS, NoneType, QByteArray)
-  @overload(QIODevice, QSslKey, NoneType, int, QByteArray)
-  @overload(QIODevice, QSslKey, NoneType, NoneType, QByteArray)
-  @overload(QIODevice, NoneType, THIS, int, QByteArray)
-  @overload(QIODevice, NoneType, THIS, NoneType, QByteArray)
-  @overload(QIODevice, NoneType, NoneType, int, QByteArray)
-  @overload(QIODevice, NoneType, NoneType, NoneType, QByteArray)
-  @overload(NoneType, QSslKey, THIS, int, QByteArray)
-  @overload(NoneType, QSslKey, THIS, NoneType, QByteArray)
-  @overload(NoneType, QSslKey, NoneType, int, QByteArray)
-  @overload(NoneType, QSslKey, NoneType, NoneType, QByteArray)
-  @overload(NoneType, NoneType, THIS, int, QByteArray)
-  @overload(NoneType, NoneType, THIS, NoneType, QByteArray)
-  @overload(NoneType, NoneType, NoneType, int, QByteArray)
-  @overload(NoneType, NoneType, NoneType, NoneType, QByteArray)
+  @overload(QIODevice, QSslKey, THIS, object)
+  @overload(QIODevice, QSslKey, NoneType, object)
+  @overload(QIODevice, NoneType, THIS, object)
+  @overload(QIODevice, NoneType, NoneType, object)
+  @overload(NoneType, QSslKey, THIS, object)
+  @overload(NoneType, QSslKey, NoneType, object)
+  @overload(NoneType, NoneType, THIS, object)
+  @overload(NoneType, NoneType, NoneType, object)
+  @overload(QIODevice, QSslKey, THIS, object, QByteArray)
+  @overload(QIODevice, QSslKey, NoneType, object, QByteArray)
+  @overload(QIODevice, NoneType, THIS, object, QByteArray)
+  @overload(QIODevice, NoneType, NoneType, object, QByteArray)
+  @overload(NoneType, QSslKey, THIS, object, QByteArray)
+  @overload(NoneType, QSslKey, NoneType, object, QByteArray)
+  @overload(NoneType, NoneType, THIS, object, QByteArray)
+  @overload(NoneType, NoneType, NoneType, object, QByteArray)
   def importPkcs12(
       device: Optional[QIODevice],
       key: Optional[QSslKey],
       cert: Optional[QSslCertificate],
-      caCertificates: Optional[int] = None,
+      caCertificates: Optional[QList[QSslCertificate]] = None,
       passPhrase: Optional[QByteArray] = None,
   ) -> bool:
     """
@@ -404,14 +389,21 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    caCertificates : Optional[int]
-      The address of a 'QList<QSslCertificate>', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
+    caCertificates : Optional[QList[QSslCertificate]]
+      The list Qt empties, and fills with the certificates of the authorities
+      in the file, as 'QList[QSslCertificate]()'. None is passed on as no
       address. May be left out, as in Qt: it is then None.
 
     passPhrase : Optional[QByteArray]
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+
+    Raises
+    ------
+
+    TypeException
+      'caCertificates' is no QList[QSslCertificate], as a list of Python, in
+      which what Qt gives would be lost.
     """
     #  bool QSslCertificate::importPkcs12(QIODevice *device, QSslKey *key,
     #      QSslCertificate *cert, QList<QSslCertificate> *caCertificates,
@@ -424,7 +416,9 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QSslCertificate12importPkcs12EP9QIODeviceP7QSslKeyPS_P5'
         'QListIS_ERK10QByteArray',
         CuteMixin._lentAddressOf(device), CuteMixin._lentAddressOf(key),
-        CuteMixin._lentAddressOf(cert), caCertificates,
+        CuteMixin._lentAddressOf(cert),
+        CuteMixin._filledOf(
+            'caCertificates', caCertificates, QList[QSslCertificate]),
         CuteMixin._valueOf(passPhrase),
     )
 

@@ -25,6 +25,7 @@ FLOATING = (6, 38)
 BOOL, QSTRING, QSTRINGLIST, QBYTEARRAY = 1, 10, 11, 12
 QVARIANTMAP, QVARIANTLIST, QLONGLONG = 8, 9, 4
 QVARIANTHASH, QOBJECTSTAR = 28, 39
+NULLPTR = 51
 #  QMetaType::User: every enumerating class of Qt has a number from here on.
 USER = 0x10000
 #  The names of the types QtDBus wraps a value in, which are made plain
@@ -52,6 +53,8 @@ class CuteValue:
     its number, as C++ puts it into a QVariantList: the types of Qt's
     enumerating classes have no name a QSettings or a QDataStream could
     read them back by in another program, and D-Bus carries none.
+  - None in a list or a dict is an empty QVariant, 'null' in JSON and
+    'undefined' in QML, and comes out as None. D-Bus carries none.
   - 'findKind' says how a type of Python a signal or slot names, as
     'bytes', 'List[str]' or 'dict', is handed to Qt: the type of Qt, as
     'QStringList', and how a value is turned each way.
@@ -120,7 +123,7 @@ class CuteValue:
     if origin is tuple:
       kind = QList[QVariant]
       return ('QVariantList', kind,
-              lambda value: (*(CuteValue.fromVariant(each)
+              lambda value: (*(CuteValue._itemOf(each)
                                for each in value),),
               lambda value: kind([CuteValue._insideOf(each)
                                   for each in value]))
@@ -137,14 +140,14 @@ class CuteValue:
         return ('QList<double>', kind, list, kind)
       kind = QList[QVariant]
       return ('QVariantList', kind,
-              lambda value: [CuteValue.fromVariant(each)
+              lambda value: [CuteValue._itemOf(each)
                              for each in value],
               lambda value: kind([CuteValue._insideOf(each)
                                   for each in value]))
     if origin is dict:
       kind = QMap[str, QVariant]
       return ('QVariantMap', kind,
-              lambda value: {key: CuteValue.fromVariant(value[key])
+              lambda value: {key: CuteValue._itemOf(value[key])
                              for key in value.keys()},
               lambda value: kind({CuteValue._keyOf(key):
                                   CuteValue._insideOf(each)
@@ -197,6 +200,8 @@ class CuteValue:
 
     - A QVariantMap and a QVariantHash each give a dict, of each value
       so too.
+    - The null of JSON, a 'std::nullptr_t', gives None, and so does an
+      empty QVariant in a list or a map.
     - A 'QObject *' gives the cute object of the QObject, the one the
       program made where there is one, or None for no object, as
       'QVariant.value' gives it. The box never kept the object alive.
@@ -227,12 +232,14 @@ class CuteValue:
     if typeId == QBYTEARRAY:
       return bytes(variant.toByteArray())
     if typeId == QVARIANTLIST:
-      return [CuteValue.fromVariant(each) for each in variant.toList()]
+      return [CuteValue._itemOf(each) for each in variant.toList()]
     if typeId in (QVARIANTMAP, QVARIANTHASH):
       found = variant.toMap() if typeId == QVARIANTMAP else (
           variant.toHash())
-      return {key: CuteValue.fromVariant(found[key])
-              for key in found.keys()}
+      return {key: CuteValue._itemOf(found[key]) for key in found.keys()}
+    if typeId == NULLPTR:
+      #  The null of JSON.
+      return None
     if typeId == QOBJECTSTAR:
       #  With the class named: 'value()' with none asks this function
       #  first, which would never end.
@@ -242,6 +249,12 @@ class CuteValue:
     if typeId >= USER:
       return CuteValue._memberIn(variant, typeId)
     return variant
+
+  @staticmethod
+  def _itemOf(variant: Any) -> Any:
+    """Gives what an item of a list or a map of QVariant holds, None where it
+    holds nothing; see 'fromVariant'."""
+    return CuteValue.fromVariant(variant) if variant.typeId() else None
 
   @staticmethod
   def carryOf(value: Any) -> Any:
@@ -264,6 +277,13 @@ class CuteValue:
       return CuteValue.toVariant(value)
     except TypeError:
       return CuteValue._pythonVariant(value)
+
+  @staticmethod
+  def isCarrying(variant: Any) -> bool:
+    """Says whether a QVariant carries an object of Python, one Qt has no
+    QVariant of; see 'carryOf'."""
+    typeId = CuteValue.__python_type__
+    return typeId is not None and variant.typeId() == typeId
 
   @staticmethod
   def _pythonVariant(value: Any) -> Any:
@@ -463,10 +483,13 @@ class CuteValue:
   @staticmethod
   def _insideOf(value: Any) -> Any:
     """Gives the QVariant a list or a dict holds of a value: a member as its
-    number, an 'int' as 'QVariant(member)' has it, any other value as
-    'toVariant' makes it."""
+    number, an 'int' as 'QVariant(member)' has it, None as 'QVariant()',
+    which '_itemOf' gives as None again, any other value as 'toVariant'
+    makes it."""
     from ..QtCore import QVariant
     from . import quint64
+    if value is None:
+      return QVariant()
     plain = CuteValue.plainOf(value)
     if plain is value:
       return CuteValue.toVariant(value)

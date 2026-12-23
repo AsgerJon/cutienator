@@ -169,6 +169,7 @@ class QRhiShaderResourceBindings(QRhiResource):
     self.uglySide.call(
         'ritual_cute_rhi_bindings_set_bindings',
         ctypes.addressof(held), len(held))
+    self._noteHanded(bindings=(*(item.__handed_in__ for item in list),))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +232,10 @@ class QRhiShaderResourceBindings(QRhiResource):
       raise IndexError(' '.join(info.split()))
     address = self.uglySide.call(
         'ritual_cute_rhi_bindings_binding_at', index)
-    return QRhiShaderResourceBinding._cuteOwning(address)
+    binding = QRhiShaderResourceBinding._cuteOwning(address)
+    handed = (self.__handed_in__ or {}).get('bindings', None)
+    binding.__handed_in__ = None if handed is None else handed[index]
+    return binding
 
   @overload(THIS)
   def isLayoutCompatible(self, other: QRhiShaderResourceBindings) -> bool:
@@ -262,9 +266,18 @@ class QRhiShaderResourceBindings(QRhiResource):
 
     bool
       Whether Qt made it.
+
+    Raises
+    ------
+
+    RuntimeError
+      A buffer, a texture or a sampler that is bound was removed: Qt goes on
+      reading it by its address.
     """
+    self._lookAtHanded()
     #  bool QRhiShaderResourceBindings::create()
-    return self.uglySide.call('ritual_cute_rhi_bindings_create')
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_bindings_create'))
 
   @overload()
   @overload(UpdateFlags)
@@ -281,7 +294,15 @@ class QRhiShaderResourceBindings(QRhiResource):
     flags : UpdateFlags
       Passed on as its number. May be left out, as in Qt: it is then
       UpdateFlags().
+
+    Raises
+    ------
+
+    RuntimeError
+      As of 'create()'.
     """
+    self._lookAtHanded()
     #  void QRhiShaderResourceBindings::updateResources(UpdateFlags flags)
     self.uglySide.call(
-        'ritual_cute_rhi_bindings_update_resources', flags.value)
+        'ritual_cute_rhi_bindings_update_resources',
+        self._namedNumber('flags', flags))

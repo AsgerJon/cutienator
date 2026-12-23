@@ -43,11 +43,17 @@ typedef void (*CuteQStandardItemCall5)(const void *, QDataStream *, int *);
 typedef void (*CuteQStandardItemCall6)(const void *, QDataStream *, int *);
 #endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(standarditemmodel)
+//  By hand on 2026-12-23 (the ledger's P225): sorting asks the program.
+typedef bool (*CuteQStandardItemCallLess)(const void *, const void *, int *);
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtGui(const void *object);
 class CuteQStandardItem : public QStandardItem {
 public:
   using QStandardItem::QStandardItem;
   CuteQStandardItem(const QStandardItem & other) : QStandardItem(other) {}
-  void *taken[7] = {};
+  void *taken[8] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQStandardItem() override { cuteEndOfQtGui(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(standarditemmodel)
@@ -96,7 +102,24 @@ public:
     }
 #endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(standarditemmodel)
+    if (!std::strcmp(key, "_ZNK13QStandardItemltERKS_")) {
+      taken[7] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  bool QStandardItem::operator<(const QStandardItem &other) const, by
+  //  hand on 2026-12-23 (the ledger's P225): the '__lt__' of the program.
+  bool operator<(const QStandardItem &other) const override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      auto cuteCall = reinterpret_cast<CuteQStandardItemCallLess>(taken[7]);
+      const bool cuteGiven = cuteCall(this, &other, &cuteHandled);
+      if (cuteHandled)
+        return cuteGiven;
+    }
+    return QStandardItem::operator<(other);
   }
 
 #if QT_CONFIG(standarditemmodel)
@@ -147,7 +170,8 @@ public:
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QStandardItem *>(cuteGiven);
     }
-    return QStandardItem::clone();
+    //  By hand on 2026-12-23 (the ledger's P223): one that tells of its end.
+    return new CuteQStandardItem(*this);
   }
 #endif  // QT_CONFIG(standarditemmodel)
 
@@ -194,6 +218,12 @@ public:
 #endif  // !defined(QT_NO_DATASTREAM)
 #endif  // QT_CONFIG(standarditemmodel)
 };
+
+//  Whether an item is of the class above, and so tells of its end. By hand on
+//  2026-12-23 (the ledger's P223), for cute_ends.cpp.
+bool cuteTellsEnd(const QStandardItem *item) {
+  return dynamic_cast<const CuteQStandardItem *>(item);
+}
 
 //  QStandardItem::QStandardItem()
 extern "C" Q_DECL_EXPORT
@@ -873,6 +903,14 @@ bool ritual_ZNK13QStandardItemltERKS_(
   return self->operator<(*other);
 }
 
+//  The same, of just the class of Qt, by hand on 2026-12-23 (the ledger's
+//  P225): what 'super().__lt__(other)' runs.
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK13QStandardItemltERKS_(
+    const QStandardItem *self, const QStandardItem *other) {
+  return self->QStandardItem::operator<(*other);
+}
+
 //  QStandardItem::QStandardItem(const QStandardItem &other)
 extern "C" Q_DECL_EXPORT
 QStandardItem *ritual_ZN13QStandardItemC1ERKS_(const QStandardItem *other) {
@@ -938,7 +976,8 @@ void ritual_own_ZN13QStandardItem7setDataERK8QVarianti(
 extern "C" Q_DECL_EXPORT
 QStandardItem *ritual_own_ZNK13QStandardItem5cloneEv(
     const QStandardItem *self) {
-  return self->QStandardItem::clone();
+  //  By hand on 2026-12-23 (the ledger's P223): one that tells of its end.
+  return new CuteQStandardItem(*self);
 }
 
 //  int QStandardItem::type() const

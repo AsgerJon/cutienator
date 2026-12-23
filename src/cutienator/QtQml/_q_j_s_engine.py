@@ -11,7 +11,8 @@ QJSEngine binding of the Qt C++
 #  'fromScriptValue', 'fromVariant', 'toManagedValue', 'toPrimitiveValue',
 #  'toScriptValue', written by hand on 2026-12-06, and 'objectOwnership',
 #  written by hand on 2026-12-16, and 'installExtensions', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'evaluate', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -456,14 +457,13 @@ class QJSEngine(QObject):
   @overload(str)
   @overload(str, str)
   @overload(str, str, int)
-  @overload(str, str, int, int)
-  @overload(str, str, int, NoneType)
+  @overload(str, str, int, object)
   def evaluate(
       self,
       program: str,
       fileName: Optional[str] = None,
       lineNumber: int = 1,
-      exceptionStackTrace: Optional[int] = None,
+      exceptionStackTrace: Optional[QStringList] = None,
   ) -> QJSValue:
     """
     Calls Qt's 'QJSValue QJSEngine::evaluate(const QString &program, const
@@ -485,9 +485,9 @@ class QJSEngine(QObject):
     lineNumber : int
       Passed on as it is. May be left out, as in Qt: it is then 1.
 
-    exceptionStackTrace : Optional[int]
-      The address of a 'QStringList', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+    exceptionStackTrace : Optional[QStringList]
+      The list Qt empties, and fills with the calls that led to an exception,
+      one text for each: 'QStringList()'. None is passed on as no address.
       May be left out, as in Qt: it is then None.
 
     Returns
@@ -495,12 +495,22 @@ class QJSEngine(QObject):
 
     QJSValue
       A new cute QJSValue around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      'exceptionStackTrace' is no QStringList, as a list of Python, in which
+      what Qt gives would be lost.
     """
     #  QJSValue QJSEngine::evaluate(const QString &program, const QString
     #      &fileName, int lineNumber, QStringList *exceptionStackTrace)
+    from ..QtCore import QStringList
     address = self.uglySide.call(
         'ritual_ZN9QJSEngine8evaluateERK7QStringS2_iP5QListIS0_E',
-        program, fileName, lineNumber, exceptionStackTrace,
+        program, fileName, lineNumber,
+        self._filledOf(
+            'exceptionStackTrace', exceptionStackTrace, QStringList),
     )
     return QJSValue._cuteOwning(address)
 
@@ -924,7 +934,7 @@ class QJSEngine(QObject):
         isinstance(from_, cls) and not isinstance(from_, QObject)):
       rituals = ('__list_rituals__', '__map_rituals__', '__set_rituals__')
       if any(getattr(cls, name, None) for name in rituals):
-        return QVariant.fromValue(from_).value(cls)
+        return QVariant._ofQt(from_).value(cls)
       return cls(from_)
     if cls is QJSValue:
       return self.toScriptValue(from_)
@@ -942,7 +952,7 @@ class QJSEngine(QObject):
       return self.fromVariant(from_, cls)
     if cls is QVariant:
       QJSEngine._refuseWide(from_)
-      box = QVariant.fromValue(from_)
+      box = QVariant._ofQt(from_)
       if not box.isValid():
         infoSpec = """Qt cannot copy a '%s', so no QVariant holds one; C++
         does not compile it either."""
@@ -950,7 +960,7 @@ class QJSEngine(QObject):
         raise TypeError(' '.join(info.split()))
       return box
     if cls is str and isinstance(from_, QObject):
-      return self.fromVariant(QVariant.fromValue(from_), str)
+      return self.fromVariant(QVariant._ofQt(from_), str)
     #  A date or a time, as the QDateTime Qt makes its text and its
     #  number of.
     stamp = None
@@ -1000,7 +1010,7 @@ class QJSEngine(QObject):
       #  Qt's public 'fromVariant<T>' ends as this template does, in
       #  'convertString' for text, else its conversion of the value,
       #  then 'QMetaType::convert', and has a ritual for these four.
-      return self.fromVariant(QVariant.fromValue(from_), cls)
+      return self.fromVariant(QVariant._ofQt(from_), cls)
     target = QJSEngine._findTargetType(cls)
     made = target.create()
     try:
@@ -1373,7 +1383,7 @@ class QJSEngine(QObject):
     QJSEngine._refuseWide(value)
     held = value
     if not isinstance(value, QVariant):
-      held = QVariant.fromValue(value)
+      held = QVariant._ofQt(value)
     #  template <typename T> QJSValue QJSEngine::toScriptValue<T>(const T
     #      &value), and its like, of a QVariant
     address = self.uglySide.call(
@@ -1405,7 +1415,7 @@ class QJSEngine(QObject):
     if isinstance(qtClass, str) and not isinstance(value, QObject):
       target = QMetaType.fromType(type(value))
       return target, value._addressAs(qtClass), value
-    held = QVariant.fromValue(value)
+    held = QVariant._ofQt(value)
     return held.metaType(), held.constData(), held
 
   def toManagedValue(self, value: Any) -> QJSManagedValue:

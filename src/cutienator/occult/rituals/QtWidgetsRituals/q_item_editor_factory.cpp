@@ -17,11 +17,15 @@ typedef void * (*CuteQItemEditorFactoryCall0)(const void *, int, QWidget *, int 
 #if QT_CONFIG(itemviews)
 typedef const QByteArray * (*CuteQItemEditorFactoryCall1)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQItemEditorFactory : public QItemEditorFactory {
 public:
   using QItemEditorFactory::QItemEditorFactory;
   CuteQItemEditorFactory(const QItemEditorFactory & other) : QItemEditorFactory(other) {}
   void *taken[2] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQItemEditorFactory() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)

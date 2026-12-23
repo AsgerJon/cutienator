@@ -9,6 +9,9 @@ QRhiResourceUpdateBatch binding of the Qt C++
 #  for.
 from __future__ import annotations
 
+import copy
+from functools import partial
+
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.waitaminute import TypeException
@@ -19,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QByteArray
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, List, Tuple
+  from typing import Any, Callable, List, Tuple
 
 #  The cute classes this file names and is not built on. Each is brought
 #  in by the program that uses it, and a signature naming it waits until
@@ -96,6 +99,11 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
   #  Whether this batch reads back what a window shows, which only a frame
   #  of a swap chain can run; see 'QRhiCommandBuffer._checkRunnable'.
   __reads_swap_chain__ = False
+  #  The cute buffers and textures a batch of 'nextResourceUpdateBatch'
+  #  writes or reads, in a list, each with a function that looks whether it
+  #  has what is written or read there: Qt finds them by their addresses
+  #  alone as it runs the batch, and does not look; see '_checkUsed'.
+  __used_resources__ = ()
   #  The cute QRhi that 'nextResourceUpdateBatch' was called on for this
   #  batch, or None where Qt handed the batch to a function of the program.
   __kept_rhi__ = None
@@ -158,6 +166,7 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_cute_rhi_batch_release')
     self._dropResults(*self.__asked_readbacks__)
     self.__reads_swap_chain__ = False
+    self.__used_resources__ = []
 
   @overload(THIS)
   def merge(self, other: QRhiResourceUpdateBatch) -> None:
@@ -176,8 +185,77 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
       #  No ritual here: Qt took nothing over.
       self._dropResults(*held)
       raise
+    if self.__kept_rhi__ is not None:
+      self.__used_resources__.extend([*other.__used_resources__])
     if other.__reads_swap_chain__:
       self.__reads_swap_chain__ = True
+
+  def _useOf(self, resource: Any, look: Callable[[], None]) -> int:
+    """
+    Gives what a ritual takes in the place of a buffer or a texture this
+    batch writes or reads once it is run, and holds the cute object until
+    then. A batch Qt handed over it runs itself.
+
+    Parameters
+    ----------
+
+    resource : Any
+      The cute buffer or texture.
+
+    look : Callable[[], None]
+      Raises where the resource does not have what is written or read. It is
+      called here, and again before the batch is run, as the resource may be
+      made anew between the two; see '_checkUsed'.
+    """
+    address = self._addressOf(resource)
+    look()
+    if self.__kept_rhi__ is not None:
+      self.__used_resources__.append((resource, look))
+    return address
+
+  def _checkUsed(self) -> None:
+    """
+    Looks whether what this batch writes and reads is there, before it is
+    run: Qt reads each by its address, and does not look.
+
+    Raises
+    ------
+
+    RuntimeError
+      One was removed since, as by 'deleteLater()'.
+
+    ValueError
+      One the program had made has nothing on the graphics card, or was
+      changed since its 'create()'; see 'QRhiResource._checkMade'. Or a
+      buffer is smaller now than what is written there.
+
+    IndexError
+      A texture has fewer layers or levels now.
+    """
+    for resource, look in self.__used_resources__:
+      resource.uglySide.getAddress()
+      resource._checkMade()
+      look()
+
+  @staticmethod
+  def _checkBytes(
+      name: str, buf: QRhiBuffer, offset: int, size: int) -> None:
+    """
+    Looks whether a buffer has as many bytes from an offset on as a function
+    of the name given writes or reads there: Qt does not look.
+
+    Raises
+    ------
+
+    ValueError
+      It has not, or the size is none.
+    """
+    if offset < 0 or size < 1 or offset + size > buf.size():
+      infoSpec = """QRhiResourceUpdateBatch.%s takes one byte or more of
+      those the buffer holds, which are %d, and was handed the offset %d and
+      the size %d."""
+      info = infoSpec % (name, buf.size(), offset, size)
+      raise ValueError(' '.join(info.split()))
 
   @staticmethod
   def _memoryWithin(name: str, data: Any) -> Tuple[int, Any, int]:
@@ -243,13 +321,25 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
 
     data : QByteArray
       Passed on as a value: Qt keeps a copy, which shares the bytes of
-      the C++ QByteArray as Qt's copies do.
+      the C++ QByteArray as Qt's copies do. Nothing is done for no bytes, as
+      in Qt.
+
+    Raises
+    ------
+
+    ValueError
+      The buffer does not have those bytes: Qt does not look, and would
+      write past them.
     """
     #  void QRhiResourceUpdateBatch::updateDynamicBuffer(QRhiBuffer *buf,
     #      quint32 offset, QByteArray data)
+    if data.isEmpty():
+      return
+    look = partial(
+        self._checkBytes, 'updateDynamicBuffer', buf, offset, data.size())
     self.uglySide.call(
         'ritual_cute_rhi_batch_update_dynamic_buffer',
-        self._addressOf(buf), offset, self._valueOf(data))
+        self._useOf(buf, look), offset, self._valueOf(data))
 
   @overload(QRhiBuffer, int, object)
   def updateDynamicBuffer(
@@ -271,15 +361,24 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
       Any object with the buffer protocol, as bytes, a bytearray, a
       memoryview, an array.array or an array of numpy. Qt copies its
       bytes at once. Nothing is done for no bytes, as in Qt.
+
+    Raises
+    ------
+
+    ValueError
+      The buffer does not have those bytes: Qt does not look, and would
+      write past them.
     """
     #  void QRhiResourceUpdateBatch::updateDynamicBuffer(QRhiBuffer *buf,
     #      quint32 offset, quint32 size, const void *data)
     address, held, count = self._memoryWithin('data', data)
     if not count:
       return
+    look = partial(
+        self._checkBytes, 'updateDynamicBuffer', buf, offset, count)
     self.uglySide.call(
         'ritual_cute_rhi_batch_update_dynamic_buffer_sized',
-        self._addressOf(buf), offset, count, address)
+        self._useOf(buf, look), offset, count, address)
 
   @overload(QRhiBuffer, int, int, object)
   def updateDynamicBuffer(
@@ -299,15 +398,18 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     ------
 
     ValueError
-      'size' is not from 1 to the number of bytes of 'data'.
+      'size' is not from 1 to the number of bytes of 'data', or the buffer
+      does not have those bytes.
     """
     #  void QRhiResourceUpdateBatch::updateDynamicBuffer(QRhiBuffer *buf,
     #      quint32 offset, quint32 size, const void *data)
     address, held, count = self._memoryWithin('data', data)
+    size = self._sizeWithin('updateDynamicBuffer', size, count)
+    look = partial(
+        self._checkBytes, 'updateDynamicBuffer', buf, offset, size)
     self.uglySide.call(
         'ritual_cute_rhi_batch_update_dynamic_buffer_sized',
-        self._addressOf(buf), offset,
-        self._sizeWithin('updateDynamicBuffer', size, count), address)
+        self._useOf(buf, look), offset, size, address)
 
   @overload(QRhiBuffer, QByteArray)
   def uploadStaticBuffer(self, buf: QRhiBuffer, data: QByteArray) -> None:
@@ -331,9 +433,13 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     """
     #  void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer *buf,
     #      QByteArray data)
+    if data.isEmpty() or data.size() != buf.size():
+      return
+    look = partial(
+        self._checkBytes, 'uploadStaticBuffer', buf, 0, data.size())
     self.uglySide.call(
         'ritual_cute_rhi_batch_upload_static_buffer_whole',
-        self._addressOf(buf), self._valueOf(data))
+        self._useOf(buf, look), self._valueOf(data))
 
   @overload(QRhiBuffer, object)
   def uploadStaticBuffer(self, buf: QRhiBuffer, data: object) -> None:
@@ -369,9 +475,13 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
       many bytes as the buffer holds, which is %d, and was handed %d."""
       info = infoSpec % (buf.size(), count)
       raise ValueError(' '.join(info.split()))
+    if not buf.size():
+      return
+    look = partial(
+        self._checkBytes, 'uploadStaticBuffer', buf, 0, buf.size())
     self.uglySide.call(
         'ritual_cute_rhi_batch_upload_static_buffer_memory',
-        self._addressOf(buf), address)
+        self._useOf(buf, look), address)
 
   @overload(QRhiBuffer, int, QByteArray)
   def uploadStaticBuffer(
@@ -384,13 +494,25 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QRhiResourceUpdateBatch::uploadStaticBuffer(
     QRhiBuffer *buf, quint32 offset, QByteArray data)': as the form
     without 'offset', for a part of the buffer: the bytes of 'data' take
-    the place of those of 'buf' from 'offset' on.
+    the place of those of 'buf' from 'offset' on. Nothing is done for no
+    bytes, as in Qt.
+
+    Raises
+    ------
+
+    ValueError
+      The buffer does not have those bytes: Qt does not look, and would
+      write past them.
     """
     #  void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer *buf,
     #      quint32 offset, QByteArray data)
+    if data.isEmpty():
+      return
+    look = partial(
+        self._checkBytes, 'uploadStaticBuffer', buf, offset, data.size())
     self.uglySide.call(
         'ritual_cute_rhi_batch_upload_static_buffer',
-        self._addressOf(buf), offset, self._valueOf(data))
+        self._useOf(buf, look), offset, self._valueOf(data))
 
   @overload(QRhiBuffer, int, object)
   def uploadStaticBuffer(
@@ -409,15 +531,16 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     ------
 
     ValueError
-      'data' holds no bytes.
+      'data' holds no bytes, or the buffer does not have those bytes.
     """
     #  void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer *buf,
     #      quint32 offset, quint32 size, const void *data)
     address, held, count = self._memoryWithin('data', data)
+    size = self._sizeWithin('uploadStaticBuffer', count, count)
+    look = partial(self._checkBytes, 'uploadStaticBuffer', buf, offset, size)
     self.uglySide.call(
         'ritual_cute_rhi_batch_upload_static_buffer_sized',
-        self._addressOf(buf), offset,
-        self._sizeWithin('uploadStaticBuffer', count, count), address)
+        self._useOf(buf, look), offset, size, address)
 
   @overload(QRhiBuffer, int, int, object)
   def uploadStaticBuffer(
@@ -437,15 +560,17 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     ------
 
     ValueError
-      'size' is not from 1 to the number of bytes of 'data'.
+      'size' is not from 1 to the number of bytes of 'data', or the buffer
+      does not have those bytes.
     """
     #  void QRhiResourceUpdateBatch::uploadStaticBuffer(QRhiBuffer *buf,
     #      quint32 offset, quint32 size, const void *data)
     address, held, count = self._memoryWithin('data', data)
+    size = self._sizeWithin('uploadStaticBuffer', size, count)
+    look = partial(self._checkBytes, 'uploadStaticBuffer', buf, offset, size)
     self.uglySide.call(
         'ritual_cute_rhi_batch_upload_static_buffer_sized',
-        self._addressOf(buf), offset,
-        self._sizeWithin('uploadStaticBuffer', size, count), address)
+        self._useOf(buf, look), offset, size, address)
 
   @overload(QRhiTexture, QImage)
   def uploadTexture(self, tex: QRhiTexture, image: QImage) -> None:
@@ -467,7 +592,8 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     #      QImage &image)
     self.uglySide.call(
         'ritual_cute_rhi_batch_upload_texture_image',
-        self._addressOf(tex), self._valueOf(image))
+        self._useOf(tex, partial(tex._checkPlaces, (0, 0))),
+        self._valueOf(image))
 
   @overload(QRhiTexture, QRhiTextureUploadDescription)
   def uploadTexture(
@@ -490,12 +616,34 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     desc : QRhiTextureUploadDescription
       Passed on as a value: Qt copies the C++ object, which stays
       Python's own.
+
+    Raises
+    ------
+
+    IndexError
+      The texture has no such layer or level as an entry names: Qt does not
+      look, and would write outside of it.
+
+    ValueError
+      The 'destinationTopLeft' of an entry is left of the texture or above
+      it: Qt looks at the other two sides alone, and would write before its
+      first pixel.
     """
     #  void QRhiResourceUpdateBatch::uploadTexture(QRhiTexture *tex, const
     #      QRhiTextureUploadDescription &desc)
+    places = []
+    for entry in map(desc.entryAt, range(desc.entryCount())):
+      corner = entry.description().destinationTopLeft()
+      if corner.x() < 0 or corner.y() < 0:
+        infoSpec = """QRhiResourceUpdateBatch.uploadTexture writes from a
+        pixel of the texture on, and was handed the place (%d, %d)."""
+        info = infoSpec % (corner.x(), corner.y())
+        raise ValueError(' '.join(info.split()))
+      places.append((entry.layer(), entry.level()))
     self.uglySide.call(
         'ritual_cute_rhi_batch_upload_texture_description',
-        self._addressOf(tex), self._valueOf(desc))
+        self._useOf(tex, partial(tex._checkPlaces, *places)),
+        self._valueOf(desc))
 
   @overload(QRhiTexture, QRhiTexture)
   def copyTexture(self, dst: QRhiTexture, src: QRhiTexture) -> None:
@@ -509,7 +657,8 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     #      QRhiTexture *src, const QRhiTextureCopyDescription &desc)
     self.uglySide.call(
         'ritual_cute_rhi_batch_copy_texture',
-        self._addressOf(dst), self._addressOf(src))
+        self._useOf(dst, partial(dst._checkPlaces, (0, 0))),
+        self._useOf(src, partial(src._checkPlaces, (0, 0))))
 
   @overload(QRhiTexture, QRhiTexture, QRhiTextureCopyDescription)
   def copyTexture(
@@ -536,12 +685,22 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     desc : QRhiTextureCopyDescription
       Passed on as a value: Qt copies the C++ object, which stays
       Python's own.
+
+    Raises
+    ------
+
+    IndexError
+      One of the two has no such layer or level as 'desc' names.
     """
     #  void QRhiResourceUpdateBatch::copyTexture(QRhiTexture *dst,
     #      QRhiTexture *src, const QRhiTextureCopyDescription &desc)
+    into = desc.destinationLayer(), desc.destinationLevel()
+    source = desc.sourceLayer(), desc.sourceLevel()
     self.uglySide.call(
         'ritual_cute_rhi_batch_copy_texture_description',
-        self._addressOf(dst), self._addressOf(src), self._valueOf(desc))
+        self._useOf(dst, partial(dst._checkPlaces, into)),
+        self._useOf(src, partial(src._checkPlaces, source)),
+        self._valueOf(desc))
 
   @overload(QRhiTexture)
   def generateMips(self, tex: QRhiTexture) -> None:
@@ -549,7 +708,8 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     *tex)'."""
     #  void QRhiResourceUpdateBatch::generateMips(QRhiTexture *tex)
     self.uglySide.call(
-        'ritual_cute_rhi_batch_generate_mips', self._addressOf(tex))
+        'ritual_cute_rhi_batch_generate_mips',
+        self._useOf(tex, partial(tex._checkPlaces, (0, 0))))
 
   @overload(QRhiBuffer, int, int, QRhiReadbackResult)
   def readBackBuffer(
@@ -593,15 +753,10 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     """
     #  void QRhiResourceUpdateBatch::readBackBuffer(QRhiBuffer *buf, quint32
     #      offset, quint32 size, QRhiReadbackResult *result)
-    if offset < 0 or size < 1 or offset + size > buf.size():
-      infoSpec = """QRhiResourceUpdateBatch.readBackBuffer reads one byte or
-      more of those the buffer holds, which are %d, and was handed the
-      offset %d and the size %d."""
-      info = infoSpec % (buf.size(), offset, size)
-      raise ValueError(' '.join(info.split()))
+    look = partial(self._checkBytes, 'readBackBuffer', buf, offset, size)
     self._readInto(
         result, 'ritual_cute_rhi_batch_read_back_buffer',
-        self._addressOf(buf), offset, size)
+        self._useOf(buf, look), offset, size)
 
   @overload(QRhiReadbackDescription, QRhiReadbackResult)
   def readBackTexture(
@@ -634,6 +789,9 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     Raises
     ------
 
+    IndexError
+      The texture has no such layer or level as 'rb' names.
+
     ValueError
       'rb' names a part of a level where Qt's Null backend would write past
       the end of 'result.data'; see '_checkReadable'. Or it names no
@@ -641,13 +799,16 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     """
     #  void QRhiResourceUpdateBatch::readBackTexture(const
     #      QRhiReadbackDescription &rb, QRhiReadbackResult *result)
-    self._checkReadable(rb)
-    if rb.texture() is None:
+    texture = rb.texture()
+    if texture is None:
       self._checkOwn()
+    else:
+      #  A copy, as Qt takes one: 'rb' may be changed before the run.
+      self._useOf(texture, partial(self._checkReadable, copy.copy(rb)))
     self._readInto(
         result, 'ritual_cute_rhi_batch_read_back_texture',
         self._valueOf(rb))
-    if rb.texture() is None:
+    if texture is None:
       self.__reads_swap_chain__ = True
 
   def _checkOwn(self) -> None:
@@ -672,10 +833,14 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def _checkReadable(rb: QRhiReadbackDescription) -> None:
     """
-    Refuses what 'readBackTexture' would end the program with.
+    Refuses what 'readBackTexture' would end the program with, of a
+    description that names a texture.
 
     Raises
     ------
+
+    IndexError
+      The texture has no such layer or level.
 
     ValueError
       The texture is an RGBA8 one of Qt's Null backend, which draws nothing
@@ -684,8 +849,7 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
       row of the level there.
     """
     texture = rb.texture()
-    if texture is None:
-      return
+    texture._checkPlaces((rb.layer(), rb.level()))
     rect, rhi = rb.rect(), texture.rhi()
     if not rect.isValid() or rhi.backend() != rhi.Implementation.Null:
       return

@@ -5,8 +5,8 @@ QStackedLayout binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qstackedlayout.h, Qt 6.12.0. Changes made here are lost, save
-#  'widget', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'widget', written by hand on 2026-12-17, and 'itemAt', 'takeAt', written
+#  by hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -352,7 +352,7 @@ class QStackedLayout(QLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK14QStackedLayout6itemAtEi'
     address = self.uglySide.call(ritual, index)
-    return QLayoutItem._cuteAt(address)
+    return self._foundItem(QLayoutItem._cuteAt(address))
 
   def hasHeightForWidth(self) -> bool:
     """
@@ -647,7 +647,7 @@ class QStackedLayout(QLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QStackedLayout6takeAtEi'
     address = self.uglySide.call(ritual, index)
-    return QLayoutItem._cuteAt(address)
+    return self._takenItem(QLayoutItem._cuteAt(address))
 
   @overload(int)
   def widgetRemoved(self, index: int) -> None:

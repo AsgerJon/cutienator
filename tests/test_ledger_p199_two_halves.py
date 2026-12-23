@@ -1,7 +1,8 @@
 """
 The ledger's P199: a class of a program built on two classes of Qt of which
-neither is built on the other has one C++ object, that of the first, so its
-class statement is refused.
+neither is built on the other. It had one C++ object, that of the first, and
+its class statement was refused from 2026-12-22; since the P222 of the ledger
+it has one of each. See test_ledger_p222_two_halves.py.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -37,18 +38,17 @@ class TestTwoHalves(unittest.TestCase):
     """A widget needs an application."""
     cls.app = QApplication.instance() or QApplication(['p199'])
 
-  def test_two_unrelated_classes_are_refused(self) -> None:
-    """Either order is refused at the class statement, which names both:
-    'QThreadPool.start' did nothing with the one, and the other ended the
-    program."""
+  def test_two_unrelated_classes_are_taken(self) -> None:
+    """In either order: 'QThreadPool.start' did nothing with the one, and
+    the other ended the program."""
     for bases in ((QObject, QRunnable), (QRunnable, QObject),
                   (QObject, QGraphicsItem), (QGraphicsItem, QObject),
                   (QWidget, QRunnable)):
       with self.subTest(bases=bases):
-        with self.assertRaises(TypeError) as raised:
-          type(QObject)('Both', bases, dict())
+        both = type(QObject)('Both', bases, dict())
         for base in bases:
-          self.assertIn(base.__name__, str(raised.exception))
+          self.assertTrue(issubclass(both, base))
+        self.assertEqual({*both.__half_classes__}, {*bases})
 
   def test_one_built_on_the_other_is_taken(self) -> None:
     """A QWidget is a QObject, so naming both is one C++ object."""
@@ -79,9 +79,9 @@ class TestTwoHalves(unittest.TestCase):
     scene.addItem(item)
     self.assertEqual(item.getName(), 'named')
 
-  def test_what_to_write_instead(self) -> None:
-    """The error says to keep the other as an attribute, and that works: a
-    QRunnable that tells through a QObject of its own."""
+  def test_one_as_an_attribute(self) -> None:
+    """The other way to write it: a QRunnable that tells through a QObject of
+    its own."""
     from cutienator.cute import Signal
 
     class Teller(QObject):

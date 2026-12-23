@@ -5,8 +5,9 @@ QCanFrameProcessor binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSerialBus/qcanframeprocessor.h, Qt 6.12.0. Changes made here are lost,
-#  save 'prepareFrame', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save 'prepareFrame', written by hand on 2026-12-07, and
+#  'ParseResult.uniqueId', written by hand on 2026-12-22, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -113,8 +114,8 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QCanFrameProcessor::ParseResult yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QCanFrameProcessor::ParseResult that Python can read are attributes, 1 in
-    all: 'signalValues'; see the section 'NAMESPACE'.
+    QCanFrameProcessor::ParseResult that Python can read are attributes, 2 in
+    all: 'uniqueId', 'signalValues'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -122,9 +123,6 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     - Qt's 'QCanFrameProcessor::ParseResult::~ParseResult()': the destructor:
       Python removes its C++ QCanFrameProcessor::ParseResult by it, and has
       no other use for it.
-    - Qt's 'reads the data member QtCanBus::UniqueId
-      QCanFrameProcessor::ParseResult::uniqueId': gives the enum
-      'QtCanBus::UniqueId', whose class cannot be named here.
 
     What to expect
     --------------
@@ -171,6 +169,7 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     #  so a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    uniqueId = Field()
     signalValues = Field()
 
     #  Virtual Variables
@@ -178,6 +177,19 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @uniqueId.GET
+    def _getUniqueId(self) -> int:
+      """
+      Reads Qt's data member 'QtCanBus::UniqueId
+      QCanFrameProcessor::ParseResult::uniqueId', which is an int here, as in
+      'prepareFrame'.
+      """
+      #  reads the data member QtCanBus::UniqueId
+      #      QCanFrameProcessor::ParseResult::uniqueId
+      return self.uglySide.call(
+          'ritual_get_18QCanFrameProcessor11ParseResult8uniqueId',
+      )
 
     @signalValues.GET
     def _getSignalValues(self) -> QMap[str, QVariant]:
@@ -199,6 +211,26 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @uniqueId.SET
+    def _setUniqueId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QtCanBus::UniqueId
+      QCanFrameProcessor::ParseResult::uniqueId'. Anything but an int is
+      refused with 'TypeError', a bool and a member of an enumerating class
+      among it, and a number out of the range 0 to 2 ** 32 - 1 with
+      'OverflowError', as 'prepareFrame' does.
+      """
+      if not isinstance(value, int):
+        raise TypeException('uniqueId', value, int)
+      from . import QCanMessageDescription
+      number = QCanMessageDescription._cuteUniqueIdNumber(
+          'QCanFrameProcessor::ParseResult::uniqueId', value)
+      #  writes the data member QtCanBus::UniqueId
+      #      QCanFrameProcessor::ParseResult::uniqueId
+      self.uglySide.call(
+          'ritual_set_18QCanFrameProcessor11ParseResult8uniqueId', number,
+      )
 
     @signalValues.SET
     def _setSignalValues(self, value: QMap[str, QVariant]) -> None:

@@ -6,8 +6,9 @@ Qt3DCore::QAspectJob binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DCore/qaspectjob.h, Qt 6.12.0. Changes made here are lost, save
 #  '_cuteAspectJob', '_letGoOfAspectJob', '_shareAspectJob', 'dependencies',
-#  written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-06, and '_shareAnew', '_refuseCircle',
+#  'addDependency', 'removeDependency', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -72,6 +73,9 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     'QAbstractAspect.scheduleSingleShotJob', by a QSharedPointer a hand
     ritual makes of it, which removes nothing: Python holds the cute job
     for as long as Qt holds such a pointer; see '_shareAspectJob'.
+  - 'addDependency' and 'removeDependency' take a job Python made too: Qt
+    keeps a weak pointer of it, which points at nothing once the program
+    lets go of the job; see '_shareAnew'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,13 +196,22 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     ----------
 
     dependency : Optional[QAspectJob]
-      Passed on as a QSharedPointer<Qt3DCore::QAspectJob> Qt shares the
-      object by: the one the object holds, or, for an object Python owned
-      alone, a first one, which takes the object over. None is passed on as
-      no object.
+      Passed on as a QSharedPointer<Qt3DCore::QAspectJob> of the job: the one
+      a job of Qt holds, or the one a job Python made holds of itself; see
+      '_shareAnew'. Qt keeps a weak pointer: the program holds the job for
+      as long as another is to wait for it. None is passed on as no object.
+
+    Raises
+    ------
+
+    ValueError
+      The other job waits for this one already, or for one that does, or is
+      this one: in one frame Qt would start neither, and wait for both
+      without a look.
     """
     #  void Qt3DCore::QAspectJob::addDependency(QWeakPointer<QAspectJob>
     #      dependency)
+    self._refuseCircle(dependency)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore10QAspectJob13addDependencyE12QWeakPointerIS0_E',
         self._sharedOf(dependency, 'Qt3DCore',
@@ -220,10 +233,10 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     ----------
 
     dependency : Optional[QAspectJob]
-      Passed on as a QSharedPointer<Qt3DCore::QAspectJob> Qt shares the
-      object by: the one the object holds, or, for an object Python owned
-      alone, a first one, which takes the object over. None is passed on as
-      no object.
+      Passed on as a QSharedPointer<Qt3DCore::QAspectJob> of the job: the one
+      a job of Qt holds, or the one a job Python made holds of itself; see
+      '_shareAnew'. Qt keeps a weak pointer: the program holds the job for
+      as long as another is to wait for it. None is passed on as no object.
     """
     #  void Qt3DCore::QAspectJob::removeDependency(QWeakPointer<QAspectJob>
     #      dependency)
@@ -357,6 +370,80 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     job._holdShared('Qt3DCore', tag, held)
     return job
 
+  def _refuseCircle(self, dependency: Optional[QAspectJob]) -> None:
+    """
+    Looks whether a job this one shall wait for waits for this one itself:
+    Qt starts neither where both are in one frame, and the frame never ends.
+    Written by hand on 2026-12-22 (the ledger's P208).
+
+    Parameters
+    ----------
+
+    dependency : Optional[QAspectJob]
+      The job this one shall wait for. None waits for nothing.
+
+    Raises
+    ------
+
+    ValueError
+      It is this job, or one that waits for it, straight or by others.
+    """
+    if dependency is not self and self.uglySide.isOurs() and (
+        not self.__smart_holds__):
+      #  No other job was ever handed this one to wait for: it holds no
+      #  pointer of itself; see '_shareAnew'. So a chain of jobs, each made
+      #  to wait for the one before, is not gone through for each of them.
+      return
+    here, seen, left = self.uglySide.getAddress(), set(), [dependency]
+    while left:
+      job = left.pop()
+      if job is None:
+        continue
+      address = job.uglySide.getAddress()
+      if address == here:
+        infoSpec = """This %s cannot wait for that %s, which waits for it
+        already, or is the same: in one frame Qt would start neither, and
+        wait for both for good."""
+        info = infoSpec % (type(self).__name__, type(dependency).__name__)
+        raise ValueError(' '.join(info.split()))
+      if address not in seen:
+        seen.add(address)
+        left.extend(job.dependencies())
+
+  def _shareAnew(self, partName: str, tag: str) -> Optional[int]:
+    """
+    Gives the QSharedPointer<QAspectJob> a job Python made holds of itself,
+    made at the first call, for a function of Qt that takes a weak pointer
+    of the job, as 'addDependency'. None for a job Qt made, which holds one
+    Qt gave; see 'CuteMixin._sharedOf'. Written by hand on 2026-12-22 (the
+    ledger's P208).
+
+    There is one of it for each job, as Qt tells two weak pointers apart by
+    the pointer each was made of: so 'removeDependency' finds what
+    'addDependency' put in. It removes nothing, and it goes with the cute
+    job: a job that waits for it then waits for none, as in C++ once the
+    last QSharedPointer of a job is gone. The pointers '_shareAspectJob'
+    makes are others, which hold the cute job.
+
+    Parameters
+    ----------
+
+    partName : str
+      The part whose ritual file has the rituals of the pointer.
+
+    tag : str
+      The tag of those rituals.
+    """
+    if not self.uglySide.isOurs():
+      return None
+    holds = self.__smart_holds__ or dict()
+    if tag in holds:
+      return holds[tag]
+    held = Rituals.callFrom(
+        'Qt3DCore', 'ritual_cute_share_aspect_job',
+        self.uglySide.getAddress(), None)
+    return self._holdShared(partName, tag, held)
+
   @staticmethod
   def _shareAspectJob(job: Optional[QAspectJob]) -> int:
     """
@@ -389,12 +476,12 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
     if job is None:
       return Rituals.callFrom(
           'Qt3DCore', 'ritual_cute_share_aspect_job', None, None)
-    #  A pointer of Qt the job holds, by any tag naming the same pointer.
-    for key, pointer in (job.__smart_holds__ or dict()).items():
-      if key.endswith('__qsp_Qt3DCore_QAspectJob'):
-        return Rituals.callFrom(
-            'Qt3DCore', 'ritual_cute_copy_aspect_job_pointer', pointer)
     if not job.uglySide.isOurs():
+      #  A pointer of Qt the job holds, by any tag naming the same pointer.
+      for key, pointer in (job.__smart_holds__ or dict()).items():
+        if key.endswith('__qsp_Qt3DCore_QAspectJob'):
+          return Rituals.callFrom(
+              'Qt3DCore', 'ritual_cute_copy_aspect_job_pointer', pointer)
       infoSpec = """A QAspectJobPtr cannot be made to this %s: Qt made
       it and handed it out by its address, and removes it itself. Pass a
       job Qt gave as a shared pointer, or one Python made, of a class of

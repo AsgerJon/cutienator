@@ -6,7 +6,8 @@ QSaveFile binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qsavefile.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', 'setFileName', 'filesystemFileName', written by hand on
-#  2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'writeData', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import os
@@ -397,8 +398,15 @@ class QSaveFile(QFileDevice):
     data : bytes
       Passed on as Qt takes them: where the bytes begin, and how many there
       are.
+
+    Raises
+    ------
+
+    ValueError
+      The device is not open for writing; see 'QIODevice._checkOpen'.
     """
     #  qint64 QSaveFile::writeData(const char *data, qint64 len)
+    self._checkOpen('QSaveFile::writeData', 'writable')
     ritual = 'ritual_ZN9QSaveFile9writeDataEPKcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSaveFile9writeDataEPKcx'

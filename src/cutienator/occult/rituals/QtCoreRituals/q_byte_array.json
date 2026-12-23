@@ -642,6 +642,12 @@
     ],
     "ritual_cute_byte_array_reverse_iterator_plus": [
       "address", "address", "long long"
+    ],
+    "ritual_cute_byte_array_list_join_size": [
+      "long long", "address", "long long"
+    ],
+    "ritual_cute_byte_array_list_join": [
+      "address", "address", "chars", "long long"
     ]
   }
 }

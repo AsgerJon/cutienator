@@ -4661,6 +4661,12 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     if issubclass(cls, QGraphicsObject):
       #  The address is that of the QObject, not of its QGraphicsItem.
       return super()._cuteAnew(address)
+    if Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_graphics_item_is_going', address):
+      #  Its destructor tells the scene once more, whose 'focusItemChanged'
+      #  and 'selectionChanged' reach slots of the program with it
+      #  (2026-12-23, the ledger's P223).
+      return cls._cuteGoing(address)
     #  QGraphicsObject *QGraphicsItem::toGraphicsObject()
     thing = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QGraphicsItem16toGraphicsObjectEv', address)

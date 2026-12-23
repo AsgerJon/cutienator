@@ -4,7 +4,9 @@ QWidgetItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qlayoutitem.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qlayoutitem.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -337,8 +339,8 @@ class QWidgetItem(QLayoutItem):
     the member holds is refused with 'TypeException'.
     """
     from . import QWidget
-    if not isinstance(value, (QWidget, NoneType)):
-      raise TypeException('wid', value, QWidget, NoneType)
+    if not isinstance(value, QWidget):
+      raise TypeException('wid', value, QWidget)
     #  writes the data member QWidget * QWidgetItem::wid
     self.uglySide.call(
         'ritual_set_11QWidgetItem3wid', self._addressOf(value),
@@ -376,8 +378,7 @@ class QWidgetItem(QLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWidget)
-  @overload(NoneType)
-  def __init__(self, w: Optional[QWidget]) -> None:
+  def __init__(self, w: QWidget) -> None:
     """
     Notes what was given, for Qt's 'QWidgetItem::QWidgetItem(QWidget *w)',
     which is called at the first use.
@@ -387,9 +388,9 @@ class QWidgetItem(QLayoutItem):
     Parameters
     ----------
 
-    w : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    w : QWidget
+      Passed on as the address of its C++ object. None is refused: Qt
+      reads the widget without a look.
     """
     #  QWidgetItem::QWidgetItem(QWidget *w)
     self._noteCreation(QWidgetItem, lambda: Rituals.callFrom(

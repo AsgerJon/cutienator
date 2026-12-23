@@ -5,6 +5,8 @@ Ugly encapsulates the C++ representation of something cute.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import atexit
+import ctypes
 import functools
 import gc
 import re
@@ -15,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from . import Rituals
+from . import HalfAddress, Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional, Set, Tuple
@@ -356,6 +358,8 @@ class Ugly:
   #  tells nothing of: its cute side holds that of the one it is handed
   #  to once the call has run; see '_holdHanded' (the ledger's P188).
   __handed_loose__ = dict()  # type: Dict[int, Tuple[int, Any]]
+  #  At how many of those 'takeLoose' looks for the ones that are gone.
+  __loose_room__ = 256  # type: int
   #  What each QObject is still used by, as the model by its view: under
   #  the address of the user, under a key naming the call, the Ugly of the
   #  one used; see '_settleHanded'.
@@ -373,6 +377,17 @@ class Ugly:
       'read': ('polish', 'eventFilter'),
       'end': ('remove', 'uninstall', 'unregister', 'detach', 'unpolish'),
   }
+  #  The parts whose Cute++ classes that are no QObject tell of their end,
+  #  the function each was handed for it, and the lock it is handed under;
+  #  see 'noteEnd'.
+  __telling_parts__ = ('QtCore', 'QtGui', 'QtWidgets')
+  __end_calls__ = dict()  # type: Dict[str, Any]
+  #  The Ugly of each object Qt has removed, for as long as the program holds
+  #  its cute side, by the address it had; see 'endedAt'.
+  __ended_by_address__ = weakref.WeakValueDictionary()
+  __telling_lock__ = threading.Lock()
+  #  Whether 'endTaken' has run.
+  __taken_ended__ = False  # type: bool
   #  What '_handlingOf' found for each ritual.
   __handlings__ = dict()  # type: Dict[str, Optional[str]]
 
@@ -434,6 +449,13 @@ class Ugly:
   #  Why the C++ object holds nothing any more, as C++ leaves one it
   #  moved from; see 'setEmptied'. None for one that holds what it did.
   __emptied_reason__ = None  # type: Optional[str]
+  #  Whether C++ tells of the end of one Python did not make; see
+  #  'haveTell'.
+  __tells_end__ = False  # type: bool
+  #  Whether that is because Qt has removed it; see 'endByQt'.
+  __ended_by_qt__ = False  # type: bool
+  #  The addresses of the parts of the C++ object; see 'addPartAddress'.
+  __part_addresses__ = ()  # type: Tuple[int, ...]
 
   #  Public Variables
 
@@ -580,6 +602,12 @@ class Ugly:
     if removal is None or not removal['reads']:
       return False
     return not Ugly._readsGone(removal)
+
+  def isLoose(self) -> bool:
+    """Says whether the C++ object, one Qt handed a function by its address
+    or takes back from it, is known for the length of that call alone: False
+    here; see 'SceneUgly.isLoose'."""
+    return False
 
   def isGone(self) -> bool:
     """
@@ -766,7 +794,8 @@ class Ugly:
 
   def setOurs(self) -> None:
     """
-    Tells this Ugly that its C++ object is of a Cute++ class.
+    Tells this Ugly that its C++ object is of a Cute++ class. One of the
+    parts in '__telling_parts__' may tell of its end; see 'noteEnd'.
 
     Only for a C++ object Python made through a ritual that makes one
     of such a class, as every creating ritual of a class with functions
@@ -774,6 +803,9 @@ class Ugly:
     object; see 'CuteMixin._takeOver'. It cannot be taken back.
     """
     self.__is_ours__ = True
+    if self.__part_name__ in Ugly.__telling_parts__ and (
+        self.__part_name__ not in Ugly.__end_calls__):
+      Ugly.startTelling(self.__part_name__)
 
   def noteTaken(self, partName: str, takeRitual: str, key: bytes) -> None:
     """
@@ -880,7 +912,8 @@ class Ugly:
     Tells this Ugly that the C++ object it stands for was lent by Qt for a
     call that has ended, and that nobody copied: it is emptied, see
     'setEmptied', and 'Ugly.at' finds it no more, as C++ makes another
-    object at the same address the next time.
+    object at the same address the next time. One emptied before keeps the
+    reason it had.
 
     Parameters
     ----------
@@ -888,7 +921,8 @@ class Ugly:
     reason : str
       As for 'setEmptied'.
     """
-    self.setEmptied(reason)
+    if not self.isEmptied():
+      self.setEmptied(reason)
     address = self.__cpp_address__
     if type(self).__by_address__.get(address, None) is self:
       del type(self).__by_address__[address]
@@ -936,6 +970,14 @@ class Ugly:
     cuteSide = None
     if self.__cute_side__ is not None:
       cuteSide = self.__cute_side__()
+    if self.__ended_by_qt__:
+      infoSpec = """Qt has removed the C++ object at %s that this%s stood
+      for, as it does with what it is in, or belongs to: a scene removes its
+      items, and a view and a model theirs. It stands for nothing any
+      more."""
+      named = '' if cuteSide is None else " '%s'" % type(cuteSide).__name__
+      info = infoSpec % (hex(self.__cpp_address__), named)
+      raise RuntimeError(' '.join(info.split()))
     named = 'C++ object at %s' % hex(self.__cpp_address__)
     if cuteSide is not None:
       named = '%s of a %s' % (named, type(cuteSide).__name__)
@@ -1120,6 +1162,119 @@ class Ugly:
     if self.__cpp_address__ is None:
       raise MissingVariable(self, '__cpp_address__', int)
     type(self).__by_address__[address] = self
+    self.__part_addresses__ = (*self.__part_addresses__, address)
+
+  @staticmethod
+  def startTelling(partName: str) -> None:
+    """
+    Hands the target file of a part the function to tell of the end of an
+    object that is no QObject, once; see 'noteEnd'. It is taken back as
+    Python ends; see 'stopTelling'. Written by hand on 2026-12-23 (the
+    ledger's P223).
+    """
+    with Ugly.__telling_lock__:
+      if partName in Ugly.__end_calls__:
+        return
+      call = ctypes.CFUNCTYPE(None, ctypes.c_void_p)(Ugly.noteEnd)
+      Rituals.callFrom(partName, 'ritual_cute_tell_ends',
+                       ctypes.cast(call, ctypes.c_void_p).value)
+      if not Ugly.__end_calls__:
+        Rituals.noteFinalizer(Ugly.noteEnd)
+        #  Before what the first QObject made has run at the end, or else
+        #  after it; see 'endTaken'.
+        atexit.register(Ugly.stopTelling)
+      Ugly.__end_calls__[partName] = call
+
+  def haveTell(self, qtClass: str) -> bool:
+    """
+    Has C++ tell of the end of an object Python did not make, as the item of
+    'QListWidget.addItem('a')', from here on, as one Python made does; see
+    'noteEnd' and the ritual files 'cute_ends.cpp'. Written by hand on
+    2026-12-23 (the ledger's P223).
+
+    Parameters
+    ----------
+
+    qtClass : str
+      The class of Qt it is of, as 'QListWidgetItem': one that has a ritual
+      for this.
+
+    Returns
+    -------
+
+    bool
+      Whether it tells. One of a class that C++ code built on the class of Qt
+      does not.
+    """
+    partName = self.__part_name__
+    if partName not in Ugly.__end_calls__:
+      Ugly.startTelling(partName)
+    self.__tells_end__ = Rituals.callFrom(
+        partName, 'ritual_cute_have_tell_%s' % qtClass, self.__cpp_address__)
+    return self.__tells_end__
+
+  @staticmethod
+  def stopTelling() -> None:
+    """Python ends: takes the functions to tell of an end back from C++,
+    but where QObjects are still removed: 'endTaken' does it then."""
+    from ..cute import CuteMixin
+    if not CuteMixin.__finish_noted__ or Ugly.__taken_ended__:
+      for partName in Ugly.__end_calls__:
+        Rituals.callFrom(partName, 'ritual_cute_tell_ends', None)
+
+  @staticmethod
+  def noteEnd(address: int) -> None:
+    """
+    C++ removes an object that is no QObject and that Python made, as a
+    QGraphicsItem goes with its scene and a QTreeWidgetItem with its tree:
+    the destructor of its Cute++ class calls this, on the thread that runs
+    it. The Ugly standing for it, where one still does, stands for nothing
+    from here on, and every use of it raises 'RuntimeError'; its removal is
+    done. Where Qt's own destructor, which runs after this, hands the address
+    to a slot once more, 'endedAt' gives it. Written by hand on 2026-12-23
+    (the ledger's P223).
+
+    Parameters
+    ----------
+
+    address : int
+      The address of the object.
+    """
+    try:
+      ugly = Ugly.__by_address__.get(address, None)
+      if ugly is None:
+        Ugly.__ended_by_address__.pop(address, None)
+      elif not ugly.isWatched():
+        ugly.endByQt()
+    except BaseException as exception:
+      Rituals.keepException(exception)
+
+  def endByQt(self) -> None:
+    """Tells this Ugly that Qt has removed its C++ object; see 'noteEnd'.
+    What its removal by Python held back is let go of as the Ugly goes."""
+    if self.__removal__ is not None:
+      self.__removal__['remove'] = Ugly._removedBefore
+    self.__delete_ritual__ = None
+    for each in (self.__cpp_address__, *self.__part_addresses__):
+      if type(self).__by_address__.get(each, None) is self:
+        del type(self).__by_address__[each]
+      Ugly.__ended_by_address__[each] = self
+    if not self.isEmptied():
+      self.__ended_by_qt__ = True
+      self.setEmptied('Qt has removed it')
+
+  @staticmethod
+  def endedAt(address: int) -> Any:
+    """Gives the cute object whose C++ object Qt removed last at an address,
+    or None where the program holds none. Only for an address of an object
+    that is being removed: what is there later is another one."""
+    ugly = Ugly.__ended_by_address__.get(address, None)
+    return None if ugly is None else ugly._liveSide()
+
+  @staticmethod
+  def _removedBefore() -> None:
+    """What is run in the place of a delete ritual once Qt has removed the
+    C++ object: nothing."""
 
   def disown(self) -> None:
     """
@@ -1206,6 +1361,11 @@ class Ugly:
     #  a new one, with a removal of its own.
     self.__delete_watch__ = None
     self.setDeleteRitual(ritualName)
+
+  def settleIn(self, holder: Ugly) -> None:
+    """Called once the call has run that handed the C++ object, which is no
+    QObject, to the object 'holder' stands for: does nothing here; see
+    'SoughtUgly.settleIn'."""
 
   def standOn(self, other: Ugly) -> None:
     """
@@ -1671,10 +1831,13 @@ class Ugly:
         ugly = held()
         if ugly is not None and thread == here:
           out.append(ugly)
-    if len(loose) > 256:
+    if len(loose) > Ugly.__loose_room__:
+      #  Not at every call, where many are handed over at once, as the items
+      #  of a long list (2026-12-23, the ledger's P223).
       for address, (_, held) in list(loose.items()):
         if held() is None:
           loose.pop(address, None)
+      Ugly.__loose_room__ = max(256, 2 * len(loose))
     return out
 
   def _holdHanded(self, taken: List[Any]) -> None:
@@ -1689,6 +1852,8 @@ class Ugly:
     program holds one of those. Taken back, as by 'takeChild', it still
     holds this one: that costs memory alone.
     """
+    for ugly in taken:
+      ugly.settleIn(self)
     holder = self.__cute_side__() if self.__cute_side__ else None
     if holder is None:
       return
@@ -2016,12 +2181,18 @@ class Ugly:
     QObject still there was handed. Qt removes the application after Python
     is gone, and still asks the filters installed on it then, so that
     'app.installEventFilter(Own())' ended the program in a crash. Set to
-    run after 'CuteMixin._finishDeletes'.
+    run after 'CuteMixin._finishDeletes'. The nodes of the scene graph that
+    are still there tell of their end no more either; see
+    'SceneUgly.endTelling'.
     """
+    from . import SceneUgly
     for ugly in list(cls.__by_address__.values()):
       if ugly.__taken_keys__ and ugly.isWatched() and not ugly.isEmptied():
         if not ugly.isGone():
           ugly._dropTaken()
+    SceneUgly.endTelling()
+    Ugly.__taken_ended__ = True
+    Ugly.stopTelling()
 
   def call(self, ritualName: str, *args: Any) -> Any:
     """
@@ -2090,6 +2261,16 @@ class Ugly:
     """
     if self.__part_name__ is None:
       raise MissingVariable(self, '__part_name__', str)
+    if HalfAddress.__in_use__:
+      address = self.__cpp_address__
+      if type(address) is HalfAddress and self._liveSide() is not None:
+        side = address.sideAt(
+            self.__part_name__, ritualName, 0, len(args) + 1)[0]
+        if side.uglySide is not self:
+          return side.uglySide.call(ritualName, *args)
+      if HalfAddress in map(type, args):
+        args = HalfAddress.settle(
+            self.__part_name__, ritualName, (address, *args))[1:]
     taken = Ugly.takeHanded(*args) if Ugly.__handed_over__ else None
     loose = Ugly.takeLoose(*args) if Ugly.__handed_loose__ else None
     out = Rituals.callFrom(

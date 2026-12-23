@@ -5,6 +5,8 @@
 //  Edited by hand on 2026-12-08 (Qt's public API alone):
 //  ritual_cute_permission_value_ and the name of each permission class, for
 //  QPermission.value, at the end of the file.
+//  Edited by hand on 2026-12-22 (the ledger's P206): the constructor of a
+//  QCalendarPermission, beside those of the other permission classes.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(permissions)
 #if QT_CONFIG(permissions)
@@ -76,6 +78,14 @@ QPermission * ritual_ZN11QPermissionC1I19QLocationPermissionLb1EERKT_(
 extern "C" Q_DECL_EXPORT
 QPermission * ritual_ZN11QPermissionC1I20QBluetoothPermissionLb1EERKT_(
     const QBluetoothPermission *t) {
+  return new QPermission(*t);
+}
+
+//  QPermission::QPermission<QCalendarPermission>(const QCalendarPermission
+//      &t)
+extern "C" Q_DECL_EXPORT
+QPermission * ritual_ZN11QPermissionC1I19QCalendarPermissionLb1EERKT_(
+    const QCalendarPermission *t) {
   return new QPermission(*t);
 }
 

@@ -7,7 +7,8 @@ QLatin1Char binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save '__index__', '__int__',
 #  written by hand on 2026-12-07 and on 2026-12-08, and '__eq__', '__ne__',
 #  '__lt__', '__gt__', '__le__', '__ge__', written by hand on 2026-12-17, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,8 +17,11 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, char
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Union
 
 
 class QLatin1Char(CuteMixin, metaclass=MetaCute):
@@ -501,8 +505,8 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str)
-  def __init__(self, c: str) -> None:
+  @overload(char)
+  def __init__(self, c: Union[str, int, bytes]) -> None:
     """
     Notes what was given, for Qt's 'QLatin1Char::QLatin1Char(char c)', which
     is called at the first use.
@@ -512,15 +516,15 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    c : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
     """
     #  QLatin1Char::QLatin1Char(char c)
-    if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+    c = char.byteOf('c', c)
     self._noteCreation(QLatin1Char, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QLatin1CharC1Ec', c.encode('latin-1'),
+        'QtCore', 'ritual_ZN11QLatin1CharC1Ec', c,
     ))
 
   @overload(THIS)

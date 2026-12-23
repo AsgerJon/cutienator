@@ -13,12 +13,15 @@ QImage binding of the Qt C++
 #  'invertPixels', '_refuseRecolored', '__moving_formats__',
 #  '__inverting_formats__', written by hand on 2026-12-17, and 'color',
 #  'smoothScaled', written by hand on 2026-12-18, and 'fromData',
-#  '_cuteBytesFit', '_cuteXpmFits', written by hand on 2026-12-18, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  '_cuteBytesFit', '_cuteXpmFits', written by hand on 2026-12-18, and
+#  'bits', 'constBits', 'scanLine', 'constScanLine', '_pixelsView',
+#  '_dropPixels', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
 import os
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -833,12 +836,13 @@ class QImage(QPaintDevice):
     changes this image alone.
 
     The view is 'sizeInBytes' long: 'height' lines of 'bytesPerLine'
-    bytes, each pixel as the 'format' of the image lays it out. The view
-    holds the image, so the image lives at least as long as the view.
-    As Qt's pointer, it shows the pixels the image has at the call: once
-    Qt gives the image other pixels, as 'convertTo' does, or the image
-    shares them again, the view is no longer the image's pixels. Take a
-    new view after such a change.
+    bytes, each pixel as the 'format' of the image lays it out. It holds
+    the pixels, which are there as long as it is, whatever becomes of the
+    image (since 2026-12-22, the ledger's P221: Qt let go of them). As
+    Qt's pointer, it shows the pixels the image has at the call: once Qt
+    gives the image other pixels, as 'convertTo' does, or the image is
+    changed while a copy shares them, the view is no longer the image's
+    pixels. Take a new view after such a change.
 
     Returns
     -------
@@ -848,30 +852,26 @@ class QImage(QPaintDevice):
       which has no pixels and for which Qt gives no pointer.
     """
     #  uchar *QImage::bits()
-    address = self.uglySide.call('ritual_ZN6QImage4bitsEv')
-    size = self.sizeInBytes()
-    if not address or not size:
-      return memoryview(bytearray())
-    pixels = (ctypes.c_ubyte * size).from_address(address)
-    #  The array over Qt's pixels holds the image, and the view the array.
-    pixels.image = self
-    return memoryview(pixels).cast('B')
+    return self._pixelsView(True)
 
-  def constBits(self) -> Optional[int]:
+  def constBits(self) -> memoryview:
     """
-    Calls Qt's 'const uchar *QImage::constBits() const'.
+    Calls Qt's 'const uchar *QImage::constBits() const', and gives the bytes
+    of the pixels as 'bits' does, to read alone: the image keeps sharing them
+    with others. Written by hand on 2026-12-22 (the ledger's P221): it gave
+    their address, a number.
 
     Qt's own words: https://doc.qt.io/qt-6/qimage.html#constBits
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const uchar *', as a number; None when Qt
-      gave back no address.
+    memoryview
+      The bytes of the pixels, of the format 'B', which cannot be written.
+      Empty for a null image.
     """
     #  const uchar *QImage::constBits() const
-    return self.uglySide.call('ritual_ZNK6QImage9constBitsEv')
+    return self._pixelsView(False)
 
   def sizeInBytes(self) -> int:
     """
@@ -883,9 +883,12 @@ class QImage(QPaintDevice):
     return self.uglySide.call('ritual_ZNK6QImage11sizeInBytesEv')
 
   @overload(int)
-  def scanLine(self, i: int) -> Optional[int]:
+  def scanLine(self, i: int) -> memoryview:
     """
-    Calls Qt's 'const uchar *QImage::scanLine(int a0) const'.
+    Calls Qt's 'uchar *QImage::scanLine(int a0)', and gives the bytes of one
+    line of pixels as a 'memoryview' to read and write; see 'bits'. Written
+    by hand on 2026-12-22 (the ledger's P221): it gave their address, a
+    number.
 
     Qt's own words: https://doc.qt.io/qt-6/qimage.html#scanLine
 
@@ -893,22 +896,32 @@ class QImage(QPaintDevice):
     ----------
 
     i : int
-      Passed on as it is.
+      Which line, 0 for the one at the top.
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const uchar *', as a number; None when Qt
-      gave back no address.
+    memoryview
+      Its 'bytesPerLine' bytes, of the format 'B'.
+
+    Raises
+    ------
+
+    IndexError
+      The image has no such line, where C++ reads memory that is not its own.
     """
-    #  const uchar *QImage::scanLine(int a0) const
-    return self.uglySide.call('ritual_ZNK6QImage8scanLineEi', i)
+    self._placeAt(i, self.height())
+    #  uchar *QImage::scanLine(int a0)
+    line = self.bytesPerLine()
+    return self._pixelsView(True)[i * line:(i + 1) * line]
 
   @overload(int)
-  def constScanLine(self, i: int) -> Optional[int]:
+  def constScanLine(self, i: int) -> memoryview:
     """
-    Calls Qt's 'const uchar *QImage::constScanLine(int a0) const'.
+    Calls Qt's 'const uchar *QImage::constScanLine(int a0) const', and gives
+    the bytes of one line of pixels as a 'memoryview' to read alone; see
+    'constBits'. Written by hand on 2026-12-22 (the ledger's P221): it gave
+    their address, a number.
 
     Qt's own words: https://doc.qt.io/qt-6/qimage.html#constScanLine
 
@@ -916,17 +929,24 @@ class QImage(QPaintDevice):
     ----------
 
     i : int
-      Passed on as it is.
+      Which line, 0 for the one at the top.
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const uchar *', as a number; None when Qt
-      gave back no address.
+    memoryview
+      Its 'bytesPerLine' bytes, of the format 'B'.
+
+    Raises
+    ------
+
+    IndexError
+      The image has no such line, where C++ reads memory that is not its own.
     """
+    self._placeAt(i, self.height())
     #  const uchar *QImage::constScanLine(int a0) const
-    return self.uglySide.call('ritual_ZNK6QImage13constScanLineEi', i)
+    line = self.bytesPerLine()
+    return self._pixelsView(False)[i * line:(i + 1) * line]
 
   def bytesPerLine(self) -> int:
     """
@@ -2865,6 +2885,40 @@ class QImage(QPaintDevice):
     """
     Rituals.callFrom('QtGui', 'ritual_cute_image_set_drop', None)
     ctypes.pythonapi.Py_IncRef(ctypes.py_object(kept))
+
+  @staticmethod
+  def _dropPixels(held: int) -> None:
+    """Lets go of the pixels a view held; see '_pixelsView'."""
+    Rituals.callFrom('QtGui', 'ritual_cute_image_drop_pixels', held)
+
+  def _pixelsView(self, writing: bool) -> memoryview:
+    """
+    Gives the bytes of the pixels, for 'bits' and its likes. The view holds
+    them: Qt's own are shared with it, and go with the last of the images and
+    the views over them; memory of Python is held itself. Written by hand on
+    2026-12-22 (the ledger's P221).
+
+    Parameters
+    ----------
+
+    writing : bool
+      Whether they are written into: the image gets pixels of its own first,
+      where it shares them.
+    """
+    held = self.uglySide.call('ritual_cute_image_share_pixels', writing)
+    address = self.uglySide.call('ritual_ZNK6QImage9constBitsEv')
+    size = QImage.sizeInBytes(self)
+    if not address or not size:
+      return memoryview(bytearray())
+    pixels = (ctypes.c_ubyte * size).from_address(address)
+    if held is None:
+      number = self.uglySide.call('ritual_cute_image_memory_number')
+      pixels.held = self, QImage._cutePixels()[0].get(number, None)
+    else:
+      Rituals.noteFinalizer(QImage._dropPixels)
+      weakref.finalize(pixels, QImage._dropPixels, held).atexit = False
+    view = memoryview(pixels).cast('B')
+    return view if writing else view.toreadonly()
 
   @staticmethod
   def _cuteOver(ritual: str, data: tuple, *args: object) -> Optional[int]:

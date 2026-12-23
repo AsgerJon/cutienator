@@ -194,6 +194,14 @@ class QRhiRenderPassDescriptor(QRhiResource):
     #      const
     address = self.uglySide.call(
         'ritual_cute_rhi_render_pass_new_compatible')
-    descriptor = QRhiRenderPassDescriptor._cuteAnew(address)
-    descriptor.__kept_rhi__ = getattr(self, '__kept_rhi__', None)
+    return QRhiRenderPassDescriptor._cuteMade(address)
+
+  @classmethod
+  def _cuteMade(cls, address: int) -> QRhiRenderPassDescriptor:
+    """Gives the new cute object around a descriptor Qt made for the program,
+    which removes it. Qt counts it among what the QRhi has made from the
+    start, and lets go of the QRhi in it as that goes."""
+    descriptor = cls._cuteAnew(address)
+    descriptor.__of_program__ = True
+    descriptor._noteMade(True)
     return descriptor

@@ -137,7 +137,9 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
     #      QRhiTextureRenderTarget::description() const
     address = self.uglySide.call(
         'ritual_cute_rhi_texture_target_description')
-    return QRhiTextureRenderTargetDescription._cuteOwning(address)
+    desc = QRhiTextureRenderTargetDescription._cuteOwning(address)
+    desc.__handed_in__ = (self.__handed_in__ or {}).get('description', None)
+    return desc
 
   def flags(self) -> Flags:
     """
@@ -178,20 +180,27 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
     ValueError
       A color attachment of 'desc' has neither a texture nor a render
       buffer. Nothing reaches C++ then.
+
+    RuntimeError
+      A texture or a render buffer 'desc' names was removed.
     """
     #  void QRhiTextureRenderTarget::setDescription(const
     #      QRhiTextureRenderTargetDescription &desc)
     desc._checkAttached()
+    desc._lookAtHanded()
     self.uglySide.call(
         'ritual_cute_rhi_texture_target_set_description',
         self._valueOf(desc))
+    self._noteHanded(description=desc.__handed_in__)
 
   @overload(Flags)
   def setFlags(self, f: Flags) -> None:
     """Calls Qt's 'void QRhiTextureRenderTarget::setFlags(Flags f)'. It
     counts from the next 'create()' on."""
     #  void QRhiTextureRenderTarget::setFlags(Flags f)
-    self.uglySide.call('ritual_cute_rhi_texture_target_set_flags', f.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_texture_target_set_flags',
+        self._namedNumber('f', f))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,15 +250,21 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
       A new cute QRhiRenderPassDescriptor around the descriptor Qt made.
       As in C++, the program says when it goes, with 'deleteLater()'. It
       holds the cute QRhi this target holds.
+
+    Raises
+    ------
+
+    RuntimeError
+      A texture or a render buffer the target draws into was removed: Qt
+      reads each without looking.
     """
     #  QRhiRenderPassDescriptor
     #      *QRhiTextureRenderTarget::newCompatibleRenderPassDescriptor()
+    self._lookAtHanded()
     address = self.uglySide.call(
         'ritual_cute_rhi_texture_target_new_render_pass')
     from . import QRhiRenderPassDescriptor
-    descriptor = QRhiRenderPassDescriptor._cuteAnew(address)
-    descriptor.__kept_rhi__ = getattr(self, '__kept_rhi__', None)
-    return descriptor
+    return QRhiRenderPassDescriptor._cuteMade(address)
 
   def create(self) -> bool:
     """
@@ -262,6 +277,15 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
 
     bool
       Whether Qt made it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The descriptor it was handed, or a texture or a render buffer of its
+      description, was removed: Qt reads each without looking.
     """
     #  bool QRhiTextureRenderTarget::create()
-    return self.uglySide.call('ritual_cute_rhi_texture_target_create')
+    self._lookAtHanded()
+    return self._noteMade(self.uglySide.call(
+        'ritual_cute_rhi_texture_target_create'))

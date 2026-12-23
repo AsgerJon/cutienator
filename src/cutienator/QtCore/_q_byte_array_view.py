@@ -16,7 +16,9 @@ QByteArrayView binding of the Qt C++
 #  'truncate', '__getitem__', 'left', 'right', 'mid', 'trimmed', written by
 #  hand on 2026-12-17, and 'toShort', 'toUShort', 'toInt', 'toUInt',
 #  'toLong', 'toULong', 'toLongLong', 'toULongLong', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and 'startsWith', 'endsWith', 'indexOf', 'contains',
+#  'lastIndexOf', 'count', written by hand on 2026-12-22, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -27,12 +29,12 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT, char
 from ..occult import Rituals
 from . import QList, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, Never, Optional, Tuple
+  from typing import Iterator, Never, Optional, Tuple, Union
 
   from . import QByteArray, QChar
 else:
@@ -969,8 +971,8 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QByteArrayView10startsWithES_', self._valueOf(other),
     )
 
-  @overload(str)
-  def startsWith(self, c: str) -> bool:
+  @overload(char)
+  def startsWith(self, c: Union[str, int, bytes]) -> bool:
     """
     Calls Qt's 'bool QByteArrayView::startsWith(char c) const'.
 
@@ -979,15 +981,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    c : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
     """
     #  bool QByteArrayView::startsWith(char c) const
-    if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+    c = char.byteOf('c', c)
     return self.uglySide.call(
-        'ritual_ZNK14QByteArrayView10startsWithEc', c.encode('latin-1'),
+        'ritual_ZNK14QByteArrayView10startsWithEc', c,
     )
 
   @overload(THIS)
@@ -1009,8 +1011,8 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QByteArrayView8endsWithES_', self._valueOf(other),
     )
 
-  @overload(str)
-  def endsWith(self, c: str) -> bool:
+  @overload(char)
+  def endsWith(self, c: Union[str, int, bytes]) -> bool:
     """
     Calls Qt's 'bool QByteArrayView::endsWith(char c) const'.
 
@@ -1019,15 +1021,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    c : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
     """
     #  bool QByteArrayView::endsWith(char c) const
-    if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+    c = char.byteOf('c', c)
     return self.uglySide.call(
-        'ritual_ZNK14QByteArrayView8endsWithEc', c.encode('latin-1'),
+        'ritual_ZNK14QByteArrayView8endsWithEc', c,
     )
 
   @overload(THIS)
@@ -1055,9 +1057,9 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QByteArrayView7indexOfES_x', self._valueOf(a), from_,
     )
 
-  @overload(str)
-  @overload(str, int)
-  def indexOf(self, ch: str, from_: int = 0) -> int:
+  @overload(char)
+  @overload(char, int)
+  def indexOf(self, ch: Union[str, int, bytes], from_: int = 0) -> int:
     """
     Calls Qt's 'qsizetype QByteArrayView::indexOf(char ch, qsizetype from)
     const'.
@@ -1067,18 +1069,18 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ch : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    ch : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
 
     from_ : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  qsizetype QByteArrayView::indexOf(char ch, qsizetype from) const
-    if len(ch) != 1:
-      raise ValueError("'ch' takes a 'str' of one letter.")
+    ch = char.byteOf('ch', ch)
     return self.uglySide.call(
-        'ritual_ZNK14QByteArrayView7indexOfEcx', ch.encode('latin-1'), from_,
+        'ritual_ZNK14QByteArrayView7indexOfEcx', ch, from_,
     )
 
   @overload(THIS)
@@ -1100,8 +1102,8 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QByteArrayView8containsES_', self._valueOf(a),
     )
 
-  @overload(str)
-  def contains(self, c: str) -> bool:
+  @overload(char)
+  def contains(self, c: Union[str, int, bytes]) -> bool:
     """
     Calls Qt's 'bool QByteArrayView::contains(char c) const'.
 
@@ -1110,15 +1112,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    c : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
     """
     #  bool QByteArrayView::contains(char c) const
-    if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+    c = char.byteOf('c', c)
     return self.uglySide.call(
-        'ritual_ZNK14QByteArrayView8containsEc', c.encode('latin-1'),
+        'ritual_ZNK14QByteArrayView8containsEc', c,
     )
 
   @overload(THIS)
@@ -1166,9 +1168,9 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         self._valueOf(a), from_,
     )
 
-  @overload(str)
-  @overload(str, int)
-  def lastIndexOf(self, ch: str, from_: int = -1) -> int:
+  @overload(char)
+  @overload(char, int)
+  def lastIndexOf(self, ch: Union[str, int, bytes], from_: int = -1) -> int:
     """
     Calls Qt's 'qsizetype QByteArrayView::lastIndexOf(char ch, qsizetype
     from) const'.
@@ -1178,19 +1180,19 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ch : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    ch : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
 
     from_ : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
     """
     #  qsizetype QByteArrayView::lastIndexOf(char ch, qsizetype from) const
-    if len(ch) != 1:
-      raise ValueError("'ch' takes a 'str' of one letter.")
+    ch = char.byteOf('ch', ch)
     return self.uglySide.call(
         'ritual_ZNK14QByteArrayView11lastIndexOfEcx',
-        ch.encode('latin-1'), from_,
+        ch, from_,
     )
 
   @overload(THIS)
@@ -1212,8 +1214,8 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QByteArrayView5countES_', self._valueOf(a),
     )
 
-  @overload(str)
-  def count(self, ch: str) -> int:
+  @overload(char)
+  def count(self, ch: Union[str, int, bytes]) -> int:
     """
     Calls Qt's 'qsizetype QByteArrayView::count(char ch) const'.
 
@@ -1222,15 +1224,15 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    ch : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    ch : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
     """
     #  qsizetype QByteArrayView::count(char ch) const
-    if len(ch) != 1:
-      raise ValueError("'ch' takes a 'str' of one letter.")
+    ch = char.byteOf('ch', ch)
     return self.uglySide.call(
-        'ritual_ZNK14QByteArrayView5countEc', ch.encode('latin-1'),
+        'ritual_ZNK14QByteArrayView5countEc', ch,
     )
 
   @overload(THIS)

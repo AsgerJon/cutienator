@@ -114,7 +114,8 @@ class QRhiVertexInputBinding(CuteMixin, metaclass=MetaCute):
     Classification c)'."""
     #  void QRhiVertexInputBinding::setClassification(Classification c)
     self.uglySide.call(
-        'ritual_cute_rhi_vertex_binding_set_classification', c.value)
+        'ritual_cute_rhi_vertex_binding_set_classification',
+        self._namedNumber('c', c))
 
   @overload(int)
   def setInstanceStepRate(self, rate: int) -> None:
@@ -234,9 +235,10 @@ class QRhiVertexInputBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiVertexInputBinding::QRhiVertexInputBinding(quint32 stride,
     #      Classification cls, quint32 stepRate)
+    number = self._namedNumber('cls', cls)
     self._noteCreation(QRhiVertexInputBinding, lambda: Rituals.callFrom(
         'QtGui', 'ritual_cute_rhi_vertex_binding_new_of', stride,
-        cls.value, stepRate,
+        number, stepRate,
     ))
 
   @overload(THIS)

@@ -6,8 +6,8 @@ QWindow binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qwindow.h,
 #  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
 #  hand on 2026-12-06, 'setParent', written by hand on 2026-12-14, and
-#  'handle', written by hand on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'handle', written by hand on 2026-12-15, and '_createUglySide', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #  Taken out by hand on 2026-12-12: '__virtual_left_out__', which held the
 #  function nativeEvent alone, which '__virtual_functions__' holds as well
 #  and the Cute++ class takes.
@@ -2168,6 +2168,22 @@ class QWindow(QObject, QSurface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _createUglySide(self) -> None:
+    """
+    Makes the C++ object, as 'CuteMixin._createUglySide' does, where there is
+    a QGuiApplication: Qt ends the program without one. Written by hand on
+    2026-12-22 (the ledger's P215).
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication.
+    """
+    from . import QGuiApplication
+    QGuiApplication._refuseMissing('QWindow::QWindow')
+    super()._createUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

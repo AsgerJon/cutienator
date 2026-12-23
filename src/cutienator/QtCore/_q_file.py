@@ -8,7 +8,8 @@ QFile binding of the Qt C++
 #  2026-12-17, and '__init__', 'setFileName', 'exists', 'remove',
 #  'moveToTrash', 'rename', 'link', 'permissions', 'setPermissions',
 #  'filesystemFileName', 'filesystemSymLinkTarget', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'remove', 'moveToTrash', 'rename', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -769,6 +770,7 @@ class QFile(QFileDevice):
     Qt's own words: https://doc.qt.io/qt-6/qfile.html#remove
     """
     #  bool QFile::remove()
+    self._endMapped()
     return self.uglySide.call('ritual_ZN5QFile6removeEv')
 
   @staticmethod
@@ -812,6 +814,7 @@ class QFile(QFileDevice):
     Qt's own words: https://doc.qt.io/qt-6/qfile.html#moveToTrash
     """
     #  bool QFile::moveToTrash()
+    self._endMapped()
     return self.uglySide.call('ritual_ZN5QFile11moveToTrashEv')
 
   @staticmethod
@@ -883,6 +886,7 @@ class QFile(QFileDevice):
     """
     #  bool QFile::rename(const QString &newName)
     newName = os.fsdecode(newName)
+    self._endMapped()
     return self.uglySide.call('ritual_ZN5QFile6renameERK7QString', newName)
 
   @staticmethod

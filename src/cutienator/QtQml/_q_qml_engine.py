@@ -7,7 +7,8 @@ QQmlEngine binding of the Qt C++
 #  QtQml/qqmlengine.h, Qt 6.12.0. Changes made here are lost, save
 #  'singletonInstance', written by hand on 2026-12-06, and
 #  'contextForObject', written by hand on 2026-12-16, and 'addImportPath',
-#  'addPluginPath', written by hand on 2026-12-17, and kept by hand; see
+#  'addPluginPath', written by hand on 2026-12-17, and 'importPlugin',
+#  written by hand on 2026-12-22, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -929,13 +930,12 @@ class QQmlEngine(QJSEngine):
         'ritual_ZN10QQmlEngine14addNamedBundleERK7QStringS2_', a0, a1,
     )
 
-  @overload(str, str, int)
-  @overload(str, str, NoneType)
+  @overload(str, str, object)
   def importPlugin(
       self,
       filePath: str,
       uri: str,
-      errors: Optional[int],
+      errors: Optional[QList[QQmlError]],
   ) -> bool:
     """
     Calls Qt's 'bool QQmlEngine::importPlugin(const QString &filePath, const
@@ -952,16 +952,25 @@ class QQmlEngine(QJSEngine):
     uri : str
       Passed on as it is: a QString is made of it for the call.
 
-    errors : Optional[int]
-      The address of a 'QList<QQmlError>', which no cute class stands for, as
-      a number: an int, passed on as it is. None is passed on as no address.
+    errors : Optional[QList[QQmlError]]
+      The list Qt adds what went wrong to, as 'QList[QQmlError]()'. None is
+      passed on as no address.
+
+    Raises
+    ------
+
+    TypeException
+      'errors' is no QList[QQmlError], as a list of Python, in which what Qt
+      adds would be lost.
     """
     #  bool QQmlEngine::importPlugin(const QString &filePath, const QString
     #      &uri, QList<QQmlError> *errors)
+    from . import QQmlError
     return self.uglySide.call(
         'ritual_ZN10QQmlEngine12importPluginERK7QStringS2_P5QListI9QQmlErro'
         'rE',
-        filePath, uri, errors,
+        filePath, uri,
+        self._filledOf('errors', errors, QList[QQmlError]),
     )
 
   @overload(QQmlAbstractUrlInterceptor)

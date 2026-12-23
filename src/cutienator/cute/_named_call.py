@@ -552,7 +552,7 @@ class NamedCall:
     one, or the exception saying that Qt has none of it."""
     from ..QtCore import QVariant
     try:
-      return QVariant.fromValue(arg)
+      return QVariant._ofQt(arg)
     except (TypeError, ValueError, OverflowError) as exception:
       return exception
 
@@ -634,7 +634,9 @@ class NamedCall:
     try:
       return typeCast(cls, [*arg] if isinstance(arg, tuple) else arg)
     except (TypeError, ValueError):
-      return None
+      convert = getattr(cls, '__convert_as__', None)
+      made = NotImplemented if convert is None else convert(arg)
+      return None if made is NotImplemented else made
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CLASS METHODS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

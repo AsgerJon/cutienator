@@ -18,7 +18,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, Ugly
 from ..QtCore import QByteArray, QSize
 from . import QRhiAdapter, QRhiBuffer, QRhiInitParams, QRhiNativeHandles
 from . import QRhiRenderBuffer, QRhiSampler, QRhiTexture
@@ -58,7 +58,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   what each is made with. One of the Null backend draws nothing and needs
   no graphics card: 'QRhi.create(QRhi.Implementation.Null, None)'. Python
   removes a QRhi that 'create' made when its cute object goes, and never
-  one Qt handed out.
+  one Qt handed out. As Qt removes that, all that was asked of it ends with
+  it: every use of the cute QRhi, of a texture or a pipeline of it and of a
+  QSSGRhiContext made for it raises 'RuntimeError' from then on.
 
   What exists
   -----------
@@ -254,6 +256,18 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   #  'create' made the QRhi: the context then goes with it, so its cute
   #  object keeps this one alive; see 'QRhiGles2NativeHandles'.
   __own_context__: bool = False
+
+  #  The Ugly of each QSSGRhiContext of the program that gave a texture or a
+  #  sampler: held here, as others name those by their addresses alone, and
+  #  removed before the QRhi. See '_keepContext'.
+  __kept_contexts__: Optional[List[Any]] = None
+  #  The same for each QRhi of Qt's own, by its address, as Qt goes on with
+  #  one whose cute object is gone.
+  __contexts_by_rhi__: Dict[int, List[Any]] = dict()
+  #  Whether Qt tells of the end of the QRhi by now; see '_watch'.
+  __end_watched__: bool = False
+  #  What is said of the end, where a function of the program brought it.
+  __end_reason__: Optional[str] = None
 
   #  Public Variables
 
@@ -469,6 +483,97 @@ class QRhi(CuteMixin, metaclass=MetaCute):
         'ritual_cute_rhi_set_queue_submit_params',
         self._lentAddressOf(params))
 
+  def _keepContext(self, ugly: Any) -> None:
+    """
+    Holds the C++ object of a QSSGRhiContext of the program until this QRhi
+    goes, before which it is removed. A QRhi 'create' made goes with this
+    cute object, which holds it. Qt removes one of its own, as that of a
+    window, whether the program still names it or not: it is held by the
+    address of that one, and let go of by '_endAt'.
+
+    Parameters
+    ----------
+
+    ugly : Ugly
+      That of the context, or of what the context is a part of.
+    """
+    if self.uglySide.isOwned():
+      kept = self.__kept_contexts__
+      if kept is None:
+        self.__kept_contexts__ = kept = []
+    else:
+      self._watch(True)
+      kept = QRhi.__contexts_by_rhi__.setdefault(
+          self.uglySide.getAddress(), [])
+    if not any(one is ugly for one in kept):
+      kept.append(ugly)
+
+  def _noteContext(self, context: Any) -> None:
+    """Notes a context a program made for this QRhi, as a QSSGRhiContext: it
+    ends with the QRhi, and so does what it gives. Python owns its C++
+    object, which is removed before the QRhi; see '_endAt'."""
+    context.__members_read__ = []
+    self._noteMember(context)
+
+  def _startStanding(self) -> None:
+    """What this QRhi gives ends with it; see '_watch'."""
+    self.__members_read__ = []
+    self._watch()
+
+  def _watch(self, anyThread: bool = False) -> bool:
+    """
+    Has Qt tell of the end of this QRhi, by a cleanup function of its own
+    that runs after all others; see '_endAt'. Asked again it does nothing.
+
+    Parameters
+    ----------
+
+    anyThread : bool
+      Whether to do so on another thread than that of the QRhi as well,
+      where Qt may be adding a cleanup function of its own at the same time:
+      only as the program adds one there itself.
+
+    Returns
+    -------
+
+    bool
+      False on another thread, where nothing was done.
+    """
+    if not self.__end_watched__:
+      self.__end_watched__ = self.uglySide.call(
+          'ritual_cute_rhi_watch',
+          ctypes.cast(QRhi._cuteRhiEnd(), ctypes.c_void_p).value, anyThread)
+    return self.__end_watched__
+
+  @staticmethod
+  def _endAt(address: int) -> None:
+    """
+    Ends what belongs to a QRhi, as Qt has run the last of its cleanup
+    functions and is about to remove it: the C++ object of each context of
+    the program is removed, while the QRhi is still there, and every use of
+    the cute QRhi and of what it gave raises 'RuntimeError' from here on.
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QRhi is.
+    """
+    side = Ugly.sideAt(address)
+    ending = QRhi.__contexts_by_rhi__.pop(address, [])
+    reason = 'Qt has removed the QRhi, and all that belongs to it'
+    if side is not None:
+      reason = side.__end_reason__ or reason
+      members = [one() for one in side.__members_read__ or ()]
+      ending.extend(
+          one.uglySide for one in members
+          if one is not None and one.uglySide.isOwned())
+    for ugly in ending:
+      if not ugly.isEmptied():
+        ugly.removeNow(reason)
+    if side is not None:
+      side._endLoan(reason)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -613,9 +718,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     address = None
     try:
       address = Rituals.callFrom(
-          'QtGui', 'ritual_cute_rhi_create', impl.value,
+          'QtGui', 'ritual_cute_rhi_create',
+          CuteMixin._namedNumber('impl', impl),
           CuteMixin._lentAddressOf(params),
-          0 if flags is None else flags.value,
+          0 if flags is None else CuteMixin._namedNumber('flags', flags),
           CuteMixin._lentAddressOf(importDevice),
           CuteMixin._lentAddressOf(adapter),
           ctypes.cast(drop, ctypes.c_void_p).value, held)
@@ -630,6 +736,14 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       rhi.__own_context__ = True
     rhi.uglySide.setDeleteRitual('ritual_cute_rhi_drop')
     return rhi
+
+  def _madeOne(self, wanted: type, address: int) -> Any:
+    """Gives the new cute object around a resource Qt made for the program,
+    which says when it goes, by 'deleteLater()'. It holds this cute QRhi, so
+    a QRhi Python made outlives it."""
+    made = wanted._cuteAnew(address)
+    made.__of_program__ = True
+    return made
 
   @staticmethod
   @overload(Implementation, QRhiInitParams)
@@ -654,7 +768,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  Called for what it refuses: Qt keeps nothing here.
     QRhi._keptFor(impl, params, None)
     return Rituals.callFrom(
-        'QtGui', 'ritual_cute_rhi_probe', impl.value,
+        'QtGui', 'ritual_cute_rhi_probe',
+        CuteMixin._namedNumber('impl', impl),
         CuteMixin._lentAddressOf(params))
 
   @staticmethod
@@ -718,7 +833,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     if impl is QRhi.Implementation.Vulkan:
       instance = params.inst
     found = Rituals.callFrom(
-        'QtGui', 'ritual_cute_rhi_enumerate_adapters', impl.value,
+        'QtGui', 'ritual_cute_rhi_enumerate_adapters',
+        CuteMixin._namedNumber('impl', impl),
         CuteMixin._lentAddressOf(params),
         CuteMixin._lentAddressOf(nativeHandles))
     out = []
@@ -840,7 +956,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     impl)': 'QRhi.backendName(QRhi.Implementation.Vulkan)'."""
     #  static const char *QRhi::backendName(Implementation impl)
     chars = Rituals.callFrom(
-        'QtGui', 'ritual_cute_rhi_backend_name_of', impl.value)
+        'QtGui', 'ritual_cute_rhi_backend_name_of',
+        CuteMixin._namedNumber('impl', impl))
     return ctypes.string_at(chars).decode()
 
   @overload(QRhiTexture.Format, QSize)
@@ -862,7 +979,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     ----------
 
     format : QRhiTexture.Format
-      Passed on as its number.
+      Passed on as its number. One Qt has no name for, as
+      'QRhiTexture.Format(999)', is refused with 'ValueError', here and in
+      every function that takes such a member: Qt does something undefined
+      with it.
 
     pixelSize : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's
@@ -872,7 +992,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       May be left out, as in Qt: it is then 1.
 
     flags : QRhiTexture.Flags
-      Passed on as its number. May be left out, as in Qt: no flag then.
+      Passed on as its number. May be left out, as in Qt: no flag then. With
+      'TextureArray' it has no layers yet: 'setArraySize' says how many
+      before 'create()', or 'newTextureArray' makes it.
 
     Returns
     -------
@@ -885,10 +1007,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  QRhiTexture *QRhi::newTexture(QRhiTexture::Format format, const
     #      QSize &pixelSize, int sampleCount, QRhiTexture::Flags flags)
     address = self.uglySide.call(
-        'ritual_cute_rhi_new_texture', format.value,
+        'ritual_cute_rhi_new_texture', self._namedNumber('format', format),
         self._valueOf(pixelSize), sampleCount,
-        0 if flags is None else flags.value)
-    return self._keptTexture(address)
+        0 if flags is None else self._namedNumber('flags', flags))
+    return self._madeOne(QRhiTexture, address)
 
   @overload(QRhiTexture.Format, int, int, int)
   @overload(QRhiTexture.Format, int, int, int, int)
@@ -910,9 +1032,11 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  QRhiTexture *QRhi::newTexture(QRhiTexture::Format format, int width,
     #      int height, int depth, int sampleCount, QRhiTexture::Flags flags)
     address = self.uglySide.call(
-        'ritual_cute_rhi_new_texture_3d', format.value, width, height,
-        depth, sampleCount, 0 if flags is None else flags.value)
-    return self._keptTexture(address)
+        'ritual_cute_rhi_new_texture_3d',
+        self._namedNumber('format', format), width, height,
+        depth, sampleCount,
+        0 if flags is None else self._namedNumber('flags', flags))
+    return self._madeOne(QRhiTexture, address)
 
   @overload(QRhiTexture.Format, int, QSize)
   @overload(QRhiTexture.Format, int, QSize, int)
@@ -934,10 +1058,11 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #      arraySize, const QSize &pixelSize, int sampleCount,
     #      QRhiTexture::Flags flags)
     address = self.uglySide.call(
-        'ritual_cute_rhi_new_texture_array', format.value, arraySize,
+        'ritual_cute_rhi_new_texture_array',
+        self._namedNumber('format', format), arraySize,
         self._valueOf(pixelSize), sampleCount,
-        0 if flags is None else flags.value)
-    return self._keptTexture(address)
+        0 if flags is None else self._namedNumber('flags', flags))
+    return self._madeOne(QRhiTexture, address)
 
   @overload(QRhiBuffer.Type, QRhiBuffer.UsageFlags, int)
   def newBuffer(
@@ -974,10 +1099,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  QRhiBuffer *QRhi::newBuffer(QRhiBuffer::Type type,
     #      QRhiBuffer::UsageFlags usage, quint32 size)
     address = self.uglySide.call(
-        'ritual_cute_rhi_new_buffer', type.value, usage.value, size)
-    buffer = QRhiBuffer._cuteAnew(address)
-    buffer.__kept_rhi__ = self
-    return buffer
+        'ritual_cute_rhi_new_buffer', self._namedNumber('type', type),
+        self._namedNumber('usage', usage), size)
+    return self._madeOne(QRhiBuffer, address)
 
   @overload(QRhiRenderBuffer.Type, QSize)
   @overload(QRhiRenderBuffer.Type, QSize, int)
@@ -1039,12 +1163,11 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     if hint is None:
       hint = QRhiTexture.Format.UnknownFormat
     address = self.uglySide.call(
-        'ritual_cute_rhi_new_render_buffer', type.value,
+        'ritual_cute_rhi_new_render_buffer', self._namedNumber('type', type),
         self._valueOf(pixelSize), sampleCount,
-        0 if flags is None else flags.value, hint.value)
-    renderBuffer = QRhiRenderBuffer._cuteAnew(address)
-    renderBuffer.__kept_rhi__ = self
-    return renderBuffer
+        0 if flags is None else self._namedNumber('flags', flags),
+        self._namedNumber('backingFormatHint', hint))
+    return self._madeOne(QRhiRenderBuffer, address)
 
   @overload(
       QRhiSampler.Filter, QRhiSampler.Filter, QRhiSampler.Filter,
@@ -1078,17 +1201,30 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       A new cute QRhiSampler around the sampler Qt made. As in C++, the
       program says when it goes, with 'deleteLater()'. It holds this
       cute QRhi, so a QRhi Python made outlives it.
+
+    Raises
+    ------
+
+    ValueError
+      Qt has no name for one of them, as 'QRhiSampler.Filter(7)', or
+      'magFilter' or 'minFilter' is 'Filter.NULL', which Qt has for
+      'mipmapMode' alone.
     """
     #  QRhiSampler *QRhi::newSampler(QRhiSampler::Filter magFilter,
     #      QRhiSampler::Filter minFilter, QRhiSampler::Filter mipmapMode,
     #      QRhiSampler::AddressMode addressU, QRhiSampler::AddressMode
     #      addressV, QRhiSampler::AddressMode addressW)
+    QRhiSampler._checkFilter('magFilter', magFilter)
+    QRhiSampler._checkFilter('minFilter', minFilter)
     address = self.uglySide.call(
-        'ritual_cute_rhi_new_sampler', magFilter.value, minFilter.value,
-        mipmapMode.value, addressU.value, addressV.value, addressW.value)
-    sampler = QRhiSampler._cuteAnew(address)
-    sampler.__kept_rhi__ = self
-    return sampler
+        'ritual_cute_rhi_new_sampler',
+        self._namedNumber('magFilter', magFilter),
+        self._namedNumber('minFilter', minFilter),
+        self._namedNumber('mipmapMode', mipmapMode),
+        self._namedNumber('addressU', addressU),
+        self._namedNumber('addressV', addressV),
+        self._namedNumber('addressW', addressW))
+    return self._madeOne(QRhiSampler, address)
 
   def newShaderResourceBindings(self) -> QRhiShaderResourceBindings:
     """
@@ -1108,9 +1244,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_cute_rhi_new_shader_resource_bindings')
     from . import QRhiShaderResourceBindings
-    bindings = QRhiShaderResourceBindings._cuteAnew(address)
-    bindings.__kept_rhi__ = self
-    return bindings
+    return self._madeOne(QRhiShaderResourceBindings, address)
 
   def newGraphicsPipeline(self) -> QRhiGraphicsPipeline:
     """
@@ -1129,9 +1263,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  QRhiGraphicsPipeline *QRhi::newGraphicsPipeline()
     address = self.uglySide.call('ritual_cute_rhi_new_graphics_pipeline')
     from . import QRhiGraphicsPipeline
-    pipeline = QRhiGraphicsPipeline._cuteAnew(address)
-    pipeline.__kept_rhi__ = self
-    return pipeline
+    return self._madeOne(QRhiGraphicsPipeline, address)
 
   def newComputePipeline(self) -> QRhiComputePipeline:
     """
@@ -1152,9 +1284,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  QRhiComputePipeline *QRhi::newComputePipeline()
     address = self.uglySide.call('ritual_cute_rhi_new_compute_pipeline')
     from . import QRhiComputePipeline
-    pipeline = QRhiComputePipeline._cuteAnew(address)
-    pipeline.__kept_rhi__ = self
-    return pipeline
+    return self._madeOne(QRhiComputePipeline, address)
 
   def newShadingRateMap(self) -> Optional[QRhiShadingRateMap]:
     """
@@ -1175,9 +1305,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     if address is None:
       return None
     from . import QRhiShadingRateMap
-    rateMap = QRhiShadingRateMap._cuteAnew(address)
-    rateMap.__kept_rhi__ = self
-    return rateMap
+    return self._madeOne(QRhiShadingRateMap, address)
 
   @overload(QRhiTextureRenderTargetDescription)
   @overload(
@@ -1219,16 +1347,20 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     ValueError
       A color attachment of 'desc' has neither a texture nor a render
       buffer. Nothing reaches C++ then.
+
+    RuntimeError
+      A texture or a render buffer 'desc' names was removed.
     """
     #  QRhiTextureRenderTarget *QRhi::newTextureRenderTarget(const
     #      QRhiTextureRenderTargetDescription &desc,
     #      QRhiTextureRenderTarget::Flags flags)
     desc._checkAttached()
+    desc._lookAtHanded()
     address = self.uglySide.call(
         'ritual_cute_rhi_new_texture_render_target', self._valueOf(desc),
-        0 if flags is None else flags.value)
-    target = QRhiTextureRenderTarget._cuteAnew(address)
-    target.__kept_rhi__ = self
+        0 if flags is None else self._namedNumber('flags', flags))
+    target = self._madeOne(QRhiTextureRenderTarget, address)
+    target._noteHanded(description=desc.__handed_in__)
     return target
 
   def newSwapChain(self) -> QRhiSwapChain:
@@ -1249,16 +1381,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  QRhiSwapChain *QRhi::newSwapChain()
     address = self.uglySide.call('ritual_cute_rhi_new_swap_chain')
     from . import QRhiSwapChain
-    swapChain = QRhiSwapChain._cuteAnew(address)
-    swapChain.__kept_rhi__ = self
-    return swapChain
-
-  def _keptTexture(self, address: int) -> QRhiTexture:
-    """Gives the new cute QRhiTexture around a texture this QRhi made,
-    holding this cute QRhi for as long as it lives."""
-    texture = QRhiTexture._cuteAnew(address)
-    texture.__kept_rhi__ = self
-    return texture
+    return self._madeOne(QRhiSwapChain, address)
 
   def nextResourceUpdateBatch(self) -> QRhiResourceUpdateBatch:
     """
@@ -1276,11 +1399,14 @@ class QRhi(CuteMixin, metaclass=MetaCute):
         'ritual_cute_rhi_next_resource_update_batch')
     from . import QRhiResourceUpdateBatch
     batch = QRhiResourceUpdateBatch._cuteAt(address)
-    batch.__kept_rhi__ = self
+    if batch.__kept_rhi__ is not self:
+      batch.__kept_rhi__ = self
+      self._noteMember(batch)
     #  Qt hands the same few batches out again and again. What this one was
     #  asked to read back before was run, and is none of its new use.
     batch.__asked_readbacks__ = ()
     batch.__reads_swap_chain__ = False
+    batch.__used_resources__ = []
     return batch
 
   @overload(QRhiSwapChain)
@@ -1324,7 +1450,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #      BeginFrameFlags flags)
     return QRhi.FrameOpResult(self.uglySide.call(
         'ritual_cute_rhi_begin_frame', self._addressOf(swapChain),
-        0 if flags is None else flags.value))
+        0 if flags is None else self._namedNumber('flags', flags)))
 
   @overload(QRhiSwapChain)
   @overload(QRhiSwapChain, EndFrameFlags)
@@ -1363,7 +1489,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #      flags)
     return QRhi.FrameOpResult(self.uglySide.call(
         'ritual_cute_rhi_end_frame', self._addressOf(swapChain),
-        0 if flags is None else flags.value))
+        0 if flags is None else self._namedNumber('flags', flags)))
 
   @overload()
   @overload(BeginFrameFlags)
@@ -1402,11 +1528,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     place = ctypes.c_void_p()
     result = QRhi.FrameOpResult(self.uglySide.call(
         'ritual_cute_rhi_begin_offscreen_frame', ctypes.addressof(place),
-        0 if flags is None else flags.value))
+        0 if flags is None else self._namedNumber('flags', flags)))
     from . import QRhiCommandBuffer
     cb = QRhiCommandBuffer._cuteAt(place.value)
     if cb is not None:
-      cb.__kept_rhi__ = self
       #  A frame with no window: it is the command buffer of no swap chain,
       #  wherever one was before.
       cb.__kept_swap_chain__ = None
@@ -1435,7 +1560,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  FrameOpResult QRhi::endOffscreenFrame(EndFrameFlags flags)
     return QRhi.FrameOpResult(self.uglySide.call(
         'ritual_cute_rhi_end_offscreen_frame',
-        0 if flags is None else flags.value))
+        0 if flags is None else self._namedNumber('flags', flags)))
 
   def finish(self) -> FrameOpResult:
     """Calls Qt's 'QRhi::FrameOpResult QRhi::finish()'."""
@@ -1491,8 +1616,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  bool QRhi::isTextureFormatSupported(QRhiTexture::Format format,
     #      QRhiTexture::Flags flags) const
     return self.uglySide.call(
-        'ritual_cute_rhi_is_texture_format_supported', format.value,
-        0 if flags is None else flags.value)
+        'ritual_cute_rhi_is_texture_format_supported',
+        self._namedNumber('format', format),
+        0 if flags is None else self._namedNumber('flags', flags))
 
   @overload(Feature)
   def isFeatureSupported(self, feature: Feature) -> bool:
@@ -1500,13 +1626,15 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     const'."""
     #  bool QRhi::isFeatureSupported(QRhi::Feature feature) const
     return self.uglySide.call(
-        'ritual_cute_rhi_is_feature_supported', feature.value)
+        'ritual_cute_rhi_is_feature_supported',
+        self._namedNumber('feature', feature))
 
   @overload(ResourceLimit)
   def resourceLimit(self, limit: ResourceLimit) -> int:
     """Calls Qt's 'int QRhi::resourceLimit(ResourceLimit limit) const'."""
     #  int QRhi::resourceLimit(ResourceLimit limit) const
-    return self.uglySide.call('ritual_cute_rhi_resource_limit', limit.value)
+    return self.uglySide.call(
+        'ritual_cute_rhi_resource_limit', self._namedNumber('limit', limit))
 
   @overload(int)
   def supportedShadingRates(self, sampleCount: int) -> QList[QSize]:
@@ -1562,7 +1690,7 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #      Implementation impl, QWindow *window)
     address = Rituals.callFrom(
         'QtGui', 'ritual_cute_rhi_update_swap_chain_proxy_data',
-        impl.value, CuteMixin._addressOf(window))
+        CuteMixin._namedNumber('impl', impl), CuteMixin._addressOf(window))
     from . import QRhiSwapChainProxyData
     return QRhiSwapChainProxyData._cuteOwning(address)
 
@@ -1615,22 +1743,15 @@ class QRhi(CuteMixin, metaclass=MetaCute):
 
     TypeException
       'callback' cannot be called.
+
+    RuntimeError
+      Qt has begun to call the cleanup functions of this QRhi: a function
+      cannot add another one then.
     """
     #  void QRhi::addCleanupCallback(const CleanupCallback &callback)
     if not callable(callback):
       raise TypeException('callback', callback, Callable)
-    waiting, call, drop, numbers = QRhi._cuteRhiCleanup()
-    held = next(numbers)
-    waiting[held] = callback
-    try:
-      self.uglySide.call(
-          'ritual_cute_rhi_add_cleanup_callback',
-          ctypes.cast(call, ctypes.c_void_p).value,
-          ctypes.cast(drop, ctypes.c_void_p).value, held)
-    except NotImplementedError:
-      #  No ritual here: Qt took nothing, and never lets go of it.
-      waiting.pop(held, None)
-      raise
+    self._addCleanup('ritual_cute_rhi_add_cleanup_callback', callback)
 
   @overload(object, object)
   def addCleanupCallback(self, key: object, callback: Callable) -> None:
@@ -1666,24 +1787,48 @@ class QRhi(CuteMixin, metaclass=MetaCute):
 
     OverflowError
       'key' is an int below 0 or above the largest address.
+
+    RuntimeError
+      Qt has begun to call the cleanup functions of this QRhi, and this is
+      not inside one that was added without a key.
     """
     #  void QRhi::addCleanupCallback(const void *key, const
     #      CleanupCallback &callback)
     if not callable(callback):
       raise TypeException('callback', callback, Callable)
-    address = QRhi._cleanupKeyOf(key)
+    self._addCleanup(
+        'ritual_cute_rhi_add_keyed_cleanup_callback', callback,
+        QRhi._cleanupKeyOf(key))
+
+  def _addCleanup(
+      self, ritualName: str, callback: Callable, *key: Any) -> None:
+    """What both forms of 'addCleanupCallback' do: the ritual is the one of
+    the form, and takes the address of the key where the form has one."""
+    self._watch(True)
     waiting, call, drop, numbers = QRhi._cuteRhiCleanup()
     held = next(numbers)
     waiting[held] = callback
     try:
-      self.uglySide.call(
-          'ritual_cute_rhi_add_keyed_cleanup_callback', address,
-          ctypes.cast(call, ctypes.c_void_p).value,
+      added = self.uglySide.call(
+          ritualName, *key, ctypes.cast(call, ctypes.c_void_p).value,
           ctypes.cast(drop, ctypes.c_void_p).value, held)
     except NotImplementedError:
       #  No ritual here: Qt took nothing, and never lets go of it.
       waiting.pop(held, None)
       raise
+    if not added:
+      waiting.pop(held, None)
+      raise QRhi._cleanupUnderWay('addCleanupCallback')
+
+  @staticmethod
+  def _cleanupUnderWay(name: str) -> RuntimeError:
+    """Gives the error of a function that changes the cleanup functions of a
+    QRhi while Qt walks them."""
+    infoSpec = """'QRhi.%s' was called while Qt calls the cleanup functions
+    of this QRhi, to remove it: Qt walks the list the call would change. A
+    function added without a key may add one with a key, and take one out;
+    nothing else changes them from there on."""
+    return RuntimeError(' '.join((infoSpec % name).split()))
 
   @overload(object)
   def removeCleanupCallback(self, key: object) -> None:
@@ -1707,10 +1852,14 @@ class QRhi(CuteMixin, metaclass=MetaCute):
 
     OverflowError
       'key' is an int below 0 or above the largest address.
+
+    RuntimeError
+      As of the form of 'addCleanupCallback' that takes a key.
     """
     #  void QRhi::removeCleanupCallback(const void *key)
-    self.uglySide.call(
-        'ritual_cute_rhi_remove_cleanup_callback', QRhi._cleanupKeyOf(key))
+    if not self.uglySide.call(
+        'ritual_cute_rhi_remove_cleanup_callback', QRhi._cleanupKeyOf(key)):
+      raise QRhi._cleanupUnderWay('removeCleanupCallback')
 
   @staticmethod
   def _cleanupKeyOf(key: object) -> Optional[int]:
@@ -1775,6 +1924,29 @@ class QRhi(CuteMixin, metaclass=MetaCute):
       #  made.
       state = globals().setdefault('__kept_objects__', state)
     return state
+
+  @staticmethod
+  def _cuteRhiEnd() -> Any:
+    """
+    Gives the function of C Qt calls as it has run the cleanup functions of
+    a QRhi, made once and kept by the module, as C++ holds only its address;
+    see '_endAt'.
+    """
+    ended = globals().get('__ended_function__', None)
+    if ended is None:
+
+      def end(address: int) -> None:
+        """Ends what belongs to a QRhi, for Qt."""
+        try:
+          QRhi._endAt(address)
+        except BaseException as exception:
+          Rituals.keepException(exception)
+
+      #  Of two threads asking at once, the second takes what the first
+      #  made.
+      made = ctypes.CFUNCTYPE(None, ctypes.c_void_p)(end)
+      ended = globals().setdefault('__ended_function__', made)
+    return ended
 
   @staticmethod
   def _cuteRhiCleanup() -> Tuple[Dict[int, Callable], Any, Any, Iterator]:

@@ -305,12 +305,19 @@ class QSet(CuteContainer):
       'NotImplemented' for anything else, and for one with an element the
       specialization does not hold.
     """
+    return cls._makeOfPython(value, True)
+
+  @classmethod
+  def _makeOfPython(cls, value: Any, asItIs: bool) -> Any:
+    """Makes a set of the specialization of one of Python, each item as it
+    is or converted as C++ does; 'NotImplemented' where it cannot be. See
+    '__cast_as__' and '__convert_as__'."""
     if cls.__element_name__ is None:
       return NotImplemented
     if not isinstance(value, (set, frozenset, list, tuple)):
       return NotImplemented
     try:
-      return cls(value)
+      return cls._takeAsItIs(value) if asItIs else cls(value)
     except TypeError:
       return NotImplemented
 
@@ -576,10 +583,9 @@ class QSet(CuteContainer):
     elements = self._elementsOf(elements)
     kind = self._getMadeSpecialization()
     rituals = kind.__set_rituals__
-    #  A QSet[QByteArray] takes Python's bytes; what is made of them is
-    #  kept with the elements.
-    elements = [BytesLike.fit(kind.__element_class__, element)
-                for element in elements]
+    #  A QSet[QByteArray] takes Python's bytes, and each what C++ makes an
+    #  element of by itself; what is made of them is kept with the elements.
+    elements = [self._fitElement(element) for element in elements]
     handed = [self._handOver(element) for element in elements]
 
     def create() -> int:
@@ -629,11 +635,19 @@ class QSet(CuteContainer):
         'QtCore', 'ritual_ZNK16QMetaAssociation11containsKeyEPKvS1_',
         self._findMeta(), self.uglySide.getAddress(), cell)
 
+  def _fitElement(self, element: Any) -> Any:
+    """Gives the QByteArray Python's bytes stand for where the set holds
+    those, what C++ makes of anything else by itself, and else what was
+    given; see 'CuteContainer._convertItem'."""
+    kind = self._getMadeSpecialization()
+    wanted = kind.__element_class__
+    return self._convertItem(kind.__element_crossing__, wanted,
+                             BytesLike.fit(wanted, element))
+
   def _lookedFor(self, element: Any) -> Tuple[int, Any]:
     """Lays an element that is looked for into memory as C++ has it: its
     address, and what holds it until Qt has read it. It stays whose it is."""
-    kind = self._getMadeSpecialization()
-    element = BytesLike.fit(kind.__element_class__, element)
+    element = self._fitElement(element)
     cell, kept = self._cellOf(
         'element', self._handOver(element, kept=False))
     return cell, (element, kept)

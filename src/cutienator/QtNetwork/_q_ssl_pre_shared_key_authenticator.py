@@ -5,7 +5,8 @@ QSslPreSharedKeyAuthenticator binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qsslpresharedkeyauthenticator.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'identityHint', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -120,14 +121,19 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
     -------
 
     QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
+      A new cute QByteArray around the copy Qt gave back. Python owns it. Qt
+      makes it on memory of the TLS library, which goes after the handshake:
+      this one has its own, by Qt's 'detach'. Written by hand on 2026-12-22.
     """
     #  QByteArray QSslPreSharedKeyAuthenticator::identityHint() const
     address = self.uglySide.call(
         'ritual_ZNK29QSslPreSharedKeyAuthenticator12identityHintEv',
     )
     from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
+    made = QByteArray._cuteOwning(address)
+    if not made.isNull():
+      made.detach()
+    return made
 
   def identity(self) -> QByteArray:
     """

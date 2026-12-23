@@ -8,8 +8,12 @@ QIODevice binding of the Qt C++
 #  '__init__', 'readData', 'writeData', '__virtual_functions__' (with
 #  'readData', 'readLineData', 'writeData'), written by hand on 2026-12-07,
 #  and 'read', 'readLine', 'readLineInto', written by hand on 2026-12-18, and
-#  'peek', 'getChar', written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'peek', 'getChar', written by hand on 2026-12-18, and 'ungetChar',
+#  'putChar', written by hand on 2026-12-22, and 'skipData', '_checkOpen',
+#  written by hand on 2026-12-22, and 'open', 'setOpenMode',
+#  '_lookBeforeOpening', written by hand on 2026-12-22, and 'read',
+#  'readLine', 'peek', 'getChar', 'readData', 'readLineData', written by hand
+#  on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -17,12 +21,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import AbstractCute, CuteMixin, WAIT
+from ..cute import AbstractCute, CuteMixin, WAIT, char
 from ..occult import Rituals
 from . import QHash, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Union
 
   from . import QByteArray, QMetaObject
 else:
@@ -369,6 +373,63 @@ class QIODevice(QObject, QIODeviceBase):
     #  bool QIODevice::isOpen() const
     return self.uglySide.call('ritual_ZNK9QIODevice6isOpenEv')
 
+  def _lookBeforeOpening(self, function: str) -> None:
+    """
+    Looks whether the device can be said to be open. 'QIODevice::open' and
+    'QIODevice::setOpenMode' note a mode and open nothing. That will do for
+    a class of a program, and for most classes of Qt, which look for
+    themselves what they read from. It does nothing here. QFileDevice and
+    QSslSocket do not look and read through nothing then, which ends the
+    program: these two write it. By hand on 2026-12-22 (the ledger's P217).
+
+    Parameters
+    ----------
+
+    function : str
+      The name of the function of QIODevice, for the message.
+
+    Raises
+    ------
+
+    ValueError
+      Nothing is under the device.
+    """
+
+  def _checkOpen(self, function: str, way: str = 'open') -> None:
+    """
+    Looks whether the device is open, before a function of Qt that takes it
+    for granted, as 'QFileDevice::writeData'. Qt runs such a function only
+    from another that has looked, as 'write'. A program can call it itself,
+    and of a closed device, or of one open for reading alone, it writes where
+    nothing is, which ends the program. Written by hand, for the classes
+    built on QIODevice too.
+
+    Parameters
+    ----------
+
+    function : str
+      The name of Qt's function, for the message.
+
+    way : str
+      What the device has to be: 'open', or 'readable' or 'writable', which
+      is open for that. Qt's own functions are asked, not those a class of a
+      program writes by the same name.
+
+    Raises
+    ------
+
+    ValueError
+      The device is not so.
+    """
+    looks = dict(
+        open=QIODevice.isOpen, readable=QIODevice.isReadable,
+        writable=QIODevice.isWritable)
+    if not looks[way](self):
+      infoSpec = """Qt's '%s' works on a device that is %s, and this '%s' is
+      not."""
+      info = infoSpec % (function, way, type(self).__name__)
+      raise ValueError(' '.join(info.split()))
+
   def isReadable(self) -> bool:
     """
     Calls Qt's 'bool QIODevice::isReadable() const'.
@@ -603,8 +664,16 @@ class QIODevice(QObject, QIODeviceBase):
 
     openMode : QIODeviceBase.OpenMode
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      As 'open' of this class raises it, for every mode but 'NotOpen'.
     """
     #  void QIODevice::setOpenMode(QIODeviceBase::OpenMode openMode)
+    if openMode.value:
+      self._lookBeforeOpening('setOpenMode')
     self.uglySide.call(
         'ritual_ZN9QIODevice11setOpenModeE6QFlagsIN13QIODeviceBase12OpenMod'
         'eFlagEE',
@@ -714,8 +783,16 @@ class QIODevice(QObject, QIODeviceBase):
 
     mode : QIODeviceBase.OpenMode
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      This function opens nothing, and the class of the device reads through
+      what its own way of opening makes; see '_lookBeforeOpening'.
     """
     #  bool QIODevice::open(QIODeviceBase::OpenMode mode)
+    self._lookBeforeOpening('open')
     ritual = (
         'ritual_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE')
     if self.uglySide.isOurs():
@@ -814,9 +891,9 @@ class QIODevice(QObject, QIODeviceBase):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -830,7 +907,7 @@ class QIODevice(QObject, QIODeviceBase):
     """
     #  qint64 QIODevice::read(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QIODevice::read')
+    self._memoryHolds(data, maxlen, 1, 'QIODevice::read', address=False)
     return self.uglySide.call(
         'ritual_ZN9QIODevice4readEPcx', data[0], maxlen,
     )
@@ -900,9 +977,9 @@ class QIODevice(QObject, QIODeviceBase):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -916,7 +993,7 @@ class QIODevice(QObject, QIODeviceBase):
     """
     #  qint64 QIODevice::readLine(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QIODevice::readLine')
+    self._memoryHolds(data, maxlen, 1, 'QIODevice::readLine', address=False)
     return self.uglySide.call(
         'ritual_ZN9QIODevice8readLineEPcx', data[0], maxlen,
     )
@@ -1083,9 +1160,9 @@ class QIODevice(QObject, QIODeviceBase):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -1099,7 +1176,7 @@ class QIODevice(QObject, QIODeviceBase):
     """
     #  qint64 QIODevice::peek(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QIODevice::peek')
+    self._memoryHolds(data, maxlen, 1, 'QIODevice::peek', address=False)
     return self.uglySide.call(
         'ritual_ZN9QIODevice4peekEPcx', data[0], maxlen,
     )
@@ -1158,8 +1235,8 @@ class QIODevice(QObject, QIODeviceBase):
       ritual = 'ritual_own_ZN9QIODevice19waitForBytesWrittenEi'
     return self.uglySide.call(ritual, msecs)
 
-  @overload(str)
-  def ungetChar(self, c: str) -> None:
+  @overload(char)
+  def ungetChar(self, c: Union[str, int, bytes]) -> None:
     """
     Calls Qt's 'void QIODevice::ungetChar(char c)'.
 
@@ -1168,19 +1245,19 @@ class QIODevice(QObject, QIODeviceBase):
     Parameters
     ----------
 
-    c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    c : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
     """
     #  void QIODevice::ungetChar(char c)
-    if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+    c = char.byteOf('c', c)
     self.uglySide.call(
-        'ritual_ZN9QIODevice9ungetCharEc', c.encode('latin-1'),
+        'ritual_ZN9QIODevice9ungetCharEc', c,
     )
 
-  @overload(str)
-  def putChar(self, c: str) -> bool:
+  @overload(char)
+  def putChar(self, c: Union[str, int, bytes]) -> bool:
     """
     Calls Qt's 'bool QIODevice::putChar(char c)'.
 
@@ -1189,15 +1266,15 @@ class QIODevice(QObject, QIODeviceBase):
     Parameters
     ----------
 
-    c : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError.
+    c : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError.
     """
     #  bool QIODevice::putChar(char c)
-    if len(c) != 1:
-      raise ValueError("'c' takes a 'str' of one letter.")
+    c = char.byteOf('c', c)
     return self.uglySide.call(
-        'ritual_ZN9QIODevice7putCharEc', c.encode('latin-1'),
+        'ritual_ZN9QIODevice7putCharEc', c,
     )
 
   @overload(object)
@@ -1214,9 +1291,9 @@ class QIODevice(QObject, QIODeviceBase):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least one
       byte: Qt writes up to so many there without a look, and a smaller one
-      is refused. Qt is handed where it begins. An int is taken as an address
-      and passed on as it is, as in C++. None is taken, and Qt then drops the
-      byte it read, as in C++.
+      is refused. Qt is handed where it begins. An int is refused with
+      TypeError: Qt would write at whatever address it is. None is taken, and
+      Qt then drops the byte it read, as in C++.
 
     Raises
     ------
@@ -1226,7 +1303,7 @@ class QIODevice(QObject, QIODeviceBase):
     """
     #  bool QIODevice::getChar(char *c)
     c = self._memoryOf(c, ctypes.c_char, True)
-    self._memoryHolds(c, 1, 1, 'QIODevice::getChar', True)
+    self._memoryHolds(c, 1, 1, 'QIODevice::getChar', True, address=False)
     return self.uglySide.call('ritual_ZN9QIODevice7getCharEPc', c[0])
 
   def readyRead(self) -> None:
@@ -1331,9 +1408,9 @@ class QIODevice(QObject, QIODeviceBase):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       How many bytes 'data' holds.
@@ -1373,7 +1450,7 @@ class QIODevice(QObject, QIODeviceBase):
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QIODevice::readData')
+    self._memoryHolds(data, maxlen, 1, 'QIODevice::readData', address=False)
     return self.uglySide.call(
         'ritual_ZN9QIODevice8readDataEPcx', data[0], maxlen,
     )
@@ -1392,9 +1469,9 @@ class QIODevice(QObject, QIODeviceBase):
       Memory Qt writes: a writable object with the buffer protocol, as a
       bytearray, a writable memoryview or an array.array, of at least
       'maxlen' bytes: Qt writes up to so many there without a look, and a
-      smaller one is refused. Qt is handed where it begins. An int is taken
-      as an address and passed on as it is, as in C++. None is refused where
-      'maxlen' is above 0.
+      smaller one is refused. Qt is handed where it begins. An int is refused
+      with TypeError: Qt would write at whatever address it is. None is
+      refused where 'maxlen' is above 0.
 
     maxlen : int
       Passed on as it is.
@@ -1408,7 +1485,8 @@ class QIODevice(QObject, QIODeviceBase):
     """
     #  qint64 QIODevice::readLineData(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
-    self._memoryHolds(data, maxlen, 1, 'QIODevice::readLineData')
+    self._memoryHolds(
+        data, maxlen, 1, 'QIODevice::readLineData', address=False)
     ritual = 'ritual_ZN9QIODevice12readLineDataEPcx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QIODevice12readLineDataEPcx'
@@ -1426,8 +1504,15 @@ class QIODevice(QObject, QIODeviceBase):
 
     maxSize : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The device is not open for reading; see '_checkOpen'.
     """
     #  qint64 QIODevice::skipData(qint64 maxSize)
+    self._checkOpen('QIODevice::skipData', 'readable')
     ritual = 'ritual_ZN9QIODevice8skipDataEx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QIODevice8skipDataEx'

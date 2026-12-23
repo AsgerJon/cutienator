@@ -6,8 +6,9 @@ QWebEngineHistory binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginehistory.h, Qt 6.12.0. Changes made here are
 #  lost, save '__removed_with__', written by hand on 2026-12-17, and
-#  'goToItem', written by hand on 2026-12-20, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'goToItem', written by hand on 2026-12-20, and '__rlshift__',
+#  '__rrshift__', '_findFault', '_findFaultIn', '__doc__', written by hand on
+#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,12 +22,13 @@ from ..QtCore import QList, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QDataStream, QMetaObject
   from . import QWebEngineHistoryItem, QWebEngineHistoryModel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDataStream = WAIT['QDataStream']
   QWebEngineHistoryItem = WAIT['QWebEngineHistoryItem']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,12 +48,12 @@ class QWebEngineHistory(QObject):
   -----------
 
   Every function of Qt's QWebEngineHistory that has a ritual and that Python
-  can call so far, 20 names in all: 'metaObject', 'tr', 'clear', 'items',
+  can call so far, 22 names in all: 'metaObject', 'tr', 'clear', 'items',
   'backItems', 'forwardItems', 'canGoBack', 'canGoForward', 'back',
   'forward', 'goToItem', 'backItem', 'currentItem', 'forwardItem', 'itemAt',
   'currentItemIndex', 'count', 'itemsModel', 'backItemsModel',
-  'forwardItemsModel'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'forwardItemsModel', '__rlshift__', '__rrshift__'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +62,6 @@ class QWebEngineHistory(QObject):
     own inner workings.
   - Qt's 'int QWebEngineHistory::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QDataStream &operator>>(QDataStream &a0, QWebEngineHistory &a1)':
-    an operator between other classes, written inside this one.
-  - Qt's 'QDataStream &operator<<(QDataStream &a0, const QWebEngineHistory
-    &a1)': an operator between other classes, written inside this one.
 
   What has no ritual
   ------------------
@@ -456,6 +454,191 @@ class QWebEngineHistory(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDataStream)
+  def __rlshift__(self, stream: QDataStream) -> QDataStream:
+    """
+    Saves the history into a stream, 'stream << page.history()', by Qt's
+    'QDataStream &operator<<(QDataStream &stream, const QWebEngineHistory
+    &history)'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginehistory.html#operator-lt-lt
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      The stream Qt writes to.
+
+    Returns
+    -------
+
+    QDataStream
+      The stream.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QWebEngineHistory &a1)
+    Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZlsR11QDataStreamRK17QWebEngineHistory',
+        CuteMixin._lentAddressOf(stream), self.uglySide.getAddress(),
+    )
+    return stream
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QDataStream)
+  def __rrshift__(self, stream: QDataStream) -> QDataStream:
+    """
+    Loads a saved history from a stream in the place of this one, 'stream >>
+    page.history()', by Qt's 'QDataStream &operator>>(QDataStream &stream,
+    QWebEngineHistory &history)'. The page then shows the page that was the
+    current one. Written by hand.
+
+    Where the stream holds no saved history, this one stays as it is, and the
+    'status' of the stream says so, as for every other value: ReadPastEnd, or
+    ReadCorruptData.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginehistory.html#operator-gt-gt
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      The stream Qt reads from.
+
+    Returns
+    -------
+
+    QDataStream
+      The stream.
+    """
+    address = self.uglySide.getAddress()
+    fault = self._findFault(stream)
+    if fault is not None:
+      stream.setStatus(fault)
+      return stream
+    #  QDataStream &operator>>(QDataStream &a0, QWebEngineHistory &a1)
+    Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_ZrsR11QDataStreamR17QWebEngineHistory',
+        CuteMixin._lentAddressOf(stream), address,
+    )
+    return stream
+
+  @overload.fallback
+  def __rrshift__(self, *args: object) -> object:
+    """As '__rlshift__' of anything but a QDataStream."""
+    return NotImplemented
+
+  @staticmethod
+  def _findFault(stream: QDataStream) -> Optional[QDataStream.Status]:
+    """
+    Looks at what a stream holds next, without reading it, and gives the
+    status of a stream that holds no saved history, or None where Qt can read
+    on. Written by hand.
+
+    Of more bytes than are looked at first, more are asked for until the
+    history is whole or the stream has no more; see '_findFaultIn'.
+    """
+    from ..QtCore import QDataStream
+    device = stream.device()
+    if device is None:
+      #  Qt reads a 0 for the version then, and tells itself.
+      return None
+    order = 'big'
+    if stream.byteOrder() == QDataStream.ByteOrder.LittleEndian:
+      order = 'little'
+    size = 1 << 16
+    while True:
+      held = bytes(device.peek(size))
+      fault = QWebEngineHistory._findFaultIn(held, order)
+      if fault != QDataStream.Status.ReadPastEnd or len(held) < size:
+        return fault
+      size *= 4
+
+  @staticmethod
+  def _findFaultIn(held: bytes, order: str) -> Optional[QDataStream.Status]:
+    """
+    Looks through the bytes of a saved history as Qt reads them, and gives
+    what '_findFault' does. Written by hand, after
+    'deserializeNavigationHistory' in Qt's 'web_contents_adapter.cpp'.
+
+    A saved history begins with three numbers of 32 bits: its version, how
+    many pages it has, and which of them is the current one, or -1. Qt looks
+    at the version alone: it makes room for as many pages as the second says,
+    and takes the page the third says. Of each page it hands on the policy of
+    the referrer, and the state, which Chromium wrote. A count below 0, a
+    place that is none of the pages, a policy that is none, and a state of
+    nothing each end the program.
+
+    Parameters
+    ----------
+
+    held : bytes
+      What the stream holds, or the beginning of it.
+
+    order : str
+      The order of the bytes of a number, 'big' or 'little'.
+    """
+    from ..QtCore import QDataStream
+    pastEnd = QDataStream.Status.ReadPastEnd
+    corrupt = QDataStream.Status.ReadCorruptData
+    at = 0
+
+    def take(size: int) -> bytes:
+      """Gives the next bytes, fewer where there are no more."""
+      nonlocal at
+      at += size
+      return held[at - size:at]
+
+    def number(signed: bool = True) -> int:
+      """Gives the next number of 32 bits."""
+      return int.from_bytes(take(4), order, signed=signed)
+
+    def text() -> bytes:
+      """Gives the bytes of the next text, whose length is before it, or
+      2 ** 32 - 1 for a text of nothing."""
+      size = number(False)
+      return b'' if size == 0xffffffff else take(size)
+
+    if len(held) < 12:
+      return pastEnd
+    version, count, current = number(), number(), number()
+    if version not in (3, 4):
+      #  Qt reads no further then, and tells itself.
+      return None
+    if count < 0 or not (current == -1 or 0 <= current < count):
+      return corrupt
+    for _ in range(count):
+      text()  #  The address.
+      text()  #  The title.
+      state = text()
+      take(5)  #  The transition, and whether there is data of a 'post'.
+      text()  #  The referrer.
+      policy = number()
+      text()  #  The address asked for first.
+      take(13)  #  A user agent of its own or not, the time, the status.
+      if version == 4:
+        text()  #  The address of the icon.
+      if at > len(held):
+        return pastEnd
+      #  'content::Referrer' has the policies 0 to 8.
+      if not 0 <= policy <= 8:
+        return corrupt
+      #  The state: its length, its version, and since version 26 a text with
+      #  its length before it, each a number of 32 bits, the low byte first.
+      #  Chromium reads that text without a look whether there is any.
+      if len(state) >= 12 and not any(state[8:12]) and int.from_bytes(
+          state[4:8], 'little', signed=True) >= 26:
+        return corrupt
+    return None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

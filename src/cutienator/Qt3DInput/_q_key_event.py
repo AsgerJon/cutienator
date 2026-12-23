@@ -4,7 +4,9 @@ Qt3DInput::QKeyEvent binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DInput/qkeyevent.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DInput/qkeyevent.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -40,8 +42,8 @@ class QKeyEvent(QObject):
   Every function of Qt's Qt3DInput::QKeyEvent that has a ritual and that
   Python can call so far, 12 names in all: 'metaObject', 'tr', 'key', 'text',
   'modifiers', 'isAutoRepeat', 'count', 'nativeScanCode', 'isAccepted',
-  'setAccepted', 'type', 'matches'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setAccepted', 'type', 'matches'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +58,7 @@ class QKeyEvent(QObject):
   What has no ritual
   ------------------
 
-  3 of the 19 functions Qt declares: 2 not a gap; 1 the compiler refuses its
-  ritual as it would be written here.
+  2 of the 19 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -371,6 +372,43 @@ class QKeyEvent(QObject):
         'ritual_ZN9Qt3DInput9QKeyEventC1EN6QEvent4TypeEi6QFlagsIN2Qt16Keybo'
         'ardModifierEERK7QStringbt',
         type.value, key, modifiers.value, text, autorep, count,
+    ))
+
+  @overload(QEvent)
+  def __init__(self, ke: QEvent) -> None:
+    """
+    Calls Qt's 'Qt3DInput::QKeyEvent::QKeyEvent(const ::QKeyEvent &ke)' at
+    once: Qt watches the object from then on. Written by hand, on the hand
+    ritual 'ritual_cute_input_key_event', as QMouseEvent's: Qt's
+    '::QKeyEvent' is the event of QtGui, which has the name of this class.
+
+    Qt keeps a copy of the event, so the event given stays Python's own,
+    and a change made to it later is not seen here.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qkeyevent.html#QKeyEvent
+
+    Parameters
+    ----------
+
+    ke : QEvent
+      The event, a QKeyEvent of QtGui ('cutienator.QtGui.QKeyEvent'), passed
+      on as a value: Qt reads the C++ event, which stays Python's own.
+
+    Raises
+    ------
+
+    TypeException
+      'ke' is an event, but no QKeyEvent of QtGui. Nothing reaches C++ then.
+    """
+    #  Brought in here: the event of QtGui has the name of this class, so it
+    #  is read through its part.
+    from worktoy.waitaminute import TypeException
+    from .. import QtGui
+    if not isinstance(ke, QtGui.QKeyEvent):
+      raise TypeException('ke', ke, QtGui.QKeyEvent)
+    #  Qt3DInput::QKeyEvent::QKeyEvent(const ::QKeyEvent &ke)
+    self._noteCreation(QKeyEvent, lambda: Rituals.callFrom(
+        'Qt3DInput', 'ritual_cute_input_key_event', self._valueOf(ke),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,7 +5,8 @@
 //  QCanvasRhiPaintDriver.grabCanvas, with the three lines bringing in
 //  QObject, QImage and std::shared_ptr for it; it reads the renderer of the
 //  driver, and whether it is valid, where Qt 6.12.0 lays them out, as said
-//  there.
+//  there. And on 2026-12-22, at the end: the three for
+//  QCanvasRhiPaintDriver.beginPaint.
 #include <QtCanvasPainter/qcanvasrhipaintdriver.h>
 #include <QtGui/qcolor.h>
 #include <QtCore/qsize.h>
@@ -138,4 +139,51 @@ bool ritual_cute_canvas_rhi_paint_driver_grab_canvas(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QCanvasRhiPaintDriver() {
   return new QMetaType(QMetaType::fromType<QCanvasRhiPaintDriver>());
+}
+
+//  void QCanvasRhiPaintDriver::beginPaint(QRhiCommandBuffer *cb,
+//      QRhiRenderTarget *rt, QColor fillColor, QSize logicalSize, qreal dpr,
+//      BeginPaintFlags flags)
+//  Written by hand on 2026-12-22, as the two below: the classes of Qt's
+//  rendering layer are eldritch, which Qt takes here.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_canvas_rhi_paint_driver_begin_paint(
+    QCanvasRhiPaintDriver *self,
+    QRhiCommandBuffer *cb,
+    QRhiRenderTarget *rt,
+    const QColor *fillColor,
+    const QSize *logicalSize,
+    double dpr,
+    int flags) {
+  self->beginPaint(
+      cb, rt, *fillColor, *logicalSize, dpr,
+      QFlags<QCanvasRhiPaintDriver::BeginPaintFlag>::fromInt(flags));
+}
+
+//  void QCanvasRhiPaintDriver::beginPaint(QRhiCommandBuffer *cb,
+//      QRhiRenderTarget *rt, const QMatrix4x4 &matrix, BeginPaintFlags
+//      flags)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_canvas_rhi_paint_driver_begin_paint_matrix(
+    QCanvasRhiPaintDriver *self,
+    QRhiCommandBuffer *cb,
+    QRhiRenderTarget *rt,
+    const QMatrix4x4 *matrix,
+    int flags) {
+  self->beginPaint(
+      cb, rt, *matrix,
+      QFlags<QCanvasRhiPaintDriver::BeginPaintFlag>::fromInt(flags));
+}
+
+//  void QCanvasRhiPaintDriver::beginPaint(QCanvasOffscreenCanvas &canvas,
+//      QRhiCommandBuffer *cb, BeginPaintFlags flags)
+extern "C" Q_DECL_EXPORT
+void ritual_cute_canvas_rhi_paint_driver_begin_paint_canvas(
+    QCanvasRhiPaintDriver *self,
+    QCanvasOffscreenCanvas *canvas,
+    QRhiCommandBuffer *cb,
+    int flags) {
+  self->beginPaint(
+      *canvas, cb,
+      QFlags<QCanvasRhiPaintDriver::BeginPaintFlag>::fromInt(flags));
 }

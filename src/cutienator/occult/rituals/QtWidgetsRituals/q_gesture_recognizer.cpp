@@ -17,10 +17,14 @@ typedef int (*CuteQGestureRecognizerCall1)(const void *, QGesture *, QObject *, 
 #if !defined(QT_NO_GESTURES)
 typedef void (*CuteQGestureRecognizerCall2)(const void *, QGesture *, int *);
 #endif  // !defined(QT_NO_GESTURES)
+//  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQGestureRecognizer : public QGestureRecognizer {
 public:
   using QGestureRecognizer::QGestureRecognizer;
   void *taken[3] = {};
+  //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
+  ~CuteQGestureRecognizer() override { cuteEndOfQtWidgets(this); }
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_GESTURES)

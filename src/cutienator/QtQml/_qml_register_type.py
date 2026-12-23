@@ -143,6 +143,31 @@ class _Function(BaseObject, metaclass=MetaCute):
       QIdentityProxyModel, QQuickItem, QQuickPaintedItem, QQuickRhiItem,
       QQuickFramebufferObject, QQuickWindow or QCanvasPainterItem, or on
       another class of the program that is.
+    - The enumerating classes written in its body are known by their members,
+      as 'Page.Kind.Two' and 'Page.Two'; see 'CuteNum'.
+    - One built on QQmlParserStatus as well, 'class Page(QObject,
+      QQmlParserStatus)', has QML call its 'classBegin' before it sets
+      anything and its 'componentComplete' after everything; one on
+      QQmlPropertyValueSource has its 'setTarget' called for 'Dice on
+      width {}'. As in C++, only an object QML makes has them called.
+    - One with a function 'qmlAttachedProperties' has attached properties,
+      which QML sets on any object, as 'Page.level: 5', in an object of the
+      class its return hint names:
+
+        class PageAttached(QObject):
+          ...                       # with a Property 'level'
+
+        class Page(QObject):
+
+          @staticmethod
+          def qmlAttachedProperties(object: QObject) -> PageAttached:
+            return PageAttached(object)
+
+      QML asks for one object for each, once, and uses it for as long as
+      that one lives: it has to have 'object' as its parent, is no widget and
+      no window, which a layout gives another, and its 'deleteLater' raises
+      RuntimeError. The program reads it by
+      'qmlAttachedPropertiesObject(Page, item)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqml-h.html#qmlRegisterType
@@ -180,10 +205,13 @@ class _Function(BaseObject, metaclass=MetaCute):
       'type_' is not built on QObject.
 
     TypeError
-      'type_' is Qt's own class.
+      'type_' is Qt's own class, or the return hint of its
+      'qmlAttachedProperties' names no class built on QObject.
 
     NotImplementedError
-      The class is built on another class of Qt.
+      The class is built on another class of Qt. Or the class of its attached
+      objects is built on QQmlParserStatus or QQmlPropertyValueSource beside
+      its class of Qt.
 
     MissingImplementation
       An abstract method of the class is not written.

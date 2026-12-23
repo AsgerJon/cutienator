@@ -36,7 +36,11 @@ class QSSGRhiContext(CuteMixin, metaclass=MetaCute):
   An extension reaches the one of its scene by
   'data.contextInterface().rhiContext()'. It is good for that call, and so is
   everything it gives but the QRhi. A program can make one of its own for a
-  QRhi, as in C++. Python then owns it, and removes it before the QRhi.
+  QRhi, as in C++. Python then owns it, and removes it before the QRhi: with
+  its last name, or, once it was asked for a texture or a sampler, which
+  others name by its address alone, as the QRhi goes. So a program makes one
+  for a QRhi and goes on with that. Every use of one whose QRhi Qt has
+  removed raises 'RuntimeError', and so does every use of what it gave.
 
   What exists
   -----------
@@ -81,6 +85,30 @@ class QSSGRhiContext(CuteMixin, metaclass=MetaCute):
     for as long as this one is; None where Qt has none."""
     address = self.uglySide.call(ritualName, *args)
     return None if address is None else wanted._cuteInside(address, self)
+
+  def _stayWithRhi(self) -> None:
+    """
+    Has the QRhi hold the C++ object of a context of the program from here
+    on: a batch, a binding and a frame name a texture or a sampler of it by
+    the address alone, and it removes both as it goes. The C++ object is
+    held, and not this cute object, which holds the QRhi. The context of a
+    scene is Qt's, and stays as long as Qt has it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The context is of no use any more: the call of the scene is over, or
+      Qt has removed the QRhi.
+    """
+    owner = self
+    while owner.__held_inside__ is not None:
+      owner = owner.__held_inside__
+    ugly = owner.uglySide
+    ugly.getAddress()
+    if not ugly.isOwned():
+      return
+    self.rhi()._keepContext(ugly)
 
   def rhi(self) -> Optional[QRhi]:
     """Calls Qt's 'QRhi *QSSGRhiContext::rhi() const': what makes the
@@ -178,6 +206,7 @@ class QSSGRhiContext(CuteMixin, metaclass=MetaCute):
         'QtQuick3DRuntimeRender', 'ritual_cute_rhi_context_make',
         self._madeOnAddress(rhi)))
     self._getUglySide()
+    rhi._noteContext(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,11 +225,27 @@ class QSSGRhiContext(CuteMixin, metaclass=MetaCute):
 
     Optional[QRhiSampler]
       The sampler of the description, which the context keeps and gives for
-      every such description. The program never removes it.
+      every such description. It is there for as long as the QRhi is. The
+      program never removes it, and 'deleteLater' of it is refused.
+
+    Raises
+    ------
+
+    ValueError
+      'minFilter' or 'magFilter' of the description is 'Filter.NULL', with
+      which 'QSSGRhiSamplerDescription()' begins. Qt has that one for
+      'mipmap' alone.
     """
     #  QRhiSampler *QSSGRhiContext::sampler(const QSSGRhiSamplerDescription
     #      &samplerDescription)
     from ..QtGui import QRhiSampler
+    for name in ('minFilter', 'magFilter'):
+      if getattr(samplerDescription, name) is QRhiSampler.Filter.NULL:
+        infoSpec = """QSSGRhiContext.sampler was handed a description whose
+        '%s' is 'Filter.NULL', which Qt has for 'mipmap' alone: a texture is
+        read by 'Filter.Nearest' or 'Filter.Linear'."""
+        raise ValueError(' '.join((infoSpec % name).split()))
+    self._stayWithRhi()
     return self._giveInside(
         QRhiSampler, 'ritual_cute_rhi_context_sampler',
         self._valueOf(samplerDescription))
@@ -223,9 +268,11 @@ class QSSGRhiContext(CuteMixin, metaclass=MetaCute):
         'ritual_cute_rhi_context_check_and_adjust_for_npot',
         self._valueOf(texture), self._valueOf(samplerDescription))
 
-  def _checkDummy(self, size: QSize, arraySize: int) -> None:
+  def _checkDummy(
+      self, flags: QRhiTexture.Flag, size: QSize, arraySize: int) -> None:
     """
-    Looks whether the graphics card has a texture of a size, for
+    Looks whether the graphics card has a texture of a size, and whether one
+    of the flags has the layers Qt writes the color into, for
     'dummyTexture'.
 
     Raises
@@ -233,10 +280,11 @@ class QSSGRhiContext(CuteMixin, metaclass=MetaCute):
 
     ValueError
       A side of the texture, or the count of its layers, is none the QRhi of
-      this context has.
+      this context has, or none a texture of the flags has.
 
     MemoryError
-      The system has no room for the picture Qt fills the texture from.
+      The system has no room for the picture Qt fills the texture from, or
+      for the texture itself where that lies in the memory of the system.
     """
     rhi = self.rhi()
     if rhi is None:
@@ -249,11 +297,32 @@ class QSSGRhiContext(CuteMixin, metaclass=MetaCute):
       by %d: each side is from 1 to %d here."""
       info = infoSpec % (width, height, limit)
       raise ValueError(' '.join(info.split()))
+    Flag, number = QRhiTexture.Flag, flags.value
+    isCube = number & Flag.CubeMap.value
+    if number & Flag.ThreeDimensional.value:
+      layers = 1
+    elif isCube:
+      layers = min(layers, 6)
     if not 0 <= arraySize <= layers:
       infoSpec = """QSSGRhiContext.dummyTexture was asked for %d layers: they
-      are from 0, for no array, to %d here."""
-      raise ValueError(' '.join((infoSpec % (arraySize, layers)).split()))
-    self._roomFor(width * height, 4, 'QSSGRhiContext::dummyTexture')
+      are from 0, for no array, to %d here, for a texture of %s."""
+      info = infoSpec % (arraySize, layers, flags)
+      raise ValueError(' '.join(info.split()))
+    if number & Flag.TextureArray.value and arraySize < 2:
+      infoSpec = """QSSGRhiContext.dummyTexture was asked for a
+      'TextureArray' of %d layers: Qt makes an array of 2 or more, which
+      'arraySize' says."""
+      raise ValueError(' '.join((infoSpec % arraySize).split()))
+    points = width * height
+    if rhi.backend() is QRhi.Implementation.Null:
+      #  A texture of this backend is itself a picture for each layer, and
+      #  with 'MipMapped' for each smaller size of it too.
+      isMipped = number & Flag.MipMapped.value
+      levels = max(width, height).bit_length() if isMipped else 1
+      points += (6 if isCube else max(1, arraySize)) * sum(
+          max(1, width >> level) * max(1, height >> level)
+          for level in range(levels))
+    self._roomFor(points, 4, 'QSSGRhiContext::dummyTexture')
 
   @overload(QRhiTexture.Flag, QRhiResourceUpdateBatch)
   @overload(QRhiTexture.Flag, QRhiResourceUpdateBatch, QSize)
@@ -288,25 +357,34 @@ class QSSGRhiContext(CuteMixin, metaclass=MetaCute):
       Its color. May be left out, as in Qt: it is then black.
 
     arraySize : int
-      How many layers, for an array of textures. May be left out, as in Qt:
-      it is then 0, no array.
+      How many layers, for an array of textures: 2 or more with the flag
+      'TextureArray', which Qt sets by itself for so many, at most 6 with
+      'CubeMap', and at most 1 with 'ThreeDimensional'. May be left out, as
+      in Qt: it is then 0, no array.
 
     Returns
     -------
 
     Optional[QRhiTexture]
       A texture of one color, for the place of one that is not there. The
-      context keeps it, and gives the same one the next time.
+      context keeps it, and gives the same one the next time. It is there
+      for as long as the QRhi is. The program never removes it, and
+      'deleteLater' of it is refused.
 
     Raises
     ------
 
     ValueError
-      The QRhi has no texture of the size or with so many layers.
+      The QRhi has no texture of the size or with so many layers, or the
+      flags ask for one with others.
+
+    MemoryError
+      The system has no room for it.
     """
     size = QSize(64, 64) if size is None else size
     fillColor = QColor(0, 0, 0) if fillColor is None else fillColor
-    self._checkDummy(size, arraySize)
+    self._stayWithRhi()
+    self._checkDummy(flags, size, arraySize)
     #  QRhiTexture *QSSGRhiContext::dummyTexture(QRhiTexture::Flags flags,
     #      QRhiResourceUpdateBatch *rub, const QSize &size, const QColor
     #      &fillColor, int arraySize)

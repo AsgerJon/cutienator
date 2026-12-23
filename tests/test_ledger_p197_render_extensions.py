@@ -324,6 +324,7 @@ class TestLedgerP197RenderExtensions(BaseTest):
           (Models.setModelMaterials, data, models,
            [QSSGResourceId.Invalid]),
           (Models.getLocalTransform, data, QSSGNodeId(0x1230)),
+          (Helpers.getNodeIdType, QSSGNodeId(0x1230)),
           (data.getLayerNodes, QSSGCameraId(0x1230)),
           (data.getAttachmentCount, QSSGResourceId(0x1230)),
           (QSSGCameraHelpers.getViewProjectionMatrix, QSSGCameraId(0x1230)))
@@ -338,8 +339,6 @@ class TestLedgerP197RenderExtensions(BaseTest):
           Models.setModelMaterials(data, models, edges)
       self.assertTrue(Helpers.isNull(
           Help.createRenderables(data, context, [])))
-      self.assertEqual(
-          Helpers.getNodeIdType(QSSGNodeId(0x1230)).name, 'Unknown')
       old.append(context)
       looked.append(True)
     self._add(scene, prepareData=look)
@@ -706,6 +705,7 @@ class TestLedgerP197RenderExtensions(BaseTest):
     self.assertIsNone(context.commandBuffer())
     says = QSSGRhiSamplerDescription()
     says.minFilter = QRhiSampler.Filter.Linear
+    says.magFilter = QRhiSampler.Filter.Nearest
     sampler = context.sampler(says)
     self.assertIs(sampler.minFilter(), QRhiSampler.Filter.Linear)
     batch, none = rhi.nextResourceUpdateBatch(), QRhiTexture.Flag(0)

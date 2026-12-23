@@ -8,7 +8,8 @@ QFormLayout binding of the Qt C++
 #  'isRowVisible', 'setRowVisible', 'setItem', 'setWidget', 'setLayout',
 #  written by hand on 2026-12-18, and '_cuteRowsTo', written by hand on
 #  2026-12-18, and 'getItemPosition', 'getWidgetPosition',
-#  'getLayoutPosition', written by hand on 2026-12-22, and kept by hand; see
+#  'getLayoutPosition', written by hand on 2026-12-22, and 'itemAt',
+#  'takeAt', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -645,7 +646,7 @@ class QFormLayout(QLayout):
     address = self.uglySide.call(
         'ritual_ZNK11QFormLayout6itemAtEiNS_8ItemRoleE', row, role.value,
     )
-    return QLayoutItem._cuteAt(address)
+    return self._foundItem(QLayoutItem._cuteAt(address))
 
   @overload(int)
   def itemAt(self, index: int) -> Optional[QLayoutItem]:
@@ -672,7 +673,7 @@ class QFormLayout(QLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QFormLayout6itemAtEi'
     address = self.uglySide.call(ritual, index)
-    return QLayoutItem._cuteAt(address)
+    return self._foundItem(QLayoutItem._cuteAt(address))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -1939,7 +1940,7 @@ class QFormLayout(QLayout):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFormLayout6takeAtEi'
     address = self.uglySide.call(ritual, index)
-    return QLayoutItem._cuteAt(address)
+    return self._takenItem(QLayoutItem._cuteAt(address))
 
   def invalidate(self) -> None:
     """

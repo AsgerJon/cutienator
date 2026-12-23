@@ -60,8 +60,9 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     the number the shaders have for the binding point, and 'stage', the
     stages whose shaders see it; then the buffer, texture or sampler,
     passed on as the address of its C++ object, which the binding does
-    not keep alive. Each gives a new cute QRhiShaderResourceBinding,
-    which Python owns.
+    not keep alive: once the program has removed it, the bindings it is
+    in are refused, with 'RuntimeError', where Qt would read it. Each
+    gives a new cute QRhiShaderResourceBinding, which Python owns.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++; None in the place of a buffer, texture or sampler
     is refused too.
@@ -124,11 +125,25 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def _made(ritual: str, *args: Any) -> QRhiShaderResourceBinding:
-    """Gives the new cute binding around the one a ritual of Qt's
-    functions named for what is bound made, which Python owns."""
-    address = Rituals.callFrom('QtGui', ritual, *args)
-    return QRhiShaderResourceBinding._cuteOwning(address)
+  def _made(
+      ritual: str, binding: int, stage: StageFlags, *args: Any,
+      pieces: Tuple[Any, ...] = ()) -> QRhiShaderResourceBinding:
+    """
+    Gives the new cute binding around the one a ritual of Qt's functions
+    named for what is bound made, which Python owns. A buffer, a texture or a
+    sampler among 'args' is handed over by its address. The binding holds the
+    cute object of each, and of those of 'pieces', whose addresses are in an
+    array: Qt reads them as the shaders run, and does not look whether they
+    are there; see 'CuteMixin._lookAtHanded'.
+    """
+    cute = [one for one in args if isinstance(one, CuteMixin)]
+    address = Rituals.callFrom(
+        'QtGui', ritual, binding, CuteMixin._namedNumber('stage', stage),
+        *(CuteMixin._addressOf(one) if isinstance(one, CuteMixin) else one
+          for one in args))
+    made = QRhiShaderResourceBinding._cuteOwning(address)
+    made._noteHanded(pieces=(*cute, *pieces))
+    return made
 
   @staticmethod
   def _arrayCount(name: str, count: int) -> int:
@@ -157,8 +172,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::uniformBuffer(int binding, StageFlags
     #      stage, QRhiBuffer *buf)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_uniform_buffer', binding, stage.value,
-        CuteMixin._addressOf(buf))
+        'ritual_cute_rhi_binding_uniform_buffer', binding, stage, buf)
 
   @staticmethod
   @overload(int, StageFlags, QRhiBuffer, int, int)
@@ -177,8 +191,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::uniformBuffer(int binding, StageFlags
     #      stage, QRhiBuffer *buf, quint32 offset, quint32 size)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_uniform_buffer_range', binding,
-        stage.value, CuteMixin._addressOf(buf), offset, size)
+        'ritual_cute_rhi_binding_uniform_buffer_range', binding, stage, buf,
+        offset, size)
 
   @staticmethod
   @overload(int, StageFlags, QRhiBuffer, int)
@@ -197,8 +211,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::uniformBufferWithDynamicOffset(int
     #      binding, StageFlags stage, QRhiBuffer *buf, quint32 size)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_uniform_buffer_dynamic', binding,
-        stage.value, CuteMixin._addressOf(buf), size)
+        'ritual_cute_rhi_binding_uniform_buffer_dynamic', binding, stage,
+        buf, size)
 
   @staticmethod
   @overload(int, StageFlags, QRhiTexture, QRhiSampler)
@@ -217,8 +231,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::sampledTexture(int binding,
     #      StageFlags stage, QRhiTexture *tex, QRhiSampler *sampler)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_sampled_texture', binding, stage.value,
-        CuteMixin._addressOf(tex), CuteMixin._addressOf(sampler))
+        'ritual_cute_rhi_binding_sampled_texture', binding, stage, tex,
+        sampler)
 
   @staticmethod
   @overload(int, StageFlags, list)
@@ -275,9 +289,9 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     textureArray = (ctypes.c_void_p * count)(*textures)
     samplerArray = (ctypes.c_void_p * count)(*samplers)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_sampled_textures', binding, stage.value,
-        count, ctypes.addressof(textureArray),
-        ctypes.addressof(samplerArray))
+        'ritual_cute_rhi_binding_sampled_textures', binding, stage, count,
+        ctypes.addressof(textureArray), ctypes.addressof(samplerArray),
+        pieces=(*(one for pair in texSamplers for one in pair),))
 
   @staticmethod
   @overload(int, StageFlags, QRhiTexture)
@@ -294,8 +308,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::texture(int binding, StageFlags stage,
     #      QRhiTexture *tex)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_texture', binding, stage.value,
-        CuteMixin._addressOf(tex))
+        'ritual_cute_rhi_binding_texture', binding, stage, tex)
 
   @staticmethod
   @overload(int, StageFlags, list)
@@ -341,8 +354,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #  before it returns.
     held = (ctypes.c_void_p * count)(*addresses)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_textures', binding, stage.value, count,
-        ctypes.addressof(held))
+        'ritual_cute_rhi_binding_textures', binding, stage, count,
+        ctypes.addressof(held), pieces=(*tex,))
 
   @staticmethod
   @overload(int, StageFlags, QRhiSampler)
@@ -359,8 +372,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::sampler(int binding, StageFlags stage,
     #      QRhiSampler *sampler)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_sampler', binding, stage.value,
-        CuteMixin._addressOf(sampler))
+        'ritual_cute_rhi_binding_sampler', binding, stage, sampler)
 
   @staticmethod
   @overload(int, StageFlags, QRhiTexture, int)
@@ -378,8 +390,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::imageLoad(int binding, StageFlags
     #      stage, QRhiTexture *tex, int level)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_image_load', binding, stage.value,
-        CuteMixin._addressOf(tex), level)
+        'ritual_cute_rhi_binding_image_load', binding, stage, tex, level)
 
   @staticmethod
   @overload(int, StageFlags, QRhiTexture, int)
@@ -397,8 +408,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::imageStore(int binding, StageFlags
     #      stage, QRhiTexture *tex, int level)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_image_store', binding, stage.value,
-        CuteMixin._addressOf(tex), level)
+        'ritual_cute_rhi_binding_image_store', binding, stage, tex, level)
 
   @staticmethod
   @overload(int, StageFlags, QRhiTexture, int)
@@ -416,8 +426,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::imageLoadStore(int binding,
     #      StageFlags stage, QRhiTexture *tex, int level)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_image_load_store', binding, stage.value,
-        CuteMixin._addressOf(tex), level)
+        'ritual_cute_rhi_binding_image_load_store', binding, stage, tex,
+        level)
 
   @staticmethod
   @overload(int, StageFlags, QRhiBuffer)
@@ -434,8 +444,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::bufferLoad(int binding, StageFlags
     #      stage, QRhiBuffer *buf)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_buffer_load', binding, stage.value,
-        CuteMixin._addressOf(buf))
+        'ritual_cute_rhi_binding_buffer_load', binding, stage, buf)
 
   @staticmethod
   @overload(int, StageFlags, QRhiBuffer, int, int)
@@ -454,8 +463,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::bufferLoad(int binding, StageFlags
     #      stage, QRhiBuffer *buf, quint32 offset, quint32 size)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_buffer_load_range', binding, stage.value,
-        CuteMixin._addressOf(buf), offset, size)
+        'ritual_cute_rhi_binding_buffer_load_range', binding, stage, buf,
+        offset, size)
 
   @staticmethod
   @overload(int, StageFlags, QRhiBuffer)
@@ -472,8 +481,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::bufferStore(int binding, StageFlags
     #      stage, QRhiBuffer *buf)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_buffer_store', binding, stage.value,
-        CuteMixin._addressOf(buf))
+        'ritual_cute_rhi_binding_buffer_store', binding, stage, buf)
 
   @staticmethod
   @overload(int, StageFlags, QRhiBuffer, int, int)
@@ -492,8 +500,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::bufferStore(int binding, StageFlags
     #      stage, QRhiBuffer *buf, quint32 offset, quint32 size)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_buffer_store_range', binding, stage.value,
-        CuteMixin._addressOf(buf), offset, size)
+        'ritual_cute_rhi_binding_buffer_store_range', binding, stage, buf,
+        offset, size)
 
   @staticmethod
   @overload(int, StageFlags, QRhiBuffer)
@@ -510,8 +518,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::bufferLoadStore(int binding,
     #      StageFlags stage, QRhiBuffer *buf)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_buffer_load_store', binding, stage.value,
-        CuteMixin._addressOf(buf))
+        'ritual_cute_rhi_binding_buffer_load_store', binding, stage, buf)
 
   @staticmethod
   @overload(int, StageFlags, QRhiBuffer, int, int)
@@ -531,8 +538,8 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     #      QRhiShaderResourceBinding::bufferLoadStore(int binding,
     #      StageFlags stage, QRhiBuffer *buf, quint32 offset, quint32 size)
     return QRhiShaderResourceBinding._made(
-        'ritual_cute_rhi_binding_buffer_load_store_range', binding,
-        stage.value, CuteMixin._addressOf(buf), offset, size)
+        'ritual_cute_rhi_binding_buffer_load_store_range', binding, stage,
+        buf, offset, size)
 
   @staticmethod
   @overload(list)
@@ -722,6 +729,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_cute_rhi_binding_copy', self._valueOf(other),
     ))
     self._getUglySide()
+    self.__handed_in__ = other.__handed_in__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

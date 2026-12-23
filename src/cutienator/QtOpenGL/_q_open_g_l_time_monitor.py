@@ -4,9 +4,12 @@ QOpenGLTimeMonitor binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopengltimerquery.h, Qt 6.12.0. Changes made here are lost,
-#  save 'waitForIntervals', 'waitForSamples', written by hand on 2026-12-06
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  QtOpenGL/qopengltimerquery.h, Qt 6.12.0. Changes made here are lost, save
+#  'waitForIntervals', 'waitForSamples', written by hand on 2026-12-06, and
+#  '__ugly_class__', '__doc__', written by hand on 2026-12-22, and 'create',
+#  'recordSample', 'isResultAvailable', written by hand on 2026-12-22, and
+#  'waitForIntervals', 'waitForSamples', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -66,6 +69,15 @@ class QOpenGLTimeMonitor(QObject):
     'QOpenGLTimeMonitor(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
+  - What calls OpenGL raises 'RuntimeError' where 'create' has not given True
+    yet, or no QOpenGLContext is current on this thread: Qt does not look at
+    either.
+  - 'recordSample' raises 'RuntimeError' where each of the timers has its
+    sample, and 'isResultAvailable' where none has.
+  - The timers go with the QOpenGLContext they were made in, and 'isCreated'
+    gives False then; in another thread than the main one only where that
+    context is current as it goes. Qt can remove the C++ QOpenGLTimeMonitor
+    whether or not a context is current.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
@@ -134,6 +146,10 @@ class QOpenGLTimeMonitor(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLTimeMonitor'
+
+  #  What stands for its C++ object looks whether OpenGL can be called
+  #  before a function of Qt that does not; see 'GlUgly'.
+  __ugly_class__ = GlUgly
 
   #  A C++ QOpenGLTimeMonitor Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -217,6 +233,13 @@ class QOpenGLTimeMonitor(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopengltimemonitor.html#isResultAvailable
+
+    Raises
+    ------
+
+    RuntimeError
+      No sample was recorded since 'create' or 'reset', and Qt would read
+      before its timers. Or OpenGL cannot be called; see 'What to expect'.
     """
     #  bool QOpenGLTimeMonitor::isResultAvailable() const
     return self.uglySide.call(
@@ -307,8 +330,19 @@ class QOpenGLTimeMonitor(QObject):
     Calls Qt's 'bool QOpenGLTimeMonitor::create()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qopengltimemonitor.html#create
+
+    New timers have no samples: 'recordSample' begins with the first.
+
+    Raises
+    ------
+
+    MemoryError
+      The system has no room for the list of 'sampleCount' timers and that of
+      their samples, and C++ would end the program.
     """
     #  bool QOpenGLTimeMonitor::create()
+    self._roomFor(QOpenGLTimeMonitor.sampleCount(self), 8,
+                  'QOpenGLTimeMonitor::create')
     return self.uglySide.call('ritual_ZN18QOpenGLTimeMonitor6createEv')
 
   def destroy(self) -> None:
@@ -326,6 +360,21 @@ class QOpenGLTimeMonitor(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopengltimemonitor.html#recordSample
+
+    Returns
+    -------
+
+    int
+      The place of the sample, 0 for the first since 'create' or 'reset'.
+
+    Raises
+    ------
+
+    RuntimeError
+      Every timer has its sample, and Qt would read past them; an OpenGL that
+      has 'GL_EXT_timer_query' alone ends the last measurement there and
+      gives the last place again. Or OpenGL cannot be called; see 'What to
+      expect'.
     """
     #  int QOpenGLTimeMonitor::recordSample()
     return self.uglySide.call(
@@ -367,14 +416,16 @@ class QOpenGLTimeMonitor(QObject):
 
     RuntimeError
       The time monitor is not created ('isCreated' gives False): Qt would
-      read timers 'create' makes, and a list of minus one element.
+      read timers 'create' makes, and a list of minus one element. Or no
+      QOpenGLContext is current on this thread.
     """
     #  QList<GLuint64> QOpenGLTimeMonitor::waitForIntervals() const
-    if not self.isCreated():
+    if not QOpenGLTimeMonitor.isCreated(self):
       infoSpec = """QOpenGLTimeMonitor.waitForIntervals reads the timers
       'create' makes, in a current OpenGL context; this time monitor is not
       created."""
       raise RuntimeError(' '.join(infoSpec.split()))
+    GlUgly.needContext('QOpenGLTimeMonitor.waitForIntervals')
     address = self.uglySide.call('ritual_cute_time_monitor_intervals')
     return QList['quint64']._cuteOwning(address)
 
@@ -404,13 +455,15 @@ class QOpenGLTimeMonitor(QObject):
 
     RuntimeError
       The time monitor is not created ('isCreated' gives False): Qt would
-      ask OpenGL through functions 'create' resolves.
+      ask OpenGL through functions 'create' resolves. Or no QOpenGLContext
+      is current on this thread.
     """
     #  QList<GLuint64> QOpenGLTimeMonitor::waitForSamples() const
-    if not self.isCreated():
+    if not QOpenGLTimeMonitor.isCreated(self):
       infoSpec = """QOpenGLTimeMonitor.waitForSamples reads the timers
       'create' makes, in a current OpenGL context; this time monitor is not
       created."""
       raise RuntimeError(' '.join(infoSpec.split()))
+    GlUgly.needContext('QOpenGLTimeMonitor.waitForSamples')
     address = self.uglySide.call('ritual_cute_time_monitor_samples')
     return QList['quint64']._cuteOwning(address)

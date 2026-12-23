@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, CuteSpace
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Optional
@@ -64,6 +64,39 @@ class ContainerPart(CuteMixin):
   #  The rituals that look for an object of this class in a container, by
   #  the class of Qt the container is of.
   __find_rituals__: Dict[str, str] = {}
+
+  @staticmethod
+  def _valueFor(wanted: type, name: str, value: Any) -> Any:
+    """
+    Gives the QJsonValue or the QCborValue for what a program writes into one
+    of the four containers, as in 'QJsonObject({"a": None})' and 'array[0] =
+    5': what C++ makes one of by itself, see '__implicit_from__' of the two
+    classes, and for None the value null. Written by hand on 2026-12-22.
+
+    Parameters
+    ----------
+
+    wanted : type
+      QJsonValue or QCborValue.
+
+    name : str
+      The name of the argument, for the words of the error.
+
+    value : Any
+      What the program wrote.
+
+    Raises
+    ------
+
+    TypeException
+      C++ makes no such value of it: JSON and CBOR have no word for it.
+    """
+    if value is None:
+      return wanted(wanted.Type.Null)
+    fitting = CuteSpace._fitImplicit(wanted, value, asCarried=False)
+    if fitting is None:
+      raise TypeException(name, value, wanted)
+    return fitting[0]
 
   @classmethod
   def _cuteIn(cls, address: int, box: Any) -> Any:

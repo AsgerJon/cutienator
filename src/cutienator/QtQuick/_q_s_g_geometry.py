@@ -5,24 +5,37 @@ QSGGeometry binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qsggeometry.h, Qt 6.12.0. Changes made here are lost, save
-#  'Attribute.__doc__', 'Attribute.createWithAttributeType', written by
-#  hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'Attribute.__doc__', 'Attribute.createWithAttributeType', written by hand
+#  on 2026-12-12, and 'Attribute.attributeType', 'AttributeSet.attributes',
+#  'AttributeSet.__init__', 'attributes', 'defaultAttributes_Point2D',
+#  'defaultAttributes_TexturedPoint2D', 'defaultAttributes_ColoredPoint2D',
+#  'updateRectGeometry', 'updateTexturedRectGeometry',
+#  'updateColoredRectGeometry', '__init__', 'allocate', 'setVertexCount',
+#  'setIndexCount', 'vertexData', 'vertexDataAsPoint2D',
+#  'vertexDataAsTexturedPoint2D', 'vertexDataAsColoredPoint2D', 'indexData',
+#  'indexDataAsUShort', 'indexDataAsUInt', written by hand on 2026-12-22, and
+#  '__ugly_class__', 'Point2D.__ugly_class__',
+#  'TexturedPoint2D.__ugly_class__', 'ColoredPoint2D.__ugly_class__',
+#  '_endLoan', written by hand on 2026-12-22, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import array
+import ctypes
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.utilities import typeCast
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..cute import CuteArray, CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals, SceneUgly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, List, Optional, Tuple
 
   from ..QtCore import QRectF
 else:
@@ -30,10 +43,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRectF = WAIT['QRectF']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QSGGeometry(CuteMixin, metaclass=MetaCute):
@@ -61,8 +70,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSGGeometry::~QSGGeometry()': the destructor: Python never removes
-    a C++ QSGGeometry.
+  - Qt's 'QSGGeometry::~QSGGeometry()': the destructor: Python removes its
+    C++ QSGGeometry by it, and has no other use for it.
   - Qt's 'const void *QSGGeometry::vertexData() const': takes in Python what
     'void *QSGGeometry::vertexData()' takes.
   - Qt's 'const Point2D *QSGGeometry::vertexDataAsPoint2D() const': takes in
@@ -75,6 +84,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     *QSGGeometry::vertexDataAsColoredPoint2D()' takes.
   - Qt's 'const void *QSGGeometry::indexData() const': takes in Python what
     'void *QSGGeometry::indexData()' takes.
+  - Qt's 'const uint *QSGGeometry::indexDataAsUInt() const' and 'const
+    quint16 *QSGGeometry::indexDataAsUShort() const': take in Python what the
+    functions of their names without 'const' take.
 
   What has no ritual
   ------------------
@@ -85,14 +97,48 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QSGGeometry is created at the first use, not by
-    'QSGGeometry(...)'.
+  - The C++ QSGGeometry is created by 'QSGGeometry(...)' at once.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
-  - Python never removes the C++ QSGGeometry.
+  - Python removes the C++ QSGGeometry of a cute one a program made when the
+    cute object goes, unless it was handed to Qt, as to 'setGeometry' of a
+    node.
+
+  Written by hand on 2026-12-22 (the ledger's P205):
+
+  - Qt keeps no more than a reference to the AttributeSet a geometry is made
+    with. A geometry made here holds a copy of it and of its attributes, so
+    'QSGGeometry(QSGGeometry.defaultAttributes_Point2D(), 3)' is right, and
+    a change of the AttributeSet afterwards changes no geometry.
+  - 'vertexDataAsPoint2D', 'vertexDataAsTexturedPoint2D' and
+    'vertexDataAsColoredPoint2D' give the vertices as a 'CuteArray', to go
+    through as in C++: 'geometry.vertexDataAsPoint2D()[1].set(3.0, 4.0)'.
+    Each looks at the attributes first, as Qt asserts them.
+  - 'vertexData', 'indexData', 'indexDataAsUShort' and 'indexDataAsUInt'
+    give the memory itself as a 'memoryview', to read and write:
+    'geometry.indexDataAsUShort()[0] = 2'. It holds the geometry.
+  - 'allocate' takes the memory away from what was read of it before: a
+    vertex and a 'memoryview' kept from there raise an error when they are
+    used. Memory a program made something else of, as an array of numpy,
+    cannot be taken away, so 'allocate' is then refused with 'BufferError',
+    as Python refuses to resize a bytearray.
+  - Counts are looked at before Qt has them: 'setVertexCount' and
+    'setIndexCount' take as many as there is memory for, as Qt asks of its
+    caller.
+
+  Written by hand on 2026-12-22 (the ledger's P215):
+
+  - Qt removes a geometry together with its node, where 'OwnsGeometry' of
+    that says so. Every use of it, and of a vertex or a 'memoryview' read of
+    it, raises an error from then on. Where something made of a 'memoryview',
+    as an array of numpy, still uses the memory then, a node Python made
+    leaves the geometry to Python, which removes it as the last of that goes.
+  - Python can take back a geometry a program made, and no other. Of one Qt
+    made, and of the one inside a QSGSimpleRectNode or a
+    QSGSimpleTextureNode, 'vertexData' and its like give a copy of the
+    bytes, to read alone. Its vertices are written in place all the same.
+  - The geometry of a node Qt made for an item of its own may get other
+    memory whenever Qt draws. A vertex of it looks for that before each use.
   """
 
   #  The enums Qt writes inside QSGGeometry, each a class in here as in C++,
@@ -172,9 +218,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     Python can call so far, 2 names in all: 'create',
     'createWithAttributeType'. It can be made from Python, in 2 ways; see
     '__init__'. The data members of Qt's
-    QSGGeometry::Attribute that Python can read are attributes, 5 in all:
-    'position', 'tupleSize', 'type', 'isVertexCoordinate', 'reserved'; see
-    the section 'NAMESPACE'.
+    QSGGeometry::Attribute that Python can read are attributes, 6 in all:
+    'position', 'tupleSize', 'type', 'isVertexCoordinate', 'attributeType',
+    'reserved'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -182,9 +228,6 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSGGeometry::Attribute::~Attribute()': the destructor: Python
       removes its C++ QSGGeometry::Attribute by it, and has no other use for
       it.
-    - Qt's 'reads the data member AttributeType
-      QSGGeometry::Attribute::attributeType': gives the enum
-      'QSGGeometry::AttributeType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -283,6 +326,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     tupleSize = Field()
     type = Field()
     isVertexCoordinate = Field()
+    attributeType = Field()
     reserved = Field()
 
     #  Virtual Variables
@@ -330,6 +374,18 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       return self.uglySide.call(
           'ritual_get_11QSGGeometry9Attribute18isVertexCoordinate',
       )
+
+    @attributeType.GET
+    def _getAttributeType(self) -> QSGGeometry.AttributeType:
+      """
+      Reads Qt's data member 'AttributeType
+      QSGGeometry::Attribute::attributeType'.
+      """
+      #  reads the data member AttributeType
+      #      QSGGeometry::Attribute::attributeType
+      return QSGGeometry.AttributeType(self.uglySide.call(
+          'ritual_get_11QSGGeometry9Attribute13attributeType',
+      ))
 
     @reserved.GET
     def _getReserved(self) -> int:
@@ -395,6 +451,22 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       #      QSGGeometry::Attribute::isVertexCoordinate
       self.uglySide.call(
           'ritual_set_11QSGGeometry9Attribute18isVertexCoordinate', value,
+      )
+
+    @attributeType.SET
+    def _setAttributeType(self, value: QSGGeometry.AttributeType) -> None:
+      """
+      Writes Qt's data member 'AttributeType
+      QSGGeometry::Attribute::attributeType'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGGeometry.AttributeType):
+        raise TypeException(
+            'attributeType', value, QSGGeometry.AttributeType)
+      #  writes the data member AttributeType
+      #      QSGGeometry::Attribute::attributeType
+      self.uglySide.call(
+          'ritual_set_11QSGGeometry9Attribute13attributeType', value.value,
       )
 
     @reserved.SET
@@ -527,8 +599,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
         Passed on as it is.
 
       attributeType : QSGGeometry.AttributeType
-        A member, or its name or number, which worktoy's 'typeCast' turns
-        into the member. Passed on as its number.
+        A member, or its name or number; see '_memberOf'. Passed on as its
+        number.
 
       Returns
       -------
@@ -544,12 +616,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
         'attributeType' is no member of 'QSGGeometry.AttributeType', nor
         the name or the number of one.
       """
-      try:
-        member = typeCast(QSGGeometry.AttributeType, attributeType)
-      except TypeError as cause:
-        raise TypeException(
-            'attributeType', attributeType, QSGGeometry.AttributeType,
-        ) from cause
+      member = CuteMixin._memberOf(
+          QSGGeometry.AttributeType, attributeType, 'attributeType')
       #  Attribute QSGGeometry::Attribute::createWithAttributeType(int pos,
       #      int tupleSize, int primitiveType, AttributeType attributeType)
       address = Rituals.callFrom(
@@ -575,8 +643,18 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QSGGeometry::AttributeSet yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QSGGeometry::AttributeSet that Python can read are attributes, 2 in all:
-    'count', 'stride'; see the section 'NAMESPACE'.
+    QSGGeometry::AttributeSet that Python can read are attributes, 3 in all:
+    'count', 'stride', 'attributes'; see the section 'NAMESPACE'.
+
+    A geometry with vertices of a form of its own is made so:
+
+      floats = QSGGeometry.Type.FloatType.value
+      form = QSGGeometry.AttributeSet()
+      form.attributes = [
+          QSGGeometry.Attribute.create(0, 2, floats, True),
+          QSGGeometry.Attribute.create(1, 4, floats)]
+      form.stride = 24
+      geometry = QSGGeometry(form, 3)
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -584,10 +662,6 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSGGeometry::AttributeSet::~AttributeSet()': the destructor:
       Python removes its C++ QSGGeometry::AttributeSet by it, and has no
       other use for it.
-    - Qt's 'reads the data member const Attribute *
-      QSGGeometry::AttributeSet::attributes': gives 'QSGGeometry::Attribute',
-      which stands beside this class inside 'QSGGeometry' and cannot be named
-      from here.
 
     What to expect
     --------------
@@ -625,6 +699,12 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  Fallback Variables
 
     #  Private Variables
+    #  The memory the attributes a program wrote stand in, which this set and
+    #  each copy of it hold; None for a set of Qt, whose attributes stay. And
+    #  how many attributes stand where the C++ object says, whatever its
+    #  'count' says.
+    __attributes_held__: Optional[Any] = None
+    __attributes_there__: int = 0
 
     #  Public Variables
     #  The data members of Qt's QSGGeometry::AttributeSet, each read and
@@ -635,6 +715,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  refused.
     count = Field()
     stride = Field()
+    attributes = Field()
 
     #  Virtual Variables
 
@@ -661,6 +742,22 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       return self.uglySide.call(
           'ritual_get_11QSGGeometry12AttributeSet6stride',
       )
+
+    @attributes.GET
+    def _getAttributes(self) -> Tuple[QSGGeometry.Attribute, ...]:
+      """
+      Reads Qt's data member 'const Attribute *
+      QSGGeometry::AttributeSet::attributes' as what it stands for in C++:
+      the first 'count' of the attributes there, each a copy, as C++ lets
+      nobody change them through this member.
+      """
+      #  reads the data member const Attribute *
+      #      QSGGeometry::AttributeSet::attributes
+      address = self.uglySide.call(
+          'ritual_get_11QSGGeometry12AttributeSet10attributes',
+      )
+      return QSGGeometry._cuteAttributesAt(
+          address, min(self.count, self.__attributes_there__))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -691,6 +788,37 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       self.uglySide.call(
           'ritual_set_11QSGGeometry12AttributeSet6stride', value,
       )
+
+    @attributes.SET
+    def _setAttributes(self, value: List[QSGGeometry.Attribute]) -> None:
+      """
+      Writes Qt's data member 'const Attribute *
+      QSGGeometry::AttributeSet::attributes', and 'count' with it. Where C++
+      takes the address of an array the program keeps, a list or a tuple of
+      attributes is taken here: they are copied into one array, which lives
+      as long as this set and its copies. Anything else is refused with
+      'TypeException', and nothing is changed.
+      """
+      if not isinstance(value, (list, tuple)):
+        raise TypeException('attributes', value, list, tuple)
+      for each in value:
+        if not isinstance(each, QSGGeometry.Attribute):
+          raise TypeException('attributes', each, QSGGeometry.Attribute)
+      size = QSGGeometry._cuteAttributeSize()
+      held = (ctypes.c_uint32 * (
+          len(value) * size // ctypes.sizeof(ctypes.c_uint32)))()
+      start = ctypes.addressof(held)
+      for place, each in enumerate(value):
+        ctypes.memmove(start + place * size, self._valueOf(each), size)
+      #  writes the data member const Attribute *
+      #      QSGGeometry::AttributeSet::attributes
+      self.uglySide.call(
+          'ritual_set_11QSGGeometry12AttributeSet10attributes',
+          start if value else None,
+      )
+      self.__attributes_held__ = held
+      self.__attributes_there__ = len(value)
+      self.count = len(value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -755,6 +883,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
           self._valueOf(other),
       ))
       self._getUglySide()
+      #  The copy names the same attributes, so it holds them as well.
+      self.__attributes_held__ = other.__attributes_held__
+      self.__attributes_there__ = other.__attributes_there__
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -829,6 +960,10 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QSGGeometry::ColoredPoint2D'
+
+    #  Knows when Qt has given the vertices other memory; see
+    #  '_cuteVertexAt'.
+    __ugly_class__ = SceneUgly
 
     #  Qt's '~QSGGeometry::ColoredPoint2D()'. Naming it makes this a value
     #  class: Python owns every C++ QSGGeometry::ColoredPoint2D behind a cute
@@ -1159,6 +1294,10 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QSGGeometry::Point2D'
 
+    #  Knows when Qt has given the vertices other memory; see
+    #  '_cuteVertexAt'.
+    __ugly_class__ = SceneUgly
+
     #  Qt's '~QSGGeometry::Point2D()'. Naming it makes this a value class:
     #  Python owns every C++ QSGGeometry::Point2D behind a cute one, and
     #  removes it by this ritual.
@@ -1376,6 +1515,10 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  Class Variables
     #  The class of Qt this class stands for.
     __qt_class__ = 'QSGGeometry::TexturedPoint2D'
+
+    #  Knows when Qt has given the vertices other memory; see
+    #  '_cuteVertexAt'.
+    __ugly_class__ = SceneUgly
 
     #  Qt's '~QSGGeometry::TexturedPoint2D()'. Naming it makes this a value
     #  class: Python owns every C++ QSGGeometry::TexturedPoint2D behind a
@@ -1635,13 +1778,13 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
 
     AttributeSet
       A new cute QSGGeometry::AttributeSet around the copy Qt gave back.
-      Python owns it.
+      Python owns it; its attributes are Qt's own.
     """
     #  const AttributeSet &QSGGeometry::defaultAttributes_Point2D()
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QSGGeometry25defaultAttributes_Point2DEv',
     )
-    return QSGGeometry.AttributeSet._cuteOwning(address)
+    return QSGGeometry._cuteOfQt(address)
 
   @staticmethod
   def defaultAttributes_TexturedPoint2D() -> AttributeSet:
@@ -1657,14 +1800,14 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
 
     AttributeSet
       A new cute QSGGeometry::AttributeSet around the copy Qt gave back.
-      Python owns it.
+      Python owns it; its attributes are Qt's own.
     """
     #  const AttributeSet &QSGGeometry::defaultAttributes_TexturedPoint2D()
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN11QSGGeometry33defaultAttributes_TexturedPoint2DEv',
     )
-    return QSGGeometry.AttributeSet._cuteOwning(address)
+    return QSGGeometry._cuteOfQt(address)
 
   @staticmethod
   def defaultAttributes_ColoredPoint2D() -> AttributeSet:
@@ -1680,19 +1823,18 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
 
     AttributeSet
       A new cute QSGGeometry::AttributeSet around the copy Qt gave back.
-      Python owns it.
+      Python owns it; its attributes are Qt's own.
     """
     #  const AttributeSet &QSGGeometry::defaultAttributes_ColoredPoint2D()
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN11QSGGeometry32defaultAttributes_ColoredPoint2DEv',
     )
-    return QSGGeometry.AttributeSet._cuteOwning(address)
+    return QSGGeometry._cuteOfQt(address)
 
   @staticmethod
   @overload(THIS, QRectF)
-  @overload(NoneType, QRectF)
-  def updateRectGeometry(g: Optional[QSGGeometry], rect: QRectF) -> None:
+  def updateRectGeometry(g: QSGGeometry, rect: QRectF) -> None:
     """
     Calls Qt's 'void QSGGeometry::updateRectGeometry(QSGGeometry *g, const
     QRectF &rect)'.
@@ -1703,26 +1845,33 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    g : Optional[QSGGeometry]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    g : QSGGeometry
+      Passed on as the address of its C++ object, which stays Python's own:
+      Qt writes its first four vertices and lets go of it.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      The vertices are not of the form of 'defaultAttributes_Point2D',
+      or there are fewer than four: Qt looks at neither.
     """
+    g._cuteLookAtForm('Point2D', 'QSGGeometry::updateRectGeometry', 4)
     #  void QSGGeometry::updateRectGeometry(QSGGeometry *g, const QRectF
     #      &rect)
     Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QSGGeometry18updateRectGeometryEPS_RK6QRectF',
-        CuteMixin._addressOf(g), CuteMixin._valueOf(rect),
+        CuteMixin._lentAddressOf(g), CuteMixin._valueOf(rect),
     )
 
   @staticmethod
   @overload(THIS, QRectF, QRectF)
-  @overload(NoneType, QRectF, QRectF)
   def updateTexturedRectGeometry(
-      g: Optional[QSGGeometry],
+      g: QSGGeometry,
       rect: QRectF,
       sourceRect: QRectF,
   ) -> None:
@@ -1736,9 +1885,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    g : Optional[QSGGeometry]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    g : QSGGeometry
+      Passed on as the address of its C++ object, which stays Python's own:
+      Qt writes its first four vertices and lets go of it.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
@@ -1747,21 +1896,30 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     sourceRect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      The vertices are not of the form of
+      'defaultAttributes_TexturedPoint2D', or there are fewer than four: Qt
+      looks at neither.
     """
+    g._cuteLookAtForm(
+        'TexturedPoint2D', 'QSGGeometry::updateTexturedRectGeometry', 4)
     #  void QSGGeometry::updateTexturedRectGeometry(QSGGeometry *g, const
     #      QRectF &rect, const QRectF &sourceRect)
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN11QSGGeometry26updateTexturedRectGeometryEPS_RK6QRectFS3_',
-        CuteMixin._addressOf(g), CuteMixin._valueOf(rect),
+        CuteMixin._lentAddressOf(g), CuteMixin._valueOf(rect),
         CuteMixin._valueOf(sourceRect),
     )
 
   @staticmethod
   @overload(THIS, QRectF)
-  @overload(NoneType, QRectF)
   def updateColoredRectGeometry(
-      g: Optional[QSGGeometry],
+      g: QSGGeometry,
       rect: QRectF,
   ) -> None:
     """
@@ -1774,21 +1932,125 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    g : Optional[QSGGeometry]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    g : QSGGeometry
+      Passed on as the address of its C++ object, which stays Python's own:
+      Qt writes its first four vertices and lets go of it.
 
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      The vertices are not of the form of 'defaultAttributes_ColoredPoint2D',
+      or there are fewer than four: Qt looks at neither.
     """
+    g._cuteLookAtForm(
+        'ColoredPoint2D', 'QSGGeometry::updateColoredRectGeometry', 4)
     #  void QSGGeometry::updateColoredRectGeometry(QSGGeometry *g, const
     #      QRectF &rect)
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN11QSGGeometry25updateColoredRectGeometryEPS_RK6QRectF',
-        CuteMixin._addressOf(g), CuteMixin._valueOf(rect),
+        CuteMixin._lentAddressOf(g), CuteMixin._valueOf(rect),
     )
+
+  @staticmethod
+  def _cuteAttributeSize() -> int:
+    """Gives how many bytes one C++ QSGGeometry::Attribute has, as Qt's
+    meta-type of it says."""
+    from ..QtCore import QMetaType
+    return QMetaType.fromType(QSGGeometry.Attribute).sizeOf()
+
+  @staticmethod
+  def _cuteAttributesAt(
+      address: Optional[int],
+      count: int,
+  ) -> Tuple[Attribute, ...]:
+    """Gives a copy of each of so many attributes, the first of which is at
+    an address, which Python owns: C++ lets nobody change them there. None
+    for a count of 0 or less."""
+    if count <= 0:
+      return ()
+    size = QSGGeometry._cuteAttributeSize()
+    return (*(QSGGeometry.Attribute._cuteOwning(Rituals.callFrom(
+        'QtQuick', 'ritual_ZN11QSGGeometry9AttributeC1ERKS0_',
+        address + place * size,
+    )) for place in range(count)),)
+
+  @staticmethod
+  def _cuteOfQt(address: int) -> AttributeSet:
+    """Gives the cute AttributeSet around the copy a ritual made of one of
+    Qt's own, whose attributes are as many as it says and stay as long as
+    the program runs."""
+    given = QSGGeometry.AttributeSet._cuteOwning(address)
+    given.__attributes_there__ = given.count
+    return given
+
+  @staticmethod
+  def _cuteLookAtSet(attribs: AttributeSet) -> None:
+    """
+    Looks whether Qt can read vertices by an AttributeSet: whether as many
+    attributes are there as 'count' says, and each stands inside the
+    'stride' bytes of a vertex, one after the other, as Qt has them. Qt looks
+    at none of it, and would read and write past the vertices.
+
+    Raises
+    ------
+
+    ValueError
+      It is not so.
+    """
+    there, count = attribs.__attributes_there__, attribs.count
+    if not 0 < count <= there:
+      infoSpec = """The 'count' of the AttributeSet is %d, and it has %d
+      attributes: write its 'attributes' first."""
+      raise ValueError(' '.join((infoSpec % (count, there)).split()))
+    size = 0
+    for each in attribs.attributes:
+      width = QSGGeometry.__type_sizes__.get(each.type, None)
+      if width is None or each.tupleSize < 1:
+        infoSpec = """An attribute of %d numbers of the type %d is none: the
+        type is one of 'QSGGeometry.Type'."""
+        info = infoSpec % (each.tupleSize, each.type)
+        raise ValueError(' '.join(info.split()))
+      size += each.tupleSize * width
+    if size > attribs.stride:
+      infoSpec = """The attributes of the AttributeSet take %d bytes, and its
+      'stride' leaves %d for a vertex."""
+      raise ValueError(' '.join((infoSpec % (size, attribs.stride)).split()))
+
+  @staticmethod
+  def _cuteLookAtSizes(
+      stride: int,
+      vertexCount: int,
+      indexCount: int,
+      function: str,
+  ) -> None:
+    """
+    Looks whether there may be so many vertices of 'stride' bytes and so many
+    indexes, before a function of Qt asks for memory for them: Qt counts the
+    bytes in an int, four for an index at most, and ends the program where
+    there is no such memory.
+
+    Raises
+    ------
+
+    ValueError
+      A count is negative, or Qt's int overflows.
+
+    MemoryError
+      The system has no room for so many.
+    """
+    size = stride * vertexCount + 4 * indexCount
+    if vertexCount < 0 or indexCount < 0 or size > 2 ** 31 - 1:
+      infoSpec = """Qt's '%s' cannot make %d vertices of %d bytes and %d
+      indexes: no count is negative, and Qt counts the bytes in an int."""
+      info = infoSpec % (function, vertexCount, stride, indexCount)
+      raise ValueError(' '.join(info.split()))
+    CuteMixin._roomFor(size, 1, function)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1798,6 +2060,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGGeometry'
 
+  #  Knows when Qt has removed the C++ object.
+  __ugly_class__ = SceneUgly
+
   #  Qt's '~QSGGeometry()'. C++ cannot copy the class, and nothing of Qt
   #  takes one over, so Python owns the C++ QSGGeometry behind a cute one a
   #  program made, and removes it by this ritual when the cute object goes.
@@ -1806,6 +2071,29 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  How many bytes one number of each 'QSGGeometry.Type' has, by the number
+  #  of the member. Qt adds them up to find where an attribute stands in a
+  #  vertex, and looks at none ('size_of_type' of qsgbatchrenderer.cpp).
+  __type_sizes__ = {
+      5120: 1, 5121: 1, 5122: 2, 5123: 2, 5124: 4, 5125: 4, 5126: 4,
+      5127: 2, 5128: 3, 5129: 4, 5130: 8,
+  }
+  #  The form of the vertices Qt has a class for, as Qt asserts it: how many
+  #  bytes a vertex has, and the position, the tupleSize and the type of each
+  #  attribute.
+  __vertex_forms__ = {
+      'Point2D': (8, ((0, 2, 5126),)),
+      'TexturedPoint2D': (16, ((0, 2, 5126), (1, 2, 5126))),
+      'ColoredPoint2D': (12, ((0, 2, 5126), (1, 4, 5121))),
+  }
+  #  How many vertices and how many indexes there is memory for, and how many
+  #  were in use as that was noted; see '_cuteRooms'.
+  __rooms_noted__: Optional[Tuple[Tuple[int, int], Tuple[int, int]]] = None
+  #  Each vertex read that a program still has, weakly, by where it is; and
+  #  each 'memoryview' given that is still there, weakly, with the array of
+  #  'ctypes' it looks through; see '_cuteMoves'.
+  __vertices_read__: Optional[Any] = None
+  __views_given__: Tuple[Any, ...] = ()
 
   #  Public Variables
 
@@ -1860,37 +2148,62 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  int QSGGeometry::sizeOfIndex() const
     return self.uglySide.call('ritual_ZNK11QSGGeometry11sizeOfIndexEv')
 
-  def indexDataAsUInt(self) -> Optional[int]:
+  def indexDataAsUInt(self) -> memoryview:
     """
-    Calls Qt's 'const uint *QSGGeometry::indexDataAsUInt() const'.
+    Calls Qt's 'uint *QSGGeometry::indexDataAsUInt()', and gives the indexes
+    it points at as a 'memoryview' of whole numbers, which Python can read
+    and write: 'geometry.indexDataAsUInt()[0] = 2'.
 
-    Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#indexDataAsUInt
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsggeometry.html#indexDataAsUInt-1
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const uint *', as a number; None when Qt
-      gave back no address.
-    """
-    #  const uint *QSGGeometry::indexDataAsUInt() const
-    return self.uglySide.call('ritual_ZNK11QSGGeometry15indexDataAsUIntEv')
+    memoryview
+      The 'indexCount' indexes, of the format 'I'. Empty where there are
+      none. See '_cuteView'.
 
-  def indexDataAsUShort(self) -> Optional[int]:
-    """
-    Calls Qt's 'const quint16 *QSGGeometry::indexDataAsUShort() const'.
+    Raises
+    ------
 
-    Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#indexDataAsUShort
+    ValueError
+      The 'indexType' of the geometry is not 'UnsignedIntType', as Qt asserts
+      it.
+    """
+    self._cuteLookAtIndexes('UnsignedIntType')
+    #  uint *QSGGeometry::indexDataAsUInt()
+    address = self.uglySide.call('ritual_ZN11QSGGeometry15indexDataAsUIntEv')
+    return self._cuteView(address, 4 * self.indexCount(), 'I')
+
+  def indexDataAsUShort(self) -> memoryview:
+    """
+    Calls Qt's 'quint16 *QSGGeometry::indexDataAsUShort()', and gives the
+    indexes it points at as a 'memoryview' of whole numbers, which Python can
+    read and write: 'geometry.indexDataAsUShort()[0] = 2'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsggeometry.html#indexDataAsUShort-1
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const quint16 *', as a number; None when
-      Qt gave back no address.
+    memoryview
+      The 'indexCount' indexes, of the format 'H'. Empty where there are
+      none. See '_cuteView'.
+
+    Raises
+    ------
+
+    ValueError
+      The 'indexType' of the geometry is not 'UnsignedShortType', as Qt
+      asserts it.
     """
-    #  const quint16 *QSGGeometry::indexDataAsUShort() const
-    return self.uglySide.call('ritual_ZNK11QSGGeometry17indexDataAsUShortEv')
+    self._cuteLookAtIndexes('UnsignedShortType')
+    #  quint16 *QSGGeometry::indexDataAsUShort()
+    address = self.uglySide.call(
+        'ritual_ZN11QSGGeometry17indexDataAsUShortEv')
+    return self._cuteView(address, 2 * self.indexCount(), 'H')
 
   def attributeCount(self) -> int:
     """
@@ -1901,22 +2214,25 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  int QSGGeometry::attributeCount() const
     return self.uglySide.call('ritual_ZNK11QSGGeometry14attributeCountEv')
 
-  def attributes(self) -> Optional[Attribute]:
+  def attributes(self) -> Tuple[Attribute, ...]:
     """
-    Calls Qt's 'const Attribute *QSGGeometry::attributes() const'.
+    Calls Qt's 'const Attribute *QSGGeometry::attributes() const', and gives
+    all the attributes that start where it points: 'attributes()[i]', as in
+    C++.
 
     Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#attributes
 
     Returns
     -------
 
-    Optional[Attribute]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    Tuple[Attribute, ...]
+      A copy of each of the 'attributeCount' attributes, as C++ lets nobody
+      change them there. Python owns the copies.
     """
     #  const Attribute *QSGGeometry::attributes() const
-    address = self.uglySide.call('ritual_ZNK11QSGGeometry10attributesEv')
-    return QSGGeometry.Attribute._cuteAt(address)
+    return QSGGeometry._cuteAttributesAt(
+        self.uglySide.call('ritual_ZNK11QSGGeometry10attributesEv'),
+        self.attributeCount())
 
   def sizeOfVertex(self) -> int:
     """
@@ -2006,9 +2322,22 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'count' is negative, or more than there is memory for: Qt looks at
+      neither, and says that its caller has to. 'allocate' makes more.
     """
+    rooms = self._cuteRooms()
+    if not 0 <= count <= rooms[0]:
+      infoSpec = """This QSGGeometry has memory for %d vertices, not for %d:
+      'allocate' makes more."""
+      raise ValueError(' '.join((infoSpec % (rooms[0], count)).split()))
     #  void QSGGeometry::setVertexCount(int count)
     self.uglySide.call('ritual_ZN11QSGGeometry14setVertexCountEi', count)
+    self.__rooms_noted__ = rooms, (count, self.indexCount())
 
   @overload(int)
   def setIndexCount(self, count: int) -> None:
@@ -2022,9 +2351,22 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
 
     count : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'count' is negative, or more than there is memory for: Qt looks at
+      neither, and says that its caller has to. 'allocate' makes more.
     """
+    rooms = self._cuteRooms()
+    if not 0 <= count <= rooms[1]:
+      infoSpec = """This QSGGeometry has memory for %d indexes, not for %d:
+      'allocate' makes more."""
+      raise ValueError(' '.join((infoSpec % (rooms[1], count)).split()))
     #  void QSGGeometry::setIndexCount(int count)
     self.uglySide.call('ritual_ZN11QSGGeometry13setIndexCountEi', count)
+    self.__rooms_noted__ = rooms, (self.vertexCount(), count)
 
   @overload(DataPattern)
   def setIndexDataPattern(self, p: DataPattern) -> None:
@@ -2116,7 +2458,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
 
     attribs : AttributeSet
       Passed on as a value: Qt reads the C++ QSGGeometry::AttributeSet, which
-      stays Python's own.
+      stays Python's own. The geometry holds a copy of it and of its
+      attributes as long as it lives, one for all geometries of equal sets:
+      Qt draws those at one go.
 
     vertexCount : int
       Passed on as it is.
@@ -2125,19 +2469,286 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
 
     indexType : int
-      Passed on as it is. May be left out, as in Qt: it is then 5123.
+      Passed on as it is: 'UnsignedShortType' or 'UnsignedIntType' of
+      'QSGGeometry.Type', or 'UnsignedByteType', which Qt takes and does not
+      draw. May be left out, as in Qt: it is then 5123, 'UnsignedShortType'.
+
+    Raises
+    ------
+
+    ValueError
+      'attribs' does not say of so many attributes how they stand in a
+      vertex, see '_cuteLookAtSet'; a count is negative, or Qt's int
+      overflows; or 'indexType' is none of the three, for which Qt ends the
+      program.
+
+    MemoryError
+      The system has no room for so many.
     """
+    QSGGeometry._cuteLookAtSet(attribs)
+    QSGGeometry._cuteLookAtSizes(
+        attribs.stride, vertexCount, indexCount, 'QSGGeometry::QSGGeometry')
+    if indexType not in (5121, 5123, 5125):
+      infoSpec = """An index of a QSGGeometry is of 'UnsignedShortType' or of
+      'UnsignedIntType', not of the type %d."""
+      raise ValueError(' '.join((infoSpec % indexType).split()))
     #  QSGGeometry::QSGGeometry(const QSGGeometry::AttributeSet &attribs, int
     #      vertexCount, int indexCount, int indexType)
     self._noteCreation(QSGGeometry, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QSGGeometryC1ERKNS_12AttributeSetEiii',
         self._valueOf(attribs), vertexCount, indexCount, indexType,
     ))
-    self._getUglySide()
+    self._getUglySide().noteTold()
+    self._cuteRooms()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _cuteRooms(self) -> Tuple[int, int]:
+    """
+    Gives how many vertices and how many indexes the memory of this geometry
+    is for. Qt does not tell, so it is noted as the memory is made, along
+    with how many are in use then: by the constructor, and by 'allocate'. A
+    geometry Qt made has room for as many as it uses, as far as is known, and
+    so has one Qt gave other memory, which counts nobody set here tell.
+    """
+    counts = self.vertexCount(), self.indexCount()
+    if self.__rooms_noted__ is None or self.__rooms_noted__[1] != counts:
+      self.__rooms_noted__ = counts, counts
+    return self.__rooms_noted__[0]
+
+  def _cuteLookAtForm(
+      self,
+      name: str,
+      function: str,
+      least: int = 0,
+  ) -> None:
+    """
+    Looks whether the vertices of this geometry are those of a class Qt has
+    for them, as Qt asserts it, before one is read or written as such.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the class, as 'Point2D'.
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    least : int
+      How many vertices the function writes without a look.
+
+    Raises
+    ------
+
+    ValueError
+      They are others, or there are fewer.
+    """
+    form = self.sizeOfVertex(), (*(
+        (each.position, each.tupleSize, each.type)
+        for each in self.attributes()),)
+    if form != QSGGeometry.__vertex_forms__[name]:
+      infoSpec = """Qt's '%s' takes the vertices of a QSGGeometry made with
+      'QSGGeometry.defaultAttributes_%s()', and those of this one are of
+      another form."""
+      raise ValueError(' '.join((infoSpec % (function, name)).split()))
+    if self.vertexCount() < least:
+      infoSpec = """Qt's '%s' writes %d vertices, and this QSGGeometry has
+      %d."""
+      info = infoSpec % (function, least, self.vertexCount())
+      raise ValueError(' '.join(info.split()))
+
+  def _cuteLookAtIndexes(self, name: str) -> None:
+    """Looks whether the indexes of this geometry are of the member of
+    'QSGGeometry.Type' of a name. ValueError where they are not."""
+    if self.indexType() != QSGGeometry.Type[name].value:
+      infoSpec = """The indexes of this QSGGeometry are not of the type '%s',
+      which is told as the geometry is made."""
+      raise ValueError(' '.join((infoSpec % name).split()))
+
+  def _cuteLookBeforeDrawing(self) -> None:
+    """
+    Looks whether Qt's renderer has a format for the attributes and the
+    indexes of this geometry, before a node of the scene takes it. The
+    renderer goes on without one, past the end of its own function
+    ('Q_UNREACHABLE' in 'qsg_vertexInputFormat' and 'qsg_indexFormat').
+
+    Raises
+    ------
+
+    ValueError
+      It has none.
+    """
+    for each in self.attributes():
+      if (each.type, each.tupleSize) not in (
+          (5126, 1), (5126, 2), (5126, 3), (5126, 4),
+          (5121, 1), (5121, 2), (5121, 4)):
+        infoSpec = """Qt draws attributes of one to four numbers of
+        'FloatType', or of one, two or four of 'UnsignedByteType', not of %d
+        numbers of the type %d."""
+        info = infoSpec % (each.tupleSize, each.type)
+        raise ValueError(' '.join(info.split()))
+    if self.indexType() not in (5123, 5125):
+      infoSpec = """Qt draws with indexes of 'UnsignedShortType' or of
+      'UnsignedIntType', not of 'UnsignedByteType'."""
+      raise ValueError(' '.join(infoSpec.split()))
+
+  def _cuteView(
+      self,
+      address: Optional[int],
+      size: int,
+      letter: str,
+  ) -> memoryview:
+    """
+    Gives a piece of the memory of this geometry as a 'memoryview', to read
+    and to write. It holds the geometry, so the memory is there as long as
+    the view is, and 'allocate' lets go of the view first; see '_cuteMoves'.
+    Of a geometry that is not one a program made it is a copy, to read alone:
+    that goes with its node, and nobody can take the memory back from an
+    array of numpy made of a view; see '_cuteTakeBack'.
+
+    Parameters
+    ----------
+
+    address : Optional[int]
+      Where the piece begins, or None where there is none.
+
+    size : int
+      How many bytes it has.
+
+    letter : str
+      The format of the view, as 'H' for a 'quint16'.
+    """
+    if not address or not size:
+      return memoryview(array.array(letter))
+    if not self.uglySide.isTold():
+      return memoryview(ctypes.string_at(address, size)).cast(letter)
+    memory = (ctypes.c_ubyte * size).from_address(address)
+    #  The array over Qt's memory holds the geometry, and the view the array.
+    memory.geometry = self
+    view = memoryview(memory).cast('B').cast(letter)
+    self.__views_given__ = (
+        *(each for each in self.__views_given__ if each[1]() is not None),
+        (weakref.ref(view), weakref.ref(memory)))
+    return view
+
+  def _cuteVertices(self, name: str) -> CuteArray:
+    """Gives the vertices as those of the class of a name; see
+    '_cuteLookAtForm'. The array asks this geometry anew at each use."""
+    self._cuteLookAtForm(name, 'QSGGeometry::vertexDataAs%s' % name)
+    return CuteArray(self.vertexCount, self._cuteVertexAt)
+
+  def _cuteVertexAt(self, place: int) -> Any:
+    """Gives the vertex at a place, in place, counted from the end for a
+    negative one; the same object as before where a program still has it.
+    IndexError where there is no such vertex."""
+    place = self._placeFromEnd(place, self.vertexCount())
+    #  void *QSGGeometry::vertexData()
+    address = self.uglySide.call('ritual_ZN11QSGGeometry10vertexDataEv')
+    size = self.sizeOfVertex()
+    address += place * size
+    if self.__vertices_read__ is None:
+      self.__vertices_read__ = weakref.WeakValueDictionary()
+    vertex = self.__vertices_read__.get(address, None)
+    if vertex is None:
+      vertexClass = {
+          8: QSGGeometry.Point2D,
+          12: QSGGeometry.ColoredPoint2D,
+          16: QSGGeometry.TexturedPoint2D,
+      }[size]
+      vertex = vertexClass._cuteInside(address, self)
+      if self.uglySide.isSought() and not self.uglySide.isSettled():
+        vertex.uglySide.reachThrough(self, 'vertex')
+      self.__vertices_read__[address] = vertex
+    return vertex
+
+  def _cuteMoves(self, function: str) -> None:
+    """
+    Ends the use of what was read of the memory of this geometry, before a
+    function of Qt takes that memory away: a vertex then raises
+    'RuntimeError', and a 'memoryview' 'ValueError', where C++ would read and
+    write memory that is no longer there. How much the memory was for is
+    forgotten with it; see '_cuteRooms'.
+
+    Parameters
+    ----------
+
+    function : str
+      The function of Qt, for the words of the errors.
+
+    Raises
+    ------
+
+    BufferError
+      A program made something of a 'memoryview' that goes on using the
+      memory, as an array of numpy, or a piece of the view. Python tells so
+      only as a view is ended, so the views themselves are ended by then.
+    """
+    inUse = False
+    for reference, memory in self.__views_given__:
+      view = reference()
+      try:
+        if view is not None:
+          view.release()
+        inUse = inUse or memory() is not None
+      except BufferError:
+        #  The other views are ended all the same.
+        inUse = True
+    if inUse:
+      infoSpec = """Qt's '%s' takes the memory of this QSGGeometry away,
+      and something made of a memoryview of it, as an array of numpy or a
+      piece of the view, still uses it: let go of that first."""
+      raise BufferError(' '.join((infoSpec % function).split()))
+    self.__views_given__ = ()
+    self._cuteEndVertices(function)
+    self.__rooms_noted__ = None
+
+  def _cuteEndVertices(self, function: str) -> None:
+    """Ends the use of each vertex read of this geometry, as a function of Qt
+    takes the memory away: each use of one raises 'RuntimeError'."""
+    read, self.__vertices_read__ = self.__vertices_read__, None
+    for vertex in (*(read or {}).values(),):
+      vertex._endLoan(
+          "Qt's '%s' took the memory of its QSGGeometry away" % function)
+
+  def _cuteTakeBack(self) -> bool:
+    """
+    Says whether Python takes this geometry back from the node that is about
+    to remove it with itself, and does so: where something a program made of
+    a 'memoryview' reads its memory, as an array of numpy, which nobody can
+    take the memory away from. It holds the geometry, which goes as the last
+    of that does. The other views end here. See 'SceneUgly._noteEnd'.
+    """
+    if not self.uglySide.isTold() or self.uglySide.isEmptied():
+      return False
+    try:
+      self._cuteMoves('QSGGeometry::~QSGGeometry')
+    except BufferError:
+      self.uglySide.takeBack(QSGGeometry.__delete_ritual__)
+      return True
+    return False
+
+  def _endLoan(self, reason: str) -> None:
+    """
+    Ends the use of this geometry, and of what was read of its memory; see
+    'CuteMixin._endLoan'.
+
+    Raises
+    ------
+
+    BufferError
+      An array of numpy, or the like, still uses the memory, which Qt has
+      taken away.
+    """
+    try:
+      if not self.uglySide.isEmptied():
+        self._cuteMoves('QSGGeometry::~QSGGeometry')
+    finally:
+      #  The memory is gone, whatever still uses it.
+      self._cuteEndVertices('QSGGeometry::~QSGGeometry')
+      CuteMixin._endLoan(self, reason)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2171,103 +2782,122 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
 
     indexCount : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
-    """
-    #  void QSGGeometry::allocate(int vertexCount, int indexCount)
-    self.uglySide.call(
-        'ritual_ZN11QSGGeometry8allocateEii', vertexCount, indexCount,
-    )
 
-  def vertexData(self) -> Optional[int]:
+    Raises
+    ------
+
+    ValueError
+      A count is negative, or Qt's int overflows.
+
+    MemoryError
+      The system has no room for so many.
+
+    BufferError
+      An array of numpy, or the like, still uses the memory there is; see
+      '_cuteMoves'. The geometry stays as it is, and each 'memoryview' given
+      before is ended all the same.
     """
-    Calls Qt's 'void *QSGGeometry::vertexData()'.
+    counts = vertexCount, indexCount
+    #  Qt does nothing where the counts are what they were.
+    if counts != (self.vertexCount(), self.indexCount()):
+      self._cuteLookAtSizes(
+          self.sizeOfVertex(), *counts, 'QSGGeometry::allocate')
+      self._cuteMoves('QSGGeometry::allocate')
+    #  void QSGGeometry::allocate(int vertexCount, int indexCount)
+    self.uglySide.call('ritual_ZN11QSGGeometry8allocateEii', *counts)
+    self._cuteRooms()
+
+  def vertexData(self) -> memoryview:
+    """
+    Calls Qt's 'void *QSGGeometry::vertexData()', and gives the bytes of the
+    vertices it points at as a 'memoryview', which Python can read and write.
+    For vertices of a form of the program's own, 'struct.pack_into' writes
+    one, and an array of numpy made of the view all of them.
 
     Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#vertexData
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'void *', as a number; None when Qt gave
-      back no address.
+    memoryview
+      The bytes of the 'vertexCount' vertices, each of 'sizeOfVertex' bytes,
+      of the format 'B'. Empty where there are none. A copy, to read alone,
+      where the geometry is not one a program made; see '_cuteView'.
     """
     #  void *QSGGeometry::vertexData()
-    return self.uglySide.call('ritual_ZN11QSGGeometry10vertexDataEv')
+    address = self.uglySide.call('ritual_ZN11QSGGeometry10vertexDataEv')
+    return self._cuteView(
+        address, self.vertexCount() * self.sizeOfVertex(), 'B')
 
-  def vertexDataAsPoint2D(self) -> Optional[Point2D]:
+  def vertexDataAsPoint2D(self) -> CuteArray:
     """
-    Calls Qt's 'Point2D *QSGGeometry::vertexDataAsPoint2D()'.
+    Gives what Qt's 'Point2D *QSGGeometry::vertexDataAsPoint2D()' points at:
+    'geometry.vertexDataAsPoint2D()[1].set(3.0, 4.0)', as in C++.
 
     Qt's own words:
-    https://doc.qt.io/qt-6/qsggeometry.html#vertexDataAsPoint2D
+    https://doc.qt.io/qt-6/qsggeometry.html#vertexDataAsPoint2D-1
 
     Returns
     -------
 
-    Optional[Point2D]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
-    """
-    #  Point2D *QSGGeometry::vertexDataAsPoint2D()
-    address = self.uglySide.call(
-        'ritual_ZN11QSGGeometry19vertexDataAsPoint2DEv',
-    )
-    return QSGGeometry.Point2D._cuteAt(address)
+    CuteArray
+      The 'vertexCount' vertices, each a 'QSGGeometry.Point2D' read in place:
+      a change made through it is a change of the geometry.
 
-  def vertexDataAsTexturedPoint2D(self) -> Optional[TexturedPoint2D]:
+    Raises
+    ------
+
+    ValueError
+      The vertices are not of the form of 'defaultAttributes_Point2D', as Qt
+      asserts it.
     """
-    Calls Qt's 'TexturedPoint2D *QSGGeometry::vertexDataAsTexturedPoint2D()'.
+    return self._cuteVertices('Point2D')
+
+  def vertexDataAsTexturedPoint2D(self) -> CuteArray:
+    """
+    Gives what Qt's 'TexturedPoint2D
+    *QSGGeometry::vertexDataAsTexturedPoint2D()' points at, as
+    'vertexDataAsPoint2D' does: each a 'QSGGeometry.TexturedPoint2D'.
+    ValueError where the vertices are not of the form of
+    'defaultAttributes_TexturedPoint2D'.
 
     Qt's own words:
-    https://doc.qt.io/qt-6/qsggeometry.html#vertexDataAsTexturedPoint2D
-
-    Returns
-    -------
-
-    Optional[TexturedPoint2D]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    https://doc.qt.io/qt-6/qsggeometry.html#vertexDataAsTexturedPoint2D-1
     """
-    #  TexturedPoint2D *QSGGeometry::vertexDataAsTexturedPoint2D()
-    address = self.uglySide.call(
-        'ritual_ZN11QSGGeometry27vertexDataAsTexturedPoint2DEv',
-    )
-    return QSGGeometry.TexturedPoint2D._cuteAt(address)
+    return self._cuteVertices('TexturedPoint2D')
 
-  def vertexDataAsColoredPoint2D(self) -> Optional[ColoredPoint2D]:
+  def vertexDataAsColoredPoint2D(self) -> CuteArray:
     """
-    Calls Qt's 'ColoredPoint2D *QSGGeometry::vertexDataAsColoredPoint2D()'.
+    Gives what Qt's 'ColoredPoint2D
+    *QSGGeometry::vertexDataAsColoredPoint2D()' points at, as
+    'vertexDataAsPoint2D' does: each a 'QSGGeometry.ColoredPoint2D'.
+    ValueError where the vertices are not of the form of
+    'defaultAttributes_ColoredPoint2D'.
 
     Qt's own words:
-    https://doc.qt.io/qt-6/qsggeometry.html#vertexDataAsColoredPoint2D
-
-    Returns
-    -------
-
-    Optional[ColoredPoint2D]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+    https://doc.qt.io/qt-6/qsggeometry.html#vertexDataAsColoredPoint2D-1
     """
-    #  ColoredPoint2D *QSGGeometry::vertexDataAsColoredPoint2D()
-    address = self.uglySide.call(
-        'ritual_ZN11QSGGeometry26vertexDataAsColoredPoint2DEv',
-    )
-    return QSGGeometry.ColoredPoint2D._cuteAt(address)
+    return self._cuteVertices('ColoredPoint2D')
 
-  def indexData(self) -> Optional[int]:
+  def indexData(self) -> memoryview:
     """
-    Calls Qt's 'void *QSGGeometry::indexData()'.
+    Calls Qt's 'void *QSGGeometry::indexData()', and gives the bytes of the
+    indexes it points at as a 'memoryview', which Python can read and write.
 
     Qt's own words: https://doc.qt.io/qt-6/qsggeometry.html#indexData
 
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'void *', as a number; None when Qt gave
-      back no address.
+    memoryview
+      The bytes of the 'indexCount' indexes, each of 'sizeOfIndex' bytes, of
+      the format 'B'. Empty where there are none. A copy, to read alone,
+      where the geometry is not one a program made; see '_cuteView'.
     """
     #  void *QSGGeometry::indexData()
-    return self.uglySide.call('ritual_ZN11QSGGeometry9indexDataEv')
+    address = self.uglySide.call('ritual_ZN11QSGGeometry9indexDataEv')
+    return self._cuteView(
+        address, self.indexCount() * self.sizeOfIndex(), 'B')
 
   def markIndexDataDirty(self) -> None:
     """

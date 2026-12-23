@@ -22,6 +22,9 @@
     "ritual_ZN11QPermissionC1I20QBluetoothPermissionLb1EERKT_": [
       "address", "address"
     ],
+    "ritual_ZN11QPermissionC1I19QCalendarPermissionLb1EERKT_": [
+      "address", "address"
+    ],
     "ritual_ZN11QPermissionC1I19QContactsPermissionLb1EERKT_": [
       "address", "address"
     ],

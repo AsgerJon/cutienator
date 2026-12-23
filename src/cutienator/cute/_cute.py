@@ -5,6 +5,7 @@ Cute is the metaclass of the enums of Qt.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import threading
 import weakref
 from typing import TYPE_CHECKING
 
@@ -64,6 +65,11 @@ class Cute(ShortNameMeta, KeeMeta):
   __exact_members__: Optional[Dict[str, Any]] = None
   #  The members of an enum that Qt gave no name, by their numbers.
   __nameless_members__: Optional[Dict[int, Any]] = None
+  #  Held while a member without a name of an enumerating class that says
+  #  'passing=True' is looked for and stored: weak references are not looked
+  #  for and stored in one step, as the entries of a dict are. One thread may
+  #  take it twice, as what Python lets go of meanwhile may ask for a member.
+  __passing_lock__ = threading.RLock()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,7 +110,8 @@ class Cute(ShortNameMeta, KeeMeta):
     number. Its name is the number written out, and it has no place in
     the order of the enum. Two threads asking for a new number at once
     may each make a member, but the one stored first is the one both
-    are given; the other, never stored, is dropped with its owner.
+    are given; the other, never stored, is dropped with its owner. See
+    '__passing_lock__' for the members the program has for a while.
     """
     nameless = cls.__nameless_members__
     try:
@@ -115,7 +122,10 @@ class Cute(ShortNameMeta, KeeMeta):
       kee._setIndex(-1)
       member = type.__call__(cls, kee)
       member._addOwner(cls)
-      return nameless.setdefault(number, member)
+      if not isinstance(nameless, weakref.WeakValueDictionary):
+        return nameless.setdefault(number, member)
+      with Cute.__passing_lock__:
+        return nameless.setdefault(number, member)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

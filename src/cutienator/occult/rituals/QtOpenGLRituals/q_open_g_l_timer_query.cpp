@@ -1,11 +1,23 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/qopengltimerquery.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-22 (the ledger's P217): how a QOpenGLTimerQuery
+//  is removed, 'cuteLeave' to the end of its Cute++ class, and the ritual of
+//  'create'.
+//  Summon: -std=c++20
 #include <QtGui/qtguiglobal.h>
 #include <QtOpenGL/qtopenglglobal.h>
 #if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
 #include <QtOpenGL/qopengltimerquery.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qpointer.h>
+#include <QtCore/qthread.h>
+#include <QtGui/qguiapplication.h>
+#include <QtGui/qoffscreensurface.h>
+#include <QtGui/qopenglcontext.h>
+#include <QtCore/qabstracteventdispatcher.h>
+#include <QtCore/qcoreapplication.h>
+#include <new>
 #include <cstring>
 
 //  A QOpenGLTimerQuery that Python can take functions over in. Every QOpenGLTimerQuery
@@ -221,6 +233,121 @@ public:
     }
     return QOpenGLTimerQuery::qt_metacall(cuteKind, cuteIndex, cuteArguments);
   }
+
+  //  By hand on 2026-12-22 (the ledger's P217), from here to 'private'. Has
+  //  OpenGL remove the query in the context it was made in, which is
+  //  made current for that where it is not, as Qt's QOpenGLVertexArrayObject
+  //  does it: on a QOffscreenSurface, whose format fits. That can be done in
+  //  the main thread alone, and in that of the context: elsewhere OpenGL
+  //  removes it with the context.
+  void cuteLeave() {
+    QOpenGLContext *context = cuteContext;
+    cuteContext = nullptr;
+    disconnect(cuteContextEnds);
+    if (!context || !isCreated())
+      return;
+    QOpenGLContext *before = QOpenGLContext::currentContext();
+    if (before == context) {
+      destroy();
+      return;
+    }
+    QThread *here = QThread::currentThread();
+    if (context->thread() != here || !qGuiApp || qGuiApp->thread() != here)
+      return;
+    QSurface *surface = before ? before->surface() : nullptr;
+    QOffscreenSurface offscreen;
+    offscreen.setFormat(context->format());
+    offscreen.create();
+    if (context->makeCurrent(&offscreen)) {
+      destroy();
+      context->doneCurrent();
+    }
+    if (before && surface && surface->surfaceHandle())
+      before->makeCurrent(surface);
+  }
+
+  //  Notes the context it was made in, and leaves it before it goes: Qt
+  //  keeps its bare address. 'isCreated' then gives false, where 'cuteLeave'
+  //  could make the context current.
+  void cuteNoteContext(QOpenGLContext *context) {
+    disconnect(cuteContextEnds);
+    cuteContext = context;
+    cuteContextEnds = connect(
+        context, &QOpenGLContext::aboutToBeDestroyed, this,
+        [this] { cuteLeave(); }, Qt::DirectConnection);
+  }
+
+  //  'create', which notes the context. Only in one of OpenGL, and not of
+  //  OpenGL ES, does Qt set its pointer 'core'; see below.
+  bool cuteCreate() {
+    QOpenGLContext *now = QOpenGLContext::currentContext();
+    const bool made = create();
+    if (now && !now->isOpenGLES())
+      cuteCoreSet = true;
+    if (made)
+      cuteNoteContext(now);
+    return made;
+  }
+
+  //  The last child of one whose pointer 'core' Qt never set. Qt's
+  //  constructor leaves the pointer as the memory was, and the destructor of
+  //  the data behind the object deletes what it points to, which ended the
+  //  program each time. '~QObject()' deletes that data as its very last
+  //  step, and the children before it: the last of them takes the data from
+  //  the object, and it stays, some 300 bytes. What Qt undoes with the data
+  //  is undone here, but that the numbers of its running timers stay taken,
+  //  and what Qt keeps of its thread. The child is put into the list by
+  //  itself, as 'setParent' tells the object of it, and refuses one of
+  //  another thread.
+  struct CuteKeepData final : public QObject {
+    CuteQOpenGLTimerQuery *of;
+
+    explicit CuteKeepData(CuteQOpenGLTimerQuery *object) : of(object) {
+      object->d_ptr->children.append(this);
+    }
+
+    static void operator delete(CuteKeepData *self,
+                                std::destroying_delete_t) {
+      CuteQOpenGLTimerQuery *of = self->of;
+      self->~CuteKeepData();
+      ::operator delete(self);
+      if (of->thread() == QThread::currentThread()) {
+        if (auto *timers = QAbstractEventDispatcher::instance())
+          timers->unregisterTimers(of);
+      }
+      QCoreApplication::removePostedEvents(of);
+      static_cast<void>(of->d_ptr.take());
+    }
+  };
+
+  //  What C++ runs in the place of the destructor, whoever deletes the
+  //  object: its parent, 'deleteLater' or Python ('destroying delete' of
+  //  C++20, which this file is compiled by for that). Qt's own destructor
+  //  asks the context the query was made in, and the current one, and looks
+  //  at neither: it ends the program where no context is current, where the
+  //  query was never made and one is, and where its own is gone. So the
+  //  query goes as 'cuteLeave' says, and of Qt's destructors '~QObject()'
+  //  alone is run, as '~QOpenGLTimerQuery()' has nothing else to do.
+  static void operator delete(CuteQOpenGLTimerQuery *self,
+                              std::destroying_delete_t) {
+    std::memset(self->taken, 0, sizeof(self->taken));
+    self->cuteClassMeta = nullptr;
+    self->cuteLeave();
+    if (!self->cuteCoreSet) {
+      //  '~QObject()' would tell the parent once the data is taken.
+      self->setParent(nullptr);
+      new CuteKeepData(self);
+    }
+    self->cuteContextEnds.~Connection();
+    self->cuteContext.~QPointer();
+    self->QObject::~QObject();
+    ::operator delete(self);
+  }
+
+private:
+  QPointer<QOpenGLContext> cuteContext;
+  QMetaObject::Connection cuteContextEnds;
+  bool cuteCoreSet = false;
 };
 
 //  const QMetaObject *QOpenGLTimerQuery::metaObject() const
@@ -274,6 +401,9 @@ void ritual_ZN17QOpenGLTimerQueryD1Ev(QOpenGLTimerQuery *self) {
 //  bool QOpenGLTimerQuery::create()
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN17QOpenGLTimerQuery6createEv(QOpenGLTimerQuery *self) {
+  //  By hand on 2026-12-22 (the ledger's P217).
+  if (auto *cute = dynamic_cast<CuteQOpenGLTimerQuery *>(self))
+    return cute->cuteCreate();
   return self->create();
 }
 

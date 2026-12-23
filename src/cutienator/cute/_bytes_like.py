@@ -1,6 +1,7 @@
 """
-BytesLike is the class of the two types that stand in a signature for a
-QByteArray and for a QByteArrayView, and take Python's own bytes there.
+BytesLike is the class of the types that stand in a signature for a
+QByteArray, a QByteArrayView and a QCborValue, and take Python's own bytes
+there.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -48,9 +49,13 @@ class BytesLike(type):
     text in UTF-8.
   - A QByteArray made here is a copy. A QByteArrayView reads the bytes where
     they are and holds them; whatever keeps the view holds the view.
+  - C++ makes a QCborValue of a QByteArray by itself, one that holds bytes
+    and no text. Where a QCborValue is taken bytes are such a value, so
+    'QCborMap.value(b"x")' looks for the bytes and 'value("x")' for the
+    text.
   """
 
-  #  The type standing for each of the two classes, by the name of the class
+  #  The type standing for each of those classes, by the name of the class
   #  of Qt, made as each is first asked for.
   __made_types__ = dict()  # type: Dict[str, type]
 
@@ -58,6 +63,7 @@ class BytesLike(type):
   __taken_classes__ = {
       'QByteArray': ('QByteArray',),
       'QByteArrayView': ('QByteArrayView', 'QByteArray'),
+      'QCborValue': ('QCborValue', 'QByteArray'),
   }  # type: Dict[str, Tuple[str, ...]]
 
   #  On each type, the name of the class it stands for.
@@ -95,7 +101,8 @@ class BytesLike(type):
 
   @classmethod
   def typeFor(mcls, byteClass: str) -> type:
-    """Gives the type standing for 'QByteArray' or 'QByteArrayView'."""
+    """Gives the type standing for one of the classes above, by the name
+    of the class of Qt."""
     try:
       return mcls.__made_types__[byteClass]
     except KeyError:
@@ -108,10 +115,10 @@ class BytesLike(type):
   @classmethod
   def fit(mcls, wanted: Any, value: Any) -> Any:
     """
-    Gives what is handed where a class is wanted: a new cute QByteArray or
-    QByteArrayView where one of those is wanted and Python's bytes were
-    given, or a QByteArray for a view; and the very same thing else, fitting
-    or not, for the caller to look at.
+    Gives what is handed where a class is wanted: a new cute QByteArray,
+    QByteArrayView or QCborValue where one of those is wanted and Python's
+    bytes were given, or a QByteArray for one of the last two; and the very
+    same thing else, fitting or not, for the caller to look at.
 
     Parameters
     ----------
@@ -139,9 +146,14 @@ class BytesLike(type):
     if BytesLike._isOf(type(value), (byteClass,)):
       return value
     from ..QtCore import QByteArray, QByteArrayView
+    if byteClass == 'QByteArrayView':
+      return QByteArrayView._viewOf(value)
+    if not BytesLike._isOf(type(value), ('QByteArray',)):
+      value = QByteArray(value if type(value) is bytes else bytes(value))
     if byteClass == 'QByteArray':
-      return QByteArray(value if type(value) is bytes else bytes(value))
-    return QByteArrayView._viewOf(value)
+      return value
+    from ..QtCore import QCborValue
+    return QCborValue(value)
 
   def __instancecheck__(cls, value: Any) -> bool:
     """Says whether a function taking the class this type stands for is

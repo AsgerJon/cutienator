@@ -5,8 +5,11 @@ QTableWidget binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qtablewidget.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', 'setRowCount', 'setColumnCount', written by hand on 2026-12-18
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', 'setRowCount', 'setColumnCount', written by hand on
+#  2026-12-18, and 'takeItem', 'takeHorizontalHeaderItem',
+#  'takeVerticalHeaderItem', 'setItem', 'setHorizontalHeaderItem',
+#  'setVerticalHeaderItem', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -976,6 +979,11 @@ class QTableWidget(QTableView):
     """
     #  void QTableWidget::setItem(int row, int column, QTableWidgetItem
     #      *item)
+    if not (0 <= row < self.rowCount() and 0 <= column < self.columnCount()):
+      #  Qt puts it into no cell either, and notes the table in the item,
+      #  which would read it once it is gone. The item stays Python's
+      #  (2026-12-23, the ledger's P225).
+      return
     self.uglySide.call(
         'ritual_ZN12QTableWidget7setItemEiiP16QTableWidgetItem',
         row, column, self._addressOf(item),
@@ -1007,6 +1015,9 @@ class QTableWidget(QTableView):
     """
     #  void QTableWidget::setVerticalHeaderItem(int row, QTableWidgetItem
     #      *item)
+    if not 0 <= row < self.rowCount():
+      #  As for 'setItem' (2026-12-23, the ledger's P225).
+      return
     self.uglySide.call(
         'ritual_ZN12QTableWidget21setVerticalHeaderItemEiP16QTableWidgetIte'
         'm',
@@ -1039,6 +1050,9 @@ class QTableWidget(QTableView):
     """
     #  void QTableWidget::setHorizontalHeaderItem(int column,
     #      QTableWidgetItem *item)
+    if not 0 <= column < self.columnCount():
+      #  As for 'setItem' (2026-12-23, the ledger's P225).
+      return
     self.uglySide.call(
         'ritual_ZN12QTableWidget23setHorizontalHeaderItemEiP16QTableWidgetI'
         'tem',
@@ -1461,7 +1475,7 @@ class QTableWidget(QTableView):
         'ritual_ZN12QTableWidget8takeItemEii', row, column,
     )
     from . import QTableWidgetItem
-    return QTableWidgetItem._cuteAt(address)
+    return self._takenOut(address, QTableWidgetItem)
 
   @overload(int)
   def takeVerticalHeaderItem(self, row: int) -> Optional[QTableWidgetItem]:
@@ -1490,7 +1504,7 @@ class QTableWidget(QTableView):
         'ritual_ZN12QTableWidget22takeVerticalHeaderItemEi', row,
     )
     from . import QTableWidgetItem
-    return QTableWidgetItem._cuteAt(address)
+    return self._takenOut(address, QTableWidgetItem)
 
   @overload(int)
   def takeHorizontalHeaderItem(
@@ -1522,7 +1536,7 @@ class QTableWidget(QTableView):
         'ritual_ZN12QTableWidget24takeHorizontalHeaderItemEi', column,
     )
     from . import QTableWidgetItem
-    return QTableWidgetItem._cuteAt(address)
+    return self._takenOut(address, QTableWidgetItem)
 
   @overload(int)
   @overload(int, Qt.SortOrder)

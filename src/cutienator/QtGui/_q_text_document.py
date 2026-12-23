@@ -2542,7 +2542,7 @@ class QTextDocument(QObject):
           given = waiting[key](QUrl._cuteOwning(url))
           if given is None:
             return
-          made = QVariant.fromValue(given)
+          made = QVariant._ofQt(given)
           Rituals.callFrom(
               'QtGui', 'ritual_cute_resource_provider_answer', answer,
               CuteMixin._valueOf(made))

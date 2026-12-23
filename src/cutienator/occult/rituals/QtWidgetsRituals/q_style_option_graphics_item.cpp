@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qstyleoption.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qstyleoption.h, Qt 6.12.0. Changes made here are lost, save
+//  ritual_cute_style_options_start, written by hand on 2026-12-22 (the
+//  ledger's P205) and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qstyleoption.h>
 #include <QtGui/qtransform.h>
 
@@ -100,6 +102,15 @@ QStyleOptionGraphicsItem *ritual_list_at_QStyleOptionGraphicsItem(
     const QList<QStyleOptionGraphicsItem> *self,
     long long index) {
   return new QStyleOptionGraphicsItem(self->at(index));
+}
+
+//  where the options of a list begin, one after the other, as
+//      'const QStyleOptionGraphicsItem options[]' of
+//      QGraphicsView::drawItems has them; no address for an empty list
+extern "C" Q_DECL_EXPORT
+const QStyleOptionGraphicsItem *ritual_cute_style_options_start(
+    const QList<QStyleOptionGraphicsItem> *self) {
+  return self->constData();
 }
 
 //  QList<QStyleOptionGraphicsItem>::~QList()

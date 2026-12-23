@@ -5,7 +5,8 @@ QNoDebug binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qdebug.h,
 #  Qt 6.12.0. Changes made here are lost, save 'maybeQuote', written by hand
-#  on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-12, and 'maybeQuote', written by hand on 2026-12-22, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,11 +14,11 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute, WAIT, char
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Union
 
   from . import QTextStreamManipulator
 else:
@@ -332,8 +333,9 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     return QNoDebug._cuteAt(address)
 
   @overload()
-  @overload(str)
-  def maybeQuote(self, a0: str = '"') -> Optional[QNoDebug]:
+  @overload(char)
+  def maybeQuote(
+      self, a0: Union[str, int, bytes] = '"') -> Optional[QNoDebug]:
     """
     Calls Qt's 'QNoDebug &QNoDebug::maybeQuote(const char a0)'. Written by
     hand on 2026-12-12: Qt's default of 'a0', the letter '"' (qdebug.h:356),
@@ -344,10 +346,10 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : str
-      A single letter, a 'str' of one letter, passed on as the one byte C has
-      for it. Other text is refused with ValueError. May be left out, as in
-      Qt: it is then '"'.
+    a0 : Union[str, int, bytes]
+      One 'char' of C++, passed on as one byte: a letter of Latin-1, a number
+      from 0 to 255, or bytes of one. Another letter, number or text is
+      refused with ValueError. May be left out, as in Qt: it is then '"'.
 
     Returns
     -------
@@ -357,10 +359,8 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QNoDebug &QNoDebug::maybeQuote(const char a0)
-    if len(a0) != 1:
-      raise ValueError("'a0' takes a 'str' of one letter.")
     address = self.uglySide.call(
-        'ritual_ZN8QNoDebug10maybeQuoteEc', a0.encode('latin-1'),
+        'ritual_ZN8QNoDebug10maybeQuoteEc', char.byteOf('a0', a0),
     )
     return QNoDebug._cuteAt(address)
 

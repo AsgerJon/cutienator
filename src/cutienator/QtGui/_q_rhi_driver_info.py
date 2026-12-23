@@ -201,7 +201,8 @@ class QRhiDriverInfo(CuteMixin, metaclass=MetaCute):
       raise TypeException('deviceType', value, QRhiDriverInfo.DeviceType)
     #  writes the data member DeviceType QRhiDriverInfo::deviceType
     self.uglySide.call(
-        'ritual_cute_rhi_driver_info_set_device_type', value.value,
+        'ritual_cute_rhi_driver_info_set_device_type',
+        self._namedNumber('deviceType', value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

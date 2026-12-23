@@ -5,6 +5,8 @@ QInputMethodEvent binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qevent.h,
 #  Qt 6.12.0. Changes made here are lost, save 'clone', written by hand on
+#  2026-12-22, and 'Attribute.type', 'Attribute.__init__', written by hand on
+#  2026-12-22, and 'Attribute.__eq__', 'Attribute.__ne__', written by hand on
 #  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -18,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import QEvent, QList
+from ..QtCore import QEvent, QList, QVariant
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -111,26 +113,18 @@ class QInputMethodEvent(QEvent):
     What exists
     -----------
 
-    No function of Qt's QInputMethodEvent::Attribute yet. It can be made from
-    Python, in 1 way; see '__init__'. The data members of Qt's
-    QInputMethodEvent::Attribute that Python can read are attributes, 3 in
-    all: 'start', 'length', 'value'; see the section 'NAMESPACE'.
+    '__eq__' and '__ne__', written by hand on 2026-12-22, by Qt's own
+    'operator==' of a QInputMethodEvent::Attribute. It can be made from
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QInputMethodEvent::Attribute that Python can read are attributes, 4 in
+    all: 'type', 'start', 'length', 'value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
-    - Qt's 'QInputMethodEvent::Attribute::Attribute(AttributeType typ, int s,
-      int l, QVariant val)': names the enum
-      'QInputMethodEvent::AttributeType', whose class cannot be named here.
-    - Qt's 'QInputMethodEvent::Attribute::Attribute(AttributeType typ, int s,
-      int l)': names the enum 'QInputMethodEvent::AttributeType', whose class
-      cannot be named here.
     - Qt's 'QInputMethodEvent::Attribute::~Attribute()': the destructor:
       Python removes its C++ QInputMethodEvent::Attribute by it, and has no
       other use for it.
-    - Qt's 'reads the data member AttributeType
-      QInputMethodEvent::Attribute::type': gives the enum
-      'QInputMethodEvent::AttributeType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -175,6 +169,7 @@ class QInputMethodEvent(QEvent):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    type = Field()
     start = Field()
     length = Field()
     value = Field()
@@ -184,6 +179,18 @@ class QInputMethodEvent(QEvent):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.GET
+    def _getType(self) -> QInputMethodEvent.AttributeType:
+      """
+      Reads Qt's data member 'AttributeType
+      QInputMethodEvent::Attribute::type'.
+      """
+      #  reads the data member AttributeType
+      #      QInputMethodEvent::Attribute::type
+      return QInputMethodEvent.AttributeType(self.uglySide.call(
+          'ritual_get_17QInputMethodEvent9Attribute4type',
+      ))
 
     @start.GET
     def _getStart(self) -> int:
@@ -217,12 +224,26 @@ class QInputMethodEvent(QEvent):
       address = self.uglySide.call(
           'ritual_get_17QInputMethodEvent9Attribute5value',
       )
-      from ..QtCore import QVariant
       return QVariant._cuteInside(address, self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: QInputMethodEvent.AttributeType) -> None:
+      """
+      Writes Qt's data member 'AttributeType
+      QInputMethodEvent::Attribute::type'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, QInputMethodEvent.AttributeType):
+        raise TypeException('type', value, QInputMethodEvent.AttributeType)
+      #  writes the data member AttributeType
+      #      QInputMethodEvent::Attribute::type
+      self.uglySide.call(
+          'ritual_set_17QInputMethodEvent9Attribute4type', value.value,
+      )
 
     @start.SET
     def _setStart(self, value: int) -> None:
@@ -256,7 +277,6 @@ class QInputMethodEvent(QEvent):
       Writes Qt's data member 'QVariant QInputMethodEvent::Attribute::value'.
       Anything but what the member holds is refused with 'TypeException'.
       """
-      from ..QtCore import QVariant
       if not isinstance(value, QVariant):
         raise TypeException('value', value, QVariant)
       #  writes the data member QVariant QInputMethodEvent::Attribute::value
@@ -285,9 +305,162 @@ class QInputMethodEvent(QEvent):
       """As '__copy__': C++ copies a QInputMethodEvent::Attribute whole."""
       return QInputMethodEvent.Attribute(self)
 
+    @overload(THIS)
+    def __eq__(self, other: QInputMethodEvent.Attribute) -> bool:
+      """
+      Asks Qt's 'bool operator==(const QInputMethodEvent::Attribute &lhs,
+      const QInputMethodEvent::Attribute &rhs)', which Qt's meta-type of the
+      class knows (QMetaType::equals). Written by hand on 2026-12-22.
+
+      Parameters
+      ----------
+
+      other : QInputMethodEvent.Attribute
+        Passed on as a value: Qt reads the C++ QInputMethodEvent::Attribute,
+        which stays Python's own.
+      """
+      #  bool operator==(const QInputMethodEvent::Attribute &lhs, const
+      #      QInputMethodEvent::Attribute &rhs)
+      from ..QtCore import QMetaType
+      metaType = QMetaType.fromType(QInputMethodEvent.Attribute)
+      return metaType.equals(self._valueOf(self), self._valueOf(other))
+
+    @overload.fallback
+    def __eq__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
+    @overload(THIS)
+    def __ne__(self, other: QInputMethodEvent.Attribute) -> bool:
+      """
+      Qt's 'bool operator!=(const QInputMethodEvent::Attribute &lhs, const
+      QInputMethodEvent::Attribute &rhs)', which is the opposite of the
+      'operator==' of the two. Written by hand on 2026-12-22.
+
+      Parameters
+      ----------
+
+      other : QInputMethodEvent.Attribute
+        Passed on as a value: Qt reads the C++ QInputMethodEvent::Attribute,
+        which stays Python's own.
+      """
+      #  bool operator!=(const QInputMethodEvent::Attribute &lhs, const
+      #      QInputMethodEvent::Attribute &rhs)
+      return not QInputMethodEvent.Attribute.__eq__(self, other)
+
+    @overload.fallback
+    def __ne__(self, *args: object) -> object:
+      """
+      Tells Python that no function of this name takes what it was
+      handed, with Python's own word for it. Python then asks the
+      other side of the operator.
+      """
+      return NotImplemented
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload(object, int, int)
+    def __init__(
+        self,
+        typ: QInputMethodEvent.AttributeType,
+        s: int,
+        l: int,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QInputMethodEvent::Attribute::Attribute(AttributeType typ, int s, int
+      l)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qinputmethodevent-attribute.html#Attribute-1
+
+      Parameters
+      ----------
+
+      typ : QInputMethodEvent.AttributeType
+        A member, or its name or number; see '_memberOf'. Passed on as its
+        number.
+
+      s : int
+        Passed on as it is.
+
+      l : int
+        Passed on as it is.
+
+      Raises
+      ------
+
+      TypeException
+        'typ' stands for no member of 'QInputMethodEvent.AttributeType'.
+      """
+      member = self._memberOf(QInputMethodEvent.AttributeType, typ, 'typ')
+      #  QInputMethodEvent::Attribute::Attribute(AttributeType typ, int s,
+      #      int l)
+      self._noteCreation(
+          QInputMethodEvent.Attribute, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN17QInputMethodEvent9AttributeC1ENS_13AttributeTypeE'
+              'ii',
+              member.value, s, l,
+          ))
+
+    @overload(object, int, int, QVariant)
+    def __init__(
+        self,
+        typ: QInputMethodEvent.AttributeType,
+        s: int,
+        l: int,
+        val: QVariant,
+    ) -> None:
+      """
+      Calls Qt's 'QInputMethodEvent::Attribute::Attribute(AttributeType typ,
+      int s, int l, QVariant val)' at once, as C++ does: Qt reads what it is
+      handed as it is now.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qinputmethodevent-attribute.html#Attribute
+
+      Parameters
+      ----------
+
+      typ : QInputMethodEvent.AttributeType
+        A member, or its name or number; see '_memberOf'. Passed on as its
+        number.
+
+      s : int
+        Passed on as it is.
+
+      l : int
+        Passed on as it is.
+
+      val : QVariant
+        Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+        own. For a 'TextFormat' it is a QTextCharFormat, for a 'Cursor' the
+        colour, for a 'Language' a QLocale.
+
+      Raises
+      ------
+
+      TypeException
+        'typ' stands for no member of 'QInputMethodEvent.AttributeType'.
+      """
+      member = self._memberOf(QInputMethodEvent.AttributeType, typ, 'typ')
+      #  QInputMethodEvent::Attribute::Attribute(AttributeType typ, int s,
+      #      int l, QVariant val)
+      self._noteCreation(
+          QInputMethodEvent.Attribute, lambda: Rituals.callFrom(
+              'QtGui',
+              'ritual_ZN17QInputMethodEvent9AttributeC1ENS_13AttributeTypeE'
+              'ii8QVariant',
+              member.value, s, l, self._valueOf(val),
+          ))
+      self._getUglySide()
 
     @overload(THIS)
     def __init__(self, other: QInputMethodEvent.Attribute) -> None:

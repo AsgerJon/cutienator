@@ -32,6 +32,7 @@
     "ritual_own_ZNK13QSGRenderNode5flagsEv": ["int", "address"],
     "ritual_own_ZNK13QSGRenderNode4rectEv": ["address", "address"],
     "ritual_cute_sg_render_node_render_target": ["address", "address"],
-    "ritual_cute_sg_render_node_command_buffer": ["address", "address"]
+    "ritual_cute_sg_render_node_command_buffer": ["address", "address"],
+    "ritual_cute_sg_render_node_matrix_count": ["long long", "address"]
   }
 }

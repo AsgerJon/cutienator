@@ -1,7 +1,9 @@
 {
   "about": [
     "Written by hand: the rituals of Qt's lists of numbers, as",
-    "QList<int>. See q_list_of_numbers.cpp."
+    "QList<int>. See q_list_of_numbers.cpp. Added by hand on",
+    "2026-12-22: ritual_cute_list_of_bytes,",
+    "ritual_cute_list_copy_quint8 and ritual_cute_list_data_quint8."
   ],
   "sigils": {
     "ritual_list_make_int": ["address"],
@@ -72,6 +74,9 @@
     "ritual_list_size_quint8": ["long long", "address"],
     "ritual_list_at_quint8": ["unsigned char", "address", "long long"],
     "ritual_list_drop_quint8": ["nothing", "address"],
+    "ritual_cute_list_of_bytes": ["address", "address", "long long"],
+    "ritual_cute_list_copy_quint8": ["address", "address"],
+    "ritual_cute_list_data_quint8": ["address", "address"],
     "ritual_list_meta_type_quint8": ["address"],
     "ritual_list_meta_sequence_quint8": ["address"],
     "ritual_list_make_qint8": ["address"],

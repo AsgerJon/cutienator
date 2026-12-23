@@ -85,8 +85,9 @@ class TestQtCoreQVariantValue(BaseTest):
       QVariant(5).value(object)
     with self.assertRaises(TypeError):
       QVariant(5)._findConverted('NoSuchTypeOfQt')
-    with self.assertRaises(TypeError):
-      QVariant.fromValue(object())
+    #  Any object of Python is carried since the ledger's P221.
+    thing = object()
+    self.assertIs(QVariant.fromValue(thing).value(), thing)
 
   def test_an_object(self) -> None:
     """A QObject goes in by its address and comes out as itself, asked

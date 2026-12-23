@@ -74,13 +74,17 @@ class TestLedgerP97Plus(BaseTest):
       [98, 97, 0xD83D])
 
   def test_what_is_no_text_is_refused(self) -> None:
-    """With Python's own TypeError."""
+    """With Python's own TypeError. A number on the right of a QByteArray is
+    one 'char' since 2026-12-22 (the ledger's P216)."""
     from cutienator.QtCore import QByteArray, QByteArrayView, QString, QUrl
-    for one in (QByteArray(b'a'), QString('a')):
-      for other in (None, 3, QUrl('b'), ['b']):
+    for one, others in ((QByteArray(b'a'), (None, QUrl('b'), ['b'])),
+                        (QString('a'), (None, 3, QUrl('b'), ['b']))):
+      for other in others:
         with self.assertRaises(TypeError):
           one + other
         with self.assertRaises(TypeError):
           other + one
+    with self.assertRaises(TypeError):
+      3 + QByteArray(b'a')
     with self.assertRaises(TypeError):
       QString('a') + QByteArrayView(b'b')

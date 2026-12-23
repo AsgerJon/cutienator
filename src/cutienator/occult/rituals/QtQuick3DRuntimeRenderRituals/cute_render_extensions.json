@@ -2,7 +2,8 @@
   "about": [
     "Written by hand on 2026-12-22, whole (the ledger's P197): the",
     "sigils of the extensions of Qt Quick 3D, and of the helpers and",
-    "the frame data that go with them; see the ritual file."
+    "the frame data that go with them; see the ritual file. Changed by",
+    "hand on 2026-12-22 (the ledger's P203)."
   ],
   "sigils": {
     "ritual_cute_render_graph_object_type": ["unsigned int", "address"],
@@ -25,6 +26,7 @@
     "ritual_take_QSSGRenderTextureProviderExtension": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_cute_render_extension_given": ["nothing", "address"],
     "ritual_cute_render_extensions_over": ["nothing"],
     "ritual_cute_render_extension_prepare_data": [
       "bool", "address", "address"
@@ -44,7 +46,7 @@
     "ritual_cute_render_is_prepared": [
       "bool", "unsigned long long", "address"
     ],
-    "ritual_cute_render_is_extension": ["bool", "unsigned long long"],
+    "ritual_cute_render_is_drawn": ["bool", "unsigned long long"],
     "ritual_cute_frame_data_is_here": ["bool", "address"],
     "ritual_cute_frame_data_schedule_render_results": [
       "nothing", "address", "unsigned int"
@@ -127,9 +129,12 @@
     "ritual_cute_camera_helpers_get_view_projection_matrix": [
       "address", "unsigned long long", "address"
     ],
+    "ritual_cute_extension_helpers_why_not": [
+      "int", "address", "unsigned long long", "address"
+    ],
     "ritual_cute_extension_helpers_register_render_result": [
       "nothing", "address", "unsigned long long", "address"
     ],
-    "ritual_cute_extension_helpers_take_back": ["nothing", "address"]
+    "ritual_cute_extension_helpers_take_back": ["int", "address"]
   }
 }

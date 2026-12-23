@@ -214,7 +214,9 @@ class TestLedgerRow6RangeModel(BaseTest):
       QRangeModel([(1, 2), (3,)])
     with self.assertRaises(DispatchException):
       QRangeModel('abc')
-    with self.assertRaises(DispatchException):
-      QRangeModel([object()])
+    #  Objects of the program are rows as well, since the ledger's P221.
+    thing = object()
+    model = QRangeModel([thing])
+    self.assertIs(model.index(0, 0).data().value(), thing)
     with self.assertRaises(TypeError):
       QRangeModel()

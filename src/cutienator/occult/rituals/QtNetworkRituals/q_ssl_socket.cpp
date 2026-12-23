@@ -4,10 +4,14 @@
 //  ritual_cute_implemented_class_list_make, _add, _size, _at and _drop,
 //  and ritual_cute_supported_feature_list_make, _add, _size, _at and
 //  _drop, written by hand on 2026-12-07 and kept by hand, at the end of
-//  the file; see bin/dev_tooling/by_hand.txt.
+//  the file, and ritual_cute_ssl_socket_has_socket, written by hand on
+//  2026-12-22 (the ledger's P217), the last one; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qtnetworkglobal.h>
 #if !defined(QT_NO_SSL)
 #include <QtNetwork/qsslsocket.h>
+#include <QtNetwork/qtcpsocket.h>
+#include <typeinfo>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtNetwork/qsslconfiguration.h>
@@ -1870,6 +1874,20 @@ qint64 ritual_own_ZN10QSslSocket9writeDataEPKcx(
   return static_cast<OwnQSslSocket *>(self)->OwnQSslSocket::writeData(
       data,
       len);
+}
+
+//  Whether there is a socket under a QSslSocket, by hand on 2026-12-22 (the
+//  ledger's P217). Qt reads and writes through it without a look, once the
+//  QIODevice says that it is open, and has no function that tells of it. It
+//  is a QTcpSocket Qt makes as a child of the QSslSocket, and one Python
+//  made is of a Cute++ class.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_ssl_socket_has_socket(const QSslSocket *self) {
+  for (const QObject *child : self->children()) {
+    if (typeid(*child) == typeid(QTcpSocket))
+      return true;
+  }
+  return false;
 }
 
 #endif  // !defined(QT_NO_SSL)

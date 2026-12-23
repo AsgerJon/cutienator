@@ -4,7 +4,9 @@ QBarDataItem binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDataVisualization/qbardataitem.h, Qt 6.12.0. Changes made here are lost.
+#  QtDataVisualization/qbardataitem.h, Qt 6.12.0. Changes made here are lost,
+#  save 'QBarDataRow', 'QBarDataArray', written by hand on 2026-12-22, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,7 +15,8 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly
+from ..QtCore import QList
 
 
 class QBarDataItem(CuteMixin, metaclass=MetaCute):
@@ -273,3 +276,32 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  void QBarDataItem::createExtraData()
     self.uglySide.call('ritual_ZN12QBarDataItem15createExtraDataEv')
+
+
+#  The lists of QBarDataItem: 'QList<QBarDataItem>', which
+#  'QList[QBarDataItem]' gives, is a row, and 'QList<QBarDataRow *>', which
+#  'QList[QList[QBarDataItem]]' gives, holds the addresses of rows. They are
+#  made here, so that there is one as soon as there can be a QBarDataItem.
+#  Their rituals are written by hand in 'q_list_of_data_rows.cpp'. Written by
+#  hand on 2026-12-22 (the ledger's P208).
+QBarDataRow = QList.createSpecialization(
+    QBarDataItem, 'value',
+    name='QBarDataRow',
+    make='ritual_list_make_QBarDataItem',
+    add='ritual_list_add_QBarDataItem',
+    size='ritual_list_size_QBarDataItem',
+    at='ritual_list_at_QBarDataItem',
+    drop='ritual_list_drop_QBarDataItem',
+)
+QBarDataArray = QList.createSpecialization(
+    QBarDataRow, 'address',
+    name='QBarDataArray',
+    make='ritual_list_make_QList_QBarDataItem_ptr',
+    add='ritual_list_add_QList_QBarDataItem_ptr',
+    size='ritual_list_size_QList_QBarDataItem_ptr',
+    at='ritual_list_at_QList_QBarDataItem_ptr',
+    drop='ritual_list_drop_QList_QBarDataItem_ptr',
+)
+#  A row Qt was handed is looked for in its proxy before each use; see
+#  'QBarDataProxy.addRows'.
+type.__setattr__(QBarDataRow, '__ugly_class__', SoughtUgly)

@@ -24,8 +24,9 @@ QCborMap binding of the Qt C++
 #  'Iterator.__lt__', 'Iterator.__ne__', 'Iterator.__eq__',
 #  'Iterator.__sub__', 'Iterator.__add__', 'Iterator.__isub__',
 #  'Iterator.__iadd__', 'erase', 'extract', 'ConstIterator', 'Iterator',
-#  written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-18, and '__init__', '__setitem__',
+#  '__implicit_from__', '__doc__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -80,8 +81,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   'toJsonObject', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
   'comparesEqual_helper', 'compareThreeWay_helper', 'keyValueBegin',
   'keyValueEnd', 'constKeyValueBegin', 'constKeyValueEnd',
-  'asKeyValueRange'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'asKeyValueRange'. 'map[key] = value' is written by hand. It can be made
+  from Python, in 4 ways, of a dict of values too; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,8 +93,6 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QCborMap &QCborMap::operator=(QCborMap &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'QCborMap::QCborMap(std::initializer_list<value_type> args)': takes
-    a type Python has no way to hand over yet.
   - Qt's 'QCborMap::~QCborMap()': the destructor: Python removes its C++
     QCborMap by it, and has no other use for it.
   - Qt's 'QCborValueRef QCborMap::operator[](qint64 key)': takes in Python
@@ -2008,6 +2007,13 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCborMap'
 
+  #  What C++ makes a QCborMap of, unasked, where a QCborMap is taken: Qt
+  #  does not declare its constructor taking the values one by one
+  #  'explicit', and a dict of Python is what holds them. A call given one
+  #  where a QCborMap is taken makes one of it; see 'CuteSpace'. Written by
+  #  hand on 2026-12-22.
+  __implicit_from__ = ('dict',)
+
   #  Qt's '~QCborMap()'. Naming it makes this a value class: Python owns
   #  every C++ QCborMap behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN8QCborMapD1Ev'
@@ -2664,6 +2670,35 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     from . import QCborValue
     return QCborValue._cuteOwning(address)
 
+  def __setitem__(self, key: object, value: object) -> None:
+    """
+    Puts a value at a key, a new one or one there is, as C++ writes it with
+    Qt's 'QCborValueRef QCborMap::operator[](const QCborValue &key)' and its
+    forms for a number and a text: 'map["name"] = "Hero"'. It calls
+    'insert'. Written by hand on 2026-12-22.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#operator-5b-5d
+
+    Parameters
+    ----------
+
+    key : object
+      What C++ makes a QCborValue of by itself, None for null, or bytes, a
+      dict, list or tuple of such values.
+
+    value : object
+      As the key.
+
+    Raises
+    ------
+
+    TypeException
+      The key or the value is none CBOR has.
+    """
+    from . import QCborValue
+    QCborMap.insert(self, ContainerPart._valueFor(QCborValue, 'key', key),
+                    ContainerPart._valueFor(QCborValue, 'value', value))
+
   def __len__(self) -> int:
     """Gives how many keys it holds, as 'size()'. Written by hand."""
     return self.size()
@@ -3109,6 +3144,41 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborMap, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QCborMapC1Ev',
     ))
+
+  @overload(dict)
+  def __init__(self, args: dict) -> None:
+    """
+    Does what Qt's 'QCborMap::QCborMap(std::initializer_list<value_type>
+    args)' does, 'QCborMap({"a": 1, 2: b"x", "b": [None]})': a new QCborMap
+    with each value put in at its key, at once. Written by hand on
+    2026-12-22.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcbormap.html#QCborMap-3
+
+    Parameters
+    ----------
+
+    args : dict
+      The values by their keys. Each of both is what C++ makes a QCborValue
+      of by itself, None for null, or bytes, a dict, list or tuple of such
+      values.
+
+    Raises
+    ------
+
+    TypeException
+      A key or a value is none CBOR has.
+    """
+    from . import QCborValue
+    pairs = [(ContainerPart._valueFor(QCborValue, 'key', key),
+              ContainerPart._valueFor(QCborValue, 'value', value))
+             for key, value in args.items()]
+    #  QCborMap::QCborMap(), and what Qt's own constructor of a list does
+    self._noteCreation(QCborMap, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN8QCborMapC1Ev',
+    ))
+    for key, value in pairs:
+      QCborMap.insert(self, key, value)
 
   @overload(THIS)
   def __init__(self, other: QCborMap) -> None:

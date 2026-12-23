@@ -5,7 +5,8 @@ QCustom3DLabel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qcustom3dlabel.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__init__', '_refuseNoOpenGL', '__opengl_there__', written by
+#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -93,6 +94,43 @@ class QCustom3DLabel(QCustom3DItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  def _refuseNoOpenGL(function: str) -> None:
+    """
+    Refuses a call where no OpenGL can be used, for a function of Qt that
+    asks OpenGL what it can do without a look, and ends the program where
+    there is none, as on the platform 'offscreen'. Qt asks by a context
+    that is current, or by one of its own, and once in a program: so this
+    looks in the same way, and no more once OpenGL was there. Written by
+    hand on 2026-12-22 (the ledger's P208).
+
+    Parameters
+    ----------
+
+    function : str
+      The function of Qt, for the words of the error.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication, or its platform has no OpenGL.
+    """
+    from ..QtGui import QGuiApplication, QOffscreenSurface, QOpenGLContext
+    QGuiApplication._refuseMissing(function)
+    if QCustom3DLabel.__opengl_there__:
+      return
+    if QOpenGLContext.currentContext() is None:
+      surface, context = QOffscreenSurface(), QOpenGLContext()
+      surface.create()
+      if not (context.create() and context.makeCurrent(surface)):
+        infoSpec = """Qt's '%s' asks OpenGL what it can do, and the platform
+        this program runs on, '%s', has no OpenGL."""
+        info = infoSpec % (function, QGuiApplication.platformName())
+        raise RuntimeError(' '.join(info.split()))
+      context.doneCurrent()
+    type.__setattr__(QCustom3DLabel, '__opengl_there__', True)
+
+  @staticmethod
   @overload(str)
   @overload(NoneType)
   @overload(str, str)
@@ -160,6 +198,8 @@ class QCustom3DLabel(QCustom3DItem):
   #  Fallback Variables
 
   #  Private Variables
+  #  Whether OpenGL was there when a label was made; see '_refuseNoOpenGL'.
+  __opengl_there__ = False
 
   #  Public Variables
 
@@ -454,8 +494,17 @@ class QCustom3DLabel(QCustom3DItem):
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication, or its platform has no OpenGL, as
+      'offscreen': Qt asks OpenGL how large an image it takes, and C++ ends
+      the program there.
     """
     #  QCustom3DLabel::QCustom3DLabel(QObject *parent)
+    self._refuseNoOpenGL('QCustom3DLabel::QCustom3DLabel')
     self._noteCreation(QCustom3DLabel, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN14QCustom3DLabelC1EP7QObject',
         self._addressOf(parent),
@@ -505,10 +554,19 @@ class QCustom3DLabel(QCustom3DItem):
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QGuiApplication, or its platform has no OpenGL, as
+      'offscreen': Qt asks OpenGL how large an image it takes, and C++ ends
+      the program there.
     """
     #  QCustom3DLabel::QCustom3DLabel(const QString &text, const QFont &font,
     #      const QVector3D &position, const QVector3D &scaling, const
     #      QQuaternion &rotation, QObject *parent)
+    self._refuseNoOpenGL('QCustom3DLabel::QCustom3DLabel')
     self._noteCreation(QCustom3DLabel, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN14QCustom3DLabelC1ERK7QStringRK5QFontRK9QVector3DS8_RK11Q'

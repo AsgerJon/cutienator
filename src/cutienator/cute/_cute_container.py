@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import ctypes
 import re
+import threading
 from typing import TYPE_CHECKING
 
 from ..occult import Rituals, Ugly
@@ -14,6 +15,10 @@ from . import CuteMixin, MetaCute, Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional, Tuple
+
+#  Says, for each thread apart, that a list, a set or a map of Python is
+#  tried as it is; see 'CuteContainer._takeAsItIs'.
+_TRYING = threading.local()
 
 
 class CuteContainer(CuteMixin, metaclass=MetaCute):
@@ -53,6 +58,9 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
   #  'ctypes' of the cell of each side, under the name of the side.
   __meta_container__: Optional[int] = None
   __side_numbers__: Optional[Dict[str, Any]] = None
+  #  In a container Qt gave: the cute objects of what it has the addresses
+  #  of, by these; see '_holdGiven'.
+  __held_elements__: Optional[Dict[int, Any]] = None
   #  The type of 'ctypes' of each type of number, under the name the
   #  specialization has it by; see 'QList.__number_specializations__'.
   __number_cells__ = {
@@ -195,7 +203,11 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
       See 'CuteMixin._addressOf'.
     """
     qtClass = wanted.__dict__.get('__qt_class__', None)
-    if qtClass is None or held._findCast(qtClass) is None:
+    if held.__half_classes__:
+      held = held._halfAs(qtClass) or held
+    if qtClass is None or held.__half_classes__:
+      pass
+    elif held._findCast(qtClass) is None:
       qtClass = None
     if kept:
       return CuteMixin._addressOf(held, qtClass)
@@ -223,7 +235,7 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
     value : Any
       What was handed.
     """
-    from . import BytesLike
+    from . import BytesLike, CuteValue
     value = BytesLike.fit(wanted, value)
     if not isinstance(wanted, type) or isinstance(value, wanted):
       return value
@@ -234,9 +246,67 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
       #  ledger's P103), not the text QVariant makes of a C string.
       return wanted()
     try:
-      return wanted(value)
+      made = wanted(value)
     except (TypeError, ValueError, OverflowError):
       return value
+    #  One that only carries an object of Python is none here; see
+    #  '_convertItem'.
+    return value if CuteValue.isCarrying(made) else made
+
+  @staticmethod
+  def _convertItem(crossing: Optional[str], wanted: Any, value: Any) -> Any:
+    """
+    Gives what C++ would make of an item by itself, where a container holds
+    'wanted': a QKeySequence of the 'Ctrl+B' in 'action.setShortcuts([
+    'Ctrl+B', 'Ctrl+C'])', or the number of the member in 'QList[int]([
+    Qt.ItemDataRole.DisplayRole])' (his word of 2026-12-22, the ledger's
+    P212). The container holds only what it is for, as before. Anything else
+    is given back as it is, for the caller to refuse, and so is all while a
+    list is tried as it is; see '_takeAsItIs'.
+
+    Parameters
+    ----------
+
+    crossing : Optional[str]
+      How the item crosses to C++. One held by its address is never made of
+      something else, nor is a member of an enumerating class.
+
+    wanted : Any
+      The class the container holds there.
+
+    value : Any
+      What was handed.
+    """
+    if crossing not in ('value', 'number', 'text') or isinstance(
+        value, wanted) or getattr(_TRYING, 'asItIs', False):
+      return value
+    from . import CuteSpace
+    #  An object Qt has no QVariant of is refused here: Qt reads the items of
+    #  most lists and maps itself. 'QVariant(thing)' says that it is meant.
+    fitting = CuteSpace._fitImplicit(wanted, value, asCarried=False)
+    return value if fitting is None else fitting[0]
+
+  @classmethod
+  def _takeAsItIs(cls, value: Any) -> Any:
+    """Makes a container of the class of one of Python, none of whose items
+    is converted: TypeError where one does not fit as it is."""
+    before = getattr(_TRYING, 'asItIs', False)
+    _TRYING.asItIs = True
+    try:
+      return cls(value)
+    finally:
+      _TRYING.asItIs = before
+
+  @classmethod
+  def __convert_as__(cls, value: Any) -> Any:
+    """
+    Says what a signature naming the class takes in the place of one, as
+    '__cast_as__', with each item converted as C++ would. 'CuteSpace' asks
+    this where no signature takes the call as it is: so 'drawLines([QPoint(
+    1, 1), QPoint(2, 2)])' goes on picking the form for a QPoint, and not
+    the one for a QPointF, which stands before it.
+    """
+    return cls._makeOfPython(value, False)
 
   def _cellOf(self, side: str, handed: Any) -> Tuple[int, Any]:
     """
@@ -294,12 +364,50 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
     if crossing in ('value', 'list'):
       return wanted._cuteOwning(given)
     if crossing == 'address':
+      held = self.__held_elements__
+      if held is not None and given in held:
+        return held[given]
       return wanted._cuteAt(given)
     if crossing == 'enum':
       return wanted(given)
     return given
 
-  def _walk(self, side: str) -> List[Any]:
+  @classmethod
+  def _cuteOwning(cls, address: int) -> Any:
+    """Gives a new container around a C++ one a ritual made for Python, as
+    'CuteMixin._cuteOwning' does, which holds what is in it; see
+    '_holdGiven'."""
+    made = super()._cuteOwning(address)
+    made._holdGiven()
+    return made
+
+  def _holdGiven(self) -> None:
+    """
+    Makes and holds the cute object of each object Qt gave the address of in
+    this container, as the items of 'scene.items()': C++ holds the addresses
+    alone, and Qt may remove an object before the program reads it. Its cute
+    object says so then. So does that of one Qt is removing right now, as the
+    QBarSet 'barsetsRemoved' tells of. Written by hand on 2026-12-23 (the
+    ledger's P225).
+    """
+    kind = self._getMadeSpecialization()
+    for side in ('element', 'key', 'value'):
+      if getattr(kind, '__%s_crossing__' % side, None) != 'address':
+        continue
+      wanted = getattr(kind, '__%s_class__' % side)
+      held = self.__held_elements__ = self.__held_elements__ or dict()
+      for given in self._walk(side, True):
+        if given is None or given in held:
+          continue
+        before = Ugly.sideAt(given)
+        try:
+          held[given] = wanted._cuteAt(given)
+        except RuntimeError:
+          held[given] = before
+          if before is None:
+            held[given] = wanted._cuteGoing(given)
+
+  def _walk(self, side: str, bare: bool = False) -> List[Any]:
     """
     Gives every one of a side of a set or a map, in the order Qt goes through
     them, stepping from each to the next: so reading takes as many steps as
@@ -311,6 +419,10 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
 
     side : str
       'element' for a set, 'key' or 'value' for a map.
+
+    bare : bool
+      Whether each is given as the ritual gives it, as an address, and not
+      as what it is in Python.
     """
     kind = self._getMadeSpecialization()
     meta, mapped = self._findMeta(), side == 'value'
@@ -334,7 +446,7 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
           Rituals.callFrom(
               'QtCore', ritual, meta, spot, mapped, ctypes.addressof(cell))
           given = cell.value
-        out.append(self._takeOf(side, given))
+        out.append(given if bare else self._takeOf(side, given))
     finally:
       Rituals.callFrom(
           'QtCore', 'ritual_ZNK14QMetaContainer20destroyConstIteratorEPKv',

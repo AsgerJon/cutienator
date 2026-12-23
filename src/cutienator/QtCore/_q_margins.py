@@ -4,7 +4,10 @@ QMargins binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmargins.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmargins.h, Qt 6.12.0. Changes made here are lost, save '__pos__',
+#  '__neg__', '__doc__', written by hand on 2026-12-22, and '__truediv__',
+#  '__itruediv__', '_checkDivisor', written by hand on 2026-12-22, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,11 +35,11 @@ class QMargins(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMargins that has a ritual and that Python can call
-  so far, 23 names in all: 'isNull', 'left', 'top', 'right', 'bottom',
+  so far, 25 names in all: 'isNull', 'left', 'top', 'right', 'bottom',
   'setLeft', 'setTop', 'setRight', 'setBottom', '__iadd__', '__isub__',
   '__imul__', '__itruediv__', 'toMarginsF', '__add__', '__sub__', '__radd__',
-  '__mul__', '__rmul__', '__truediv__', '__or__', '__eq__', '__ne__'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  '__mul__', '__rmul__', '__truediv__', '__or__', '__pos__', '__neg__',
+  '__eq__', '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -384,8 +387,20 @@ class QMargins(CuteMixin, metaclass=MetaCute):
 
     a0 : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ZeroDivisionError
+      'a0' is 0, which Qt asserts it is not; without its assertions it gives
+      four zeros.
+
+    OverflowError
+      'a0' is -1 and a side the least number a C++ 'int' holds, whose
+      negative it does not hold: Intel's processors end the program there.
     """
     #  QMargins &QMargins::operator/=(int a0)
+    self._checkDivisor(a0)
     self.uglySide.call('ritual_ZN8QMarginsdVEi', a0)
     return self
 
@@ -707,8 +722,20 @@ class QMargins(CuteMixin, metaclass=MetaCute):
 
     QMargins
       A new cute QMargins around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ZeroDivisionError
+      'divisor' is 0, which Qt asserts it is not; without its assertions it
+      gives four zeros.
+
+    OverflowError
+      'divisor' is -1 and a side the least number a C++ 'int' holds, whose
+      negative it does not hold: Intel's processors end the program there.
     """
     #  QMargins operator/(const QMargins &margins, int divisor)
+    self._checkDivisor(divisor)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZdvRK8QMarginsi',
         CuteMixin._valueOf(self), divisor,
@@ -785,6 +812,26 @@ class QMargins(CuteMixin, metaclass=MetaCute):
     other side of the operator.
     """
     return NotImplemented
+
+  def __pos__(self) -> QMargins:
+    """
+    Gives what Qt's 'QMargins operator+(const QMargins &margins)' gives, a
+    copy of these margins. Written by hand on 2026-12-22, on no ritual of its
+    own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmargins.html#operator-2b
+    """
+    return QMargins(self)
+
+  def __neg__(self) -> QMargins:
+    """
+    Gives what Qt's 'QMargins operator-(const QMargins &margins)' gives, new
+    margins with each of the four numbers of the other sign: '-margins'.
+    Written by hand on 2026-12-22, on no ritual of its own.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmargins.html#operator-
+    """
+    return QMargins(self) * -1
 
   @overload(THIS)
   def __eq__(self, rhs: QMargins) -> bool:
@@ -913,6 +960,32 @@ class QMargins(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _checkDivisor(self, divisor: int) -> None:
+    """
+    Refuses a whole number these margins cannot be divided by, for '/' and
+    '/='. Written by hand on 2026-12-22.
+
+    Raises
+    ------
+
+    ZeroDivisionError
+      It is 0.
+
+    OverflowError
+      It is -1 and a side is the least number a C++ 'int' holds. A ritual
+      takes 2 ** 32 - 1 for the same -1; see 'Rituals'.
+    """
+    if not divisor:
+      raise ZeroDivisionError('a QMargins is divided by 0')
+    if divisor not in (-1, 2 ** 32 - 1):
+      return
+    sides = (QMargins.left(self), QMargins.top(self),
+             QMargins.right(self), QMargins.bottom(self))
+    if min(sides) == -2 ** 31:
+      infoSpec = """A side of this QMargins is %d, whose negative a C++ 'int'
+      does not hold."""
+      raise OverflowError(' '.join((infoSpec % min(sides)).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

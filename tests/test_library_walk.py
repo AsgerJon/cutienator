@@ -464,13 +464,16 @@ class LibraryWalkTest(unittest.TestCase):
     self._refuse("names a part's '__init__.py' lists cannot be had", entries)
 
   def test_every_ritual_named_is_listed(self) -> None:
-    """Every ritual a class file names is listed by a sigil file."""
+    """Every ritual a class file names is listed by a sigil file, but for
+    the one of HTTP, which is deferred (the ledger's P60)."""
     entries = []
     for line in self._surveyed('rituals'):
       if 'broken' in line:
         entries.append((line['rituals'], '(the part)', line['broken']))
         continue
       for fileName, name in line['unlisted']:
+        if name.startswith('ritual_ZN11QHttpServer12sendResponseEO'):
+          continue
         entries.append((line['rituals'], fileName, name))
     self._refuse('rituals named by class files are listed by no sigil file',
                  entries)

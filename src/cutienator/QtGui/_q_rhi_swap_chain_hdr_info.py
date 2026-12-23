@@ -212,7 +212,8 @@ class QRhiSwapChainHdrInfo(CuteMixin, metaclass=MetaCute):
           'limitsType', value, QRhiSwapChainHdrInfo.LimitsType)
     #  writes the data member LimitsType QRhiSwapChainHdrInfo::limitsType
     self.uglySide.call(
-        'ritual_cute_rhi_hdr_info_set_limits_type', value.value,
+        'ritual_cute_rhi_hdr_info_set_limits_type',
+        self._namedNumber('limitsType', value),
     )
 
   @luminanceBehavior.SET
@@ -228,7 +229,8 @@ class QRhiSwapChainHdrInfo(CuteMixin, metaclass=MetaCute):
     #  writes the data member LuminanceBehavior
     #      QRhiSwapChainHdrInfo::luminanceBehavior
     self.uglySide.call(
-        'ritual_cute_rhi_hdr_info_set_luminance_behavior', value.value,
+        'ritual_cute_rhi_hdr_info_set_luminance_behavior',
+        self._namedNumber('luminanceBehavior', value),
     )
 
   @sdrWhiteLevel.SET

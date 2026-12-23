@@ -6,9 +6,9 @@ QListWidgetItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qlistwidget.h, Qt 6.12.0. Changes made here are lost, save
 #  'data', 'setData', 'setTextAlignment', written by hand on 2026-12-07, and
-#  '__init__', '__doc__', written by hand on 2026-12-12, and 'clone',
-#  written by hand on 2026-12-14, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', '__doc__', written by hand on 2026-12-12, and 'clone', written
+#  by hand on 2026-12-14, and '_startStanding', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -138,6 +138,13 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      '__lt__': (
+          ('_ZNK15QListWidgetItemltERKS_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtWidgets:QListWidgetItem'),
+           )),
+      ),
       'clone': (
           ('_ZNK15QListWidgetItem5cloneEv',
            ('address', 'address', 'QtWidgets:QListWidgetItem'),
@@ -211,13 +218,10 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK15QListWidgetItem5cloneEv'
     address = self.uglySide.call(ritual)
-    made = QListWidgetItem._cuteAt(address)
-    if made is not None:
-      #  Written by hand on 2026-12-14: Qt hands the copy to the caller,
-      #  so it is Python's own until it is handed to Qt; see
-      #  'Ugly.takeBack'.
-      made.uglySide.takeBack(type(made).__delete_ritual__)
-    return made
+    #  Written by hand on 2026-12-14: Qt hands the copy to the caller,
+    #  so it is Python's own until it is handed to Qt; see
+    #  'Ugly.takeBack'.
+    return self._takenOut(address, QListWidgetItem)
 
   def listWidget(self) -> Optional[QListWidget]:
     """
@@ -911,9 +915,11 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QListWidgetItem::operator<(const QListWidgetItem &other) const
-    return self.uglySide.call(
-        'ritual_ZNK15QListWidgetItemltERKS_', self._valueOf(other),
-    )
+    ritual = 'ritual_ZNK15QListWidgetItemltERKS_'
+    if self.uglySide.isOurs():
+      #  Qt's own, and not the one of the program again (2026-12-23, P225).
+      ritual = 'ritual_own_ZNK15QListWidgetItemltERKS_'
+    return self.uglySide.call(ritual, self._valueOf(other))
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1104,6 +1110,14 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _startStanding(self) -> None:
+    """
+    What is to be done as a new cute object stands in front of an item Python
+    did not make: C++ tells of its end from here on; see 'Ugly.haveTell'.
+    Written by hand on 2026-12-23 (the ledger's P223).
+    """
+    self.uglySide.haveTell('QListWidgetItem')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

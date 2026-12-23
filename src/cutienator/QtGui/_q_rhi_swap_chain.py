@@ -159,6 +159,10 @@ class QRhiSwapChain(QRhiResource):
   #  Fallback Variables
 
   #  Private Variables
+  #  Where the C++ window is that 'createOrResize()' was last called for, and
+  #  the cute descriptor it was called with, which Qt gives its targets.
+  __made_window__: Optional[int] = None
+  __made_descriptor__: Optional[QRhiRenderPassDescriptor] = None
 
   #  Public Variables
 
@@ -230,13 +234,14 @@ class QRhiSwapChain(QRhiResource):
     -------
 
     Optional[QRhiRenderBuffer]
-      The cute QRhiRenderBuffer standing for what depth and stencil are
-      drawn into, or None where none is set.
+      What depth and stencil are drawn into: the very cute QRhiRenderBuffer
+      the program handed over, or the one standing for what Qt set. None
+      where none is set.
     """
     #  QRhiRenderBuffer *QRhiSwapChain::depthStencil() const
     address = self.uglySide.call('ritual_cute_rhi_swap_chain_depth_stencil')
     from . import QRhiRenderBuffer
-    return QRhiRenderBuffer._cuteAt(address)
+    return self._giveHanded('depthStencil', QRhiRenderBuffer, address)
 
   def sampleCount(self) -> int:
     """Calls Qt's 'int QRhiSwapChain::sampleCount() const': how many
@@ -253,14 +258,16 @@ class QRhiSwapChain(QRhiResource):
     -------
 
     Optional[QRhiRenderPassDescriptor]
-      The cute QRhiRenderPassDescriptor standing for the descriptor the
-      swap chain has, or None where none is set.
+      The descriptor the swap chain has: the very cute object the program
+      handed over, or the one standing for what Qt set. None where none is
+      set.
     """
     #  QRhiRenderPassDescriptor *QRhiSwapChain::renderPassDescriptor() const
     address = self.uglySide.call(
         'ritual_cute_rhi_swap_chain_render_pass_descriptor')
     from . import QRhiRenderPassDescriptor
-    return QRhiRenderPassDescriptor._cuteAt(address)
+    return self._giveHanded(
+        'renderPassDescriptor', QRhiRenderPassDescriptor, address)
 
   def shadingRateMap(self) -> Optional[QRhiShadingRateMap]:
     """
@@ -271,14 +278,14 @@ class QRhiSwapChain(QRhiResource):
     -------
 
     Optional[QRhiShadingRateMap]
-      The cute QRhiShadingRateMap standing for the map the swap chain has,
-      or None where none is set.
+      The map the swap chain has: the very cute object the program handed
+      over, or None where none is set.
     """
     #  QRhiShadingRateMap *QRhiSwapChain::shadingRateMap() const
     address = self.uglySide.call(
         'ritual_cute_rhi_swap_chain_shading_rate_map')
     from . import QRhiShadingRateMap
-    return QRhiShadingRateMap._cuteAt(address)
+    return self._giveHanded('shadingRateMap', QRhiShadingRateMap, address)
 
   def currentPixelSize(self) -> QSize:
     """
@@ -349,9 +356,7 @@ class QRhiSwapChain(QRhiResource):
     #  QRhiCommandBuffer *QRhiSwapChain::currentFrameCommandBuffer()
     address = self.uglySide.call('ritual_cute_rhi_swap_chain_command_buffer')
     from . import QRhiCommandBuffer
-    cb = QRhiCommandBuffer._cuteAt(address)
-    cb.__kept_swap_chain__ = self
-    return cb
+    return self._keptPart(QRhiCommandBuffer._cuteAt(address))
 
   @overload()
   def currentFrameRenderTarget(self) -> QRhiSwapChainRenderTarget:
@@ -396,7 +401,7 @@ class QRhiSwapChain(QRhiResource):
     #      StereoTargetBuffer targetBuffer)
     return self._keptTarget(self.uglySide.call(
         'ritual_cute_rhi_swap_chain_render_target_of_buffer',
-        targetBuffer.value))
+        self._namedNumber('targetBuffer', targetBuffer)))
 
   def _keptTarget(self, address: int) -> QRhiSwapChainRenderTarget:
     """Gives the cute QRhiSwapChainRenderTarget standing for a target of
@@ -406,8 +411,15 @@ class QRhiSwapChain(QRhiResource):
     target = QRhiSwapChainRenderTarget._cuteAt(address)
     if not isinstance(target, QRhiSwapChainRenderTarget):
       target = QRhiSwapChainRenderTarget._cuteAnew(address)
-    target.__kept_swap_chain__ = self
-    return target
+    return self._keptPart(target)
+
+  def _keptPart(self, part: Any) -> Any:
+    """Gives a cute object standing for a part of this swap chain, which it
+    holds, and which ends with it."""
+    if part.__kept_swap_chain__ is not self:
+      part.__kept_swap_chain__ = self
+      self._noteMember(part)
+    return part
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,7 +468,8 @@ class QRhiSwapChain(QRhiResource):
     """Calls Qt's 'void QRhiSwapChain::setFlags(Flags f)'. It counts from
     the next 'createOrResize()' on."""
     #  void QRhiSwapChain::setFlags(Flags f)
-    self.uglySide.call('ritual_cute_rhi_swap_chain_set_flags', f.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_swap_chain_set_flags', self._namedNumber('f', f))
 
   @overload(Format)
   def setFormat(self, f: Format) -> None:
@@ -464,7 +477,8 @@ class QRhiSwapChain(QRhiResource):
     'isFormatSupported(f)' is True for. It counts from the next
     'createOrResize()' on."""
     #  void QRhiSwapChain::setFormat(Format f)
-    self.uglySide.call('ritual_cute_rhi_swap_chain_set_format', f.value)
+    self.uglySide.call(
+        'ritual_cute_rhi_swap_chain_set_format', self._namedNumber('f', f))
 
   @overload(QRhiRenderBuffer)
   @overload(NoneType)
@@ -485,6 +499,7 @@ class QRhiSwapChain(QRhiResource):
     #  void QRhiSwapChain::setDepthStencil(QRhiRenderBuffer *ds)
     self.uglySide.call(
         'ritual_cute_rhi_swap_chain_set_depth_stencil', self._addressOf(ds))
+    self._noteHanded(depthStencil=ds)
 
   @overload(int)
   def setSampleCount(self, samples: int) -> None:
@@ -519,6 +534,7 @@ class QRhiSwapChain(QRhiResource):
     self.uglySide.call(
         'ritual_cute_rhi_swap_chain_set_render_pass_descriptor',
         self._addressOf(desc))
+    self._noteHanded(renderPassDescriptor=desc)
 
   @overload(QRhiShadingRateMap)
   @overload(NoneType)
@@ -540,6 +556,7 @@ class QRhiSwapChain(QRhiResource):
     self.uglySide.call(
         'ritual_cute_rhi_swap_chain_set_shading_rate_map',
         self._addressOf(map))
+    self._noteHanded(shadingRateMap=map)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -580,7 +597,8 @@ class QRhiSwapChain(QRhiResource):
     is always taken; the window is set before the others are asked for."""
     #  bool QRhiSwapChain::isFormatSupported(Format f)
     return self.uglySide.call(
-        'ritual_cute_rhi_swap_chain_is_format_supported', f.value)
+        'ritual_cute_rhi_swap_chain_is_format_supported',
+        self._namedNumber('f', f))
 
   def newCompatibleRenderPassDescriptor(self) -> QRhiRenderPassDescriptor:
     """
@@ -604,9 +622,7 @@ class QRhiSwapChain(QRhiResource):
     address = self.uglySide.call(
         'ritual_cute_rhi_swap_chain_new_render_pass')
     from . import QRhiRenderPassDescriptor
-    descriptor = QRhiRenderPassDescriptor._cuteAnew(address)
-    descriptor.__kept_rhi__ = getattr(self, '__kept_rhi__', None)
-    return descriptor
+    return QRhiRenderPassDescriptor._cuteMade(address)
 
   def createOrResize(self) -> bool:
     """
@@ -620,6 +636,24 @@ class QRhiSwapChain(QRhiResource):
     bool
       Whether Qt made them. Where it is False, the swap chain is no good
       for 'QRhi.beginFrame'.
+
+    Raises
+    ------
+
+    RuntimeError
+      The render buffer, the descriptor or the map it was handed was removed:
+      Qt reads each without looking.
     """
+    self._lookAtHanded()
+    place = self.uglySide.call('ritual_cute_rhi_swap_chain_window')
+    #  Qt notes a swap chain with its QRhi for a window it was not made for
+    #  before, and not where 'destroy()' took it out since: it goes on naming
+    #  the QRhi then, and is not to be removed after that.
+    noted = self.__made_by__ is not None or place != self.__made_window__
     #  bool QRhiSwapChain::createOrResize()
-    return self.uglySide.call('ritual_cute_rhi_swap_chain_create_or_resize')
+    made = self.uglySide.call('ritual_cute_rhi_swap_chain_create_or_resize')
+    self.__made_window__ = place
+    self.__made_descriptor__ = (self.__handed_in__ or {}).get(
+        'renderPassDescriptor', None)
+    self._noteMade(made and noted)
+    return made

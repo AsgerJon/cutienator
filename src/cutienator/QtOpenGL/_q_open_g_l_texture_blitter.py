@@ -4,9 +4,10 @@ QOpenGLTextureBlitter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopengltextureblitter.h, Qt 6.12.0. Changes made here are
-#  lost, save 'blit', 'sourceTransform', written by hand on 2026-12-07 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  QtOpenGL/qopengltextureblitter.h, Qt 6.12.0. Changes made here are lost,
+#  save 'blit', 'sourceTransform', written by hand on 2026-12-07, and
+#  '__ugly_class__', '__doc__', written by hand on 2026-12-22, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +16,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import GlUgly, Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -63,6 +64,11 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
     'QOpenGLTextureBlitter(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
+  - 'blit' raises 'RuntimeError' where 'create' has not given True yet, and
+    so does what calls OpenGL where no QOpenGLContext is current on this
+    thread, or the one it was made in is gone and none shares with that: Qt
+    does not look at any of them. After 'destroy' it cannot be made again,
+    and 'create', 'bind' and 'release' raise it too.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
@@ -132,6 +138,10 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLTextureBlitter'
+
+  #  What stands for its C++ object looks whether OpenGL can be called
+  #  before a function of Qt that does not; see 'GlUgly'.
+  __ugly_class__ = GlUgly
 
   #  Qt's '~QOpenGLTextureBlitter()'. C++ cannot copy the class, and nothing
   #  of Qt takes one over, so Python owns the C++ QOpenGLTextureBlitter

@@ -7,11 +7,14 @@
 //  QByteArray.fromStdString and QByteArray.toStdString. Edited by hand on
 //  2026-12-12, after those: ritual_cute_byte_array_reverse_iterator_at,
 //  _minus, _equal, _step and _plus, for QByteArray.const_reverse_iterator.
+//  Edited by hand on 2026-12-22, at the end: ritual_cute_byte_array_list_join
+//  and _join_size, for QByteArrayList.join.
 #include <QtCore/qset.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qchar.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qbytearraylist.h>
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
@@ -3047,4 +3050,27 @@ QMetaType *ritual_map_meta_type_QMultiMap_QString_QByteArray() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QMultiMap_QString_QByteArray() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiMap<QString, QByteArray>>());
+}
+
+//  How many bytes 'QByteArray QByteArrayList::join(QByteArrayView sep) const'
+//  gives, for a separator of so many bytes. Written by hand.
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_cute_byte_array_list_join_size(
+    const QList<QByteArray> *self,
+    qsizetype separator) {
+  qsizetype size = self->isEmpty() ? 0 : (self->size() - 1) * separator;
+  for (const QByteArray &one : *self) {
+    size += one.size();
+  }
+  return size;
+}
+
+//  QByteArray QByteArrayList::join(QByteArrayView sep) const, of the bytes
+//  that begin at an address, and how many there are. Written by hand.
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_cute_byte_array_list_join(
+    const QList<QByteArray> *self,
+    const char *separator,
+    qsizetype size) {
+  return new QByteArray(self->join(QByteArrayView(separator, size)));
 }

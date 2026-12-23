@@ -244,8 +244,7 @@ class QPlatformTextureList(QObject):
     -------
 
     Optional[QRhiTexture]
-      The cute object standing for what Qt gave back, or None where none was
-      handed over.
+      The very cute object that was handed over, or None where none was.
 
     Raises
     ------
@@ -258,7 +257,7 @@ class QPlatformTextureList(QObject):
     address = self.uglySide.call(
         'ritual_cute_platform_texture_list_texture', index)
     from . import QRhiTexture
-    return QRhiTexture._cuteAt(address)
+    return self._giveHanded('texture %d' % index, QRhiTexture, address)
 
   @overload(int)
   def textureExtra(self, index: int) -> Optional[QRhiTexture]:
@@ -277,8 +276,8 @@ class QPlatformTextureList(QObject):
     -------
 
     Optional[QRhiTexture]
-      The cute object standing for what Qt gave back, or None where one
-      texture alone was handed over.
+      The very cute object that was handed over, or None where one texture
+      alone was.
 
     Raises
     ------
@@ -291,7 +290,7 @@ class QPlatformTextureList(QObject):
     address = self.uglySide.call(
         'ritual_cute_platform_texture_list_texture_extra', index)
     from . import QRhiTexture
-    return QRhiTexture._cuteAt(address)
+    return self._giveHanded('extra %d' % index, QRhiTexture, address)
 
   @overload(int)
   def geometry(self, index: int) -> QRect:
@@ -635,12 +634,16 @@ class QPlatformTextureList(QObject):
       #      *textureLeft, QRhiTexture *textureRight, const QRect
       #      &geometry, const QRect &clipRect, Flags flags)
       ritual = 'ritual_cute_platform_texture_list_append_textures'
+    index = self.count()
     self.uglySide.call(
         ritual, self._sourceOf(source),
         *(self._lentAddressOf(texture) for texture in textures),
         self._valueOf(geometry), self._valueOf(clipRect), flags.value,
     )
     self.__kept_textures__ = (*self.__kept_textures__, *textures)
+    self._noteHanded(**{
+        '%s %d' % (name, index): texture
+        for name, texture in zip(('texture', 'extra'), textures)})
 
   def clear(self) -> None:
     """
@@ -650,6 +653,7 @@ class QPlatformTextureList(QObject):
     #  void QPlatformTextureList::clear()
     self.uglySide.call('ritual_cute_platform_texture_list_clear')
     self.__kept_textures__ = ()
+    self.__handed_in__ = None
 
   @overload(bool)
   def lock(self, on: bool) -> None:

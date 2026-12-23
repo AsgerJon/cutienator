@@ -433,7 +433,9 @@ class QSGTexture(QObject):
 
     Optional[QRhiTexture]
       The cute QRhiTexture standing for the texture, or None. Qt's own
-      'rhiTexture' gives none.
+      'rhiTexture' gives none. Qt removes the texture together with this
+      QSGTexture: every use of the cute one raises 'RuntimeError' after that,
+      and 'deleteLater()' of it always does.
     """
     #  QRhiTexture *QSGTexture::rhiTexture() const
     ritual = 'ritual_cute_sg_texture_rhi_texture'
@@ -441,7 +443,10 @@ class QSGTexture(QObject):
       ritual = 'ritual_own_ZNK10QSGTexture10rhiTextureEv'
     address = self.uglySide.call(ritual)
     from ..QtGui import QRhiTexture
-    return QRhiTexture._cuteAt(address)
+    texture = QRhiTexture._cuteAt(address)
+    if texture is not None and texture.__held_inside__ is None:
+      texture._handOver(self)
+    return texture
 
   @overload()
   @overload(NoneType)

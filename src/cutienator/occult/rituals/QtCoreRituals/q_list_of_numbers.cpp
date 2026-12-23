@@ -5,7 +5,9 @@
 //  number that is one type on every system: 'QList<uint>' and
 //  'QList<QRgb>' are 'QList<quint32>'. A number crosses as the number C
 //  has for it, 'qsizetype' as 'long long', which is as wide everywhere.
-//  See 'ListExpert.getNumberKinds' of the dev tooling.
+//  See 'ListExpert.getNumberKinds' of the dev tooling. Added by hand on
+//  2026-12-22: ritual_cute_list_of_bytes and ritual_cute_list_copy_quint8
+//  (the ledger's P208), and ritual_cute_list_data_quint8 (P215).
 #include <QtCore/qglobal.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmetatype.h>
@@ -322,6 +324,23 @@ void ritual_list_drop_quint8(QList<quint8> *self) {
   delete self;
 }
 
+//  QList<quint8>::QList(InputIterator first, InputIterator last): a new
+//  list of the bytes of a piece of memory, in one step. Added by hand on
+//  2026-12-22 (the ledger's P208), for a function of Qt that takes a list
+//  of bytes by its address and removes it; see 'QList._bytesToOwn'.
+extern "C" Q_DECL_EXPORT
+QList<quint8> *ritual_cute_list_of_bytes(
+    const unsigned char *memory,
+    long long size) {
+  return new QList<quint8>(memory, memory + size);
+}
+
+//  QList<quint8>::QList(const QList<quint8> &other), as the one above
+extern "C" Q_DECL_EXPORT
+QList<quint8> *ritual_cute_list_copy_quint8(const QList<quint8> *other) {
+  return new QList<quint8>(*other);
+}
+
 //  QList<qint8>::QList()
 extern "C" Q_DECL_EXPORT
 QList<qint8> *ritual_list_make_qint8() {
@@ -530,4 +549,12 @@ QMetaSequence *ritual_list_meta_sequence_qint8() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_bool() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<bool>>());
+}
+
+//  Where the bytes of a 'QList<uchar>' begin, for Python to copy them, as
+//  those of 'QCustom3DVolume::textureData'. Written by hand on 2026-12-22
+//  (the ledger's P215).
+extern "C" Q_DECL_EXPORT
+const uchar *ritual_cute_list_data_quint8(const QList<quint8> *self) {
+  return self->constData();
 }

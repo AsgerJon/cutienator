@@ -1,10 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qsgflatcolormaterial.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qsgflatcolormaterial.h, Qt 6.12.0. Edited by hand on 2026-12-22
+//  (the ledger's P215): the Cute++ class tells Python of its end.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgflatcolormaterial.h>
 #include <QtGui/qcolor.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  Tells Python that an object of the scene graph goes; written by hand in
+//  cute_scene_ends.cpp.
+void cuteSceneEnd(const void *object);
 
 //  A QSGFlatColorMaterial that Python can take functions over in. Every QSGFlatColorMaterial
 //  Python makes is one. Each function below asks the Python
@@ -16,6 +21,7 @@ class CuteQSGFlatColorMaterial : public QSGFlatColorMaterial {
 public:
   using QSGFlatColorMaterial::QSGFlatColorMaterial;
   void *taken[3] = {};
+  ~CuteQSGFlatColorMaterial() override { cuteSceneEnd(this); }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QSGMaterial4typeEv")) {
