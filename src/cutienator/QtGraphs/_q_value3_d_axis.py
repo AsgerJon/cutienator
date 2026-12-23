@@ -6,7 +6,8 @@ QValue3DAxis binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qvalue3daxis.h, Qt 6.12.0. Changes made here are lost, save
 #  'labelPositionAt', 'gridPositionAt', 'subGridPositionAt', written by hand
-#  on 2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-18, and '__checked_writes__', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -141,6 +142,9 @@ class QValue3DAxis(QAbstract3DAxis):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QValue3DAxis'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('formatter',)
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
   #  The signals Qt declares in QValue3DAxis, by name; 'MetaCute' makes each

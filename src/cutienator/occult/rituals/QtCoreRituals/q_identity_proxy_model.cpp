@@ -5,7 +5,8 @@
 //  'ritual_cute_placed_size_QIdentityProxyModel' and
 //  'ritual_cute_place_QIdentityProxyModel' added, for a class of Python that
 //  is a type of QML. Kept as it is when RitualGenerator writes the file
-//  again.
+//  again. By hand too: what 'setSourceModel' does after Qt's own, written by
+//  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <new>
 #if QT_CONFIG(identityproxymodel) && QT_CONFIG(proxymodel)
@@ -20,6 +21,10 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+
+//  Of the ritual file of QAbstractProxyModel.
+void cuteTellAsSourceGoes(QAbstractProxyModel *self,
+                          QAbstractItemModel *source);
 
 //  A QIdentityProxyModel that Python can take functions over in. Every QIdentityProxyModel
 //  Python makes is one. Each function below asks the Python
@@ -859,6 +864,7 @@ public:
       if (cuteHandled) return;
     }
     QIdentityProxyModel::setSourceModel(sourceModel);
+    cuteTellAsSourceGoes(this, sourceModel);
   }
 #endif  // QT_CONFIG(identityproxymodel)
 #endif  // QT_CONFIG(proxymodel)
@@ -1726,6 +1732,9 @@ void ritual_ZN19QIdentityProxyModel14setSourceModelEP18QAbstractItemModel(
     QIdentityProxyModel *self,
     QAbstractItemModel *sourceModel) {
   self->setSourceModel(sourceModel);
+  //  One Python made tells by itself.
+  if (!dynamic_cast<CuteQIdentityProxyModel *>(self))
+    cuteTellAsSourceGoes(self, sourceModel);
 }
 
 //  bool QIdentityProxyModel::insertColumns(int column, int count, const
@@ -2014,6 +2023,7 @@ void ritual_own_ZN19QIdentityProxyModel14setSourceModelEP18QAbstractItemModel(
     QIdentityProxyModel *self,
     QAbstractItemModel *sourceModel) {
   self->QIdentityProxyModel::setSourceModel(sourceModel);
+  cuteTellAsSourceGoes(self, sourceModel);
 }
 
 //  bool QIdentityProxyModel::insertColumns(int column, int count, const

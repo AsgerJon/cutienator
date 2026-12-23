@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtStateMachine/qstatemachine.h, Qt 6.12.0. Changes made here are lost.
+//  QtStateMachine/qstatemachine.h, Qt 6.12.0. Changes made here are lost,
+//  save 'cuteForgetAnimation', 'cuteForgetState' and what
+//  'addDefaultAnimation' does after Qt's own, written by hand on 2026-12-23,
+//  and the look at some properties ('cuteChecked'), written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtStateMachine/qstatemachine.h>
 #include <QtCore/qstring.h>
@@ -9,6 +13,72 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/private/qobject_p.h>
+#include <QtStateMachine/private/qstatemachine_p.h>
+#include <QtStateMachine/private/qhistorystate_p.h>
+#include <QtStateMachine/qhistorystate.h>
+#if QT_CONFIG(animation)
+#include <QtCore/qanimationgroup.h>
+#include <QtCore/qvariantanimation.h>
+#endif  // QT_CONFIG(animation)
+
+//  By hand on 2026-12-23 (the ledger's P251): has a machine forget what it
+//  noted of an animation it ran, as that goes: it reads through the address
+//  as the state is left. For the ritual file of QAbstractTransition too.
+#if QT_CONFIG(animation)
+void cuteForgetAnimation(QStateMachine *machine,
+                         QAbstractAnimation *animation) {
+  if (!machine)
+    return;
+  auto *const own = QStateMachinePrivate::get(machine);
+  for (auto &animations : own->animationsForState)
+    animations.removeAll(animation);
+  own->propertyForAnimation.remove(animation);
+  own->stateForAnimation.remove(animation);
+  own->resetAnimationEndValues.remove(animation);
+}
+#endif  // QT_CONFIG(animation)
+
+//  Has the machine a state is in forget it, as it goes: one that is active
+//  is asked for its transitions at the next event. For the ritual files of
+//  the states, whose constructors ask for it. Only the QObject of the state
+//  is left then, which still has its parent; a machine that goes itself is
+//  no QStateMachine any more, and is let be.
+void cuteForgetState(QAbstractState *state) {
+  QObject::connect(state, &QObject::destroyed, state, [state] {
+    QStateMachine *machine = nullptr;
+    for (QObject *above = state->parent(); above && !machine;
+         above = above->parent())
+      machine = qobject_cast<QStateMachine *>(above);
+    if (!machine)
+      return;
+    auto *const own = QStateMachinePrivate::get(machine);
+    own->configuration.remove(state);
+    own->pendingErrorStates.remove(state);
+    own->pendingErrorStatesForDefaultEntry.remove(state);
+    own->registeredRestorablesForState.remove(state);
+#if QT_CONFIG(animation)
+    //  As the machine does where a state is left.
+    const auto animations = own->animationsForState.take(state);
+    for (QAbstractAnimation *const animation : animations) {
+      QObject::disconnect(animation, SIGNAL(finished()), machine,
+                          SLOT(_q_animationFinished()));
+      const bool reset = own->resetAnimationEndValues.contains(animation);
+      cuteForgetAnimation(machine, animation);
+      QAbstractAnimation *top = animation;
+      while (top->group())
+        top = top->group();
+      top->stop();
+      if (auto *const varied = qobject_cast<QVariantAnimation *>(animation);
+          varied && reset)
+        varied->setEndValue(QVariant());
+    }
+#endif  // QT_CONFIG(animation)
+    const auto kept = machine->findChildren<QHistoryState *>();
+    for (QHistoryState *const history : kept)
+      QHistoryStatePrivate::get(history)->configuration.removeAll(state);
+  }, Qt::DirectConnection);
+}
 #include <QtCore/QBindable>
 #include <QtCore/QString>
 #include <QtStateMachine/QState>
@@ -298,6 +368,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : QStateMachine::metaObject();
@@ -323,6 +399,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -476,6 +566,16 @@ void ritual_ZN13QStateMachine19addDefaultAnimationEP18QAbstractAnimation(
     QStateMachine *self,
     QAbstractAnimation *animation) {
   self->addDefaultAnimation(animation);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt runs a default animation
+  //  through its address, also where it is gone.
+  if (animation)
+    QObject::connect(
+        animation, &QObject::destroyed, self,
+        [self, animation] {
+          self->removeDefaultAnimation(animation);
+          cuteForgetAnimation(self, animation);
+        },
+        Qt::DirectConnection);
 }
 #endif  // QT_CONFIG(animation)
 

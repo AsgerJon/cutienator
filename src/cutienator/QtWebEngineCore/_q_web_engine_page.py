@@ -9,7 +9,8 @@ QWebEnginePage binding of the Qt C++
 #  and 'runJavaScript', 'printToPdf', '_paperOfQt', '_checkNamed', 'action',
 #  'save', 'setLifecycleState', '_refuseDiscarded', written by hand on
 #  2026-12-16, and 'setWebChannel', written by hand on 2026-12-20, and
-#  'findText', written by hand on 2026-12-23, and kept by hand; see
+#  'findText', written by hand on 2026-12-23, and '__checked_writes__',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -441,6 +442,9 @@ class QWebEnginePage(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEnginePage'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('lifecycleState',)
   #  The signals Qt declares in QWebEnginePage, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (

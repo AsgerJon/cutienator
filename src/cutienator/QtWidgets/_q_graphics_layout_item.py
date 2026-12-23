@@ -10,7 +10,8 @@ QGraphicsLayoutItem binding of the Qt C++
 #  '_findHolderAt', written by hand on 2026-12-23, and 'setParentLayoutItem',
 #  '_checkParentItem', written by hand on 2026-12-23, and '_refuseCount',
 #  'effectiveSizeHint', '_cuteSizeHint', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_refuseCount', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -113,6 +114,7 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     ValueError
       It is that.
     """
+    CuteMixin._refuseNameless(which)
     if which.value == Qt.SizeHint.NSizeHints.value:
       infoSpec = """'NSizeHints' is no size hint: it says how many there
       are, and Qt would read past the last one."""

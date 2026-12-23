@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qtransposeproxymodel.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qtransposeproxymodel.h, Qt 6.12.0. Changes made here are lost,
+//  save what 'setSourceModel' does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(proxymodel) && QT_CONFIG(transposeproxymodel)
 #if QT_CONFIG(transposeproxymodel)
@@ -15,6 +17,10 @@
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+
+//  Of the ritual file of QAbstractProxyModel.
+void cuteTellAsSourceGoes(QAbstractProxyModel *self,
+                          QAbstractItemModel *source);
 
 //  A QTransposeProxyModel that Python can take functions over in. Every QTransposeProxyModel
 //  Python makes is one. Each function below asks the Python
@@ -629,6 +635,7 @@ public:
       if (cuteHandled) return;
     }
     QTransposeProxyModel::setSourceModel(newSourceModel);
+    cuteTellAsSourceGoes(this, newSourceModel);
   }
 #endif  // QT_CONFIG(transposeproxymodel)
 #endif  // QT_CONFIG(proxymodel)
@@ -1520,6 +1527,9 @@ void ritual_ZN20QTransposeProxyModel14setSourceModelEP18QAbstractItemModel(
     QTransposeProxyModel *self,
     QAbstractItemModel *newSourceModel) {
   self->setSourceModel(newSourceModel);
+  //  One Python made tells by itself.
+  if (!dynamic_cast<CuteQTransposeProxyModel *>(self))
+    cuteTellAsSourceGoes(self, newSourceModel);
 }
 
 //  int QTransposeProxyModel::rowCount(const QModelIndex &parent) const
@@ -1740,6 +1750,7 @@ void ritual_own_ZN20QTransposeProxyModel14setSourceModelEP18QAbstractItemModel(
     QTransposeProxyModel *self,
     QAbstractItemModel *newSourceModel) {
   self->QTransposeProxyModel::setSourceModel(newSourceModel);
+  cuteTellAsSourceGoes(self, newSourceModel);
 }
 
 //  int QTransposeProxyModel::rowCount(const QModelIndex &parent) const

@@ -7,7 +7,8 @@ QSignalTransition binding of the Qt C++
 #  QtStateMachine/qsignaltransition.h, Qt 6.12.0. Changes made here are lost,
 #  save 'bindableSenderObject', 'bindableSignal', 'senderObjectChanged',
 #  'signalChanged', written by hand on 2026-12-04, and '_readSignal',
-#  '__init__', written by hand on 2026-12-22, and kept by hand; see
+#  '__init__', written by hand on 2026-12-22, and '__checked_writes__',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -161,6 +162,9 @@ class QSignalTransition(QAbstractTransition):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSignalTransition'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('senderObject',)
   #  The signals Qt declares in QSignalTransition, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = ('senderObjectChanged', 'signalChanged')

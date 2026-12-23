@@ -5,9 +5,10 @@ QRemoteObjectReplica binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectreplica.h, Qt 6.12.0. Changes made here are
-#  lost, save 'setProperties', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt. So are, for the ledger's P247:
-#  '__value_count__', '_isGiven', '_needGiven', '_needPlace',
+#  lost, save 'setProperties', written by hand on 2026-12-06, and
+#  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt. So are, for the
+#  ledger's P247: '__value_count__', '_isGiven', '_needGiven', '_needPlace',
 #  'isReplicaValid', 'isInitialized', 'state', 'node', 'propAsVariant',
 #  'retrieveProperties', 'setNode', 'setChild', 'waitForSource',
 #  '_needSendable', 'send', 'sendWithReply', 'persistProperties',
@@ -176,6 +177,10 @@ class QRemoteObjectReplica(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectReplica'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('node', 'state')
+  __checked_writes__ = ('node',)
   #  The signals Qt declares in QRemoteObjectReplica, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = ('initialized', 'notified', 'stateChanged')

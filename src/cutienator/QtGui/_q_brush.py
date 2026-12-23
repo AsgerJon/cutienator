@@ -4,9 +4,10 @@ QBrush binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbrush.h,
-#  Qt 6.12.0. Changes made here are lost, save 'data_ptr', '__doc__',
-#  written by hand on 2026-12-12, and '__eq__', '__ne__', written by hand on
-#  2026-12-13, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Qt 6.12.0. Changes made here are lost, save 'data_ptr', '__doc__', written
+#  by hand on 2026-12-12, and '__eq__', '__ne__', written by hand on
+#  2026-12-13, and '__init__', 'setStyle', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -287,6 +288,7 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QBrush::setStyle(Qt::BrushStyle a0)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN6QBrush8setStyleEN2Qt10BrushStyleE', style.value,
     )
@@ -657,6 +659,7 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QBrush::QBrush(Qt::BrushStyle bs)
+    CuteMixin._refuseNameless(bs)
     self._noteCreation(QBrush, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QBrushC1EN2Qt10BrushStyleE', bs.value,
     ))
@@ -686,6 +689,7 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       Qt.BrushStyle.SolidPattern.
     """
     #  QBrush::QBrush(const QColor &color, Qt::BrushStyle bs)
+    CuteMixin._refuseNameless(bs)
     self._noteCreation(QBrush, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QBrushC1ERK6QColorN2Qt10BrushStyleE',
         self._valueOf(color), bs.value,
@@ -716,6 +720,7 @@ class QBrush(CuteMixin, metaclass=MetaCute):
       Qt.BrushStyle.SolidPattern.
     """
     #  QBrush::QBrush(Qt::GlobalColor color, Qt::BrushStyle bs)
+    CuteMixin._refuseNameless(bs)
     self._noteCreation(QBrush, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QBrushC1EN2Qt11GlobalColorENS0_10BrushStyleE',
         color.value, bs.value,

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qmovie.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qmovie.h, Qt 6.12.0. Changes made here are lost, save what
+//  'setDevice' and the constructor taking a device do beside Qt's own,
+//  written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(movie)
 #if QT_CONFIG(movie)
@@ -14,6 +17,23 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qiodevice.h>
+
+//  By hand on 2026-12-23 (the ledger's P251): Qt reads its pictures through
+//  the address of a device that is gone, also as its timer ends.
+static QMovie *cuteFollowDevice(QMovie *self, QIODevice *device) {
+  if (device)
+    QObject::connect(
+        device, &QObject::destroyed, self,
+        [self, device] {
+          if (self->device() != device)
+            return;
+          self->stop();
+          self->setDevice(nullptr);
+        },
+        Qt::DirectConnection);
+  return self;
+}
 #include <QtCore/QBindable>
 #include <QtGui/QMovie>
 
@@ -273,7 +293,7 @@ QMovie *ritual_ZN6QMovieC1EP9QIODeviceRK10QByteArrayP7QObject(
     QIODevice *device,
     const QByteArray *format,
     QObject *parent) {
-  return new CuteQMovie(device, *format, parent);
+  return cuteFollowDevice(new CuteQMovie(device, *format, parent), device);
 }
 
 //  QMovie::QMovie(const QString &fileName, const QByteArray &format, QObject
@@ -304,6 +324,7 @@ void ritual_ZN6QMovie9setDeviceEP9QIODevice(
     QMovie *self,
     QIODevice *device) {
   self->setDevice(device);
+  cuteFollowDevice(self, device);
 }
 
 //  QIODevice *QMovie::device() const

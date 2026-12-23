@@ -5,7 +5,8 @@ QTextFrameFormat binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost, save
-#  '__rlshift__', written by hand on 2026-12-17 and kept by hand; see
+#  '__rlshift__', written by hand on 2026-12-17, and 'setBorderStyle',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -15,7 +16,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteNum, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QTextFormat
 
@@ -394,6 +395,7 @@ class QTextFrameFormat(QTextFormat):
       Passed on as its number.
     """
     #  void QTextFrameFormat::setBorderStyle(BorderStyle style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN16QTextFrameFormat14setBorderStyleENS_11BorderStyleE',
         style.value,

@@ -5,7 +5,9 @@
 //  it: the file compiles and links without it; and on 2026-12-16, the
 //  destructor of CuteQCustomSeries, the functions 'cute...' at the top with
 //  the two rituals that call them, and the ritual of 'dataItems'. Kept as it
-//  is when RitualGenerator runs again.
+//  is when RitualGenerator runs again. By hand too: the look at some
+//  properties ('cuteChecked'), written by hand on 2026-12-23, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qset.h>
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_custom))
@@ -324,6 +326,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : QCustomSeries::metaObject();
@@ -349,6 +357,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;

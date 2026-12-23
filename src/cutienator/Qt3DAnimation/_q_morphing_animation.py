@@ -7,7 +7,8 @@ Qt3DAnimation::QMorphingAnimation binding of the Qt C++
 #  Qt3DAnimation/qmorphinganimation.h, Qt 6.12.0. Changes made here are lost,
 #  save '_checkPosition', '_checkSome', 'setWeights', 'getWeights',
 #  'setMorphTargets', 'setTargetPositions', written by hand on 2026-12-23,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and '__checked_writes__', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -160,6 +161,9 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::QMorphingAnimation'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('targetPositions', 'target')
   #  The signals Qt declares in Qt3DAnimation::QMorphingAnimation, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = (

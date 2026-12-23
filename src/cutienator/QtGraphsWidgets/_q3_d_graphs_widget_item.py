@@ -7,7 +7,8 @@ Q3DGraphsWidgetItem binding of the Qt C++
 #  QtGraphsWidgets/q3dgraphswidgetitem.h, Qt 6.12.0. Changes made here are
 #  lost, save 'setGridLineType', 'setSelectionMode', 'setShadowQuality',
 #  written by hand on 2026-12-12, and '__ugly_class__', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and '__checked_reads__', '__checked_writes__', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -209,6 +210,10 @@ class Q3DGraphsWidgetItem(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DGraphsWidgetItem'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('*',)
+  __checked_writes__ = ('*',)
   #  Most functions need the graph, which 'setWidget' makes: what stands for
   #  one of these looks whether it is there; see 'WidgetGraphUgly'.
   __ugly_class__ = WidgetGraphUgly

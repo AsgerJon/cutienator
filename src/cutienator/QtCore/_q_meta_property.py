@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CheckedProperties, CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QHash, QVariant
 
@@ -450,6 +450,10 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QMetaProperty::read(const QObject *obj) const
     self._checkTarget(obj)
+    if obj is not None:
+      given = CheckedProperties.readFrom(obj, QMetaProperty.name(self))
+      if given is not None:
+        return given
     address = self.uglySide.call(
         'ritual_ZNK13QMetaProperty4readEPK7QObject', self._addressOf(obj),
     )
@@ -477,6 +481,11 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaProperty::write(QObject *obj, const QVariant &value) const
     self._checkTarget(obj)
+    if obj is not None:
+      written = CheckedProperties.writeTo(
+          obj, QMetaProperty.name(self), value)
+      if written is not None:
+        return written
     return self.uglySide.call(
         'ritual_ZNK13QMetaProperty5writeEP7QObjectRK8QVariant',
         self._addressOf(obj), self._valueOf(value),

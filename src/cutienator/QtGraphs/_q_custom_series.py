@@ -7,7 +7,8 @@ QCustomSeries binding of the Qt C++
 #  QtGraphs/qcustomseries.h, Qt 6.12.0. Changes made here are lost, save
 #  'mapX', 'mapY', 'dataItems', 'insert' and 'remove' with '_refuseBefore',
 #  written by hand on 2026-12-16, and 'updateDelegate', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and '__checked_reads__', '__checked_writes__', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -147,6 +148,10 @@ class QCustomSeries(QAbstractSeries):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCustomSeries'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('delegate',)
+  __checked_writes__ = ('delegate',)
   #  The signals Qt declares in QCustomSeries, by name; 'MetaCute' makes each
   #  a 'Signal'.
   __qt_signals__ = ('delegateChanged',)

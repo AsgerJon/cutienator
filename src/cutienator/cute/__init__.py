@@ -29,6 +29,7 @@ from ._property import Property
 from ._cute_value import CuteValue
 from ._class_info import ClassInfo
 from ._signal import Signal
+from ._checked_properties import CheckedProperties
 from ._cute_space import CuteSpace
 from ._named_call import NamedCall
 from ._eldritch_error import EldritchError
@@ -87,6 +88,7 @@ __all__ = (
     'CuteValue',
     'ClassInfo',
     'Signal',
+    'CheckedProperties',
     'CuteSpace',
     'NamedCall',
     'EldritchError',

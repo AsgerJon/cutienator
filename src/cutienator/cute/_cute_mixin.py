@@ -25,6 +25,7 @@ from worktoy.waitaminute.dispatch import DispatchException
 
 from ..occult import HalfAddress, Rituals, Ugly
 from ._bytes_like import BytesLike
+from ._checked_properties import CheckedProperties
 from ._cute_flags import CuteFlags
 from ._cute_halves import CuteHalves
 from ._cute_join import CuteJoin
@@ -126,6 +127,35 @@ class CuteMixin(BaseObject):
       if handed is not None:
         handed.append(address)
     return address
+
+  @staticmethod
+  def _refuseNameless(*members: Any) -> None:
+    """
+    Refuses a member of an enumerating class that has no name, as
+    'Qt.DayOfWeek(300)' makes one: Qt looks into a table by its number, and
+    reads past the end of it. Where Qt looks first, or takes numbers of the
+    program, as 'QEvent.Type(1001)', nothing asks here. Written by hand on
+    2026-12-23 (the ledger's P252).
+
+    Parameters
+    ----------
+
+    *members : Any
+      What the program handed over; None is let be.
+
+    Raises
+    ------
+
+    ValueError
+      One has no name.
+    """
+    for member in members:
+      if member is None or not type(member).isNameless(member):
+        continue
+      infoSpec = """'%s' has no member with the number %d: Qt would read past
+      the end of what it keeps for them."""
+      info = infoSpec % (type(member).__qualname__, member.value)
+      raise ValueError(' '.join(info.split()))
 
   @staticmethod
   def _anAddress(
@@ -2855,6 +2885,11 @@ class CuteMixin(BaseObject):
   #  The class of what stands for the C++ object of each object of the
   #  class: 'GlUgly' in a class whose functions call OpenGL.
   __ugly_class__: type = Ugly
+  #  The properties of Qt whose functions here look first, asked too where
+  #  a program or Qt reads or writes one by its name, '*' for every one the
+  #  class declares; see 'CheckedProperties'. None in most classes.
+  __checked_reads__: Tuple[str, ...] = ()
+  __checked_writes__: Tuple[str, ...] = ()
   #  In a class of a program built on several classes of Qt of which none is
   #  built on another, as 'class Worker(QObject, QRunnable)': those classes,
   #  that of the first half first; the classes of its MRO but those of the
@@ -2873,6 +2908,9 @@ class CuteMixin(BaseObject):
   #  program, held weakly. See '_halfOn'.
   __other_halves__: Optional[Dict[type, Any]] = None
   __half_of__: Optional[Any] = None
+  #  Whether the C++ object asks about such a property itself, wherever Qt
+  #  gets to it; see 'CheckedProperties.settleObject'.
+  __asks_itself__: bool = False
   #  What makes the C++ object, noted by the '__init__' that was called
   #  and kept until the first use. None when nothing was noted.
   __creation_call__: Optional[Callable] = None
@@ -2902,6 +2940,9 @@ class CuteMixin(BaseObject):
   #  in a list; two while a ritual hands over another one, an empty list
   #  for none any more, and None for none so far. See '_holdDevice'.
   __held_device__: Optional[List[Any]] = None
+  #  Whether an object of the class, a QObject, writes a device as long as
+  #  it lives, and Qt has no way to take that from it: QPdfWriter.
+  __lost_without_device__: bool = False
   #  The copies of smart pointers of C++ to the C++ object that Python
   #  holds, by the tag of their rituals; see '_cuteShared'.
   __smart_holds__: Optional[Dict[str, int]] = None
@@ -3755,6 +3796,8 @@ class CuteMixin(BaseObject):
       #  The signals of the classes of a program, and the methods their
       #  bodies connect; see 'Signal.settleObject'.
       Signal.settleObject(self)
+      if self.__checked_reads__ or self.__checked_writes__:
+        CheckedProperties.settleObject(self, ugly)
       #  What it was made with beside its parent, as the model of
       #  'QCompleter(model)', once it can hold it; see 'Ugly.settleMade'.
       ugly.settleMade(taken)
@@ -5281,9 +5324,16 @@ class CuteMixin(BaseObject):
     - The cute object of a QObject Qt made, as one of QML, is kept until
       then too, so that the next device finds it; see
       'Ugly.keepCuteSide'.
+    - A device goes with its parent, or by 'deleteLater', whoever holds it. A
+      C++ object Python owns is of no use then, and says so; see
+      'Ugly.readDevices'. So is a QObject whose class says it is lost without
+      ('__lost_without_device__'); any other lets go of it in C++, as a
+      QMovie does.
     """
     ugly, held = self.uglySide, self.__held_device__
     devices = [device for device in devices if device is not None]
+    if ugly.isOwned() or self.__lost_without_device__:
+      ugly.readDevices(*[device.uglySide for device in devices])
     if held is None:
       if not devices:
         return

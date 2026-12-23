@@ -1,11 +1,27 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtStateMachine/qsignaltransition.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'cuteFollowSender', which 'setSenderObject' and the
+//  constructor taking a sender call, written by hand on 2026-12-23, and the
+//  look at some properties ('cuteChecked'), written by hand on 2026-12-23,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtStateMachine/qsignaltransition.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  By hand on 2026-12-23 (the ledger's P251): a machine asks the sender of
+//  each of its transitions for its thread as it starts, also where it is gone.
+void cuteFollowSender(QSignalTransition *self, const QObject *sender) {
+  if (self && sender)
+    QObject::connect(
+        sender, &QObject::destroyed, self,
+        [self, sender] {
+          if (self->senderObject() == sender)
+            self->setSenderObject(nullptr);
+        },
+        Qt::DirectConnection);
+}
 #include <QtCore/QBindable>
 #include <QtCore/QObject>
 #include <QtCore/QByteArray>
@@ -225,6 +241,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : QSignalTransition::metaObject();
@@ -250,6 +272,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -314,7 +350,9 @@ QSignalTransition *ritual_ZN17QSignalTransitionC1EPK7QObjectPKcP6QState(
     const QObject *sender,
     const char *signal,
     QState *sourceState) {
-  return new CuteQSignalTransition(sender, signal, sourceState);
+  auto *const made = new CuteQSignalTransition(sender, signal, sourceState);
+  cuteFollowSender(made, sender);
+  return made;
 }
 
 //  QSignalTransition::~QSignalTransition()
@@ -336,6 +374,7 @@ void ritual_ZN17QSignalTransition15setSenderObjectEPK7QObject(
     QSignalTransition *self,
     const QObject *sender) {
   self->setSenderObject(sender);
+  cuteFollowSender(self, sender);
 }
 
 //  QBindable<const QObject *> QSignalTransition::bindableSenderObject()

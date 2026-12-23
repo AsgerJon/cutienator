@@ -1,9 +1,22 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtStateMachine/qhistorystate.h, Qt 6.12.0. Changes made here are lost.
+//  QtStateMachine/qhistorystate.h, Qt 6.12.0. Changes made here are lost,
+//  save what the constructors do after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtStateMachine/qhistorystate.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  Of the ritual file of QStateMachine.
+void cuteForgetState(QAbstractState *state);
+
+//  By hand on 2026-12-23 (the ledger's P251): has the machine of a state
+//  forget it as it goes.
+template <typename State>
+static State *cuteFollowed(State *state) {
+  cuteForgetState(state);
+  return state;
+}
 #include <QtCore/QBindable>
 #include <QtStateMachine/QAbstractTransition>
 #include <QtStateMachine/QHistoryState>
@@ -300,7 +313,7 @@ QString *ritual_ZN13QHistoryState2trEPKcS1_i(
 //  QHistoryState::QHistoryState(QState *parent)
 extern "C" Q_DECL_EXPORT
 QHistoryState *ritual_ZN13QHistoryStateC1EP6QState(QState *parent) {
-  return new CuteQHistoryState(parent);
+  return cuteFollowed(new CuteQHistoryState(parent));
 }
 
 //  QHistoryState::QHistoryState(HistoryType type, QState *parent)
@@ -308,7 +321,7 @@ extern "C" Q_DECL_EXPORT
 QHistoryState *ritual_ZN13QHistoryStateC1ENS_11HistoryTypeEP6QState(
     QHistoryState::HistoryType type,
     QState *parent) {
-  return new CuteQHistoryState(type, parent);
+  return cuteFollowed(new CuteQHistoryState(type, parent));
 }
 
 //  QHistoryState::~QHistoryState()

@@ -5,8 +5,9 @@ QFontDatabase binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qfontdatabase.h, Qt 6.12.0. Changes made here are lost, save
-#  '_refuseCount', 'families', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '_refuseCount', 'families', written by hand on 2026-12-23, and
+#  '_refuseCount', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -173,6 +174,7 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     ValueError
       It is that.
     """
+    CuteMixin._refuseNameless(system)
     if system.value == QFontDatabase.WritingSystem.WritingSystemsCount.value:
       infoSpec = """'WritingSystemsCount' is no writing system: it says how
       many there are, and Qt would read past the last one."""

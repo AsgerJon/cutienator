@@ -1,11 +1,41 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDataVisualization/q3dscene.h, Qt 6.12.0. Changes made here are lost.
+//  QtDataVisualization/q3dscene.h, Qt 6.12.0. Changes made here are lost,
+//  save the look at some properties ('cuteChecked'), written by hand on
+//  2026-12-23, and what the constructor, 'setActiveCamera' and
+//  'setActiveLight' do beside Qt's own, written by hand on 2026-12-23, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtDataVisualization/q3dscene.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtDataVisualization/q3dcamera.h>
+#include <QtDataVisualization/q3dlight.h>
+
+//  By hand on 2026-12-23 (the ledger's P251): a graph draws by the address of
+//  a camera or a light that is gone. The scene gets one as it was made with.
+static void cuteFollowCamera(Q3DScene *self, Q3DCamera *camera) {
+  if (camera)
+    QObject::connect(
+        camera, &QObject::destroyed, self,
+        [self, camera] {
+          if (self->activeCamera() == camera)
+            self->setActiveCamera(new Q3DCamera(self));
+        },
+        Qt::DirectConnection);
+}
+
+static void cuteFollowLight(Q3DScene *self, Q3DLight *light) {
+  if (light)
+    QObject::connect(
+        light, &QObject::destroyed, self,
+        [self, light] {
+          if (self->activeLight() == light)
+            self->setActiveLight(new Q3DLight(self));
+        },
+        Qt::DirectConnection);
+}
 
 //  A Q3DScene that Python can take functions over in. Every Q3DScene
 //  Python makes is one. Each function below asks the Python
@@ -182,6 +212,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : Q3DScene::metaObject();
@@ -207,6 +243,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -253,7 +303,10 @@ QString *ritual_ZN8Q3DScene2trEPKcS1_i(const char *s, const char *c, int n) {
 //  Q3DScene::Q3DScene(QObject *parent)
 extern "C" Q_DECL_EXPORT
 Q3DScene *ritual_ZN8Q3DSceneC1EP7QObject(QObject *parent) {
-  return new CuteQ3DScene(parent);
+  auto *const made = new CuteQ3DScene(parent);
+  cuteFollowCamera(made, made->activeCamera());
+  cuteFollowLight(made, made->activeLight());
+  return made;
 }
 
 //  Q3DScene::~Q3DScene()
@@ -384,6 +437,7 @@ void ritual_ZN8Q3DScene15setActiveCameraEP9Q3DCamera(
     Q3DScene *self,
     Q3DCamera *camera) {
   self->setActiveCamera(camera);
+  cuteFollowCamera(self, camera);
 }
 
 //  Q3DLight *Q3DScene::activeLight() const
@@ -398,6 +452,7 @@ void ritual_ZN8Q3DScene14setActiveLightEP8Q3DLight(
     Q3DScene *self,
     Q3DLight *light) {
   self->setActiveLight(light);
+  cuteFollowLight(self, light);
 }
 
 //  float Q3DScene::devicePixelRatio() const

@@ -13,7 +13,8 @@ QObject binding of the Qt C++
 #  hand on 2026-12-12, and '__getattr__', '__setattr__', '__made_by_qml__',
 #  written by hand on 2026-12-17, and 'tr', written by hand on 2026-12-22,
 #  and 'inherits', written by hand on 2026-12-23, and '_refuseCircle',
-#  'setParent', written by hand on 2026-12-23, and kept by hand; see
+#  'setParent', written by hand on 2026-12-23, and 'property', 'setProperty',
+#  'deleteLater', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -23,7 +24,8 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, NamedCall, Signal, WAIT
+from ..cute import CheckedProperties, CuteMixin, MetaCute, NamedCall
+from ..cute import Signal, WAIT
 from ..occult import Rituals
 from . import Qt, QHash, QList, QMetaObject, QMap, QSet
 
@@ -911,6 +913,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QObject::property(const char *name) const
+    given = CheckedProperties.readFrom(self, name)
+    if given is not None:
+      return given
     address = self.uglySide.call(
         'ritual_ZNK7QObject8propertyEPKc', self._bytesOf(name),
     )
@@ -1156,6 +1161,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QObject::setProperty(const char *name, const QVariant &value)
+    written = CheckedProperties.writeTo(self, name, value)
+    if written is not None:
+      return written
     return self.uglySide.call(
         'ritual_ZN7QObject11setPropertyEPKcRK8QVariant',
         self._bytesOf(name), self._valueOf(value),
@@ -1645,7 +1653,12 @@ class QObject(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (type(self).__name__, self.__removed_with__)
       raise RuntimeError(' '.join(info.split()))
     #  void QObject::deleteLater()
-    self.uglySide.call('ritual_ZN7QObject11deleteLaterEv')
+    if self.uglySide.isCutOff():
+      #  Of no other use, and removed all the same; see 'Ugly.readDevices'.
+      Rituals.callFrom('QtCore', 'ritual_ZN7QObject11deleteLaterEv',
+                       self.uglySide.__cpp_address__)
+    else:
+      self.uglySide.call('ritual_ZN7QObject11deleteLaterEv')
     CuteMixin._notePostedRemoval()
 
   @overload(QTimerEvent)

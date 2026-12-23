@@ -6,7 +6,8 @@ Qt3DExtras::QCylinderGeometry binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DExtras/qcylindergeometry.h, Qt 6.12.0. Changes made here are lost,
 #  save '_refuseTooFew', 'setRings', 'setSlices', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and '__checked_writes__', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -135,6 +136,9 @@ class QCylinderGeometry(Qt3DCore.QGeometry):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QCylinderGeometry'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('rings', 'slices')
   #  The signals Qt declares in Qt3DExtras::QCylinderGeometry, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = (

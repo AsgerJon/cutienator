@@ -6,7 +6,8 @@ QEventTransition binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtStateMachine/qeventtransition.h, Qt 6.12.0. Changes made here are lost,
 #  save 'bindableEventSource', 'bindableEventType', written by hand on
-#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-04, and '__checked_writes__', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -146,6 +147,9 @@ class QEventTransition(QAbstractTransition):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QEventTransition'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('eventSource',)
 
   #  What C++ makes a QEventTransition of, unasked, where a QEventTransition
   #  is taken: the one argument of each constructor Qt does not declare

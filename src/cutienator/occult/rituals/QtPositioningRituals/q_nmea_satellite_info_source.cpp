@@ -1,12 +1,34 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPositioning/qnmeasatelliteinfosource.h, Qt 6.12.0. Changes made here
-//  are lost.
+//  are lost, save what 'setDevice' does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtPositioning/qnmeasatelliteinfosource.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/qiodevice.h>
+#include <QtCore/qpointer.h>
+#include <QtPositioning/private/qnmeasatelliteinfosource_p.h>
+
+//  Has a source be as before it first read its device: it says so then as it
+//  is started. Its parts are private: only naming them here, where C++ asks
+//  for no access, gives them.
+namespace {
+void cuteLeaveDevice(QNmeaSatelliteInfoSource *source);
+template <auto Own, auto Reader, auto Connected>
+struct CuteNmeaParts {
+  friend void cuteLeaveDevice(QNmeaSatelliteInfoSource *source) {
+    auto *const own = source->*Own;
+    (own->*Reader).reset();
+    own->*Connected = false;
+  }
+};
+template struct CuteNmeaParts<
+    &QNmeaSatelliteInfoSource::d, &QNmeaSatelliteInfoSourcePrivate::m_nmeaReader,
+    &QNmeaSatelliteInfoSourcePrivate::m_connectedReadyRead>;
+}  // namespace
 
 //  Only a class built on QNmeaSatelliteInfoSource may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -482,6 +504,17 @@ void ritual_ZN24QNmeaSatelliteInfoSource9setDeviceEP9QIODevice(
     QNmeaSatelliteInfoSource *self,
     QIODevice *source) {
   self->setDevice(source);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt knows as its device goes,
+  //  and reads it all the same, as it starts and in a simulation.
+  if (source)
+    QObject::connect(
+        source, &QObject::destroyed, self,
+        [self, source = QPointer(source)] {
+          self->stopUpdates();
+          if (!self->device() || self->device() == source)
+            cuteLeaveDevice(self);
+        },
+        Qt::DirectConnection);
 }
 
 //  QIODevice *QNmeaSatelliteInfoSource::device() const

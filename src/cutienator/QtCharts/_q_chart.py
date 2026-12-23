@@ -6,8 +6,9 @@ QChart binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCharts/qchart.h, Qt 6.12.0. Changes made here are lost, save '__init__',
 #  written by hand on 2026-12-23, and 'setLayout', written by hand on
-#  2026-12-23, and 'addAxis', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'addAxis', written by hand on 2026-12-23, and '__init__',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1197,6 +1198,7 @@ class QChart(QGraphicsWidget):
     """
     #  QChart::QChart(QChart::ChartType type, QGraphicsItem *parent,
     #      Qt::WindowFlags wFlags)
+    CuteMixin._refuseNameless(type)
     if type is QChart.ChartType.ChartTypeUndefined:
       #  By hand on 2026-12-23 (the ledger's P246).
       infoSpec = """A QChart is made as a cartesian or a polar one: Qt has

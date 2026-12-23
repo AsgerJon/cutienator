@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtStateMachine/qstate.h, Qt 6.12.0. Changes made here are lost.
+//  QtStateMachine/qstate.h, Qt 6.12.0. Changes made here are lost, save what
+//  the constructors, 'setErrorState', 'setInitialState' and 'addTransition'
+//  from a signal do beside Qt's own, written by hand on 2026-12-23, and the
+//  look at some properties ('cuteChecked'), written by hand on 2026-12-23,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtStateMachine/qstate.h>
 #include <QtCore/qstring.h>
 #include <QtStateMachine/qabstracttransition.h>
@@ -7,6 +11,21 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtStateMachine/qsignaltransition.h>
+
+//  Of the ritual file of QStateMachine.
+void cuteForgetState(QAbstractState *state);
+
+//  By hand on 2026-12-23 (the ledger's P251): has the machine of a state
+//  forget it as it goes.
+template <typename State>
+static State *cuteFollowed(State *state) {
+  cuteForgetState(state);
+  return state;
+}
+
+//  Of the ritual file of QSignalTransition.
+void cuteFollowSender(QSignalTransition *self, const QObject *sender);
 #include <QtCore/QBindable>
 #include <QtStateMachine/QAbstractState>
 #include <QtStateMachine/QState>
@@ -226,6 +245,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : QState::metaObject();
@@ -251,6 +276,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -297,7 +336,7 @@ QString *ritual_ZN6QState2trEPKcS1_i(const char *s, const char *c, int n) {
 //  QState::QState(QState *parent)
 extern "C" Q_DECL_EXPORT
 QState *ritual_ZN6QStateC1EPS_(QState *parent) {
-  return new CuteQState(parent);
+  return cuteFollowed(new CuteQState(parent));
 }
 
 //  QState::QState(ChildMode childMode, QState *parent)
@@ -305,7 +344,7 @@ extern "C" Q_DECL_EXPORT
 QState *ritual_ZN6QStateC1ENS_9ChildModeEPS_(
     QState::ChildMode childMode,
     QState *parent) {
-  return new CuteQState(childMode, parent);
+  return cuteFollowed(new CuteQState(childMode, parent));
 }
 
 //  QState::~QState()
@@ -326,6 +365,16 @@ void ritual_ZN6QState13setErrorStateEP14QAbstractState(
     QState *self,
     QAbstractState *state) {
   self->setErrorState(state);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt goes to an error state
+  //  by its address, also where it is gone.
+  if (state)
+    QObject::connect(
+        state, &QObject::destroyed, self,
+        [self, state] {
+          if (self->errorState() == state)
+            self->setErrorState(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  QBindable<QAbstractState *> QState::bindableErrorState()
@@ -351,7 +400,9 @@ QSignalTransition *ritual_ZN6QState13addTransitionEPK7QObjectPKcP14QAbstractStat
     const QObject *sender,
     const char *signal,
     QAbstractState *target) {
-  return self->addTransition(sender, signal, target);
+  QSignalTransition *const made = self->addTransition(sender, signal, target);
+  cuteFollowSender(made, sender);
+  return made;
 }
 
 //  QAbstractTransition *QState::addTransition(QAbstractState *target)
@@ -389,6 +440,16 @@ void ritual_ZN6QState15setInitialStateEP14QAbstractState(
     QState *self,
     QAbstractState *state) {
   self->setInitialState(state);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt goes to an initial
+  //  state by its address, also where it is gone.
+  if (state)
+    QObject::connect(
+        state, &QObject::destroyed, self,
+        [self, state] {
+          if (self->initialState() == state)
+            self->setInitialState(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  QBindable<QAbstractState *> QState::bindableInitialState()

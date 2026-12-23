@@ -1,11 +1,41 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DAnimation/qanimationgroup.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DAnimation/qanimationgroup.h, Qt 6.12.0. Changes made here are lost,
+//  save 'removeAnimation', and what 'setAnimations' and 'addAnimation' do
+//  after Qt's own, written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qanimationgroup.h>
 #include <QtCore/qstring.h>
 #include <QtCore/QList>
 #include <Qt3DAnimation/Qt3DAnimation>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  By hand on 2026-12-23 (the ledger's P251): Qt reads through the address of
+//  an animation that is gone.
+static void cuteLeaveAnimation(Qt3DAnimation::QAnimationGroup *self,
+                               Qt3DAnimation::QAbstractAnimation *animation) {
+  auto left = self->animationList();
+  if (left.removeAll(animation))
+    self->setAnimations(left);
+}
+
+static void cuteFollowAnimation(Qt3DAnimation::QAnimationGroup *self,
+                                Qt3DAnimation::QAbstractAnimation *animation) {
+  if (animation)
+    QObject::connect(
+        animation, &QObject::destroyed, self,
+        [self, animation] { cuteLeaveAnimation(self, animation); },
+        Qt::DirectConnection);
+}
+
+//  Has a group let go of each of its animations as that goes; for the groups
+//  a QAnimationController makes itself as well. A second look at the same one
+//  does nothing.
+void cuteFollowAnimations(Qt3DAnimation::QAnimationGroup *self) {
+  const auto animations = self->animationList();
+  for (Qt3DAnimation::QAbstractAnimation *const animation : animations)
+    cuteFollowAnimation(self, animation);
+}
 
 //  A Qt3DAnimation::QAnimationGroup that Python can take functions over in. Every Qt3DAnimation::QAnimationGroup
 //  Python makes is one. Each function below asks the Python
@@ -302,6 +332,7 @@ void ritual_ZN13Qt3DAnimation15QAnimationGroup13setAnimationsERK5QListIPNS_18QAb
     Qt3DAnimation::QAnimationGroup *self,
     const QList<Qt3DAnimation::QAbstractAnimation *> *animations) {
   self->setAnimations(*animations);
+  cuteFollowAnimations(self);
 }
 
 //  void Qt3DAnimation::QAnimationGroup::addAnimation(Qt3DAnimation::QAbstrac
@@ -311,6 +342,7 @@ void ritual_ZN13Qt3DAnimation15QAnimationGroup12addAnimationEPNS_18QAbstractAnim
     Qt3DAnimation::QAnimationGroup *self,
     Qt3DAnimation::QAbstractAnimation *animation) {
   self->addAnimation(animation);
+  cuteFollowAnimation(self, animation);
 }
 
 //  void Qt3DAnimation::QAnimationGroup::removeAnimation(Qt3DAnimation::QAbst
@@ -319,7 +351,8 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13Qt3DAnimation15QAnimationGroup15removeAnimationEPNS_18QAbstractAnimationE(
     Qt3DAnimation::QAnimationGroup *self,
     Qt3DAnimation::QAbstractAnimation *animation) {
-  self->removeAnimation(animation);
+  //  Qt's own takes one out where the group does not have it, and so none.
+  cuteLeaveAnimation(self, animation);
 }
 
 //  void Qt3DAnimation::QAnimationGroup::setName(const QString &name)

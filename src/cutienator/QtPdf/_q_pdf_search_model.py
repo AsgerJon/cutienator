@@ -6,7 +6,8 @@ QPdfSearchModel binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPdf/qpdfsearchmodel.h, Qt 6.12.0. Changes made here are lost, save
 #  '_refuseNoSearchRow', 'data', written by hand on 2026-12-07, and
-#  'resultsOnPage', written by hand on 2026-12-20, and kept by hand; see
+#  'resultsOnPage', written by hand on 2026-12-20, and '__checked_writes__',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -182,6 +183,9 @@ class QPdfSearchModel(QAbstractListModel):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfSearchModel'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('document',)
   #  The signals Qt declares in QPdfSearchModel, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (

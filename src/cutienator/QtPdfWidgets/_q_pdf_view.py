@@ -6,8 +6,9 @@ QPdfView binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPdfWidgets/qpdfview.h, Qt 6.12.0. Changes made here are lost, save
 #  'setZoomFactor', written by hand on 2026-12-20 and again on 2026-12-21,
-#  and '__dots_reach__' and '_checkZoom', written by hand on 2026-12-21,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and '__dots_reach__' and '_checkZoom', written by hand on 2026-12-21, and
+#  '__checked_writes__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import math
@@ -176,6 +177,10 @@ class QPdfView(QAbstractScrollArea):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfView'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('document',)
+  __checked_writes__ = ('document', 'zoomFactor')
   #  The signals Qt declares in QPdfView, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = (

@@ -9,9 +9,10 @@ QPainter binding of the Qt C++
 #  '__init__', '__doc__', written by hand on 2026-12-15, and '__enter__',
 #  '__exit__', written by hand on 2026-12-22, and 'drawPixmapFragments',
 #  written by hand on 2026-12-23, and 'fillRect', '_deviceOf', '__init__',
-#  'begin', '__looks_first__', '_lookBeforeHanding', written
-#  by hand on 2026-12-23, and '_noteDevice', 'end', '__exit__', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'begin', '__looks_first__', '_lookBeforeHanding', written by hand on
+#  2026-12-23, and '_noteDevice', 'end', '__exit__', written by hand on
+#  2026-12-23, and 'fillRect', 'setBrush', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1391,6 +1392,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QPainter::setBrush(Qt::BrushStyle style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN8QPainter8setBrushEN2Qt10BrushStyleE', style.value,
     )
@@ -5433,6 +5435,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QPainter::fillRect(int x, int y, int w, int h, Qt::BrushStyle
     #      style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectEiiiiN2Qt10BrushStyleE',
         x, y, w, h, style.value,
@@ -5456,6 +5459,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QPainter::fillRect(const QRect &r, Qt::BrushStyle style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectERK5QRectN2Qt10BrushStyleE',
         self._valueOf(r), style.value,
@@ -5480,6 +5484,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QPainter::fillRect(const QRectF &r, Qt::BrushStyle style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectERK6QRectFN2Qt10BrushStyleE',
         self._valueOf(r), style.value,

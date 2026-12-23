@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDataVisualization/qbar3dseries.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save the look at some properties ('cuteChecked'), written by hand
+//  on 2026-12-23, and what the constructors and 'setDataProxy' do beside
+//  Qt's own, written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtDataVisualization/qbar3dseries.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
@@ -8,6 +11,46 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <functional>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qpointer.h>
+#include <QtDataVisualization/qbardataproxy.h>
+
+//  By hand on 2026-12-23 (the ledger's P251): runs 'work' in the place of a
+//  removal a program asked for by 'deleteLater', where Qt removes the object
+//  itself as it is given another, and would remove one again that is gone.
+//  'work' has it removed.
+namespace {
+struct CuteInPlaceOfRemoval final : QObject {
+  std::function<bool()> work;
+
+  CuteInPlaceOfRemoval(QObject *watched, std::function<bool()> given)
+      : work(std::move(given)) {
+    //  Qt takes a filter of the same thread alone.
+    if (watched->thread() == thread())
+      watched->installEventFilter(this);
+    QObject::connect(watched, &QObject::destroyed, this,
+                     &QObject::deleteLater, Qt::DirectConnection);
+  }
+
+  bool eventFilter(QObject *, QEvent *event) override {
+    return event->type() == QEvent::DeferredDelete && work();
+  }
+};
+}  // namespace
+
+//  Has a series be given another proxy before one it holds goes.
+static QBar3DSeries *cuteFollowProxy(QBar3DSeries *self,
+                                     QBarDataProxy *proxy) {
+  if (proxy)
+    new CuteInPlaceOfRemoval(proxy, [series = QPointer(self), proxy] {
+      if (!series || series->dataProxy() != proxy)
+        return false;
+      series->setDataProxy(new QBarDataProxy);
+      return true;
+    });
+  return self;
+}
 #include <QtCore/qmetatype.h>
 
 //  A QBar3DSeries that Python can take functions over in. Every QBar3DSeries
@@ -185,6 +228,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : QBar3DSeries::metaObject();
@@ -210,6 +259,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -262,7 +325,8 @@ QString *ritual_ZN12QBar3DSeries2trEPKcS1_i(
 //  QBar3DSeries::QBar3DSeries(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QBar3DSeries *ritual_ZN12QBar3DSeriesC1EP7QObject(QObject *parent) {
-  return new CuteQBar3DSeries(parent);
+  auto *const made = new CuteQBar3DSeries(parent);
+  return cuteFollowProxy(made, made->dataProxy());
 }
 
 //  QBar3DSeries::QBar3DSeries(QBarDataProxy *dataProxy, QObject *parent)
@@ -270,7 +334,7 @@ extern "C" Q_DECL_EXPORT
 QBar3DSeries *ritual_ZN12QBar3DSeriesC1EP13QBarDataProxyP7QObject(
     QBarDataProxy *dataProxy,
     QObject *parent) {
-  return new CuteQBar3DSeries(dataProxy, parent);
+  return cuteFollowProxy(new CuteQBar3DSeries(dataProxy, parent), dataProxy);
 }
 
 //  QBar3DSeries::~QBar3DSeries()
@@ -285,6 +349,7 @@ void ritual_ZN12QBar3DSeries12setDataProxyEP13QBarDataProxy(
     QBar3DSeries *self,
     QBarDataProxy *proxy) {
   self->setDataProxy(proxy);
+  cuteFollowProxy(self, proxy);
 }
 
 //  QBarDataProxy *QBar3DSeries::dataProxy() const

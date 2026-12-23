@@ -4,7 +4,9 @@ QHttpPart binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qhttpmultipart.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qhttpmultipart.h, Qt 6.12.0. Changes made here are lost, save
+#  'setBodyDevice', 'swap', '__init__', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -207,6 +209,7 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QHttpPart13setBodyDeviceEP9QIODevice',
         self._addressOf(device),
     )
+    self._holdDevice(device)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,6 +360,7 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
         'QtNetwork', 'ritual_ZN9QHttpPartC1ERKS_', self._valueOf(other),
     ))
     self._getUglySide()
+    self._holdDevice(*(other.__held_device__ or ()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,3 +398,7 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpPart::swap(QHttpPart &other)
     self.uglySide.call('ritual_ZN9QHttpPart4swapERS_', self._valueOf(other))
+    mine, others = self.__held_device__ or (), other.__held_device__ or ()
+    mine, others = (*mine,), (*others,)
+    self._holdDevice(*others)
+    other._holdDevice(*mine)

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DAnimation/qmorphtarget.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DAnimation/qmorphtarget.h, Qt 6.12.0. Changes made here are lost, save
+//  what 'setAttributes', 'addAttribute' and 'fromGeometry' do after Qt's
+//  own, written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qmorphtarget.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
@@ -7,6 +10,20 @@
 #include <Qt3DCore/Qt3DCore>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  By hand on 2026-12-23 (the ledger's P251): Qt reads through the address of
+//  an attribute that is gone. A second look at the same one does nothing.
+static Qt3DAnimation::QMorphTarget *cuteFollowAttributes(
+    Qt3DAnimation::QMorphTarget *self) {
+  const auto attributes = self->attributeList();
+  for (Qt3DCore::QAttribute *const attribute : attributes)
+    if (attribute)
+      QObject::connect(
+          attribute, &QObject::destroyed, self,
+          [self, attribute] { self->removeAttribute(attribute); },
+          Qt::DirectConnection);
+  return self;
+}
 
 //  A Qt3DAnimation::QMorphTarget that Python can take functions over in. Every Qt3DAnimation::QMorphTarget
 //  Python makes is one. Each function below asks the Python
@@ -288,6 +305,7 @@ void ritual_ZN13Qt3DAnimation12QMorphTarget13setAttributesERK5QListIPN8Qt3DCore1
     Qt3DAnimation::QMorphTarget *self,
     const QList<Qt3DCore::QAttribute *> *attributes) {
   self->setAttributes(*attributes);
+  cuteFollowAttributes(self);
 }
 
 //  void Qt3DAnimation::QMorphTarget::addAttribute(Qt3DCore::QAttribute
@@ -297,6 +315,7 @@ void ritual_ZN13Qt3DAnimation12QMorphTarget12addAttributeEPN8Qt3DCore10QAttribut
     Qt3DAnimation::QMorphTarget *self,
     Qt3DCore::QAttribute *attribute) {
   self->addAttribute(attribute);
+  cuteFollowAttributes(self);
 }
 
 //  void Qt3DAnimation::QMorphTarget::removeAttribute(Qt3DCore::QAttribute
@@ -315,7 +334,8 @@ extern "C" Q_DECL_EXPORT
 Qt3DAnimation::QMorphTarget *ritual_ZN13Qt3DAnimation12QMorphTarget12fromGeometryEPN8Qt3DCore9QGeometryERK5QListI7QStringE(
     Qt3DCore::QGeometry *geometry,
     const QList<QString> *attributes) {
-  return Qt3DAnimation::QMorphTarget::fromGeometry(geometry, *attributes);
+  return cuteFollowAttributes(
+      Qt3DAnimation::QMorphTarget::fromGeometry(geometry, *attributes));
 }
 
 //  void Qt3DAnimation::QMorphTarget::attributeNamesChanged(const QStringList

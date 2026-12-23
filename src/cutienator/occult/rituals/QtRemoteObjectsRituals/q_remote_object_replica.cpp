@@ -1,14 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtRemoteObjects/qremoteobjectreplica.h, Qt 6.12.0. Changes made here are
-//  lost.
-//  Edited by hand on 2026-12-06: ritual_cute_replica_set_properties, for
+//  lost, save the look at some properties ('cuteChecked'), written by hand
+//  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt. Edited
+//  by hand on 2026-12-06: ritual_cute_replica_set_properties, for
 //  QRemoteObjectReplica.setProperties. Edited by hand on 2026-12-14 (the
 //  ledger's P61): the three rituals of a shared pointer of
-//  QReplicaImplementationInterface taken out, which no class file calls,
-//  and with them the line reading Qt's private header
-//  qremoteobjectreplica_p.h (Qt's public API alone).
-//  Edited by hand on 2026-12-23 (the ledger's P247):
-//  ritual_cute_replica_is_given; see bin/dev_tooling/by_hand.txt.
+//  QReplicaImplementationInterface taken out, which no class file calls, and
+//  with them the line reading Qt's private header qremoteobjectreplica_p.h
+//  (Qt's public API alone). Edited by hand on 2026-12-23 (the ledger's
+//  P247): ritual_cute_replica_is_given; see bin/dev_tooling/by_hand.txt.
 #include <QtRemoteObjects/qremoteobjectreplica.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -231,6 +231,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : QRemoteObjectReplica::metaObject();
@@ -256,6 +262,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;

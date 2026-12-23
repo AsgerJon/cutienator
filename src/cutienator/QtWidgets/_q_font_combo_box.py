@@ -5,7 +5,8 @@ QFontComboBox binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qfontcombobox.h, Qt 6.12.0. Changes made here are lost, save
-#  'setWritingSystem', written by hand on 2026-12-23, and kept by hand; see
+#  'setWritingSystem', written by hand on 2026-12-23, and
+#  '__checked_writes__', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -158,6 +159,9 @@ class QFontComboBox(QComboBox):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFontComboBox'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('writingSystem',)
   #  The signals Qt declares in QFontComboBox, by name; 'MetaCute' makes each
   #  a 'Signal'.
   __qt_signals__ = ('currentFontChanged',)

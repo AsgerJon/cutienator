@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtSvgWidgets/qgraphicssvgitem.h, Qt 6.12.0. Changes made here are lost.
+//  QtSvgWidgets/qgraphicssvgitem.h, Qt 6.12.0. Changes made here are lost,
+//  save what 'setSharedRenderer' does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtSvgWidgets/qtsvgwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
@@ -13,6 +15,7 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qvariant.h>
 #include <cstring>
+#include <QtSvg/qsvgrenderer.h>
 
 //  A QGraphicsSvgItem that Python can take functions over in. Every QGraphicsSvgItem
 //  Python makes is one. Each function below asks the Python
@@ -1109,6 +1112,17 @@ void ritual_ZN16QGraphicsSvgItem17setSharedRendererEP12QSvgRenderer(
     QGraphicsSvgItem *self,
     QSvgRenderer *renderer) {
   self->setSharedRenderer(renderer);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt draws through the
+  //  address of a renderer that is gone. The item gets one with nothing in
+  //  it, as it was made with.
+  if (renderer)
+    QObject::connect(
+        renderer, &QObject::destroyed, self,
+        [self, renderer] {
+          if (self->renderer() == renderer)
+            self->setSharedRenderer(new QSvgRenderer(self));
+        },
+        Qt::DirectConnection);
 }
 
 //  QSvgRenderer *QGraphicsSvgItem::renderer() const

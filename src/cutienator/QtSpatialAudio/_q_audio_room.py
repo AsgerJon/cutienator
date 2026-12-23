@@ -4,7 +4,9 @@ QAudioRoom binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSpatialAudio/qaudioroom.h, Qt 6.12.0. Changes made here are lost.
+#  QtSpatialAudio/qaudioroom.h, Qt 6.12.0. Changes made here are lost, save
+#  'setWallMaterial', 'wallMaterial', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -299,6 +301,7 @@ class QAudioRoom(QObject):
       no name it is the member without a name that 'Material(number)' gives.
     """
     #  Material QAudioRoom::wallMaterial(Wall wall) const
+    CuteMixin._refuseNameless(wall)
     return QAudioRoom.Material(self.uglySide.call(
         'ritual_ZNK10QAudioRoom12wallMaterialENS_4WallE', wall.value,
     ))
@@ -420,6 +423,7 @@ class QAudioRoom(QObject):
       Passed on as its number.
     """
     #  void QAudioRoom::setWallMaterial(Wall wall, Material material)
+    CuteMixin._refuseNameless(wall, material)
     self.uglySide.call(
         'ritual_ZN10QAudioRoom15setWallMaterialENS_4WallENS_8MaterialE',
         wall.value, material.value,

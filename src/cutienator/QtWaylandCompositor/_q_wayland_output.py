@@ -9,8 +9,8 @@ QWaylandOutput binding of the Qt C++
 #  written by hand on 2026-12-07 and 2026-12-12, and 'setSubpixel',
 #  'setTransform', '__doc__', written by hand on 2026-12-12, and
 #  '_needCreated', 'initialize', 'sendFrameCallbacks' and 'surfaceEnter',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and '__checked_writes__', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -245,6 +245,9 @@ class QWaylandOutput(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandOutput'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('compositor',)
   #  The signals Qt declares in QWaylandOutput, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (

@@ -4,7 +4,9 @@ QXYModelMapper binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qxymodelmapper.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qxymodelmapper.h, Qt 6.12.0. Changes made here are lost, save
+#  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -136,6 +138,10 @@ class QXYModelMapper(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QXYModelMapper'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('model',)
+  __checked_writes__ = ('model', 'series')
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
   #  The signals Qt declares in QXYModelMapper, by name; 'MetaCute' makes

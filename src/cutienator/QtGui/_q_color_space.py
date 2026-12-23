@@ -5,8 +5,10 @@ QColorSpace binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qcolorspace.h, Qt 6.12.0. Changes made here are lost, save
-#  'PrimaryPoints.fromPrimaries', 'PrimaryPoints.__doc__', written by hand
-#  on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'PrimaryPoints.fromPrimaries', 'PrimaryPoints.__doc__', written by hand on
+#  2026-12-12, and '__init__', 'setPrimaries', 'setTransferFunction',
+#  'withTransferFunction', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -690,6 +692,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     """
     #  QColorSpace QColorSpace::withTransferFunction(TransferFunction
     #      transferFunction, float gamma) const
+    CuteMixin._refuseNameless(transferFunction)
     address = self.uglySide.call(
         'ritual_ZNK11QColorSpace20withTransferFunctionENS_16TransferFunctio'
         'nEf',
@@ -973,6 +976,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     """
     #  void QColorSpace::setTransferFunction(TransferFunction
     #      transferFunction, float gamma)
+    CuteMixin._refuseNameless(transferFunction)
     self.uglySide.call(
         'ritual_ZN11QColorSpace19setTransferFunctionENS_16TransferFunctionE'
         'f',
@@ -1065,6 +1069,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QColorSpace::setPrimaries(Primaries primariesId)
+    CuteMixin._refuseNameless(primariesId)
     self.uglySide.call(
         'ritual_ZN11QColorSpace12setPrimariesENS_9PrimariesE',
         primariesId.value,
@@ -1340,6 +1345,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     """
     #  QColorSpace::QColorSpace(QPointF whitePoint, TransferFunction
     #      transferFunction, float gamma)
+    CuteMixin._refuseNameless(transferFunction)
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QColorSpaceC1E7QPointFNS_16TransferFunctionEf',
         self._valueOf(whitePoint), transferFunction.value, gamma,
@@ -1408,6 +1414,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     """
     #  QColorSpace::QColorSpace(Primaries primaries, TransferFunction
     #      transferFunction, float gamma)
+    CuteMixin._refuseNameless(primaries, transferFunction)
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QColorSpaceC1ENS_9PrimariesENS_16TransferFunctionEf',
@@ -1432,6 +1439,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QColorSpace::QColorSpace(Primaries primaries, float gamma)
+    CuteMixin._refuseNameless(primaries)
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QColorSpaceC1ENS_9PrimariesEf',
         primaries.value, gamma,
@@ -1463,6 +1471,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     """
     #  QColorSpace::QColorSpace(Primaries primaries, const QList<uint16_t>
     #      &transferFunctionTable)
+    CuteMixin._refuseNameless(primaries)
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QColorSpaceC1ENS_9PrimariesERK5QListItE',
         primaries.value, self._valueOf(transferFunctionTable),
@@ -1516,6 +1525,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     #  QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
     #      &redPoint, const QPointF &greenPoint, const QPointF &bluePoint,
     #      TransferFunction transferFunction, float gamma)
+    CuteMixin._refuseNameless(transferFunction)
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QColorSpaceC1ERK7QPointFS2_S2_S2_NS_16TransferFunctionE'
@@ -1556,6 +1566,7 @@ class QColorSpace(CuteMixin, metaclass=MetaCute):
     """
     #  QColorSpace::QColorSpace(const PrimaryPoints &primaryPoints,
     #      TransferFunction transferFunction, float gamma)
+    CuteMixin._refuseNameless(transferFunction)
     self._noteCreation(QColorSpace, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QColorSpaceC1ERKNS_13PrimaryPointsENS_16TransferFunctio'

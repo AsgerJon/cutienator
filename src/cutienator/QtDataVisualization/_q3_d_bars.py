@@ -5,7 +5,8 @@ Q3DBars binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/q3dbars.h, Qt 6.12.0. Changes made here are lost, save
-#  'insertSeries', written by hand on 2026-12-23, and kept by hand; see
+#  'insertSeries', written by hand on 2026-12-23, and '__checked_reads__',
+#  '__checked_writes__', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -151,6 +152,10 @@ class Q3DBars(QAbstract3DGraph):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DBars'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('*',)
+  __checked_writes__ = ('*',)
   #  The signals Qt declares in Q3DBars, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = (

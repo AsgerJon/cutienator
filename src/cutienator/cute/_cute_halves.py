@@ -101,7 +101,7 @@ class CuteHalves:
   __told_by_class__ = (
       '__delete_ritual__', '__watched_by_qt__', '__removed_with__',
       '__takes_other_parent__', '__looks_first__', '__ugly_class__',
-      '__virtual_turns__',
+      '__virtual_turns__', '__checked_reads__', '__checked_writes__',
   )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -6,7 +6,9 @@ QWaylandCompositor binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandcompositor.h, Qt 6.12.0. Changes made here are
 #  lost, save 'create', 'grabSurface' and 'processWaylandEvents', written by
-#  hand on 2026-12-23 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and '__checked_writes__', written by hand on
+#  2026-12-23, and 'setDefaultOutput', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -204,6 +206,9 @@ class QWaylandCompositor(QWaylandObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandCompositor'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('defaultOutput',)
   #  The signals Qt declares in QWaylandCompositor, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (
@@ -616,9 +621,24 @@ class QWaylandCompositor(QWaylandObject):
 
     output : Optional[QWaylandOutput]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. One that has no compositor yet is given this one first: Qt
+      takes only such a one out again as it goes.
+
+    Raises
+    ------
+
+    ValueError
+      The output is of another compositor.
     """
     #  void QWaylandCompositor::setDefaultOutput(QWaylandOutput *output)
+    from . import QWaylandOutput
+    if output is not None:
+      held = QWaylandOutput.compositor(output)
+      if held is None:
+        QWaylandOutput.setCompositor(output, self)
+      elif held is not self:
+        info = 'This QWaylandOutput is one of another QWaylandCompositor.'
+        raise ValueError(info)
     self.uglySide.call(
         'ritual_ZN18QWaylandCompositor16setDefaultOutputEP14QWaylandOutput',
         self._addressOf(output),

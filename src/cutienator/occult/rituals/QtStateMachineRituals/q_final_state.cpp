@@ -1,9 +1,22 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtStateMachine/qfinalstate.h, Qt 6.12.0. Changes made here are lost.
+//  QtStateMachine/qfinalstate.h, Qt 6.12.0. Changes made here are lost, save
+//  what the constructors do after Qt's own, written by hand on 2026-12-23,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtStateMachine/qfinalstate.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  Of the ritual file of QStateMachine.
+void cuteForgetState(QAbstractState *state);
+
+//  By hand on 2026-12-23 (the ledger's P251): has the machine of a state
+//  forget it as it goes.
+template <typename State>
+static State *cuteFollowed(State *state) {
+  cuteForgetState(state);
+  return state;
+}
 
 //  Only a class built on QFinalState may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -297,7 +310,7 @@ QString *ritual_ZN11QFinalState2trEPKcS1_i(
 //  QFinalState::QFinalState(QState *parent)
 extern "C" Q_DECL_EXPORT
 QFinalState *ritual_ZN11QFinalStateC1EP6QState(QState *parent) {
-  return new CuteQFinalState(parent);
+  return cuteFollowed(new CuteQFinalState(parent));
 }
 
 //  QFinalState::~QFinalState()

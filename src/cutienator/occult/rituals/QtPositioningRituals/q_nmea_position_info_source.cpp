@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPositioning/qnmeapositioninfosource.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save what 'setDevice' does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtPositioning/qnmeapositioninfosource.h>
 #include <QtCore/qstring.h>
 #include <QtPositioning/qgeopositioninfo.h>
@@ -8,6 +9,28 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/qiodevice.h>
+#include <QtCore/qpointer.h>
+#include <QtPositioning/private/qnmeapositioninfosource_p.h>
+
+//  Has a source be as before it first read its device: it says so then as it
+//  is started. Its parts are private: only naming them here, where C++ asks
+//  for no access, gives them.
+namespace {
+void cuteLeaveDevice(QNmeaPositionInfoSource *source);
+template <auto Own, auto Reader, auto Connected>
+struct CuteNmeaParts {
+  friend void cuteLeaveDevice(QNmeaPositionInfoSource *source) {
+    auto *const own = source->*Own;
+    delete (own->*Reader);
+    own->*Reader = nullptr;
+    own->*Connected = false;
+  }
+};
+template struct CuteNmeaParts<
+    &QNmeaPositionInfoSource::d, &QNmeaPositionInfoSourcePrivate::m_nmeaReader,
+    &QNmeaPositionInfoSourcePrivate::m_connectedReadyRead>;
+}  // namespace
 
 //  Only a class built on QNmeaPositionInfoSource may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -520,6 +543,17 @@ void ritual_ZN23QNmeaPositionInfoSource9setDeviceEP9QIODevice(
     QNmeaPositionInfoSource *self,
     QIODevice *source) {
   self->setDevice(source);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt knows as its device goes,
+  //  and reads it all the same, as it starts and in a simulation.
+  if (source)
+    QObject::connect(
+        source, &QObject::destroyed, self,
+        [self, source = QPointer(source)] {
+          self->stopUpdates();
+          if (!self->device() || self->device() == source)
+            cuteLeaveDevice(self);
+        },
+        Qt::DirectConnection);
 }
 
 //  QIODevice *QNmeaPositionInfoSource::device() const

@@ -7,7 +7,8 @@ Qt3DExtras::QConeGeometry binding of the Qt C++
 #  Qt3DExtras/qconegeometry.h, Qt 6.12.0. Changes made here are lost, save
 #  '_refuseTooFew', 'setRings', 'setSlices', 'setHasTopEndcap',
 #  'setHasBottomEndcap', '_numberCorners', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__checked_writes__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -137,6 +138,9 @@ class QConeGeometry(Qt3DCore.QGeometry):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QConeGeometry'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('hasTopEndcap', 'hasBottomEndcap', 'rings', 'slices')
   #  The signals Qt declares in Qt3DExtras::QConeGeometry, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = (

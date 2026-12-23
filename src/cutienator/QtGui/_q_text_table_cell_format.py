@@ -5,7 +5,9 @@ QTextTableCellFormat binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost, save
-#  '__rlshift__', written by hand on 2026-12-17 and kept by hand; see
+#  '__rlshift__', written by hand on 2026-12-17, and 'setTopBorderStyle',
+#  'setBottomBorderStyle', 'setLeftBorderStyle', 'setRightBorderStyle',
+#  'setBorderStyle', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -14,7 +16,7 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QTextCharFormat, QTextFormat, QTextFrameFormat
 
@@ -594,6 +596,7 @@ class QTextTableCellFormat(QTextCharFormat):
     """
     #  void QTextTableCellFormat::setTopBorderStyle(QTextFrameFormat::
     #      BorderStyle style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN20QTextTableCellFormat17setTopBorderStyleEN16QTextFrameFo'
         'rmat11BorderStyleE',
@@ -621,6 +624,7 @@ class QTextTableCellFormat(QTextCharFormat):
     """
     #  void QTextTableCellFormat::setBottomBorderStyle(QTextFrameFormat::
     #      BorderStyle style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN20QTextTableCellFormat20setBottomBorderStyleEN16QTextFram'
         'eFormat11BorderStyleE',
@@ -645,6 +649,7 @@ class QTextTableCellFormat(QTextCharFormat):
     """
     #  void QTextTableCellFormat::setLeftBorderStyle(QTextFrameFormat::
     #      BorderStyle style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN20QTextTableCellFormat18setLeftBorderStyleEN16QTextFrameF'
         'ormat11BorderStyleE',
@@ -669,6 +674,7 @@ class QTextTableCellFormat(QTextCharFormat):
     """
     #  void QTextTableCellFormat::setRightBorderStyle(QTextFrameFormat::
     #      BorderStyle style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN20QTextTableCellFormat19setRightBorderStyleEN16QTextFrame'
         'Format11BorderStyleE',
@@ -694,6 +700,7 @@ class QTextTableCellFormat(QTextCharFormat):
     #  void
     #      QTextTableCellFormat::setBorderStyle(QTextFrameFormat::BorderStyle
     #      style)
+    CuteMixin._refuseNameless(style)
     self.uglySide.call(
         'ritual_ZN20QTextTableCellFormat14setBorderStyleEN16QTextFrameForma'
         't11BorderStyleE',

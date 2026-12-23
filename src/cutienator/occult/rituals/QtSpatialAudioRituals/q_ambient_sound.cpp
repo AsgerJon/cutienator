@@ -1,10 +1,53 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtSpatialAudio/qambientsound.h, Qt 6.12.0. Changes made here are lost.
+//  QtSpatialAudio/qambientsound.h, Qt 6.12.0. Changes made here are lost,
+//  save what the constructor does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtSpatialAudio/qambientsound.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <functional>
+#include <QtCore/qcoreevent.h>
+#include <QtSpatialAudio/qaudioengine.h>
+
+//  By hand on 2026-12-23 (the ledger's P251): what an engine plays goes on
+//  using it by its address, its own removal included. So it goes first, where
+//  a program asks to remove the engine, or what that is in.
+namespace {
+struct CuteBeforeRemoval final : QObject {
+  std::function<void()> work;
+
+  CuteBeforeRemoval(QObject *watched, QObject *user,
+                    std::function<void()> given)
+      : work(std::move(given)) {
+    //  Qt takes a filter of the same thread alone.
+    if (watched->thread() == thread())
+      watched->installEventFilter(this);
+    for (QObject *const end : {watched, user})
+      QObject::connect(
+          end, &QObject::destroyed, this,
+          [this] {
+            work = nullptr;
+            deleteLater();
+          },
+          Qt::DirectConnection);
+  }
+
+  bool eventFilter(QObject *, QEvent *event) override {
+    if (event->type() == QEvent::DeferredDelete)
+      if (const auto now = work)
+        now();
+    return false;
+  }
+};
+}  // namespace
+
+static QAmbientSound *cuteGoFirst(QAmbientSound *self, QAudioEngine *engine) {
+  for (QObject *above = engine; above; above = above->parent())
+    new CuteBeforeRemoval(above, self, [self] { delete self; });
+  return self;
+}
 
 //  A QAmbientSound that Python can take functions over in. Every QAmbientSound
 //  Python makes is one. Each function below asks the Python
@@ -259,7 +302,7 @@ QString *ritual_ZN13QAmbientSound2trEPKcS1_i(
 extern "C" Q_DECL_EXPORT
 QAmbientSound *ritual_ZN13QAmbientSoundC1EP12QAudioEngine(
     QAudioEngine *engine) {
-  return new CuteQAmbientSound(engine);
+  return cuteGoFirst(new CuteQAmbientSound(engine), engine);
 }
 
 //  QAmbientSound::~QAmbientSound()

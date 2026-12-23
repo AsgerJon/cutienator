@@ -10,7 +10,11 @@ QHttpHeaders binding of the Qt C++
 #  2026-12-06, and 'valueAt', 'nameAt', 'intValueAt', 'dateTimeValueAt',
 #  'replace', 'removeAt', 'insert', 'reserve', written by hand on 2026-12-18,
 #  and 'intValue' and 'dateTimeValue', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'wellKnownHeaderName', 'contains', 'value', 'values', 'combinedValue',
+#  'intValue', 'dateTimeValue', 'setDateTimeValue', 'append', 'insert',
+#  'replace', 'replaceOrAppend', 'removeAll', 'dateTimeValues', 'intValues',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -337,6 +341,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
       A new cute QByteArrayView around the copy Qt gave back. Python owns it.
     """
     #  QByteArrayView QHttpHeaders::wellKnownHeaderName(WellKnownHeader name)
+    CuteMixin._refuseNameless(name)
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN12QHttpHeaders19wellKnownHeaderNameENS_15WellKnownHeaderE',
@@ -471,6 +476,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QHttpHeaders::contains(WellKnownHeader name) const
+    CuteMixin._refuseNameless(name)
     return self.uglySide.call(
         'ritual_ZNK12QHttpHeaders8containsENS_15WellKnownHeaderE',
         name.value,
@@ -550,6 +556,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArrayView QHttpHeaders::value(WellKnownHeader name,
     #      QByteArrayView defaultValue) const
+    CuteMixin._refuseNameless(name)
     if defaultValue is None:
       from ..QtCore import QByteArrayView
       defaultValue = QByteArrayView()
@@ -609,6 +616,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QHttpHeaders::values(WellKnownHeader name) const
+    CuteMixin._refuseNameless(name)
     address = self.uglySide.call(
         'ritual_ZNK12QHttpHeaders6valuesENS_15WellKnownHeaderE', name.value,
     )
@@ -725,6 +733,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
     #  QByteArray QHttpHeaders::combinedValue(WellKnownHeader name) const
+    CuteMixin._refuseNameless(name)
     address = self.uglySide.call(
         'ritual_ZNK12QHttpHeaders13combinedValueENS_15WellKnownHeaderE',
         name.value,
@@ -788,6 +797,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<qint64> QHttpHeaders::intValue(WellKnownHeader name)
     #      const
+    CuteMixin._refuseNameless(name)
     if QHttpHeaders.isEmpty(self):
       #  Qt reads through nothing in headers that never held one: by hand
       #  on 2026-12-23 (the ledger's P247), as 'intValues' does.
@@ -893,6 +903,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<QDateTime> QHttpHeaders::dateTimeValue(WellKnownHeader
     #      name) const
+    CuteMixin._refuseNameless(name)
     if QHttpHeaders.isEmpty(self):
       #  Qt reads through nothing in headers that never held one: by hand
       #  on 2026-12-23 (the ledger's P247), as 'intValues' does.
@@ -1073,6 +1084,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpHeaders::setDateTimeValue(WellKnownHeader name, const
     #      QDateTime &dateTime)
+    CuteMixin._refuseNameless(name)
     self.uglySide.call(
         'ritual_ZN12QHttpHeaders16setDateTimeValueENS_15WellKnownHeaderERK9'
         'QDateTime',
@@ -1305,6 +1317,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QHttpHeaders::append(WellKnownHeader name, QAnyStringView value)
+    CuteMixin._refuseNameless(name)
     return self.uglySide.call(
         'ritual_ZN12QHttpHeaders6appendENS_15WellKnownHeaderE14QAnyStringVi'
         'ew',
@@ -1375,6 +1388,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  bool QHttpHeaders::insert(qsizetype i, WellKnownHeader name,
     #      QAnyStringView value)
+    CuteMixin._refuseNameless(name)
     self._checkPart(i, 0, self.size())
     return self.uglySide.call(
         'ritual_ZN12QHttpHeaders6insertExNS_15WellKnownHeaderE14QAnyStringV'
@@ -1444,6 +1458,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  bool QHttpHeaders::replace(qsizetype i, WellKnownHeader name,
     #      QAnyStringView newValue)
+    CuteMixin._refuseNameless(name)
     self._placeAt(i, self.size())
     return self.uglySide.call(
         'ritual_ZN12QHttpHeaders7replaceExNS_15WellKnownHeaderE14QAnyString'
@@ -1494,6 +1509,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  bool QHttpHeaders::replaceOrAppend(WellKnownHeader name,
     #      QAnyStringView newValue)
+    CuteMixin._refuseNameless(name)
     return self.uglySide.call(
         'ritual_ZN12QHttpHeaders15replaceOrAppendENS_15WellKnownHeaderE14QA'
         'nyStringView',
@@ -1541,6 +1557,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QHttpHeaders::removeAll(WellKnownHeader name)
+    CuteMixin._refuseNameless(name)
     self.uglySide.call(
         'ritual_ZN12QHttpHeaders9removeAllENS_15WellKnownHeaderE',
         name.value,
@@ -1664,6 +1681,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  As in the form taking a str: Qt would crash on headers that never
     #  held a header, which hold no such header.
+    CuteMixin._refuseNameless(name)
     if self.isEmpty():
       return None
     #  std::optional<QList<QDateTime>>
@@ -1850,6 +1868,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  As in the form taking a str: Qt would crash on headers that never
     #  held a header, which hold no such header.
+    CuteMixin._refuseNameless(name)
     if self.isEmpty():
       return None
     #  std::optional<QList<qint64>> QHttpHeaders::intValues(WellKnownHeader

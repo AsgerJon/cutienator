@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost, save
+//  'cutePolygon' of the Cute++ class, written by hand on 2026-12-23, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qpaintengine.h>
 #include <QtCore/qrect.h>
 #include <QtCore/qline.h>
@@ -266,6 +268,25 @@ public:
     QPaintEngine::drawPoints(points, pointCount);
   }
 
+  //  By hand on 2026-12-23 (the ledger's P252): each 'drawPolygon' of Qt calls
+  //  the other, so that a program writes one of them. With none, or one that
+  //  raised, they went round without an end.
+  bool cuteInPolygon = false;
+
+  template <typename Point>
+  void cutePolygon(const Point *points, int pointCount,
+                   QPaintEngine::PolygonDrawMode mode) {
+    if (cuteInPolygon) {
+      if (!taken[12] && !taken[13])
+        qWarning("QPaintEngine::drawPolygon: at least one drawPolygon "
+                 "function must be implemented");
+      return;
+    }
+    cuteInPolygon = true;
+    QPaintEngine::drawPolygon(points, pointCount, mode);
+    cuteInPolygon = false;
+  }
+
   //  void QPaintEngine::drawPolygon(const QPointF *points, int pointCount,
   //      PolygonDrawMode mode)
   void drawPolygon(
@@ -278,7 +299,7 @@ public:
       cuteCall(this, points, pointCount, static_cast<int>(mode), &cuteHandled);
       if (cuteHandled) return;
     }
-    QPaintEngine::drawPolygon(points, pointCount, mode);
+    cutePolygon(points, pointCount, mode);
   }
 
   //  void QPaintEngine::drawPolygon(const QPoint *points, int pointCount,
@@ -293,7 +314,7 @@ public:
       cuteCall(this, points, pointCount, static_cast<int>(mode), &cuteHandled);
       if (cuteHandled) return;
     }
-    QPaintEngine::drawPolygon(points, pointCount, mode);
+    cutePolygon(points, pointCount, mode);
   }
 
   //  void QPaintEngine::drawPixmap(const QRectF &r, const QPixmap &pm,

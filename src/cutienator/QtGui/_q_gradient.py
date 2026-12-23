@@ -6,7 +6,8 @@ QGradient binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbrush.h,
 #  Qt 6.12.0. Changes made here are lost, save 'setStops' and 'stops',
 #  written by hand on 2026-12-07, and '_refuseCount', '__init__', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and '_refuseCount', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -351,6 +352,7 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     ValueError
       It is that.
     """
+    CuteMixin._refuseNameless(preset)
     if preset.value == QGradient.Preset.NumPresets.value:
       infoSpec = """'NumPresets' is no gradient: it says how many there
       are, and Qt would read past the last one."""

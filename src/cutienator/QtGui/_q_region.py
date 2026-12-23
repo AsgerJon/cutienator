@@ -8,8 +8,8 @@ QRegion binding of the Qt C++
 #  2026-12-06, and 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
 #  2026-12-05 and again on 2026-12-12, and '__iter__', '__reversed__',
 #  '__contains__', '__doc__', written by hand on 2026-12-12, and 'setRects',
-#  written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-18, and '__init__', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1192,6 +1192,7 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       RegionType.Rectangle.
     """
     #  QRegion::QRegion(int x, int y, int w, int h, RegionType t)
+    CuteMixin._refuseNameless(t)
     self._noteCreation(QRegion, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QRegionC1EiiiiNS_10RegionTypeE',
         x, y, w, h, t.value,
@@ -1217,6 +1218,7 @@ class QRegion(CuteMixin, metaclass=MetaCute):
       RegionType.Rectangle.
     """
     #  QRegion::QRegion(const QRect &r, RegionType t)
+    CuteMixin._refuseNameless(t)
     self._noteCreation(QRegion, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QRegionC1ERK5QRectNS_10RegionTypeE',
         self._valueOf(r), t.value,

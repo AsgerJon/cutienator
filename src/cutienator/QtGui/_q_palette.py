@@ -6,8 +6,9 @@ QPalette binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpalette.h, Qt 6.12.0. Changes made here are lost, save
 #  '_refuseCount', 'color', 'brush', 'setColor', 'setBrush', 'setColorGroup',
-#  'setCurrentColorGroup', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'setCurrentColorGroup', written by hand on 2026-12-23, and '_refuseCount',
+#  written by hand on 2026-12-23, and 'isEqual', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -158,6 +159,7 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     ValueError
       It is one of them.
     """
+    CuteMixin._refuseNameless(role, group)
     if role is not None and (
         role.value == QPalette.ColorRole.NColorRoles.value):
       infoSpec = """'NColorRoles' is no color role: it says how many there
@@ -403,6 +405,7 @@ class QPalette(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  bool QPalette::isEqual(ColorGroup cr1, ColorGroup cr2) const
+    CuteMixin._refuseNameless(cr1, cr2)
     return self.uglySide.call(
         'ritual_ZNK8QPalette7isEqualENS_10ColorGroupES0_',
         cr1.value, cr2.value,

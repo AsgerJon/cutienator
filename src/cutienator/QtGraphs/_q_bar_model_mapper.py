@@ -5,8 +5,9 @@ QBarModelMapper binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qbarmodelmapper.h, Qt 6.12.0. Changes made here are lost, save
-#  the docstring of 'setSeries', written by hand on 2026-12-16 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  the docstring of 'setSeries', written by hand on 2026-12-16, and
+#  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -139,6 +140,10 @@ class QBarModelMapper(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBarModelMapper'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('model',)
+  __checked_writes__ = ('model', 'series')
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
   #  The signals Qt declares in QBarModelMapper, by name; 'MetaCute' makes

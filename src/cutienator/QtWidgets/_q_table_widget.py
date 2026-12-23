@@ -9,8 +9,8 @@ QTableWidget binding of the Qt C++
 #  2026-12-18, and 'takeItem', 'takeHorizontalHeaderItem',
 #  'takeVerticalHeaderItem', 'setItem', 'setHorizontalHeaderItem',
 #  'setVerticalHeaderItem', written by hand on 2026-12-23, and 'setModel',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and '__checked_writes__', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -167,6 +167,9 @@ class QTableWidget(QTableView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTableWidget'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('rowCount', 'columnCount')
   #  The signals Qt declares in QTableWidget, by name; 'MetaCute' makes each
   #  a 'Signal'.
   __qt_signals__ = (

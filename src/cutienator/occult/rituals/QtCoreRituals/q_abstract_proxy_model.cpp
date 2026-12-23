@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qabstractproxymodel.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qabstractproxymodel.h, Qt 6.12.0. Changes made here are lost, save
+//  what 'setSourceModel' does after Qt's own, and 'cuteTellAsSourceGoes',
+//  written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(proxymodel)
 #if QT_CONFIG(proxymodel)
@@ -16,6 +19,28 @@
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+
+//  By hand on 2026-12-23 (the ledger's P251): tells the views of a proxy that
+//  its rows are gone, as its source model goes: Qt forgets them and says
+//  nothing, and a view drew by indexes into what was no more. After Qt's own
+//  slot, which was connected first. For the ritual files of the other
+//  proxies as well.
+void cuteTellAsSourceGoes(QAbstractProxyModel *self,
+                          QAbstractItemModel *source) {
+  if (!source)
+    return;
+  QObject::connect(
+      source, &QObject::destroyed, self,
+      [self] {
+        //  With another source by now, there is nothing to tell.
+        if (self->sourceModel())
+          return;
+        QMetaObject::invokeMethod(self, "modelAboutToBeReset",
+                                  Qt::DirectConnection);
+        QMetaObject::invokeMethod(self, "modelReset", Qt::DirectConnection);
+      },
+      Qt::DirectConnection);
+}
 #include <QtCore/QBindable>
 #include <QtCore/QAbstractItemModel>
 
@@ -579,6 +604,7 @@ public:
       if (cuteHandled) return;
     }
     QAbstractProxyModel::setSourceModel(sourceModel);
+    cuteTellAsSourceGoes(this, sourceModel);
   }
 #endif  // QT_CONFIG(proxymodel)
 
@@ -1443,6 +1469,9 @@ void ritual_ZN19QAbstractProxyModel14setSourceModelEP18QAbstractItemModel(
     QAbstractProxyModel *self,
     QAbstractItemModel *sourceModel) {
   self->setSourceModel(sourceModel);
+  //  One Python made tells by itself.
+  if (!dynamic_cast<CuteQAbstractProxyModel *>(self))
+    cuteTellAsSourceGoes(self, sourceModel);
 }
 
 //  QAbstractItemModel *QAbstractProxyModel::sourceModel() const
@@ -1746,6 +1775,7 @@ void ritual_own_ZN19QAbstractProxyModel14setSourceModelEP18QAbstractItemModel(
     QAbstractProxyModel *self,
     QAbstractItemModel *sourceModel) {
   self->QAbstractProxyModel::setSourceModel(sourceModel);
+  cuteTellAsSourceGoes(self, sourceModel);
 }
 
 //  QItemSelection QAbstractProxyModel::mapSelectionToSource(const

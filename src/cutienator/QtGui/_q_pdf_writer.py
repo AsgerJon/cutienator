@@ -5,7 +5,8 @@ QPdfWriter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpdfwriter.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-15 and kept by hand; see
+#  '__init__', written by hand on 2026-12-15, and '__lost_without_device__',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -159,6 +160,8 @@ class QPdfWriter(QObject, QPagedPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPdfWriter'
+  #  It writes its device for as long as it lives; see '_holdDevice'.
+  __lost_without_device__ = True
 
   #  Qt's QPdfWriter is built on more than one class. The part of a C++
   #  QPdfWriter that belongs to a class after the first begins somewhere

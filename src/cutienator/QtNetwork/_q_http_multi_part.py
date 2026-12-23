@@ -4,7 +4,9 @@ QHttpMultiPart binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qhttpmultipart.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qhttpmultipart.h, Qt 6.12.0. Changes made here are lost, save
+#  'append', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -352,3 +354,5 @@ class QHttpMultiPart(QObject):
         'ritual_ZN14QHttpMultiPart6appendERK9QHttpPart',
         self._valueOf(httpPart),
     )
+    self._holdDevice(*(self.__held_device__ or ()),
+                     *(httpPart.__held_device__ or ()))

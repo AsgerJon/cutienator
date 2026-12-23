@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qspline3dseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qspline3dseries.h, Qt 6.12.0. Changes made here are lost, save
+//  what the constructors do after Qt's own, written by hand on 2026-12-23,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
 #include <QtGraphs/QtGraphs>
@@ -8,6 +10,11 @@
 #include <QtGui/qcolor.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  By hand on 2026-12-23 (the ledger's P251): of the ritual file of
+//  QScatter3DSeries.
+QScatter3DSeries *cuteFollowProxy(QScatter3DSeries *self,
+                                  QScatterDataProxy *proxy);
 
 //  A QSpline3DSeries that Python can take functions over in. Every QSpline3DSeries
 //  Python makes is one. Each function below asks the Python
@@ -261,7 +268,9 @@ QString *ritual_ZN15QSpline3DSeries2trEPKcS1_i(
 //  QSpline3DSeries::QSpline3DSeries(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QSpline3DSeries *ritual_ZN15QSpline3DSeriesC1EP7QObject(QObject *parent) {
-  return new CuteQSpline3DSeries(parent);
+  auto *const made = new CuteQSpline3DSeries(parent);
+  cuteFollowProxy(made, made->dataProxy());
+  return made;
 }
 
 //  QSpline3DSeries::QSpline3DSeries(QScatterDataProxy *dataProxy, QObject
@@ -270,7 +279,9 @@ extern "C" Q_DECL_EXPORT
 QSpline3DSeries *ritual_ZN15QSpline3DSeriesC1EP17QScatterDataProxyP7QObject(
     QScatterDataProxy *dataProxy,
     QObject *parent) {
-  return new CuteQSpline3DSeries(dataProxy, parent);
+  auto *const made = new CuteQSpline3DSeries(dataProxy, parent);
+  cuteFollowProxy(made, dataProxy);
+  return made;
 }
 
 //  QSpline3DSeries::~QSpline3DSeries()

@@ -4,7 +4,9 @@ QMainWindow binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qmainwindow.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qmainwindow.h, Qt 6.12.0. Changes made here are lost, save
+#  'corner', 'setCorner', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -472,6 +474,7 @@ class QMainWindow(QWidget):
       'Qt.DockWidgetArea(number)' gives.
     """
     #  Qt::DockWidgetArea QMainWindow::corner(Qt::Corner corner) const
+    CuteMixin._refuseNameless(corner)
     return Qt.DockWidgetArea(self.uglySide.call(
         'ritual_ZNK11QMainWindow6cornerEN2Qt6CornerE', corner.value,
     ))
@@ -868,6 +871,7 @@ class QMainWindow(QWidget):
     """
     #  void QMainWindow::setCorner(Qt::Corner corner, Qt::DockWidgetArea
     #      area)
+    CuteMixin._refuseNameless(corner)
     self.uglySide.call(
         'ritual_ZN11QMainWindow9setCornerEN2Qt6CornerENS0_14DockWidgetAreaE',
         corner.value, area.value,

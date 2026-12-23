@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qquicktextdocument.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qquicktextdocument.h, Qt 6.12.0. Changes made here are lost,
+//  save what 'setTextDocument' does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtQuick/QtQuick>
+#include <QtCore/private/qobject_p.h>
+#include <QtGui/qtextdocument.h>
 #include <QtQuick/qquicktextdocument.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -307,6 +311,19 @@ void ritual_ZN18QQuickTextDocument15setTextDocumentEP13QTextDocument(
     QQuickTextDocument *self,
     QTextDocument *document) {
   self->setTextDocument(document);
+  //  By hand on 2026-12-23 (the ledger's P251): the TextEdit reads through
+  //  the address of a document that is gone. It gets an empty one of its own.
+  if (document)
+    QObject::connect(
+        document, &QObject::destroyed, self,
+        [self](const QObject *gone) {
+          //  One that goes itself has let go of what knows its document.
+          QObject *const editor = self->parent();
+          if (editor && !QObjectPrivate::get(editor)->isDeletingChildren &&
+              self->textDocument() == gone)
+            self->setTextDocument(new QTextDocument(editor));
+        },
+        Qt::DirectConnection);
 }
 
 //  void QQuickTextDocument::save()

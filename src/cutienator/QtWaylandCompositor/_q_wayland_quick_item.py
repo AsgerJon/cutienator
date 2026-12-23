@@ -169,6 +169,9 @@ class QWaylandQuickItem(QQuickItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaylandQuickItem'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('surface',)
   #  The signals Qt declares in QWaylandQuickItem, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (

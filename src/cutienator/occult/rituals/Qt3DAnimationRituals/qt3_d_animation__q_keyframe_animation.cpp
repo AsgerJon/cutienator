@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/qkeyframeanimation.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save what 'setTarget', 'setKeyframes' and 'addKeyframe' do after
+//  Qt's own, written by hand on 2026-12-23, and the look at some properties
+//  ('cuteChecked'), written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qkeyframeanimation.h>
 #include <QtCore/qstring.h>
 #if QT_CONFIG(easingcurve)
@@ -10,6 +13,18 @@
 #include <Qt3DCore/Qt3DCore>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  By hand on 2026-12-23 (the ledger's P251): Qt reads through the address of
+//  a keyframe that is gone. With one less than it has positions, an animation
+//  leaves its target as it is.
+static void cuteFollowKeyframe(Qt3DAnimation::QKeyframeAnimation *self,
+                               Qt3DCore::QTransform *keyframe) {
+  if (keyframe)
+    QObject::connect(
+        keyframe, &QObject::destroyed, self,
+        [self, keyframe] { self->removeKeyframe(keyframe); },
+        Qt::DirectConnection);
+}
 
 //  A Qt3DAnimation::QKeyframeAnimation that Python can take functions over in. Every Qt3DAnimation::QKeyframeAnimation
 //  Python makes is one. Each function below asks the Python
@@ -186,6 +201,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : Qt3DAnimation::QKeyframeAnimation::metaObject();
@@ -211,6 +232,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -326,6 +361,8 @@ void ritual_ZN13Qt3DAnimation18QKeyframeAnimation12setKeyframesERK5QListIPN8Qt3D
     Qt3DAnimation::QKeyframeAnimation *self,
     const QList<Qt3DCore::QTransform *> *keyframes) {
   self->setKeyframes(*keyframes);
+  for (Qt3DCore::QTransform *const keyframe : *keyframes)
+    cuteFollowKeyframe(self, keyframe);
 }
 
 //  void Qt3DAnimation::QKeyframeAnimation::addKeyframe(Qt3DCore::QTransform
@@ -335,6 +372,7 @@ void ritual_ZN13Qt3DAnimation18QKeyframeAnimation11addKeyframeEPN8Qt3DCore10QTra
     Qt3DAnimation::QKeyframeAnimation *self,
     Qt3DCore::QTransform *keyframe) {
   self->addKeyframe(keyframe);
+  cuteFollowKeyframe(self, keyframe);
 }
 
 //  void
@@ -363,6 +401,16 @@ void ritual_ZN13Qt3DAnimation18QKeyframeAnimation9setTargetEPN8Qt3DCore10QTransf
     Qt3DAnimation::QKeyframeAnimation *self,
     Qt3DCore::QTransform *target) {
   self->setTarget(target);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt reads through the
+  //  address of a target that is gone.
+  if (target)
+    QObject::connect(
+        target, &QObject::destroyed, self,
+        [self, target] {
+          if (self->target() == target)
+            self->setTarget(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  void Qt3DAnimation::QKeyframeAnimation::setEasing(const QEasingCurve

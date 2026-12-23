@@ -6,7 +6,8 @@ Qt3DExtras::QCuboidMesh binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DExtras/qcuboidmesh.h, Qt 6.12.0. Changes made here are lost, save
 #  'setYZMeshResolution', 'setXZMeshResolution', 'setXYMeshResolution',
-#  '__ugly_class__', written by hand on 2026-12-23, and kept by hand; see
+#  '__ugly_class__', written by hand on 2026-12-23, and '__checked_reads__',
+#  '__checked_writes__', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -144,6 +145,10 @@ class QCuboidMesh(Qt3DRender.QGeometryRenderer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QCuboidMesh'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('*',)
+  __checked_writes__ = ('*',)
   #  Its functions read through the parts it was made with: what stands for
   #  one looks whether they are there; see 'ShapeUgly'.
   __ugly_class__ = ShapeUgly

@@ -7,8 +7,9 @@ QAreaSeries binding of the Qt C++
 #  QtGraphs/qareaseries.h, Qt 6.12.0. Changes made here are lost, save
 #  'gradient', 'selectedGradient', 'setGradient', 'setSelectedGradient',
 #  'gradientChanged', 'selectedGradientChanged', written by hand on
-#  2026-12-16, with 'setUpperSeries' and 'setLowerSeries', and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  2026-12-16, with 'setUpperSeries' and 'setLowerSeries', and
+#  '__checked_writes__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -155,6 +156,14 @@ class QAreaSeries(QAbstractSeries):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAreaSeries'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = (
+      'upperSeries', 'lowerSeries', 'gradient', 'selectedGradient',
+  )
+  __checked_writes__ = (
+      'upperSeries', 'lowerSeries', 'gradient', 'selectedGradient',
+  )
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
   #  The signals Qt declares in QAreaSeries, by name; 'MetaCute' makes each a

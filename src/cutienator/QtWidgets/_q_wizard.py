@@ -6,7 +6,8 @@ QWizard binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qwizard.h, Qt 6.12.0. Changes made here are lost, save
 #  '_refuseCount', 'pixmap', 'setPixmap', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_refuseCount', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -200,6 +201,7 @@ class QWizard(QDialog):
     ValueError
       It is that.
     """
+    CuteMixin._refuseNameless(which)
     if which.value == QWizard.WizardPixmap.NPixmaps.value:
       infoSpec = """'NPixmaps' is no pixmap: it says how many there
       are, and Qt would read past the last one."""

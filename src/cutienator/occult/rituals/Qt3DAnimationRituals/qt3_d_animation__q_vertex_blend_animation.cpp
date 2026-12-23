@@ -1,8 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/qvertexblendanimation.h, Qt 6.12.0. Changes made here are
 //  lost, save the constructor of the Cute++ class with 'cuteIsReady',
-//  'cuteBase' and 'cuteTarget', written by hand on 2026-12-23, and kept by
-//  hand; see bin/dev_tooling/by_hand.txt.
+//  'cuteBase' and 'cuteTarget', written by hand on 2026-12-23, and the look
+//  at some properties ('cuteChecked'), written by hand on 2026-12-23, and
+//  what 'setTarget' and the functions for morph targets do beside Qt's own,
+//  written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qvertexblendanimation.h>
 #include <QtCore/qstring.h>
 #include <QtCore/QList>
@@ -11,6 +14,40 @@
 #include <QtCore/qpointer.h>
 #include <cmath>
 #include <cstring>
+#include <QtCore/private/qobject_p.h>
+#include <Qt3DAnimation/private/qvertexblendanimation_p.h>
+#include <Qt3DAnimation/qmorphtarget.h>
+#include <Qt3DCore/qattribute.h>
+#include <Qt3DCore/qgeometry.h>
+#include <Qt3DRender/qgeometryrenderer.h>
+
+//  By hand on 2026-12-23 (the ledger's P251): Qt reads through the address of
+//  a morph target that is gone, and through that of one it was asked to
+//  remove, whose attributes it still means to take out of the geometry.
+static void cuteLeaveMorphTarget(Qt3DAnimation::QVertexBlendAnimation *self,
+                                 Qt3DAnimation::QMorphTarget *target) {
+  auto *const own = static_cast<Qt3DAnimation::QVertexBlendAnimationPrivate *>(
+      QObjectPrivate::get(self));
+  if (own->m_currentBase == target || own->m_currentTarget == target) {
+    if (own->m_target && own->m_target->geometry()) {
+      const auto attributes = target->attributeList();
+      for (Qt3DCore::QAttribute *const attribute : attributes)
+        own->m_target->geometry()->removeAttribute(attribute);
+    }
+    own->m_currentBase = nullptr;
+    own->m_currentTarget = nullptr;
+  }
+  self->removeMorphTarget(target);
+}
+
+static void cuteFollowMorphTarget(Qt3DAnimation::QVertexBlendAnimation *self,
+                                  Qt3DAnimation::QMorphTarget *target) {
+  if (target)
+    QObject::connect(
+        target, &QObject::destroyed, self,
+        [self, target] { cuteLeaveMorphTarget(self, target); },
+        Qt::DirectConnection);
+}
 #include <limits>
 
 //  A Qt3DAnimation::QVertexBlendAnimation that Python can take functions over in. Every Qt3DAnimation::QVertexBlendAnimation
@@ -261,6 +298,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : Qt3DAnimation::QVertexBlendAnimation::metaObject();
@@ -286,6 +329,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -382,7 +439,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13Qt3DAnimation21QVertexBlendAnimation15setMorphTargetsERK5QListIPNS_12QMorphTargetEE(
     Qt3DAnimation::QVertexBlendAnimation *self,
     const QList<Qt3DAnimation::QMorphTarget *> *targets) {
+  const auto before = self->morphTargetList();
+  for (Qt3DAnimation::QMorphTarget *const target : before)
+    if (!targets->contains(target))
+      cuteLeaveMorphTarget(self, target);
   self->setMorphTargets(*targets);
+  for (Qt3DAnimation::QMorphTarget *const target : *targets)
+    cuteFollowMorphTarget(self, target);
 }
 
 //  void Qt3DAnimation::QVertexBlendAnimation::addMorphTarget(Qt3DAnimation::
@@ -392,6 +455,7 @@ void ritual_ZN13Qt3DAnimation21QVertexBlendAnimation14addMorphTargetEPNS_12QMorp
     Qt3DAnimation::QVertexBlendAnimation *self,
     Qt3DAnimation::QMorphTarget *target) {
   self->addMorphTarget(target);
+  cuteFollowMorphTarget(self, target);
 }
 
 //  void Qt3DAnimation::QVertexBlendAnimation::removeMorphTarget(Qt3DAnimatio
@@ -400,7 +464,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13Qt3DAnimation21QVertexBlendAnimation17removeMorphTargetEPNS_12QMorphTargetE(
     Qt3DAnimation::QVertexBlendAnimation *self,
     Qt3DAnimation::QMorphTarget *target) {
-  self->removeMorphTarget(target);
+  cuteLeaveMorphTarget(self, target);
 }
 
 //  QList<Qt3DAnimation::QMorphTarget *>
@@ -427,6 +491,16 @@ void ritual_ZN13Qt3DAnimation21QVertexBlendAnimation9setTargetEPN10Qt3DRender17Q
     Qt3DAnimation::QVertexBlendAnimation *self,
     Qt3DRender::QGeometryRenderer *target) {
   self->setTarget(target);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt reads through the
+  //  address of a target that is gone.
+  if (target)
+    QObject::connect(
+        target, &QObject::destroyed, self,
+        [self, target] {
+          if (self->target() == target)
+            self->setTarget(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  void Qt3DAnimation::QVertexBlendAnimation::setTargetName(const QString

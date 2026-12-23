@@ -4,7 +4,9 @@ Qt3DRender::QShaderProgram binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qshaderprogram.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qshaderprogram.h, Qt 6.12.0. Changes made here are lost, save
+#  'setShaderCode', 'shaderCode', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -415,6 +417,7 @@ class QShaderProgram(Qt3DCore.QNode):
     """
     #  QByteArray Qt3DRender::QShaderProgram::shaderCode(ShaderType type)
     #      const
+    CuteMixin._refuseNameless(type)
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DRender14QShaderProgram10shaderCodeENS0_10ShaderTyp'
         'eE',
@@ -501,6 +504,7 @@ class QShaderProgram(Qt3DCore.QNode):
     """
     #  void Qt3DRender::QShaderProgram::setShaderCode(ShaderType type, const
     #      QByteArray &shaderCode)
+    CuteMixin._refuseNameless(type)
     self.uglySide.call(
         'ritual_ZN10Qt3DRender14QShaderProgram13setShaderCodeENS0_10ShaderT'
         'ypeERK10QByteArray',

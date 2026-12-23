@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPositioning/qgeoareamonitorsource.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save what 'setPositionInfoSource' does after Qt's own, written by
+//  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtPositioning/qgeoareamonitorsource.h>
 #include <QtCore/qstring.h>
 #include <QtPositioning/qgeoareamonitorinfo.h>
@@ -10,6 +11,33 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <functional>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qpointer.h>
+#include <QtPositioning/qgeopositioninfosource.h>
+
+//  By hand on 2026-12-23 (the ledger's P251): runs 'work' in the place of a
+//  removal a program asked for by 'deleteLater', where Qt removes the object
+//  itself as it is given another, and would remove one again that is gone.
+//  'work' has it removed.
+namespace {
+struct CuteInPlaceOfRemoval final : QObject {
+  std::function<bool()> work;
+
+  CuteInPlaceOfRemoval(QObject *watched, std::function<bool()> given)
+      : work(std::move(given)) {
+    //  Qt takes a filter of the same thread alone.
+    if (watched->thread() == thread())
+      watched->installEventFilter(this);
+    QObject::connect(watched, &QObject::destroyed, this,
+                     &QObject::deleteLater, Qt::DirectConnection);
+  }
+
+  bool eventFilter(QObject *, QEvent *event) override {
+    return event->type() == QEvent::DeferredDelete && work();
+  }
+};
+}  // namespace
 
 //  A QGeoAreaMonitorSource that Python can take functions over in. Every QGeoAreaMonitorSource
 //  Python makes is one. Each function below asks the Python
@@ -497,6 +525,13 @@ void ritual_ZN21QGeoAreaMonitorSource21setPositionInfoSourceEP22QGeoPositionInfo
     QGeoAreaMonitorSource *self,
     QGeoPositionInfoSource *source) {
   self->setPositionInfoSource(source);
+  if (source)
+    new CuteInPlaceOfRemoval(source, [monitor = QPointer(self), source] {
+      if (!monitor || monitor->positionInfoSource() != source)
+        return false;
+      monitor->setPositionInfoSource(nullptr);
+      return true;
+    });
 }
 
 //  QGeoPositionInfoSource *QGeoAreaMonitorSource::positionInfoSource() const

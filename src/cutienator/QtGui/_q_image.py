@@ -18,8 +18,9 @@ QImage binding of the Qt C++
 #  '_dropPixels', written by hand on 2026-12-22, and '_refuseCount',
 #  'toPixelFormat', 'convertToFormat_inplace', 'convertedToColorSpace',
 #  'colorTransformed', 'convertToColorSpace', 'applyColorTransform',
-#  '__init__', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-23, and '_refuseCount', written by
+#  hand on 2026-12-23, and 'convertToFormat_helper', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -225,6 +226,7 @@ class QImage(QPaintDevice):
     ValueError
       It is that.
     """
+    CuteMixin._refuseNameless(format)
     if format.value == QImage.Format.NImageFormats.value:
       infoSpec = """'NImageFormats' is no format: it says how many there
       are, and Qt would read past the last one."""
@@ -2065,6 +2067,7 @@ class QImage(QPaintDevice):
     """
     #  QImage QImage::convertToFormat_helper(Format format,
     #      Qt::ImageConversionFlags flags) const
+    CuteMixin._refuseNameless(format)
     address = self.uglySide.call(
         'ritual_ZNK6QImage22convertToFormat_helperENS_6FormatE6QFlagsIN2Qt1'
         '9ImageConversionFlagEE',

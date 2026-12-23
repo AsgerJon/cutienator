@@ -3362,6 +3362,7 @@ class Signal(Object):
     'CuteMixin._createUglySide'."""
     for ritualName in ('ritual_cute_set_slot_call',
                        'ritual_cute_set_property_call',
+                       'ritual_cute_set_checked_call',
                        'ritual_cute_set_python_drop',
                        'ritual_cute_set_python_equals'):
       Rituals.callFrom('QtCore', ritualName, None)

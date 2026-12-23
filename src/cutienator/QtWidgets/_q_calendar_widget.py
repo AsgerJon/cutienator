@@ -4,7 +4,11 @@ QCalendarWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qcalendarwidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qcalendarwidget.h, Qt 6.12.0. Changes made here are lost, save
+#  '__checked_writes__', written by hand on 2026-12-23, and
+#  'setFirstDayOfWeek', 'weekdayTextFormat', written by hand on 2026-12-23,
+#  and 'setWeekdayTextFormat', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -191,6 +195,9 @@ class QCalendarWidget(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCalendarWidget'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('firstDayOfWeek',)
   #  The signals Qt declares in QCalendarWidget, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (
@@ -528,6 +535,7 @@ class QCalendarWidget(QWidget):
     """
     #  QTextCharFormat QCalendarWidget::weekdayTextFormat(Qt::DayOfWeek
     #      dayOfWeek) const
+    CuteMixin._refuseNameless(dayOfWeek)
     address = self.uglySide.call(
         'ritual_ZNK15QCalendarWidget17weekdayTextFormatEN2Qt9DayOfWeekE',
         dayOfWeek.value,
@@ -671,6 +679,7 @@ class QCalendarWidget(QWidget):
       Passed on as its number.
     """
     #  void QCalendarWidget::setFirstDayOfWeek(Qt::DayOfWeek dayOfWeek)
+    CuteMixin._refuseNameless(dayOfWeek)
     self.uglySide.call(
         'ritual_ZN15QCalendarWidget17setFirstDayOfWeekEN2Qt9DayOfWeekE',
         dayOfWeek.value,
@@ -815,6 +824,7 @@ class QCalendarWidget(QWidget):
     """
     #  void QCalendarWidget::setWeekdayTextFormat(Qt::DayOfWeek dayOfWeek,
     #      const QTextCharFormat &format)
+    CuteMixin._refuseNameless(dayOfWeek)
     self.uglySide.call(
         'ritual_ZN15QCalendarWidget20setWeekdayTextFormatEN2Qt9DayOfWeekERK'
         '15QTextCharFormat',

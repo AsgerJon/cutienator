@@ -219,7 +219,7 @@ class Ugly:
     and so of a QPainterStateGuard on that QPainter.
     """
     for other in removal['reads']:
-      if other.isGone():
+      if other.isGone() or other.isCutOff():
         return True
     for under in removal['under']:
       if Ugly._readsGone(under):
@@ -478,6 +478,9 @@ class Ugly:
   #  the object stands on, let go of once it is removed; under 'reads' the
   #  Uglies of the QObjects it reads, which Qt removes.
   __removal__ = None  # type: Optional[Dict[str, Any]]
+  #  The Uglies of the devices the C++ object, a QObject, goes on writing;
+  #  see 'readDevices'.
+  __devices_read__ = None  # type: Optional[List[Ugly]]
   #  Where the C++ QPointer watching the C++ object is, after 'watch'.
   __watcher_address__ = None  # type: Optional[int]
   #  Whether the C++ object is of a Cute++ class; see 'setOurs'.
@@ -558,10 +561,12 @@ class Ugly:
       info = infoSpec % hex(self.__cpp_address__)
       raise RuntimeError(' '.join(info.split()))
     removal = self.__removal__
-    if removal is not None and self._readsGone(removal):
-      infoSpec = """Qt has removed the object the C++ object at %s reads,
-      as the QWidget a QPainter paints on, so it is of no use any more.
-      A QPainter is let go of in time by 'end'."""
+    if (removal is not None and self._readsGone(removal)) or (
+        self.__devices_read__ is not None and self.isCutOff()):
+      infoSpec = """Qt has removed the object the C++ object at %s reads or
+      writes, as the QWidget a QPainter paints on, or the device of a
+      QTextStream, so it is of no use any more. A QPainter is let go of in
+      time by 'end'."""
       info = infoSpec % hex(self.__cpp_address__)
       raise RuntimeError(' '.join(info.split()))
     self._refuseEmptied()
@@ -1533,12 +1538,37 @@ class Ugly:
     that when it sees fit, and tells: from then on this one is neither
     used nor removed; see 'getAddress'. Until 'stepOff'.
 
-    Only for a C++ object Python owns, and a QObject Qt watches; does
+    Only for a C++ object Python owns, and a QObject Qt watches, or what
+    writes a device itself, as a QSvgGenerator, see 'readDevices'; does
     nothing for any other, where nobody can tell.
     """
-    if not self.isOwned() or not other.isWatched():
+    if not self.isOwned() or not (
+        other.isWatched() or other.__devices_read__):
       return
     self.__removal__['reads'].append(other)
+
+  def readDevices(self, *others: Ugly) -> None:
+    """
+    Tells this Ugly which QIODevices its C++ object goes on reading or
+    writing, in the place of those told of before, as a QTextStream does:
+    once Qt has removed one of them, with its parent or after 'deleteLater',
+    this one is neither used nor removed; see 'getAddress'. A QObject, as a
+    QPdfWriter, Qt removes all the same, and it can be asked to; see
+    'isCutOff'. Written by hand on 2026-12-23 (the ledger's P251).
+    """
+    watched = [other for other in others if other.isWatched()]
+    if self.isOwned():
+      self.__removal__['reads'] = watched
+    else:
+      self.__devices_read__ = watched
+
+  def isCutOff(self) -> bool:
+    """Says whether Qt has removed a device the C++ object, a QObject, goes
+    on writing; see 'readDevices'."""
+    for other in self.__devices_read__ or ():
+      if other.isGone():
+        return True
+    return False
 
   def stepOff(self) -> None:
     """

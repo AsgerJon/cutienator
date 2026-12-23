@@ -8,7 +8,9 @@ QOpenGLTexture binding of the Qt C++
 #  'levelOfDetailRange', 'minMagFilters', 'mipLevelRange', written by hand on
 #  2026-12-06, and 'setData', 'setCompressedData', '_cuteDataFits', written
 #  by hand on 2026-12-18, and '__ugly_class__', '__doc__', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and 'swizzleMask', written by hand on 2026-12-23, and
+#  'setSwizzleMask', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -922,6 +924,7 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     """
     #  SwizzleValue QOpenGLTexture::swizzleMask(SwizzleComponent component)
     #      const
+    CuteMixin._refuseNameless(component)
     return QOpenGLTexture.SwizzleValue(self.uglySide.call(
         'ritual_ZNK14QOpenGLTexture11swizzleMaskENS_16SwizzleComponentE',
         component.value,
@@ -2578,6 +2581,7 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpenGLTexture::setSwizzleMask(SwizzleComponent component,
     #      SwizzleValue value)
+    CuteMixin._refuseNameless(component)
     self.uglySide.call(
         'ritual_ZN14QOpenGLTexture14setSwizzleMaskENS_16SwizzleComponentENS'
         '_12SwizzleValueE',

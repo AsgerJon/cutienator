@@ -5,7 +5,8 @@ QLibraryInfo binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qlibraryinfo.h, Qt 6.12.0. Changes made here are lost, save
-#  'LibraryLocation', written by hand on 2026-12-17 and kept by hand; see
+#  'LibraryLocation', written by hand on 2026-12-17, and 'location', 'path',
+#  'paths', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -180,6 +181,7 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QLibraryInfo::path(LibraryPath p)
+    CuteMixin._refuseNameless(p)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN12QLibraryInfo4pathENS_11LibraryPathE', p.value,
     )
@@ -205,6 +207,7 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QLibraryInfo::paths(LibraryPath p)
+    CuteMixin._refuseNameless(p)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN12QLibraryInfo5pathsENS_11LibraryPathE', p.value,
     )
@@ -231,6 +234,7 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QLibraryInfo::location(LibraryLocation location)
+    CuteMixin._refuseNameless(location)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN12QLibraryInfo8locationENS_11LibraryPathE',
         location.value,

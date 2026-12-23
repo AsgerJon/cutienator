@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qhttpmultipart.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qhttpmultipart.h, Qt 6.12.0. Changes made here are lost, save
+//  what 'append' does after Qt's own, written by hand on 2026-12-23, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qtnetworkglobal.h>
 #if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
 #if QT_CONFIG(http)
@@ -8,6 +10,21 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/private/qobject_p.h>
+#include <QtNetwork/private/qhttpmultipart_p.h>
+
+//  Gives the device of a part, which Qt keeps to itself: only naming where it
+//  is here, where C++ asks for no access, gives it.
+namespace {
+QIODevice *cuteDeviceOf(const QHttpPart &part);
+template <auto Data>
+struct CutePartData {
+  friend QIODevice *cuteDeviceOf(const QHttpPart &part) {
+    return (part.*Data).constData()->bodyDevice;
+  }
+};
+template struct CutePartData<&QHttpPart::d>;
+}  // namespace
 
 //  A QHttpMultiPart that Python can take functions over in. Every QHttpMultiPart
 //  Python makes is one. Each function below asks the Python
@@ -284,6 +301,19 @@ void ritual_ZN14QHttpMultiPart6appendERK9QHttpPart(
     QHttpMultiPart *self,
     const QHttpPart *httpPart) {
   self->append(*httpPart);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt reads the part through the
+  //  address of its device, also where that is gone. It is empty then.
+  if (QIODevice *const device = cuteDeviceOf(*httpPart))
+    QObject::connect(
+        device, &QObject::destroyed, self,
+        [self, device] {
+          auto *const own =
+              static_cast<QHttpMultiPartPrivate *>(QObjectPrivate::get(self));
+          for (QHttpPart &part : own->parts)
+            if (cuteDeviceOf(part) == device)
+              part.setBodyDevice(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  void QHttpMultiPart::setContentType(ContentType contentType)

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qdatawidgetmapper.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qdatawidgetmapper.h, Qt 6.12.0. Changes made here are lost,
+//  save what 'setItemDelegate' does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(datawidgetmapper)
 #if QT_CONFIG(datawidgetmapper)
@@ -9,6 +11,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtWidgets/qstyleditemdelegate.h>
 
 //  A QDataWidgetMapper that Python can take functions over in. Every QDataWidgetMapper
 //  Python makes is one. Each function below asks the Python
@@ -316,6 +319,17 @@ void ritual_ZN17QDataWidgetMapper15setItemDelegateEP21QAbstractItemDelegate(
     QDataWidgetMapper *self,
     QAbstractItemDelegate *delegate) {
   self->setItemDelegate(delegate);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt reads through the
+  //  address of a delegate that is gone. The mapper gets one as it was
+  //  made with.
+  if (delegate)
+    QObject::connect(
+        delegate, &QObject::destroyed, self,
+        [self, delegate] {
+          if (self->itemDelegate() == delegate)
+            self->setItemDelegate(new QStyledItemDelegate(self));
+        },
+        Qt::DirectConnection);
 }
 
 //  QAbstractItemDelegate *QDataWidgetMapper::itemDelegate() const

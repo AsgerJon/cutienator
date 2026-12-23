@@ -1,12 +1,29 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/qanimationcontroller.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save what 'setAnimationGroups', 'addAnimationGroup' and 'setEntity'
+//  do after Qt's own, written by hand on 2026-12-23, and the look at some
+//  properties ('cuteChecked'), written by hand on 2026-12-23, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qanimationcontroller.h>
 #include <QtCore/qstring.h>
 #include <QtCore/QList>
 #include <Qt3DAnimation/Qt3DAnimation>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  Of the ritual file of QAnimationGroup.
+void cuteFollowAnimations(Qt3DAnimation::QAnimationGroup *self);
+
+//  By hand on 2026-12-23 (the ledger's P251): Qt reads through the address of
+//  a group that is gone. A second look at the same one does nothing.
+static void cuteFollowGroup(Qt3DAnimation::QAnimationController *self,
+                            Qt3DAnimation::QAnimationGroup *group) {
+  if (group)
+    QObject::connect(
+        group, &QObject::destroyed, self,
+        [self, group] { self->removeAnimationGroup(group); },
+        Qt::DirectConnection);
+}
 
 //  A Qt3DAnimation::QAnimationController that Python can take functions over in. Every Qt3DAnimation::QAnimationController
 //  Python makes is one. Each function below asks the Python
@@ -183,6 +200,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : Qt3DAnimation::QAnimationController::metaObject();
@@ -208,6 +231,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -326,6 +363,8 @@ void ritual_ZN13Qt3DAnimation20QAnimationController18setAnimationGroupsERK5QList
     Qt3DAnimation::QAnimationController *self,
     const QList<Qt3DAnimation::QAnimationGroup *> *animationGroups) {
   self->setAnimationGroups(*animationGroups);
+  for (Qt3DAnimation::QAnimationGroup *const group : *animationGroups)
+    cuteFollowGroup(self, group);
 }
 
 //  void Qt3DAnimation::QAnimationController::addAnimationGroup(Qt3DAnimation
@@ -335,6 +374,7 @@ void ritual_ZN13Qt3DAnimation20QAnimationController17addAnimationGroupEPNS_15QAn
     Qt3DAnimation::QAnimationController *self,
     Qt3DAnimation::QAnimationGroup *animationGroups) {
   self->addAnimationGroup(animationGroups);
+  cuteFollowGroup(self, animationGroups);
 }
 
 //  void Qt3DAnimation::QAnimationController::removeAnimationGroup(Qt3DAnimat
@@ -404,6 +444,19 @@ void ritual_ZN13Qt3DAnimation20QAnimationController9setEntityEPN8Qt3DCore7QEntit
     Qt3DAnimation::QAnimationController *self,
     Qt3DCore::QEntity *entity) {
   self->setEntity(entity);
+  const auto groups = self->animationGroupList();
+  for (Qt3DAnimation::QAnimationGroup *const group : groups) {
+    cuteFollowGroup(self, group);
+    cuteFollowAnimations(group);
+  }
+  if (entity)
+    QObject::connect(
+        entity, &QObject::destroyed, self,
+        [self, entity] {
+          if (self->entity() == entity)
+            self->setEntity(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  void Qt3DAnimation::QAnimationController::setRecursive(bool recursive)

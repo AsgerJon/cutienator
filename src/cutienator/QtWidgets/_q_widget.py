@@ -11,6 +11,7 @@ QWidget binding of the Qt C++
 #  '_triggering', 'setTabOrder', written by hand on 2026-12-17, and
 #  '_createUglySide', written by hand on 2026-12-22, and 'setParent', written
 #  by hand on 2026-12-23, and 'setBackgroundRole', 'setForegroundRole',
+#  written by hand on 2026-12-23, and 'setAttribute', 'testAttribute',
 #  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
@@ -2614,6 +2615,7 @@ class QWidget(QObject, QPaintDevice):
       Passed on as its number.
     """
     #  bool QWidget::testAttribute(Qt::WidgetAttribute a0) const
+    CuteMixin._refuseNameless(attribute)
     return self.uglySide.call(
         'ritual_ZNK7QWidget13testAttributeEN2Qt15WidgetAttributeE',
         attribute.value,
@@ -4228,6 +4230,7 @@ class QWidget(QObject, QPaintDevice):
       Passed on as it is. May be left out, as in Qt: it is then True.
     """
     #  void QWidget::setAttribute(Qt::WidgetAttribute a0, bool on)
+    CuteMixin._refuseNameless(attribute)
     self.uglySide.call(
         'ritual_ZN7QWidget12setAttributeEN2Qt15WidgetAttributeEb',
         attribute.value, on,

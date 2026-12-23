@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtPdf/qpdfsearchmodel.h, Qt 6.12.0. Changes made here are lost.
+//  QtPdf/qpdfsearchmodel.h, Qt 6.12.0. Changes made here are lost, save what
+//  'setDocument' does after Qt's own, written by hand on 2026-12-23, and the
+//  look at some properties ('cuteChecked'), written by hand on 2026-12-23,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtPdf/qpdfsearchmodel.h>
 #include <QtCore/qstring.h>
@@ -14,6 +17,7 @@
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+#include <QtPdf/qpdfdocument.h>
 
 //  Only a class built on QPdfSearchModel may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1021,6 +1025,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : QPdfSearchModel::metaObject();
@@ -1046,6 +1056,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -1194,6 +1218,16 @@ void ritual_ZN15QPdfSearchModel11setDocumentEP12QPdfDocument(
     QPdfSearchModel *self,
     QPdfDocument *document) {
   self->setDocument(document);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt reads through the
+  //  address of a document that is gone.
+  if (document)
+    QObject::connect(
+        document, &QObject::destroyed, self,
+        [self, document] {
+          if (self->document() == document)
+            self->setDocument(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  void QPdfSearchModel::documentChanged()

@@ -4,7 +4,10 @@ QPageSize binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpagesize.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qpagesize.h, Qt 6.12.0. Changes made here are lost, save 'key',
+#  'name', 'windowsId', 'definitionSize', 'definitionUnits', 'size',
+#  'sizePoints', 'sizePixels', '__init__', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -336,6 +339,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QPageSize::key(PageSizeId pageSizeId)
+    CuteMixin._refuseNameless(pageSizeId)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSize3keyENS_10PageSizeIdE',
         pageSizeId.value,
@@ -387,6 +391,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QPageSize::name(PageSizeId pageSizeId)
+    CuteMixin._refuseNameless(pageSizeId)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSize4nameENS_10PageSizeIdE',
         pageSizeId.value,
@@ -573,6 +578,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  int QPageSize::windowsId(PageSizeId pageSizeId)
+    CuteMixin._refuseNameless(pageSizeId)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSize9windowsIdENS_10PageSizeIdE',
         pageSizeId.value,
@@ -626,6 +632,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
     #  QSizeF QPageSize::definitionSize(PageSizeId pageSizeId)
+    CuteMixin._refuseNameless(pageSizeId)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSize14definitionSizeENS_10PageSizeIdE',
         pageSizeId.value,
@@ -684,6 +691,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'Unit(number)' gives.
     """
     #  Unit QPageSize::definitionUnits(PageSizeId pageSizeId)
+    CuteMixin._refuseNameless(pageSizeId)
     return QPageSize.Unit(Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSize15definitionUnitsENS_10PageSizeIdE',
         pageSizeId.value,
@@ -749,6 +757,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       A new cute QSizeF around the copy Qt gave back. Python owns it.
     """
     #  QSizeF QPageSize::size(PageSizeId pageSizeId, Unit units)
+    CuteMixin._refuseNameless(pageSizeId)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSize4sizeENS_10PageSizeIdENS_4UnitE',
         pageSizeId.value, units.value,
@@ -804,6 +813,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize QPageSize::sizePoints(PageSizeId pageSizeId)
+    CuteMixin._refuseNameless(pageSizeId)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSize10sizePointsENS_10PageSizeIdE',
         pageSizeId.value,
@@ -871,6 +881,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize QPageSize::sizePixels(PageSizeId pageSizeId, int resolution)
+    CuteMixin._refuseNameless(pageSizeId)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSize10sizePixelsENS_10PageSizeIdEi',
         pageSizeId.value, resolution,
@@ -1070,6 +1081,7 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  QPageSize::QPageSize(PageSizeId pageSizeId)
+    CuteMixin._refuseNameless(pageSizeId)
     self._noteCreation(QPageSize, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPageSizeC1ENS_10PageSizeIdE', pageSizeId.value,
     ))

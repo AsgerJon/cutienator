@@ -5,7 +5,8 @@ QBar3DSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qbar3dseries.h, Qt 6.12.0. Changes made here are lost, save
-#  'clearRow', written by hand on 2026-12-18 and kept by hand; see
+#  'clearRow', written by hand on 2026-12-18, and '__checked_writes__',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -174,6 +175,9 @@ class QBar3DSeries(QAbstract3DSeries):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBar3DSeries'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_writes__ = ('dataProxy',)
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
   #  The signals Qt declares in QBar3DSeries, by name; 'MetaCute' makes each

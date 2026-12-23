@@ -5,7 +5,9 @@
 //  'ritual_cute_placed_size_QSortFilterProxyModel' and
 //  'ritual_cute_place_QSortFilterProxyModel' added, for a class of Python
 //  that is a type of QML; and on 2026-12-23, 'CuteFilterEar' (P242). Kept as
-//  it is when RitualGenerator writes the file again.
+//  it is when RitualGenerator writes the file again. By hand too: what
+//  'setSourceModel' does after Qt's own, written by hand on 2026-12-23, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <new>
 #if QT_CONFIG(proxymodel) && QT_CONFIG(sortfilterproxymodel)
@@ -22,6 +24,10 @@
 #include <QtCore/qlist.h>
 #include <QtCore/qpointer.h>
 #include <cstring>
+
+//  Of the ritual file of QAbstractProxyModel.
+void cuteTellAsSourceGoes(QAbstractProxyModel *self,
+                          QAbstractItemModel *source);
 #include <typeinfo>
 #include <utility>
 #include <QtCore/QBindable>
@@ -861,6 +867,7 @@ public:
   void cuteSetSource(QAbstractItemModel *sourceModel) {
     cuteEar.listen(sourceModel);
     QSortFilterProxyModel::setSourceModel(sourceModel);
+    cuteTellAsSourceGoes(this, sourceModel);
     cuteEar.listenAfter();
   }
   CuteFilterEar cuteEar{this};
@@ -1869,6 +1876,9 @@ void ritual_ZN21QSortFilterProxyModel14setSourceModelEP18QAbstractItemModel(
     QSortFilterProxyModel *self,
     QAbstractItemModel *sourceModel) {
   self->setSourceModel(sourceModel);
+  //  One Python made tells by itself.
+  if (!dynamic_cast<CuteQSortFilterProxyModel *>(self))
+    cuteTellAsSourceGoes(self, sourceModel);
   cuteFilterRemade(self);
 }
 

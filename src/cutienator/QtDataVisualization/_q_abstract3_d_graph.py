@@ -5,8 +5,9 @@ QAbstract3DGraph binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qabstract3dgraph.h, Qt 6.12.0. Changes made here are
-#  lost, save '__ugly_class__', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save '__ugly_class__', written by hand on 2026-12-23, and
+#  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -239,6 +240,10 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstract3DGraph'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('*',)
+  __checked_writes__ = ('*',)
 
   #  What stands for one: it asks nothing of a graph that got no OpenGL. By
   #  hand on 2026-12-23 (the ledger's P230).

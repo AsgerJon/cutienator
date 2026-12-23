@@ -7,7 +7,8 @@ QWaveDecoder binding of the Qt C++
 #  QtMultimedia/qwavedecoder.h, Qt 6.12.0. Changes made here are lost, save
 #  'setIODevice', '__init__', written by hand on 2026-12-15, and 'readData',
 #  written by hand on 2026-12-18, and 'readData', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and '__lost_without_device__', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -151,6 +152,8 @@ class QWaveDecoder(QIODevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWaveDecoder'
+  #  It uses its device for as long as it lives; see '_holdDevice'.
+  __lost_without_device__ = True
   #  The signals Qt declares in QWaveDecoder, by name; 'MetaCute' makes each
   #  a 'Signal'.
   __qt_signals__ = ('formatKnown', 'parsingError')

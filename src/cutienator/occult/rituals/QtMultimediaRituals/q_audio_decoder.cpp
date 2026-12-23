@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtMultimedia/qaudiodecoder.h, Qt 6.12.0. Changes made here are lost.
+//  QtMultimedia/qaudiodecoder.h, Qt 6.12.0. Changes made here are lost, save
+//  what 'setSourceDevice' does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtMultimedia/qaudiodecoder.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -7,6 +9,42 @@
 #include <QtMultimedia/qaudiobuffer.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <functional>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qpointer.h>
+#include <QtCore/qiodevice.h>
+
+//  By hand on 2026-12-23 (the ledger's P251): runs 'work' before Qt removes
+//  an object a program asked to remove by 'deleteLater', until 'device' or
+//  'user' is gone, whichever goes first; this goes then too.
+namespace {
+struct CuteBeforeRemoval final : QObject {
+  std::function<void()> work;
+
+  CuteBeforeRemoval(QObject *watched, QObject *device, QObject *user,
+                    std::function<void()> given)
+      : work(std::move(given)) {
+    //  Qt takes a filter of the same thread alone.
+    if (watched->thread() == thread())
+      watched->installEventFilter(this);
+    for (QObject *const end : {device, user})
+      QObject::connect(
+          end, &QObject::destroyed, this,
+          [this] {
+            work = nullptr;
+            deleteLater();
+          },
+          Qt::DirectConnection);
+  }
+
+  bool eventFilter(QObject *, QEvent *event) override {
+    if (event->type() == QEvent::DeferredDelete)
+      if (const auto now = work)
+        now();
+    return false;
+  }
+};
+}  // namespace
 
 //  A QAudioDecoder that Python can take functions over in. Every QAudioDecoder
 //  Python makes is one. Each function below asks the Python
@@ -308,6 +346,22 @@ void ritual_ZN13QAudioDecoder15setSourceDeviceEP9QIODevice(
     QAudioDecoder *self,
     QIODevice *device) {
   self->setSourceDevice(device);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt reads through the address
+  //  of a device that is gone, on a thread of its own: it is stopped before
+  //  a removal the program asks of the device or of what that is in, and at
+  //  the latest as that is gone.
+  if (device) {
+    const auto leave = [self, device] {
+      if (self->sourceDevice() != device)
+        return;
+      self->stop();
+      self->setSourceDevice(nullptr);
+    };
+    QObject::connect(device, &QObject::destroyed, self, leave,
+                     Qt::DirectConnection);
+    for (QObject *above = device; above; above = above->parent())
+      new CuteBeforeRemoval(above, device, self, leave);
+  }
 }
 
 //  QAudioFormat QAudioDecoder::audioFormat() const

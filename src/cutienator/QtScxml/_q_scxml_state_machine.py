@@ -11,8 +11,9 @@ QScxmlStateMachine binding of the Qt C++
 #  written by hand on 2026-12-06, and 'fromData', written by hand on
 #  2026-12-15, and 'connectToState', 'connectToEvent', written by hand on
 #  2026-12-17, and '_needTable', 'name', 'stateNames', 'setRunning',
-#  'setTableData' and 'start', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setTableData' and 'start', written by hand on 2026-12-23, and
+#  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -255,6 +256,10 @@ class QScxmlStateMachine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlStateMachine'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('name',)
+  __checked_writes__ = ('running', 'tableData')
   #  The signals Qt declares in QScxmlStateMachine, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (

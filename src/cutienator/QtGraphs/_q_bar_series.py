@@ -6,7 +6,8 @@ QBarSeries binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qbarseries.h, Qt 6.12.0. Changes made here are lost, save
 #  'insert', written by hand on 2026-12-16, and 'replace', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and '__checked_reads__', '__checked_writes__', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -178,6 +179,10 @@ class QBarSeries(QAbstractSeries):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBarSeries'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('barDelegate',)
+  __checked_writes__ = ('barDelegate',)
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
   #  The signals Qt declares in QBarSeries, by name; 'MetaCute' makes each a

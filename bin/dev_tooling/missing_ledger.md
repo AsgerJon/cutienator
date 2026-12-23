@@ -1301,6 +1301,64 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P252. Found and mended 2026-12-23, by hand: a member without a name.
+  'Qt.DayOfWeek(300)' makes one, and so does a slip as 'Qt.DayOfWeek(day %
+  7)'; where Qt looks into a table by its number, it read past the end. A
+  walk handed three such numbers to every function that takes a member:
+  27,058 calls, 418 of which ended the program, in about 45 functions; a
+  search in Qt's source found those that read past an end in silence, and
+  490 more tries those that do it later, as something is drawn or written.
+  - 'CuteMixin._refuseNameless' raises ValueError in 93 functions of 36
+    classes, those among them that refused the member that says how many there
+    are (P247): brushes, palettes, colour spaces, regions, gradients, icons
+    of a theme, writing systems, page sizes, the headers of QHttpHeaders, the
+    days of a QCalendarWidget, 'setAttribute' and the corners of a window.
+    Where Qt looks first, or takes numbers of the program, as
+    'QEvent.Type(1001)', nothing is refused.
+  - A QPaintEngine of a program that writes no 'drawPolygon', or one that
+    raises, went round without an end, as each of Qt's two calls the other:
+    a warning now, and what is raised is raised.
+- P251. Found and mended 2026-12-23, by hand: an object Qt holds by its bare
+  address goes, by 'deleteLater' or with its parent, and the program goes on.
+  P245 found what a plain call reads so; this is what only a use finds. A
+  search in Qt's source gave 322 functions and constructors that keep an
+  address; of 120 ways tried, as a program would do it, 58 ended the program.
+  - Qt3D: what an animation moves, its keyframes and morph targets, the
+    animations of a QAnimationGroup, the groups and the entity of a
+    QAnimationController. To remove an entity that is animated was enough.
+    'QAnimationGroup.removeAnimation' removes it, which Qt's own does not.
+  - A device: a stream, a reader or a writer whose QFile or socket went says
+    so (RuntimeError, 'Ugly.readDevices'), as a QPainter does since P223; a
+    QMovie, a QMediaPlayer, a QAudioDecoder, the sources of NMEA sentences and
+    the parts of an upload let go of it.
+  - A QStateMachine: animations, senders of signals, error and initial
+    states, and the very state it is in.
+  - The parts of a QProgressDialog, the delegate of a QDataWidgetMapper, the
+    widget a QTextDocument measures by, the shared renderer of SVG items, the
+    document of the models of QtPdf, the component of a QQuickView, the data,
+    the formatter, the camera and the light of the 3D graphs, the document of
+    a TextEdit in QML (OPEN in P247).
+  - The source model of a proxy: Qt forgets its rows and tells no view, which
+    drew by indexes into what was gone ('cuteTellAsSourceGoes'). What plays
+    in a QAudioEngine goes before it, as each uses it in its own removal.
+- P250. Found and mended 2026-12-23, by hand: a property by its name went past
+  the class file (OPEN in P247). 'mesh.setProperty("rings", 0)', a
+  QMetaProperty, a QPropertyAnimation and 'mesh.rings = 0' in QML end in the
+  'qt_metacall' of the object, whose Cute++ class hands those a class names
+  ('__checked_reads__', '__checked_writes__') to 'CheckedProperties': the
+  function of the cute class reads or writes it, and what it raises comes out
+  where the program called, or out of 'app.exec()'. 77 classes name some.
+  - A walk read, wrote, reset and animated each property of 900 classes by its
+    name: 48,245 tries. Before, 'QSvgRenderer().property("currentFrame")' and
+    'QCamera().setProperty("focusDistance", 1.0)' ended the program too: a
+    list of what an object has was enough.
+  - Mends that live in the ritual of a setter, as that of 'setDocument' of a
+    QTextEdit (P245), hold for the name too.
+  - 'QWaylandCompositor.setDefaultOutput' gives an output with no compositor
+    this one first: Qt went on using it after its end.
+  OPEN: QML writes the first values of an object it makes itself, and reads
+  every property, past 'qt_metacall': 'MyMesh { rings: 0 }' of a class of the
+  program ends it, as in C++. An animation of an object Qt made.
 - P249. Found and mended 2026-12-23, by hand: 'QJsonValue([1, 2])' and
   'QCborValue({...})' raised 'IllegalInstantiation' in a program that names no
   QJsonArray, no QCborArray: the function made one of a class that nobody had
@@ -1390,10 +1448,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     'self.engine()' it met what a class of the program had put there, as
     'self.engine = engine'. A third reader found it; 118 places, some of
     P232 to P246 among them.
-  OPEN: the classes of QtHttpServer, QtGrpc and QtBluetooth, deferred. What a
-  property is by its name goes past the class file: 'mesh.setProperty("rings",
-  0)', 'bars.property("barThickness")' before 'setWidget', a QPropertyAnimation
-  and QML. A QTextDocument of a TextEdit in QML that is removed.
+  OPEN: the classes of QtHttpServer, QtGrpc and QtBluetooth, deferred. (A
+  property by its name is P250, the QTextDocument of a TextEdit in QML P251.)
 - P246. Found and mended 2026-12-23, by hand, by the walks of P244 and P245:
   17 calls that ended the program each by itself. 'QLCDNumber(0)',
   'QAudioEngine(0)', a QChart of the type 'ChartTypeUndefined',

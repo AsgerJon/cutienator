@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qabstracttextdocumentlayout.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save what 'setPaintDevice' does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qabstracttextdocumentlayout.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
@@ -11,6 +12,7 @@
 #include <QtGui/qtextlayout.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtGui/qpaintdevice.h>
 
 //  Only a class built on QAbstractTextDocumentLayout may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -562,6 +564,16 @@ void ritual_ZN27QAbstractTextDocumentLayout14setPaintDeviceEP12QPaintDevice(
     QAbstractTextDocumentLayout *self,
     QPaintDevice *device) {
   self->setPaintDevice(device);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt measures its fonts by the
+  //  address of a QWidget that is gone.
+  if (auto *const object = dynamic_cast<QObject *>(device))
+    QObject::connect(
+        object, &QObject::destroyed, self,
+        [self, device] {
+          if (self->paintDevice() == device)
+            self->setPaintDevice(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  QPaintDevice *QAbstractTextDocumentLayout::paintDevice() const

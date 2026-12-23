@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtStateMachine/qabstracttransition.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save what 'addAnimation' does after Qt's own, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtStateMachine/qabstracttransition.h>
 #include <QtCore/qstring.h>
@@ -9,6 +10,12 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+
+#if QT_CONFIG(animation)
+//  Of the ritual file of QStateMachine.
+void cuteForgetAnimation(QStateMachine *machine,
+                         QAbstractAnimation *animation);
+#endif  // QT_CONFIG(animation)
 #include <QtCore/qmetatype.h>
 #include <QtCore/QBindable>
 #include <QtStateMachine/QAbstractTransition>
@@ -389,6 +396,16 @@ void ritual_ZN19QAbstractTransition12addAnimationEP18QAbstractAnimation(
     QAbstractTransition *self,
     QAbstractAnimation *animation) {
   self->addAnimation(animation);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt runs an animation of a
+  //  transition through its address, also where it is gone.
+  if (animation)
+    QObject::connect(
+        animation, &QObject::destroyed, self,
+        [self, animation] {
+          self->removeAnimation(animation);
+          cuteForgetAnimation(self->machine(), animation);
+        },
+        Qt::DirectConnection);
 }
 #endif  // QT_CONFIG(animation)
 

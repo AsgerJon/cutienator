@@ -2,8 +2,11 @@
 //  Qt3DAnimation/qmorphinganimation.h, Qt 6.12.0. Changes made here are
 //  lost, save the constructor of the Cute++ class with 'cuteIsReady',
 //  'cuteRows' and 'cuteNames', and what the rituals of 'setMorphTargets' and
-//  'addMorphTarget' note there, written by hand on 2026-12-23, and kept by
-//  hand; see bin/dev_tooling/by_hand.txt.
+//  'addMorphTarget' note there, written by hand on 2026-12-23, and the look
+//  at some properties ('cuteChecked'), written by hand on 2026-12-23, and
+//  what 'setTarget' and the functions for morph targets do beside Qt's own,
+//  written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qmorphinganimation.h>
 #include <QtCore/qstring.h>
 #if QT_CONFIG(easingcurve)
@@ -13,6 +16,39 @@
 #include <Qt3DAnimation/Qt3DAnimation>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/private/qobject_p.h>
+#include <Qt3DAnimation/private/qmorphinganimation_p.h>
+#include <Qt3DAnimation/qmorphtarget.h>
+#include <Qt3DCore/qattribute.h>
+#include <Qt3DCore/qgeometry.h>
+#include <Qt3DRender/qgeometryrenderer.h>
+
+//  By hand on 2026-12-23 (the ledger's P251): Qt reads through the address of
+//  a morph target that is gone, and through that of one it was asked to
+//  remove, whose attributes it still means to take out of the geometry.
+static void cuteLeaveMorphTarget(Qt3DAnimation::QMorphingAnimation *self,
+                                 Qt3DAnimation::QMorphTarget *target) {
+  auto *const own = static_cast<Qt3DAnimation::QMorphingAnimationPrivate *>(
+      QObjectPrivate::get(self));
+  if (own->m_currentTarget == target) {
+    own->m_currentTarget = nullptr;
+    if (own->m_target && own->m_target->geometry()) {
+      const auto attributes = target->attributeList();
+      for (Qt3DCore::QAttribute *const attribute : attributes)
+        own->m_target->geometry()->removeAttribute(attribute);
+    }
+  }
+  self->removeMorphTarget(target);
+}
+
+static void cuteFollowMorphTarget(Qt3DAnimation::QMorphingAnimation *self,
+                                  Qt3DAnimation::QMorphTarget *target) {
+  if (target)
+    QObject::connect(
+        target, &QObject::destroyed, self,
+        [self, target] { cuteLeaveMorphTarget(self, target); },
+        Qt::DirectConnection);
+}
 
 //  A Qt3DAnimation::QMorphingAnimation that Python can take functions over in. Every Qt3DAnimation::QMorphingAnimation
 //  Python makes is one. Each function below asks the Python
@@ -263,6 +299,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : Qt3DAnimation::QMorphingAnimation::metaObject();
@@ -288,6 +330,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -396,7 +452,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13Qt3DAnimation18QMorphingAnimation15setMorphTargetsERK5QListIPNS_12QMorphTargetEE(
     Qt3DAnimation::QMorphingAnimation *self,
     const QVector<Qt3DAnimation::QMorphTarget *> *targets) {
+  const auto before = self->morphTargetList();
+  for (Qt3DAnimation::QMorphTarget *const target : before)
+    if (!targets->contains(target))
+      cuteLeaveMorphTarget(self, target);
   self->setMorphTargets(*targets);
+  for (Qt3DAnimation::QMorphTarget *const target : *targets)
+    cuteFollowMorphTarget(self, target);
   if (auto *cute = dynamic_cast<CuteQt3DAnimation_QMorphingAnimation *>(self))
     cute->cuteNames = targets->first()->attributeNames().size();
 }
@@ -411,6 +473,7 @@ void ritual_ZN13Qt3DAnimation18QMorphingAnimation14addMorphTargetEPNS_12QMorphTa
   if (cute && !cute->cuteNames && !self->morphTargetList().contains(target))
     cute->cuteNames = target->attributeNames().size();
   self->addMorphTarget(target);
+  cuteFollowMorphTarget(self, target);
 }
 
 //  void Qt3DAnimation::QMorphingAnimation::removeMorphTarget(Qt3DAnimation::
@@ -419,7 +482,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13Qt3DAnimation18QMorphingAnimation17removeMorphTargetEPNS_12QMorphTargetE(
     Qt3DAnimation::QMorphingAnimation *self,
     Qt3DAnimation::QMorphTarget *target) {
-  self->removeMorphTarget(target);
+  cuteLeaveMorphTarget(self, target);
 }
 
 //  void Qt3DAnimation::QMorphingAnimation::setWeights(int positionIndex,
@@ -465,6 +528,16 @@ void ritual_ZN13Qt3DAnimation18QMorphingAnimation9setTargetEPN10Qt3DRender17QGeo
     Qt3DAnimation::QMorphingAnimation *self,
     Qt3DRender::QGeometryRenderer *target) {
   self->setTarget(target);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt reads through the
+  //  address of a target that is gone.
+  if (target)
+    QObject::connect(
+        target, &QObject::destroyed, self,
+        [self, target] {
+          if (self->target() == target)
+            self->setTarget(nullptr);
+        },
+        Qt::DirectConnection);
 }
 
 //  void Qt3DAnimation::QMorphingAnimation::setTargetName(const QString name)

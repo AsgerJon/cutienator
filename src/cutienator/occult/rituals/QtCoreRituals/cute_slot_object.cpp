@@ -2,7 +2,8 @@
 //  function of Python, and the signals and slots a class of Python
 //  declares, for 'cute.Signal' and 'cute.Slot' (the slots on
 //  2026-12-03, the properties of 'cute.Property' on 2026-12-16, the
-//  enumerating classes on 2026-12-22). Kept as it is when the generator
+//  enumerating classes on 2026-12-22, the properties of Qt a cute class
+//  looks at first on 2026-12-23). Kept as it is when the generator
 //  runs again.
 //
 //  'CuteSlotFunctor' is a functor handed to Qt's public template
@@ -48,6 +49,7 @@
 #include <memory>
 #include <mutex>
 #include <utility>
+#include <vector>
 
 //  The function Python gives for a call: the key, and Qt's arguments.
 typedef void (*CuteSlotCall)(void *key, void **args);
@@ -616,6 +618,97 @@ bool ritual_cute_set_class_properties(
     return false;
   data->metaObject = CuteObjectMeta::of(meta);
   return true;
+}
+
+//  The properties of a class of Qt whose cute class looks before Qt reads or
+//  writes one, as QConeMesh, whose 'setRings' refuses 0 (by hand on
+//  2026-12-23, the ledger's P250). By the number a property has among all of
+//  the object: 1 to be asked before it is read, 2 before it is written. One
+//  for each class of Qt, kept as long as the program runs.
+struct CuteCheckedList {
+  std::vector<unsigned char> asked;
+};
+
+//  The function Python gives for them: the object, the list, the number of
+//  the property, what Qt asks for (1 its value, 2 to set it, 3 to reset it),
+//  and Qt's arguments. Gives whether the call is done with, so that Qt's own
+//  is left out.
+typedef int (*CuteCheckedCall)(QObject *object, const CuteCheckedList *list,
+                               int index, int asked, void **args);
+static std::atomic<CuteCheckedCall> cuteCheckedCall{nullptr};
+
+//  Sets that function; with none, as Python ends, a property that is asked
+//  for is neither read nor written any more.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_set_checked_call(void *call) {
+  cuteCheckedCall = reinterpret_cast<CuteCheckedCall>(call);
+}
+
+//  Makes such a list of the words Python worked out, one for each property
+//  the class has.
+extern "C" Q_DECL_EXPORT
+const CuteCheckedList *ritual_cute_checked_list(const char *words,
+                                                int count) {
+  return new CuteCheckedList{
+      std::vector<unsigned char>(words, words + count)};
+}
+
+//  Puts what the function of a cute class gave for a property where Qt asked
+//  for it, as the type the property has. Gives false where it cannot be one.
+//  No object leaves what Qt put there, none as well.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_checked_give(void **args, int typeId,
+                              const QVariant *given) {
+  const QMetaType type(typeId);
+  if (type == QMetaType::fromType<QVariant>()) {
+    *static_cast<QVariant *>(args[0]) = *given;
+    return true;
+  }
+  QVariant value = *given;
+  if (!value.isValid() || value.isNull())
+    return !value.isValid() || value.metaType() == type ||
+        type.flags().testFlag(QMetaType::IsPointer);
+  if (value.metaType() != type && !value.convert(type))
+    return false;
+  type.destruct(args[0]);
+  type.construct(args[0], value.constData());
+  return true;
+}
+
+//  Asks Python about a property before Qt reads, writes or resets it, for
+//  the Cute++ class of an object that was handed this function and the list
+//  of its class. Every way to a property by its name or number ends in the
+//  'qt_metacall' of the object: 'setProperty', a QMetaProperty, a
+//  QPropertyAnimation, and what QML assigns. Gives whether it is done with.
+static bool cuteCheckedProperty(QObject *object, const void *list,
+                                QMetaObject::Call kind, int index,
+                                void **args) {
+  int asked = 0;
+  if (kind == QMetaObject::ReadProperty)
+    asked = 1;
+  else if (kind == QMetaObject::WriteProperty)
+    asked = 2;
+  else if (kind == QMetaObject::ResetProperty)
+    asked = 3;
+  const auto *const checked = static_cast<const CuteCheckedList *>(list);
+  if (!asked || index < 0 || size_t(index) >= checked->asked.size() ||
+      !(checked->asked[size_t(index)] & (asked == 1 ? 1 : 2)))
+    return false;
+  const CuteCheckedCall call = cuteCheckedCall.load();
+  return !call || call(object, checked, index, asked, args);
+}
+
+//  Hands an object that function and the list of its class, by its
+//  'qt_metacall', as 'ritual_cute_set_class_meta' does (the index is two
+//  less). Gives false for an object whose Cute++ class takes none, and for
+//  one Qt made itself.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_check_properties(QObject *object,
+                                  const CuteCheckedList *list) {
+  void *argv[] = {reinterpret_cast<void *>(&cuteCheckedProperty),
+                  const_cast<CuteCheckedList *>(list)};
+  return object->qt_metacall(QMetaObject::CustomCall, -0x43757467,
+                             argv) == 1;
 }
 
 //  Emits the signal at a method index of the object's meta-object, with

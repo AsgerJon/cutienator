@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQuick/qquickview.h, Qt 6.12.0. Changes made here are lost.
+//  QtQuick/qquickview.h, Qt 6.12.0. Changes made here are lost, save what
+//  'setContent' does after Qt's own, written by hand on 2026-12-23, and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qquickview.h>
@@ -18,6 +20,9 @@
 #include <QtCore/qhash.h>
 #include <iterator>
 #include <cstring>
+#include <QtCore/private/qobject_p.h>
+#include <QtQuick/private/qquickview_p.h>
+#include <QtQml/qqmlcomponent.h>
 
 //  Only a class built on QQuickView may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -835,6 +840,18 @@ void ritual_ZN10QQuickView10setContentERK4QUrlP13QQmlComponentP7QObject(
     QQmlComponent *component,
     QObject *item) {
   self->setContent(*url, component, item);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt asks a component that is
+  //  gone how it does.
+  if (component)
+    QObject::connect(
+        component, &QObject::destroyed, self,
+        [self, component] {
+          auto *const own =
+              static_cast<QQuickViewPrivate *>(QObjectPrivate::get(self));
+          if (own->component == component)
+            own->component = nullptr;
+        },
+        Qt::DirectConnection);
 }
 
 //  void QQuickView::statusChanged(QQuickView::Status a0)

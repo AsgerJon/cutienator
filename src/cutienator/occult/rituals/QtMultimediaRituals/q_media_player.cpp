@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtMultimedia/qmediaplayer.h, Qt 6.12.0. Changes made here are lost.
+//  QtMultimedia/qmediaplayer.h, Qt 6.12.0. Changes made here are lost, save
+//  the look at some properties ('cuteChecked'), written by hand on
+//  2026-12-23, and what 'setSourceDevice' does after Qt's own, written by
+//  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtMultimedia/qmediaplayer.h>
 #include <QtCore/qstring.h>
 #include <QtMultimedia/qmediametadata.h>
@@ -9,6 +12,42 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <functional>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qpointer.h>
+#include <QtCore/qiodevice.h>
+
+//  By hand on 2026-12-23 (the ledger's P251): runs 'work' before Qt removes
+//  an object a program asked to remove by 'deleteLater', until 'device' or
+//  'user' is gone, whichever goes first; this goes then too.
+namespace {
+struct CuteBeforeRemoval final : QObject {
+  std::function<void()> work;
+
+  CuteBeforeRemoval(QObject *watched, QObject *device, QObject *user,
+                    std::function<void()> given)
+      : work(std::move(given)) {
+    //  Qt takes a filter of the same thread alone.
+    if (watched->thread() == thread())
+      watched->installEventFilter(this);
+    for (QObject *const end : {device, user})
+      QObject::connect(
+          end, &QObject::destroyed, this,
+          [this] {
+            work = nullptr;
+            deleteLater();
+          },
+          Qt::DirectConnection);
+  }
+
+  bool eventFilter(QObject *, QEvent *event) override {
+    if (event->type() == QEvent::DeferredDelete)
+      if (const auto now = work)
+        now();
+    return false;
+  }
+};
+}  // namespace
 
 //  A QMediaPlayer that Python can take functions over in. Every QMediaPlayer
 //  Python makes is one. Each function below asks the Python
@@ -185,6 +224,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-23 (the ledger's P250): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : QMediaPlayer::metaObject();
@@ -210,6 +255,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-23: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -585,6 +644,20 @@ void ritual_ZN12QMediaPlayer15setSourceDeviceEP9QIODeviceRK4QUrl(
     QIODevice *device,
     const QUrl *sourceUrl) {
   self->setSourceDevice(device, *sourceUrl);
+  //  By hand on 2026-12-23 (the ledger's P251): Qt reads through the address
+  //  of a device that is gone, on a thread of its own: it is stopped before
+  //  a removal the program asks of the device or of what that is in, and at
+  //  the latest as that is gone.
+  if (device) {
+    const auto leave = [self, device] {
+      if (self->sourceDevice() == device)
+        self->setSourceDevice(nullptr);
+    };
+    QObject::connect(device, &QObject::destroyed, self, leave,
+                     Qt::DirectConnection);
+    for (QObject *above = device; above; above = above->parent())
+      new CuteBeforeRemoval(above, device, self, leave);
+  }
 }
 
 //  void QMediaPlayer::setPitchCompensation(bool a0) const

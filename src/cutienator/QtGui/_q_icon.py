@@ -6,8 +6,8 @@ QIcon binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qicon.h,
 #  Qt 6.12.0. Changes made here are lost, save 'data_ptr', '__doc__', written
 #  by hand on 2026-12-12, and '_refuseCount', 'fromTheme', 'hasThemeIcon',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and '_refuseCount', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -296,6 +296,7 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     ValueError
       It is that.
     """
+    CuteMixin._refuseNameless(icon)
     if icon.value == QIcon.ThemeIcon.NThemeIcons.value:
       infoSpec = """'NThemeIcons' is no icon: it says how many there
       are, and Qt would read past the last one."""
