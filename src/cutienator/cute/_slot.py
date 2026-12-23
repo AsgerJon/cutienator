@@ -189,7 +189,9 @@ class Slot:
   def _evalHint(hint: Any, space: dict, where: str) -> Any:
     """
     Gives what a hint names, a hint not read yet read in 'space'; see
-    'hintText'.
+    'hintText'. One written in quotes in a file with 'from __future__ import
+    annotations' is text of a text, and is read twice (by hand on 2026-12-23,
+    the ledger's P254).
 
     Raises
     ------
@@ -197,15 +199,17 @@ class Slot:
     TypeError
       The hint cannot be read.
     """
-    text = Slot.hintText(hint)
-    if text is None:
-      return hint
-    try:
-      return eval(text, space)
-    except Exception as exception:
-      infoSpec = """The hint '%s' of %s cannot be read: %s"""
-      info = infoSpec % (text, where, exception)
-      raise TypeError(' '.join(info.split())) from exception
+    for _ in range(2):
+      text = Slot.hintText(hint)
+      if text is None:
+        break
+      try:
+        hint = eval(text, space)
+      except Exception as exception:
+        infoSpec = """The hint '%s' of %s cannot be read: %s"""
+        info = infoSpec % (text, where, exception)
+        raise TypeError(' '.join(info.split())) from exception
+    return hint
 
   @staticmethod
   def _findReturn(function: Callable, owner: type) -> Optional[Any]:

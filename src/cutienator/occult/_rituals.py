@@ -21,7 +21,8 @@ from worktoy.waitaminute import TypeException
 from . import AppGuard, HalfAddress, Linux, NoText, Summon, System
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
+  from typing import Any, Callable, Dict, FrozenSet, List, Optional
+  from typing import Set, Tuple
 
   Paths = Tuple[str, ...]
   Sigil = Tuple[str, ...]
@@ -315,6 +316,9 @@ class Rituals:
 
   #  The opened target file of each part, once opened.
   __opened_targets__ = dict()  # type: Dict[str, ctypes.CDLL]
+  #  What is told the name of each part as its target file was opened; see
+  #  'hearOpening'.
+  __opening_functions__ = []  # type: List[Callable[[str], None]]
   #  For each opened part, the rituals its sigil files list and its
   #  target file does not offer; see 'getMissing'.
   __missing_rituals__ = dict()  # type: Dict[str, FrozenSet[str]]
@@ -1285,6 +1289,20 @@ class Rituals:
     cls.__missing_rituals__[partName] = frozenset(missing)
     cls.__left_out_rituals__[partName] = cls.getLeftOut(partName)
     cls.__opened_targets__[partName] = opened
+    for function in (*cls.__opening_functions__,):
+      function(partName)
+
+  @classmethod
+  def hearOpening(cls, function: Callable[[str], None]) -> None:
+    """
+    Has a function told the name of each part of Qt as its target file was
+    opened, and now of each that is open: for what one part has to know of
+    another only where a program uses both (by hand on 2026-12-23, the
+    ledger's P253).
+    """
+    cls.__opening_functions__.append(function)
+    for partName in (*cls.__opened_targets__,):
+      function(partName)
 
   @classmethod
   def _getTextRituals(cls) -> Tuple[str, ...]:

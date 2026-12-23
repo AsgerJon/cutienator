@@ -396,7 +396,7 @@ class QQmlListProperty(CuteMixin, metaclass=MetaCute):
       from ..QtCore import QMetaType
       number = Rituals.callFrom(
           'QtQml', 'ritual_cute_python_list_type',
-          Signal._findClassList(element)[0])
+          Signal.findObjectType(element)[0])
       name = QMetaType(number).name()
 
     def give(args: int, address: int, owner: Any, field: str) -> None:

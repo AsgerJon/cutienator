@@ -1301,6 +1301,64 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P255. Found and mended 2026-12-23, by hand, on the way to P254: a class of a
+  program that is a type of QML had not all its class of Qt has. An item with
+  'activeFocusOnTab: true' was an error ("not available in Mine 1.0"), and
+  'item.mapToGlobal(0, 0)' no function: QML takes the version of the module for
+  that of QQuickItem, and hides what a later Qt added. In C++ the program names
+  the version of each class of Qt below its own, by 'qmlRegisterRevision', a
+  template that takes a class of C++. A class of a program offers all of it now
+  ('cuteOfferAll' of cute_python_types.cpp); Qt's own types stay as they are,
+  and a property of the program goes before one of Qt by the same name.
+- P254. Found and mended 2026-12-23, by hand, on the way to P253: a property
+  of a program that holds an object. It told Qt 'QObject*', whatever class it
+  names, so that 'Host { shoe.size: 12 }' in QML, a grouped property, was
+  refused ("Cannot assign to non-existent property"), and an object of any
+  class was put into it by 'host.setProperty' or by QML. PySide6 can do both;
+  its example of it stopped at a name of its own here, 'ListProperty', which
+  hid this. The stand-in for the examples has that name now, and the example
+  runs to its end.
+  - '@Property(QTimer)' tells 'QTimer*' now, and '@Property(Shoe)' of a class
+    of the program 'Shoe_1*', the number parting two classes of one name
+    ('Signal.findObjectType', 'ritual_cute_object_type'). The type tells the
+    method list of the class, which is all QML asks for that.
+    'qmlRegisterType' and 'QQmlListProperty[Shoe]' use the same.
+  - 'Host { shoe: Boot {} }' needs QML to know Shoe, where the program
+    registers Boot alone: each class a property of a registered class holds is
+    told to QML by itself, with no name ('PythonTypes._tellHeld',
+    'ritual_cute_qml_held_type'). PySide6 has the program write
+    '@QmlAnonymous' for it.
+  - An object of another class is refused where QML or 'setProperty' writes it:
+    'Host { shoe: Item {} }' is an error of the text, as in C++.
+  - A class whose property holds one of its own kind works ('def child(self)
+    -> 'Node''). Such a hint in quotes, in a file with 'from __future__ import
+    annotations', raised TypeError in a property and a slot; it is read twice.
+  OPEN: a property told by a signal of a class above it, which hands over the
+  object, stays 'QObject*': Qt looks that signal up by its argument.
+- P253. Found and mended 2026-12-23, by hand: what QML does past an object
+  (OPEN in P250). QML keeps the function moc wrote for each class of Qt, and
+  by it reads every property, and writes what an animation or the first value
+  of an object gives. So 'svg.currentFrame' of a QSvgRenderer with nothing
+  loaded, and 'NumberAnimation { target: mesh; property: "rings"; to: 0 }',
+  ended the program: 9 of 22 ways tried, for an object the program made. A
+  walk had QML read and write each property of the classes that look: 1,174
+  of the first 9,086 tries ended the program before, most of them graphs with
+  no widget to draw in; of all 13,162 none does now.
+  - For the properties a cute class looks at first, QML is told to ask the
+    object, as everything else does ('CheckedProperties.tellQml',
+    'ritual_cute_qml_by_metacall', which needs QML's private header: nothing
+    public reaches it). To read one takes QML 67 microseconds in the place of
+    0.2, as the cute class does it; one written in Python takes 47. Where only
+    the writing is looked at, it takes 0.25.
+  - A QPropertyAnimation of an object Qt made itself, as a 'SphereMesh' of QML
+    or the renderer of a QSvgWidget: its Cute++ class asks before it writes
+    ('cuteWriteChecked'). Qt reads the property as the animation is told of
+    it: RuntimeError where it cannot be read yet.
+  - P250 said 'MyMesh { rings: 0 }' of a class of the program ends it. It does
+    not: QML makes no object of a class built on one of the 77 that look, and
+    'qmlRegisterType' says so (NotImplementedError).
+  OPEN: what QML's own animations do with an object Qt made, as 'SphereMesh {
+  rings: 0 }', which ends the program in C++ too.
 - P252. Found and mended 2026-12-23, by hand: a member without a name.
   'Qt.DayOfWeek(300)' makes one, and so does a slip as 'Qt.DayOfWeek(day %
   7)'; where Qt looks into a table by its number, it read past the end. A
@@ -1356,9 +1414,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     QTextEdit (P245), hold for the name too.
   - 'QWaylandCompositor.setDefaultOutput' gives an output with no compositor
     this one first: Qt went on using it after its end.
-  OPEN: QML writes the first values of an object it makes itself, and reads
-  every property, past 'qt_metacall': 'MyMesh { rings: 0 }' of a class of the
-  program ends it, as in C++. An animation of an object Qt made.
+  What stood OPEN here is P253.
 - P249. Found and mended 2026-12-23, by hand: 'QJsonValue([1, 2])' and
   'QCborValue({...})' raised 'IllegalInstantiation' in a program that names no
   QJsonArray, no QCborArray: the function made one of a class that nobody had

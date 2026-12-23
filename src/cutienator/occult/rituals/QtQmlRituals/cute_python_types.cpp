@@ -1,7 +1,9 @@
 //  Written by hand on 2026-12-16, whole, and kept by hand; see
 //  bin/dev_tooling/by_hand.txt; by hand on 2026-12-22 (the ledger's P210)
 //  the parts of a class built on QQmlParserStatus or QQmlPropertyValueSource
-//  beside its class of Qt, and attached objects. Classes of Python as types
+//  beside its class of Qt, and attached objects; by hand on 2026-12-23 what
+//  QML reads and writes past an object (P253) and the types of what a
+//  property holds (P254). Classes of Python as types
 //  of QML (the ledger's P128), for 'qmlRegisterType' and its like, which are
 //  templates of C++ taking a class of C++.
 //
@@ -24,6 +26,8 @@
 #include <QtQml/qqmlparserstatus.h>
 #include <QtQml/qqmlproperty.h>
 #include <QtQml/qqmlpropertyvaluesource.h>
+#include <QtQml/private/qqmlmetatype_p.h>
+#include <QtQml/private/qqmlpropertycache_p.h>
 #include <array>
 #include <atomic>
 #include <cstddef>
@@ -32,57 +36,74 @@
 #include <new>
 #include <utility>
 
-//  The type of C++ a class of Python would have, were it one: 'Page *' for
-//  its objects, and 'QQmlListProperty<Page>' for a list of them. Each is
-//  that of QObject in everything but its name and its method list, as a
-//  pointer is a pointer. Qt keeps the address of one for good.
-struct CutePythonMetaType : QtPrivate::QMetaTypeInterface {
-  const QMetaObject *cuteMeta;
-};
-
-static const QMetaObject *cuteMetaOf(
-    const QtPrivate::QMetaTypeInterface *face) {
-  return static_cast<const CutePythonMetaType *>(face)->cuteMeta;
-}
-
-static QMetaType cuteTypeLike(const QMetaType &model, const QByteArray &name,
-                              const QMetaObject *meta) {
-  const QtPrivate::QMetaTypeInterface *like = model.iface();
-  //  The text is kept for good, as the type is.
-  const QByteArray *kept = new QByteArray(name);
-  return QMetaType(new CutePythonMetaType{
-      {like->revision, like->alignment, like->size, like->flags, 0,
-       meta ? &cuteMetaOf : like->metaObjectFn, kept->constData(),
-       like->defaultCtr, like->copyCtr, like->moveCtr, like->dtor,
-       like->equals, like->lessThan, like->debugStream, like->dataStreamOut,
-       like->dataStreamIn, like->legacyRegisterOp},
-      meta});
-}
-
-//  The two types of a class of Python, by its method list: the same ones
-//  where it is registered under a second name.
+//  The two types of C++ a class of Python would have, were it one: 'Page *'
+//  for its objects, which 'ritual_cute_object_type' of QtCore makes, handed
+//  over by its number, as a property of a program that holds one is of it
+//  too (by hand on 2026-12-23, the ledger's P254); and 'QQmlListProperty
+//  <Page>' for a list of them, that of QObject in all but its name. Qt keeps
+//  the address of one for good. The same ones where the class is registered
+//  under a second name.
 struct CutePythonPair {
   QMetaType object;
   QMetaType list;
 };
 
-static CutePythonPair cutePairOf(const QMetaObject *meta) {
+static CutePythonPair cutePairOf(int objectType) {
   static std::mutex guard;
-  static QHash<const QMetaObject *, CutePythonPair> pairs;
+  static QHash<int, CutePythonPair> pairs;
   const std::lock_guard<std::mutex> locked(guard);
-  const auto found = pairs.constFind(meta);
+  const auto found = pairs.constFind(objectType);
   if (found != pairs.constEnd())
     return *found;
-  //  Qt takes two types of one name for the same: the number parts two
-  //  classes of one name.
-  const QByteArray name = QByteArray(meta->className()) + "_"
-                          + QByteArray::number(pairs.size() + 1);
+  const QMetaType object(objectType);
+  QByteArray name(object.name());
+  name.chop(1);
+  //  The text is kept for good, as the type is.
+  const QByteArray *kept =
+      new QByteArray("QQmlListProperty<" + name + ">");
+  const QtPrivate::QMetaTypeInterface *like =
+      QMetaType::fromType<QQmlListProperty<QObject>>().iface();
   const CutePythonPair made{
-      cuteTypeLike(QMetaType::fromType<QObject *>(), name + "*", meta),
-      cuteTypeLike(QMetaType::fromType<QQmlListProperty<QObject>>(),
-                   "QQmlListProperty<" + name + ">", nullptr)};
-  pairs.insert(meta, made);
+      object, QMetaType(new QtPrivate::QMetaTypeInterface{
+                  like->revision, like->alignment, like->size, like->flags,
+                  0, like->metaObjectFn, kept->constData(),
+                  like->defaultCtr, like->copyCtr, like->moveCtr,
+                  like->dtor, like->equals, like->lessThan,
+                  like->debugStream, like->dataStreamOut,
+                  like->dataStreamIn, like->legacyRegisterOp})};
+  pairs.insert(objectType, made);
   return made;
+}
+
+//  What QML knows of a class, by its method list, made now where it is not
+//  yet. QML has one for the whole program, and drops one nobody uses: kept
+//  here, so that what is written into it stays. Qt has no public way to it.
+//  Written by hand on 2026-12-23 (the ledger's P253).
+static QQmlPropertyCache *cuteCacheOf(const QMetaObject *meta) {
+  static std::mutex guard;
+  static auto *kept =
+      new QHash<const QMetaObject *, QQmlPropertyCache::ConstPtr>;
+  const QQmlPropertyCache::ConstPtr cache =
+      QQmlMetaType::propertyCache(meta, QTypeRevision());
+  const std::lock_guard<std::mutex> locked(guard);
+  kept->insert(meta, cache);
+  return const_cast<QQmlPropertyCache *>(cache.data());
+}
+
+//  Has a class of Python that is a type of QML offer all its class of Qt has.
+//  QML takes the version of the module of a type for that of the class it is
+//  built on, and hides what a later Qt added to it, unless the program names
+//  the version of each class of Qt below it too ('qmlRegisterRevision', which
+//  takes classes of C++): 'activeFocusOnTab: true' was an error for an item
+//  of a program, and 'item.mapToGlobal(0, 0)' no function. Written by hand on
+//  2026-12-23 (the ledger's P255).
+static void cuteOfferAll(const QMetaObject *meta) {
+  QQmlPropertyCache *cache = cuteCacheOf(meta);
+  if (!cache)
+    return;
+  int level = 0;
+  for (const QMetaObject *each = meta; each; each = each->superClass())
+    cache->setAllowedRevision(level++, QTypeRevision::fromVersion(254, 254));
 }
 
 //  The function Python gives for making an object: it makes one of the
@@ -319,7 +340,8 @@ static int cuteReserve(int &size) {
 }
 
 //  Has a class of Python be a type of QML, as 'qmlRegisterType<T>' does for
-//  one of C++: 'meta' is its method list, 'key' its number in Python,
+//  one of C++: 'meta' is its method list, 'objectType' the number of the
+//  type of its objects, 'key' its number in Python,
 //  'place' the ritual 'ritual_cute_place_...' of its Cute++ class, 'size'
 //  and 'status' what 'ritual_cute_placed_size_...' gives. 'classBegin' and
 //  'componentComplete' are the functions Python gives where the class is
@@ -333,6 +355,7 @@ static int cuteReserve(int &size) {
 extern "C" Q_DECL_EXPORT
 int ritual_cute_register_python_type(
     const QMetaObject *meta,
+    int objectType,
     int key,
     void *place,
     int size,
@@ -347,7 +370,8 @@ int ritual_cute_register_python_type(
     int versionMinor,
     const char *qmlName,
     const QString *reason) {
-  const CutePythonPair pair = cutePairOf(meta);
+  const CutePythonPair pair = cutePairOf(objectType);
+  cuteOfferAll(meta);
   const bool hasStatus = classBegin && componentComplete;
   if (hasStatus)
     status = cuteReserve<CuteStatusPart>(size);
@@ -396,6 +420,58 @@ int ritual_cute_register_python_type(
   return QQmlPrivate::qmlregister(QQmlPrivate::TypeRegistration, &type);
 }
 
+//  Has QML know a class a property of a program holds, by its method list and
+//  the number of the type of its objects, where it does not yet: as
+//  'qmlRegisterAnonymousType' does, a type with no name, of which QML makes no
+//  object. Without it QML refuses 'host: Boy {}' for a property that holds a
+//  Person, where Boy is a type of QML and Person, which it is built on, is
+//  none ("unknown type"). A type registered later for the class takes its
+//  place. It is in a module of its own: in that of the program Qt would take
+//  its version for that of the class, and hide what a later Qt added to it.
+//  Written by hand on 2026-12-23 (the ledger's P254).
+extern "C" Q_DECL_EXPORT
+void ritual_cute_qml_held_type(const QMetaObject *meta, int objectType) {
+  const CutePythonPair pair = cutePairOf(objectType);
+  if (QQmlMetaType::qmlType(pair.object).isValid())
+    return;
+  //  A class of Python has no function of moc; that of a class of Qt is what
+  //  every type of Qt goes by too, and stays as it is.
+  if (!meta->d.static_metacall)
+    cuteOfferAll(meta);
+  const QTypeRevision latest = QTypeRevision::fromVersion(254, 254);
+  QQmlPrivate::RegisterType type = {
+      QQmlPrivate::RegisterType::CurrentVersion,
+      pair.object,
+      pair.list,
+      0,
+      nullptr,
+      nullptr,
+      QString(),
+      nullptr,
+
+      "cutienator.held",
+      latest,
+      nullptr,
+      meta,
+
+      nullptr,
+      nullptr,
+
+      -1,
+      -1,
+      -1,
+
+      nullptr,
+      nullptr,
+
+      nullptr,
+      latest,
+      -1,
+      QQmlPrivate::ValueTypeCreationMethod::None,
+  };
+  QQmlPrivate::qmlregister(QQmlPrivate::TypeRegistration, &type);
+}
+
 //  Has the one object of a class of Python be a singleton of QML: the one
 //  at 'instance', as 'qmlRegisterSingletonInstance<T>' does, or, with none,
 //  the one Python makes for each engine, as 'qmlRegisterSingletonType<T>'
@@ -403,12 +479,14 @@ int ritual_cute_register_python_type(
 extern "C" Q_DECL_EXPORT
 int ritual_cute_register_python_singleton(
     const QMetaObject *meta,
+    int objectType,
     int key,
     QObject *instance,
     const char *uri,
     int versionMajor,
     int versionMinor,
     const char *qmlName) {
+  cuteOfferAll(meta);
   std::function<QObject *(QQmlEngine *, QJSEngine *)> provide;
   if (instance) {
     QQmlPrivate::SingletonInstanceFunctor one;
@@ -428,7 +506,7 @@ int ritual_cute_register_python_singleton(
       nullptr,
       provide,
       meta,
-      cutePairOf(meta).object,
+      cutePairOf(objectType).object,
       nullptr,
       nullptr,
       QTypeRevision::zero(),
@@ -522,11 +600,42 @@ void ritual_cute_python_list(void *place, QObject *object, qintptr key) {
 }
 
 //  Gives the number of the type 'QQmlListProperty<...>' of a class of
-//  Python by its method list, made and told to Qt now where it was not:
+//  Python by that of its objects, made and told to Qt now where it was not:
 //  a class may use it before the class it holds is registered.
 extern "C" Q_DECL_EXPORT
-int ritual_cute_python_list_type(const QMetaObject *meta) {
-  return cutePairOf(meta).list.id();
+int ritual_cute_python_list_type(int objectType) {
+  return cutePairOf(objectType).list.id();
+}
+
+//  Has QML ask an object for the properties a cute class looks at first,
+//  'words' as 'ritual_cute_checked_list' of QtCore takes them: one for each
+//  property of the class of Qt 'meta' is the method list of. QML keeps the
+//  function moc wrote for each class, and reads every property by it, and
+//  writes what an animation or the first value of an object gives: all of it
+//  past 'qt_metacall', where the Cute++ class asks. Without that function QML
+//  goes by 'qt_metacall', for these properties alone. Nor does QML bind to
+//  what moc says is bindable then, which would set it past its setter.
+//
+//  Written by hand on 2026-12-23 (the ledger's P253).
+extern "C" Q_DECL_EXPORT
+void ritual_cute_qml_by_metacall(const QMetaObject *meta, const char *words,
+                                 int count) {
+  const QQmlPropertyCache *cache = cuteCacheOf(meta);
+  if (!cache)
+    return;
+  const int most = qMin(count, meta->propertyCount());
+  for (int i = 0; i < most; ++i) {
+    if (!words[i])
+      continue;
+    auto *data = const_cast<QQmlPropertyData *>(cache->property(i));
+    if (!data || data->coreIndex() != i || data->isFunction() ||
+        data->isAlias())
+      continue;
+    QQmlPropertyData::Flags flags = data->flags();
+    flags.setIsBindable(false);
+    data->setFlags(flags);
+    data->trySetStaticMetaCallFunction(nullptr, 0);
+  }
 }
 
 //  Gives the number of Qt's own type 'QQmlListProperty<QObject>', told to

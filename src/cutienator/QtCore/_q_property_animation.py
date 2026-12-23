@@ -7,14 +7,15 @@ QPropertyAnimation binding of the Qt C++
 #  QtCore/qpropertyanimation.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindablePropertyName', 'bindableTargetObject', written by hand on
 #  2026-12-04, and 'setTargetObject', '__init__', written by hand on
-#  2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-16, and 'setPropertyName', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CheckedProperties, CuteMixin, WAIT
 from ..occult import Rituals
 from . import QAbstractAnimation, QObject, QVariantAnimation
 
@@ -246,6 +247,8 @@ class QPropertyAnimation(QVariantAnimation):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    CheckedProperties.noteTarget(
+        target, QPropertyAnimation.propertyName(self))
     #  void QPropertyAnimation::setTargetObject(QObject *target)
     self.uglySide.call(
         'ritual_ZN18QPropertyAnimation15setTargetObjectEP7QObject',
@@ -268,6 +271,8 @@ class QPropertyAnimation(QVariantAnimation):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
+    CheckedProperties.noteTarget(
+        QPropertyAnimation.targetObject(self), propertyName)
     #  void QPropertyAnimation::setPropertyName(const QByteArray
     #      &propertyName)
     self.uglySide.call(
@@ -348,6 +353,7 @@ class QPropertyAnimation(QVariantAnimation):
     """
     #  QPropertyAnimation::QPropertyAnimation(QObject *target, const
     #      QByteArray &propertyName, QObject *parent)
+    CheckedProperties.noteTarget(target, propertyName)
     self._noteCreation(QPropertyAnimation, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QPropertyAnimationC1EP7QObjectRK10QByteArrayS1_',

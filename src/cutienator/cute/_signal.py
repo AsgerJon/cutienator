@@ -922,6 +922,10 @@ class Signal(Object):
   #  with the method index of each of those signals, by name and form;
   #  or the error the Qt of this machine gave; see 'settleClass'.
   __class_lists__ = weakref.WeakKeyDictionary()
+  #  For each class built on QObject a property of a program holds, or QML
+  #  makes objects of, the number and the name of the type of its address;
+  #  see 'findObjectType'.
+  __object_types__ = weakref.WeakKeyDictionary()
   #  Those of these classes whose list holds nothing but the name of the
   #  class; see 'settleClass'.
   __only_named__ = weakref.WeakSet()
@@ -2910,6 +2914,40 @@ class Signal(Object):
     class of Qt."""
     raise TypeError(' '.join((infoSpec % given.__name__).split()))
 
+  @classmethod
+  def findObjectType(cls, given: type) -> Tuple[int, str]:
+    """
+    Gives the number and the name of the type of C++ of the address of an
+    object of a class built on QObject, as a property that holds one tells
+    Qt: 'QTimer*' for QTimer, and 'Shoe_1*' for a class of a program, the
+    number parting two of one name. By it QML knows what 'shoe.size: 12'
+    sets, and refuses an object of another class, as in C++. 'QObject*' where
+    Qt offers no method list of the class, as of many private ones.
+
+    Written by hand on 2026-12-23 (the ledger's P254).
+    """
+    from ..QtCore import QMetaType, QObject
+    held = cls.__object_types__.get(given, None)
+    if held is not None:
+      return held
+    own = '__qt_class__' not in vars(given)
+    listed = cls.__class_lists__.get(given, None) if own else None
+    try:
+      if given is QObject:
+        raise NotImplementedError
+      #  A class whose list is not made yet, as one with a property that
+      #  holds one of its own kind, tells that of its class of Qt until then.
+      meta = listed[0] if isinstance(listed, tuple) else (
+          cls._findQtMethodList(given))
+    except NotImplementedError:
+      return QOBJECT_STAR, 'QObject*'
+    name = given.__name__ if own else '%s*' % vars(given)['__qt_class__']
+    typeId = Rituals.callFrom(
+        'QtCore', 'ritual_cute_object_type', name.encode(), meta, own)
+    held = (typeId, QMetaType(typeId).name())
+    cls.__object_types__[given] = held
+    return held
+
   @staticmethod
   def _registeredNameOf(given: type, qtClass: str) -> str:
     """
@@ -3642,7 +3680,9 @@ class Signal(Object):
     properties = [
         one for name, one in Property.findKnown(objectClass).items()
         if inheritedProperties.get(name, None) is not one]
-    lines.extend(one.writeLine(objectClass, places) for one in properties)
+    typeNames = [one.findTypeName(objectClass, places) for one in properties]
+    lines.extend(one.writeLine(objectClass, typeName, places)
+                 for one, typeName in zip(properties, typeNames))
     lines.extend(cls._findInfoLines(objectClass))
     enumerating = [
         one for name, one in cls._findEnumerating(objectClass).items()
@@ -3657,7 +3697,7 @@ class Signal(Object):
       if '__enumerating_list__' not in vars(one) or (
           base is None and one.isWrittenIn(objectClass)):
         type.__setattr__(one, '__enumerating_list__', meta)
-    Property.noteList(objectClass, meta, properties)
+    Property.noteList(objectClass, meta, properties, typeNames)
     if slotKeys:
       cls._getSlotCallFunction()
     for place, (name, form, giving) in enumerate(slotKeys, len(keys)):
@@ -3670,6 +3710,10 @@ class Signal(Object):
     held = (meta, indexes)
     if base is None:
       cls.__class_lists__[objectClass] = held
+      known = cls.__object_types__.get(objectClass, None)
+      if known is not None:
+        Rituals.callFrom(
+            'QtCore', 'ritual_cute_object_type_meta', known[0], meta)
     else:
       cls.__based_lists__[objectClass][(base, count)] = held
     return held

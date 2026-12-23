@@ -7,7 +7,8 @@ QSvgRenderer binding of the Qt C++
 #  QtSvg/qsvgrenderer.h, Qt 6.12.0. Changes made here are lost, save
 #  'currentFrame', 'animationDuration', 'setCurrentFrame', written by hand on
 #  2026-12-22, and '__checked_reads__', '__checked_writes__', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and '_lookBeforeReading', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -332,6 +333,21 @@ class QSvgRenderer(QObject):
     """
     #  int QSvgRenderer::framesPerSecond() const
     return self.uglySide.call('ritual_ZNK12QSvgRenderer15framesPerSecondEv')
+
+  def _lookBeforeReading(self, name: str) -> None:
+    """
+    Qt reads the picture for its frame without a look; see 'CuteMixin'.
+
+    Raises
+    ------
+
+    RuntimeError
+      Nothing is loaded yet.
+    """
+    if name == 'currentFrame' and not QSvgRenderer.isValid(self):
+      infoSpec = """A QPropertyAnimation reads '%s' of this QSvgRenderer at
+      once, which has no picture yet: load one first."""
+      raise RuntimeError(' '.join((infoSpec % name).split()))
 
   def currentFrame(self) -> int:
     """

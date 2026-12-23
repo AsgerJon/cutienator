@@ -525,6 +525,68 @@ int ritual_cute_pointer_type(const char *name) {
       like->legacyRegisterOp}).id();
 }
 
+//  The type of a property of a program that holds an object, as '@Property
+//  (Shoe)': 'Shoe *', which C++ has of each class by itself. It is that of
+//  'QObject *' in all but its name and the method list it tells, by which QML
+//  knows what 'shoe.size: 12' sets, and refuses an object of another class.
+//  Written by hand on 2026-12-23 (the ledger's P254).
+struct CuteObjectType : QtPrivate::QMetaTypeInterface {
+  std::atomic<const QMetaObject *> cuteMeta;
+};
+
+static const QMetaObject *cuteObjectTypeMeta(
+    const QtPrivate::QMetaTypeInterface *face) {
+  return static_cast<const CuteObjectType *>(face)->cuteMeta.load();
+}
+
+static QBasicMutex cuteObjectTypesMutex;
+static QHash<int, CuteObjectType *> &cuteObjectTypes() {
+  static auto *types = new QHash<int, CuteObjectType *>;
+  return *types;
+}
+
+//  Gives the number of the meta-type of the address of an object of a class
+//  built on QObject, 'meta' its method list. Of a class of Qt, by the name C++
+//  has for it, "QTimer*": the one Qt knows, or else one made here, which Qt
+//  takes for its own from then on, as it takes two types of one name for the
+//  same. Of a class of a program, 'own', by its name and a number, "Shoe_1*",
+//  which parts two classes of one name. It is there for good.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_object_type(const char *name, const QMetaObject *meta,
+                            bool own) {
+  if (!own) {
+    if (const int known = QMetaType::fromName(name).id())
+      return known;
+  }
+  const QMutexLocker locker(&cuteObjectTypesMutex);
+  static int count = 0;
+  const QByteArray *kept = new QByteArray(
+      own ? QByteArray(name) + "_" + QByteArray::number(++count) + "*"
+          : QByteArray(name));
+  const QtPrivate::QMetaTypeInterface *like =
+      QMetaType::fromType<QObject *>().iface();
+  auto *made = new CuteObjectType{
+      {like->revision, like->alignment, like->size, like->flags, 0,
+       &cuteObjectTypeMeta, kept->constData(), like->defaultCtr,
+       like->copyCtr, like->moveCtr, like->dtor, like->equals,
+       like->lessThan, like->debugStream, like->dataStreamOut,
+       like->dataStreamIn, like->legacyRegisterOp},
+      {meta}};
+  const int id = QMetaType(made).id();
+  cuteObjectTypes().insert(id, made);
+  return id;
+}
+
+//  Has such a type tell another method list: that of a class of a program
+//  which was not made yet as the type was, as of a class with a property that
+//  holds one of its own kind.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_object_type_meta(int typeId, const QMetaObject *meta) {
+  const QMutexLocker locker(&cuteObjectTypesMutex);
+  if (CuteObjectType *held = cuteObjectTypes().value(typeId, nullptr))
+    held->cuteMeta = meta;
+}
+
 //  Gives the method list an object tells Qt of now: before it holds an
 //  extra method list, that of its class of Qt. Asked only where Qt's
 //  library does not offer the 'staticMetaObject' of that class, so the
@@ -696,6 +758,61 @@ static bool cuteCheckedProperty(QObject *object, const void *list,
     return false;
   const CuteCheckedCall call = cuteCheckedCall.load();
   return !call || call(object, checked, index, asked, args);
+}
+
+//  Those lists by the method list of their class of Qt, for the objects Qt
+//  made itself, whose 'qt_metacall' asks nobody (by hand on 2026-12-23, the
+//  ledger's P253).
+static QBasicMutex cuteCheckedMutex;
+static QHash<const QMetaObject *, const CuteCheckedList *> &
+cuteCheckedClasses() {
+  static auto *lists =
+      new QHash<const QMetaObject *, const CuteCheckedList *>;
+  return *lists;
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_note_checked(const QMetaObject *meta,
+                              const CuteCheckedList *list) {
+  const QMutexLocker locker(&cuteCheckedMutex);
+  cuteCheckedClasses().insert(meta, list);
+}
+
+//  Writes a property of an object by its name for the Cute++ class of
+//  QPropertyAnimation, where the class of the object looks first: Python does
+//  it, as in 'cuteCheckedProperty'. Gives false where Qt is to do it.
+bool cuteWriteChecked(QObject *object, const QByteArray &name,
+                      const QVariant &value) {
+  if (!object)
+    return false;
+  const QMetaObject *meta = object->metaObject();
+  const CuteCheckedList *list = nullptr;
+  {
+    const QMutexLocker locker(&cuteCheckedMutex);
+    const auto &lists = cuteCheckedClasses();
+    if (lists.isEmpty())
+      return false;
+    for (const QMetaObject *each = meta; each && !list;
+         each = each->superClass())
+      list = lists.value(each, nullptr);
+  }
+  if (!list)
+    return false;
+  const int index = meta->indexOfProperty(name.constData());
+  if (index < 0 || size_t(index) >= list->asked.size() ||
+      !(list->asked[size_t(index)] & 2))
+    return false;
+  const QMetaType type = meta->property(index).metaType();
+  QVariant given = value;
+  const bool whole = type == QMetaType::fromType<QVariant>();
+  if (!whole && given.metaType() != type && !given.convert(type))
+    return false;
+  int status = -1;
+  int flags = 0;
+  void *args[] = {whole ? static_cast<void *>(&given) : given.data(), &given,
+                  &status, &flags};
+  const CuteCheckedCall call = cuteCheckedCall.load();
+  return !call || call(object, list, index, 2, args);
 }
 
 //  Hands an object that function and the list of its class, by its

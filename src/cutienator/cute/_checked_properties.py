@@ -15,10 +15,13 @@ from ..occult import Rituals
 from . import CuteValue, Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Set
+  from typing import Any, Dict, List, Optional, Set, Tuple
 
 #  What Qt asks for, as 'cuteCheckedProperty' of 'cute_slot_object' says it.
 READ, WRITE, RESET = 1, 2, 3
+
+#  The parts of Qt with QML in them have one of these in their names.
+QML_WORDS = ('Qml', 'Quick', 'Graphs')
 
 
 class CheckedProperties:
@@ -34,10 +37,11 @@ class CheckedProperties:
     mesh.metaObject().property(index).write(mesh, 0)
     QPropertyAnimation(mesh, b'rings')
     mesh.rings = 0    // in QML, for a mesh the program hands to it
+    NumberAnimation { target: mesh; property: "rings"; to: 0 }
 
   All of them end in the 'qt_metacall' of the object, where its Cute++ class
-  hands them to this. A cute class names such properties, '*' for every one
-  it declares:
+  hands them to this; QML does since it was told to, see 'tellQml'. A cute
+  class names such properties, '*' for every one it declares:
 
     class QSphereMesh(QGeometryRenderer):
       __checked_reads__ = ('*',)
@@ -54,13 +58,11 @@ class CheckedProperties:
     from 'app.exec()' for an animation, as for a slot; see
     'Rituals.keepException'. The property is left as it was.
   - An object Qt made itself is of no Cute++ class, and asks nobody: there
-    'property', 'setProperty' and a QMetaProperty come here themselves, by
-    'readFrom' and 'writeTo'. An animation of such a one is Qt's own.
-  - Of what QML itself makes, as 'MyMesh { rings: 0 }' of a class of the
-    program, QML writes the first values past 'qt_metacall', and it reads
-    every property of Qt so.
+    'property', 'setProperty', a QMetaProperty and a QPropertyAnimation come
+    here themselves, by 'readFrom', 'writeTo' and 'noteTarget'. What QML does
+    with such a one is Qt's own.
 
-  Written by hand on 2026-12-23 (the ledger's P250).
+  Written by hand on 2026-12-23 (the ledger's P250 and P253).
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -82,6 +84,11 @@ class CheckedProperties:
   #  Those whose C++ objects begin with their QObject, found with the first
   #  of each: to ask for its address takes three times as long as the rest.
   __plain_classes__ = set()  # type: Set[type]
+  #  For each cute class with a list what QML is told of it, the method list
+  #  of its class of Qt and the words of the list; and the classes QML was
+  #  not told of yet. See 'tellQml'.
+  __told_words__ = dict()  # type: Dict[type, Tuple[int, bytes]]
+  __untold_classes__ = []  # type: List[type]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PRIVATE METHODS  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,13 +148,9 @@ class CheckedProperties:
     AttributeError
       The class names what is no property of it, or has no function for one.
     """
-    from ..QtCore import QObject
     cuteClass = cuteObject._mainClass()
-    levels, plan = {}, {}  # type: Dict[str, Any], Dict[int, List[Any]]
-    meta = QObject.metaObject(cuteObject)
-    while meta is not None:
-      levels[meta.className()] = meta
-      meta = meta.superClass()
+    levels = cls._findLevels(cuteObject)
+    plan = {}  # type: Dict[int, List[Any]]
     for holder in cuteClass.__mro__:
       asked = [vars(holder).get(word, ()) for word in
                ('__checked_reads__', '__checked_writes__')]
@@ -195,6 +198,7 @@ class CheckedProperties:
       Rituals.callFrom(
           'QtCore', 'ritual_cute_set_checked_call',
           ctypes.cast(function, ctypes.c_void_p).value)
+      Rituals.hearOpening(cls._hearOpening)
     plan = cls._planOf(cuteObject)
     words = bytearray(max(plan) + 1)
     for index, entry in plan.items():
@@ -203,7 +207,49 @@ class CheckedProperties:
         'QtCore', 'ritual_cute_checked_list', bytes(words), len(words))
     cls.__checked_entries__[held] = plan
     cls.__checked_lists__[cuteClass] = held
+    meta = cls._findMeta(cuteObject)
+    Rituals.callFrom('QtCore', 'ritual_cute_note_checked', meta, held)
+    cls.__told_words__[cuteClass] = (meta, bytes(words))
+    cls.__untold_classes__.append(cuteClass)
+    if any(cls._hasQml(partName) for partName in Rituals.__opened_targets__):
+      cls.tellQml()
     return held
+
+  @staticmethod
+  def _findLevels(cuteObject: Any) -> Dict[str, Any]:
+    """Gives the method lists an object has, each by the name of its class:
+    that of Qt where a class of the program has the name of the one it is
+    built on."""
+    from ..QtCore import QObject
+    levels = {}  # type: Dict[str, Any]
+    meta = QObject.metaObject(cuteObject)
+    while meta is not None:
+      levels[meta.className()] = meta
+      meta = meta.superClass()
+    return levels
+
+  @classmethod
+  def _findMeta(cls, cuteObject: Any) -> int:
+    """Gives the address of the method list of the class of Qt an object is
+    of: not that of a class of the program, nor of one Qt keeps to
+    itself."""
+    levels = cls._findLevels(cuteObject)
+    names = [vars(holder).get('__qt_class__', None)
+             for holder in cuteObject._mainClass().__mro__]
+    name = next(name for name in names if name in levels)
+    return levels[name]._addressAs('QMetaObject')
+
+  @staticmethod
+  def _hasQml(partName: str) -> bool:
+    """Says whether a program that opened a part of Qt may hand an object to
+    QML."""
+    return any(word in partName for word in QML_WORDS)
+
+  @classmethod
+  def _hearOpening(cls, partName: str) -> None:
+    """A part of Qt was opened: QML is told what it was not told yet."""
+    if cls._hasQml(partName):
+      cls.tellQml()
 
   @classmethod
   def _call(cls, address: int, held: int, index: int, asked: int,
@@ -282,6 +328,57 @@ class CheckedProperties:
       cls.__listless_classes__.add(cuteClass)
       return
     object.__setattr__(cuteObject, '__asks_itself__', True)
+
+  @classmethod
+  def tellQml(cls, isAnew: bool = False) -> None:
+    """
+    Has QML ask an object for the properties its class looks at first, as
+    everything else does. QML knows of each class of Qt the function moc
+    wrote for it, and would read every property by that, and write by it what
+    an animation gives: 'svg.currentFrame' of a QSvgRenderer with nothing
+    loaded ended the program. See the ritual 'ritual_cute_qml_by_metacall'.
+
+    Found for you: as the first object of such a class is made, and as the
+    first part of Qt with QML in it is opened, whichever comes last.
+
+    Parameters
+    ----------
+
+    isAnew : bool
+      Tells it of every class again: 'qmlClearTypeRegistrations' has QML
+      forget what it knew.
+    """
+    if isAnew:
+      cls.__untold_classes__ = [*cls.__told_words__]
+    while cls.__untold_classes__:
+      meta, words = cls.__told_words__[cls.__untold_classes__.pop(0)]
+      Rituals.callFrom(
+          'QtQml', 'ritual_cute_qml_by_metacall', meta, words, len(words))
+
+  @classmethod
+  def noteTarget(cls, target: Any, given: Any) -> None:
+    """
+    Looks at the object a QPropertyAnimation is to move, by the name of the
+    property, 'given' as Qt takes it, a QByteArray. For one Python made
+    nothing is needed: it asks itself. For one Qt made itself, as the
+    renderer of a QSvgWidget, the Cute++ class of the animation asks from
+    here on before it writes; Qt reads the property at once, so that the cute
+    class reads it first here, and raises what it raises.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt cannot read the property yet.
+    """
+    if target is None or target.__asks_itself__ or not (
+        target.__checked_reads__ or target.__checked_writes__):
+      return
+    name = bytes(given).decode('utf-8', 'replace')
+    entry = cls._entryOf(target, name)
+    if entry is not None and entry[0] is not None:
+      entry[0](target)
+      target._lookBeforeReading(name)
 
   @classmethod
   def readFrom(cls, cuteObject: Any, name: Optional[str]) -> Any:

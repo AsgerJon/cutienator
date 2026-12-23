@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import TypeException
 from worktoy.waitaminute.meta import MissingImplementation
 
-from ..cute import CuteMixin, Signal, Slot
+from ..cute import CuteMixin, Property, Signal, Slot
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -146,9 +146,11 @@ class PythonTypes:
           placing[0], 'ritual_cute_placed_size_%s' % placing[1],
           ctypes.addressof(status))
       parts = cls._findPartCalls(type_)
+    cls._tellHeld(type_)
     return cls.checkNumber(Rituals.callFrom(
         'QtQml', 'ritual_cute_register_python_type', meta,
-        cls._hold(type_, None), place, size, status.value,
+        Signal.findObjectType(type_)[0], cls._hold(type_, None), place, size,
+        status.value,
         parts.get('classBegin', None),
         parts.get('componentComplete', None), parts.get('setTarget', None),
         *((-1, None) if attached is None else attached),
@@ -235,8 +237,10 @@ class PythonTypes:
         raise MissingImplementation(type_, *missing)
     elif not callable(callback):
       raise TypeException('callback', callback, type(len))
+    cls._tellHeld(type_)
     number = cls.checkNumber(Rituals.callFrom(
         'QtQml', 'ritual_cute_register_python_singleton', meta,
+        Signal.findObjectType(type_)[0],
         cls._hold(type_, instance or callback), address,
         CuteMixin._bytesOf(uri), versionMajor, versionMinor,
         CuteMixin._bytesOf(qmlName)), uri, qmlName)
@@ -269,6 +273,34 @@ class PythonTypes:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PRIVATE METHODS  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _tellHeld(type_: type) -> None:
+    """
+    Has QML know each class built on QObject a property of a class of a
+    program holds, and what the properties of those hold in turn, where it
+    does not yet: 'Host { shoe: Boot {} }' needs Shoe, on which Boot is
+    built, though the program registers Boot alone. See
+    'ritual_cute_qml_held_type' (by hand on 2026-12-23, the ledger's P254).
+    """
+    from ..QtCore import QObject
+    waiting = [type_]
+    for one in waiting:
+      if '__qt_class__' in vars(one):
+        continue
+      for held in Property.findKnown(one).values():
+        kind = held.getPropertyType(one)
+        kind = getattr(kind, '__qml_list_of__', kind)
+        if not isinstance(kind, type) or not issubclass(kind, QObject) or (
+            kind in waiting):
+          continue
+        number, name = Signal.findObjectType(kind)
+        if name == 'QObject*':
+          continue
+        waiting.append(kind)
+        meta = Signal._findQtMethodList(kind) if (
+            '__qt_class__' in vars(kind)) else Signal._findClassList(kind)[0]
+        Rituals.callFrom('QtQml', 'ritual_cute_qml_held_type', meta, number)
 
   @staticmethod
   def _callClass(type_: type) -> Callable:
@@ -336,6 +368,7 @@ class PythonTypes:
         raise NotImplementedError(
             ' '.join((infoSpec % given.__name__).split()))
       meta = Signal._findClassList(given)[0]
+    cls._tellHeld(given)
     for key, (known, _) in enumerate(cls.__attached_functions__):
       if known is holder:
         return key, meta

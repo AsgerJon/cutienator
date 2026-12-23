@@ -10,7 +10,7 @@ from __future__ import annotations
 from worktoy.dispatch import overload
 from worktoy.mcls import BaseObject
 
-from ..cute import MetaCute
+from ..cute import CheckedProperties, MetaCute
 from ..occult import Rituals
 
 
@@ -33,6 +33,8 @@ class _Function(BaseObject, metaclass=MetaCute):
     """
     #  void qmlClearTypeRegistrations()
     Rituals.callFrom('QtQml', 'ritual_cute_qml_clear_type_registrations')
+    #  What QML was told of the classes that look first is gone too.
+    CheckedProperties.tellQml(True)
 
 
 qmlClearTypeRegistrations = _Function.qmlClearTypeRegistrations

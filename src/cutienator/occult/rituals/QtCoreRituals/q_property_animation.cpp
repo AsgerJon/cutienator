@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qpropertyanimation.h, Qt 6.12.0. Changes made here are lost.
+//  QtCore/qpropertyanimation.h, Qt 6.12.0. Changes made here are lost,
+//  save 'cuteWriteChecked' in both 'updateCurrentValue', written by hand on
+//  2026-12-23 (the ledger's P253), and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(animation)
 #if QT_CONFIG(animation)
@@ -15,6 +18,13 @@
 
 //  Only a class built on QPropertyAnimation may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
+//
+//  'cuteWriteChecked' of cute_slot_object.cpp writes a property the class of
+//  the target looks at first, by Python, where Qt would write past it: an
+//  object Qt made itself asks nobody.
+bool cuteWriteChecked(QObject *object, const QByteArray &name,
+                      const QVariant &value);
+
 struct OwnQPropertyAnimation : QPropertyAnimation {
   using QPropertyAnimation::event;
   using QPropertyAnimation::updateCurrentValue;
@@ -178,6 +188,9 @@ public:
       cuteCall(this, &value, &cuteHandled);
       if (cuteHandled) return;
     }
+    if (state() != QAbstractAnimation::Stopped &&
+        cuteWriteChecked(targetObject(), propertyName(), value))
+      return;
     QPropertyAnimation::updateCurrentValue(value);
   }
 #endif  // QT_CONFIG(animation)
@@ -542,6 +555,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN18QPropertyAnimation18updateCurrentValueERK8QVariant(
     QPropertyAnimation *self,
     const QVariant *value) {
+  if (self->state() != QAbstractAnimation::Stopped &&
+      cuteWriteChecked(self->targetObject(), self->propertyName(), *value))
+    return;
   static_cast<OwnQPropertyAnimation *>(self)->OwnQPropertyAnimation::updateCurrentValue(
       *value);
 }

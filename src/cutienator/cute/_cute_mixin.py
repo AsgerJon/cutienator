@@ -2990,6 +2990,12 @@ class CuteMixin(BaseObject):
       return cls.__mro__
     return cls.__main_order__
 
+  def _lookBeforeReading(self, name: str) -> None:
+    """Raises RuntimeError where Qt cannot read a property of the object
+    yet, though the cute function for it gives something then. A cute class
+    with such a property writes this anew; see
+    'CheckedProperties.noteTarget' (2026-12-23, the ledger's P253)."""
+
   @classmethod
   def _mainClass(cls) -> type:
     """Gives the cute class of Qt the class is, or is built on: that of the

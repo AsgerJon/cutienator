@@ -105,6 +105,9 @@ class Property(Field):
     anything else raises worktoy's TypeException.
   - A type no property takes raises TypeError where the object is put
     on D-Bus; see 'DBusTypes'.
+  - One that holds an object names its class, '@Property(Shoe)', and QML
+    reaches into it: 'Host { shoe.size: 12 }'. An object of another class is
+    refused there, and by 'setProperty'.
   - Qt knows the property in every class built on QObject, and whatever
     goes by the name of a property finds it: 'QObject.property' and
     'setProperty', 'QPropertyAnimation(dial, b'angle')', a style sheet's
@@ -342,11 +345,14 @@ class Property(Field):
       infoSpec = """The property '%s' has no type: write it,
       '@Property(str)', or hint what its getter gives back."""
       raise TypeError(' '.join((infoSpec % self.getPropertyName()).split()))
-    text = Slot.hintText(hint)
-    if text is not None:
-      space = dict(getattr(getter, '__globals__', {}))
-      if owner is not None:
-        space.setdefault(owner.__name__, owner)
+    space = dict(getattr(getter, '__globals__', {}))
+    if owner is not None:
+      space.setdefault(owner.__name__, owner)
+    #  Twice, as 'Slot._evalHint' does, for one in quotes.
+    for _ in range(2):
+      text = Slot.hintText(hint)
+      if text is None:
+        break
       try:
         hint = eval(text, space)
       except Exception as exception:
@@ -470,11 +476,18 @@ class Property(Field):
         return True
     return False
 
-  def writeLine(self, objectClass: type, signals: Dict[str, int]) -> str:
+  def findTypeName(self, objectClass: type, signals: Dict[str, int]) -> str:
     """
-    Gives the line of the property for the extra method list of a class;
-    see 'cuteAddProperty' of the ritual file 'cute_slot_object'. 'signals'
-    has the place of each signal of a program the list itself holds.
+    Gives the name of the type of C++ Qt is told the property is of, in the
+    extra method list of a class. One that holds an object names the class of
+    it, as '@Property(Shoe)' is of 'Shoe_1*': QML asks that for what
+    'shoe.size: 12' sets, and refuses another object there; see
+    'Signal.findObjectType' (by hand on 2026-12-23, the ledger's P254).
+    'signals' as 'writeLine' takes them.
+
+    A property told by a signal another list holds, which hands over the
+    object, stays 'QObject*': Qt looks that signal up by its argument, which
+    is one.
 
     Raises
     ------
@@ -482,10 +495,29 @@ class Property(Field):
     TypeError
       The property has no type, or one Qt cannot be told of.
     """
+    from ..QtCore import QObject
     from ._signal import Signal
-    name = self.getPropertyName()
     kind = self.getPropertyType(objectClass)
     typeName = Signal._typeNameOf(kind)
+    if typeName != 'QObject*' or not (
+        isinstance(kind, type) and issubclass(kind, QObject)):
+      return typeName
+    notify = self.__property_notify__
+    if notify is not None and notify.getFieldName() not in signals and any(
+        len(form) == 1 for form in notify.getForms()):
+      return typeName
+    return Signal.findObjectType(kind)[1]
+
+  def writeLine(self, objectClass: type, typeName: str,
+                signals: Dict[str, int]) -> str:
+    """
+    Gives the line of the property for the extra method list of a class;
+    see 'cuteAddProperty' of the ritual file 'cute_slot_object'. 'typeName'
+    is what 'findTypeName' gives for the class, 'signals' has the place of
+    each signal of a program the list itself holds.
+    """
+    name = self.getPropertyName()
+    kind = self.getPropertyType(objectClass)
     #  QML changes a list of objects through its struct alone, as a list
     #  property of C++ has no WRITE ('QQmlListProperty[Page]').
     writable = self.isWritable() and getattr(
@@ -501,11 +533,12 @@ class Property(Field):
         name, typeName, words, self.__property_words__, notify)
 
   @classmethod
-  def noteList(cls, objectClass: type, meta: int,
-               own: List[Property]) -> None:
+  def noteList(cls, objectClass: type, meta: int, own: List[Property],
+               typeNames: List[str]) -> None:
     """
     Notes the properties an extra method list just made holds, in their
-    order, and has C++ come here for them.
+    order, with the type of C++ each has there, see 'findTypeName', and has
+    C++ come here for them.
 
     Raises
     ------
@@ -519,7 +552,6 @@ class Property(Field):
       cls.__property_lists__.add(meta)
     if not own:
       return
-    from ._signal import Signal
     lost = Rituals.callFrom(
         'QtCore', 'ritual_cute_unnotified_property', meta)
     if lost >= 0:
@@ -539,9 +571,8 @@ class Property(Field):
       Rituals.callFrom(
           'QtCore', 'ritual_cute_set_property_call',
           ctypes.cast(function, ctypes.c_void_p).value)
-    for place, held in enumerate(own):
+    for place, (held, typeName) in enumerate(zip(own, typeNames)):
       given = held.getPropertyType(objectClass)
-      typeName = Signal._typeNameOf(given)
       typeId = Rituals.callFrom(
           'QtCore', 'ritual_cute_type_id', typeName.encode())
       if not typeId:

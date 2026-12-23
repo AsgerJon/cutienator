@@ -11,17 +11,19 @@
     ],
     "ritual_cute_qml_element_end": ["address"],
     "ritual_cute_register_python_type": [
-      "int", "address", "int", "address", "int", "int", "address",
+      "int", "address", "int", "int", "address", "int", "int", "address",
       "address", "address", "int", "address", "chars", "int", "int",
       "chars", "text"
     ],
+    "ritual_cute_qml_held_type": ["nothing", "address", "int"],
     "ritual_cute_set_python_attach": ["int", "address"],
     "ritual_cute_python_attached_of": [
       "address", "address", "int", "bool"
     ],
     "ritual_cute_goes_later": ["bool", "address"],
     "ritual_cute_register_python_singleton": [
-      "int", "address", "int", "address", "chars", "int", "int", "chars"
+      "int", "address", "int", "int", "address", "chars", "int", "int",
+      "chars"
     ],
     "ritual_cute_register_script_singleton": [
       "int", "int", "chars", "int", "int", "chars"
@@ -30,7 +32,8 @@
     "ritual_cute_python_list": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_cute_python_list_type": ["int", "address"],
+    "ritual_cute_python_list_type": ["int", "int"],
+    "ritual_cute_qml_by_metacall": ["nothing", "address", "chars", "int"],
     "ritual_cute_object_list_type": ["int"]
   }
 }
