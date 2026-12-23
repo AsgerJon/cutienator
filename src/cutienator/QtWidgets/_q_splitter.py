@@ -933,7 +933,7 @@ class QSplitter(QFrame):
       There is no such widget, where C++ reads memory that is not its own.
     """
     #  void QSplitter::moveSplitter(int pos, int index)
-    self._placeAt(index, self.count())
+    self._placeAt(index, QSplitter.count(self))
     self.uglySide.call('ritual_ZN9QSplitter12moveSplitterEii', pos, index)
 
   @overload(int, int)

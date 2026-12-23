@@ -442,7 +442,10 @@ class QValue3DAxis(QAbstract3DAxis):
       own. An axis has its lines once a graph has laid it out.
     """
     #  float QValue3DAxis::gridPositionAt(qsizetype gridLine)
-    self._placeAt(gridLine, len(self.formatter().gridPositions()))
+    #  Its class is brought in by the first object of it.
+    formatter = QValue3DAxis.formatter(self)
+    self._placeAt(gridLine, len(
+        QValue3DAxisFormatter.gridPositions(formatter)))
     return self.uglySide.call(
         'ritual_ZN12QValue3DAxis14gridPositionAtEx', gridLine,
     )
@@ -469,7 +472,10 @@ class QValue3DAxis(QAbstract3DAxis):
       own. An axis has its lines once a graph has laid it out.
     """
     #  float QValue3DAxis::subGridPositionAt(qsizetype gridLine)
-    self._placeAt(gridLine, len(self.formatter().subGridPositions()))
+    #  Its class is brought in by the first object of it.
+    formatter = QValue3DAxis.formatter(self)
+    self._placeAt(gridLine, len(
+        QValue3DAxisFormatter.subGridPositions(formatter)))
     return self.uglySide.call(
         'ritual_ZN12QValue3DAxis17subGridPositionAtEx', gridLine,
     )
@@ -495,7 +501,10 @@ class QValue3DAxis(QAbstract3DAxis):
       axis has its labels once a graph has laid it out.
     """
     #  float QValue3DAxis::labelPositionAt(qsizetype index)
-    self._placeAt(index, len(self.formatter().labelPositions()))
+    #  Its class is brought in by the first object of it.
+    formatter = QValue3DAxis.formatter(self)
+    self._placeAt(index, len(
+        QValue3DAxisFormatter.labelPositions(formatter)))
     return self.uglySide.call(
         'ritual_ZN12QValue3DAxis15labelPositionAtEx', index,
     )

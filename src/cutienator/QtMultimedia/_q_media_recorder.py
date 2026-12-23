@@ -935,7 +935,7 @@ class QMediaRecorder(QObject):
       Calls the ritual that begins the recording, or goes on with a paused
       one.
     """
-    device = self.outputDevice()
+    device = QMediaRecorder.outputDevice(self)
     if device is None:
       begin()
       return
@@ -952,7 +952,8 @@ class QMediaRecorder(QObject):
     try:
       begin()
     finally:
-      if self.recorderState() is QMediaRecorder.RecorderState.StoppedState:
+      if QMediaRecorder.recorderState(self) is (
+          QMediaRecorder.RecorderState.StoppedState):
         #  Nothing began, as without a session.
         held.pop(number, None)
 

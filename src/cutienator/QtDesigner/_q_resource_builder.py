@@ -492,5 +492,5 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
     the DomProperty it gave, or no address for None, as Qt looks; see
     '_dom_children.domHandBack'."""
     from . import DomProperty
-    given = self.saveResource(workingDirectory, value)
+    given = self._askVirtual('saveResource', workingDirectory, value)
     return domHandBack('saveResource', given, DomProperty, False)

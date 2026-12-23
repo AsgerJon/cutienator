@@ -593,7 +593,7 @@ class QFormLayout(QLayout):
       There is no such row, where C++ reads memory that is not its own.
     """
     #  bool QFormLayout::isRowVisible(int row) const
-    self._placeAt(row, self.rowCount())
+    self._placeAt(row, QFormLayout.rowCount(self))
     return self.uglySide.call('ritual_ZNK11QFormLayout12isRowVisibleEi', row)
 
   @overload(QWidget)
@@ -1055,8 +1055,9 @@ class QFormLayout(QLayout):
     """
     #  void QFormLayout::setItem(int row, ItemRole role, QLayoutItem *item)
     self._cellsFor(
-        self.rowCount(), row + 1 - self.rowCount(), 2, 8,
-        'QFormLayout::setItem')
+        QFormLayout.rowCount(self), row + 1 - QFormLayout.rowCount(self), 2,
+                   8,
+                   'QFormLayout::setItem')
     address = self._newItem(item)
     self._cuteRowsTo(row)
     self.uglySide.call(
@@ -1104,8 +1105,9 @@ class QFormLayout(QLayout):
     """
     #  void QFormLayout::setWidget(int row, ItemRole role, QWidget *widget)
     self._cellsFor(
-        self.rowCount(), row + 1 - self.rowCount(), 2, 8,
-        'QFormLayout::setWidget')
+        QFormLayout.rowCount(self), row + 1 - QFormLayout.rowCount(self), 2,
+                   8,
+                   'QFormLayout::setWidget')
     self._cuteRowsTo(row)
     self.uglySide.call(
         'ritual_ZN11QFormLayout9setWidgetEiNS_8ItemRoleEP7QWidget',
@@ -1152,8 +1154,9 @@ class QFormLayout(QLayout):
     """
     #  void QFormLayout::setLayout(int row, ItemRole role, QLayout *layout)
     self._cellsFor(
-        self.rowCount(), row + 1 - self.rowCount(), 2, 8,
-        'QFormLayout::setLayout')
+        QFormLayout.rowCount(self), row + 1 - QFormLayout.rowCount(self), 2,
+                   8,
+                   'QFormLayout::setLayout')
     self._cuteRowsTo(row)
     self.uglySide.call(
         'ritual_ZN11QFormLayout9setLayoutEiNS_8ItemRoleEP7QLayout',
@@ -1183,7 +1186,7 @@ class QFormLayout(QLayout):
       There is no such row, where C++ reads memory that is not its own.
     """
     #  void QFormLayout::setRowVisible(int row, bool on)
-    self._placeAt(row, self.rowCount())
+    self._placeAt(row, QFormLayout.rowCount(self))
     self.uglySide.call('ritual_ZN11QFormLayout13setRowVisibleEib', row, on)
 
   @overload(QWidget, bool)
@@ -1325,10 +1328,10 @@ class QFormLayout(QLayout):
     row : int
       The row a widget, layout or item is set at.
     """
-    while row - self.rowCount() > 1024:
+    while row - QFormLayout.rowCount(self) > 1024:
       self.uglySide.call(
           'ritual_ZN11QFormLayout9setWidgetEiNS_8ItemRoleEP7QWidget',
-          self.rowCount() + 1023, 0, self._addressOf(None),
+          QFormLayout.rowCount(self) + 1023, 0, self._addressOf(None),
       )
 
 
@@ -1844,7 +1847,7 @@ class QFormLayout(QLayout):
     """
     #  void QFormLayout::getItemPosition(int index, int *rowPtr, ItemRole
     #      *rolePtr) const
-    if not 0 <= index < self.count():
+    if not 0 <= index < self._askVirtual('count'):
       #  Qt gives the first place that is empty there.
       return -1, None
     rowPtr, rolePtr = ctypes.c_int(-1), ctypes.c_int()
@@ -1886,7 +1889,7 @@ class QFormLayout(QLayout):
     """
     #  void QFormLayout::getWidgetPosition(QWidget *widget, int *rowPtr,
     #      ItemRole *rolePtr) const
-    if widget is None or self.indexOf(widget) == -1:
+    if widget is None or self._askVirtual('indexOf', widget) == -1:
       return -1, None
     rowPtr, rolePtr = ctypes.c_int(-1), ctypes.c_int()
     self.uglySide.call(
@@ -1928,7 +1931,7 @@ class QFormLayout(QLayout):
     """
     #  void QFormLayout::getLayoutPosition(QLayout *layout, int *rowPtr,
     #      ItemRole *rolePtr) const
-    if layout is None or self.indexOf(layout) == -1:
+    if layout is None or self._askVirtual('indexOf', layout) == -1:
       return -1, None
     rowPtr, rolePtr = ctypes.c_int(-1), ctypes.c_int()
     self.uglySide.call(

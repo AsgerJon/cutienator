@@ -573,7 +573,7 @@ class QOpcUaNode(QObject):
     """
     #  bool QOpcUaNode::readAttributes(QOpcUa::NodeAttributes attributes)
     if attributes is None:
-      attributes = self.mandatoryBaseAttributes()
+      attributes = QOpcUaNode.mandatoryBaseAttributes()
     return self.uglySide.call(
         'ritual_ZN10QOpcUaNode14readAttributesE6QFlagsIN6QOpcUa13NodeAttrib'
         'uteEE',

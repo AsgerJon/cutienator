@@ -365,6 +365,11 @@ class TestIntegrate20261212Other1(BaseTest):
         return 4096
 
       @staticmethod
+      def hasTaken(asked: bytes) -> bool:
+        """Nothing was handed over before."""
+        return False
+
+      @staticmethod
       def noteTaken(*asked: Any) -> None:
         """Nothing to take back."""
 

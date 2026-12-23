@@ -924,9 +924,9 @@ class QBarSeries(QAbstractSeries):
       The place is before the first or after the end. Qt does not look, which
       ended the program. Written by hand on 2026-12-16.
     """
-    if not 0 <= index <= self.count():
+    if not 0 <= index <= QBarSeries.count(self):
       infoSpec = 'a QBarSeries of %d sets has no place %d to insert one at'
-      raise IndexError(infoSpec % (self.count(), index))
+      raise IndexError(infoSpec % (QBarSeries.count(self), index))
     #  bool QBarSeries::insert(qsizetype index, QBarSet *set)
     return self.uglySide.call(
         'ritual_ZN10QBarSeries6insertExP7QBarSet',

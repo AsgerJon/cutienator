@@ -867,13 +867,13 @@ class QHttpServer(QAbstractHttpServer):
         viewHandler, QHttpServerRouterRule):
       #  A handler that is a QObject, and the class of the rule after it:
       #  'route(pattern, handler, Rule)', with no context given.
-      return self.route(
+      return QHttpServer.route(self,
           pathPattern, QHttpServerRequest.Method.AnyKnown, self, context,
           viewHandler)
     if Rule is None:
       Rule = QHttpServerRouterRule
     viewTraits = QHttpServerRouterRule._findViewTraits(context, viewHandler)
-    return self.routeImpl(
+    return QHttpServer.routeImpl(self,
         pathPattern, context, viewHandler, Rule, viewTraits)
 
   @overload(str, object, QObject, object)
@@ -983,11 +983,12 @@ class QHttpServer(QAbstractHttpServer):
         viewHandler, QHttpServerRouterRule):
       #  A handler that is a QObject, and the class of the rule after it:
       #  'route(pattern, method, handler, Rule)', with no context given.
-      return self.route(pathPattern, method, self, context, viewHandler)
+      return QHttpServer.route(self, pathPattern, method, self, context,
+          viewHandler)
     if Rule is None:
       Rule = QHttpServerRouterRule
     viewTraits = QHttpServerRouterRule._findViewTraits(context, viewHandler)
-    return self.routeImpl(
+    return QHttpServer.routeImpl(self,
         pathPattern, method, context, viewHandler, Rule, viewTraits)
 
   @overload(str, object)
@@ -1017,11 +1018,12 @@ class QHttpServer(QAbstractHttpServer):
         viewHandler, QHttpServerRequest.Method):
       #  The methods, and a handler that is a class: 'route(pattern,
       #  method, Handler)', the form taking a method.
-      return self.route(pathPattern, viewHandler, self, Rule)
+      return QHttpServer.route(self, pathPattern, viewHandler, self, Rule)
     method = QHttpServerRequest.Method.AnyKnown
     if Rule is None:
-      return self.route(pathPattern, method, self, viewHandler)
-    return self.route(pathPattern, method, self, viewHandler, Rule)
+      return QHttpServer.route(self, pathPattern, method, self, viewHandler)
+    return QHttpServer.route(self, pathPattern, method, self, viewHandler,
+        Rule)
 
   @overload(str, object, object)
   @overload(str, object, object, type)
@@ -1043,8 +1045,9 @@ class QHttpServer(QAbstractHttpServer):
     Qt's own words: https://doc.qt.io/qt-6/qhttpserver.html#route-2
     """
     if Rule is None:
-      return self.route(pathPattern, method, self, viewHandler)
-    return self.route(pathPattern, method, self, viewHandler, Rule)
+      return QHttpServer.route(self, pathPattern, method, self, viewHandler)
+    return QHttpServer.route(self, pathPattern, method, self, viewHandler,
+        Rule)
 
   @overload(str, object, QObject, object, type, tuple)
   def routeImpl(
@@ -1120,14 +1123,15 @@ class QHttpServer(QAbstractHttpServer):
       infoSpec = """Qt makes the rule of a route of QHttpServerRouterRule
       or of a class built on it, and '%s' is neither."""
       raise TypeError(' '.join((infoSpec % Rule.__name__).split()))
-    routerHandler = self.createRouteHandler(context, viewHandler, viewTraits)
+    routerHandler = QHttpServer.createRouteHandler(self, context,
+        viewHandler, viewTraits)
     #  Asked first, before a functor is made that Qt would never take: a
     #  parameter Qt reads no type of (Qt's static_assert "ViewHandler
     #  arguments are in the wrong order or not supported"), and a server
     #  or a context Qt has removed, raise here.
     for cls in viewTraits:
       QHttpServerRouterRule._findMetaType(cls)
-    router = self.router()
+    router = QHttpServer.router(self)
     context.uglySide.getAddress()
     #  As Qt's 'std::make_unique<Rule>(pathPattern, method, context,
     #  std::move(routerHandler))', on Qt's public template constructor,
@@ -1167,7 +1171,7 @@ class QHttpServer(QAbstractHttpServer):
     Qt's own words: https://doc.qt.io/qt-6/qhttpserver.html#routeImpl
     """
     from . import QHttpServerRequest
-    return self.routeImpl(
+    return QHttpServer.routeImpl(self,
         pathPattern, QHttpServerRequest.Method.AnyKnown, context,
         viewHandler, Rule, viewTraits)
 

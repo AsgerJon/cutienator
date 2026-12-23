@@ -669,8 +669,8 @@ class QStringListModel(QAbstractListModel):
     #  bool QStringListModel::insertRows(int row, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    self._cellsFor(self.rowCount(*inside), count,
-                   self.columnCount(*inside), 8,
+    self._cellsFor(self._askVirtual('rowCount', *inside), count,
+                   self._askVirtual('columnCount', *inside), 8,
                    'QStringListModel::insertRows')
     if parent is None:
       from . import QModelIndex
@@ -712,7 +712,8 @@ class QStringListModel(QAbstractListModel):
     #  bool QStringListModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    if not self._partThere(row, count, self.rowCount(*inside)):
+    if not self._partThere(row, count, self._askVirtual('rowCount',
+        *inside)):
       return False
     if parent is None:
       from . import QModelIndex
@@ -763,9 +764,10 @@ class QStringListModel(QAbstractListModel):
     #      sourceRow, int count, const QModelIndex &destinationParent, int
     #      destinationChild)
     if not self._partThere(
-        sourceRow, count, self.rowCount(sourceParent)):
+        sourceRow, count, self._askVirtual('rowCount', sourceParent)):
       return False
-    if not 0 <= destinationChild <= self.rowCount(destinationParent):
+    if not 0 <= destinationChild <= self._askVirtual('rowCount',
+        destinationParent):
       return False
     ritual = 'ritual_ZN16QStringListModel8moveRowsERK11QModelIndexiiS2_i'
     if self.uglySide.isOurs():

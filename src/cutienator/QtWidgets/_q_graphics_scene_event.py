@@ -147,7 +147,7 @@ class QGraphicsSceneEvent(QEvent):
     if number != QEvent.Type.GraphicsSceneLeave.value:
       return
     self.__looks_first__ = True
-    if self.widget() is None:
+    if QGraphicsSceneEvent.widget(self) is None:
       raise ValueError(
           "An event of the type 'GraphicsSceneLeave' needs the viewport of "
           "the view that is left: call its 'setWidget' first.")

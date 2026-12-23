@@ -17,7 +17,7 @@ from worktoy.mcls import BaseSpace
 from worktoy.waitaminute.dispatch import DispatchException
 
 from ..occult import HalfAddress
-from . import CuteSpace
+from . import CuteSpace, YieldingDispatcher
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
@@ -419,10 +419,14 @@ class CuteHalves:
     for name in space.getOverloadNames():
       if dict.__contains__(space, name):
         continue
-      if not isinstance(vars(cls).get(name, None), Dispatcher):
+      held = vars(cls).get(name, None)
+      if not isinstance(held, Dispatcher):
         continue
       dispatcher = space.loadSpaceHook._buildDispatcher(name)
       if dispatcher is not None:
+        if type(held) is YieldingDispatcher:
+          #  An object has something of its own there (the ledger's P232).
+          dispatcher.__class__ = YieldingDispatcher
         type.__setattr__(cls, name, dispatcher)
         dispatcher.__set_name__(cls, name)
     if '__half_classes__' in vars(cls):

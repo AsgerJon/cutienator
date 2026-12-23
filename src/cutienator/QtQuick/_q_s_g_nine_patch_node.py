@@ -472,7 +472,7 @@ class QSGNinePatchNode(QSGGeometryNode):
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
     #  Qt's own class gives its geometry other memory here.
-    geometry = self.geometry()
+    geometry = QSGGeometryNode.geometry(self)
     if geometry is not None:
       texture = self.uglySide.getTexture()
       if texture is None:

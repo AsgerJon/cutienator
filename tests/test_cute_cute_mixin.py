@@ -958,7 +958,7 @@ class TestCuteCuteMixin(BaseTest):
     self.assertEqual(len(taken), 1)
     self.assertEqual(taken[0][2], b'paint')
     self.assertEqual(painter.uglySide.__taken_keys__,
-                     ((Painter._getPartName(), _TAKE, b'paint'),))
+                     {b'paint': (Painter._getPartName(), _TAKE)})
     self.assertEqual([(g, t) for g, t, _ in self.kept],
                      [('void', ('address',))])
     self.assertIn('paint', Painter.__dict__['__taken_calls__'])
@@ -970,7 +970,7 @@ class TestCuteCuteMixin(BaseTest):
       with self.subTest(cls=cls):
         cute = self._made(cls, _Root if cls is _NoQt else None)
         self.assertIs(cute.uglySide.isOurs(), cls is _Widget)
-        self.assertEqual(cute.uglySide.__taken_keys__, ())
+        self.assertFalse(cute.uglySide.__taken_keys__)
     self.assertNotIn(_TAKE, self.calls.names())
 
   def test_a_function_the_cpp_class_does_not_take(self) -> None:

@@ -1281,7 +1281,7 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     TypeException
       What the function wrote gave is no iterable of such pairs.
     """
-    given = self.relations(match)
+    given = self._askVirtual('relations', match)
     try:
       items = list(given)
     except TypeError as reason:

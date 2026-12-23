@@ -269,7 +269,7 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
     RuntimeError
       A QPainter is at work on this picture.
     """
-    if self.paintingActive():
+    if QPaintDevice.paintingActive(self):
       infoSpec = """'%s' would put something else in the place of what a
       QPainter is painting on in this '%s', and the painter would go on in
       memory that is gone: call 'end()' of the painter first."""

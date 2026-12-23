@@ -667,8 +667,8 @@ class QMenu(QWidget):
     """
     if platformMenu is not None:
       platformMenu._checkItems()
-      if platformMenu is self.platformMenu() and (
-          platformMenu.parent() is None):
+      if platformMenu is QMenu.platformMenu(self) and (
+          QObject.parent(platformMenu) is None):
         infoSpec = """The '%s' is behind this QMenu already. Qt removes the
         menu it has as it is handed one, also where the two are the same."""
         info = infoSpec % type(platformMenu).__name__

@@ -643,7 +643,7 @@ class QAudioSource(QObject):
         info = infoSpec % (callback, typeError)
         raise TypeError(' '.join(info.split())) from typeError
     #  The letter of the samples as 'struct' and 'memoryview' write it.
-    sampleFormat = self.format().sampleFormat()
+    sampleFormat = QAudioSource.format(self).sampleFormat()
     letter = {
         QAudioFormat.SampleFormat.UInt8: 'B',
         QAudioFormat.SampleFormat.Int16: 'h',

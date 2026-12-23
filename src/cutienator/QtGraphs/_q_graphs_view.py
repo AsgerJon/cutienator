@@ -715,7 +715,7 @@ class QGraphsView(QQuickItem):
     ValueError
       As in 'addSeries'.
     """
-    count = len(self.getSeriesList())
+    count = len(QGraphsView.getSeriesList(self))
     if not 0 <= index <= count:
       infoSpec = """A series is inserted at a place from 0 to %d, the
       number of series in the graph, and not at %d."""
@@ -760,7 +760,7 @@ class QGraphsView(QQuickItem):
       would have it forget that graph, and that graph would go on
       reading it once it is gone.
     """
-    if series.graph() is not None:
+    if QAbstractSeries.graph(series) is not None:
       self._refuseForeign(series)
     #  void QGraphsView::removeSeries(QObject *series)
     self.uglySide.call(
@@ -781,9 +781,9 @@ class QGraphsView(QQuickItem):
       The place, 0 for the first one.
     """
     #  void QGraphsView::removeSeries(qsizetype index)
-    listed = self.getSeriesList()
+    listed = QGraphsView.getSeriesList(self)
     if 0 <= index < len(listed):
-      self.removeSeries(listed[index])
+      QGraphsView.removeSeries(self, listed[index])
 
   @overload(QGraphsTheme)
   @overload(NoneType)
@@ -1275,10 +1275,10 @@ class QGraphsView(QQuickItem):
     """
     series._finishSeries()
     from . import QPieSeries
-    other = series.graph()
+    other = QAbstractSeries.graph(series)
     if other is None or other is self:
       return
-    if series.type() == QPieSeries.SeriesType.Pie:
+    if series._askVirtual('type') == QPieSeries.SeriesType.Pie:
       infoSpec = """The QPieSeries is in another graph, and Qt removes the
       slices of a pie that leaves its graph: 'removeSeries' of that graph
       takes it out, and it is filled again."""
@@ -1287,7 +1287,7 @@ class QGraphsView(QQuickItem):
 
   def _refuseForeign(self, series: QAbstractSeries) -> None:
     """Raises 'ValueError' for a series that is not in this graph."""
-    if series.graph() is not self:
+    if QAbstractSeries.graph(series) is not self:
       infoSpec = """The %s is not in this graph: a graph is asked about its
       own series. 'series.graph()' gives the one it is in."""
       info = infoSpec % type(series).__name__
@@ -1321,11 +1321,11 @@ class QGraphsView(QQuickItem):
       if not isinstance(value, QAbstractSeries):
         raise TypeException('value', value, QAbstractSeries)
       #  Puts it in, and Qt leaves it where it is then.
-      self.addSeries(value)
+      QGraphsView.addSeries(self, value)
     elif name == 'clear':
       #  One by one, so that Python lets go of each.
-      for series in self.getSeriesList():
-        self.removeSeries(series)
+      for series in QGraphsView.getSeriesList(self):
+        QGraphsView.removeSeries(self, series)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

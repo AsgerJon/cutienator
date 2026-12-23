@@ -1938,7 +1938,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     self.uglySide.haveTell('QTreeWidgetItem')
     if self.uglySide.call(
         'ritual_ZNK15QTreeWidgetItem10treeWidgetEv') is None:
-      above = self.parent()
+      above = QTreeWidgetItem.parent(self)
       if above is not None:
         vars(self).setdefault('__handed_to__', []).append(above)
 

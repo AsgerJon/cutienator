@@ -202,7 +202,8 @@ class QPicture(QPaintDevice):
     """
     #  const char *QPicture::data() const
     chars = self.uglySide.call('ritual_ZNK8QPicture4dataEv')
-    return None if not chars else ctypes.string_at(chars, self.size())
+    return None if not chars else ctypes.string_at(chars,
+        QPicture.size(self))
 
   def boundingRect(self) -> QRect:
     """
@@ -595,7 +596,7 @@ class QPicture(QPaintDevice):
       copy, and C++ ends the program at its next line once the copy is gone.
     """
     #  void QPicture::detach()
-    if not self.isDetached():
+    if not QPicture.isDetached(self):
       self._refusePainted('detach')
     self.uglySide.call('ritual_ZN8QPicture6detachEv')
 

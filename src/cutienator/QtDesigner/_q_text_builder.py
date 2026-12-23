@@ -296,5 +296,5 @@ class QTextBuilder(CuteMixin, metaclass=MetaCute):
     DomProperty it gave, or no address for None, as Qt looks; see
     '_dom_children.domHandBack'."""
     from . import DomProperty
-    given = self.saveText(value)
+    given = self._askVirtual('saveText', value)
     return domHandBack('saveText', given, DomProperty, False)

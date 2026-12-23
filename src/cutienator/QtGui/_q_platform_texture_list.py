@@ -473,7 +473,7 @@ class QPlatformTextureList(QObject):
     IndexError
       'index' is below 0, or not below 'count()'.
     """
-    count = self.count()
+    count = QPlatformTextureList.count(self)
     if not 0 <= index < count:
       infoSpec = """There is no texture %d: the list has %d, counted from
       0."""
@@ -634,7 +634,7 @@ class QPlatformTextureList(QObject):
       #      *textureLeft, QRhiTexture *textureRight, const QRect
       #      &geometry, const QRect &clipRect, Flags flags)
       ritual = 'ritual_cute_platform_texture_list_append_textures'
-    index = self.count()
+    index = QPlatformTextureList.count(self)
     self.uglySide.call(
         ritual, self._sourceOf(source),
         *(self._lentAddressOf(texture) for texture in textures),

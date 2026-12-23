@@ -1215,7 +1215,7 @@ class QLayout(QObject, QLayoutItem):
         info = infoSpec % hex(ugly.getAddress())
         raise ValueError(' '.join(info.split()))
       if found == 3:
-        QLayout.addChildWidget(self, side.widget())
+        QLayout.addChildWidget(self, side._askVirtual('widget'))
       ugly.noteLaid(self.uglySide)
       return self._addressOf(item, 'QLayoutItem')
     parent = QObject.parent(side)

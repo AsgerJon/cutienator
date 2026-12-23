@@ -551,14 +551,14 @@ class QBarSet(QObject):
       is counted from the end, as in a list of Python.
     """
     #  qreal QBarSet::operator[](qsizetype index) const
-    index = self._placeFromEnd(index, self.count())
+    index = self._placeFromEnd(index, QBarSet.count(self))
     return self.uglySide.call('ritual_ZNK7QBarSetixEx', index)
 
   def __iter__(self) -> Iterator[float]:
     """Gives each value, from the first to the last. Written by hand: Python
     asks '[]' for 0, 1, 2 and on where there is no '__iter__', and C++ never
     says that there are no more."""
-    for index in range(self.count()):
+    for index in range(QBarSet.count(self)):
       yield self[index]
 
   @overload(float)
@@ -726,7 +726,7 @@ class QBarSet(QObject):
       that is not its own.
     """
     #  void QBarSet::insert(qsizetype index, qreal value)
-    self._checkPart(index, 0, self.count())
+    self._checkPart(index, 0, QBarSet.count(self))
     self.uglySide.call('ritual_ZN7QBarSet6insertExd', index, value)
 
   @overload(int)

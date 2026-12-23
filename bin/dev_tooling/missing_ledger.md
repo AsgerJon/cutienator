@@ -130,14 +130,13 @@ to fix' below, of each gap row in the tables after it.
 | P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
 | P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
 | P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13; ClassGenerator leaves the rest to Python since 2026-12-20) | 278 | the class files: a sample run on gcheap, his word; see the entry |
-| P224 | gap | A coroutine of 'asyncio' that works with windows, on Qt's own loop, as PySide6's QtAsyncio; 'NativeTasks' runs one beside it, in another thread | 1 class | his word on its name and shape; see the entry |
 | P188 | fault | A child handed to a container in a list, the container let go of: the child stands for freed memory | - | in the core; see the entry |
 | P189 | fault | An object of a class of a program handed to Qt and named by nothing loses what the program wrote | - | CuteClassExpert, over 100 ritual files: his word; see the entry |
 | P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
 | P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
 | P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
 
-In all: 90 gaps in 14 rows, and 22 problems (P224 new, P199 struck by P222 on 2026-12-23;
+In all: 90 gaps in 14 rows, and 21 problems (P224 found and struck, P199 struck by P222, on 2026-12-23;
 P199 new, its crash cured;
 P198, P200 and P201 found and struck by 10:00 on 2026-12-22; P197 found and struck by
 08:10 on 2026-12-22; P191 to P196 found and
@@ -1302,14 +1301,68 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
-- P224. Found 2026-12-23: a coroutine that works with windows. What there is:
-  'NativeTasks' ('cutienator.native') awaits beside Qt's loop, in a thread of
-  asyncio's own, and calls a function back in Qt's thread: so the coroutine
-  itself must not touch a widget. PySide6 runs coroutines in Qt's thread, on
-  Qt's loop, by a module of its own, QtAsyncio ('QtAsyncio.run(main())'). No
-  class of Qt is missing, so no list of Qt's names showed it. The road: a loop
-  of asyncio over Qt's, by a QTimer and a QSocketNotifier, handed to
-  'asyncio.run(main(), loop_factory=...)'. Its name and shape are his.
+- P232. Built 2026-12-23, by hand, his word "press": a function put on one
+  object, 'label.mousePressEvent = self.onPress', which Qt then calls for that
+  object alone.
+  - What it was: worktoy's dispatcher refused it at a name with overloads,
+    and at any other, as 'thread.run' or 'sizeHint', it was taken without a
+    word and never called.
+  - How: 'PutOnObject' (cute) is asked by '__setattr__' of every cute object.
+    At a name Qt calls itself the function is handed to the object's own
+    table of functions in C++, as a class of a program has it as it is made.
+    The dispatcher at that one name becomes a 'YieldingDispatcher', the same
+    object without '__set__', so that Python reads the object first there, as
+    it does everywhere else, and 'super()' still reaches Qt's own. worktoy is
+    as it was, and no other name pays: a plain call takes the time it took.
+  - An attribute of a class of a program may stand at any name of Qt, as in
+    'self.model = model'; Qt goes on calling its own. On an object of a class
+    of Qt itself only a function may: 'label.text = 'x'' raises
+    AttributeError and names 'setText'; 'rect.x = 5' did nothing before, and
+    says so now.
+    A script may keep a QObject there, 'window.layout = QVBoxLayout()'.
+  - So 300 calls of cutienator's own, 'self.rowCount()' where Qt's function
+    is not virtual, are 'QTableWidget.rowCount(self)' now, as C++ calls them
+    (tmp/keep/hand_tools/static_calls.py), and so are those on other objects,
+    'QObject.thread(context)'. Where it is virtual, 101 calls go through
+    'CuteMixin._askVirtual', which an attribute of the program does not hide
+    it from.
+  - A reader that tried to break it found 4 faults and no crash, all mended:
+    those calls on other objects, 'ball.x += 1' 75 times slower (now
+    '__free_names__'), a layout kept on a plain widget refused, and notes
+    two threads lost.
+  - An object Qt made, as 'tree.viewport()', cannot call Python: RuntimeError
+    names 'installEventFilter'.
+  - On the way: making a QObject takes 6% less time, a QWidget 12%, one of a
+    class of a program 16%. Setting an attribute takes a few tenths of a
+    microsecond more.
+- P224. Found and built 2026-12-23, by hand, his word "loop": a coroutine that
+  works with windows: 'asyncio.run(main(), loop_factory=CuteLoop)', from
+  'cutienator.native', where 'NativeTasks' stays, which awaits beside Qt's
+  loop. No class of Qt was missing, so no list of Qt's names showed it.
+  - It is asyncio's own loop over sockets, with a QTimer and Python's own
+    selector, which says what is ready as ever, but never waits: Qt watches
+    the sockets by QSocketNotifiers and wakes the loop ('CuteSelector').
+    asyncio's code for tasks, streams, TLS and processes runs as it is.
+  - Tasks go on while a dialog is open, also one a coroutine opened.
+  - As the program quits the coroutine is cancelled and 'asyncio.run' gives
+    None; where it closes the last window itself, it goes on. Its own end does
+    not tell the program that it quits.
+  - Ctrl+C is heard at once: Python writes a signal to a socket Qt watches.
+    What it raises comes out, in 'app.exec()' as well: Python raises it as the
+    next function Qt calls is entered, before any 'try' in there, and 'ctypes'
+    dropped it with a line on the screen. 'Rituals._hearLost' has Python's
+    'sys.unraisablehook' keep it, from Python 3.8 on.
+  - A reader that tried to break it found 13 faults, all mended but one: the
+    Ctrl+C above, a result lost where a task left over closed the last window,
+    an eager task with a dialog, a dialog that outlives the coroutine, a
+    splash screen closed before 'processEvents', the root of QAccessible.
+    Left, and in its docstring: two tasks with one and the same 'context=' do
+    not go on inside each other's dialogs, as Python enters a context once.
+  - What it costs: a line there and back over a socket takes 0.15 ms, 0.03 on
+    asyncio's own loop; 300 connections at once with 10 lines each 1.6
+    seconds, 0.13 there, most of it in making the notifiers.
+  - Not on Windows: processes, which asyncio has on another kind of loop
+    alone; Qt's QProcess runs one there.
 - P231. Found and built 2026-12-23, by hand: circles. An object given to one
   that is inside of it, or to itself, as a child: Qt looks at none of it and
   goes around for ever, or ends the program, in 12 of 21 ways tried, in C++
@@ -1369,11 +1422,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     is equal to the one there is no change to a model, as with any value of
     Qt; what cannot be compared, as two arrays of numpy, is different.
   - 'bits[2] == True' of a QBitArray was False.
-  OPEN, HIS WORD: 'label.mousePressEvent = self.onPress', a function put on
-  one object. PySide6 has Qt call it. Here a function with overloads refuses
-  it ('ReadOnlyError', as worktoy's dispatcher has it), and one without, as
-  'thread.run' or 'widget.sizeHint', takes it without a word and Qt never
-  calls it.
+  'label.mousePressEvent = self.onPress', a function put on one object, was
+  left open for his word, and is built since: P232.
 - P227. Found 2026-12-23 by three agents that tried to break the mends of
   P225, and mended that night, by hand: 36 findings, 23 of them new with P222
   to P225 and 13 there before, a few found by two. The rule most of them

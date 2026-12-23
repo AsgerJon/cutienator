@@ -825,7 +825,7 @@ class QMediaPlayer(QObject):
     """
     #  void QMediaPlayer::setAudioOutput(QAudioOutput *output)
     ritual = 'ritual_ZN12QMediaPlayer14setAudioOutputEP12QAudioOutput'
-    before = self.audioOutput()
+    before = QMediaPlayer.audioOutput(self)
     if before is not None and before is not output:
       self.uglySide.call(ritual, None)
     self.uglySide.call(ritual, self._addressOf(output))

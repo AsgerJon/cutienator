@@ -25,6 +25,9 @@ What it gives:
   thread, as events of the systems come in threads of their own.
 - 'NativeTasks': awaits what a library gives to be awaited, beside Qt's
   loop, as PyWinRT's operations.
+- 'CuteLoop': runs coroutines of asyncio on Qt's own loop, where they may
+  work with windows: 'asyncio.run(main(), loop_factory=CuteLoop)'.
+- 'CuteSelector': what 'CuteLoop' has Qt watch its sockets by.
 - 'NativeValue': turns values of cutienator into plain values of Python,
   which the libraries take.
 - 'NativeWindow': the system's own window of a widget, as PyObjC's
@@ -40,6 +43,8 @@ from __future__ import annotations
 from ._native_library import NativeLibrary
 from ._main_thread import MainThread
 from ._native_tasks import NativeTasks
+from ._cute_selector import CuteSelector
+from ._cute_loop import CuteLoop
 from ._native_value import NativeValue
 from ._native_window import NativeWindow
 
@@ -47,6 +52,8 @@ __all__ = (
     'NativeLibrary',
     'MainThread',
     'NativeTasks',
+    'CuteSelector',
+    'CuteLoop',
     'NativeValue',
     'NativeWindow',
 )

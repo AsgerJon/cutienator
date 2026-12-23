@@ -901,7 +901,8 @@ class QThread(QObject):
     so the form taking nothing was missing.
     """
     from . import QDeadlineTimer
-    return self.wait(QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever))
+    return QThread.wait(self, QDeadlineTimer(
+        QDeadlineTimer.ForeverConstant.Forever))
 
   @overload(QDeadlineTimer)
   def wait(self, deadline: QDeadlineTimer) -> bool:

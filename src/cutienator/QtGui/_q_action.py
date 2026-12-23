@@ -1291,8 +1291,8 @@ class QAction(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qaction.html#associatedGraphicsWidgets
     """
-    return [one for one in self.associatedObjects()
-            if one.inherits('QGraphicsWidget')]
+    return [one for one in QAction.associatedObjects(self)
+            if QObject.inherits(one, 'QGraphicsWidget')]
 
   def associatedWidgets(self) -> List[QObject]:
     """
@@ -1303,7 +1303,8 @@ class QAction(QObject):
 
     Qt's own words: https://doc.qt.io/qt-6/qaction.html#associatedWidgets
     """
-    return [one for one in self.associatedObjects() if one.isWidgetType()]
+    return [one for one in QAction.associatedObjects(self)
+            if QObject.isWidgetType(one)]
 
   def menu(self) -> Optional[QObject]:
     """
@@ -1328,8 +1329,8 @@ class QAction(QObject):
 
     Qt's own words: https://doc.qt.io/qt-6/qaction.html#parentWidget
     """
-    parent = self.parent()
-    if parent is None or not parent.isWidgetType():
+    parent = QAction.parent(self)
+    if parent is None or not QObject.isWidgetType(parent):
       return None
     return parent
 

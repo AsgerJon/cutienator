@@ -551,7 +551,8 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     QDBusMessage
       The answer: a reply, or an error, as Qt gives it.
     """
-    return self.call(QDBus.CallMode.AutoDetect, method, *args)
+    return QDBusAbstractInterface.call(self, QDBus.CallMode.AutoDetect,
+        method, *args)
 
   @overload(QDBus.CallMode, str, ARGS[object])
   def call(self, mode: QDBus.CallMode, method: str,

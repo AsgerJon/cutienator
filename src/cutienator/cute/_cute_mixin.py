@@ -32,6 +32,7 @@ from ._cute_num import CuteNum
 from ._cute_space import CuteSpace
 from ._event_classes import EventClasses
 from ._posted_events import PostedEvents
+from ._put_on_object import PutOnObject
 from ._signal import Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1624,7 +1625,7 @@ class CuteMixin(BaseObject):
       return found
     lentAlone = CuteMixin._isEventClass(wanted) or found.uglySide.isLoose()
     if how != 'address' or lentAlone:
-      found.__members_read__ = []
+      object.__setattr__(found, '__members_read__', [])
       lentSides.append(weakref.ref(found))
     return found
 
@@ -2744,6 +2745,10 @@ class CuteMixin(BaseObject):
   #  part of an object belonging to it is. None in every other class.
   #  See '_addressAs'.
   __cast_rituals__: Optional[Dict[str, str]] = None
+  #  In a class of a program: the names at which what is no function may be
+  #  set on an object without a further look; see 'PutOnObject'. Each class
+  #  has its own, as one built on it may be built on more of Qt.
+  __free_names__ = frozenset()  # type: Any
   #  In a class of Qt that has functions Qt calls itself, as
   #  'paintEvent': the ritual that hands an object of the class a
   #  Python function for one of them. A C++ object Python makes of such
@@ -3025,7 +3030,7 @@ class CuteMixin(BaseObject):
       with: Qt's %s has no such constructor that Python can call."""
       info = infoSpec % (cls.__name__, cuteClass.__name__, cls.__name__)
       raise TypeError(' '.join(info.split()))
-    self.__creation_call__ = creationCall
+    object.__setattr__(self, '__creation_call__', creationCall)
     if self.__watched_by_qt__:
       self._getUglySide()
 
@@ -3220,7 +3225,7 @@ class CuteMixin(BaseObject):
           )
           raise NotImplementedError(' '.join(info.split()))
 
-  def _takeOver(self, ugly: Any) -> None:
+  def _takeOver(self, ugly: Any, put: Optional[str] = None) -> None:
     """
     Hands C++ a Python function for each function of Qt that a class
     of the program wrote anew, as 'paintEvent' in a class built on
@@ -3230,7 +3235,8 @@ class CuteMixin(BaseObject):
     made is of a Cute++ class, in which each such function asks
     the Python function handed over for it, and runs Qt's own when
     none was. Only the functions a class of the program really wrote
-    are handed over, so every other one costs nothing. It is settled
+    are handed over, and those a program put on the object itself, so
+    every other one costs nothing. It is settled
     here, once, until Python lets go of the object: the Ugly is told of
     each, and takes them back then; see 'Ugly.letGo'.
 
@@ -3239,6 +3245,10 @@ class CuteMixin(BaseObject):
 
     ugly : Any
       The Ugly of the C++ object just made.
+
+    put : Optional[str]
+      The one name to hand over, where a program puts a function on an
+      object made before; see '_handToQt'.
 
     Raises
     ------
@@ -3257,24 +3267,129 @@ class CuteMixin(BaseObject):
       #  '_refuseLeftOut' before the C++ object was made.
       return
     ugly.setOurs()
+    front = self._frontSide()
+    puts = {put} if put is not None else PutOnObject.namesOn(front)
+    names = {*puts, *(name for one in written for name in vars(one))}
+    if not names:
+      return
     address, partName = int(ugly.getAddress()), generated._getPartName()
     for holder in generated.__mro__:
-      table = holder.__dict__.get('__virtual_functions__', None)
-      for name, variants in (table or dict()).items():
-        if not any(self._wroteItself(one, name) for one in written):
+      table = holder.__dict__.get('__virtual_functions__', None) or {}
+      for name in table.keys() & names:
+        if name not in puts and not any(
+            self._wroteItself(one, name) for one in written):
           continue
-        for key, gives, takes in variants:
+        for key, gives, takes in table[name]:
+          asked = key.encode()
+          if ugly.hasTaken(asked):
+            continue
           call = self._getTakenCall(key, name, gives, takes)
           handed = ctypes.cast(call, ctypes.c_void_p).value
-          asked = key.encode()
           if Rituals.callFrom(partName, takeRitual, address, asked, handed):
             ugly.noteTaken(partName, takeRitual, asked)
             continue
           infoSpec = """'%s' writes '%s' anew, a function Qt calls
           itself, and the C++ class behind '%s' takes no Python
           function for it, so Qt would never call what was written."""
-          info = infoSpec % (type(self).__name__, name, generated.__name__)
+          info = infoSpec % (type(front).__name__, name, generated.__name__)
           raise TypeError(' '.join(info.split()))
+
+  def _handToQt(self, name: str) -> None:
+    """
+    Hands C++ a function a program puts on this one object, as in
+    'label.mousePressEvent = f', where Qt calls the name itself; see
+    'PutOnObject', which calls this before it puts it there. A name Qt does
+    not call itself is nothing to C++. For an object whose C++ object is not
+    made yet '_takeOver' hands it over at the making. Written by hand on
+    2026-12-23 (the ledger's P232).
+
+    Parameters
+    ----------
+
+    name : str
+      The name.
+
+    Raises
+    ------
+
+    RuntimeError
+      Qt made the C++ object, which can call no Python, or has removed it.
+
+    NotImplementedError
+      cutienator cannot hand the function to Python yet, or has no Cute++
+      class for the class of Qt; as '_refuseLeftOut' says of a class.
+    """
+    for one in self._halfClasses():
+      side = self._halfOn(one)
+      generated = side._findWritten()[1]
+      called, leftOut = False, []  # type: bool, List[str]
+      for holder in generated.__mro__:
+        called = called or name in (
+            holder.__dict__.get('__virtual_functions__', None) or ())
+        leftOut.extend((holder.__dict__.get(
+            '__virtual_left_out__', None) or {}).get(name, ()))
+      if not called and not leftOut:
+        continue
+      shown = generated.__name__
+      if leftOut:
+        infoSpec = """Qt calls '%s' of a %s itself: %s. cutienator cannot
+        hand that one to Python yet, so Qt would never call what is put on
+        the object."""
+        info = infoSpec % (name, shown, '; '.join(leftOut))
+        raise NotImplementedError(' '.join(info.split()))
+      ugly = side.__ugly_side__
+      if ugly is not None and not ugly.isOurs() and (
+          generated.__dict__.get('__take_ritual__', None) is not None):
+        ugly.getAddress()
+        hint = """'installEventFilter' hears the events of a QObject.
+        """ if self.__watched_by_qt__ else ''
+        infoSpec = """Qt calls '%s' itself, and Python did not make this %s:
+        Qt did, or the object that Python made of it is gone. So Qt would
+        never call what is put on it. %sOr make one of your own and give Qt
+        that."""
+        info = infoSpec % (name, shown, hint)
+        raise RuntimeError(' '.join(info.split()))
+      if generated.__dict__.get('__take_ritual__', None) is None:
+        infoSpec = """Qt calls '%s' itself, and cutienator has no Cute++
+        class for Qt's %s to hand it to Python, so Qt would never call what
+        is put on the object."""
+        info = infoSpec % (name, shown)
+        raise NotImplementedError(' '.join(info.split()))
+      if ugly is not None:
+        side._takeOver(ugly, name)
+
+  def _askVirtual(self, name: str, *args: Any) -> Any:
+    """
+    Calls the function of a name that Qt calls itself as C++ would: the one
+    the program put on the object, or the one its class has, Qt's or its own.
+    An attribute of the program at that name, 'self.rowCount = 3', hides the
+    function from the program alone. Written by hand on 2026-12-23 (the
+    ledger's P232).
+    """
+    function = getattr(self, name)
+    if not PutOnObject.isFunction(function):
+      function = getattr(type(self), name).__get__(self)
+    return function(*args)
+
+  def _takeFromQt(self, name: str) -> None:
+    """
+    Takes a function a program put on this one object back from C++, so that
+    Qt's own runs again; see 'PutOnObject'. One a class of the program wrote
+    stays with Qt, which calls that one again. Written by hand on 2026-12-23
+    (the ledger's P232).
+    """
+    for one in self._halfClasses():
+      side = self._halfOn(one)
+      ugly = side.__ugly_side__
+      if ugly is None or not ugly.isOurs() or ugly.isGone():
+        continue
+      written, generated = side._findWritten()
+      if any(self._wroteItself(each, name) for each in written):
+        continue
+      for holder in generated.__mro__:
+        table = holder.__dict__.get('__virtual_functions__', None) or {}
+        for key, _, _ in table.get(name, ()):
+          ugly.dropOneTaken(key.encode())
 
   @staticmethod
   def _letGoOf(ugly: Any) -> None:
@@ -3534,8 +3649,8 @@ class CuteMixin(BaseObject):
     self._takeOver(ugly)
     #  Only now is the object made: when a function the program wrote
     #  was refused above, the next use raises the same once more.
-    self.__ugly_side__ = ugly
-    self.__creation_call__ = None
+    object.__setattr__(self, '__ugly_side__', ugly)
+    object.__setattr__(self, '__creation_call__', None)
     if borrowed:
       #  After the Ugly, as Python lets go of what an object holds in the
       #  order it came to hold it: a QPainter that goes writes the end of
@@ -3588,6 +3703,40 @@ class CuteMixin(BaseObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __setattr__(self, name: str, value: Any) -> None:
+    """
+    Sets an attribute of this object. At a name its class of Qt has a
+    function at, that is what the program puts on this one object:
+    'label.mousePressEvent = f' has Qt call 'f'; see 'PutOnObject', which
+    says what may be put there. QObject writes this anew, as QML has names of
+    its own there. Written by hand on 2026-12-23 (the ledger's P232).
+
+    What makes a cute object sets its private fields by 'object.__setattr__',
+    so that a new QPoint costs no more for this; and 'ball.x += 1' in a game
+    is quick by '__free_names__'.
+
+    Raises
+    ------
+
+    AttributeError
+      The value is no function, and the name is one of Qt's, on an object of
+      a class of Qt itself.
+
+    RuntimeError
+      It is a function at a name Qt calls itself, and Qt made the object.
+    """
+    if (name not in self.__free_names__ or callable(value)) and (
+        not name.startswith('_')):
+      PutOnObject.prepare(self, name, value)
+    super().__setattr__(name, value)
+
+  def __delattr__(self, name: str) -> None:
+    """Deletes an attribute of this object. Where it is a function put there
+    at a name of Qt, Qt's own is back; see 'PutOnObject'."""
+    if PutOnObject.findPut(self, name) is not None:
+      self._takeFromQt(name)
+    super().__delattr__(name)
 
   def __copy__(self) -> Any:
     """
@@ -3990,7 +4139,7 @@ class CuteMixin(BaseObject):
         try:
           turned = CuteMixin._turnHanded(
               name, takes, handed[:-1], lent, lentSides)
-          given = getattr(cuteSide, calledName)(*turned)
+          given = cuteSide._askVirtual(calledName, *turned)
         except BaseException:
           CuteMixin._settleLent(name, lent, False)
           raise
@@ -4070,7 +4219,9 @@ class CuteMixin(BaseObject):
       there now is of another class. That one was made anew around the
       C++ object Qt still holds, as 'children()' makes one, of a cute
       class of Qt: the function the program wrote is not on it, and its
-      own would call C++ to call it again, without end. What told it,
+      own would call C++ to call it again, without end. An object of a cute
+      class of Qt that Python made, whose Ugly is told so, is one a program
+      put the function on; see 'PutOnObject'. What told it,
       where something raised, is the '__cause__'. What else is raised
       on the way, as a RecursionError, goes on as it is.
     """
@@ -4086,7 +4237,8 @@ class CuteMixin(BaseObject):
       gone = error
     else:
       if isinstance(cuteSide, cls) and (
-          '__qt_class__' not in vars(type(cuteSide))):
+          '__qt_class__' not in vars(type(cuteSide))
+          or cuteSide.uglySide.isOurs()):
         return cuteSide
     infoSpec = """Qt called '%s' of a '%s' that Python has let go of.
     Its C++ object is still there and Qt still uses it, but the object
@@ -4264,7 +4416,7 @@ class CuteMixin(BaseObject):
     if cls.__watched_by_qt__:
       ugly.watch()
     ugly.setCuteSide(cuteSide)
-    cuteSide.__ugly_side__ = ugly
+    object.__setattr__(cuteSide, '__ugly_side__', ugly)
     cuteSide._notePartAddresses(ugly)
     cuteSide._startStanding()
     return cuteSide
@@ -4360,7 +4512,7 @@ class CuteMixin(BaseObject):
     #  not be told of its own end any more (2026-12-23, the ledger's P227).
     ugly.setInnerAddress(address)
     ugly.setCuteSide(cuteSide)
-    cuteSide.__ugly_side__ = ugly
+    object.__setattr__(cuteSide, '__ugly_side__', ugly)
     ugly.endByQt()
     return cuteSide
 
@@ -4413,7 +4565,7 @@ class CuteMixin(BaseObject):
     ugly.setAddress(address)
     ugly.setDeleteRitual(cls.__delete_ritual__)
     ugly.setCuteSide(cuteSide)
-    cuteSide.__ugly_side__ = ugly
+    object.__setattr__(cuteSide, '__ugly_side__', ugly)
     cuteSide._notePartAddresses(ugly)
     return cuteSide
 
@@ -4678,7 +4830,7 @@ class CuteMixin(BaseObject):
     ugly = cls._createUgly()
     ugly.setInnerAddress(address)
     ugly.setCuteSide(cuteSide)
-    cuteSide.__ugly_side__ = ugly
+    object.__setattr__(cuteSide, '__ugly_side__', ugly)
     cuteSide.__held_inside__ = holder
     if holder is not None and holder.__members_read__ is not None:
       cuteSide.__members_read__ = []

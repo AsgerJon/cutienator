@@ -1375,8 +1375,8 @@ class QGraphicsGridLayout(QGraphicsLayout):
       The system has no room for so many cells: C++ would end the program.
     """
     reach = vars(self).get('__grid_reach__', (0, 0))
-    rows = max(rows, reach[0], self.rowCount())
-    columns = max(columns, reach[1], self.columnCount())
+    rows = max(rows, reach[0], QGraphicsGridLayout.rowCount(self))
+    columns = max(columns, reach[1], QGraphicsGridLayout.columnCount(self))
     self._cellsFor(0, rows, columns, 8, function)
     self.__grid_reach__ = (rows, columns)
 

@@ -919,8 +919,10 @@ class QTableWidget(QTableView):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QTableWidget::setRowCount(int rows)
-    self._cellsFor(self.rowCount(), rows - self.rowCount(),
-                   self.columnCount(), 8, 'QTableWidget::setRowCount')
+    self._cellsFor(QTableWidget.rowCount(self),
+                   rows - QTableWidget.rowCount(self),
+                   QTableWidget.columnCount(self), 8,
+                   'QTableWidget::setRowCount')
     self.uglySide.call('ritual_ZN12QTableWidget11setRowCountEi', rows)
 
   @overload(int)
@@ -946,8 +948,10 @@ class QTableWidget(QTableView):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QTableWidget::setColumnCount(int columns)
-    self._cellsFor(self.columnCount(), columns - self.columnCount(),
-                   self.rowCount(), 8, 'QTableWidget::setColumnCount')
+    self._cellsFor(QTableWidget.columnCount(self),
+                   columns - QTableWidget.columnCount(self),
+                   QTableWidget.rowCount(self), 8,
+                   'QTableWidget::setColumnCount')
     self.uglySide.call('ritual_ZN12QTableWidget14setColumnCountEi', columns)
 
   @overload(int, int, QTableWidgetItem)
@@ -979,7 +983,8 @@ class QTableWidget(QTableView):
     """
     #  void QTableWidget::setItem(int row, int column, QTableWidgetItem
     #      *item)
-    if not (0 <= row < self.rowCount() and 0 <= column < self.columnCount()):
+    if not (0 <= row < QTableWidget.rowCount(self)
+            and 0 <= column < QTableWidget.columnCount(self)):
       #  Qt puts it into no cell either, and notes the table in the item,
       #  which would read it once it is gone. The item stays Python's
       #  (2026-12-23, the ledger's P225).
@@ -1015,7 +1020,7 @@ class QTableWidget(QTableView):
     """
     #  void QTableWidget::setVerticalHeaderItem(int row, QTableWidgetItem
     #      *item)
-    if not 0 <= row < self.rowCount():
+    if not 0 <= row < QTableWidget.rowCount(self):
       #  As for 'setItem' (2026-12-23, the ledger's P225).
       return
     self.uglySide.call(
@@ -1050,7 +1055,7 @@ class QTableWidget(QTableView):
     """
     #  void QTableWidget::setHorizontalHeaderItem(int column,
     #      QTableWidgetItem *item)
-    if not 0 <= column < self.columnCount():
+    if not 0 <= column < QTableWidget.columnCount(self):
       #  As for 'setItem' (2026-12-23, the ledger's P225).
       return
     self.uglySide.call(

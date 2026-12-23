@@ -178,7 +178,8 @@ class QQuickWebEngineClientCertificateOption(QObject):
     Holds the cute object of the selection it is in: Qt removes the two
     together.
     """
-    self.__kept_selection__ = self.parent()
+    self.__kept_selection__ = (
+        QQuickWebEngineClientCertificateOption.parent(self))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

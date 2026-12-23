@@ -541,7 +541,7 @@ class QState(QAbstractState):
     """
     from . import QSignalTransition
     sender, text = QSignalTransition._readSignal(signal)
-    return self.addTransition(sender, text, target)
+    return QState.addTransition(self, sender, text, target)
 
   @overload(QAbstractState)
   def addTransition(

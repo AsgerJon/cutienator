@@ -252,8 +252,8 @@ class QPdfSearchModel(QAbstractListModel):
       the start of its list of results, and the process ends there.
     """
     #  QList<QPdfLink> QPdfSearchModel::resultsOnPage(int page) const
-    document = self.document()
-    count = 0 if document is None else document.pageCount()
+    document = QPdfSearchModel.document(self)
+    count = 0 if document is None else QPdfDocument.pageCount(document)
     if not 0 <= page < count:
       infoSpec = """Qt's 'QPdfSearchModel::resultsOnPage' was given page
       %d of a document of %d pages, numbered from 0."""

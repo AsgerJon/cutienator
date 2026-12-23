@@ -973,7 +973,7 @@ class QPixmap(QPaintDevice):
       ended once the old picture went.
     """
     #  QPlatformPixmap *QPixmap::handle() const
-    if self.paintingActive():
+    if QPixmap.paintingActive(self):
       infoSpec = """'handle()' of a QPixmap was called while a QPainter
       paints on it, which would then go on in a picture the pixmap may have
       let go of. Call 'end()' of the painter first, or ask before it

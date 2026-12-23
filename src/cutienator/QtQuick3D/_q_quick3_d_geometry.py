@@ -834,7 +834,7 @@ class QQuick3DGeometry(QQuick3DObject):
       There is no such attribute, where C++ reads memory that is not its own.
     """
     #  Attribute QQuick3DGeometry::attribute(int index) const
-    self._placeAt(index, self.attributeCount())
+    self._placeAt(index, QQuick3DGeometry.attributeCount(self))
     address = self.uglySide.call(
         'ritual_ZNK16QQuick3DGeometry9attributeEi', index,
     )
@@ -1077,7 +1077,7 @@ class QQuick3DGeometry(QQuick3DObject):
       There is no such attribute, where C++ reads memory that is not its own.
     """
     #  TargetAttribute QQuick3DGeometry::targetAttribute(int index) const
-    self._placeAt(index, self.targetAttributeCount())
+    self._placeAt(index, QQuick3DGeometry.targetAttributeCount(self))
     address = self.uglySide.call(
         'ritual_ZNK16QQuick3DGeometry15targetAttributeEi', index,
     )

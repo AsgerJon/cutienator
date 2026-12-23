@@ -35,7 +35,9 @@ from ._eldritch_error import EldritchError
 from ._abstract_cute import AbstractCute
 from ._index_objects import IndexObjects
 from ._program_tr import ProgramTr
+from ._yielding_dispatcher import YieldingDispatcher
 from ._cute_halves import CuteHalves
+from ._put_on_object import PutOnObject
 from ._meta_cute import MetaCute
 
 #  worktoy's 'WAIT' read through 'MetaCute': 'WAIT['QThread']' stands in
@@ -91,7 +93,9 @@ __all__ = (
     'AbstractCute',
     'IndexObjects',
     'ProgramTr',
+    'YieldingDispatcher',
     'CuteHalves',
+    'PutOnObject',
     'EventClasses',
     'PostedEvents',
     'MetaCute',

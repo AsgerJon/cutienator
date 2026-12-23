@@ -251,7 +251,7 @@ class QXYSeries(QAbstractSeries):
       There is no such point, where C++ reads memory that is not its own.
     """
     #  QPointF QXYSeries::at(qsizetype index) const
-    self._placeAt(index, self.count())
+    self._placeAt(index, QXYSeries.count(self))
     address = self.uglySide.call('ritual_ZNK9QXYSeries2atEx', index)
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)

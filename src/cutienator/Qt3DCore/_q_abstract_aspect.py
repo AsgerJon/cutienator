@@ -454,7 +454,8 @@ class QAbstractAspect(QObject):
     """
     from ..QtCore import QMetaObject
     #  registerBackendType(Frontend::staticMetaObject, functor);
-    self.registerBackendType(QMetaObject.staticMetaObject(cls), functor)
+    QAbstractAspect.registerBackendType(self, QMetaObject.staticMetaObject(
+        cls), functor)
 
   @overload(QMetaObject, WAIT['Qt3DCore.QBackendNodeMapper'])
   @overload(QMetaObject, NoneType)

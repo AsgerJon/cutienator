@@ -1988,8 +1988,8 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     #  bool QSortFilterProxyModel::insertRows(int row, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    self._cellsFor(self.rowCount(*inside), count,
-                   self.columnCount(*inside), 8,
+    self._cellsFor(self._askVirtual('rowCount', *inside), count,
+                   self._askVirtual('columnCount', *inside), 8,
                    'QSortFilterProxyModel::insertRows')
     if parent is None:
       from . import QModelIndex
@@ -2042,8 +2042,8 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     #  bool QSortFilterProxyModel::insertColumns(int column, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    self._cellsFor(self.columnCount(*inside), count,
-                   self.rowCount(*inside), 8,
+    self._cellsFor(self._askVirtual('columnCount', *inside), count,
+                   self._askVirtual('rowCount', *inside), 8,
                    'QSortFilterProxyModel::insertColumns')
     if parent is None:
       from . import QModelIndex
@@ -2088,7 +2088,8 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     #  bool QSortFilterProxyModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    if not self._partThere(row, count, self.rowCount(*inside)):
+    if not self._partThere(row, count, self._askVirtual('rowCount',
+        *inside)):
       return False
     if parent is None:
       from . import QModelIndex
@@ -2132,7 +2133,8 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     #  bool QSortFilterProxyModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    if not self._partThere(column, count, self.columnCount(*inside)):
+    if not self._partThere(column, count, self._askVirtual('columnCount',
+        *inside)):
       return False
     if parent is None:
       from . import QModelIndex

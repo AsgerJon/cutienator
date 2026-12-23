@@ -495,8 +495,9 @@ class TestLedgerKeptMemory(BaseTest):
     object apart."""
     from cutienator.QtGui import QOpenGLContext
     context = _Context(0x1230)
-    with mock.patch.object(
-        QOpenGLContext, 'currentContext', lambda: context):
+    with mock.patch.multiple(
+        QOpenGLContext, currentContext=lambda: context,
+        format=_Context.format, functions=_Context.functions):
       QOpenGLContext._keepArray(0, 'first')
       QOpenGLContext._keepArray('glVertexPointer', 'corners')
       held = self._getArrays()[0x1230][1]
@@ -520,8 +521,9 @@ class TestLedgerKeptMemory(BaseTest):
     from cutienator.QtGui import QOpenGLContext
     first, second = _Context(0x1240), _Context(0x1250)
     current = [first]
-    with mock.patch.object(
-        QOpenGLContext, 'currentContext', lambda: current[0]):
+    with mock.patch.multiple(
+        QOpenGLContext, currentContext=lambda: current[0],
+        format=_Context.format, functions=_Context.functions):
       QOpenGLContext._keepArray(0, 'first')
       current[0] = second
       QOpenGLContext._keepArray(0, 'second')

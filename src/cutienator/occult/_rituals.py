@@ -255,6 +255,9 @@ class Rituals:
   #  Whether the exception kept is raised as Python ends, when Python
   #  never came back from a ritual to raise it; see 'keepException'.
   __kept_at_exit__ = False
+  #  What was told of exceptions Python can raise nowhere before 'Rituals'
+  #  heard of them itself; see '_hearLost'. None until then.
+  __lost_before__ = None  # type: Any
   #  What C++ is asked to forget the answers of the program to 'operator<'
   #  by, under the number of each thread in which it remembers some, one
   #  function for each part; see 'forgetOrders'.
@@ -1263,6 +1266,7 @@ class Rituals:
       %s"""
       info = infoSpec % (target, built, running, partName, refusal)
       raise OSError(' '.join(info.split())) from refusal
+    cls._hearLost()
     words = cls.__sigil_words__
     missing = set()  # type: Set[str]
     for name, (gives, *takes) in sigils.items():
@@ -1843,6 +1847,39 @@ class Rituals:
       Rituals.__kept_at_exit__ = True
       atexit.register(cls._raiseKeptAtExit)
     cls._stopLoop()
+
+  @classmethod
+  def _hearLost(cls) -> None:
+    """
+    Has '_keepLost' told of each exception that comes out of a Python
+    function called by C++, once in a program.
+
+    Every function of cutienator that C++ calls keeps what is raised in it.
+    But Python runs the function that hears Ctrl+C as the next one is
+    entered, before the first line of that: what it raises, as
+    KeyboardInterrupt, no 'try' in there can catch. 'ctypes' drops it with a
+    line on the screen, and the program ran on, in 'app.exec()' as well.
+    Python tells 'sys.unraisablehook' of it, from 3.8 on. Written by hand on
+    2026-12-23 (the ledger's P224).
+    """
+    if cls.__lost_before__ is None and hasattr(sys, 'unraisablehook'):
+      Rituals.__lost_before__ = sys.unraisablehook
+      sys.unraisablehook = cls._keepLost
+
+  @classmethod
+  def _keepLost(cls, lost: Any) -> None:
+    """Keeps an exception that came out of a function of cutienator C++
+    called, see '_hearLost', and hands any other on to what was told of them
+    before. The first frame it was raised through is that function."""
+    raised = lost.exc_value
+    trace = getattr(raised, '__traceback__', None)
+    if trace is not None and 'ctypes callback' in (lost.err_msg or ''):
+      name = trace.tb_frame.f_globals.get('__name__', '') or ''
+      package = __package__.partition('.')[0]
+      if name.partition('.')[0] == package and not sys.is_finalizing():
+        cls.keepException(raised)
+        return
+    cls.__lost_before__(lost)
 
   @classmethod
   def _stopLoop(cls) -> None:

@@ -3274,7 +3274,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
         for one in self._readPropertyList(properties)
     ]
     try:
-      self.applyProperties(o, lent)
+      self._askVirtual('applyProperties', o, lent)
     finally:
       domEndLent(lent, 'applyProperties')
 
@@ -3292,7 +3292,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     looking.
     """
     from . import DomWidget
-    given = self.createDom(widget, ui_parentWidget, recursive)
+    given = self._askVirtual('createDom', widget, ui_parentWidget, recursive)
     return domHandBack(
         'createDom', given, DomWidget, ui_parentWidget is None)
 
@@ -3306,7 +3306,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     for the DomLayout of a QLayout, and gives Qt what it gave; see
     '_dom_children.domHandBack'."""
     from . import DomLayout
-    given = self.createDom(layout, ui_layout, ui_parentWidget)
+    given = self._askVirtual('createDom', layout, ui_layout, ui_parentWidget)
     return domHandBack('createDom', given, DomLayout, False)
 
   def _handLayoutItemDom(
@@ -3327,7 +3327,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     from ..QtWidgets import QLayoutItem
     from . import DomLayoutItem
     handed = None if not item else QLayoutItem._cuteInside(item, None)
-    given = self.createDom(handed, ui_layout, ui_parentWidget)
+    given = self._askVirtual('createDom', handed, ui_layout, ui_parentWidget)
     return domHandBack('createDom', given, DomLayoutItem, False)
 
   def _handSpacerDom(
@@ -3340,7 +3340,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     for the DomSpacer of a QSpacerItem, and gives Qt what it gave; see
     '_dom_children.domHandBack'."""
     from . import DomSpacer
-    given = self.createDom(spacer, ui_layout, ui_parentWidget)
+    given = self._askVirtual('createDom', spacer, ui_layout, ui_parentWidget)
     return domHandBack('createDom', given, DomSpacer, False)
 
   def _handActionDom(self, action: Optional[QAction]) -> Optional[int]:
@@ -3348,7 +3348,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     for the DomAction of a QAction, and gives Qt what it gave; see
     '_dom_children.domHandBack'."""
     from . import DomAction
-    given = self.createDom(action)
+    given = self._askVirtual('createDom', action)
     return domHandBack('createDom', given, DomAction, False)
 
   def _handActionGroupDom(
@@ -3359,14 +3359,14 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     for the DomActionGroup of a QActionGroup, and gives Qt what it gave;
     see '_dom_children.domHandBack'."""
     from . import DomActionGroup
-    given = self.createDom(actionGroup)
+    given = self._askVirtual('createDom', actionGroup)
     return domHandBack('createDom', given, DomActionGroup, False)
 
   def _handActionRefDom(self, action: Optional[QAction]) -> Optional[int]:
     """Calls the 'createActionRefDom' a class of the program wrote, and
     gives Qt the DomActionRef it gave; see '_dom_children.domHandBack'."""
     from . import DomActionRef
-    given = self.createActionRefDom(action)
+    given = self._askVirtual('createActionRefDom', action)
     return domHandBack('createActionRefDom', given, DomActionRef, False)
 
   def _handConnections(self) -> Optional[int]:
@@ -3374,7 +3374,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     gives Qt the DomConnections it gave; see
     '_dom_children.domHandBack'."""
     from . import DomConnections
-    given = self.saveConnections()
+    given = self._askVirtual('saveConnections')
     return domHandBack('saveConnections', given, DomConnections, False)
 
   def _handCustomWidgets(self) -> Optional[int]:
@@ -3382,21 +3382,21 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     gives Qt the DomCustomWidgets it gave; see
     '_dom_children.domHandBack'."""
     from . import DomCustomWidgets
-    given = self.saveCustomWidgets()
+    given = self._askVirtual('saveCustomWidgets')
     return domHandBack('saveCustomWidgets', given, DomCustomWidgets, False)
 
   def _handTabStops(self) -> Optional[int]:
     """Calls the 'saveTabStops' a class of the program wrote, and gives
     Qt the DomTabStops it gave; see '_dom_children.domHandBack'."""
     from . import DomTabStops
-    given = self.saveTabStops()
+    given = self._askVirtual('saveTabStops')
     return domHandBack('saveTabStops', given, DomTabStops, False)
 
   def _handResources(self) -> Optional[int]:
     """Calls the 'saveResources' a class of the program wrote, and gives
     Qt the DomResources it gave; see '_dom_children.domHandBack'."""
     from . import DomResources
-    given = self.saveResources()
+    given = self._askVirtual('saveResources')
     return domHandBack('saveResources', given, DomResources, False)
 
   def _handProperties(self, obj: Optional[QObject]) -> int:
@@ -3407,7 +3407,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     see '_dom_children.domHandBackList'.
     """
     from . import DomProperty
-    given = self.computeProperties(obj)
+    given = self._askVirtual('computeProperties', obj)
     addresses = domHandBackList('computeProperties', given, DomProperty)
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     return Rituals.callFrom(
@@ -3425,5 +3425,5 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     """Calls the 'createProperty' a class of the program wrote, and gives
     Qt the DomProperty it gave; see '_dom_children.domHandBack'."""
     from . import DomProperty
-    given = self.createProperty(obj, propertyName, value)
+    given = self._askVirtual('createProperty', obj, propertyName, value)
     return domHandBack('createProperty', given, DomProperty, False)

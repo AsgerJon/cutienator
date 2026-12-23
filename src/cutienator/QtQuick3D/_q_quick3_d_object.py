@@ -824,7 +824,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     self.__spatial_call__ = call
     drawn = node
     try:
-      given = self.updateSpatialNode(node)
+      given = self._askVirtual('updateSpatialNode', node)
       if given is None:
         if node is not None and self.__spatial_signal__ is not None:
           #  Qt removes 'node' now and tells nobody: its own functions give
@@ -876,7 +876,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     """
     data._startCall(self.__change_members__.get(change.name, None))
     try:
-      self.itemChange(change, data)
+      self._askVirtual('itemChange', change, data)
     finally:
       data._endCall()
 

@@ -366,7 +366,7 @@ class QPdfPageNavigator(QObject):
       The navigator belongs to a QPdfView, which refuses the zoom.
     """
     from ..QtPdfWidgets import QPdfView
-    owner = self.parent()
+    owner = QPdfPageNavigator.parent(self)
     if isinstance(owner, QPdfView):
       owner._checkZoom(zoom)
 

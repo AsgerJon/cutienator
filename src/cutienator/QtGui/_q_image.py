@@ -798,7 +798,7 @@ class QImage(QPaintDevice):
       There is no such place, where C++ reads memory that is not its own.
     """
     #  QRgb QImage::color(int i) const
-    i = self._placeAt(i, self.colorCount())
+    i = self._placeAt(i, QImage.colorCount(self))
     return self.uglySide.call('ritual_ZNK6QImage5colorEi', i)
 
   def allGray(self) -> bool:
@@ -910,9 +910,9 @@ class QImage(QPaintDevice):
     IndexError
       The image has no such line, where C++ reads memory that is not its own.
     """
-    self._placeAt(i, self.height())
+    self._placeAt(i, QImage.height(self))
     #  uchar *QImage::scanLine(int a0)
-    line = self.bytesPerLine()
+    line = QImage.bytesPerLine(self)
     return self._pixelsView(True)[i * line:(i + 1) * line]
 
   @overload(int)
@@ -943,9 +943,9 @@ class QImage(QPaintDevice):
     IndexError
       The image has no such line, where C++ reads memory that is not its own.
     """
-    self._placeAt(i, self.height())
+    self._placeAt(i, QImage.height(self))
     #  const uchar *QImage::constScanLine(int a0) const
-    line = self.bytesPerLine()
+    line = QImage.bytesPerLine(self)
     return self._pixelsView(False)[i * line:(i + 1) * line]
 
   def bytesPerLine(self) -> int:
@@ -3068,7 +3068,7 @@ class QImage(QPaintDevice):
       in which C++ ends the program or the painter goes on in wrong colors.
     """
     #  void QImage::convertTo(Format f, Qt::ImageConversionFlags flags)
-    if f is not self.format():
+    if f is not QImage.format(self):
       self._refusePainted('convertTo')
     self.uglySide.call(
         'ritual_ZN6QImage9convertToENS_6FormatE6QFlagsIN2Qt19ImageConversio'
@@ -3209,7 +3209,7 @@ class QImage(QPaintDevice):
       program at the painter's next line then.
     """
     #  void QImage::invertPixels(InvertMode a0)
-    if self.format().name in self.__inverting_formats__:
+    if QImage.format(self).name in self.__inverting_formats__:
       self._refusePainted('invertPixels')
     self.uglySide.call(
         'ritual_ZN6QImage12invertPixelsENS_10InvertModeE', mode.value,
@@ -3391,13 +3391,13 @@ class QImage(QPaintDevice):
     RuntimeError
       It is so.
     """
-    if not self.paintingActive():
+    if not QImage.paintingActive(self):
       return
     changed = change(how)
     if changed.isNull():
       #  Qt changes nothing.
       return
-    form = self.format()
+    form = QImage.format(self)
     if form.name in self.__moving_formats__ or (
         changed.format() is not form):
       self._refusePainted(name)
@@ -3668,7 +3668,7 @@ class QImage(QPaintDevice):
     """
     #  bool QImage::convertToFormat_inplace(Format format,
     #      Qt::ImageConversionFlags flags)
-    if format is not self.format():
+    if format is not QImage.format(self):
       self._refusePainted('convertToFormat_inplace')
     return self.uglySide.call(
         'ritual_ZN6QImage23convertToFormat_inplaceENS_6FormatE6QFlagsIN2Qt1'

@@ -340,8 +340,8 @@ class QSplineSeries(QXYSeries):
     looking whether it is there, which ended the program for one a program
     made. Written by hand on 2026-12-16.
     """
-    if not self.hasLoaded():
-      self.componentComplete()
+    if not QSplineSeries.hasLoaded(self):
+      self._askVirtual('componentComplete')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

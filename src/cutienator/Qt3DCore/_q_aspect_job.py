@@ -408,7 +408,7 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
         raise ValueError(' '.join(info.split()))
       if address not in seen:
         seen.add(address)
-        left.extend(job.dependencies())
+        left.extend(QAspectJob.dependencies(job))
 
   def _shareAnew(self, partName: str, tag: str) -> Optional[int]:
     """

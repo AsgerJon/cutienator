@@ -20,6 +20,7 @@ import threading
 import time
 import weakref
 from typing import TYPE_CHECKING
+from unittest.mock import patch
 
 from worktoy.work_test import BaseTest
 
@@ -311,13 +312,10 @@ class TestFunctionTemplatesRestCoreCallables(BaseTest):
     from cutienator.QtCore import QCoreApplication
     asked = []
 
-    class Asked(QCoreApplication):
-      """Notes what 'nativeInterface' asks, and makes no application:
-      only its functions are used, on the application there is."""
-
-      def resolveInterface(self, name: str, revision: int) -> Any:
-        asked.append((name, revision))
-        return None
+    def resolve(made: Any, name: str, revision: int) -> Any:
+      """Notes what 'nativeInterface' asks of Qt."""
+      asked.append((name, revision))
+      return None
 
     class QAndroidApplication:
       """Stands for Qt's interface of that name."""
@@ -327,9 +325,10 @@ class TestFunctionTemplatesRestCoreCallables(BaseTest):
       def _cuteAt(cls, address: Any) -> Any:
         return address
 
-    made = Asked.__new__(Asked)
-    self.assertIsNone(
-        QCoreApplication.nativeInterface(made, QAndroidApplication))
+    #  In the place of Qt's, which no class of a program can write anew: it
+    #  is not virtual (the ledger's P232).
+    with patch.object(QCoreApplication, 'resolveInterface', resolve):
+      self.assertIsNone(self.app.nativeInterface(QAndroidApplication))
     self.assertEqual(asked, [('QAndroidApplication', 1)])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

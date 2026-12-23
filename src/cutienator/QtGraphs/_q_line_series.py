@@ -560,7 +560,7 @@ class QLineSeries(QXYSeries):
       both without looking, which ended the program. Written by hand on
       2026-12-16.
     """
-    graph = self.graph()
+    graph = QLineSeries.graph(self)
     if graph is None:
       infoSpec = """The QLineSeries is in no graph, so no place stands for a
       value of it: 'QGraphsView.addSeries' puts it into one."""

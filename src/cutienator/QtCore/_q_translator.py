@@ -373,7 +373,8 @@ class QTranslator(QObject):
     no translation, and any other text is one. Written by hand on 2026-12-22
     (the ledger's P216).
     """
-    found = self.translate(context, sourceText, disambiguation, n)
+    found = self._askVirtual('translate', context, sourceText,
+        disambiguation, n)
     return NoText() if found is None or found == '' else found
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

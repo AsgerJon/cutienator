@@ -696,7 +696,7 @@ class QCamera(QObject):
       device without a look whether it is open, and that ended the program.
     """
     #  float QCamera::exposureTime() const
-    if self.error() is not QCamera.Error.NoError:
+    if QCamera.error(self) is not QCamera.Error.NoError:
       return -1.0
     return self.uglySide.call('ritual_ZNK7QCamera12exposureTimeEv')
 
@@ -894,7 +894,7 @@ class QCamera(QObject):
       device without a look whether it is open, and that ended the program.
     """
     #  void QCamera::setFocusDistance(float d)
-    if self.error() is not QCamera.Error.NoError:
+    if QCamera.error(self) is not QCamera.Error.NoError:
       return
     self.uglySide.call('ritual_ZN7QCamera16setFocusDistanceEf', d)
 

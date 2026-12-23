@@ -3324,7 +3324,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     2026-12-22.
     """
     super()._startStanding()
-    if not self.inherits('QQuick3DViewport'):
+    if not QQuickItem.inherits(self, 'QQuick3DViewport'):
       return
     #  Where cutienator has no target file for QtQuick3D, the program has no
     #  object to put into the list.
@@ -3344,7 +3344,7 @@ class QQuickItem(QObject, QQmlParserStatus):
     """
     data._startCall(self.__change_members__.get(change.name, None))
     try:
-      self.itemChange(change, data)
+      self._askVirtual('itemChange', change, data)
     finally:
       data._endCall()
 
@@ -3376,7 +3376,7 @@ class QQuickItem(QObject, QQmlParserStatus):
       place = oldNode.uglySide.call(parentOf)
     given = None
     try:
-      given = self.updatePaintNode(oldNode, data)
+      given = self._askVirtual('updatePaintNode', oldNode, data)
       if given is not None:
         if not isinstance(given, QSGNode):
           raise TypeException(

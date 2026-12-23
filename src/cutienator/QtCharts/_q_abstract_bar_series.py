@@ -579,7 +579,7 @@ class QAbstractBarSeries(QAbstractSeries):
       memory that is not its own.
     """
     #  bool QAbstractBarSeries::insert(int index, QBarSet *set)
-    self._checkPart(index, 0, self.count())
+    self._checkPart(index, 0, QAbstractBarSeries.count(self))
     return self.uglySide.call(
         'ritual_ZN18QAbstractBarSeries6insertEiP7QBarSet',
         index, self._addressOf(set),

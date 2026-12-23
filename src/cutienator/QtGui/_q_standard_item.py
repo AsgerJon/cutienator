@@ -1271,8 +1271,10 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setRowCount(int rows)
-    self._cellsFor(self.rowCount(), rows - self.rowCount(),
-                   self.columnCount(), 8, 'QStandardItem::setRowCount')
+    self._cellsFor(QStandardItem.rowCount(self),
+                   rows - QStandardItem.rowCount(self),
+                   QStandardItem.columnCount(self), 8,
+                   'QStandardItem::setRowCount')
     self.uglySide.call('ritual_ZN13QStandardItem11setRowCountEi', rows)
 
   @overload(int)
@@ -1298,8 +1300,10 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setColumnCount(int columns)
-    self._cellsFor(self.columnCount(), columns - self.columnCount(),
-                   self.rowCount(), 8, 'QStandardItem::setColumnCount')
+    self._cellsFor(QStandardItem.columnCount(self),
+                   columns - QStandardItem.columnCount(self),
+                   QStandardItem.rowCount(self), 8,
+                   'QStandardItem::setColumnCount')
     self.uglySide.call('ritual_ZN13QStandardItem14setColumnCountEi', columns)
 
   @overload(int, int, THIS)
@@ -1339,7 +1343,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setChild(int row, int column, QStandardItem *item)
-    rows, columns = self.rowCount(), self.columnCount()
+    rows = QStandardItem.rowCount(self)
+    columns = QStandardItem.columnCount(self)
     self._cellsFor(rows, row + 1 - rows, max(columns, column + 1), 8,
                    'QStandardItem::setChild')
     self._cellsFor(columns, column + 1 - columns, max(rows, row + 1), 8,
@@ -1377,7 +1382,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setChild(int row, QStandardItem *item)
-    rows, columns = self.rowCount(), self.columnCount()
+    rows = QStandardItem.rowCount(self)
+    columns = QStandardItem.columnCount(self)
     self._cellsFor(rows, row + 1 - rows, max(columns, 1), 8,
                    'QStandardItem::setChild')
     self._cellsFor(columns, 1 - columns, max(rows, row + 1), 8,
@@ -1553,7 +1559,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     self.uglySide.haveTell('QStandardItem')
     if self.uglySide.call('ritual_ZNK13QStandardItem5modelEv') is None:
-      above = self.parent()
+      above = QStandardItem.parent(self)
       if above is not None:
         vars(self).setdefault('__handed_to__', []).append(above)
 
@@ -1734,7 +1740,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::insertRows(int row, int count)
-    self._cellsFor(self.rowCount(), count, self.columnCount(), 8,
+    self._cellsFor(QStandardItem.rowCount(self), count,
+                   QStandardItem.columnCount(self), 8,
                    'QStandardItem::insertRows')
     self.uglySide.call('ritual_ZN13QStandardItem10insertRowsEii', row, count)
 
@@ -1764,7 +1771,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::insertColumns(int column, int count)
-    self._cellsFor(self.columnCount(), count, self.rowCount(), 8,
+    self._cellsFor(QStandardItem.columnCount(self), count,
+                   QStandardItem.rowCount(self), 8,
                    'QStandardItem::insertColumns')
     self.uglySide.call(
         'ritual_ZN13QStandardItem13insertColumnsEii', column, count,
@@ -1819,7 +1827,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QStandardItem::removeRows(int row, int count)
-    if not self._partThere(row, count, self.rowCount()):
+    if not self._partThere(row, count, QStandardItem.rowCount(self)):
       return
     self.uglySide.call('ritual_ZN13QStandardItem10removeRowsEii', row, count)
 
@@ -1840,7 +1848,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QStandardItem::removeColumns(int column, int count)
-    if not self._partThere(column, count, self.columnCount()):
+    if not self._partThere(column, count, QStandardItem.columnCount(self)):
       return
     self.uglySide.call(
         'ritual_ZN13QStandardItem13removeColumnsEii', column, count,

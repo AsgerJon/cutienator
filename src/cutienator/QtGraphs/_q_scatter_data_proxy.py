@@ -250,7 +250,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  const QScatterDataItem &QScatterDataProxy::itemAt(qsizetype index)
     #      const
     self._cuteSeries('QScatterDataProxy::itemAt')
-    self._placeAt(index, self.itemCount())
+    self._placeAt(index, QScatterDataProxy.itemCount(self))
     address = self.uglySide.call(
         'ritual_ZNK17QScatterDataProxy6itemAtEx', index,
     )
@@ -333,7 +333,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  void QScatterDataProxy::setItem(qsizetype index, QScatterDataItem
     #      item)
     self._cuteSeries('QScatterDataProxy::setItem')
-    self._placeAt(index, self.itemCount())
+    self._placeAt(index, QScatterDataProxy.itemCount(self))
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy7setItemEx16QScatterDataItem',
         index, self._valueOf(item),
@@ -372,7 +372,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  void QScatterDataProxy::setItems(qsizetype index, QScatterDataArray
     #      items)
     self._cuteSeries('QScatterDataProxy::setItems')
-    self._checkPart(index, len(items), self.itemCount())
+    self._checkPart(index, len(items), QScatterDataProxy.itemCount(self))
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy8setItemsEx5QListI16QScatterDataItemE',
         index, self._valueOf(items),
@@ -588,7 +588,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  void QScatterDataProxy::insertItem(qsizetype index, QScatterDataItem
     #      item)
     self._cuteSeries('QScatterDataProxy::insertItem')
-    self._checkPart(index, 0, self.itemCount())
+    self._checkPart(index, 0, QScatterDataProxy.itemCount(self))
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy10insertItemEx16QScatterDataItem',
         index, self._valueOf(item),
@@ -627,7 +627,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  void QScatterDataProxy::insertItems(qsizetype index, QScatterDataArray
     #      items)
     self._cuteSeries('QScatterDataProxy::insertItems')
-    self._checkPart(index, 0, self.itemCount())
+    self._checkPart(index, 0, QScatterDataProxy.itemCount(self))
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy11insertItemsEx5QListI16QScatterDataIt'
         'emE',

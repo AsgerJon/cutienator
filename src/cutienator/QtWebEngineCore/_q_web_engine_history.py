@@ -547,6 +547,7 @@ class QWebEngineHistory(QObject):
     Of more bytes than are looked at first, more are asked for until the
     history is whole or the stream has no more; see '_findFaultIn'.
     """
+    from ..QtCore import QIODevice
     from ..QtCore import QDataStream
     device = stream.device()
     if device is None:
@@ -557,7 +558,7 @@ class QWebEngineHistory(QObject):
       order = 'little'
     size = 1 << 16
     while True:
-      held = bytes(device.peek(size))
+      held = bytes(QIODevice.peek(device, size))
       fault = QWebEngineHistory._findFaultIn(held, order)
       if fault != QDataStream.Status.ReadPastEnd or len(held) < size:
         return fault

@@ -221,7 +221,7 @@ class QTextTable(QTextFrame):
         'ritual_ZNK10QTextTable6cellAtEii', row, col,
     )
     from . import QTextTableCell
-    cell = QTextTableCell._cutePart(address, self.document(), self)
+    cell = QTextTableCell._cutePart(address, QTextTable.document(self), self)
     #  Where the cell is looked for first; see 'TextPart'.
     cell.__place_found__ = (max(row, 0) << 32) | max(col, 0)
     return cell
@@ -248,7 +248,7 @@ class QTextTable(QTextFrame):
     #  QTextTableCell QTextTable::cellAt(int position) const
     address = self.uglySide.call('ritual_ZNK10QTextTable6cellAtEi', position)
     from . import QTextTableCell
-    return QTextTableCell._cutePart(address, self.document(), self)
+    return QTextTableCell._cutePart(address, QTextTable.document(self), self)
 
   @overload(QTextCursor)
   def cellAt(self, c: QTextCursor) -> QTextTableCell:
@@ -276,7 +276,7 @@ class QTextTable(QTextFrame):
         'ritual_ZNK10QTextTable6cellAtERK11QTextCursor', self._valueOf(c),
     )
     from . import QTextTableCell
-    return QTextTableCell._cutePart(address, self.document(), self)
+    return QTextTableCell._cutePart(address, QTextTable.document(self), self)
 
   @overload(QTextCursor)
   def rowStart(self, c: QTextCursor) -> QTextCursor:
@@ -457,14 +457,16 @@ class QTextTable(QTextFrame):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::resize(int rows, int cols)
-    if cols == 0 and self.columns() > 0:
+    if cols == 0 and QTextTable.columns(self) > 0:
       #  Qt's 'removeColumns' takes the table away with its last column, and
       #  Qt then went on to the rows of the table it had removed.
-      self.removeColumns(0, self.columns())
+      QTextTable.removeColumns(self, 0, QTextTable.columns(self))
       return
-    self._cellsFor(self.rows(), rows - self.rows(),
-                   max(cols, self.columns()), 64, 'QTextTable::resize')
-    self._cellsFor(self.columns(), cols - self.columns(), max(rows, 0), 64,
+    self._cellsFor(QTextTable.rows(self), rows - QTextTable.rows(self),
+                   max(cols, QTextTable.columns(self)), 64,
+                   'QTextTable::resize')
+    self._cellsFor(QTextTable.columns(self), cols - QTextTable.columns(self),
+                   max(rows, 0), 64,
                    'QTextTable::resize')
     self.uglySide.call('ritual_ZN10QTextTable6resizeEii', rows, cols)
 
@@ -494,7 +496,7 @@ class QTextTable(QTextFrame):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::insertRows(int pos, int num)
-    self._cellsFor(self.rows(), num, self.columns(), 64,
+    self._cellsFor(QTextTable.rows(self), num, QTextTable.columns(self), 64,
                    'QTextTable::insertRows')
     self.uglySide.call('ritual_ZN10QTextTable10insertRowsEii', pos, num)
 
@@ -524,7 +526,7 @@ class QTextTable(QTextFrame):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::insertColumns(int pos, int num)
-    self._cellsFor(self.columns(), num, self.rows(), 64,
+    self._cellsFor(QTextTable.columns(self), num, QTextTable.rows(self), 64,
                    'QTextTable::insertColumns')
     self.uglySide.call('ritual_ZN10QTextTable13insertColumnsEii', pos, num)
 
@@ -551,7 +553,8 @@ class QTextTable(QTextFrame):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::appendRows(int count)
-    self._cellsFor(self.rows(), count, self.columns(), 64,
+    self._cellsFor(QTextTable.rows(self), count, QTextTable.columns(self),
+                   64,
                    'QTextTable::appendRows')
     self.uglySide.call('ritual_ZN10QTextTable10appendRowsEi', count)
 
@@ -578,7 +581,8 @@ class QTextTable(QTextFrame):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QTextTable::appendColumns(int count)
-    self._cellsFor(self.columns(), count, self.rows(), 64,
+    self._cellsFor(QTextTable.columns(self), count, QTextTable.rows(self),
+                   64,
                    'QTextTable::appendColumns')
     self.uglySide.call('ritual_ZN10QTextTable13appendColumnsEi', count)
 
@@ -599,7 +603,7 @@ class QTextTable(QTextFrame):
       Passed on as it is.
     """
     #  void QTextTable::removeRows(int pos, int num)
-    rows = self.rows()
+    rows = QTextTable.rows(self)
     if 0 < num and 0 <= pos < rows and rows - pos < num:
       #  Qt does the same by 'pos + num', which overflows an int where 'num'
       #  is large, and then removes past the last row.
@@ -629,7 +633,7 @@ class QTextTable(QTextFrame):
       'num' is more than there are columns.
     """
     #  void QTextTable::removeColumns(int pos, int num)
-    columns = self.columns()
+    columns = QTextTable.columns(self)
     if 0 < num and 0 <= pos < columns and columns < num:
       #  Qt takes the last 'num' columns where there are not 'num' from
       #  'pos' on, and reads before the first where there are not so many.

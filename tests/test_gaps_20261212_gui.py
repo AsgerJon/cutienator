@@ -110,6 +110,10 @@ class _Stand:
   def __init__(self, given: Any) -> None:
     self.given = given
 
+  def _askVirtual(self, name: str, *args: Any) -> Any:
+    """Calls the function of a name, as 'CuteMixin' does."""
+    return getattr(self, name)(*args)
+
   def relations(self, match: Any) -> Any:
     """Gives what it was made with."""
     return self.given

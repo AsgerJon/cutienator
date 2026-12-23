@@ -696,8 +696,8 @@ class QTransposeProxyModel(QAbstractProxyModel):
     #  bool QTransposeProxyModel::insertRows(int row, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    self._cellsFor(self.rowCount(*inside), count,
-                   self.columnCount(*inside), 8,
+    self._cellsFor(self._askVirtual('rowCount', *inside), count,
+                   self._askVirtual('columnCount', *inside), 8,
                    'QTransposeProxyModel::insertRows')
     if parent is None:
       from . import QModelIndex
@@ -741,7 +741,8 @@ class QTransposeProxyModel(QAbstractProxyModel):
     #  bool QTransposeProxyModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    if not self._partThere(row, count, self.rowCount(*inside)):
+    if not self._partThere(row, count, self._askVirtual('rowCount',
+        *inside)):
       return False
     if parent is None:
       from . import QModelIndex
@@ -793,9 +794,10 @@ class QTransposeProxyModel(QAbstractProxyModel):
     #      int sourceRow, int count, const QModelIndex &destinationParent,
     #      int destinationChild)
     if not self._partThere(
-        sourceRow, count, self.rowCount(sourceParent)):
+        sourceRow, count, self._askVirtual('rowCount', sourceParent)):
       return False
-    if not 0 <= destinationChild <= self.rowCount(destinationParent):
+    if not 0 <= destinationChild <= self._askVirtual('rowCount',
+        destinationParent):
       return False
     ritual = 'ritual_ZN20QTransposeProxyModel8moveRowsERK11QModelIndexiiS2_i'
     if self.uglySide.isOurs():
@@ -849,8 +851,8 @@ class QTransposeProxyModel(QAbstractProxyModel):
     #  bool QTransposeProxyModel::insertColumns(int column, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    self._cellsFor(self.columnCount(*inside), count,
-                   self.rowCount(*inside), 8,
+    self._cellsFor(self._askVirtual('columnCount', *inside), count,
+                   self._askVirtual('rowCount', *inside), 8,
                    'QTransposeProxyModel::insertColumns')
     if parent is None:
       from . import QModelIndex
@@ -895,7 +897,8 @@ class QTransposeProxyModel(QAbstractProxyModel):
     #  bool QTransposeProxyModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    if not self._partThere(column, count, self.columnCount(*inside)):
+    if not self._partThere(column, count, self._askVirtual('columnCount',
+        *inside)):
       return False
     if parent is None:
       from . import QModelIndex
@@ -949,9 +952,10 @@ class QTransposeProxyModel(QAbstractProxyModel):
     #      &sourceParent, int sourceColumn, int count, const QModelIndex
     #      &destinationParent, int destinationChild)
     if not self._partThere(
-        sourceColumn, count, self.columnCount(sourceParent)):
+        sourceColumn, count, self._askVirtual('columnCount', sourceParent)):
       return False
-    if not 0 <= destinationChild <= self.columnCount(destinationParent):
+    if not 0 <= destinationChild <= self._askVirtual('columnCount',
+        destinationParent):
       return False
     ritual = (
         'ritual_ZN20QTransposeProxyModel11moveColumnsERK11QModelIndexiiS2_i')

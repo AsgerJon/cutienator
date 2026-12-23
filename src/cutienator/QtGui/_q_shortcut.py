@@ -672,7 +672,7 @@ class QShortcut(QObject):
         else:
           self._connectIn(signals.pop(), context, each)
     except BaseException:
-      self.deleteLater()
+      QShortcut.deleteLater(self)
       raise
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -504,7 +504,7 @@ class QBoxPlotSeries(QAbstractSeries):
       is not its own.
     """
     #  bool QBoxPlotSeries::insert(int index, QBoxSet *box)
-    self._checkPart(index, 0, self.count())
+    self._checkPart(index, 0, QBoxPlotSeries.count(self))
     return self.uglySide.call(
         'ritual_ZN14QBoxPlotSeries6insertEiP7QBoxSet',
         index, self._addressOf(box),

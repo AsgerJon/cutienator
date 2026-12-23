@@ -1185,12 +1185,16 @@ class QCustom3DVolume(QCustom3DItem):
     ledger's P208)."""
     if axis is Qt.Axis.XAxis:
       each = 4
-      if self.textureFormat() is QImage.Format.Format_Indexed8:
+      if QCustom3DVolume.textureFormat(self) is (
+          QImage.Format.Format_Indexed8):
         each = 1
-      return self.textureHeight() * self.textureDepth() * each
+      return each * QCustom3DVolume.textureHeight(self) * (
+          QCustom3DVolume.textureDepth(self))
     if axis is Qt.Axis.YAxis:
-      return self.textureDepth() * self.textureDataWidth()
-    return self.textureHeight() * self.textureDataWidth()
+      return QCustom3DVolume.textureDepth(self) * (
+          QCustom3DVolume.textureDataWidth(self))
+    return QCustom3DVolume.textureHeight(self) * (
+        QCustom3DVolume.textureDataWidth(self))
 
   def _cuteImageFits(self, axis: Qt.Axis, image: QImage) -> None:
     """
@@ -1216,14 +1220,15 @@ class QCustom3DVolume(QCustom3DItem):
     ValueError
       The image holds fewer bytes than Qt copies.
     """
-    width, height = self.textureWidth(), self.textureHeight()
+    width = QCustom3DVolume.textureWidth(self)
+    height = QCustom3DVolume.textureHeight(self)
     if axis is Qt.Axis.XAxis:
-      width = self.textureDepth()
+      width = QCustom3DVolume.textureDepth(self)
     elif axis is Qt.Axis.YAxis:
-      height = self.textureDepth()
+      height = QCustom3DVolume.textureDepth(self)
     if (image.width(), image.height()) != (width, height):
       return
-    if image.format() is not self.textureFormat():
+    if image.format() is not QCustom3DVolume.textureFormat(self):
       return
     need, held = self._cuteSliceNeed(axis), image.sizeInBytes()
     if held >= need:
@@ -1311,8 +1316,10 @@ class QCustom3DVolume(QCustom3DItem):
       The volume has no texture data, or less than its sizes say.
     """
     need = self._cuteTextureNeed(
-        self.textureWidth(), self.textureHeight(), self.textureDepth(),
-        self.textureFormat())
+        QCustom3DVolume.textureWidth(self),
+        QCustom3DVolume.textureHeight(self),
+        QCustom3DVolume.textureDepth(self),
+        QCustom3DVolume.textureFormat(self))
     address, held = self.uglySide.call(
         'ritual_ZNK15QCustom3DVolume11textureDataEv'), 0
     if address is not None:
@@ -1413,11 +1420,11 @@ class QCustom3DVolume(QCustom3DItem):
       sizes say, which Qt reads without a look.
     """
     #  QImage QCustom3DVolume::renderSlice(Qt::Axis axis, int index)
-    count = self.textureDepth()
+    count = QCustom3DVolume.textureDepth(self)
     if axis is Qt.Axis.XAxis:
-      count = self.textureWidth()
+      count = QCustom3DVolume.textureWidth(self)
     elif axis is Qt.Axis.YAxis:
-      count = self.textureHeight()
+      count = QCustom3DVolume.textureHeight(self)
     if 0 <= index < count:
       self._cuteTextureFits('QCustom3DVolume::renderSlice')
     address = self.uglySide.call(

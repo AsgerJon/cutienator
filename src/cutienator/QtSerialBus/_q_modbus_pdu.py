@@ -482,7 +482,7 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
         quint16 and nothing else: give the class of each number to read,
         as 'decodeData(quint16, quint8)', not %r."""
         raise TypeError(' '.join((infoSpec % (item,)).split()))
-    data = bytes(self.data())
+    data = bytes(QModbusPdu.data(self))
     place, found = 0, []
     for cls, size in zip(newData, sizes):
       #  As QDataStream reads: a number the data ends before is 0, and the
@@ -549,4 +549,4 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
         'quint16(5)'."""
         raise TypeError(
             ' '.join((infoSpec % type(item).__name__).split()))
-    self.setData(QByteArray(bytes(written)))
+    QModbusPdu.setData(self, QByteArray(bytes(written)))

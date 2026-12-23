@@ -1197,8 +1197,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     if name is None:
       return True
     if isinstance(name, str):
-      return child.objectName() == name
-    return name.match(child.objectName()).hasMatch()
+      return QObject.objectName(child) == name
+    return name.match(QObject.objectName(child)).hasMatch()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1275,6 +1275,10 @@ class QObject(CuteMixin, metaclass=MetaCute):
     of its objects only where QML made them. Written by hand on 2026-12-17
     (the ledger's P167).
 
+    A function set at a name of Qt is put on this one object, and Qt calls
+    it where it calls that name itself, as in 'label.mousePressEvent = f';
+    see 'CuteMixin.__setattr__' (the ledger's P232, 2026-12-23).
+
     Parameters
     ----------
 
@@ -1293,8 +1297,11 @@ class QObject(CuteMixin, metaclass=MetaCute):
     TypeError
       The property takes no such value.
     """
-    if name.startswith('_') or not NamedCall.setOn(self, name, value):
-      object.__setattr__(self, name, value)
+    #  Quick where neither QML nor Qt has the name; see '__free_names__'.
+    if (name not in self.__free_names__ or self.__made_by_qml__) and (
+        not name.startswith('_') and NamedCall.setOn(self, name, value)):
+      return
+    super().__setattr__(name, value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1803,13 +1810,13 @@ class QObject(CuteMixin, metaclass=MetaCute):
       options = Qt.FindChildOption.FindChildrenRecursively
     QObject._checkFind(kind, name, options)
     deep = options is Qt.FindChildOption.FindChildrenRecursively
-    children = list(self.children())
+    children = list(QObject.children(self))
     for child in children:
       if QObject._matchesChild(child, kind, name):
         return child
     if deep:
       for child in children:
-        found = child.findChild(kind, name, options)
+        found = QObject.findChild(child, kind, name, options)
         if found is not None:
           return found
     return None
@@ -1859,11 +1866,11 @@ class QObject(CuteMixin, metaclass=MetaCute):
     QObject._checkFind(kind, name, options)
     deep = options is Qt.FindChildOption.FindChildrenRecursively
     found = []
-    for child in self.children():
+    for child in QObject.children(self):
       if QObject._matchesChild(child, kind, name):
         found.append(child)
       if deep:
-        found.extend(child.findChildren(kind, name, options))
+        found.extend(QObject.findChildren(child, kind, name, options))
     return found
 
 

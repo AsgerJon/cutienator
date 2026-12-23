@@ -765,7 +765,7 @@ class QCandlestickSeries(QAbstractSeries):
       memory that is not its own.
     """
     #  bool QCandlestickSeries::insert(int index, QCandlestickSet *set)
-    self._checkPart(index, 0, self.count())
+    self._checkPart(index, 0, QCandlestickSeries.count(self))
     return self.uglySide.call(
         'ritual_ZN18QCandlestickSeries6insertEiP15QCandlestickSet',
         index, self._addressOf(set),

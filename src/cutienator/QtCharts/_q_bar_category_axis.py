@@ -232,7 +232,7 @@ class QBarCategoryAxis(QAbstractAxis):
       There is no such category, where C++ reads memory that is not its own.
     """
     #  QString QBarCategoryAxis::at(int index) const
-    self._placeAt(index, self.count())
+    self._placeAt(index, QBarCategoryAxis.count(self))
     return self.uglySide.call('ritual_ZNK16QBarCategoryAxis2atEi', index)
 
   def min(self) -> str:
@@ -491,7 +491,7 @@ class QBarCategoryAxis(QAbstractAxis):
       that is not its own.
     """
     #  void QBarCategoryAxis::insert(int index, const QString &category)
-    self._checkPart(index, 0, self.count())
+    self._checkPart(index, 0, QBarCategoryAxis.count(self))
     self.uglySide.call(
         'ritual_ZN16QBarCategoryAxis6insertEiRK7QString', index, category,
     )

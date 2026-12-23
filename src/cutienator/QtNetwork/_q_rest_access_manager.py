@@ -371,7 +371,8 @@ class QRestAccessManager(QObject):
     from ..cute import Signal
     from ..QtCore import Qt
     from . import QRestReply
-    if context is not None and context.thread() is not self.thread():
+    if context is not None and QObject.thread(context) is not (
+        QRestAccessManager.thread(self)):
       infoSpec = """Qt's QRestAccessManager calls a function in its own
       thread, and the object given for '%s' lives in another one."""
       info = infoSpec % (getattr(callback, '__name__', callback),)

@@ -403,7 +403,7 @@ class QAspectEngine(QObject):
     """
     tag = 'Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity'
     alone = root is not None and not self.uglySide.isOurs()
-    if alone and self.rootEntity() is root:
+    if alone and QAspectEngine.rootEntity(self) is root:
       return
     if alone:
       shared = self._shareAlone(root, tag)

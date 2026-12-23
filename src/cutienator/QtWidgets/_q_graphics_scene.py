@@ -11,7 +11,8 @@ QGraphicsScene binding of the Qt C++
 #  'addLine', 'addPath', 'addPolygon', 'addPixmap', 'addSimpleText',
 #  'createItemGroup', written by hand on 2026-12-23, and 'addText', written
 #  by hand on 2026-12-23, and 'createItemGroup', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and '_cuteHandItems', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3469,7 +3470,7 @@ class QGraphicsScene(QObject):
     """Called by Qt in the place of the 'drawItems' a program wrote, which it
     calls with lists in the place of the two arrays; see
     '__virtual_turns__'."""
-    self.drawItems(
+    self._askVirtual('drawItems',
         painter, numItems, *self._cuteItemsAt(numItems, items, options),
         widget)
 

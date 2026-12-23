@@ -428,9 +428,9 @@ class Ugly:
   __watcher_address__ = None  # type: Optional[int]
   #  Whether the C++ object is of a Cute++ class; see 'setOurs'.
   __is_ours__ = False  # type: bool
-  #  Each function of Python handed to the C++ object, as the part, the
-  #  ritual that handed it over and its key; see 'noteTaken'.
-  __taken_keys__ = ()  # type: Tuple[Tuple[str, str, bytes], ...]
+  #  Each function of Python handed to the C++ object: under its key the
+  #  part, and the ritual that handed it over; see 'noteTaken'.
+  __taken_keys__ = None  # type: Optional[Dict[bytes, Tuple[str, str]]]
   #  The cute side, held strongly while Qt holds the C++ object; see
   #  'keepCuteSide'.
   __kept_side__ = None  # type: Any
@@ -572,6 +572,11 @@ class Ugly:
     Qt's own and not the Python function again.
     """
     return self.__is_ours__
+
+  def hasTaken(self, asked: bytes) -> bool:
+    """Says whether C++ was handed a function of the program for one of Qt,
+    as 'noteTaken' was told it."""
+    return asked in (self.__taken_keys__ or ())
 
   def isWatched(self) -> bool:
     """Says whether Qt watches the C++ object, which it does after
@@ -850,8 +855,9 @@ class Ugly:
     key : bytes
       The function of Qt, as the ritual was told it.
     """
-    self.__taken_keys__ = (
-        *self.__taken_keys__, (partName, takeRitual, key))
+    #  Two threads may put something on one object at once.
+    vars(self).setdefault('__taken_keys__', dict())[key] = (
+        partName, takeRitual)
 
   def setEmptied(self, reason: str) -> None:
     """
@@ -2246,9 +2252,27 @@ class Ugly:
     """Takes back from C++ each function of the program handed to it, so
     that Qt's own run from here on; see 'noteTaken'."""
     address = self.getAddress()
-    for partName, takeRitual, key in self.__taken_keys__:
+    taken = vars(self).pop('__taken_keys__', None) or dict()
+    for key, (partName, takeRitual) in taken.items():
       Rituals.callFrom(partName, takeRitual, address, key, None)
-    self.__taken_keys__ = ()
+
+  def dropOneTaken(self, asked: bytes) -> None:
+    """
+    Takes one function of the program back from C++, so that Qt's own runs
+    from here on; nothing where none was handed over. 'CuteMixin' calls this
+    where a program deletes what it had put on the object; see
+    'PutOnObject'.
+
+    Parameters
+    ----------
+
+    asked : bytes
+      The function of Qt, as 'noteTaken' was told it.
+    """
+    found = (self.__taken_keys__ or dict()).pop(asked, None)
+    if found is not None:
+      partName, takeRitual = found
+      Rituals.callFrom(partName, takeRitual, self.getAddress(), asked, None)
 
   @classmethod
   def endTaken(cls) -> None:

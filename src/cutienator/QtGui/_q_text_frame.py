@@ -756,7 +756,8 @@ class QTextFrame(QTextObject):
     """
     #  iterator QTextFrame::begin() const
     address = self.uglySide.call('ritual_ZNK10QTextFrame5beginEv')
-    return QTextFrame.iterator._cuteIn(address, self.document(), self)
+    return QTextFrame.iterator._cuteIn(address, QTextFrame.document(self),
+        self)
 
   def end(self) -> iterator:
     """
@@ -773,7 +774,8 @@ class QTextFrame(QTextObject):
     """
     #  iterator QTextFrame::end() const
     address = self.uglySide.call('ritual_ZNK10QTextFrame3endEv')
-    return QTextFrame.iterator._cuteIn(address, self.document(), self)
+    return QTextFrame.iterator._cuteIn(address, QTextFrame.document(self),
+        self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -830,7 +832,7 @@ class QTextFrame(QTextObject):
     'currentFrame()' and 'currentBlock()' and writing '++it'; see
     'iterator.__next__'. Written by hand.
     """
-    return self.begin()
+    return QTextFrame.begin(self)
 
   def __reversed__(self) -> Iterator[Union[QTextFrame, QTextBlock]]:
     """
@@ -848,7 +850,7 @@ class QTextFrame(QTextObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qtextframe-iterator.html#operator--
     """
-    first, at = self.begin(), self.end()
+    first, at = QTextFrame.begin(self), QTextFrame.end(self)
     children = []  # type: List[Union[QTextFrame, QTextBlock]]
     while at != first:
       #  iterator &QTextFrame::iterator::operator--(), which gives the

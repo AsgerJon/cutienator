@@ -296,7 +296,7 @@ class QGridLayout(QLayout):
       There is no such row, where C++ reads memory that is not its own.
     """
     #  int QGridLayout::rowStretch(int row) const
-    self._placeAt(row, self.rowCount())
+    self._placeAt(row, QGridLayout.rowCount(self))
     return self.uglySide.call('ritual_ZNK11QGridLayout10rowStretchEi', row)
 
   @overload(int)
@@ -319,7 +319,7 @@ class QGridLayout(QLayout):
       There is no such column, where C++ reads memory that is not its own.
     """
     #  int QGridLayout::columnStretch(int column) const
-    self._placeAt(column, self.columnCount())
+    self._placeAt(column, QGridLayout.columnCount(self))
     return self.uglySide.call(
         'ritual_ZNK11QGridLayout13columnStretchEi', column,
     )
@@ -344,7 +344,7 @@ class QGridLayout(QLayout):
       There is no such row, where C++ reads memory that is not its own.
     """
     #  int QGridLayout::rowMinimumHeight(int row) const
-    self._placeAt(row, self.rowCount())
+    self._placeAt(row, QGridLayout.rowCount(self))
     return self.uglySide.call(
         'ritual_ZNK11QGridLayout16rowMinimumHeightEi', row,
     )
@@ -370,7 +370,7 @@ class QGridLayout(QLayout):
       There is no such column, where C++ reads memory that is not its own.
     """
     #  int QGridLayout::columnMinimumWidth(int column) const
-    self._placeAt(column, self.columnCount())
+    self._placeAt(column, QGridLayout.columnCount(self))
     return self.uglySide.call(
         'ritual_ZNK11QGridLayout18columnMinimumWidthEi', column,
     )

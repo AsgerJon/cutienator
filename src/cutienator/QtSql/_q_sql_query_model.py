@@ -787,7 +787,7 @@ class QSqlQueryModel(QAbstractTableModel):
     #  bool QSqlQueryModel::insertColumns(int column, int count, const
     #      QModelIndex &parent)
     if count > 0:
-      self._growTo(self.record().count() + count - 1, 64,
+      self._growTo(QSqlQueryModel.record(self).count() + count - 1, 64,
                    'QSqlQueryModel::insertColumns')
     if parent is None:
       from ..QtCore import QModelIndex
@@ -828,7 +828,8 @@ class QSqlQueryModel(QAbstractTableModel):
     """
     #  bool QSqlQueryModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
-    if count > 0 and not self._partThere(column, count, self.columnCount()):
+    if count > 0 and not self._partThere(column, count, self._askVirtual(
+        'columnCount')):
       return False
     if parent is None:
       from ..QtCore import QModelIndex

@@ -1089,7 +1089,8 @@ class QSqlTableModel(QSqlQueryModel):
     """
     #  bool QSqlTableModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
-    if count > 0 and not self._partThere(column, count, self.columnCount()):
+    if count > 0 and not self._partThere(column, count, self._askVirtual(
+        'columnCount')):
       return False
     if parent is None:
       from ..QtCore import QModelIndex
@@ -1130,7 +1131,8 @@ class QSqlTableModel(QSqlQueryModel):
     """
     #  bool QSqlTableModel::removeRows(int row, int count, const QModelIndex
     #      &parent)
-    if count > 0 and not self._partThere(row, count, self.rowCount()):
+    if count > 0 and not self._partThere(row, count, self._askVirtual(
+        'rowCount')):
       return False
     if parent is None:
       from ..QtCore import QModelIndex

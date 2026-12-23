@@ -3042,13 +3042,14 @@ class Signal(Object):
     bool
       Whether its class has slots so named; else Qt itself is to look.
     """
+    from ..QtCore import QObject
     from ..QtCore import QObject, qWarning
     named = {name: forms for name, forms in Slot.findForms(
         type(receiver)).items() if name.startswith('on_')}
     if not named:
       return False
-    senders = [(each.objectName(), each) for each in (
-        *receiver.findChildren(QObject), receiver)]
+    senders = [(QObject.objectName(each), each) for each in (
+        *QObject.findChildren(receiver, QObject), receiver)]
     for name, forms in named.items():
       for form in forms:
         for objectName, sender in senders:

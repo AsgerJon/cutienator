@@ -1297,7 +1297,7 @@ class QOAuth1(QAbstractOAuth):
     https://doc.qt.io/qt-6/qoauth1.html#requestTokenCredentials
     """
     from ..QtCore import QVariant
-    return self.requestTokenCredentials(
+    return QOAuth1.requestTokenCredentials(self,
         operation, url, temporaryToken, QMap[str, QVariant]())
 
   @overload(QNetworkAccessManager.Operation, QUrl, object, object)

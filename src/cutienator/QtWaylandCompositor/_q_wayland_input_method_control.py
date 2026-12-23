@@ -208,12 +208,13 @@ class QWaylandInputMethodControl(QObject):
       'surface' has no compositor: Qt's code would read the one that is not
       there. Nothing is made.
     """
+    from ..QtWaylandCompositor import QWaylandSurface
     from worktoy.waitaminute import TypeException
     from ..occult import Rituals
     from . import QWaylandSurface
     if not isinstance(surface, QWaylandSurface):
       raise TypeException('surface', surface, QWaylandSurface)
-    if surface.compositor() is None:
+    if QWaylandSurface.compositor(surface) is None:
       raise ValueError(
           "Qt's 'QWaylandInputMethodControl::QWaylandInputMethodControl' "
           "reads the compositor of the surface at once, and this surface "

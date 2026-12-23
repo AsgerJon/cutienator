@@ -1113,9 +1113,10 @@ class QPieSlice(QObject):
       a slice is removed ('remove') and another one made. Written by hand on
       2026-12-16.
     """
-    pie = self.series()
-    drawn = False if pie is None else pie.graph() is not None
-    if drawn and slice in self.subSlices():
+    from ..QtGraphs import QAbstractSeries
+    pie = QPieSlice.series(self)
+    drawn = False if pie is None else QAbstractSeries.graph(pie) is not None
+    if drawn and slice in QPieSlice.subSlices(self):
       infoSpec = """a slice cannot be taken out of a pie that is in a graph:
       the graph removes a part of it. 'remove' it, and make another one."""
       raise RuntimeError(' '.join(infoSpec.split()))
@@ -1405,9 +1406,10 @@ class QPieSlice(QObject):
       and Qt takes none of them out: the pie would go on reading it, which
       ended the program.
     """
+    from ..QtGraphs import QPieSeries
     from . import QPieSeries
-    pie = self.parent()
-    if isinstance(pie, QPieSeries) and pie.sliceData().size():
+    pie = QPieSlice.parent(self)
+    if isinstance(pie, QPieSeries) and QPieSeries.sliceData(pie).size():
       infoSpec = """'sliceData' of the QPieSeries says which slices it has: a
       slice goes as 'setSliceData' is handed other numbers."""
       raise RuntimeError(' '.join(infoSpec.split()))

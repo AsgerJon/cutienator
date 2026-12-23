@@ -369,7 +369,7 @@ class QEntity(Qt3DCore.QNode):
         info = infoSpec % (qtName, meta.className())
         raise TypeError(' '.join(info.split()))
     found = []
-    for component in self.components():
+    for component in QEntity.components(self):
       if meta is None:
         #  A class of a program: Python has each object of it as that.
         if isinstance(component, cls):

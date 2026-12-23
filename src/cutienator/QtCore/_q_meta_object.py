@@ -1948,7 +1948,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     blocking = Qt.ConnectionType.BlockingQueuedConnection
     if context is not None and connection.value == blocking.value:
       here = CuteMixin._addressOf(QThread.currentThread(), 'QObject')
-      lives = CuteMixin._lentAddressOf(context.thread(), 'QObject')
+      lives = CuteMixin._lentAddressOf(QObject.thread(context), 'QObject')
       if here is not None and here == lives:
         infoSpec = """Qt's 'QMetaObject::invokeMethod' would wait forever:
         'BlockingQueuedConnection' waits for a call that only this thread,

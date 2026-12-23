@@ -2009,8 +2009,8 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::insertRows(int row, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    self._cellsFor(self.rowCount(*inside), count,
-                   self.columnCount(*inside), 8,
+    self._cellsFor(self._askVirtual('rowCount', *inside), count,
+                   self._askVirtual('columnCount', *inside), 8,
                    'QAbstractItemModel::insertRows')
     if parent is None:
       from . import QModelIndex
@@ -2062,8 +2062,8 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::insertColumns(int column, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    self._cellsFor(self.columnCount(*inside), count,
-                   self.rowCount(*inside), 8,
+    self._cellsFor(self._askVirtual('columnCount', *inside), count,
+                   self._askVirtual('rowCount', *inside), 8,
                    'QAbstractItemModel::insertColumns')
     if parent is None:
       from . import QModelIndex
@@ -2106,7 +2106,8 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    if not self._partThere(row, count, self.rowCount(*inside)):
+    if not self._partThere(row, count, self._askVirtual('rowCount',
+        *inside)):
       return False
     if parent is None:
       from . import QModelIndex
@@ -2149,7 +2150,8 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    if not self._partThere(column, count, self.columnCount(*inside)):
+    if not self._partThere(column, count, self._askVirtual('columnCount',
+        *inside)):
       return False
     if parent is None:
       from . import QModelIndex
@@ -2201,9 +2203,10 @@ class QAbstractItemModel(QObject):
     #      sourceRow, int count, const QModelIndex &destinationParent, int
     #      destinationChild)
     if not self._partThere(
-        sourceRow, count, self.rowCount(sourceParent)):
+        sourceRow, count, self._askVirtual('rowCount', sourceParent)):
       return False
-    if not 0 <= destinationChild <= self.rowCount(destinationParent):
+    if not 0 <= destinationChild <= self._askVirtual('rowCount',
+        destinationParent):
       return False
     ritual = 'ritual_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i'
     if self.uglySide.isOurs():
@@ -2256,9 +2259,10 @@ class QAbstractItemModel(QObject):
     #      int sourceColumn, int count, const QModelIndex &destinationParent,
     #      int destinationChild)
     if not self._partThere(
-        sourceColumn, count, self.columnCount(sourceParent)):
+        sourceColumn, count, self._askVirtual('columnCount', sourceParent)):
       return False
-    if not 0 <= destinationChild <= self.columnCount(destinationParent):
+    if not 0 <= destinationChild <= self._askVirtual('columnCount',
+        destinationParent):
       return False
     ritual = (
         'ritual_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i')
@@ -2366,7 +2370,7 @@ class QAbstractItemModel(QObject):
     """
     #  bool QAbstractItemModel::removeRow(int row, const QModelIndex &parent)
     inside = () if parent is None else (parent,)
-    if not self._partThere(row, 1, self.rowCount(*inside)):
+    if not self._partThere(row, 1, self._askVirtual('rowCount', *inside)):
       return False
     if parent is None:
       from . import QModelIndex
@@ -2404,7 +2408,8 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::removeColumn(int column, const QModelIndex
     #      &parent)
     inside = () if parent is None else (parent,)
-    if not self._partThere(column, 1, self.columnCount(*inside)):
+    if not self._partThere(column, 1, self._askVirtual('columnCount',
+        *inside)):
       return False
     if parent is None:
       from . import QModelIndex

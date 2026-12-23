@@ -219,7 +219,7 @@ class QTextBlockGroup(QTextObject):
     from . import QTextBlock
     out = QList[QTextBlock]._cuteOwning(address)
     #  The list goes with the document its blocks point into; see 'TextPart'.
-    document = out.__goes_with_document__ = self.document()
+    document = out.__goes_with_document__ = QTextBlockGroup.document(self)
     if document is not None:
       out.uglySide.readFrom(document.uglySide)
     return out

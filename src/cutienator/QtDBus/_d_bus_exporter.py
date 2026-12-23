@@ -191,10 +191,11 @@ class DBusExporter(QDBusVirtualObject):
   def adaptorsOf(cls, target: Any) -> List[Any]:
     """Gives the adaptors of an object that are of a class of a program:
     its children built on QDBusAbstractAdaptor."""
+    from ..QtCore import QObject
     from . import QDBusAbstractAdaptor
     if target is None:
       return []
-    return [child for child in target.children()
+    return [child for child in QObject.children(target)
             if isinstance(child, QDBusAbstractAdaptor)
             and cls.isOfProgram(child)]
 
@@ -439,6 +440,7 @@ class DBusExporter(QDBusVirtualObject):
       return hint ('Failed'), which the transport raises where Python is
       once the caller has its answer; see 'DBusFault.keepProgramError'.
     """
+    from ..QtCore import QObject
     offers = self._offersAt(path)
     if offers is None:
       raise DBusFault(UNKNOWN_OBJECT, 'No object at %r.' % (path,))
@@ -458,8 +460,8 @@ class DBusExporter(QDBusVirtualObject):
       call.setReplyHints([*outputs])
     target = offer['target']
     targets = [target]
-    if offer.get('adaptor', False) and target.parent() is not None:
-      targets.append(target.parent())
+    if offer.get('adaptor', False) and QObject.parent(target) is not None:
+      targets.append(QObject.parent(target))
     try:
       with DBusCall.serving(targets, call):
         answer = getattr(target, member)(*arguments)
@@ -517,8 +519,10 @@ class DBusExporter(QDBusVirtualObject):
   def _findChild(parent: Any, name: str) -> Optional[Any]:
     """Gives the child of an object of the 'objectName', when it is of
     a class of a program, which the exporter can serve."""
-    for child in parent.children():
-      if child.objectName() == name and DBusExporter._isServedChild(child):
+    from ..QtCore import QObject
+    for child in QObject.children(parent):
+      if QObject.objectName(child) == name and DBusExporter._isServedChild(
+          child):
         return child
     return None
 
@@ -535,12 +539,13 @@ class DBusExporter(QDBusVirtualObject):
   def _childNamesAt(self, offers: Dict[str, Any]) -> List[str]:
     """Gives the names of the children of the objects of the offers that
     are on the bus, each once, in order."""
+    from ..QtCore import QObject
     names = []  # type: List[str]
     for offer in offers.values():
       if not offer['options'] & CHILDREN:
         continue
-      for child in offer['target'].children():
-        name = child.objectName()
+      for child in QObject.children(offer['target']):
+        name = QObject.objectName(child)
         if name and self._isServedChild(child) and name not in names:
           names.append(name)
     return names
@@ -558,9 +563,10 @@ class DBusExporter(QDBusVirtualObject):
   def _reachChildren(self, path: str, target: Any, options: int) -> None:
     """Makes the offers of the named children of an object, and theirs,
     so their signals go out from the start."""
+    from ..QtCore import QObject
     prefix = path if path.endswith('/') else path + '/'
-    for child in target.children():
-      name = child.objectName()
+    for child in QObject.children(target):
+      name = QObject.objectName(child)
       if not name or not self._isServedChild(child):
         continue
       childPath = prefix + name

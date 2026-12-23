@@ -652,7 +652,7 @@ class QPlatformMenu(QObject):
       'createMenuItem' gave None. QMenu fills in what it is given without
       looking.
     """
-    item = self.createMenuItem()
+    item = self._askVirtual('createMenuItem')
     if item is None:
       infoSpec = """'%s.createMenuItem' gave None, and Qt needs an entry for
       each QAction of the QMenu."""
@@ -665,7 +665,7 @@ class QPlatformMenu(QObject):
     '__virtual_turns__'. Qt sets what it gives as the menu behind another
     QMenu, so it is looked at as 'QMenu.setPlatformMenu' does.
     """
-    menu = self.createSubMenu()
+    menu = self._askVirtual('createSubMenu')
     if isinstance(menu, QPlatformMenu):
       menu._checkItems()
     return menu
@@ -686,7 +686,7 @@ class QPlatformMenu(QObject):
       return
     if type(self).createMenuItem is not QPlatformMenu.createMenuItem:
       return
-    item = self.createMenuItem()
+    item = self._askVirtual('createMenuItem')
     if item is not None:
       item.deleteLater()
       return
@@ -710,7 +710,7 @@ class QPlatformMenu(QObject):
     from . import QGuiApplication
     if QGuiApplication.platformName() != 'windows':
       return
-    if parentWindow is None or parentWindow.handle() is None:
+    if parentWindow is None or QWindow.handle(parentWindow) is None:
       infoSpec = """Windows shows a menu over a window that is there: one
       that was shown, or made by 'create()'."""
       raise ValueError(' '.join(infoSpec.split()))

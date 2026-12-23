@@ -369,7 +369,7 @@ class Q3DInputHandler(QAbstract3DInputHandler):
     ValueError
       The handler has no scene.
     """
-    if self.scene() is not None:
+    if Q3DInputHandler.scene(self) is not None:
       return
     infoSpec = """Qt's '%s' reads the scene of the handler, and this '%s' has
     none: hand it one by 'setScene', or hand the handler to a graph by
@@ -446,9 +446,11 @@ class Q3DInputHandler(QAbstract3DInputHandler):
           '6QPoint')
     self._cuteEventThere(event, 'mousePressEvent')
     button = event.button()
-    if button is Qt.MouseButton.LeftButton and self.isSelectionEnabled():
+    if button is Qt.MouseButton.LeftButton and (
+        Q3DInputHandler.isSelectionEnabled(self)):
       self._cuteSceneThere('mousePressEvent')
-    if button is Qt.MouseButton.RightButton and self.isRotationEnabled():
+    if button is Qt.MouseButton.RightButton and (
+        Q3DInputHandler.isRotationEnabled(self)):
       self._cuteSceneThere('mousePressEvent')
     self.uglySide.call(
         ritual, self._addressOf(event), self._valueOf(mousePos),
@@ -533,7 +535,7 @@ class Q3DInputHandler(QAbstract3DInputHandler):
       ritual = (
           'ritual_own_ZN15Q3DInputHandler14mouseMoveEventEP11QMouseEventRK6'
           'QPoint')
-    if self.isRotationEnabled():
+    if Q3DInputHandler.isRotationEnabled(self):
       self._cuteSceneThere('mouseMoveEvent')
     self.uglySide.call(
         ritual, self._addressOf(event), self._valueOf(mousePos),
@@ -565,7 +567,7 @@ class Q3DInputHandler(QAbstract3DInputHandler):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15Q3DInputHandler10wheelEventEP11QWheelEvent'
     self._cuteEventThere(event, 'wheelEvent')
-    if self.isZoomEnabled():
+    if Q3DInputHandler.isZoomEnabled(self):
       self._cuteSceneThere('wheelEvent')
     self.uglySide.call(ritual, self._addressOf(event))
 

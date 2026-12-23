@@ -637,7 +637,7 @@ class QAudioSink(QObject):
         raise TypeError(' '.join(info.split())) from typeError
     #  The letter of the samples as 'struct' and 'memoryview' write it,
     #  and the byte that is silence.
-    sampleFormat = self.format().sampleFormat()
+    sampleFormat = QAudioSink.format(self).sampleFormat()
     letter, silence = {
         QAudioFormat.SampleFormat.UInt8: ('B', 0x80),
         QAudioFormat.SampleFormat.Int16: ('h', 0),

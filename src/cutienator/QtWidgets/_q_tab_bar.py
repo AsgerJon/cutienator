@@ -822,7 +822,7 @@ class QTabBar(QWidget):
       There is no such tab, where C++ reads memory that is not its own.
     """
     #  QSize QTabBar::minimumTabSizeHint(int index) const
-    self._placeAt(index, self.count())
+    self._placeAt(index, QTabBar.count(self))
     ritual = 'ritual_ZNK7QTabBar18minimumTabSizeHintEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK7QTabBar18minimumTabSizeHintEi'

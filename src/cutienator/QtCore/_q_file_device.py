@@ -880,7 +880,7 @@ class QFileDevice(QIODevice):
     #  writing or a private map is asked for, else for reading only, on
     #  each system and for a file of Qt's resources too.
     private = flags.value & QFileDevice.MemoryMapFlag.MapPrivateOption.value
-    writable = bool(private) or self.isWritable()
+    writable = bool(private) or QFileDevice.isWritable(self)
     if not self.__closing_watched__:
       self.__closing_watched__ = True
       self.aboutToClose.connect(self._endMapped)

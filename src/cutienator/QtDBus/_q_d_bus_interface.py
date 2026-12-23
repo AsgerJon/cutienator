@@ -165,7 +165,8 @@ class QDBusInterface(QDBusAbstractInterface):
       return remote.getProperty(name)
     infoSpec = """The interface '%s' of '%s' at '%s' offers no method or
     property '%s'."""
-    info = infoSpec % (self.interface(), self.service(), self.path(), name)
+    info = infoSpec % (QDBusInterface.interface(self),
+        QDBusInterface.service(self), QDBusInterface.path(self), name)
     raise AttributeError(' '.join(info.split()))
 
   def __setattr__(self, name: str, value: Any) -> None:

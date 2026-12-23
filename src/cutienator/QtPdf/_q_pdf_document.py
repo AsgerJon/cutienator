@@ -544,7 +544,7 @@ class QPdfDocument(QObject):
     IndexError
       'page' is below 0, or not below 'pageCount()'.
     """
-    count = self.pageCount()
+    count = QPdfDocument.pageCount(self)
     if not 0 <= page < count:
       infoSpec = """Qt's 'QPdfDocument::%s' was given page %d of a document
       of %d pages, numbered from 0."""

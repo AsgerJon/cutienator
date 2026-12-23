@@ -818,7 +818,7 @@ class QBar3DSeries(QAbstract3DSeries):
       There is no such row, where C++ writes memory that is not its own.
     """
     #  void QBar3DSeries::clearRow(qsizetype rowIndex)
-    self._placeAt(rowIndex, self.dataArray().size())
+    self._placeAt(rowIndex, QBar3DSeries.dataArray(self).size())
     self.uglySide.call('ritual_ZN12QBar3DSeries8clearRowEx', rowIndex)
 
   def clearArray(self) -> None:

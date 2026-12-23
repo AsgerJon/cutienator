@@ -350,7 +350,7 @@ class QXYSeries(QAbstractSeries):
       There is no such point, where C++ reads memory that is not its own.
     """
     #  const QPointF &QXYSeries::at(int index) const
-    self._placeAt(index, self.count())
+    self._placeAt(index, QXYSeries.count(self))
     address = self.uglySide.call('ritual_ZNK9QXYSeries2atEi', index)
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
@@ -1309,7 +1309,7 @@ class QXYSeries(QAbstractSeries):
       There is no such point, where C++ writes memory that is not its own.
     """
     #  void QXYSeries::replace(int index, qreal newX, qreal newY)
-    self._placeAt(index, self.count())
+    self._placeAt(index, QXYSeries.count(self))
     self.uglySide.call('ritual_ZN9QXYSeries7replaceEidd', index, newX, newY)
 
   @overload(int, QPointF)
@@ -1336,7 +1336,7 @@ class QXYSeries(QAbstractSeries):
       There is no such point, where C++ writes memory that is not its own.
     """
     #  void QXYSeries::replace(int index, const QPointF &newPoint)
-    self._placeAt(index, self.count())
+    self._placeAt(index, QXYSeries.count(self))
     self.uglySide.call(
         'ritual_ZN9QXYSeries7replaceEiRK7QPointF',
         index, self._valueOf(newPoint),
@@ -1421,7 +1421,7 @@ class QXYSeries(QAbstractSeries):
       There is no such point, where C++ reads memory that is not its own.
     """
     #  void QXYSeries::remove(int index)
-    self._placeAt(index, self.count())
+    self._placeAt(index, QXYSeries.count(self))
     self.uglySide.call('ritual_ZN9QXYSeries6removeEi', index)
 
   @overload(int, int)
@@ -1449,7 +1449,7 @@ class QXYSeries(QAbstractSeries):
     """
     #  void QXYSeries::removePoints(int index, int count)
     if count > 0:
-      self._checkPart(index, count, self.count())
+      self._checkPart(index, count, QXYSeries.count(self))
     self.uglySide.call('ritual_ZN9QXYSeries12removePointsEii', index, count)
 
   @overload(int, QPointF)

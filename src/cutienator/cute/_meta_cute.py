@@ -14,7 +14,7 @@ from worktoy.dispatch import Dispatcher
 from worktoy.mcls import ABCMeta
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from . import CuteHalves, CuteSpace, EldritchError
+from . import CuteHalves, CuteSpace, EldritchError, PutOnObject
 from ._program_tr import ProgramTr
 from ._signal import Signal
 
@@ -534,6 +534,7 @@ class MetaCute(ABCMeta):
     super().__init__(name, bases, space, **kwargs)
     mcls = type(cls)
     CuteHalves.settleClass(cls, MetaCute.__beside_classes__)
+    PutOnObject.settleClass(cls)
     mcls._placeSignals(cls)
     ProgramTr.settleClass(cls)
     mcls._noteFields(cls)

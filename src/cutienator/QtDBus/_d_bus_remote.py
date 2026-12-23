@@ -164,6 +164,7 @@ class DBusRemote:
     TypeError
       No form takes the arguments, or one is not of the type it takes.
     """
+    from ..QtDBus import QDBusAbstractInterface as Remote
     from ..native import MainThread
     interface, hints, outputs = self._prepare(name, args)
 
@@ -178,8 +179,9 @@ class DBusRemote:
     mode = self._mode()
     remote = self.__remote_interface__
     if mode == 'carrier':
-      DBusCarrier.of(remote.connection()).callLater(
-          remote.service(), remote.path(), interface, name, [*args],
+      DBusCarrier.of(Remote.connection(remote)).callLater(
+          Remote.service(remote), Remote.path(remote), interface, name,
+          [*args],
           hints, answered, broken)
       return
     if mode == 'translator':
@@ -195,7 +197,7 @@ class DBusRemote:
       return
     message = self._dbusMessage(interface, name, [*args], hints)
     watcher = QDBusPendingCallWatcher(
-        remote.connection().asyncCall(message))
+        Remote.connection(remote).asyncCall(message))
     waiting = DBusRemote.__waiting_calls__
     waiting.add(watcher)
 
@@ -226,12 +228,14 @@ class DBusRemote:
     TypeError
       A value is not of the type the method takes.
     """
+    from ..QtDBus import QDBusAbstractInterface as Remote
     remote = self.__remote_interface__
     if self._mode() == 'dbus':
       return remote.callWithArgumentList(
           mode, name, self._argumentList(name, args))
     base = QDBusMessage.createMethodCall(
-        remote.service(), remote.path(), remote.interface(), name)
+        Remote.service(remote), Remote.path(remote),
+        Remote.interface(remote), name)
     try:
       interface, hints, outputs = self._prepare(name, args)
     except AttributeError as attributeError:
@@ -411,10 +415,11 @@ class DBusRemote:
     is connected; else 'translator' when one speaks for its service, as
     for a service of the system on Windows and macOS; else 'carrier', to
     another program of cutienator."""
+    from ..QtDBus import QDBusAbstractInterface as Remote
     remote = self.__remote_interface__
-    if remote.connection().isConnected():
+    if Remote.connection(remote).isConnected():
       return 'dbus'
-    if DBusTranslators.find(remote.service()) is not None:
+    if DBusTranslators.find(Remote.service(remote)) is not None:
       return 'translator'
     return 'carrier'
 
@@ -422,27 +427,30 @@ class DBusRemote:
     """Asks the other program what it offers and reads the interface of
     the QDBusInterface, or every interface when it names none; None when
     it does not answer."""
+    from ..QtDBus import QDBusAbstractInterface as Remote
     remote = self.__remote_interface__
     mode = self._mode()
     if mode == 'translator':
-      return DBusTranslators.find(remote.service()).describe(
-          remote.interface())
+      return DBusTranslators.find(Remote.service(remote)).describe(
+          Remote.interface(remote))
     if mode == 'carrier':
       try:
-        text = DBusCarrier.of(remote.connection()).introspect(
-            remote.service(), remote.path())
+        text = DBusCarrier.of(Remote.connection(remote)).introspect(
+            Remote.service(remote), Remote.path(remote))
       except DBusFault:
         return None
-      return self._parseOffer(text, remote.interface())
+      return self._parseOffer(text, Remote.interface(remote))
     message = QDBusMessage.createMethodCall(
-        remote.service(), remote.path(), INTROSPECTABLE, 'Introspect')
-    reply = remote.connection().call(message, QDBus.CallMode.Block)
+        Remote.service(remote), Remote.path(remote), INTROSPECTABLE,
+        'Introspect')
+    reply = Remote.connection(remote).call(message, QDBus.CallMode.Block)
     if reply.type() != QDBusMessage.MessageType.ReplyMessage:
       return None
     arguments = reply.arguments()
     if not len(arguments):
       return None
-    return self._parseOffer(arguments[0].toString(), remote.interface())
+    return self._parseOffer(
+        arguments[0].toString(), Remote.interface(remote))
 
   @staticmethod
   def _parseOffer(text: str,
@@ -489,12 +497,13 @@ class DBusRemote:
     TypeError
       No form takes that many arguments, or one is not of its type.
     """
+    from ..QtDBus import QDBusAbstractInterface as Remote
     remote = self.__remote_interface__
     forms = self.getOffer()['methods'].get(name, None)
     if forms is None:
       infoSpec = """'%s' at '%s' offers no method '%s' in '%s'."""
-      info = infoSpec % (remote.service(), remote.path(), name,
-                         remote.interface() or 'any interface')
+      info = infoSpec % (Remote.service(remote), Remote.path(remote), name,
+                         Remote.interface(remote) or 'any interface')
       raise AttributeError(info)
     fitting = [form for form in forms if len(form[1]) == len(args)]
     if not fitting:
@@ -524,28 +533,31 @@ class DBusRemote:
     DBusFault
       The answer is an error, which is named.
     """
+    from ..QtDBus import QDBusAbstractInterface as Remote
     remote = self.__remote_interface__
     mode = self._mode()
     if mode == 'translator':
-      found = DBusTranslators.find(remote.service()).call(
+      found = DBusTranslators.find(Remote.service(remote)).call(
           interface, member, values)
       return self._readValues(found, outputs)
     if mode == 'carrier':
-      found = DBusCarrier.of(remote.connection()).call(
-          remote.service(), remote.path(), interface, member, values,
+      found = DBusCarrier.of(Remote.connection(remote)).call(
+          Remote.service(remote), Remote.path(remote), interface, member,
+          values,
           hints)
       return self._readValues(found, outputs)
     message = self._dbusMessage(interface, member, values, hints)
-    reply = remote.connection().call(message, QDBus.CallMode.Block)
+    reply = Remote.connection(remote).call(message, QDBus.CallMode.Block)
     return self._readAnswer(member, reply, outputs)
 
   def _dbusMessage(self, interface: str, member: str, values: List[Any],
                    hints: List[Any]) -> Any:
     """Gives the message of D-Bus calling a method, each value written
     as its hint names."""
+    from ..QtDBus import QDBusAbstractInterface as Remote
     remote = self.__remote_interface__
     message = QDBusMessage.createMethodCall(
-        remote.service(), remote.path(), interface, member)
+        Remote.service(remote), Remote.path(remote), interface, member)
     message.setArguments(QList[QVariant](
         [DBusTypes.marshal(value, hint)
          for value, hint in zip(values, hints)]))
@@ -570,11 +582,13 @@ class DBusRemote:
     AttributeError
       The other program offers no property of the name.
     """
+    from ..QtDBus import QDBusAbstractInterface as Remote
     found = self.getOffer()['properties'].get(name, None)
     if found is None:
       remote = self.__remote_interface__
       infoSpec = """'%s' at '%s' offers no property '%s'."""
-      raise AttributeError(infoSpec % (remote.service(), remote.path(),
+      raise AttributeError(infoSpec % (
+          Remote.service(remote), Remote.path(remote),
                                        name))
     return found
 

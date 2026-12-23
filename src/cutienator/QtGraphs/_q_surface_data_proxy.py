@@ -262,8 +262,10 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  const QSurfaceDataItem &QSurfaceDataProxy::itemAt(qsizetype rowIndex,
     #      qsizetype columnIndex) const
     self._cuteSeries('QSurfaceDataProxy::itemAt')
-    self._placeAt(rowIndex, self.rowCount())
-    self._placeAt(columnIndex, self.series().dataArray().at(rowIndex).size())
+    self._placeAt(rowIndex, QSurfaceDataProxy.rowCount(self))
+    self._placeAt(columnIndex, QSurface3DSeries.dataArray(
+        QSurfaceDataProxy.series(self)).at(
+        rowIndex).size())
     address = self.uglySide.call(
         'ritual_ZNK17QSurfaceDataProxy6itemAtExx', rowIndex, columnIndex,
     )
@@ -306,10 +308,11 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  const QSurfaceDataItem &QSurfaceDataProxy::itemAt(QPoint position)
     #      const
     self._cuteSeries('QSurfaceDataProxy::itemAt')
-    self._placeAt(position.x(), self.rowCount())
+    self._placeAt(position.x(), QSurfaceDataProxy.rowCount(self))
     self._placeAt(
         position.y(),
-        self.series().dataArray().at(position.x()).size())
+        QSurface3DSeries.dataArray(QSurfaceDataProxy.series(self)).at(
+        position.x()).size())
     address = self.uglySide.call(
         'ritual_ZNK17QSurfaceDataProxy6itemAtE6QPoint',
         self._valueOf(position),
@@ -353,7 +356,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  void QSurfaceDataProxy::setRow(qsizetype rowIndex, QSurfaceDataRow
     #      row)
     self._cuteSeries('QSurfaceDataProxy::setRow')
-    self._placeAt(rowIndex, self.rowCount())
+    self._placeAt(rowIndex, QSurfaceDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy6setRowEx5QListI16QSurfaceDataItemE',
         rowIndex, self._valueOf(row),
@@ -396,7 +399,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  void QSurfaceDataProxy::setRows(qsizetype rowIndex, QSurfaceDataArray
     #      rows)
     self._cuteSeries('QSurfaceDataProxy::setRows')
-    self._checkPart(rowIndex, len(rows), self.rowCount())
+    self._checkPart(rowIndex, len(rows), QSurfaceDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7setRowsEx5QListIS0_I16QSurfaceDataIte'
         'mEE',
@@ -443,8 +446,10 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  void QSurfaceDataProxy::setItem(qsizetype rowIndex, qsizetype
     #      columnIndex, QSurfaceDataItem item)
     self._cuteSeries('QSurfaceDataProxy::setItem')
-    self._placeAt(rowIndex, self.rowCount())
-    self._placeAt(columnIndex, self.series().dataArray().at(rowIndex).size())
+    self._placeAt(rowIndex, QSurfaceDataProxy.rowCount(self))
+    self._placeAt(columnIndex, QSurface3DSeries.dataArray(
+        QSurfaceDataProxy.series(self)).at(
+        rowIndex).size())
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7setItemExx16QSurfaceDataItem',
         rowIndex, columnIndex, self._valueOf(item),
@@ -483,10 +488,11 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  void QSurfaceDataProxy::setItem(QPoint position, QSurfaceDataItem
     #      item)
     self._cuteSeries('QSurfaceDataProxy::setItem')
-    self._placeAt(position.x(), self.rowCount())
+    self._placeAt(position.x(), QSurfaceDataProxy.rowCount(self))
     self._placeAt(
         position.y(),
-        self.series().dataArray().at(position.x()).size())
+        QSurface3DSeries.dataArray(QSurfaceDataProxy.series(self)).at(
+        position.x()).size())
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy7setItemE6QPoint16QSurfaceDataItem',
         self._valueOf(position), self._valueOf(item),
@@ -682,7 +688,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  void QSurfaceDataProxy::insertRow(qsizetype rowIndex, QSurfaceDataRow
     #      row)
     self._cuteSeries('QSurfaceDataProxy::insertRow')
-    self._checkPart(rowIndex, 0, self.rowCount())
+    self._checkPart(rowIndex, 0, QSurfaceDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy9insertRowEx5QListI16QSurfaceDataItemE',
         rowIndex, self._valueOf(row),
@@ -725,7 +731,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  void QSurfaceDataProxy::insertRows(qsizetype rowIndex,
     #      QSurfaceDataArray rows)
     self._cuteSeries('QSurfaceDataProxy::insertRows')
-    self._checkPart(rowIndex, 0, self.rowCount())
+    self._checkPart(rowIndex, 0, QSurfaceDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy10insertRowsEx5QListIS0_I16QSurfaceDat'
         'aItemEE',

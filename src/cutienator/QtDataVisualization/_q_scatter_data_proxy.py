@@ -264,7 +264,7 @@ class QScatterDataProxy(QAbstractDataProxy):
       There is no such point, where C++ reads memory that is not its own.
     """
     #  const QScatterDataItem *QScatterDataProxy::itemAt(int index) const
-    self._placeAt(index, self.itemCount())
+    self._placeAt(index, QScatterDataProxy.itemCount(self))
     address = self.uglySide.call(
         'ritual_ZNK17QScatterDataProxy6itemAtEi', index,
     )
@@ -301,7 +301,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     """
     #  void QScatterDataProxy::setItem(int index, const QScatterDataItem
     #      &item)
-    self._placeAt(index, self.itemCount())
+    self._placeAt(index, QScatterDataProxy.itemCount(self))
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy7setItemEiRK16QScatterDataItem',
         index, self._valueOf(item),
@@ -335,7 +335,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     """
     #  void QScatterDataProxy::setItems(int index, const QScatterDataArray
     #      &items)
-    self._checkPart(index, len(items), self.itemCount())
+    self._checkPart(index, len(items), QScatterDataProxy.itemCount(self))
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy8setItemsEiRK5QListI16QScatterDataItem'
         'E',
@@ -499,7 +499,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     """
     #  void QScatterDataProxy::insertItem(int index, const QScatterDataItem
     #      &item)
-    self._checkPart(index, 0, self.itemCount())
+    self._checkPart(index, 0, QScatterDataProxy.itemCount(self))
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy10insertItemEiRK16QScatterDataItem',
         index, self._valueOf(item),
@@ -533,7 +533,7 @@ class QScatterDataProxy(QAbstractDataProxy):
     """
     #  void QScatterDataProxy::insertItems(int index, const QScatterDataArray
     #      &items)
-    self._checkPart(index, 0, self.itemCount())
+    self._checkPart(index, 0, QScatterDataProxy.itemCount(self))
     self.uglySide.call(
         'ritual_ZN17QScatterDataProxy11insertItemsEiRK5QListI16QScatterData'
         'ItemE',

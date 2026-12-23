@@ -4771,7 +4771,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     2026-12-23 (the ledger's P227).
     """
     value._notePointed()
-    given = self.itemChange(change, value)
+    given = self._askVirtual('itemChange', change, value)
     if isinstance(given, QGraphicsItem):
       if change == QGraphicsItem.GraphicsItemChange.ItemParentChange:
         self._refuseCircle(given)

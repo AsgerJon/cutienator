@@ -900,7 +900,7 @@ class QWebEngineView(QWidget):
       The page is discarded; see 'QWebEnginePage.setLifecycleState'. Qt
       ended the program.
     """
-    self.page()._refuseDiscarded()
+    QWebEngineView.page(self)._refuseDiscarded()
     #  void QWebEngineView::printToPdf(const QString &filePath, const
     #      QPageLayout &layout, const QPageRanges &ranges)
     if layout is None:
@@ -973,7 +973,7 @@ class QWebEngineView(QWidget):
     from ..QtCore import QByteArray
     from ..QtGui import QPageRanges
     from ..QtWebEngineCore import QWebEngineProfile
-    self.page()._refuseDiscarded()
+    QWebEngineView.page(self)._refuseDiscarded()
     if layout is None:
       layout = QWebEnginePage._paperOfQt()
     if ranges is None:
@@ -1007,7 +1007,7 @@ class QWebEngineView(QWidget):
       The page is discarded; see 'QWebEnginePage.setLifecycleState'. Qt
       ended the program.
     """
-    self.page()._refuseDiscarded()
+    QWebEngineView.page(self)._refuseDiscarded()
     #  void QWebEngineView::print(QPrinter *printer)
     self.uglySide.call(
         'ritual_ZN14QWebEngineView5printEP8QPrinter',

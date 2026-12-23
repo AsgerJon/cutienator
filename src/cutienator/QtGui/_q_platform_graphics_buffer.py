@@ -235,14 +235,14 @@ class QPlatformGraphicsBuffer(QObject):
       The memory is not locked for the processor: it may not be there.
     """
     access = QPlatformGraphicsBuffer.AccessType
-    held = self.isLocked()
+    held = QPlatformGraphicsBuffer.isLocked(self)
     if not held & (access.SWReadAccess | access.SWWriteAccess):
       info = """The memory is not locked for the processor:
       'lock(AccessType.SWReadAccess)' does that, and 'unlock()' ends it."""
       raise RuntimeError(' '.join(info.split()))
     #  uchar *QPlatformGraphicsBuffer::data()
     address = self.uglySide.call('ritual_cute_platform_graphics_buffer_data')
-    size = self.byteCount()
+    size = QPlatformGraphicsBuffer.byteCount(self)
     if not address or size <= 0:
       return memoryview(bytearray())
     pixels = (ctypes.c_ubyte * size).from_address(address)

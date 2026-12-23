@@ -5,7 +5,8 @@ QDesignerWidgetDataBaseInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractwidgetdatabase.h, Qt 6.12.0. Changes made here are
-#  lost, save 'item', written by hand on 2026-12-18 and kept by hand; see
+#  lost, save 'item', written by hand on 2026-12-18, and '_getM_items',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -259,7 +260,8 @@ class QDesignerWidgetDataBaseInterface(QObject):
         'ritual_get_32QDesignerWidgetDataBaseInterface7m_items',
     )
     from . import QDesignerWidgetDataBaseItemInterface
-    return QList[QDesignerWidgetDataBaseItemInterface]._cuteInside(address, self)
+    return QList[QDesignerWidgetDataBaseItemInterface]._cuteInside(address,
+        self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -331,7 +333,7 @@ class QDesignerWidgetDataBaseInterface(QObject):
     #  QDesignerWidgetDataBaseItemInterface
     #      *QDesignerWidgetDataBaseInterface::item(int index) const
     if index != -1:
-      self._placeAt(index, self.count())
+      self._placeAt(index, self._askVirtual('count'))
     ritual = 'ritual_ZNK32QDesignerWidgetDataBaseInterface4itemEi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK32QDesignerWidgetDataBaseInterface4itemEi'

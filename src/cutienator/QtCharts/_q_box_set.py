@@ -419,14 +419,14 @@ class QBoxSet(QObject):
       is counted from the end, as in a list of Python.
     """
     #  qreal QBoxSet::operator[](const int index) const
-    index = self._placeFromEnd(index, self.count())
+    index = self._placeFromEnd(index, QBoxSet.count(self))
     return self.uglySide.call('ritual_ZNK7QBoxSetixEi', index)
 
   def __iter__(self) -> Iterator[float]:
     """Gives each value, from the first to the last. Written by hand: Python
     asks '[]' for 0, 1, 2 and on where there is no '__iter__', and C++ never
     says that there are no more."""
-    for index in range(self.count()):
+    for index in range(QBoxSet.count(self)):
       yield self[index]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

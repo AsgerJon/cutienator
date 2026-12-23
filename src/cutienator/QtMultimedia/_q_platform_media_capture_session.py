@@ -287,12 +287,16 @@ class QPlatformMediaCaptureSession(QObject):
       has no QMediaRecorder.
     """
     #  QPlatformMediaRecorder *QPlatformMediaCaptureSession::mediaRecorder()
+    from ..QtMultimedia import QMediaCaptureSession
+    from ..QtMultimedia import QMediaRecorder
     address = self.uglySide.call(
         'ritual_cute_platform_session_media_recorder')
     if address is None:
       return None
     #  It is no QObject, so the cute QMediaRecorder tells of its end.
-    return self.captureSession().recorder().platformRecoder()
+    session = QPlatformMediaCaptureSession.captureSession(self)
+    return QMediaRecorder.platformRecoder(
+        QMediaCaptureSession.recorder(session))
 
   def cameraChanged(self) -> None:
     """

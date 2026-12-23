@@ -1442,7 +1442,8 @@ class QWebEnginePage(QObject):
     RuntimeError
       The 'lifecycleState()' of the page is 'Discarded'.
     """
-    if self.lifecycleState() is QWebEnginePage.LifecycleState.Discarded:
+    if QWebEnginePage.lifecycleState(self) is (
+        QWebEnginePage.LifecycleState.Discarded):
       infoSpec = """The page is discarded, and cannot be %s until it is
       made active again by 'setLifecycleState', or loaded."""
       raise RuntimeError(' '.join((infoSpec % what).split()))
@@ -1661,7 +1662,7 @@ class QWebEnginePage(QObject):
       Called with the result, a QVariant; see the form with 'worldId'.
       None, as left out: the script runs, and nothing has its result.
     """
-    self.runJavaScript(scriptSource, 0, resultCallback)
+    QWebEnginePage.runJavaScript(self, scriptSource, 0, resultCallback)
 
   @overload(str, int, Callable)
   @overload(str, int, NoneType)
@@ -1718,7 +1719,7 @@ class QWebEnginePage(QObject):
     from ..QtCore import QVariant
     from . import QWebEngineProfile
     if resultCallback is None:
-      self.runJavaScript(scriptSource, worldId)
+      QWebEnginePage.runJavaScript(self, scriptSource, worldId)
       return
     QWebEngineProfile._checkWorld(worldId)
     address = self._valueOf(self)

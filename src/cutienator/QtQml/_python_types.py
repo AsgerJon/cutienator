@@ -552,13 +552,14 @@ class PythonTypes:
       Its parent is not the object it is for, or its 'deleteLater' was
       called.
     """
+    from ..QtCore import QObject
     infoSpec = """QML uses the attached object %r for as long as there is
     the object it is for, %r, """ % (made, holder)
-    if made.isWidgetType() or made.isWindowType():
+    if QObject.isWidgetType(made) or QObject.isWindowType(made):
       info = infoSpec + """and a widget or a window may be given another
       parent, which removes it: give an object that is neither."""
       raise TypeError(' '.join(info.split()))
-    if made.parent() is not holder:
+    if QObject.parent(made) is not holder:
       info = infoSpec + """which therefore has to be its parent: 'return
       %s(object)'.""" % type(made).__name__
       raise ValueError(' '.join(info.split()))

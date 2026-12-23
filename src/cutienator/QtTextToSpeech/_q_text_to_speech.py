@@ -1110,7 +1110,7 @@ class QTextToSpeech(QObject):
 
     Qt's own words: https://doc.qt.io/qt-6/qtexttospeech.html#synthesize
     """
-    self.synthesize(text, None, func)
+    QTextToSpeech.synthesize(self, text, None, func)
 
   @overload(str, QObject, object)
   @overload(str, NoneType, object)

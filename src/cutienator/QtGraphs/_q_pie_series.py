@@ -1030,7 +1030,8 @@ class QPieSeries(QAbstractSeries):
       a slice is removed ('remove') and another one made. Written by hand on
       2026-12-16.
     """
-    if self.graph() is not None and slice in self.slices():
+    if QPieSeries.graph(self) is not None and (
+        slice in QPieSeries.slices(self)):
       infoSpec = """a slice cannot be taken out of a pie that is in a graph:
       the graph removes a part of it. 'remove' it, and make another one."""
       raise RuntimeError(' '.join(infoSpec.split()))

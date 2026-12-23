@@ -759,10 +759,10 @@ class QOpenGLContext(QObject):
     ugly = context.uglySide
     held = arrays.setdefault(ugly.getAddress(), (ugly, dict()))[1]
     group = (ctypes.c_int * 1)()
-    if context.format().majorVersion() > 2:
+    if QOpenGLContext.format(context).majorVersion() > 2:
       #  GL_VERTEX_ARRAY_BINDING: each vertex array object of a program has
       #  attributes of its own. Older versions have none to ask for.
-      context.functions().glGetIntegerv(0x85b5, group)
+      QOpenGLContext.functions(context).glGetIntegerv(0x85b5, group)
     if memory is None:
       held.pop((group[0], what), None)
     else:
@@ -799,7 +799,7 @@ class QOpenGLContext(QObject):
     from . import QGuiApplication
     QGuiApplication._refuseMissing('QOpenGLContext::create')
     #  bool QOpenGLContext::create()
-    before = self.shareGroup() is not None
+    before = QOpenGLContext.shareGroup(self) is not None
     try:
       return self.uglySide.call('ritual_ZN14QOpenGLContext6createEv')
     finally:

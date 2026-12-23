@@ -1312,7 +1312,7 @@ class QQuickWebEngineView(QQuickItem):
       The 'lifecycleState()' is 'Discarded'.
     """
     states = QQuickWebEngineView.LifecycleState
-    if self.lifecycleState() is states.Discarded:
+    if QQuickWebEngineView.lifecycleState(self) is states.Discarded:
       info = """The page of this view is discarded, and cannot be printed
       until it is shown or loaded again."""
       raise RuntimeError(' '.join(info.split()))
@@ -1367,7 +1367,7 @@ class QQuickWebEngineView(QQuickItem):
     #  comes, as the view is gone, with the function that waits for it.
     remove = weakref.finalize(finished, shutil.rmtree, folder, True)
     self.pdfPrintingFinished.connect(finished)
-    self.printToPdf(str(path), pageSizeId, orientation)
+    QQuickWebEngineView.printToPdf(self, str(path), pageSizeId, orientation)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1461,7 +1461,7 @@ class QQuickWebEngineView(QQuickItem):
       May be left out, as in Qt, or None: the script runs, and nothing
       has its result.
     """
-    self.runJavaScript(script, 0, callback)
+    QQuickWebEngineView.runJavaScript(self, script, 0, callback)
 
   @overload(str, int)
   @overload(str, int, Callable)
@@ -1691,7 +1691,7 @@ class QQuickWebEngineView(QQuickItem):
           callback, 'callback', 1, 'QQuickWebEngineView::printToPdf')
     self._refusePrinting()
     paper = (QQuickWebEngineView.A4, QQuickWebEngineView.Portrait)
-    frame = self.mainFrame()
+    frame = QQuickWebEngineView.mainFrame(self)
     if frame.isValid() and (pageSizeId, orientation) == paper:
       frame.printToPdf(callback)
     else:

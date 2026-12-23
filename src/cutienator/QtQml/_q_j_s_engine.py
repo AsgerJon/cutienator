@@ -937,19 +937,19 @@ class QJSEngine(QObject):
         return QVariant._ofQt(from_).value(cls)
       return cls(from_)
     if cls is QJSValue:
-      return self.toScriptValue(from_)
+      return QJSEngine.toScriptValue(self, from_)
     if isinstance(from_, QJSValue):
-      return self.fromScriptValue(from_, cls)
+      return QJSEngine.fromScriptValue(self, from_, cls)
     if cls is QJSManagedValue:
-      return self.toManagedValue(from_)
+      return QJSEngine.toManagedValue(self, from_)
     if isinstance(from_, QJSManagedValue):
-      return self.fromManagedValue(from_, cls)
+      return QJSEngine.fromManagedValue(self, from_, cls)
     if cls is QJSPrimitiveValue:
-      return self.toPrimitiveValue(from_)
+      return QJSEngine.toPrimitiveValue(self, from_)
     if isinstance(from_, QJSPrimitiveValue):
-      return self.fromPrimitiveValue(from_, cls)
+      return QJSEngine.fromPrimitiveValue(self, from_, cls)
     if isinstance(from_, QVariant):
-      return self.fromVariant(from_, cls)
+      return QJSEngine.fromVariant(self, from_, cls)
     if cls is QVariant:
       QJSEngine._refuseWide(from_)
       box = QVariant._ofQt(from_)
@@ -960,7 +960,7 @@ class QJSEngine(QObject):
         raise TypeError(' '.join(info.split()))
       return box
     if cls is str and isinstance(from_, QObject):
-      return self.fromVariant(QVariant._ofQt(from_), str)
+      return QJSEngine.fromVariant(self, QVariant._ofQt(from_), str)
     #  A date or a time, as the QDateTime Qt makes its text and its
     #  number of.
     stamp = None
@@ -1010,7 +1010,7 @@ class QJSEngine(QObject):
       #  Qt's public 'fromVariant<T>' ends as this template does, in
       #  'convertString' for text, else its conversion of the value,
       #  then 'QMetaType::convert', and has a ritual for these four.
-      return self.fromVariant(QVariant._ofQt(from_), cls)
+      return QJSEngine.fromVariant(self, QVariant._ofQt(from_), cls)
     target = QJSEngine._findTargetType(cls)
     made = target.create()
     try:
@@ -1176,11 +1176,11 @@ class QJSEngine(QObject):
     if isinstance(cls, type) and issubclass(cls, QObject) and (
         pointsAtObject):
       return value.value(cls)
-    for reader, held in ((self.fromScriptValue, QJSValue),
-                         (self.fromManagedValue, QJSManagedValue),
-                         (self.fromPrimitiveValue, QJSPrimitiveValue)):
+    for reader, held in ((QJSEngine.fromScriptValue, QJSValue),
+                         (QJSEngine.fromManagedValue, QJSManagedValue),
+                         (QJSEngine.fromPrimitiveValue, QJSPrimitiveValue)):
       if source.id() == QMetaType.fromType(held).id():
-        return reader(value.value(held), cls)
+        return reader(self, value.value(held), cls)
     place = target.create()
     try:
       if source.id() == QMetaType.fromType(str).id():

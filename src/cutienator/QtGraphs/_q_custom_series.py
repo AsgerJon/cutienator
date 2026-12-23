@@ -388,7 +388,7 @@ class QCustomSeries(QAbstractSeries):
       The graph never had an axis. Qt does not look, which ended the program.
       Written by hand on 2026-12-16.
     """
-    graph = self.graph()
+    graph = QCustomSeries.graph(self)
     if graph is not None:
       from ..QtQml import QQmlEngine
       graph._refuseNoAxes()
@@ -420,7 +420,7 @@ class QCustomSeries(QAbstractSeries):
       The graph never had an axis. Qt does not look, which ended the program.
       Written by hand on 2026-12-16.
     """
-    graph = self.graph()
+    graph = QCustomSeries.graph(self)
     if graph is not None:
       from ..QtQml import QQmlEngine
       graph._refuseNoAxes()
@@ -610,7 +610,7 @@ class QCustomSeries(QAbstractSeries):
       own.
     """
     #  void QCustomSeries::updateDelegate(QQuickItem *item, qsizetype index)
-    self._placeAt(index, len(self.dataItems()))
+    self._placeAt(index, len(QCustomSeries.dataItems(self)))
     ritual = 'ritual_ZN13QCustomSeries14updateDelegateEP10QQuickItemx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QCustomSeries14updateDelegateEP10QQuickItemx'

@@ -50,11 +50,12 @@ class QSqlRelationalDelegate(QStyledItemDelegate):
   def _fieldIndex(model: QSqlTableModel, fieldName: str) -> int:
     """Gives the column of a field of a table, whose name may be escaped as
     the database writes it."""
-    driver = model.database().driver()
+    from ..QtSql import QSqlTableModel
+    driver = QSqlTableModel.database(model).driver()
     kind = QSqlDriver.IdentifierType.FieldName
     if driver.isIdentifierEscaped(fieldName, kind):
       fieldName = driver.stripDelimiters(fieldName, kind)
-    return model.fieldIndex(fieldName)
+    return QSqlTableModel.fieldIndex(model, fieldName)
 
   @staticmethod
   def _findTables(model: Optional[QAbstractItemModel], column: int) -> Tuple[
@@ -63,7 +64,7 @@ class QSqlRelationalDelegate(QStyledItemDelegate):
     column of it stands for a row of; None for each there is not."""
     if not isinstance(model, QSqlRelationalTableModel):
       return None, None
-    return model, model.relationModel(column)
+    return model, model._askVirtual('relationModel', column)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -83,7 +84,8 @@ class QSqlRelationalDelegate(QStyledItemDelegate):
     combo = QComboBox(parent)
     combo.setModel(table)
     combo.setModelColumn(self._fieldIndex(
-        table, model.relation(index.column()).displayColumn()))
+        table, QSqlRelationalTableModel.relation(model,
+        index.column()).displayColumn()))
     combo.installEventFilter(self)
     return combo
 
@@ -101,7 +103,7 @@ class QSqlRelationalDelegate(QStyledItemDelegate):
       if shown.isValid():
         editor.setProperty('currentText', shown)
       else:
-        editor.setCurrentText('')
+        QComboBox.setCurrentText(editor, '')
       return
     super().setEditorData(editor, index)
 
@@ -118,10 +120,10 @@ class QSqlRelationalDelegate(QStyledItemDelegate):
     if table is None or not isinstance(editor, QComboBox):
       super().setModelData(editor, model, index)
       return
-    relation = relational.relation(index.column())
+    relation = QSqlRelationalTableModel.relation(relational, index.column())
     for fieldName, role in (
         (relation.displayColumn(), Qt.ItemDataRole.DisplayRole),
         (relation.indexColumn(), Qt.ItemDataRole.EditRole)):
       chosen = table.index(
-          editor.currentIndex(), self._fieldIndex(table, fieldName))
+          QComboBox.currentIndex(editor), self._fieldIndex(table, fieldName))
       relational.setData(index, table.data(chosen, role), role)

@@ -1161,7 +1161,7 @@ class QLineEdit(QWidget):
       and every one beyond the text lands where the last did.
     """
     #  void QLineEdit::cursorForward(bool mark, int steps)
-    limit = len(self.text()) + len(self.displayText()) + 1
+    limit = len(QLineEdit.text(self)) + len(QLineEdit.displayText(self)) + 1
     steps = max(-limit, min(steps, limit))
     self.uglySide.call('ritual_ZN9QLineEdit13cursorForwardEbi', mark, steps)
 
@@ -1185,7 +1185,7 @@ class QLineEdit(QWidget):
       and every one beyond the text lands where the last did.
     """
     #  void QLineEdit::cursorBackward(bool mark, int steps)
-    limit = len(self.text()) + len(self.displayText()) + 1
+    limit = len(QLineEdit.text(self)) + len(QLineEdit.displayText(self)) + 1
     steps = max(-limit, min(steps, limit))
     self.uglySide.call('ritual_ZN9QLineEdit14cursorBackwardEbi', mark, steps)
 

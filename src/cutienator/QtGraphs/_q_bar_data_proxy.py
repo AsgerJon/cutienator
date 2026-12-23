@@ -268,7 +268,7 @@ class QBarDataProxy(QAbstractDataProxy):
     """
     #  const QBarDataRow &QBarDataProxy::rowAt(qsizetype rowIndex) const
     self._cuteSeries('QBarDataProxy::rowAt')
-    self._placeAt(rowIndex, self.rowCount())
+    self._placeAt(rowIndex, QBarDataProxy.rowCount(self))
     address = self.uglySide.call(
         'ritual_ZNK13QBarDataProxy5rowAtEx', rowIndex,
     )
@@ -312,8 +312,8 @@ class QBarDataProxy(QAbstractDataProxy):
     #  const QBarDataItem &QBarDataProxy::itemAt(qsizetype rowIndex,
     #      qsizetype columnIndex) const
     self._cuteSeries('QBarDataProxy::itemAt')
-    self._placeAt(rowIndex, self.rowCount())
-    self._placeAt(columnIndex, self.rowAt(rowIndex).size())
+    self._placeAt(rowIndex, QBarDataProxy.rowCount(self))
+    self._placeAt(columnIndex, QBarDataProxy.rowAt(self, rowIndex).size())
     address = self.uglySide.call(
         'ritual_ZNK13QBarDataProxy6itemAtExx', rowIndex, columnIndex,
     )
@@ -354,8 +354,9 @@ class QBarDataProxy(QAbstractDataProxy):
     """
     #  const QBarDataItem &QBarDataProxy::itemAt(QPoint position) const
     self._cuteSeries('QBarDataProxy::itemAt')
-    self._placeAt(position.x(), self.rowCount())
-    self._placeAt(position.y(), self.rowAt(position.x()).size())
+    self._placeAt(position.x(), QBarDataProxy.rowCount(self))
+    self._placeAt(position.y(), QBarDataProxy.rowAt(self,
+        position.x()).size())
     address = self.uglySide.call(
         'ritual_ZNK13QBarDataProxy6itemAtE6QPoint', self._valueOf(position),
     )
@@ -397,7 +398,7 @@ class QBarDataProxy(QAbstractDataProxy):
     """
     #  void QBarDataProxy::setRow(qsizetype rowIndex, QBarDataRow row)
     self._cuteSeries('QBarDataProxy::setRow')
-    self._placeAt(rowIndex, self.rowCount())
+    self._placeAt(rowIndex, QBarDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy6setRowEx5QListI12QBarDataItemE',
         rowIndex, self._valueOf(row),
@@ -443,7 +444,7 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::setRow(qsizetype rowIndex, QBarDataRow row,
     #      QString label)
     self._cuteSeries('QBarDataProxy::setRow')
-    self._placeAt(rowIndex, self.rowCount())
+    self._placeAt(rowIndex, QBarDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy6setRowEx5QListI12QBarDataItemE7QString',
         rowIndex, self._valueOf(row), label,
@@ -481,7 +482,7 @@ class QBarDataProxy(QAbstractDataProxy):
     """
     #  void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows)
     self._cuteSeries('QBarDataProxy::setRows')
-    self._checkPart(rowIndex, len(rows), self.rowCount())
+    self._checkPart(rowIndex, len(rows), QBarDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEE',
         rowIndex, self._valueOf(rows),
@@ -530,7 +531,7 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows,
     #      QStringList labels)
     self._cuteSeries('QBarDataProxy::setRows')
-    self._checkPart(rowIndex, len(rows), self.rowCount())
+    self._checkPart(rowIndex, len(rows), QBarDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEES0_I7'
         'QStringE',
@@ -577,8 +578,8 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::setItem(qsizetype rowIndex, qsizetype columnIndex,
     #      QBarDataItem item)
     self._cuteSeries('QBarDataProxy::setItem')
-    self._placeAt(rowIndex, self.rowCount())
-    self._placeAt(columnIndex, self.rowAt(rowIndex).size())
+    self._placeAt(rowIndex, QBarDataProxy.rowCount(self))
+    self._placeAt(columnIndex, QBarDataProxy.rowAt(self, rowIndex).size())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setItemExx12QBarDataItem',
         rowIndex, columnIndex, self._valueOf(item),
@@ -616,8 +617,9 @@ class QBarDataProxy(QAbstractDataProxy):
     """
     #  void QBarDataProxy::setItem(QPoint position, QBarDataItem item)
     self._cuteSeries('QBarDataProxy::setItem')
-    self._placeAt(position.x(), self.rowCount())
-    self._placeAt(position.y(), self.rowAt(position.x()).size())
+    self._placeAt(position.x(), QBarDataProxy.rowCount(self))
+    self._placeAt(position.y(), QBarDataProxy.rowAt(self,
+        position.x()).size())
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy7setItemE6QPoint12QBarDataItem',
         self._valueOf(position), self._valueOf(item),
@@ -921,7 +923,7 @@ class QBarDataProxy(QAbstractDataProxy):
     """
     #  void QBarDataProxy::insertRow(qsizetype rowIndex, QBarDataRow row)
     self._cuteSeries('QBarDataProxy::insertRow')
-    self._checkPart(rowIndex, 0, self.rowCount())
+    self._checkPart(rowIndex, 0, QBarDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy9insertRowEx5QListI12QBarDataItemE',
         rowIndex, self._valueOf(row),
@@ -968,7 +970,7 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::insertRow(qsizetype rowIndex, QBarDataRow row,
     #      QString label)
     self._cuteSeries('QBarDataProxy::insertRow')
-    self._checkPart(rowIndex, 0, self.rowCount())
+    self._checkPart(rowIndex, 0, QBarDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy9insertRowEx5QListI12QBarDataItemE7QString',
         rowIndex, self._valueOf(row), label,
@@ -1010,7 +1012,7 @@ class QBarDataProxy(QAbstractDataProxy):
     """
     #  void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray rows)
     self._cuteSeries('QBarDataProxy::insertRows')
-    self._checkPart(rowIndex, 0, self.rowCount())
+    self._checkPart(rowIndex, 0, QBarDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEE',
         rowIndex, self._valueOf(rows),
@@ -1059,7 +1061,7 @@ class QBarDataProxy(QAbstractDataProxy):
     #  void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray rows,
     #      QStringList labels)
     self._cuteSeries('QBarDataProxy::insertRows')
-    self._checkPart(rowIndex, 0, self.rowCount())
+    self._checkPart(rowIndex, 0, QBarDataProxy.rowCount(self))
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEES'
         '0_I7QStringE',

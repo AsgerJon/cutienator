@@ -412,7 +412,7 @@ class QPlatformCamera(QPlatformVideoSource):
       look whether it is open, and that ended the program.
     """
     #  float QPlatformCamera::exposureTime() const
-    if self.error() is not QCamera.Error.NoError:
+    if QPlatformCamera.error(self) is not QCamera.Error.NoError:
       return -1.0
     return self.uglySide.call('ritual_cute_platform_camera_exposure_time')
 
@@ -561,7 +561,7 @@ class QPlatformCamera(QPlatformVideoSource):
       Passed on as it is: 0 for near, 1 for far.
     """
     #  void QPlatformCamera::setFocusDistance(float distance)
-    if self.error() is not QCamera.Error.NoError:
+    if QPlatformCamera.error(self) is not QCamera.Error.NoError:
       return
     self.uglySide.call(
         'ritual_cute_platform_camera_set_focus_distance',

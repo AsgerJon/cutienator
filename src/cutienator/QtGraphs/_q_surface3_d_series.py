@@ -840,7 +840,7 @@ class QSurface3DSeries(QAbstract3DSeries):
       There is no such row, where C++ writes memory that is not its own.
     """
     #  void QSurface3DSeries::clearRow(qsizetype rowIndex)
-    self._placeAt(rowIndex, self.dataArray().size())
+    self._placeAt(rowIndex, QSurface3DSeries.dataArray(self).size())
     self.uglySide.call('ritual_ZN16QSurface3DSeries8clearRowEx', rowIndex)
 
   def clearArray(self) -> None:

@@ -1557,7 +1557,7 @@ class QOpenGLShaderProgram(QObject):
         'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEPKcPKfii',
         self._bytesOf(name), values[0], tupleSize, stride,
     )
-    location = self.attributeLocation(name)
+    location = QOpenGLShaderProgram.attributeLocation(self, name)
     if location != -1:
       QOpenGLContext._keepArray(location, values[1])
 
@@ -1611,7 +1611,7 @@ class QOpenGLShaderProgram(QObject):
         'ritual_ZN20QOpenGLShaderProgram17setAttributeArrayEPKcjPKvii',
         self._bytesOf(name), type, values[0], tupleSize, stride,
     )
-    location = self.attributeLocation(name)
+    location = QOpenGLShaderProgram.attributeLocation(self, name)
     if location != -1:
       QOpenGLContext._keepArray(location, values[1])
 

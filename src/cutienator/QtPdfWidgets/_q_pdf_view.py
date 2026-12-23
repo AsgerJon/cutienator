@@ -511,10 +511,10 @@ class QPdfView(QAbstractScrollArea):
       infoSpec = """A QPdfView takes a zoom that is a finite number, not
       %r."""
       raise ValueError(' '.join((infoSpec % (factor,)).split()))
-    document = self.document()
+    document = QPdfView.document(self)
     from ..QtPdf import QPdfDocument
     if document is None or (
-        document.status() != QPdfDocument.Status.Ready):
+        QPdfDocument.status(document) != QPdfDocument.Status.Ready):
       return
     from ..QtGui import QGuiApplication
     screen = QGuiApplication.primaryScreen()
@@ -522,16 +522,16 @@ class QPdfView(QAbstractScrollArea):
       dots = 96 / 72
     else:
       dots = screen.logicalDotsPerInch() / 72
-    margins = self.documentMargins()
-    spacing = self.pageSpacing()
+    margins = QPdfView.documentMargins(self)
+    spacing = QPdfView.pageSpacing(self)
     reach = self.__dots_reach__
     zoom = abs(factor)
-    count = document.pageCount()
+    count = QPdfDocument.pageCount(document)
     down = margins.top() + margins.bottom()
     across = 0
     heights = widest = 0.0
     for page in range(count):
-      size = document.pagePointSize(page)
+      size = QPdfDocument.pagePointSize(document, page)
       width = size.width() * dots
       height = size.height() * dots
       down += int(height * zoom + 0.5) + spacing

@@ -2105,10 +2105,10 @@ class QHeaderView(QAbstractItemView):
     if start < 0:
       infoSpec = """The sections begin at 0, not at %d."""
       raise IndexError(infoSpec % start)
-    if end + 1 < self.count():
+    if end + 1 < QHeaderView.count(self):
       infoSpec = """The header has %d sections, as its model has, and
       %d would be fewer: Qt goes on reading the others."""
-      words = infoSpec % (self.count(), end + 1)
+      words = infoSpec % (QHeaderView.count(self), end + 1)
       raise ValueError(' '.join(words.split()))
     self._growTo(end, 16, 'QHeaderView::initializeSections')
     self.uglySide.call(

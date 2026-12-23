@@ -266,7 +266,7 @@ class QBuffer(QIODevice):
       is passed on as no object: the QBuffer has bytes of its own then.
     """
     #  void QBuffer::setBuffer(QByteArray *a)
-    if not self.isOpen():
+    if not QBuffer.isOpen(self):
       #  Qt lets go of the bytes it had; an open QBuffer keeps them, and
       #  takes no others.
       self._endLending()

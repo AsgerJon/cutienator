@@ -426,7 +426,7 @@ class QGraphicsBlurEffect(QGraphicsEffect):
       program ended. See 'QGraphicsEffect.sourcePixmap'.
     """
     #  void QGraphicsBlurEffect::draw(QPainter *painter)
-    if self.blurRadius() >= 1:
+    if QGraphicsBlurEffect.blurRadius(self) >= 1:
       self._checkDrawing(
           self.uglySide.call('ritual_cute_graphics_effect_source'),
           Qt.CoordinateSystem.LogicalCoordinates)

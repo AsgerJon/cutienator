@@ -846,7 +846,7 @@ class QBarDataProxy(QAbstractDataProxy):
     IndexError where there is no such row. Written by hand on 2026-12-22 (the
     ledger's P215)."""
     #  const QBarDataRow *QBarDataProxy::rowAt(int rowIndex) const
-    self._placeAt(rowIndex, self.rowCount())
+    self._placeAt(rowIndex, QBarDataProxy.rowCount(self))
     return self.uglySide.call('ritual_ZNK13QBarDataProxy5rowAtEi', rowIndex)
 
   def _barRowSize(self, rowIndex: int) -> int:
@@ -878,7 +878,7 @@ class QBarDataProxy(QAbstractDataProxy):
       'insertRows' is given a place before the first row or after the
       last, or 'setRows' a place where the rows run past the last row.
     """
-    rowCount = self.rowCount()
+    rowCount = QBarDataProxy.rowCount(self)
     if inserting and not 0 <= rowIndex <= rowCount:
       infoSpec = """The proxy has %d rows, and rows are inserted at a
       place from 0 to %d, but the place given is %d."""

@@ -1461,7 +1461,7 @@ class QCoreApplication(QObject):
     from . import QPostEventList
     postedEvents = QPostEventList._startAsk(address, event, receiver)
     try:
-      return self.compressEvent(event, receiver, postedEvents)
+      return self._askVirtual('compressEvent', event, receiver, postedEvents)
     finally:
       postedEvents._endLoan(
           "Qt lent it to 'compressEvent' for that call alone")
@@ -1710,7 +1710,8 @@ class QCoreApplication(QObject):
       raise TypeError(' '.join(info.split()))
     #  Qt names an interface by its own name alone, without what it is
     #  written inside.
-    address = self.resolveInterface(qtClass.rpartition('::')[2], revision)
+    address = QCoreApplication.resolveInterface(self, qtClass.rpartition(
+        '::')[2], revision)
     return cls._cuteAt(address)
 
   @overload(QPermission, Callable)
@@ -1729,7 +1730,7 @@ class QCoreApplication(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qcoreapplication.html#requestPermission
     """
-    self.requestPermission(permission, None, functor)
+    QCoreApplication.requestPermission(self, permission, None, functor)
 
   @overload(QPermission, QObject, Callable)
   @overload(QPermission, NoneType, Callable)

@@ -4586,3 +4586,13 @@ QtWidgets QGraphicsItemGroup _q_graphics_item_group EDITED addToGroup refuses a 
 QtWidgets QGraphicsScene _q_graphics_scene EDITED createItemGroup hands the outermost items first, by hand on 2026-12-23 (the ledger's P231)
 QtWidgets QTreeWidgetItem _q_tree_widget_item EDITED _refuseCircle new, asked as rows are put under it, by hand on 2026-12-23 (the ledger's P231)
 occult Ugly _ugly EDITED _refuseCircle new, asked where a widget or a layout is put in another, by hand on 2026-12-23 (the ledger's P231)
+QtCore PutOnObject _put_on_object EDITED written whole by hand on 2026-12-23 (the ledger's P232), no class of Qt: what a program puts on one object at a name of Qt
+QtCore YieldingDispatcher _yielding_dispatcher EDITED written whole by hand on 2026-12-23 (the ledger's P232), no class of Qt: a dispatcher that lets what is on the object go first
+QtCore CuteMixin _cute_mixin EDITED __setattr__, __delattr__, _handToQt, _takeFromQt and _askVirtual new, _takeOver hands over what is put on an object, by hand on 2026-12-23 (the ledger's P232)
+QtCore CuteHalves _cute_halves EDITED a dispatcher made anew yields where the one before did, by hand on 2026-12-23 (the ledger's P232)
+QtCore QObject _q_object EDITED __setattr__ asks PutOnObject first, by hand on 2026-12-23 (the ledger's P232)
+occult Ugly _ugly EDITED hasTaken and dropOneTaken new, by hand on 2026-12-23 (the ledger's P232)
+QtCore - static_calls EDITED 300 calls 'self.rowCount()' in 88 class files, of functions of Qt that are not virtual, are 'QTableWidget.rowCount(self)', by tmp/keep/hand_tools/static_calls.py on 2026-12-23 (the ledger's P232); in 60 class files calls on other objects are 'QObject.thread(context)', and calls of virtual functions 'self._askVirtual('rowCount')'
+occult Rituals _rituals EDITED _hearLost and _keepLost new, by hand on 2026-12-23 (the ledger's P224): what is raised as a function C++ calls is entered, as Ctrl+C, is kept and raised where Python was
+native CuteLoop _cute_loop EDITED written whole by hand on 2026-12-23 (the ledger's P224), no class of Qt: asyncio on Qt's own loop
+native CuteSelector _cute_selector EDITED written whole by hand on 2026-12-23 (the ledger's P224), no class of Qt: has Qt watch the sockets of a CuteLoop

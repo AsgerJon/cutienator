@@ -530,7 +530,7 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
       model of no tree, and end the program. Raised at once, before
       anything reaches C++.
     """
-    tree = item.treeWidget()
+    tree = QTreeWidgetItem.treeWidget(item)
     if tree is None:
       infoSpec = """The QTreeWidgetItem is in no QTreeWidget, and a
       QTreeWidgetItemIterator goes over the items of one: Qt would read

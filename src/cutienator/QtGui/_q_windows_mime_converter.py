@@ -455,7 +455,7 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     ValueError
       Bytes of another length than C++'s 'sizeof(FORMATETC)'.
     """
-    given = self.formatsForMime(mimeType, mimeData)
+    given = self._askVirtual('formatsForMime', mimeType, mimeData)
     try:
       items = list(given)
     except TypeError as reason:

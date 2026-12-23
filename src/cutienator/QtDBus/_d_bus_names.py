@@ -175,6 +175,7 @@ class DBusNames:
   def _tell(self, name: str, before: str, now: str) -> None:
     """Tells a change of a name to each function listening and each
     watcher of the service."""
+    from ..QtDBus import QDBusServiceWatcher
     for listener in [*self.__name_listeners__]:
       listener(name, before, now)
     for entry in [*self.__service_watchers__]:
@@ -182,9 +183,10 @@ class DBusNames:
       if watcher is None:
         continue
       if not any(self.matches(pattern, name)
-                 for pattern in watcher.watchedServices()):
+                 for pattern in QDBusServiceWatcher.watchedServices(
+                     watcher)):
         continue
-      mode = int(getattr(watcher.watchMode(), 'value', 0))
+      mode = int(getattr(QDBusServiceWatcher.watchMode(watcher), 'value', 0))
       if now and mode & WATCH_REGISTRATION:
         watcher.serviceRegistered.emit(name)
       if before and mode & WATCH_UNREGISTRATION:

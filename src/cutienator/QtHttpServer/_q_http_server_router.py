@@ -374,13 +374,14 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
       The rule was handed to Qt before, which owns it or has removed it;
       see 'addRuleHelper'.
     """
+    from ..QtHttpServer import QHttpServerRouterRule
     from . import QHttpServerRouterRule
     #  Asked first: a rule Qt has removed must not be asked for its
     #  context.
     QHttpServerRouter._refuseHandedRule(rule)
     if viewTraits is None:
       viewTraits = QHttpServerRouterRule._findViewTraits(
-          rule.contextObject(), viewHandler)
+          QHttpServerRouterRule.contextObject(rule), viewHandler)
     #  Qt's 'ViewTraits::Arguments::Indexes': the place of every parameter.
     return self.addRuleHelper(rule, range(len(viewTraits)), viewTraits)
 

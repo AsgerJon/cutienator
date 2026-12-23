@@ -564,7 +564,9 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       raise TypeException('rows', rows, arrayKind, list, tuple)
     if rowIndex is not None:
       self._refuseSurfaceRowPlace(rowIndex, len(given), not setting)
-    width = self.columnCount() if self.rowCount() else None
+    width = None
+    if QSurfaceDataProxy.rowCount(self):
+      width = QSurfaceDataProxy.columnCount(self)
     self._refuseSurfaceRowLengths(given, width)
     heldAddresses = self._surfaceRowsHeld()
     seen = set()
@@ -619,8 +621,9 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       'row' is of another length than the rows of the surface.
     """
     made = self._newSurfaceDataRow(row)
-    if self.rowCount():
-      self._refuseSurfaceRowLengths([made], self.columnCount())
+    if QSurfaceDataProxy.rowCount(self):
+      self._refuseSurfaceRowLengths([made],
+          QSurfaceDataProxy.columnCount(self))
     return self._giveAddress(made)
 
   def _newSurfaceDataRow(self, row: Any) -> Any:
@@ -759,7 +762,8 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     """Gives how many items a row holds, for the functions of Qt that read
     or write an item without a look. IndexError where the proxy has no such
     row. Written by hand on 2026-12-22 (the ledger's P208)."""
-    row = self._surfaceRowsHeld()[self._placeAt(rowIndex, self.rowCount())]
+    row = self._surfaceRowsHeld()[self._placeAt(rowIndex,
+        QSurfaceDataProxy.rowCount(self))]
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_list_size_QSurfaceDataItem', row)
 
@@ -781,7 +785,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
       'insertRows' is given a place before the first row or after the
       last, or 'setRows' a place where the rows run past the last row.
     """
-    rowCount = self.rowCount()
+    rowCount = QSurfaceDataProxy.rowCount(self)
     if inserting and not 0 <= rowIndex <= rowCount:
       infoSpec = """The proxy has %d rows, and rows are inserted at a
       place from 0 to %d, but the place given is %d."""

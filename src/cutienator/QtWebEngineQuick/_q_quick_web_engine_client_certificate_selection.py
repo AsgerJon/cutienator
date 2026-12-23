@@ -215,7 +215,8 @@ class QQuickWebEngineClientCertificateSelection(QObject):
       There is none at that place. Qt left the page waiting for good.
     """
     #  void QQuickWebEngineClientCertificateSelection::select(int idx)
-    self._checkPart(idx, 1, self.certificates().count())
+    self._checkPart(idx, 1,
+        QQuickWebEngineClientCertificateSelection.certificates(self).count())
     self.uglySide.call('ritual_cute_web_certificates_select', idx)
 
   @overload(QQuickWebEngineClientCertificateOption)
@@ -242,7 +243,7 @@ class QQuickWebEngineClientCertificateSelection(QObject):
     """
     #  void QQuickWebEngineClientCertificateSelection::select(const
     #      QQuickWebEngineClientCertificateOption *certificate)
-    if certificate.parent() is not self:
+    if QObject.parent(certificate) is not self:
       info = """The certificate is none of these: it is one of another
       'QQuickWebEngineClientCertificateSelection'."""
       raise ValueError(' '.join(info.split()))

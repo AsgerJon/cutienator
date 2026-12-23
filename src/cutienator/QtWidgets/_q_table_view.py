@@ -1126,11 +1126,12 @@ class QTableView(QAbstractItemView):
       The span reaches past the rows or the columns of the model, or the
       view has no model.
     """
-    shown = self.model()
+    shown = QTableView.model(self)
     rows, columns = 0, 0
     if shown is not None:
-      root = self.rootIndex()
-      rows, columns = shown.rowCount(root), shown.columnCount(root)
+      root = QTableView.rootIndex(self)
+      rows, columns = (shown._askVirtual(one, root)
+                       for one in ('rowCount', 'columnCount'))
     if row + rowSpan <= rows and column + columnSpan <= columns:
       return
     infoSpec = """The model of this '%s' has %d rows and %d columns, and a

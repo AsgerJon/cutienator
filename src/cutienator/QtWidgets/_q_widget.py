@@ -4334,7 +4334,7 @@ class QWidget(QObject, QPaintDevice):
     before = noted.get(here, None)
     noted[here] = begun = []
     try:
-      self.paintEvent(event)
+      self._askVirtual('paintEvent', event)
     finally:
       if before is None:
         del noted[here]
@@ -5745,7 +5745,7 @@ class QWidget(QObject, QPaintDevice):
       else:
         self._connectIn(action.triggered, *args)
     except BaseException:
-      self.removeAction(action)
+      QWidget.removeAction(self, action)
       action.deleteLater()
       raise
     return action
