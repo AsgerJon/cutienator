@@ -36,6 +36,11 @@ class CuteLoop(asyncio.SelectorEventLoop):
 
   Written by hand on 2026-12-23 (the ledger's P224, his word "loop").
 
+  A signal is awaited as anything else:
+
+    checked = await button.clicked
+    text = await asyncio.wait_for(edit.textChanged, 10)
+
   You provide
   -----------
 
@@ -72,7 +77,9 @@ class CuteLoop(asyncio.SelectorEventLoop):
     is cancelled: 'asyncio.CancelledError' is raised where it awaits, so that
     its 'finally' runs, and it may await in there. 'asyncio.run' then gives
     None, as 'app.exec()' comes back, and does not raise it. A coroutine that
-    catches it and goes on is asked again at the next such time.
+    catches it and goes on is asked again at the next such time. One whose
+    'await' had just ended goes on, as after 'await app.aboutToQuit', and is
+    cancelled at its next.
   - Where the coroutine itself closes the last window, by 'close()' or at the
     end of a dialog it opened, it knows, and goes on. A window another task
     closes, or that Qt removes, ends it.
@@ -135,6 +142,8 @@ class CuteLoop(asyncio.SelectorEventLoop):
   __own_level__ = 1
   #  Whether 'asyncio.run' closes this loop: nothing is cancelled any more.
   __shuts_down__ = False
+  #  Whether a task was made in the round of callbacks that runs.
+  __made_task__ = False
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,12 +234,20 @@ class CuteLoop(asyncio.SelectorEventLoop):
     self.__turn_depth__ += 1
     #  For a loop of Qt a callback runs; set anew below.
     self._setTimer(0)
-    end = self.time() + TURN
+    end, more = self.time() + TURN, 3
     try:
       while True:
+        self.__made_task__ = False
         super()._run_once()
-        if self._stopping or not self._ready or self.time() > end:
+        if self._stopping or not self._ready:
           break
+        if self.time() > end:
+          #  A task just made, as those of 'asyncio.gather(a.clicked,
+          #  b.clicked)', comes to its first 'await' before Qt goes on: what
+          #  it waits for may be there already (the ledger's P236).
+          if not self.__made_task__ or not more:
+            break
+          more -= 1
     finally:
       self.__turn_depth__ -= 1
       if outside is not None:
@@ -406,7 +423,13 @@ class CuteLoop(asyncio.SelectorEventLoop):
       self._stopping = True
     elif not self.__awaited_task__.done() and not self._endsAlready():
       self.__quit_asked__ = True
-      self.__awaited_task__.cancel()
+      waiter = getattr(self.__awaited_task__, '_fut_waiter', None)
+      if waiter is not None and waiter.done():
+        #  What it awaited is there, as 'app.aboutToQuit' (the ledger's
+        #  P236): it goes on with that, and is cancelled as it awaits next.
+        self.call_soon(self.__awaited_task__.cancel)
+      else:
+        self.__awaited_task__.cancel()
 
   def _endsAlready(self) -> bool:
     """Says whether this runs for tasks that were all cancelled before, as
@@ -466,6 +489,11 @@ class CuteLoop(asyncio.SelectorEventLoop):
     """Has the loop end once the callbacks that are ready have run."""
     super().stop()
     self._wake(0)
+
+  def create_task(self, coroutine: Any, **kwargs) -> asyncio.Task:
+    """Starts a task, and notes it for '_takeTurn'."""
+    self.__made_task__ = True
+    return super().create_task(coroutine, **kwargs)
 
   def call_soon(
       self,

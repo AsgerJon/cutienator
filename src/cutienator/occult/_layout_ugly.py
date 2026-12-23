@@ -54,6 +54,23 @@ class LayoutUgly(SoughtUgly):
     LayoutUgly.__widget_uses__[ritualName] = use
     return use
 
+  @staticmethod
+  def layoutAt(address: int) -> Optional[int]:
+    """
+    Gives the address of the layout an item was handed to last, for one whose
+    cute side is gone, or None where that is not known, or where the layout
+    is gone: Qt has no function that tells. Only for one with a function a
+    program wrote, which Qt calls; see 'CuteMixin._findHolderAt' (the
+    ledger's P234).
+    """
+    layout, watcher = Ugly.__laid_items__.get(address, (None, None))
+    if layout is None:
+      return None
+    if Rituals.callFrom('QtCore', Ugly.__watch_ask_ritual__, watcher):
+      Ugly.dropLaid(address)
+      return None
+    return layout
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,6 +129,11 @@ class LayoutUgly(SoughtUgly):
     """Notes the layout the item is about to be handed to, or was found in.
     Whether it is there is asked anew each time; see 'isLaid'."""
     self.__laid_in__ = layout
+    if self.__taken_keys__:
+      address, place = self.getAddress(), layout.getAddress()
+      Ugly.dropLaid(address)
+      Ugly.__laid_items__[address] = place, Rituals.callFrom(
+          'QtCore', Ugly.__watch_make_ritual__, place)
 
   def takeOut(self) -> None:
     """

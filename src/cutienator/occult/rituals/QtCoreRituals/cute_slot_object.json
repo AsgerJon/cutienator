@@ -18,6 +18,7 @@
     "ritual_cute_set_property_call": ["nothing", "address"],
     "ritual_cute_slot_give": ["nothing", "address", "int", "address"],
     "ritual_cute_variant_of": ["address", "int", "address"],
+    "ritual_cute_held_object_went": ["bool", "address"],
     "ritual_cute_type_id": ["int", "chars"],
     "ritual_cute_pointer_type": ["int", "chars"],
     "ritual_cute_meta_of": ["address", "address"],

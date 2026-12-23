@@ -7,8 +7,9 @@ QTableWidgetItem binding of the Qt C++
 #  QtWidgets/qtablewidget.h, Qt 6.12.0. Changes made here are lost, save
 #  'data', 'setData', 'setTextAlignment', written by hand on 2026-12-07, and
 #  'clone', written by hand on 2026-12-14, and '_startStanding', written by
-#  hand on 2026-12-23, and '__lt__', written by hand on 2026-12-23, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and '__lt__', written by hand on 2026-12-23, and
+#  '__holder_ritual__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -180,6 +181,14 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
   #  owns every C++ QTableWidgetItem behind a cute one, and removes it by
   #  this ritual.
   __delete_ritual__ = 'ritual_ZN16QTableWidgetItemD1Ev'
+
+  #  Qt's 'QTableWidgetItem::tableWidget()', which gives the QObject one is
+  #  in; see 'CuteMixin._findHolderAt'. By hand on 2026-12-23 (the ledger's
+  #  P234).
+  __holder_ritual__ = (
+      'QtWidgets',
+      'ritual_ZNK16QTableWidgetItem11tableWidgetEv',
+  )
 
   #  Fallback Variables
 

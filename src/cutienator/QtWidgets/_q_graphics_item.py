@@ -12,8 +12,9 @@ QGraphicsItem binding of the Qt C++
 #  2026-12-22, and '__virtual_turns__', '_cuteAnew', '_cuteMade',
 #  '_startStanding', '_handItemChange', written by hand on 2026-12-23, and
 #  '__ugly_class__', written by hand on 2026-12-23, and '_refuseCircle',
-#  'setParentItem', 'setGroup', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setParentItem', 'setGroup', written by hand on 2026-12-23, and
+#  '__holder_ritual__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -566,6 +567,12 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
            )),
       ),
   }
+
+  #  Qt's 'QGraphicsItem::scene()', which gives the QObject one is in; see
+  #  'CuteMixin._findHolderAt'. By hand on 2026-12-23 (the ledger's P234).
+  __holder_ritual__ = (
+      'QtWidgets', 'ritual_ZNK13QGraphicsItem5sceneEv',
+  )
 
   #  Fallback Variables
 

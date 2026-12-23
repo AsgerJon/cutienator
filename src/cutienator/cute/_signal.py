@@ -25,6 +25,7 @@ from ._property import Property
 from ._slot import Slot
 from ._cute_value import CuteValue
 from ._cute_number import CuteNumber
+from ._signal_overwrite import SignalOverwrite
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -193,6 +194,11 @@ class Signal(Object):
   form takes them. A whole number handed to a form taking an enum of Qt
   is its member; a number no member has raises ValueError where Python
   was; a call 'setTimerType(99)' is refused too.
+
+  A coroutine awaits a signal of an object, and goes on as it is emitted
+  next, with what it hands over; see 'TiedSignal' and 'SignalWait':
+
+    checked = await button.clicked
 
   What a function is handed
   ------------------------
@@ -1496,6 +1502,11 @@ class Signal(Object):
       self.__tied_signals__[id(instance)] = tied
     return tied
 
+  def __instance_set__(self, instance: Any, value: Any, **kwargs) -> Any:
+    """Refuses 'button.clicked = f' and 'self.finished = False': says that
+    the name is a signal's; see 'SignalOverwrite'."""
+    raise SignalOverwrite(instance, self, value)
+
   def __getitem__(self, types: Any) -> Signal:
     """
     Gives the signal of the object in one of its forms, named by its
@@ -1529,7 +1540,8 @@ class Signal(Object):
   def _makeTied(self, instance: Any, chosen: Optional[Form]) -> Signal:
     """Gives a new 'Signal' tied to an object, of the declaration this
     is or was read from, in the form chosen, or None for all."""
-    tied = Signal()
+    from ._tied_signal import TiedSignal
+    tied = TiedSignal()
     tied.__emit_function__ = self.__emit_function__
     tied.__signal_forms__ = self.__signal_forms__
     tied.__field_name__ = self.getFieldName()
@@ -1837,14 +1849,20 @@ class Signal(Object):
   def _findNamedClass(name: str) -> Optional[type]:
     """Gives the cute class of a name of C++, of the parts of Qt imported so
     far, or None. A cute class is made when it is first asked for: each part
-    is asked for it."""
+    is asked for it. Where two parts have the name, as QtGui and Qt3DCore a
+    'QTransform', it is the one C++ calls so without a namespace
+    (2026-12-23, the ledger's P233)."""
+    first = None
     for moduleName in sorted(sys.modules):
       if moduleName.startswith('cutienator.Qt') and (
           moduleName.count('.') == 1):
         found = getattr(sys.modules[moduleName], name, None)
         if isinstance(found, type):
-          return found
-    return None
+          if found.__dict__.get('__qt_class__', None) == name:
+            return found
+          if first is None:
+            first = found
+    return first
 
   @staticmethod
   def _findFormType(each: Any, owner: type, typeId: int) -> Any:

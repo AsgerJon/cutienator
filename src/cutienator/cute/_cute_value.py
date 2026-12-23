@@ -220,7 +220,7 @@ class CuteValue:
     return key
 
   @staticmethod
-  def fromVariant(variant: Any) -> Any:
+  def fromVariant(variant: Any, typeId: Optional[int] = None) -> Any:
     """
     Gives what a QVariant holds as Python has it; see the class. A value
     that is no QVariant is given back as it is.
@@ -235,15 +235,21 @@ class CuteValue:
     - A value of an enumerating class of Qt gives the member, as
       'Qt.Key.Key_A' for a 'Qt::Key', or its number where no package in use
       has the class.
+
+    One that asked the QVariant for its 'typeId' already hands that over
+    (2026-12-23, the ledger's P233): a program that sorts asks for the value
+    of each cell many times.
     """
     from ..QtCore import QObject, QVariant
     if not isinstance(variant, QVariant):
       return variant
-    if (variant.typeName() or '') in WRAPPED:
+    if typeId is None:
+      typeId = variant.typeId()
+    if typeId >= USER and (variant.typeName() or '') in WRAPPED:
       address = Rituals.callFrom(
           'QtDBus', 'ritual_cute_dbus_plain', variant._addressAs('QVariant'))
       variant = QVariant._cuteOwning(address)
-    typeId = variant.typeId()
+      typeId = variant.typeId()
     if typeId == BOOL:
       return variant.toBool()
     if typeId in SIGNED:

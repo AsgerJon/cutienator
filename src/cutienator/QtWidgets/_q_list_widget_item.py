@@ -8,8 +8,9 @@ QListWidgetItem binding of the Qt C++
 #  'data', 'setData', 'setTextAlignment', written by hand on 2026-12-07, and
 #  '__init__', '__doc__', written by hand on 2026-12-12, and 'clone', written
 #  by hand on 2026-12-14, and '_startStanding', written by hand on
-#  2026-12-23, and '__lt__', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and '__lt__', written by hand on 2026-12-23, and
+#  '__holder_ritual__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -186,6 +187,14 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   #  owns every C++ QListWidgetItem behind a cute one, and removes it by this
   #  ritual.
   __delete_ritual__ = 'ritual_ZN15QListWidgetItemD1Ev'
+
+  #  Qt's 'QListWidgetItem::listWidget()', which gives the QObject one is in;
+  #  see 'CuteMixin._findHolderAt'. By hand on 2026-12-23 (the ledger's
+  #  P234).
+  __holder_ritual__ = (
+      'QtWidgets',
+      'ritual_ZNK15QListWidgetItem10listWidgetEv',
+  )
 
   #  Fallback Variables
 

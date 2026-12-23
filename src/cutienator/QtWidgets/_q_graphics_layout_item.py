@@ -7,7 +7,8 @@ QGraphicsLayoutItem binding of the Qt C++
 #  QtWidgets/qgraphicslayoutitem.h, Qt 6.12.0. Changes made here are lost,
 #  save '__init__', 'setOwnedByLayout', 'setParentLayoutItem', written by
 #  hand on 2026-12-20, and 'sizeHint', written by hand on 2026-12-22, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_findHolderAt', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1058,6 +1059,27 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _findHolderAt(cls, address: int) -> Optional[int]:
+    """As 'CuteMixin._findHolderAt': the QGraphicsWidget the item is in, by
+    the items it is inside of, one after another. Written by hand on
+    2026-12-23 (the ledger's P234)."""
+    inner = address  # type: Optional[int]
+    while inner is not None:
+      item = Rituals.callFrom(
+          'QtWidgets', 'ritual_ZNK19QGraphicsLayoutItem12graphicsItemEv',
+          inner)
+      if item is not None:
+        scene = Rituals.callFrom(
+            'QtWidgets', 'ritual_ZNK13QGraphicsItem5sceneEv', item)
+        return scene if scene is not None else Rituals.callFrom(
+            'QtWidgets', 'ritual_ZNK13QGraphicsItem16toGraphicsObjectEv',
+            item)
+      inner = Rituals.callFrom(
+          'QtWidgets', 'ritual_ZNK19QGraphicsLayoutItem16parentLayoutItemEv',
+          inner)
+    return None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

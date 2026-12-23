@@ -19,8 +19,9 @@ QVariant binding of the Qt C++
 #  '__carry_as__', written by hand on 2026-12-22, and '__reduce_ex__',
 #  written by hand on 2026-12-22, and 'value', 'convert',
 #  'toPersistentModelIndex', '_needModel', '_notePointed', '_findPointed',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and '__lt__', '__le__', '__gt__', '__ge__',
+#  '_heldBy', written by hand on 2026-12-23, and '__bool__', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1137,6 +1138,10 @@ class QVariant(CuteMixin, metaclass=MetaCute):
 
   __qobject_star__ = 39
 
+  #  QMetaType's numbers of a QVariantMap, a QVariantList, a QStringList and
+  #  a QVariantHash, for '__bool__'.
+  __item_types__ = (8, 9, 11, 28)
+
   #  What C++ makes a QVariant of, unasked, where a QVariant is taken: the
   #  one argument of each constructor Qt does not declare 'explicit'. A call
   #  given one of these where a QVariant is taken makes one of it; see
@@ -2138,6 +2143,72 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     other side of the operator.
     """
     return NotImplemented
+
+  def __bool__(self) -> bool:
+    """
+    Says whether what the QVariant holds is true, as Python says it of the
+    value itself: 'if index.data():' is False for an empty cell, for 0, for
+    no text and for an empty list. A value Python cannot take is there, and
+    so true. Written by hand on 2026-12-23, his word "truth" (the ledger's
+    P235). Whether it holds anything at all is 'isValid()'.
+
+    Of a list or a dict only the length is asked for. An object Qt may have
+    removed meanwhile is not looked at in C++: a QVariant with the address of
+    one is true, unless its cute object says otherwise.
+    """
+    typeId = self.typeId()
+    if typeId in self.__item_types__:
+      held = self.toMap() if typeId == 8 else (
+          self.toHash() if typeId == 28 else self.toList())
+      return not held.isEmpty()
+    if typeId == QVariant.__qobject_star__ or (
+        self.typeName() or '').endswith('*'):
+      address = ctypes.c_void_p.from_address(self.constData()).value
+      side = None if address is None else Ugly.sideAt(address)
+      return bool(address) if side is None else bool(side)
+    try:
+      held = self.value()
+    except TypeError:
+      return True
+    return bool(held)
+
+  @staticmethod
+  def _heldBy(value: Any) -> Any:
+    """Gives what a QVariant holds, and any other value as it is, for
+    '__lt__' and its like."""
+    return value.value() if isinstance(value, QVariant) else value
+
+  def __lt__(self, other: Any) -> Any:
+    """
+    Compares what the QVariant holds, as Python compares it, with what
+    another one holds, or with a value: 'left.data() < right.data()' in the
+    'lessThan' of a program, 'index.data() < 5'. Written by hand on
+    2026-12-23 (the ledger's P233), and so are '__le__', '__gt__' and
+    '__ge__': Qt 6 has no such operator, and 'QVariant.compare' for it, which
+    says of two values that cannot be compared that they are not ordered,
+    where Python raises.
+
+    Raises
+    ------
+
+    TypeError
+      Python does not compare the two, as text with a number, or anything
+      with an empty QVariant, which holds None. The message names what is
+      held.
+    """
+    return self.value() < QVariant._heldBy(other)
+
+  def __le__(self, other: Any) -> Any:
+    """As '__lt__'."""
+    return self.value() <= QVariant._heldBy(other)
+
+  def __gt__(self, other: Any) -> Any:
+    """As '__lt__'."""
+    return self.value() > QVariant._heldBy(other)
+
+  def __ge__(self, other: Any) -> Any:
+    """As '__lt__'."""
+    return self.value() >= QVariant._heldBy(other)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3732,7 +3803,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     if cls is None:
       if not typeId:
         return None
-      found = CuteValue.fromVariant(self)
+      found = CuteValue.fromVariant(self, typeId)
       if found is not self:
         return found
       #  A list of objects of QML, as 'property list<Page> many', is a
@@ -3907,10 +3978,11 @@ class QVariant(CuteMixin, metaclass=MetaCute):
 
     RuntimeError
       Qt has removed the QObject whose address the box holds, as far as
-      Python can tell: the cute object that stood for it is still held,
-      and its QObject is gone. Qt keeps no watch on an address in a
+      can be told: the cute object that stood for it is still held, and its
+      QObject is gone, or a QVariant was made of it by Python before, and
+      C++ has watched it since. Qt keeps no watch on an address in a
       QVariant, so asking Qt about that object would end the program
-      (the ledger's P43).
+      (the ledger's P43 and P235).
     """
     from ..cute._signal import POINTER_TO_QOBJECT
     from ..occult import Ugly
@@ -3924,10 +3996,13 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (self.typeName(), cls.__name__)
       raise TypeError(' '.join(info.split()))
     address = ctypes.c_void_p.from_address(self.constData()).value
-    if address is not None and Ugly.isGoneAt(address):
+    #  Where no cute object stands for it any more, C++ noted it as it was
+    #  put into a QVariant (2026-12-23, the ledger's P235).
+    if address is not None and (Ugly.isGoneAt(address) or (
+        Ugly.sideAt(address) is None and Rituals.callFrom(
+            'QtCore', 'ritual_cute_held_object_went', address))):
       infoSpec = """The QVariant holds the address of a QObject that Qt
-      has removed: the cute object that stood for it is still held, and
-      its QObject is gone, so there is no '%s' to give."""
+      has removed, so there is no '%s' to give."""
       raise RuntimeError(' '.join((infoSpec % cls.__name__).split()))
     found = QObject._cuteAt(address)
     if found is not None and not isinstance(found, cls):

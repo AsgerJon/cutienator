@@ -60,6 +60,31 @@ bool ritual_cute_object_is_above(
   return false;
 }
 
+//  Opens to this file the mark Qt sets on an object as 'deleteLater' is
+//  called for it, by a program or by Qt itself: 'QObjectData' is public, and
+//  its place in a QObject protected.
+struct CuteObjectMark : QObject {
+  static bool waits(const QObject *object) {
+    return (object->*(&CuteObjectMark::d_ptr))->deleteLaterCalled;
+  }
+};
+
+//  Gives the topmost object one is a child of, itself where it has no parent,
+//  or null where one of them waits for its removal, which takes its children
+//  along (by hand on 2026-12-23, the ledger's P234). See 'Ugly.isGoingAt'.
+extern "C" Q_DECL_EXPORT
+const QObject *ritual_cute_top_that_stays(const QObject *object) {
+  while (object) {
+    if (CuteObjectMark::waits(object))
+      return nullptr;
+    const QObject *parent = object->parent();
+    if (!parent)
+      return object;
+    object = parent;
+  }
+  return nullptr;
+}
+
 //  Gives where a list has its addresses, one after the other, whatever they
 //  are of.
 extern "C" Q_DECL_EXPORT

@@ -6,8 +6,8 @@ QLayoutItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qlayoutitem.h, Qt 6.12.0. Changes made here are lost, save
 #  '__ugly_class__', '_startStanding', written by hand on 2026-12-23, and
-#  '_callAs', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_callAs', written by hand on 2026-12-23, and '_findHolderAt', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -659,6 +659,13 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     if isinstance(ugly, LayoutUgly) and ugly.isWithout(ritualName):
       return None
     return super()._callAs(qtClass, ritualName, *args)
+
+  @classmethod
+  def _findHolderAt(cls, address: int) -> Optional[int]:
+    """As 'CuteMixin._findHolderAt', by what the Ugly of an item noted, as Qt
+    does not tell; see 'LayoutUgly.layoutAt'. Written by hand on 2026-12-23
+    (the ledger's P234)."""
+    return LayoutUgly.layoutAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

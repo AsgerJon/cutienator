@@ -39,6 +39,8 @@
 #include <QtCore/private/qmetaobjectbuilder_p.h>
 #include <QtCore/private/qobject_p.h>
 #include <QtCore/qhash.h>
+#include <QtCore/qmutex.h>
+#include <QtCore/qpointer.h>
 #include <array>
 #include <atomic>
 #include <cstddef>
@@ -450,9 +452,35 @@ void ritual_cute_slot_give(void **args, int typeId, const void *value) {
 //  Gives a new QVariant holding a copy of the value at 'value', of the
 //  meta-type 'typeId', as Python makes one of a number, a list or a
 //  value of a class of Qt.
+//
+//  Of the address of a QObject it notes the object, so that Python can ask
+//  later whether that is there still: a QVariant holds the bare address (by
+//  hand on 2026-12-23, the ledger's P235). One entry for each address.
+static QBasicMutex cuteHeldMutex;
+static QHash<const void *, QPointer<QObject>> &cuteHeldObjects() {
+  static auto *objects = new QHash<const void *, QPointer<QObject>>;
+  return *objects;
+}
+
 extern "C" Q_DECL_EXPORT
 QVariant *ritual_cute_variant_of(int typeId, const void *value) {
-  return new QVariant(QMetaType(typeId), value);
+  const QMetaType type(typeId);
+  if (value && type.flags().testFlag(QMetaType::PointerToQObject)) {
+    if (QObject *object = *static_cast<QObject *const *>(value)) {
+      const QMutexLocker locker(&cuteHeldMutex);
+      cuteHeldObjects().insert(object, QPointer<QObject>(object));
+    }
+  }
+  return new QVariant(type, value);
+}
+
+//  Whether the QObject at an address was noted above and is gone. Only for an
+//  address no cute object stands for: another object may be there since.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_held_object_went(const void *address) {
+  const QMutexLocker locker(&cuteHeldMutex);
+  const auto found = cuteHeldObjects().constFind(address);
+  return found != cuteHeldObjects().constEnd() && found->isNull();
 }
 
 //  Gives the number of the meta-type of a name, as "QList<qlonglong>";

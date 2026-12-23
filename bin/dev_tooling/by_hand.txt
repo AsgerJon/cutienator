@@ -4596,3 +4596,31 @@ QtCore - static_calls EDITED 300 calls 'self.rowCount()' in 88 class files, of f
 occult Rituals _rituals EDITED _hearLost and _keepLost new, by hand on 2026-12-23 (the ledger's P224): what is raised as a function C++ calls is entered, as Ctrl+C, is kept and raised where Python was
 native CuteLoop _cute_loop EDITED written whole by hand on 2026-12-23 (the ledger's P224), no class of Qt: asyncio on Qt's own loop
 native CuteSelector _cute_selector EDITED written whole by hand on 2026-12-23 (the ledger's P224), no class of Qt: has Qt watch the sockets of a CuteLoop
+QtCore QVariant _q_variant EDITED __lt__, __le__, __gt__, __ge__ and _heldBy new, by hand on 2026-12-23 (the ledger's P233)
+QtCore CuteValue _cute_value EDITED fromVariant takes the typeId, by hand on 2026-12-23 (the ledger's P233)
+QtCore QPartialOrdering _q_partial_ordering EDITED _isAgainstZero, __lt__, __le__, __gt__ and __ge__ new, the last __eq__ and __ne__ know the number 0, by hand on 2026-12-23 (the ledger's P233)
+QtCore Qt::partial_ordering _partial_ordering EDITED _isAgainstZero, __lt__, __le__, __gt__ and __ge__ new, the last __eq__ and __ne__ know the number 0, by hand on 2026-12-23 (the ledger's P233)
+QtCore Qt::weak_ordering _weak_ordering EDITED _isAgainstZero, __lt__, __le__, __gt__ and __ge__ new, the last __eq__ and __ne__ know the number 0, by hand on 2026-12-23 (the ledger's P233)
+QtCore Qt::strong_ordering _strong_ordering EDITED _isAgainstZero, __lt__, __le__, __gt__ and __ge__ new, the last __eq__ and __ne__ know the number 0, by hand on 2026-12-23 (the ledger's P233)
+QtWidgets QGraphicsItem _q_graphics_item EDITED __holder_ritual__ new, by hand on 2026-12-23 (the ledger's P234)
+QtWidgets QTreeWidgetItem _q_tree_widget_item EDITED __holder_ritual__ new, by hand on 2026-12-23 (the ledger's P234)
+QtWidgets QListWidgetItem _q_list_widget_item EDITED __holder_ritual__ new, by hand on 2026-12-23 (the ledger's P234)
+QtWidgets QTableWidgetItem _q_table_widget_item EDITED __holder_ritual__ new, by hand on 2026-12-23 (the ledger's P234)
+QtGui QStandardItem _q_standard_item EDITED __holder_ritual__ new, by hand on 2026-12-23 (the ledger's P234)
+QtWidgets QLayoutItem _q_layout_item EDITED _findHolderAt new, by hand on 2026-12-23 (the ledger's P234)
+QtWidgets QGraphicsLayoutItem _q_graphics_layout_item EDITED _findHolderAt new, by hand on 2026-12-23 (the ledger's P234)
+QtCore CuteMixin _cute_mixin EDITED _isGoingWith, _findHolderAt and __holder_ritual__ new, asked by _findTaker, by hand on 2026-12-23 (the ledger's P234)
+occult Ugly _ugly EDITED isGoingAt, _isCalledNow and dropLaid new, by hand on 2026-12-23 (the ledger's P234)
+QtCore - cute_guards EDITED ritual_cute_top_that_stays new, by hand on 2026-12-23 (the ledger's P234)
+occult LayoutUgly _layout_ugly EDITED layoutAt new, by hand on 2026-12-23 (the ledger's P234)
+QtCore SignalOverwrite _signal_overwrite EDITED written whole by hand on 2026-12-23 (the ledger's P233), no class of Qt: says that a name is a signal's where a program assigns to it
+QtCore Signal _signal EDITED __instance_set__ new, raises SignalOverwrite, by hand on 2026-12-23 (the ledger's P233)
+QtCore CuteMixin _cute_mixin EDITED _handBack takes a single number of numpy, by hand on 2026-12-23 (the ledger's P233)
+QtCore Signal _signal EDITED _findNamedClass looks for the class C++ calls so without a namespace first, by hand on 2026-12-23 (the ledger's P233)
+QtCore QVariant _q_variant EDITED __bool__ new, by hand on 2026-12-23 (the ledger's P235)
+QtCore SignalWait _signal_wait EDITED written whole by hand on 2026-12-23 (the ledger's P236), no class of Qt: has a coroutine wait for a signal
+QtCore TiedSignal _tied_signal EDITED written whole by hand on 2026-12-23 (the ledger's P236), no class of Qt: the signal of one object, which a coroutine awaits
+QtCore Signal _signal EDITED _makeTied gives a TiedSignal, by hand on 2026-12-23 (the ledger's P236)
+native CuteLoop _cute_loop EDITED tasks just made come to their first await before Qt goes on, and one whose await ended as the program quits goes on, by hand on 2026-12-23 (the ledger's P236)
+QtCore - cute_slot_object EDITED ritual_cute_variant_of notes a QObject, ritual_cute_held_object_went new, by hand on 2026-12-23 (the ledger's P235)
+QtCore QVariant _q_variant EDITED _findObject asks whether a noted QObject is gone, by hand on 2026-12-23 (the ledger's P235)

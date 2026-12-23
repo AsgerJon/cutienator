@@ -299,6 +299,49 @@ class Ugly:
     for key, ugly in used.items():
       ugly._endUse(user, key)
 
+  @classmethod
+  def isGoingAt(cls, address: int, *asked) -> bool:
+    """
+    Says whether the QObject at an address goes as soon as Qt's loop gets to
+    it: it waits for its removal by 'deleteLater', which Qt marks, whoever
+    called it, or a QObject it is a child of does, or it has no parent and
+    all that use it go, as a scene whose one view the program let go of. One
+    of the last kind stays where the program calls a function of it right
+    now, as 'scene.render(painter)': then the program holds it. Written by
+    hand on 2026-12-23 (the ledger's P234).
+
+    Parameters
+    ----------
+
+    address : int
+      The address of a QObject that is there.
+
+    *asked : int
+      The addresses this was asked of on the way here: two QObjects may use
+      each other.
+    """
+    top = Rituals.callFrom('QtCore', cls.__stays_ritual__, address)
+    if top is None:
+      return True
+    ugly = Ugly.__by_address__.get(top, None)
+    users = None if ugly is None else ugly.__kept_for__
+    if not users or top in asked or ugly._isCalledNow():
+      return False
+    for user in {user for user, _ in users}:
+      if user not in Ugly.__user_watchers__ or cls._isUserGone(user):
+        continue
+      if not cls.isGoingAt(user, top, *asked):
+        return False
+    return True
+
+  @staticmethod
+  def dropLaid(address: int) -> None:
+    """Forgets the layout an item was handed to, by the address of the item;
+    see 'LayoutUgly.noteLaid'."""
+    laid = Ugly.__laid_items__.pop(address, None)
+    if laid is not None:
+      Rituals.callFrom('QtCore', Ugly.__watch_drop_ritual__, laid[1])
+
   @staticmethod
   def _isUserGone(user: int) -> bool:
     """Says whether Qt has removed a QObject of '__used_by__', where
@@ -335,6 +378,9 @@ class Ugly:
   __next_moved_ritual__ = 'ritual_cute_next_moved'
   __note_use_ritual__ = 'ritual_cute_note_use'
   __next_over_ritual__ = 'ritual_cute_next_use_over'
+  #  One more: it gives the topmost QObject one is a child of, or None where
+  #  one of them waits for its removal; see 'isGoingAt'.
+  __stays_ritual__ = 'ritual_cute_top_that_stays'
   #  Every Ugly whose cute side is kept, by the address of its C++
   #  object; see 'keepCuteSide'. Held strongly.
   __kept_uglies__ = dict()  # type: Dict[int, Any]
@@ -402,6 +448,10 @@ class Ugly:
   __taken_ended__ = False  # type: bool
   #  What '_handlingOf' found for each ritual.
   __handlings__ = dict()  # type: Dict[str, Optional[str]]
+  #  The layout each layout item was handed to last that has a function a
+  #  program wrote, by the address of the item, until that ends: its address,
+  #  and where the C++ QPointer watching it is; see 'LayoutUgly.layoutAt'.
+  __laid_items__ = dict()  # type: Dict[int, Tuple[int, int]]
 
   #  Fallback Variables
 
@@ -1273,6 +1323,8 @@ class Ugly:
     """
     try:
       EndMark.noteEnd(address)
+      if address in Ugly.__laid_items__:
+        Ugly.dropLaid(address)
       ugly = Ugly.__by_address__.get(address, None)
       if ugly is None:
         Ugly.__ended_by_address__.pop(address, None)
@@ -1524,6 +1576,17 @@ class Ugly:
     if self.__cute_side__ is None:
       return None
     return self.__cute_side__()
+
+  def _isCalledNow(self) -> bool:
+    """Says whether a function of the C++ object is being called by Python in
+    this thread, by a look at the calls that have not returned; see
+    'isGoingAt', which asks for it where a program lost an object alone."""
+    frame, call = sys._getframe(), Ugly.call.__code__
+    while frame is not None:
+      if frame.f_code is call and frame.f_locals.get('self', None) is self:
+        return True
+      frame = frame.f_back
+    return False
 
   def _lasts(self) -> bool:
     """Says whether the cute side lives as long as the C++ object: kept,
@@ -2239,6 +2302,9 @@ class Ugly:
     is taken back first, and Qt's own run from here on; see 'noteTaken'.
     An object that has a parent after all keeps them: there the program
     let go of one that Qt goes on using, and is told so as Qt calls it.
+    What is no QObject and goes with this one, as the items of a scene, runs
+    Qt's own functions as well where its cute side is gone; see 'isGoingAt'
+    and 'CuteMixin._isGoingWith'.
     """
     if sys.is_finalizing() or self.isEmptied():
       return

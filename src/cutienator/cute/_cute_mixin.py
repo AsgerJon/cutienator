@@ -2457,6 +2457,12 @@ class CuteMixin(BaseObject):
           ctypes.c_void_p, given, "'%s' gave the address" % name)
       return given
     if how == 'number':
+      if type(given).__module__ == 'numpy' and (
+          getattr(given, 'shape', None) == ()):
+        #  One number of numpy, as 'left.data() < right.data()' gives for the
+        #  numbers of an array: its 'bool' and 'int' are none of Python's
+        #  (2026-12-23, the ledger's P233).
+        given = given.item()
       if word == 'bool':
         wanted = bool
       elif word in ('float', 'double'):
@@ -2618,6 +2624,11 @@ class CuteMixin(BaseObject):
   #  looking whether it is still there: 'QObject.deleteLater' and
   #  'QObject.setParent' are refused on it. None for every other class.
   __removed_with__: Optional[str] = None
+  #  For a class of Qt that is no QObject and whose objects are in one: the
+  #  part and the ritual of Qt's function giving that QObject, as
+  #  'QGraphicsItem.scene'. See '_findHolderAt'. By hand on 2026-12-23 (the
+  #  ledger's P234).
+  __holder_ritual__: Optional[Tuple[str, str]] = None
   #  Whether an object of such a class may be given another parent all the
   #  same, as the gradient of a QAreaSeries, which then outlives the series
   #  it was made in: whatever has it lets go of it as it goes.
@@ -4132,6 +4143,9 @@ class CuteMixin(BaseObject):
       except BaseException as exception:
         Rituals.keepException(exception)
         return nothing
+      if cuteSide is None:
+        #  What it is in goes, and it goes along: Qt's own runs.
+        return nothing
       lent = []  # type: List[Any]
       lentSides = []  # type: List[Any]
       turned = given = None
@@ -4208,7 +4222,9 @@ class CuteMixin(BaseObject):
     -------
 
     Any
-      The cute object the program made, an object of this class.
+      The cute object the program made, an object of this class. None where
+      it is gone and the C++ object is in a QObject that goes too; see
+      '_isGoingWith'.
 
     Raises
     ------
@@ -4240,6 +4256,8 @@ class CuteMixin(BaseObject):
           '__qt_class__' not in vars(type(cuteSide))
           or cuteSide.uglySide.isOurs()):
         return cuteSide
+    if cls._isGoingWith(address):
+      return None
     infoSpec = """Qt called '%s' of a '%s' that Python has let go of.
     Its C++ object is still there and Qt still uses it, but the object
     the program made is gone, and the '%s' the program wrote with it.
@@ -4247,6 +4265,44 @@ class CuteMixin(BaseObject):
     window it is in."""
     info = infoSpec % (name, className or cls.__name__, name)
     raise RuntimeError(' '.join(info.split())) from gone
+
+  @classmethod
+  def _isGoingWith(cls, address: int) -> bool:
+    """
+    Says whether an object that is no QObject is in a QObject that waits for
+    its removal, as an item in a scene: a function of the program ended, and
+    let go of the scene, the view and the item all at once. Qt removes them
+    once its loop gets to it, and may still ask the item where it is, or
+    paint it: Qt's own functions answer then, as they do for the scene
+    itself; see 'Ugly.letGo'. Where the QObject stays, the program let go of
+    an item Qt goes on using, and is told so. Written by hand on 2026-12-23
+    (the ledger's P234).
+
+    Parameters
+    ----------
+
+    address : int
+      The address of the object, of the class of Qt this class is or is
+      built on.
+    """
+    if cls.__watched_by_qt__:
+      #  A QGraphicsObject is a QObject, whose cute side is kept.
+      return False
+    holder = cls._findHolderAt(address)
+    return False if holder is None else Ugly.isGoingAt(holder)
+
+  @classmethod
+  def _findHolderAt(cls, address: int) -> Optional[int]:
+    """
+    Gives the address of the QObject an object that is no QObject is in, by
+    the function of Qt '__holder_ritual__' names, or None where nothing can
+    tell, or where it is in none; see '_isGoingWith'. QLayoutItem and
+    QGraphicsLayoutItem write it anew. Written by hand on 2026-12-23 (the
+    ledger's P234).
+    """
+    if cls.__holder_ritual__ is None:
+      return None
+    return Rituals.callFrom(*cls.__holder_ritual__, address)
 
   @classmethod
   def _findRealClass(cls, address: int) -> Any:

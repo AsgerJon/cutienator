@@ -5,7 +5,9 @@ Qt::weak_ordering binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcompare.h, Qt 6.12.0. Changes made here are lost, save '__init__',
-#  written by hand on 2026-12-07 and kept by hand; see
+#  written by hand on 2026-12-07, and '_isAgainstZero', '__lt__', '__le__',
+#  '__gt__', '__ge__', '__eq__', '__ne__', written by hand on 2026-12-23, and
+#  '__doc__', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt. The public constants below the class, with
 #  _createConstant, are written by hand on 2026-12-08.
 from __future__ import annotations
@@ -21,6 +23,9 @@ from ...cute import CuteMixin, MetaCute, WAIT
 from ...occult import Rituals
 from .. import Qt
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
+
 
 class weak_ordering(CuteMixin, metaclass=MetaCute):
   """
@@ -35,8 +40,10 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt::weak_ordering that has a ritual and that Python
-  can call so far, 2 names in all: '__eq__', '__ne__'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  can call so far, 2 names in all: '__eq__', '__ne__'; and '__lt__',
+  '__le__', '__gt__', '__ge__', by hand, which compare with the number 0
+  alone, as 'ordering < 0' in C++. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -197,11 +204,12 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
   @overload.fallback
   def __eq__(self, *args: object) -> object:
     """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
+    Qt's 'ordering == 0', by hand: the two compared are equal; see
+    '_isAgainstZero'. For anything else Python is told that no function of
+    this name takes it, with Python's own word for it, and asks the other
+    side of the operator.
     """
-    return NotImplemented
+    return self._isAgainstZero(args[0], 'equivalent')
 
   @overload(THIS)
   def __ne__(self, rhs: weak_ordering) -> bool:
@@ -246,11 +254,48 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
   @overload.fallback
   def __ne__(self, *args: object) -> object:
     """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
+    Qt's 'ordering != 0', by hand: the two compared are not equal; else as
+    the last '__eq__'.
     """
-    return NotImplemented
+    equal = self._isAgainstZero(args[0], 'equivalent')
+    return equal if equal is NotImplemented else not equal
+
+  def _isAgainstZero(self, other: Any, *constants: str) -> Any:
+    """
+    Compares with 0, as C++ has 'ordering < 0': Qt's operators take the
+    number 0 alone, by a class Qt keeps to itself. Written by hand on
+    2026-12-23 (the ledger's P233), with '__lt__', '__le__', '__gt__',
+    '__ge__' and the last '__eq__' and '__ne__'.
+
+    Parameters
+    ----------
+
+    other : Any
+      What this is compared with. Python is told that nothing but the number
+      0 is known here.
+
+    *constants : str
+      The names of Qt's constants the answer is True for.
+    """
+    if type(other) is not int or other:
+      return NotImplemented
+    return any(self == getattr(weak_ordering, name) for name in constants)
+
+  def __lt__(self, other: int) -> Any:
+    """Qt's 'ordering < 0': the first of the two compared is the lesser."""
+    return self._isAgainstZero(other, 'less')
+
+  def __le__(self, other: int) -> Any:
+    """Qt's 'ordering <= 0': the first is the lesser, or they are equal."""
+    return self._isAgainstZero(other, 'less', 'equivalent')
+
+  def __gt__(self, other: int) -> Any:
+    """Qt's 'ordering > 0': the first of the two compared is the greater."""
+    return self._isAgainstZero(other, 'greater')
+
+  def __ge__(self, other: int) -> Any:
+    """Qt's 'ordering >= 0': the first is the greater, or they are equal."""
+    return self._isAgainstZero(other, 'greater', 'equivalent')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

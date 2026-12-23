@@ -1301,6 +1301,83 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P236. Built 2026-12-23, by hand, his word "await" ("I accept your
+  recommendations"): a coroutine waits for a signal, 'checked = await
+  button.clicked', on Qt's own loop ('CuteLoop', P224). It gives what the
+  signal hands over: None, the value, or a tuple.
+  - 'Signal.__await__' and 'SignalWait': connected as the coroutine comes
+    there, and disconnected as it goes on, is cancelled or ends. With
+    'asyncio.wait_for', 'gather' and the like.
+  - RuntimeError where Qt removes the object meanwhile. A RuntimeWarning where
+    no loop of Qt runs in the thread, as under 'asyncio.run(main())' without
+    CuteLoop, where the signal could never come.
+  - Once each time: what is emitted between two 'await' is not heard.
+  - The signal of an object is a 'TiedSignal' since, the one kind that can be
+    awaited: 'mock.patch.object' of a class's signal goes on as before.
+  - A reader that tried to break it and P235 found 11 faults; 10 are mended,
+    and one is asyncio's own rule, now in the docstring. Two of them never
+    woke: 'gather' of two signals after some work, for which CuteLoop lets
+    tasks just made come to their first 'await' before Qt goes on; and
+    'await thread.finished' of a QThread that was quicker, which gives None
+    at once now. 'await app.aboutToQuit' goes on, and the coroutine is
+    cancelled at its next 'await'. An awaited index follows its row.
+- P235. Built 2026-12-23, by hand, his word "truth": 'if index.data():' was
+  true for an empty cell, 0 and no text as well, as a QVariant is an object.
+  It is the truth of what is held now; 'isValid()' says whether anything is.
+  Of a list only the length is asked for, and an object Qt may have removed
+  is not looked at.
+  - Found with it, and there before: 'action.data().value()' ended the
+    program where Qt had removed the QObject and nobody held its cute object.
+    C++ notes each QObject Python puts into a QVariant
+    ('ritual_cute_held_object_went'): RuntimeError now.
+- P234. Found and built 2026-12-23, by hand: what goes along with a window. A
+  function that makes a scene, a tree, a list, a table, a model or a window
+  with items of a class of its own ends, and Python lets go of all of it. The
+  C++ object waits for its removal in Qt's loop, and until then Qt asks the
+  items where they are and what they show: that raised RuntimeError ("Qt
+  called 'boundingRect' of a 'Item' that Python has let go of") out of the
+  next 'app.processEvents()' or 'app.exec()', in 9 of 10 ways tried, with a
+  plain QGraphicsItem as well as with one built on QObject too. Qt's own
+  functions answer now, as they do for the window itself since long.
+  - 'Ugly.isGoingAt' says whether a QObject goes: Qt marks each that
+    'deleteLater' was called for, whoever called it, as Qt itself for the
+    central widget a window replaces; so does what is inside of one, and what
+    nothing but such ones uses, as a model with its one view. The ritual
+    'ritual_cute_top_that_stays' reads the mark.
+  - Where an item is, Qt is asked: 'scene', 'treeWidget', 'listWidget',
+    'tableWidget', 'model' ('__holder_ritual__'), 'parentLayoutItem' and
+    'graphicsItem' of a layout in a scene. Of an item of a QLayout Qt cannot
+    tell, so its Ugly noted it ('LayoutUgly.layoutAt').
+  - Where the scene stays, as the program holds it or a view of it, the error
+    is raised as before: that is P189. So does 'scene.render(painter)' of a
+    scene the program holds whose view goes: it would draw nothing, without a
+    word.
+  - A first form kept a table of what goes, in Python. A reader who tried to
+    break it ended the program by threads that let go of many QObjects at
+    once, and showed the mark Qt sets; the table is gone.
+  - Left: 'Flow(widget)', a layout made on a QGraphicsWidget that is in no
+    scene, keeps the widget for good, as before.
+- P233. Found and built 2026-12-23, by hand: 'left.data() < right.data()' in
+  the 'lessThan' of a program, and 'index.data() > 5', raised TypeError, as a
+  QVariant had no '<'. Qt 6 has none either, and 'QVariant.compare' for it;
+  a QVariant is compared now as Python compares what it holds, on either side
+  of '<', '<=', '>' and '>=', and what Python does not compare raises
+  TypeError with the names of what is held.
+  - Qt's own way was of no use: 'QVariant.compare(a, b) < 0' raised, and
+    '== 0' was False whatever the two were, as Qt declares these operators
+    with a class it keeps to itself. The four ordering classes compare with
+    the number 0 now, as in C++.
+  - 'value()' of a number or a text asks C++ twice in the place of four
+    times: 17 microseconds in the place of 30.
+  - Rows sorted by numbers out of a numpy array: 'lessThan' gave a 'bool' of
+    numpy, and was told that it "has to give 'bool' ... but gave 'bool'". A
+    single number of numpy is taken as Python's, from every function of a
+    program Qt calls.
+  - 'QVariant(QTransform()).value()' raised once Qt3DCore was imported, which
+    has a 'QTransform' too.
+  - On the way: 'self.finished = False' on a class built on QThread said
+    "Attempted to overwrite read-only attribute"; it says now that 'finished'
+    is a signal of QThread, and that the attribute needs another name.
 - P232. Built 2026-12-23, by hand, his word "press": a function put on one
   object, 'label.mousePressEvent = self.onPress', which Qt then calls for that
   object alone.

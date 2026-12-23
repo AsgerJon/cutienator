@@ -412,10 +412,25 @@ class TestPutOnObject(TestCase):
     self.assertNotIn('mousePressEvent', vars(tree.viewport()))
 
   def test_a_signal_is_refused(self) -> None:
-    """A signal is connected to."""
+    """A signal is connected to, and the message says so; an attribute of a
+    program needs another name."""
     button = QPushButton('a')
-    with self.assertRaises(AttributeError):
+    with self.assertRaises(AttributeError) as caught:
       button.clicked = print
+    self.assertIn("a signal of QAbstractButton", str(caught.exception))
+    self.assertIn("'clicked.connect(...)'", str(caught.exception))
+
+    class Worker(QThread):
+      """Names an attribute as QThread names a signal."""
+
+      def __init__(self) -> None:
+        super().__init__()
+        self.finished = False
+
+    with self.assertRaises(AttributeError) as caught:
+      Worker()
+    self.assertIn("'finished' is a signal of QThread", str(caught.exception))
+    self.assertIn('another name', str(caught.exception))
 
   def test_a_name_qt_does_not_call(self) -> None:
     """Only Python finds it there."""
