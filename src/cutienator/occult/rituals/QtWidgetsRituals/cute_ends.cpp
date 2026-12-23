@@ -13,7 +13,11 @@
 //  given the table of a class built on its own that has another destructor
 //  and nothing else: whoever deletes it, wherever it is by then, deletes it
 //  by that one.
+#include <QtCore/qhash.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qpointer.h>
 #include <QtWidgets/qgraphicsitem.h>
+#include <QtWidgets/qgraphicsscene.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlistwidget.h>
 #include <QtWidgets/qtablewidget.h>
@@ -46,14 +50,26 @@ bool cuteTellsEnd(const QWidgetItem *item);
 bool cuteTellsEnd(const QWidgetItemV2 *item);
 bool cuteTellsEnd(const QSpacerItem *item);
 
+//  By hand on 2026-12-23 (the ledger's P227): the widget of a layout item is
+//  watched while the item is there; see cute_layout_items.cpp.
+void cuteNoteWidget(QWidgetItem *item, bool anew);
+void cuteForgetWidget(const QWidgetItem *item);
+
 namespace {
+
+//  What else ends with an item: the watch on the widget of one for a widget.
+void cuteEndBeside(const QWidgetItem *item) { cuteForgetWidget(item); }
+void cuteEndBeside(const void *) {}
 
 //  A class of Qt whose objects tell of their end, and that has nothing else.
 template <typename Item>
 class CuteTelling final : public Item {
 public:
   using Item::Item;
-  ~CuteTelling() override { cuteEndOfQtWidgets(this); }
+  ~CuteTelling() override {
+    cuteEndBeside(this);
+    cuteEndOfQtWidgets(this);
+  }
 };
 
 //  Has an item Qt made tell of its end from here on, and says whether it
@@ -76,6 +92,17 @@ bool cuteHaveTell(Item *item, Made... made) {
   return true;
 }
 
+//  The same for an item for a widget, whose widget is watched from here on.
+template <typename Item>
+bool cuteHaveTellOfWidget(Item *item) {
+  if (cuteTellsEnd(item))
+    return true;
+  if (!item->widget() || !cuteHaveTell(item, item->widget()))
+    return false;
+  cuteNoteWidget(item, false);
+  return true;
+}
+
 }  // namespace
 
 extern "C" Q_DECL_EXPORT
@@ -93,6 +120,110 @@ bool ritual_cute_have_tell_QTreeWidgetItem(QTreeWidgetItem *item) {
   return cuteTellsEnd(item) || cuteHaveTell(item);
 }
 
+//  The same for every item of a list Qt gave; see 'QList._guardGiven'.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_list_tells_QListWidgetItem(
+    const QList<QListWidgetItem *> *items) {
+  for (QListWidgetItem *item : *items)
+    if (item)
+      ritual_cute_have_tell_QListWidgetItem(item);
+}
+
+//  The same for every item of a list Qt gave; see 'QList._guardGiven'.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_list_tells_QTableWidgetItem(
+    const QList<QTableWidgetItem *> *items) {
+  for (QTableWidgetItem *item : *items)
+    if (item)
+      ritual_cute_have_tell_QTableWidgetItem(item);
+}
+
+//  The same for every item of a list Qt gave; see 'QList._guardGiven'.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_list_tells_QTreeWidgetItem(
+    const QList<QTreeWidgetItem *> *items) {
+  for (QTreeWidgetItem *item : *items)
+    if (item)
+      ritual_cute_have_tell_QTreeWidgetItem(item);
+}
+
+//  An item of a scene that Qt makes itself, as a line of a chart, of one of
+//  its public classes. One of a class it keeps to itself does not tell: see
+//  'SoughtUgly'. Neither does a QGraphicsObject, which a QPointer watches. One
+//  of a Cute++ class does; their names all begin alike.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_have_tell_QGraphicsItem(QGraphicsItem *item) {
+  if (std::strstr(typeid(*item).name(), "CuteQGraphics"))
+    return true;
+  if (auto *one = dynamic_cast<QGraphicsRectItem *>(item))
+    return cuteHaveTell(one);
+  if (auto *one = dynamic_cast<QGraphicsEllipseItem *>(item))
+    return cuteHaveTell(one);
+  if (auto *one = dynamic_cast<QGraphicsPathItem *>(item))
+    return cuteHaveTell(one);
+  if (auto *one = dynamic_cast<QGraphicsPolygonItem *>(item))
+    return cuteHaveTell(one);
+  if (auto *one = dynamic_cast<QGraphicsLineItem *>(item))
+    return cuteHaveTell(one);
+  if (auto *one = dynamic_cast<QGraphicsPixmapItem *>(item))
+    return cuteHaveTell(one);
+  if (auto *one = dynamic_cast<QGraphicsSimpleTextItem *>(item))
+    return cuteHaveTell(one);
+  if (auto *one = dynamic_cast<QGraphicsItemGroup *>(item))
+    return cuteHaveTell(one);
+  return false;
+}
+
+//  Whether an item is still in a scene, by its address alone, for one that
+//  does not tell; see 'SoughtUgly'.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_scene_item_is_there(
+    const QGraphicsScene *scene, const QGraphicsItem *item, int) {
+  return scene->items().contains(const_cast<QGraphicsItem *>(item));
+}
+
+//  Watches the items of a list that are QObjects, as cute_guards.cpp of
+//  QtCore does, by the addresses the list has, those of their QGraphicsItem;
+//  every other tells of its end. Null where there is none to watch.
+struct CuteItemGuard {
+  QHash<const void *, QPointer<QObject>> held;
+};
+
+extern "C" Q_DECL_EXPORT
+CuteItemGuard *ritual_cute_guard_items(
+    const QList<QGraphicsItem *> *items) {
+  CuteItemGuard *guard = nullptr;
+  for (QGraphicsItem *item : *items) {
+    if (!item)
+      continue;
+    if (QGraphicsObject *object = item->toGraphicsObject()) {
+      if (!guard)
+        guard = new CuteItemGuard;
+      guard->held.insert(item, QPointer<QObject>(object));
+    } else {
+      ritual_cute_have_tell_QGraphicsItem(item);
+    }
+  }
+  return guard;
+}
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_guard_gone(const CuteItemGuard *guard, const void *item) {
+  const auto found = guard->held.constFind(item);
+  return found != guard->held.constEnd() && found->isNull();
+}
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_guard_any_gone(const CuteItemGuard *guard) {
+  for (const QPointer<QObject> &each : guard->held)
+    if (each.isNull())
+      return true;
+  return false;
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_guard_drop(CuteItemGuard *guard) { delete guard; }
+
 //  An item of a layout is of one of three classes of Qt. Of the two for a
 //  widget each is made with that. A toolbar and a main window have classes
 //  of their own, which do not tell: see 'SoughtUgly'.
@@ -101,11 +232,9 @@ bool ritual_cute_have_tell_QLayoutItem(QLayoutItem *item) {
   if (auto *spacer = dynamic_cast<QSpacerItem *>(item))
     return cuteTellsEnd(spacer) || cuteHaveTell(spacer, 0, 0);
   if (auto *lasting = dynamic_cast<QWidgetItemV2 *>(item))
-    return cuteTellsEnd(lasting) || (
-        lasting->widget() && cuteHaveTell(lasting, lasting->widget()));
+    return cuteHaveTellOfWidget(lasting);
   if (auto *widget = dynamic_cast<QWidgetItem *>(item))
-    return cuteTellsEnd(widget) || (
-        widget->widget() && cuteHaveTell(widget, widget->widget()));
+    return cuteHaveTellOfWidget(widget);
   return cuteTellsEnd(item);
 }
 
@@ -120,10 +249,18 @@ bool ritual_cute_layout_item_is_there(
   return false;
 }
 
-//  Whether an item of a scene is being removed: 'QGraphicsItem' is abstract,
-//  so an object is of that very class only while its destructor runs, which
-//  tells the scene and its slots about the item once more.
+//  Whether an item of a scene is being removed or being made: 'QGraphicsItem'
+//  is abstract, so an object is of that very class only while its destructor
+//  or its constructor runs. The first tells the scene and its slots about the
+//  item once more, the second tells its parent.
 extern "C" Q_DECL_EXPORT
-bool ritual_cute_graphics_item_is_going(const QGraphicsItem *item) {
+bool ritual_cute_graphics_item_is_bare(const QGraphicsItem *item) {
   return typeid(*item) == typeid(QGraphicsItem);
+}
+
+//  Gives the QObject of an item that is a QGraphicsObject, while that is being
+//  made: asked by 'toGraphicsObject' it does not know yet that it is one.
+extern "C" Q_DECL_EXPORT
+QObject *ritual_cute_object_of_item(QGraphicsItem *item) {
+  return static_cast<QGraphicsObject *>(item);
 }

@@ -589,7 +589,7 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     ends: 'owner.removeEventFilter(object)' leaves it in the list. See
     'Ugly.settleMade', which does so for what an object is made with.
     """
-    address = self._addressOf(object)
+    address = self._addressOf(object, 'QObject')
     taken = Ugly.takeHanded(address)
     done = self.uglySide.call(ritualName, *place, address)
     owner = self.object() if done and taken else None

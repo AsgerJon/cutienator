@@ -604,7 +604,9 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
       infoSpec = """Qt's 'QArrayData::reallocateUnaligned' asserts that
       'objectSize' is not 0."""
       raise ValueError(' '.join(infoSpec.split()))
-    header = CuteMixin._valueOf(data) if data is not None else None
+    header = None
+    if data is not None:
+      header = CuteMixin._valueOf(data, 'QArrayData')
     if data is not None and data.isShared():
       infoSpec = """Qt's 'QArrayData::reallocateUnaligned' asserts that
       the header 'data' is not shared, and this one is."""

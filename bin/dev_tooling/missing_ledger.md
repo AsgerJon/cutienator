@@ -1310,6 +1310,142 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   class of Qt is missing, so no list of Qt's names showed it. The road: a loop
   of asyncio over Qt's, by a QTimer and a QSocketNotifier, handed to
   'asyncio.run(main(), loop_factory=...)'. Its name and shape are his.
+- P231. Found and built 2026-12-23, by hand: circles. An object given to one
+  that is inside of it, or to itself, as a child: Qt looks at none of it and
+  goes around for ever, or ends the program, in 12 of 21 ways tried, in C++
+  as well. 'setParent' of objects, widgets, windows and the nodes of Qt 3D,
+  'setParentItem', 'addToGroup', 'addChild' and its like of a row, and the
+  functions that put a widget or a layout in another, as 'area.setWidget
+  (window)', raise ValueError now. One of the ways was no mistake at all:
+  'scene.createItemGroup(scene.selectedItems())' with a child chosen before
+  its parent. It groups them now, the outermost first.
+- P230. Found and built 2026-12-23, by hand: Qt's own forms and PySide6's
+  own example programs, run with cutienator in the place of PySide6
+  (tmp/keep/pyside_parity/uic and examples; what is only PySide6's own form
+  is given by a stand-in there). Of 351 forms of Qt Designer in Qt's source,
+  written as Python by Qt's 'uic', 298 run; the other 53 are no Python
+  programs by themselves.
+  - 'import resources_rc': the Python text of Qt's 'rcc' calls
+    'qRegisterResourceData', left out with P125 as no header has it. It joins
+    the tables to what 'QResource.registerResource' reads, and so calls
+    nothing else of Qt. Each name and file of a resource is looked at first.
+  - 'Signal(Task)', of any class of Python, also in a slot and a property:
+    its objects cross as themselves; it took 'object' alone.
+  - '@Slot(QPointF) def f(self, point: Union[QPointF, QPoint])': a hint may
+    say more than '@Slot' writes.
+  - What a list and a dict of Python have and Qt's have not: 'rows.index(x)',
+    'extend', 'pop', 'reverse', 'sort(key=...)' and 'copy' of a list, and
+    'get', 'pop', 'setdefault', 'update' and 'copy' of a map. Where Qt has the
+    name it is Qt's: 'remove', 'insert', 'count'.
+  - 'Q3DSurface()' where there is no OpenGL, as on a remote desktop: Qt
+    leaves it half made, and any function of it, or showing it, ended the
+    program. RuntimeError now, and 'hasContext()' says it before.
+- P229. Found and built 2026-12-23, by hand: what a class statement takes.
+  worktoy puts a dispatcher of its own on each class for every name with
+  overloads of all it is built on: on a class of a program on QWidget over
+  300, of which it writes none, and each class statement took 42 ms (18 on
+  QObject, 51 on QMainWindow). 'CuteSpace.getOverloadNames' leaves out the
+  names a class inherits whole, which Python finds in the class it is built
+  on, as any function: 1.5 ms (0.8, 1.8). The class statements of Qt's own
+  classes gain as well: all of QtCore, QtGui and QtWidgets are brought in in
+  6.6 seconds in the place of 13.6 (without Python's cache of compiled
+  files), with 38 MB less memory. worktoy itself could have the rule, for
+  every class with overloads: for the WorkToy session, his word.
+- P228. Found and built 2026-12-23, by hand: what everyday programs do with
+  Python's own means. By 67 more pieces of everyday code (idioms_h.py,
+  idioms_i.py), of areas not tried and of how Python's own things meet Qt's:
+  'logging', 'dataclass', 'Generic', 'weakref', threads of Python, mixins.
+  - Qt knew a class of a program by its name only where it had a signal, a
+    slot, a property or an enumerating class; any other was a 'QFrame' to
+    it, and a style sheet's 'Card { ... }' passed it by. Each class built on
+    a QObject has a method list now, and 'inherits' knows its name. A class
+    on QWidget with nothing of its own goes on drawing the background its
+    style sheet gives it.
+  - '@Slot(int) def on_box_valueChanged' was not found by its name, as in
+    every form of Qt Designer: Python's int is a 'qlonglong', the signal's an
+    'int'. 'connectSlotsByName' compares the types as Python has them.
+  - 'combo.findData(node)', 'model.match' and 'QVariant(node) ==
+    QVariant(node)' never found an object of Python. So a data set anew that
+    is equal to the one there is no change to a model, as with any value of
+    Qt; what cannot be compared, as two arrays of numpy, is different.
+  - 'bits[2] == True' of a QBitArray was False.
+  OPEN, HIS WORD: 'label.mousePressEvent = self.onPress', a function put on
+  one object. PySide6 has Qt call it. Here a function with overloads refuses
+  it ('ReadOnlyError', as worktoy's dispatcher has it), and one without, as
+  'thread.run' or 'widget.sizeHint', takes it without a word and Qt never
+  calls it.
+- P227. Found 2026-12-23 by three agents that tried to break the mends of
+  P225, and mended that night, by hand: 36 findings, 23 of them new with P222
+  to P225 and 13 there before, a few found by two. The rule most of them
+  wanted: an object that ends while its bare address is on the way.
+  - 'EndMark' remembers the ends since a moment, for whoever holds it: a list
+    Qt gave ('scene.items()'), an emission with several functions connected,
+    the QVariant of 'itemChange', a QTreeWidgetItemIterator. So the list
+    makes nothing before it is read: 'len(scene.items())' with 10,000 items
+    took 88 ms and takes 3, it was 1 before P225.
+  - A slot told of an item that an earlier slot removed, and a queued one,
+    get the item, which says that it is gone; they ended the program.
+    'Signal(QPainterPath)' and 240 other value classes arrive, and a
+    'Signal(list)' carries any object.
+  - 'itemChange' is told of the very child that is being made, and may give
+    an item back.
+  - An index whose model is gone is handed to nothing of Qt; 'IndexUgly' is
+    asked wherever one is, and the indexes of a list know their model.
+  - A list with an object that went is not handed on; a QList lets go of what
+    is taken out of it.
+  - The functions of C of a class of a program that is no QObject are never
+    let go of: an item may outlive a class written inside a function, and
+    ended the program at its end.
+  - An '__lt__' whose answers change while Qt sorts, as one that looks at a
+    measured load, or such a 'data', led 'std::stable_sort' past its list.
+    C++ remembers the answers while a sort may run ('cute_item_order.cpp'),
+    each comparison apart, and forgets them before every ritual.
+  - A layout item whose widget is gone raises RuntimeError where Qt reads
+    through it, and its 'widget()' gives None ('LayoutUgly'). One moved to
+    another layout takes its widget along, as 'addWidget' does. One is in one
+    layout alone (ValueError), and one taken out goes with its cute object.
+  - A command is pushed once (ValueError). Python removes one never pushed.
+  - 'mimeData' of a row with an empty cell among its children: written anew,
+    as Qt's own reads through null. A bit of a QBitArray holds the array.
+    'QThreadPool.tryTake' of a job that has run gives False again.
+  - None is refused by 'QUndoStack.push' and by 'addItem' of a box, a grid
+    and a stacked layout (TypeError), as Qt reads through it.
+  Seen once more that night, by one agent that tried to break these mends: 11
+  faults, 5 of them new with them (test_ledger_p227_what_a_list_holds.py).
+  - A list Qt gave holds what is in it again, as a list of Python: the rows
+    of 'tree.selectedItems()' were lost as a program took them out one by one
+    to put them in elsewhere. Of 10,000 items none is made for it.
+  - A class written inside a function goes with all it closes over: the
+    functions of C are shared by the class of Qt.
+  - Ended the program: a row at the place in memory of one a kept list says
+    is gone; a tree iterator kept after its tree, or over 'clear'; an item or
+    an index inside of what a queued 'Signal(list)', '(dict)' or '(object)'
+    carries; the list a 'mimeData' of the program is lent and keeps.
+  - A list of indexes compares and copies them whatever became of their
+    model, and is refused where Qt would read them.
+  OPEN: an item 'removeItem' takes out of a scene is never removed, as every
+  graphics item a program makes and drops (P65); and a layout with no window
+  ends the program where it is asked for its size once the widget of one of
+  its items is gone.
+- P222, seen a third time on 2026-12-23: nine faults one agent found in it,
+  mended by hand, each with a test (test_ledger_p227_halves_again.py).
+  - Ended the program: a list or a map of two halves a function of the
+    program gave back to Qt; 'class Rows(QStringList, QVBoxLayout)', whose
+    'count' of QList was taken for one the program wrote; 'class Marks(
+    QObject, QList[int])', as a specialization was not turned; and an address
+    laid into an array of C ('hashInto', 'arg', 'setKeyValues'), always that
+    of the first half. 'HalfAddress' is no 'int' any more, so 'ctypes'
+    refuses it as an address where nobody named the class.
+  - Ran in a circle: a call on an event that is the first half, once another
+    class had one as its second.
+  - Wrong: 'box.setRect(1, 2, 3, 4)' of a 'class Box(QGraphicsRectItem,
+    QRect)' went to the QRect. The class named first is asked with all its
+    forms, then converted, and the next only where it refuses the call.
+  - Wrong: 'relations' of a QAccessibleInterface beside a QObject was not
+    asked, nor any function of a QSSGRenderExtension beside one.
+  - A class statement took from another class what it could do; and two
+    containers in one class, of which the second was made in the place of
+    the first, are refused with TypeError.
 - P226. Found and built 2026-12-23, by hand: memory Qt lends for a while. By
   35 more pieces of everyday code, from areas not tried before
   (idioms_f.py), of which this alone stopped one. 'QSharedMemory.data()',
@@ -1962,6 +2098,10 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   stuff on the Python side manually such as keeping a reference to stuff that
   need it." So no RitualGenerator change: later, by hand, on the Python side,
   a reference kept where Qt needs the object.
+  Seen 2026-12-23: 4 of the 231 example programs of PySide6 stop by it
+  (collidingmice, dragdroprobot, elasticnodes, spreadsheet), and so does
+  'stack.push(Command())'. Since P223 each of these classes tells of its end,
+  so holding its cute object until then is no change of a ritual file.
 - P187. Found 2026-12-19, struck 2026-12-19, by hand. A model with no parent
   that a view uses, as
   'view.setModel(model)', is kept by Ugly for the view's use

@@ -9,8 +9,9 @@ QBitArray binding of the Qt C++
 #  hand on 2026-12-12, and 'at', 'testBit', 'setBit', 'clearBit',
 #  'toggleBit', '__getitem__', '__iter__', '__len__', written by hand on
 #  2026-12-17, and 'fill', '__getitem__', written by hand on 2026-12-17, and
-#  '__init__', 'resize', 'fill', written by hand on 2026-12-18, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', 'resize', 'fill', written by hand on 2026-12-18, and
+#  '__getitem__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -627,7 +628,8 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     -------
 
     QBitRef
-      A new cute QBitRef around the copy Qt gave back. Python owns it.
+      A new cute QBitRef around the copy Qt gave back. Python owns it, and
+      it holds this QBitArray, whose bit it reads.
 
     Raises
     ------
@@ -640,7 +642,7 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     i = self._placeFromEnd(i, self.size())
     address = self.uglySide.call('ritual_ZN9QBitArrayixEx', i)
     from . import QBitRef
-    return QBitRef._cuteOwning(address)
+    return QBitRef._cuteOwning(address)._standAt(self, i)
 
   @overload(slice)
   def __getitem__(self, index: slice) -> QBitArray:

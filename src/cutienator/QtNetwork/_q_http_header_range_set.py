@@ -439,7 +439,8 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
         raise TypeException('r[%d]' % index, item, QHttpHeaderRangeSpec)
     #  The ritual takes the addresses of the objects, as an array, and
     #  their count. 'items' holds the objects until it has run.
-    addresses = [self._valueOf(item) for item in items]
+    addresses = [
+        self._valueOf(item, 'QHttpHeaderRangeSpec') for item in items]
     array = (ctypes.c_void_p * len(items))(*addresses)
     #  void QHttpHeaderRangeSet::setRanges(QSpan<const
     #      QHttpHeaderRangeSpec> r)

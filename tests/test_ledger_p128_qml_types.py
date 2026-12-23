@@ -11,7 +11,7 @@ import gc
 import os
 import subprocess
 import sys
-from typing import TYPE_CHECKING, Dict, List
+from typing import TYPE_CHECKING, Dict, List, Union
 from unittest import mock
 
 from worktoy.waitaminute import TypeException
@@ -391,12 +391,9 @@ class TestLedgerP128QmlTypes(BaseTest):
 
   def test_types_refused(self) -> None:
     """A property with no type, or one Qt cannot be told of, is refused
-    with the class."""
+    with the class. A class of Python is one (P230)."""
     from cutienator.QtCore import QObject
-
-    class Plain:
-      """No class of Qt."""
-    for given in (None, Plain, 5):
+    for given in (None, Union[int, str], 5):
       with self.subTest(given=given):
         with self.assertRaises(TypeError):
           type(QObject)('Own', (QObject,), {

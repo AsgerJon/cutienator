@@ -611,7 +611,8 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
         buffer)
     #  The ritual takes the addresses of the views, as an array, and their
     #  count. 'items' holds the views until it has run.
-    addresses = [CuteMixin._valueOf(item) for item in items]
+    addresses = [
+        CuteMixin._valueOf(item, 'QByteArrayView') for item in items]
     array = (ctypes.c_void_p * len(items))(*addresses)
     #  QByteArrayView QCryptographicHash::hashInto(QSpan<char> buffer,
     #      QSpan<const QByteArrayView> data, Algorithm method)

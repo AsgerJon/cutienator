@@ -8,12 +8,13 @@ is gone.
 #  bin/dev_tooling/by_hand.txt. No class of Qt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from . import Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
+  from typing import Any, Dict, Optional, Set
 
 
 class IndexUgly(Ugly):
@@ -89,6 +90,41 @@ class IndexUgly(Ugly):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @classmethod
+  def findModels(cls, address: int) -> Dict[int, Ugly]:
+    """Gives the Uglies of the models of a list of indexes Qt has just given,
+    by their addresses: an index read from it later has its model from here;
+    see 'takeModel'. A model no cute object stands for is left out."""
+    found = {each: Ugly.__by_address__.get(each, None)
+             for each in cls.modelsOf(address)}
+    return {each: ugly for each, ugly in found.items()
+            if ugly is not None and ugly.isWatched()}
+
+  @staticmethod
+  def modelsOf(address: int) -> Set[int]:
+    """Gives the addresses of the models a list of indexes has, whether they
+    are there or not."""
+    count, room = 8, None
+    while room is None or count > len(room):
+      room = (ctypes.c_void_p * count)()
+      count = Rituals.callFrom(
+          'QtCore', 'ritual_cute_index_models', address,
+          ctypes.addressof(room), count)
+    return {*room[:count]}
+
+  def giveModel(self, models: Dict[int, Ugly]) -> None:
+    """Notes the Ugly of the model, where it is known, for a list this index
+    is put into; see 'QList._lookBeforeHanding'."""
+    if self.__model_ugly__ is not None:
+      models[self.__model_ugly__.__cpp_address__] = self.__model_ugly__
+
+  def takeModel(self, models: Dict[int, Ugly]) -> None:
+    """Takes the Ugly of the model from those 'findModels' gave, where none
+    is known."""
+    if self.__model_ugly__ is None:
+      self.__model_ugly__ = models.get(Rituals.callFrom(
+          'QtCore', self.__model_ritual__, self.__cpp_address__), None)
+
   def isModelGone(self) -> bool:
     """Says whether Qt has removed the model of the index, as far as anyone
     knows."""
@@ -106,8 +142,12 @@ class IndexUgly(Ugly):
       It is gone.
     """
     ugly = self.__model_ugly__
-    if ugly is None or not ugly.isGone():
-      return
+    if ugly is not None and ugly.isGone():
+      self.refuseGone()
+
+  @staticmethod
+  def refuseGone() -> None:
+    """Raises RuntimeError: the model of an index is gone."""
     infoSpec = """The model of this QModelIndex is gone, and Qt would read
     through nothing. An index is for the moment: ask the model there is for
     another, and keep a QPersistentModelIndex where one is to be kept."""

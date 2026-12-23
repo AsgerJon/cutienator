@@ -1,0 +1,92 @@
+//  Written by hand on 2026-12-23, whole, and kept by hand (the ledger's
+//  P227): a list of Qt, as that of 'QObject::children()', holds the bare
+//  addresses of objects, and Qt may remove one before the program reads it.
+//  A guard watches each of a list with a QPointer, all in one call, and says
+//  which are gone. See 'QList._holdGiven'.
+#include <QtCore/qabstractitemmodel.h>
+#include <QtCore/qhash.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qobject.h>
+#include <QtCore/qpointer.h>
+
+struct CuteObjectGuard {
+  QHash<const void *, QPointer<QObject>> held;
+};
+
+//  Guards the objects of a list, of whatever class built on QObject first:
+//  C++ lays every list of addresses out alike.
+extern "C" Q_DECL_EXPORT
+CuteObjectGuard *ritual_cute_guard_objects(const QList<QObject *> *objects) {
+  auto *guard = new CuteObjectGuard;
+  guard->held.reserve(objects->size());
+  for (QObject *object : *objects)
+    if (object)
+      guard->held.insert(object, QPointer<QObject>(object));
+  return guard;
+}
+
+//  Whether an object the guard watches is gone. One it does not is not.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_guard_gone(
+    const CuteObjectGuard *guard, const void *object) {
+  const auto found = guard->held.constFind(object);
+  return found != guard->held.constEnd() && found->isNull();
+}
+
+//  Whether any of them is.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_guard_any_gone(const CuteObjectGuard *guard) {
+  for (const QPointer<QObject> &each : guard->held)
+    if (each.isNull())
+      return true;
+  return false;
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_guard_drop(CuteObjectGuard *guard) { delete guard; }
+
+//  Whether an object is another or stands above it: as the child of that it
+//  would close a circle, which Qt goes around for ever (the ledger's P231).
+//  Of a layout the widget it is for is left out, which Qt refuses itself.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_object_is_above(
+    const QObject *above, const QObject *below, bool isLayout) {
+  for (; below; below = below->parent()) {
+    if (below == above)
+      return !(isLayout && below->isWidgetType());
+    if (below->isWidgetType())
+      isLayout = false;
+  }
+  return false;
+}
+
+//  Gives where a list has its addresses, one after the other, whatever they
+//  are of.
+extern "C" Q_DECL_EXPORT
+const void *ritual_cute_list_begin(const QList<const void *> *list) {
+  return list->constData();
+}
+
+//  Gives the addresses of the models of a list of indexes, each once, as far
+//  as there is room, and how many there are.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_index_models(
+    const QList<QModelIndex> *indexes, const void **room, int count) {
+  int found = 0;
+  const void *last = nullptr;
+  for (const QModelIndex &index : *indexes) {
+    const void *model = index.model();
+    if (!model || model == last)
+      continue;
+    last = model;
+    bool known = false;
+    for (int i = 0; i < found && i < count && !known; ++i)
+      known = room[i] == model;
+    if (known)
+      continue;
+    if (found < count)
+      room[found] = model;
+    ++found;
+  }
+  return found;
+}

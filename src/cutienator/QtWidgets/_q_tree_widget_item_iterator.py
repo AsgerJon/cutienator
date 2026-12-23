@@ -5,9 +5,11 @@ QTreeWidgetItemIterator binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qtreewidgetitemiterator.h, Qt 6.12.0. Changes made here are
-#  lost, save '__init__', '__iter__', '__next__', '__reversed__',
-#  '__doc__', written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  lost, save '__init__', '__iter__', '__next__', '__reversed__', '__doc__',
+#  written by hand on 2026-12-12, and '__init__', '__next__', '__reversed__',
+#  '__iadd__', '__isub__', '_noteItem', '_needItem', written by hand on
+#  2026-12-23, and '_watched', '__delete_ritual__', '__init__', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import EndMark, Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Iterator, Optional
@@ -148,14 +150,19 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTreeWidgetItemIterator'
 
-  #  Qt's '~QTreeWidgetItemIterator()'. Naming it makes this a value class:
-  #  Python owns every C++ QTreeWidgetItemIterator behind a cute one, and
-  #  removes it by this ritual.
-  __delete_ritual__ = 'ritual_ZN23QTreeWidgetItemIteratorD1Ev'
+  #  Naming it makes this a value class: Python owns every C++
+  #  QTreeWidgetItemIterator behind a cute one, and removes it by this
+  #  ritual, which leaves Qt's '~QTreeWidgetItemIterator()' out where the
+  #  tree is gone; see 'cute_tree_iterators.cpp'. By hand on 2026-12-23 (the
+  #  ledger's P227).
+  __delete_ritual__ = 'ritual_cute_iterator_remove'
 
   #  Fallback Variables
 
   #  Private Variables
+  #  The mark of the moment the item it stands at was there; see '_needItem'.
+  #  By hand on 2026-12-23 (the ledger's P227).
+  __item_mark__ = None
 
   #  Public Variables
 
@@ -226,8 +233,7 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     StopIteration
       The iterator stands past the last item.
     """
-    #  QTreeWidgetItem *QTreeWidgetItemIterator::operator*() const
-    address = self.uglySide.call('ritual_ZNK23QTreeWidgetItemIteratordeEv')
+    address = self._needItem()
     if address is None:
       raise StopIteration
     from . import QTreeWidgetItem
@@ -235,7 +241,56 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     #  QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator++(), which
     #  gives the address of this very iterator back.
     self.uglySide.call('ritual_ZN23QTreeWidgetItemIteratorppEv')
+    self._noteItem()
     return item
+
+  @staticmethod
+  def _watched(address: int, tree: QTreeWidget) -> int:
+    """Gives the address of a C++ iterator just made, which knows from here
+    on whether its tree is cleared or gone. Written by hand on 2026-12-23
+    (the ledger's P227)."""
+    Rituals.callFrom('QtWidgets', 'ritual_cute_iterator_watch', address,
+                     CuteMixin._lentAddressOf(tree))
+    return address
+
+  def _noteItem(self) -> Optional[int]:
+    """Notes that the item the iterator stands at is there now, and has it
+    tell of its end; gives its address, None past the last. Written by hand
+    on 2026-12-23 (the ledger's P227)."""
+    #  QTreeWidgetItem *QTreeWidgetItemIterator::operator*() const
+    address = self.uglySide.call('ritual_ZNK23QTreeWidgetItemIteratordeEv')
+    if address is not None:
+      Ugly.startTelling('QtWidgets')
+      Rituals.callFrom(
+          'QtWidgets', 'ritual_cute_have_tell_QTreeWidgetItem', address)
+    self.__item_mark__ = EndMark()
+    return address
+
+  def _needItem(self) -> Optional[int]:
+    """
+    Gives the address of the item the iterator stands at, None past the last.
+    Written by hand on 2026-12-23 (the ledger's P227).
+
+    Raises
+    ------
+
+    RuntimeError
+      The item is gone, as after 'QTreeWidget.clear', which tells no
+      iterator: Qt would read it with the next step.
+    """
+    if self.__item_mark__ is None:
+      return self._noteItem()
+    #  QTreeWidgetItem *QTreeWidgetItemIterator::operator*() const
+    address = self.uglySide.call('ritual_ZNK23QTreeWidgetItemIteratordeEv')
+    isGone = self.__item_mark__.isGone(address)
+    if address is None:
+      isGone = self.uglySide.call('ritual_cute_iterator_was_reset')
+    if isGone:
+      infoSpec = """The item this QTreeWidgetItemIterator stands at has been
+      removed with the tree it was in, or the tree was cleared: make a new
+      iterator."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    return address
 
   def __reversed__(self) -> Iterator[QTreeWidgetItem]:
     """
@@ -263,20 +318,20 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     walker = QTreeWidgetItemIterator(self)
     #  The copy is made now, of where this iterator stands at the call, and
     #  not where it stands at the first step back.
-    walker.uglySide.getAddress()
+    walker._needItem()
     from . import QTreeWidgetItem
 
     def walkBack() -> Iterator[QTreeWidgetItem]:
       """Reads the item the copy stands at and steps it back."""
       while True:
-        #  QTreeWidgetItem *QTreeWidgetItemIterator::operator*() const
-        address = walker.uglySide.call(
-            'ritual_ZNK23QTreeWidgetItemIteratordeEv')
+        address = walker._needItem()
         if address is None:
           return
         yield QTreeWidgetItem._cuteAt(address)
+        walker._needItem()
         #  QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator--()
         walker.uglySide.call('ritual_ZN23QTreeWidgetItemIteratormmEv')
+        walker._noteItem()
 
     return walkBack()
 
@@ -296,7 +351,9 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator+=(int n)
+    self._needItem()
     self.uglySide.call('ritual_ZN23QTreeWidgetItemIteratorpLEi', n)
+    self._noteItem()
     return self
 
   @overload.fallback
@@ -324,7 +381,9 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  QTreeWidgetItemIterator &QTreeWidgetItemIterator::operator-=(int n)
+    self._needItem()
     self.uglySide.call('ritual_ZN23QTreeWidgetItemIteratormIEi', n)
+    self._noteItem()
     return self
 
   @overload.fallback
@@ -361,11 +420,14 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QTreeWidgetItemIterator, which
       stays Python's own.
     """
+    #  Where 'it' stands is there, or is said to be gone; see '_needItem'.
+    it._needItem()
+    self.__item_mark__ = it.__item_mark__
     #  QTreeWidgetItemIterator::QTreeWidgetItemIterator(const
     #      QTreeWidgetItemIterator &it)
+    #  Its ritual watches the tree as well; see 'cute_tree_iterators.cpp'.
     self._noteCreation(QTreeWidgetItemIterator, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN23QTreeWidgetItemIteratorC1ERKS_',
-        self._valueOf(it),
+        'QtWidgets', 'ritual_cute_iterator_copy', self._valueOf(it),
     ))
     self._standOn(*(it.__stands_on__ or ()))
 
@@ -420,12 +482,13 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
       raise ValueError(' '.join(infoSpec.split()))
     #  QTreeWidgetItemIterator::QTreeWidgetItemIterator(QTreeWidget *widget,
     #      IteratorFlags flags)
-    self._noteCreation(QTreeWidgetItemIterator, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN23QTreeWidgetItemIteratorC1EP11QTreeWidget6QFlagsINS_12It'
-        'eratorFlagEE',
-        self._madeOnAddress(widget), flags.value,
-    ))
+    self._noteCreation(QTreeWidgetItemIterator, lambda: self._watched(
+        Rituals.callFrom(
+            'QtWidgets',
+            'ritual_ZN23QTreeWidgetItemIteratorC1EP11QTreeWidget6QFlagsINS_1'
+            '2IteratorFlagEE',
+            self._madeOnAddress(widget), flags.value,
+        ), widget))
     self._standOn(widget)
 
   @overload(QTreeWidgetItem)
@@ -476,12 +539,13 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
       raise ValueError(' '.join(infoSpec.split()))
     #  QTreeWidgetItemIterator::QTreeWidgetItemIterator(QTreeWidgetItem
     #      *item, IteratorFlags flags)
-    self._noteCreation(QTreeWidgetItemIterator, lambda: Rituals.callFrom(
-        'QtWidgets',
-        'ritual_ZN23QTreeWidgetItemIteratorC1EP15QTreeWidgetItem6QFlagsINS_'
-        '12IteratorFlagEE',
-        self._addressOf(item), flags.value,
-    ))
+    self._noteCreation(QTreeWidgetItemIterator, lambda: self._watched(
+        Rituals.callFrom(
+            'QtWidgets',
+            'ritual_ZN23QTreeWidgetItemIteratorC1EP15QTreeWidgetItem6QFlagsI'
+            'NS_12IteratorFlagEE',
+            self._addressOf(item), flags.value,
+        ), tree))
     self._standOn(tree)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

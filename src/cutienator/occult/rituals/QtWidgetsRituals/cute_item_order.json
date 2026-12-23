@@ -1,0 +1,10 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: the answers of a program while Qt sorts.",
+    "See cute_item_order.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_tell_order": ["nothing", "address"],
+    "ritual_cute_forget_order": ["bool"]
+  }
+}

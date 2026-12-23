@@ -391,7 +391,7 @@ class DomGradient(CuteMixin, metaclass=MetaCute):
     """
     from . import DomGradientStop
     items = domCheckList(self, a, DomGradientStop, 'setElementGradientStop')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomGradientStop') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_gradient_setElementGradientStop',

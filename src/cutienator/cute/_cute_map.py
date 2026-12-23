@@ -886,7 +886,7 @@ class CuteMap(CuteContainer):
     before = self.size()
     Rituals.callFrom(
         'QtCore', 'ritual_ZNK16QMetaAssociation9removeKeyEPvPKv',
-        self._findMeta(), self.uglySide.getAddress(), cell)
+        self._findMeta(), int(self.uglySide.getAddress()), cell)
     return before - self.size()
 
   def _blankOf(self, side: str) -> Any:
@@ -1095,3 +1095,47 @@ class CuteMap(CuteContainer):
     """Gives how many values stand at a key, as Qt's 'size_type count(const
     Key &key) const'."""
     return 1 if self.contains(key) else 0
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  What a dict of Python has and Qt's maps have under another name or not
+  #  at all, by hand on 2026-12-23 (the ledger's P230).
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def get(self, key: Any, default: Any = None) -> Any:
+    """Gives the value at a key, or 'default' as it is where the map has no
+    such key, as a dict of Python."""
+    return self[key] if key in self else default
+
+  def pop(self, key: Any, *default: Any) -> Any:
+    """Takes a key out and gives its value, as a dict of Python. For a key
+    the map does not have it gives 'default', and raises KeyError with
+    none."""
+    if len(default) > 1:
+      raise TypeError('pop() takes a key and at most one default')
+    if key not in self:
+      if default:
+        return default[0]
+      raise KeyError(key)
+    return self.take(key)
+
+  def setdefault(self, key: Any, default: Any) -> Any:
+    """Gives the value at a key, once 'default' was put there if the map did
+    not have the key, as a dict of Python."""
+    if key not in self:
+      self[key] = default
+    return self[key]
+
+  def update(self, pairs: Any = (), **more: Any) -> None:
+    """Puts each value of another map, of a dict or of some pairs at its key,
+    as a dict of Python."""
+    for key in (*(pairs if hasattr(pairs, 'keys') else ()),):
+      self[key] = pairs[key]
+    if not hasattr(pairs, 'keys'):
+      for key, value in pairs:
+        self[key] = value
+    for key, value in more.items():
+      self[key] = value
+
+  def copy(self) -> Any:
+    """Gives a new map of the same keys and values, as a dict of Python."""
+    return self._copyToKeep()

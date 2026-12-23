@@ -12,7 +12,8 @@ QStandardItemModel binding of the Qt C++
 #  'setItem', written by hand on 2026-12-18, and 'takeItem', 'takeRow',
 #  'takeColumn', 'takeHorizontalHeaderItem', 'takeVerticalHeaderItem',
 #  'appendRow', 'insertRow', 'appendColumn', 'insertColumn', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'mimeData', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -885,7 +886,9 @@ class QStandardItemModel(QAbstractItemModel):
   def mimeData(self, indexes: QList[QModelIndex]) -> Optional[QMimeData]:
     """
     Calls Qt's 'QMimeData *QStandardItemModel::mimeData(const QModelIndexList
-    &indexes) const'.
+    &indexes) const'. A cell among the children of an item that is empty,
+    where Qt's own reads through null, becomes one with an item that holds
+    nothing where the data is dropped.
 
     Qt's own words: https://doc.qt.io/qt-6/qstandarditemmodel.html#mimeData
 
@@ -903,9 +906,23 @@ class QStandardItemModel(QAbstractItemModel):
     Optional[QMimeData]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    RuntimeError
+      A cell among the children is empty, and the model is of a class that
+      C++ code built on QStandardItemModel, whose own function is not known.
     """
     #  QMimeData *QStandardItemModel::mimeData(const QModelIndexList
     #      &indexes) const
+    if not self.uglySide.isOurs() and self.uglySide.call(
+        'ritual_cute_standard_item_model_mime_fails',
+        self._valueOf(indexes)):
+      infoSpec = """A cell among the children of an item asked for is empty,
+      and 'mimeData' of Qt's QStandardItemModel reads through it. Give each
+      an item first, by 'setChild'."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     ritual = (
         'ritual_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelIndexE')
     if self.uglySide.isOurs():

@@ -369,12 +369,20 @@ class TestCuteSignal(BaseTest):
       self.Counter.bare.connect(7)
 
   def test_unknown_type_refused(self) -> None:
-    """A type a signal cannot hand over is refused by the class
-    statement, which makes the extra method list of the class."""
+    """What is no type is refused by the class statement; a class of
+    Python is one (P230)."""
     with self.assertRaises(TypeError):
 
       class Odd(self.QObject):
-        odd = Signal(set)
+        odd = Signal(5)
+
+    class Even(self.QObject):
+      even = Signal(set)
+
+    got, even = [], Even()
+    even.even.connect(got.append)
+    even.even.emit({1, 2})
+    self.assertEqual(got, [{1, 2}])
 
   def test_object_gone(self) -> None:
     """A tied signal holds its object, as PySide6's does: the object

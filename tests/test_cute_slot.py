@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import sys
 import unittest
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING, List, Union
 
 from worktoy.dispatch import overload
 from worktoy.waitaminute import TypeException
@@ -27,10 +27,6 @@ def _makeApp() -> Any:
   if found is None:
     found = QCoreApplication(sys.argv[:1])
   return found
-
-
-class _Odd:
-  """No class of Qt: no slot takes it."""
 
 
 class _Plain:
@@ -395,5 +391,5 @@ class TestCuteSlot(BaseTest):
     with self.assertRaises(TypeError):
       class Receiver(QObject):
         @Slot
-        def onOdd(self, odd: _Odd) -> None:
+        def onOdd(self, odd: Union[int, str]) -> None:
           """Takes what Qt has no name for."""

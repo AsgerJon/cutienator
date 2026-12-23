@@ -9,8 +9,8 @@ QWidget binding of the Qt C++
 #  '__virtual_turns__', '_paintToTheEnd', written by hand on 2026-12-15, and
 #  'setTabOrder', written by hand on 2026-12-16, and 'addAction',
 #  '_triggering', 'setTabOrder', written by hand on 2026-12-17, and
-#  '_createUglySide', written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_createUglySide', written by hand on 2026-12-22, and 'setParent', written
+#  by hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -4069,6 +4069,7 @@ class QWidget(QObject, QPaintDevice):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseCircle(parent)
     #  void QWidget::setParent(QWidget *parent)
     self.uglySide.call(
         'ritual_ZN7QWidget9setParentEPS_', self._addressOf(parent),
@@ -4104,6 +4105,7 @@ class QWidget(QObject, QPaintDevice):
     f : Qt.WindowFlags
       Passed on as its number.
     """
+    self._refuseCircle(parent)
     #  void QWidget::setParent(QWidget *parent, Qt::WindowFlags f)
     self.uglySide.call(
         'ritual_ZN7QWidget9setParentEPS_6QFlagsIN2Qt10WindowTypeEE',

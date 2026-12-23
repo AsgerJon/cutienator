@@ -588,7 +588,7 @@ class QRhiShaderResourceBinding(CuteMixin, metaclass=MetaCute):
     for item in bindings:
       if not isinstance(item, QRhiShaderResourceBinding):
         raise TypeException('binding', item, QRhiShaderResourceBinding)
-      addresses.append(CuteMixin._valueOf(item))
+      addresses.append(CuteMixin._valueOf(item, 'QRhiShaderResourceBinding'))
     #  Held by a name until the ritual has run.
     held = (ctypes.c_void_p * len(addresses))(*addresses)
     address = Rituals.callFrom(

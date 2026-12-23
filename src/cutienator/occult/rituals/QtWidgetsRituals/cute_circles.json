@@ -1,0 +1,11 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: whether an item stands above another. See",
+    "cute_circles.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_row_is_above": ["bool", "address", "address"],
+    "ritual_cute_item_is_above": ["bool", "address", "address"],
+    "ritual_cute_item_depth": ["int", "address"]
+  }
+}

@@ -75,7 +75,7 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
     for item in items:
       if not isinstance(item, cls):
         raise TypeException(name, item, cls)
-      addresses.append(CuteMixin._valueOf(item))
+      addresses.append(CuteMixin._valueOf(item, cls.__qt_class__))
     return (ctypes.c_void_p * len(addresses))(*addresses)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -373,10 +373,10 @@ class TestIntegrate20261212Other1(BaseTest):
     real = CuteMixin._createTakenCall.__func__
 
     def spy(cls: type, name: str, gives: Any, takes: Any,
-            key: Any = None) -> Any:
+            key: Any = None, className: Any = None) -> Any:
       """Notes what the function is made by."""
       made.append((name, gives))
-      return real(cls, name, gives, takes, key)
+      return real(cls, name, gives, takes, key, className)
 
     def fakeCall(part: str, ritual: str, *args: Any) -> bool:
       """Notes the ritual and takes everything."""

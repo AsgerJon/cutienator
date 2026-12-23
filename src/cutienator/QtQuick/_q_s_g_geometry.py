@@ -809,7 +809,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
           len(value) * size // ctypes.sizeof(ctypes.c_uint32)))()
       start = ctypes.addressof(held)
       for place, each in enumerate(value):
-        ctypes.memmove(start + place * size, self._valueOf(each), size)
+        ctypes.memmove(
+            start + place * size,
+            self._valueOf(each, 'QSGGeometry::Attribute'), size)
       #  writes the data member const Attribute *
       #      QSGGeometry::AttributeSet::attributes
       self.uglySide.call(

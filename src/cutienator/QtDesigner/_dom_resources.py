@@ -174,7 +174,7 @@ class DomResources(CuteMixin, metaclass=MetaCute):
     """
     from . import DomResource
     items = domCheckList(self, a, DomResource, 'setElementInclude')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomResource') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_resources_setElementInclude',

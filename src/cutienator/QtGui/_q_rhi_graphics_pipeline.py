@@ -1230,7 +1230,8 @@ class QRhiGraphicsPipeline(QRhiResource):
       if not isinstance(item, QRhiGraphicsPipeline.TargetBlend):
         raise TypeException(
             'blend', item, QRhiGraphicsPipeline.TargetBlend)
-      addresses.append(self._valueOf(item))
+      addresses.append(
+          self._valueOf(item, 'QRhiGraphicsPipeline::TargetBlend'))
     #  Held by a name until the ritual has run.
     held = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
@@ -1382,7 +1383,7 @@ class QRhiGraphicsPipeline(QRhiResource):
     for item in list:
       if not isinstance(item, QRhiShaderStage):
         raise TypeException('stage', item, QRhiShaderStage)
-      addresses.append(self._valueOf(item))
+      addresses.append(self._valueOf(item, 'QRhiShaderStage'))
     #  Held by a name until the ritual has run.
     held = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(

@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from . import HalfAddress, Rituals
+from . import EndMark, HalfAddress, Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, List, Optional, Set, Tuple
@@ -377,11 +377,23 @@ class Ugly:
       'read': ('polish', 'eventFilter'),
       'end': ('remove', 'uninstall', 'unregister', 'detach', 'unpolish'),
   }
+  #  The names of the functions that put a widget or a layout they are handed
+  #  inside of this one; see '_refuseCircle'.
+  __placing_words__ = re.compile(
+      r'\d(?:(?:add|insert|set|replace)(?:Widget|Layout|PermanentWidget)|'
+      r'(?:add|insert)(?:Tab|Row|Item|ToolBar|DockWidget)|addSubWindow|'
+      r'addChild(?:Widget|Layout)|addScrollBarWidget|addPage|'
+      r'set(?:Central|Menu|Corner|TitleBar|Side|Item|Index|Cell)Widget|'
+      r'set(?:Viewport|MenuBar|StatusBar|Page))E')
+  __placing_rituals__ = dict()  # type: Dict[str, bool]
   #  The parts whose Cute++ classes that are no QObject tell of their end,
   #  the function each was handed for it, and the lock it is handed under;
   #  see 'noteEnd'.
   __telling_parts__ = ('QtCore', 'QtGui', 'QtWidgets')
   __end_calls__ = dict()  # type: Dict[str, Any]
+  #  The Uglies that stand for an object beside the one '__by_address__'
+  #  has, weakly, by its address; see 'setAddress'.
+  __made_beside__ = dict()  # type: Dict[int, List[Any]]
   #  The Ugly of each object Qt has removed, for as long as the program holds
   #  its cute side, by the address it had; see 'endedAt'.
   __ended_by_address__ = weakref.WeakValueDictionary()
@@ -652,8 +664,15 @@ class Ugly:
     RuntimeError
       An address has been set on this Ugly already.
     """
+    before = Ugly.__by_address__.get(address, None)
     self.setInnerAddress(address)
     type(self).__by_address__[address] = self
+    if before is not None and before is not self and (
+        before.__tells_end__ and not before.isEmptied()):
+      #  A slot was handed the object while C++ made it, before its address
+      #  came back: both cute objects stand for it, and both end with it.
+      Ugly.__made_beside__.setdefault(address, []).append(
+          weakref.ref(before))
 
   def setInnerAddress(self, address: int) -> None:
     """
@@ -679,12 +698,16 @@ class Ugly:
     RuntimeError
       An address has been set on this Ugly already.
     """
-    if isinstance(address, bool) or not isinstance(address, int):
+    number = address
+    if type(address) is HalfAddress:
+      #  That of an object with several halves; see 'CuteHalves'.
+      number = int(address)
+    elif isinstance(address, bool) or not isinstance(address, int):
       raise TypeException('address', address, int)
-    if address <= 0:
+    if number <= 0:
       infoSpec = """An address is a positive whole number, but received
       %d."""
-      raise ValueError(' '.join((infoSpec % address).split()))
+      raise ValueError(' '.join((infoSpec % number).split()))
     if self.__cpp_address__ is not None:
       infoSpec = """This Ugly already stands for the C++ object at %s and
       cannot be moved to %s."""
@@ -1184,6 +1207,7 @@ class Ugly:
         #  after it; see 'endTaken'.
         atexit.register(Ugly.stopTelling)
       Ugly.__end_calls__[partName] = call
+      Rituals.startOrders(partName)
 
   def haveTell(self, qtClass: str) -> bool:
     """
@@ -1221,6 +1245,7 @@ class Ugly:
     if not CuteMixin.__finish_noted__ or Ugly.__taken_ended__:
       for partName in Ugly.__end_calls__:
         Rituals.callFrom(partName, 'ritual_cute_tell_ends', None)
+      Rituals.stopOrders()
 
   @staticmethod
   def noteEnd(address: int) -> None:
@@ -1241,11 +1266,16 @@ class Ugly:
       The address of the object.
     """
     try:
+      EndMark.noteEnd(address)
       ugly = Ugly.__by_address__.get(address, None)
       if ugly is None:
         Ugly.__ended_by_address__.pop(address, None)
-      elif not ugly.isWatched():
+      else:
         ugly.endByQt()
+      for twin in Ugly.__made_beside__.pop(address, ()):
+        other = twin()
+        if other is not None and other is not ugly:
+          other.endByQt()
     except BaseException as exception:
       Rituals.keepException(exception)
 
@@ -2074,6 +2104,52 @@ class Ugly:
     if stays:
       Ugly.releaseGone()
 
+  def _refuseCircle(self, args: Tuple[Any, ...], taken: List[Any]) -> None:
+    """
+    Looks whether Qt may be handed some objects to put inside of this one: it
+    goes around for ever, or ends the program, where this one is inside of
+    one of them, or is it, as in 'area.setWidget(window)' with the area in
+    the window. The very widget a layout is for Qt refuses itself, with a
+    warning. Written by hand on 2026-12-23 (the ledger's P231).
+
+    Parameters
+    ----------
+
+    args : Tuple[Any, ...]
+      What the ritual takes after the address of this one.
+
+    taken : List[Any]
+      The Uglies of what was handed over among them, which Qt is not handed
+      after all where one is refused.
+
+    Raises
+    ------
+
+    ValueError
+      One may not be put there.
+    """
+    from ..QtCore import QObject
+    from ..QtWidgets import QLayout, QWidget
+    side = self._liveSide()
+    if not isinstance(side, (QWidget, QLayout)):
+      return
+    for address in args:
+      if type(address) is not int:
+        continue
+      other = Ugly.__by_address__.get(address, None)
+      if other is None or not isinstance(
+          other._liveSide(), QObject) or not Rituals.callFrom(
+              'QtCore', 'ritual_cute_object_is_above', address,
+              int(self.getAddress()), isinstance(side, QLayout)):
+        continue
+      for ugly in taken:
+        ugly.keepFor()
+      infoSpec = """A %s cannot be put inside of this %s: it is this very
+      one, or this one is inside of it, and Qt would go around for ever."""
+      info = infoSpec % (
+          type(other._liveSide()).__name__, type(side).__name__)
+      raise ValueError(' '.join(info.split()))
+
   def _settleHanded(
       self,
       ritualName: str,
@@ -2273,6 +2349,12 @@ class Ugly:
             self.__part_name__, ritualName, (address, *args))[1:]
     taken = Ugly.takeHanded(*args) if Ugly.__handed_over__ else None
     loose = Ugly.takeLoose(*args) if Ugly.__handed_loose__ else None
+    isPlacing = Ugly.__placing_rituals__.get(ritualName, None)
+    if isPlacing is None:
+      isPlacing = bool(Ugly.__placing_words__.search(ritualName))
+      Ugly.__placing_rituals__[ritualName] = isPlacing
+    if isPlacing:
+      self._refuseCircle(args, taken or [])
     out = Rituals.callFrom(
         self.__part_name__, ritualName, self.getAddress(), *args)
     if taken or ritualName in Ugly.__replacing_rituals__:

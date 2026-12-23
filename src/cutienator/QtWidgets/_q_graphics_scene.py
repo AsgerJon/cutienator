@@ -9,8 +9,9 @@ QGraphicsScene binding of the Qt C++
 #  by hand on 2026-12-18, and '__virtual_functions__', '__virtual_turns__',
 #  'drawItems', written by hand on 2026-12-22, and 'addEllipse', 'addRect',
 #  'addLine', 'addPath', 'addPolygon', 'addPixmap', 'addSimpleText',
-#  'createItemGroup', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'createItemGroup', written by hand on 2026-12-23, and 'addText', written
+#  by hand on 2026-12-23, and 'createItemGroup', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1973,10 +1974,18 @@ class QGraphicsScene(QObject):
     #  QGraphicsItemGroup *QGraphicsScene::createItemGroup(const
     #      QList<QGraphicsItem *> &items)
     #  By a ritual by hand, as Qt does it: the group tells of its end; see
-    #  'Ugly.noteEnd' (2026-12-23, the ledger's P223).
+    #  'Ugly.noteEnd' (2026-12-23, the ledger's P223). The outermost go
+    #  first: Qt puts the group beside the first of them, and with a child
+    #  before its parent it would put the parent into the group and the group
+    #  into the parent (the ledger's P231).
+    from . import QGraphicsItem, QGraphicsItemGroup
+    items = [each for each in items if each is not None]
+    items.sort(key=lambda each: Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_item_depth',
+        each._addressAs('QGraphicsItem')))
+    items = QList[QGraphicsItem](items)
     address = self.uglySide.call(
         'ritual_cute_scene_create_item_group', self._valueOf(items))
-    from . import QGraphicsItemGroup
     return QGraphicsItemGroup._cuteAt(address)
 
   @overload(QGraphicsItemGroup)
@@ -2524,12 +2533,12 @@ class QGraphicsScene(QObject):
     if font is None:
       from ..QtGui import QFont
       font = QFont()
-    address = self.uglySide.call(
-        'ritual_ZN14QGraphicsScene7addTextERK7QStringRK5QFont',
-        text, self._valueOf(font),
-    )
+    #  As Qt does it, by an item that tells of its end; see 'Ugly.noteEnd'.
     from . import QGraphicsTextItem
-    return QGraphicsTextItem._cuteAt(address)
+    item = QGraphicsTextItem(text)
+    item.setFont(font)
+    QGraphicsScene.addItem(self, item)
+    return item
 
   @overload(str)
   @overload(str, QFont)

@@ -250,7 +250,7 @@ class QCanvasPainterFactory(CuteMixin, metaclass=MetaCute):
 
     #  Under a key, so that the next cute object for the same C++ factory
     #  takes the place of this one: Qt lets go of none before the QRhi goes.
-    rhi.addCleanupCallback(self.uglySide.getAddress(), gone)
+    rhi.addCleanupCallback(int(self.uglySide.getAddress()), gone)
 
   def _loseRhi(self) -> None:
     """Lets go of what was made with a QRhi Qt is removing. The shared

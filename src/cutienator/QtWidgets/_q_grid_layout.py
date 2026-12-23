@@ -9,8 +9,9 @@ QGridLayout binding of the Qt C++
 #  'setRowStretch', 'setColumnStretch', 'setRowMinimumHeight',
 #  'setColumnMinimumWidth', 'setDefaultPositioning', 'addWidget',
 #  'addLayout', 'addItem', written by hand on 2026-12-18, and 'itemAt',
-#  'itemAtPosition', 'takeAt', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'itemAtPosition', 'takeAt', written by hand on 2026-12-23, and 'addItem',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1251,7 +1252,8 @@ class QGridLayout(QLayout):
 
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. A widget it is for, or a layout that it is, becomes one of the
+      parent of this layout, as with 'addWidget' and 'addLayout'.
 
     row : int
       Passed on as it is.
@@ -1282,6 +1284,13 @@ class QGridLayout(QLayout):
     MemoryError
       The system has no room for so many rows or columns: C++ would end the
       program.
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QGridLayout::addItem(QLayoutItem *item, int row, int column, int
     #      rowSpan, int columnSpan, Qt::Alignment a5)
@@ -1293,8 +1302,8 @@ class QGridLayout(QLayout):
     self.uglySide.call(
         'ritual_ZN11QGridLayout7addItemEP11QLayoutItemiiii6QFlagsIN2Qt13Ali'
         'gnmentFlagEE',
-        self._addressOf(item, 'QLayoutItem'), row, column, rowSpan,
-        columnSpan, alignment.value,
+        self._newItem(item), row, column, rowSpan, columnSpan,
+        alignment.value,
     )
 
   @overload(QLayoutItem)
@@ -1310,13 +1319,24 @@ class QGridLayout(QLayout):
 
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. A widget it is for, or a layout that it is, becomes one of the
+      parent of this layout, as with 'addWidget' and 'addLayout'.
+
+    Raises
+    ------
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QGridLayout::addItem(QLayoutItem *a0)
     ritual = 'ritual_ZN11QGridLayout7addItemEP11QLayoutItem'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QGridLayout7addItemEP11QLayoutItem'
-    self.uglySide.call(ritual, self._addressOf(item, 'QLayoutItem'))
+    self.uglySide.call(ritual, self._newItem(item))
 
   @overload(int)
   def getItemPosition(self, idx: int) -> Tuple[int, int, int, int]:

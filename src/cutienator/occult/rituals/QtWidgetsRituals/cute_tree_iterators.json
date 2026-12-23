@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: what an iterator over a tree that a",
+    "program keeps knows of the tree. See cute_tree_iterators.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_iterator_watch": ["nothing", "address", "address"],
+    "ritual_cute_iterator_copy": ["address", "address"],
+    "ritual_cute_iterator_was_reset": ["bool", "address"],
+    "ritual_cute_iterator_remove": ["nothing", "address"]
+  }
+}

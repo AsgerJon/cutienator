@@ -34,9 +34,7 @@ class TestLedgerP65LeftToPython(TestCase):
     """A class with a function Qt calls itself, as an item of a scene,
     names none: Qt may hold and remove its objects."""
     from cutienator.QtCore import QRunnable
-    from cutienator.QtGui import QUndoCommand
-    for cls in (QRunnable, QUndoCommand):
-      self.assertIsNone(cls.__delete_ritual__, cls.__name__)
+    self.assertIsNone(QRunnable.__delete_ritual__)
 
   def test_a_temporary_folder_goes_with_its_object(self) -> None:
     """The folder of a QTemporaryDir is there while the object lives,

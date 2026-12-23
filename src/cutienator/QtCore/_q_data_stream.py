@@ -11,7 +11,8 @@ QDataStream binding of the Qt C++
 #  '__rshift__', '_findStreamed', '_loadInto', written by hand on 2026-12-17,
 #  and 'readRawData', written by hand on 2026-12-18, and '__rshift__',
 #  written by hand on 2026-12-22, and 'readRawData', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and '__lshift__', '__rshift__', '_halfToStream', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes

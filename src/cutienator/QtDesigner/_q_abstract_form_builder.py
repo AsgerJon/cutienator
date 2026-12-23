@@ -287,7 +287,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     #      QAbstractFormBuilder::propertyMap(const QList<DomProperty *>
     #      &properties)
     items = QAbstractFormBuilder._checkProperties('propertyMap', properties)
-    addresses = [CuteMixin._lentAddressOf(item) for item in items]
+    addresses = [
+        CuteMixin._lentAddressOf(item, 'DomProperty') for item in items]
     byAddress = dict(zip(addresses, items))
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     prefix = 'ritual_cute_q_abstract_form_builder_'
@@ -3122,7 +3123,7 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     'ritual_cute_q_abstract_form_builder_property_list_delete'.
     """
     items = cls._checkProperties(function, properties)
-    addresses = [cls._lentAddressOf(item) for item in items]
+    addresses = [cls._lentAddressOf(item, 'DomProperty') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     return Rituals.callFrom(
         'QtDesigner',

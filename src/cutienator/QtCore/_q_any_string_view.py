@@ -1059,7 +1059,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     #  The ritual takes the addresses of the views of the arguments, as an
     #  array, and their count. 'views' holds the views, and each view what
     #  it reads, until the ritual has run.
-    addresses = [CuteMixin._valueOf(view) for view in views[1:]]
+    addresses = [
+        CuteMixin._valueOf(view, 'QAnyStringView') for view in views[1:]]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     return Rituals.callFrom(
         'QtCore', 'ritual_cute_any_string_view_arg',
@@ -1352,7 +1353,7 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
       if isinstance(ch, QChar):
         #  The C++ object is the letter: a QChar holds one number of two
         #  bytes and nothing else.
-        keeper, address = ch, CuteMixin._valueOf(ch)
+        keeper, address = ch, CuteMixin._valueOf(ch, 'QChar')
       else:
         keeper = int(ch).to_bytes(2, sys.byteorder)
         address = CuteMixin._memoryOf(keeper)[0]
@@ -1365,7 +1366,7 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
       return view
     if isinstance(ch, QLatin1Char):
       #  A QLatin1Char holds one byte and nothing else.
-      letter = ctypes.string_at(CuteMixin._valueOf(ch), 1)
+      letter = ctypes.string_at(CuteMixin._valueOf(ch, 'QLatin1Char'), 1)
     elif isinstance(ch, quint8):
       letter = int(ch).to_bytes(1, sys.byteorder)
     else:

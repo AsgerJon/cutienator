@@ -240,6 +240,9 @@ public:
       bool cuteGiven = cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
+    //  By hand on 2026-12-23 (the ledger's P230): with no OpenGL Qt left the
+    //  graph half made, and each of these reads what is not there.
+    if (!hasContext()) return QWindow::event(event);
     return QAbstract3DGraph::event(event);
   }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -263,7 +266,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
-    QAbstract3DGraph::exposeEvent(event);
+    if (hasContext()) QAbstract3DGraph::exposeEvent(event);
   }
 
   //  void QAbstract3DGraph::mouseDoubleClickEvent(QMouseEvent *event)
@@ -274,7 +277,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
-    QAbstract3DGraph::mouseDoubleClickEvent(event);
+    if (hasContext()) QAbstract3DGraph::mouseDoubleClickEvent(event);
   }
 
   //  void QAbstract3DGraph::touchEvent(QTouchEvent *event)
@@ -285,7 +288,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
-    QAbstract3DGraph::touchEvent(event);
+    if (hasContext()) QAbstract3DGraph::touchEvent(event);
   }
 
   //  void QAbstract3DGraph::mousePressEvent(QMouseEvent *event)
@@ -296,7 +299,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
-    QAbstract3DGraph::mousePressEvent(event);
+    if (hasContext()) QAbstract3DGraph::mousePressEvent(event);
   }
 
   //  void QAbstract3DGraph::mouseReleaseEvent(QMouseEvent *event)
@@ -307,7 +310,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
-    QAbstract3DGraph::mouseReleaseEvent(event);
+    if (hasContext()) QAbstract3DGraph::mouseReleaseEvent(event);
   }
 
   //  void QAbstract3DGraph::mouseMoveEvent(QMouseEvent *event)
@@ -318,7 +321,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
-    QAbstract3DGraph::mouseMoveEvent(event);
+    if (hasContext()) QAbstract3DGraph::mouseMoveEvent(event);
   }
 
 #if QT_CONFIG(wheelevent)
@@ -330,7 +333,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
-    QAbstract3DGraph::wheelEvent(event);
+    if (hasContext()) QAbstract3DGraph::wheelEvent(event);
   }
 #endif  // QT_CONFIG(wheelevent)
 

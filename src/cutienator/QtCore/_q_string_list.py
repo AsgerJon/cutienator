@@ -157,10 +157,16 @@ class QStringList(QList):
   def sort(
       self,
       cs: Qt.CaseSensitivity = Qt.CaseSensitivity.CaseSensitive,
+      *,
+      key: Any = None,
+      reverse: bool = False,
   ) -> None:
     """Puts the texts in the order of their letters, as Qt's 'void
-    QStringList::sort(Qt::CaseSensitivity cs = Qt::CaseSensitive)'."""
+    QStringList::sort(Qt::CaseSensitivity cs = Qt::CaseSensitive)'; with
+    'key' or 'reverse' as a list of Python does, see 'QList.sort'."""
     from . import QString
+    if key is not None or reverse:
+      return QList.sort(self, key=key, reverse=reverse)
     self[:] = sorted(self, key=cmp_to_key(
         lambda one, other: QString.compare(one, other, cs)))
 

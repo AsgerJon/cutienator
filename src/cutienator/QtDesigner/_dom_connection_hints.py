@@ -159,7 +159,8 @@ class DomConnectionHints(CuteMixin, metaclass=MetaCute):
     """
     from . import DomConnectionHint
     items = domCheckList(self, a, DomConnectionHint, 'setElementHint')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [
+        self._addressOf(item, 'DomConnectionHint') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_connection_hints_setElementHint',

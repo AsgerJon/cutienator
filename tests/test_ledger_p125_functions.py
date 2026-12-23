@@ -114,8 +114,9 @@ class TestLedgerP125Functions(BaseTest):
     #  'qmlRegisterAnonymousType' (P130); the five markers of a text to be
     #  translated later, 'QT_TR_NOOP' and its likes (P204);
     #  'qmlRegisterUncreatableMetaObject' (P210); the six other markers
-    #  (P216).
-    self.assertEqual(count, 119 + 28 + 3 + 1 + 1 + 5 + 1 + 6)
+    #  (P216); 'qRegisterResourceData', with whose file the other half,
+    #  'qUnregisterResourceData', is written (P230).
+    self.assertEqual(count, 119 + 28 + 3 + 1 + 1 + 5 + 1 + 6 + 1)
 
   def test_each_ritual_is_used(self) -> None:
     """The ritual files and their sigil files name the same rituals, and the

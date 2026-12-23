@@ -131,6 +131,8 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
       held = QSSGRenderExtension.__held_by_qt__.pop(address, None)
       if held is None:
         return
+      #  Of an object of the program with several halves, that of Qt here.
+      held = held._halfOn(QSSGRenderExtension)
       held.__item_watch__.detach()
       item = held.__scene_item__()
       if item is not None:
@@ -405,7 +407,7 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
     """
     data.__members_read__ = []
     try:
-      return getattr(self, name)(data)
+      return getattr(self._frontSide(), name)(data)
     finally:
       data._endLoan("Qt lent it to '%s' for that call alone" % name)
 
@@ -433,13 +435,14 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
       The member has no name: Qt would leave the extension out without a
       word, or go on with a place in a list that is not there.
     """
-    given = getattr(self, name)()
+    front = self._frontSide()
+    given = getattr(front, name)()
     if isinstance(given, kind) and kind.isNameless(given):
       infoSpec = """'%s' of '%s' gave %s, and Qt has no such member. It gives
       one of these: %s."""
       names = ', '.join(
           "'%s.%s'" % (kind.__name__, one.name) for one in kind)
-      info = infoSpec % (name, type(self).__name__, given, names)
+      info = infoSpec % (name, type(front).__name__, given, names)
       raise ValueError(' '.join(info.split()))
     return given
 
@@ -482,8 +485,9 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
     address = ugly.getAddress()
     self.__scene_item__ = weakref.ref(item)
     ugly.call('ritual_cute_render_extension_given')
-    QSSGRenderExtension.__held_by_qt__[address] = self
-    vars(item).setdefault('__held_extensions__', dict())[address] = self
+    front = self._frontSide()
+    QSSGRenderExtension.__held_by_qt__[address] = front
+    vars(item).setdefault('__held_extensions__', dict())[address] = front
     self.__item_watch__ = weakref.finalize(
         item, QSSGRenderExtension._itemGone, address, ugly)
     self.__item_watch__.atexit = False

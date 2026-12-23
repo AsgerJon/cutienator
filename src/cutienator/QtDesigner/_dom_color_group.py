@@ -159,7 +159,7 @@ class DomColorGroup(CuteMixin, metaclass=MetaCute):
     """
     from . import DomColorRole
     items = domCheckList(self, a, DomColorRole, 'setElementColorRole')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomColorRole') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_color_group_setElementColorRole',
@@ -214,7 +214,7 @@ class DomColorGroup(CuteMixin, metaclass=MetaCute):
     """
     from . import DomColor
     items = domCheckList(self, a, DomColor, 'setElementColor')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomColor') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_color_group_setElementColor',

@@ -305,7 +305,7 @@ class DomLayout(CuteMixin, metaclass=MetaCute):
     """
     from . import DomProperty
     items = domCheckList(self, a, DomProperty, 'setElementProperty')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomProperty') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_layout_setElementProperty',
@@ -361,7 +361,7 @@ class DomLayout(CuteMixin, metaclass=MetaCute):
     """
     from . import DomProperty
     items = domCheckList(self, a, DomProperty, 'setElementAttribute')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomProperty') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_layout_setElementAttribute',
@@ -416,7 +416,7 @@ class DomLayout(CuteMixin, metaclass=MetaCute):
     """
     from . import DomLayoutItem
     items = domCheckList(self, a, DomLayoutItem, 'setElementItem')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomLayoutItem') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_layout_setElementItem',

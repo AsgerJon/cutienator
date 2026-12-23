@@ -177,7 +177,7 @@ class DomButtonGroup(CuteMixin, metaclass=MetaCute):
     """
     from . import DomProperty
     items = domCheckList(self, a, DomProperty, 'setElementProperty')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomProperty') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_button_group_setElementProperty',
@@ -233,7 +233,7 @@ class DomButtonGroup(CuteMixin, metaclass=MetaCute):
     """
     from . import DomProperty
     items = domCheckList(self, a, DomProperty, 'setElementAttribute')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomProperty') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_button_group_setElementAttribute',

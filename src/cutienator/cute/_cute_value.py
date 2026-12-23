@@ -6,6 +6,7 @@ from __future__ import annotations
 import ctypes
 import itertools
 import sys
+import warnings
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import TypeException
@@ -84,6 +85,7 @@ class CuteValue:
   __python_keys__ = itertools.count(1)
   __python_type__: Optional[int] = None
   __python_drop__: Any = None
+  __python_equals__: Any = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,7 +154,30 @@ class CuteValue:
               lambda value: kind({CuteValue._keyOf(key):
                                   CuteValue._insideOf(each)
                                   for key, each in value.items()}))
+    if CuteValue.isOfPython(hint):
+      return ('QVariant', QVariant, CuteValue.fromVariant,
+              CuteValue._pythonVariant)
     return None
+
+  @staticmethod
+  def isOfPython(hint: Any) -> bool:
+    """
+    Says whether a type is a class of Python that Qt knows nothing of, as a
+    dataclass of the program, 'pathlib.Path' or 'numpy.ndarray'. A signal,
+    slot or property names one, 'Signal(Task)', and hands its objects over as
+    'object' does, each as itself, or None. Written by hand on 2026-12-23
+    (the ledger's P230).
+    """
+    import typing
+    from ._cute_flags import CuteFlags
+    from ._cute_mixin import CuteMixin
+    from ._cute_num import CuteNum
+    from ._cute_number import CuteNumber
+    if not isinstance(hint, type) or hint in (
+        object, bool, int, float, str, type(None), typing.Any):
+      return False
+    return getattr(hint, '__qt_class__', None) is None and not issubclass(
+        hint, (CuteMixin, CuteNum, CuteFlags, CuteNumber))
 
   @staticmethod
   def fits(value: Any, hint: Any) -> bool:
@@ -169,6 +194,8 @@ class CuteValue:
     if origin is float and isinstance(value, int) and not isinstance(
         value, bool):
       return True
+    if value is None and CuteValue.isOfPython(origin):
+      return CuteValue.findKind(origin)[0] == 'QVariant'
     if not isinstance(origin, type) or not isinstance(value, origin):
       return False
     if origin is list and len(inside) == 1 and isinstance(
@@ -314,6 +341,13 @@ class CuteValue:
     Rituals.callFrom(
         'QtCore', 'ritual_cute_set_python_drop',
         ctypes.cast(drop, ctypes.c_void_p).value)
+    equalsType = ctypes.CFUNCTYPE(
+        ctypes.c_bool, ctypes.c_longlong, ctypes.c_longlong)
+    equals = equalsType(CuteValue._equalPython)
+    CuteValue.__python_equals__ = equals
+    Rituals.callFrom(
+        'QtCore', 'ritual_cute_set_python_equals',
+        ctypes.cast(equals, ctypes.c_void_p).value)
     CuteValue.__python_type__ = Rituals.callFrom(
         'QtCore', 'ritual_cute_python_type')
 
@@ -322,6 +356,42 @@ class CuteValue:
     """Lets go of the object of Python the last copy of a QVariant of
     'CutePythonObject' held, as C++ removes that copy."""
     CuteValue.__python_objects__.pop(key, None)
+
+  @staticmethod
+  def _equalPython(key: int, other: int) -> bool:
+    """
+    Says whether two QVariants of 'CutePythonObject' hold equal objects of
+    Python, or one and the same, as Python's own list asks: Qt compares them
+    for 'combo.findData(node)', 'model.match' and a data set anew. Two that
+    '==' says neither yes nor no of, as two arrays of numpy, are not equal,
+    nor are two it raises for, of which Python is warned: a data set anew
+    was never compared before. Written by hand on 2026-12-23 (the ledger's
+    P228).
+    """
+    try:
+      held = CuteValue.__python_objects__
+      if key not in held or other not in held:
+        return False
+      one, another = held[key], held[other]
+      if one is another:
+        return True
+      try:
+        found = one == another
+      except Exception as exception:
+        infoSpec = """Qt compared a '%s' and a '%s' of the program, and '=='
+        raised %s: %s. They are taken for different."""
+        info = infoSpec % (
+            type(one).__name__, type(another).__name__,
+            type(exception).__name__, exception)
+        warnings.warn(' '.join(info.split()), RuntimeWarning, stacklevel=2)
+        return False
+      try:
+        return bool(found)
+      except Exception:
+        return False
+    except BaseException as exception:
+      Rituals.keepException(exception)
+      return False
 
   @staticmethod
   def _pythonIn(variant: Any) -> Any:
@@ -445,8 +515,9 @@ class CuteValue:
           'QtCore', 'ritual_cute_variant_of', QVariant.__qobject_star__,
           ctypes.addressof(held))
       return QVariant._cuteOwning(address)
+    from ._signal import Signal
     qtClass = getattr(type(value), '__qt_class__', None)
-    if isinstance(qtClass, str):
+    if isinstance(qtClass, str) and not Signal._isByAddress(type(value)):
       #  The address first: making the C++ object opens the target file
       #  of its part, and so Qt's library of it, which tells Qt the
       #  names of its types ('QColor' is unknown until QtGui is open).
@@ -470,6 +541,30 @@ class CuteValue:
     infoSpec = """Qt has no QVariant of %r, a '%s'."""
     info = infoSpec % (value, type(value).__name__)
     raise TypeError(' '.join(info.split()))
+
+  @staticmethod
+  def carryInside(value: Any) -> Any:
+    """
+    Gives the QList[QVariant] or the QMap[str, QVariant] a signal of a
+    program hands over for a list, a tuple or a dict: what Qt has no QVariant
+    of, as an object of the program or an item, goes in it as it is; see
+    'carryOf'. Where Qt or QML reads the list itself it is refused, by
+    'findKind'. Written by hand on 2026-12-23 (the ledger's P227).
+    """
+    from ..QtCore import QList, QMap, QVariant
+
+    def carried(each: Any) -> Any:
+      """One of them."""
+      try:
+        return CuteValue._insideOf(each)
+      except TypeError:
+        return CuteValue.carryOf(each)
+
+    if isinstance(value, dict):
+      return QMap[str, QVariant]({
+          CuteValue._keyOf(key): carried(each)
+          for key, each in value.items()})
+    return QList[QVariant]([carried(each) for each in value])
 
   @staticmethod
   def plainOf(value: Any) -> Any:

@@ -180,6 +180,9 @@
       "address", "address"
     ],
     "ritual_ZNK18QStandardItemModel9mimeTypesEv": ["address", "address"],
+    "ritual_cute_standard_item_model_mime_fails": [
+      "bool", "address", "address"
+    ],
     "ritual_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelIndexE": [
       "address", "address", "address"
     ],

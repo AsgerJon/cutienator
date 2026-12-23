@@ -164,7 +164,8 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
     """
     from . import DomPropertyToolTip
     items = domCheckList(self, a, DomPropertyToolTip, 'setElementTooltip')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [
+        self._addressOf(item, 'DomPropertyToolTip') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_property_specifications_setElementTooltip',
@@ -232,7 +233,9 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
         a,
         DomStringPropertySpecification,
         'setElementStringpropertyspecification')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [
+        self._addressOf(item, 'DomStringPropertySpecification')
+        for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_property_specifications_'

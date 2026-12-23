@@ -40,6 +40,15 @@ typedef void (*CuteQListWidgetItemCall4)(const void *, QDataStream *, int *);
 typedef bool (*CuteQListWidgetItemCallLess)(const void *, const void *, int *);
 //  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
 void cuteEndOfQtWidgets(const void *object);
+//  By hand on 2026-12-23 (the ledger's P227); see cute_item_order.cpp.
+#include <functional>
+#include <typeinfo>
+bool cuteOrderKept();
+void cuteOrderForget();
+void cuteOrderEnter();
+void cuteOrderLeave();
+bool cuteOrderOf(
+    const void *mine, const void *other, const std::function<bool()> &ask);
 class CuteQListWidgetItem : public QListWidgetItem {
 public:
   using QListWidgetItem::QListWidgetItem;
@@ -93,6 +102,18 @@ public:
   //  bool QListWidgetItem::operator<(const QListWidgetItem &other) const, by
   //  hand on 2026-12-23 (the ledger's P225): the '__lt__' of the program.
   bool operator<(const QListWidgetItem &other) const override {
+    //  The same question gets the same answer while a sort runs, where Python
+    //  is asked, for the order or for the data. By hand on 2026-12-23 (the
+    //  ledger's P227).
+    if (!taken[5] && !taken[1] && !cuteOrderKept() && !(
+            typeid(other) == typeid(CuteQListWidgetItem) &&
+            static_cast<const CuteQListWidgetItem &>(other).taken[1]))
+      return QListWidgetItem::operator<(other);
+    return cuteOrderOf(this, &other, [&] { return cuteLess(other); });
+  }
+
+  //  What the program answers, or Qt.
+  bool cuteLess(const QListWidgetItem &other) const {
     if (taken[5]) {
       int cuteHandled = 0;
       auto cuteCall = reinterpret_cast<CuteQListWidgetItemCallLess>(taken[5]);
@@ -121,9 +142,13 @@ public:
   //  QVariant QListWidgetItem::data(int role) const
   QVariant data(int role) const override {
     if (taken[1]) {
+      //  Qt's own 'operator<' of another item may ask this, in the middle of
+      //  a sort. By hand on 2026-12-23 (the ledger's P227).
+      cuteOrderEnter();
       int handled = 0;
       CuteQListWidgetItemCall1 call = reinterpret_cast<CuteQListWidgetItemCall1>(taken[1]);
       const QVariant * given = call(this, role, &handled);
+      cuteOrderLeave();
       if (handled && given) return *given;
     }
     return QListWidgetItem::data(role);
@@ -133,6 +158,8 @@ public:
 #if QT_CONFIG(listwidget)
   //  void QListWidgetItem::setData(int role, const QVariant &value)
   void setData(int role, const QVariant &value) override {
+    //  By hand on 2026-12-23 (the ledger's P227): another order from here on.
+    cuteOrderForget();
     if (taken[2]) {
       int handled = 0;
       CuteQListWidgetItemCall2 call = reinterpret_cast<CuteQListWidgetItemCall2>(taken[2]);

@@ -15,7 +15,8 @@ QMetaObject binding of the Qt C++
 #  'newInstance', written by hand on 2026-12-17, and '__holds_no_class__',
 #  '__init__', '_getUglySide', written by hand on 2026-12-22, and
 #  'staticMetaObject', '_keptForGood', '__kept_for_good__', written by hand
-#  on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-22, and 'connectSlotsByName', 'staticMetaObject', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1181,8 +1182,14 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
 
     o : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. The slots of a class of a program, '@Slot(int) def
+      on_box_valueChanged', are looked for by 'Signal.connectByName', which
+      compares the types as Python has them.
     """
+    from ..cute import Signal
+    if o is not None and '__qt_class__' not in vars(type(o)) and (
+        Signal.connectByName(o)):
+      return
     #  void QMetaObject::connectSlotsByName(QObject *o)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaObject18connectSlotsByNameEP7QObject',
@@ -3134,7 +3141,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     from ..cute import Signal
     from . import QObject
     if issubclass(cls, QObject):
-      if '__qt_class__' not in vars(cls) and Signal._hasEntries(cls):
+      if '__qt_class__' not in vars(cls):
         return QMetaObject._keptForGood(Signal._findClassList(cls)[0])
       return QMetaObject._keptForGood(Signal._findQtMethodList(cls))
     qtName = vars(cls).get('__qt_class__', None)

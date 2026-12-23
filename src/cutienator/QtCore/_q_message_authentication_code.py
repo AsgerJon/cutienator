@@ -530,7 +530,8 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     place, holder, size = QMessageAuthenticationCode._findMacBuffer(buffer)
     #  The ritual takes the addresses of the views, as an array, and their
     #  count. 'items' holds the views until it has run.
-    addresses = [CuteMixin._valueOf(item) for item in items]
+    addresses = [
+        CuteMixin._valueOf(item, 'QByteArrayView') for item in items]
     array = (ctypes.c_void_p * len(items))(*addresses)
     #  QByteArrayView QMessageAuthenticationCode::hashInto(QSpan<std::byte>
     #      buffer, QSpan<const QByteArrayView> message, QByteArrayView key,

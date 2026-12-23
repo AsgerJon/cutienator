@@ -276,7 +276,7 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
     #  Qt's reference to a pointer is the address of a pointer Python
     #  holds for the call, and reads afterwards. The QChar stays where
     #  it is, and whose it is.
-    cell = ctypes.c_void_p(CuteMixin._valueOf(out))
+    cell = ctypes.c_void_p(CuteMixin._valueOf(out, 'QChar'))
     #  static void QAbstractConcatenable::convertFromAscii(char a, QChar
     #      *&out)
     Rituals.callFrom(
@@ -337,7 +337,7 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
       in_ = QByteArrayView.fromArray(in_)
     #  Qt's reference to a pointer is the address of a pointer Python
     #  holds for the call, and reads afterwards.
-    cell = ctypes.c_void_p(CuteMixin._valueOf(out))
+    cell = ctypes.c_void_p(CuteMixin._valueOf(out, 'QChar'))
     #  static void QAbstractConcatenable::convertFromUtf8(QByteArrayView
     #      in, QChar *&out)
     Rituals.callFrom(

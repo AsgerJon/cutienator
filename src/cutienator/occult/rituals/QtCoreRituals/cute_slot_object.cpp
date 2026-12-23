@@ -623,8 +623,23 @@ struct CutePythonKey {
   }
 };
 
+//  Two are equal where they share the number, or where Python says so of
+//  the objects of both; see 'CuteValue._equalPython' (2026-12-23, the
+//  ledger's P228).
+using CutePythonEquals = bool (*)(long long, long long);
+static std::atomic<CutePythonEquals> cutePythonEquals{nullptr};
+
 struct CutePythonObject {
   std::shared_ptr<CutePythonKey> held;
+
+  friend bool operator==(const CutePythonObject &one,
+                         const CutePythonObject &other) {
+    if (one.held == other.held)
+      return true;
+    const CutePythonEquals equals = cutePythonEquals.load();
+    return equals != nullptr && one.held && other.held &&
+           equals(one.held->key, other.held->key);
+  }
 };
 
 Q_DECLARE_METATYPE(CutePythonObject)
@@ -634,6 +649,13 @@ Q_DECLARE_METATYPE(CutePythonObject)
 extern "C" Q_DECL_EXPORT
 void ritual_cute_set_python_drop(void *drop) {
   cutePythonDrop.store(reinterpret_cast<CutePythonDrop>(drop));
+}
+
+//  Sets the function that compares the objects of Python of two numbers;
+//  none at Python's end.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_set_python_equals(void *equals) {
+  cutePythonEquals.store(reinterpret_cast<CutePythonEquals>(equals));
 }
 
 //  Gives a new QVariant of 'CutePythonObject' holding the number 'key'.

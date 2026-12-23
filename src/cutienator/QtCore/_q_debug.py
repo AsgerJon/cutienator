@@ -12,8 +12,8 @@ QDebug binding of the Qt C++
 #  'maybeQuote', '__doc__', written by hand on 2026-12-12, and 'swap' and
 #  '__init__', its forms taking a QDebug and a QIODevice, on 2026-12-15, and
 #  '__lshift__', 'toString', written by hand on 2026-12-17, and 'maybeQuote',
-#  written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-22, and '_needModels', '_streamBy', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -702,7 +702,7 @@ class QDebug(QIODeviceBase):
     erased = [QDebug._findErased(each) for each in t]
     count = len(erased)
     types = (ctypes.c_void_p * count)(
-        *[QDebug._valueOf(each[1]) for each in erased])
+        *[QDebug._valueOf(each[1], 'QMetaType') for each in erased])
     objects = (ctypes.c_void_p * count)(*[each[2] for each in erased])
     #  QDebug &QDebug::operator<<<Ts...>(const std::tuple<Ts...> &t)
     self.uglySide.call(
@@ -1216,8 +1216,9 @@ class QDebug(QIODeviceBase):
   @staticmethod
   def _needModels(value: Any) -> None:
     """Looks at each QModelIndex in a value, itself or in a list, a dict or a
-    QVariant: Qt writes the class of its model, and would read through nothing
-    where that is gone. Written by hand on 2026-12-23 (the ledger's P225).
+    QVariant: Qt writes the class of its model, and would read through
+    nothing where that is gone. Written by hand on 2026-12-23 (the ledger's
+    P225).
 
     Raises
     ------

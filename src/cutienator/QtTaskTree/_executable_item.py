@@ -909,7 +909,8 @@ class ExecutableItem(QtTaskTree.GroupItem):
             'postCancelRecipe[%d]' % index, item, QtTaskTree.GroupItem)
     #  The ritual takes the addresses of the items, as an array, and their
     #  count. 'items' holds the items until it has run.
-    addresses = [self._valueOf(item) for item in items]
+    addresses = [
+        self._valueOf(item, 'QtTaskTree::GroupItem') for item in items]
     array = (ctypes.c_void_p * len(items))(*addresses)
     address = ExecutableItem._keepForQt(
         'ritual_cute_with_cancel', connect, None,

@@ -255,6 +255,14 @@ class Rituals:
   #  Whether the exception kept is raised as Python ends, when Python
   #  never came back from a ritual to raise it; see 'keepException'.
   __kept_at_exit__ = False
+  #  What C++ is asked to forget the answers of the program to 'operator<'
+  #  by, under the number of each thread in which it remembers some, one
+  #  function for each part; see 'forgetOrders'.
+  __kept_orders__ = dict()  # type: Dict[int, List[Any]]
+  #  The parts with items Qt sorts, and the function each was handed to tell
+  #  that it remembers one; see 'startOrders'.
+  __order_parts__ = ('QtGui', 'QtWidgets')
+  __order_calls__ = dict()  # type: Dict[str, Any]
   #  The code a 'weakref.finalize' runs as it calls back, and that of
   #  each function Python's collector calls back; see 'noteFinalizer'. A
   #  ritual one of them calls, as a delete ritual, does not raise the
@@ -2298,6 +2306,8 @@ class Rituals:
         'QtCore', 'ritual_cute_application_there', ()) < need:
       raise AppGuard.createRefusal(ritualName, need)
     ritual = getattr(opened, ritualName)
+    if cls.__kept_orders__:
+      cls.forgetOrders()
     try:
       if 'text' in sigil:
         return cls._callWithText(ritual, sigil, args)
@@ -2307,6 +2317,59 @@ class Rituals:
       #  may have raised. Python is back here now, so here it is raised,
       #  unless a finalizer called this ritual.
       cls._raiseKept()
+
+  @classmethod
+  def startOrders(cls, partName: str) -> None:
+    """
+    Hands the target file of a part the function to tell that an '__lt__' of
+    the program, or a 'data', was asked while Qt sorts, and that the answer
+    is remembered: the same question gets the same answer as long as the sort
+    runs, or it reads past its list. See 'forgetOrders' and
+    'cute_item_order.cpp'. Written by hand on 2026-12-23 (the ledger's P227).
+
+    Parameters
+    ----------
+
+    partName : str
+      One of the parts in '__order_parts__'; nothing is done for another.
+    """
+    if partName not in cls.__order_parts__:
+      return
+    if partName in cls.__order_calls__:
+      return
+    forget = getattr(cls.getOpened(partName), 'ritual_cute_forget_order')
+
+    def told() -> None:
+      """Notes in which thread C++ is asked to forget."""
+      here = threading.get_ident()
+      cls.__kept_orders__.setdefault(here, []).append(forget)
+
+    call = ctypes.CFUNCTYPE(None)(told)
+    cls.__order_calls__[partName] = call
+    cls.callFrom(partName, 'ritual_cute_tell_order',
+                 ctypes.cast(call, ctypes.c_void_p).value)
+
+  @classmethod
+  def stopOrders(cls) -> None:
+    """Python ends: takes the functions of 'startOrders' back from C++."""
+    for partName in cls.__order_calls__:
+      cls.callFrom(partName, 'ritual_cute_tell_order', None)
+
+  @classmethod
+  def forgetOrders(cls) -> None:
+    """
+    Has C++ forget what the program answered while Qt sorted: something may
+    have changed the order since, and the next sort asks anew. Called where
+    '__kept_orders__' holds something, before each ritual and once Qt has
+    called a function of the program. Inside of an '__lt__' C++ keeps the
+    answers of the sort that runs, and is asked again later. Written by hand
+    on 2026-12-23 (the ledger's P227).
+    """
+    here = threading.get_ident()
+    waiting = [forget for forget in cls.__kept_orders__.pop(here, ())
+               if not forget()]
+    if waiting:
+      cls.__kept_orders__.setdefault(here, []).extend(waiting)
 
   @classmethod
   def _checkNumbers(

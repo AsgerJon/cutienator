@@ -26,6 +26,7 @@ from worktoy.waitaminute.dispatch import DispatchException
 from ..occult import HalfAddress, Rituals, Ugly
 from ._bytes_like import BytesLike
 from ._cute_flags import CuteFlags
+from ._cute_halves import CuteHalves
 from ._cute_join import CuteJoin
 from ._cute_num import CuteNum
 from ._cute_space import CuteSpace
@@ -35,6 +36,11 @@ from ._signal import Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Any, Callable, Dict, Iterable, List, Tuple
+
+
+#  For each thread, the cute objects whose C++ objects are being made, each
+#  with its Ugly; see 'CuteMixin._makingNow'.
+MAKING = threading.local()
 
 
 class CuteMixin(BaseObject):
@@ -244,7 +250,28 @@ class CuteMixin(BaseObject):
     was handed once the ritual has run. So Python goes on owning its
     C++ object, and no None is taken: there is no such thing as no
     value. A class of Qt is named as for '_addressOf'.
+
+    One that says so in '__looks_at_value__', as a QModelIndex, whose model
+    Qt may read, looks first whether Qt can be handed it, by
+    '_lookBeforeHanding'; '_bareValueOf' does without.
     """
+    if cuteSide.__half_classes__:
+      side = None if qtClass is None else cuteSide._halfAs(qtClass)
+      if side is not None and side.__looks_at_value__:
+        side._lookBeforeHanding()
+    elif cuteSide.__looks_at_value__:
+      cuteSide._lookBeforeHanding()
+    found = CuteMixin._bareValueOf(cuteSide, qtClass)
+    if type(found) is HalfAddress:
+      #  Which half is meant shows as the ritual is run; so looks that then.
+      found.__looks_at_value__ = True
+    return found
+
+  @staticmethod
+  def _bareValueOf(cuteSide: Any, qtClass: Optional[str] = None) -> int:
+    """Gives what a ritual takes in the place of a value, as '_valueOf',
+    where Qt reads nothing but the object itself, as to compare or to copy
+    it."""
     if qtClass is not None:
       return cuteSide._addressAs(qtClass)
     if cuteSide.__half_classes__:
@@ -2504,6 +2531,10 @@ class CuteMixin(BaseObject):
       #  Kept for its thread alone, under the number of the thread, also
       #  a thread Qt started itself; see 'Rituals.keepGiven'.
       Rituals.keepGiven(given)
+      if qtClass is None:
+        #  A list or a map, which C++ names in several ways: that of an
+        #  object with several halves is the half of the class found above.
+        return int(CuteMixin._valueOf(given._halfOn(wanted)))
       return CuteMixin._valueOf(given, qtClass)
     return CuteMixin._giveAddress(given, qtClass)
 
@@ -2686,6 +2717,12 @@ class CuteMixin(BaseObject):
   #  its address: '_addressOf' and its like call '_lookBeforeHanding' then.
   #  An event says so until it was looked at.
   __looks_first__: bool = False
+  #  The functions of C made for the classes of a program that are no
+  #  QObjects, by the class of Qt, the name of the class and the function;
+  #  see '_getTakenCall'.
+  __lasting_calls__: Dict[Tuple[Any, ...], Any] = dict()
+  #  The same for '_valueOf', before Qt is handed the object as a value.
+  __looks_at_value__: bool = False
   #  The classes of which an object only views memory of others: a copy of
   #  one views the same memory, which C++ lets go of after the call it was
   #  lent for. See '_standAlone'.
@@ -3115,7 +3152,7 @@ class CuteMixin(BaseObject):
       #  Qt in its classes, and is none of Qt.
       order, generated = type(front).__mro__, type(self)
       return (*(one for one in order[:order.index(generated)]
-                if '__qt_class__' not in one.__dict__),), generated
+                if not CuteHalves.isOurs(one)),), generated
     order = self._mainOrder()
     for place, cuteClass in enumerate(order):
       if '__qt_class__' in cuteClass.__dict__:
@@ -3440,9 +3477,12 @@ class CuteMixin(BaseObject):
     handedBefore = handedKeepers.get(here, None)
     keepers[here], handedKeepers[here] = borrowed, handed
     placed = self.__placed_at__ is not None
+    making = vars(MAKING).setdefault('sides', [])
+    making.append((self, ugly))
     try:
       address = self._placeUglySide() if placed else creationCall()
     finally:
+      making.pop()
       Rituals.keepBytesIn(before)
       if borrowedBefore is None:
         del keepers[here], handedKeepers[here]
@@ -3456,7 +3496,8 @@ class CuteMixin(BaseObject):
     if self.__half_classes__:
       #  Of which half it is has to be said wherever it is used.
       address = HalfAddress.of(self, None, address)
-    ugly.setAddress(address)
+    if ugly.__cpp_address__ is None:
+      ugly.setAddress(address)
     #  A QObject is removed by Qt alone, by 'deleteLater' or its parent;
     #  see 'Ugly.letGo'. A destructor ritual it has from a base that is
     #  no QObject, as 'QIODeviceBase' of every QIODevice, would remove
@@ -3477,7 +3518,8 @@ class CuteMixin(BaseObject):
           self._readDevice(ugly, other)
     taken = []  # type: List[Any]
     if self.__watched_by_qt__:
-      ugly.watch()
+      if not ugly.isWatched():
+        ugly.watch()
       #  A child does not keep its parent, which Python may hold alone.
       #  What else it was handed is settled once it can hold that.
       for other in Ugly.takeHanded(*handed):
@@ -3793,6 +3835,13 @@ class CuteMixin(BaseObject):
     Gives the function of C that C++ calls in the place of one function
     of Qt this class of a program wrote anew, making it at the first
     asking and keeping it on the class; see '_createTakenCall'.
+
+    An object that is no QObject, as an item, may live on in Qt's hands after
+    its cute object and its very class, as one written inside a function, and
+    C++ calls the function still. So it is never let go of there, and it is
+    one for every class of the name on the class of Qt: it finds the object
+    by its address, and holds no class of the program nor what that closes
+    over. By hand on 2026-12-23 (the ledger's P227).
     """
     kept = cls.__dict__.get('__taken_calls__', None)
     if kept is None:
@@ -3801,8 +3850,16 @@ class CuteMixin(BaseObject):
     try:
       return kept[key]
     except KeyError:
-      kept[key] = cls._createTakenCall(name, gives, takes, key)
-      return kept[key]
+      if cls.__watched_by_qt__:
+        kept[key] = cls._createTakenCall(name, gives, takes, key)
+        return kept[key]
+    qtClass, lasting = cls._mainClass(), CuteMixin.__lasting_calls__
+    place = qtClass, cls.__name__, key
+    if place not in lasting:
+      lasting[place] = qtClass._createTakenCall(
+          name, gives, takes, key, cls.__name__)
+    kept[key] = lasting[place]
+    return kept[key]
 
   @classmethod
   def _createTakenCall(
@@ -3811,6 +3868,7 @@ class CuteMixin(BaseObject):
       gives: Tuple[str, str, str],
       takes: Tuple[Tuple[str, str, str], ...],
       key: Optional[str] = None,
+      className: Optional[str] = None,
   ) -> Any:
     """
     Makes the function C++ calls in the place of one function of Qt
@@ -3891,6 +3949,10 @@ class CuteMixin(BaseObject):
     key : Optional[str]
       The key C++ knows Qt's function by, as in '__virtual_functions__'.
 
+    className : Optional[str]
+      The name of the class of the program, for a message, where this is
+      called on its class of Qt; see '_getTakenCall'.
+
     Where the class names another function for 'name' in
     '__virtual_turns__', that one is called on the object in the place
     of the one the program wrote, which it calls itself, to turn what
@@ -3917,7 +3979,7 @@ class CuteMixin(BaseObject):
       if Rituals.hasKeptException():
         return nothing
       try:
-        cuteSide = cls._findTaker(selfAddress, name)
+        cuteSide = cls._findTaker(selfAddress, name, className)
       except BaseException as exception:
         Rituals.keepException(exception)
         return nothing
@@ -3952,6 +4014,9 @@ class CuteMixin(BaseObject):
         turned = given = None
         if lentSides:
           CuteMixin._settleSides(name, lentSides)
+        if Rituals.__kept_orders__ and name != '__lt__':
+          #  The program may have changed how it sorts (the ledger's P227).
+          Rituals.forgetOrders()
       except BaseException as exception:
         #  Before the exception is kept, which the next ritual raises.
         #  Its traceback holds what the function was handed.
@@ -3970,7 +4035,8 @@ class CuteMixin(BaseObject):
     return Rituals.createCall(gives[0], words, called)
 
   @classmethod
-  def _findTaker(cls, address: int, name: str) -> Any:
+  def _findTaker(cls, address: int, name: str,
+                 className: Optional[str] = None) -> Any:
     """
     Gives the cute object of this class of a program whose function
     'name' Qt called, by the address of its C++ object, which C++ hands
@@ -3985,6 +4051,9 @@ class CuteMixin(BaseObject):
     name : str
       The name of the function Qt called, as 'paintEvent', for the
       message.
+
+    className : Optional[str]
+      The name of the class of the program, where it is not this one.
 
     Returns
     -------
@@ -4024,7 +4093,7 @@ class CuteMixin(BaseObject):
     the program made is gone, and the '%s' the program wrote with it.
     Keep the object for as long as Qt has it, as an attribute of the
     window it is in."""
-    info = infoSpec % (name, cls.__name__, name)
+    info = infoSpec % (name, className or cls.__name__, name)
     raise RuntimeError(' '.join(info.split())) from gone
 
   @classmethod
@@ -4259,6 +4328,14 @@ class CuteMixin(BaseObject):
       return cls._cuteAnew(address)
     return cuteSide
 
+  @staticmethod
+  def _makingNow() -> Optional[Tuple[Any, Any]]:
+    """Gives the cute object this thread has C++ make right now and its Ugly,
+    or None: its constructor may tell others of it, before its address comes
+    back. Written by hand on 2026-12-23 (the ledger's P227)."""
+    making = vars(MAKING).get('sides', None)
+    return making[-1] if making else None
+
   @classmethod
   def _cuteGoing(cls, address: int) -> Any:
     """
@@ -4279,7 +4356,9 @@ class CuteMixin(BaseObject):
       return ended
     cuteSide = cls.__new__(cls)
     ugly = cls._createUgly()
-    ugly.setAddress(address)
+    #  Not as the one standing there: another object may by now, which would
+    #  not be told of its own end any more (2026-12-23, the ledger's P227).
+    ugly.setInnerAddress(address)
     ugly.setCuteSide(cuteSide)
     cuteSide.__ugly_side__ = ugly
     ugly.endByQt()
@@ -4511,11 +4590,12 @@ class CuteMixin(BaseObject):
     """
     Gives the cute list of the items a ritual took out, each Python's own as
     by '_takenOut'. The list holds their cute objects, so that they live as
-    long as it does; see 'CuteContainer._holdGiven'. Written by hand on
+    long as it does; see 'QList._takeBack'. Written by hand on
     2026-12-23 (the ledger's P223).
     """
     taken = listClass._cuteOwning(address)
-    for item in taken:
+    for given in taken._walk('element', True):
+      item = taken._takeBack(given)
       if item is not None:
         side = item._halfOn(cuteClass)
         side.uglySide.takeBack(type(side).__delete_ritual__)
@@ -4765,7 +4845,8 @@ class CuteMixin(BaseObject):
       return None
     if not metaType.isEqualityComparable():
       return None
-    return metaType.equals(self._valueOf(self), self._valueOf(other))
+    return metaType.equals(
+        int(self.uglySide.getAddress()), int(other.uglySide.getAddress()))
 
   @classmethod
   def _standsForOne(cls, qtClasses: Tuple[str, ...]) -> bool:

@@ -302,6 +302,8 @@ __all__ = (
     'qDebug',
     'qInfo',
     'qWarning',
+    'qRegisterResourceData',
+    'qUnregisterResourceData',
     'qCritical',
     'qFatal',
     'qCDebug',
@@ -685,6 +687,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_debug_function import qDebug
   from ._q_info import qInfo
   from ._q_warning import qWarning
+  from ._q_register_resource_data import qRegisterResourceData
+  from ._q_unregister_resource_data import qUnregisterResourceData
   from ._q_critical import qCritical
   from ._q_fatal import qFatal
   from ._q_c_debug import qCDebug
@@ -1072,6 +1076,8 @@ else:
       'qDebug': '_q_debug_function',
       'qInfo': '_q_info',
       'qWarning': '_q_warning',
+      'qRegisterResourceData': '_q_register_resource_data',
+      'qUnregisterResourceData': '_q_unregister_resource_data',
       'qCritical': '_q_critical',
       'qFatal': '_q_fatal',
       'qCDebug': '_q_c_debug',

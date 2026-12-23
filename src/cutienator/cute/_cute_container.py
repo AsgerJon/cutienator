@@ -58,9 +58,9 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
   #  'ctypes' of the cell of each side, under the name of the side.
   __meta_container__: Optional[int] = None
   __side_numbers__: Optional[Dict[str, Any]] = None
-  #  In a container Qt gave: the cute objects of what it has the addresses
-  #  of, by these; see '_holdGiven'.
-  __held_elements__: Optional[Dict[int, Any]] = None
+  #  The cute objects of what the container has the addresses of, by these,
+  #  each with how often it was put in; see '_noteIn' and '_holdGiven'.
+  __held_elements__: Optional[Dict[int, List[Any]]] = None
   #  The type of 'ctypes' of each type of number, under the name the
   #  specialization has it by; see 'QList.__number_specializations__'.
   __number_cells__ = {
@@ -366,7 +366,7 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
     if crossing == 'address':
       held = self.__held_elements__
       if held is not None and given in held:
-        return held[given]
+        return held[given][0]
       return wanted._cuteAt(given)
     if crossing == 'enum':
       return wanted(given)
@@ -380,6 +380,15 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
     made = super()._cuteOwning(address)
     made._holdGiven()
     return made
+
+  def _standAlone(self, name: str) -> None:
+    """Has a container Qt lent a function of the program, as the items of
+    'mimeData', and that the program keeps, stand for a copy of its own, see
+    'CuteMixin._standAlone', which guards or holds what is in it from here
+    on, as one Qt gave. Written by hand on 2026-12-23 (the ledger's P227)."""
+    super()._standAlone(name)
+    if not self.uglySide.isEmptied():
+      self._holdGiven()
 
   def _holdGiven(self) -> None:
     """
@@ -397,15 +406,37 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
       wanted = getattr(kind, '__%s_class__' % side)
       held = self.__held_elements__ = self.__held_elements__ or dict()
       for given in self._walk(side, True):
-        if given is None or given in held:
-          continue
-        before = Ugly.sideAt(given)
-        try:
-          held[given] = wanted._cuteAt(given)
-        except RuntimeError:
-          held[given] = before
-          if before is None:
-            held[given] = wanted._cuteGoing(given)
+        if given is not None and given not in held:
+          held[given] = [self._standingAt(wanted, given), 1]
+
+  @staticmethod
+  def _standingAt(wanted: type, given: int) -> Any:
+    """Gives the cute object of an object at an address, that of the program
+    for one Qt is removing right now, or one that stands for nothing."""
+    before = Ugly.sideAt(given)
+    try:
+      return wanted._cuteAt(given)
+    except RuntimeError:
+      return wanted._cuteGoing(given) if before is None else before
+
+  def _noteIn(self, given: Any, element: Any) -> None:
+    """Holds the cute object of an address a program put into the
+    container, as often as it is in there, as a list of Python does."""
+    if element is None or given is None:
+      return
+    if self.__held_elements__ is None:
+      self.__held_elements__ = dict()
+    self.__held_elements__.setdefault(int(given), [element, 0])[1] += 1
+
+  def _noteOut(self, *addresses: Any) -> None:
+    """Lets go of the cute objects of addresses taken out of the container;
+    see '_noteIn'."""
+    held = self.__held_elements__ or dict()
+    for given in addresses:
+      if given in held:
+        held[given][1] -= 1
+        if held[given][1] < 1:
+          del held[given]
 
   def _walk(self, side: str, bare: bool = False) -> List[Any]:
     """
@@ -436,7 +467,7 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
       cell = self._findNumber(side)()
     spot = Rituals.callFrom(
         'QtCore', 'ritual_ZNK14QMetaContainer10constBeginEPKv', meta,
-        self.uglySide.getAddress())
+        int(self.uglySide.getAddress()))
     out = []
     try:
       for _ in range(count):
@@ -487,4 +518,5 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
     address are not removed."""
     Rituals.callFrom(
         'QtCore', 'ritual_ZNK14QMetaContainer5clearEPv', self._findMeta(),
-        self.uglySide.getAddress())
+        int(self.uglySide.getAddress()))
+    self.__held_elements__ = None

@@ -294,7 +294,7 @@ def domHandBack(function: str, given: Any, cls: type,
     already, or Qt lent it for the call: Qt would delete it twice."""
     info = infoSpec % (function, cls.__name__, function)
     raise ValueError(' '.join(info.split()))
-  address = type(given)._addressOf(given)
+  address = type(given)._addressOf(given, cls.__qt_class__)
   reason = """'%s' gave it to Qt, which deletes it with the rest of the
   form""" % function
   _emptyTree(given, ' '.join(reason.split()), False)

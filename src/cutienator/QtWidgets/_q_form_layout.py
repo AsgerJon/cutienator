@@ -9,8 +9,11 @@ QFormLayout binding of the Qt C++
 #  written by hand on 2026-12-18, and '_cuteRowsTo', written by hand on
 #  2026-12-18, and 'getItemPosition', 'getWidgetPosition',
 #  'getLayoutPosition', written by hand on 2026-12-22, and 'itemAt',
-#  'takeAt', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'takeAt', written by hand on 2026-12-23, and 'addItem', 'setItem', written
+#  by hand on 2026-12-23, and 'takeRow', '_takenRow',
+#  'TakeRowResult.labelItem', 'TakeRowResult.fieldItem',
+#  'TakeRowResult.__init__', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -216,8 +219,13 @@ class QFormLayout(QLayout):
     def _getLabelItem(self) -> Optional[QLayoutItem]:
       """
       Reads Qt's data member 'QLayoutItem *
-      QFormLayout::TakeRowResult::labelItem'.
+      QFormLayout::TakeRowResult::labelItem'. One 'takeRow' took out is held
+      here, as it goes with its cute object. By hand on 2026-12-23 (the
+      ledger's P227).
       """
+      given = (self.__handed_in__ or {}).get('labelItem', None)
+      if given is not None:
+        return given
       #  reads the data member QLayoutItem *
       #      QFormLayout::TakeRowResult::labelItem
       address = self.uglySide.call(
@@ -230,8 +238,13 @@ class QFormLayout(QLayout):
     def _getFieldItem(self) -> Optional[QLayoutItem]:
       """
       Reads Qt's data member 'QLayoutItem *
-      QFormLayout::TakeRowResult::fieldItem'.
+      QFormLayout::TakeRowResult::fieldItem'. One 'takeRow' took out is held
+      here, as it goes with its cute object. By hand on 2026-12-23 (the
+      ledger's P227).
       """
+      given = (self.__handed_in__ or {}).get('fieldItem', None)
+      if given is not None:
+        return given
       #  reads the data member QLayoutItem *
       #      QFormLayout::TakeRowResult::fieldItem
       address = self.uglySide.call(
@@ -258,8 +271,9 @@ class QFormLayout(QLayout):
       #      QFormLayout::TakeRowResult::labelItem
       self.uglySide.call(
           'ritual_set_11QFormLayout13TakeRowResult9labelItem',
-          self._addressOf(value, 'QLayoutItem'),
+          self._lentAddressOf(value, 'QLayoutItem'),
       )
+      self._noteHanded(labelItem=value)
 
     @fieldItem.SET
     def _setFieldItem(self, value: QLayoutItem) -> None:
@@ -275,8 +289,9 @@ class QFormLayout(QLayout):
       #      QFormLayout::TakeRowResult::fieldItem
       self.uglySide.call(
           'ritual_set_11QFormLayout13TakeRowResult9fieldItem',
-          self._addressOf(value, 'QLayoutItem'),
+          self._lentAddressOf(value, 'QLayoutItem'),
       )
+      self._noteHanded(fieldItem=value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,6 +355,8 @@ class QFormLayout(QLayout):
           'QtWidgets', 'ritual_ZN11QFormLayout13TakeRowResultC1ERKS0_',
           self._valueOf(other),
       ))
+      #  The items one taken out holds; see 'takeRow'.
+      self.__handed_in__ = other.__handed_in__
       self._getUglySide()
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,6 +433,8 @@ class QFormLayout(QLayout):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFormLayout'
+  #  By hand on 2026-12-23 (the ledger's P227); see 'QLayout'.
+  __takes_no_item__ = True  # type: bool
 
   #  A C++ QFormLayout Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -1015,7 +1034,8 @@ class QFormLayout(QLayout):
 
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. A widget it is for, or a layout that it is, becomes one of the
+      parent of this layout, as with 'addWidget' and 'addLayout'.
 
     Raises
     ------
@@ -1025,15 +1045,23 @@ class QFormLayout(QLayout):
 
     MemoryError
       The system has no room for so many cells: C++ would end the program.
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QFormLayout::setItem(int row, ItemRole role, QLayoutItem *item)
     self._cellsFor(
         self.rowCount(), row + 1 - self.rowCount(), 2, 8,
         'QFormLayout::setItem')
+    address = self._newItem(item)
     self._cuteRowsTo(row)
     self.uglySide.call(
         'ritual_ZN11QFormLayout7setItemEiNS_8ItemRoleEP11QLayoutItem',
-        row, role.value, self._addressOf(item, 'QLayoutItem'),
+        row, role.value, address,
     )
 
   @overload(int, ItemRole, QWidget)
@@ -1262,6 +1290,25 @@ class QFormLayout(QLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _takenRow(self, address: int) -> TakeRowResult:
+    """
+    Gives what 'takeRow' gives: the two items are the caller's, who removes
+    them in C++, so each is Python's own from here on, unless it is a layout,
+    and the result holds their cute objects; see 'QLayout._takenItem'.
+    Written by hand on 2026-12-23 (the ledger's P227).
+
+    Parameters
+    ----------
+
+    address : int
+      Where the copy of Qt's result is that the ritual made.
+    """
+    result = QFormLayout.TakeRowResult._cuteOwning(address)
+    result._noteHanded(
+        labelItem=self._takenItem(result.labelItem),
+        fieldItem=self._takenItem(result.fieldItem))
+    return result
 
   def _cuteRowsTo(self, row: int) -> None:
     """
@@ -1712,7 +1759,7 @@ class QFormLayout(QLayout):
     """
     #  TakeRowResult QFormLayout::takeRow(int row)
     address = self.uglySide.call('ritual_ZN11QFormLayout7takeRowEi', row)
-    return QFormLayout.TakeRowResult._cuteOwning(address)
+    return self._takenRow(address)
 
   @overload(QWidget)
   @overload(NoneType)
@@ -1740,7 +1787,7 @@ class QFormLayout(QLayout):
     address = self.uglySide.call(
         'ritual_ZN11QFormLayout7takeRowEP7QWidget', self._addressOf(widget),
     )
-    return QFormLayout.TakeRowResult._cuteOwning(address)
+    return self._takenRow(address)
 
   @overload(QLayout)
   def takeRow(self, layout: Optional[QLayout]) -> TakeRowResult:
@@ -1767,7 +1814,7 @@ class QFormLayout(QLayout):
     address = self.uglySide.call(
         'ritual_ZN11QFormLayout7takeRowEP7QLayout', self._addressOf(layout),
     )
-    return QFormLayout.TakeRowResult._cuteOwning(address)
+    return self._takenRow(address)
 
   @overload(int)
   def getItemPosition(
@@ -1907,13 +1954,24 @@ class QFormLayout(QLayout):
 
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. A widget it is for, or a layout that it is, becomes one of the
+      parent of this layout, as with 'addWidget' and 'addLayout'.
+
+    Raises
+    ------
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QFormLayout::addItem(QLayoutItem *item)
     ritual = 'ritual_ZN11QFormLayout7addItemEP11QLayoutItem'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QFormLayout7addItemEP11QLayoutItem'
-    self.uglySide.call(ritual, self._addressOf(item, 'QLayoutItem'))
+    self.uglySide.call(ritual, self._newItem(item))
 
   @overload(int)
   def takeAt(self, index: int) -> Optional[QLayoutItem]:

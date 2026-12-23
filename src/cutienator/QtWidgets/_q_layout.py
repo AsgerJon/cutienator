@@ -7,8 +7,9 @@ QLayout binding of the Qt C++
 #  QtWidgets/qlayout.h, Qt 6.12.0. Changes made here are lost, save
 #  'closestAcceptableSize', written by hand on 2026-12-16, and 'itemAt',
 #  'takeAt', 'replaceWidget', written by hand on 2026-12-23, and
-#  '_foundItem', '_takenItem', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '_foundItem', '_takenItem', written by hand on 2026-12-23, and 'indexOf',
+#  'addItem', 'removeItem', '_holdsItem', '_lentItem', '_newItem', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -19,7 +20,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import AbstractCute, CuteMixin, CuteNum, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly
 from ..QtCore import Qt, QObject
 from . import QLayoutItem, QSizePolicy
 
@@ -210,6 +211,9 @@ class QLayout(QObject, QLayoutItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLayout'
+  #  Whether 'addItem' does nothing with None, as Qt has it in QFormLayout
+  #  alone; see '_newItem'. By hand on 2026-12-23 (the ledger's P227).
+  __takes_no_item__ = False  # type: bool
 
   #  Qt's QLayout is built on more than one class. The part of a C++ QLayout
   #  that belongs to a class after the first begins somewhere inside the
@@ -620,7 +624,7 @@ class QLayout(QObject, QLayoutItem):
     ritual = 'ritual_ZNK7QLayout7indexOfEPK11QLayoutItem'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK7QLayout7indexOfEPK11QLayoutItem'
-    return self.uglySide.call(ritual, self._addressOf(a0, 'QLayoutItem'))
+    return self.uglySide.call(ritual, self._lentItem(a0))
 
   @AbstractCute
   def count(self) -> int:
@@ -1125,24 +1129,107 @@ class QLayout(QObject, QLayoutItem):
     Gives an item Qt handed out of this layout. Nearly every one tells of its
     end; see 'QLayoutItem._startStanding'. One of a class Qt keeps to itself,
     as in the layout of a QMainWindow, does not: it is looked for here before
-    each use; see 'SoughtUgly'. Written by hand on 2026-12-23 (the ledger's
-    P223).
+    each use; see 'SoughtUgly'. Its layout is noted; see 'LayoutUgly'.
+    Written by hand on 2026-12-23 (the ledger's P223 and P227).
     """
     if item is not None:
       ugly = item._halfOn(QLayoutItem).uglySide
       if not ugly.isWatched():
         ugly.reachFrom(self, 'layout item')
+        ugly.noteLaid(self.uglySide)
     return item
 
   @staticmethod
   def _takenItem(item: Optional[QLayoutItem]) -> Optional[QLayoutItem]:
     """Gives an item Qt took out of a layout and handed to the caller, which
-    is looked for there no more; see '_foundItem'."""
+    is looked for there no more, and is Python's own unless it is a layout;
+    see '_foundItem' and 'LayoutUgly.takeOut'."""
     if item is not None:
-      ugly = item._halfOn(QLayoutItem).uglySide
-      if not ugly.isWatched():
-        ugly.stopSeeking('layout item')
+      item._halfOn(QLayoutItem).uglySide.takeOut()
     return item
+
+  def _holdsItem(self, item: Optional[QLayoutItem]) -> bool:
+    """Says whether an item is one of this layout itself, by its address.
+    Written by hand on 2026-12-23 (the ledger's P227)."""
+    return item is not None and SoughtUgly.isThere(
+        self.uglySide.getAddress(),
+        self._lentAddressOf(item, 'QLayoutItem'), 'layout item')
+
+  def _lentItem(self, item: Optional[QLayoutItem]) -> Optional[int]:
+    """
+    Gives what a ritual takes in the place of an item Qt reads for the call
+    alone, or lets go of: Python goes on owning one it owns. A layout is a
+    QObject, which Qt says more of; see 'CuteMixin._addressOf'. Written by
+    hand on 2026-12-23 (the ledger's P227).
+    """
+    if item is None or item._halfOn(QLayoutItem).uglySide.isWatched():
+      return self._addressOf(item, 'QLayoutItem')
+    return self._lentAddressOf(item, 'QLayoutItem')
+
+  def _newItem(self, item: Optional[QLayoutItem]) -> Optional[int]:
+    """
+    Gives what a ritual takes in the place of an item this layout goes on to
+    hold, once the item was looked at: an item is in one layout, which
+    removes it. What Qt does in 'addWidget' and 'addLayout', and not in
+    'addItem', is done here: the widget of the item becomes one of the parent
+    of this layout, and a layout one of this layout. So Qt takes the item
+    out as the widget goes, which would else go with the window it was in
+    before, and leave the item here. Written by hand on 2026-12-23 (the
+    ledger's P227).
+
+    Parameters
+    ----------
+
+    item : Optional[QLayoutItem]
+      The item, or None for none, which a QFormLayout alone takes.
+
+    Raises
+    ------
+
+    TypeError
+      None is given to a layout that reads the item without a look.
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent, or this very one. Or it is for a widget this layout is in.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
+    """
+    if item is None:
+      if self.__takes_no_item__:
+        return None
+      infoSpec = """A %s is given an item to hold, not None."""
+      raise TypeError(infoSpec % type(self).__name__)
+    side = item._halfOn(QLayoutItem)
+    ugly = side.uglySide
+    if not ugly.isWatched():
+      ugly.refuseLaid()
+      found = self.uglySide.call(
+          'ritual_cute_layout_look_at_new', ugly.getAddress())
+      if found == 1:
+        ugly.refuseWidgetless()
+      if found == 2:
+        infoSpec = """The item at %s is for a widget this layout is in, which
+        has no place inside of itself."""
+        info = infoSpec % hex(ugly.getAddress())
+        raise ValueError(' '.join(info.split()))
+      if found == 3:
+        QLayout.addChildWidget(self, side.widget())
+      ugly.noteLaid(self.uglySide)
+      return self._addressOf(item, 'QLayoutItem')
+    parent = QObject.parent(side)
+    if side is self or parent is self and self._holdsItem(side) or (
+        parent is not None and parent is not self):
+      infoSpec = """The %s is in this layout already, or in another one, or
+      is the layout of a widget, which removes it; in another place as well
+      it would be removed twice. Take it out first, by 'removeItem' or
+      'takeAt'."""
+      info = infoSpec % type(side).__name__
+      raise ValueError(' '.join(info.split()))
+    if parent is None:
+      QLayout.addChildLayout(self, side)
+    return self._addressOf(item, 'QLayoutItem')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1271,6 +1358,13 @@ class QLayout(QObject, QLayoutItem):
     NotImplementedError
       Called on an object of a class of a program built on QLayout, as
       'super().addItem(item)': Qt has no 'addItem' of its own to run.
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QLayout::addItem(QLayoutItem *a0)
     if self.uglySide.isOurs():
@@ -1280,7 +1374,7 @@ class QLayout(QObject, QLayoutItem):
       raise NotImplementedError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_ZN7QLayout7addItemEP11QLayoutItem',
-        self._addressOf(item, 'QLayoutItem'),
+        self._newItem(item),
     )
 
   @overload(QWidget)
@@ -1319,11 +1413,12 @@ class QLayout(QObject, QLayoutItem):
       object.
     """
     #  void QLayout::removeItem(QLayoutItem *a0)
+    there = self._holdsItem(item)
     self.uglySide.call(
-        'ritual_ZN7QLayout10removeItemEP11QLayoutItem',
-        self._addressOf(item, 'QLayoutItem'),
+        'ritual_ZN7QLayout10removeItemEP11QLayoutItem', self._lentItem(item),
     )
-    self._takenItem(item)
+    if there:
+      self._takenItem(item)
 
   @overload(int)
   @AbstractCute

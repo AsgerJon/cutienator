@@ -157,7 +157,7 @@ class DomIncludes(CuteMixin, metaclass=MetaCute):
     """
     from . import DomInclude
     items = domCheckList(self, a, DomInclude, 'setElementInclude')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomInclude') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_includes_setElementInclude',

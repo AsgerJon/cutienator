@@ -4,7 +4,10 @@ QBitRef binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost, save
+#  '_standAt', '__bool__', '__init__', written by hand on 2026-12-23, and
+#  '__eq__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,6 +17,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Optional
+
+  from . import QBitArray
 
 
 class QBitRef(CuteMixin, metaclass=MetaCute):
@@ -61,6 +69,9 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBitRef back gives a copy the ritual made for Python,
     in a new cute QBitRef.
+  - The C++ QBitRef is a reference to its QBitArray and a number, and reads
+    the bit there without a look. So a cute one holds the QBitArray, as in
+    'makeBits()[3]', and looks whether that still has the bit.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -82,6 +93,8 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  Which bit of the QBitArray it stands on this is; see '_standAt'.
+  __bit_place__ = None  # type: Optional[int]
 
   #  Public Variables
 
@@ -114,12 +127,33 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
     """As '__copy__': C++ copies a QBitRef whole."""
     return QBitRef(self)
 
+  def __eq__(self, other: Any) -> Any:
+    """
+    Compares the bit with a bool, a number or another bit, 'bits[2] ==
+    True', as C++ does, which makes a bool of it there. Written by hand on
+    2026-12-23 (the ledger's P228).
+    """
+    if isinstance(other, QBitRef):
+      return bool(self) is bool(other)
+    if isinstance(other, int):
+      return bool(self) == other
+    return NotImplemented
+
   def __bool__(self) -> bool:
     """
     Calls Qt's 'bool QBitRef::operator bool() const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qbitref.html#operator bool
+
+    Raises
+    ------
+
+    IndexError
+      The QBitArray has no such bit any more, as after 'clear', where C++
+      reads memory that is not its own.
     """
+    for bits in self.__stands_on__ or ():
+      bits._placeAt(self.__bit_place__, bits.size())
     #  bool QBitRef::operator bool() const
     return self.uglySide.call('ritual_ZNK7QBitRefcvbEv')
 
@@ -146,11 +180,34 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBitRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QBitRefC1ERKS_', self._valueOf(other),
     ))
+    #  The copy reads the bit the one copied reads.
+    self._standOn(*(other.__stands_on__ or ()))
+    self.__bit_place__ = other.__bit_place__
     self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _standAt(self, bits: QBitArray, place: int) -> QBitRef:
+    """
+    Tells this one which bit of which QBitArray it reads, for as long as it
+    lives: 'QBitArray.__getitem__' ends with it, and gives what this gives,
+    this very one. See 'CuteMixin._standOn'. Written by hand on 2026-12-23
+    (the ledger's P227).
+
+    Parameters
+    ----------
+
+    bits : QBitArray
+      The QBitArray, which this one holds from here on.
+
+    place : int
+      The number of the bit, which is there now.
+    """
+    self._standOn(bits)
+    self.__bit_place__ = place
+    return self
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

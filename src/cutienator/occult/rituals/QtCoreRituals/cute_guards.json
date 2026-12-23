@@ -1,0 +1,17 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: which objects of a list Qt gave are gone.",
+    "See cute_guards.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_guard_objects": ["address", "address"],
+    "ritual_cute_guard_gone": ["bool", "address", "address"],
+    "ritual_cute_guard_any_gone": ["bool", "address"],
+    "ritual_cute_guard_drop": ["nothing", "address"],
+    "ritual_cute_object_is_above": [
+      "bool", "address", "address", "bool"
+    ],
+    "ritual_cute_list_begin": ["address", "address"],
+    "ritual_cute_index_models": ["int", "address", "address", "int"]
+  }
+}

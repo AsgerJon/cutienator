@@ -5,8 +5,9 @@ QBoxLayout binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qboxlayout.h, Qt 6.12.0. Changes made here are lost, save
-#  'itemAt', 'takeAt', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'itemAt', 'takeAt', written by hand on 2026-12-23, and 'addItem',
+#  'insertItem', 'addSpacerItem', 'insertSpacerItem', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -647,11 +648,21 @@ class QBoxLayout(QLayout):
     spacerItem : Optional[QSpacerItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QBoxLayout::addSpacerItem(QSpacerItem *spacerItem)
     self.uglySide.call(
         'ritual_ZN10QBoxLayout13addSpacerItemEP11QSpacerItem',
-        self._addressOf(spacerItem),
+        self._newItem(spacerItem),
     )
 
   @overload(QWidget)
@@ -749,13 +760,24 @@ class QBoxLayout(QLayout):
 
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. A widget it is for, or a layout that it is, becomes one of the
+      parent of this layout, as with 'addWidget' and 'addLayout'.
+
+    Raises
+    ------
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QBoxLayout::addItem(QLayoutItem *a0)
     ritual = 'ritual_ZN10QBoxLayout7addItemEP11QLayoutItem'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QBoxLayout7addItemEP11QLayoutItem'
-    self.uglySide.call(ritual, self._addressOf(item, 'QLayoutItem'))
+    self.uglySide.call(ritual, self._newItem(item))
 
   @overload(int, int)
   def insertSpacing(self, index: int, size: int) -> None:
@@ -822,11 +844,21 @@ class QBoxLayout(QLayout):
     spacerItem : Optional[QSpacerItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QBoxLayout::insertSpacerItem(int index, QSpacerItem *spacerItem)
     self.uglySide.call(
         'ritual_ZN10QBoxLayout16insertSpacerItemEiP11QSpacerItem',
-        index, self._addressOf(spacerItem),
+        index, self._newItem(spacerItem),
     )
 
   @overload(int, QWidget)
@@ -924,12 +956,23 @@ class QBoxLayout(QLayout):
 
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. A widget it is for, or a layout that it is, becomes one of the
+      parent of this layout, as with 'addWidget' and 'addLayout'.
+
+    Raises
+    ------
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QBoxLayout::insertItem(int index, QLayoutItem *a1)
     self.uglySide.call(
         'ritual_ZN10QBoxLayout10insertItemEiP11QLayoutItem',
-        index, self._addressOf(item, 'QLayoutItem'),
+        index, self._newItem(item),
     )
 
   def invalidate(self) -> None:

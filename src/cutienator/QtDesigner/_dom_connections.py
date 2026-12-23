@@ -157,7 +157,7 @@ class DomConnections(CuteMixin, metaclass=MetaCute):
     """
     from . import DomConnection
     items = domCheckList(self, a, DomConnection, 'setElementConnection')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomConnection') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_connections_setElementConnection',

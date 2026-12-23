@@ -5,9 +5,8 @@ QItemSelection binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  '__doc__', '__empty_ritual__', written by hand on 2026-12-17, and
-#  'contains', '__init__', 'select', written by hand on 2026-12-23, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  '__doc__', '__empty_ritual__', written by hand on 2026-12-17 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -164,8 +163,6 @@ class QItemSelection(QList[QItemSelectionRange]):
       Python's own.
     """
     #  bool QItemSelection::contains(const QModelIndex &index) const
-    #  Qt reads the model of an index (2026-12-23, the ledger's P225).
-    index.uglySide.needModel()
     return self.uglySide.call(
         'ritual_ZNK14QItemSelection8containsERK11QModelIndex',
         self._valueOf(index),
@@ -238,9 +235,6 @@ class QItemSelection(QList[QItemSelectionRange]):
     """
     #  QItemSelection::QItemSelection(const QModelIndex &topLeft, const
     #      QModelIndex &bottomRight)
-    #  Qt reads the model of an index (2026-12-23, the ledger's P225).
-    topLeft.uglySide.needModel()
-    bottomRight.uglySide.needModel()
     self._noteCreation(QItemSelection, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QItemSelectionC1ERK11QModelIndexS2_',
         self._valueOf(topLeft), self._valueOf(bottomRight),
@@ -309,9 +303,6 @@ class QItemSelection(QList[QItemSelectionRange]):
     """
     #  void QItemSelection::select(const QModelIndex &topLeft, const
     #      QModelIndex &bottomRight)
-    #  Qt reads the model of an index (2026-12-23, the ledger's P225).
-    topLeft.uglySide.needModel()
-    bottomRight.uglySide.needModel()
     self.uglySide.call(
         'ritual_ZN14QItemSelection6selectERK11QModelIndexS2_',
         self._valueOf(topLeft), self._valueOf(bottomRight),

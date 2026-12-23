@@ -8,7 +8,8 @@ QResource binding of the Qt C++
 #  'registerResource', 'unregisterResource', '_cuteRegistered', '_isWhole'
 #  and '__doc__', written by hand on 2026-12-15, and 'uncompressedData',
 #  written by hand on 2026-12-22, and 'data', written by hand on 2026-12-23,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and '_isWhole', '_isTreeWhole', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -624,7 +625,62 @@ class QResource(CuteMixin, metaclass=MetaCute):
     version, *offsets = numbers
     if version > 2 and size < 24:
       return False
-    return all(0 <= offset < size for offset in offsets)
+    return all(0 <= offset < size for offset in offsets) and (
+        QResource._isTreeWhole(bytes(memory), version, *offsets))
+
+  @staticmethod
+  def _isTreeWhole(
+      memory: bytes, version: int, tree: int, data: int, name: int) -> bool:
+    """
+    Says whether every folder and file of a resource file has its name and
+    what is in it inside of the file. Qt follows the numbers of the tree
+    without a look. Written by hand on 2026-12-23 (the ledger's P230).
+
+    Parameters
+    ----------
+
+    memory : bytes
+      The resource file.
+
+    version : int
+      Its version: from 2 on each entry of the tree has a time too.
+
+    tree : int
+      Where the tree begins, each entry of 14 or 22 bytes.
+
+    data : int
+      Where what is in the files begins, each part behind its length.
+
+    name : int
+      Where the names begin, each behind its length and its hash.
+    """
+    size, step = len(memory), 14 if version < 2 else 22
+
+    def numberAt(place: int, width: int) -> int:
+      """Gives the number at a place that is inside."""
+      return int.from_bytes(memory[place:place + width], 'big')
+
+    waiting, seen = [0], set()
+    while waiting:
+      entry = waiting.pop()
+      place = tree + entry * step
+      if entry in seen or place + step > size:
+        return False
+      seen.add(entry)
+      if entry:
+        named = name + numberAt(place, 4)
+        if named + 6 > size or named + 6 + 2 * numberAt(named, 2) > size:
+          return False
+      if numberAt(place + 4, 2) & 2:
+        count, first = numberAt(place + 6, 4), numberAt(place + 10, 4)
+        if tree + (first + count) * step > size:
+          return False
+        waiting.extend(range(first, first + count))
+        continue
+      held = data + numberAt(place + 10, 4)
+      if held + 4 > size or held + 4 + numberAt(held, 4) > size:
+        return False
+    return True
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

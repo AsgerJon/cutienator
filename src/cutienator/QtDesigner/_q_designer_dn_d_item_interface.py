@@ -462,7 +462,7 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
       without looking, but gave a '%s'."""
       info = infoSpec % type(given).__name__
       raise TypeError(' '.join(info.split()))
-    return self._lentAddressOf(given)
+    return self._lentAddressOf(given, 'DomUI')
 
 
 #  Qt's 'QList<QDesignerDnDItemInterface *>': the list of

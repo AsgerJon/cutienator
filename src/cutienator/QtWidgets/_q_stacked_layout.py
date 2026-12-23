@@ -6,7 +6,8 @@ QStackedLayout binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qstackedlayout.h, Qt 6.12.0. Changes made here are lost, save
 #  'widget', written by hand on 2026-12-17, and 'itemAt', 'takeAt', written
-#  by hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-23, and 'addItem', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -614,13 +615,24 @@ class QStackedLayout(QLayout):
 
     item : Optional[QLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. A widget it is for, or a layout that it is, becomes one of the
+      parent of this layout, as with 'addWidget' and 'addLayout'.
+
+    Raises
+    ------
+
+    ValueError
+      The item is in a layout already, or it is a layout that has another
+      parent: each would remove it.
+
+    RuntimeError
+      The item, or the widget it is for, is gone.
     """
     #  void QStackedLayout::addItem(QLayoutItem *item)
     ritual = 'ritual_ZN14QStackedLayout7addItemEP11QLayoutItem'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QStackedLayout7addItemEP11QLayoutItem'
-    self.uglySide.call(ritual, self._addressOf(item, 'QLayoutItem'))
+    self.uglySide.call(ritual, self._newItem(item))
 
   @overload(int)
   def takeAt(self, index: int) -> Optional[QLayoutItem]:

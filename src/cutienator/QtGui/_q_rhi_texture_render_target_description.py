@@ -95,7 +95,7 @@ class QRhiTextureRenderTargetDescription(CuteMixin, metaclass=MetaCute):
     for item in attachments:
       if not isinstance(item, QRhiColorAttachment):
         raise TypeException('attachment', item, QRhiColorAttachment)
-      addresses.append(CuteMixin._valueOf(item))
+      addresses.append(CuteMixin._valueOf(item, 'QRhiColorAttachment'))
     return (ctypes.c_void_p * len(addresses))(*addresses)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -327,7 +327,9 @@ class TestLedgerEldritchPlatformMenu(BaseTest):
     self.assertIsNone(bar.createMenu())
     for one, cls in ((entry, 'QPlatformMenuItem'), (side, 'QPlatformMenu'),
                      (bar, 'QPlatformMenuBar')):
-      self.assertEqual(one.metaObject().className(), cls)
+      meta = one.metaObject()
+      self.assertEqual(meta.className(), type(one).__name__)
+      self.assertEqual(meta.superClass().className(), cls)
       self.assertEqual(type(one).tr('word'), 'word')
 
   def test_without_application(self) -> None:

@@ -75,6 +75,15 @@ bool ritual_cute_have_tell_QStandardItem(QStandardItem *item) {
   return cuteTellsEnd(item) || cuteHaveTell(item);
 }
 
+//  The same for every item of a list Qt gave; see 'QList._guardGiven'.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_list_tells_QStandardItem(
+    const QList<QStandardItem *> *items) {
+  for (QStandardItem *item : *items)
+    if (item)
+      ritual_cute_have_tell_QStandardItem(item);
+}
+
 //  As the one of 'QUndoStack::beginMacro'.
 extern "C" Q_DECL_EXPORT
 bool ritual_cute_have_tell_QUndoCommand(QUndoCommand *item) {

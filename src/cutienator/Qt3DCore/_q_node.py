@@ -4,7 +4,9 @@ Qt3DCore::QNode binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qnode.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qnode.h, Qt 6.12.0. Changes made here are lost, save 'setParent',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -258,6 +260,7 @@ class QNode(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseCircle(parent)
     #  void Qt3DCore::QNode::setParent(QNode *parent)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore5QNode9setParentEPS0_', self._addressOf(parent),

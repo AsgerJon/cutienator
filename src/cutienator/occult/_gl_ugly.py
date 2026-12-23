@@ -162,7 +162,8 @@ class GlUgly(Ugly):
       found = GlUgly.__gl_looks__[ritualName]
     except KeyError:
       found = GlUgly._createLook(ritualName)
-    return found is not None and found[0](address, watcher) in found[1]
+    return found is not None and (
+        found[0](int(address), watcher) in found[1])
 
   @staticmethod
   def _remove(
@@ -502,7 +503,7 @@ class GlUgly(Ugly):
     context whether it was made, nor a QOpenGLTextureBlitter whether it was
     destroyed, so what was noted here says it.
     """
-    if look[0](address, None):
+    if look[0](int(address), None):
       return
     watched = Rituals.callFrom(
         'QtGui', 'ritual_ZN14QOpenGLContext14currentContextEv')
@@ -656,7 +657,9 @@ class GlUgly(Ugly):
     if found is None:
       return None
     asking, refused, noting = found
-    answer = asking(address, self.__gl_watcher__)
+    #  A plain number, as the function of C is called as it is: that of an
+    #  object with several halves is the first, whose Ugly this is.
+    answer = asking(int(address), self.__gl_watcher__)
     if answer and answer in refused:
       self._refuse(address, ritualName, answer, args)
     if noting == 'function':

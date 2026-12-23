@@ -157,7 +157,7 @@ class DomButtonGroups(CuteMixin, metaclass=MetaCute):
     """
     from . import DomButtonGroup
     items = domCheckList(self, a, DomButtonGroup, 'setElementButtonGroup')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomButtonGroup') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_button_groups_setElementButtonGroup',

@@ -6,7 +6,8 @@ QLayoutItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qlayoutitem.h, Qt 6.12.0. Changes made here are lost, save
 #  '__ugly_class__', '_startStanding', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_callAs', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,12 +17,12 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
-from ..occult import Rituals, SoughtUgly
+from ..occult import LayoutUgly, Rituals
 from ..QtCore import Qt
 from . import QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QRect, QSize
   from . import QLayout, QSpacerItem, QWidget
@@ -65,7 +66,10 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QLayoutItem.
+  - Python never removes the C++ QLayoutItem, but one taken out of a layout,
+    as by 'takeAt', goes with its cute object; a layout is removed by Qt.
+  - One for a widget that is gone raises 'RuntimeError' where Qt would read
+    through that, and its 'widget()' gives None.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,9 +89,10 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QLayoutItem'
 
-  #  What stands for its C++ object knows when Qt has removed it. By hand on
-  #  2026-12-23 (the ledger's P223).
-  __ugly_class__ = SoughtUgly
+  #  What stands for its C++ object knows when Qt has removed it, or its
+  #  widget, and which layout it is in. By hand on 2026-12-23 (the ledger's
+  #  P223 and P227).
+  __ugly_class__ = LayoutUgly
 
   #  The functions Qt calls itself that QLayoutItem is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
@@ -640,6 +645,20 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     """
     if not self.__watched_by_qt__:
       self.uglySide.haveTell('QLayoutItem')
+
+  def _callAs(self, qtClass: str, ritualName: str, *args: Any) -> Any:
+    """
+    Runs a ritual of QLayoutItem on the item, as 'CuteMixin._callAs' does,
+    once its widget was looked at where the function has to do with that; see
+    'LayoutUgly.isWithout'. Written by hand on 2026-12-23 (the ledger's
+    P227).
+    """
+    ugly = self.uglySide if self.__ugly_side__ is None else (
+        self.__ugly_side__)
+    #  Of an object with several halves the first may be of another class.
+    if isinstance(ugly, LayoutUgly) and ugly.isWithout(ritualName):
+      return None
+    return super()._callAs(qtClass, ritualName, *args)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

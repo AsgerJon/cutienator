@@ -3935,7 +3935,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     held = QString(unicode, size)
     #  void QString::swap(QString &other)
     self.uglySide.call('ritual_ZN7QString4swapERS_', self._valueOf(held))
-    return Rituals.takeText(self._valueOf(self))
+    return Rituals.takeText(self._valueOf(self, 'QString'))
 
   @overload(QChar, int)
   @overload(NoneType, int)
@@ -6055,7 +6055,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_string_assign_char8', data, len(data),
     )
-    return Rituals.takeText(self._valueOf(self))
+    return Rituals.takeText(self._valueOf(self, 'QString'))
 
   @overload(int, int)
   def remove(self, i: int, len: int) -> str:
@@ -7832,7 +7832,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
     if raised:
       raise raised[0]
-    return Rituals.takeText(self._valueOf(self))
+    return Rituals.takeText(self._valueOf(self, 'QString'))
 
   def rend(self) -> const_reverse_iterator:
     """

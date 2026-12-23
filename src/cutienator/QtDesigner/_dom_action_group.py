@@ -179,7 +179,7 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
     """
     from . import DomAction
     items = domCheckList(self, a, DomAction, 'setElementAction')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomAction') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_action_group_setElementAction',
@@ -235,7 +235,7 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
     """
     from . import DomActionGroup
     items = domCheckList(self, a, DomActionGroup, 'setElementActionGroup')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomActionGroup') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_action_group_setElementActionGroup',
@@ -291,7 +291,7 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
     """
     from . import DomProperty
     items = domCheckList(self, a, DomProperty, 'setElementProperty')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomProperty') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_action_group_setElementProperty',
@@ -347,7 +347,7 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
     """
     from . import DomProperty
     items = domCheckList(self, a, DomProperty, 'setElementAttribute')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomProperty') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_action_group_setElementAttribute',

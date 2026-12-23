@@ -433,7 +433,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload(QModelIndex)
@@ -456,7 +456,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -488,7 +488,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload(QModelIndex)
@@ -511,7 +511,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -543,7 +543,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload(QModelIndex)
@@ -566,7 +566,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -598,7 +598,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload(QModelIndex)
@@ -621,7 +621,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -653,7 +653,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload(QModelIndex)
@@ -676,7 +676,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -708,7 +708,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload(QModelIndex)
@@ -731,7 +731,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -768,7 +768,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QPersistentModelIndex &a1)
     address = Rituals.callFrom(
         'QtCore', 'ritual_Zls6QDebugRK21QPersistentModelIndex',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+        self._bareValueOf(a0), self._bareValueOf(self),
     )
     from . import QDebug
     return QDebug._cuteOwning(address)
@@ -825,8 +825,6 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
       The model of the index is gone.
     """
     #  QPersistentModelIndex::QPersistentModelIndex(const QModelIndex &index)
-    #  Qt reads the model of the index (2026-12-23, the ledger's P223).
-    index.uglySide.needModel()
     self._noteCreation(QPersistentModelIndex, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QPersistentModelIndexC1ERK11QModelIndex',
         self._valueOf(index),

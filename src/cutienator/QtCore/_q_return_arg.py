@@ -86,6 +86,9 @@ class _Function(BaseObject, metaclass=MetaCute):
     named = isinstance(data, type) or CuteValue.baseOf(data) is not data
     if named or CuteValue.findKind(data) is not None:
       try:
+        if CuteValue.isOfPython(CuteValue.baseOf(data)) and (
+            CuteValue.findKind(data)[3] == CuteValue._pythonVariant):
+          raise TypeError('%s is a class of Python' % (data,))
         Signal._typeNameOf(data)
       except TypeError as typeError:
         infoSpec = """No function of Qt gives a '%s'."""

@@ -17,7 +17,9 @@ QVariant binding of the Qt C++
 #  hand on 2026-12-17, and 'fromMetaType', 'create', 'convert', 'view',
 #  written by hand on 2026-12-19, and 'fromValue', '_ofQt', '__cast_as__',
 #  '__carry_as__', written by hand on 2026-12-22, and '__reduce_ex__',
-#  written by hand on 2026-12-22, and kept by hand; see
+#  written by hand on 2026-12-22, and 'value', 'convert',
+#  'toPersistentModelIndex', '_needModel', '_notePointed', '_findPointed',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -31,7 +33,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import EndMark, Rituals, Ugly
 from . import QHash, QList, QMap, QMultiMap, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1155,6 +1157,10 @@ class QVariant(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  Of one that has the address of an item 'itemChange' is told of: a mark
+  #  of that moment and the Ugly of the item; see '_notePointed'. By hand on
+  #  2026-12-23 (the ledger's P227).
+  __pointed_mark__: Optional[Tuple] = None
 
   #  Public Variables
   #  The data members of Qt's QVariant, each read and written by rituals of
@@ -2630,7 +2636,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QModelIndex &modelIndex)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK11QModelIndex',
-        self._valueOf(modelIndex),
+        self._bareValueOf(modelIndex),
     ))
     self._getUglySide()
 
@@ -3834,6 +3840,18 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       from . import QModelIndex
       self.value(QModelIndex).uglySide.needModel()
 
+  def _notePointed(self) -> None:
+    """Notes that what the QVariant holds the address of, if of anything, is
+    there now: 'value' says so once it is gone. The item it names tells of
+    its end. Written by hand on 2026-12-23 (the ledger's P227), for
+    'QGraphicsItem.itemChange'."""
+    if self.typeName() == 'QGraphicsItem*':
+      address = ctypes.c_void_p.from_address(self.constData()).value
+      if address:
+        from ..QtWidgets import QGraphicsItem
+        side = QGraphicsItem._cuteAt(address)._halfOn(QGraphicsItem)
+        self.__pointed_mark__ = EndMark(), side.uglySide
+
   def _findPointed(self, cls: type) -> Any:
     """
     Gives the cute object of an object that is no QObject and that the
@@ -3851,11 +3869,14 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       Qt has removed the object since.
     """
     from ..cute import Signal
-    from ..occult import Ugly
     pointed = Signal._findPythonType(self.typeId())
     address = ctypes.c_void_p.from_address(self.constData()).value
-    if address is not None and Ugly.sideAt(address) is None and (
-        Ugly.endedAt(address) is not None):
+    mark, gone = self.__pointed_mark__, False
+    if mark is not None:
+      gone = mark[0].isGone(address) or mark[1].isGone()
+    elif address is not None and Ugly.sideAt(address) is None:
+      gone = Ugly.endedAt(address) is not None
+    if gone:
       infoSpec = """The QVariant holds the address of a '%s' that Qt has
       removed, so there is no '%s' to give."""
       info = infoSpec % (self.typeName(), cls.__name__)

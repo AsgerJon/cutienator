@@ -73,7 +73,7 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
     for item in entries:
       if not isinstance(item, QRhiTextureUploadEntry):
         raise TypeException('entry', item, QRhiTextureUploadEntry)
-      addresses.append(CuteMixin._valueOf(item))
+      addresses.append(CuteMixin._valueOf(item, 'QRhiTextureUploadEntry'))
     return (ctypes.c_void_p * len(addresses))(*addresses)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

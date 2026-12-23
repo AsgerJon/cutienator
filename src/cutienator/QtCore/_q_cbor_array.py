@@ -21,7 +21,8 @@ QCborArray binding of the Qt C++
 #  'Iterator', '__getitem__', 'ConstIterator.__getitem__',
 #  'Iterator.__getitem__', written by hand on 2026-12-18, and '__init__',
 #  '__setitem__', '__implicit_from__', '__doc__', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and 'pop_back', 'pop_front', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

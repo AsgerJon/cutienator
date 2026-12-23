@@ -173,10 +173,17 @@ typedef void (*CuteQGraphicsTextItemCall40)(const void *, QGraphicsSceneWheelEve
 #if QT_CONFIG(graphicsview)
 typedef const QVariant * (*CuteQGraphicsTextItemCall41)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
+//  By hand on 2026-12-23 (the ledger's P227); see cute_ends.cpp. It is a
+//  QObject too, but removes its text before Qt tells of its end.
+void cuteEndOfQtWidgets(const void *object);
 class CuteQGraphicsTextItem : public QGraphicsTextItem {
 public:
   using QGraphicsTextItem::QGraphicsTextItem;
   void *taken[42] = {};
+  //  By hand on 2026-12-23 (the ledger's P227): Qt tells of its end.
+  ~CuteQGraphicsTextItem() override {
+    cuteEndOfQtWidgets(static_cast<QObject *>(this));
+  }
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)

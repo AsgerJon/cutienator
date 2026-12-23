@@ -186,12 +186,13 @@ class TestLedgerP131Telling(BaseTest):
 
   def test_plain_map_as_before(self) -> None:
     """A map of Qt's class, and one of a class with nothing of a program,
-    are made as before."""
+    are made as before; the second is known by its name (P228)."""
     plain = QQmlPropertyMap()
     empty = type(QQmlPropertyMap)('Empty', (QQmlPropertyMap,), {})()
-    for one in (plain, empty):
+    for one, name in ((plain, 'QQmlPropertyMap'), (empty, 'Empty')):
       one.insert('name', 'n')
-      self.assertEqual(one.metaObject().className(), 'QQmlPropertyMap')
+      self.assertEqual(one.metaObject().className(), name)
+      self.assertTrue(one.inherits('QQmlPropertyMap'))
       made = self._make('QtObject { property var n: own.name }', own=one)
       self.assertEqual(self._read(made, 'n'), 'n')
 

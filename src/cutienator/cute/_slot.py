@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import inspect
 import sys
-from typing import TYPE_CHECKING, ForwardRef
+from typing import TYPE_CHECKING, Any, ForwardRef, Union
 
 from worktoy.core.sentinels import THIS
 from worktoy.waitaminute import TypeException
@@ -13,7 +13,7 @@ from worktoy.waitaminute import TypeException
 from ._bytes_like import BytesLike
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Dict, List, Optional, Tuple
+  from typing import Callable, Dict, List, Optional, Tuple
 
   Form = Tuple[type, ...]
 
@@ -282,13 +282,31 @@ class Slot:
           raise TypeError(' '.join((infoSpec % (index + 1, name)).split()))
       return (*hints,)
     for index, (said, hint) in enumerate(zip(written, hints)):
-      if hint is not None and hint is not said:
+      if hint is not None and not Slot._admits(hint, said):
         infoSpec = """Parameter %d of the slot '%s' is hinted as '%s',
         and '@Slot' writes '%s'."""
         info = infoSpec % (index + 1, name, getattr(hint, '__name__', hint),
                            said.__name__)
         raise TypeError(' '.join(info.split()))
     return (*written,)
+
+  @staticmethod
+  def _admits(hint: Any, said: type) -> bool:
+    """
+    Says whether the hint of a parameter agrees with the type '@Slot' writes
+    for it: the same, a class it is built on, one of several, 'Union[QPointF,
+    QPoint]', or nothing certain, as 'Any'. What is written says what Qt is
+    told. Written by hand on 2026-12-23 (the ledger's P230).
+    """
+    if hint is said or hint is Any:
+      return True
+    inside = getattr(hint, '__args__', None) or ()
+    known = getattr(hint, '__origin__', None) or hint
+    if known is Union or type(hint).__name__ == 'UnionType':
+      return any(Slot._admits(each, said) for each in inside)
+    if not isinstance(known, type):
+      return True
+    return known is float and said is int or issubclass(said, known)
 
   @staticmethod
   def findSlots(objectClass: type) -> Dict[str, List[Tuple[Form, Any]]]:

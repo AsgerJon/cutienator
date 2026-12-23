@@ -47,6 +47,15 @@ typedef void (*CuteQStandardItemCall6)(const void *, QDataStream *, int *);
 typedef bool (*CuteQStandardItemCallLess)(const void *, const void *, int *);
 //  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
 void cuteEndOfQtGui(const void *object);
+//  By hand on 2026-12-23 (the ledger's P227); see cute_item_order.cpp.
+#include <functional>
+#include <typeinfo>
+bool cuteOrderKept();
+void cuteOrderForget();
+void cuteOrderEnter();
+void cuteOrderLeave();
+bool cuteOrderOf(
+    const void *mine, const void *other, const std::function<bool()> &ask);
 class CuteQStandardItem : public QStandardItem {
 public:
   using QStandardItem::QStandardItem;
@@ -112,6 +121,18 @@ public:
   //  bool QStandardItem::operator<(const QStandardItem &other) const, by
   //  hand on 2026-12-23 (the ledger's P225): the '__lt__' of the program.
   bool operator<(const QStandardItem &other) const override {
+    //  The same question gets the same answer while a sort runs, where Python
+    //  is asked, for the order or for the data. By hand on 2026-12-23 (the
+    //  ledger's P227).
+    if (!taken[7] && !taken[0] && !cuteOrderKept() && !(
+            typeid(other) == typeid(CuteQStandardItem) &&
+            static_cast<const CuteQStandardItem &>(other).taken[0]))
+      return QStandardItem::operator<(other);
+    return cuteOrderOf(this, &other, [&] { return cuteLess(other); });
+  }
+
+  //  What the program answers, or Qt.
+  bool cuteLess(const QStandardItem &other) const {
     if (taken[7]) {
       int cuteHandled = 0;
       auto cuteCall = reinterpret_cast<CuteQStandardItemCallLess>(taken[7]);
@@ -126,9 +147,13 @@ public:
   //  QVariant QStandardItem::data(int role) const
   QVariant data(int role) const override {
     if (taken[0]) {
+      //  Qt's own 'operator<' of another item may ask this, in the middle of
+      //  a sort. By hand on 2026-12-23 (the ledger's P227).
+      cuteOrderEnter();
       int cuteHandled = 0;
       CuteQStandardItemCall0 cuteCall = reinterpret_cast<CuteQStandardItemCall0>(taken[0]);
       const QVariant * cuteGiven = cuteCall(this, role, &cuteHandled);
+      cuteOrderLeave();
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QStandardItem::data(role);
@@ -151,6 +176,8 @@ public:
 #if QT_CONFIG(standarditemmodel)
   //  void QStandardItem::setData(const QVariant &value, int role)
   void setData(const QVariant &value, int role) override {
+    //  By hand on 2026-12-23 (the ledger's P227): another order from here on.
+    cuteOrderForget();
     if (taken[2]) {
       int cuteHandled = 0;
       CuteQStandardItemCall2 cuteCall = reinterpret_cast<CuteQStandardItemCall2>(taken[2]);

@@ -7,8 +7,9 @@ QListWidgetItem binding of the Qt C++
 #  QtWidgets/qlistwidget.h, Qt 6.12.0. Changes made here are lost, save
 #  'data', 'setData', 'setTextAlignment', written by hand on 2026-12-07, and
 #  '__init__', '__doc__', written by hand on 2026-12-12, and 'clone', written
-#  by hand on 2026-12-14, and '_startStanding', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-14, and '_startStanding', written by hand on
+#  2026-12-23, and '__lt__', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

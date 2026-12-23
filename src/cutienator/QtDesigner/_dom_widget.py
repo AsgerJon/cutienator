@@ -235,7 +235,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomProperty
     items = domCheckList(self, a, DomProperty, 'setElementProperty')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomProperty') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementProperty',
@@ -291,7 +291,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomProperty
     items = domCheckList(self, a, DomProperty, 'setElementAttribute')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomProperty') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementAttribute',
@@ -346,7 +346,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomRow
     items = domCheckList(self, a, DomRow, 'setElementRow')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomRow') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementRow',
@@ -401,7 +401,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomColumn
     items = domCheckList(self, a, DomColumn, 'setElementColumn')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomColumn') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementColumn',
@@ -456,7 +456,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomItem
     items = domCheckList(self, a, DomItem, 'setElementItem')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomItem') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementItem',
@@ -511,7 +511,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomLayout
     items = domCheckList(self, a, DomLayout, 'setElementLayout')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomLayout') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementLayout',
@@ -566,7 +566,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomWidget
     items = domCheckList(self, a, DomWidget, 'setElementWidget')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomWidget') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementWidget',
@@ -621,7 +621,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomAction
     items = domCheckList(self, a, DomAction, 'setElementAction')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomAction') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementAction',
@@ -677,7 +677,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomActionGroup
     items = domCheckList(self, a, DomActionGroup, 'setElementActionGroup')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomActionGroup') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementActionGroup',
@@ -733,7 +733,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     from . import DomActionRef
     items = domCheckList(self, a, DomActionRef, 'setElementAddAction')
-    addresses = [self._addressOf(item) for item in items]
+    addresses = [self._addressOf(item, 'DomActionRef') for item in items]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(
         'ritual_cute_dom_widget_setElementAddAction',

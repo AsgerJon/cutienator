@@ -12,7 +12,7 @@ import gc
 import os
 import subprocess
 import sys
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Union
 
 from worktoy.work_test import BaseTest
 
@@ -373,7 +373,7 @@ class TestLedgerP129PropertiesEverywhere(BaseTest):
     """A property with no type, or one Qt cannot be told of, is refused
     with the class."""
     from cutienator.QtWidgets import QWidget
-    for given in (None, 5, TestLedgerP129PropertiesEverywhere):
+    for given in (None, 5, Union[int, str]):
       with self.subTest(given=given):
         with self.assertRaises(TypeError):
           type(QWidget)('Own', (QWidget,), {

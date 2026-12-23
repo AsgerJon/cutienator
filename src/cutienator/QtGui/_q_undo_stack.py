@@ -4,7 +4,9 @@ QUndoStack binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qundostack.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qundostack.h, Qt 6.12.0. Changes made here are lost, save 'push',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -551,9 +553,32 @@ class QUndoStack(QObject):
     ----------
 
     cmd : Optional[QUndoCommand]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    TypeError
+      None is given: Qt reads the command without a look.
+
+    ValueError
+      The command is in a stack already, or in another command: each removes
+      what it holds with itself, and it would be removed twice.
+
+    RuntimeError
+      Qt has removed the command, as the stack does once another is pushed in
+      the place of what was undone.
     """
+    if cmd is None:
+      raise TypeError('A QUndoStack is pushed a QUndoCommand, not None.')
+    ugly = cmd._halfOn(QUndoCommand).uglySide
+    #  Python owns each command it made until Qt holds it for good.
+    if not ugly.isOwned() and not ugly.isEmptied():
+      infoSpec = """The %s is in a QUndoStack already, or in another
+      command, which removes it with itself; pushed once more it would be
+      removed twice. Push a new one."""
+      info = infoSpec % type(cmd).__name__
+      raise ValueError(' '.join(info.split()))
     #  void QUndoStack::push(QUndoCommand *cmd)
     self.uglySide.call(
         'ritual_ZN10QUndoStack4pushEP12QUndoCommand', self._addressOf(cmd),

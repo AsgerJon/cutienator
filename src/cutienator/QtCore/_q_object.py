@@ -12,7 +12,9 @@ QObject binding of the Qt C++
 #  2026-12-04 and kept by hand, and 'setParent', 'deleteLater', written by
 #  hand on 2026-12-12, and '__getattr__', '__setattr__', '__made_by_qml__',
 #  written by hand on 2026-12-17, and 'tr', written by hand on 2026-12-22,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'inherits', written by hand on 2026-12-23, and '_refuseCircle',
+#  'setParent', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -962,8 +964,13 @@ class QObject(CuteMixin, metaclass=MetaCute):
     ----------
 
     classname : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      Passed on as the bytes of the text. None is passed on as no text. The
+      name of a class of the program is asked of Python, which made it.
     """
+    for each in type(self).__mro__:
+      if each.__name__ == classname and issubclass(each, QObject) and (
+          '__qt_class__' not in vars(each)):
+        return True
     #  bool QObject::inherits(const char *classname) const
     return self.uglySide.call(
         'ritual_ZNK7QObject8inheritsEPKc', self._bytesOf(classname),
@@ -1057,6 +1064,28 @@ class QObject(CuteMixin, metaclass=MetaCute):
         'ritual_ZN7QObject13setObjectNameE14QAnyStringView', name,
     )
 
+  def _refuseCircle(self, parent: Optional[QObject]) -> None:
+    """
+    Looks whether an object may be the parent of this one: Qt goes around for
+    ever where one is inside of the other, or is it. Written by hand on
+    2026-12-23 (the ledger's P231).
+
+    Raises
+    ------
+
+    ValueError
+      It may not.
+    """
+    if parent is None or not Rituals.callFrom(
+        'QtCore', 'ritual_cute_object_is_above',
+        int(self.uglySide.getAddress()), parent._addressAs('QObject'),
+        False):
+      return
+    infoSpec = """The %s cannot be the parent of this %s: it is this very
+    one or is inside of it, and Qt would go around for ever."""
+    info = infoSpec % (type(parent).__name__, type(self).__name__)
+    raise ValueError(' '.join(info.split()))
+
   @overload(THIS)
   @overload(NoneType)
   def setParent(self, parent: Optional[QObject]) -> None:
@@ -1098,6 +1127,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
       together with %s: a program gives it no other parent."""
       info = infoSpec % (type(self).__name__, self.__removed_with__)
       raise RuntimeError(' '.join(info.split()))
+    self._refuseCircle(parent)
     #  void QObject::setParent(QObject *parent)
     self.uglySide.call(
         'ritual_ZN7QObject9setParentEPS_', self._addressOf(parent),

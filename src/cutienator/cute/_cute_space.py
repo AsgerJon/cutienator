@@ -895,6 +895,37 @@ class CuteSpace(ReadSpace, ABCSpace):
       return False
     return ABCSpace._definesPlainly(cls, name)
 
+  def getOverloadNames(self) -> List[str]:
+    """
+    Gives the overloaded names worktoy puts a dispatcher of its own on the
+    class for: not those the class inherits whole, where Python finds the
+    dispatcher of the class it is built on, as it finds any function.
+
+    worktoy puts one on every class for every such name of all it is built
+    on. A class of a program on QWidget has over 300 and writes forms of
+    none, and each class statement took 42 ms; a name is inherited whole
+    where the class writes no form of it and the nearest class that has the
+    name is built on all the others with forms that this one is built on.
+    With two halves, 'class Worker(QObject, QRunnable)', the names of the
+    first are not. Written by hand on 2026-12-23 (the ledger's P229).
+    """
+    order = self._getLookupOrder()
+    whole = dict()  # type: Dict[type, bool]
+    out = []
+    for name in ABCSpace.getOverloadNames(self):
+      nearest = None
+      if not self.hasOverloads(name):
+        nearest = next((one for one in order if name in vars(one)), None)
+      if nearest is not None and nearest not in whole:
+        #  A class with no namespace of worktoy's has no forms.
+        ahead, own = (
+            [one for one in given if self._getOwnSpace(one) is not None]
+            for given in (order[order.index(nearest):], nearest.__mro__))
+        whole[nearest] = ahead == own
+      if nearest is None or not whole[nearest]:
+        out.append(name)
+    return out
+
   def _getInheritedSpaces(self, name: str) -> List[Any]:
     """
     Gives the namespaces of the classes this one inherits overloads of

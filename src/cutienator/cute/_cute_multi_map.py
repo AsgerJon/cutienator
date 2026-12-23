@@ -110,7 +110,7 @@ class CuteMultiMap(CuteMap):
     key, value = self._fitSide('key', key), self._fitSide('value', value)
     at, keptKey = self._cellOf('key', self._handKey(key, kept=False))
     to, keptValue = self._cellOf('value', self._handValue(value))
-    meta, address = self._findMeta(), self.uglySide.getAddress()
+    meta, address = self._findMeta(), int(self.uglySide.getAddress())
     spot = Rituals.callFrom(
         'QtCore', 'ritual_ZNK16QMetaAssociation19createIteratorAtKeyEPvPKv',
         meta, address, at)

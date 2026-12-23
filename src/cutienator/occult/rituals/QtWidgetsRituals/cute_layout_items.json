@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: whether the widget of a layout item is",
+    "there still, the look at an item a layout is about to be handed, and the",
+    "removal of an item taken out of its layout. See cute_layout_items.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_layout_item_has_widget": ["bool", "address"],
+    "ritual_cute_layout_look_at_new": ["int", "address", "address"],
+    "ritual_cute_layout_item_remove": ["nothing", "address"]
+  }
+}

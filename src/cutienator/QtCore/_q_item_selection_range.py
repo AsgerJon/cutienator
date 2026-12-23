@@ -4,9 +4,7 @@ QItemSelectionRange binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'contains', '__init__', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -245,8 +243,6 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  bool QItemSelectionRange::contains(const QModelIndex &index) const
-    #  Qt reads the model of an index (2026-12-23, the ledger's P225).
-    index.uglySide.needModel()
     return self.uglySide.call(
         'ritual_ZNK19QItemSelectionRange8containsERK11QModelIndex',
         self._valueOf(index),
@@ -504,9 +500,6 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     """
     #  QItemSelectionRange::QItemSelectionRange(const QModelIndex &topL,
     #      const QModelIndex &bottomR)
-    #  Qt reads the model of an index (2026-12-23, the ledger's P225).
-    topL.uglySide.needModel()
-    bottomR.uglySide.needModel()
     self._noteCreation(QItemSelectionRange, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QItemSelectionRangeC1ERK11QModelIndexS2_',
         self._valueOf(topL), self._valueOf(bottomR),
@@ -530,8 +523,6 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
       Python's own.
     """
     #  QItemSelectionRange::QItemSelectionRange(const QModelIndex &index)
-    #  Qt reads the model of an index (2026-12-23, the ledger's P225).
-    index.uglySide.needModel()
     self._noteCreation(QItemSelectionRange, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QItemSelectionRangeC1ERK11QModelIndex',
         self._valueOf(index),

@@ -598,7 +598,8 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     #  The ritual takes the addresses of the QMetaType objects, as an
     #  array, and their count. 'types' holds the objects until it has run;
     #  Qt copies what it keeps.
-    addresses = [self._valueOf(metaType) for metaType in types]
+    addresses = [
+        self._valueOf(metaType, 'QMetaType') for metaType in types]
     array = (ctypes.c_void_p * len(addresses))(*addresses)
     address = self.uglySide.call(
         'ritual_cute_http_router_add_rule', ruleAddress,

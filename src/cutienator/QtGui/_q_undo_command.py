@@ -6,7 +6,9 @@ QUndoCommand binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qundostack.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', written by hand on 2026-12-20, and '_startStanding', written
-#  by hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-23, and '__init__', '_leaveTo', 'mergeWith', written by
+#  hand on 2026-12-23, and '__delete_ritual__', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -41,8 +43,8 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QUndoCommand::~QUndoCommand()': the destructor: Python never
-    removes a C++ QUndoCommand.
+  - Qt's 'QUndoCommand::~QUndoCommand()': the destructor: Python removes its
+    C++ QUndoCommand by it, and has no other use for it.
 
   What has no ritual
   ------------------
@@ -53,15 +55,16 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
   --------------
 
   - The C++ QUndoCommand is created at the first use, not by
-    'QUndoCommand(...)': Python never removes it, and what its destructor
-    undoes would last for good. Qt reads what it was handed as that is at the
-    first use.
+    'QUndoCommand(...)', but one made with a parent at once. Qt reads what it
+    was handed as that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken wherever Qt takes an object by its address, or text as C
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
-  - Python never removes the C++ QUndoCommand.
+  - Python owns the C++ QUndoCommand it made, and removes it as the cute
+    object goes, until it is pushed on a QUndoStack, or where it was made
+    with a parent: those remove it from then on, and it is pushed once.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,6 +83,10 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
   #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QUndoCommand'
+
+  #  Qt's '~QUndoCommand()', by which Python removes one that no stack and no
+  #  other command holds. By hand on 2026-12-23 (the ledger's P227).
+  __delete_ritual__ = 'ritual_ZN12QUndoCommandD1Ev'
 
   #  The functions Qt calls itself that QUndoCommand is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
@@ -273,18 +280,17 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
     ----------
 
     parent : Optional[QUndoCommand]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      Passed on as the address of its C++ object, which stays Python's own
+      until it is pushed. None is passed on as no object. May be left out, as
+      in Qt: it is then None.
     """
     #  QUndoCommand::QUndoCommand(QUndoCommand *parent)
     self._noteCreation(QUndoCommand, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QUndoCommandC1EPS_', self._addressOf(parent),
+        'QtGui', 'ritual_ZN12QUndoCommandC1EPS_',
+        self._lentAddressOf(parent),
     ))
     if parent is not None:
-      #  Made at once: Qt's parent holds it from now on, and removes it
-      #  with itself (the ledger's P65).
-      self._getUglySide()
-      self.uglySide.disown()
+      self._leaveTo(parent)
 
   @overload(str)
   @overload(str, THIS)
@@ -312,19 +318,17 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     parent : Optional[QUndoCommand]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      Passed on as the address of its C++ object, which stays Python's own
+      until it is pushed. None is passed on as no object. May be left out, as
+      in Qt: it is then None.
     """
     #  QUndoCommand::QUndoCommand(const QString &text, QUndoCommand *parent)
     self._noteCreation(QUndoCommand, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QUndoCommandC1ERK7QStringPS_',
-        text, self._addressOf(parent),
+        text, self._lentAddressOf(parent),
     ))
     if parent is not None:
-      #  Made at once: Qt's parent holds it from now on, and removes it
-      #  with itself (the ledger's P65).
-      self._getUglySide()
-      self.uglySide.disown()
+      self._leaveTo(parent)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,6 +342,24 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
     ledger's P223).
     """
     self.uglySide.haveTell('QUndoCommand')
+
+  def _leaveTo(self, parent: QUndoCommand) -> None:
+    """
+    Makes the C++ object at once, as a child of a command, which holds it
+    from now on and removes it with itself (the ledger's P65). The parent
+    goes with its own cute object, or with the stack it is pushed on, and
+    this cute object holds that of the parent; see 'Ugly._holdHanded'.
+    Written by hand on 2026-12-23 (the ledger's P227).
+
+    Parameters
+    ----------
+
+    parent : QUndoCommand
+      The command it is made with.
+    """
+    ugly = self.uglySide
+    ugly.disown()
+    parent._halfOn(QUndoCommand).uglySide._holdHanded([ugly])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,11 +413,10 @@ class QUndoCommand(CuteMixin, metaclass=MetaCute):
     ----------
 
     other : Optional[QUndoCommand]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Lent: Qt reads it for the call alone. None is passed on as no object.
     """
     #  bool QUndoCommand::mergeWith(const QUndoCommand *other)
     ritual = 'ritual_ZN12QUndoCommand9mergeWithEPKS_'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QUndoCommand9mergeWithEPKS_'
-    return self.uglySide.call(ritual, self._addressOf(other))
+    return self.uglySide.call(ritual, self._lentAddressOf(other))

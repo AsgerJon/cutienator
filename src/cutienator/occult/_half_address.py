@@ -18,13 +18,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Optional, Tuple
 
 
-class HalfAddress(int):
+class HalfAddress:
   """
   What is given for the address of a cute object that stands for two C++
   objects, as one of 'class Worker(QObject, QRunnable)', where nobody has
-  said which of the two is meant. It is the address of the first, and a
-  number as any other, but no ritual is ever handed one: 'Rituals.callFrom'
-  and 'Ugly.call' settle it first, by 'settle'.
+  said which of the two is meant. No ritual is ever handed one:
+  'Rituals.callFrom' and 'Ugly.call' settle it first, by 'settle'.
 
     pool.start(worker)
     #  'ritual_ZN11QThreadPool5startEP9QRunnablei' takes a QRunnable there,
@@ -32,8 +31,17 @@ class HalfAddress(int):
 
   Which one a ritual takes its name says; see 'RitualPlaces'. Of a ritual
   written by hand, whose name does not, its ritual file says it, or the class
-  of Qt in its name, as 'ritual_list_add_QRunnable_ptr'. Where nothing does it
-  is refused: C++ would read an object of one class as one of another.
+  of Qt in its name, as 'ritual_list_add_QRunnable_ptr'. Where nothing does
+  it is refused: C++ would read an object of one class as one of another.
+
+  It holds the address of the first C++ object, is equal to that number and
+  has its hash, so that a table keyed by addresses finds what it holds by
+  either, and 'int' gives the number. But it is no 'int' itself: 'ctypes'
+  takes any 'int' for an address, and refuses this with 'TypeError', as
+  where it is laid into an array of 'ctypes.c_void_p' and nobody said which
+  one is meant. The class of Qt is named there, which gives a plain number:
+
+    CuteMixin._valueOf(view, 'QByteArrayView')
 
   See 'CuteHalves', which makes the objects.
   """
@@ -48,12 +56,48 @@ class HalfAddress(int):
   __in_use__ = False  # type: bool
 
   #  Private Variables
+  #  The address of the first C++ object.
+  __first_address__ = 0  # type: int
   #  The cute object, held weakly: its own Ugly holds this.
   __front_side__ = None  # type: Any
   #  What gives the address of the one meant once that is known, as
   #  'CuteMixin._addressOf', which hands the object over as well; None for a
   #  bare address.
   __hand_over__ = None  # type: Optional[Callable]
+  #  Whether the half meant is looked at before Qt is handed it; see
+  #  'CuteMixin._valueOf'.
+  __looks_at_value__ = False  # type: bool
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __int__(self) -> int:
+    """Gives the address of the first C++ object."""
+    return self.__first_address__
+
+  def __index__(self) -> int:
+    """Gives the same where Python wants a whole number, as 'hex' does."""
+    return self.__first_address__
+
+  def __bool__(self) -> bool:
+    """Says whether there is an address, as its number would."""
+    return bool(self.__first_address__)
+
+  def __hash__(self) -> int:
+    """Gives the hash of the number."""
+    return hash(self.__first_address__)
+
+  def __eq__(self, other: Any) -> bool:
+    """Says whether the other is the same address, as a number or as one of
+    these."""
+    if isinstance(other, (int, HalfAddress)):
+      return self.__first_address__ == int(other)
+    return NotImplemented
+
+  def __repr__(self) -> str:
+    """Shows it as what it is, which is no number."""
+    return '<%s %#x>' % (type(self).__name__, self.__first_address__)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,7 +129,8 @@ class HalfAddress(int):
     """
     if address is None:
       address = front.uglySide.__cpp_address__
-    self = cls(address)
+    self = cls()
+    self.__first_address__ = int(address)
     self.__front_side__ = weakref.ref(front)
     self.__hand_over__ = handOver
     return self
@@ -208,6 +253,8 @@ class HalfAddress(int):
       #  Its Ugly lets go of the first C++ object: none else is asked then.
       return int(self)
     side, named = self.sideAt(partName, ritualName, place, count)
+    if self.__looks_at_value__ and side.__looks_at_value__:
+      side._lookBeforeHanding()
     qtClass = side._mainClass().__qt_class__ if named is None else named
     if self.__hand_over__ is None and side is not front:
       return side._addressAs(qtClass)

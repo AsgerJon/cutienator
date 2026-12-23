@@ -633,7 +633,7 @@ class QSet(CuteContainer):
     cell, kept = self._lookedFor(element)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZNK16QMetaAssociation11containsKeyEPKvS1_',
-        self._findMeta(), self.uglySide.getAddress(), cell)
+        self._findMeta(), int(self.uglySide.getAddress()), cell)
 
   def _fitElement(self, element: Any) -> Any:
     """Gives the QByteArray Python's bytes stand for where the set holds
@@ -745,7 +745,7 @@ class QSet(CuteContainer):
     before = self.size()
     Rituals.callFrom(
         'QtCore', 'ritual_ZNK16QMetaAssociation9removeKeyEPvPKv',
-        self._findMeta(), self.uglySide.getAddress(), cell)
+        self._findMeta(), int(self.uglySide.getAddress()), cell)
     return self.size() < before
 
   def removeIf(self, pred: Callable) -> int:

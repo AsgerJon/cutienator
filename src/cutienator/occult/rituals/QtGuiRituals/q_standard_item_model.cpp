@@ -17,6 +17,96 @@
 #include <iterator>
 #include <cstring>
 #include <QtCore/QBindable>
+#include <QtCore/qdatastream.h>
+#include <QtCore/qmimedata.h>
+#include <QtCore/qset.h>
+#include <memory>
+#include <typeinfo>
+
+//  By hand on 2026-12-23 (the ledger's P227): 'QStandardItemModel::mimeData',
+//  the data of a copy or a drag, once more. Qt's own reads through null
+//  where a cell among the children of an item asked for is empty: its loop
+//  that writes them does not look, where the one before it does.
+#if QT_CONFIG(standarditemmodel)
+
+//  Whether a cell among the children of the items at some places, or among
+//  the children of those, is empty. False where one is of no item: Qt looks
+//  at that itself.
+static bool cuteHasEmptyCell(
+    const QStandardItemModel *model, const QModelIndexList &indexes) {
+  QList<const QStandardItem *> waiting;
+  QSet<const QStandardItem *> seen;
+  for (const QModelIndex &index : indexes) {
+    const QStandardItem *item = model->itemFromIndex(index);
+    if (!item)
+      return false;
+    waiting.append(item);
+  }
+  while (!waiting.isEmpty()) {
+    const QStandardItem *item = waiting.takeLast();
+    if (seen.contains(item))
+      continue;
+    seen.insert(item);
+    for (int row = 0; row < item->rowCount(); ++row)
+      for (int column = 0; column < item->columnCount(); ++column) {
+        const QStandardItem *child = item->child(row, column);
+        if (!child)
+          return true;
+        waiting.append(child);
+      }
+  }
+  return false;
+}
+
+//  What 'mimeData' gives. Where no cell is empty Qt's own runs. Else the
+//  same is written here: each item asked for that is in no other of them,
+//  with its place, and after each item how many columns and children it has,
+//  and the children from the last to the first. What reads it knows the
+//  place of a child by the count alone, so an empty cell is written as an
+//  item that holds nothing.
+static QMimeData *cuteMimeData(
+    const QStandardItemModel *model, const QModelIndexList &indexes) {
+  if (!cuteHasEmptyCell(model, indexes))
+    return model->QStandardItemModel::mimeData(indexes);
+  std::unique_ptr<QMimeData> data(
+      model->QAbstractItemModel::mimeData(indexes));
+  const QString format =
+      QStringLiteral("application/x-qstandarditemmodeldatalist");
+  if (!data || !model->mimeTypes().contains(format))
+    return data.release();
+  QSet<const QStandardItem *> chosen;
+  for (const QModelIndex &index : indexes)
+    chosen.insert(model->itemFromIndex(index));
+  QByteArray encoded;
+  QDataStream stream(&encoded, QIODevice::WriteOnly);
+  const QStandardItem nothing;
+  QSet<const QStandardItem *> written;
+  for (const QModelIndex &index : indexes) {
+    const QStandardItem *top = model->itemFromIndex(index);
+    bool inside = written.contains(top);
+    written.insert(top);
+    for (const QStandardItem *above = top->parent(); above && !inside;
+         above = above->parent())
+      inside = chosen.contains(above);
+    if (inside)
+      continue;
+    stream << top->row() << top->column();
+    QList<const QStandardItem *> waiting{top};
+    while (!waiting.isEmpty()) {
+      const QStandardItem *item = waiting.takeLast();
+      if (!item)
+        item = &nothing;
+      const int rows = item->rowCount(), columns = item->columnCount();
+      stream << *item << columns << rows * columns;
+      for (int row = 0; row < rows; ++row)
+        for (int column = 0; column < columns; ++column)
+          waiting.append(item->child(row, column));
+    }
+  }
+  data->setData(format, encoded);
+  return data.release();
+}
+#endif  // QT_CONFIG(standarditemmodel)
 
 //  A QStandardItemModel that Python can take functions over in. Every QStandardItemModel
 //  Python makes is one. Each function below asks the Python
@@ -900,7 +990,8 @@ public:
       void * cuteGiven = cuteCall(this, &indexes, &cuteHandled);
       if (cuteHandled) return static_cast<QMimeData *>(cuteGiven);
     }
-    return QStandardItemModel::mimeData(indexes);
+    //  By hand on 2026-12-23 (the ledger's P227); see 'cuteMimeData'.
+    return cuteMimeData(this, indexes);
   }
 #endif  // QT_CONFIG(standarditemmodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -1844,7 +1935,24 @@ extern "C" Q_DECL_EXPORT
 QMimeData *ritual_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelIndexE(
     const QStandardItemModel *self,
     const QList<QModelIndex> *indexes) {
+  //  By hand on 2026-12-23 (the ledger's P227): one Qt made, as that of a
+  //  QComboBox, has Qt's own function.
+  if (typeid(*self) == typeid(QStandardItemModel))
+    return cuteMimeData(self, *indexes);
   return self->mimeData(*indexes);
+}
+
+//  Whether 'mimeData' of a model ends the program: a class of C++ code built
+//  on QStandardItemModel may have one of its own, which is not known here,
+//  and nor is whether that runs Qt's. By hand on 2026-12-23 (the ledger's
+//  P227).
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_standard_item_model_mime_fails(
+    const QStandardItemModel *self,
+    const QList<QModelIndex> *indexes) {
+  return !dynamic_cast<const CuteQStandardItemModel *>(self) &&
+         typeid(*self) != typeid(QStandardItemModel) &&
+         cuteHasEmptyCell(self, *indexes);
 }
 
 //  bool QStandardItemModel::dropMimeData(const QMimeData *data,
@@ -2111,7 +2219,8 @@ extern "C" Q_DECL_EXPORT
 QMimeData *ritual_own_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelIndexE(
     const QStandardItemModel *self,
     const QList<QModelIndex> *indexes) {
-  return self->QStandardItemModel::mimeData(*indexes);
+  //  By hand on 2026-12-23 (the ledger's P227); see 'cuteMimeData'.
+  return cuteMimeData(self, *indexes);
 }
 
 //  bool QStandardItemModel::dropMimeData(const QMimeData *data,

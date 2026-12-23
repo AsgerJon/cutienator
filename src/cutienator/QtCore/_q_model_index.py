@@ -7,8 +7,9 @@ QModelIndex binding of the Qt C++
 #  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', 'data', written by hand on 2026-12-07, and 'internalPointer',
 #  'constInternalPointer', written by hand on 2026-12-22, and
-#  '__ugly_class__', '__repr__', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '__ugly_class__', '__repr__', written by hand on 2026-12-23, and
+#  '_lookBeforeHanding', '__looks_at_value__', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -108,6 +109,8 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   #  What stands for its C++ object knows when its model is gone. By hand on
   #  2026-12-23 (the ledger's P223).
   __ugly_class__ = IndexUgly
+  #  And is asked before Qt is handed the index; see '_lookBeforeHanding'.
+  __looks_at_value__ = True
 
   #  Fallback Variables
 
@@ -417,6 +420,20 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
       return infoSpec % (type(self).__name__, self.row(), self.column())
     return CuteMixin.__repr__(self)
 
+  def _lookBeforeHanding(self) -> None:
+    """
+    Looks at the model, as Qt is handed the index and may read it. What reads
+    the index alone, as '==' and a copy, does not ask this. Written by hand
+    on 2026-12-23 (the ledger's P227).
+
+    Raises
+    ------
+
+    RuntimeError
+      The model is gone.
+    """
+    self._halfOn(QModelIndex).uglySide.needModel()
+
   def __copy__(self) -> QModelIndex:
     """
     Gives a new QModelIndex made by Qt's copy constructor: a C++ QModelIndex
@@ -446,7 +463,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK11QModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -476,7 +493,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK11QModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -506,7 +523,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK11QModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -536,7 +553,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     #  bool operator>(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK11QModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -566,7 +583,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     #  bool operator<=(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK11QModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -596,7 +613,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     #  bool operator>=(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK11QModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+        self._bareValueOf(self), self._bareValueOf(rhs),
     )
 
   @overload.fallback
@@ -642,7 +659,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  QModelIndex::QModelIndex(const QModelIndex &other)
     self._noteCreation(QModelIndex, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QModelIndexC1ERKS_', self._valueOf(other),
+        'QtCore', 'ritual_ZN11QModelIndexC1ERKS_', self._bareValueOf(other),
     ))
 
   @overload(WAIT['QPersistentModelIndex'])

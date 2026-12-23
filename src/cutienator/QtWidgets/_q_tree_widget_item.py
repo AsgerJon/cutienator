@@ -12,9 +12,11 @@ QTreeWidgetItem binding of the Qt C++
 #  2026-12-14, and 'setText', 'setIcon', 'setStatusTip', 'setToolTip',
 #  'setWhatsThis', 'setFont', 'setTextAlignment', 'setBackground',
 #  'setForeground', 'setCheckState', 'setSizeHint', 'setData', written by
-#  hand on 2026-12-18, and '_startStanding', written by
-#  hand on 2026-12-23, and 'removeChild', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-18, and '_startStanding', written by hand on 2026-12-23,
+#  and 'removeChild', written by hand on 2026-12-23, and '__lt__', written by
+#  hand on 2026-12-23, and '_refuseCircle', 'addChild', 'insertChild',
+#  'addChildren', 'insertChildren', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1996,6 +1998,29 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK15QTreeWidgetItem5writeER11QDataStream'
     self.uglySide.call(ritual, self._addressOf(out))
 
+  def _refuseCircle(self, *children: Optional[QTreeWidgetItem]) -> None:
+    """
+    Looks whether rows may be put under this one: Qt goes around for ever
+    where one is this very row or this one is inside of it. Written by hand
+    on 2026-12-23 (the ledger's P231).
+
+    Raises
+    ------
+
+    ValueError
+      One may not.
+    """
+    address = self._addressAs('QTreeWidgetItem')
+    for child in children:
+      if child is None or not Rituals.callFrom(
+          'QtWidgets', 'ritual_cute_row_is_above',
+          child._addressAs('QTreeWidgetItem'), address):
+        continue
+      infoSpec = """A %s cannot be put under this one: it is this very row,
+      or this one is inside of it, and Qt would go around for ever."""
+      info = infoSpec % type(child).__name__
+      raise ValueError(' '.join(info.split()))
+
   @overload(THIS)
   @overload(NoneType)
   def addChild(self, child: Optional[QTreeWidgetItem]) -> None:
@@ -2011,6 +2036,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseCircle(child)
     #  void QTreeWidgetItem::addChild(QTreeWidgetItem *child)
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem8addChildEPS_', self._addressOf(child),
@@ -2039,6 +2065,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseCircle(child)
     #  void QTreeWidgetItem::insertChild(int index, QTreeWidgetItem *child)
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem11insertChildEiPS_',
@@ -2134,6 +2161,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
+    self._refuseCircle(*children)
     #  void QTreeWidgetItem::addChildren(const QList<QTreeWidgetItem *>
     #      &children)
     self._handedIn(children, QTreeWidgetItem)
@@ -2172,6 +2200,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
+    self._refuseCircle(*children)
     #  void QTreeWidgetItem::insertChildren(int index, const
     #      QList<QTreeWidgetItem *> &children)
     self._handedIn(children, QTreeWidgetItem)

@@ -8,11 +8,11 @@ QStandardItem binding of the Qt C++
 #  'data', 'setData', written by hand on 2026-12-07, and 'clone', written by
 #  hand on 2026-12-14, and 'setChild', 'setRowCount', 'setColumnCount',
 #  'insertRows', 'insertColumns', 'removeRows', 'removeColumns', written by
-#  hand on 2026-12-18, and '_startStanding', written by
-#  hand on 2026-12-23, and 'takeChild', 'takeRow', 'takeColumn', 'appendRow',
-#  'appendRows', 'insertRow', 'insertRows', 'appendColumn', 'insertColumn',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-18, and '_startStanding', written by hand on 2026-12-23,
+#  and 'takeChild', 'takeRow', 'takeColumn', 'appendRow', 'appendRows',
+#  'insertRow', 'insertRows', 'appendColumn', 'insertColumn', written by hand
+#  on 2026-12-23, and '__lt__', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

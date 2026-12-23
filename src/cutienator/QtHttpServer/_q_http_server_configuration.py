@@ -524,7 +524,7 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
         'int' of C++, which holds -2147483648 to 2147483647."""
         info = infoSpec % (name, netmask)
         raise OverflowError(' '.join(info.split()))
-      addresses.append(self._valueOf(address))
+      addresses.append(self._valueOf(address, 'QHostAddress'))
       netmasks.append(int(netmask))
     count = len(subnets)
     addressArray = (ctypes.c_void_p * count)(*addresses)

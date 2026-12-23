@@ -4,7 +4,9 @@ QVideoFrameFormat binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimedia/qvideoframeformat.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimedia/qvideoframeformat.h, Qt 6.12.0. Changes made here are lost,
+#  save 'NPixelFormats', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -310,6 +312,9 @@ class QVideoFrameFormat(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVideoFrameFormat'
+  #  Qt's 'static constexpr int NPixelFormats = Format_YUV420P10 + 1', by
+  #  hand on 2026-12-23 (the ledger's P230).
+  NPixelFormats = 32  # type: int
 
   #  Qt's '~QVideoFrameFormat()'. Naming it makes this a value class: Python
   #  owns every C++ QVideoFrameFormat behind a cute one, and removes it by

@@ -6,7 +6,8 @@ QThreadPool binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qthreadpool.h, Qt 6.12.0. Changes made here are lost, save
 #  'waitForDone', 'start', 'tryStart', 'startOnReservedThread', written by
-#  hand on 2026-12-17 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-17, and 'tryTake', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -675,11 +676,26 @@ class QThreadPool(QObject):
     ----------
 
     runnable : Optional[QRunnable]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Lent: Qt compares the address of its C++ object with those that wait.
+      None is passed on as no object.
+
+    Returns
+    -------
+
+    bool
+      Whether it was still waiting. False as well for one that has run and
+      that Qt has removed since, whose address may be that of another by now:
+      nothing reaches C++ then.
     """
     #  bool QThreadPool::tryTake(QRunnable *runnable)
+    side = None if runnable is None else runnable._halfOn(QRunnable)
+    try:
+      address = self._lentAddressOf(side)
+    except RuntimeError:
+      #  Asked for once it is refused, and not before: it may have run and
+      #  gone in between.
+      if side.uglySide.isEmptied():
+        return False
+      raise
     return self.uglySide.call(
-        'ritual_ZN11QThreadPool7tryTakeEP9QRunnable',
-        self._addressOf(runnable),
-    )
+        'ritual_ZN11QThreadPool7tryTakeEP9QRunnable', address)

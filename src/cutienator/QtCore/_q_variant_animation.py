@@ -805,7 +805,7 @@ class QVariantAnimation(QAbstractAnimation):
     count = len(steps)
     stepArray = (ctypes.c_double * count)(*steps)
     valueArray = (ctypes.c_void_p * count)(
-        *(CuteMixin._valueOf(value) for value in held))
+        *(CuteMixin._valueOf(value, 'QVariant') for value in held))
     #  void QVariantAnimation::setKeyValues(const KeyValues &values)
     self.uglySide.call(
         'ritual_cute_variant_animation_set_key_values',

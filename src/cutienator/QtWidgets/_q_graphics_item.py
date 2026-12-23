@@ -9,7 +9,11 @@ QGraphicsItem binding of the Qt C++
 #  2026-12-17, and 'isBlockedByModalPanel', written by hand on 2026-12-18,
 #  and '__init__', 'setGroup', 'setParentItem', written by hand on
 #  2026-12-20, and '_cuteAnew', '__item_classes__', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and '__virtual_turns__', '_cuteAnew', '_cuteMade',
+#  '_startStanding', '_handItemChange', written by hand on 2026-12-23, and
+#  '__ugly_class__', written by hand on 2026-12-23, and '_refuseCircle',
+#  'setParentItem', 'setGroup', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -21,7 +25,7 @@ from worktoy.keenum import Kee
 
 from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..cute import WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -298,6 +302,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
+  #  By hand on 2026-12-23 (the ledger's P227).
+  __ugly_class__ = SoughtUgly
+  __virtual_turns__ = {'itemChange': '_handItemChange'}
   __virtual_functions__ = {
       'advance': (
           ('_ZN13QGraphicsItem7advanceEi',
@@ -3807,6 +3814,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseCircle(parent)
     #  void QGraphicsItem::setParentItem(QGraphicsItem *parent)
     self._callAs(
         'QGraphicsItem', 'ritual_ZN13QGraphicsItem13setParentItemEPS_',
@@ -3815,6 +3823,28 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     if parent is not None:
       #  Qt's parent holds it from now on (the ledger's P65).
       self.uglySide.disown()
+
+  def _refuseCircle(self, parent: Optional[QGraphicsItem]) -> None:
+    """
+    Looks whether an item may be the parent of this one: Qt goes around for
+    ever where one is inside of the other, or is it. Written by hand on
+    2026-12-23 (the ledger's P231).
+
+    Raises
+    ------
+
+    ValueError
+      It may not.
+    """
+    if parent is None or not Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_item_is_above',
+        self._addressAs('QGraphicsItem'),
+        parent._addressAs('QGraphicsItem')):
+      return
+    infoSpec = """The %s cannot be the parent of this %s: it is this very
+    one or is inside of it, and Qt would go around for ever."""
+    info = infoSpec % (type(parent).__name__, type(self).__name__)
+    raise ValueError(' '.join(info.split()))
 
   @overload(QGraphicsItemGroup)
   @overload(NoneType)
@@ -3835,6 +3865,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseCircle(group)
     #  void QGraphicsItem::setGroup(QGraphicsItemGroup *group)
     self._callAs(
         'QGraphicsItem',
@@ -4662,11 +4693,12 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       #  The address is that of the QObject, not of its QGraphicsItem.
       return super()._cuteAnew(address)
     if Rituals.callFrom(
-        'QtWidgets', 'ritual_cute_graphics_item_is_going', address):
-      #  Its destructor tells the scene once more, whose 'focusItemChanged'
-      #  and 'selectionChanged' reach slots of the program with it
-      #  (2026-12-23, the ledger's P223).
-      return cls._cuteGoing(address)
+        'QtWidgets', 'ritual_cute_graphics_item_is_bare', address):
+      #  Its constructor tells its parent of it, or its destructor the scene
+      #  once more, whose 'focusItemChanged' and 'selectionChanged' reach
+      #  slots of the program with it (2026-12-23, the ledger's P223).
+      made = cls._cuteMade(address)
+      return cls._cuteGoing(address) if made is None else made
     #  QGraphicsObject *QGraphicsItem::toGraphicsObject()
     thing = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QGraphicsItem16toGraphicsObjectEv', address)
@@ -4681,6 +4713,76 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     if found is cls or not issubclass(found, cls):
       return super()._cuteAnew(address)
     return found._cuteAnew(address)
+
+  @classmethod
+  def _cuteMade(cls, address: int) -> Any:
+    """
+    Gives the cute object of the program for an item whose constructor runs,
+    told of by 'itemChange' of its parent: its Ugly learns the address here,
+    before the ritual gives it back. None where none is being made. Written
+    by hand on 2026-12-23 (the ledger's P227).
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QGraphicsItem of the item is.
+    """
+    side, ugly = CuteMixin._makingNow() or (None, None)
+    if not isinstance(side, QGraphicsItem) or side.__half_classes__ or (
+        ugly.__cpp_address__ is not None):
+      return None
+    if side.__watched_by_qt__:
+      ugly.setAddress(Rituals.callFrom(
+          'QtWidgets', 'ritual_cute_object_of_item', address))
+      ugly.watch()
+      ugly.addPartAddress(address)
+    else:
+      ugly.setAddress(address)
+    front = side._frontSide()
+    ugly.setCuteSide(front)
+    side.__ugly_side__ = ugly
+    return front
+
+  def _startStanding(self) -> None:
+    """
+    What is to be done as a new cute object stands in front of an item Python
+    did not make, as a line of a chart: C++ tells of its end from here on,
+    where it is of a public class of Qt; see 'Ugly.haveTell'. Written by hand
+    on 2026-12-23 (the ledger's P227).
+    """
+    if self.__watched_by_qt__ or self.uglySide.haveTell('QGraphicsItem'):
+      return
+    #  Of a class Qt keeps to itself: it is looked for in its scene.
+    scene = QGraphicsItem.scene(self)
+    if scene is not None:
+      self.uglySide.reachFrom(scene, 'scene item')
+
+  def _handItemChange(
+      self,
+      change: QGraphicsItem.GraphicsItemChange,
+      value: QVariant,
+  ) -> Any:
+    """
+    Is called by Qt in the place of the 'itemChange' of the program, and
+    calls it. The QVariant with the address of an item knows from here on
+    when that is gone, and an item given back is one Qt reads: it is told of
+    a 'QGraphicsItem *'. See '__virtual_turns__'. Written by hand on
+    2026-12-23 (the ledger's P227).
+    """
+    value._notePointed()
+    given = self.itemChange(change, value)
+    if isinstance(given, QGraphicsItem):
+      if change == QGraphicsItem.GraphicsItemChange.ItemParentChange:
+        self._refuseCircle(given)
+      from ..QtCore import QVariant
+      place = ctypes.c_void_p(given._addressAs('QGraphicsItem'))
+      typeId = Rituals.callFrom(
+          'QtCore', 'ritual_cute_pointer_type', b'QGraphicsItem*')
+      return QVariant._cuteOwning(Rituals.callFrom(
+          'QtCore', 'ritual_cute_variant_of', typeId,
+          ctypes.addressof(place)))
+    return given
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,6 +9,7 @@ import ctypes
 import inspect
 import itertools
 import sys
+import threading
 import weakref
 from types import FunctionType
 from typing import TYPE_CHECKING
@@ -18,7 +19,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import Dispatcher
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from ..occult import Rituals, Ugly
+from ..occult import EndMark, Rituals, Ugly
 from ._bytes_like import BytesLike
 from ._property import Property
 from ._slot import Slot
@@ -81,6 +82,7 @@ UNSIGNED_ENUMS = {
 QSTRING = 10
 QOBJECT_STAR = 39
 VOID_STAR = 31
+QVARIANT = 41
 #  QMetaType::User: the types built into Qt have the numbers below it.
 USER_TYPE = 0x10000
 #  The flags of QMetaType::TypeFlag telling an enum and a QObject *.
@@ -104,6 +106,15 @@ QUEUED_CONNECTION = 2
 AUTO_CONNECTION = 0
 DIRECT_CONNECTION = 1
 CALL_BITS = 0xf
+#  'Qt::WA_StyledBackground'; see 'Signal._settleNamed'.
+STYLED_BACKGROUND = 93
+#  For each thread, the emissions going on now that carry the address of an
+#  item, each with a mark of its begin; see 'Signal._beginCall'.
+EMITTING = threading.local()
+#  The words of 8 bytes that tell a QVariant, a QVariantList and a
+#  QVariantMap from another, by the numbers Qt has for these types: the copy
+#  a queued call has shares them; see 'Signal._watchedAt'.
+CARRYING = {41: (0, 3), 9: (0, 1, 2), 8: (0,)}
 #  The least and most whole number each type of C++ a signal of a
 #  program hands a number as holds: 'qlonglong' for an int, 'int' for an
 #  enum or flags of Qt, whose bits are taken with a sign or without.
@@ -270,8 +281,9 @@ class Signal(Object):
   'object' takes any object: what a QVariant holds, None, which crosses
   as an empty QVariant, and any other, as one of a class of Python, which
   crosses as itself, also through a queued connection (the ledger's P58;
-  see 'CuteValue.carryOf'). A number its type of C++ cannot hold raises
-  OverflowError.
+  see 'CuteValue.carryOf'). A class of Python, 'Signal(Task)', takes its
+  objects, and None, and hands them over so too (the ledger's P230). A number
+  its type of C++ cannot hold raises OverflowError.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,8 +376,10 @@ class Signal(Object):
   ) -> Tuple[Tuple[int, type], ...]:
     """
     Gives the places of a form where a signal hands a call Qt may queue
-    a QObject, each with the cute class it is read as; see
-    '_watchQueued'. None where Qt calls the function at once,
+    a QObject, an item, an index, a list of these, or a QVariant, a list or
+    a map that may have one inside, each with the cute class it is read as,
+    the last with the number of its type as well; see '_watchQueued'. None
+    where Qt calls the function at once,
     'DirectConnection', or waits for the call,
     'BlockingQueuedConnection'; none for 'destroyed', whose object goes
     anyway, nor where the function takes the address as an int, or Qt
@@ -381,12 +395,40 @@ class Signal(Object):
       if readers[index] is None or given is int or not typeId:
         continue
       flags = Signal._askMetaType(typeId)[0]
-      if not (flags & POINTER_TO_QOBJECT or typeId == QOBJECT_STAR):
-        continue
-      if not (isinstance(given, type) and issubclass(given, QObject)):
-        given = QObject
-      out.append((index, given))
+      if flags & POINTER_TO_QOBJECT or typeId == QOBJECT_STAR:
+        if not (isinstance(given, type) and issubclass(given, QObject)):
+          given = QObject
+        out.append((index, given))
+      elif Signal._tellsByAddress(given, typeId) or (
+          Signal._namesModel(given)):
+        out.append((index, given))
+      elif typeId in CARRYING:
+        out.append((index, (given, typeId)))
     return (*out,)
+
+  @staticmethod
+  def _namesModel(given: Any) -> bool:
+    """Says whether an argument of a signal is a QModelIndex or a list of
+    them, which have the bare address of a model, that Qt may have removed
+    before a queued call comes. Written by hand on 2026-12-23 (the ledger's
+    P227)."""
+    from ..QtCore import QModelIndex
+    return isinstance(given, type) and (
+        given is QModelIndex
+        or getattr(given, '__element_class__', None) is QModelIndex)
+
+  @staticmethod
+  def _tellsByAddress(given: Any, typeId: int) -> bool:
+    """Says whether an argument of a signal is the address of an object that
+    is no QObject, as an item, or a list of addresses: Qt may have removed
+    what it names before a function connected to the signal is called."""
+    if not isinstance(given, type):
+      return False
+    if getattr(given, '__element_crossing__', None) == 'address':
+      return True
+    return bool(typeId) and bool(
+        Signal._askMetaType(typeId)[0] & IS_POINTER) and (
+            Signal._isByAddress(given))
 
   @staticmethod
   def _argumentAt(args: int, index: int) -> int:
@@ -869,6 +911,9 @@ class Signal(Object):
   #  with the method index of each of those signals, by name and form;
   #  or the error the Qt of this machine gave; see 'settleClass'.
   __class_lists__ = weakref.WeakKeyDictionary()
+  #  Those of these classes whose list holds nothing but the name of the
+  #  class; see 'settleClass'.
+  __only_named__ = weakref.WeakSet()
   #  The extra method lists of a class built on QDBusInterface, one for
   #  each method list its objects tell Qt themselves, by the address of
   #  that list and the number of its methods: Qt removes the list of an
@@ -1004,6 +1049,8 @@ class Signal(Object):
       if link is None:
         return
       watch = link[5]
+      if len(link) > 6:
+        cls._beginCall(key, args, link[6])
       if watch is not None and watch[0] == 'notes':
         cls._noteQueued(key, watch[1], watch[2], args)
         return
@@ -1012,7 +1059,7 @@ class Signal(Object):
         noted = cls._takeNoted(key, watch[1], args)
       if Rituals.hasKeptException():
         return
-      slot, readers, count, connection, lenders, _ = link
+      slot, readers, count, connection, lenders = link[:5]
       function = slot()
       if function is None:
         if connection is not None:
@@ -1031,6 +1078,58 @@ class Signal(Object):
       function(*values)
     except BaseException as exception:
       Rituals.keepException(exception)
+    finally:
+      if Rituals.__kept_orders__:
+        #  The program may have changed how it sorts (the ledger's P227).
+        Rituals.forgetOrders()
+
+  @classmethod
+  def _beginCall(
+      cls, key: int, args: int, emitting: Tuple[int, int]) -> None:
+    """
+    Notes that a function connected to a signal is called that carries the
+    address of an item: Qt calls one after the other with the very same
+    arguments, and the first may have had Qt remove what the second is told
+    of. The first of an emission makes a mark, and '_pointedAt' asks it. A
+    function called before with the same arguments, or connected since, says
+    that this is another emission. Written by hand on 2026-12-23 (the
+    ledger's P227).
+
+    Parameters
+    ----------
+
+    key : int
+      The key of the connection.
+
+    args : int
+      Where the arguments are.
+
+    emitting : Tuple[int, int]
+      The address of the sender and the number of the signal.
+    """
+    known = vars(EMITTING).setdefault('calls', dict())
+    held = known.get((args, *emitting), None)
+    if held is None or key in held[1] or key > held[2]:
+      #  Of those before only the ones this is made in go on: their arguments
+      #  lie above these on the stack.
+      for each in [each for each in known if each[0] <= args]:
+        del known[each]
+      held = (EndMark(), set(), next(Signal.__next_keys__))
+      known[(args, *emitting)] = held
+    held[1].add(key)
+    EMITTING.mark = held[0]
+
+  @staticmethod
+  def _pointedAt(given: type, address: Optional[int]) -> Any:
+    """Gives the cute object of an item a signal carries the address of. One
+    an earlier function had Qt remove stands for nothing any more, and says
+    so; see '_beginCall'."""
+    if not address:
+      return None
+    mark = vars(EMITTING).get('mark', None)
+    if mark is not None and mark.isGone(address):
+      return given._cuteGoing(address)
+    return given._cuteAt(address)
 
   @classmethod
   def _callLent(
@@ -1136,7 +1235,8 @@ class Signal(Object):
     from ..QtCore import QMetaObject
     noteKey = next(Signal.__next_keys__)
     cls.__queued_records__[key] = dict()
-    link = [Signal._noFunction, (), 0, None, {}, ('notes', key, watched)]
+    link = [Signal._noFunction, (), 0, None, {}, ('notes', key, watched),
+            (senderAddress, method.methodIndex())]
     cls.__signal_links__[noteKey] = link
     call, drop = cls._getCallFunctions()
     address = Rituals.callFrom(
@@ -1179,6 +1279,7 @@ class Signal(Object):
     whose call reads Qt's address as before. Where the connection of
     'key' is over, this one ends itself.
     """
+    from ..QtCore import QMetaType
     records = cls.__queued_records__.get(key, None)
     kept = Rituals.hasKeptException()
     if records is None:
@@ -1188,16 +1289,43 @@ class Signal(Object):
         QObject.disconnect(link[3])
       return
     for index, objectClass in watched:
-      address = ctypes.c_void_p.from_address(
-          cls._argumentAt(args, index + 1)).value
+      address = cls._watchedAt(objectClass, args, index)
       if not address:
         continue
       if kept:
-        found = Ugly.sideAt(address)
+        found = None
+        if not isinstance(address, tuple):
+          found = Ugly.sideAt(address)
+      elif isinstance(address, tuple):
+        #  What it is itself, which guards what is in it from now on.
+        read = objectClass
+        if not isinstance(read, tuple):
+          read = objectClass, QMetaType.fromType(objectClass).id()
+        found = cls._makeReader(*read)(args, index + 1)
       else:
-        found = objectClass._cuteAt(address)
+        found = cls._pointedAt(objectClass, address)
       records.setdefault((index, address), collections.deque()).append(
           found)
+
+  @classmethod
+  def _watchedAt(cls, objectClass: type, args: int, index: int) -> Any:
+    """Gives what tells an argument of a queued call from those of others:
+    the address of an object, None for none, the addresses in a list, or the
+    words of an index, a QVariant, a list of values or a map."""
+    place = cls._argumentAt(args, index + 1)
+    if isinstance(objectClass, tuple):
+      return (*(ctypes.c_int64.from_address(place + 8 * word).value
+                for word in CARRYING[objectClass[1]]),)
+    if cls._namesModel(objectClass):
+      #  Of a list where its elements are and how many.
+      return (*(ctypes.c_int64 * 3).from_address(place),)
+    if getattr(objectClass, '__element_crossing__', None) != 'address':
+      return ctypes.c_void_p.from_address(place).value
+    kind = objectClass._getMadeSpecialization()
+    partName, rituals = kind._getPartName(), kind.__list_rituals__
+    return (*(
+        Rituals.callFrom(partName, rituals['at'], place, k)
+        for k in range(Rituals.callFrom(partName, rituals['size'], place))),)
 
   @classmethod
   def _takeNoted(
@@ -1216,9 +1344,8 @@ class Signal(Object):
     taken = dict()  # type: Dict[int, Any]
     if not records:
       return taken
-    for index, _ in watched:
-      address = ctypes.c_void_p.from_address(
-          cls._argumentAt(args, index + 1)).value
+    for index, objectClass in watched:
+      address = cls._watchedAt(objectClass, args, index)
       queue = records.get((index, address), None) if address else None
       if not queue:
         continue
@@ -1971,6 +2098,10 @@ class Signal(Object):
       #  QVariantList and would copy the pair as one.
       return Signal._makeLocationReader(given)
     kind = CuteValue.findKind(given)
+    if CuteValue.isOfPython(CuteValue.baseOf(given)) and (
+        kind[2] == CuteValue.fromVariant and typeId != QVARIANT):
+      infoSpec = """A signal hands over a '%s', and no '%s' of Python."""
+      raise TypeError(infoSpec % (named, given.__name__))
     if kind is not None and (
         flags & POINTER_TO_QOBJECT or typeId == QOBJECT_STAR):
       #  A form naming 'object' for a QObject handed by its address.
@@ -2034,7 +2165,7 @@ class Signal(Object):
       #  cute object standing for it, made around it, not a copy.
       def readPointer(args: int, i: int) -> Any:
         address = ctypes.c_void_p.from_address(at(args, i)).value
-        return given._cuteAt(address)
+        return Signal._pointedAt(given, address)
 
       return readPointer
     if getattr(given, '__qt_class__', None) is not None:
@@ -2288,6 +2419,9 @@ class Signal(Object):
     if Signal._holdsStrongly(slot):
       held = Signal._holdOnSender(sender, key, slot, held)
     link = [held, readers, count, None, lenders, None]
+    if any(Signal._tellsByAddress(given, typeId)
+           for given, typeId in zip(types, typeIds)):
+      link.append((senderAddress, method.methodIndex()))
     Signal.__signal_links__[key] = link
     watched = self._findWatched(method, types, readers, typeValue, dying)
     if watched:
@@ -2664,6 +2798,8 @@ class Signal(Object):
     if kind is not None:
       if arg is None and kind[1] is QVariant:
         return QVariant()
+      if kind[0] in ('QVariantList', 'QVariantMap'):
+        return CuteValue.carryInside(arg)
       return kind[3](arg)
     if isinstance(given, type) and issubclass(given, CuteNumber):
       return SIZED[given.__qt_type__](arg)
@@ -2690,6 +2826,8 @@ class Signal(Object):
       if arg is None:
         return ctypes.c_void_p(None)
       return ctypes.c_void_p(arg._addressAs(given.__qt_class__))
+    if arg.__looks_at_value__:
+      arg._lookBeforeHanding()
     return arg._addressAs(given.__qt_class__)
 
   @staticmethod
@@ -2726,12 +2864,34 @@ class Signal(Object):
       return 'QObject*'
     qtClass = getattr(given, '__qt_class__', None)
     if isinstance(qtClass, str):
-      return qtClass
+      return Signal._registeredNameOf(given, qtClass)
     infoSpec = """A signal, slot or property of a program cannot hand
     over a '%s' yet. It takes bool, int, float, str, bytes, a list, a
     dict, an enum or flags of Qt, a QObject of any cute class and a value
     class of Qt."""
     raise TypeError(' '.join((infoSpec % given.__name__).split()))
+
+  @staticmethod
+  def _registeredNameOf(given: type, qtClass: str) -> str:
+    """
+    Gives the name Qt's meta-types have for a value class of Qt, as
+    'QPainterPath' or 'QList<QGraphicsItem*>'. Qt finds a type by its name
+    only once it is registered, which C++ does where the compiler meets it:
+    a signal of a program with one that is not was never received, without a
+    word where it was queued. So it is registered here. Written by hand on
+    2026-12-23 (the ledger's P227).
+    """
+    from ..QtCore import QMetaType
+    from ._cute_mixin import CuteMixin
+    if not issubclass(given, CuteMixin) or Signal._isByAddress(given):
+      return qtClass
+    try:
+      metaType = QMetaType.fromType(given)
+    except (TypeError, NotImplementedError):
+      return qtClass
+    if not metaType.isValid() or not metaType.id():
+      return qtClass
+    return metaType.name() or qtClass
 
   @staticmethod
   def _parameterNameOf(given: type) -> str:
@@ -2803,7 +2963,9 @@ class Signal(Object):
     """
     declared, connected = cls._findPlan(type(cuteObject))
     held = cls.__class_lists__.get(type(cuteObject), None)
-    if declared or held is not None:
+    if isinstance(held, tuple) and type(cuteObject) in cls.__only_named__:
+      cls._settleNamed(cuteObject, held)
+    elif declared or held is not None:
       if isinstance(held, BaseException):
         #  Qt's library offers no method list of the class of Qt: the
         #  list is built on that of this object, its first.
@@ -2837,6 +2999,91 @@ class Signal(Object):
                          address, held[0])
     for name, slotName in connected:
       getattr(cuteObject, name).connect(getattr(cuteObject, slotName))
+
+  @classmethod
+  def _settleNamed(cls, cuteObject: Any,
+                   held: Tuple[int, Dict[Tuple[str, int], int]]) -> None:
+    """Gives an object the method list of its class, 'held', which holds
+    nothing but the name of the class; see 'settleClass'. One that is no
+    Cute++ object goes without. Qt draws the background a style sheet gives
+    a QWidget where the class says it is none but QWidget, and asks for
+    'WA_StyledBackground' in any other: such an object has it from here."""
+    address = cuteObject._addressAs('QObject')
+    held = cls._findObjectList(cuteObject, address, held)
+    Rituals.callFrom(
+        'QtCore', 'ritual_cute_set_class_meta', address, held[0])
+    if cuteObject._mainClass().__qt_class__ == 'QWidget':
+      Rituals.callFrom(
+          'QtWidgets',
+          'ritual_ZN7QWidget12setAttributeEN2Qt15WidgetAttributeEb',
+          cuteObject._addressAs('QWidget'), STYLED_BACKGROUND, True)
+
+  @classmethod
+  def connectByName(cls, receiver: Any) -> bool:
+    """
+    Connects the slots of a class of a program named 'on_<object>_<signal>'
+    to the signals of the children so named, for
+    'QMetaObject.connectSlotsByName'. Qt compares the types by their text,
+    and the int of Python, a 'qlonglong', is not the 'int' of
+    'QSpinBox.valueChanged'; so they are compared here as Python has them,
+    those of the slot with the first of the signal, by '_typeFits'. A slot
+    nothing is found for is warned of in Qt's words. Written by hand on
+    2026-12-23 (the ledger's P228).
+
+    Parameters
+    ----------
+
+    receiver : Any
+      The object with the slots.
+
+    Returns
+    -------
+
+    bool
+      Whether its class has slots so named; else Qt itself is to look.
+    """
+    from ..QtCore import QObject, qWarning
+    named = {name: forms for name, forms in Slot.findForms(
+        type(receiver)).items() if name.startswith('on_')}
+    if not named:
+      return False
+    senders = [(each.objectName(), each) for each in (
+        *receiver.findChildren(QObject), receiver)]
+    for name, forms in named.items():
+      for form in forms:
+        for objectName, sender in senders:
+          start = 'on_%s_' % objectName
+          if not objectName or not name.startswith(start):
+            continue
+          tied = cls._findTakenBy(sender, name[len(start):], form)
+          if tied is not None:
+            tied.connect(getattr(receiver, name))
+            break
+        else:
+          if name.rfind('_') > 3:
+            qWarning('QMetaObject::connectSlotsByName: No matching signal '
+                     'for %s(%s)' % (name, ','.join(
+                         cls._parameterNameOf(each) for each in form)))
+    return True
+
+  @classmethod
+  def _findTakenBy(cls, sender: Any, name: str,
+                   form: Form) -> Optional[Signal]:
+    """Gives the signal of an object by its name, in the form whose first
+    types a slot of the types given takes, one of as many before a longer
+    one; None where it has none. See 'connectByName'."""
+    found = getattr(sender, name, None)
+    if not isinstance(found, Signal) or found.__tied_object__ is None:
+      return None
+    handed = [found._findTypes(method, sender)
+              for method in found._findMethods(sender)]
+    for loose in (False, True):
+      for types in sorted(handed, key=len):
+        if len(types) >= len(form) and all(
+            cls._typeFits(given, taken, loose)
+            for given, taken in zip(types, form)):
+          return found._makeTied(sender, types)
+    return None
 
   @classmethod
   def _indexesOf(cls, sender: Any) -> Dict[Tuple[str, int], int]:
@@ -2875,13 +3122,14 @@ class Signal(Object):
   def settleClass(cls, newClass: type) -> None:
     """
     Makes the extra method list of a class of a program as MetaCute
-    makes the class, when its objects have signals, slots, properties or
-    enumerating classes of a program: a QObject of a class Qt does not
-    declare. Where Qt's
-    library does not offer the method list it is built on, as for many
-    private classes, the error is kept, and the list is built when the
-    first object of the class is made, on the list that object tells Qt
-    of; see 'settleObject'.
+    makes the class: a QObject of a class Qt does not declare. It holds the
+    signals, slots, properties and enumerating classes of the program, and
+    the name of the class, by which a style sheet finds it, 'Card { ... }',
+    so one with none of these gets one too, as PySide6 has it; by hand on
+    2026-12-23 (the ledger's P228). Where Qt's library does not offer the
+    method list it is built on, as for many private classes, the error is
+    kept, and the list is built when the first object of the class is made,
+    on the list that object tells Qt of; see 'settleObject'.
 
     Raises
     ------
@@ -2899,7 +3147,7 @@ class Signal(Object):
     if not cls._isQObjectClass(newClass):
       return
     if not cls._hasEntries(newClass):
-      return
+      cls.__only_named__.add(newClass)
     #  A slot of a type Qt cannot be told of, and a class info its line
     #  cannot hold, are refused with the class, even where the list
     #  waits for the first object.
@@ -3074,7 +3322,8 @@ class Signal(Object):
     'CuteMixin._createUglySide'."""
     for ritualName in ('ritual_cute_set_slot_call',
                        'ritual_cute_set_property_call',
-                       'ritual_cute_set_python_drop'):
+                       'ritual_cute_set_python_drop',
+                       'ritual_cute_set_python_equals'):
       Rituals.callFrom('QtCore', ritualName, None)
     Rituals.callFrom('QtCore', 'ritual_cute_end_connections')
 
@@ -3121,6 +3370,7 @@ class Signal(Object):
         entry[3] = readers = (readers, returnId, lenders)
       readers, returnId, lenders = readers
       from ..QtCore import QObject
+      EMITTING.mark = None
       cuteObject = QObject._cuteAt(address)
       function = getattr(cuteObject, name, None)
       from ._named_call import NamedCall
@@ -3140,6 +3390,9 @@ class Signal(Object):
     except BaseException as exception:
       Rituals.keepException(exception)
       return 1
+    finally:
+      if Rituals.__kept_orders__:
+        Rituals.forgetOrders()
 
   @classmethod
   def _giveBack(cls, args: int, returnId: int, given: Any, giving: Any,
@@ -3223,15 +3476,13 @@ class Signal(Object):
   def _findListParent(cls, objectClass: type) -> Optional[type]:
     """Gives the class whose extra method list the list of a class is
     built on, as moc builds the method list of a class on that of the
-    class it is built on: the nearest class of the program after it, a
-    QObject with signals or slots of a program, or None, when the list
-    is built on the method list of its class of Qt."""
+    class it is built on: the nearest class of the program after it that is
+    a QObject, or None, when the list is built on the method list of its
+    class of Qt."""
     for holder in objectClass.__mro__[1:]:
       if '__qt_class__' in vars(holder):
         continue
-      if not cls._isQObjectClass(holder):
-        continue
-      if cls._hasEntries(holder):
+      if cls._isQObjectClass(holder):
         return holder
     return None
 

@@ -5,7 +5,9 @@ QList stands for the lists of Qt.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ctypes
 import importlib
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -13,7 +15,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import BytesLike, CuteContainer, CuteMixin, CuteNumber
 from ..cute import CuteSpace, MetaCute, ShortNameMeta
-from ..occult import Rituals
+from ..occult import EndMark, IndexUgly, Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, Iterator, List, Optional
@@ -221,6 +223,22 @@ class QList(CuteContainer):
   #  QImage of a 'QList[QImage]': kept as long as the list is there; see
   #  '_handOver'.
   __lent_elements__: Optional[list] = None
+  #  In a list Qt gave: the mark of that moment, what watches the QObjects in
+  #  it, as the part of Qt and the address of the guard, and the Uglies of
+  #  the models of the indexes in it; see '_holdGiven'.
+  __given_mark__: Optional[EndMark] = None
+  __given_guard__: Optional[tuple] = None
+  __given_models__: Optional[dict] = None
+  #  The classes of objects that are no QObject and tell of their end, with
+  #  the part of Qt whose rituals have those of a list told.
+  __telling_items__ = {
+      'QStandardItem': 'QtGui', 'QListWidgetItem': 'QtWidgets',
+      'QTableWidgetItem': 'QtWidgets', 'QTreeWidgetItem': 'QtWidgets',
+      'QGraphicsItem': 'QtWidgets',
+  }
+  #  Whether it is looked at before Qt is handed the whole of it; see
+  #  '_lookBeforeHanding'.
+  __looks_at_value__ = True
 
   #  Public Variables
 
@@ -779,6 +797,10 @@ class QList(CuteContainer):
       self.__kept_elements__ = None
       return address
 
+    if kind.__element_crossing__ == 'address':
+      for one, element in zip(handed, elements):
+        self._noteIn(one, element)
+
     #  What was handed over for an element is the address of its C++
     #  object, so the elements are kept until the C++ list is made.
     self.__kept_elements__ = elements
@@ -919,26 +941,148 @@ class QList(CuteContainer):
           kind.__name__, wanted.__name__, type(element).__name__)
       raise TypeError(' '.join(info.split()))
     if crossing in ('value', 'list'):
-      return CuteMixin._valueOf(element)
+      qtClass = vars(wanted).get('__qt_class__', None)
+      if qtClass != 'QModelIndex':
+        return CuteMixin._valueOf(element, qtClass)
+      #  C++ copies or compares it, and reads nothing of its model: what is
+      #  handed the list looks; see '_lookBeforeHanding'.
+      if kept:
+        self.__given_models__ = self.__given_models__ or dict()
+        element._halfOn(wanted).uglySide.giveModel(self.__given_models__)
+      return CuteMixin._bareValueOf(element, qtClass)
     if crossing == 'address':
       if kept and element._isLentClass():
         #  Nobody takes it over, and the list has its address alone.
         self.__lent_elements__ = self.__lent_elements__ or []
         self.__lent_elements__.append(element)
-      address = self._partOf(element, wanted, kept)
-      if kept:
-        #  Held as in a list of Python; see 'CuteContainer._holdGiven'.
-        self.__held_elements__ = self.__held_elements__ or dict()
-        self.__held_elements__[address] = element
-      return address
+      return self._partOf(element, wanted, kept)
     if crossing == 'enum':
       return element.value
     return element
 
   def _takeBack(self, given: Any) -> Any:
     """Turns what a ritual of the list gives for an element into the
-    element; see 'CuteContainer._takeOf'."""
-    return self._takeOf('element', given)
+    element; see 'CuteContainer._takeOf'. One Qt gave the address of may be
+    gone since; see '_holdGiven'."""
+    held = self.__held_elements__
+    if self.__given_mark__ is not None and given is not None and (
+        not held or given not in held):
+      wanted = self._getMadeSpecialization().__element_class__
+      if self._isGoneSince(given):
+        found = Ugly.sideAt(given)
+        if found is None or not found.uglySide.isGone():
+          found = wanted._cuteGoing(given)
+      else:
+        found = self._standingAt(wanted, given)
+      #  From here on it is the program's, with all it puts on it, for as
+      #  long as the list has it, as with a list of Python.
+      self._noteIn(given, found)
+      return found
+    found = self._takeOf('element', given)
+    if self.__given_models__:
+      found._halfOn(type(found)).uglySide.takeModel(self.__given_models__)
+    return found
+
+  def _holdGiven(self) -> None:
+    """
+    Guards what is in a list Qt gave, in one call or two for the whole of it:
+    C++ holds the addresses of objects alone, as those of the items of
+    'scene.items()', and Qt may remove one before the program reads it. Its
+    cute object, made as it is read, says so then. In the place of making
+    every one at once, as a set or a map does, the list holds the cute
+    objects there are already, and each it makes later: a row that was looked
+    at and is taken out of its tree is the program's by this list alone. A
+    list of indexes notes their models. Written by hand on 2026-12-23 (the
+    ledger's P227).
+    """
+    kind = self._getMadeSpecialization()
+    wanted, crossing = kind.__element_class__, kind.__element_crossing__
+    from . import QModelIndex, QObject
+    address = int(self.uglySide.getAddress())
+    if crossing == 'value' and wanted is QModelIndex:
+      self.__given_models__ = IndexUgly.findModels(address)
+    if crossing != 'address':
+      return
+    qtClass = vars(wanted).get('__qt_class__', None)
+    partName, guard = QList.__telling_items__.get(qtClass, None), None
+    if partName is not None:
+      Ugly.startTelling(partName)
+      if qtClass == 'QGraphicsItem':
+        guard = Rituals.callFrom(
+            partName, 'ritual_cute_guard_items', address)
+      else:
+        Rituals.callFrom(
+            partName, 'ritual_cute_list_tells_%s' % qtClass, address)
+    elif issubclass(wanted, QObject):
+      partName = 'QtCore'
+      guard = Rituals.callFrom(
+          partName, 'ritual_cute_guard_objects', address)
+    self.__given_mark__ = EndMark()
+    count = self.size()
+    if count:
+      #  Where C++ has them, one address after the other.
+      cells = (ctypes.c_void_p * count).from_address(Rituals.callFrom(
+          'QtCore', 'ritual_cute_list_begin', address))
+      known = Ugly.__by_address__
+      for each in {*cells}:
+        ugly = known.get(each, None)
+        #  One of a QObject that is gone may be known by the place still, at
+        #  which another stands now.
+        if ugly is not None and not ugly.isGone():
+          self._noteIn(each, Ugly.sideAt(each))
+    if guard is not None:
+      self.__given_guard__ = partName, guard
+      weakref.finalize(
+          self, Rituals.callFrom, partName, 'ritual_cute_guard_drop',
+          guard).atexit = False
+
+  def _isGoneSince(self, given: int) -> bool:
+    """Says whether the object at an address that Qt gave in this list has
+    been removed since; see '_holdGiven'."""
+    if self.__given_mark__.isGone(given):
+      return True
+    if self.__given_guard__ is None:
+      return False
+    partName, guard = self.__given_guard__
+    return Rituals.callFrom(partName, 'ritual_cute_guard_gone', guard, given)
+
+  def _lookBeforeHanding(self) -> None:
+    """
+    Looks whether each object the list has the address of is still there, as
+    Qt is handed the whole list and reads them. Written by hand on 2026-12-23
+    (the ledger's P227).
+
+    Raises
+    ------
+
+    RuntimeError
+      One is gone.
+    """
+    kind = self._getMadeSpecialization()
+    models = self.__given_models__
+    if models and any(ugly.isGone() for ugly in models.values()):
+      there = IndexUgly.modelsOf(int(self.uglySide.getAddress()))
+      if any(ugly.isGone() and model in there
+             for model, ugly in models.items()):
+        IndexUgly.refuseGone()
+    if kind.__element_crossing__ != 'address':
+      return
+    wanted, held = kind.__element_class__, self.__held_elements__ or dict()
+    for side, _ in list(held.values()):
+      side._halfOn(wanted).uglySide.getAddress()
+    mark = self.__given_mark__
+    if mark is None:
+      return
+    if not mark.isAnyGone():
+      if self.__given_guard__ is None or not Rituals.callFrom(
+          self.__given_guard__[0], 'ritual_cute_guard_any_gone',
+          self.__given_guard__[1]):
+        return
+    for given in self._walk('element', True):
+      if given is None or given in held:
+        continue
+      if self._isGoneSince(given):
+        self._takeBack(given).uglySide.getAddress()
 
   def _fromEnd(self, index: Any) -> int:
     """
@@ -980,11 +1124,19 @@ class QList(CuteContainer):
   def _layIn(self, place: int, given: List[Tuple[int, Any]]) -> None:
     """Puts what '_layAll' gave into the list, in front of what stands at a
     place, which is there, or is the end."""
-    meta, address = self._findMeta(), self.uglySide.getAddress()
-    for offset, (element, _) in enumerate(given):
+    meta, address = self._findMeta(), int(self.uglySide.getAddress())
+    for offset, laid in enumerate(given):
       Rituals.callFrom(
           'QtCore', 'ritual_cute_sequence_insert', meta, address,
-          place + offset, element)
+          place + offset, laid[0])
+      self._noteLaid(laid)
+
+  def _noteLaid(self, laid: Tuple[int, Any]) -> None:
+    """Holds the cute object of an element that crosses by its address, as
+    '_lay' or '_layAll' laid it, once it is in the list."""
+    if self._getMadeSpecialization().__element_crossing__ == 'address':
+      self._noteIn(
+          ctypes.c_void_p.from_address(laid[0]).value, laid[1][0])
 
   def _lay(self, element: Any) -> Tuple[int, Any]:
     """Lays an element the list has itself, or one '_blank' gave, into
@@ -1013,19 +1165,31 @@ class QList(CuteContainer):
   def _write(self, place: int, laid: Tuple[int, Any]) -> None:
     """Writes an element, as '_lay' or '_layAll' gave it, over the one at a
     place that is there."""
+    before = self._addressesAt(place, 1)
     Rituals.callFrom(
         'QtCore', 'ritual_ZNK13QMetaSequence15setValueAtIndexEPvxPKv',
-        self._findMeta(), self.uglySide.getAddress(), place, laid[0])
+        self._findMeta(), int(self.uglySide.getAddress()), place, laid[0])
+    self._noteLaid(laid)
+    self._noteOut(*before)
+
+  def _addressesAt(self, place: int, count: int) -> List[Any]:
+    """Gives the addresses at some places that are there, where the list
+    holds cute objects by them; see '_noteIn'."""
+    if not self.__held_elements__:
+      return []
+    ritual = self._getMadeSpecialization().__list_rituals__['at']
+    return [
+        self.uglySide.call(ritual, k) for k in range(place, place + count)]
 
   def _erase(self, place: int, count: int) -> None:
     """Takes as many elements as 'count' says out, from a place on. They are
     all there."""
     if count:
+      before = self._addressesAt(place, count)
       Rituals.callFrom(
           'QtCore', 'ritual_cute_sequence_erase', self._findMeta(),
-          self.uglySide.getAddress(), place, count)
-      if self.__held_elements__ and not self.size():
-        self.__held_elements__ = None
+          int(self.uglySide.getAddress()), place, count)
+      self._noteOut(*before)
 
   def _read(self, place: int) -> Any:
     """Gives the element at a place that is there."""
@@ -1419,6 +1583,45 @@ class QList(CuteContainer):
     if more < 0:
       return self._erase(size, -more)
     self._layIn(self.size(), given * more)
+
+  #  What a list of Python has and Qt's has under another name or not at
+  #  all, by hand on 2026-12-23 (the ledger's P230). Where both have a name
+  #  it is Qt's: 'remove', 'insert' and 'count'.
+
+  def index(self, value: Any, start: int = 0,
+            stop: Optional[int] = None) -> int:
+    """Gives the place of the first element that equals one, as a list of
+    Python: within a piece where that is given. ValueError where none does;
+    'indexOf' gives -1."""
+    start, stop, _ = slice(start, stop).indices(self.size())
+    place = QList.indexOf(self, value, start)
+    if not 0 <= place < stop:
+      raise ValueError('%r is not in the list' % (value,))
+    return place
+
+  def extend(self, elements: Any) -> None:
+    """Adds each of some elements, as a list of Python. None is added where
+    one of them is refused."""
+    self._layIn(self.size(), self._layAll([*elements]))
+
+  def pop(self, index: int = -1) -> Any:
+    """Takes the element at a place out and gives it, the last one with no
+    place, as a list of Python. IndexError for a place the list does not
+    have."""
+    return QList.takeAt(self, self._fromEnd(index))
+
+  def reverse(self) -> None:
+    """Turns the order of the elements around, as a list of Python."""
+    self[:] = [*self][::-1]
+
+  def sort(self, *, key: Any = None, reverse: bool = False) -> None:
+    """Sorts the elements, as a list of Python: by what 'key' gives for
+    each, and from the greatest down with 'reverse'."""
+    self[:] = sorted(self, key=key, reverse=reverse)
+
+  def copy(self) -> Any:
+    """Gives a new list of the same elements, as a list of Python."""
+    return self[:]
 
   @overload(object)
   @overload(object, int)

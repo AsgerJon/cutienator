@@ -7,10 +7,11 @@ QWindow binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
 #  hand on 2026-12-06, 'setParent', written by hand on 2026-12-14, and
 #  'handle', written by hand on 2026-12-15, and '_createUglySide', written by
-#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
-#  Taken out by hand on 2026-12-12: '__virtual_left_out__', which held the
-#  function nativeEvent alone, which '__virtual_functions__' holds as well
-#  and the Cute++ class takes.
+#  hand on 2026-12-22, and 'setParent', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on
+#  2026-12-12: '__virtual_left_out__', which held the function nativeEvent
+#  alone, which '__virtual_functions__' holds as well and the Cute++ class
+#  takes.
 from __future__ import annotations
 
 import ctypes
@@ -1448,6 +1449,7 @@ class QWindow(QObject, QSurface):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseCircle(parent)
     #  void QWindow::setParent(QWindow *parent)
     self.uglySide.call(
         'ritual_ZN7QWindow9setParentEPS_', self._addressOf(parent),

@@ -163,7 +163,7 @@ class QRhiShaderResourceBindings(QRhiResource):
     for item in list:
       if not isinstance(item, QRhiShaderResourceBinding):
         raise TypeException('binding', item, QRhiShaderResourceBinding)
-      addresses.append(self._valueOf(item))
+      addresses.append(self._valueOf(item, 'QRhiShaderResourceBinding'))
     #  Held by a name until the ritual has run.
     held = (ctypes.c_void_p * len(addresses))(*addresses)
     self.uglySide.call(

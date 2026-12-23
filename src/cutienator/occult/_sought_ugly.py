@@ -79,7 +79,8 @@ class SoughtUgly(Ugly):
   #  In the scene graph: a node above another, the nearest or further up, one
   #  among its children, its geometry, one of its materials, and a vertex
   #  inside of a geometry. In a graph: a row among those of a proxy. An item
-  #  in its layout, of a class of Qt that does not tell of its end.
+  #  in its layout or in its scene, of a class of Qt that does not tell of
+  #  its end.
   __ways__ = {
       'above': ('QtQuick', 'ritual_cute_scene_is_there', 0),
       'child': ('QtQuick', 'ritual_cute_scene_is_there', 1),
@@ -90,6 +91,7 @@ class SoughtUgly(Ugly):
       'surface row': (
           'QtDataVisualization', 'ritual_cute_data_row_is_there', 1),
       'layout item': ('QtWidgets', 'ritual_cute_layout_item_is_there', 0),
+      'scene item': ('QtWidgets', 'ritual_cute_scene_item_is_there', 0),
   }
 
   #  Fallback Variables

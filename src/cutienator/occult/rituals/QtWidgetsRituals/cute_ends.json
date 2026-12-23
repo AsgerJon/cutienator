@@ -10,6 +10,18 @@
     "ritual_cute_have_tell_QTreeWidgetItem": ["bool", "address"],
     "ritual_cute_have_tell_QLayoutItem": ["bool", "address"],
     "ritual_cute_layout_item_is_there": ["bool", "address", "address", "int"],
-    "ritual_cute_graphics_item_is_going": ["bool", "address"]
+    "ritual_cute_list_tells_QListWidgetItem": ["nothing", "address"],
+    "ritual_cute_list_tells_QTableWidgetItem": ["nothing", "address"],
+    "ritual_cute_list_tells_QTreeWidgetItem": ["nothing", "address"],
+    "ritual_cute_have_tell_QGraphicsItem": ["bool", "address"],
+    "ritual_cute_scene_item_is_there": [
+      "bool", "address", "address", "int"
+    ],
+    "ritual_cute_guard_items": ["address", "address"],
+    "ritual_cute_guard_gone": ["bool", "address", "address"],
+    "ritual_cute_guard_any_gone": ["bool", "address"],
+    "ritual_cute_guard_drop": ["nothing", "address"],
+    "ritual_cute_graphics_item_is_bare": ["bool", "address"],
+    "ritual_cute_object_of_item": ["address", "address"]
   }
 }

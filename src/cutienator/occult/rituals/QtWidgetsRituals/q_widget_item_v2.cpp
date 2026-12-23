@@ -26,12 +26,22 @@ typedef void * (*CuteQWidgetItemV2Call13)(const void *, int *);
 typedef void * (*CuteQWidgetItemV2Call14)(const void *, int *);
 //  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
 void cuteEndOfQtWidgets(const void *object);
+//  By hand on 2026-12-23 (the ledger's P227); see cute_layout_items.cpp.
+void cuteNoteWidget(QWidgetItem *item, bool anew);
+void cuteForgetWidget(const QWidgetItem *item);
+bool cuteHasWidget(const QWidgetItem *item);
 class CuteQWidgetItemV2 : public QWidgetItemV2 {
 public:
-  using QWidgetItemV2::QWidgetItemV2;
+  //  By hand on 2026-12-23 (the ledger's P227): its widget is watched.
+  explicit CuteQWidgetItemV2(QWidget *widget) : QWidgetItemV2(widget) {
+    cuteNoteWidget(this, true);
+  }
   void *taken[15] = {};
   //  By hand on 2026-12-23 (the ledger's P223): Qt tells of its end.
-  ~CuteQWidgetItemV2() override { cuteEndOfQtWidgets(this); }
+  ~CuteQWidgetItemV2() override {
+    cuteForgetWidget(this);
+    cuteEndOfQtWidgets(this);
+  }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QLayoutItem8sizeHintEv")) {
@@ -186,8 +196,10 @@ public:
   }
 
   //  QWidget *QWidgetItem::widget() const
+  //  By hand on 2026-12-23 (the ledger's P227): one whose widget goes tells
+  //  Qt itself, which takes the item out of its layout by that address.
   QWidget *widget() const override {
-    if (taken[8]) {
+    if (taken[8] && cuteHasWidget(this)) {
       int cuteHandled = 0;
       CuteQWidgetItemV2Call8 cuteCall = reinterpret_cast<CuteQWidgetItemV2Call8>(taken[8]);
       void * cuteGiven = cuteCall(this, &cuteHandled);

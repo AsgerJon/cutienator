@@ -6,7 +6,8 @@ QGraphicsItemGroup binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
 #  'ItemType', written by hand on 2026-12-13, and '__init__', written by hand
-#  on 2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-20, and 'addToGroup', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -296,6 +297,8 @@ class QGraphicsItemGroup(QGraphicsItem):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if item is not None:
+      item._halfOn(QGraphicsItem)._refuseCircle(self)
     #  void QGraphicsItemGroup::addToGroup(QGraphicsItem *item)
     self.uglySide.call(
         'ritual_ZN18QGraphicsItemGroup10addToGroupEP13QGraphicsItem',
