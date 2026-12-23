@@ -5,8 +5,8 @@ QPrintDialog binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPrintSupport/qprintdialog.h, Qt 6.12.0. Changes made here are lost, save
-#  'open', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'open', written by hand on 2026-12-17, and 'exec', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -389,7 +389,7 @@ class QPrintDialog(QAbstractPrintDialog):
     ritual = 'ritual_ZN12QPrintDialog4execEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QPrintDialog4execEv'
-    return self.uglySide.call(ritual)
+    return self._runLoop(ritual)
 
   def accept(self) -> None:
     """

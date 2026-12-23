@@ -229,28 +229,20 @@ class Rituals:
   #  'getRitualParts'.
   __cute_parts__ = None  # type: Optional[Paths]
 
-  #  The ritual of Qt's 'QCoreApplication::exit(int)', which tells the
-  #  loop of events of the application's thread to stop. See
-  #  'keepException'.
-  __loop_stop_ritual__ = 'ritual_ZN16QCoreApplication4exitEi'
-  #  Qt's 'QThread::currentThread()' and 'QThread::loopLevel()', asking
-  #  whether a loop runs before it is told to stop.
-  __thread_ritual__ = 'ritual_ZN7QThread13currentThreadEv'
-  __loop_level_ritual__ = 'ritual_ZNK7QThread9loopLevelEv'
-  #  Qt's 'QCoreApplication::instance()' and 'QObject::thread()', asking
-  #  whether this thread is the application's, whose loop 'exit' stops;
-  #  and 'QThread::exit(int)', which stops the loop of any other thread.
-  __application_ritual__ = 'ritual_ZN16QCoreApplication8instanceEv'
-  __object_thread_ritual__ = 'ritual_ZNK7QObject6threadEv'
-  __thread_stop_ritual__ = 'ritual_ZN7QThread4exitEi'
-
-  #  The exception a Python function raised while Qt was calling it,
-  #  until it is raised where Python was. Kept on 'Rituals' itself and
-  #  read off it by name, since a program has one, whichever thread Qt
-  #  called the function in. See 'keepException'.
-  __kept_exception__ = None  # type: Optional[BaseException]
-  #  Held while the exception kept is looked at and kept or let go, so
-  #  that two threads never both find none kept and keep one each.
+  #  The two rituals 'keepException' and '_takeKept' tell the loops of Qt
+  #  by that an exception is on its way, and that it goes on where Python
+  #  was; see 'cute_loops.cpp'.
+  __raise_kept_ritual__ = 'ritual_cute_raise_kept'
+  __raise_goes_ritual__ = 'ritual_cute_raise_goes'
+  #  Each exception a Python function raised while Qt was calling it, until
+  #  it is raised where Python was: with what the first of the two rituals
+  #  gave, and the thread it was raised in. By the number of the thread that
+  #  raises it, or None for whichever comes back from Qt first; see
+  #  '_findRaiser' and 'keepException'. Kept on 'Rituals' itself, since a
+  #  program has one.
+  __kept_exceptions__ = dict()  # type: Dict[Optional[int], List[Any]]
+  #  Held while an exception is kept or taken, so that two threads never both
+  #  find none kept and keep one each.
   __kept_lock__ = threading.RLock()
   #  Whether the exception kept is raised as Python ends, when Python
   #  never came back from a ritual to raise it; see 'keepException'.
@@ -1306,11 +1298,7 @@ class Rituals:
   def _getLoopRituals(cls) -> Tuple[str, ...]:
     """Gives the names of the rituals of QtCore 'keepException' stops a
     loop of events of Qt by; see '_stopLoop'."""
-    return (
-        cls.__loop_stop_ritual__, cls.__thread_ritual__,
-        cls.__loop_level_ritual__, cls.__application_ritual__,
-        cls.__object_thread_ritual__, cls.__thread_stop_ritual__,
-    )
+    return cls.__raise_kept_ritual__, cls.__raise_goes_ritual__
 
   @classmethod
   def getOpened(cls, partName: str, **kwargs) -> ctypes.CDLL:
@@ -1397,13 +1385,17 @@ class Rituals:
   @classmethod
   def hasKeptException(cls) -> bool:
     """
-    Says whether an exception is kept that is still to be raised.
+    Says whether an exception is kept that is still to be raised in this
+    thread, or in whichever comes back from Qt first.
 
     Found for you: 'keepException' keeps one, and 'callFrom' raises it and
     keeps it no more. While one is kept, no further Python function is
-    asked by Qt.
+    asked by Qt; one that is for another thread is no matter of this one.
     """
-    return False if Rituals.__kept_exception__ is None else True
+    kept = Rituals.__kept_exceptions__
+    if not kept:
+      return False
+    return True if None in kept or threading.get_ident() in kept else False
 
   @classmethod
   def getBytesKeeper(cls) -> Optional[List[Any]]:
@@ -1807,21 +1799,22 @@ class Rituals:
     exception cannot travel up through C++. So it is neither dropped
     nor only printed:
 
-    1. It is kept here, one for the whole program, whichever thread Qt
-       called the function in, so that what a function raises in a
-       thread of Qt's own, as one of 'QThread.create', is raised where
-       Python next comes back from Qt, as from 'wait'.
-    2. While it is kept, no further Python function is asked by Qt: Qt
-       runs its own in the place of each.
-    3. The loop of events of Qt that runs in this thread is told to
-       stop, with the number 1. In the application's thread that is
-       'QCoreApplication::exit', which Qt allows there alone; in any
-       other thread it is 'QThread::exit' of that thread, and Qt starts
-       no further loop in that thread until 'QThread::exec' runs again.
-       With no loop running in this thread nothing is told to stop:
-       'exit' would then leave a mark in Qt that ends every loop started
-       later at once, and the exception is raised as the call returns
-       anyway. See '_stopLoop'.
+    1. It is kept here. Where Python called Qt in the same thread, as by
+       'signal.emit()', it is raised there, and in no other thread. What a
+       function raises in a thread of Qt's own, as one of 'QThread.create',
+       is raised where Python next comes back from Qt, whatever the thread,
+       as from 'wait'; see '_findRaiser'.
+    2. While it is kept, no further Python function is asked by Qt in the
+       thread that is to raise it: Qt runs its own in the place of each.
+    3. Where the call Python was in is the 'exec' of a loop of events, that
+       loop is told to stop, with the number 1: the innermost one, and no
+       other. For what is raised in a thread of Qt's own so is the innermost
+       one of the application, which would ask nothing of Python else. A
+       call that returns by itself, as 'signal.emit()' or
+       'app.processEvents()', raises it, and no loop is told to stop. So
+       what a program catches ends nothing: neither the loop outside of the
+       'dialog.exec()' it stands around, nor one started later. See
+       '_stopLoop' (by hand on 2026-12-23, the ledger's P240).
     4. 'callFrom' raises it as soon as the ritual Python was in returns, as
        'app.exec()' or 'widget.grab()', and keeps it no more. A ritual
        a finalizer calls, as the delete ritual of a QSize that goes,
@@ -1835,18 +1828,28 @@ class Rituals:
     ----------
 
     exception : BaseException
-      What the Python function raised. When one is kept already, that
-      one stays and this one is let go: the first is the one raised,
-      also when two threads raise at once.
+      What the Python function raised. When one is kept already for the
+      same thread, that one stays and this one is let go: the first is the
+      one raised, also when two threads of Qt's own raise at once.
     """
+    kept, here = Rituals.__kept_exceptions__, threading.get_ident()
+    raiser, entry = cls._findRaiser(), [exception, None, here]
     with cls.__kept_lock__:
-      if Rituals.__kept_exception__ is not None:
+      if raiser in kept:
         return
-      Rituals.__kept_exception__ = exception
+      kept[raiser] = entry
     if not Rituals.__kept_at_exit__:
       Rituals.__kept_at_exit__ = True
       atexit.register(cls._raiseKeptAtExit)
-    cls._stopLoop()
+    raised = cls._stopLoop(raiser is None)
+    if raised is None:
+      return
+    with cls.__kept_lock__:
+      if kept.get(raiser, None) is entry:
+        entry[1] = raised
+        return
+    #  Another thread has raised it already.
+    cls._tellGoes(raised, False)
 
   @classmethod
   def _hearLost(cls) -> None:
@@ -1882,66 +1885,95 @@ class Rituals:
     cls.__lost_before__(lost)
 
   @classmethod
-  def _stopLoop(cls) -> None:
-    """
-    Tells the loop of events of Qt that runs in this thread to stop,
-    with the number 1: the 'exec' of an application, of a QEventLoop or
-    of a dialog. Calls from Python to 'processEvents' are none. Nothing
-    is told to stop when no loop runs in this thread.
+  def findAddress(cls, partName: str, name: str) -> int:
+    """Gives where a ritual is in memory, as a part sees it, for another one
+    that calls it; see 'callFrom' and 'Ugly.letGo'."""
+    ritual = getattr(cls.getOpened(cls._findPart(name, partName)), name)
+    return ctypes.cast(ritual, ctypes.c_void_p).value
 
-    'QCoreApplication::exit' stops the loops of the application's
-    thread, from that thread alone, as Qt's own words say: called from
-    another, it would change what that thread reads meanwhile, and stop
-    its loop in the place of this one. So the loop of any other thread
-    is stopped by 'QThread::exit' of that thread, which Qt allows from
-    any thread.
-
-    The rituals are called straight from the target file of QtCore, not
-    by 'callFrom', which would raise the exception kept here.
+  @classmethod
+  def _findRaiser(cls) -> Optional[int]:
     """
-    opened = cls.getOpened(cls.__text_part__)
-    current = getattr(opened, cls.__thread_ritual__)
-    current.restype = ctypes.c_void_p
-    current.argtypes = ()
-    level = getattr(opened, cls.__loop_level_ritual__)
-    level.restype = ctypes.c_int
-    level.argtypes = (ctypes.c_void_p,)
-    thread = current()
-    if not thread or level(thread) <= 0:
-      return
-    application = getattr(opened, cls.__application_ritual__)
-    application.restype = ctypes.c_void_p
-    application.argtypes = ()
-    belongs = getattr(opened, cls.__object_thread_ritual__)
-    belongs.restype = ctypes.c_void_p
-    belongs.argtypes = (ctypes.c_void_p,)
-    app = application()
-    if app and belongs(app) == thread:
-      stop = getattr(opened, cls.__loop_stop_ritual__)
-      stop.restype = None
-      stop.argtypes = (ctypes.c_int,)
-      stop(1)
-      return
-    stop = getattr(opened, cls.__thread_stop_ritual__)
-    stop.restype = None
-    stop.argtypes = (ctypes.c_void_p, ctypes.c_int)
-    stop(thread, 1)
+    Gives this thread where a ritual the program called is running in it,
+    which raises what is kept as it returns: the 'try' around that is the
+    one it is for. None where Qt runs this thread itself, or where a
+    finalizer called the ritual, which raises nothing. Written by hand on
+    2026-12-23 (the ledger's P240).
+    """
+    if cls._inFinalizer():
+      return None
+    code, frame = cls._runIn.__func__.__code__, sys._getframe(1)
+    while frame is not None:
+      if frame.f_code is code:
+        return threading.get_ident()
+      frame = frame.f_back
+    return None
+
+  @classmethod
+  def _stopLoop(cls, isAny: bool) -> Optional[int]:
+    """
+    Has the innermost loop of events of Qt that runs in this thread told to
+    stop, with the number 1, as its events turn with the exception still
+    kept: the 'exec' of an application, of a QEventLoop, of a dialog or of a
+    QThread. One the exception was not for goes on: 'raise' in a call inside
+    of it takes that back. An application that ends so tells of it by
+    'aboutToQuit'. See 'cute_loops.cpp'.
+
+    The ritual is called straight from the target file of QtCore, not by
+    'callFrom', which would raise the exception kept here.
+
+    Parameters
+    ----------
+
+    isAny : bool
+      Whether whichever thread comes back from Qt first is to raise it: the
+      application's loop is told as well then.
+
+    Returns
+    -------
+
+    Optional[int]
+      What '_tellGoes' tells by that the exception goes on.
+    """
+    kept = getattr(
+        cls.getOpened(cls.__text_part__), cls.__raise_kept_ritual__)
+    kept.restype = ctypes.c_void_p
+    kept.argtypes = (ctypes.c_bool,)
+    return kept(isAny)
+
+  @classmethod
+  def _tellGoes(cls, raised: int, isHere: bool) -> None:
+    """Tells the loops of Qt that an exception goes on where Python was, in
+    this thread: those that run here still go on too. 'isHere' where this is
+    the thread it was raised in; the loops of any other end as if it had not,
+    as somebody may wait for their thread."""
+    goes = getattr(
+        cls.getOpened(cls.__text_part__), cls.__raise_goes_ritual__)
+    goes.restype = None
+    goes.argtypes = (ctypes.c_void_p, ctypes.c_bool)
+    goes(raised, isHere)
 
   @classmethod
   def _takeKept(cls) -> Optional[BaseException]:
-    """Gives the exception 'keepException' kept, or None, and keeps it
-    no more; one thread alone gets it."""
+    """Gives the exception 'keepException' kept for this thread, or for any,
+    or None, and keeps it no more; one thread alone gets it."""
+    kept, here = Rituals.__kept_exceptions__, threading.get_ident()
     with cls.__kept_lock__:
-      exception = Rituals.__kept_exception__
-      Rituals.__kept_exception__ = None
+      entry = kept.pop(here, None) or kept.pop(None, None)
+    if entry is None:
+      return None
+    exception, raised, thread = entry
+    if raised is not None:
+      cls._tellGoes(raised, thread == here)
     return exception
 
   @classmethod
   def _raiseKept(cls) -> None:
     """Raises the exception 'keepException' kept, when there is one,
     and keeps it no more; unless a finalizer runs, see '_inFinalizer',
-    where it stays kept for the next ritual the program calls."""
-    if Rituals.__kept_exception__ is None or cls._inFinalizer():
+    where it stays kept for the next ritual the program calls, or it is for
+    another thread, see '_findRaiser'."""
+    if not cls.hasKeptException() or cls._inFinalizer():
       return
     exception = cls._takeKept()
     if exception is not None:
@@ -1984,10 +2016,16 @@ class Rituals:
   @classmethod
   def _raiseKeptAtExit(cls) -> None:
     """Raises, as Python ends, the exception 'keepException' kept, when
-    Python never came back from a ritual to raise it."""
+    Python never came back from a ritual to raise it: that of another thread
+    too, which is still in Qt."""
     exception = cls._takeKept()
     if exception is None:
-      return
+      with cls.__kept_lock__:
+        others = [each[0] for each in Rituals.__kept_exceptions__.values()]
+        Rituals.__kept_exceptions__.clear()
+      if not others:
+        return
+      exception = others[0]
     infoSpec = """A Python function Qt called raised %s, and Python ended
     before a ritual it called returned to raise it."""
     info = infoSpec % type(exception).__name__

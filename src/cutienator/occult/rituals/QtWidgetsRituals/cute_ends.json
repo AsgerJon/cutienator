@@ -5,6 +5,7 @@
   ],
   "sigils": {
     "ritual_cute_tell_ends": ["nothing", "address"],
+    "ritual_cute_join_indexes": ["address", "address"],
     "ritual_cute_have_tell_QListWidgetItem": ["bool", "address"],
     "ritual_cute_have_tell_QTableWidgetItem": ["bool", "address"],
     "ritual_cute_have_tell_QTreeWidgetItem": ["bool", "address"],

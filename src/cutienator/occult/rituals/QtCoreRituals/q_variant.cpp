@@ -296,9 +296,14 @@ QVariant *ritual_ZN8QVariantC1EO10QJsonValue(QJsonValue *jsonValue) {
 }
 
 //  QVariant::QVariant(const QModelIndex &modelIndex)
+//  By hand on 2026-12-23 (the ledger's P237): what is known of it is
+//  remembered; see cute_kept_indexes.cpp.
+void cuteIndexPacked(const QModelIndex *index);
+
 extern "C" Q_DECL_EXPORT
 QVariant *ritual_ZN8QVariantC1ERK11QModelIndex(
     const QModelIndex *modelIndex) {
+  cuteIndexPacked(modelIndex);
   return new QVariant(*modelIndex);
 }
 

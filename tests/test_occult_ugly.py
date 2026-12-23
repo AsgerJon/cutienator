@@ -632,11 +632,11 @@ class TestOccultUgly(BaseTest):
     call = self._calls()
     answers = {Ugly.__watch_make_ritual__: self._address(),
                Ugly.__watch_ask_ritual__: False,
-               Ugly.__parent_ritual__: 0}
+               Ugly.__remove_ritual__: True}
     call.side_effect = lambda partName, name, *args: answers.get(name)
     ugly = self._ugly()
     ugly.watch()
-    address = ugly.getAddress()
+    watcher = answers[Ugly.__watch_make_ritual__]
 
     def removed() -> bool:
       """Says whether 'deleteLater' was asked for."""
@@ -646,16 +646,8 @@ class TestOccultUgly(BaseTest):
     with mock.patch.object(sys, 'is_finalizing', return_value=True):
       ugly.letGo()
     self.assertIs(removed(), False)
-    answers[Ugly.__parent_ritual__] = self._address()
     ugly.letGo()
-    self.assertIs(removed(), False)
-    answers[Ugly.__parent_ritual__] = 0
-    ugly.letGo()
-    call.assert_called_with('QtCore', Ugly.__remove_ritual__, address)
-    call.reset_mock()
-    answers[Ugly.__watch_ask_ritual__] = True
-    ugly.letGo()
-    self.assertIs(removed(), False)
+    call.assert_called_with('QtCore', Ugly.__remove_ritual__, watcher)
 
   def test_letting_go_takes_back_what_was_handed_over(self) -> None:
     """Each function of Python noted as handed to C++ is taken back, in
@@ -664,27 +656,29 @@ class TestOccultUgly(BaseTest):
     call = self._calls()
     answers = {Ugly.__watch_make_ritual__: self._address(),
                Ugly.__watch_ask_ritual__: False,
-               Ugly.__parent_ritual__: self._address()}
+               Ugly.__take_back_ritual__: False}
     call.side_effect = lambda partName, name, *args: answers.get(name)
     ugly = self._ugly()
     ugly.watch()
     address = ugly.getAddress()
     ugly.noteTaken('QtWidgets', 'ritual_take', b'event')
     ugly.noteTaken('QtWidgets', 'ritual_take', b'paintEvent')
-    taken = [mock.call('QtWidgets', 'ritual_take', address, key, None)
-             for key in (b'event', b'paintEvent')]
-    ugly.letGo()
-    for one in taken:
-      self.assertNotIn(one, call.call_args_list)
-    answers[Ugly.__parent_ritual__] = 0
-    call.reset_mock()
-    ugly.letGo()
-    self.assertEqual(call.call_args_list[-3:], [
-        *taken, mock.call('QtCore', Ugly.__remove_ritual__, address)])
-    call.reset_mock()
-    ugly.letGo()
-    for one in taken:
-      self.assertNotIn(one, call.call_args_list)
+    watcher = answers[Ugly.__watch_make_ritual__]
+    taken = [mock.call('QtCore', Ugly.__take_back_ritual__, watcher, 77,
+                       address, key) for key in (b'event', b'paintEvent')]
+    removes = mock.call('QtCore', Ugly.__remove_ritual__, watcher)
+    with mock.patch.object(Rituals, 'findAddress', return_value=77) as find:
+      ugly.letGo()
+      self.assertEqual(call.call_args_list[-1:], taken[:1])
+      self.assertNotIn(removes, call.call_args_list)
+      answers[Ugly.__take_back_ritual__] = True
+      call.reset_mock()
+      ugly.letGo()
+      self.assertEqual(call.call_args_list, [*taken, removes])
+      find.assert_called_with('QtWidgets', 'ritual_take')
+      call.reset_mock()
+      ugly.letGo()
+      self.assertEqual(call.call_args_list, [removes])
 
   def test_watching_needs_an_address(self) -> None:
     """Watching an object of no address raises."""

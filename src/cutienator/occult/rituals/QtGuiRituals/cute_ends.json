@@ -5,6 +5,7 @@
   ],
   "sigils": {
     "ritual_cute_tell_ends": ["nothing", "address"],
+    "ritual_cute_join_indexes": ["address", "address"],
     "ritual_cute_have_tell_QStandardItem": ["bool", "address"],
     "ritual_cute_list_tells_QStandardItem": ["nothing", "address"],
     "ritual_cute_have_tell_QUndoCommand": ["bool", "address"]

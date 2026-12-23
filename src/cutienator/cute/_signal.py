@@ -19,7 +19,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import Dispatcher
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from ..occult import EndMark, Rituals, Ugly
+from ..occult import EndMark, IndexUgly, Rituals, Ugly
 from ._bytes_like import BytesLike
 from ._property import Property
 from ._slot import Slot
@@ -2084,7 +2084,12 @@ class Signal(Object):
     return self._makeReader(given, typeId, dying)
 
   @staticmethod
-  def _makeReader(given: type, typeId: int, dying: bool = False) -> Reader:
+  def _makeReader(
+      given: type,
+      typeId: int,
+      dying: bool = False,
+      isOld: bool = False,
+  ) -> Reader:
     """
     Gives the function reading an argument Qt hands over, by the type of
     Python a form of the signal names and the number QMetaType gives the
@@ -2098,7 +2103,9 @@ class Signal(Object):
     QVariant a form names 'object' for, as 'emit(None)' of
     'Signal(object)' hands over, is None. QtRemoteObjects' pair
     QRemoteObjectSourceLocation is a tuple (name, info); see
-    '_makeLocationReader'.
+    '_makeLocationReader'. 'isOld' where QML may have kept the argument for
+    long, as an index whose row is gone; see 'IndexUgly' (by hand on
+    2026-12-23, the ledger's P237).
 
     Raises
     ------
@@ -2190,6 +2197,8 @@ class Signal(Object):
       def readValue(args: int, i: int) -> Any:
         address = Rituals.callFrom(
             'QtCore', 'ritual_cute_slot_copy', args, i, typeId)
+        if isOld and given.__qt_class__ == 'QModelIndex':
+          IndexUgly.doubt(address)
         return given._cuteOwning(address)
 
       return readValue
@@ -3384,7 +3393,8 @@ class Signal(Object):
             lenders[index] = lender
             lenders[None] = name
         readers = [None if index in lenders else cls._makeReader(
-            given, typeIds[index]) for index, given in enumerate(form)]
+            given, typeIds[index], False, True)
+                   for index, given in enumerate(form)]
         returnId = method.returnType()
         entry[3] = readers = (readers, returnId, lenders)
       readers, returnId, lenders = readers

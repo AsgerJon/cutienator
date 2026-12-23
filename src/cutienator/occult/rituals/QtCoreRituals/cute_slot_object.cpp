@@ -170,10 +170,18 @@ QString *ritual_cute_slot_text(void **args, int i) {
 }
 
 //  Gives a new copy of the value at the address of argument i, made by
-//  its meta-type, as 'new T(value)' would; the caller owns it.
+//  its meta-type, as 'new T(value)' would; the caller owns it. What is
+//  known of an index is known of its copy (by hand on 2026-12-23, the
+//  ledger's P237; see cute_kept_indexes.cpp).
+void cuteIndexCopied(const QModelIndex *from, const QModelIndex *to);
+
 extern "C" Q_DECL_EXPORT
 void *ritual_cute_slot_copy(void **args, int i, int typeId) {
-  return QMetaType(typeId).create(args[i]);
+  void *made = QMetaType(typeId).create(args[i]);
+  if (typeId == QMetaType::QModelIndex)
+    cuteIndexCopied(static_cast<const QModelIndex *>(args[i]),
+                    static_cast<const QModelIndex *>(made));
+  return made;
 }
 
 //  Adds a property of a class of Python to its extra method list, from
@@ -462,6 +470,9 @@ static QHash<const void *, QPointer<QObject>> &cuteHeldObjects() {
   return *objects;
 }
 
+//  See cute_kept_indexes.cpp (by hand on 2026-12-23, the ledger's P237).
+void cuteIndexPacked(const QModelIndex *index);
+
 extern "C" Q_DECL_EXPORT
 QVariant *ritual_cute_variant_of(int typeId, const void *value) {
   const QMetaType type(typeId);
@@ -471,6 +482,8 @@ QVariant *ritual_cute_variant_of(int typeId, const void *value) {
       cuteHeldObjects().insert(object, QPointer<QObject>(object));
     }
   }
+  if (value && typeId == QMetaType::QModelIndex)
+    cuteIndexPacked(static_cast<const QModelIndex *>(value));
   return new QVariant(type, value);
 }
 

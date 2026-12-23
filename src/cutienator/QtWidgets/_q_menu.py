@@ -7,7 +7,8 @@ QMenu binding of the Qt C++
 #  QtWidgets/qmenu.h, Qt 6.12.0. Changes made here are lost, save
 #  'platformMenu', 'setPlatformMenu' and '__doc__', written by hand on
 #  2026-12-15, and 'menuInAction', 'exec', written by hand on 2026-12-16, and
-#  'addAction', written by hand on 2026-12-17, and kept by hand; see
+#  'addAction', written by hand on 2026-12-17, and 'exec', '_runLoop',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1320,6 +1321,18 @@ class QMenu(QWidget):
         self._valueOf(pos), self._addressOf(at),
     )
 
+  def _runLoop(self, ritualName: str, *args: Any) -> Optional[int]:
+    """Runs an 'exec' of the menu by its ritual. Where a slot raises, Qt has
+    the loop of the menu end and leaves the menu open, which has every click
+    for itself: it is closed before the exception goes on. Written by hand on
+    2026-12-23 (the ledger's P240)."""
+    try:
+      return self.uglySide.call(ritualName, *args)
+    except BaseException:
+      if not self.uglySide.isGone() and QWidget.isVisible(self):
+        QWidget.close(self)
+      raise
+
   @overload()
   def exec(self) -> Optional[QAction]:
     """
@@ -1335,7 +1348,7 @@ class QMenu(QWidget):
       no object.
     """
     #  QAction *QMenu::exec()
-    address = self.uglySide.call('ritual_ZN5QMenu4execEv')
+    address = self._runLoop('ritual_ZN5QMenu4execEv')
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 
@@ -1371,7 +1384,7 @@ class QMenu(QWidget):
       no object.
     """
     #  QAction *QMenu::exec(const QPoint &pos, QAction *at)
-    address = self.uglySide.call(
+    address = self._runLoop(
         'ritual_ZN5QMenu4execERK6QPointP7QAction',
         self._valueOf(pos), self._lentAddressOf(at),
     )

@@ -228,7 +228,6 @@ class QList(CuteContainer):
   #  the models of the indexes in it; see '_holdGiven'.
   __given_mark__: Optional[EndMark] = None
   __given_guard__: Optional[tuple] = None
-  __given_models__: Optional[dict] = None
   #  The classes of objects that are no QObject and tell of their end, with
   #  the part of Qt whose rituals have those of a list told.
   __telling_items__ = {
@@ -946,9 +945,6 @@ class QList(CuteContainer):
         return CuteMixin._valueOf(element, qtClass)
       #  C++ copies or compares it, and reads nothing of its model: what is
       #  handed the list looks; see '_lookBeforeHanding'.
-      if kept:
-        self.__given_models__ = self.__given_models__ or dict()
-        element._halfOn(wanted).uglySide.giveModel(self.__given_models__)
       return CuteMixin._bareValueOf(element, qtClass)
     if crossing == 'address':
       if kept and element._isLentClass():
@@ -978,10 +974,7 @@ class QList(CuteContainer):
       #  long as the list has it, as with a list of Python.
       self._noteIn(given, found)
       return found
-    found = self._takeOf('element', given)
-    if self.__given_models__:
-      found._halfOn(type(found)).uglySide.takeModel(self.__given_models__)
-    return found
+    return self._takeOf('element', given)
 
   def _holdGiven(self) -> None:
     """
@@ -991,8 +984,9 @@ class QList(CuteContainer):
     cute object, made as it is read, says so then. In the place of making
     every one at once, as a set or a map does, the list holds the cute
     objects there are already, and each it makes later: a row that was looked
-    at and is taken out of its tree is the program's by this list alone. A
-    list of indexes notes their models. Written by hand on 2026-12-23 (the
+    at and is taken out of its tree is the program's by this list alone. Of
+    a list of indexes C++ notes what each stands for; see 'IndexUgly'.
+    Written by hand on 2026-12-23 (the
     ledger's P227).
     """
     kind = self._getMadeSpecialization()
@@ -1000,7 +994,7 @@ class QList(CuteContainer):
     from . import QModelIndex, QObject
     address = int(self.uglySide.getAddress())
     if crossing == 'value' and wanted is QModelIndex:
-      self.__given_models__ = IndexUgly.findModels(address)
+      IndexUgly.keepAll(address)
     if crossing != 'address':
       return
     qtClass = vars(wanted).get('__qt_class__', None)
@@ -1048,9 +1042,9 @@ class QList(CuteContainer):
 
   def _lookBeforeHanding(self) -> None:
     """
-    Looks whether each object the list has the address of is still there, as
-    Qt is handed the whole list and reads them. Written by hand on 2026-12-23
-    (the ledger's P227).
+    Looks whether each object the list has the address of is still there,
+    and what each index in it stands for, as Qt is handed the whole list and
+    reads them. Written by hand on 2026-12-23 (the ledger's P227 and P237).
 
     Raises
     ------
@@ -1059,12 +1053,8 @@ class QList(CuteContainer):
       One is gone.
     """
     kind = self._getMadeSpecialization()
-    models = self.__given_models__
-    if models and any(ugly.isGone() for ugly in models.values()):
-      there = IndexUgly.modelsOf(int(self.uglySide.getAddress()))
-      if any(ugly.isGone() and model in there
-             for model, ugly in models.items()):
-        IndexUgly.refuseGone()
+    if self._isOfIndexes():
+      IndexUgly.needAll(int(self.uglySide.getAddress()))
     if kind.__element_crossing__ != 'address':
       return
     wanted, held = kind.__element_class__, self.__held_elements__ or dict()
@@ -1083,6 +1073,15 @@ class QList(CuteContainer):
         continue
       if self._isGoneSince(given):
         self._takeBack(given).uglySide.getAddress()
+
+  def _isOfIndexes(self) -> bool:
+    """Says whether this is a list of QModelIndex, which C++ knows more of;
+    see 'IndexUgly'. Written by hand on 2026-12-23 (the ledger's P237)."""
+    kind = self._getMadeSpecialization()
+    if kind.__element_crossing__ != 'value':
+      return False
+    qtClass = vars(kind.__element_class__).get('__qt_class__', None)
+    return True if qtClass == 'QModelIndex' else False
 
   def _fromEnd(self, index: Any) -> int:
     """
@@ -1133,7 +1132,10 @@ class QList(CuteContainer):
 
   def _noteLaid(self, laid: Tuple[int, Any]) -> None:
     """Holds the cute object of an element that crosses by its address, as
-    '_lay' or '_layAll' laid it, once it is in the list."""
+    '_lay' or '_layAll' laid it, once it is in the list. Of an index the list
+    knows from here on what is known of it."""
+    if self._isOfIndexes():
+      IndexUgly.giveTo(int(self.uglySide.getAddress()), int(laid[0]))
     if self._getMadeSpecialization().__element_crossing__ == 'address':
       self._noteIn(
           ctypes.c_void_p.from_address(laid[0]).value, laid[1][0])

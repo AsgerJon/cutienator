@@ -1,0 +1,15 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: letting go of a QObject of another",
+    "thread, and an exception on its way through a loop. See",
+    "cute_loops.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_raise_kept": ["address", "bool"],
+    "ritual_cute_raise_goes": ["nothing", "address", "bool"],
+    "ritual_cute_let_go_take": [
+      "bool", "address", "address", "address", "chars"
+    ],
+    "ritual_cute_let_go": ["bool", "address"]
+  }
+}

@@ -21,6 +21,7 @@ QVariant binding of the Qt C++
 #  'toPersistentModelIndex', '_needModel', '_notePointed', '_findPointed',
 #  written by hand on 2026-12-23, and '__lt__', '__le__', '__gt__', '__ge__',
 #  '_heldBy', written by hand on 2026-12-23, and '__bool__', written by hand
+#  on 2026-12-23, and 'toModelIndex', 'value', '_needModel', written by hand
 #  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import EndMark, Rituals, Ugly
+from ..occult import EndMark, IndexUgly, Rituals, Ugly
 from . import QHash, QList, QMap, QMultiMap, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1957,6 +1958,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QModelIndex QVariant::toModelIndex() const
     address = self.uglySide.call('ritual_ZNK8QVariant12toModelIndexEv')
     from . import QModelIndex
+    #  It may have been in here for long (the ledger's P237).
+    IndexUgly.doubt(address)
     return QModelIndex._cuteOwning(address)
 
   def toPersistentModelIndex(self) -> QPersistentModelIndex:
@@ -3855,6 +3858,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore', 'ritual_cute_slot_copy', ctypes.addressof(holder), 0,
         box.typeId())
+    if qtClass == 'QModelIndex':
+      #  It may have been in here for long (the ledger's P237).
+      IndexUgly.doubt(address)
     return cls._cuteOwning(address)
 
   def _findConverted(self, qtType: str, cls: Any = None) -> QVariant:
@@ -3898,18 +3904,18 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     return box
 
   def _needModel(self) -> None:
-    """Looks at the model of a QModelIndex the QVariant holds, which Qt reads
-    as it makes a QPersistentModelIndex of it. Written by hand on 2026-12-23
-    (the ledger's P225).
+    """Looks at what a QModelIndex the QVariant holds stands for: Qt reads
+    its model as it makes a QPersistentModelIndex of it, which takes its row
+    to be there. Written by hand on 2026-12-23 (the ledger's P225 and P237).
 
     Raises
     ------
 
     RuntimeError
-      The model is gone."""
+      The model is gone, or the row."""
     if self.typeName() == 'QModelIndex':
       from . import QModelIndex
-      self.value(QModelIndex).uglySide.needModel()
+      self.value(QModelIndex).uglySide.needRow()
 
   def _notePointed(self) -> None:
     """Notes that what the QVariant holds the address of, if of anything, is

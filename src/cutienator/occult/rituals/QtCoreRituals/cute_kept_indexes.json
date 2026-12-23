@@ -1,0 +1,18 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: whether what an index reads is there.",
+    "See cute_kept_indexes.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_index_keep": ["address", "address"],
+    "ritual_cute_index_learn": ["int", "address", "bool"],
+    "ritual_cute_index_join": ["nothing", "int", "address"],
+    "ritual_cute_index_went_call": ["address"],
+    "ritual_cute_index_trust": ["address", "address"],
+    "ritual_cute_index_doubt": ["nothing", "address"],
+    "ritual_cute_index_state": ["int", "address"],
+    "ritual_cute_indexes_keep": ["address", "address"],
+    "ritual_cute_indexes_give": ["nothing", "address", "address"],
+    "ritual_cute_indexes_state": ["int", "address"]
+  }
+}

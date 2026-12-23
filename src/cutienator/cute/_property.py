@@ -606,7 +606,8 @@ class Property(Field):
         return
       if asked == 1:
         if reader is None:
-          entry[4] = reader = Signal._makeReader(given, typeId)
+          entry[4] = reader = Signal._makeReader(
+              given, typeId, False, True)
         setattr(cuteObject, name, reader(args, 0))
         return
       giving = getattr(given, '__give_qml_list__', None)

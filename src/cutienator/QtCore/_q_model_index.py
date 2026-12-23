@@ -106,8 +106,8 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   #  every C++ QModelIndex behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QModelIndexD1Ev'
 
-  #  What stands for its C++ object knows when its model is gone. By hand on
-  #  2026-12-23 (the ledger's P223).
+  #  What stands for its C++ object knows when its model is gone, or its
+  #  row. By hand on 2026-12-23 (the ledger's P223 and P237).
   __ugly_class__ = IndexUgly
   #  And is asked before Qt is handed the index; see '_lookBeforeHanding'.
   __looks_at_value__ = True
@@ -422,17 +422,17 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
 
   def _lookBeforeHanding(self) -> None:
     """
-    Looks at the model, as Qt is handed the index and may read it. What reads
-    the index alone, as '==' and a copy, does not ask this. Written by hand
-    on 2026-12-23 (the ledger's P227).
+    Looks at what the index stands for, as Qt is handed it and may read
+    through it. What reads the index alone, as '==' and a copy, does not ask
+    this. Written by hand on 2026-12-23 (the ledger's P227 and P237).
 
     Raises
     ------
 
     RuntimeError
-      The model is gone.
+      The model is gone, or the row.
     """
-    self._halfOn(QModelIndex).uglySide.needModel()
+    self._halfOn(QModelIndex).uglySide.needRow()
 
   def __copy__(self) -> QModelIndex:
     """

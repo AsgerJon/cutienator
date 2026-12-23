@@ -364,10 +364,13 @@ class Ugly:
   __watch_make_ritual__ = 'ritual_ZN8QPointerI7QObjectEC1IvEEPS0_'
   __watch_ask_ritual__ = 'ritual_ZNK8QPointerI7QObjectE6isNullEv'
   __watch_drop_ritual__ = 'ritual_ZN8QPointerI7QObjectED1Ev'
-  #  The two rituals of Qt's QObject that ask for its parent and that
-  #  remove it once Qt's loop of events gets to it.
+  #  The ritual of Qt's QObject that asks for its parent.
   __parent_ritual__ = 'ritual_ZNK7QObject6parentEv'
-  __remove_ritual__ = 'ritual_ZN7QObject11deleteLaterEv'
+  #  The two 'letGo' removes a QObject by, each of which looks first whether
+  #  it is there and has no parent: the one taking a function of the program
+  #  back from it, and 'deleteLater'.
+  __take_back_ritual__ = 'ritual_cute_let_go_take'
+  __remove_ritual__ = 'ritual_cute_let_go'
   #  Five written by hand: the one noting a QObject whose cute side is
   #  kept, the one giving the address of the next of those Qt has removed,
   #  the one noting what it is kept for, the one giving the address of the
@@ -2305,14 +2308,29 @@ class Ugly:
     What is no QObject and goes with this one, as the items of a scene, runs
     Qt's own functions as well where its cute side is gone; see 'isGoingAt'
     and 'CuteMixin._isGoingWith'.
+
+    The object may live in another thread, which removes it at this very
+    moment, as after 'worker.done.connect(worker.deleteLater)': each ritual
+    here looks for itself, and has it stay until it is done (by hand on
+    2026-12-23, the ledger's P239).
     """
     if sys.is_finalizing() or self.isEmptied():
       return
-    if self.isGone() or self.hasParent():
+    watcher = self.__watcher_address__
+    if watcher is None:
       return
-    address = self.getAddress()
-    self._dropTaken()
-    Rituals.callFrom('QtCore', self.__remove_ritual__, address)
+    taken = self.__taken_keys__ or dict()
+    for key, (partName, takeRitual) in [*taken.items()]:
+      address = self.__cpp_address__
+      if type(address) is HalfAddress:
+        address = HalfAddress.settle(
+            partName, takeRitual, (address, key, None))[0]
+      if not Rituals.callFrom(
+          'QtCore', self.__take_back_ritual__, watcher,
+          Rituals.findAddress(partName, takeRitual), address, key):
+        return
+      taken.pop(key, None)
+    Rituals.callFrom('QtCore', self.__remove_ritual__, watcher)
 
   def _dropTaken(self) -> None:
     """Takes back from C++ each function of the program handed to it, so

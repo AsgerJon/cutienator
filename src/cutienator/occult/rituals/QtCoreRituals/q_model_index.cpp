@@ -7,6 +7,16 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qlist.h>
 
+//  By hand on 2026-12-23 (the ledger's P237): what is known of an index
+//  goes with its copies and with the lists it is in; see
+//  cute_kept_indexes.cpp.
+void cuteIndexCopied(const QModelIndex *from, const QModelIndex *to);
+void cuteIndexDropped(const QModelIndex *index);
+void cuteIndexTaken(const void *list, const QModelIndex *index);
+extern "C" void ritual_cute_indexes_give(
+    const QList<QModelIndex> *list, const QModelIndex *index);
+void cuteIndexesDropped(const void *list);
+
 //  QModelIndex::QModelIndex()
 extern "C" Q_DECL_EXPORT
 QModelIndex *ritual_ZN11QModelIndexC1Ev() {
@@ -161,13 +171,16 @@ bool ritual_ZgeRK11QModelIndexS1_(
 //  QModelIndex::~QModelIndex()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QModelIndexD1Ev(QModelIndex *self) {
+  cuteIndexDropped(self);
   delete self;
 }
 
 //  QList<QModelIndex>::QList()
 extern "C" Q_DECL_EXPORT
 QList<QModelIndex> *ritual_list_make_QModelIndex() {
-  return new QList<QModelIndex>();
+  auto *made = new QList<QModelIndex>();
+  cuteIndexesDropped(made);
+  return made;
 }
 
 //  void QList<QModelIndex>::append(const QModelIndex &value)
@@ -176,6 +189,7 @@ void ritual_list_add_QModelIndex(
     QList<QModelIndex> *self,
     const QModelIndex *element) {
   self->append(*element);
+  ritual_cute_indexes_give(self, element);
 }
 
 //  qsizetype QList<QModelIndex>::size() const
@@ -189,12 +203,15 @@ extern "C" Q_DECL_EXPORT
 QModelIndex *ritual_list_at_QModelIndex(
     const QList<QModelIndex> *self,
     long long index) {
-  return new QModelIndex(self->at(index));
+  auto *made = new QModelIndex(self->at(index));
+  cuteIndexTaken(self, made);
+  return made;
 }
 
 //  QList<QModelIndex>::~QList()
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QModelIndex(QList<QModelIndex> *self) {
+  cuteIndexesDropped(self);
   delete self;
 }
 
@@ -211,7 +228,9 @@ void ritual_list_drop_QModelIndex(QList<QModelIndex> *self) {
 //  QModelIndex::QModelIndex(const QModelIndex &other)
 extern "C" Q_DECL_EXPORT
 QModelIndex *ritual_ZN11QModelIndexC1ERKS_(const QModelIndex *other) {
-  return new QModelIndex(*other);
+  auto *made = new QModelIndex(*other);
+  cuteIndexCopied(other, made);
+  return made;
 }
 
 

@@ -4,7 +4,9 @@ QDialog binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qdialog.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qdialog.h, Qt 6.12.0. Changes made here are lost, save 'exec',
+#  '_runLoop', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -477,7 +479,27 @@ class QDialog(QWidget):
     ritual = 'ritual_ZN7QDialog4execEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN7QDialog4execEv'
-    return self.uglySide.call(ritual)
+    return self._runLoop(ritual)
+
+  def _runLoop(self, ritualName: str) -> int:
+    """
+    Runs an 'exec' of the dialog by its ritual. Where a slot raises, Qt has
+    the loop of the dialog end and leaves the dialog on the screen, but no
+    longer as one that keeps the other windows waiting: closed by the user
+    then, they waited for it for good. It is hidden before the exception goes
+    on, as Qt does where 'accept' or 'reject' ends it. Written by hand on
+    2026-12-23 (the ledger's P240).
+    """
+    try:
+      return self.uglySide.call(ritualName)
+    except BaseException:
+      if not self.uglySide.isGone() and QWidget.isVisible(self):
+        modal = Qt.WidgetAttribute.WA_ShowModal
+        before = QWidget.testAttribute(self, modal)
+        QWidget.setAttribute(self, modal, True)
+        QWidget.hide(self)
+        QWidget.setAttribute(self, modal, before)
+      raise
 
   @overload(int)
   def done(self, r: int) -> None:

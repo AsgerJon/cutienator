@@ -1673,11 +1673,17 @@ void ritual_ZN21QSortFilterProxyModelD1Ev(QSortFilterProxyModel *self) {
 
 //  void QSortFilterProxyModel::setSourceModel(QAbstractItemModel
 //      *sourceModel)
+//  By hand on 2026-12-23 (the ledger's P237): one whose signals are
+//  blocked tells nobody that it makes its rows anew, here and in
+//  'invalidate'; see cute_kept_indexes.cpp.
+void cuteFilterRemade(const QAbstractItemModel *filter);
+
 extern "C" Q_DECL_EXPORT
 void ritual_ZN21QSortFilterProxyModel14setSourceModelEP18QAbstractItemModel(
     QSortFilterProxyModel *self,
     QAbstractItemModel *sourceModel) {
   self->setSourceModel(sourceModel);
+  cuteFilterRemade(self);
 }
 
 //  QModelIndex QSortFilterProxyModel::mapToSource(const QModelIndex
@@ -1990,6 +1996,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QSortFilterProxyModel10invalidateEv(
     QSortFilterProxyModel *self) {
   self->invalidate();
+  cuteFilterRemade(self);
 }
 
 //  bool QSortFilterProxyModel::filterAcceptsRow(int source_row, const
@@ -2428,6 +2435,7 @@ void ritual_own_ZN21QSortFilterProxyModel14setSourceModelEP18QAbstractItemModel(
     QSortFilterProxyModel *self,
     QAbstractItemModel *sourceModel) {
   self->QSortFilterProxyModel::setSourceModel(sourceModel);
+  cuteFilterRemade(self);
 }
 
 //  QModelIndex QSortFilterProxyModel::mapToSource(const QModelIndex

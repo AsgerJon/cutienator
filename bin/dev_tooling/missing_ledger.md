@@ -1301,6 +1301,69 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P240. Found and mended 2026-12-23, by hand: an exception a slot raised, and
+  the program caught, ended the application without a word. 'try:
+  signal.emit() except ValueError: ...' in a slot, the same around
+  'processEvents()' and 'dialog.exec()': 'app.exec()' gave 1 a moment later.
+  Every loop was told to stop as the slot raised, before anybody knew who
+  catches it. And after one that came out of a QEventLoop, every loop started
+  later returned at once, until 'app.exec()' ran again.
+  - Now the innermost loop alone is told, as its events turn, and is told to
+    go on where the exception left before it ('cute_loops.cpp',
+    'Rituals._stopLoop'). One nobody catches comes out of 'app.exec()' as
+    before, and the functions on 'aboutToQuit' are called, which they were
+    not.
+  - Each thread has a place of its own for one ('Rituals._findRaiser'). What
+    a worker raised inside of its own 'try' came out in the main thread, by
+    whichever thread was back from Qt first, and the slots of every other
+    thread were skipped meanwhile.
+  - What a worker raises and nobody catches comes out of 'app.exec()' now. It
+    waited for the next call of Qt to come back, and the window took no
+    click any more until then.
+  - A dialog or a menu whose 'exec' raises leaves the screen. Left there, it
+    kept every other window waiting, for good once the user closed it.
+- P239. Found and mended 2026-12-23, by hand: the program lets go of a worker
+  while the thread it lives in removes it, after 'worker.done.connect(
+  worker.deleteLater)', as Qt's own words on QThread have it. Python asked
+  whether it is there, and used it a moment later: the program ended in one
+  of 120 runs of a hundred workers each, on a machine with much to do.
+  'Ugly.letGo' asks and does in one ritual now, under a lock that every
+  QObject passes as it ends, by Qt's own hook, before its memory is given
+  back.
+- P238. Found and mended 2026-12-23, by hand, by a test of P236 that failed
+  once: 'QTimer.singleShot(0, worker.work)' and 'singleShot(ms, worker,
+  function)' ran in the thread of the call, where Qt and PySide6 run them in
+  the thread the worker lives in. A worker moved to a thread worked in the
+  window's. The method of an object Qt has removed is not called.
+- P237. Found and mended 2026-12-23, by hand: a program keeps a QModelIndex
+  and its row goes. Qt reads through the address a model has inside of each
+  index, and 21 of 31 ordinary ways ended the program: 'index =
+  model.index(2, 0); model.clear(); index.data()' of a QStandardItemModel, a
+  QTreeWidget, a QFileSystemModel, a QSortFilterProxyModel after
+  'invalidate()', and the proxies that hand it on. In C++ too.
+  - RuntimeError now, for what reads through it and where Qt is handed it.
+    'row()', 'column()', 'isValid()' and '==' go on, and so does every index
+    whose row is there. One of a model that has nothing inside, as a
+    QStringListModel, says what is in its row now, as before.
+  - C++ notes each index the program has ('cute_kept_indexes.cpp'), its
+    copies, those in lists, and the last thousand that went into a QVariant.
+    An item tells of its own end by the destructor of P223; an index of a
+    filter proxy is given the new address where the proxy makes its rows
+    anew: it says 'row 2 of this parent'; a proxy that hands on what its
+    source has asks that; of any other model of Qt a QPersistentModelIndex
+    tells. One from QML, whose age nobody knows, is looked for in its model
+    before it is read, at 100,000 places at most, or 1,000 where a model of
+    the program answers.
+  - The OPEN point of P223 is closed: an index of the model inside of a
+    QListWidget knows that the widget is gone.
+  - No slower: 1,000 indexes made or read take what they took, within 5%.
+  OPEN: a model of a program with an 'index' of its own that uses
+  'createIndex' has nobody look inside its indexes. A source that is removed
+  under a QConcatenateTablesProxyModel ends the program at the next use of
+  that, as in C++.
+  Two agents tried to break these four and found 12 faults, 5 of them there
+  before. All are mended, 11 with a test; the twelfth was memory that indexes
+  let go of on another thread left behind.
 - P236. Built 2026-12-23, by hand, his word "await" ("I accept your
   recommendations"): a coroutine waits for a signal, 'checked = await
   button.clicked', on Qt's own loop ('CuteLoop', P224). It gives what the
@@ -1638,8 +1701,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   Faults found on the way: items taken out of a table or a QStandardItemModel
   stayed in memory for good; and handing over many items took a time that grew
   with the square of how many, 6.4 seconds for 'addTopLevelItems' of 4,000,
-  0.16 now. OPEN: an index of the model inside a QListWidget and its like
-  after the widget; the renderers of Qt Quick; a QNetworkProxyFactory and a
+  0.16 now. OPEN: the renderers of Qt Quick; a QNetworkProxyFactory and a
   QSqlResult Qt has replaced.
 - P222. Built 2026-12-23, by hand, the design P199 left open: 'class
   Worker(QObject, QRunnable)'. An object of a class of a program built on

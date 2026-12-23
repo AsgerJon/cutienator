@@ -19,8 +19,8 @@ QAbstractItemModel binding of the Qt C++
 #  'endInsertColumns', 'beginRemoveColumns', 'endRemoveColumns',
 #  'beginMoveColumns', 'endMoveColumns', '_openChange', '_closeChange',
 #  '__open_changes__', written by hand on 2026-12-22, and 'createIndex',
-#  written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-22, and 'createIndex', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -31,7 +31,7 @@ from worktoy.keenum import Kee
 
 from ..cute import AbstractCute, BytesLike, CuteMixin, CuteFlags, CuteNum
 from ..cute import IndexObjects, Signal, WAIT
-from ..occult import Rituals
+from ..occult import IndexUgly, Rituals
 from . import Qt, QHash, QList, QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1590,6 +1590,7 @@ class QAbstractItemModel(QObject):
         'ritual_ZNK18QAbstractItemModel11createIndexEiiy', row, column, id,
     )
     from . import QModelIndex
+    IndexUgly.trust(address)
     return QModelIndex._cuteOwning(address)
 
   @overload(int, int)
@@ -1642,6 +1643,7 @@ class QAbstractItemModel(QObject):
         row, column, held,
     )
     from . import QModelIndex
+    IndexUgly.trust(address)
     return QModelIndex._cuteOwning(address)
 
   def persistentIndexList(self) -> QList[QModelIndex]:

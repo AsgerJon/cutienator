@@ -713,11 +713,11 @@ class TestCuteCuteMixin(BaseTest):
     the program lets go of it."""
     self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
     cute = self._made(_Watched)
-    address = cute.uglySide.getAddress()
+    watcher = cute.uglySide.__watcher_address__
     self.assertIs(cute.uglySide.isKept(), False)
     del cute
     gc.collect()
-    self.assertIn((Ugly.__remove_ritual__, address), self.calls.seen)
+    self.assertIn((Ugly.__remove_ritual__, watcher), self.calls.seen)
 
   def test_the_first_qobject_sets_the_end(self) -> None:
     """The first QObject made sets the removals Qt has not got to, to
@@ -751,9 +751,10 @@ class TestCuteCuteMixin(BaseTest):
     application = CuteMixin.__application_ritual__
     posted = CuteMixin.__posted_ritual__
     self.calls.answers[application] = self._address()
-    self.calls.answers[Ugly.__watch_make_ritual__] = self._address()
+    self.calls.answers[Ugly.__watch_make_ritual__] = (
+        lambda *_: self._address())
     held = [self._made(_Watched), self._made(_Watched)]
-    addresses = [cute.uglySide.getAddress() for cute in held]
+    watchers = [cute.uglySide.__watcher_address__ for cute in held]
 
     def removeOne() -> None:
       if held:
@@ -763,11 +764,11 @@ class TestCuteCuteMixin(BaseTest):
     CuteMixin._finishDeletes()
     names = self.calls.names()
     self.assertEqual(names.count(posted), 3)
-    for address in addresses:
-      self.assertIn((Ugly.__remove_ritual__, address), self.calls.seen)
+    for watcher in watchers:
+      self.assertIn((Ugly.__remove_ritual__, watcher), self.calls.seen)
     #  The removal of each comes after the round that let go of it.
     self.assertLess(
-        self.calls.seen.index((Ugly.__remove_ritual__, addresses[1])),
+        self.calls.seen.index((Ugly.__remove_ritual__, watchers[1])),
         self.calls.seen.index((posted, None, 52), names.index(posted) + 1))
     held.append(self._made(_Watched))
     rounds = []

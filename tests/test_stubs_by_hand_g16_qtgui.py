@@ -242,7 +242,7 @@ class TestStubsByHandG16QtGui(BaseTest):
     self.assertEqual(struct.raw, before)
     with self.assertRaises(KeyError):
       window.colorFormat()
-    self.assertIsNone(Rituals.__kept_exception__)
+    self.assertFalse(Rituals.hasKeptException())
     self.assertEqual(window.colorFormat(), 44)
     size2 = QVulkanWindow._vulkanSizeOf('VkPhysicalDeviceFeatures2')
     self.assertGreater(size2, size)
@@ -352,7 +352,7 @@ class TestStubsByHandG16QtGui(BaseTest):
     callQueues(key, None, 0, ctypes.addressof(qtList))
     with self.assertRaises(TypeError):
       window.colorFormat()
-    self.assertIsNone(Rituals.__kept_exception__)
+    self.assertFalse(Rituals.hasKeptException())
     window.setQueueCreateInfoModifier(empty)
     key = [k for k, v in _held().items() if v[0] is empty][0]
     callQueues(key, None, 0, ctypes.addressof(qtList))

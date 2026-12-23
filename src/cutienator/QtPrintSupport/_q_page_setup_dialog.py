@@ -5,8 +5,8 @@ QPageSetupDialog binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPrintSupport/qpagesetupdialog.h, Qt 6.12.0. Changes made here are lost,
-#  save 'open', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save 'open', written by hand on 2026-12-17, and 'exec', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -277,7 +277,7 @@ class QPageSetupDialog(QDialog):
     ritual = 'ritual_ZN16QPageSetupDialog4execEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QPageSetupDialog4execEv'
-    return self.uglySide.call(ritual)
+    return self._runLoop(ritual)
 
   @overload(QObject, str)
   @overload(QObject, NoneType)

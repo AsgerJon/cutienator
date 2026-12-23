@@ -8,10 +8,11 @@ QTimer binding of the Qt C++
 #  'timeout', written by hand on 2026-12-03 (and 2026-12-08) and kept by
 #  hand, and 'bindableActive', 'bindableInterval', 'bindableSingleShot',
 #  'bindableTimerType', written by hand on 2026-12-04, and 'callOnTimeout',
-#  written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-17, and 'singleShot', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import functools
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
@@ -237,9 +238,13 @@ class QTimer(QObject):
     functor. Written by hand: a template is no single function the
     generator can call. This is a QTimer of its own, single shot, its
     'timeout' connected to the function, started; it is let go after it
-    fires. Given a QObject, the timer is its child: when Qt removes the
-    object first, the function is never called, as in Qt. The timer runs
-    in the thread of the call, so the QObject is to live there too.
+    fires. It runs in the thread of the call.
+
+    Given a QObject, the function is called in the thread that object lives
+    in, and never where Qt has removed it first, as in Qt. So is a method of
+    a QObject: 'QTimer.singleShot(0, worker.work)' has a worker that was
+    moved to another thread work there (by hand on 2026-12-23, the ledger's
+    P238).
 
     Qt's own words: https://doc.qt.io/qt-6/qtimer.html#singleShot-2
 
@@ -254,7 +259,7 @@ class QTimer(QObject):
       chooses.
 
     context : QObject
-      The object the call goes with.
+      The object the call goes with, and whose thread it runs in.
 
     functor : Callable
       The function, called with no arguments.
@@ -269,7 +274,7 @@ class QTimer(QObject):
       #  seconds on (by hand on 2026-12-08).
       timerType = Qt.TimerType.CoarseTimer if msec >= 2000 else (
           Qt.TimerType.PreciseTimer)
-    timer = QTimer(context)
+    timer = QTimer()
     timer.setSingleShot(True)
     timer.setTimerType(timerType)
     #  The timers waiting to fire, kept alive here by number.
@@ -279,13 +284,23 @@ class QTimer(QObject):
       type.__setattr__(QTimer, '__single_shots__', shots)
     key = id(timer)
 
-    def fire() -> None:
+    def end() -> None:
+      """The time is up."""
       shots.pop(key, None)
       timer.deleteLater()
-      function()
 
-    timer.timeout.connect(fire)
-    timer.destroyed.connect(lambda: shots.pop(key, None))
+    #  Before the function: nothing else is called once that raises.
+    timer.timeout.connect(end)
+    if context is None and isinstance(
+        getattr(function, '__self__', None), QObject):
+      context = function.__self__
+    #  A connection to a method does not hold its object, which nobody else
+    #  may, until the thread that lives in gets to it; one to this does.
+    function = functools.partial(function)
+    if context is None:
+      timer.timeout.connect(function)
+    else:
+      timer.callOnTimeout(context, function)
     shots[key] = timer
     timer.start(msec)
 

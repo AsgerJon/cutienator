@@ -1279,18 +1279,19 @@ class TestCuteSignal(BaseTest):
     """While 'Rituals.keepException' keeps an exception, no function
     connected to a signal is called (its rule 2): 'exec' raises what a
     timer function raised once, and a function on 'aboutToQuit' that
-    calls a ritual is not called, where it was called over and over,
-    each time meeting the kept exception, keeping it again and stopping
-    the loop anew (the verifier of group "rituals", review of
-    2026-12-12). Run in a process of its own, as 'exec' stops the loop
-    of the application. A function connected afterwards is called."""
+    calls a ritual was called over and over, each time meeting the kept
+    exception, keeping it again and stopping the loop anew (the verifier
+    of group "rituals", review of 2026-12-12). It is called once, as the
+    exception has left the loop (2026-12-23, the ledger's P240). Run in a
+    process of its own, as 'exec' stops the loop of the application. A
+    function connected afterwards is called."""
     done = _runChild(KEPT_CHILD)
     self.assertEqual(done.returncode, 0, done.stdout[-4000:])
     lines = done.stdout.splitlines()
     self.assertEqual(
         lines.count('exec raised raised in a timer function'), 1,
         done.stdout[-4000:])
-    self.assertIn('calls 0', lines, done.stdout[-4000:])
+    self.assertIn('calls 1', lines, done.stdout[-4000:])
     self.assertIn('kept at end False', lines, done.stdout[-4000:])
     self.assertIn('after [7]', lines, done.stdout[-4000:])
 
