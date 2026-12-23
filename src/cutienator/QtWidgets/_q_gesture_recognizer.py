@@ -94,9 +94,8 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(THIS)
-  @overload(NoneType)
   def registerRecognizer(
-      recognizer: Optional[QGestureRecognizer],
+      recognizer: QGestureRecognizer,
   ) -> Qt.GestureType:
     """
     Calls Qt's 'Qt::GestureType
@@ -108,9 +107,8 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    recognizer : Optional[QGestureRecognizer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    recognizer : QGestureRecognizer
+      Passed on as the address of its C++ object.
 
     Returns
     -------

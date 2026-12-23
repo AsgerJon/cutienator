@@ -152,8 +152,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
 
     catFunc : int
       The address of a 'const QLoggingCategory &(*)()', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     Returns
     -------
@@ -163,7 +162,8 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QMessageLogger::debug(CategoryFunction catFunc) const
     address = self.uglySide.call(
-        'ritual_ZNK14QMessageLogger5debugEPFRK16QLoggingCategoryvE', catFunc,
+        'ritual_ZNK14QMessageLogger5debugEPFRK16QLoggingCategoryvE',
+        self._anAddress(catFunc, True),
     )
     from . import QDebug
     return QDebug._cuteOwning(address)
@@ -227,8 +227,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
 
     catFunc : int
       The address of a 'const QLoggingCategory &(*)()', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     Returns
     -------
@@ -238,7 +237,8 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QMessageLogger::info(CategoryFunction catFunc) const
     address = self.uglySide.call(
-        'ritual_ZNK14QMessageLogger4infoEPFRK16QLoggingCategoryvE', catFunc,
+        'ritual_ZNK14QMessageLogger4infoEPFRK16QLoggingCategoryvE',
+        self._anAddress(catFunc, True),
     )
     from . import QDebug
     return QDebug._cuteOwning(address)
@@ -291,8 +291,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     return QDebug._cuteOwning(address)
 
   @overload(int)
-  @overload(NoneType)
-  def warning(self, catFunc: Optional[int]) -> QDebug:
+  def warning(self, catFunc: int) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::warning(CategoryFunction catFunc)
     const'.
@@ -302,10 +301,9 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    catFunc : Optional[int]
+    catFunc : int
       The address of a 'const QLoggingCategory &(*)()', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     Returns
     -------
@@ -316,7 +314,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     #  QDebug QMessageLogger::warning(CategoryFunction catFunc) const
     address = self.uglySide.call(
         'ritual_ZNK14QMessageLogger7warningEPFRK16QLoggingCategoryvE',
-        catFunc,
+        self._anAddress(catFunc, True),
     )
     from . import QDebug
     return QDebug._cuteOwning(address)
@@ -369,8 +367,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     return QDebug._cuteOwning(address)
 
   @overload(int)
-  @overload(NoneType)
-  def critical(self, catFunc: Optional[int]) -> QDebug:
+  def critical(self, catFunc: int) -> QDebug:
     """
     Calls Qt's 'QDebug QMessageLogger::critical(CategoryFunction catFunc)
     const'.
@@ -380,10 +377,9 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    catFunc : Optional[int]
+    catFunc : int
       The address of a 'const QLoggingCategory &(*)()', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     Returns
     -------
@@ -394,7 +390,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     #  QDebug QMessageLogger::critical(CategoryFunction catFunc) const
     address = self.uglySide.call(
         'ritual_ZNK14QMessageLogger8criticalEPFRK16QLoggingCategoryvE',
-        catFunc,
+        self._anAddress(catFunc, True),
     )
     from . import QDebug
     return QDebug._cuteOwning(address)
@@ -459,8 +455,7 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
 
     catFunc : int
       The address of a 'const QLoggingCategory &(*)()', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     Returns
     -------
@@ -470,7 +465,8 @@ class QMessageLogger(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug QMessageLogger::fatal(CategoryFunction catFunc) const
     address = self.uglySide.call(
-        'ritual_ZNK14QMessageLogger5fatalEPFRK16QLoggingCategoryvE', catFunc,
+        'ritual_ZNK14QMessageLogger5fatalEPFRK16QLoggingCategoryvE',
+        self._anAddress(catFunc, True),
     )
     from . import QDebug
     return QDebug._cuteOwning(address)

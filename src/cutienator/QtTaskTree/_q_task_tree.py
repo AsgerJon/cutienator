@@ -6,7 +6,8 @@ QtTaskTree::QTaskTree binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
 #  'onStorageDone', 'onStorageSetup' and '_keepStorageHandler', written by
-#  hand on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-14, and 'runBlocking', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -415,11 +416,20 @@ class QTaskTree(QObject):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that
       'QtTaskTree.DoneWith(number)' gives.
+
+    Raises
+    ------
+
+    RuntimeError
+      The tree has no recipe: Qt would wait for its end for ever.
     """
     #  DoneWith QtTaskTree::QTaskTree::runBlocking()
-    return QtTaskTree.DoneWith(self.uglySide.call(
-        'ritual_ZN10QtTaskTree9QTaskTree11runBlockingEv',
-    ))
+    given = self.uglySide.call('ritual_cute_task_tree_run_blocking')
+    if given < 0:
+      info = """This QTaskTree has no recipe to run: 'setRecipe' gives it
+        one"""
+      raise RuntimeError(' '.join(info.split()))
+    return QtTaskTree.DoneWith(given)
 
   @staticmethod
   @overload(WAIT['QtTaskTree.Group'])

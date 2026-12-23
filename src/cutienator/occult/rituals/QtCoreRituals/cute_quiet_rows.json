@@ -1,0 +1,30 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: rows that go while the signals of their",
+    "model are blocked. See cute_quiet_rows.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_rows_go": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_rows_went": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_rows_close": [
+      "nothing",
+      "address"
+    ],
+    "ritual_cute_rows_look": [
+      "nothing"
+    ],
+    "ritual_cute_rows_counts": [
+      "address"
+    ],
+    "ritual_cute_rows_telling": [
+      "bool",
+      "address"
+    ]
+  }
+}

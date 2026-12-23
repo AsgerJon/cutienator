@@ -1332,8 +1332,7 @@ class QAbstractTextDocumentLayout(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QTextDocument)
-  @overload(NoneType)
-  def __init__(self, doc: Optional[QTextDocument]) -> None:
+  def __init__(self, doc: QTextDocument) -> None:
     """
     Calls Qt's
     'QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(QTextDocument
@@ -1345,9 +1344,8 @@ class QAbstractTextDocumentLayout(QObject):
     Parameters
     ----------
 
-    doc : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    doc : QTextDocument
+      Passed on as the address of its C++ object.
     """
     #  QAbstractTextDocumentLayout::QAbstractTextDocumentLayout(QTextDocument
     #      *doc)

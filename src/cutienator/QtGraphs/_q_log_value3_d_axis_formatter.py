@@ -467,7 +467,7 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     https://doc.qt.io/qt-6/qlogvalue3daxisformatter.html#recalculate
     """
     #  void QLogValue3DAxisFormatter::recalculate()
-    if self.axis() is None:
+    if QLogValue3DAxisFormatter.axis(self) is None:
       #  By hand on 2026-12-23 (the ledger's P246).
       infoSpec = """A %s works out the lines of the axis it was handed to,
       and this one is in none: hand it to 'setFormatter' of one first."""

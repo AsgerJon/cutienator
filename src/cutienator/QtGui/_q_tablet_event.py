@@ -32,10 +32,6 @@ else:
   QPointF = WAIT['QPointF']
   QPointingDevice = WAIT['QPointingDevice']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QTabletEvent(QSinglePointEvent):
   """
@@ -466,14 +462,10 @@ class QTabletEvent(QSinglePointEvent):
       float, float, float, Qt.KeyboardModifiers, Qt.MouseButton,
       Qt.MouseButtons,
   )
-  @overload(
-      QEvent.Type, NoneType, QPointF, QPointF, float, float, float, float,
-      float, float, Qt.KeyboardModifiers, Qt.MouseButton, Qt.MouseButtons,
-  )
   def __init__(
       self,
       t: QEvent.Type,
-      device: Optional[QPointingDevice],
+      device: QPointingDevice,
       pos: QPointF,
       globalPos: QPointF,
       pressure: float,
@@ -502,9 +494,8 @@ class QTabletEvent(QSinglePointEvent):
     t : QEvent.Type
       Passed on as its number.
 
-    device : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    device : QPointingDevice
+      Passed on as the address of its C++ object.
 
     pos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's

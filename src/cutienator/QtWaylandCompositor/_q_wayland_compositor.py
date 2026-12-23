@@ -5,7 +5,8 @@ QWaylandCompositor binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandcompositor.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'create', 'grabSurface' and 'processWaylandEvents', written by
+#  hand on 2026-12-23 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -101,9 +102,10 @@ class QWaylandCompositor(QWaylandObject):
     once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandCompositor.
   - Qt tells when it has removed the C++ QWaylandCompositor. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -756,6 +758,8 @@ class QWaylandCompositor(QWaylandObject):
     Qt's own words: https://doc.qt.io/qt-6/qwaylandcompositor.html#create
     """
     #  void QWaylandCompositor::create()
+    if QWaylandCompositor.isCreated(self):
+      raise RuntimeError('This QWaylandCompositor is created already')
     ritual = 'ritual_ZN18QWaylandCompositor6createEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QWaylandCompositor6createEv'
@@ -790,10 +794,9 @@ class QWaylandCompositor(QWaylandObject):
     return self.uglySide.call('ritual_ZN18QWaylandCompositor10nextSerialEv')
 
   @overload(QWaylandSurface)
-  @overload(NoneType)
   def destroyClientForSurface(
       self,
-      surface: Optional[QWaylandSurface],
+      surface: QWaylandSurface,
   ) -> None:
     """
     Calls Qt's 'void
@@ -805,9 +808,8 @@ class QWaylandCompositor(QWaylandObject):
     Parameters
     ----------
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandCompositor::destroyClientForSurface(QWaylandSurface
     #      *surface)
@@ -841,8 +843,7 @@ class QWaylandCompositor(QWaylandObject):
     )
 
   @overload(QMimeData)
-  @overload(NoneType)
-  def overrideSelection(self, data: Optional[QMimeData]) -> None:
+  def overrideSelection(self, data: QMimeData) -> None:
     """
     Calls Qt's 'void QWaylandCompositor::overrideSelection(const QMimeData
     *data)'.
@@ -853,9 +854,8 @@ class QWaylandCompositor(QWaylandObject):
     Parameters
     ----------
 
-    data : Optional[QMimeData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    data : QMimeData
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandCompositor::overrideSelection(const QMimeData *data)
     self.uglySide.call(
@@ -898,10 +898,9 @@ class QWaylandCompositor(QWaylandObject):
     return QWaylandSeat._cuteAt(address)
 
   @overload(QWaylandSurfaceGrabber, QWaylandBufferRef)
-  @overload(NoneType, QWaylandBufferRef)
   def grabSurface(
       self,
-      grabber: Optional[QWaylandSurfaceGrabber],
+      grabber: QWaylandSurfaceGrabber,
       buffer: QWaylandBufferRef,
   ) -> None:
     """
@@ -914,9 +913,10 @@ class QWaylandCompositor(QWaylandObject):
     Parameters
     ----------
 
-    grabber : Optional[QWaylandSurfaceGrabber]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    grabber : QWaylandSurfaceGrabber
+      Passed on as the address of its C++ object. Where 'buffer' has no
+      buffer in it, its 'failed' says so ('NoBufferAttached'), as from its
+      own 'grab': Qt reads the buffer without a look.
 
     buffer : QWaylandBufferRef
       Passed on as a value: Qt reads the C++ QWaylandBufferRef, which stays
@@ -924,6 +924,9 @@ class QWaylandCompositor(QWaylandObject):
     """
     #  void QWaylandCompositor::grabSurface(QWaylandSurfaceGrabber *grabber,
     #      const QWaylandBufferRef &buffer)
+    if not buffer.hasBuffer():
+      grabber.failed.emit(QWaylandSurfaceGrabber.Error.NoBufferAttached)
+      return
     ritual = (
         'ritual_ZN18QWaylandCompositor11grabSurfaceEP22QWaylandSurfaceGrabb'
         'erRK17QWaylandBufferRef')
@@ -941,7 +944,17 @@ class QWaylandCompositor(QWaylandObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandcompositor.html#processWaylandEvents
+
+    Raises
+    ------
+
+    RuntimeError
+      It is not created yet, so that there is nothing to look at.
     """
+    if not QWaylandCompositor.isCreated(self):
+      info = """This QWaylandCompositor is not created yet: 'create' does
+        that"""
+      raise RuntimeError(' '.join(info.split()))
     #  void QWaylandCompositor::processWaylandEvents()
     self.uglySide.call(
         'ritual_ZN18QWaylandCompositor20processWaylandEventsEv',
@@ -1293,10 +1306,9 @@ class QWaylandCompositor(QWaylandObject):
     return QWaylandSeat._cuteAt(address)
 
   @overload(QWaylandSeat)
-  @overload(NoneType)
   def createPointerDevice(
       self,
-      seat: Optional[QWaylandSeat],
+      seat: QWaylandSeat,
   ) -> Optional[QWaylandPointer]:
     """
     Calls Qt's 'QWaylandPointer
@@ -1308,9 +1320,8 @@ class QWaylandCompositor(QWaylandObject):
     Parameters
     ----------
 
-    seat : Optional[QWaylandSeat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    seat : QWaylandSeat
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -1332,10 +1343,9 @@ class QWaylandCompositor(QWaylandObject):
     return QWaylandPointer._cuteAt(address)
 
   @overload(QWaylandSeat)
-  @overload(NoneType)
   def createKeyboardDevice(
       self,
-      seat: Optional[QWaylandSeat],
+      seat: QWaylandSeat,
   ) -> Optional[QWaylandKeyboard]:
     """
     Calls Qt's 'QWaylandKeyboard
@@ -1347,9 +1357,8 @@ class QWaylandCompositor(QWaylandObject):
     Parameters
     ----------
 
-    seat : Optional[QWaylandSeat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    seat : QWaylandSeat
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -1372,10 +1381,9 @@ class QWaylandCompositor(QWaylandObject):
     return QWaylandKeyboard._cuteAt(address)
 
   @overload(QWaylandSeat)
-  @overload(NoneType)
   def createTouchDevice(
       self,
-      seat: Optional[QWaylandSeat],
+      seat: QWaylandSeat,
   ) -> Optional[QWaylandTouch]:
     """
     Calls Qt's 'QWaylandTouch
@@ -1387,9 +1395,8 @@ class QWaylandCompositor(QWaylandObject):
     Parameters
     ----------
 
-    seat : Optional[QWaylandSeat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    seat : QWaylandSeat
+      Passed on as the address of its C++ object.
 
     Returns
     -------

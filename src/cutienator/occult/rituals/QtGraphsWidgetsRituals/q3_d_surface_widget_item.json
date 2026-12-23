@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGraphsWidgets/q3dsurfacewidgetitem.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "QtGraphsWidgets/q3dsurfacewidgetitem.h, Qt 6.12.0. Changes made here",
+    "are lost. Edited by hand on 2026-12-23: see the ritual file."
   ],
   "parts first": [
     "QtGraphsWidgets", "QtGraphs", "QtQuickWidgets", "QtCore", "QtGui",
@@ -86,6 +86,9 @@
     "ritual_method_list_Q3DSurfaceWidgetItem": ["address"],
     "ritual_own_ZN20Q3DSurfaceWidgetItem5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_cute_surface_slice_is_there": [
+      "bool", "address", "int", "int", "int"
     ]
   }
 }

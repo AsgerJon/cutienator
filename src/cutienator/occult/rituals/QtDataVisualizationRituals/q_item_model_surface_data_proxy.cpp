@@ -1,12 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDataVisualization/qitemmodelsurfacedataproxy.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  here are lost, save the constructor of the Cute++ class,
+//  'CuteQItemModelSurfaceDataProxy', and what it needs, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtDataVisualization/qitemmodelsurfacedataproxy.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qregularexpression.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <utility>
 
 //  A QItemModelSurfaceDataProxy that Python can take functions over in. Every QItemModelSurfaceDataProxy
 //  Python makes is one. Each function below asks the Python
@@ -32,9 +35,25 @@ typedef void (*CuteQItemModelSurfaceDataProxyCall5)(const void *, const QMetaMet
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQItemModelSurfaceDataProxyCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Its timer is held back, or what it hears of its model looked at first;
+//  see cute_model_proxies.cpp.
+struct CuteSought;
+CuteSought *cuteSeekTimer();
+void cuteHoldBack(CuteSought *sought, QItemModelSurfaceDataProxy *proxy);
+
 class CuteQItemModelSurfaceDataProxy : public QItemModelSurfaceDataProxy {
 public:
-  using QItemModelSurfaceDataProxy::QItemModelSurfaceDataProxy;
+  template <typename... Given>
+  explicit CuteQItemModelSurfaceDataProxy(Given &&...given)
+      : CuteQItemModelSurfaceDataProxy(
+            cuteSeekTimer(), std::forward<Given>(given)...) {}
+
+  template <typename... Given>
+  explicit CuteQItemModelSurfaceDataProxy(CuteSought *sought, Given &&...given)
+      : QItemModelSurfaceDataProxy(std::forward<Given>(given)...) {
+    cuteHoldBack(sought, this);
+  }
+
   void *taken[7] = {};
 
   bool take(const char *key, void *call) {

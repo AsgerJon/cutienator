@@ -4,7 +4,12 @@ QTreeView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qtreeview.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qtreeview.h, Qt 6.12.0. Changes made here are lost, save
+#  'setState', written by hand on 2026-12-23, and 'expandRecursively',
+#  'isRowHidden', 'setRowHidden', 'isFirstColumnSpanned',
+#  'setFirstColumnSpanned', 'rowsInserted', '_needRow', 'drawRow',
+#  'drawBranches', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -409,8 +414,15 @@ class QTreeView(QAbstractItemView):
     parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  bool QTreeView::isRowHidden(int row, const QModelIndex &parent) const
+    self._refuseOtherModelIndex(parent, 'isRowHidden')
     return self.uglySide.call(
         'ritual_ZNK9QTreeView11isRowHiddenEiRK11QModelIndex',
         row, self._valueOf(parent),
@@ -434,9 +446,16 @@ class QTreeView(QAbstractItemView):
     parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  bool QTreeView::isFirstColumnSpanned(int row, const QModelIndex
     #      &parent) const
+    self._refuseOtherModelIndex(parent, 'isFirstColumnSpanned')
     return self.uglySide.call(
         'ritual_ZNK9QTreeView20isFirstColumnSpannedEiRK11QModelIndex',
         row, self._valueOf(parent),
@@ -833,6 +852,35 @@ class QTreeView(QAbstractItemView):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QAbstractItemView.State)
+  def setState(self, state: QAbstractItemView.State) -> None:
+    """
+    Calls Qt's 'void QAbstractItemView::setState(State state)'. Written by
+    hand on 2026-12-23 (the ledger's P247): a tree that is said to be moving
+    paints the branch that opens or closes, and there is none.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemview.html#setState
+
+    Parameters
+    ----------
+
+    state : QAbstractItemView.State
+      Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'AnimatingState', which the view sets by itself as a branch opens.
+    """
+    moving = QAbstractItemView.State.AnimatingState
+    if state == moving and QTreeView.state(self) != moving:
+      info = """A QTreeView sets 'AnimatingState' by itself, as a branch
+        opens or closes"""
+      raise ValueError(' '.join(info.split()))
+    super().setState(state)
+
   @overload(QAbstractItemModel)
   @overload(NoneType)
   def setModel(self, model: Optional[QAbstractItemModel]) -> None:
@@ -1100,9 +1148,16 @@ class QTreeView(QAbstractItemView):
 
     hide : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  void QTreeView::setRowHidden(int row, const QModelIndex &parent, bool
     #      hide)
+    self._refuseOtherModelIndex(parent, 'setRowHidden')
     self.uglySide.call(
         'ritual_ZN9QTreeView12setRowHiddenEiRK11QModelIndexb',
         row, self._valueOf(parent), hide,
@@ -1134,9 +1189,16 @@ class QTreeView(QAbstractItemView):
 
     span : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  void QTreeView::setFirstColumnSpanned(int row, const QModelIndex
     #      &parent, bool span)
+    self._refuseOtherModelIndex(parent, 'setFirstColumnSpanned')
     self.uglySide.call(
         'ritual_ZN9QTreeView21setFirstColumnSpannedEiRK11QModelIndexb',
         row, self._valueOf(parent), span,
@@ -1661,8 +1723,15 @@ class QTreeView(QAbstractItemView):
 
     depth : int
       Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  void QTreeView::expandRecursively(const QModelIndex &index, int depth)
+    self._refuseOtherModelIndex(index, 'expandRecursively')
     self.uglySide.call(
         'ritual_ZN9QTreeView17expandRecursivelyERK11QModelIndexi',
         self._valueOf(index), depth,
@@ -1848,9 +1917,16 @@ class QTreeView(QAbstractItemView):
 
     end : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  void QTreeView::rowsInserted(const QModelIndex &parent, int start, int
     #      end)
+    self._refuseOtherModelIndex(parent, 'rowsInserted')
     ritual = 'ritual_ZN9QTreeView12rowsInsertedERK11QModelIndexii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTreeView12rowsInsertedERK11QModelIndexii'
@@ -2019,6 +2095,27 @@ class QTreeView(QAbstractItemView):
         self._addressOf(painter), self._valueOf(region),
     )
 
+  def _needRow(self, function: str) -> None:
+    """
+    Looks whether this tree has a row for 'function' to draw. Qt reads the
+    one it is at as it paints the tree without a look; called at another
+    time it is taken to the first one. See cute_tree_rows.cpp. By hand on
+    2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      There are no rows, or no model.
+    """
+    if Rituals.callFrom('QtWidgets', 'ritual_cute_tree_has_row',
+                        self.uglySide.getAddress()):
+      return
+    infoSpec = """'%s' draws a row of this %s, and it shows none: Qt calls it
+    for each row it has as it paints them."""
+    info = infoSpec % (function, type(self).__name__)
+    raise RuntimeError(' '.join(info.split()))
+
   @overload(QPainter, QStyleOptionViewItem, QModelIndex)
   def drawRow(
       self,
@@ -2045,9 +2142,20 @@ class QTreeView(QAbstractItemView):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
+
+    RuntimeError
+      The tree shows no rows.
     """
     #  void QTreeView::drawRow(QPainter *painter, const QStyleOptionViewItem
     #      &options, const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'drawRow')
+    self._needRow('drawRow')
     ritual = (
         'ritual_ZNK9QTreeView7drawRowEP8QPainterRK20QStyleOptionViewItemRK1'
         '1QModelIndex')
@@ -2086,9 +2194,20 @@ class QTreeView(QAbstractItemView):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
+
+    RuntimeError
+      The tree shows no rows.
     """
     #  void QTreeView::drawBranches(QPainter *painter, const QRect &rect,
     #      const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'drawBranches')
+    self._needRow('drawBranches')
     ritual = (
         'ritual_ZNK9QTreeView12drawBranchesEP8QPainterRK5QRectRK11QModelInd'
         'ex')

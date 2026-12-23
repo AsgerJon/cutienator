@@ -4,7 +4,9 @@ QFontComboBox binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qfontcombobox.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qfontcombobox.h, Qt 6.12.0. Changes made here are lost, save
+#  'setWritingSystem', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -380,8 +382,15 @@ class QFontComboBox(QComboBox):
 
     script : QFontDatabase.WritingSystem
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'script' is 'WritingSystemsCount', which says how many there are.
     """
     #  void QFontComboBox::setWritingSystem(QFontDatabase::WritingSystem a0)
+    QFontDatabase._refuseCount(script)
     self.uglySide.call(
         'ritual_ZN13QFontComboBox16setWritingSystemEN13QFontDatabase13Writi'
         'ngSystemE',

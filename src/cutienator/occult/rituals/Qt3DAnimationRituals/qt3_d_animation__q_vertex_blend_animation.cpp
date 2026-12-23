@@ -1,12 +1,17 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/qvertexblendanimation.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save the constructor of the Cute++ class with 'cuteIsReady',
+//  'cuteBase' and 'cuteTarget', written by hand on 2026-12-23, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qvertexblendanimation.h>
 #include <QtCore/qstring.h>
 #include <QtCore/QList>
 #include <Qt3DAnimation/Qt3DAnimation>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qpointer.h>
+#include <cmath>
 #include <cstring>
+#include <limits>
 
 //  A Qt3DAnimation::QVertexBlendAnimation that Python can take functions over in. Every Qt3DAnimation::QVertexBlendAnimation
 //  Python makes is one. Each function below asks the Python
@@ -32,9 +37,82 @@ typedef void (*CuteQt3DAnimation_QVertexBlendAnimationCall5)(const void *, const
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQt3DAnimation_QVertexBlendAnimationCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Calls 'updateAnimation', which is private: only naming it here, where
+//  C++ asks for no access, gives it.
+namespace {
+void cuteUpdate(Qt3DAnimation::QVertexBlendAnimation *animation, float position);
+template <auto Update>
+struct CuteUpdating {
+  friend void cuteUpdate(
+      Qt3DAnimation::QVertexBlendAnimation *animation, float position) {
+    (animation->*Update)(position);
+  }
+};
+template struct CuteUpdating<&Qt3DAnimation::QVertexBlendAnimation::updateAnimation>;
+}  // namespace
+
 class CuteQt3DAnimation_QVertexBlendAnimation : public Qt3DAnimation::QVertexBlendAnimation {
 public:
-  using Qt3DAnimation::QVertexBlendAnimation::QVertexBlendAnimation;
+  //  Qt reads the two morph targets a position lies between without looking
+  //  whether they are there, and takes two that nobody set where the
+  //  position is the last one itself. 'updateAnimation' is asked only where
+  //  they are, and for the last position with the next number behind it.
+  explicit CuteQt3DAnimation_QVertexBlendAnimation(QObject *parent)
+      : Qt3DAnimation::QVertexBlendAnimation(parent) {
+    using Base = Qt3DAnimation::QAbstractAnimation;
+    disconnect(this, &Base::positionChanged, this, nullptr);
+    connect(this, &Base::positionChanged, this, [this](float position) {
+      if (cuteIsReady(&position))
+        cuteUpdate(this, position);
+      else
+        qWarning("QVertexBlendAnimation: nothing is shown at %f, as the "
+                 "target positions, the morph targets or the attributes of "
+                 "one are missing for it", double(position));
+    });
+  }
+
+  //  The two morph targets shown last, whose attributes Qt takes out again.
+  QPointer<Qt3DAnimation::QMorphTarget> cuteBase;
+  QPointer<Qt3DAnimation::QMorphTarget> cuteTarget;
+
+  bool cuteIsReady(float *position) {
+    if (!target() || !target()->geometry())
+      return true;
+    const QList<float> positions = targetPositions();
+    if (positions.isEmpty())
+      return false;
+    if (*position == positions.last())
+      *position = std::nextafter(
+          *position, std::numeric_limits<float>::infinity());
+    qsizetype first = -1, second = -1;
+    if (*position < positions.first()) {
+      first = 0;
+      second = 1;
+    } else if (*position > positions.last()) {
+      first = qMax(positions.size() - 2, qsizetype(0));
+      second = positions.size() - 1;
+    } else {
+      for (qsizetype i = 0; i + 1 < positions.size(); ++i) {
+        if (*position >= positions.at(i) && *position < positions.at(i + 1)) {
+          first = i;
+          second = i + 1;
+        }
+      }
+    }
+    const auto targets = morphTargetList();
+    if (first < 0 || second >= targets.size())
+      return false;
+    Qt3DAnimation::QMorphTarget *const base = targets.at(first);
+    Qt3DAnimation::QMorphTarget *const target = targets.at(second);
+    if (base->attributeList().size() > target->attributeList().size()
+        || (cuteBase && cuteTarget && cuteBase->attributeList().size()
+            > cuteTarget->attributeList().size()))
+      return false;
+    cuteBase = base;
+    cuteTarget = target;
+    return true;
+  }
+
   void *taken[7] = {};
 
   bool take(const char *key, void *call) {

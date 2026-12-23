@@ -5,6 +5,12 @@
 #if QT_CONFIG(scrollarea)
 #include <QtWidgets/qabstractscrollarea.h>
 #include <QtWidgets/qscrollbar.h>
+#include <QtGui/qabstracttextdocumentlayout.h>
+#include <QtGui/qtextdocument.h>
+#if QT_CONFIG(textedit)
+#include <QtWidgets/qplaintextedit.h>
+#include <QtWidgets/qtextedit.h>
+#endif  // QT_CONFIG(textedit)
 #include <QtCore/qstring.h>
 #include <QtWidgets/qwidget.h>
 #include <QtCore/qsize.h>
@@ -1332,16 +1338,35 @@ QWidget *ritual_ZNK19QAbstractScrollArea8viewportEv(
   return self->viewport();
 }
 
+//  Sets the viewport. The document of a text edit is laid out for the one it
+//  had, which Qt removes and goes on asking for the size of its letters: it
+//  is told of the new one (by hand on 2026-12-23, the ledger's P247).
+static void cuteSetViewport(QAbstractScrollArea *area, QWidget *widget) {
+  const QPaintDevice *was = area->viewport();
+  area->setViewport(widget);
+  QTextDocument *document = nullptr;
+#if QT_CONFIG(textedit)
+  if (const auto *edit = qobject_cast<QTextEdit *>(area))
+    document = edit->document();
+  if (const auto *plain = qobject_cast<QPlainTextEdit *>(area))
+    document = plain->document();
+#endif  // QT_CONFIG(textedit)
+  if (!document) return;
+  QAbstractTextDocumentLayout *layout = document->documentLayout();
+  if (layout->paintDevice() == was)
+    layout->setPaintDevice(area->viewport());
+}
+
 //  void QAbstractScrollArea::setViewport(QWidget *widget)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN19QAbstractScrollArea11setViewportEP7QWidget(
     QAbstractScrollArea *self,
     QWidget *widget) {
-  self->setViewport(widget);
+  cuteSetViewport(self, widget);
   cuteBeforeRemoval(widget, self, [self, widget] {
     if (self->viewport() != widget)
       return false;
-    self->setViewport(nullptr);
+    cuteSetViewport(self, nullptr);
     return true;
   });
 }

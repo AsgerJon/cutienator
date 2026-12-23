@@ -11,8 +11,9 @@ QJSEngine binding of the Qt C++
 #  'fromScriptValue', 'fromVariant', 'toManagedValue', 'toPrimitiveValue',
 #  'toScriptValue', written by hand on 2026-12-06, and 'objectOwnership',
 #  written by hand on 2026-12-16, and 'installExtensions', written by hand on
-#  2026-12-17, and 'evaluate', written by hand on 2026-12-22, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'evaluate', written by hand on 2026-12-22, and
+#  'importModule', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -535,6 +536,14 @@ class QJSEngine(QObject):
       A new cute QJSValue around the copy Qt gave back. Python owns it.
     """
     #  QJSValue QJSEngine::importModule(const QString &fileName)
+    from ..QtCore import QFileInfo
+    if not QFileInfo(fileName).canonicalFilePath():
+      #  Qt goes on with the name of no file at all: by hand on 2026-12-23
+      #  (the ledger's P247). What else goes wrong with a module Qt gives
+      #  back as such an object too.
+      return QJSEngine.newErrorObject(self,
+          QJSValue.ErrorType.GenericError,
+          'There is no module at %r.' % fileName)
     address = self.uglySide.call(
         'ritual_ZN9QJSEngine12importModuleERK7QString', fileName,
     )

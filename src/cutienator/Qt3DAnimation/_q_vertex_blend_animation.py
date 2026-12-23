@@ -5,7 +5,8 @@ Qt3DAnimation::QVertexBlendAnimation binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DAnimation/qvertexblendanimation.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setTargetPositions', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -70,9 +71,10 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
     from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Qt3DAnimation::QVertexBlendAnimation.
   - Qt tells when it has removed the C++
     Qt3DAnimation::QVertexBlendAnimation. Every call on the cute object, and
@@ -310,9 +312,20 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      There is none in the list, and the animation has some.
     """
     #  void Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const
     #      QList<float> &targetPositions)
+    if not len(targetPositions) and len(
+        QVertexBlendAnimation.targetPositions(self)):
+      info = """a QVertexBlendAnimation that has target positions needs at
+      least one, and does not give them up"""
+      raise ValueError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_ZN13Qt3DAnimation21QVertexBlendAnimation18setTargetPosition'
         'sERK5QListIfE',
@@ -431,10 +444,9 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(WAIT['Qt3DAnimation.QMorphTarget'])
-  @overload(NoneType)
   def addMorphTarget(
       self,
-      target: Optional[Qt3DAnimation.QMorphTarget],
+      target: Qt3DAnimation.QMorphTarget,
   ) -> None:
     """
     Calls Qt's 'void
@@ -447,9 +459,8 @@ class QVertexBlendAnimation(Qt3DAnimation.QAbstractAnimation):
     Parameters
     ----------
 
-    target : Optional[Qt3DAnimation.QMorphTarget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    target : Qt3DAnimation.QMorphTarget
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DAnimation::QVertexBlendAnimation::addMorphTarget(
     #      Qt3DAnimation::QMorphTarget *target)

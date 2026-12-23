@@ -19,7 +19,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never
 
   from ..QtCore import QByteArray, QChar, QIODevice
 else:
@@ -28,10 +28,6 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QXmlInputSource(CuteMixin, metaclass=MetaCute):
@@ -70,9 +66,10 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QXmlInputSource back gives a copy the ritual made for
     Python, in a new cute QXmlInputSource.
   - A QXmlInputSource cannot be copied: 'copy.copy(x)', 'copy.deepcopy(x)'
@@ -283,8 +280,7 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QIODevice)
-  @overload(NoneType)
-  def __init__(self, dev: Optional[QIODevice]) -> None:
+  def __init__(self, dev: QIODevice) -> None:
     """
     Calls Qt's 'QXmlInputSource::QXmlInputSource(QIODevice *dev)' at once, as
     C++ does: Qt reads what it is handed as it is now.
@@ -295,10 +291,10 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    dev : Optional[QIODevice]
+    dev : QIODevice
       Passed on as the address of its C++ object, which Qt goes on using: it
       stays Python's own, and the QXmlInputSource holds it for as long as it
-      lives. None is passed on as no object.
+      lives.
     """
     #  QXmlInputSource::QXmlInputSource(QIODevice *dev)
     self._noteCreation(QXmlInputSource, lambda: Rituals.callFrom(

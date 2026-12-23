@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtRemoteObjects/qconnectionfactories.h, Qt 6.12.0. Changes made here are
 //  lost.
+//  Edited by hand on 2026-12-23 (the ledger's P247): the destructor of the
+//  Cute++ class, which closes the device; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtRemoteObjects/qconnectionfactories.h>
@@ -54,6 +56,16 @@ class CuteQtROClientIoDevice : public QtROClientIoDevice {
 public:
   using QtROClientIoDevice::QtROClientIoDevice;
   void *taken[17] = {};
+
+  //  Written by hand on 2026-12-23 (the ledger's P247). Qt's destructor
+  //  closes a device that is still open, by 'doClose', which no class writes
+  //  any more by then, and the program ends. A class of C++ closes it in its
+  //  own, as is done here. Python's 'doClose' is not asked: its object goes.
+  ~CuteQtROClientIoDevice() override {
+    taken[9] = nullptr;
+    if (!isClosing())
+      QtROIoDeviceBase::close();
+  }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN18QtROClientIoDevice15connectToServerEv")) {

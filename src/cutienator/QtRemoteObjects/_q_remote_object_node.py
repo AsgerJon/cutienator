@@ -9,8 +9,9 @@ QRemoteObjectNode binding of the Qt C++
 #  written by hand on 2026-12-06, and '_madeSourceLocation',
 #  'remoteObjectAdded', 'remoteObjectRemoved', the docstring of 'acquire' and
 #  the class docstring, written by hand on 2026-12-12, and
-#  'addClientSideConnection', written by hand on 2026-12-15, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'addClientSideConnection', written by hand on 2026-12-15, and
+#  '_hostsItself' and 'acquireDynamic', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -765,6 +766,12 @@ class QRemoteObjectNode(QObject):
         self._keptAddressOf(ioDevice),
     )
 
+  def _hostsItself(self, name: str) -> bool:
+    """Says whether a source of that name is one of this node, which hosts
+    none: see 'QRemoteObjectHostBase'. Written by hand on 2026-12-23 (the
+    ledger's P247)."""
+    return False
+
   @overload(str)
   def acquireDynamic(
       self,
@@ -792,6 +799,12 @@ class QRemoteObjectNode(QObject):
     """
     #  QRemoteObjectDynamicReplica *QRemoteObjectNode::acquireDynamic(const
     #      QString &name)
+    if self._hostsItself(name):
+      #  Qt reads the class of the replica then, which is not known yet: by
+      #  hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """%r hosts %r itself, and Qt has a dynamic replica of a
+      source of another node alone."""
+      raise RuntimeError(' '.join((infoSpec % (self, name)).split()))
     address = self.uglySide.call(
         'ritual_ZN17QRemoteObjectNode14acquireDynamicERK7QString', name,
     )

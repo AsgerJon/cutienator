@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DRender/qscreenraycaster.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DRender/qscreenraycaster.h, Qt 6.12.0. Changes made here are lost,
+//  save the first lines of the ritual of 'pick', which ask 'cuteCanPick',
+//  written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DRender/qscreenraycaster.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
@@ -7,6 +10,9 @@
 #include <cstring>
 #include <Qt3DRender/Qt3DRender>
 #include <QtCore/QPoint>
+
+//  See qt3_d_render__q_abstract_ray_caster.cpp.
+bool cuteCanPick(Qt3DRender::QAbstractRayCaster *caster);
 
 //  A Qt3DRender::QScreenRayCaster that Python can take functions over in. Every Qt3DRender::QScreenRayCaster
 //  Python makes is one. Each function below asks the Python
@@ -309,6 +315,10 @@ extern "C" Q_DECL_EXPORT
 Qt3DRender::QAbstractRayCaster::Hits *ritual_ZN10Qt3DRender16QScreenRayCaster4pickERK6QPoint(
     Qt3DRender::QScreenRayCaster *self,
     const QPoint *position) {
+  if (!cuteCanPick(self)) {
+    self->setPosition(*position);
+    return new Qt3DRender::QAbstractRayCaster::Hits();
+  }
   return new Qt3DRender::QAbstractRayCaster::Hits(self->pick(*position));
 }
 

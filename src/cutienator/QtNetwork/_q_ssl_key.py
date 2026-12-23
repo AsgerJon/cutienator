@@ -6,7 +6,8 @@ QSslKey binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qsslkey.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', written by hand on 2026-12-15 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  bin/dev_tooling/by_hand.txt. So is, for the ledger's P247: '__init__',
+#  written by hand on 2026-12-23.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -485,11 +486,13 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     ))
     self._getUglySide()
 
-  @overload(object)
-  @overload(object, QSsl.KeyType)
+  @overload(int)
+  @overload(NoneType)
+  @overload(int, QSsl.KeyType)
+  @overload(NoneType, QSsl.KeyType)
   def __init__(
       self,
-      handle: object,
+      handle: Optional[int],
       type: QSsl.KeyType = QSsl.KeyType.PrivateKey,
   ) -> None:
     """
@@ -501,22 +504,29 @@ class QSslKey(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    handle : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    handle : Optional[int]
+      The address of a key of the library behind Qt, as the EVP_PKEY of
+      OpenSSL, which the new QSslKey has from then on. Passed on as it is.
+      None, as 0, is no key, and makes a QSslKey that is null. Nothing says
+      what lies at an address: that of anything else ends the program.
 
     type : QSsl.KeyType
       Passed on as its number. May be left out, as in Qt: it is then
       QSsl.KeyType.PrivateKey.
+
+    Raises
+    ------
+
+    ValueError
+      The number is no address: no system puts anything there.
     """
     #  QSslKey::QSslKey(Qt::HANDLE handle, QSsl::KeyType type)
-    handle = self._memoryOf(handle, None, True)
+    #  A bytearray was taken too, which is no key of OpenSSL: by hand on
+    #  2026-12-23 (the ledger's P247).
+    address = self._anAddress(handle)
     self._noteCreation(QSslKey, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN7QSslKeyC1EPvN4QSsl7KeyTypeE',
-        handle[0], type.value,
+        address, type.value,
     ))
     self._getUglySide()
 

@@ -6,9 +6,10 @@ QtConcurrent::ThreadEngineBase binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtConcurrent/qtconcurrentthreadengine.h, Qt 6.12.0. Changes made here are
 #  lost, save '__init__', '__virtual_functions__' (with
-#  'asynchronousFinish'), 'asynchronousFinish', written by hand on 2026-12-12
-#  and kept by hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on
-#  2026-12-12: '__virtual_left_out__', which held the function
+#  'asynchronousFinish'), 'asynchronousFinish', written by hand on
+#  2026-12-12, and '_needPool', 'startThread', 'run', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt. Taken out
+#  by hand on 2026-12-12: '__virtual_left_out__', which held the function
 #  asynchronousFinish alone, now among the virtual functions.
 from __future__ import annotations
 
@@ -331,6 +332,22 @@ class ThreadEngineBase(QRunnable):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _needPool(self) -> None:
+    """
+    Refuses to start a thread in no pool. Written by hand on 2026-12-23 (the
+    ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      The engine was made with None, and 'threadPool' was not set since.
+    """
+    if self.threadPool is None:
+      infoSpec = """%r has no QThreadPool to start a thread in: it was made
+      with None, and runs by 'startSingleThreaded' alone."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,6 +384,7 @@ class ThreadEngineBase(QRunnable):
     https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html#startThread
     """
     #  void QtConcurrent::ThreadEngineBase::startThread()
+    self._needPool()
     self.uglySide.call(
         'ritual_ZN12QtConcurrent16ThreadEngineBase11startThreadEv',
     )
@@ -545,4 +563,5 @@ class ThreadEngineBase(QRunnable):
     https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html#run
     """
     #  void QtConcurrent::ThreadEngineBase::run()
+    self._needPool()
     self.uglySide.call('ritual_ZN12QtConcurrent16ThreadEngineBase3runEv')

@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphs/qitemmodelscatterdataproxy.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save the constructor of the Cute++ class,
+//  'CuteQItemModelScatterDataProxy', and what it needs, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
 #include <QtGraphs/QtGraphs>
@@ -9,6 +11,7 @@
 #include <QtCore/qregularexpression.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <utility>
 
 //  A QItemModelScatterDataProxy that Python can take functions over in. Every QItemModelScatterDataProxy
 //  Python makes is one. Each function below asks the Python
@@ -34,9 +37,25 @@ typedef void (*CuteQItemModelScatterDataProxyCall5)(const void *, const QMetaMet
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQItemModelScatterDataProxyCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Its timer is held back, or what it hears of its model looked at first;
+//  see cute_model_proxies.cpp.
+struct CuteSought;
+CuteSought *cuteSeekTimer();
+void cuteHoldBack(CuteSought *sought, QItemModelScatterDataProxy *proxy);
+
 class CuteQItemModelScatterDataProxy : public QItemModelScatterDataProxy {
 public:
-  using QItemModelScatterDataProxy::QItemModelScatterDataProxy;
+  template <typename... Given>
+  explicit CuteQItemModelScatterDataProxy(Given &&...given)
+      : CuteQItemModelScatterDataProxy(
+            cuteSeekTimer(), std::forward<Given>(given)...) {}
+
+  template <typename... Given>
+  explicit CuteQItemModelScatterDataProxy(CuteSought *sought, Given &&...given)
+      : QItemModelScatterDataProxy(std::forward<Given>(given)...) {
+    cuteHoldBack(sought, this);
+  }
+
   void *taken[7] = {};
 
   bool take(const char *key, void *call) {

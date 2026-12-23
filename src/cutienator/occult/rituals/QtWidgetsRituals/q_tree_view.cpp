@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qtreeview.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qtreeview.h, Qt 6.12.0. Changes made here are lost, save
+//  'CuteAtARow', written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(treeview)
@@ -52,6 +54,18 @@ struct OwnQTreeView : QTreeView {
   using QTreeView::selectionChanged;
   using QTreeView::currentChanged;
 };
+
+//  Notes that a tree is drawing a row for as long as this is there, for
+//  'ritual_cute_tree_has_row' in cute_tree_rows.cpp. By hand on 2026-12-23
+//  (the ledger's P247).
+void cuteTreeBeginsRow(const QTreeView *tree);
+void cuteTreeEndsRow();
+namespace {
+struct CuteAtARow {
+  explicit CuteAtARow(const QTreeView *tree) { cuteTreeBeginsRow(tree); }
+  ~CuteAtARow() { cuteTreeEndsRow(); }
+};
+}  // namespace
 
 //  A QTreeView that Python can take functions over in. Every QTreeView
 //  Python makes is one. Each function below asks the Python
@@ -1369,6 +1383,7 @@ public:
       QPainter *painter,
       const QStyleOptionViewItem &options,
       const QModelIndex &index) const override {
+    const CuteAtARow now(this);
     if (taken[24]) {
       int cuteHandled = 0;
       CuteQTreeViewCall24 cuteCall = reinterpret_cast<CuteQTreeViewCall24>(taken[24]);

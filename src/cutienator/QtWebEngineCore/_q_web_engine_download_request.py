@@ -640,7 +640,7 @@ class QWebEngineDownloadRequest(QObject):
         'QtWebEngineCore',
         'ritual_ZN25QWebEngineDownloadRequestC1EP32QWebEngineDownloadReques'
         'tPrivateP7QObject',
-        p, self._addressOf(parent),
+        self._anAddress(p), self._addressOf(parent),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

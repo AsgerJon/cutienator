@@ -6,7 +6,8 @@ QDtls binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qdtls.h, Qt 6.12.0. Changes made here are lost, save
 #  'GeneratorParameters', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  bin/dev_tooling/by_hand.txt. So is, for the ledger's P247:
+#  'handleTimeout', written by hand on 2026-12-23.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -665,6 +666,11 @@ class QDtls(QObject):
       object.
     """
     #  bool QDtls::handleTimeout(QUdpSocket *socket)
+    state = QDtls.HandshakeState.HandshakeNotStarted
+    if socket is not None and QDtls.handshakeState(self) == state:
+      #  There is no time to be over, and Qt reads through its clock: by
+      #  hand on 2026-12-23 (the ledger's P247).
+      return False
     return self.uglySide.call(
         'ritual_ZN5QDtls13handleTimeoutEP10QUdpSocket',
         self._addressOf(socket),

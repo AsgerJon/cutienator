@@ -8,8 +8,9 @@ QStyle binding of the Qt C++
 #  'drawPrimitive', 'drawControl', 'drawComplexControl', 'subElementRect',
 #  'hitTestComplexControl', 'subControlRect', 'pixelMetric',
 #  'sizeFromContents', 'styleHint', 'standardPixmap', 'standardIcon',
-#  'layoutSpacing', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'layoutSpacing', written by hand on 2026-12-17, and 'drawItemText',
+#  '_needWidget', 'subElementRect', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -760,6 +761,27 @@ class QStyle(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  def _needWidget(element: SubElement, widget: Optional[QWidget]) -> None:
+    """
+    Refuses None for the widget of the two buttons a tab bar scrolls by: Qt
+    asks it which way it reads, without a look. By hand on 2026-12-23 (the
+    ledger's P247).
+
+    Raises
+    ------
+
+    TypeException
+      There is none.
+    """
+    elements = QStyle.SubElement
+    if widget is None and element.value in (
+        elements.SE_TabBarScrollLeftButton.value,
+        elements.SE_TabBarScrollRightButton.value):
+      from worktoy.waitaminute import TypeException
+      from . import QWidget
+      raise TypeException('widget', widget, QWidget)
+
+  @staticmethod
   @overload(str)
   @overload(NoneType)
   @overload(str, str)
@@ -1448,13 +1470,11 @@ class QStyle(QObject):
 
   @overload(SubElement, QStyleOption, QWidget)
   @overload(SubElement, QStyleOption, NoneType)
-  @overload(SubElement, NoneType, QWidget)
-  @overload(SubElement, NoneType, NoneType)
   @AbstractCute
   def subElementRect(
       self,
       subElement: SubElement,
-      option: Optional[QStyleOption],
+      option: QStyleOption,
       widget: Optional[QWidget],
   ) -> QRect:
     """
@@ -1473,9 +1493,8 @@ class QStyle(QObject):
     subElement : SubElement
       Passed on as its number.
 
-    option : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOption
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1494,9 +1513,13 @@ class QStyle(QObject):
       Called on an object of a class of a program built on QStyle, as
       'super().subElementRect(subElement, option, widget)': Qt has no
       'subElementRect' of its own to run.
+
+    TypeException
+      There is no widget, and 'subElement' is a button a tab bar scrolls by.
     """
     #  QRect QStyle::subElementRect(SubElement subElement, const QStyleOption
     #      *option, const QWidget *widget) const
+    self._needWidget(subElement, widget)
     if self.uglySide.isOurs():
       infoSpec = """Qt's QStyle has no 'subElementRect' of its own: it is
       an abstract method, which '%s' writes itself."""
@@ -1511,11 +1534,10 @@ class QStyle(QObject):
     return QRect._cuteOwning(address)
 
   @overload(SubElement, QStyleOption)
-  @overload(SubElement, NoneType)
   def subElementRect(
       self,
       subElement: SubElement,
-      option: Optional[QStyleOption],
+      option: QStyleOption,
       widget: Optional[QWidget] = None,
   ) -> QRect:
     """
@@ -1529,9 +1551,8 @@ class QStyle(QObject):
     subElement : SubElement
       Passed on as its number.
 
-    option : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOption
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1555,13 +1576,11 @@ class QStyle(QObject):
 
   @overload(ComplexControl, QStyleOptionComplex, QPoint, QWidget)
   @overload(ComplexControl, QStyleOptionComplex, QPoint, NoneType)
-  @overload(ComplexControl, NoneType, QPoint, QWidget)
-  @overload(ComplexControl, NoneType, QPoint, NoneType)
   @AbstractCute
   def hitTestComplexControl(
       self,
       cc: ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       pt: QPoint,
       widget: Optional[QWidget],
   ) -> SubControl:
@@ -1581,9 +1600,8 @@ class QStyle(QObject):
     cc : ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     pt : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
@@ -1625,11 +1643,10 @@ class QStyle(QObject):
     ))
 
   @overload(ComplexControl, QStyleOptionComplex, QPoint)
-  @overload(ComplexControl, NoneType, QPoint)
   def hitTestComplexControl(
       self,
       cc: ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       pt: QPoint,
       widget: Optional[QWidget] = None,
   ) -> SubControl:
@@ -1644,9 +1661,8 @@ class QStyle(QObject):
     cc : ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     pt : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
@@ -1676,13 +1692,11 @@ class QStyle(QObject):
 
   @overload(ComplexControl, QStyleOptionComplex, SubControl, QWidget)
   @overload(ComplexControl, QStyleOptionComplex, SubControl, NoneType)
-  @overload(ComplexControl, NoneType, SubControl, QWidget)
-  @overload(ComplexControl, NoneType, SubControl, NoneType)
   @AbstractCute
   def subControlRect(
       self,
       cc: ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       sc: SubControl,
       widget: Optional[QWidget],
   ) -> QRect:
@@ -1702,9 +1716,8 @@ class QStyle(QObject):
     cc : ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     sc : SubControl
       Passed on as its number.
@@ -1744,11 +1757,10 @@ class QStyle(QObject):
     return QRect._cuteOwning(address)
 
   @overload(ComplexControl, QStyleOptionComplex, SubControl)
-  @overload(ComplexControl, NoneType, SubControl)
   def subControlRect(
       self,
       cc: ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       sc: SubControl,
       widget: Optional[QWidget] = None,
   ) -> QRect:
@@ -1763,9 +1775,8 @@ class QStyle(QObject):
     cc : ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     sc : SubControl
       Passed on as its number.
@@ -2804,10 +2815,17 @@ class QStyle(QObject):
     textRole : QPalette.ColorRole
       Passed on as its number. May be left out, as in Qt: it is then
       QPalette.ColorRole.NoRole.
+
+    Raises
+    ------
+
+    ValueError
+      'textRole' is 'NColorRoles', which says how many there are.
     """
     #  void QStyle::drawItemText(QPainter *painter, const QRect &rect, int
     #      flags, const QPalette &pal, bool enabled, const QString &text,
     #      QPalette::ColorRole textRole) const
+    QPalette._refuseCount(textRole)
     ritual = (
         'ritual_ZNK6QStyle12drawItemTextEP8QPainterRK5QRectiRK8QPalettebRK7'
         'QStringNS5_9ColorRoleE')
@@ -2963,13 +2981,11 @@ class QStyle(QObject):
 
   @overload(ControlElement, QStyleOption, QPainter, QWidget)
   @overload(ControlElement, QStyleOption, QPainter, NoneType)
-  @overload(ControlElement, NoneType, QPainter, QWidget)
-  @overload(ControlElement, NoneType, QPainter, NoneType)
   @AbstractCute
   def drawControl(
       self,
       element: ControlElement,
-      opt: Optional[QStyleOption],
+      opt: QStyleOption,
       p: QPainter,
       w: Optional[QWidget],
   ) -> None:
@@ -2989,9 +3005,8 @@ class QStyle(QObject):
     element : ControlElement
       Passed on as its number.
 
-    opt : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOption
+      Passed on as the address of its C++ object.
 
     p : QPainter
       Passed on as the address of its C++ object.
@@ -3023,11 +3038,10 @@ class QStyle(QObject):
     )
 
   @overload(ControlElement, QStyleOption, QPainter)
-  @overload(ControlElement, NoneType, QPainter)
   def drawControl(
       self,
       element: ControlElement,
-      opt: Optional[QStyleOption],
+      opt: QStyleOption,
       p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
@@ -3042,9 +3056,8 @@ class QStyle(QObject):
     element : ControlElement
       Passed on as its number.
 
-    opt : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOption
+      Passed on as the address of its C++ object.
 
     p : QPainter
       Passed on as the address of its C++ object.

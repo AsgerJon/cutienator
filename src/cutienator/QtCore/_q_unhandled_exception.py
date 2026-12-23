@@ -5,8 +5,8 @@ QUnhandledException binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qexception.h, Qt 6.12.0. Changes made here are lost, save
-#  'exception', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'exception', written by hand on 2026-12-06, and 'raise_', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -213,14 +213,23 @@ class QUnhandledException(QException):
         'ritual_ZN19QUnhandledException4swapERS_', self._valueOf(other),
     )
 
-  def raise_(self) -> None:
+  def raise_(self) -> Never:
     """
-    Calls Qt's 'void QUnhandledException::raise() const'.
+    Stands for Qt's 'void QUnhandledException::raise() const', which throws
+    the exception in C++. Nothing C++ throws gets through Python, whose
+    program ends of it, so what 'exception()' gives is raised in its place.
+    Written by hand on 2026-12-23 (the ledger's P247).
 
     Qt's own words: https://doc.qt.io/qt-6/qunhandledexception.html#raise
+
+    Raises
+    ------
+
+    RuntimeError
+      Always, with the words of the exception of C++ this one carries.
     """
-    #  void QUnhandledException::raise() const
-    self.uglySide.call('ritual_ZNK19QUnhandledException5raiseEv')
+    held = QUnhandledException.exception(self)
+    raise held or RuntimeError('%r was raised.' % (self,))
 
   def exception(self) -> Optional[BaseException]:
     """

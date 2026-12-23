@@ -369,7 +369,7 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     #  void QVulkanInstance::setVkInstance(VkInstance existingVkInstance)
     self.uglySide.call(
         'ritual_ZN15QVulkanInstance13setVkInstanceEP12VkInstance_T',
-        existingVkInstance,
+        self._anAddress(existingVkInstance),
     )
 
   @overload(Flags)
@@ -810,7 +810,7 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     #  void QVulkanInstance::resetDeviceFunctions(VkDevice device)
     self.uglySide.call(
         'ritual_ZN15QVulkanInstance20resetDeviceFunctionsEP10VkDevice_T',
-        device,
+        self._anAddress(device),
     )
     if device:
       self._endFunctions(device)
@@ -865,7 +865,8 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN15QVulkanInstance15supportsPresentEP18VkPhysicalDevice_Tj'
         'P7QWindow',
-        physicalDevice, queueFamilyIndex, self._lentAddressOf(window),
+        self._anAddress(physicalDevice), queueFamilyIndex,
+        self._lentAddressOf(window),
     )
 
   @overload(QWindow)
@@ -1027,7 +1028,7 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QVulkanInstance23removeDebugOutputFilterEPFbj26VkDebugR'
         'eportObjectTypeEXTmmiPKcS2_E',
-        filter,
+        self._anAddress(filter),
     )
 
   @overload(object)

@@ -4,7 +4,10 @@ QPalette binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpalette.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qpalette.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseCount', 'color', 'brush', 'setColor', 'setBrush', 'setColorGroup',
+#  'setCurrentColorGroup', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -81,9 +84,10 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QPalette back gives a copy the ritual made for
     Python, in a new cute QPalette.
   """
@@ -136,6 +140,34 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseCount(
+      role: Optional[ColorRole] = None,
+      group: Optional[ColorGroup] = None,
+  ) -> None:
+    """
+    Refuses 'NColorRoles' and 'NColorGroups', which are no role and no group
+    but say how many there are: Qt reads and writes the brush at that place
+    without a look, past the last one. By hand on 2026-12-23 (the ledger's
+    P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is one of them.
+    """
+    if role is not None and (
+        role.value == QPalette.ColorRole.NColorRoles.value):
+      infoSpec = """'NColorRoles' is no color role: it says how many there
+      are, and Qt would read past the last one."""
+      raise ValueError(' '.join(infoSpec.split()))
+    if group is not None and (
+        group.value == QPalette.ColorGroup.NColorGroups.value):
+      infoSpec = """'NColorGroups' is no color group: it says how many there
+      are, and Qt would read past the last one."""
+      raise ValueError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,8 +240,16 @@ class QPalette(CuteMixin, metaclass=MetaCute):
 
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'cg' is 'NColorGroups' or 'cr' is 'NColorRoles', which say how many
+      there are.
     """
     #  const QColor &QPalette::color(ColorGroup cg, ColorRole cr) const
+    self._refuseCount(cr, cg)
     address = self.uglySide.call(
         'ritual_ZNK8QPalette5colorENS_10ColorGroupENS_9ColorRoleE',
         cg.value, cr.value,
@@ -235,8 +275,15 @@ class QPalette(CuteMixin, metaclass=MetaCute):
 
     QColor
       A new cute QColor around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'cr' is 'NColorRoles', which says how many there are.
     """
     #  const QColor &QPalette::color(ColorRole cr) const
+    self._refuseCount(cr)
     address = self.uglySide.call(
         'ritual_ZNK8QPalette5colorENS_9ColorRoleE', cr.value,
     )
@@ -265,8 +312,16 @@ class QPalette(CuteMixin, metaclass=MetaCute):
 
     QBrush
       A new cute QBrush around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'cg' is 'NColorGroups' or 'cr' is 'NColorRoles', which say how many
+      there are.
     """
     #  const QBrush &QPalette::brush(ColorGroup cg, ColorRole cr) const
+    self._refuseCount(cr, cg)
     address = self.uglySide.call(
         'ritual_ZNK8QPalette5brushENS_10ColorGroupENS_9ColorRoleE',
         cg.value, cr.value,
@@ -292,8 +347,15 @@ class QPalette(CuteMixin, metaclass=MetaCute):
 
     QBrush
       A new cute QBrush around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'cr' is 'NColorRoles', which says how many there are.
     """
     #  const QBrush &QPalette::brush(ColorRole cr) const
+    self._refuseCount(cr)
     address = self.uglySide.call(
         'ritual_ZNK8QPalette5brushENS_9ColorRoleE', cr.value,
     )
@@ -782,8 +844,19 @@ class QPalette(CuteMixin, metaclass=MetaCute):
 
     cg : ColorGroup
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'cg' is no group with brushes of its own: 'Current', 'All' or
+      'NColorGroups'.
     """
     #  void QPalette::setCurrentColorGroup(ColorGroup cg)
+    if not 0 <= cg.value < QPalette.ColorGroup.NColorGroups.value:
+      infoSpec = """The current color group is Active, Disabled or Inactive,
+      not '%s': Qt would read the brushes of a group that is not there."""
+      raise ValueError(' '.join((infoSpec % cg.name).split()))
     self.uglySide.call(
         'ritual_ZN8QPalette20setCurrentColorGroupENS_10ColorGroupE',
         cg.value,
@@ -809,9 +882,17 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     color : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'cg' is 'NColorGroups' or 'cr' is 'NColorRoles', which say how many
+      there are.
     """
     #  void QPalette::setColor(ColorGroup cg, ColorRole cr, const QColor
     #      &color)
+    self._refuseCount(cr, cg)
     self.uglySide.call(
         'ritual_ZN8QPalette8setColorENS_10ColorGroupENS_9ColorRoleERK6QColo'
         'r',
@@ -834,8 +915,15 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     color : QColor
       Passed on as a value: Qt reads the C++ QColor, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'cr' is 'NColorRoles', which says how many there are.
     """
     #  void QPalette::setColor(ColorRole cr, const QColor &color)
+    self._refuseCount(cr)
     self.uglySide.call(
         'ritual_ZN8QPalette8setColorENS_9ColorRoleERK6QColor',
         cr.value, self._valueOf(color),
@@ -857,8 +945,15 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     brush : QBrush
       Passed on as a value: Qt reads the C++ QBrush, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'cr' is 'NColorRoles', which says how many there are.
     """
     #  void QPalette::setBrush(ColorRole cr, const QBrush &brush)
+    self._refuseCount(cr)
     self.uglySide.call(
         'ritual_ZN8QPalette8setBrushENS_9ColorRoleERK6QBrush',
         cr.value, self._valueOf(brush),
@@ -884,9 +979,17 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     brush : QBrush
       Passed on as a value: Qt reads the C++ QBrush, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'cg' is 'NColorGroups' or 'cr' is 'NColorRoles', which say how many
+      there are.
     """
     #  void QPalette::setBrush(ColorGroup cg, ColorRole cr, const QBrush
     #      &brush)
+    self._refuseCount(cr, cg)
     self.uglySide.call(
         'ritual_ZN8QPalette8setBrushENS_10ColorGroupENS_9ColorRoleERK6QBrus'
         'h',
@@ -959,11 +1062,18 @@ class QPalette(CuteMixin, metaclass=MetaCute):
     window : QBrush
       Passed on as a value: Qt reads the C++ QBrush, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'cr' is 'NColorGroups', which says how many there are.
     """
     #  void QPalette::setColorGroup(ColorGroup cr, const QBrush &windowText,
     #      const QBrush &button, const QBrush &light, const QBrush &dark,
     #      const QBrush &mid, const QBrush &text, const QBrush &bright_text,
     #      const QBrush &base, const QBrush &window)
+    self._refuseCount(None, cr)
     self.uglySide.call(
         'ritual_ZN8QPalette13setColorGroupENS_10ColorGroupERK6QBrushS3_S3_S'
         '3_S3_S3_S3_S3_S3_',

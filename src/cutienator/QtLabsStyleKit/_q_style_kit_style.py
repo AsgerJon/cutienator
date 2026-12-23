@@ -262,15 +262,12 @@ class QStyleKitStyle(QCommonStyle):
     return QStringList._cuteOwning(address)
 
   @overload(QStyle.SubElement, QStyleOption)
-  @overload(QStyle.SubElement, NoneType)
   @overload(QStyle.SubElement, QStyleOption, QWidget)
   @overload(QStyle.SubElement, QStyleOption, NoneType)
-  @overload(QStyle.SubElement, NoneType, QWidget)
-  @overload(QStyle.SubElement, NoneType, NoneType)
   def subElementRect(
       self,
       r: QStyle.SubElement,
-      opt: Optional[QStyleOption],
+      opt: QStyleOption,
       widget: Optional[QWidget] = None,
   ) -> QRect:
     """
@@ -285,9 +282,8 @@ class QStyleKitStyle(QCommonStyle):
     r : QStyle.SubElement
       Passed on as its number.
 
-    opt : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOption
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -315,15 +311,12 @@ class QStyleKitStyle(QCommonStyle):
     return QRect._cuteOwning(address)
 
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPoint)
-  @overload(QStyle.ComplexControl, NoneType, QPoint)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPoint, QWidget)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPoint, NoneType)
-  @overload(QStyle.ComplexControl, NoneType, QPoint, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, QPoint, NoneType)
   def hitTestComplexControl(
       self,
       cc: QStyle.ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       pt: QPoint,
       w: Optional[QWidget] = None,
   ) -> QStyle.SubControl:
@@ -341,9 +334,8 @@ class QStyleKitStyle(QCommonStyle):
     cc : QStyle.ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     pt : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
@@ -378,7 +370,6 @@ class QStyleKitStyle(QCommonStyle):
     ))
 
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QStyle.SubControl)
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl)
   @overload(
       QStyle.ComplexControl, QStyleOptionComplex, QStyle.SubControl, QWidget,
   )
@@ -386,12 +377,10 @@ class QStyleKitStyle(QCommonStyle):
       QStyle.ComplexControl, QStyleOptionComplex, QStyle.SubControl,
       NoneType,
   )
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl, NoneType)
   def subControlRect(
       self,
       cc: QStyle.ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       sc: QStyle.SubControl,
       w: Optional[QWidget] = None,
   ) -> QRect:
@@ -407,9 +396,8 @@ class QStyleKitStyle(QCommonStyle):
     cc : QStyle.ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     sc : QStyle.SubControl
       Passed on as its number.
@@ -734,15 +722,12 @@ class QStyleKitStyle(QCommonStyle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QStyle.PrimitiveElement, QStyleOption, QPainter)
-  @overload(QStyle.PrimitiveElement, NoneType, QPainter)
   @overload(QStyle.PrimitiveElement, QStyleOption, QPainter, QWidget)
   @overload(QStyle.PrimitiveElement, QStyleOption, QPainter, NoneType)
-  @overload(QStyle.PrimitiveElement, NoneType, QPainter, QWidget)
-  @overload(QStyle.PrimitiveElement, NoneType, QPainter, NoneType)
   def drawPrimitive(
       self,
       pe: QStyle.PrimitiveElement,
-      opt: Optional[QStyleOption],
+      opt: QStyleOption,
       p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
@@ -758,9 +743,8 @@ class QStyleKitStyle(QCommonStyle):
     pe : QStyle.PrimitiveElement
       Passed on as its number.
 
-    opt : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOption
+      Passed on as the address of its C++ object.
 
     p : QPainter
       Passed on as the address of its C++ object.
@@ -785,15 +769,12 @@ class QStyleKitStyle(QCommonStyle):
     )
 
   @overload(QStyle.ControlElement, QStyleOption, QPainter)
-  @overload(QStyle.ControlElement, NoneType, QPainter)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, QWidget)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, NoneType)
-  @overload(QStyle.ControlElement, NoneType, QPainter, QWidget)
-  @overload(QStyle.ControlElement, NoneType, QPainter, NoneType)
   def drawControl(
       self,
       element: QStyle.ControlElement,
-      opt: Optional[QStyleOption],
+      opt: QStyleOption,
       p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
@@ -809,9 +790,8 @@ class QStyleKitStyle(QCommonStyle):
     element : QStyle.ControlElement
       Passed on as its number.
 
-    opt : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOption
+      Passed on as the address of its C++ object.
 
     p : QPainter
       Passed on as the address of its C++ object.
@@ -836,15 +816,12 @@ class QStyleKitStyle(QCommonStyle):
     )
 
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPainter)
-  @overload(QStyle.ComplexControl, NoneType, QPainter)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPainter, QWidget)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPainter, NoneType)
-  @overload(QStyle.ComplexControl, NoneType, QPainter, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, QPainter, NoneType)
   def drawComplexControl(
       self,
       cc: QStyle.ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
@@ -861,9 +838,8 @@ class QStyleKitStyle(QCommonStyle):
     cc : QStyle.ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     p : QPainter
       Passed on as the address of its C++ object.

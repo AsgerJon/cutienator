@@ -2,11 +2,14 @@
 //  QtQuick/qsgnode.h, Qt 6.12.0. Edited by hand on 2026-12-22 (the ledger's
 //  P215): the Cute++ class tells Python of its end, and the rituals of the
 //  children of a node pass over a 'CuteSceneMark'; see cute_scene_ends.cpp.
+//  Edited by hand on 2026-12-23 (the ledger's P247):
+//  ritual_cute_node_is_named; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgnode.h>
 #include <cstring>
+#include <typeinfo>
 
 //  Tells Python that an object of the scene graph goes; written by hand in
 //  cute_scene_ends.cpp.
@@ -411,4 +414,13 @@ QMetaType *ritual_list_meta_type_QSGNode_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QSGNode_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QSGNode *>>());
+}
+
+//  Written by hand on 2026-12-23 (the ledger's P247), for QSGNode._isNamed:
+//  whether the name of the class of a node has a word in it. An item that
+//  paints reads the node it is handed as one of a class of its own, which no
+//  header shows.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_node_is_named(const QSGNode *self, const char *word) {
+  return std::strstr(typeid(*self).name(), word) != nullptr;
 }

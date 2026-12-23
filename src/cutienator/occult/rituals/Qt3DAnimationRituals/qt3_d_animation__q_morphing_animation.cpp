@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DAnimation/qmorphinganimation.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save the constructor of the Cute++ class with 'cuteIsReady',
+//  'cuteRows' and 'cuteNames', and what the rituals of 'setMorphTargets' and
+//  'addMorphTarget' note there, written by hand on 2026-12-23, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DAnimation/qmorphinganimation.h>
 #include <QtCore/qstring.h>
 #if QT_CONFIG(easingcurve)
@@ -35,9 +38,83 @@ typedef void (*CuteQt3DAnimation_QMorphingAnimationCall5)(const void *, const QM
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQt3DAnimation_QMorphingAnimationCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Calls 'updateAnimation', which is private: only naming it here, where
+//  C++ asks for no access, gives it.
+namespace {
+void cuteUpdate(Qt3DAnimation::QMorphingAnimation *animation, float position);
+template <auto Update>
+struct CuteUpdating {
+  friend void cuteUpdate(
+      Qt3DAnimation::QMorphingAnimation *animation, float position) {
+    (animation->*Update)(position);
+  }
+};
+template struct CuteUpdating<&Qt3DAnimation::QMorphingAnimation::updateAnimation>;
+}  // namespace
+
 class CuteQt3DAnimation_QMorphingAnimation : public Qt3DAnimation::QMorphingAnimation {
 public:
-  using Qt3DAnimation::QMorphingAnimation::QMorphingAnimation;
+  //  Qt reads the weights and the attributes for a position without looking
+  //  whether they are there: past the end of a list where a position has
+  //  fewer weights than there are morph targets, or where none was given.
+  //  'updateAnimation' is asked only where they are.
+  explicit CuteQt3DAnimation_QMorphingAnimation(QObject *parent)
+      : Qt3DAnimation::QMorphingAnimation(parent) {
+    using Base = Qt3DAnimation::QAbstractAnimation;
+    disconnect(this, &Base::positionChanged, this, nullptr);
+    connect(this, &Base::positionChanged, this, [this](float position) {
+      if (cuteIsReady(position))
+        cuteUpdate(this, position);
+      else
+        qWarning("QMorphingAnimation: nothing is shown at %f, as the target "
+                 "positions, the weights or the attributes of a morph target "
+                 "are missing for it", double(position));
+    });
+    connect(this, &Qt3DAnimation::QMorphingAnimation::targetPositionsChanged,
+            this, [this] {
+      cuteRows = qMax(cuteRows, targetPositions().size());
+    });
+  }
+
+  //  How many lists of weights Qt has, which never grow fewer.
+  qsizetype cuteRows = 0;
+  //  How many attributes Qt moves, as the first morph target had them.
+  qsizetype cuteNames = 0;
+
+  bool cuteIsReady(float position) {
+    if (!target() || !target()->geometry())
+      return true;
+    const QList<float> positions = targetPositions();
+    if (positions.isEmpty() || cuteRows < positions.size())
+      return false;
+    const auto targets = morphTargetList();
+    //  Whether each morph target one list of weights brings in is there.
+    const auto has = [&](const QList<float> &weights) {
+      for (qsizetype i = 0; i < weights.size(); ++i) {
+        if (!qFuzzyIsNull(weights.at(i))
+            && (i >= targets.size()
+                || targets.at(i)->attributeList().size() < cuteNames))
+          return false;
+      }
+      return true;
+    };
+    if (position < positions.first())
+      return has(getWeights(0));
+    if (position >= positions.last())
+      return has(getWeights(int(cuteRows) - 1));
+    for (qsizetype i = 0; i + 1 < positions.size(); ++i) {
+      if (position < positions.at(i) || position >= positions.at(i + 1))
+        continue;
+      const QList<float> before = getWeights(int(i));
+      const QList<float> after = getWeights(int(i) + 1);
+      if (before.size() < targets.size() || after.size() < targets.size()
+          || !has(before.first(targets.size()))
+          || !has(after.first(targets.size())))
+        return false;
+    }
+    return true;
+  }
+
   void *taken[7] = {};
 
   bool take(const char *key, void *call) {
@@ -320,6 +397,8 @@ void ritual_ZN13Qt3DAnimation18QMorphingAnimation15setMorphTargetsERK5QListIPNS_
     Qt3DAnimation::QMorphingAnimation *self,
     const QVector<Qt3DAnimation::QMorphTarget *> *targets) {
   self->setMorphTargets(*targets);
+  if (auto *cute = dynamic_cast<CuteQt3DAnimation_QMorphingAnimation *>(self))
+    cute->cuteNames = targets->first()->attributeNames().size();
 }
 
 //  void Qt3DAnimation::QMorphingAnimation::addMorphTarget(Qt3DAnimation::QMo
@@ -328,6 +407,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13Qt3DAnimation18QMorphingAnimation14addMorphTargetEPNS_12QMorphTargetE(
     Qt3DAnimation::QMorphingAnimation *self,
     Qt3DAnimation::QMorphTarget *target) {
+  auto *cute = dynamic_cast<CuteQt3DAnimation_QMorphingAnimation *>(self);
+  if (cute && !cute->cuteNames && !self->morphTargetList().contains(target))
+    cute->cuteNames = target->attributeNames().size();
   self->addMorphTarget(target);
 }
 

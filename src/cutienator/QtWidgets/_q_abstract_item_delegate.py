@@ -626,10 +626,9 @@ class QAbstractItemDelegate(QObject):
     )
 
   @overload(QWidget, QModelIndex)
-  @overload(NoneType, QModelIndex)
   def destroyEditor(
       self,
-      editor: Optional[QWidget],
+      editor: QWidget,
       index: QModelIndex,
   ) -> None:
     """
@@ -642,9 +641,8 @@ class QAbstractItemDelegate(QObject):
     Parameters
     ----------
 
-    editor : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    editor : QWidget
+      Passed on as the address of its C++ object.
 
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays

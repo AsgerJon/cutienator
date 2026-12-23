@@ -6,8 +6,8 @@ Q3DGraphsWidgetItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphsWidgets/q3dgraphswidgetitem.h, Qt 6.12.0. Changes made here are
 #  lost, save 'setGridLineType', 'setSelectionMode', 'setShadowQuality',
-#  written by hand on 2026-12-12 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-12, and '__ugly_class__', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,6 +18,7 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from ..QtGraphs import QtGraphs3D
+from ._widget_graph_ugly import WidgetGraphUgly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -208,6 +209,9 @@ class Q3DGraphsWidgetItem(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DGraphsWidgetItem'
+  #  Most functions need the graph, which 'setWidget' makes: what stands for
+  #  one of these looks whether it is there; see 'WidgetGraphUgly'.
+  __ugly_class__ = WidgetGraphUgly
   #  The signals Qt declares in Q3DGraphsWidgetItem, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = (
@@ -1101,8 +1105,7 @@ class Q3DGraphsWidgetItem(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGraphsTheme)
-  @overload(NoneType)
-  def setActiveTheme(self, activeTheme: Optional[QGraphsTheme]) -> None:
+  def setActiveTheme(self, activeTheme: QGraphsTheme) -> None:
     """
     Calls Qt's 'void Q3DGraphsWidgetItem::setActiveTheme(QGraphsTheme
     *activeTheme)'.
@@ -1113,9 +1116,8 @@ class Q3DGraphsWidgetItem(QObject):
     Parameters
     ----------
 
-    activeTheme : Optional[QGraphsTheme]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    activeTheme : QGraphsTheme
+      Passed on as the address of its C++ object.
     """
     #  void Q3DGraphsWidgetItem::setActiveTheme(QGraphsTheme *activeTheme)
     self.uglySide.call(
@@ -1991,8 +1993,7 @@ class Q3DGraphsWidgetItem(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QGraphsTheme)
-  @overload(NoneType)
-  def addTheme(self, theme: Optional[QGraphsTheme]) -> None:
+  def addTheme(self, theme: QGraphsTheme) -> None:
     """
     Calls Qt's 'void Q3DGraphsWidgetItem::addTheme(QGraphsTheme *theme)'.
 
@@ -2001,9 +2002,8 @@ class Q3DGraphsWidgetItem(QObject):
     Parameters
     ----------
 
-    theme : Optional[QGraphsTheme]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    theme : QGraphsTheme
+      Passed on as the address of its C++ object.
     """
     #  void Q3DGraphsWidgetItem::addTheme(QGraphsTheme *theme)
     self.uglySide.call(
@@ -2122,8 +2122,7 @@ class Q3DGraphsWidgetItem(QObject):
     )
 
   @overload(QCustom3DItem)
-  @overload(NoneType)
-  def releaseCustomItem(self, item: Optional[QCustom3DItem]) -> None:
+  def releaseCustomItem(self, item: QCustom3DItem) -> None:
     """
     Calls Qt's 'void Q3DGraphsWidgetItem::releaseCustomItem(QCustom3DItem
     *item)'.
@@ -2134,9 +2133,8 @@ class Q3DGraphsWidgetItem(QObject):
     Parameters
     ----------
 
-    item : Optional[QCustom3DItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    item : QCustom3DItem
+      Passed on as the address of its C++ object.
     """
     #  void Q3DGraphsWidgetItem::releaseCustomItem(QCustom3DItem *item)
     self.uglySide.call(

@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtRemoteObjects/qconnectionfactories.h, Qt 6.12.0. Changes made here are
 //  lost.
+//  Edited by hand on 2026-12-23 (the ledger's P247): the ritual of
+//  'nextPendingConnection'; see bin/dev_tooling/by_hand.txt.
 #include <QtRemoteObjects/qconnectionfactories.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -376,11 +378,17 @@ bool ritual_ZNK25QConnectionAbstractServer21hasPendingConnectionsEv(
   return self->hasPendingConnections();
 }
 
-//  QtROServerIoDevice *QConnectionAbstractServer::nextPendingConnection()
+//  QtROServerIoDevice *QConnectionAbstractServer::nextPendingConnection(),
+//  by hand on 2026-12-23 (the ledger's P247): the two things Qt does in it,
+//  with a look between them, as a 'configureNewConnection' of Python may
+//  give None where no connection waits, and Qt goes on with it.
 extern "C" Q_DECL_EXPORT
 QtROServerIoDevice *ritual_ZN25QConnectionAbstractServer21nextPendingConnectionEv(
     QConnectionAbstractServer *self) {
-  return self->nextPendingConnection();
+  QtROServerIoDevice *device = self->configureNewConnection();
+  if (device)
+    device->initializeDataStream();
+  return device;
 }
 
 //  QUrl QConnectionAbstractServer::address() const

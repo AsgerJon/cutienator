@@ -1,0 +1,11 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: whether a shape of Qt3DExtras has the",
+    "parts Qt takes it to have, and the corners of a cone. See",
+    "cute_shapes.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_shape_is_whole": ["bool", "address"],
+    "ritual_cute_cone_number": ["nothing", "address", "bool"]
+  }
+}

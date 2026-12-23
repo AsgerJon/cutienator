@@ -32,10 +32,6 @@ else:
   QPointF = WAIT['QPointF']
   QPointingDevice = WAIT['QPointingDevice']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QNativeGestureEvent(QSinglePointEvent):
   """
@@ -504,14 +500,10 @@ class QNativeGestureEvent(QSinglePointEvent):
       Qt.NativeGestureType, QPointingDevice, QPointF, QPointF, QPointF,
       float, int, int,
   )
-  @overload(
-      Qt.NativeGestureType, NoneType, QPointF, QPointF, QPointF, float, int,
-      int,
-  )
   def __init__(
       self,
       type: Qt.NativeGestureType,
-      dev: Optional[QPointingDevice],
+      dev: QPointingDevice,
       localPos: QPointF,
       scenePos: QPointF,
       globalPos: QPointF,
@@ -536,9 +528,8 @@ class QNativeGestureEvent(QSinglePointEvent):
     type : Qt.NativeGestureType
       Passed on as its number.
 
-    dev : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    dev : QPointingDevice
+      Passed on as the address of its C++ object.
 
     localPos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
@@ -580,21 +571,13 @@ class QNativeGestureEvent(QSinglePointEvent):
       float, QPointF,
   )
   @overload(
-      Qt.NativeGestureType, NoneType, int, QPointF, QPointF, QPointF, float,
-      QPointF,
-  )
-  @overload(
       Qt.NativeGestureType, QPointingDevice, int, QPointF, QPointF, QPointF,
       float, QPointF, int,
-  )
-  @overload(
-      Qt.NativeGestureType, NoneType, int, QPointF, QPointF, QPointF, float,
-      QPointF, int,
   )
   def __init__(
       self,
       type: Qt.NativeGestureType,
-      dev: Optional[QPointingDevice],
+      dev: QPointingDevice,
       fingerCount: int,
       localPos: QPointF,
       scenePos: QPointF,
@@ -620,9 +603,8 @@ class QNativeGestureEvent(QSinglePointEvent):
     type : Qt.NativeGestureType
       Passed on as its number.
 
-    dev : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    dev : QPointingDevice
+      Passed on as the address of its C++ object.
 
     fingerCount : int
       Passed on as it is.

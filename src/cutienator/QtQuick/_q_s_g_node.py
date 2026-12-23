@@ -11,8 +11,8 @@ QSGNode binding of the Qt C++
 #  'removeChildNode', 'removeAllChildNodes', 'prependChildNode',
 #  'appendChildNode', 'insertChildNodeBefore', 'insertChildNodeAfter',
 #  'reparentChildNodesTo', '_refuseTaken', '_refuseStranger', '_noteOwning',
-#  written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-22, and '_isNamed', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -307,6 +307,15 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     #  QSGNode *QSGNode::previousSibling() const
     address = self.uglySide.call('ritual_ZNK7QSGNode15previousSiblingEv')
     return self._cuteBeside(address)
+
+  def _isNamed(self, word: str) -> bool:
+    """
+    Says whether the class of C++ of this node has a word in its name: for
+    the nodes Qt makes of classes it does not show, as an item that paints
+    reads one as its own without a look. Written by hand on 2026-12-23 (the
+    ledger's P247).
+    """
+    return self.uglySide.call('ritual_cute_node_is_named', word.encode())
 
   def type(self) -> NodeType:
     """

@@ -10,7 +10,9 @@ QScxmlStateMachine binding of the Qt C++
 #  by hand on 2026-12-04, and '_checkStateFunction', 'onEntry', 'onExit',
 #  written by hand on 2026-12-06, and 'fromData', written by hand on
 #  2026-12-15, and 'connectToState', 'connectToEvent', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and '_needTable', 'name', 'stateNames', 'setRunning',
+#  'setTableData' and 'start', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -406,6 +408,23 @@ class QScxmlStateMachine(QObject):
     #  bool QScxmlStateMachine::isRunning() const
     return self.uglySide.call('ritual_ZNK18QScxmlStateMachine9isRunningEv')
 
+  def _needTable(self) -> None:
+    """
+    Refuses what Qt does by the table of the machine where there is none.
+    Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      It has none, as one made with 'QScxmlStateMachine(None)' has not before
+      'setTableData'.
+    """
+    if QScxmlStateMachine.tableData(self) is None:
+      infoSpec = """%r has no table to run by: 'setTableData', 'fromFile'
+      and 'fromData' give a machine one."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
   def name(self) -> str:
     """
     Calls Qt's 'QString QScxmlStateMachine::name() const'.
@@ -419,6 +438,7 @@ class QScxmlStateMachine(QObject):
       The text Qt gave back.
     """
     #  QString QScxmlStateMachine::name() const
+    self._needTable()
     return self.uglySide.call('ritual_ZNK18QScxmlStateMachine4nameEv')
 
   @overload()
@@ -443,6 +463,7 @@ class QScxmlStateMachine(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QScxmlStateMachine::stateNames(bool compress) const
+    self._needTable()
     address = self.uglySide.call(
         'ritual_ZNK18QScxmlStateMachine10stateNamesEb', compress,
     )
@@ -640,6 +661,8 @@ class QScxmlStateMachine(QObject):
       Passed on as it is.
     """
     #  void QScxmlStateMachine::setRunning(bool running)
+    if running:
+      self._needTable()
     self.uglySide.call(
         'ritual_ZN18QScxmlStateMachine10setRunningEb', running,
     )
@@ -687,6 +710,10 @@ class QScxmlStateMachine(QObject):
       object.
     """
     #  void QScxmlStateMachine::setTableData(QScxmlTableData *tableData)
+    if tableData is not None and not tableData.stateMachineTable():
+      #  Qt reads it at once: by hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """'stateMachineTable' of %r gives no address of a table."""
+      raise ValueError(' '.join((infoSpec % (tableData,)).split()))
     self.uglySide.call(
         'ritual_ZN18QScxmlStateMachine12setTableDataEP15QScxmlTableData',
         self._addressOf(tableData),
@@ -1315,6 +1342,7 @@ class QScxmlStateMachine(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qscxmlstatemachine.html#start
     """
     #  void QScxmlStateMachine::start()
+    self._needTable()
     self.uglySide.call('ritual_ZN18QScxmlStateMachine5startEv')
 
   def stop(self) -> None:

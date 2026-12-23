@@ -5,8 +5,8 @@ QQuickTextDocument binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquicktextdocument.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-22, and '__init__', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -75,9 +75,10 @@ class QQuickTextDocument(QObject):
     once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QQuickTextDocument.
   - Qt tells when it has removed the C++ QQuickTextDocument. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -333,8 +334,7 @@ class QQuickTextDocument(QObject):
     )
 
   @overload(QTextDocument)
-  @overload(NoneType)
-  def setTextDocument(self, document: Optional[QTextDocument]) -> None:
+  def setTextDocument(self, document: QTextDocument) -> None:
     """
     Calls Qt's 'void QQuickTextDocument::setTextDocument(QTextDocument
     *document)'.
@@ -345,9 +345,8 @@ class QQuickTextDocument(QObject):
     Parameters
     ----------
 
-    document : Optional[QTextDocument]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    document : QTextDocument
+      Passed on as the address of its C++ object.
     """
     #  void QQuickTextDocument::setTextDocument(QTextDocument *document)
     self.uglySide.call(
@@ -384,6 +383,11 @@ class QQuickTextDocument(QObject):
       reads the item without a look.
     """
     #  QQuickTextDocument::QQuickTextDocument(QQuickItem *parent)
+    if not parent.inherits('QQuickTextEdit'):
+      #  Qt reads any item as one: by hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """A QQuickTextDocument is that of a 'TextEdit' of QML, or
+      of what is built on it, not of %r."""
+      raise TypeError(' '.join((infoSpec % (parent,)).split()))
     self._noteCreation(QQuickTextDocument, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickTextDocumentC1EP10QQuickItem',
         self._addressOf(parent),

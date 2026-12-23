@@ -6,7 +6,8 @@ QGraphicsWidget binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicswidget.h, Qt 6.12.0. Changes made here are lost, save
 #  'ItemType', written by hand on 2026-12-13, and 'setTabOrder', written by
-#  hand on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-16, and 'sizeHint', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -824,9 +825,16 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'which' is 'NSizeHints', which says how many there are.
     """
     #  QSizeF QGraphicsWidget::sizeHint(Qt::SizeHint which, const QSizeF
     #      &constraint) const
+    self._refuseCount(which)
     if constraint is None:
       from ..QtCore import QSizeF
       constraint = QSizeF()

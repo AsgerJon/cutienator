@@ -343,8 +343,7 @@ class QWidgetAction(QAction):
     return QWidget._cuteAt(address)
 
   @overload(QWidget)
-  @overload(NoneType)
-  def releaseWidget(self, widget: Optional[QWidget]) -> None:
+  def releaseWidget(self, widget: QWidget) -> None:
     """
     Calls Qt's 'void QWidgetAction::releaseWidget(QWidget *widget)'.
 
@@ -353,9 +352,8 @@ class QWidgetAction(QAction):
     Parameters
     ----------
 
-    widget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    widget : QWidget
+      Passed on as the address of its C++ object.
     """
     #  void QWidgetAction::releaseWidget(QWidget *widget)
     self.uglySide.call(
@@ -443,8 +441,7 @@ class QWidgetAction(QAction):
     return QWidget._cuteAt(address)
 
   @overload(QWidget)
-  @overload(NoneType)
-  def deleteWidget(self, widget: Optional[QWidget]) -> None:
+  def deleteWidget(self, widget: QWidget) -> None:
     """
     Calls Qt's 'void QWidgetAction::deleteWidget(QWidget *widget)'.
 
@@ -453,9 +450,8 @@ class QWidgetAction(QAction):
     Parameters
     ----------
 
-    widget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    widget : QWidget
+      Passed on as the address of its C++ object.
     """
     #  void QWidgetAction::deleteWidget(QWidget *widget)
     ritual = 'ritual_ZN13QWidgetAction12deleteWidgetEP7QWidget'

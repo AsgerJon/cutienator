@@ -360,7 +360,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusError::QDBusError(const DBusError *error)
     self._noteCreation(QDBusError, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN10QDBusErrorC1EPK9DBusError', error,
+        'QtDBus', 'ritual_ZN10QDBusErrorC1EPK9DBusError',
+        self._anAddress(error),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

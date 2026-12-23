@@ -6,8 +6,9 @@ QProtobufRepeatedIterator binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtProtobuf/qprotobufrepeatediterator.h, Qt 6.12.0. Changes made here are
 #  lost, save 'fromHash', written by hand on 2026-12-06, and 'fromList',
-#  whose docstring and message were written by hand on 2026-12-12, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  whose docstring and message were written by hand on 2026-12-12, and
+#  '_needList', 'next', 'addNext', 'push', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -219,6 +220,24 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     )
 
+  def _needList(self, isRead: bool = False) -> None:
+    """
+    Refuses to go on where there is no list, or no message any more to read.
+    Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      It is of no list, as 'QProtobufRepeatedIterator()' makes one; or it is
+      behind the last message, and 'isRead' says that one is read.
+    """
+    if not QProtobufRepeatedIterator.isValid(self):
+      info = """This QProtobufRepeatedIterator is of no list of messages."""
+      raise RuntimeError(info)
+    if isRead and not QProtobufRepeatedIterator.hasNext(self):
+      raise RuntimeError('There is no message behind the last: ask hasNext.')
+
   def next(self) -> Optional[QProtobufMessage]:
     """
     Calls Qt's 'QProtobufMessage *QProtobufRepeatedIterator::next()'.
@@ -234,6 +253,7 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QProtobufMessage *QProtobufRepeatedIterator::next()
+    self._needList(True)
     address = self.uglySide.call(
         'ritual_ZN25QProtobufRepeatedIterator4nextEv',
     )
@@ -255,6 +275,7 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QProtobufMessage *QProtobufRepeatedIterator::addNext()
+    self._needList()
     address = self.uglySide.call(
         'ritual_ZN25QProtobufRepeatedIterator7addNextEv',
     )
@@ -269,6 +290,7 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qprotobufrepeatediterator.html#push
     """
     #  void QProtobufRepeatedIterator::push()
+    self._needList()
     self.uglySide.call('ritual_ZN25QProtobufRepeatedIterator4pushEv')
 
   @staticmethod

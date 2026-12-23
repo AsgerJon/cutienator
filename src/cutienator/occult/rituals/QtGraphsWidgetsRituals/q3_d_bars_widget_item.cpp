@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphsWidgets/q3dbarswidgetitem.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'ritual_cute_bar_slice_is_there' with 'CuteBarLook' at the
+//  end, written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #include <QtGraphsWidgets/qgraphswidgetsglobal.h>
 #if QT_CONFIG(graphs_3d_bars3d)
@@ -14,6 +16,9 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/private/qobject_p.h>
+#include <QtGraphs/private/qquickgraphsbars_p.h>
+#include <QtGraphsWidgets/private/q3dgraphswidgetitem_p.h>
 
 //  Only a class built on Q3DBarsWidgetItem may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -634,6 +639,89 @@ bool ritual_own_ZN17Q3DBarsWidgetItem5eventEP6QEvent(
     QEvent *event) {
   return static_cast<OwnQ3DBarsWidgetItem *>(self)->OwnQ3DBarsWidgetItem::event(
       event);
+}
+
+//  Whether the graph has drawn what 'renderSliceToImage' takes a slice of
+//  (P247). Qt reads the bars it made as it drew the series last without
+//  looking whether they are there: none before the first time, and fewer
+//  where rows came since. The template gives what is private in the graph:
+//  C++ asks for no access where one is made so.
+namespace {
+bool cuteHasSlice(QQuickGraphsBars *graph, int asked,
+                  QtGraphs3D::SliceCaptureType type);
+
+template <auto Models, auto MinRow, auto MinCol, auto NewRows, auto NewCols>
+struct CuteBarLook {
+  friend bool cuteHasSlice(QQuickGraphsBars *graph, int asked,
+                           QtGraphs3D::SliceCaptureType type) {
+    using Type = QtGraphs3D::SliceCaptureType;
+    const bool isWhole =
+        graph->optimizationHint() == QtGraphs3D::OptimizationHint::Default;
+    const auto all = graph->barSeriesList();
+    for (QBar3DSeries *series : all) {
+      const qsizetype minRow = graph->*MinRow;
+      const qsizetype rows =
+          qMin(series->dataProxy()->rowCount() - minRow, graph->*NewRows);
+      qsizetype columns = 0;
+      if (rows) {
+        if (minRow < 0 || minRow >= series->dataProxy()->rowCount())
+          return false;
+        columns = qMin(series->dataProxy()->rowAt(minRow).size()
+                       - graph->*MinCol, graph->*NewCols);
+      }
+      if (!series->isVisible())
+        continue;
+      if (asked < 0 || asked >= rows || asked >= columns)
+        return true;
+      if (type != Type::RowImage && type != Type::ColumnImage)
+        return true;
+      const auto *const bars = (graph->*Models).value(series);
+      if (!bars || bars->isEmpty() || !bars->first())
+        return false;
+      const bool isRow = type == Type::RowImage;
+      const qsizetype size = isRow ? columns : rows;
+      if (isWhole) {
+        if (!bars->first()->instancing)
+          return false;
+        qsizetype found = 0;
+        const auto held = bars->first()->instancing->dataArray();
+        for (const BarItemHolder *item : held)
+          found += (isRow ? item->coord.x() : item->coord.y()) == asked;
+        if (found && found < size)
+          return false;
+        continue;
+      }
+      const qsizetype wide = series->dataProxy()->colCount();
+      const qsizetype last =
+          isRow ? asked * wide + size - 1 : asked + (size - 1) * wide;
+      if (last >= bars->size())
+        return false;
+      for (const auto *bar : *bars) {
+        if (!bar || !bar->model)
+          return false;
+      }
+    }
+    return true;
+  }
+};
+
+template struct CuteBarLook<
+    &QQuickGraphsBars::m_barModelsMap, &QQuickGraphsBars::m_minRow,
+    &QQuickGraphsBars::m_minCol, &QQuickGraphsBars::m_newRows,
+    &QQuickGraphsBars::m_newCols>;
+}  // namespace
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_bar_slice_is_there(
+    Q3DBarsWidgetItem *self,
+    int requestedIndex,
+    int sliceType) {
+  auto *const graph = static_cast<QQuickGraphsBars *>(
+      static_cast<Q3DGraphsWidgetItemPrivate *>(
+          QObjectPrivate::get(self))->m_graphsItem.get());
+  return !graph || cuteHasSlice(
+      graph, requestedIndex,
+      static_cast<QtGraphs3D::SliceCaptureType>(sliceType));
 }
 
 #endif  // QT_CONFIG(graphs_3d_bars3d)

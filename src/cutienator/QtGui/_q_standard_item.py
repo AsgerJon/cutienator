@@ -12,8 +12,11 @@ QStandardItem binding of the Qt C++
 #  and 'takeChild', 'takeRow', 'takeColumn', 'appendRow', 'appendRows',
 #  'insertRow', 'insertRows', 'appendColumn', 'insertColumn', written by hand
 #  on 2026-12-23, and '__lt__', written by hand on 2026-12-23, and
-#  '__holder_ritual__', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__holder_ritual__', written by hand on 2026-12-23, and 'setRowCount',
+#  'setColumnCount', 'setChild', 'removeRow', 'removeColumn', 'removeRows',
+#  'removeColumns', 'takeChild', 'takeRow', 'takeColumn', '_rowsGo', written
+#  by hand on 2026-12-23, and '_cellGoes', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1255,6 +1258,28 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QStandardItem14setDropEnabledEb', dropEnabled,
     )
 
+  def _rowsGo(self) -> None:
+    """
+    Says that Qt takes rows or columns out of this item now, to the model it
+    is in; see 'QAbstractItemModel._rowsGo'. Written by hand on 2026-12-23
+    (the ledger's P248).
+    """
+    model = QStandardItem.model(self)
+    if model is not None:
+      model._rowsGo()
+
+  def _cellGoes(self, row: int, column: int) -> None:
+    """
+    As '_rowsGo', where one item goes and its row stays: the views have
+    places inside of it only where it has children. Written by hand on
+    2026-12-23 (the ledger's P248).
+    """
+    model = QStandardItem.model(self)
+    if model is not None and model.signalsBlocked():
+      item = QStandardItem.child(self, row, column)
+      if item is not None and QStandardItem.hasChildren(item):
+        self._rowsGo()
+
   @overload(int)
   def setRowCount(self, rows: int) -> None:
     """
@@ -1282,6 +1307,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
                    rows - QStandardItem.rowCount(self),
                    QStandardItem.columnCount(self), 8,
                    'QStandardItem::setRowCount')
+    if rows < QStandardItem.rowCount(self):
+      self._rowsGo()
     self.uglySide.call('ritual_ZN13QStandardItem11setRowCountEi', rows)
 
   @overload(int)
@@ -1311,6 +1338,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
                    columns - QStandardItem.columnCount(self),
                    QStandardItem.rowCount(self), 8,
                    'QStandardItem::setColumnCount')
+    if columns < QStandardItem.columnCount(self):
+      self._rowsGo()
     self.uglySide.call('ritual_ZN13QStandardItem14setColumnCountEi', columns)
 
   @overload(int, int, THIS)
@@ -1356,6 +1385,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
                    'QStandardItem::setChild')
     self._cellsFor(columns, column + 1 - columns, max(rows, row + 1), 8,
                    'QStandardItem::setChild')
+    self._cellGoes(row, column)
     self.uglySide.call(
         'ritual_ZN13QStandardItem8setChildEiiPS_',
         row, column, self._addressOf(item),
@@ -1395,6 +1425,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
                    'QStandardItem::setChild')
     self._cellsFor(columns, 1 - columns, max(rows, row + 1), 8,
                    'QStandardItem::setChild')
+    self._cellGoes(row, 0)
     self.uglySide.call(
         'ritual_ZN13QStandardItem8setChildEiPS_', row, self._addressOf(item),
     )
@@ -1799,6 +1830,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QStandardItem::removeRow(int row)
+    self._rowsGo()
     self.uglySide.call('ritual_ZN13QStandardItem9removeRowEi', row)
 
   @overload(int)
@@ -1815,6 +1847,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QStandardItem::removeColumn(int column)
+    self._rowsGo()
     self.uglySide.call('ritual_ZN13QStandardItem12removeColumnEi', column)
 
   @overload(int, int)
@@ -1836,6 +1869,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     #  void QStandardItem::removeRows(int row, int count)
     if not self._partThere(row, count, QStandardItem.rowCount(self)):
       return
+    self._rowsGo()
     self.uglySide.call('ritual_ZN13QStandardItem10removeRowsEii', row, count)
 
   @overload(int, int)
@@ -1857,6 +1891,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     #  void QStandardItem::removeColumns(int column, int count)
     if not self._partThere(column, count, QStandardItem.columnCount(self)):
       return
+    self._rowsGo()
     self.uglySide.call(
         'ritual_ZN13QStandardItem13removeColumnsEii', column, count,
     )
@@ -1976,6 +2011,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QStandardItem *QStandardItem::takeChild(int row, int column)
+    self._cellGoes(row, column)
     address = self.uglySide.call(
         'ritual_ZN13QStandardItem9takeChildEii', row, column,
     )
@@ -2001,6 +2037,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QStandardItem *> QStandardItem::takeRow(int row)
+    self._rowsGo()
     address = self.uglySide.call('ritual_ZN13QStandardItem7takeRowEi', row)
     return self._takenList(address, QList[QStandardItem], QStandardItem)
 
@@ -2025,6 +2062,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QStandardItem *> QStandardItem::takeColumn(int column)
+    self._rowsGo()
     address = self.uglySide.call(
         'ritual_ZN13QStandardItem10takeColumnEi', column,
     )

@@ -16,8 +16,9 @@ QTreeWidgetItem binding of the Qt C++
 #  and 'removeChild', written by hand on 2026-12-23, and '__lt__', written by
 #  hand on 2026-12-23, and '_refuseCircle', 'addChild', 'insertChild',
 #  'addChildren', 'insertChildren', written by hand on 2026-12-23, and
-#  '__holder_ritual__', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__holder_ritual__', written by hand on 2026-12-23, and '_rowsGo',
+#  'removeChild', 'takeChild', 'takeChildren', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -29,7 +30,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, ViewUgly
 from ..QtCore import Qt, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -2081,6 +2082,19 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         index, self._addressOf(child),
     )
 
+  def _rowsGo(self) -> None:
+    """
+    Says that Qt takes items out of this one now, to the model of the tree it
+    is in; see 'QTreeWidget._rowsGo'. Written by hand on 2026-12-23 (the
+    ledger's P248).
+    """
+    tree = self.uglySide.call('ritual_ZNK15QTreeWidgetItem10treeWidgetEv')
+    if tree is not None:
+      ViewUgly.learnCounts()
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_rows_go', Rituals.callFrom(
+              'QtWidgets', 'ritual_ZNK17QAbstractItemView5modelEv', tree))
+
   @overload(THIS)
   @overload(NoneType)
   def removeChild(self, child: Optional[QTreeWidgetItem]) -> None:
@@ -2102,6 +2116,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QTreeWidgetItem::removeChild(QTreeWidgetItem *child)
+    self._rowsGo()
     self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem11removeChildEPS_',
         self._addressOf(child),
@@ -2143,6 +2158,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       None when Qt gave back no object.
     """
     #  QTreeWidgetItem *QTreeWidgetItem::takeChild(int index)
+    self._rowsGo()
     address = self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem9takeChildEi', index,
     )
@@ -2239,6 +2255,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       the items in it.
     """
     #  QList<QTreeWidgetItem *> QTreeWidgetItem::takeChildren()
+    self._rowsGo()
     address = self.uglySide.call(
         'ritual_ZN15QTreeWidgetItem12takeChildrenEv',
     )

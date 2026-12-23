@@ -5,7 +5,9 @@ QSinglePointEvent binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qevent.h,
 #  Qt 6.12.0. Changes made here are lost, save 'clone', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and 'exclusivePointGrabber', 'setExclusivePointGrabber',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -378,8 +380,15 @@ class QSinglePointEvent(QPointerEvent):
     Optional[QObject]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    RuntimeError
+      This event has no pointing device.
     """
     #  QObject *QSinglePointEvent::exclusivePointGrabber() const
+    self._needDevice()
     address = self.uglySide.call(
         'ritual_ZNK17QSinglePointEvent21exclusivePointGrabberEv',
     )
@@ -511,9 +520,16 @@ class QSinglePointEvent(QPointerEvent):
     exclusiveGrabber : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      This event has no pointing device.
     """
     #  void QSinglePointEvent::setExclusivePointGrabber(QObject
     #      *exclusiveGrabber)
+    self._needDevice()
     self.uglySide.call(
         'ritual_ZN17QSinglePointEvent24setExclusivePointGrabberEP7QObject',
         self._addressOf(exclusiveGrabber),
@@ -638,22 +654,14 @@ class QSinglePointEvent(QPointerEvent):
       Qt.MouseButton, Qt.MouseButtons, Qt.KeyboardModifiers,
   )
   @overload(
-      QEvent.Type, NoneType, QPointF, QPointF, QPointF, Qt.MouseButton,
-      Qt.MouseButtons, Qt.KeyboardModifiers,
-  )
-  @overload(
       QEvent.Type, QPointingDevice, QPointF, QPointF, QPointF,
       Qt.MouseButton, Qt.MouseButtons, Qt.KeyboardModifiers,
       Qt.MouseEventSource,
   )
-  @overload(
-      QEvent.Type, NoneType, QPointF, QPointF, QPointF, Qt.MouseButton,
-      Qt.MouseButtons, Qt.KeyboardModifiers, Qt.MouseEventSource,
-  )
   def __init__(
       self,
       type: QEvent.Type,
-      dev: Optional[QPointingDevice],
+      dev: QPointingDevice,
       localPos: QPointF,
       scenePos: QPointF,
       globalPos: QPointF,
@@ -679,9 +687,8 @@ class QSinglePointEvent(QPointerEvent):
     type : QEvent.Type
       Passed on as its number.
 
-    dev : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    dev : QPointingDevice
+      Passed on as the address of its C++ object.
 
     localPos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's

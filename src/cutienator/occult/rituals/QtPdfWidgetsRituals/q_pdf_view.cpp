@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPdfWidgets/qpdfview.h, Qt 6.12.0. Changes made here are lost, save
-//  the drawing of CuteQPdfView, written by hand on 2026-12-21 and kept
-//  by hand; see bin/dev_tooling/by_hand.txt.
+//  the drawing of CuteQPdfView, written by hand on 2026-12-21, and
+//  'setDocument' and 'document' with 'cuteEmpty', written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtPdfWidgets/qpdfview.h>
@@ -14,6 +15,7 @@
 #include <cstring>
 #include <climits>
 #include <cmath>
+#include <QtCore/qlatin1stringview.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmargins.h>
 #include <QtCore/qpointer.h>
@@ -1541,18 +1543,59 @@ void ritual_ZN8QPdfViewD1Ev(QPdfView *self) {
   delete self;
 }
 
+//  By hand on 2026-12-23 (the ledger's P247): a view with no document. Qt's
+//  model of the links inside of it keeps the bare address of the last one,
+//  and reads there as it is handed another, or none; and the pages of the
+//  last one stay laid out. So a view that had one and has none stands on an
+//  empty one of its own, which nobody is told of.
+static const char cuteNoDocument[] = "cuteNoDocument";
+
+static bool cuteIsNone(const QPdfView *view, const QPdfDocument *document) {
+  return document && document->parent() == view &&
+         document->objectName() == QLatin1StringView(cuteNoDocument);
+}
+
+static void cuteEmpty(QPdfView *view) {
+  auto *none = view->findChild<QPdfDocument *>(
+      QLatin1StringView(cuteNoDocument), Qt::FindDirectChildrenOnly);
+  if (!none) {
+    none = new QPdfDocument(view);
+    none->setObjectName(QLatin1StringView(cuteNoDocument));
+  }
+  const bool isBlocked = view->blockSignals(true);
+  view->setDocument(none);
+  //  Qt lays the pages out anew where the space between them changes.
+  const int spacing = view->pageSpacing();
+  view->setPageSpacing(spacing + 1);
+  view->setPageSpacing(spacing);
+  view->blockSignals(isBlocked);
+}
+
 //  void QPdfView::setDocument(QPdfDocument *document)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN8QPdfView11setDocumentEP12QPdfDocument(
     QPdfView *self,
     QPdfDocument *document) {
+  QPdfDocument *const before = self->document();
+  if (!document) {
+    if (!before || cuteIsNone(self, before)) return;
+    cuteEmpty(self);
+    emit self->documentChanged(nullptr);
+    return;
+  }
   self->setDocument(document);
+  if (before != document) {
+    QObject::connect(document, &QObject::destroyed, self, [self] {
+      if (!self->document()) cuteEmpty(self);
+    });
+  }
 }
 
 //  QPdfDocument *QPdfView::document() const
 extern "C" Q_DECL_EXPORT
 QPdfDocument *ritual_ZNK8QPdfView8documentEv(const QPdfView *self) {
-  return self->document();
+  QPdfDocument *document = self->document();
+  return cuteIsNone(self, document) ? nullptr : document;
 }
 
 //  QPdfSearchModel *QPdfView::searchModel() const

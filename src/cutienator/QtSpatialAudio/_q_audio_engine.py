@@ -10,6 +10,7 @@ QAudioEngine binding of the Qt C++
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+from math import gcd
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -473,6 +474,14 @@ class QAudioEngine(QObject):
       #  By hand on 2026-12-23 (the ledger's P246).
       infoSpec = """A QAudioEngine plays so many samples a second, as 44100,
       not %d."""
+      raise ValueError(' '.join((infoSpec % sampleRate).split()))
+    if max(48000, sampleRate) // gcd(48000, sampleRate) > 1170:
+      #  The library behind Qt has how a head hears at 48000 a second, and
+      #  brings it to the rate asked for by a filter of 14 times this many
+      #  numbers, in room for 16384 of them, without a look: by hand on
+      #  2026-12-23 (the ledger's P247).
+      infoSpec = """A QAudioEngine works at a rate that has much in common
+      with 48000, as 44100, 22050 and 96000 have, and %d has not."""
       raise ValueError(' '.join((infoSpec % sampleRate).split()))
     self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1EiP7QObject',

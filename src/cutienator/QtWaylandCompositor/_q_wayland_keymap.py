@@ -68,9 +68,10 @@ class QWaylandKeymap(QObject):
     'QWaylandKeymap(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandKeymap.
   - Qt tells when it has removed the C++ QWaylandKeymap. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -130,9 +131,7 @@ class QWaylandKeymap(QObject):
   @staticmethod
   @overload(int, QObject)
   @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+  def appendFunction(list: int, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void QWaylandKeymap::appendFunction(QQmlListProperty<QObject>
     *list, QObject *object)'.
@@ -142,10 +141,9 @@ class QWaylandKeymap(QObject):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -157,13 +155,12 @@ class QWaylandKeymap(QObject):
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap14appendFunctionEP16QQmlListPropertyI7QOb'
         'jectEPS1_',
-        list, CuteMixin._addressOf(object),
+        CuteMixin._anAddress(list, True), CuteMixin._addressOf(object),
     )
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def countFunction(list: Optional[int]) -> int:
+  def countFunction(list: int) -> int:
     """
     Calls Qt's 'qsizetype
     QWaylandKeymap::countFunction(QQmlListProperty<QObject> *list)'.
@@ -173,10 +170,9 @@ class QWaylandKeymap(QObject):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  qsizetype QWaylandKeymap::countFunction(QQmlListProperty<QObject>
     #      *list)
@@ -184,13 +180,12 @@ class QWaylandKeymap(QObject):
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap13countFunctionEP16QQmlListPropertyI7QObj'
         'ectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   @staticmethod
   @overload(int, int)
-  @overload(NoneType, int)
-  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+  def atFunction(list: int, index: int) -> Optional[QObject]:
     """
     Calls Qt's 'QObject *QWaylandKeymap::atFunction(QQmlListProperty<QObject>
     *list, qsizetype index)'.
@@ -200,10 +195,9 @@ class QWaylandKeymap(QObject):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     index : int
       Passed on as it is.
@@ -221,14 +215,13 @@ class QWaylandKeymap(QObject):
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap10atFunctionEP16QQmlListPropertyI7QObject'
         'Ex',
-        list, index,
+        CuteMixin._anAddress(list, True), index,
     )
     return QObject._cuteAt(address)
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def clearFunction(list: Optional[int]) -> None:
+  def clearFunction(list: int) -> None:
     """
     Calls Qt's 'void QWaylandKeymap::clearFunction(QQmlListProperty<QObject>
     *list)'.
@@ -238,17 +231,16 @@ class QWaylandKeymap(QObject):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  void QWaylandKeymap::clearFunction(QQmlListProperty<QObject> *list)
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap13clearFunctionEP16QQmlListPropertyI7QObj'
         'ectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

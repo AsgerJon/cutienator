@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qfilesystemmodel.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qfilesystemmodel.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteIsOther', written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(filesystemmodel)
@@ -32,6 +34,22 @@ struct OwnQFileSystemModel : QFileSystemModel {
   using QFileSystemModel::timerEvent;
   using QFileSystemModel::event;
 };
+
+//  Says whether an index stands for no file of a model: a valid one of another
+//  model, or one with nothing inside. Qt's own functions read the file at the
+//  address inside of it without a look. The class file refuses one a program
+//  hands over; one that comes by a function of Qt, as 'hasIndex' or
+//  'QAbstractItemDelegate::setModelData', is answered as a file that is not
+//  there. By hand on 2026-12-23 (the ledger's P247).
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+static bool cuteIsOther(
+    const QFileSystemModel *model, const QModelIndex &index) {
+  return index.isValid() &&
+         (index.model() != model || !index.internalPointer());
+}
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
 
 //  A QFileSystemModel that Python can take functions over in. Every QFileSystemModel
 //  Python makes is one. Each function below asks the Python
@@ -535,6 +553,7 @@ public:
       const QModelIndex * cuteGiven = cuteCall(this, row, column, &parent, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    if (cuteIsOther(this, parent)) return QModelIndex();
     return QFileSystemModel::index(row, column, parent);
   }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -569,6 +588,7 @@ public:
       const QModelIndex * cuteGiven = cuteCall(this, row, column, &idx, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    if (cuteIsOther(this, idx)) return QModelIndex();
     return QFileSystemModel::sibling(row, column, idx);
   }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -584,6 +604,7 @@ public:
       bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
+    if (cuteIsOther(this, parent)) return false;
     return QFileSystemModel::hasChildren(parent);
   }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -599,6 +620,7 @@ public:
       bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
+    if (cuteIsOther(this, parent)) return false;
     return QFileSystemModel::canFetchMore(parent);
   }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -614,6 +636,7 @@ public:
       cuteCall(this, &parent, &cuteHandled);
       if (cuteHandled) return;
     }
+    if (cuteIsOther(this, parent)) return;
     QFileSystemModel::fetchMore(parent);
   }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -629,6 +652,7 @@ public:
       int cuteGiven = cuteCall(this, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
+    if (cuteIsOther(this, parent)) return 0;
     return QFileSystemModel::rowCount(parent);
   }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -679,6 +703,7 @@ public:
       bool cuteGiven = cuteCall(this, &index, &value, role, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
+    if (cuteIsOther(this, index)) return false;
     return QFileSystemModel::setData(index, value, role);
   }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -713,6 +738,7 @@ public:
       int cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled) return QFlags<Qt::ItemFlag>::fromInt(cuteGiven);
     }
+    if (cuteIsOther(this, index)) return Qt::NoItemFlags;
     return QFileSystemModel::flags(index);
   }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -781,6 +807,7 @@ public:
       bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
+    if (cuteIsOther(this, parent)) return false;
     return QFileSystemModel::dropMimeData(data, action, row, column, parent);
   }
 #endif  // QT_CONFIG(filesystemmodel)

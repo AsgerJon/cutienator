@@ -189,15 +189,12 @@ class QAreaLegendMarker(QLegendMarker):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAreaSeries, QLegend)
-  @overload(QAreaSeries, NoneType)
   @overload(QAreaSeries, QLegend, QObject)
   @overload(QAreaSeries, QLegend, NoneType)
-  @overload(QAreaSeries, NoneType, QObject)
-  @overload(QAreaSeries, NoneType, NoneType)
   def __init__(
       self,
       series: QAreaSeries,
-      legend: Optional[QLegend],
+      legend: QLegend,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -214,9 +211,8 @@ class QAreaLegendMarker(QLegendMarker):
     series : QAreaSeries
       Passed on as the address of its C++ object.
 
-    legend : Optional[QLegend]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    legend : QLegend
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no

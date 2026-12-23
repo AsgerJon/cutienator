@@ -128,7 +128,7 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     #  CategoryFilter QLoggingCategory::installFilter(CategoryFilter a0)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN16QLoggingCategory13installFilterEPFvPS_E',
-        filter,
+        CuteMixin._anAddress(filter),
     )
 
   @staticmethod

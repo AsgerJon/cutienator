@@ -1,12 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDataVisualization/qitemmodelbardataproxy.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  here are lost, save the constructor of the Cute++ class,
+//  'CuteQItemModelBarDataProxy', and what it needs, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtDataVisualization/qitemmodelbardataproxy.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qregularexpression.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <utility>
 
 //  A QItemModelBarDataProxy that Python can take functions over in. Every QItemModelBarDataProxy
 //  Python makes is one. Each function below asks the Python
@@ -32,9 +35,25 @@ typedef void (*CuteQItemModelBarDataProxyCall5)(const void *, const QMetaMethod 
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQItemModelBarDataProxyCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Its timer is held back, or what it hears of its model looked at first;
+//  see cute_model_proxies.cpp.
+struct CuteSought;
+CuteSought *cuteSeekTimer();
+void cuteHoldBack(CuteSought *sought, QItemModelBarDataProxy *proxy);
+
 class CuteQItemModelBarDataProxy : public QItemModelBarDataProxy {
 public:
-  using QItemModelBarDataProxy::QItemModelBarDataProxy;
+  template <typename... Given>
+  explicit CuteQItemModelBarDataProxy(Given &&...given)
+      : CuteQItemModelBarDataProxy(
+            cuteSeekTimer(), std::forward<Given>(given)...) {}
+
+  template <typename... Given>
+  explicit CuteQItemModelBarDataProxy(CuteSought *sought, Given &&...given)
+      : QItemModelBarDataProxy(std::forward<Given>(given)...) {
+    cuteHoldBack(sought, this);
+  }
+
   void *taken[7] = {};
 
   bool take(const char *key, void *call) {

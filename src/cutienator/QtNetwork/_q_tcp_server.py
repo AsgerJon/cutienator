@@ -6,7 +6,8 @@ QTcpServer binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qtcpserver.h, Qt 6.12.0. Changes made here are lost, save
 #  'pendingConnectionAvailable', written by hand on 2026-12-17, and 'listen',
-#  written by hand on 2026-12-17, and kept by hand; see
+#  written by hand on 2026-12-17, and '_needListening', 'pauseAccepting' and
+#  'resumeAccepting', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -570,6 +571,22 @@ class QTcpServer(QObject):
     from . import QTcpSocket
     return QTcpSocket._cuteAt(address)
 
+  def _needListening(self) -> None:
+    """
+    Refuses what Qt does with the socket the server listens by, where there
+    is none. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      The server does not listen: 'listen' comes first.
+    """
+    if not QTcpServer.isListening(self):
+      infoSpec = """%r does not listen, so it takes no connections to pause
+      or to go on with."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
   def pauseAccepting(self) -> None:
     """
     Calls Qt's 'void QTcpServer::pauseAccepting()'.
@@ -577,6 +594,7 @@ class QTcpServer(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qtcpserver.html#pauseAccepting
     """
     #  void QTcpServer::pauseAccepting()
+    self._needListening()
     self.uglySide.call('ritual_ZN10QTcpServer14pauseAcceptingEv')
 
   def resumeAccepting(self) -> None:
@@ -586,6 +604,7 @@ class QTcpServer(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qtcpserver.html#resumeAccepting
     """
     #  void QTcpServer::resumeAccepting()
+    self._needListening()
     self.uglySide.call('ritual_ZN10QTcpServer15resumeAcceptingEv')
 
   @overload(int)

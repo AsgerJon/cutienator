@@ -35,10 +35,6 @@ else:
   QPointF = WAIT['QPointF']
   QPointingDevice = WAIT['QPointingDevice']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QWheelEvent(QSinglePointEvent):
   """
@@ -423,11 +419,6 @@ class QWheelEvent(QSinglePointEvent):
       Qt.KeyboardModifiers, Qt.ScrollPhase, bool, Qt.MouseEventSource,
       QPointingDevice,
   )
-  @overload(
-      QPointF, QPointF, QPoint, QPoint, Qt.MouseButtons,
-      Qt.KeyboardModifiers, Qt.ScrollPhase, bool, Qt.MouseEventSource,
-      NoneType,
-  )
   def __init__(
       self,
       pos: QPointF,
@@ -440,7 +431,7 @@ class QWheelEvent(QSinglePointEvent):
       inverted: bool,
       source: Qt.MouseEventSource = (
           Qt.MouseEventSource.MouseEventNotSynthesized),
-      device: Optional[QPointingDevice] = ...,
+      device: QPointingDevice = ...,
   ) -> None:
     """
     Calls Qt's 'QWheelEvent::QWheelEvent(const QPointF &pos, const QPointF
@@ -486,10 +477,9 @@ class QWheelEvent(QSinglePointEvent):
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.MouseEventSource.MouseEventNotSynthesized.
 
-    device : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: what
-      'QPointingDevice.primaryPointingDevice()' gives is then passed on.
+    device : QPointingDevice
+      Passed on as the address of its C++ object. May be left out, as in Qt:
+      what 'QPointingDevice.primaryPointingDevice()' gives is then passed on.
     """
     #  QWheelEvent::QWheelEvent(const QPointF &pos, const QPointF &globalPos,
     #      QPoint pixelDelta, QPoint angleDelta, Qt::MouseButtons buttons,

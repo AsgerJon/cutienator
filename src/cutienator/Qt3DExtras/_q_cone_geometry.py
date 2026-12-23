@@ -4,7 +4,10 @@ Qt3DExtras::QConeGeometry binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qconegeometry.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qconegeometry.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseTooFew', 'setRings', 'setSlices', 'setHasTopEndcap',
+#  'setHasBottomEndcap', '_numberCorners', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -377,6 +380,7 @@ class QConeGeometry(Qt3DCore.QGeometry):
         'ritual_ZN10Qt3DExtras13QConeGeometry15setHasTopEndcapEb',
         hasTopEndcap,
     )
+    self._numberCorners(True)
 
   @overload(bool)
   def setHasBottomEndcap(self, hasBottomEndcap: bool) -> None:
@@ -399,6 +403,7 @@ class QConeGeometry(Qt3DCore.QGeometry):
         'ritual_ZN10Qt3DExtras13QConeGeometry18setHasBottomEndcapEb',
         hasBottomEndcap,
     )
+    self._numberCorners(True)
 
   @overload(float)
   def setTopRadius(self, topRadius: float) -> None:
@@ -454,11 +459,19 @@ class QConeGeometry(Qt3DCore.QGeometry):
 
     rings : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
     """
     #  void Qt3DExtras::QConeGeometry::setRings(int rings)
+    self._refuseTooFew(rings=rings)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras13QConeGeometry8setRingsEi', rings,
     )
+    self._numberCorners(False)
 
   @overload(int)
   def setSlices(self, slices: int) -> None:
@@ -473,11 +486,19 @@ class QConeGeometry(Qt3DCore.QGeometry):
 
     slices : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
     """
     #  void Qt3DExtras::QConeGeometry::setSlices(int slices)
+    self._refuseTooFew(slices=slices)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras13QConeGeometry9setSlicesEi', slices,
     )
+    self._numberCorners(False)
 
   @overload(float)
   def setLength(self, length: float) -> None:
@@ -538,6 +559,42 @@ class QConeGeometry(Qt3DCore.QGeometry):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _numberCorners(self, again: bool) -> None:
+    """
+    Numbers the corners as they are now, and those of the top cap alone in
+    the place of numbers that go past the last, as Qt gives them. Also what
+    'QConeGeometryView' and 'QConeMesh' ask. Written by hand on 2026-12-23
+    (the ledger's P247).
+
+    Parameters
+    ----------
+
+    again : bool
+      Whether Qt has not done it yet, as where a cap comes or goes.
+    """
+    self.uglySide.call('ritual_cute_cone_number', again)
+
+  @staticmethod
+  def _refuseTooFew(rings: int = 1, slices: int = 1) -> None:
+    """
+    Refuses a number of rings or of slices no cone has. Qt makes room for as
+    many corners as the numbers give, which for these is none or far too
+    much, and writes more past its end. Also what 'QConeGeometryView' and
+    'QConeMesh' ask. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
+    """
+    if rings < 1:
+      infoSpec = 'a cone has at least 1 ring, not %d'
+      raise ValueError(infoSpec % rings)
+    if slices < 1:
+      infoSpec = 'a cone has at least 1 slice, not %d'
+      raise ValueError(infoSpec % slices)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

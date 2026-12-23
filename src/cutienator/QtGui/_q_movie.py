@@ -636,14 +636,11 @@ class QMovie(QObject):
 
   @overload(QIODevice)
   @overload(QIODevice, QByteArray)
-  @overload(NoneType, QByteArray)
   @overload(QIODevice, QByteArray, QObject)
   @overload(QIODevice, QByteArray, NoneType)
-  @overload(NoneType, QByteArray, QObject)
-  @overload(NoneType, QByteArray, NoneType)
   def __init__(
       self,
-      device: Optional[QIODevice],
+      device: QIODevice,
       format: Optional[QByteArray] = None,
       parent: Optional[QObject] = None,
   ) -> None:
@@ -656,10 +653,10 @@ class QMovie(QObject):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
+    device : QIODevice
       Passed on as the address of its C++ object, which Qt goes on using: it
       stays Python's own, and the QMovie holds it until it is handed another
-      one or None, or goes. None is passed on as no object.
+      one or None, or goes.
 
     format : Optional[QByteArray]
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's

@@ -6,7 +6,12 @@ QRemoteObjectReplica binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectreplica.h, Qt 6.12.0. Changes made here are
 #  lost, save 'setProperties', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  hand; see bin/dev_tooling/by_hand.txt. So are, for the ledger's P247:
+#  '__value_count__', '_isGiven', '_needGiven', '_needPlace',
+#  'isReplicaValid', 'isInitialized', 'state', 'node', 'propAsVariant',
+#  'retrieveProperties', 'setNode', 'setChild', 'waitForSource',
+#  '_needSendable', 'send', 'sendWithReply', 'persistProperties',
+#  'initializeNode' and 'setProperties', written by hand on 2026-12-23.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -78,9 +83,10 @@ class QRemoteObjectReplica(QObject):
     'QRemoteObjectReplica(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QRemoteObjectReplica.
   - Qt tells when it has removed the C++ QRemoteObjectReplica. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -179,6 +185,10 @@ class QRemoteObjectReplica(QObject):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRemoteObjectReplica'
 
+  #  How many values 'setProperties' handed over, which Qt keeps by their
+  #  place. Written by hand on 2026-12-23 (the ledger's P247).
+  __value_count__ = 0
+
   #  The functions Qt calls itself that QRemoteObjectReplica is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
@@ -230,6 +240,53 @@ class QRemoteObjectReplica(QObject):
     )
     return QMetaObject._cuteAt(address)
 
+  def _isGiven(self) -> bool:
+    """
+    Says whether the replica has an implementation: one made with
+    'ConstructWithNode' has none before 'initializeNode' or 'setNode', and
+    each function of Qt reads through it. Written by hand on 2026-12-23 (the
+    ledger's P247).
+    """
+    return self.uglySide.call('ritual_cute_replica_is_given')
+
+  def _needGiven(self) -> None:
+    """
+    Refuses what Qt does with the implementation of a replica that has none.
+    See '_isGiven'.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is none.
+    """
+    if not self._isGiven():
+      infoSpec = """%r was made with 'ConstructWithNode' and has no node yet:
+      'setNode' gives it one."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
+  def _needPlace(self, i: int) -> None:
+    """
+    Refuses a place where the replica holds no value: Qt reads and writes
+    there without a look. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    IndexError
+      There is no value at that place: 'setProperties' was handed fewer, or
+      the replica of 'acquireDynamic' has fewer properties, and none before
+      it is initialized.
+    """
+    self._needGiven()
+    count = self.__value_count__
+    from . import QRemoteObjectDynamicReplica
+    if isinstance(self, QRemoteObjectDynamicReplica) and \
+        QRemoteObjectReplica.isInitialized(self):
+      meta = self.metaObject()
+      count = meta.propertyCount() - meta.propertyOffset()
+    self._placeAt(i, count)
+
   def isReplicaValid(self) -> bool:
     """
     Calls Qt's 'bool QRemoteObjectReplica::isReplicaValid() const'.
@@ -238,6 +295,8 @@ class QRemoteObjectReplica(QObject):
     https://doc.qt.io/qt-6/qremoteobjectreplica.html#isReplicaValid
     """
     #  bool QRemoteObjectReplica::isReplicaValid() const
+    if not self._isGiven():
+      return False
     return self.uglySide.call(
         'ritual_ZNK20QRemoteObjectReplica14isReplicaValidEv',
     )
@@ -250,6 +309,8 @@ class QRemoteObjectReplica(QObject):
     https://doc.qt.io/qt-6/qremoteobjectreplica.html#isInitialized
     """
     #  bool QRemoteObjectReplica::isInitialized() const
+    if not self._isGiven():
+      return False
     return self.uglySide.call(
         'ritual_ZNK20QRemoteObjectReplica13isInitializedEv',
     )
@@ -268,6 +329,8 @@ class QRemoteObjectReplica(QObject):
       no name it is the member without a name that 'State(number)' gives.
     """
     #  State QRemoteObjectReplica::state() const
+    if not self._isGiven():
+      return QRemoteObjectReplica.State.Uninitialized
     return QRemoteObjectReplica.State(self.uglySide.call(
         'ritual_ZNK20QRemoteObjectReplica5stateEv',
     ))
@@ -286,6 +349,8 @@ class QRemoteObjectReplica(QObject):
       no object.
     """
     #  QRemoteObjectNode *QRemoteObjectReplica::node() const
+    if not self._isGiven():
+      return None
     address = self.uglySide.call('ritual_ZNK20QRemoteObjectReplica4nodeEv')
     from . import QRemoteObjectNode
     return QRemoteObjectNode._cuteAt(address)
@@ -312,6 +377,7 @@ class QRemoteObjectReplica(QObject):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  const QVariant QRemoteObjectReplica::propAsVariant(int i) const
+    self._needPlace(i)
     address = self.uglySide.call(
         'ritual_ZNK20QRemoteObjectReplica13propAsVariantEi', i,
     )
@@ -349,6 +415,7 @@ class QRemoteObjectReplica(QObject):
     """
     #  QVariantList QRemoteObjectReplica::retrieveProperties(const QString
     #      &repName, const QByteArray &repSig) const
+    self._needGiven()
     address = self.uglySide.call(
         'ritual_ZNK20QRemoteObjectReplica18retrievePropertiesERK7QStringRK1'
         '0QByteArray',
@@ -362,8 +429,7 @@ class QRemoteObjectReplica(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRemoteObjectNode)
-  @overload(NoneType)
-  def setNode(self, node: Optional[QRemoteObjectNode]) -> None:
+  def setNode(self, node: QRemoteObjectNode) -> None:
     """
     Calls Qt's 'void QRemoteObjectReplica::setNode(QRemoteObjectNode *node)'.
 
@@ -372,11 +438,17 @@ class QRemoteObjectReplica(QObject):
     Parameters
     ----------
 
-    node : Optional[QRemoteObjectNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    node : QRemoteObjectNode
+      Passed on as the address of its C++ object.
     """
     #  void QRemoteObjectReplica::setNode(QRemoteObjectNode *node)
+    if not self._isGiven():
+      #  Qt asks for the node it has first: by hand on 2026-12-23 (the
+      #  ledger's P247).
+      QRemoteObjectReplica.initializeNode(self, node)
+      return
+    if QRemoteObjectReplica.node(self) is None:
+      self.__value_count__ = 0
     ritual = 'ritual_ZN20QRemoteObjectReplica7setNodeEP17QRemoteObjectNode'
     if self.uglySide.isOurs():
       ritual = (
@@ -402,6 +474,7 @@ class QRemoteObjectReplica(QObject):
       own.
     """
     #  void QRemoteObjectReplica::setChild(int i, const QVariant &a1)
+    self._needPlace(i)
     self.uglySide.call(
         'ritual_ZN20QRemoteObjectReplica8setChildEiRK8QVariant',
         i, self._valueOf(value),
@@ -482,6 +555,8 @@ class QRemoteObjectReplica(QObject):
       Passed on as it is. May be left out, as in Qt: it is then 30000.
     """
     #  bool QRemoteObjectReplica::waitForSource(int timeout)
+    if not self._isGiven():
+      return False
     return self.uglySide.call(
         'ritual_ZN20QRemoteObjectReplica13waitForSourceEi', timeout,
     )
@@ -542,6 +617,52 @@ class QRemoteObjectReplica(QObject):
       ritual = 'ritual_own_ZN20QRemoteObjectReplica10initializeEv'
     self.uglySide.call(ritual)
 
+  def _needSendable(
+      self,
+      call: QMetaObject.Call,
+      index: int,
+      args: QList[QVariant],
+  ) -> None:
+    """
+    Refuses a call that does not fit the function or the property it is for:
+    Qt hands the values to it by their address, as many and of the types it
+    has. A replica with no node, or not told of its source yet, sends
+    nothing. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      There is no such function or property, or the values are too few, too
+      many or of other types.
+    """
+    self._needGiven()
+    cls = QRemoteObjectReplica
+    if cls.node(self) is None or not cls.isInitialized(self):
+      return
+    meta = self.metaObject()
+    if call == QMetaObject.Call.InvokeMetaMethod:
+      method = meta.method(index)
+      there = method.isValid()
+      wanted = [method.parameterMetaType(i)
+                for i in range(method.parameterCount())] if there else []
+    elif call == QMetaObject.Call.WriteProperty:
+      held = meta.property(index)
+      there = held.isValid()
+      wanted = [held.metaType()] if there else []
+    else:
+      infoSpec = """A replica sends 'InvokeMetaMethod' and 'WriteProperty',
+      not %s."""
+      raise ValueError(' '.join((infoSpec % (call,)).split()))
+    if not there:
+      raise ValueError('%r has nothing at the index %d.' % (self, index))
+    if len(args) != len(wanted) or any(
+        type_.name() != 'QVariant' and arg.metaType() != type_
+        for type_, arg in zip(wanted, args)):
+      infoSpec = """What is at the index %d of %r takes %s."""
+      names = ', '.join(type_.name() for type_ in wanted) or 'no values'
+      raise ValueError(' '.join((infoSpec % (index, self, names)).split()))
+
   @overload(QMetaObject.Call, int, QList[QVariant])
   def send(
       self,
@@ -571,6 +692,8 @@ class QRemoteObjectReplica(QObject):
     """
     #  void QRemoteObjectReplica::send(QMetaObject::Call call, int index,
     #      const QVariantList &args)
+    self._needSendable(call, index, args)
+    self._needGiven()
     self.uglySide.call(
         'ritual_ZN20QRemoteObjectReplica4sendEN11QMetaObject4CallEiRK5QList'
         'I8QVariantE',
@@ -616,6 +739,8 @@ class QRemoteObjectReplica(QObject):
     #  QRemoteObjectPendingCall
     #      QRemoteObjectReplica::sendWithReply(QMetaObject::Call call, int
     #      index, const QVariantList &args)
+    self._needSendable(call, index, args)
+    self._needGiven()
     address = self.uglySide.call(
         'ritual_ZN20QRemoteObjectReplica13sendWithReplyEN11QMetaObject4Call'
         'EiRK5QListI8QVariantE',
@@ -655,6 +780,7 @@ class QRemoteObjectReplica(QObject):
     """
     #  void QRemoteObjectReplica::persistProperties(const QString &repName,
     #      const QByteArray &repSig, const QVariantList &props) const
+    self._needGiven()
     self.uglySide.call(
         'ritual_ZNK20QRemoteObjectReplica17persistPropertiesERK7QStringRK10'
         'QByteArrayRK5QListI8QVariantE',
@@ -662,12 +788,10 @@ class QRemoteObjectReplica(QObject):
     )
 
   @overload(QRemoteObjectNode)
-  @overload(NoneType)
   @overload(QRemoteObjectNode, str)
-  @overload(NoneType, str)
   def initializeNode(
       self,
-      node: Optional[QRemoteObjectNode],
+      node: QRemoteObjectNode,
       name: Optional[str] = None,
   ) -> None:
     """
@@ -680,9 +804,8 @@ class QRemoteObjectReplica(QObject):
     Parameters
     ----------
 
-    node : Optional[QRemoteObjectNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    node : QRemoteObjectNode
+      Passed on as the address of its C++ object.
 
     name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
@@ -691,6 +814,7 @@ class QRemoteObjectReplica(QObject):
     """
     #  void QRemoteObjectReplica::initializeNode(QRemoteObjectNode *node,
     #      const QString &name)
+    self.__value_count__ = 0
     self.uglySide.call(
         'ritual_ZN20QRemoteObjectReplica14initializeNodeEP17QRemoteObjectNo'
         'deRK7QString',
@@ -729,6 +853,7 @@ class QRemoteObjectReplica(QObject):
     #  void QRemoteObjectReplica::setProperties(QVariantList &&a0)
     done = self.uglySide.call(
         'ritual_cute_replica_set_properties', self._valueOf(a0))
+    self.__value_count__ = len(a0) if done else 0
     if not done:
       infoSpec = """%r has no implementation yet, as a replica made with
       'ConstructWithNode' before it has a node, and Qt would read

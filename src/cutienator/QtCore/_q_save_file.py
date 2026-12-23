@@ -6,8 +6,9 @@ QSaveFile binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qsavefile.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', 'setFileName', 'filesystemFileName', written by hand on
-#  2026-12-17, and 'writeData', written by hand on 2026-12-22, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'writeData', written by hand on 2026-12-22, and 'close',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import os
@@ -366,6 +367,16 @@ class QSaveFile(QFileDevice):
           'ritual_own_ZN9QSaveFile4openE6QFlagsIN13QIODeviceBase12OpenModeF'
           'lagEE')
     return self.uglySide.call(ritual, flags.value)
+
+  def close(self) -> None:
+    """
+    Raises 'RuntimeError'. Qt has 'void QSaveFile::close()' and keeps it
+    private, for 'commit()' cannot save a file that is closed: 'commit()'
+    closes the file and puts it in its place, 'cancelWriting()' gives it up.
+    """
+    info = """A QSaveFile is closed by 'commit()', which saves it: once
+      closed it could not be saved"""
+    raise RuntimeError(' '.join(info.split()))
 
   def commit(self) -> bool:
     """

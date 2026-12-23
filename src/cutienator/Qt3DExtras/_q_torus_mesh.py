@@ -4,7 +4,9 @@ Qt3DExtras::QTorusMesh binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qtorusmesh.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qtorusmesh.h, Qt 6.12.0. Changes made here are lost, save
+#  'setRings', 'setSlices', '__ugly_class__', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,6 +17,8 @@ from ..cute import CuteMixin
 from ..occult import Rituals
 from .. import Qt3DCore
 from .. import Qt3DRender
+from .. import Qt3DExtras
+from ._shape_ugly import ShapeUgly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -130,6 +134,9 @@ class QTorusMesh(Qt3DRender.QGeometryRenderer):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QTorusMesh'
+  #  Its functions read through the parts it was made with: what stands for
+  #  one looks whether they are there; see 'ShapeUgly'.
+  __ugly_class__ = ShapeUgly
   #  The signals Qt declares in Qt3DExtras::QTorusMesh, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = (
@@ -231,8 +238,15 @@ class QTorusMesh(Qt3DRender.QGeometryRenderer):
 
     rings : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
     """
     #  void Qt3DExtras::QTorusMesh::setRings(int rings)
+    Qt3DExtras.QTorusGeometry._refuseTooFew(rings=rings)
     self.uglySide.call('ritual_ZN10Qt3DExtras10QTorusMesh8setRingsEi', rings)
 
   @overload(int)
@@ -248,8 +262,15 @@ class QTorusMesh(Qt3DRender.QGeometryRenderer):
 
     slices : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
     """
     #  void Qt3DExtras::QTorusMesh::setSlices(int slices)
+    Qt3DExtras.QTorusGeometry._refuseTooFew(slices=slices)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras10QTorusMesh9setSlicesEi', slices,
     )

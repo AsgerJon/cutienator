@@ -4,7 +4,10 @@ Qt3DExtras::QCuboidGeometry binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qcuboidgeometry.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qcuboidgeometry.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseTooFew', 'setYZMeshResolution', 'setXZMeshResolution',
+#  'setXYMeshResolution', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -469,9 +472,16 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
 
     resolution : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 2 corners one way or the other.
     """
     #  void Qt3DExtras::QCuboidGeometry::setYZMeshResolution(const QSize
     #      &resolution)
+    self._refuseTooFew(resolution)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras15QCuboidGeometry19setYZMeshResolutionERK5QSi'
         'ze',
@@ -492,9 +502,16 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
 
     resolution : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 2 corners one way or the other.
     """
     #  void Qt3DExtras::QCuboidGeometry::setXZMeshResolution(const QSize
     #      &resolution)
+    self._refuseTooFew(resolution)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras15QCuboidGeometry19setXZMeshResolutionERK5QSi'
         'ze',
@@ -515,9 +532,16 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
 
     resolution : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 2 corners one way or the other.
     """
     #  void Qt3DExtras::QCuboidGeometry::setXYMeshResolution(const QSize
     #      &resolution)
+    self._refuseTooFew(resolution)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras15QCuboidGeometry19setXYMeshResolutionERK5QSi'
         'ze',
@@ -564,6 +588,26 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseTooFew(resolution: QSize) -> None:
+    """
+    Refuses fewer than 2 corners along a side of a face, from one end to the
+    other. Qt says itself that there must be 2, though not to a program, and
+    makes room for none, or for far too many. Also what 'QCuboidGeometryView'
+    and 'QCuboidMesh' ask. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 2 one way or the other.
+    """
+    width, height = resolution.width(), resolution.height()
+    if width < 2 or height < 2:
+      infoSpec = """a face has at least 2 corners along each side, not
+      %d and %d"""
+      raise ValueError(' '.join((infoSpec % (width, height)).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

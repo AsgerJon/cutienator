@@ -1032,6 +1032,7 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QJsonArray, which stays Python's
       own. A list or a tuple of values is made one first.
     """
+    from . import QJsonArray
     if not isinstance(a, QJsonArray):
       a = QJsonArray(a)
     #  QJsonValue::QJsonValue(const QJsonArray &a)
@@ -1055,6 +1056,7 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QJsonObject, which stays
       Python's own. A dict of values is made one first.
     """
+    from . import QJsonObject
     if not isinstance(o, QJsonObject):
       o = QJsonObject(o)
     #  QJsonValue::QJsonValue(const QJsonObject &o)

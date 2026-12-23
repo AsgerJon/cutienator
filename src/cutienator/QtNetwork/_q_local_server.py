@@ -6,7 +6,8 @@ QLocalServer binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qlocalserver.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableSocketOptions', written by hand on 2026-12-04 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  see bin/dev_tooling/by_hand.txt. So is, for the ledger's P247:
+#  'nextPendingConnection', written by hand on 2026-12-23.
 from __future__ import annotations
 
 import ctypes
@@ -572,6 +573,13 @@ class QLocalServer(QObject):
       no object.
     """
     #  QLocalSocket *QLocalServer::nextPendingConnection()
+    if QLocalServer.hasPendingConnections(
+        self) and not QLocalServer.isListening(self):
+      #  Qt goes on listening for the next by what is not there: by hand on
+      #  2026-12-23 (the ledger's P247).
+      infoSpec = """%r does not listen, and Qt hands out what waits only
+      while it does."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
     ritual = 'ritual_ZN12QLocalServer21nextPendingConnectionEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QLocalServer21nextPendingConnectionEv'

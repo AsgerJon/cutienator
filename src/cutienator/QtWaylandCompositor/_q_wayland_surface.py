@@ -5,7 +5,10 @@ QWaylandSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandsurface.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_needClient', '_needCompositor', 'resource', 'setRole',
+#  '__init__', 'initialize', 'destroy', 'sendFrameCallbacks' and
+#  'updateSelection', written by hand on 2026-12-23 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -97,9 +100,10 @@ class QWaylandSurface(QWaylandObject):
     Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandSurface.
   - Qt tells when it has removed the C++ QWaylandSurface. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -194,7 +198,7 @@ class QWaylandSurface(QWaylandObject):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN15QWaylandSurface12fromResourceEP11wl_resource',
-        resource,
+        CuteMixin._anAddress(resource),
     )
     return QWaylandSurface._cuteAt(address)
 
@@ -233,6 +237,29 @@ class QWaylandSurface(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _needCompositor(self) -> None:
+    """
+    Raises RuntimeError where this has no compositor, as 'QWaylandSurface()'
+    has none: Qt goes through it without a look. Written by hand on
+    2026-12-23 (the ledger's P247).
+    """
+    if QWaylandSurface.compositor(self) is None:
+      info = """This QWaylandSurface has no compositor yet: 'initialize'
+        gives it one"""
+      raise RuntimeError(' '.join(info.split()))
+
+  def _needClient(self) -> None:
+    """
+    Raises RuntimeError where this is of no client, as before 'initialize'
+    and when the client is gone: Qt sends to it without a look. Written by
+    hand on 2026-12-23 (the ledger's P247).
+    """
+    if QWaylandSurface.client(self) is None or (
+        QWaylandSurface.resource(self) is None):
+      info = """This QWaylandSurface is of no client: 'initialize' gives it
+        one"""
+      raise RuntimeError(' '.join(info.split()))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -547,9 +574,13 @@ class QWaylandSurface(QWaylandObject):
 
     Optional[int]
       The address Qt gave back, a 'struct wl_resource *', as a number; None
-      when Qt gave back no address.
+      before 'initialize' and once the surface is destroyed, when there is
+      none.
     """
     #  struct wl_resource *QWaylandSurface::resource() const
+    if not QWaylandSurface.isInitialized(
+        self) or QWaylandSurface.isDestroyed(self):
+      return None
     return self.uglySide.call('ritual_ZNK15QWaylandSurface8resourceEv')
 
   def isCursorSurface(self) -> bool:
@@ -638,13 +669,35 @@ class QWaylandSurface(QWaylandObject):
 
     errorCode : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The surface has another role already, and there is no role or no
+      resource here to tell the client of.
+
+    RuntimeError
+      It has another role already, and no client to tell.
     """
     #  bool QWaylandSurface::setRole(QWaylandSurfaceRole *role, wl_resource
     #      *errorResource, uint32_t errorCode)
+    held = QWaylandSurface.role(self)
+    if held is not None and (
+        role is None
+        or held.uglySide.getAddress() != role.uglySide.getAddress()):
+      #  Qt then sends the client an error with the names of both roles.
+      if role is None:
+        raise ValueError('A QWaylandSurface with a role keeps it')
+      self._anAddress(errorResource, True)
+      if QWaylandSurface.resource(self) is None:
+        info = """This QWaylandSurface has another role already, and no
+          client to be told so"""
+        raise RuntimeError(' '.join(info.split()))
     return self.uglySide.call(
         'ritual_ZN15QWaylandSurface7setRoleEP19QWaylandSurfaceRoleP11wl_res'
         'ourcej',
-        self._addressOf(role), errorResource, errorCode,
+        self._addressOf(role), self._anAddress(errorResource), errorCode,
     )
 
   @overload(QWaylandView)
@@ -696,13 +749,10 @@ class QWaylandSurface(QWaylandObject):
     ))
 
   @overload(QWaylandCompositor, QWaylandClient, int, int)
-  @overload(QWaylandCompositor, NoneType, int, int)
-  @overload(NoneType, QWaylandClient, int, int)
-  @overload(NoneType, NoneType, int, int)
   def __init__(
       self,
-      compositor: Optional[QWaylandCompositor],
-      client: Optional[QWaylandClient],
+      compositor: QWaylandCompositor,
+      client: QWaylandClient,
       id: int,
       version: int,
   ) -> None:
@@ -717,28 +767,35 @@ class QWaylandSurface(QWaylandObject):
     Parameters
     ----------
 
-    compositor : Optional[QWaylandCompositor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    compositor : QWaylandCompositor
+      Passed on as the address of its C++ object.
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
 
     version : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The client names another object by 'id', or cannot ask for that number
+      next: libwayland makes nothing of it, and tells the client so.
     """
     #  QWaylandSurface::QWaylandSurface(QWaylandCompositor *compositor,
     #      QWaylandClient *client, uint id, int version)
-    self._noteCreation(QWaylandSurface, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN15QWaylandSurfaceC1EP18QWaylandCompositorP14QWaylandClien'
-        'tji',
-        self._addressOf(compositor), self._addressOf(client), id, version,
-    ))
+    self._noteCreation(QWaylandSurface, lambda: self._needBound(
+        Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN15QWaylandSurfaceC1EP18QWaylandCompositorP14QWaylandC'
+            'lientji',
+            self._addressOf(compositor), self._addressOf(client), id,
+            version,
+        ), id))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -761,13 +818,10 @@ class QWaylandSurface(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandCompositor, QWaylandClient, int, int)
-  @overload(QWaylandCompositor, NoneType, int, int)
-  @overload(NoneType, QWaylandClient, int, int)
-  @overload(NoneType, NoneType, int, int)
   def initialize(
       self,
-      compositor: Optional[QWaylandCompositor],
-      client: Optional[QWaylandClient],
+      compositor: QWaylandCompositor,
+      client: QWaylandClient,
       id: int,
       version: int,
   ) -> None:
@@ -780,27 +834,36 @@ class QWaylandSurface(QWaylandObject):
     Parameters
     ----------
 
-    compositor : Optional[QWaylandCompositor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    compositor : QWaylandCompositor
+      Passed on as the address of its C++ object.
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
 
     version : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is initialized already: Qt does that once.
+
+    ValueError
+      The client names another object by 'id', or cannot ask for that number
+      next: libwayland makes nothing of it, and tells the client so.
     """
     #  void QWaylandSurface::initialize(QWaylandCompositor *compositor,
     #      QWaylandClient *client, uint id, int version)
-    self.uglySide.call(
-        'ritual_ZN15QWaylandSurface10initializeEP18QWaylandCompositorP14QWa'
-        'ylandClientji',
+    if QWaylandSurface.isInitialized(self):
+      raise RuntimeError('This QWaylandSurface is initialized already')
+    self._needBound(self.uglySide.call(
+        'ritual_cute_surface_initialize',
         self._addressOf(compositor), self._addressOf(client), id, version,
-    )
+    ), id)
 
   def destroy(self) -> None:
     """
@@ -809,6 +872,7 @@ class QWaylandSurface(QWaylandObject):
     Qt's own words: https://doc.qt.io/qt-6/qwaylandsurface.html#destroy
     """
     #  void QWaylandSurface::destroy()
+    self._needCompositor()
     self.uglySide.call('ritual_ZN15QWaylandSurface7destroyEv')
 
   def frameStarted(self) -> None:
@@ -828,6 +892,7 @@ class QWaylandSurface(QWaylandObject):
     https://doc.qt.io/qt-6/qwaylandsurface.html#sendFrameCallbacks
     """
     #  void QWaylandSurface::sendFrameCallbacks()
+    self._needCompositor()
     self.uglySide.call('ritual_ZN15QWaylandSurface18sendFrameCallbacksEv')
 
   @overload(bool)
@@ -858,6 +923,7 @@ class QWaylandSurface(QWaylandObject):
     https://doc.qt.io/qt-6/qwaylandsurface.html#updateSelection
     """
     #  void QWaylandSurface::updateSelection()
+    self._needCompositor()
     self.uglySide.call('ritual_ZN15QWaylandSurface15updateSelectionEv')
 
   def hasContentChanged(self) -> None:

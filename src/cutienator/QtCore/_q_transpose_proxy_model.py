@@ -6,7 +6,8 @@ QTransposeProxyModel binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qtransposeproxymodel.h, Qt 6.12.0. Changes made here are lost, save
 #  'insertRows', 'insertColumns', 'removeRows', 'removeColumns', 'moveRows',
-#  'moveColumns', written by hand on 2026-12-18 and kept by hand; see
+#  'moveColumns', written by hand on 2026-12-18, and 'removeRows',
+#  'removeColumns', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -744,6 +745,7 @@ class QTransposeProxyModel(QAbstractProxyModel):
     if not self._partThere(row, count, self._askVirtual('rowCount',
         *inside)):
       return False
+    self._rowsGo()
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -900,6 +902,7 @@ class QTransposeProxyModel(QAbstractProxyModel):
     if not self._partThere(column, count, self._askVirtual('columnCount',
         *inside)):
       return False
+    self._rowsGo()
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()

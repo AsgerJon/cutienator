@@ -408,8 +408,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QQmlEngine, QUrl)
-  @overload(NoneType, QUrl)
-  def __init__(self, engine: Optional[QQmlEngine], url: QUrl) -> None:
+  def __init__(self, engine: QQmlEngine, url: QUrl) -> None:
     """
     Calls Qt's 'QQmlFile::QQmlFile(QQmlEngine *engine, const QUrl &url)' at
     once, as C++ does: Qt reads what it is handed as it is now.
@@ -419,10 +418,10 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object. Qt goes on reading it, so
+      the object made holds it for as long as it lives itself; the program
+      may let go of it.
 
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -481,8 +480,7 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQmlEngine, QUrl)
-  @overload(NoneType, QUrl)
-  def load(self, engine: Optional[QQmlEngine], url: QUrl) -> None:
+  def load(self, engine: QQmlEngine, url: QUrl) -> None:
     """
     Calls Qt's 'void QQmlFile::load(QQmlEngine *a0, const QUrl &a1)'.
 
@@ -491,9 +489,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object.
 
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.

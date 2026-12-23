@@ -2575,6 +2575,7 @@ class QGraphicsView(QAbstractScrollArea):
       object.
     """
     #  void QGraphicsView::focusInEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN13QGraphicsView12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QGraphicsView12focusInEventEP11QFocusEvent'
@@ -2616,6 +2617,7 @@ class QGraphicsView(QAbstractScrollArea):
       object.
     """
     #  void QGraphicsView::focusOutEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN13QGraphicsView13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QGraphicsView13focusOutEventEP11QFocusEvent'
@@ -2776,6 +2778,7 @@ class QGraphicsView(QAbstractScrollArea):
       object.
     """
     #  void QGraphicsView::paintEvent(QPaintEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN13QGraphicsView10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QGraphicsView10paintEventEP11QPaintEvent'

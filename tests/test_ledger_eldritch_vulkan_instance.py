@@ -329,7 +329,7 @@ class TestLedgerEldritchVulkanInstance(BaseTest):
     instance = self._createVulkan()
     self.assertIs(instance.supportsPresent(7, 0, QWindow()), False)
     self.assertIsNone(instance.functions())
-    for device in (None, 0, 5):
+    for device in (None, 0, 0x50000):
       with self.assertRaises(RuntimeError) as caught:
         instance.deviceFunctions(device)
       self.assertIn("'create'", str(caught.exception))

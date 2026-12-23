@@ -41,6 +41,9 @@
 #include <QtCore/qmutex.h>
 #include <QtCore/qpointer.h>
 #include <QtCore/qqueue.h>
+#if QT_CONFIG(rangemodel)
+#include <QtCore/qrangemodel.h>
+#endif
 #include <QtCore/qset.h>
 #include <QtCore/qsortfilterproxymodel.h>
 #include <QtCore/qthread.h>
@@ -61,6 +64,7 @@ enum class CuteInside {
   Filter,    //  what a QSortFilterProxyModel makes anew
   Through,   //  what the source of a proxy has inside
   Joined,    //  nothing Qt reads, but a row it takes to be there
+  Ranged,    //  the same in a QRangeModel, and a column (P247)
   Watched,   //  something else: a QPersistentModelIndex tells
 };
 
@@ -254,6 +258,19 @@ public:
   }
 };
 
+#if QT_CONFIG(rangemodel)
+//  A row of a QRangeModel, which reads its range at the place an index says
+//  (P247). One of a tree of rows has an address inside, and is watched.
+class CuteRangedHold final : public CuteHold {
+public:
+  bool settle(QModelIndex &index) override {
+    const auto *model = static_cast<const QRangeModel *>(index.model());
+    return index.row() < model->QRangeModel::rowCount() &&
+           index.column() < model->QRangeModel::columnCount();
+  }
+};
+#endif
+
 //  A row that was looked for and is not there.
 class CuteLostHold final : public CuteHold {
 public:
@@ -367,6 +384,12 @@ void cuteFindInside(CuteModel &noted, const QAbstractItemModel *model) {
     noted.inside = CuteInside::Joined;
     return;
   }
+#if QT_CONFIG(rangemodel)
+  if (qobject_cast<const QRangeModel *>(model)) {
+    noted.inside = CuteInside::Ranged;
+    return;
+  }
+#endif
   if (cuteIsOfProgram(model, "CuteQ")) {
     //  A class of the program may have the name of one of Qt.
     if (cuteIsOfProgram(model, "CuteQStandardItemModel")) {
@@ -511,6 +534,14 @@ const QAbstractItemModel *cuteHoldFresh(
     break;
   case CuteInside::Joined:
     kept.held = std::make_shared<CuteJoinedHold>();
+    break;
+  case CuteInside::Ranged:
+    if (inside)
+      kept.held = std::make_shared<CuteWatchedHold>(kept.noted, index);
+#if QT_CONFIG(rangemodel)
+    else
+      kept.held = std::make_shared<CuteRangedHold>();
+#endif
     break;
   case CuteInside::Items:
     if (inside)

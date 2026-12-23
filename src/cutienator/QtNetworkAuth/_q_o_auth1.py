@@ -85,9 +85,10 @@ class QOAuth1(QAbstractOAuth):
   - The C++ QOAuth1 is created at the first use, not by 'QOAuth1(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QOAuth1.
   - Qt tells when it has removed the C++ QOAuth1. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -708,12 +709,10 @@ class QOAuth1(QAbstractOAuth):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QNetworkRequest, QByteArray)
-  @overload(NoneType, QByteArray)
   @overload(QNetworkRequest, QByteArray, QByteArray)
-  @overload(NoneType, QByteArray, QByteArray)
   def prepareRequest(
       self,
-      request: Optional[QNetworkRequest],
+      request: QNetworkRequest,
       verb: QByteArray,
       body: Optional[QByteArray] = None,
   ) -> None:
@@ -726,9 +725,8 @@ class QOAuth1(QAbstractOAuth):
     Parameters
     ----------
 
-    request : Optional[QNetworkRequest]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    request : QNetworkRequest
+      Passed on as the address of its C++ object.
 
     verb : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
@@ -1178,10 +1176,9 @@ class QOAuth1(QAbstractOAuth):
   @overload(
       QNetworkRequest, QMap[str, QVariant], QNetworkAccessManager.Operation,
   )
-  @overload(NoneType, QMap[str, QVariant], QNetworkAccessManager.Operation)
   def setup(
       self,
-      request: Optional[QNetworkRequest],
+      request: QNetworkRequest,
       signingParameters: QMap[str, QVariant],
       operation: QNetworkAccessManager.Operation,
   ) -> None:
@@ -1195,9 +1192,8 @@ class QOAuth1(QAbstractOAuth):
     Parameters
     ----------
 
-    request : Optional[QNetworkRequest]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    request : QNetworkRequest
+      Passed on as the address of its C++ object.
 
     signingParameters : QMap[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
@@ -1217,10 +1213,9 @@ class QOAuth1(QAbstractOAuth):
     )
 
   @overload(QNetworkRequest, QMap[str, QVariant], QByteArray)
-  @overload(NoneType, QMap[str, QVariant], QByteArray)
   def setup(
       self,
-      request: Optional[QNetworkRequest],
+      request: QNetworkRequest,
       signingParameters: QMap[str, QVariant],
       operationVerb: QByteArray,
   ) -> None:
@@ -1233,9 +1228,8 @@ class QOAuth1(QAbstractOAuth):
     Parameters
     ----------
 
-    request : Optional[QNetworkRequest]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    request : QNetworkRequest
+      Passed on as the address of its C++ object.
 
     signingParameters : QMap[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's

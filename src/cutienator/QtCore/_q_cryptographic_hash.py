@@ -21,7 +21,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never
 
   from . import QByteArray, QByteArrayView, QIODevice
 else:
@@ -30,10 +30,6 @@ else:
   #  see 'WAIT'.
   QByteArrayView = WAIT['QByteArrayView']
   QIODevice = WAIT['QIODevice']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QCryptographicHash(CuteMixin, metaclass=MetaCute):
@@ -443,8 +439,7 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QIODevice)
-  @overload(NoneType)
-  def addData(self, device: Optional[QIODevice]) -> bool:
+  def addData(self, device: QIODevice) -> bool:
     """
     Calls Qt's 'bool QCryptographicHash::addData(QIODevice *device)'.
 
@@ -453,9 +448,8 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
-      Passed on as the address of its C++ object, which Qt reads for the call
-      alone: it stays Python's own. None is passed on as no object.
+    device : QIODevice
+      Passed on as the address of its C++ object.
     """
     #  bool QCryptographicHash::addData(QIODevice *device)
     return self.uglySide.call(

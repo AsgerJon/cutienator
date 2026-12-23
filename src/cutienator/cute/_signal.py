@@ -19,7 +19,7 @@ from worktoy.core.sentinels import THIS
 from worktoy.dispatch import Dispatcher
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from ..occult import EndMark, IndexUgly, Rituals, Ugly
+from ..occult import EndMark, IndexUgly, Rituals, Ugly, ViewUgly
 from ._bytes_like import BytesLike
 from ._property import Property
 from ._slot import Slot
@@ -875,6 +875,11 @@ class Signal(Object):
   #  '_makeLender'), and, for a queued call of a QObject, what is noted
   #  or taken (see '_watchQueued').
   __signal_links__ = dict()  # type: Dict[int, list]
+
+  #  The keys of the connections to 'layoutAboutToBeChanged' and
+  #  'layoutChanged', which are not called for a change made while the
+  #  signals were blocked; see 'ViewUgly' (the ledger's P248).
+  __layout_keys__ = set()  # type: Set[int]
   #  What each 'connect' made, by the address of the C++ sender and the
   #  name of the signal, so that any cute object standing for the sender
   #  finds it: the function's identity, the connection and the method
@@ -1053,6 +1058,10 @@ class Signal(Object):
     try:
       link = cls.__signal_links__.get(key, None)
       if link is None:
+        return
+      if key in cls.__layout_keys__ and ViewUgly.isTelling():
+        #  A change the program made while the signals were blocked: the
+        #  views alone are told of it (the ledger's P248).
         return
       watch = link[5]
       if len(link) > 6:
@@ -1457,6 +1466,7 @@ class Signal(Object):
   @classmethod
   def _dropRecord(cls, key: int) -> None:
     """Lets go of the record 'disconnect' finds a connection by."""
+    cls.__layout_keys__.discard(key)
     place = cls.__record_places__.pop(key, None)
     if place is None:
       return
@@ -2450,6 +2460,8 @@ class Signal(Object):
            for given, typeId in zip(types, typeIds)):
       link.append((senderAddress, method.methodIndex()))
     Signal.__signal_links__[key] = link
+    if self.getFieldName() in ('layoutAboutToBeChanged', 'layoutChanged'):
+      Signal.__layout_keys__.add(key)
     watched = self._findWatched(method, types, readers, typeValue, dying)
     if watched:
       try:
@@ -3373,6 +3385,9 @@ class Signal(Object):
     try:
       if Rituals.hasKeptException():
         return 1
+      if ViewUgly.isTelling(address):
+        #  As in '_callSlot'.
+        return 0
       entry = cls.__slot_entries__.get((meta, place), None)
       if entry is None:
         infoSpec = """Qt called method %d of an extra method list that

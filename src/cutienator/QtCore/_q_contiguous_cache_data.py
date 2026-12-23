@@ -4,9 +4,12 @@ QContiguousCacheData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qcontiguouscache.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qcontiguouscache.h, Qt 6.12.0. Changes made here are lost, save
+#  'allocateData', 'freeData', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -88,11 +91,20 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
     """
     #  QContiguousCacheData *QContiguousCacheData::allocateData(qsizetype
     #      size, qsizetype alignment)
+    #  Qt writes a QContiguousCacheData there: five numbers.
+    least = 5 * ctypes.sizeof(ctypes.c_ssize_t)
+    if size < least or alignment < 1 or alignment & (alignment - 1):
+      infoSpec = """%d bytes at multiples of %d: a QContiguousCacheData is at
+        least %d, and an alignment is 1, 2, 4, 8 or a higher power of 2"""
+      info = infoSpec % (size, alignment, least)
+      raise ValueError(' '.join(info.split()))
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN20QContiguousCacheData12allocateDataExx',
         size, alignment,
     )
-    return QContiguousCacheData._cuteAt(address)
+    cuteSide = QContiguousCacheData._cuteAt(address)
+    cuteSide.__is_allocated__ = True
+    return cuteSide
 
   @staticmethod
   @overload(THIS)
@@ -112,10 +124,17 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QContiguousCacheData::freeData(QContiguousCacheData *data)
+    if data is None:
+      return
+    if not data.__is_allocated__:
+      info = """This QContiguousCacheData was not given by
+        'allocateData': Qt frees here what 'allocateData' gave"""
+      raise ValueError(' '.join(info.split()))
     Rituals.callFrom(
         'QtCore', 'ritual_ZN20QContiguousCacheData8freeDataEPS_',
         CuteMixin._addressOf(data),
     )
+    data.uglySide.setEmptied("'freeData' freed it")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +145,9 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
   __qt_class__ = 'QContiguousCacheData'
 
   #  Fallback Variables
+
+  #  Whether 'allocateData' gave it, so that 'freeData' can free it.
+  __is_allocated__ = False
 
   #  Private Variables
 

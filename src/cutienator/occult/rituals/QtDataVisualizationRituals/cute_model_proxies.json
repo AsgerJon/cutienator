@@ -1,0 +1,8 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: what the proxies of a model hear and when",
+    "they read it. It has no ritual of its own: the Cute++ classes of the",
+    "proxies use it. See cute_model_proxies.cpp."
+  ],
+  "sigils": {}
+}

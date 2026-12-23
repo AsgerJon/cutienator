@@ -4,7 +4,9 @@ QException binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qexception.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qexception.h, Qt 6.12.0. Changes made here are lost, save 'raise_',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,7 +18,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 
 class QException(CuteMixin, metaclass=MetaCute):
@@ -209,14 +211,21 @@ class QException(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def raise_(self) -> None:
+  def raise_(self) -> Never:
     """
-    Calls Qt's 'void QException::raise() const'.
+    Stands for Qt's 'void QException::raise() const', which throws the
+    exception in C++. Nothing C++ throws gets through Python, whose program
+    ends of it, so a 'RuntimeError' naming this one is raised in its place.
+    Qt itself, as it hands on what a QFuture holds, calls its own function
+    in C++, or that of a class of the program. Written by hand on 2026-12-23
+    (the ledger's P247).
 
     Qt's own words: https://doc.qt.io/qt-6/qexception.html#raise
+
+    Raises
+    ------
+
+    RuntimeError
+      Always.
     """
-    #  void QException::raise() const
-    ritual = 'ritual_ZNK10QException5raiseEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK10QException5raiseEv'
-    self.uglySide.call(ritual)
+    raise RuntimeError('%r was raised.' % (self,))

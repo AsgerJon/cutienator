@@ -63,6 +63,9 @@
     ],
     "ritual_take_QWaylandKeyboard": ["bool", "address", "chars", "address"],
     "ritual_method_list_QWaylandKeyboard": ["address"],
+    "ritual_cute_keyboard_add_client": [
+      "bool", "address", "address", "unsigned int", "unsigned int"
+    ],
     "ritual_own_ZN16QWaylandKeyboard8setFocusEP15QWaylandSurface": [
       "nothing", "address", "address"
     ],

@@ -5,7 +5,8 @@ QQuickRhiItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickrhiitem.h, Qt 6.12.0. Changes made here are lost, save
-#  'updatePaintNode', written by hand on 2026-12-22, and kept by hand; see
+#  'updatePaintNode', written by hand on 2026-12-22, and 'updatePaintNode',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -711,6 +712,18 @@ class QQuickRhiItem(QQuickItem):
     """
     #  QSGNode *QQuickRhiItem::updatePaintNode(QSGNode *a0,
     #      UpdatePaintNodeData *a1)
+    if oldNode is not None and not oldNode._isNamed('QQuickRhiItemNode'):
+      #  Qt reads it as the node it made here before, whatever it is: by hand
+      #  on 2026-12-23 (the ledger's P247).
+      infoSpec = """'updatePaintNode' of %r takes the node it gave the last
+      time, not %r."""
+      raise TypeError(' '.join((infoSpec % (self, oldNode)).split()))
+    if QQuickRhiItem.window(self) is None and (
+        oldNode is not None
+        or min(QQuickRhiItem.width(self),
+               QQuickRhiItem.height(self)) > 0):
+      infoSpec = """%r is in no window, which draws it."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
     ritual = (
         'ritual_ZN13QQuickRhiItem15updatePaintNodeEP7QSGNodePN10QQuickItem1'
         '9UpdatePaintNodeDataE')

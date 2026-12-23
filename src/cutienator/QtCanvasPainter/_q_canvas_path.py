@@ -4,7 +4,9 @@ QCanvasPath binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCanvasPainter/qcanvaspath.h, Qt 6.12.0. Changes made here are lost.
+#  QtCanvasPainter/qcanvaspath.h, Qt 6.12.0. Changes made here are lost, save
+#  'reserve', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1368,13 +1370,29 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     ----------
 
     commandsSize : int
-      Passed on as it is.
+      Passed on as it is, or as many as the path has, where that is more: Qt
+      would take the place of these from it and go on reading them.
 
     commandsDataSize : int
-      Passed on as it is. May be left out, as in Qt: it is then -1.
+      Passed on the same way. May be left out, as in Qt: it is then -1, for
+      twice the number of commands.
+
+    Raises
+    ------
+
+    ValueError
+      The number of commands is below 0.
     """
     #  void QCanvasPath::reserve(qsizetype commandsSize, qsizetype
     #      commandsDataSize)
+    if commandsSize < 0:
+      infoSpec = 'a path has no place for %d commands'
+      raise ValueError(infoSpec % commandsSize)
+    if commandsDataSize < 0:
+      commandsDataSize = 2 * commandsSize
+    commandsSize = max(commandsSize, QCanvasPath.commandsSize(self))
+    commandsDataSize = max(
+        commandsDataSize, QCanvasPath.commandsDataSize(self))
     self.uglySide.call(
         'ritual_ZN11QCanvasPath7reserveExx', commandsSize, commandsDataSize,
     )

@@ -32,10 +32,6 @@ else:
   #  see 'WAIT'.
   QSize = WAIT['QSize']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
   """
@@ -71,9 +67,10 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     not by 'QNativeInterface::QSGOpenGLTexture(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QNativeInterface::QSGOpenGLTexture.
   - A class of a program built on QNativeInterface::QSGOpenGLTexture writes
     'nativeTexture(self)', giving the name of an OpenGL texture, a whole
@@ -257,12 +254,10 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(int, QQuickWindow, QSize)
-  @overload(int, NoneType, QSize)
   @overload(int, QQuickWindow, QSize, QQuickWindow.CreateTextureOptions)
-  @overload(int, NoneType, QSize, QQuickWindow.CreateTextureOptions)
   def fromNative(
       textureId: int,
-      window: Optional[QQuickWindow],
+      window: QQuickWindow,
       size: QSize,
       options: QQuickWindow.CreateTextureOptions = (
           QQuickWindow.CreateTextureOptions()),
@@ -282,9 +277,8 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     textureId : int
       Passed on as it is.
 
-    window : Optional[QQuickWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    window : QQuickWindow
+      Passed on as the address of its C++ object.
 
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
@@ -315,12 +309,10 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(int, QQuickWindow, QSize)
-  @overload(int, NoneType, QSize)
   @overload(int, QQuickWindow, QSize, QQuickWindow.CreateTextureOptions)
-  @overload(int, NoneType, QSize, QQuickWindow.CreateTextureOptions)
   def fromNativeExternalOES(
       textureId: int,
-      window: Optional[QQuickWindow],
+      window: QQuickWindow,
       size: QSize,
       options: QQuickWindow.CreateTextureOptions = (
           QQuickWindow.CreateTextureOptions()),
@@ -340,9 +332,8 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     textureId : int
       Passed on as it is.
 
-    window : Optional[QQuickWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    window : QQuickWindow
+      Passed on as the address of its C++ object.
 
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.

@@ -7,9 +7,13 @@ QRemoteObjectHostBase binding of the Qt C++
 #  QtRemoteObjects/qremoteobjectnode.h, Qt 6.12.0. Changes made here are
 #  lost, save '_keepNameFilter', 'proxy', 'reverseProxy', written by hand on
 #  2026-12-06, and 'addHostSideConnection', written by hand on 2026-12-15,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and '__side_connected__', '__hosted_names__', '_hostsItself',
+#  '_noteHosted', 'enableRemoting', 'disableRemoting' and
+#  'addHostSideConnection', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -80,9 +84,10 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     'QRemoteObjectHostBase(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QRemoteObjectHostBase.
   - Qt tells when it has removed the C++ QRemoteObjectHostBase. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -167,6 +172,15 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRemoteObjectHostBase'
+
+  #  Whether 'addHostSideConnection' was handed an open device, as such a
+  #  host needs no address. Written by hand on 2026-12-23 (the ledger's
+  #  P247).
+  __side_connected__ = False
+
+  #  The names 'enableRemoting' has hosted objects by, each with a weak
+  #  reference to the object. See '_hostsItself'.
+  __hosted_names__ = ()
 
   #  The functions Qt calls itself that QRemoteObjectHostBase is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -389,13 +403,34 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _hostsItself(self, name: str) -> bool:
+    """
+    Says whether an object this node hosts goes by that name. A node that has
+    the registry hosts it, by the name of its class. Written by hand on
+    2026-12-23 (the ledger's P247).
+    """
+    from . import QRemoteObjectRegistryHost
+    if name == 'Registry' and isinstance(self, QRemoteObjectRegistryHost):
+      return True
+    return any(held == name and there() is not None
+               for held, there in self.__hosted_names__)
+
+  def _noteHosted(self, name: Optional[str], hosted: QObject) -> bool:
+    """Notes the name an object is hosted by, which is its own, or that of
+    its class, where none was given. Gives True, as Qt has."""
+    meta = hosted.metaObject()
+    place = meta.indexOfClassInfo('RemoteObject Type')
+    own = meta.classInfo(place).value() if place >= 0 \
+        else hosted.objectName()
+    self.__hosted_names__ = (
+        *self.__hosted_names__, (name or own, weakref.ref(hosted)))
+    return True
+
   @overload(QObject)
-  @overload(NoneType)
   @overload(QObject, str)
-  @overload(NoneType, str)
   def enableRemoting(
       self,
-      object: Optional[QObject],
+      object: QObject,
       name: Optional[str] = None,
   ) -> bool:
     """
@@ -408,9 +443,8 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     Parameters
     ----------
 
-    object : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    object : QObject
+      Passed on as the address of its C++ object.
 
     name : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
@@ -419,21 +453,19 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     """
     #  bool QRemoteObjectHostBase::enableRemoting(QObject *object, const
     #      QString &name)
-    return self.uglySide.call(
+    done = self.uglySide.call(
         'ritual_ZN21QRemoteObjectHostBase14enableRemotingEP7QObjectRK7QStri'
         'ng',
         self._addressOf(object), name,
     )
+    return done and self._noteHosted(name, object)
 
   @overload(QAbstractItemModel, str, QList[int])
-  @overload(NoneType, str, QList[int])
   @overload(QAbstractItemModel, str, QList[int], QItemSelectionModel)
   @overload(QAbstractItemModel, str, QList[int], NoneType)
-  @overload(NoneType, str, QList[int], QItemSelectionModel)
-  @overload(NoneType, str, QList[int], NoneType)
   def enableRemoting(
       self,
-      model: Optional[QAbstractItemModel],
+      model: QAbstractItemModel,
       name: str,
       roles: QList[int],
       selectionModel: Optional[QItemSelectionModel] = None,
@@ -449,9 +481,8 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     Parameters
     ----------
 
-    model : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    model : QAbstractItemModel
+      Passed on as the address of its C++ object.
 
     name : str
       Passed on as it is: a QString is made of it for the call.
@@ -468,12 +499,19 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     #  bool QRemoteObjectHostBase::enableRemoting(QAbstractItemModel *model,
     #      const QString &name, const QList<int> roles, QItemSelectionModel
     #      *selectionModel)
-    return self.uglySide.call(
+    url = QRemoteObjectHostBase.hostUrl(self)
+    if url.isEmpty() and not self.__side_connected__:
+      #  A host that hosts nothing yet: Qt looks for that in the other form
+      #  of this function alone, and says so by 'lastError()', as it does
+      #  here. By hand on 2026-12-23 (the ledger's P247).
+      return QRemoteObjectHostBase.disableRemoting(self, model)
+    done = self.uglySide.call(
         'ritual_ZN21QRemoteObjectHostBase14enableRemotingEP18QAbstractItemM'
         'odelRK7QString5QListIiEP19QItemSelectionModel',
         self._addressOf(model), name, self._valueOf(roles),
         self._addressOf(selectionModel),
     )
+    return done and self._noteHosted(name, model)
 
   @overload(QObject)
   @overload(NoneType)
@@ -493,10 +531,15 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
       object.
     """
     #  bool QRemoteObjectHostBase::disableRemoting(QObject *remoteObject)
-    return self.uglySide.call(
+    done = self.uglySide.call(
         'ritual_ZN21QRemoteObjectHostBase15disableRemotingEP7QObject',
         self._addressOf(remoteObject),
     )
+    if done:
+      self.__hosted_names__ = tuple(
+          (held, there) for held, there in self.__hosted_names__
+          if there() is not remoteObject)
+    return done
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -517,6 +560,8 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
       as it lives. None is passed on as no object.
     """
     #  void QRemoteObjectHostBase::addHostSideConnection(QIODevice *ioDevice)
+    if ioDevice is not None and ioDevice.isOpen():
+      self.__side_connected__ = True
     self.uglySide.call(
         'ritual_ZN21QRemoteObjectHostBase21addHostSideConnectionEP9QIODevic'
         'e',

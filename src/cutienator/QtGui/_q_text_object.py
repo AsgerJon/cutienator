@@ -5,7 +5,8 @@ QTextObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-22, and kept by hand; see
+#  '__init__', written by hand on 2026-12-22, and '_needDocument',
+#  'setFormat', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -215,6 +216,24 @@ class QTextObject(QObject):
     from . import QTextDocument
     return QTextDocument._cuteAt(address)
 
+  def _needDocument(self) -> None:
+    """
+    Refuses to change what is in no document: one a program makes itself, as
+    'QTextTable(document)', which Qt never puts there, and whose format it
+    reads at a place that is none. By hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      It is one.
+    """
+    if QTextObject.objectIndex(self) >= 0:
+      return
+    infoSpec = """This %s is in no document: 'insertTable', 'insertFrame' and
+    'insertList' of a QTextCursor each make one that is."""
+    raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+
   def objectIndex(self) -> int:
     """
     Calls Qt's 'int QTextObject::objectIndex() const'.
@@ -241,8 +260,15 @@ class QTextObject(QObject):
     format : QTextFormat
       Passed on as a value: Qt reads the C++ QTextFormat, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextObject::setFormat(const QTextFormat &format)
+    self._needDocument()
     self.uglySide.call(
         'ritual_ZN11QTextObject9setFormatERK11QTextFormat',
         self._valueOf(format),

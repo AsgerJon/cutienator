@@ -10,7 +10,11 @@ QCanvasPainter binding of the Qt C++
 #  'fillText', '_checkRenderer', '_drawOn', '_noteImage', '_textureGoes',
 #  '_checkImages', '_takeBackImages', '_forgetGone', '_endLoan',
 #  '__texture_images__', '__gone_images__', '__doc__', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and '__init__', '__is_apart__', 'setClipRect',
+#  'removePathGroup', 'setWindingEnforce', 'setHighQualityStroking',
+#  'setFillStyle', 'setStrokeStyle', 'reset', 'resetClipping', '_checkBrush',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import functools
@@ -264,6 +268,10 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
   #  Fallback Variables
 
   #  Private Variables
+  #  Whether a program made it, by 'QCanvasPainter()': it then has nothing to
+  #  draw with, ever; see '_checkRenderer'.
+  __is_apart__ = False  # type: bool
+
   #  For each texture this painter has an image of, by the address: an image
   #  of it, and the living ones it gave, each by its id.
   __texture_images__: Optional[Dict[int, Tuple[Any, Any]]] = None
@@ -483,8 +491,15 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     brush : QCanvasBrush
       Passed on as a value: Qt reads the C++ QCanvasBrush, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
     """
     #  void QCanvasPainter::setStrokeStyle(const QCanvasBrush &brush)
+    self._checkBrush('QCanvasPainter.setStrokeStyle', brush)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter14setStrokeStyleERK12QCanvasBrush',
         self._valueOf(brush),
@@ -524,8 +539,15 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     brush : QCanvasBrush
       Passed on as a value: Qt reads the C++ QCanvasBrush, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
     """
     #  void QCanvasPainter::setFillStyle(const QCanvasBrush &brush)
+    self._checkBrush('QCanvasPainter.setFillStyle', brush)
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter12setFillStyleERK12QCanvasBrush',
         self._valueOf(brush),
@@ -767,9 +789,16 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
 
     height : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
     """
     #  void QCanvasPainter::setClipRect(qreal x, qreal y, qreal width, qreal
     #      height)
+    self._checkRenderer('QCanvasPainter.setClipRect')
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter11setClipRectEdddd', x, y, width, height,
     )
@@ -787,8 +816,15 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     rect : QRectF
       Passed on as a value: Qt reads the C++ QRectF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
     """
     #  void QCanvasPainter::setClipRect(const QRectF &rect)
+    self._checkRenderer('QCanvasPainter.setClipRect')
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter11setClipRectERK6QRectF',
         self._valueOf(rect),
@@ -987,8 +1023,15 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
 
     enabled : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
     """
     #  void QCanvasPainter::setWindingEnforce(bool enabled)
+    self._checkRenderer('QCanvasPainter.setWindingEnforce')
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter17setWindingEnforceEb', enabled,
     )
@@ -1006,8 +1049,15 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
 
     enabled : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
     """
     #  void QCanvasPainter::setHighQualityStroking(bool enabled)
+    self._checkRenderer('QCanvasPainter.setHighQualityStroking')
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter22setHighQualityStrokingEb', enabled,
     )
@@ -1033,6 +1083,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#QCanvasPainter
     """
     #  QCanvasPainter::QCanvasPainter()
+    self.__is_apart__ = True
     self._noteCreation(QCanvasPainter, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN14QCanvasPainterC1Ev',
     ))
@@ -1041,7 +1092,7 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def _checkRenderer(self, function: str) -> None:
+  def _checkRenderer(self, function: str = 'A drawing function') -> None:
     """
     Looks whether this painter has something to draw with, which Qt reads
     without a look.
@@ -1052,12 +1103,29 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     RuntimeError
       A program made it, by 'QCanvasPainter()'.
     """
-    if self.uglySide.isOwned():
+    if self.__is_apart__:
       infoSpec = """%s was called on a painter made by 'QCanvasPainter()',
       which has nothing to draw with: a painter comes from
       'QCanvasPainterFactory.create', or to 'paint' of a QCanvasPainterWidget
       or a QCanvasPainterItemRenderer."""
       raise RuntimeError(' '.join((infoSpec % function).split()))
+
+  def _checkBrush(self, function: str, brush: QCanvasBrush) -> None:
+    """
+    Looks whether this painter has something to draw with, where Qt makes an
+    image of the brush at once: of a gradient of more than 2 colors. Written
+    by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      A program made this painter; see '_checkRenderer'.
+    """
+    if self.__is_apart__ and Rituals.callFrom(
+        'QtCanvasPainter', 'ritual_cute_canvas_gradient_stops',
+        self._valueOf(brush)) > 2:
+      self._checkRenderer(function)
 
   def _drawOn(self, image: Optional[QCanvasImage] = None) -> None:
     """
@@ -1075,8 +1143,11 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     ------
 
     RuntimeError
-      The image is one of a texture the program has removed.
+      The painter has nothing to draw with; see '_checkRenderer'. Or the
+      image is one of a texture the program has removed.
     """
+    if self.__is_apart__:
+      self._checkRenderer()
     factory = self.__held_inside__
     if factory is not None:
       factory._loseWaiting('the painter has drawn more')
@@ -1224,8 +1295,15 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QCanvasPainter::reset()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#reset
+
+    Raises
+    ------
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
     """
     #  void QCanvasPainter::reset()
+    self._checkRenderer('QCanvasPainter.reset')
     self.uglySide.call('ritual_ZN14QCanvasPainter5resetEv')
 
   def resetTransform(self) -> None:
@@ -1371,8 +1449,15 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QCanvasPainter::resetClipping()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qcanvaspainter.html#resetClipping
+
+    Raises
+    ------
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
     """
     #  void QCanvasPainter::resetClipping()
+    self._checkRenderer('QCanvasPainter.resetClipping')
     self.uglySide.call('ritual_ZN14QCanvasPainter13resetClippingEv')
 
   def beginPath(self) -> None:
@@ -3001,8 +3086,15 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
 
     pathGroup : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      The painter has nothing to draw with; see '_checkRenderer'.
     """
     #  void QCanvasPainter::removePathGroup(int pathGroup)
+    self._checkRenderer('QCanvasPainter.removePathGroup')
     self.uglySide.call(
         'ritual_ZN14QCanvasPainter15removePathGroupEi', pathGroup,
     )

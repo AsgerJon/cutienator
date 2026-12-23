@@ -4,7 +4,9 @@ QSGOpaqueTextureMaterial binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qsgtexturematerial.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qsgtexturematerial.h, Qt 6.12.0. Changes made here are lost, save
+#  'compare', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -257,6 +259,14 @@ class QSGOpaqueTextureMaterial(QSGMaterial):
       Passed on as the address of its C++ object.
     """
     #  int QSGOpaqueTextureMaterial::compare(const QSGMaterial *other) const
+    if not self._isLike(other, QSGOpaqueTextureMaterial):
+      #  Qt reads it as one: by hand on 2026-12-23 (the ledger's P247).
+      raise TypeException('other', other, QSGOpaqueTextureMaterial)
+    for one in (self, other):
+      if one.texture() is None:
+        infoSpec = """%r has no texture to compare: 'setTexture' gives it
+        one."""
+        raise RuntimeError(' '.join((infoSpec % (one,)).split()))
     ritual = 'ritual_ZNK24QSGOpaqueTextureMaterial7compareEPK11QSGMaterial'
     if self.uglySide.isOurs():
       ritual = (

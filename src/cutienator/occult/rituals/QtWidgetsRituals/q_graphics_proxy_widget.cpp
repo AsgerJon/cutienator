@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qgraphicsproxywidget.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qgraphicsproxywidget.h, Qt 6.12.0. Changes made here are lost, save
+//  the look for a widget in 'inputMethodEvent', written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
@@ -1094,7 +1096,9 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
-    QGraphicsProxyWidget::inputMethodEvent(event);
+    //  Qt reads the widget without a look, as it does in no other event. By
+    //  hand on 2026-12-23 (the ledger's P247).
+    if (widget()) QGraphicsProxyWidget::inputMethodEvent(event);
   }
 #endif  // QT_CONFIG(graphicsview)
 
@@ -1968,7 +1972,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QGraphicsProxyWidget16inputMethodEventEP17QInputMethodEvent(
     QGraphicsProxyWidget *self,
     QInputMethodEvent *event) {
-  self->inputMethodEvent(event);
+  if (self->widget()) self->inputMethodEvent(event);
 }
 
 //  QSizeF QGraphicsProxyWidget::sizeHint(Qt::SizeHint which, const QSizeF
@@ -2312,6 +2316,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN20QGraphicsProxyWidget16inputMethodEventEP17QInputMethodEvent(
     QGraphicsProxyWidget *self,
     QInputMethodEvent *event) {
+  if (!self->widget()) return;
   static_cast<OwnQGraphicsProxyWidget *>(self)->OwnQGraphicsProxyWidget::inputMethodEvent(
       event);
 }

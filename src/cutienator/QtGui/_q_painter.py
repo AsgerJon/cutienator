@@ -7,8 +7,11 @@ QPainter binding of the Qt C++
 #  QtGui/qpainter.h, Qt 6.12.0. Changes made here are lost, save 'begin',
 #  'end', written by hand on 2026-12-12 (the first again on 2026-12-15), and
 #  '__init__', '__doc__', written by hand on 2026-12-15, and '__enter__',
-#  '__exit__', written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__exit__', written by hand on 2026-12-22, and 'drawPixmapFragments',
+#  written by hand on 2026-12-23, and 'fillRect', '_deviceOf', '__init__',
+#  'begin', '__looks_first__', '_lookBeforeHanding', written
+#  by hand on 2026-12-23, and '_noteDevice', 'end', '__exit__', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -710,6 +713,14 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPainter'
 
+  #  A painter is asked before Qt is handed it; see '_lookBeforeHanding'. By
+  #  hand on 2026-12-23 (the ledger's P247).
+  __looks_first__ = True
+  #  Whether it was begun on what has no room to paint on, see
+  #  '_noteDevice', and the painter Qt is handed in its place then.
+  __draws_nothing__: bool = False
+  __stand_in__: Optional[QPainter] = None
+
   #  Qt's '~QPainter()'. C++ cannot copy the class, and nothing of Qt takes
   #  one over, so Python owns the C++ QPainter behind a cute one a program
   #  made, and removes it by this ritual when the cute object goes.
@@ -744,6 +755,69 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK8QPainter6deviceEv')
     from . import QPaintDevice
     return QPaintDevice._cuteAt(address)
+
+  @staticmethod
+  def _deviceOf(pd: QPaintDevice) -> QPaintDevice:
+    """Gives what is to be painted on; for a pixmap of nothing a new one. Qt
+    says of that that nobody can paint on it, and read on where a QBitmap of
+    nothing was shared by two. By hand on 2026-12-23 (the ledger's P247)."""
+    from . import QPixmap
+    if isinstance(pd, QPixmap) and QPixmap.isNull(pd):
+      return QPixmap()
+    return pd
+
+  def _noteDevice(self, pd: QPaintDevice) -> None:
+    """
+    Notes, once this painter was to begin on something, whether that has no
+    room to paint on, so that nothing is what it draws: a QPixmap or QImage
+    of no size, as a row 0 high gives to a delegate that draws into one
+    first, or a file for a QPrinter that cannot be written. A widget outside
+    of its 'paintEvent', and what another painter is at work on, are
+    mistakes of the program and not noted. By hand on 2026-12-23 (the
+    ledger's P247).
+    """
+    self.__stand_in__ = None
+    self.__draws_nothing__ = False
+    if QPainter.isActive(self):
+      return
+    #  1 is what Qt calls a widget: 'QInternal::Widget'.
+    self.__draws_nothing__ = not (pd.paintingActive() or pd.devType() == 1)
+
+  def _lookBeforeHanding(self) -> Optional[QPainter]:
+    """
+    Looks at this painter before a function of Qt is handed it, as
+    'QStyle.drawControl' and 'QTextDocument.drawContents': most read what it
+    paints on, or with, without a look, and the program ended where it is at
+    work on nothing. By hand on 2026-12-23 (the ledger's P247).
+
+    Returns
+    -------
+
+    Optional[QPainter]
+      The painter to hand over in its place where it was begun on what has
+      no room, see '_noteDevice': one that draws nothing. None for itself.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is at work on nothing: it was never begun, or has ended, or was
+      made on a widget outside of its 'paintEvent'.
+    """
+    if QPainter.isActive(self):
+      return None
+    if self.__draws_nothing__:
+      if self.__stand_in__ is None:
+        from . import QImage
+        form = QImage.Format.Format_ARGB32_Premultiplied
+        painter = QPainter(QImage(1, 1, form))
+        painter.setClipRect(0, 0, 0, 0)
+        self.__stand_in__ = painter
+      return self.__stand_in__
+    infoSpec = """This QPainter is at work on nothing, and Qt reads what it
+    paints on: make it on an image or the like, or call its 'begin' first. A
+    widget is painted on in its 'paintEvent' alone."""
+    raise RuntimeError(' '.join(infoSpec.split()))
 
   def isActive(self) -> bool:
     """
@@ -1922,6 +1996,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     if self.isActive():
       self.end()
+    self.__draws_nothing__ = False
+    self.__stand_in__ = None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1956,11 +2032,13 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       'end': it stays Python's own, and the painter holds it until then.
     """
     #  QPainter::QPainter(QPaintDevice *a0)
+    pd = self._deviceOf(pd)
     self._noteCreation(QPainter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN8QPainterC1EP12QPaintDevice',
         self._addressOf(pd, 'QPaintDevice'),
     ))
     self._getUglySide()
+    self._noteDevice(pd)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2003,10 +2081,13 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       'end': it stays Python's own, and the painter holds it until then.
     """
     #  bool QPainter::begin(QPaintDevice *a0)
-    return self.uglySide.call(
+    pd = self._deviceOf(pd)
+    began = self.uglySide.call(
         'ritual_ZN8QPainter5beginEP12QPaintDevice',
         self._lentAddressOf(pd, 'QPaintDevice', self),
     )
+    self._noteDevice(pd)
+    return began
 
   def end(self) -> bool:
     """
@@ -2020,6 +2101,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPainter::end()
     ended = self.uglySide.call('ritual_ZN8QPainter3endEv')
+    self.__draws_nothing__ = False
+    self.__stand_in__ = None
     self._endLending()
     return ended
 
@@ -4085,6 +4168,13 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  void QPainter::drawPixmapFragments(const
     #      QList<QPainter::PixmapFragment> &fragments, const QPixmap &pixmap,
     #      PixmapFragmentHints hints)
+    if not Rituals.callFrom(
+        'QtGui', 'ritual_cute_fragments_fit',
+        self._valueOf(fragments), self._valueOf(pixmap)):
+      infoSpec = """A fragment is a part of the picture, which is %d wide and
+        %d high, and one of these reaches out of it"""
+      info = infoSpec % (pixmap.width(), pixmap.height())
+      raise ValueError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_listed_ZN8QPainter19drawPixmapFragmentsEPKNS_14PixmapFragme'
         'ntEiRK7QPixmap6QFlagsINS_18PixmapFragmentHintEE',
@@ -5427,9 +5517,16 @@ class QPainter(CuteMixin, metaclass=MetaCute):
 
     preset : QGradient.Preset
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'preset' is 'NumPresets', which says how many there are.
     """
     #  void QPainter::fillRect(int x, int y, int w, int h, QGradient::Preset
     #      preset)
+    QGradient._refuseCount(preset)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectEiiiiN9QGradient6PresetE',
         x, y, w, h, preset.value,
@@ -5451,8 +5548,15 @@ class QPainter(CuteMixin, metaclass=MetaCute):
 
     preset : QGradient.Preset
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'preset' is 'NumPresets', which says how many there are.
     """
     #  void QPainter::fillRect(const QRect &r, QGradient::Preset preset)
+    QGradient._refuseCount(preset)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectERK5QRectN9QGradient6PresetE',
         self._valueOf(r), preset.value,
@@ -5475,8 +5579,15 @@ class QPainter(CuteMixin, metaclass=MetaCute):
 
     preset : QGradient.Preset
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'preset' is 'NumPresets', which says how many there are.
     """
     #  void QPainter::fillRect(const QRectF &r, QGradient::Preset preset)
+    QGradient._refuseCount(preset)
     self.uglySide.call(
         'ritual_ZN8QPainter8fillRectERK6QRectFN9QGradient6PresetE',
         self._valueOf(r), preset.value,

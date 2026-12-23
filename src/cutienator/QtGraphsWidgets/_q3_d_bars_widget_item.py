@@ -5,9 +5,8 @@ Q3DBarsWidgetItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphsWidgets/q3dbarswidgetitem.h, Qt 6.12.0. Changes made here are
-#  lost, save '_needWidget', 'setColumnAxis', 'setPrimarySeries',
-#  'setRowAxis', 'setValueAxis', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save 'renderSliceToImage', 'insertSeries', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -444,7 +443,6 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DBarsWidgetItem::setPrimarySeries(QBar3DSeries *series)
-    self._needWidget('setPrimarySeries')
     self.uglySide.call(
         'ritual_ZN17Q3DBarsWidgetItem16setPrimarySeriesEP12QBar3DSeries',
         self._addressOf(series),
@@ -567,7 +565,6 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DBarsWidgetItem::setRowAxis(QCategory3DAxis *axis)
-    self._needWidget('setRowAxis')
     self.uglySide.call(
         'ritual_ZN17Q3DBarsWidgetItem10setRowAxisEP15QCategory3DAxis',
         self._addressOf(axis),
@@ -591,7 +588,6 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DBarsWidgetItem::setColumnAxis(QCategory3DAxis *axis)
-    self._needWidget('setColumnAxis')
     self.uglySide.call(
         'ritual_ZN17Q3DBarsWidgetItem13setColumnAxisEP15QCategory3DAxis',
         self._addressOf(axis),
@@ -614,7 +610,6 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DBarsWidgetItem::setValueAxis(QValue3DAxis *axis)
-    self._needWidget('setValueAxis')
     self.uglySide.call(
         'ritual_ZN17Q3DBarsWidgetItem12setValueAxisEP12QValue3DAxis',
         self._addressOf(axis),
@@ -691,24 +686,6 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def _needWidget(self, name: str) -> None:
-    """
-    Looks whether the graph is in a widget: what draws it is made there, and
-    Qt reads through nothing where a function wants it sooner. Written by
-    hand on 2026-12-23 (the ledger's P246).
-
-    Raises
-    ------
-
-    RuntimeError
-      It is in none yet.
-    """
-    if self.widget() is None:
-      infoSpec = """'%s' needs the widget the graph is shown in: call
-      'setWidget' of this %s first."""
-      info = infoSpec % (name, type(self).__name__)
-      raise RuntimeError(' '.join(info.split()))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -771,8 +748,18 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
 
     series : QBar3DSeries
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, and it is not the one behind the last.
     """
     #  void Q3DBarsWidgetItem::insertSeries(int index, QBar3DSeries *series)
+    count = len(Q3DBarsWidgetItem.seriesList(self))
+    if not 0 <= index <= count:
+      infoSpec = """a graph of %d series has no place %d to put one at"""
+      raise IndexError(infoSpec % (count, index))
     self.uglySide.call(
         'ritual_ZN17Q3DBarsWidgetItem12insertSeriesEiP12QBar3DSeries',
         index, self._addressOf(series),
@@ -837,9 +824,22 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
 
     sliceType : QtGraphs3D.SliceCaptureType
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      The graph has not drawn its series as they are now. Or there is no
+      graph yet: see 'setWidget'.
     """
     #  void Q3DBarsWidgetItem::renderSliceToImage(int requestedIndex,
     #      QtGraphs3D::SliceCaptureType sliceType)
+    if not self.uglySide.call(
+        'ritual_cute_bar_slice_is_there',
+        requestedIndex, sliceType.value):
+      info = """the graph has not drawn what is in its series yet, so there
+      is no slice of it: it does as its widget is on the screen"""
+      raise RuntimeError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_ZN17Q3DBarsWidgetItem18renderSliceToImageEiN10QtGraphs3D16S'
         'liceCaptureTypeE',

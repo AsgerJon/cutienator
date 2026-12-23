@@ -4,7 +4,9 @@ QItemDelegate binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qitemdelegate.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qitemdelegate.h, Qt 6.12.0. Changes made here are lost, save
+#  'setModelData', 'editorEvent', '_refuseOtherIndex', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -633,6 +635,28 @@ class QItemDelegate(QAbstractItemDelegate):
           'Index')
     self.uglySide.call(ritual, self._addressOf(editor), self._valueOf(index))
 
+  @staticmethod
+  def _refuseOtherIndex(
+      model: QAbstractItemModel, index: QModelIndex) -> None:
+    """
+    Refuses a valid index of another model than the one handed over with it,
+    of which Qt asks what is at the index: that of a QTreeWidget and a
+    QFileSystemModel read it without a look. By hand on 2026-12-23 (the
+    ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is one of another model.
+    """
+    if not index.isValid() or index.uglySide.call(
+        'ritual_ZNK11QModelIndex5modelEv') == model.uglySide.getAddress():
+      return
+    infoSpec = """The index is of another model than the one handed over
+    with it, which Qt asks what is there."""
+    raise ValueError(' '.join(infoSpec.split()))
+
   @overload(QWidget, QAbstractItemModel, QModelIndex)
   def setModelData(
       self,
@@ -658,9 +682,16 @@ class QItemDelegate(QAbstractItemDelegate):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model than 'model'.
     """
     #  void QItemDelegate::setModelData(QWidget *editor, QAbstractItemModel
     #      *model, const QModelIndex &index) const
+    self._refuseOtherIndex(model, index)
     ritual = (
         'ritual_ZNK13QItemDelegate12setModelDataEP7QWidgetP18QAbstractItemM'
         'odelRK11QModelIndex')
@@ -1101,19 +1132,12 @@ class QItemDelegate(QAbstractItemDelegate):
     )
 
   @overload(QStyleOptionViewItem, QRect, QRect, QRect, bool)
-  @overload(QStyleOptionViewItem, QRect, QRect, NoneType, bool)
-  @overload(QStyleOptionViewItem, QRect, NoneType, QRect, bool)
-  @overload(QStyleOptionViewItem, QRect, NoneType, NoneType, bool)
-  @overload(QStyleOptionViewItem, NoneType, QRect, QRect, bool)
-  @overload(QStyleOptionViewItem, NoneType, QRect, NoneType, bool)
-  @overload(QStyleOptionViewItem, NoneType, NoneType, QRect, bool)
-  @overload(QStyleOptionViewItem, NoneType, NoneType, NoneType, bool)
   def doLayout(
       self,
       option: QStyleOptionViewItem,
-      checkRect: Optional[QRect],
-      iconRect: Optional[QRect],
-      textRect: Optional[QRect],
+      checkRect: QRect,
+      iconRect: QRect,
+      textRect: QRect,
       hint: bool,
   ) -> None:
     """
@@ -1130,17 +1154,14 @@ class QItemDelegate(QAbstractItemDelegate):
       Passed on as a value: Qt reads the C++ QStyleOptionViewItem, which
       stays Python's own.
 
-    checkRect : Optional[QRect]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    checkRect : QRect
+      Passed on as the address of its C++ object.
 
-    iconRect : Optional[QRect]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    iconRect : QRect
+      Passed on as the address of its C++ object.
 
-    textRect : Optional[QRect]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    textRect : QRect
+      Passed on as the address of its C++ object.
 
     hint : bool
       Passed on as it is.
@@ -1218,10 +1239,25 @@ class QItemDelegate(QAbstractItemDelegate):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    TypeException
+      There is no model.
+
+    ValueError
+      'index' is a valid index of another model than 'model'.
     """
     #  bool QItemDelegate::editorEvent(QEvent *event, QAbstractItemModel
     #      *model, const QStyleOptionViewItem &option, const QModelIndex
     #      &index)
+    if model is None:
+      #  The class this is built on takes None, and does nothing with it.
+      from worktoy.waitaminute import TypeException
+      from ..QtCore import QAbstractItemModel
+      raise TypeException('model', model, QAbstractItemModel)
+    self._refuseOtherIndex(model, index)
     ritual = (
         'ritual_ZN13QItemDelegate11editorEventEP6QEventP18QAbstractItemMode'
         'lRK20QStyleOptionViewItemRK11QModelIndex')

@@ -30,6 +30,7 @@
     "ritual_ZNK15QScxmlTableData9dataNamesEPi": [
       "address", "address", "address"
     ],
-    "ritual_meta_type_QScxmlTableData": ["address"]
+    "ritual_meta_type_QScxmlTableData": ["address"],
+    "ritual_cute_table_count": ["int", "address", "int"]
   }
 }

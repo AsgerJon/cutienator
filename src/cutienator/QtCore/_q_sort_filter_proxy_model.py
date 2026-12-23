@@ -12,7 +12,8 @@ QSortFilterProxyModel binding of the Qt C++
 #  'bindableSortCaseSensitivity', 'bindableSortRole', written by hand on
 #  2026-12-04, and 'setFilterRole', 'setSortRole', written by hand on
 #  2026-12-07, and 'sort', 'insertRows', 'insertColumns', 'removeRows',
-#  'removeColumns', written by hand on 2026-12-18, and kept by hand; see
+#  'removeColumns', written by hand on 2026-12-18, and 'removeRows',
+#  'removeColumns', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -2091,6 +2092,7 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     if not self._partThere(row, count, self._askVirtual('rowCount',
         *inside)):
       return False
+    self._rowsGo()
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2136,6 +2138,7 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     if not self._partThere(column, count, self._askVirtual('columnCount',
         *inside)):
       return False
+    self._rowsGo()
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()

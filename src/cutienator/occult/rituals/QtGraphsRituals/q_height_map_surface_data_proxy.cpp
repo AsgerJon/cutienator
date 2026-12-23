@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphs/qheightmapsurfacedataproxy.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save the constructor of the Cute++ class,
+//  'CuteQHeightMapSurfaceDataProxy', and what it needs, written by hand on
+//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
 #include <QtGraphs/QtGraphs>
@@ -9,6 +11,7 @@
 #include <QtGui/qimage.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <utility>
 
 //  A QHeightMapSurfaceDataProxy that Python can take functions over in. Every QHeightMapSurfaceDataProxy
 //  Python makes is one. Each function below asks the Python
@@ -34,9 +37,25 @@ typedef void (*CuteQHeightMapSurfaceDataProxyCall5)(const void *, const QMetaMet
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQHeightMapSurfaceDataProxyCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  Its timer is held back, or what it hears of its model looked at first;
+//  see cute_model_proxies.cpp.
+struct CuteSought;
+CuteSought *cuteSeekTimer();
+void cuteHoldBack(CuteSought *sought, QHeightMapSurfaceDataProxy *proxy);
+
 class CuteQHeightMapSurfaceDataProxy : public QHeightMapSurfaceDataProxy {
 public:
-  using QHeightMapSurfaceDataProxy::QHeightMapSurfaceDataProxy;
+  template <typename... Given>
+  explicit CuteQHeightMapSurfaceDataProxy(Given &&...given)
+      : CuteQHeightMapSurfaceDataProxy(
+            cuteSeekTimer(), std::forward<Given>(given)...) {}
+
+  template <typename... Given>
+  explicit CuteQHeightMapSurfaceDataProxy(CuteSought *sought, Given &&...given)
+      : QHeightMapSurfaceDataProxy(std::forward<Given>(given)...) {
+    cuteHoldBack(sought, this);
+  }
+
   void *taken[7] = {};
 
   bool take(const char *key, void *call) {

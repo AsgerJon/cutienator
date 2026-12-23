@@ -4,7 +4,9 @@ QWizardPage binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qwizard.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qwizard.h, Qt 6.12.0. Changes made here are lost, save 'pixmap',
+#  'setPixmap', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -74,9 +76,10 @@ class QWizardPage(QWidget):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWizardPage.
   - Qt tells when it has removed the C++ QWizardPage. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -257,8 +260,15 @@ class QWizardPage(QWidget):
 
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'which' is 'NPixmaps', which says how many there are.
     """
     #  QPixmap QWizardPage::pixmap(QWizard::WizardPixmap which) const
+    QWizard._refuseCount(which)
     address = self.uglySide.call(
         'ritual_ZNK11QWizardPage6pixmapEN7QWizard12WizardPixmapE',
         which.value,
@@ -432,9 +442,16 @@ class QWizardPage(QWidget):
     pixmap : QPixmap
       Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'which' is 'NPixmaps', which says how many there are.
     """
     #  void QWizardPage::setPixmap(QWizard::WizardPixmap which, const QPixmap
     #      &pixmap)
+    QWizard._refuseCount(which)
     self.uglySide.call(
         'ritual_ZN11QWizardPage9setPixmapEN7QWizard12WizardPixmapERK7QPixma'
         'p',

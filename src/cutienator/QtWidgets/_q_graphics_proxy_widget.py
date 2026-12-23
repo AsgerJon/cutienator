@@ -5,7 +5,8 @@ QGraphicsProxyWidget binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsproxywidget.h, Qt 6.12.0. Changes made here are lost,
-#  save 'ItemType', written by hand on 2026-12-13 and kept by hand; see
+#  save 'ItemType', written by hand on 2026-12-13, and 'sizeHint', 'paint',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -364,9 +365,16 @@ class QGraphicsProxyWidget(QGraphicsWidget):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'which' is 'NSizeHints', which says how many there are.
     """
     #  QSizeF QGraphicsProxyWidget::sizeHint(Qt::SizeHint which, const QSizeF
     #      &constraint) const
+    self._refuseCount(which)
     if constraint is None:
       from ..QtCore import QSizeF
       constraint = QSizeF()
@@ -522,15 +530,25 @@ class QGraphicsProxyWidget(QGraphicsWidget):
       Passed on as the address of its C++ object.
 
     option : Optional[QStyleOptionGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object. None is refused, as Qt
+      reads it without a look.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    TypeException
+      There is no option.
     """
     #  void QGraphicsProxyWidget::paint(QPainter *painter, const
     #      QStyleOptionGraphicsItem *option, QWidget *widget)
+    if option is None:
+      from worktoy.waitaminute import TypeException
+      from . import QStyleOptionGraphicsItem
+      raise TypeException('option', option, QStyleOptionGraphicsItem)
     ritual = (
         'ritual_ZN20QGraphicsProxyWidget5paintEP8QPainterPK24QStyleOptionGr'
         'aphicsItemP7QWidget')
@@ -1216,6 +1234,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
       object.
     """
     #  void QGraphicsProxyWidget::focusOutEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN20QGraphicsProxyWidget13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = (
@@ -1287,6 +1306,7 @@ class QGraphicsProxyWidget(QGraphicsWidget):
     """
     #  void QGraphicsProxyWidget::resizeEvent(QGraphicsSceneResizeEvent
     #      *event)
+    self._needEvent(event)
     ritual = (
         'ritual_ZN20QGraphicsProxyWidget11resizeEventEP25QGraphicsSceneResi'
         'zeEvent')

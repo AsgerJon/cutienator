@@ -35,10 +35,6 @@ else:
   QJSValue = WAIT['QJSValue']
   QVariant = WAIT['QVariant']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   """
@@ -943,8 +939,7 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QJSValue, QJSEngine)
-  @overload(QJSValue, NoneType)
-  def __init__(self, value: QJSValue, engine: Optional[QJSEngine]) -> None:
+  def __init__(self, value: QJSValue, engine: QJSEngine) -> None:
     """
     Calls Qt's 'QJSManagedValue::QJSManagedValue(QJSValue value, QJSEngine
     *engine)' at once, as C++ does: Qt reads what it is handed as it is now.
@@ -959,10 +954,10 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QJSValue, which stays Python's
       own.
 
-    engine : Optional[QJSEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    engine : QJSEngine
+      Passed on as the address of its C++ object. Qt goes on reading it, so
+      the object made holds it for as long as it lives itself; the program
+      may let go of it.
     """
     #  QJSManagedValue::QJSManagedValue(QJSValue value, QJSEngine *engine)
     self._noteCreation(QJSManagedValue, lambda: Rituals.callFrom(
@@ -972,11 +967,10 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(QJSPrimitiveValue, QJSEngine)
-  @overload(QJSPrimitiveValue, NoneType)
   def __init__(
       self,
       value: QJSPrimitiveValue,
-      engine: Optional[QJSEngine],
+      engine: QJSEngine,
   ) -> None:
     """
     Calls Qt's 'QJSManagedValue::QJSManagedValue(const QJSPrimitiveValue
@@ -993,10 +987,10 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QJSPrimitiveValue, which stays
       Python's own.
 
-    engine : Optional[QJSEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    engine : QJSEngine
+      Passed on as the address of its C++ object. Qt goes on reading it, so
+      the object made holds it for as long as it lives itself; the program
+      may let go of it.
     """
     #  QJSManagedValue::QJSManagedValue(const QJSPrimitiveValue &value,
     #      QJSEngine *engine)
@@ -1008,8 +1002,7 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(QVariant, QJSEngine)
-  @overload(QVariant, NoneType)
-  def __init__(self, variant: QVariant, engine: Optional[QJSEngine]) -> None:
+  def __init__(self, variant: QVariant, engine: QJSEngine) -> None:
     """
     Calls Qt's 'QJSManagedValue::QJSManagedValue(const QVariant &variant,
     QJSEngine *engine)' at once, as C++ does: Qt reads what it is handed as
@@ -1025,10 +1018,10 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QVariant, which stays Python's
       own.
 
-    engine : Optional[QJSEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    engine : QJSEngine
+      Passed on as the address of its C++ object. Qt goes on reading it, so
+      the object made holds it for as long as it lives itself; the program
+      may let go of it.
     """
     #  QJSManagedValue::QJSManagedValue(const QVariant &variant, QJSEngine
     #      *engine)

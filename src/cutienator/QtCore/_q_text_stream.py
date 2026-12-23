@@ -1445,7 +1445,7 @@ class QTextStream(QIODeviceBase):
   @overload(int, QIODeviceBase.OpenMode)
   def __init__(
       self,
-      fileHandle: Optional[int],
+      fileHandle: int,
       openMode: QIODeviceBase.OpenMode = QIODeviceBase.OpenMode.ReadWrite,
   ) -> None:
     """
@@ -1457,15 +1457,16 @@ class QTextStream(QIODeviceBase):
     Parameters
     ----------
 
-    fileHandle : Optional[int]
+    fileHandle : int
       The address of a 'FILE', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+      an int, passed on as it is.
 
     openMode : QIODeviceBase.OpenMode
       Passed on as its number. May be left out, as in Qt: it is then
       QIODeviceBase.OpenMode.ReadWrite.
     """
     #  QTextStream::QTextStream(FILE *fileHandle, OpenMode openMode)
+    fileHandle = self._anAddress(fileHandle, True)
     self._noteCreation(QTextStream, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QTextStreamC1EP8_IO_FILE6QFlagsIN13QIODeviceBase12OpenM'

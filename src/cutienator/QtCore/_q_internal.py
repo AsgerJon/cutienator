@@ -159,7 +159,7 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QInternal16registerCallbackENS_8CallbackEPFbPPvE',
-        cb.value, callback,
+        cb.value, CuteMixin._anAddress(callback),
     )
 
   @staticmethod
@@ -187,7 +187,7 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QInternal18unregisterCallbackENS_8CallbackEPFbPPvE',
-        cb.value, callback,
+        cb.value, CuteMixin._anAddress(callback),
     )
 
   @staticmethod

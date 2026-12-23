@@ -1148,6 +1148,7 @@ class QCalendarWidget(QWidget):
       object.
     """
     #  void QCalendarWidget::resizeEvent(QResizeEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN15QCalendarWidget11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QCalendarWidget11resizeEventEP12QResizeEvent'

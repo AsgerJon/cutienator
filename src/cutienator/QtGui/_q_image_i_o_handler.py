@@ -76,9 +76,10 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     'QImageIOHandler(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QImageIOHandler.
   """
 
@@ -135,11 +136,10 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QSize, QImage.Format, QImage)
-  @overload(QSize, QImage.Format, NoneType)
   def allocateImage(
       size: QSize,
       format: QImage.Format,
-      image: Optional[QImage],
+      image: QImage,
   ) -> bool:
     """
     Calls Qt's 'bool QImageIOHandler::allocateImage(QSize size,
@@ -156,9 +156,8 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     format : QImage.Format
       Passed on as its number.
 
-    image : Optional[QImage]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    image : QImage
+      Passed on as the address of its C++ object.
 
     Raises
     ------
@@ -169,8 +168,7 @@ class QImageIOHandler(CuteMixin, metaclass=MetaCute):
     """
     #  bool QImageIOHandler::allocateImage(QSize size, QImage::Format format,
     #      QImage *image)
-    if image is not None and (
-        image.size() != size or image.format() is not format):
+    if image.size() != size or image.format() is not format:
       image._refusePainted('allocateImage')
     return Rituals.callFrom(
         'QtGui',

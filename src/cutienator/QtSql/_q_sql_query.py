@@ -6,7 +6,8 @@ QSqlQuery binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSql/qsqlquery.h, Qt 6.12.0. Changes made here are lost, save 'seek',
 #  'boundValueName', 'bindValue', written by hand on 2026-12-18 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  hand; see bin/dev_tooling/by_hand.txt. So is, for the ledger's P247:
+#  'execBatch', written by hand on 2026-12-23.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -893,6 +894,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
       BatchExecutionMode.ValuesAsRows.
     """
     #  bool QSqlQuery::execBatch(BatchExecutionMode mode)
+    from . import QSqlResult
+    QSqlResult._needRows(QSqlQuery.boundValues(self))
     return self.uglySide.call(
         'ritual_ZN9QSqlQuery9execBatchENS_18BatchExecutionModeE', mode.value,
     )

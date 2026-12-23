@@ -409,6 +409,7 @@
     "ritual_ZN8QPainter19drawPixmapFragmentsEPKNS_14PixmapFragmentEiRK7QPixmap6QFlagsINS_18PixmapFragmentHintEE": [
       "nothing", "address", "address", "int", "address", "int"
     ],
+    "ritual_cute_fragments_fit": ["bool", "address", "address"],
     "ritual_listed_ZN8QPainter19drawPixmapFragmentsEPKNS_14PixmapFragmentEiRK7QPixmap6QFlagsINS_18PixmapFragmentHintEE": [
       "nothing", "address", "address", "address", "int"
     ],

@@ -9,7 +9,10 @@ QTextTable binding of the Qt C++
 #  2026-12-17, and 'removeRows', 'removeColumns', 'splitCell', 'resize',
 #  'insertRows', 'insertColumns', 'appendRows', 'appendColumns', written by
 #  hand on 2026-12-18, and '__init__', written by hand on 2026-12-22, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'setFormat', 'resize', 'insertRows', 'insertColumns', 'appendRows',
+#  'appendColumns', 'removeRows', 'removeColumns', 'mergeCells', 'splitCell',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -368,8 +371,15 @@ class QTextTable(QTextFrame):
     format : QTextTableFormat
       Passed on as a value: Qt reads the C++ QTextTableFormat, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::setFormat(const QTextTableFormat &format)
+    self._needDocument()
     self.uglySide.call(
         'ritual_ZN10QTextTable9setFormatERK16QTextTableFormat',
         self._valueOf(format),
@@ -455,8 +465,12 @@ class QTextTable(QTextFrame):
 
     MemoryError
       The system has no room for so many cells: C++ would end the program.
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::resize(int rows, int cols)
+    self._needDocument()
     if cols == 0 and QTextTable.columns(self) > 0:
       #  Qt's 'removeColumns' takes the table away with its last column, and
       #  Qt then went on to the rows of the table it had removed.
@@ -494,8 +508,12 @@ class QTextTable(QTextFrame):
 
     MemoryError
       The system has no room for so many cells: C++ would end the program.
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::insertRows(int pos, int num)
+    self._needDocument()
     self._cellsFor(QTextTable.rows(self), num, QTextTable.columns(self), 64,
                    'QTextTable::insertRows')
     self.uglySide.call('ritual_ZN10QTextTable10insertRowsEii', pos, num)
@@ -524,8 +542,12 @@ class QTextTable(QTextFrame):
 
     MemoryError
       The system has no room for so many cells: C++ would end the program.
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::insertColumns(int pos, int num)
+    self._needDocument()
     self._cellsFor(QTextTable.columns(self), num, QTextTable.rows(self), 64,
                    'QTextTable::insertColumns')
     self.uglySide.call('ritual_ZN10QTextTable13insertColumnsEii', pos, num)
@@ -551,8 +573,12 @@ class QTextTable(QTextFrame):
 
     MemoryError
       The system has no room for so many cells: C++ would end the program.
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::appendRows(int count)
+    self._needDocument()
     self._cellsFor(QTextTable.rows(self), count, QTextTable.columns(self),
                    64,
                    'QTextTable::appendRows')
@@ -579,8 +605,12 @@ class QTextTable(QTextFrame):
 
     MemoryError
       The system has no room for so many cells: C++ would end the program.
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::appendColumns(int count)
+    self._needDocument()
     self._cellsFor(QTextTable.columns(self), count, QTextTable.rows(self),
                    64,
                    'QTextTable::appendColumns')
@@ -601,8 +631,15 @@ class QTextTable(QTextFrame):
 
     num : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::removeRows(int pos, int num)
+    self._needDocument()
     rows = QTextTable.rows(self)
     if 0 < num and 0 <= pos < rows and rows - pos < num:
       #  Qt does the same by 'pos + num', which overflows an int where 'num'
@@ -631,8 +668,12 @@ class QTextTable(QTextFrame):
 
     IndexError
       'num' is more than there are columns.
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::removeColumns(int pos, int num)
+    self._needDocument()
     columns = QTextTable.columns(self)
     if 0 < num and 0 <= pos < columns and columns < num:
       #  Qt takes the last 'num' columns where there are not 'num' from
@@ -669,9 +710,16 @@ class QTextTable(QTextFrame):
 
     numCols : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::mergeCells(int row, int col, int numRows, int
     #      numCols)
+    self._needDocument()
     self.uglySide.call(
         'ritual_ZN10QTextTable10mergeCellsEiiii', row, col, numRows, numCols,
     )
@@ -689,8 +737,15 @@ class QTextTable(QTextFrame):
     cursor : QTextCursor
       Passed on as a value: Qt reads the C++ QTextCursor, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::mergeCells(const QTextCursor &cursor)
+    self._needDocument()
     self.uglySide.call(
         'ritual_ZN10QTextTable10mergeCellsERK11QTextCursor',
         self._valueOf(cursor),
@@ -730,8 +785,12 @@ class QTextTable(QTextFrame):
 
     ValueError
       'numRows' or 'numCols' is below 1.
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextTable::splitCell(int row, int col, int numRows, int numCols)
+    self._needDocument()
     if numRows < 1 or numCols < 1:
       #  Qt reads its rows from 'numRows' on without a look.
       infoSpec = "A cell is split into at least 1 row and 1 column."

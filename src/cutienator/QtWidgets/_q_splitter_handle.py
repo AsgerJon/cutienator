@@ -280,8 +280,7 @@ class QSplitterHandle(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(Qt.Orientation, QSplitter)
-  @overload(Qt.Orientation, NoneType)
-  def __init__(self, o: Qt.Orientation, parent: Optional[QSplitter]) -> None:
+  def __init__(self, o: Qt.Orientation, parent: QSplitter) -> None:
     """
     Calls Qt's 'QSplitterHandle::QSplitterHandle(Qt::Orientation o, QSplitter
     *parent)' at once: Qt watches the object from then on.
@@ -295,9 +294,8 @@ class QSplitterHandle(QWidget):
     o : Qt.Orientation
       Passed on as its number.
 
-    parent : Optional[QSplitter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    parent : QSplitter
+      Passed on as the address of its C++ object.
     """
     #  QSplitterHandle::QSplitterHandle(Qt::Orientation o, QSplitter *parent)
     self._noteCreation(QSplitterHandle, lambda: Rituals.callFrom(

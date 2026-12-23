@@ -7,7 +7,8 @@ QStackedLayout binding of the Qt C++
 #  QtWidgets/qstackedlayout.h, Qt 6.12.0. Changes made here are lost, save
 #  'widget', written by hand on 2026-12-17, and 'itemAt', 'takeAt', written
 #  by hand on 2026-12-23, and 'addItem', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -532,8 +533,19 @@ class QStackedLayout(QLayout):
     parentLayout : Optional[QLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      'parentLayout' is a QStackedLayout, which takes no layouts.
     """
     #  QStackedLayout::QStackedLayout(QLayout *parentLayout)
+    if isinstance(parentLayout, QStackedLayout):
+      infoSpec = """A QStackedLayout holds widgets and no layouts: Qt removes
+      a layout handed to one, here before it is made. Put the new layout into
+      a QWidget, and that into 'parentLayout'."""
+      raise ValueError(' '.join(infoSpec.split()))
     self._noteCreation(QStackedLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QStackedLayoutC1EP7QLayout',
         self._addressOf(parentLayout),

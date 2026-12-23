@@ -5,7 +5,9 @@ QIcon binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qicon.h,
 #  Qt 6.12.0. Changes made here are lost, save 'data_ptr', '__doc__', written
-#  by hand on 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-12, and '_refuseCount', 'fromTheme', 'hasThemeIcon',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -282,6 +284,24 @@ class QIcon(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  def _refuseCount(icon: ThemeIcon) -> None:
+    """
+    Refuses 'NThemeIcons', which is no icon but says how many there are: Qt
+    reads the name at that place without a look, past the last one. By hand
+    on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is that.
+    """
+    if icon.value == QIcon.ThemeIcon.NThemeIcons.value:
+      infoSpec = """'NThemeIcons' is no icon: it says how many there
+      are, and Qt would read past the last one."""
+      raise ValueError(' '.join(infoSpec.split()))
+
+  @staticmethod
   @overload(str)
   def fromTheme(name: str) -> QIcon:
     """
@@ -357,8 +377,15 @@ class QIcon(CuteMixin, metaclass=MetaCute):
 
     QIcon
       A new cute QIcon around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'icon' is 'NThemeIcons', which says how many there are.
     """
     #  QIcon QIcon::fromTheme(ThemeIcon icon)
+    QIcon._refuseCount(icon)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN5QIcon9fromThemeENS_9ThemeIconE', icon.value,
     )
@@ -387,8 +414,15 @@ class QIcon(CuteMixin, metaclass=MetaCute):
 
     QIcon
       A new cute QIcon around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'icon' is 'NThemeIcons', which says how many there are.
     """
     #  QIcon QIcon::fromTheme(ThemeIcon icon, const QIcon &fallback)
+    QIcon._refuseCount(icon)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN5QIcon9fromThemeENS_9ThemeIconERKS_',
         icon.value, CuteMixin._valueOf(fallback),
@@ -427,8 +461,15 @@ class QIcon(CuteMixin, metaclass=MetaCute):
 
     icon : ThemeIcon
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'icon' is 'NThemeIcons', which says how many there are.
     """
     #  bool QIcon::hasThemeIcon(ThemeIcon icon)
+    QIcon._refuseCount(icon)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN5QIcon12hasThemeIconENS_9ThemeIconE', icon.value,
     )
@@ -1194,8 +1235,7 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QIconEngine)
-  @overload(NoneType)
-  def __init__(self, engine: Optional[QIconEngine]) -> None:
+  def __init__(self, engine: QIconEngine) -> None:
     """
     Calls Qt's 'QIcon::QIcon(QIconEngine *engine)' at once, as C++ does: Qt
     reads what it is handed as it is now.
@@ -1205,9 +1245,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    engine : Optional[QIconEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    engine : QIconEngine
+      Passed on as the address of its C++ object.
     """
     #  QIcon::QIcon(QIconEngine *engine)
     self._noteCreation(QIcon, lambda: Rituals.callFrom(

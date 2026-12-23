@@ -14,7 +14,7 @@
     ],
     "ritual_cute_text_input_v3_new": ["address", "address", "address"],
     "ritual_cute_text_input_v3_add": [
-      "nothing", "address", "address", "unsigned int", "int"
+      "bool", "address", "address", "unsigned int", "int"
     ],
     "ritual_cute_text_input_v3_focus": ["address", "address"],
     "ritual_cute_text_input_v3_input_method_query": [

@@ -4,9 +4,10 @@ QProtobufMessage binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are lost,
-#  save 'constructByName', written by hand on 2026-12-06 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are lost, save
+#  'constructByName', written by hand on 2026-12-06, and '_needFields',
+#  'serialize', 'deserialize', 'swap' and '__init__', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -31,10 +32,6 @@ else:
   QByteArrayView = WAIT['QByteArrayView']
   QMetaObject = WAIT['QMetaObject']
   QVariant = WAIT['QVariant']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QProtobufMessage(CuteMixin, metaclass=MetaCute):
@@ -82,9 +79,10 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     'QProtobufMessage(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QProtobufMessage back gives a copy the ritual made
     for Python, in a new cute QProtobufMessage.
   - 'constructByName' is written by hand: Qt's std::unique_ptr of the
@@ -198,11 +196,30 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
+  def _needFields(self) -> None:
+    """
+    Refuses a message that Qt knows no fields of, whose description a
+    serializer reads without a look. Written by hand on 2026-12-23 (the
+    ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      It was made with none, or with none that can be read: the classes that
+      'qtprotobufgen' writes have one.
+    """
+    if not Rituals.callFrom(
+        'QtProtobuf', 'ritual_cute_protobuf_has_fields',
+        CuteMixin._valueOf(self, 'QProtobufMessage')):
+      infoSpec = """%r has no description of its fields: messages are of the
+      classes that Qt's 'qtprotobufgen' writes."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
   @overload(QAbstractProtobufSerializer)
-  @overload(NoneType)
   def serialize(
       self,
-      serializer: Optional[QAbstractProtobufSerializer],
+      serializer: QAbstractProtobufSerializer,
   ) -> QByteArray:
     """
     Calls Qt's 'QByteArray
@@ -214,9 +231,8 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    serializer : Optional[QAbstractProtobufSerializer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    serializer : QAbstractProtobufSerializer
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -224,6 +240,7 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
+    self._needFields()
     #  QByteArray QProtobufMessage::serialize(QAbstractProtobufSerializer
     #      *serializer) const
     address = self.uglySide.call(
@@ -364,8 +381,21 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
 
     other : QProtobufMessage
       Passed on as a value: Qt reads the C++ QProtobufMessage, which stays
-      Python's own.
+      Python's own. The copy is of the class that 'other' is of, with the
+      fields of it.
+
+    Raises
+    ------
+
+    RuntimeError
+      'other' is of a class that Qt cannot copy.
     """
+    if not Rituals.callFrom(
+        'QtProtobuf', 'ritual_cute_protobuf_can_copy',
+        CuteMixin._valueOf(other, 'QProtobufMessage')):
+      infoSpec = """%r is of a class that Qt has no way to copy: messages are
+      of the classes that Qt's 'qtprotobufgen' writes."""
+      raise RuntimeError(' '.join((infoSpec % (other,)).split()))
     #  QProtobufMessage::QProtobufMessage(const QProtobufMessage &other)
     self._noteCreation(QProtobufMessage, lambda: Rituals.callFrom(
         'QtProtobuf', 'ritual_ZN16QProtobufMessageC1ERKS_',
@@ -394,10 +424,9 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstractProtobufSerializer, QByteArrayView)
-  @overload(NoneType, QByteArrayView)
   def deserialize(
       self,
-      serializer: Optional[QAbstractProtobufSerializer],
+      serializer: QAbstractProtobufSerializer,
       data: QByteArrayView,
   ) -> bool:
     """
@@ -410,14 +439,14 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    serializer : Optional[QAbstractProtobufSerializer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    serializer : QAbstractProtobufSerializer
+      Passed on as the address of its C++ object.
 
     data : QByteArrayView
       Passed on as a value: Qt reads the C++ QByteArrayView, which stays
       Python's own.
     """
+    self._needFields()
     #  bool QProtobufMessage::deserialize(QAbstractProtobufSerializer
     #      *serializer, QByteArrayView data)
     return self.uglySide.call(
@@ -439,7 +468,21 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     other : QProtobufMessage
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
+
+    Raises
+    ------
+
+    TypeError
+      'other' is of another class of message: each would then be read as
+      what it is not.
     """
+    if not Rituals.callFrom(
+        'QtProtobuf', 'ritual_cute_protobuf_same_class',
+        CuteMixin._valueOf(self, 'QProtobufMessage'),
+        CuteMixin._valueOf(other, 'QProtobufMessage')):
+      info = """Two messages are swapped only where both are of the same
+      class of message"""
+      raise TypeError(' '.join(info.split()))
     #  void QProtobufMessage::swap(QProtobufMessage &other)
     self.uglySide.call(
         'ritual_ZN16QProtobufMessage4swapERS_', self._valueOf(other),

@@ -1576,7 +1576,8 @@ class QCustom3DVolume(QCustom3DItem):
     """
     #  void QCustom3DVolume::textureDataChanged(QList<uchar> *data)
     self.uglySide.call(
-        'ritual_ZN15QCustom3DVolume18textureDataChangedEP5QListIhE', data,
+        'ritual_ZN15QCustom3DVolume18textureDataChangedEP5QListIhE',
+        self._anAddress(data),
     )
 
   @overload(QImage.Format)

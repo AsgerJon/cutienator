@@ -1,5 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtXml/qdom.h,
-//  Qt 6.12.0. Changes made here are lost.
+//  Qt 6.12.0. Edited by hand on 2026-12-23 (the ledger's P247):
+//  'ownerElement'. Kept as it is when the generator runs again.
 #include <QtXml/qtxmlglobal.h>
 #if QT_CONFIG(dom)
 #if QT_CONFIG(dom)
@@ -39,6 +40,9 @@ bool ritual_ZNK8QDomAttr9specifiedEv(const QDomAttr *self) {
 //  QDomElement QDomAttr::ownerElement() const
 extern "C" Q_DECL_EXPORT
 QDomElement *ritual_ZNK8QDomAttr12ownerElementEv(const QDomAttr *self) {
+  //  By hand on 2026-12-23 (the ledger's P247): one of no element, as
+  //  'createAttribute' gives. Qt reads through its parent without a look.
+  if (self->parentNode().isNull()) return new QDomElement();
   return new QDomElement(self->ownerElement());
 }
 

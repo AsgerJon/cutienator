@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/qqmlcomponent.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-23 (the ledger's P247): the destructor of the
+//  Cute++ class, which drops what it loads from a module, and the three
+//  rituals that note it; see bin/dev_tooling/by_hand.txt.
 #include <QtQml/QtQml>
 #include <QtQml/qqmlcomponent.h>
 #include <QtCore/qstring.h>
@@ -46,6 +49,16 @@ class CuteQQmlComponent : public QQmlComponent {
 public:
   using QQmlComponent::QQmlComponent;
   void *taken[10] = {};
+
+  //  Written by hand on 2026-12-23 (the ledger's P247). A component that
+  //  goes while it loads from a module is told of the end of that later, on
+  //  freed memory: Qt's destructor takes back what 'loadUrl' began alone.
+  //  'loadUrl' of no URL drops what is on its way, and tells nobody.
+  bool fromModule = false;
+  ~CuteQQmlComponent() override {
+    if (fromModule && isLoading() && engine())
+      loadUrl(QUrl());
+  }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN13QQmlComponent6createEP11QQmlContext")) {
@@ -376,11 +389,13 @@ QQmlComponent *ritual_ZN13QQmlComponentC1EP10QQmlEngine14QAnyStringViewS2_P7QObj
     const QString *uri,
     const QString *typeName,
     QObject *parent) {
-  return new CuteQQmlComponent(
+  CuteQQmlComponent *made = new CuteQQmlComponent(
       engine,
       QAnyStringView(*uri),
       QAnyStringView(*typeName),
       parent);
+  made->fromModule = true;
+  return made;
 }
 
 //  QQmlComponent::QQmlComponent(QQmlEngine *engine, QAnyStringView uri,
@@ -392,12 +407,14 @@ QQmlComponent *ritual_ZN13QQmlComponentC1EP10QQmlEngine14QAnyStringViewS2_NS_15C
     const QString *typeName,
     QQmlComponent::CompilationMode mode,
     QObject *parent) {
-  return new CuteQQmlComponent(
+  CuteQQmlComponent *made = new CuteQQmlComponent(
       engine,
       QAnyStringView(*uri),
       QAnyStringView(*typeName),
       mode,
       parent);
+  made->fromModule = true;
+  return made;
 }
 
 //  QQmlComponent::~QQmlComponent()
@@ -560,6 +577,8 @@ void ritual_ZN13QQmlComponent14loadFromModuleE14QAnyStringViewS0_NS_15Compilatio
     const QString *uri,
     const QString *typeName,
     QQmlComponent::CompilationMode mode) {
+  if (CuteQQmlComponent *own = dynamic_cast<CuteQQmlComponent *>(self))
+    own->fromModule = true;
   self->loadFromModule(
       QAnyStringView(*uri),
       QAnyStringView(*typeName),

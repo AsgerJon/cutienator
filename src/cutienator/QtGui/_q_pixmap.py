@@ -9,7 +9,8 @@ QPixmap binding of the Qt C++
 #  '__init__', 'paintEngine' and 'data_ptr', written by hand on 2026-12-15,
 #  and 'save', written by hand on 2026-12-15, and 'load', 'loadFromData',
 #  'convertFromImage', 'swap', 'fromImageInPlace', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'detach', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1652,6 +1653,10 @@ class QPixmap(QPaintDevice):
     Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#detach
     """
     #  void QPixmap::detach()
+    if QPixmap.isNull(self):
+      #  There is nothing to have alone, and Qt reads it where a QBitmap of
+      #  nothing is shared. By hand on 2026-12-23 (the ledger's P247).
+      return
     self.uglySide.call('ritual_ZN7QPixmap6detachEv')
 
   @staticmethod

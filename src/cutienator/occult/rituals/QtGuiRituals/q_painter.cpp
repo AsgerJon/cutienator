@@ -1397,6 +1397,26 @@ void ritual_ZN8QPainter19drawPixmapFragmentsEPKNS_14PixmapFragmentEiRK7QPixmap6Q
       QFlags<QPainter::PixmapFragmentHint>::fromInt(hints));
 }
 
+//  Whether each fragment is a part of the picture. Qt says so in a build for
+//  debugging alone, and else reads outside of the picture (by hand on
+//  2026-12-23, the ledger's P247). A picture of 100 cut in 6 parts has the
+//  last one end a tiny bit past the edge, by the rounding of the numbers.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_fragments_fit(
+    const QList<QPainter::PixmapFragment> *fragments,
+    const QPixmap *pixmap) {
+  if (pixmap->isNull()) return true;
+  constexpr qreal room = 0.001;
+  for (const QPainter::PixmapFragment &each : *fragments) {
+    const bool isIn = each.sourceLeft >= -room && each.sourceTop >= -room &&
+        each.width >= 0 && each.height >= 0 &&
+        each.sourceLeft + each.width <= pixmap->width() + room &&
+        each.sourceTop + each.height <= pixmap->height() + room;
+    if (!isIn) return false;
+  }
+  return true;
+}
+
 //  void QPainter::drawPixmapFragments(const QList<QPainter::PixmapFragment>
 //      &fragments, const QPixmap &pixmap, PixmapFragmentHints hints)
 extern "C" Q_DECL_EXPORT

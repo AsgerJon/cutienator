@@ -323,12 +323,13 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
       raise ValueError(
           "Qt's 'QWaylandQtTextInputMethod::add' reads the client at once "
           "and takes no address 0 in the place of 'client'.")
-    self.uglySide.call(
+    self._waylandWholeNumber('id', id, 0, 2 ** 32 - 1)
+    self._waylandWholeNumber('version', version, -2 ** 31, 2 ** 31 - 1)
+    from . import QWaylandObject
+    QWaylandObject._needBound(self.uglySide.call(
         'ritual_cute_qt_text_input_method_add',
-        address,
-        self._waylandWholeNumber('id', id, 0, 2 ** 32 - 1),
-        self._waylandWholeNumber('version', version, -2 ** 31, 2 ** 31 - 1),
-    )
+        self._anAddress(address, True), id, version,
+    ), id)
 
   def focusedSurface(self) -> Optional[QWaylandSurface]:
     """

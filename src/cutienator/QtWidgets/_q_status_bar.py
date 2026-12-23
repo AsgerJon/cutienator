@@ -515,6 +515,7 @@ class QStatusBar(QWidget):
       object.
     """
     #  void QStatusBar::paintEvent(QPaintEvent *a0)
+    self._needEvent(event)
     ritual = 'ritual_ZN10QStatusBar10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QStatusBar10paintEventEP11QPaintEvent'

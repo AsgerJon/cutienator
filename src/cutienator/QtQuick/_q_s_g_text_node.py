@@ -9,20 +9,23 @@ QSGTextNode binding of the Qt C++
 #  'doAddTextDocument', written by hand on 2026-12-12 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
 #  '__virtual_left_out__', which held 'doAddTextLayout' and
-#  'doAddTextDocument', now among the virtual functions.
+#  'doAddTextDocument', now among the virtual functions. So are, for the
+#  ledger's P247: '_needText', 'addTextLayout' and 'addTextDocument', written
+#  by hand on 2026-12-23.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import AbstractCute, CuteNum, WAIT
 from ..occult import Rituals
 from . import QSGTexture, QSGTransformNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QPointF, QRectF
   from ..QtGui import QColor, QTextDocument, QTextLayout
@@ -1100,6 +1103,22 @@ class QSGTextNode(QSGTransformNode):
       raise NotImplementedError(' '.join(info.split()))
     self.uglySide.call('ritual_ZN11QSGTextNode5clearEv')
 
+  def _needText(self, name: str, text: Any, kind: str) -> None:
+    """
+    Refuses None for a text where a node Qt made reads it without a look. One
+    of a class of the program takes what that class makes of it. Written by
+    hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    TypeException
+      It is None.
+    """
+    if text is None and not self.uglySide.isOurs():
+      from .. import QtGui
+      raise TypeException(name, text, getattr(QtGui, kind))
+
   @overload(QPointF, QTextLayout)
   @overload(QPointF, NoneType)
   @overload(QPointF, QTextLayout, int)
@@ -1152,6 +1171,7 @@ class QSGTextNode(QSGTransformNode):
     #  void QSGTextNode::addTextLayout(QPointF position, QTextLayout *layout,
     #      int selectionStart, int selectionCount, int lineStart, int
     #      lineCount)
+    self._needText('layout', layout, 'QTextLayout')
     self.uglySide.call(
         'ritual_ZN11QSGTextNode13addTextLayoutE7QPointFP11QTextLayoutiiii',
         self._valueOf(position), self._addressOf(layout), selectionStart,
@@ -1196,6 +1216,7 @@ class QSGTextNode(QSGTransformNode):
     """
     #  void QSGTextNode::addTextDocument(QPointF position, QTextDocument
     #      *document, int selectionStart, int selectionCount)
+    self._needText('document', document, 'QTextDocument')
     self.uglySide.call(
         'ritual_ZN11QSGTextNode15addTextDocumentE7QPointFP13QTextDocumentii',
         self._valueOf(position), self._addressOf(document), selectionStart,

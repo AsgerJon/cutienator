@@ -2,7 +2,10 @@
 //  QtCore/qrangemodel.h, Qt 6.12.0. Edited by hand on 2026-12-14: added by
 //  hand, the 16 rituals 'ritual_cute_range_model_of_<name>', for the
 //  constructor of QRangeModel, a function template over the type of the
-//  range. Kept as it is when the generator runs again.
+//  range; and on 2026-12-23: the places looked at in the rituals of
+//  'insertRows', 'removeRows', 'insertColumns', 'removeColumns' and
+//  'moveColumns' and, by 'cuteHasPlace', in 'dropMimeData', and an index of
+//  nothing in 'match'. Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(rangemodel)
 #include <QtCore/qrangemodel.h>
@@ -126,6 +129,17 @@ typedef void (*CuteQRangeModelCall30)(const void *, const QMetaMethod *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQRangeModelCall31)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  By hand (the ledger's P247): whether data can be dropped at a place. Qt
+//  puts in rows wherever it is told, past the end too. -1 is the end.
+static bool cuteHasPlace(
+    const QRangeModel *self,
+    int row,
+    int column,
+    const QModelIndex &parent) {
+  return row >= -1 && row <= self->QRangeModel::rowCount(parent) &&
+      column >= -1 && column <= self->QRangeModel::columnCount(parent);
+}
+
 class CuteQRangeModel : public QRangeModel {
 public:
   using QRangeModel::QRangeModel;
@@ -535,6 +549,7 @@ public:
       bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
+    if (!cuteHasPlace(this, row, column, parent)) return false;
     return QRangeModel::dropMimeData(data, action, row, column, parent);
   }
 #endif  // QT_CONFIG(itemmodel)
@@ -582,6 +597,10 @@ public:
       const QList<QModelIndex> * cuteGiven = cuteCall(this, &start, role, &value, hits, static_cast<int>(flags.toInt()), &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    //  From an index of nothing Qt reads the row before the first, as a
+    //  QComboBox asks an empty model; its other models find nothing. By hand
+    //  on 2026-12-23 (the ledger's P247), and in the two rituals.
+    if (!start.isValid()) return {};
     return QRangeModel::match(start, role, value, hits, flags);
   }
 #endif  // QT_CONFIG(itemmodel)
@@ -1004,6 +1023,8 @@ bool ritual_ZN11QRangeModel13insertColumnsEiiRK11QModelIndex(
     int column,
     int count,
     const QModelIndex *parent) {
+  if (count < 1 || column < 0 || column > self->columnCount(*parent))
+    return false;
   return self->insertColumns(column, count, *parent);
 }
 
@@ -1015,6 +1036,7 @@ bool ritual_ZN11QRangeModel13removeColumnsEiiRK11QModelIndex(
     int column,
     int count,
     const QModelIndex *parent) {
+  if (count < 1) return false;
   return self->removeColumns(column, count, *parent);
 }
 
@@ -1029,6 +1051,9 @@ bool ritual_ZN11QRangeModel11moveColumnsERK11QModelIndexiiS2_i(
     int count,
     const QModelIndex *destParent,
     int destColumn) {
+  const int most = self->columnCount(*sourceParent);
+  if (count < 1 || sourceColumn < 0 || count > most - sourceColumn ||
+      destColumn < 0 || destColumn > most) return false;
   return self->moveColumns(
       *sourceParent,
       sourceColumn,
@@ -1045,6 +1070,7 @@ bool ritual_ZN11QRangeModel10insertRowsEiiRK11QModelIndex(
     int row,
     int count,
     const QModelIndex *parent) {
+  if (count < 1 || row < 0 || row > self->rowCount(*parent)) return false;
   return self->insertRows(row, count, *parent);
 }
 
@@ -1056,6 +1082,7 @@ bool ritual_ZN11QRangeModel10removeRowsEiiRK11QModelIndex(
     int row,
     int count,
     const QModelIndex *parent) {
+  if (count < 1) return false;
   return self->removeRows(row, count, *parent);
 }
 
@@ -1181,6 +1208,7 @@ QList<QModelIndex> *ritual_ZNK11QRangeModel5matchERK11QModelIndexiRK8QVarianti6Q
     const QVariant *value,
     int hits,
     int flags) {
+  if (!start->isValid()) return new QList<QModelIndex>();
   return new QList<QModelIndex>(
       self->match(
           *start,
@@ -1536,6 +1564,7 @@ bool ritual_own_ZN11QRangeModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK1
     int row,
     int column,
     const QModelIndex *parent) {
+  if (!cuteHasPlace(self, row, column, *parent)) return false;
   return self->QRangeModel::dropMimeData(data, action, row, column, *parent);
 }
 
@@ -1564,6 +1593,7 @@ QList<QModelIndex> *ritual_own_ZNK11QRangeModel5matchERK11QModelIndexiRK8QVarian
     const QVariant *value,
     int hits,
     int flags) {
+  if (!start->isValid()) return new QList<QModelIndex>();
   return new QList<QModelIndex>(
       self->QRangeModel::match(
           *start,
@@ -1789,6 +1819,16 @@ QRangeModel *ritual_cute_range_model_of_QList_QVariant(
     const QList<QList<QVariant>> *range,
     QObject *parent) {
   return new CuteQRangeModel(QList<QList<QVariant>>(*range), parent);
+}
+
+//  Written by hand on 2026-12-23 (the ledger's P247), for
+//  QRangeModel._ownIndex: whether an index is one of this model, or of none.
+//  Qt reads the range at its place without a look.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_range_has_index(
+    const QRangeModel *self,
+    const QModelIndex *index) {
+  return !index->isValid() || index->model() == self;
 }
 
 #endif  // QT_CONFIG(rangemodel)

@@ -13,8 +13,9 @@ QQuickItem binding of the Qt C++
 #  and 'UpdatePaintNodeData.transformNode', '_handPaintNode',
 #  'updatePaintNode', written by hand on 2026-12-22, and
 #  'UpdatePaintNodeData._cuteEndCall', written by hand on 2026-12-22, and
-#  'UpdatePaintNodeData.__init__', written by hand on 2026-12-22, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'UpdatePaintNodeData.__init__', written by hand on 2026-12-22, and
+#  'grabTouchPoints', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3572,6 +3573,11 @@ class QQuickItem(QObject, QQmlParserStatus):
       an element does not fit.
     """
     #  void QQuickItem::grabTouchPoints(const QList<int> &ids)
+    if QQuickItem.window(self) is None:
+      #  Qt does nothing then in 'grabMouse' and in 'ungrabTouchPoints', and
+      #  reads through nothing here: by hand on 2026-12-23 (the ledger's
+      #  P247).
+      return
     self.uglySide.call(
         'ritual_ZN10QQuickItem15grabTouchPointsERK5QListIiE',
         self._valueOf(ids),

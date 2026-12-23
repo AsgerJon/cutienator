@@ -1710,6 +1710,7 @@ class QMenu(QWidget):
       object.
     """
     #  void QMenu::paintEvent(QPaintEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN5QMenu10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN5QMenu10paintEventEP11QPaintEvent'

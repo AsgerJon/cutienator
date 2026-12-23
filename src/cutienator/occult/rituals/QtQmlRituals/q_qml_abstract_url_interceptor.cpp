@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/qqmlabstracturlinterceptor.h, Qt 6.12.0. Changes made here are
 //  lost.
+//  Edited by hand on 2026-12-23 (the ledger's P247): 'intercept' of the
+//  Cute++ class gives the URL as it came where Python gives none; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtQml/QtQml>
 #include <QtQml/qqmlabstracturlinterceptor.h>
 #include <QtCore/qurl.h>
@@ -36,7 +39,10 @@ public:
       const QUrl * cuteGiven = cuteCall(this, &path, static_cast<int>(type), &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return QUrl();
+    //  By hand on 2026-12-23 (the ledger's P247): the URL as it came, where
+    //  the function of Python failed, or its object is gone. Qt waits
+    //  without an end for what it was to load from no URL at all.
+    return path;
   }
 };
 

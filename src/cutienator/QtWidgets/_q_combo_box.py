@@ -5,8 +5,9 @@ QComboBox binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qcombobox.h, Qt 6.12.0. Changes made here are lost, save
-#  'findData', 'currentData', 'itemData', written by hand on 2026-12-07 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'findData', 'currentData', 'itemData', written by hand on 2026-12-07, and
+#  'setRootModelIndex', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1351,8 +1352,22 @@ class QComboBox(QWidget):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  void QComboBox::setRootModelIndex(const QModelIndex &index)
+    if index.isValid() and self.uglySide.call(
+        'ritual_ZNK9QComboBox5modelEv') != index.uglySide.call(
+            'ritual_ZNK11QModelIndex5modelEv'):
+      #  By hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """The root is a row of 'model()', which this %s asks for
+      its children, and an index of another model was given: ask 'model()'
+      for one."""
+      raise ValueError(' '.join((infoSpec % type(self).__name__).split()))
     self.uglySide.call(
         'ritual_ZN9QComboBox17setRootModelIndexERK11QModelIndex',
         self._valueOf(index),
@@ -2011,6 +2026,7 @@ class QComboBox(QWidget):
       object.
     """
     #  void QComboBox::focusInEvent(QFocusEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QComboBox12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QComboBox12focusInEventEP11QFocusEvent'
@@ -2032,6 +2048,7 @@ class QComboBox(QWidget):
       object.
     """
     #  void QComboBox::focusOutEvent(QFocusEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QComboBox13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QComboBox13focusOutEventEP11QFocusEvent'

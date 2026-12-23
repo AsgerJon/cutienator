@@ -4,7 +4,10 @@ QNetworkProxy binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qnetworkproxy.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qnetworkproxy.h, Qt 6.12.0. Changes made here are lost, save
+#  '_takesHeaders', 'headers', 'header', 'hasRawHeader', 'rawHeaderList' and
+#  'rawHeader', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -306,6 +309,18 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     #  quint16 QNetworkProxy::port() const
     return self.uglySide.call('ritual_ZNK13QNetworkProxy4portEv')
 
+  def _takesHeaders(self) -> bool:
+    """
+    Says whether this is a proxy with headers, an HttpProxy or an
+    HttpCachingProxy. Any other has none, and Qt answers so; but it asks one
+    just made for its type through nothing, where 'type()' looks first.
+    Written by hand on 2026-12-23 (the ledger's P247).
+    """
+    #  QNetworkProxy::ProxyType QNetworkProxy::type() const
+    return QNetworkProxy.type(self) in (
+        QNetworkProxy.ProxyType.HttpProxy,
+        QNetworkProxy.ProxyType.HttpCachingProxy)
+
   def headers(self) -> QHttpHeaders:
     """
     Calls Qt's 'QHttpHeaders QNetworkProxy::headers() const'.
@@ -319,8 +334,10 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
       A new cute QHttpHeaders around the copy Qt gave back. Python owns it.
     """
     #  QHttpHeaders QNetworkProxy::headers() const
-    address = self.uglySide.call('ritual_ZNK13QNetworkProxy7headersEv')
     from . import QHttpHeaders
+    if not self._takesHeaders():
+      return QHttpHeaders()
+    address = self.uglySide.call('ritual_ZNK13QNetworkProxy7headersEv')
     return QHttpHeaders._cuteOwning(address)
 
   @overload(QNetworkRequest.KnownHeaders)
@@ -345,11 +362,13 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant QNetworkProxy::header(QNetworkRequest::KnownHeaders header)
     #      const
+    from ..QtCore import QVariant
+    if not self._takesHeaders():
+      return QVariant()
     address = self.uglySide.call(
         'ritual_ZNK13QNetworkProxy6headerEN15QNetworkRequest12KnownHeadersE',
         header.value,
     )
-    from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
   @overload(QByteArray)
@@ -368,7 +387,7 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QNetworkProxy::hasRawHeader(const QByteArray &headerName) const
-    return self.uglySide.call(
+    return self._takesHeaders() and self.uglySide.call(
         'ritual_ZNK13QNetworkProxy12hasRawHeaderERK10QByteArray',
         self._valueOf(headerName),
     )
@@ -386,10 +405,12 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QNetworkProxy::rawHeaderList() const
+    from ..QtCore import QByteArray
+    if not self._takesHeaders():
+      return QList[QByteArray]()
     address = self.uglySide.call(
         'ritual_ZNK13QNetworkProxy13rawHeaderListEv',
     )
-    from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
   @overload(QByteArray)
@@ -415,11 +436,13 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QNetworkProxy::rawHeader(const QByteArray &headerName)
     #      const
+    from ..QtCore import QByteArray
+    if not self._takesHeaders():
+      return QByteArray()
     address = self.uglySide.call(
         'ritual_ZNK13QNetworkProxy9rawHeaderERK10QByteArray',
         self._valueOf(headerName),
     )
-    from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

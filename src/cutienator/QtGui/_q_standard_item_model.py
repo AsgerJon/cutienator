@@ -12,7 +12,10 @@ QStandardItemModel binding of the Qt C++
 #  'setItem', written by hand on 2026-12-18, and 'takeItem', 'takeRow',
 #  'takeColumn', 'takeHorizontalHeaderItem', 'takeVerticalHeaderItem',
 #  'appendRow', 'insertRow', 'appendColumn', 'insertColumn', written by hand
-#  on 2026-12-23, and 'mimeData', written by hand on 2026-12-23, and kept by
+#  on 2026-12-23, and 'mimeData', written by hand on 2026-12-23, and 'clear',
+#  'setRowCount', 'setColumnCount', 'removeRows', 'removeColumns',
+#  'takeItem', 'takeRow', 'takeColumn', 'setItem', written by hand on
+#  2026-12-23, and '_cellGoes', written by hand on 2026-12-23, and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1129,6 +1132,7 @@ class QStandardItemModel(QAbstractItemModel):
                    'QStandardItemModel::setItem')
     self._cellsFor(columns, column + 1 - columns, max(rows, row + 1), 8,
                    'QStandardItemModel::setItem')
+    self._cellGoes(row, column)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel7setItemEiiP13QStandardItem',
         row, column, self._addressOf(item),
@@ -1169,6 +1173,7 @@ class QStandardItemModel(QAbstractItemModel):
                    'QStandardItemModel::setItem')
     self._cellsFor(columns, 1 - columns, max(rows, row + 1), 8,
                    'QStandardItemModel::setItem')
+    self._cellGoes(row, 0)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel7setItemEiP13QStandardItem',
         row, self._addressOf(item),
@@ -1314,6 +1319,18 @@ class QStandardItemModel(QAbstractItemModel):
         self._valueOf(labels),
     )
 
+  def _cellGoes(self, row: int, column: int) -> None:
+    """
+    As '_rowsGo', where one item goes and its row stays: the views have
+    places inside of it only where it has children. Written by hand on
+    2026-12-23 (the ledger's P248).
+    """
+    from . import QStandardItem
+    if QStandardItemModel.signalsBlocked(self):
+      item = QStandardItemModel.item(self, row, column)
+      if item is not None and QStandardItem.hasChildren(item):
+        self._rowsGo()
+
   @overload(int)
   def setRowCount(self, rows: int) -> None:
     """
@@ -1342,6 +1359,8 @@ class QStandardItemModel(QAbstractItemModel):
                    'rowCount'),
                    self._askVirtual('columnCount'), 8,
                    'QStandardItemModel::setRowCount')
+    if rows < self._askVirtual('rowCount'):
+      self._rowsGo()
     self.uglySide.call('ritual_ZN18QStandardItemModel11setRowCountEi', rows)
 
   @overload(int)
@@ -1372,6 +1391,8 @@ class QStandardItemModel(QAbstractItemModel):
                    columns - self._askVirtual('columnCount'),
                    self._askVirtual('rowCount'), 8,
                    'QStandardItemModel::setColumnCount')
+    if columns < self._askVirtual('columnCount'):
+      self._rowsGo()
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel14setColumnCountEi', columns,
     )
@@ -1764,6 +1785,7 @@ class QStandardItemModel(QAbstractItemModel):
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
+    self._rowsGo()
     ritual = 'ritual_ZN18QStandardItemModel10removeRowsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -1808,6 +1830,7 @@ class QStandardItemModel(QAbstractItemModel):
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
+    self._rowsGo()
     ritual = 'ritual_ZN18QStandardItemModel13removeColumnsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -1822,6 +1845,7 @@ class QStandardItemModel(QAbstractItemModel):
     Qt's own words: https://doc.qt.io/qt-6/qstandarditemmodel.html#clear
     """
     #  void QStandardItemModel::clear()
+    self._rowsGo()
     self.uglySide.call('ritual_ZN18QStandardItemModel5clearEv')
 
   @overload(int)
@@ -2100,6 +2124,7 @@ class QStandardItemModel(QAbstractItemModel):
       no object.
     """
     #  QStandardItem *QStandardItemModel::takeItem(int row, int column)
+    self._cellGoes(row, column)
     address = self.uglySide.call(
         'ritual_ZN18QStandardItemModel8takeItemEii', row, column,
     )
@@ -2126,6 +2151,7 @@ class QStandardItemModel(QAbstractItemModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QStandardItem *> QStandardItemModel::takeRow(int row)
+    self._rowsGo()
     address = self.uglySide.call(
         'ritual_ZN18QStandardItemModel7takeRowEi', row,
     )
@@ -2153,6 +2179,7 @@ class QStandardItemModel(QAbstractItemModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QStandardItem *> QStandardItemModel::takeColumn(int column)
+    self._rowsGo()
     address = self.uglySide.call(
         'ritual_ZN18QStandardItemModel10takeColumnEi', column,
     )

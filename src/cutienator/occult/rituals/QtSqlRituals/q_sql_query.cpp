@@ -1,8 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtSql/qsqlquery.h, Qt 6.12.0. Changes made here are lost.
+//  QtSql/qsqlquery.h, Qt 6.12.0. Edited by hand on 2026-12-23 (the ledger's
+//  P247): the ritual of 'bindValue' by a place. Kept as it is when the
+//  generator runs again.
 #include <QtSql/qsqlquery.h>
 #include <QtCore/qstring.h>
 #include <QtSql/qsqldatabase.h>
+#include <QtSql/qsqldriver.h>
 #include <QtCore/qanystringview.h>
 #include <QtSql/qsqlerror.h>
 #include <QtSql/qsqlrecord.h>
@@ -299,6 +302,16 @@ void ritual_ZN9QSqlQuery9bindValueEiRK8QVariant6QFlagsIN4QSql13ParamTypeFlagEE(
     int pos,
     const QVariant *val,
     int type) {
+  //  By hand on 2026-12-23 (the ledger's P247). Where a place before this one
+  //  was never bound, as with places counted from 1, Qt's SQLite looks for
+  //  the first of no numbers as the statement runs, and the program ended.
+  //  Bound to nothing it finds that the count is wrong, and says so.
+  //  No statement of SQLite has more than 250,000 places.
+  if (self->driver() && self->driver()->dbmsType() == QSqlDriver::SQLite) {
+    const int last = qMin(pos, 250000);
+    for (qsizetype at = self->boundValues().size(); at < last; ++at)
+      self->bindValue(int(at), QVariant());
+  }
   self->bindValue(pos, *val, QFlags<QSql::ParamTypeFlag>::fromInt(type));
 }
 

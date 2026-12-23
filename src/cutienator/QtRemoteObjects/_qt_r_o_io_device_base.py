@@ -6,7 +6,9 @@ QtROIoDeviceBase binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qconnectionfactories.h, Qt 6.12.0. Changes made here are
 #  lost, save 'read' and the class docstring, written by hand on 2026-12-12
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and kept by hand; see bin/dev_tooling/by_hand.txt. So are, for the
+#  ledger's P247: '_needConnection', 'bytesAvailable', 'write' and 'read',
+#  written by hand on 2026-12-23.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -242,6 +244,21 @@ class QtROIoDeviceBase(QObject):
       ritual = 'ritual_own_ZNK16QtROIoDeviceBase6isOpenEv'
     return self.uglySide.call(ritual)
 
+  def _needConnection(self) -> None:
+    """
+    Refuses what Qt does through the QIODevice of the connection where there
+    is none. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      'connection()' gives None.
+    """
+    if self._askVirtual('connection') is None:
+      infoSpec = """%r has no connection to read from or to write to."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
   def bytesAvailable(self) -> int:
     """
     Calls Qt's 'qint64 QtROIoDeviceBase::bytesAvailable() const'.
@@ -250,6 +267,7 @@ class QtROIoDeviceBase(QObject):
     https://doc.qt.io/qt-6/qtroiodevicebase.html#bytesAvailable
     """
     #  qint64 QtROIoDeviceBase::bytesAvailable() const
+    self._needConnection()
     ritual = 'ritual_ZNK16QtROIoDeviceBase14bytesAvailableEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QtROIoDeviceBase14bytesAvailableEv'
@@ -427,6 +445,7 @@ class QtROIoDeviceBase(QObject):
       own.
     """
     #  void QtROIoDeviceBase::write(const QByteArray &data)
+    self._needConnection()
     ritual = 'ritual_ZN16QtROIoDeviceBase5writeERK10QByteArray'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QtROIoDeviceBase5writeERK10QByteArray'
@@ -451,6 +470,10 @@ class QtROIoDeviceBase(QObject):
       Passed on as it is.
     """
     #  void QtROIoDeviceBase::write(const QByteArray &data, qint64 a1)
+    if not 0 <= size <= len(data):
+      infoSpec = """There are %d bytes to write, not %d."""
+      raise ValueError(' '.join((infoSpec % (len(data), size)).split()))
+    self._needConnection()
     ritual = 'ritual_ZN16QtROIoDeviceBase5writeERK10QByteArrayx'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QtROIoDeviceBase5writeERK10QByteArrayx'
@@ -586,6 +609,7 @@ class QtROIoDeviceBase(QObject):
     """
     #  Brought in here: ClassGenerator keeps a function written by hand,
     #  and not a line at the top of the file bringing in for it.
+    self._needConnection()
     import ctypes
     from ..QtCore import QString
     from .. import QtRemoteObjects

@@ -5,8 +5,11 @@ QPointerEvent binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qevent.h,
 #  Qt 6.12.0. Changes made here are lost, save 'passiveGrabbers', written by
-#  hand on 2026-12-06, and 'clone', written by hand on 2026-12-22, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06, and 'clone', written by hand on 2026-12-22, and
+#  '_needDevice', 'exclusiveGrabber', 'setExclusiveGrabber',
+#  'passiveGrabbers', 'addPassiveGrabber', 'removePassiveGrabber',
+#  'clearPassiveGrabbers', 'allPointsGrabbed', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -256,6 +259,16 @@ class QPointerEvent(QInputEvent):
     from . import QEventPoint
     return QList[QEventPoint]._cuteOwning(address)
 
+  def _needDevice(self) -> None:
+    """
+    Raises RuntimeError for an event that came from no device, as a program
+    may make one: the device keeps who grabs its points, and Qt asks it
+    without a look. Written by hand on 2026-12-23 (the ledger's P247).
+    """
+    if QPointerEvent.pointingDevice(self) is None:
+      raise RuntimeError('This event came from no device, which would keep '
+                         'who grabs its points')
+
   def allPointsGrabbed(self) -> bool:
     """
     Calls Qt's 'bool QPointerEvent::allPointsGrabbed() const'.
@@ -264,6 +277,8 @@ class QPointerEvent(QInputEvent):
     https://doc.qt.io/qt-6/qpointerevent.html#allPointsGrabbed
     """
     #  bool QPointerEvent::allPointsGrabbed() const
+    if QPointerEvent.pointingDevice(self) is None:
+      return QPointerEvent.points(self).isEmpty()
     return self.uglySide.call(
         'ritual_ZNK13QPointerEvent16allPointsGrabbedEv',
     )
@@ -341,6 +356,8 @@ class QPointerEvent(QInputEvent):
     """
     #  QObject *QPointerEvent::exclusiveGrabber(const QEventPoint &point)
     #      const
+    if QPointerEvent.pointingDevice(self) is None:
+      return None
     address = self.uglySide.call(
         'ritual_ZNK13QPointerEvent16exclusiveGrabberERK11QEventPoint',
         self._valueOf(point),
@@ -433,6 +450,7 @@ class QPointerEvent(QInputEvent):
     """
     #  void QPointerEvent::setExclusiveGrabber(const QEventPoint &point,
     #      QObject *exclusiveGrabber)
+    self._needDevice()
     self.uglySide.call(
         'ritual_ZN13QPointerEvent19setExclusiveGrabberERK11QEventPointP7QOb'
         'ject',
@@ -678,6 +696,7 @@ class QPointerEvent(QInputEvent):
       Python's own.
     """
     #  void QPointerEvent::clearPassiveGrabbers(const QEventPoint &point)
+    self._needDevice()
     self.uglySide.call(
         'ritual_ZN13QPointerEvent20clearPassiveGrabbersERK11QEventPoint',
         self._valueOf(point),
@@ -710,6 +729,7 @@ class QPointerEvent(QInputEvent):
     """
     #  bool QPointerEvent::addPassiveGrabber(const QEventPoint &point,
     #      QObject *grabber)
+    self._needDevice()
     return self.uglySide.call(
         'ritual_ZN13QPointerEvent17addPassiveGrabberERK11QEventPointP7QObje'
         'ct',
@@ -743,6 +763,7 @@ class QPointerEvent(QInputEvent):
     """
     #  bool QPointerEvent::removePassiveGrabber(const QEventPoint &point,
     #      QObject *grabber)
+    self._needDevice()
     return self.uglySide.call(
         'ritual_ZN13QPointerEvent20removePassiveGrabberERK11QEventPointP7QO'
         'bject',
@@ -780,6 +801,8 @@ class QPointerEvent(QInputEvent):
     from ..QtCore import QObject
     #  QList<QPointer<QObject>> QPointerEvent::passiveGrabbers(const
     #      QEventPoint &point) const
+    if QPointerEvent.pointingDevice(self) is None:
+      return QList[QObject]()
     address = self.uglySide.call(
         'ritual_cute_pointer_event_passive_grabbers', self._valueOf(point))
     return QList[QObject]._cuteOwning(address)

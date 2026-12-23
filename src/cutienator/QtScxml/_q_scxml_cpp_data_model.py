@@ -4,7 +4,9 @@ QScxmlCppDataModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtScxml/qscxmlcppdatamodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtScxml/qscxmlcppdatamodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'inState', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -258,6 +260,7 @@ class QScxmlCppDataModel(QScxmlDataModel):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QScxmlCppDataModel::inState(const QString &stateName) const
+    self._needMachine()
     return self.uglySide.call(
         'ritual_ZNK18QScxmlCppDataModel7inStateERK7QString', stateName,
     )

@@ -550,3 +550,9 @@ QThread *ritual_cute_thread_create(
   std::shared_ptr<void> held(key, drop);
   return QThread::create([call, held]() { call(held.get()); });
 }
+
+//  Whether a program made this thread; cute_loops.cpp asks (by hand on
+//  2026-12-23, the ledger's P247).
+bool cuteIsMadeThread(const QThread *thread) {
+  return dynamic_cast<const CuteQThread *>(thread) != nullptr;
+}

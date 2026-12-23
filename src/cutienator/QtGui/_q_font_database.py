@@ -4,7 +4,9 @@ QFontDatabase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qfontdatabase.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qfontdatabase.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseCount', 'families', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -76,9 +78,10 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QFontDatabase back gives a copy the ritual made for
     Python, in a new cute QFontDatabase.
   """
@@ -156,6 +159,24 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseCount(system: WritingSystem) -> None:
+    """
+    Refuses 'WritingSystemsCount', which is no writing system but says how
+    many there are: Qt reads what is at that place without a look, past the
+    last one. By hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is that.
+    """
+    if system.value == QFontDatabase.WritingSystem.WritingSystemsCount.value:
+      infoSpec = """'WritingSystemsCount' is no writing system: it says how
+      many there are, and Qt would read past the last one."""
+      raise ValueError(' '.join(infoSpec.split()))
 
   @staticmethod
   def standardSizes() -> QList[int]:
@@ -249,8 +270,16 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
 
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'writingSystem' is 'WritingSystemsCount', which says how many there
+      are.
     """
     #  QStringList QFontDatabase::families(WritingSystem writingSystem)
+    QFontDatabase._refuseCount(writingSystem)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase8familiesENS_13WritingSystemE',
         writingSystem.value,

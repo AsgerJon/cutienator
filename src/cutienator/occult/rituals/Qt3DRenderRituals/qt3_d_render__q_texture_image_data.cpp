@@ -1,11 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DRender/qtextureimagedata.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DRender/qtextureimagedata.h, Qt 6.12.0. Changes made here are lost,
+//  save the body of the ritual of the copy constructor and that of 'data',
+//  written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DRender/qtextureimagedata.h>
 #include <QtGui/qimage.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/QByteArray>
 #include <functional>
+#include <Qt3DRender/private/qtextureimagedata_p.h>
 
 //  Qt3DRender::QTextureImageData::QTextureImageData()
 extern "C" Q_DECL_EXPORT
@@ -257,7 +261,24 @@ QByteArray *ritual_ZNK10Qt3DRender17QTextureImageData4dataEiii(
     int layer,
     int face,
     int mipmapLevel) {
-  return new QByteArray(self->data(layer, face, mipmapLevel));
+  //  Qt gives the bytes where they lie, as many as the numbers set make,
+  //  without looking whether the data has them: a copy of what is there, or
+  //  nothing for what is not.
+  const QByteArray given = self->data(layer, face, mipmapLevel);
+  if (given.isEmpty())
+    return new QByteArray(given);
+  const auto *own = Qt3DRender::QTextureImageDataPrivate::get(
+      const_cast<Qt3DRender::QTextureImageData *>(self));
+  if (!own->m_dataExtractor) {
+    const auto from = reinterpret_cast<quintptr>(own->m_data.constData());
+    const auto start = reinterpret_cast<quintptr>(given.constData());
+    if (given.size() < 0 || start < from
+        || start - from > quintptr(own->m_data.size())
+        || quintptr(own->m_data.size()) - (start - from)
+            < quintptr(given.size()))
+      return nullptr;
+  }
+  return new QByteArray(given.constData(), given.size());
 }
 
 //  Qt3DRender::QTextureImageData::QTextureImageData(const
@@ -265,7 +286,11 @@ QByteArray *ritual_ZNK10Qt3DRender17QTextureImageData4dataEiii(
 extern "C" Q_DECL_EXPORT
 Qt3DRender::QTextureImageData *ritual_ZN10Qt3DRender17QTextureImageDataC1ERKS0_(
     const Qt3DRender::QTextureImageData *other) {
-  return new Qt3DRender::QTextureImageData(*other);
+  //  Qt has no constructor for a copy: the one C++ makes up gives both
+  //  objects the same data, which each of them removes.
+  auto *made = new Qt3DRender::QTextureImageData();
+  *made = *other;
+  return made;
 }
 
 //  the QMetaType of Qt3DRender::QTextureImageData, as QMetaType::fromType

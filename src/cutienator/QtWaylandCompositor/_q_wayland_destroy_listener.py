@@ -260,7 +260,7 @@ class QWaylandDestroyListener(QObject):
     self.uglySide.call(
         'ritual_ZN23QWaylandDestroyListener20listenForDestructionEP11wl_res'
         'ource',
-        resource,
+        self._anAddress(resource),
     )
 
   def reset(self) -> None:

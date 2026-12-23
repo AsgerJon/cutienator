@@ -166,7 +166,7 @@ class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
     #      RegisterFunction initializer)
     self._noteCreation(ProtoTypeRegistrar, lambda: Rituals.callFrom(
         'QtProtobuf', 'ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1EPFvvE',
-        initializer,
+        self._anAddress(initializer),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

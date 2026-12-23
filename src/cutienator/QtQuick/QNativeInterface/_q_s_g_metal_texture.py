@@ -62,9 +62,10 @@ class QSGMetalTexture(CuteMixin, metaclass=MetaCute):
     not by 'QNativeInterface::QSGMetalTexture(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QNativeInterface::QSGMetalTexture.
   - A class of a program built on QNativeInterface::QSGMetalTexture writes a
     function of '__virtual_functions__' in the shape of the cute function of
@@ -248,16 +249,12 @@ class QSGMetalTexture(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(int, QQuickWindow, QSize)
-  @overload(int, NoneType, QSize)
   @overload(NoneType, QQuickWindow, QSize)
-  @overload(NoneType, NoneType, QSize)
   @overload(int, QQuickWindow, QSize, QQuickWindow.CreateTextureOptions)
-  @overload(int, NoneType, QSize, QQuickWindow.CreateTextureOptions)
   @overload(NoneType, QQuickWindow, QSize, QQuickWindow.CreateTextureOptions)
-  @overload(NoneType, NoneType, QSize, QQuickWindow.CreateTextureOptions)
   def fromNative(
       texture: Optional[int],
-      window: Optional[QQuickWindow],
+      window: QQuickWindow,
       size: QSize,
       options: QQuickWindow.CreateTextureOptions = (
           QQuickWindow.CreateTextureOptions()),
@@ -278,9 +275,8 @@ class QSGMetalTexture(CuteMixin, metaclass=MetaCute):
       as a number: an int, passed on as it is. None is passed on as no
       address.
 
-    window : Optional[QQuickWindow]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    window : QQuickWindow
+      Passed on as the address of its C++ object.
 
     size : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
@@ -303,7 +299,8 @@ class QSGMetalTexture(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN16QNativeInterface15QSGMetalTexture10fromNativeEP11objc_o'
         'bjectP12QQuickWindowRK5QSize6QFlagsINS3_19CreateTextureOptionEE',
-        texture, CuteMixin._addressOf(window), CuteMixin._valueOf(size),
+        CuteMixin._anAddress(texture), CuteMixin._addressOf(window),
+        CuteMixin._valueOf(size),
         options.value,
     )
     from .. import QSGTexture

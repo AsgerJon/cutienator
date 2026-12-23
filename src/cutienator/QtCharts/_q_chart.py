@@ -5,8 +5,9 @@ QChart binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCharts/qchart.h, Qt 6.12.0. Changes made here are lost, save '__init__',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and 'setLayout', written by hand on
+#  2026-12-23, and 'addAxis', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -25,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEasingCurve, QLocale, QMargins, QMetaObject, QPointF
   from ..QtCore import QRectF
   from ..QtGui import QBrush, QFont, QPen
+  from ..QtWidgets import QGraphicsLayout
   from . import QAbstractAxis, QAbstractSeries, QLegend
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -687,6 +689,25 @@ class QChart(QGraphicsWidget):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def setLayout(self, layout: Optional[QGraphicsLayout]) -> None:
+    """
+    Raises RuntimeError. Qt has 'void QGraphicsWidget::setLayout(
+    QGraphicsLayout *layout)', which removes the layout there was, and a
+    QChart lays out its parts by its own for good. 'layout()' gives it, as
+    for 'chart.layout().setContentsMargins(0, 0, 0, 0)'. Written by hand on
+    2026-12-23 (the ledger's P247).
+
+    Parameters
+    ----------
+
+    layout : Optional[QGraphicsLayout]
+      What a QGraphicsWidget would take.
+    """
+    infoSpec = """A %s keeps the layout it was made with: 'layout()' gives
+      it"""
+    info = infoSpec % type(self).__name__
+    raise RuntimeError(' '.join(info.split()))
+
   @overload(QAbstractAxis)
   @overload(QAbstractAxis, QAbstractSeries)
   @overload(QAbstractAxis, NoneType)
@@ -1276,9 +1297,23 @@ class QChart(QGraphicsWidget):
       Passed on as the address of its C++ object.
 
     alignment : Qt.Alignment
-      Passed on as its number.
+      The side the axis stands at: AlignLeft, AlignRight, AlignTop or
+      AlignBottom.
+
+    Raises
+    ------
+
+    ValueError
+      It is none of the four, or more than one: Qt makes an axis that lies in
+      no direction then, and reads through nothing.
     """
     #  void QChart::addAxis(QAbstractAxis *axis, Qt::Alignment alignment)
+    #  By hand on 2026-12-23 (the ledger's P247): a look at the side. Qt
+    #  itself only says so where there is none at all.
+    if alignment.value not in (0, 0x1, 0x2, 0x20, 0x40):
+      infoSpec = """An axis stands at one side of a QChart: AlignLeft,
+      AlignRight, AlignTop or AlignBottom, not %s."""
+      raise ValueError(' '.join((infoSpec % (alignment,)).split()))
     self.uglySide.call(
         'ritual_ZN6QChart7addAxisEP13QAbstractAxis6QFlagsIN2Qt13AlignmentFl'
         'agEE',

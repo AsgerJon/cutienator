@@ -7,8 +7,10 @@ QWaylandOutput binding of the Qt C++
 #  QtWaylandCompositor/qwaylandoutput.h, Qt 6.12.0. Changes made here are
 #  lost, save 'physicalSizeFollowsSize', 'setPhysicalSizeFollowsSize',
 #  written by hand on 2026-12-07 and 2026-12-12, and 'setSubpixel',
-#  'setTransform', '__doc__', written by hand on 2026-12-12, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setTransform', '__doc__', written by hand on 2026-12-12, and
+#  '_needCreated', 'initialize', 'sendFrameCallbacks' and 'surfaceEnter',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -232,7 +234,7 @@ class QWaylandOutput(QWaylandObject):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandOutput12fromResourceEP11wl_resource',
-        resource,
+        CuteMixin._anAddress(resource),
     )
     return QWaylandOutput._cuteAt(address)
 
@@ -288,6 +290,25 @@ class QWaylandOutput(QWaylandObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _needCreated(self) -> None:
+    """
+    Raises RuntimeError where Qt cannot initialize this output: Qt goes
+    through its compositor without a look. Written by hand on 2026-12-23
+    (the ledger's P247).
+    """
+    compositor = QWaylandOutput.compositor(self)
+    if compositor is None:
+      info = """This output has no compositor yet: 'setCompositor' gives it
+        one"""
+      raise RuntimeError(' '.join(info.split()))
+    if not compositor.isCreated():
+      info = """The compositor of this output is not created yet: its
+        'create' does that, and initializes its outputs"""
+      raise RuntimeError(' '.join(info.split()))
+    if not self.uglySide.isOurs():
+      info = """Qt made this output, and initializes it itself"""
+      raise RuntimeError(info)
+
   def metaObject(self) -> Optional[QMetaObject]:
     """
     Calls Qt's 'const QMetaObject *QWaylandOutput::metaObject() const'.
@@ -307,10 +328,9 @@ class QWaylandOutput(QWaylandObject):
     return QMetaObject._cuteAt(address)
 
   @overload(QWaylandClient)
-  @overload(NoneType)
   def resourceForClient(
       self,
-      client: Optional[QWaylandClient],
+      client: QWaylandClient,
   ) -> Optional[int]:
     """
     Calls Qt's 'struct ::wl_resource
@@ -322,9 +342,8 @@ class QWaylandOutput(QWaylandObject):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -576,8 +595,7 @@ class QWaylandOutput(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandCompositor)
-  @overload(NoneType)
-  def setCompositor(self, compositor: Optional[QWaylandCompositor]) -> None:
+  def setCompositor(self, compositor: QWaylandCompositor) -> None:
     """
     Calls Qt's 'void QWaylandOutput::setCompositor(QWaylandCompositor
     *compositor)'.
@@ -587,9 +605,8 @@ class QWaylandOutput(QWaylandObject):
     Parameters
     ----------
 
-    compositor : Optional[QWaylandCompositor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    compositor : QWaylandCompositor
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandOutput::setCompositor(QWaylandCompositor *compositor)
     self.uglySide.call(
@@ -802,11 +819,9 @@ class QWaylandOutput(QWaylandObject):
 
   @overload(QWaylandCompositor, QWindow)
   @overload(QWaylandCompositor, NoneType)
-  @overload(NoneType, QWindow)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      compositor: Optional[QWaylandCompositor],
+      compositor: QWaylandCompositor,
       window: Optional[QWindow],
   ) -> None:
     """
@@ -819,9 +834,8 @@ class QWaylandOutput(QWaylandObject):
     Parameters
     ----------
 
-    compositor : Optional[QWaylandCompositor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    compositor : QWaylandCompositor
+      Passed on as the address of its C++ object.
 
     window : Optional[QWindow]
       Passed on as the address of its C++ object. None is passed on as no
@@ -902,6 +916,8 @@ class QWaylandOutput(QWaylandObject):
     https://doc.qt.io/qt-6/qwaylandoutput.html#sendFrameCallbacks
     """
     #  void QWaylandOutput::sendFrameCallbacks()
+    if QWaylandOutput.compositor(self) is None:
+      return  # Nobody to send to, and Qt goes through it without a look.
     self.uglySide.call('ritual_ZN14QWaylandOutput18sendFrameCallbacksEv')
 
   @overload(QWaylandSurface)
@@ -920,6 +936,8 @@ class QWaylandOutput(QWaylandObject):
       object.
     """
     #  void QWaylandOutput::surfaceEnter(QWaylandSurface *surface)
+    if surface is None or surface.client() is None:
+      return  # As Qt's own 'surfaceLeave' does.
     self.uglySide.call(
         'ritual_ZN14QWaylandOutput12surfaceEnterEP15QWaylandSurface',
         self._addressOf(surface),
@@ -1145,8 +1163,18 @@ class QWaylandOutput(QWaylandObject):
     Calls Qt's 'void QWaylandOutput::initialize()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#initialize
+
+    The compositor calls it as well, once it is created; an output that is
+    initialized already is left as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has no compositor, or one that is not created yet.
     """
     #  void QWaylandOutput::initialize()
+    self._needCreated()
     ritual = 'ritual_ZN14QWaylandOutput10initializeEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QWaylandOutput10initializeEv'

@@ -102,7 +102,9 @@ class CuteMixin(BaseObject):
         return HalfAddress.of(cuteSide, CuteMixin._addressOf)
       cuteSide = half
     if cuteSide.__looks_first__:
-      cuteSide._lookBeforeHanding()
+      standIn = cuteSide._lookBeforeHanding()
+      if standIn is not None:
+        cuteSide = standIn
     uglySide = cuteSide.uglySide
     lent = (qtClass is None or cuteSide.__half_classes__) and (
         cuteSide._isLentClass())
@@ -126,6 +128,47 @@ class CuteMixin(BaseObject):
     return address
 
   @staticmethod
+  def _anAddress(
+      number: Optional[int],
+      needed: bool = False,
+  ) -> Optional[int]:
+    """
+    Gives a number that a program hands over as an address back as it is,
+    where Qt takes the address of something no cute class stands for, as
+    'QTextStream(FILE *fileHandle)'. None and 0 are no address.
+
+    No system puts anything at the first 65,536 numbers, so one of them is
+    no address but a slip, as the number of a file in 'QTextStream(1)' or a
+    number to be told of in 'QMessageLogger().debug(5)', and reading there
+    would end the program. OpenGL takes places in a buffer in this way, and
+    its functions do not ask here; nor does '_memoryOf', where a number may
+    be a note of the program for its own function ('cleanupInfo').
+
+    Parameters
+    ----------
+
+    number : Optional[int]
+      What was handed over.
+
+    needed : bool
+      Whether Qt reads there without a look, so that 0 is refused too.
+
+    Raises
+    ------
+
+    ValueError
+      It is one of them, or below 0.
+    """
+    if not number and not needed:
+      return None
+    number = number or 0
+    if number >= 0x10000:
+      return number
+    infoSpec = """Qt takes the address of something in memory here, and %d
+      is none"""
+    raise ValueError(' '.join((infoSpec % number).split()))
+
+  @staticmethod
   def _giveAddress(
       cuteSide: Optional[Any],
       qtClass: Optional[str] = None,
@@ -146,7 +189,9 @@ class CuteMixin(BaseObject):
         return HalfAddress.of(cuteSide, CuteMixin._giveAddress)
       cuteSide = half
     if cuteSide.__looks_first__:
-      cuteSide._lookBeforeHanding()
+      standIn = cuteSide._lookBeforeHanding()
+      if standIn is not None:
+        cuteSide = standIn
     cuteSide.uglySide.disown()
     if qtClass is None:
       return cuteSide.uglySide.getAddress()
@@ -224,7 +269,9 @@ class CuteMixin(BaseObject):
                 side, named, holder))
       cuteSide = half
     if cuteSide.__looks_first__:
-      cuteSide._lookBeforeHanding()
+      standIn = cuteSide._lookBeforeHanding()
+      if standIn is not None:
+        cuteSide = standIn
     if holder is not None:
       holder.__lent_objects__ = (*(holder.__lent_objects__ or ()), cuteSide)
       #  Removed after the holder, whichever of the two goes first.
@@ -5067,12 +5114,15 @@ class CuteMixin(BaseObject):
     self.__stands_on__ = own.__stands_on__
     self.__held_inside__ = None
 
-  def _lookBeforeHanding(self) -> None:
+  def _lookBeforeHanding(self) -> Optional[CuteMixin]:
     """
     Raises where Qt cannot be handed this object by its address, before
     anything else is done about it. Called where '__looks_first__' says
-    so; an event looks here whether it is of the class its type says.
+    so; an event looks here whether it is of the class its type says. Gives
+    the object to hand over in its place, or None for itself, as nearly
+    always; see 'QPainter._lookBeforeHanding'.
     """
+    return None
 
   @classmethod
   def _isLentClass(cls) -> bool:

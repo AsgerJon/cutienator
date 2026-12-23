@@ -490,10 +490,9 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     self.uglySide.call('ritual_ZN15QGraphicsLayout8removeAtEi', index)
 
   @overload(QGraphicsLayoutItem)
-  @overload(NoneType)
   def addChildLayoutItem(
       self,
-      layoutItem: Optional[QGraphicsLayoutItem],
+      layoutItem: QGraphicsLayoutItem,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsLayout::addChildLayoutItem(QGraphicsLayoutItem
@@ -505,9 +504,8 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     Parameters
     ----------
 
-    layoutItem : Optional[QGraphicsLayoutItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    layoutItem : QGraphicsLayoutItem
+      Passed on as the address of its C++ object.
     """
     #  void QGraphicsLayout::addChildLayoutItem(QGraphicsLayoutItem
     #      *layoutItem)

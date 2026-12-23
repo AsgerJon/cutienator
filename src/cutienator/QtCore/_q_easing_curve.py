@@ -395,7 +395,10 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
       a number: an int, passed on as it is. None is passed on as no address.
     """
     #  void QEasingCurve::setCustomType(EasingFunction func)
-    self.uglySide.call('ritual_ZN12QEasingCurve13setCustomTypeEPFddE', func)
+    self.uglySide.call(
+        'ritual_ZN12QEasingCurve13setCustomTypeEPFddE',
+        self._anAddress(func),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

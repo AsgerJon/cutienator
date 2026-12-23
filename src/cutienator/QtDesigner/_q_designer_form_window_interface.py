@@ -9,8 +9,9 @@ QDesignerFormWindowInterface binding of the Qt C++
 #  'simplifySelection'), '__virtual_left_out__' (without it), written by hand
 #  on 2026-12-12, and 'setContents', written by hand on 2026-12-15, and
 #  'findFormWindow', written by hand on 2026-12-16, and 'clearSelection',
-#  'selectWidget', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'selectWidget', written by hand on 2026-12-17, and '_needResources',
+#  'activeResourceFilePaths' and 'activateResourceFilePaths', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1163,6 +1164,23 @@ class QDesignerFormWindowInterface(QWidget):
             'Ev',
         ))
 
+  def _needResources(self) -> None:
+    """
+    Refuses what Qt does with the resources of a form where there are none.
+    Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      The form is of a class of the program: Qt's 'resourceSet()' gives it no
+      object, and Qt reads through it.
+    """
+    if self.uglySide.isOurs():
+      infoSpec = """%r has no resources: Qt Designer alone gives a form a set
+      of them, 'QtResourceSet', which is not in Qt's public API."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
   def activeResourceFilePaths(self) -> QStringList:
     """
     Calls Qt's 'QStringList
@@ -1179,6 +1197,7 @@ class QDesignerFormWindowInterface(QWidget):
     """
     #  QStringList QDesignerFormWindowInterface::activeResourceFilePaths()
     #      const
+    self._needResources()
     address = self.uglySide.call(
         'ritual_ZNK28QDesignerFormWindowInterface23activeResourceFilePathsE'
         'v',
@@ -3114,6 +3133,7 @@ class QDesignerFormWindowInterface(QWidget):
     """
     #  void QDesignerFormWindowInterface::activateResourceFilePaths(const
     #      QStringList &paths, int *errorCount, QString *errorMessages)
+    self._needResources()
     errorCount = ctypes.c_int()
     self.uglySide.call(
         'ritual_ZN28QDesignerFormWindowInterface25activateResourceFilePaths'

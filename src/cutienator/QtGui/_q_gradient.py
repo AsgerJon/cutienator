@@ -5,8 +5,8 @@ QGradient binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbrush.h,
 #  Qt 6.12.0. Changes made here are lost, save 'setStops' and 'stops',
-#  written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07, and '_refuseCount', '__init__', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -67,9 +67,10 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   - The C++ QGradient is created at the first use, not by 'QGradient(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QGradient back gives a copy the ritual made for
     Python, in a new cute QGradient.
   - 'stops' gives a list of Python of tuples, a position and a QColor for
@@ -336,6 +337,24 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseCount(preset: Preset) -> None:
+    """
+    Refuses 'NumPresets', which is no gradient but says how many there are:
+    Qt reads what is at that place without a look, past the last one. By hand
+    on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is that.
+    """
+    if preset.value == QGradient.Preset.NumPresets.value:
+      infoSpec = """'NumPresets' is no gradient: it says how many there
+      are, and Qt would read past the last one."""
+      raise ValueError(' '.join(infoSpec.split()))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -746,8 +765,15 @@ class QGradient(CuteMixin, metaclass=MetaCute):
 
     preset : Preset
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'preset' is 'NumPresets', which says how many there are.
     """
     #  QGradient::QGradient(Preset a0)
+    self._refuseCount(preset)
     self._noteCreation(QGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QGradientC1ENS_6PresetE', preset.value,
     ))

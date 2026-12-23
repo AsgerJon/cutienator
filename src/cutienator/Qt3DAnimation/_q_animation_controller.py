@@ -5,7 +5,8 @@ Qt3DAnimation::QAnimationController binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DAnimation/qanimationcontroller.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'getGroup', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -73,9 +74,10 @@ class QAnimationController(QObject):
     then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Qt3DAnimation::QAnimationController.
   - Qt tells when it has removed the C++ Qt3DAnimation::QAnimationController.
     Every call on the cute object, and every use of it as an argument, then
@@ -324,9 +326,17 @@ class QAnimationController(QObject):
     Optional[Qt3DAnimation.QAnimationGroup]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such group.
     """
     #  Qt3DAnimation::QAnimationGroup
     #      *Qt3DAnimation::QAnimationController::getGroup(int index) const
+    self._placeAt(
+        index, len(QAnimationController.animationGroupList(self)))
     address = self.uglySide.call(
         'ritual_ZNK13Qt3DAnimation20QAnimationController8getGroupEi', index,
     )
@@ -583,10 +593,9 @@ class QAnimationController(QObject):
     return QList[Qt3DAnimation.QAnimationGroup]._cuteOwning(address)
 
   @overload(WAIT['Qt3DAnimation.QAnimationGroup'])
-  @overload(NoneType)
   def addAnimationGroup(
       self,
-      animationGroups: Optional[Qt3DAnimation.QAnimationGroup],
+      animationGroups: Qt3DAnimation.QAnimationGroup,
   ) -> None:
     """
     Calls Qt's 'void
@@ -599,9 +608,8 @@ class QAnimationController(QObject):
     Parameters
     ----------
 
-    animationGroups : Optional[Qt3DAnimation.QAnimationGroup]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    animationGroups : Qt3DAnimation.QAnimationGroup
+      Passed on as the address of its C++ object.
     """
     #  void Qt3DAnimation::QAnimationController::addAnimationGroup(
     #      Qt3DAnimation::QAnimationGroup *animationGroups)

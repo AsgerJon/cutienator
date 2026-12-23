@@ -5,8 +5,8 @@ QBarSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qbarseries.h, Qt 6.12.0. Changes made here are lost, save
-#  'insert', written by hand on 2026-12-16 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'insert', written by hand on 2026-12-16, and 'replace', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -950,17 +950,27 @@ class QBarSeries(QAbstractSeries):
 
     Qt's own words: https://doc.qt.io/qt-6/qbarseries.html#replace
 
+    The set that stands at the place already is left there: Qt would remove
+    it, and then put it back.
+
     Parameters
     ----------
 
     index : int
-      Passed on as it is.
+      Passed on as it is: one below 0 is the first, as in Qt, and one with
+      no set changes nothing.
 
     set : Optional[QBarSet]
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
     #  void QBarSeries::replace(qsizetype index, QBarSet *set)
+    count, place = QBarSeries.count(self), max(index, 0)
+    if set is None or place >= count:
+      return
+    there = QBarSeries.at(self, place)
+    if there.uglySide.getAddress() == set.uglySide.getAddress():
+      return
     self.uglySide.call(
         'ritual_ZN10QBarSeries7replaceExP7QBarSet',
         index, self._addressOf(set),
@@ -1005,6 +1015,10 @@ class QBarSeries(QAbstractSeries):
 
     Qt's own words: https://doc.qt.io/qt-6/qbarseries.html#replace
 
+    Qt removes all the sets the series has before it takes the new ones. So
+    it is False, and nothing is changed, where one of the new ones is among
+    them, as 'QPieSeries.replace' has it.
+
     Parameters
     ----------
 
@@ -1014,6 +1028,9 @@ class QBarSeries(QAbstractSeries):
       an element does not fit.
     """
     #  bool QBarSeries::replace(const QList<QBarSet *> &sets)
+    own = {one.uglySide.getAddress() for one in QBarSeries.barSets(self)}
+    if any(one.uglySide.getAddress() in own for one in sets):
+      return False
     return self.uglySide.call(
         'ritual_ZN10QBarSeries7replaceERK5QListIP7QBarSetE',
         self._valueOf(sets),

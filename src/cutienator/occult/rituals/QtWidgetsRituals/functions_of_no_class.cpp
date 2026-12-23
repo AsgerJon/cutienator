@@ -9,6 +9,14 @@
 #include <QtCore/qrect.h>
 #include <QtCore/qmargins.h>
 
+//  Whether a painter is painting. Qt looks in every function of QPainter and
+//  says so, but not in these, which ended the program (the ledger's P247).
+static bool cutePaints(const QPainter *painter, const char *name) {
+  if (painter->isActive()) return true;
+  qWarning("%s: Painter not active", name);
+  return false;
+}
+
 //  void qDrawShadeRect(QPainter *p, int x, int y, int w, int h, const
 //      QPalette &pal, bool sunken, int lineWidth, int midLineWidth, const
 //      QBrush *fill)
@@ -24,6 +32,7 @@ void ritual_cute_q_draw_shade_rect_1(
     int lineWidth,
     int midLineWidth,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawShadeRect")) return;
   qDrawShadeRect(p, x, y, w, h, *pal, sunken, lineWidth, midLineWidth, fill);
 }
 
@@ -38,6 +47,7 @@ void ritual_cute_q_draw_shade_rect_2(
     int lineWidth,
     int midLineWidth,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawShadeRect")) return;
   qDrawShadeRect(p, *r, *pal, sunken, lineWidth, midLineWidth, fill);
 }
 
@@ -54,6 +64,7 @@ void ritual_cute_q_draw_shade_panel_1(
     bool sunken,
     int lineWidth,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawShadePanel")) return;
   qDrawShadePanel(p, x, y, w, h, *pal, sunken, lineWidth, fill);
 }
 
@@ -67,6 +78,7 @@ void ritual_cute_q_draw_shade_panel_2(
     bool sunken,
     int lineWidth,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawShadePanel")) return;
   qDrawShadePanel(p, *r, *pal, sunken, lineWidth, fill);
 }
 
@@ -82,6 +94,7 @@ void ritual_cute_q_draw_win_button_1(
     const QPalette *pal,
     bool sunken,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawWinButton")) return;
   qDrawWinButton(p, x, y, w, h, *pal, sunken, fill);
 }
 
@@ -94,6 +107,7 @@ void ritual_cute_q_draw_win_button_2(
     const QPalette *pal,
     bool sunken,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawWinButton")) return;
   qDrawWinButton(p, *r, *pal, sunken, fill);
 }
 
@@ -109,6 +123,7 @@ void ritual_cute_q_draw_win_panel_1(
     const QPalette *pal,
     bool sunken,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawWinPanel")) return;
   qDrawWinPanel(p, x, y, w, h, *pal, sunken, fill);
 }
 
@@ -121,6 +136,7 @@ void ritual_cute_q_draw_win_panel_2(
     const QPalette *pal,
     bool sunken,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawWinPanel")) return;
   qDrawWinPanel(p, *r, *pal, sunken, fill);
 }
 
@@ -136,6 +152,7 @@ void ritual_cute_q_draw_plain_rect_1(
     const QColor *color,
     int lineWidth,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawPlainRect")) return;
   qDrawPlainRect(p, x, y, w, h, *color, lineWidth, fill);
 }
 
@@ -148,6 +165,7 @@ void ritual_cute_q_draw_plain_rect_2(
     const QColor *color,
     int lineWidth,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawPlainRect")) return;
   qDrawPlainRect(p, *r, *color, lineWidth, fill);
 }
 
@@ -165,6 +183,7 @@ void ritual_cute_q_draw_plain_rounded_rect(
     const QColor *color,
     int lineWidth,
     const QBrush *fill) {
+  if (!cutePaints(p, "qDrawPlainRoundedRect")) return;
   qDrawPlainRoundedRect(p, x, y, w, h, rx, ry, *color, lineWidth, fill);
 }
 
@@ -181,6 +200,7 @@ void ritual_cute_q_draw_shade_line_1(
     bool sunken,
     int lineWidth,
     int midLineWidth) {
+  if (!cutePaints(p, "qDrawShadeLine")) return;
   qDrawShadeLine(p, x1, y1, x2, y2, *pal, sunken, lineWidth, midLineWidth);
 }
 
@@ -195,6 +215,7 @@ void ritual_cute_q_draw_shade_line_2(
     bool sunken,
     int lineWidth,
     int midLineWidth) {
+  if (!cutePaints(p, "qDrawShadeLine")) return;
   qDrawShadeLine(p, *p1, *p2, *pal, sunken, lineWidth, midLineWidth);
 }
 
@@ -206,6 +227,7 @@ void ritual_cute_q_draw_border_pixmap_1(
     const QRect *target,
     const QMargins *margins,
     const QPixmap *pixmap) {
+  if (!cutePaints(painter, "qDrawBorderPixmap")) return;
   qDrawBorderPixmap(painter, *target, *margins, *pixmap);
 }
 
@@ -221,6 +243,7 @@ void ritual_cute_q_draw_border_pixmap_2(
     const QRect *sourceRect,
     const QMargins *sourceMargins,
     const QTileRules *rules) {
+  if (!cutePaints(painter, "qDrawBorderPixmap")) return;
   qDrawBorderPixmap(
       painter, *targetRect, *targetMargins, *pixmap, *sourceRect,
       *sourceMargins, rules ? *rules : QTileRules());

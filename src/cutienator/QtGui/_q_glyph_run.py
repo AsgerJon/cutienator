@@ -5,8 +5,8 @@ QGlyphRun binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qglyphrun.h, Qt 6.12.0. Changes made here are lost, save
-#  'setRawData', written by hand on 2026-12-15 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'setRawData', written by hand on 2026-12-15, and 'setRawData', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -81,9 +81,10 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QGlyphRun back gives a copy the ritual made for
     Python, in a new cute QGlyphRun.
   """
@@ -357,12 +358,18 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
 
     ValueError
       'size' is below 0, or more than the memory of Python has numbers of 4
-      bytes.
+      bytes, or more than 1 with the one position a program made: Qt reads
+      as many from there on.
     """
     #  void QGlyphRun::setRawData(const quint32 *glyphIndexArray, const
     #      QPointF *glyphPositionArray, int size)
+    if size < 0:
+      raise ValueError('A QGlyphRun was to have %d glyphs.' % size)
+    self._oneThere(glyphPositionArray, size, 'QGlyphRun::setRawData', True)
     address, memory = self._memoryOf(glyphIndexArray, ctypes.c_uint, False)
     if memory is None:
+      self._memoryHolds((address, None), size, 4, 'QGlyphRun::setRawData')
+      self._oneThere(glyphPositionArray, size, 'QGlyphRun::setRawData')
       self.uglySide.call(
           'ritual_ZN9QGlyphRun10setRawDataEPKjPK7QPointFi',
           address, self._addressOf(glyphPositionArray), size,

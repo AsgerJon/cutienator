@@ -378,12 +378,23 @@ QWaylandTextInputV3 *ritual_cute_text_input_v3_new(
 //  function, on the code above, which binds the Wayland client 'client'
 //  to the text input under the number 'id'.
 extern "C" Q_DECL_EXPORT
-void ritual_cute_text_input_v3_add(
+bool ritual_cute_text_input_v3_add(
     QWaylandTextInputV3 *self,
     ::wl_client *client,
     unsigned int id,
     int version) {
-  self->add(client, id, version);
+  //  By hand, 2026-12-23 (the ledger's P247), as the 'add' of
+  //  QWaylandTextInput in q_wayland_text_input.cpp: false where the client
+  //  names an object by 'id' already, or cannot ask for that number.
+  using Server = QtWaylandServer::zwp_text_input_v3;
+  if (id != 0 && wl_client_get_object(client, id)) return false;
+  ::wl_resource *handle = wl_resource_create(
+      client, Server::interface(), version, id);
+  if (!handle) return false;
+  auto *d = self->d_func();
+  Server::Resource *resource = d->Server::bind(handle);
+  d->Server::m_resource_map.insert(client, resource);
+  return true;
 }
 
 //  Added by hand on 2026-12-06, for 'QWaylandTextInputV3.focus': Qt's

@@ -32,10 +32,6 @@ else:
   QPointF = WAIT['QPointF']
   QPointingDevice = WAIT['QPointingDevice']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QHoverEvent(QSinglePointEvent):
   """
@@ -303,9 +299,6 @@ class QHoverEvent(QSinglePointEvent):
       QEvent.Type, QPointF, QPointF, QPointF, Qt.KeyboardModifiers,
       QPointingDevice,
   )
-  @overload(
-      QEvent.Type, QPointF, QPointF, QPointF, Qt.KeyboardModifiers, NoneType,
-  )
   def __init__(
       self,
       type: QEvent.Type,
@@ -313,7 +306,7 @@ class QHoverEvent(QSinglePointEvent):
       globalPos: QPointF,
       oldPos: QPointF,
       modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
-      device: Optional[QPointingDevice] = ...,
+      device: QPointingDevice = ...,
   ) -> None:
     """
     Calls Qt's 'QHoverEvent::QHoverEvent(Type type, const QPointF &scenePos,
@@ -345,10 +338,9 @@ class QHoverEvent(QSinglePointEvent):
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.KeyboardModifiers.NoModifier.
 
-    device : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: what
-      'QPointingDevice.primaryPointingDevice()' gives is then passed on.
+    device : QPointingDevice
+      Passed on as the address of its C++ object. May be left out, as in Qt:
+      what 'QPointingDevice.primaryPointingDevice()' gives is then passed on.
     """
     #  QHoverEvent::QHoverEvent(Type type, const QPointF &scenePos, const
     #      QPointF &globalPos, const QPointF &oldPos, Qt::KeyboardModifiers
@@ -370,14 +362,13 @@ class QHoverEvent(QSinglePointEvent):
   @overload(
       QEvent.Type, QPointF, QPointF, Qt.KeyboardModifiers, QPointingDevice,
   )
-  @overload(QEvent.Type, QPointF, QPointF, Qt.KeyboardModifiers, NoneType)
   def __init__(
       self,
       type: QEvent.Type,
       pos: QPointF,
       oldPos: QPointF,
       modifiers: Qt.KeyboardModifiers = Qt.KeyboardModifiers.NoModifier,
-      device: Optional[QPointingDevice] = ...,
+      device: QPointingDevice = ...,
   ) -> None:
     """
     Calls Qt's 'QHoverEvent::QHoverEvent(Type type, const QPointF &pos, const
@@ -404,10 +395,9 @@ class QHoverEvent(QSinglePointEvent):
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.KeyboardModifiers.NoModifier.
 
-    device : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: what
-      'QPointingDevice.primaryPointingDevice()' gives is then passed on.
+    device : QPointingDevice
+      Passed on as the address of its C++ object. May be left out, as in Qt:
+      what 'QPointingDevice.primaryPointingDevice()' gives is then passed on.
     """
     #  QHoverEvent::QHoverEvent(Type type, const QPointF &pos, const QPointF
     #      &oldPos, Qt::KeyboardModifiers modifiers, const QPointingDevice

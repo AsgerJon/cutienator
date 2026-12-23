@@ -5,7 +5,9 @@ QColumnView binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qcolumnview.h, Qt 6.12.0. Changes made here are lost, save
-#  'createColumn', written by hand on 2026-12-23, and kept by hand; see
+#  'createColumn', written by hand on 2026-12-23, and 'setViewport', written
+#  by hand on 2026-12-23, and 'setRootIndex', 'scrollTo', 'currentChanged',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -480,8 +482,15 @@ class QColumnView(QAbstractItemView):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  void QColumnView::setRootIndex(const QModelIndex &index)
+    self._refuseOtherModelIndex(index, 'setRootIndex')
     ritual = 'ritual_ZN11QColumnView12setRootIndexERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QColumnView12setRootIndexERK11QModelIndex'
@@ -654,6 +663,36 @@ class QColumnView(QAbstractItemView):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QWidget)
+  @overload(NoneType)
+  def setViewport(self, widget: Optional[QWidget]) -> None:
+    """
+    Calls Qt's 'void QAbstractScrollArea::setViewport(QWidget *widget)' where
+    there are no columns yet. Qt puts them into the viewport, removes them
+    with it, and goes on reading them. By hand on 2026-12-23 (the ledger's
+    P247).
+
+    Parameters
+    ----------
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object: Qt makes a new one.
+
+    Raises
+    ------
+
+    RuntimeError
+      There are columns in the viewport there is.
+    """
+    old = QAbstractItemView.viewport(self)
+    if old is not None and widget is not old and any(
+        isinstance(one, QAbstractItemView) for one in old.children()):
+      infoSpec = """The columns of this %s are in its viewport, and go with
+      it: call 'setViewport' before 'setModel'."""
+      raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+    QAbstractItemView.setViewport(self, widget)
+
   @overload(QModelIndex)
   def updatePreviewWidget(self, index: QModelIndex) -> None:
     """
@@ -700,8 +739,15 @@ class QColumnView(QAbstractItemView):
     hint : QAbstractItemView.ScrollHint
       Passed on as its number. May be left out, as in Qt: it is then
       QAbstractItemView.ScrollHint.EnsureVisible.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  void QColumnView::scrollTo(const QModelIndex &index, ScrollHint hint)
+    self._refuseOtherModelIndex(index, 'scrollTo')
     ritual = (
         'ritual_ZN11QColumnView8scrollToERK11QModelIndexN17QAbstractItemVie'
         'w10ScrollHintE')
@@ -835,9 +881,17 @@ class QColumnView(QAbstractItemView):
     previous : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      One of them is a valid index of another model.
     """
     #  void QColumnView::currentChanged(const QModelIndex &current, const
     #      QModelIndex &previous)
+    self._refuseOtherModelIndex(current, 'currentChanged')
+    self._refuseOtherModelIndex(previous, 'currentChanged')
     ritual = 'ritual_ZN11QColumnView14currentChangedERK11QModelIndexS2_'
     if self.uglySide.isOurs():
       ritual = (
@@ -895,11 +949,12 @@ class QColumnView(QAbstractItemView):
     """
     #  QAbstractItemView *QColumnView::createColumn(const QModelIndex
     #      &rootIndex)
-    if self.model() is None:
+    if QColumnView.model(self) is None:
       #  By hand on 2026-12-23 (the ledger's P246).
       infoSpec = """This %s has no model: Qt asks that for the rows of a new
       column. Call 'setModel' first."""
       raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+    self._refuseOtherModelIndex(rootIndex, 'createColumn')
     ritual = 'ritual_ZN11QColumnView12createColumnERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QColumnView12createColumnERK11QModelIndex'

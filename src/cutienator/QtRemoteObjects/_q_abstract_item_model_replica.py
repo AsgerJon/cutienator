@@ -5,7 +5,8 @@ QAbstractItemModelReplica binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qremoteobjectabstractitemmodelreplica.h, Qt 6.12.0.
-#  Changes made here are lost.
+#  Changes made here are lost, save 'headerData', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -413,12 +414,13 @@ class QAbstractItemModelReplica(QAbstractItemModel):
           'lIndex')
     return self.uglySide.call(ritual, self._valueOf(parent))
 
+  @overload(int, Qt.Orientation)
   @overload(int, Qt.Orientation, int)
   def headerData(
       self,
       section: int,
       orientation: Qt.Orientation,
-      role: int,
+      role: int = 0,
   ) -> QVariant:
     """
     Calls Qt's 'QVariant QAbstractItemModelReplica::headerData(int section,
@@ -431,13 +433,13 @@ class QAbstractItemModelReplica(QAbstractItemModel):
     ----------
 
     section : int
-      Passed on as it is.
+      Passed on as it is. One that is not there has no data.
 
     orientation : Qt.Orientation
       Passed on as its number.
 
     role : int
-      Passed on as it is.
+      Passed on as it is. May be left out: it is then 0, the text to show.
 
     Returns
     -------
@@ -447,6 +449,11 @@ class QAbstractItemModelReplica(QAbstractItemModel):
     """
     #  QVariant QAbstractItemModelReplica::headerData(int section,
     #      Qt::Orientation orientation, int role) const
+    from ..QtCore import QVariant
+    if section < 0:
+      #  Qt looks whether there are as many sections, and reads before the
+      #  first: by hand on 2026-12-23 (the ledger's P247).
+      return QVariant()
     ritual = (
         'ritual_ZNK25QAbstractItemModelReplica10headerDataEiN2Qt11Orientati'
         'onEi')
@@ -455,7 +462,6 @@ class QAbstractItemModelReplica(QAbstractItemModel):
           'ritual_own_ZNK25QAbstractItemModelReplica10headerDataEiN2Qt11Ori'
           'entationEi')
     address = self.uglySide.call(ritual, section, orientation.value, role)
-    from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
   @overload(QModelIndex)

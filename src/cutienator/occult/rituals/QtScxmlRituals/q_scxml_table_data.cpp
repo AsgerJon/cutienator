@@ -9,6 +9,8 @@
 #include <QtScxml/qscxmltabledata.h>
 #include <QtCore/qstring.h>
 #include <QtScxml/qscxmlexecutablecontent.h>
+#include <QtScxml/private/qscxmlexecutablecontent_p.h>
+#include <QtScxml/private/qscxmltabledata_p.h>
 #include <cstring>
 
 //  A QScxmlTableData that Python can take functions over in. Every QScxmlTableData
@@ -331,6 +333,36 @@ QScxmlExecutableContent::StringId *ritual_ZNK15QScxmlTableData9dataNamesEPi(
     const QScxmlTableData *self,
     int *count) {
   return self->dataNames(count);
+}
+
+//  Written by hand on 2026-12-23 (the ledger's P247), for
+//  QScxmlTableData._needKnown: how many strings (0), evaluators (1),
+//  assignments (2), loops (3) or services (4) a table Qt made of a document
+//  has, as Qt reads there without a look; -1 for one of any other class of
+//  C++, which does not say.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_table_count(const QScxmlTableData *self, int what) {
+  if (what == 4) {
+    const qint32 *table = self->stateMachineTable();
+    return table ? reinterpret_cast<const QScxmlExecutableContent::StateTable
+                                        *>(table)->maxServiceId + 1
+                 : 0;
+  }
+  const auto *made =
+      dynamic_cast<const QScxmlInternal::GeneratedTableData *>(self);
+  if (!made)
+    return -1;
+  switch (what) {
+  case 0:
+    return int(made->theStrings.size());
+  case 1:
+    return int(made->theEvaluators.size());
+  case 2:
+    return int(made->theAssignments.size());
+  case 3:
+    return int(made->theForeaches.size());
+  }
+  return -1;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

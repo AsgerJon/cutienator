@@ -4,7 +4,9 @@ QProxyStyle binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qproxystyle.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qproxystyle.h, Qt 6.12.0. Changes made here are lost, save
+#  'drawItemText', 'generatedIconPixmap', 'subElementRect', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -272,12 +274,10 @@ class QProxyStyle(QCommonStyle):
 
   @overload(QStyle.SubElement, QStyleOption, QWidget)
   @overload(QStyle.SubElement, QStyleOption, NoneType)
-  @overload(QStyle.SubElement, NoneType, QWidget)
-  @overload(QStyle.SubElement, NoneType, NoneType)
   def subElementRect(
       self,
       element: QStyle.SubElement,
-      option: Optional[QStyleOption],
+      option: QStyleOption,
       widget: Optional[QWidget],
   ) -> QRect:
     """
@@ -292,9 +292,8 @@ class QProxyStyle(QCommonStyle):
     element : QStyle.SubElement
       Passed on as its number.
 
-    option : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOption
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -305,9 +304,16 @@ class QProxyStyle(QCommonStyle):
 
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      There is no widget, and 'element' is a button a tab bar scrolls by.
     """
     #  QRect QProxyStyle::subElementRect(SubElement element, const
     #      QStyleOption *option, const QWidget *widget) const
+    self._needWidget(element, widget)
     ritual = (
         'ritual_ZNK11QProxyStyle14subElementRectEN6QStyle10SubElementEPK12Q'
         'StyleOptionPK7QWidget')
@@ -329,12 +335,10 @@ class QProxyStyle(QCommonStyle):
       QStyle.ComplexControl, QStyleOptionComplex, QStyle.SubControl,
       NoneType,
   )
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl, NoneType)
   def subControlRect(
       self,
       cc: QStyle.ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       sc: QStyle.SubControl,
       widget: Optional[QWidget],
   ) -> QRect:
@@ -350,9 +354,8 @@ class QProxyStyle(QCommonStyle):
     cc : QStyle.ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     sc : QStyle.SubControl
       Passed on as its number.
@@ -479,15 +482,12 @@ class QProxyStyle(QCommonStyle):
     return QRect._cuteOwning(address)
 
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPoint)
-  @overload(QStyle.ComplexControl, NoneType, QPoint)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPoint, QWidget)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPoint, NoneType)
-  @overload(QStyle.ComplexControl, NoneType, QPoint, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, QPoint, NoneType)
   def hitTestComplexControl(
       self,
       control: QStyle.ComplexControl,
-      option: Optional[QStyleOptionComplex],
+      option: QStyleOptionComplex,
       pos: QPoint,
       widget: Optional[QWidget] = None,
   ) -> QStyle.SubControl:
@@ -505,9 +505,8 @@ class QProxyStyle(QCommonStyle):
     control : QStyle.ComplexControl
       Passed on as its number.
 
-    option : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     pos : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
@@ -867,9 +866,25 @@ class QProxyStyle(QCommonStyle):
 
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      There is no option, and Qt reads its palette for a pixmap that is
+      Disabled or Selected.
     """
     #  QPixmap QProxyStyle::generatedIconPixmap(QIcon::Mode iconMode, const
     #      QPixmap &pixmap, const QStyleOption *opt) const
+    if pixmap.isNull():
+      #  What Qt gives, save for a QBitmap of nothing, which it reads.
+      from ..QtGui import QPixmap
+      return QPixmap()
+    if opt is None and iconMode in (
+        QIcon.Mode.Disabled, QIcon.Mode.Selected):
+      from worktoy.waitaminute import TypeException
+      from . import QStyleOption
+      raise TypeException('opt', opt, QStyleOption)
     ritual = (
         'ritual_ZNK11QProxyStyle19generatedIconPixmapEN5QIcon4ModeERK7QPixm'
         'apPK12QStyleOption')
@@ -1051,15 +1066,12 @@ class QProxyStyle(QCommonStyle):
     )
 
   @overload(QStyle.ControlElement, QStyleOption, QPainter)
-  @overload(QStyle.ControlElement, NoneType, QPainter)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, QWidget)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, NoneType)
-  @overload(QStyle.ControlElement, NoneType, QPainter, QWidget)
-  @overload(QStyle.ControlElement, NoneType, QPainter, NoneType)
   def drawControl(
       self,
       element: QStyle.ControlElement,
-      option: Optional[QStyleOption],
+      option: QStyleOption,
       painter: QPainter,
       widget: Optional[QWidget] = None,
   ) -> None:
@@ -1075,9 +1087,8 @@ class QProxyStyle(QCommonStyle):
     element : QStyle.ControlElement
       Passed on as its number.
 
-    option : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOption
+      Passed on as the address of its C++ object.
 
     painter : QPainter
       Passed on as the address of its C++ object.
@@ -1196,10 +1207,17 @@ class QProxyStyle(QCommonStyle):
     textRole : QPalette.ColorRole
       Passed on as its number. May be left out, as in Qt: it is then
       QPalette.ColorRole.NoRole.
+
+    Raises
+    ------
+
+    ValueError
+      'textRole' is 'NColorRoles', which says how many there are.
     """
     #  void QProxyStyle::drawItemText(QPainter *painter, const QRect &rect,
     #      int flags, const QPalette &pal, bool enabled, const QString &text,
     #      QPalette::ColorRole textRole) const
+    QPalette._refuseCount(textRole)
     ritual = (
         'ritual_ZNK11QProxyStyle12drawItemTextEP8QPainterRK5QRectiRK8QPalet'
         'tebRK7QStringNS5_9ColorRoleE')

@@ -22,8 +22,17 @@ QAbstractItemModel binding of the Qt C++
 #  written by hand on 2026-12-22, and 'createIndex', written by hand on
 #  2026-12-23, and '_checkPlaces', '_announce', '_sendChange',
 #  '__sent_changes__', 'layoutChanged', 'layoutAboutToBeChanged',
-#  'headerDataChanged', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'headerDataChanged', written by hand on 2026-12-23, and 'blockSignals',
+#  '_rowsGo', '_rowsWent', written by hand on 2026-12-23, and 'removeRow',
+#  'removeColumn', written by hand on 2026-12-23, and 'beginRemoveRows',
+#  'beginRemoveColumns', 'beginResetModel', written by hand on 2026-12-23,
+#  and '_refuseOtherModelIndex', 'hasIndex', 'index', 'parent', 'sibling',
+#  'rowCount', 'columnCount', 'hasChildren', 'data', 'itemData',
+#  'canFetchMore', 'flags', 'buddy', 'match', 'span', 'setData',
+#  'setItemData', 'clearItemData', 'fetchMore', 'multiData', 'insertRows',
+#  'insertColumns', 'removeRows', 'removeColumns', 'moveRows', 'moveColumns',
+#  'canDropMimeData', 'dropMimeData', 'mimeData', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -35,7 +44,7 @@ from worktoy.keenum import Kee
 
 from ..cute import AbstractCute, BytesLike, CuteMixin, CuteFlags, CuteNum
 from ..cute import IndexObjects, Signal, WAIT
-from ..occult import IndexUgly, Rituals
+from ..occult import IndexUgly, Rituals, ViewUgly
 from . import Qt, QHash, QList, QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -652,6 +661,32 @@ class QAbstractItemModel(QObject):
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def _refuseOtherModelIndex(
+      self, index: QModelIndex, function: str) -> None:
+    """
+    Refuses a valid index of another model where Qt made this one, of a
+    class of its own, as 'QTreeWidget.model()' gives. Such a model reads
+    what is at the address inside of an index without a look, and the program
+    ended there, or was told what is not so. A model a program made of a
+    class of Qt looks itself; the few that do not write this function anew.
+    By hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is one of another model.
+    """
+    if self.uglySide.isOurs() or not index.isValid():
+      return
+    model = index.uglySide.call('ritual_ZNK11QModelIndex5modelEv')
+    if model == self.uglySide.getAddress():
+      return
+    infoSpec = """'%s' of this %s was given an index of another model: ask
+    this one for an index, by 'index'."""
+    info = infoSpec % (function, type(self).__name__)
+    raise ValueError(' '.join(info.split()))
+
   @overload(int, int)
   @overload(int, int, QModelIndex)
   def hasIndex(
@@ -685,6 +720,7 @@ class QAbstractItemModel(QObject):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'hasIndex')
     return self.uglySide.call(
         'ritual_ZNK18QAbstractItemModel8hasIndexEiiRK11QModelIndex',
         row, column, self._valueOf(parent),
@@ -737,6 +773,7 @@ class QAbstractItemModel(QObject):
       is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._refuseOtherModelIndex(parent, 'index')
     address = self.uglySide.call(
         'ritual_ZNK18QAbstractItemModel5indexEiiRK11QModelIndex',
         row, column, self._valueOf(parent),
@@ -827,6 +864,7 @@ class QAbstractItemModel(QObject):
       is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._refuseOtherModelIndex(child, 'parent')
     address = self.uglySide.call(
         'ritual_ZNK18QAbstractItemModel6parentERK11QModelIndex',
         self._valueOf(child),
@@ -874,6 +912,7 @@ class QAbstractItemModel(QObject):
     """
     #  QModelIndex QAbstractItemModel::sibling(int row, int column, const
     #      QModelIndex &idx) const
+    self._refuseOtherModelIndex(idx, 'sibling')
     ritual = 'ritual_ZNK18QAbstractItemModel7siblingEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK18QAbstractItemModel7siblingEiiRK11QModelIndex'
@@ -914,6 +953,7 @@ class QAbstractItemModel(QObject):
       it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._refuseOtherModelIndex(parent, 'rowCount')
     return self.uglySide.call(
         'ritual_ZNK18QAbstractItemModel8rowCountERK11QModelIndex',
         self._valueOf(parent),
@@ -980,6 +1020,7 @@ class QAbstractItemModel(QObject):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._refuseOtherModelIndex(parent, 'columnCount')
     return self.uglySide.call(
         'ritual_ZNK18QAbstractItemModel11columnCountERK11QModelIndex',
         self._valueOf(parent),
@@ -1034,6 +1075,7 @@ class QAbstractItemModel(QObject):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'hasChildren')
     ritual = 'ritual_ZNK18QAbstractItemModel11hasChildrenERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -1084,6 +1126,7 @@ class QAbstractItemModel(QObject):
       is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._refuseOtherModelIndex(index, 'data')
     address = self.uglySide.call(
         'ritual_ZNK18QAbstractItemModel4dataERK11QModelIndexi',
         self._valueOf(index), role,
@@ -1191,6 +1234,7 @@ class QAbstractItemModel(QObject):
     """
     #  QMap<int, QVariant> QAbstractItemModel::itemData(const QModelIndex
     #      &index) const
+    self._refuseOtherModelIndex(index, 'itemData')
     ritual = 'ritual_ZNK18QAbstractItemModel8itemDataERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK18QAbstractItemModel8itemDataERK11QModelIndex'
@@ -1242,6 +1286,9 @@ class QAbstractItemModel(QObject):
     """
     #  QMimeData *QAbstractItemModel::mimeData(const QModelIndexList
     #      &indexes) const
+    if not self.uglySide.isOurs():
+      for index in indexes:
+        self._refuseOtherModelIndex(index, 'mimeData')
     ritual = (
         'ritual_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE')
     if self.uglySide.isOurs():
@@ -1291,6 +1338,7 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::canDropMimeData(const QMimeData *data,
     #      Qt::DropAction action, int row, int column, const QModelIndex
     #      &parent) const
+    self._refuseOtherModelIndex(parent, 'canDropMimeData')
     ritual = (
         'ritual_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10'
         'DropActionEiiRK11QModelIndex')
@@ -1361,6 +1409,7 @@ class QAbstractItemModel(QObject):
       Python's own.
     """
     #  bool QAbstractItemModel::canFetchMore(const QModelIndex &parent) const
+    self._refuseOtherModelIndex(parent, 'canFetchMore')
     ritual = 'ritual_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -1390,6 +1439,7 @@ class QAbstractItemModel(QObject):
     """
     #  Qt::ItemFlags QAbstractItemModel::flags(const QModelIndex &index)
     #      const
+    self._refuseOtherModelIndex(index, 'flags')
     ritual = 'ritual_ZNK18QAbstractItemModel5flagsERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK18QAbstractItemModel5flagsERK11QModelIndex'
@@ -1417,6 +1467,7 @@ class QAbstractItemModel(QObject):
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
     """
     #  QModelIndex QAbstractItemModel::buddy(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'buddy')
     ritual = 'ritual_ZNK18QAbstractItemModel5buddyERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK18QAbstractItemModel5buddyERK11QModelIndex'
@@ -1473,6 +1524,7 @@ class QAbstractItemModel(QObject):
     #  QModelIndexList QAbstractItemModel::match(const QModelIndex &start,
     #      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
     #      const
+    self._refuseOtherModelIndex(start, 'match')
     ritual = (
         'ritual_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6'
         'QFlagsIN2Qt9MatchFlagEE')
@@ -1509,6 +1561,7 @@ class QAbstractItemModel(QObject):
       A new cute QSize around the copy Qt gave back. Python owns it.
     """
     #  QSize QAbstractItemModel::span(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'span')
     ritual = 'ritual_ZNK18QAbstractItemModel4spanERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK18QAbstractItemModel4spanERK11QModelIndex'
@@ -1713,6 +1766,7 @@ class QAbstractItemModel(QObject):
     """
     #  bool QAbstractItemModel::setData(const QModelIndex &index, const
     #      QVariant &value, int role)
+    self._refuseOtherModelIndex(index, 'setData')
     ritual = (
         'ritual_ZN18QAbstractItemModel7setDataERK11QModelIndexRK8QVarianti')
     if self.uglySide.isOurs():
@@ -1795,6 +1849,7 @@ class QAbstractItemModel(QObject):
     """
     #  bool QAbstractItemModel::setItemData(const QModelIndex &index, const
     #      QMap<int, QVariant> &roles)
+    self._refuseOtherModelIndex(index, 'setItemData')
     ritual = (
         'ritual_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapI'
         'i8QVariantE')
@@ -1805,6 +1860,27 @@ class QAbstractItemModel(QObject):
     return self.uglySide.call(
         ritual, self._valueOf(index), self._valueOf(roles),
     )
+
+  @overload(bool)
+  def blockSignals(self, b: bool) -> bool:
+    """
+    Calls Qt's 'bool QObject::blockSignals(bool b)'. Written by hand on
+    2026-12-23 (the ledger's P248): where rows went while nobody could hear
+    of it, the views and proxies hear that the layout changed as the signals
+    are open again; see '_rowsGo'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#blockSignals
+
+    Parameters
+    ----------
+
+    b : bool
+      Passed on as it is.
+    """
+    was = QObject.blockSignals(self, b)
+    if was and not b:
+      self._rowsWent()
+    return was
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1937,6 +2013,28 @@ class QAbstractItemModel(QObject):
             name, type(self).__name__, what, number, count, known)
         raise ValueError(' '.join(info.split()))
 
+  def _rowsGo(self) -> None:
+    """
+    Says that Qt takes rows or columns out of this model now. While its
+    signals are blocked no view and no proxy hears of it, and each goes on
+    reading where the rows were: they are told first that the layout will
+    change, and that it has as the signals are open again, by '_rowsWent',
+    or as the program is back in its loop. See cute_quiet_rows.cpp. Written
+    by hand on 2026-12-23 (the ledger's P248).
+    """
+    if QObject.signalsBlocked(self):
+      ViewUgly.learnCounts()
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_rows_go', self.uglySide.getAddress())
+
+  def _rowsWent(self) -> None:
+    """
+    Tells the views and proxies that the layout has changed, where rows went
+    in silence and the signals are open now; see '_rowsGo'.
+    """
+    Rituals.callFrom(
+        'QtCore', 'ritual_cute_rows_went', self.uglySide.getAddress())
+
   def _announce(self, name: str, *numbers: int) -> bool:
     """
     Says whether Qt is to be told first that a change is about to come, as a
@@ -2048,6 +2146,7 @@ class QAbstractItemModel(QObject):
       Python's own.
     """
     #  bool QAbstractItemModel::clearItemData(const QModelIndex &index)
+    self._refuseOtherModelIndex(index, 'clearItemData')
     ritual = 'ritual_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -2094,6 +2193,7 @@ class QAbstractItemModel(QObject):
     #  bool QAbstractItemModel::dropMimeData(const QMimeData *data,
     #      Qt::DropAction action, int row, int column, const QModelIndex
     #      &parent)
+    self._refuseOtherModelIndex(parent, 'dropMimeData')
     ritual = (
         'ritual_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10Drop'
         'ActionEiiRK11QModelIndex')
@@ -2153,6 +2253,7 @@ class QAbstractItemModel(QObject):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'insertRows')
     ritual = 'ritual_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -2206,6 +2307,7 @@ class QAbstractItemModel(QObject):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'insertColumns')
     ritual = 'ritual_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -2250,6 +2352,7 @@ class QAbstractItemModel(QObject):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'removeRows')
     ritual = 'ritual_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -2294,6 +2397,7 @@ class QAbstractItemModel(QObject):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'removeColumns')
     ritual = 'ritual_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -2346,6 +2450,8 @@ class QAbstractItemModel(QObject):
     if not 0 <= destinationChild <= self._askVirtual('rowCount',
         destinationParent):
       return False
+    self._refuseOtherModelIndex(sourceParent, 'moveRows')
+    self._refuseOtherModelIndex(destinationParent, 'moveRows')
     ritual = 'ritual_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i'
     if self.uglySide.isOurs():
       ritual = (
@@ -2402,6 +2508,8 @@ class QAbstractItemModel(QObject):
     if not 0 <= destinationChild <= self._askVirtual('columnCount',
         destinationParent):
       return False
+    self._refuseOtherModelIndex(sourceParent, 'moveColumns')
+    self._refuseOtherModelIndex(destinationParent, 'moveColumns')
     ritual = (
         'ritual_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i')
     if self.uglySide.isOurs():
@@ -2510,6 +2618,7 @@ class QAbstractItemModel(QObject):
     inside = () if parent is None else (parent,)
     if not self._partThere(row, 1, self._askVirtual('rowCount', *inside)):
       return False
+    self._rowsGo()
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2549,6 +2658,7 @@ class QAbstractItemModel(QObject):
     if not self._partThere(column, 1, self._askVirtual('columnCount',
         *inside)):
       return False
+    self._rowsGo()
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
@@ -2655,6 +2765,7 @@ class QAbstractItemModel(QObject):
       Python's own.
     """
     #  void QAbstractItemModel::fetchMore(const QModelIndex &parent)
+    self._refuseOtherModelIndex(parent, 'fetchMore')
     ritual = 'ritual_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex'
@@ -2714,6 +2825,7 @@ class QAbstractItemModel(QObject):
     """
     #  void QAbstractItemModel::multiData(const QModelIndex &index,
     #      QModelRoleDataSpan roleDataSpan) const
+    self._refuseOtherModelIndex(index, 'multiData')
     ritual = (
         'ritual_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRo'
         'leDataSpan')
@@ -2812,6 +2924,7 @@ class QAbstractItemModel(QObject):
       info = infoSpec % (type(self).__name__, first, last)
       raise ValueError(' '.join(info.split()))
     #  Up to the last there is: many a program names one more.
+    from . import QModelIndex
     last = min(last, self._askVirtual(
         'rowCount' if orientation is Qt.Orientation.Vertical
         else 'columnCount', QModelIndex()) - 1)
@@ -3558,6 +3671,7 @@ class QAbstractItemModel(QObject):
     #      int first, int last)
     parentAt = self._valueOf(parent)
     self._openChange('RemoveRows', parent, first, last)
+    self._rowsGo()
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel15beginRemoveRowsERK11QModelIndexii',
         parentAt, first, last,
@@ -3743,6 +3857,7 @@ class QAbstractItemModel(QObject):
     #      int first, int last)
     parentAt = self._valueOf(parent)
     self._openChange('RemoveColumns', parent, first, last)
+    self._rowsGo()
     self.uglySide.call(
         'ritual_ZN18QAbstractItemModel18beginRemoveColumnsERK11QModelIndexi'
         'i',
@@ -3851,6 +3966,7 @@ class QAbstractItemModel(QObject):
     https://doc.qt.io/qt-6/qabstractitemmodel.html#beginResetModel
     """
     #  void QAbstractItemModel::beginResetModel()
+    self._rowsGo()
     self.uglySide.call('ritual_ZN18QAbstractItemModel15beginResetModelEv')
 
   def endResetModel(self) -> None:

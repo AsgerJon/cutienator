@@ -27,6 +27,31 @@ class _Function(BaseObject, metaclass=MetaCute):
   arguments it names."""
 
   @staticmethod
+  def _checkParts(pixmap: QPixmap, source: QRect, margins: QMargins) -> None:
+    """
+    Raises ValueError where the frame is not a part of the picture, which Qt
+    does not look at: it read outside of the picture (2026-12-23, the
+    ledger's P247). Two sides may be wider together than the part: Qt draws
+    the corners then, and nothing between them.
+    """
+    if pixmap.isNull():
+      return
+    left, top = margins.left(), margins.top()
+    right, bottom = margins.right(), margins.bottom()
+    if min(left, top, right, bottom) >= 0 and (
+        max(left, right) <= source.width()) and (
+        max(top, bottom) <= source.height()) and (
+        pixmap.rect().contains(source)):
+      return
+    infoSpec = """The part of the picture is %d wide and %d high at (%d, %d),
+      with sides of %d, %d, %d and %d, and does not fit in the picture, which
+      is %d wide and %d high"""
+    info = infoSpec % (
+        source.width(), source.height(), source.x(), source.y(), left, top,
+        right, bottom, pixmap.width(), pixmap.height())
+    raise ValueError(' '.join(info.split()))
+
+  @staticmethod
   @overload(QPainter, QRect, QMargins, QPixmap)
   def qDrawBorderPixmap(
       painter: QPainter,
@@ -64,6 +89,7 @@ class _Function(BaseObject, metaclass=MetaCute):
     """
     #  void qDrawBorderPixmap(QPainter *painter, const QRect &target, const
     #      QMargins &margins, const QPixmap &pixmap)
+    _Function._checkParts(pixmap, pixmap.rect(), margins)
     Rituals.callFrom(
         'QtWidgets', 'ritual_cute_q_draw_border_pixmap_1',
         CuteMixin._lentAddressOf(painter), CuteMixin._valueOf(target),
@@ -130,6 +156,7 @@ class _Function(BaseObject, metaclass=MetaCute):
     #      const QMargins &targetMargins, const QPixmap &pixmap, const QRect
     #      &sourceRect, const QMargins &sourceMargins, const QTileRules
     #      &rules)
+    _Function._checkParts(pixmap, sourceRect, sourceMargins)
     Rituals.callFrom(
         'QtWidgets', 'ritual_cute_q_draw_border_pixmap_2',
         CuteMixin._lentAddressOf(painter), CuteMixin._valueOf(targetRect),

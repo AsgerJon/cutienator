@@ -2313,12 +2313,13 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       a type Qt does not know.
 
     ValueError
-      The memory holds fewer bytes than the type, or None is given where
-      Qt reads or writes without a look.
+      The memory holds fewer bytes than the type, None is given where Qt
+      reads or writes without a look, or the number is no address.
     """
     address, made = given
     if made is None:
       if address is not None or empty:
+        CuteMixin._anAddress(address)
         return
       infoSpec = """Qt's '%s' reads or writes '%s' without a look, and
       None was given: hand it the address of an object."""

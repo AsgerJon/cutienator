@@ -118,7 +118,8 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
         'QtDBus',
         'ritual_ZN13QDBusMetaType25registerMarshallOperatorsE9QMetaTypePFvR'
         '13QDBusArgumentPKvEPFvRKS1_PvE',
-        CuteMixin._valueOf(typeId), mf, df,
+        CuteMixin._valueOf(typeId), CuteMixin._anAddress(mf),
+        CuteMixin._anAddress(df),
     )
 
   @staticmethod

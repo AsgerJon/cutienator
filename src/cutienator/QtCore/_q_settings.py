@@ -298,7 +298,8 @@ class QSettings(QObject):
         'QtCore',
         'ritual_ZN9QSettings14registerFormatERK7QStringPFbR9QIODeviceR4QMap'
         'IS0_8QVariantEEPFbS4_RKS7_EN2Qt15CaseSensitivityE',
-        extension, readFunc, writeFunc, caseSensitivity.value,
+        extension, CuteMixin._anAddress(readFunc),
+        CuteMixin._anAddress(writeFunc), caseSensitivity.value,
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

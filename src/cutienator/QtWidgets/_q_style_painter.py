@@ -6,8 +6,10 @@ QStylePainter binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qstylepainter.h, Qt 6.12.0. Changes made here are lost, save
 #  'begin', written by hand on 2026-12-12 (again on 2026-12-15), and
-#  '__init__', '__doc__', '__delete_ritual__', written by hand on
-#  2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', '__doc__', '__delete_ritual__', written by hand on 2026-12-15,
+#  and 'drawItemText', '_needStyle', 'drawPrimitive', 'drawControl',
+#  'drawComplexControl', 'drawItemPixmap', '__init__', 'begin', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -101,6 +103,34 @@ class QStylePainter(QPainter):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _needStyle(self) -> bool:
+    """
+    Refuses to draw where this painter has no style, or paints on nothing:
+    Qt reads both without a look. It has the style of the widget it is made
+    or begun with; one begun as a QPainter is, with what it paints on alone,
+    has none. By hand on 2026-12-23 (the ledger's P247).
+
+    Returns
+    -------
+
+    bool
+      Whether there is anything to draw on: False where that has no room, as
+      a QPixmap of no size; see 'QPainter._noteDevice'.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has none, or paints on nothing.
+    """
+    if self._lookBeforeHanding() is not None:
+      return False
+    if self.uglySide.call('ritual_ZNK13QStylePainter5styleEv') is None:
+      infoSpec = """This %s has no style to draw with: make it on a widget,
+      or on what it paints on and a widget, or call its 'begin' so."""
+      raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+    return True
+
   def style(self) -> Optional[QStyle]:
     """
     Calls Qt's 'QStyle *QStylePainter::style() const'.
@@ -172,7 +202,7 @@ class QStylePainter(QPainter):
   def __init__(self, pd: QPaintDevice, w: QWidget) -> None:
     """
     Notes what was given, for Qt's 'QStylePainter::QStylePainter(QPaintDevice
-    *pd, QWidget *w)', which is called at the first use.
+    *pd, QWidget *w)' at once, as C++ does.
 
     Qt's own words: https://doc.qt.io/qt-6/qstylepainter.html#QStylePainter
 
@@ -188,10 +218,13 @@ class QStylePainter(QPainter):
       'end': the painter holds it.
     """
     #  QStylePainter::QStylePainter(QPaintDevice *pd, QWidget *w)
+    pd = self._deviceOf(pd)
     self._noteCreation(QStylePainter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QStylePainterC1EP12QPaintDeviceP7QWidget',
         self._addressOf(pd, 'QPaintDevice'), self._madeOnAddress(w),
     ))
+    self._getUglySide()
+    self._noteDevice(pd)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,11 +296,14 @@ class QStylePainter(QPainter):
       'end', the painter holding it until then.
     """
     #  bool QStylePainter::begin(QPaintDevice *pd, QWidget *w)
-    return self.uglySide.call(
+    pd = self._deviceOf(pd)
+    began = self.uglySide.call(
         'ritual_ZN13QStylePainter5beginEP12QPaintDeviceP7QWidget',
         self._lentAddressOf(pd, 'QPaintDevice', self),
         self._lentAddressOf(w, None, self),
     )
+    self._noteDevice(pd)
+    return began
 
   @overload(QStyle.PrimitiveElement, QStyleOption)
   def drawPrimitive(
@@ -290,9 +326,17 @@ class QStylePainter(QPainter):
     opt : QStyleOption
       Passed on as a value: Qt reads the C++ QStyleOption, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has no style, or paints on nothing.
     """
     #  void QStylePainter::drawPrimitive(QStyle::PrimitiveElement pe, const
     #      QStyleOption &opt)
+    if not self._needStyle():
+      return
     self.uglySide.call(
         'ritual_ZN13QStylePainter13drawPrimitiveEN6QStyle16PrimitiveElement'
         'ERK12QStyleOption',
@@ -320,9 +364,17 @@ class QStylePainter(QPainter):
     opt : QStyleOption
       Passed on as a value: Qt reads the C++ QStyleOption, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has no style, or paints on nothing.
     """
     #  void QStylePainter::drawControl(QStyle::ControlElement ce, const
     #      QStyleOption &opt)
+    if not self._needStyle():
+      return
     self.uglySide.call(
         'ritual_ZN13QStylePainter11drawControlEN6QStyle14ControlElementERK1'
         '2QStyleOption',
@@ -351,9 +403,17 @@ class QStylePainter(QPainter):
     opt : QStyleOptionComplex
       Passed on as a value: Qt reads the C++ QStyleOptionComplex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has no style, or paints on nothing.
     """
     #  void QStylePainter::drawComplexControl(QStyle::ComplexControl cc,
     #      const QStyleOptionComplex &opt)
+    if not self._needStyle():
+      return
     self.uglySide.call(
         'ritual_ZN13QStylePainter18drawComplexControlEN6QStyle14ComplexCont'
         'rolERK19QStyleOptionComplex',
@@ -400,10 +460,22 @@ class QStylePainter(QPainter):
     textRole : QPalette.ColorRole
       Passed on as its number. May be left out, as in Qt: it is then
       QPalette.ColorRole.NoRole.
+
+    Raises
+    ------
+
+    ValueError
+      'textRole' is 'NColorRoles', which says how many there are.
+
+    RuntimeError
+      It has no style, or paints on nothing.
     """
     #  void QStylePainter::drawItemText(const QRect &r, int flags, const
     #      QPalette &pal, bool enabled, const QString &text,
     #      QPalette::ColorRole textRole)
+    if not self._needStyle():
+      return
+    QPalette._refuseCount(textRole)
     self.uglySide.call(
         'ritual_ZN13QStylePainter12drawItemTextERK5QRectiRK8QPalettebRK7QSt'
         'ringNS3_9ColorRoleE',
@@ -431,9 +503,17 @@ class QStylePainter(QPainter):
     pixmap : QPixmap
       Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has no style, or paints on nothing.
     """
     #  void QStylePainter::drawItemPixmap(const QRect &r, int flags, const
     #      QPixmap &pixmap)
+    if not self._needStyle():
+      return
     self.uglySide.call(
         'ritual_ZN13QStylePainter14drawItemPixmapERK5QRectiRK7QPixmap',
         self._valueOf(r), flags, self._valueOf(pixmap),

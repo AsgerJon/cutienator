@@ -4,23 +4,16 @@ QtTaskTree::QTimeoutTaskAdapter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost,
+#  save '__call__', written by hand on 2026-12-23 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
-
-from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from .. import QtTaskTree
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QTimeoutTaskAdapter(CuteMixin, metaclass=MetaCute):
@@ -112,13 +105,10 @@ class QTimeoutTaskAdapter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int, WAIT['QtTaskTree.QTaskInterface'])
-  @overload(int, NoneType)
-  @overload(NoneType, WAIT['QtTaskTree.QTaskInterface'])
-  @overload(NoneType, NoneType)
   def __call__(
       self,
-      task: Optional[int],
-      iface: Optional[QtTaskTree.QTaskInterface],
+      task: int,
+      iface: QtTaskTree.QTaskInterface,
   ) -> None:
     """
     Calls Qt's 'void
@@ -131,21 +121,25 @@ class QTimeoutTaskAdapter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    task : Optional[int]
+    task : int
       The address of a 'std::chrono::milliseconds', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
-    iface : Optional[QtTaskTree.QTaskInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    iface : QtTaskTree.QTaskInterface
+      Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      'task' is no address, as 0: Qt reads the time there at once.
     """
     #  void QtTaskTree::QTimeoutTaskAdapter::operator()(std::chrono::
     #      milliseconds *task, QTaskInterface *iface)
     self.uglySide.call(
         'ritual_ZN10QtTaskTree19QTimeoutTaskAdapterclEPNSt6chrono8durationI'
         'lSt5ratioILl1ELl1000EEEEPNS_14QTaskInterfaceE',
-        task, self._addressOf(iface),
+        self._anAddress(task, True), self._addressOf(iface),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

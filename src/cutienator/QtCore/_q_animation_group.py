@@ -300,8 +300,7 @@ class QAnimationGroup(QAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstractAnimation)
-  @overload(NoneType)
-  def addAnimation(self, animation: Optional[QAbstractAnimation]) -> None:
+  def addAnimation(self, animation: QAbstractAnimation) -> None:
     """
     Calls Qt's 'void QAnimationGroup::addAnimation(QAbstractAnimation
     *animation)'.
@@ -311,9 +310,8 @@ class QAnimationGroup(QAbstractAnimation):
     Parameters
     ----------
 
-    animation : Optional[QAbstractAnimation]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    animation : QAbstractAnimation
+      Passed on as the address of its C++ object.
     """
     #  void QAnimationGroup::addAnimation(QAbstractAnimation *animation)
     self.uglySide.call(
@@ -322,11 +320,10 @@ class QAnimationGroup(QAbstractAnimation):
     )
 
   @overload(int, QAbstractAnimation)
-  @overload(int, NoneType)
   def insertAnimation(
       self,
       index: int,
-      animation: Optional[QAbstractAnimation],
+      animation: QAbstractAnimation,
   ) -> None:
     """
     Calls Qt's 'void QAnimationGroup::insertAnimation(int index,
@@ -341,9 +338,8 @@ class QAnimationGroup(QAbstractAnimation):
     index : int
       Passed on as it is.
 
-    animation : Optional[QAbstractAnimation]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    animation : QAbstractAnimation
+      Passed on as the address of its C++ object.
     """
     #  void QAnimationGroup::insertAnimation(int index, QAbstractAnimation
     #      *animation)

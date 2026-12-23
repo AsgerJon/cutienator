@@ -5,8 +5,9 @@ QSensorBackend binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSensors/qsensorbackend.h, Qt 6.12.0. Changes made here are lost, save
-#  'setReading', '_readingRitual' and '__kept_reading__', written by hand
-#  on 2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'setReading', '_readingRitual' and '__kept_reading__', written by hand on
+#  2026-12-14, and 'newReadingAvailable', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import importlib
@@ -78,9 +79,10 @@ class QSensorBackend(QObject):
     'QSensorBackend(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QSensorBackend.
   - Qt tells when it has removed the C++ QSensorBackend. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -327,14 +329,11 @@ class QSensorBackend(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QSensor)
-  @overload(NoneType)
   @overload(QSensor, QObject)
   @overload(QSensor, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      sensor: Optional[QSensor],
+      sensor: QSensor,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -346,9 +345,8 @@ class QSensorBackend(QObject):
     Parameters
     ----------
 
-    sensor : Optional[QSensor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    sensor : QSensor
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -483,8 +481,19 @@ class QSensorBackend(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsensorbackend.html#newReadingAvailable
+
+    Raises
+    ------
+
+    RuntimeError
+      The backend has no reading yet: 'setReading' comes first.
     """
     #  void QSensorBackend::newReadingAvailable()
+    if QSensorBackend.reading(self) is None:
+      #  Qt reads through it: by hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """%r has no reading to tell of: 'setReading' gives it
+      one."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
     self.uglySide.call('ritual_ZN14QSensorBackend19newReadingAvailableEv')
 
   def sensorStopped(self) -> None:

@@ -54,7 +54,9 @@ class _NotedUgly:
     return False
 
   def call(self, ritual: str, *args: Any) -> Any:
-    """Notes the call and stops it."""
+    """Notes the call and stops it; every index is one of the model."""
+    if ritual == 'ritual_cute_range_has_index':
+      return True
     self.calls.append((ritual, args))
     raise _Stopped
 

@@ -7,6 +7,8 @@
 //  QReplicaImplementationInterface taken out, which no class file calls,
 //  and with them the line reading Qt's private header
 //  qremoteobjectreplica_p.h (Qt's public API alone).
+//  Edited by hand on 2026-12-23 (the ledger's P247):
+//  ritual_cute_replica_is_given; see bin/dev_tooling/by_hand.txt.
 #include <QtRemoteObjects/qremoteobjectreplica.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -558,6 +560,14 @@ void ritual_list_drop_QRemoteObjectReplica_ptr(
 
 
 
+
+//  Written by hand on 2026-12-23 (the ledger's P247), for
+//  QRemoteObjectReplica._isGiven: whether the replica has an
+//  implementation, as each function of Qt reads through it without a look.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_replica_is_given(const QRemoteObjectReplica *self) {
+  return bool(self->d_impl);
+}
 
 //  void QRemoteObjectReplica::setProperties(QVariantList &&a0), written
 //  by hand on 2026-12-06, for QRemoteObjectReplica.setProperties: where

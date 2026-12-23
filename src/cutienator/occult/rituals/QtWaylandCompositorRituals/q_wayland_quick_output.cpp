@@ -9,6 +9,8 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtWaylandCompositor/qwaylandcompositor.h>
+#include <QtQuick/qquickwindow.h>
 #include <QtQml/QQmlListProperty>
 #include <QtCore/QObject>
 
@@ -18,6 +20,55 @@ struct OwnQWaylandQuickOutput : QWaylandQuickOutput {
   using QWaylandQuickOutput::initialize;
   using QWaylandQuickOutput::classBegin;
   using QWaylandQuickOutput::componentComplete;
+};
+
+//  An output tells its compositor when it goes, and Qt removes only those
+//  outputs with a compositor that are initialized or its default one: any
+//  other then told a compositor that was gone. It goes with it too. By hand,
+//  2026-12-23 (the ledger's P247); the same function stands in
+//  q_wayland_output.cpp.
+static void cuteGoWithCompositor(QWaylandOutput *output) {
+  QWaylandCompositor *compositor = output->compositor();
+  if (!compositor) return;
+  QObject::connect(compositor, &QObject::destroyed, output,
+                   [output, compositor] {
+    if (output->compositor() == compositor
+        && !compositor->outputs().contains(output)) {
+      delete output;
+    }
+  });
+}
+
+//  Qt's 'update' takes the window for a QQuickWindow without a look. Where
+//  it is none, what a QWaylandOutput does is right: it asks a window for an
+//  update and does nothing without one. By hand, 2026-12-23 (the ledger's
+//  P247).
+static void cuteUpdate(QWaylandQuickOutput *self) {
+  if (qobject_cast<QQuickWindow *>(self->window())) {
+    self->QWaylandQuickOutput::update();
+  } else {
+    self->QWaylandOutput::update();
+  }
+}
+
+//  An output is initialized once, and only for a compositor that is created:
+//  Qt only asserts both, and calls 'initialize' itself, for the event that
+//  the compositor sends, also where a program has called it before. A second
+//  time puts the output twice into libwayland's lists. By hand, 2026-12-23
+//  (the ledger's P247); the same class stands in q_wayland_output.cpp.
+struct CuteOnceInitialized {
+  bool cuteInitialized = false;
+  virtual ~CuteOnceInitialized() = default;
+
+  static bool mayInitialize(const QWaylandOutput *output) {
+    const QWaylandCompositor *compositor = output->compositor();
+    if (!compositor || !compositor->isCreated()) return false;
+    //  One that Qt made for itself is initialized by Qt alone.
+    auto *once = dynamic_cast<const CuteOnceInitialized *>(output);
+    if (!once || once->cuteInitialized) return false;
+    const_cast<CuteOnceInitialized *>(once)->cuteInitialized = true;
+    return true;
+  }
 };
 
 //  A QWaylandQuickOutput that Python can take functions over in. Every QWaylandQuickOutput
@@ -56,7 +107,7 @@ typedef void (*CuteQWaylandQuickOutputCall9)(const void *, const QMetaMethod *, 
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQWaylandQuickOutputCall10)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-class CuteQWaylandQuickOutput : public QWaylandQuickOutput {
+class CuteQWaylandQuickOutput : public QWaylandQuickOutput, public CuteOnceInitialized {
 public:
   using QWaylandQuickOutput::QWaylandQuickOutput;
   void *taken[11] = {};
@@ -140,7 +191,7 @@ public:
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
-    QWaylandQuickOutput::update();
+    cuteUpdate(this);
   }
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
@@ -153,7 +204,7 @@ public:
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
-    QWaylandQuickOutput::initialize();
+    if (mayInitialize(this)) QWaylandQuickOutput::initialize();
   }
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
@@ -179,7 +230,9 @@ public:
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
+    const bool cuteNew = !compositor();
     QWaylandQuickOutput::componentComplete();
+    if (cuteNew) cuteGoWithCompositor(this);
   }
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
@@ -410,7 +463,10 @@ extern "C" Q_DECL_EXPORT
 QWaylandQuickOutput *ritual_ZN19QWaylandQuickOutputC1EP18QWaylandCompositorP7QWindow(
     QWaylandCompositor *compositor,
     QWindow *window) {
-  return new CuteQWaylandQuickOutput(compositor, window);
+  QWaylandQuickOutput *made = new CuteQWaylandQuickOutput(
+      compositor, window);
+  cuteGoWithCompositor(made);
+  return made;
 }
 
 //  void QWaylandQuickOutput::update()
@@ -505,13 +561,14 @@ const QMetaObject *ritual_method_list_QWaylandQuickOutput() {
 //  void QWaylandQuickOutput::update()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN19QWaylandQuickOutput6updateEv(QWaylandQuickOutput *self) {
-  self->QWaylandQuickOutput::update();
+  cuteUpdate(self);
 }
 
 //  void QWaylandQuickOutput::initialize()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN19QWaylandQuickOutput10initializeEv(
     QWaylandQuickOutput *self) {
+  if (!CuteOnceInitialized::mayInitialize(self)) return;
   static_cast<OwnQWaylandQuickOutput *>(self)->OwnQWaylandQuickOutput::initialize();
 }
 
@@ -526,7 +583,9 @@ void ritual_own_ZN19QWaylandQuickOutput10classBeginEv(
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN19QWaylandQuickOutput17componentCompleteEv(
     QWaylandQuickOutput *self) {
+  const bool cuteNew = !self->compositor();
   static_cast<OwnQWaylandQuickOutput *>(self)->OwnQWaylandQuickOutput::componentComplete();
+  if (cuteNew) cuteGoWithCompositor(self);
 }
 
 //  a QQmlListProperty<QObject> a ritual of QWaylandQuickOutput gave

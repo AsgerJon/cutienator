@@ -5,7 +5,8 @@ QWaylandKeyboard binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandkeyboard.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'setFocus' and 'addClient', written by hand on 2026-12-23 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -75,9 +76,10 @@ class QWaylandKeyboard(QWaylandObject):
     as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandKeyboard.
   - Qt tells when it has removed the C++ QWaylandKeyboard. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -399,8 +401,16 @@ class QWaylandKeyboard(QWaylandObject):
     surface : Optional[QWaylandSurface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      'surface' is of no client.
     """
     #  void QWaylandKeyboard::setFocus(QWaylandSurface *surface)
+    if surface is not None:
+      surface._needClient()
     ritual = 'ritual_ZN16QWaylandKeyboard8setFocusEP15QWaylandSurface'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QWaylandKeyboard8setFocusEP15QWaylandSurface'
@@ -419,14 +429,11 @@ class QWaylandKeyboard(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandSeat)
-  @overload(NoneType)
   @overload(QWaylandSeat, QObject)
   @overload(QWaylandSeat, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      seat: Optional[QWaylandSeat],
+      seat: QWaylandSeat,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -439,9 +446,8 @@ class QWaylandKeyboard(QWaylandObject):
     Parameters
     ----------
 
-    seat : Optional[QWaylandSeat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    seat : QWaylandSeat
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -476,10 +482,9 @@ class QWaylandKeyboard(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandClient, int)
-  @overload(NoneType, int)
   def sendKeyModifiers(
       self,
-      client: Optional[QWaylandClient],
+      client: QWaylandClient,
       serial: int,
   ) -> None:
     """
@@ -492,9 +497,8 @@ class QWaylandKeyboard(QWaylandObject):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
 
     serial : int
       Passed on as it is.
@@ -550,10 +554,9 @@ class QWaylandKeyboard(QWaylandObject):
     self.uglySide.call(ritual, code)
 
   @overload(QWaylandClient, int, int)
-  @overload(NoneType, int, int)
   def addClient(
       self,
-      client: Optional[QWaylandClient],
+      client: QWaylandClient,
       id: int,
       version: int,
   ) -> None:
@@ -566,23 +569,28 @@ class QWaylandKeyboard(QWaylandObject):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
 
     version : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The client names another object by 'id', or cannot ask for that number
+      next: libwayland makes nothing of it, and tells the client so.
     """
     #  void QWaylandKeyboard::addClient(QWaylandClient *client, uint32_t id,
     #      uint32_t version)
-    ritual = 'ritual_ZN16QWaylandKeyboard9addClientEP14QWaylandClientjj'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN16QWaylandKeyboard9addClientEP14QWaylandClientjj')
-    self.uglySide.call(ritual, self._addressOf(client), id, version)
+    self._needBound(self.uglySide.call(
+        'ritual_cute_keyboard_add_client',
+        self._addressOf(client), id, version,
+    ), id)
 
   @overload(QWaylandSurface)
   @overload(NoneType)

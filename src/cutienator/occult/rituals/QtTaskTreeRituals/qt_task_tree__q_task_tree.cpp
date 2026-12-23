@@ -12,6 +12,8 @@
 #include <cstring>
 #include <functional>
 #include <memory>
+#include <QtCore/qeventloop.h>
+#include <QtCore/qtimer.h>
 
 //  Only a class built on QtTaskTree::QTaskTree may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -350,6 +352,34 @@ extern "C" Q_DECL_EXPORT
 QtTaskTree::DoneWith ritual_ZN10QtTaskTree9QTaskTree11runBlockingEv(
     QtTaskTree::QTaskTree *self) {
   return self->runBlocking();
+}
+
+//  Written by hand on 2026-12-23 (the ledger's P247), for
+//  QTaskTree.runBlocking: as Qt's 'QTaskTree::runBlocking', which waits for
+//  'done' for ever where the tree has no recipe, since 'start' then does
+//  nothing. Gives -1 there.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_task_tree_run_blocking(QtTaskTree::QTaskTree *self) {
+  int result = int(QtTaskTree::DoneWith::Cancel);
+  bool over = false;
+  QEventLoop loop;
+  QObject::connect(self, &QtTaskTree::QTaskTree::done, &loop,
+                   [&](QtTaskTree::DoneWith given) {
+    result = int(given);
+    over = true;
+    //  Later, so that what the tasks leave to 'deleteLater' goes first.
+    QMetaObject::invokeMethod(
+        &loop, [&loop] { loop.quit(); }, Qt::QueuedConnection);
+  });
+  QTimer::singleShot(0, &loop, [&, tree = QPointer<QtTaskTree::QTaskTree>(
+                                       self)] {
+    if (tree) tree->start();
+    if (over || (tree && tree->isRunning())) return;
+    result = -1;
+    loop.quit();
+  });
+  loop.exec(QEventLoop::ExcludeUserInputEvents);
+  return result;
 }
 
 //  DoneWith QtTaskTree::QTaskTree::runBlocking(const Group &recipe)

@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphsWidgets/q3dsurfacewidgetitem.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'ritual_cute_surface_slice_is_there' with 'CuteSurfaceLook' at
+//  the end, written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #include <QtGraphsWidgets/qgraphswidgetsglobal.h>
 #if QT_CONFIG(graphs_3d_surface3d)
@@ -13,6 +15,9 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/private/qobject_p.h>
+#include <QtGraphs/private/qquickgraphssurface_p.h>
+#include <QtGraphsWidgets/private/q3dgraphswidgetitem_p.h>
 
 //  Only a class built on Q3DSurfaceWidgetItem may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -488,6 +493,65 @@ bool ritual_own_ZN20Q3DSurfaceWidgetItem5eventEP6QEvent(
     QEvent *event) {
   return static_cast<OwnQ3DSurfaceWidgetItem *>(self)->OwnQ3DSurfaceWidgetItem::event(
       event);
+}
+
+//  Whether the graph has drawn what 'renderSliceToImage' takes a slice of
+//  (P247). Qt reads the rows of each series as many and as long as it drew
+//  them last, and the first of a series that has none. The template gives
+//  what is private in the graph: C++ asks for no access where one is made
+//  so.
+namespace {
+bool cuteHasSlice(QQuickGraphsSurface *graph, int index, int asked,
+                  QtGraphs3D::SliceCaptureType type);
+
+template <auto Models>
+struct CuteSurfaceLook {
+  friend bool cuteHasSlice(QQuickGraphsSurface *graph, int index, int asked,
+                           QtGraphs3D::SliceCaptureType type) {
+    using Type = QtGraphs3D::SliceCaptureType;
+    int place = 0;
+    for (const auto *model : graph->*Models) {
+      if (index > 0 && place++ != index)
+        continue;
+      const QSurfaceDataArray &array = model->series->dataArray();
+      if (array.isEmpty() || array.first().isEmpty()
+          || array.last().isEmpty())
+        return false;
+      if (asked < 0 || asked >= array.size() - 1
+          || asked >= array.first().size() - 1)
+        return true;
+      const QRect drawn = model->sampleSpace;
+      if (type == Type::RowImage
+          && (drawn.left() < 0 || drawn.right() >= array.at(asked).size()))
+        return false;
+      if (type != Type::ColumnImage)
+        continue;
+      if (drawn.top() < 0 || drawn.bottom() >= array.size())
+        return false;
+      for (int row = drawn.top(); row <= drawn.bottom(); ++row) {
+        if (asked >= array.at(row).size())
+          return false;
+      }
+    }
+    return true;
+  }
+};
+
+template struct CuteSurfaceLook<&QQuickGraphsSurface::m_model>;
+}  // namespace
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_surface_slice_is_there(
+    Q3DSurfaceWidgetItem *self,
+    int index,
+    int requestedIndex,
+    int sliceType) {
+  auto *const graph = static_cast<QQuickGraphsSurface *>(
+      static_cast<Q3DGraphsWidgetItemPrivate *>(
+          QObjectPrivate::get(self))->m_graphsItem.get());
+  return !graph || cuteHasSlice(
+      graph, index, requestedIndex,
+      static_cast<QtGraphs3D::SliceCaptureType>(sliceType));
 }
 
 #endif  // QT_CONFIG(graphs_3d_surface3d)

@@ -21962,7 +21962,7 @@ class QOpenGLFunctions_4_5_Compatibility(QAbstractOpenGLFunctions):
     self.uglySide.call(
         'ritual_ZN34QOpenGLFunctions_4_5_Compatibility22glDebugMessageCallb'
         'ackEPFvjjjjiPKcPKvES3_',
-        callback, userParam[0],
+        self._anAddress(callback), userParam[0],
     )
 
   @overload(int, int, int, int, int, object)

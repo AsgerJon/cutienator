@@ -8,8 +8,9 @@ QTableWidget binding of the Qt C++
 #  '__init__', 'setRowCount', 'setColumnCount', written by hand on
 #  2026-12-18, and 'takeItem', 'takeHorizontalHeaderItem',
 #  'takeVerticalHeaderItem', 'setItem', 'setHorizontalHeaderItem',
-#  'setVerticalHeaderItem', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'setVerticalHeaderItem', written by hand on 2026-12-23, and 'setModel',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -24,6 +25,7 @@ from . import QAbstractItemView, QTableView, QWidget
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from ..QtCore import QAbstractItemModel
   from ..QtCore import QEvent, QMetaObject, QMimeData, QModelIndex, QPoint
   from ..QtCore import QRect
   from ..QtGui import QDropEvent
@@ -896,6 +898,23 @@ class QTableWidget(QTableView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def setModel(self, model: Optional[QAbstractItemModel]) -> None:
+    """
+    Raises 'RuntimeError'. Qt has 'void QTableWidget::setModel(
+    QAbstractItemModel *model)' and keeps it private: a QTableWidget has a
+    model of its own that nobody changes. A 'QTableView' takes any model.
+
+    Parameters
+    ----------
+
+    model : Optional[QAbstractItemModel]
+      What a 'QTableView' would take.
+    """
+    infoSpec = """A %s keeps the model it was made with. A 'QTableView'
+      shows a model of your own"""
+    info = infoSpec % type(self).__name__
+    raise RuntimeError(' '.join(info.split()))
 
   @overload(int)
   def setRowCount(self, rows: int) -> None:

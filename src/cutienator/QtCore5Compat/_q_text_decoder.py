@@ -28,10 +28,6 @@ else:
   QString = WAIT['QString']
   QTextCodec = WAIT['QTextCodec']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QTextDecoder(CuteMixin, metaclass=MetaCute):
   """
@@ -70,9 +66,10 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python removes the C++ QTextDecoder a program made when its cute object
     goes, unless Qt was handed its address. One Qt made and handed out is
     Qt's, and stays.
@@ -142,8 +139,7 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QTextCodec)
-  @overload(NoneType)
-  def __init__(self, codec: Optional[QTextCodec]) -> None:
+  def __init__(self, codec: QTextCodec) -> None:
     """
     Calls Qt's 'QTextDecoder::QTextDecoder(const QTextCodec *codec)' at once,
     as C++ does: Qt reads what it is handed as it is now.
@@ -153,9 +149,8 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    codec : Optional[QTextCodec]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    codec : QTextCodec
+      Passed on as the address of its C++ object.
     """
     #  QTextDecoder::QTextDecoder(const QTextCodec *codec)
     self._noteCreation(QTextDecoder, lambda: Rituals.callFrom(
@@ -165,10 +160,9 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(QTextCodec, QStringConverterBase.Flags)
-  @overload(NoneType, QStringConverterBase.Flags)
   def __init__(
       self,
-      codec: Optional[QTextCodec],
+      codec: QTextCodec,
       flags: QStringConverterBase.Flags,
   ) -> None:
     """
@@ -181,9 +175,8 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    codec : Optional[QTextCodec]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    codec : QTextCodec
+      Passed on as the address of its C++ object.
 
     flags : QStringConverterBase.Flags
       Passed on as its number.
@@ -270,8 +263,7 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QString, bytes)
-  @overload(NoneType, bytes)
-  def toUnicode(self, target: Optional[QString], chars: bytes) -> None:
+  def toUnicode(self, target: QString, chars: bytes) -> None:
     """
     Calls Qt's 'void QTextDecoder::toUnicode(QString *target, const char
     *chars, int len)'.
@@ -281,9 +273,8 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    target : Optional[QString]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    target : QString
+      Passed on as the address of its C++ object.
 
     chars : bytes
       Passed on as Qt takes them: where the bytes begin, and how many there

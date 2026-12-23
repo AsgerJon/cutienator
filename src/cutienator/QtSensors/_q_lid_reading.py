@@ -4,12 +4,15 @@ QLidReading binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSensors/qlidsensor.h, Qt 6.12.0. Changes made here are lost.
+#  QtSensors/qlidsensor.h, Qt 6.12.0. Changes made here are lost, save
+#  'copyValuesFrom', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -65,9 +68,10 @@ class QLidReading(QSensorReading):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QLidReading.
   - Qt tells when it has removed the C++ QLidReading. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -277,8 +281,7 @@ class QLidReading(QSensorReading):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QSensorReading)
-  @overload(NoneType)
-  def copyValuesFrom(self, other: Optional[QSensorReading]) -> None:
+  def copyValuesFrom(self, other: QSensorReading) -> None:
     """
     Calls Qt's 'void QLidReading::copyValuesFrom(QSensorReading *other)'.
 
@@ -287,11 +290,20 @@ class QLidReading(QSensorReading):
     Parameters
     ----------
 
-    other : Optional[QSensorReading]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    other : QSensorReading
+      Passed on as the address of its C++ object. It is one of this class.
+
+    Raises
+    ------
+
+    TypeException
+      It is a reading of another sensor: Qt reads it as a reading of this
+      one, beside what it has.
     """
     #  void QLidReading::copyValuesFrom(QSensorReading *other)
+    if not isinstance(other, QLidReading):
+      #  By hand on 2026-12-23 (the ledger's P247).
+      raise TypeException('other', other, QLidReading)
     ritual = 'ritual_ZN11QLidReading14copyValuesFromEP14QSensorReading'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QLidReading14copyValuesFromEP14QSensorReading'

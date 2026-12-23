@@ -19,18 +19,12 @@ from ..occult import Rituals
 from .. import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from ..QtCore import QProcess
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QProcess = WAIT['QProcess']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QProcessTaskAdapter(CuteMixin, metaclass=MetaCute):
@@ -127,13 +121,10 @@ class QProcessTaskAdapter(CuteMixin, metaclass=MetaCute):
     return QProcessTaskAdapter(self)
 
   @overload(QProcess, WAIT['QtTaskTree.QTaskInterface'])
-  @overload(QProcess, NoneType)
-  @overload(NoneType, WAIT['QtTaskTree.QTaskInterface'])
-  @overload(NoneType, NoneType)
   def __call__(
       self,
-      task: Optional[QProcess],
-      iface: Optional[QtTaskTree.QTaskInterface],
+      task: QProcess,
+      iface: QtTaskTree.QTaskInterface,
   ) -> None:
     """
     Calls Qt's 'void QtTaskTree::QProcessTaskAdapter::operator()(QProcess
@@ -145,13 +136,11 @@ class QProcessTaskAdapter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    task : Optional[QProcess]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    task : QProcess
+      Passed on as the address of its C++ object.
 
-    iface : Optional[QtTaskTree.QTaskInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    iface : QtTaskTree.QTaskInterface
+      Passed on as the address of its C++ object.
     """
     #  void QtTaskTree::QProcessTaskAdapter::operator()(QProcess *task,
     #      QTaskInterface *iface) const

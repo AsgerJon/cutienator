@@ -5,7 +5,8 @@ QWaylandXdgToplevel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandxdgshell.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__init__', written by hand on 2026-12-23 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -231,7 +232,7 @@ class QWaylandXdgToplevel(QObject):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgToplevel12fromResourceEP11wl_resource',
-        resource,
+        CuteMixin._anAddress(resource),
     )
     return QWaylandXdgToplevel._cuteAt(address)
 
@@ -586,10 +587,9 @@ class QWaylandXdgToplevel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandXdgSurface, QWaylandResource)
-  @overload(NoneType, QWaylandResource)
   def __init__(
       self,
-      xdgSurface: Optional[QWaylandXdgSurface],
+      xdgSurface: QWaylandXdgSurface,
       resource: QWaylandResource,
   ) -> None:
     """
@@ -603,16 +603,29 @@ class QWaylandXdgToplevel(QObject):
     Parameters
     ----------
 
-    xdgSurface : Optional[QWaylandXdgSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    xdgSurface : QWaylandXdgSurface
+      Passed on as the address of its C++ object.
 
     resource : QWaylandResource
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
+
+    Raises
+    ------
+
+    RuntimeError
+      'resource' stands for nothing, or 'xdgSurface' has no surface of a
+      compositor: Qt goes through both at once.
     """
     #  QWaylandXdgToplevel::QWaylandXdgToplevel(QWaylandXdgSurface
     #      *xdgSurface, QWaylandResource &resource)
+    resource._needResource()
+    surface = xdgSurface.surface()
+    if surface is None:
+      info = """This QWaylandXdgSurface has no surface yet: 'initialize'
+        gives it one"""
+      raise RuntimeError(' '.join(info.split()))
+    surface._needCompositor()
     self._noteCreation(QWaylandXdgToplevel, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgToplevelC1EP18QWaylandXdgSurfaceR16QWaylandR'

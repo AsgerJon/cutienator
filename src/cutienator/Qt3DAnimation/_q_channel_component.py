@@ -7,8 +7,9 @@ Qt3DAnimation::QChannelComponent binding of the Qt C++
 #  Qt3DAnimation/qchannelcomponent.h, Qt 6.12.0. Changes made here are lost,
 #  save '__doc__', '__getitem__', '__iter__', '__reversed__',
 #  'const_reverse_iterator', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-12 (the four reverse ones first on 2026-12-05), kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-12 (the four reverse ones first on 2026-12-05), and
+#  'insertKeyFrame', 'removeKeyFrame', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -124,10 +125,9 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
     - A wrong argument is refused in Python, with 'DispatchException', and
       never reaches C++.
     - As in C++, the iterator reads the QChannelComponent it came from, by
-      the place of a key frame: a change of that QChannelComponent leaves it
-      reading what stands there then, or memory Qt no longer holds, and no
-      step past the key frames is checked. Walk it before changing the
-      QChannelComponent.
+      the place of a key frame: after a change of that QChannelComponent it
+      reads what stands there then, or raises 'IndexError' where nothing
+      does. Walk it before changing the QChannelComponent.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,8 +184,8 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
       const' of 'Qt3DAnimation::QChannelComponent::const_reverse_iterator',
       by a ritual written by hand: a copy of the key frame 'n' steps on from
       where the iterator stands, towards the first; 'it[0]' is the one it
-      stands at, C++'s '*it'. As in C++, no step past the key frames of the
-      QChannelComponent is checked.
+      stands at, C++'s '*it'. A step past the key frames is refused, which
+      C++ does not look at.
 
       Parameters
       ----------
@@ -199,8 +199,31 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
       Qt3DAnimation.QKeyFrame
         A new cute QKeyFrame around a copy of the key frame. Python owns it,
         and a change made to it leaves the QChannelComponent as it is.
+
+      Raises
+      ------
+
+      IndexError
+        There is none there: the step goes past the last or before the first,
+        or the QChannelComponent has changed since.
+
+      TypeError
+        The iterator holds no QChannelComponent: no function of one gave it.
       """
       #  reference reverse_iterator::operator[](difference_type n) const
+      for owner in self.__stands_on__ or ():
+        if isinstance(owner, QChannelComponent):
+          break
+      else:
+        infoSpec = """This const_reverse_iterator holds no %s, so what it
+        steps on is not known: no function of one gave it."""
+        raise TypeError(' '.join((infoSpec % 'QChannelComponent').split()))
+      count = QChannelComponent.keyFrameCount(owner)
+      place = self - owner.crbegin() + n
+      if not 0 <= place < count:
+        infoSpec = """The QChannelComponent holds %d key frames, and
+        %d steps on from this iterator there is none."""
+        raise IndexError(' '.join((infoSpec % (count, n)).split()))
       address = self.uglySide.call(
           'ritual_cute_channel_component_reverse_iterator_at', n,
       )
@@ -1022,9 +1045,20 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
     kf : Qt3DAnimation.QKeyFrame
       Passed on as a value: Qt reads the C++ Qt3DAnimation::QKeyFrame, which
       stays Python's own.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place, and it is not the one behind the last.
     """
     #  void Qt3DAnimation::QChannelComponent::insertKeyFrame(int index, const
     #      QKeyFrame &kf)
+    count = QChannelComponent.keyFrameCount(self)
+    if not 0 <= index <= count:
+      infoSpec = """a QChannelComponent of %d key frames
+      has no place %d to put one at"""
+      raise IndexError(' '.join((infoSpec % (count, index)).split()))
     self.uglySide.call(
         'ritual_ZN13Qt3DAnimation17QChannelComponent14insertKeyFrameEiRKNS_'
         '9QKeyFrameE',
@@ -1045,8 +1079,15 @@ class QChannelComponent(CuteMixin, metaclass=MetaCute):
 
     index : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    IndexError
+      There is no such place.
     """
     #  void Qt3DAnimation::QChannelComponent::removeKeyFrame(int index)
+    self._placeAt(index, QChannelComponent.keyFrameCount(self))
     self.uglySide.call(
         'ritual_ZN13Qt3DAnimation17QChannelComponent14removeKeyFrameEi',
         index,

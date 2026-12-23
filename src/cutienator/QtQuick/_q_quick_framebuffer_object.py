@@ -6,8 +6,9 @@ QQuickFramebufferObject binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickframebufferobject.h, Qt 6.12.0. Changes made here are lost,
 #  save '__doc__', '__take_ritual__', '__init__', written by hand on
-#  2026-12-12, and 'updatePaintNode', written by hand on 2026-12-22, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-12, and 'updatePaintNode', written by hand on 2026-12-22, and
+#  'updatePaintNode', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -801,6 +802,18 @@ class QQuickFramebufferObject(QQuickItem):
     """
     #  QSGNode *QQuickFramebufferObject::updatePaintNode(QSGNode *a0,
     #      UpdatePaintNodeData *a1)
+    if node is not None and not node._isNamed('QSGFramebufferObjectNode'):
+      #  Qt reads it as the node it made here before, whatever it is: by hand
+      #  on 2026-12-23 (the ledger's P247).
+      infoSpec = """'updatePaintNode' of %r takes the node it gave the last
+      time, not %r."""
+      raise TypeError(' '.join((infoSpec % (self, node)).split()))
+    if QQuickFramebufferObject.window(self) is None and (
+        node is not None
+        or min(QQuickFramebufferObject.width(self),
+               QQuickFramebufferObject.height(self)) > 0):
+      infoSpec = """%r is in no window, which draws it."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
     ritual = (
         'ritual_ZN23QQuickFramebufferObject15updatePaintNodeEP7QSGNodePN10Q'
         'QuickItem19UpdatePaintNodeDataE')

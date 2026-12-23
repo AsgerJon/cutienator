@@ -7,21 +7,12 @@ QtTaskTree::QTaskTreeTaskAdapter binding of the Qt C++
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from .. import QtTaskTree
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QTaskTreeTaskAdapter(CuteMixin, metaclass=MetaCute):
@@ -119,13 +110,10 @@ class QTaskTreeTaskAdapter(CuteMixin, metaclass=MetaCute):
     return QTaskTreeTaskAdapter(self)
 
   @overload(WAIT['QtTaskTree.QTaskTree'], WAIT['QtTaskTree.QTaskInterface'])
-  @overload(WAIT['QtTaskTree.QTaskTree'], NoneType)
-  @overload(NoneType, WAIT['QtTaskTree.QTaskInterface'])
-  @overload(NoneType, NoneType)
   def __call__(
       self,
-      task: Optional[QtTaskTree.QTaskTree],
-      iface: Optional[QtTaskTree.QTaskInterface],
+      task: QtTaskTree.QTaskTree,
+      iface: QtTaskTree.QTaskInterface,
   ) -> None:
     """
     Calls Qt's 'void QtTaskTree::QTaskTreeTaskAdapter::operator()(QTaskTree
@@ -137,13 +125,11 @@ class QTaskTreeTaskAdapter(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    task : Optional[QtTaskTree.QTaskTree]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    task : QtTaskTree.QTaskTree
+      Passed on as the address of its C++ object.
 
-    iface : Optional[QtTaskTree.QTaskInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    iface : QtTaskTree.QTaskInterface
+      Passed on as the address of its C++ object.
     """
     #  void QtTaskTree::QTaskTreeTaskAdapter::operator()(QTaskTree *task,
     #      QTaskInterface *iface) const

@@ -5,7 +5,9 @@ QWaylandTouch binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandtouch.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'sendTouchPointEvent', 'sendFullTouchEvent' and 'addClient',
+#  written by hand on 2026-12-23 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -285,14 +287,11 @@ class QWaylandTouch(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandSeat)
-  @overload(NoneType)
   @overload(QWaylandSeat, QObject)
   @overload(QWaylandSeat, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      seat: Optional[QWaylandSeat],
+      seat: QWaylandSeat,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -304,9 +303,8 @@ class QWaylandTouch(QWaylandObject):
     Parameters
     ----------
 
-    seat : Optional[QWaylandSeat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    seat : QWaylandSeat
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -340,10 +338,9 @@ class QWaylandTouch(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandSurface, int, QPointF, Qt.TouchPointState)
-  @overload(NoneType, int, QPointF, Qt.TouchPointState)
   def sendTouchPointEvent(
       self,
-      surface: Optional[QWaylandSurface],
+      surface: QWaylandSurface,
       id: int,
       position: QPointF,
       state: Qt.TouchPointState,
@@ -358,9 +355,8 @@ class QWaylandTouch(QWaylandObject):
     Parameters
     ----------
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
@@ -371,9 +367,16 @@ class QWaylandTouch(QWaylandObject):
 
     state : Qt.TouchPointState
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      'surface' is of no client.
     """
     #  uint QWaylandTouch::sendTouchPointEvent(QWaylandSurface *surface, int
     #      id, const QPointF &position, Qt::TouchPointState state)
+    surface._needClient()
     ritual = (
         'ritual_ZN13QWaylandTouch19sendTouchPointEventEP15QWaylandSurfaceiR'
         'K7QPointFN2Qt15TouchPointStateE')
@@ -387,8 +390,7 @@ class QWaylandTouch(QWaylandObject):
     )
 
   @overload(QWaylandClient)
-  @overload(NoneType)
-  def sendFrameEvent(self, client: Optional[QWaylandClient]) -> None:
+  def sendFrameEvent(self, client: QWaylandClient) -> None:
     """
     Calls Qt's 'void QWaylandTouch::sendFrameEvent(QWaylandClient *client)'.
 
@@ -397,9 +399,8 @@ class QWaylandTouch(QWaylandObject):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandTouch::sendFrameEvent(QWaylandClient *client)
     ritual = 'ritual_ZN13QWaylandTouch14sendFrameEventEP14QWaylandClient'
@@ -409,8 +410,7 @@ class QWaylandTouch(QWaylandObject):
     self.uglySide.call(ritual, self._addressOf(client))
 
   @overload(QWaylandClient)
-  @overload(NoneType)
-  def sendCancelEvent(self, client: Optional[QWaylandClient]) -> None:
+  def sendCancelEvent(self, client: QWaylandClient) -> None:
     """
     Calls Qt's 'void QWaylandTouch::sendCancelEvent(QWaylandClient *client)'.
 
@@ -419,9 +419,8 @@ class QWaylandTouch(QWaylandObject):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandTouch::sendCancelEvent(QWaylandClient *client)
     ritual = 'ritual_ZN13QWaylandTouch15sendCancelEventEP14QWaylandClient'
@@ -431,10 +430,9 @@ class QWaylandTouch(QWaylandObject):
     self.uglySide.call(ritual, self._addressOf(client))
 
   @overload(QWaylandSurface, QTouchEvent)
-  @overload(NoneType, QTouchEvent)
   def sendFullTouchEvent(
       self,
-      surface: Optional[QWaylandSurface],
+      surface: QWaylandSurface,
       event: QTouchEvent,
   ) -> None:
     """
@@ -447,15 +445,21 @@ class QWaylandTouch(QWaylandObject):
     Parameters
     ----------
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     event : QTouchEvent
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    RuntimeError
+      'surface' is of no client.
     """
     #  void QWaylandTouch::sendFullTouchEvent(QWaylandSurface *surface,
     #      QTouchEvent *event)
+    surface._needClient()
     ritual = (
         'ritual_ZN13QWaylandTouch18sendFullTouchEventEP15QWaylandSurfaceP11'
         'QTouchEvent')
@@ -468,10 +472,9 @@ class QWaylandTouch(QWaylandObject):
     )
 
   @overload(QWaylandClient, int, int)
-  @overload(NoneType, int, int)
   def addClient(
       self,
-      client: Optional[QWaylandClient],
+      client: QWaylandClient,
       id: int,
       version: int,
   ) -> None:
@@ -484,19 +487,26 @@ class QWaylandTouch(QWaylandObject):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
 
     version : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The client names another object by 'id', or cannot ask for that number
+      next: libwayland makes nothing of it, and tells the client so.
     """
     #  void QWaylandTouch::addClient(QWaylandClient *client, uint32_t id,
     #      uint32_t version)
-    ritual = 'ritual_ZN13QWaylandTouch9addClientEP14QWaylandClientjj'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN13QWaylandTouch9addClientEP14QWaylandClientjj'
-    self.uglySide.call(ritual, self._addressOf(client), id, version)
+    self._needBound(self.uglySide.call(
+        'ritual_cute_touch_add_client',
+        self._addressOf(client), id, version,
+    ), id)
+

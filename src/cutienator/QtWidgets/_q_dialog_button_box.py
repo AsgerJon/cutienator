@@ -705,10 +705,9 @@ class QDialogButtonBox(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstractButton, ButtonRole)
-  @overload(NoneType, ButtonRole)
   def addButton(
       self,
-      button: Optional[QAbstractButton],
+      button: QAbstractButton,
       role: ButtonRole,
   ) -> None:
     """
@@ -720,9 +719,8 @@ class QDialogButtonBox(QWidget):
     Parameters
     ----------
 
-    button : Optional[QAbstractButton]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    button : QAbstractButton
+      Passed on as the address of its C++ object.
 
     role : ButtonRole
       Passed on as its number.

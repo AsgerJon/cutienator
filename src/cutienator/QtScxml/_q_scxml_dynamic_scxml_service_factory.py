@@ -4,7 +4,9 @@ QScxmlDynamicScxmlServiceFactory binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtScxml/qscxmlinvokableservice.h, Qt 6.12.0. Changes made here are lost.
+#  QtScxml/qscxmlinvokableservice.h, Qt 6.12.0. Changes made here are lost,
+#  save 'invoke', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -69,9 +71,10 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
     then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QScxmlDynamicScxmlServiceFactory.
   - Qt tells when it has removed the C++ QScxmlDynamicScxmlServiceFactory.
     Every call on the cute object, and every use of it as an argument, then
@@ -279,10 +282,9 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QScxmlStateMachine)
-  @overload(NoneType)
   def invoke(
       self,
-      parentStateMachine: Optional[QScxmlStateMachine],
+      parentStateMachine: QScxmlStateMachine,
   ) -> Optional[QScxmlInvokableService]:
     """
     Calls Qt's 'QScxmlInvokableService
@@ -295,9 +297,8 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
     Parameters
     ----------
 
-    parentStateMachine : Optional[QScxmlStateMachine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    parentStateMachine : QScxmlStateMachine
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -309,6 +310,27 @@ class QScxmlDynamicScxmlServiceFactory(QScxmlInvokableServiceFactory):
     #  QScxmlInvokableService
     #      *QScxmlDynamicScxmlServiceFactory::invoke(QScxmlStateMachine
     #      *parentStateMachine)
+    if parentStateMachine.tableData() is None:
+      #  Qt reads each without a look: by hand on 2026-12-23 (the ledger's
+      #  P247).
+      infoSpec = """%r has no table, so it is no parent for a service:
+      'setTableData' gives it one."""
+      raise RuntimeError(' '.join(
+          (infoSpec % (parentStateMachine,)).split()))
+    if parentStateMachine.loader() is None:
+      infoSpec = """%r has no loader to load the document by: 'setLoader'
+      gives it one."""
+      raise RuntimeError(' '.join(
+          (infoSpec % (parentStateMachine,)).split()))
+    expr = QScxmlDynamicScxmlServiceFactory.invokeInfo(self).expr
+    if expr != -1:
+      model = parentStateMachine.dataModel()
+      if model is None:
+        infoSpec = """%r has no data model to evaluate by: 'setDataModel'
+        gives it one."""
+        raise RuntimeError(' '.join(
+            (infoSpec % (parentStateMachine,)).split()))
+      model._needEvaluator(expr)
     ritual = (
         'ritual_ZN32QScxmlDynamicScxmlServiceFactory6invokeEP18QScxmlStateM'
         'achine')

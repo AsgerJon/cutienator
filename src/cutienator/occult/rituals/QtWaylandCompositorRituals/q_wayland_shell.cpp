@@ -5,6 +5,21 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qcoreevent.h>
+
+//  What Qt reads for an extension whose 'extensionInterface' gives nothing:
+//  it takes the name of the interface without a look, and there it is a
+//  'wl_interface' (wayland-util.h) with an empty name and nothing in it. By
+//  hand, 2026-12-23 (the ledger's P247).
+static const struct {
+  const char *name;
+  int version;
+  int methodCount;
+  const void *methods;
+  int eventCount;
+  const void *events;
+} cuteNoInterface = {"", 0, 0, nullptr, 0, nullptr};
 
 //  A QWaylandShell that Python can take functions over in. Every QWaylandShell
 //  Python makes is one. Each function below asks the Python
@@ -109,9 +124,9 @@ public:
       int cuteHandled = 0;
       CuteQWaylandShellCall1 cuteCall = reinterpret_cast<CuteQWaylandShellCall1>(taken[1]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<const struct wl_interface *>(cuteGiven);
+      if (cuteHandled && cuteGiven) return static_cast<const struct wl_interface *>(cuteGiven);
     }
-    return nullptr;
+    return reinterpret_cast<const struct wl_interface *>(&cuteNoInterface);
   }
 
 #if !defined(QT_NO_QOBJECT)
@@ -289,9 +304,17 @@ QString *ritual_ZN13QWaylandShell2trEPKcS1_i(
 }
 
 //  QWaylandShell::QWaylandShell()
+//  By hand, 2026-12-23 (the ledger's P247): this constructor of Qt's makes
+//  the private object of a QWaylandCompositorExtension, which has no place
+//  for the focus policy, and 'focusPolicy' reads there all the same. The
+//  other constructor makes the right one, and also asks for 'initialize' to
+//  be called later, which this one does not.
 extern "C" Q_DECL_EXPORT
 QWaylandShell *ritual_ZN13QWaylandShellC1Ev() {
-  return new CuteQWaylandShell();
+  QWaylandShell *made = new CuteQWaylandShell(
+      static_cast<QWaylandObject *>(nullptr));
+  QCoreApplication::removePostedEvents(made, QEvent::Polish);
+  return made;
 }
 
 //  QWaylandShell::QWaylandShell(QWaylandObject *waylandObject)

@@ -13,10 +13,13 @@ QDebug binding of the Qt C++
 #  '__init__', its forms taking a QDebug and a QIODevice, on 2026-12-15, and
 #  '__lshift__', 'toString', written by hand on 2026-12-17, and 'maybeQuote',
 #  written by hand on 2026-12-22, and '_needModels', '_streamBy', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and '__stream_writers__', '_getStream', '_noteWriter',
+#  '_cuteOwning', '__init__', 'swap', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -185,6 +188,12 @@ class QDebug(QIODeviceBase):
   #  Qt's '~QDebug()'. Naming it makes this a value class: Python owns every
   #  C++ QDebug behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN6QDebugD1Ev'
+
+  #  Each QDebug that a program made on a text, bytes or a device of its own,
+  #  which it holds, by the address of the stream of C++ that it shares with
+  #  its copies; see '_cuteOwning'. Written by hand on 2026-12-23 (the
+  #  ledger's P247).
+  __stream_writers__ = weakref.WeakValueDictionary()
 
   #  Fallback Variables
 
@@ -748,6 +757,7 @@ class QDebug(QIODeviceBase):
     ))
     self._getUglySide()
     self._holdDevice(device)
+    self._noteWriter()
 
   @overload(QString)
   def __init__(self, string: Optional[QString]) -> None:
@@ -769,6 +779,7 @@ class QDebug(QIODeviceBase):
         'QtCore', 'ritual_ZN6QDebugC1EP7QString', self._addressOf(string),
     ))
     self._getUglySide()
+    self._noteWriter()
 
   @overload(QByteArray)
   def __init__(self, bytes: Optional[QByteArray]) -> None:
@@ -790,6 +801,7 @@ class QDebug(QIODeviceBase):
         'QtCore', 'ritual_ZN6QDebugC1EP10QByteArray', self._addressOf(bytes),
     ))
     self._getUglySide()
+    self._noteWriter()
 
   @overload(QtMsgType)
   def __init__(self, t: QtMsgType) -> None:
@@ -832,10 +844,39 @@ class QDebug(QIODeviceBase):
     ))
     self._standOn(*o._readObjects())
     self._getUglySide()
+    if o._getStream() in QDebug.__stream_writers__:
+      self._noteWriter()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _getStream(self) -> int:
+    """Gives the address of the stream of C++ this one writes by, the one
+    thing in a QDebug, which its copies share. Written by hand on 2026-12-23
+    (the ledger's P247)."""
+    place = self.uglySide.getAddress()
+    return ctypes.c_void_p.from_address(place).value
+
+  def _noteWriter(self) -> None:
+    """Notes that this one holds what is written into; see '_cuteOwning'."""
+    QDebug.__stream_writers__[self._getStream()] = self
+
+  @classmethod
+  def _cuteOwning(cls, address: int) -> QDebug:
+    """
+    Gives the QDebug that an operator of Qt gave back, as 'QDebug
+    operator<<(QDebug, const QJsonDocument &)'. It is a copy of the one that
+    was handed over, and writes into the same text, which that one alone
+    holds: so the copy goes, and the one handed over is given, as 'debug <<
+    value' gives it. Written by hand on 2026-12-23 (the ledger's P247).
+    """
+    stream = ctypes.c_void_p.from_address(address).value
+    writer = QDebug.__stream_writers__.get(stream, None)
+    if writer is None or writer._getStream() != stream:
+      return super()._cuteOwning(address)
+    Rituals.callFrom('QtCore', cls.__delete_ritual__, address)
+    return writer
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -871,6 +912,8 @@ class QDebug(QIODeviceBase):
     #  void QDebug::swap(QDebug &other)
     self.uglySide.call('ritual_ZN6QDebug4swapERS_', self._valueOf(other))
     self._readAlike(other)
+    self._noteWriter()
+    other._noteWriter()
 
   def resetFormat(self) -> Optional[QDebug]:
     """

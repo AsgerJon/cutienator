@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGraphsWidgets/q3dgraphswidgetitem.h, Qt 6.12.0. Changes made",
-    "here are lost."
+    "QtGraphsWidgets/q3dgraphswidgetitem.h, Qt 6.12.0. Changes made here",
+    "are lost. Edited by hand on 2026-12-23: see the ritual file."
   ],
   "parts first": [
     "QtGraphsWidgets", "QtGraphs", "QtQuickWidgets", "QtCore", "QtGui",
@@ -486,6 +486,7 @@
     ],
     "ritual_drop_Q3DGraphsWidgetItem__qsp_QQuickItemGrabResult": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_cute_widget_graph_is_there": ["bool", "address"]
   }
 }

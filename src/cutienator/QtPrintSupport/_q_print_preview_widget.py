@@ -79,9 +79,10 @@ class QPrintPreviewWidget(QWidget):
     once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QPrintPreviewWidget.
   - Qt tells when it has removed the C++ QPrintPreviewWidget. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -496,18 +497,13 @@ class QPrintPreviewWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPrinter)
-  @overload(NoneType)
   @overload(QPrinter, QWidget)
   @overload(QPrinter, NoneType)
-  @overload(NoneType, QWidget)
-  @overload(NoneType, NoneType)
   @overload(QPrinter, QWidget, Qt.WindowFlags)
   @overload(QPrinter, NoneType, Qt.WindowFlags)
-  @overload(NoneType, QWidget, Qt.WindowFlags)
-  @overload(NoneType, NoneType, Qt.WindowFlags)
   def __init__(
       self,
-      printer: Optional[QPrinter],
+      printer: QPrinter,
       parent: Optional[QWidget] = None,
       flags: Qt.WindowFlags = Qt.WindowFlags(),
   ) -> None:
@@ -522,9 +518,8 @@ class QPrintPreviewWidget(QWidget):
     Parameters
     ----------
 
-    printer : Optional[QPrinter]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    printer : QPrinter
+      Passed on as the address of its C++ object.
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -545,6 +540,7 @@ class QPrintPreviewWidget(QWidget):
 
   @overload()
   @overload(QWidget)
+  @overload(NoneType)
   @overload(QWidget, Qt.WindowFlags)
   @overload(NoneType, Qt.WindowFlags)
   def __init__(

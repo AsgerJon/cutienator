@@ -7,7 +7,8 @@ QTextCursor binding of the Qt C++
 #  QtGui/qtextcursor.h, Qt 6.12.0. Changes made here are lost, save
 #  'insertTable', written by hand on 2026-12-18, and 'movePosition', written
 #  by hand on 2026-12-18, and '__init__', written by hand on 2026-12-19, and
-#  'document', written by hand on 2026-12-22, and kept by hand; see
+#  'document', written by hand on 2026-12-22, and '__init__', 'insertImage',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -956,8 +957,19 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     block : QTextBlock
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      The block is of no document.
     """
     #  QTextCursor::QTextCursor(const QTextBlock &block)
+    if block.uglySide.call('ritual_ZNK10QTextBlock8documentEv') is None:
+      #  By hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """This QTextBlock is of no document, and a QTextCursor
+      stands in one: ask a QTextDocument for its blocks."""
+      raise ValueError(' '.join(infoSpec.split()))
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextCursorC1ERK10QTextBlock',
         self._valueOf(block),
@@ -1708,7 +1720,7 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
   def insertImage(self, image: QImage, name: Optional[str] = None) -> None:
     """
     Calls Qt's 'void QTextCursor::insertImage(const QImage &image, const
-    QString &name)'.
+    QString &name)'. A cursor in no document does nothing, as with a name.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcursor.html#insertImage
 
@@ -1726,6 +1738,10 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextCursor::insertImage(const QImage &image, const QString
     #      &name)
+    if QTextCursor.isNull(self):
+      #  Qt does so with a text and a format, and not with an image. By
+      #  hand on 2026-12-23 (the ledger's P247).
+      return
     self.uglySide.call(
         'ritual_ZN11QTextCursor11insertImageERK6QImageRK7QString',
         self._valueOf(image), name,

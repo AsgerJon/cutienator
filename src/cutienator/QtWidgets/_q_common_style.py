@@ -4,7 +4,9 @@ QCommonStyle binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qcommonstyle.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qcommonstyle.h, Qt 6.12.0. Changes made here are lost, save
+#  'generatedIconPixmap', 'subElementRect', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -186,15 +188,12 @@ class QCommonStyle(QStyle):
     return QMetaObject._cuteAt(address)
 
   @overload(QStyle.SubElement, QStyleOption)
-  @overload(QStyle.SubElement, NoneType)
   @overload(QStyle.SubElement, QStyleOption, QWidget)
   @overload(QStyle.SubElement, QStyleOption, NoneType)
-  @overload(QStyle.SubElement, NoneType, QWidget)
-  @overload(QStyle.SubElement, NoneType, NoneType)
   def subElementRect(
       self,
       r: QStyle.SubElement,
-      opt: Optional[QStyleOption],
+      opt: QStyleOption,
       widget: Optional[QWidget] = None,
   ) -> QRect:
     """
@@ -209,9 +208,8 @@ class QCommonStyle(QStyle):
     r : QStyle.SubElement
       Passed on as its number.
 
-    opt : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOption
+      Passed on as the address of its C++ object.
 
     widget : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
@@ -222,9 +220,16 @@ class QCommonStyle(QStyle):
 
     QRect
       A new cute QRect around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      There is no widget, and 'r' is a button a tab bar scrolls by.
     """
     #  QRect QCommonStyle::subElementRect(SubElement r, const QStyleOption
     #      *opt, const QWidget *widget) const
+    self._needWidget(r, widget)
     ritual = (
         'ritual_ZNK12QCommonStyle14subElementRectEN6QStyle10SubElementEPK12'
         'QStyleOptionPK7QWidget')
@@ -239,15 +244,12 @@ class QCommonStyle(QStyle):
     return QRect._cuteOwning(address)
 
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPoint)
-  @overload(QStyle.ComplexControl, NoneType, QPoint)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPoint, QWidget)
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QPoint, NoneType)
-  @overload(QStyle.ComplexControl, NoneType, QPoint, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, QPoint, NoneType)
   def hitTestComplexControl(
       self,
       cc: QStyle.ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       pt: QPoint,
       w: Optional[QWidget] = None,
   ) -> QStyle.SubControl:
@@ -265,9 +267,8 @@ class QCommonStyle(QStyle):
     cc : QStyle.ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     pt : QPoint
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
@@ -302,7 +303,6 @@ class QCommonStyle(QStyle):
     ))
 
   @overload(QStyle.ComplexControl, QStyleOptionComplex, QStyle.SubControl)
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl)
   @overload(
       QStyle.ComplexControl, QStyleOptionComplex, QStyle.SubControl, QWidget,
   )
@@ -310,12 +310,10 @@ class QCommonStyle(QStyle):
       QStyle.ComplexControl, QStyleOptionComplex, QStyle.SubControl,
       NoneType,
   )
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl, QWidget)
-  @overload(QStyle.ComplexControl, NoneType, QStyle.SubControl, NoneType)
   def subControlRect(
       self,
       cc: QStyle.ComplexControl,
-      opt: Optional[QStyleOptionComplex],
+      opt: QStyleOptionComplex,
       sc: QStyle.SubControl,
       w: Optional[QWidget] = None,
   ) -> QRect:
@@ -331,9 +329,8 @@ class QCommonStyle(QStyle):
     cc : QStyle.ComplexControl
       Passed on as its number.
 
-    opt : Optional[QStyleOptionComplex]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOptionComplex
+      Passed on as the address of its C++ object.
 
     sc : QStyle.SubControl
       Passed on as its number.
@@ -673,9 +670,25 @@ class QCommonStyle(QStyle):
 
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeException
+      There is no option, and Qt reads its palette for a pixmap that is
+      Disabled or Selected.
     """
     #  QPixmap QCommonStyle::generatedIconPixmap(QIcon::Mode iconMode, const
     #      QPixmap &pixmap, const QStyleOption *opt) const
+    if pixmap.isNull():
+      #  What Qt gives, save for a QBitmap of nothing, which it reads.
+      from ..QtGui import QPixmap
+      return QPixmap()
+    if opt is None and iconMode in (
+        QIcon.Mode.Disabled, QIcon.Mode.Selected):
+      from worktoy.waitaminute import TypeException
+      from . import QStyleOption
+      raise TypeException('opt', opt, QStyleOption)
     ritual = (
         'ritual_ZNK12QCommonStyle19generatedIconPixmapEN5QIcon4ModeERK7QPix'
         'mapPK12QStyleOption')
@@ -862,15 +875,12 @@ class QCommonStyle(QStyle):
     )
 
   @overload(QStyle.ControlElement, QStyleOption, QPainter)
-  @overload(QStyle.ControlElement, NoneType, QPainter)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, QWidget)
   @overload(QStyle.ControlElement, QStyleOption, QPainter, NoneType)
-  @overload(QStyle.ControlElement, NoneType, QPainter, QWidget)
-  @overload(QStyle.ControlElement, NoneType, QPainter, NoneType)
   def drawControl(
       self,
       element: QStyle.ControlElement,
-      opt: Optional[QStyleOption],
+      opt: QStyleOption,
       p: QPainter,
       w: Optional[QWidget] = None,
   ) -> None:
@@ -886,9 +896,8 @@ class QCommonStyle(QStyle):
     element : QStyle.ControlElement
       Passed on as its number.
 
-    opt : Optional[QStyleOption]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    opt : QStyleOption
+      Passed on as the address of its C++ object.
 
     p : QPainter
       Passed on as the address of its C++ object.

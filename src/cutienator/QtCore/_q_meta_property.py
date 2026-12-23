@@ -6,7 +6,9 @@ QMetaProperty binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost, save
 #  'readOnGadget', 'writeOnGadget', 'resetOnGadget', written by hand on
-#  2026-12-19 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-19, and '_checkTarget', 'read', 'write', 'reset', 'bindable',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -447,6 +449,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QMetaProperty::read(const QObject *obj) const
+    self._checkTarget(obj)
     address = self.uglySide.call(
         'ritual_ZNK13QMetaProperty4readEPK7QObject', self._addressOf(obj),
     )
@@ -473,6 +476,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  bool QMetaProperty::write(QObject *obj, const QVariant &value) const
+    self._checkTarget(obj)
     return self.uglySide.call(
         'ritual_ZNK13QMetaProperty5writeEP7QObjectRK8QVariant',
         self._addressOf(obj), self._valueOf(value),
@@ -494,9 +498,30 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  bool QMetaProperty::reset(QObject *obj) const
+    self._checkTarget(obj)
     return self.uglySide.call(
         'ritual_ZNK13QMetaProperty5resetEP7QObject', self._addressOf(obj),
     )
+
+  def _checkTarget(self, target: Optional[QObject]) -> None:
+    """
+    Refuses an object of a class the property does not belong to: Qt goes by
+    the number of the property alone, and would put a value of one type
+    where the other class has one of another.
+
+    Raises
+    ------
+
+    TypeError
+      It is one.
+    """
+    owner = QMetaProperty.enclosingMetaObject(self)
+    if target is None or owner is None or owner.cast(target) is not None:
+      return
+    infoSpec = """'%s' is a property of '%s', and a %s has none of it."""
+    names = (QMetaProperty.name(self), owner.className(),
+             type(target).__name__)
+    raise TypeError(infoSpec % names)
 
   @overload(QObject)
   def bindable(self, object: QObject) -> QUntypedBindable:
@@ -520,11 +545,15 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
       it.
     """
     #  QUntypedBindable QMetaProperty::bindable(QObject *object) const
+    from . import QUntypedBindable
+    self._checkTarget(object)
+    if not QMetaProperty.isValid(self):
+      #  Qt asks the class of the property, and this one has none.
+      return QUntypedBindable()
     address = self.uglySide.call(
         'ritual_ZNK13QMetaProperty8bindableEP7QObject',
         self._addressOf(object),
     )
-    from . import QUntypedBindable
     return QUntypedBindable._cuteOwning(address)
 
   @overload(object)

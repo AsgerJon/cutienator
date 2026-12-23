@@ -4,7 +4,9 @@ QFormDataBuilder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qformdatabuilder.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qformdatabuilder.h, Qt 6.12.0. Changes made here are lost, save
+#  '__kept_others__', 'swap' and 'part', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -107,6 +109,11 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
   #  goes.
   __delete_ritual__ = 'ritual_ZN16QFormDataBuilderD1Ev'
 
+  #  The builders this one was swapped with: what a part of it writes into
+  #  may be in one of them. Written by hand on 2026-12-23 (the ledger's
+  #  P247).
+  __kept_others__ = ()
+
   #  Fallback Variables
 
   #  Private Variables
@@ -184,6 +191,8 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
     #  void QFormDataBuilder::swap(QFormDataBuilder &other)
+    others = (*self.__kept_others__, *other.__kept_others__, self, other)
+    self.__kept_others__ = other.__kept_others__ = others
     self.uglySide.call(
         'ritual_ZN16QFormDataBuilder4swapERS_', self._valueOf(other),
     )
@@ -214,7 +223,11 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QFormDataBuilder4partE14QAnyStringView', name,
     )
     from . import QFormDataPartBuilder
-    return QFormDataPartBuilder._cuteOwning(address)
+    part = QFormDataPartBuilder._cuteOwning(address)
+    #  It writes into this builder: by hand on 2026-12-23 (the ledger's
+    #  P247).
+    part.__kept_builder__ = self
+    return part
 
   @overload()
   @overload(Options)

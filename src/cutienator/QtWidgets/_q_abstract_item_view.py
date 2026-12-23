@@ -5,8 +5,10 @@ QAbstractItemView binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qabstractitemview.h, Qt 6.12.0. Changes made here are lost, save
-#  'scrollTo', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'scrollTo', written by hand on 2026-12-17, and '__ugly_class__', written
+#  by hand on 2026-12-23, and '_refuseOtherModelIndex', 'setCurrentIndex',
+#  'setState', written by hand on 2026-12-23, and '_modelLooks', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +17,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, ViewUgly
 from ..QtCore import Qt, QItemSelectionModel, QList, QObject
 from . import QAbstractItemDelegate, QAbstractScrollArea, QWidget
 
@@ -314,6 +316,11 @@ class QAbstractItemView(QAbstractScrollArea):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemView'
+
+  #  What stands for its C++ object is told first of rows that went while the
+  #  signals of the model were blocked. By hand on 2026-12-23 (the ledger's
+  #  P248).
+  __ugly_class__ = ViewUgly
   #  The signals Qt declares in QAbstractItemView, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (
@@ -644,6 +651,56 @@ class QAbstractItemView(QAbstractScrollArea):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def _modelLooks(self) -> bool:
+    """
+    Whether the model shown finds out by itself that an index is of another
+    model, and says of it that nothing can be done with it: a
+    QSortFilterProxyModel, a QStandardItemModel or a QStringListModel, unless
+    a class of the program writes 'flags' anew. An index of the source of
+    the proxy then chooses nothing, as in Qt. By hand on 2026-12-23 (the
+    ledger's P247).
+    """
+    from ..QtCore import QSortFilterProxyModel, QStringListModel
+    from ..QtGui import QStandardItemModel
+    model = QAbstractItemView.model(self)
+    if not isinstance(model, (
+        QSortFilterProxyModel, QStandardItemModel, QStringListModel)):
+      return False
+    for each in type(model).__mro__:
+      if '__qt_class__' in each.__dict__:
+        return True
+      if CuteMixin._wroteItself(each, 'flags'):
+        return False
+    return True
+
+  def _refuseOtherModelIndex(
+      self, index: QModelIndex, function: str) -> None:
+    """
+    Refuses a valid index of another model than the one shown here, before
+    'function' hands it to Qt. Most functions of a view look at that
+    themselves; the few that ask here hand it on to the model. That of a
+    QTreeWidget and a QFileSystemModel read what is at the address inside of
+    it without a look, and the program ended there. An index of nothing
+    passes. By hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is one of another model.
+    """
+    if not index.isValid():
+      return
+    model = index.uglySide.call('ritual_ZNK11QModelIndex5modelEv')
+    if model == self.uglySide.call('ritual_ZNK17QAbstractItemView5modelEv'):
+      return
+    infoSpec = """'%s' of this %s was given an index of another model than
+    the one it shows: ask 'model()' for one. Where that is a proxy model,
+    'mapFromSource' of it turns an index of its source into one of its
+    own."""
+    info = infoSpec % (function, type(self).__name__)
+    raise ValueError(' '.join(info.split()))
 
   def model(self) -> Optional[QAbstractItemModel]:
     """
@@ -2310,8 +2367,17 @@ class QAbstractItemView(QAbstractScrollArea):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model, and the one shown would
+      read it as one of its own; see '_modelLooks'.
     """
     #  void QAbstractItemView::setCurrentIndex(const QModelIndex &index)
+    if not self._modelLooks():
+      self._refuseOtherModelIndex(index, 'setCurrentIndex')
     self.uglySide.call(
         'ritual_ZN17QAbstractItemView15setCurrentIndexERK11QModelIndex',
         self._valueOf(index),
@@ -2377,8 +2443,22 @@ class QAbstractItemView(QAbstractScrollArea):
 
     state : State
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      A QTreeView is told that it is animating, and is not.
     """
     #  void QAbstractItemView::setState(State state)
+    if state is QAbstractItemView.State.AnimatingState:
+      from . import QTreeView
+      if isinstance(self, QTreeView) and (
+          QAbstractItemView.state(self) is not state):
+        infoSpec = """A QTreeView says itself when it is animating a row that
+        opens or closes: told so by a program, it paints a row that is not
+        there. Call 'expand' or 'collapse' with 'setAnimated(True)'."""
+        raise ValueError(' '.join(infoSpec.split()))
     self.uglySide.call(
         'ritual_ZN17QAbstractItemView8setStateENS_5StateE', state.value,
     )

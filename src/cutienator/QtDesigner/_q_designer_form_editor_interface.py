@@ -4,7 +4,9 @@ QDesignerFormEditorInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/abstractformeditor.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/abstractformeditor.h, Qt 6.12.0. Changes made here are lost,
+#  save 'pluginInstances', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -100,9 +102,10 @@ class QDesignerFormEditorInterface(QObject):
     on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QDesignerFormEditorInterface.
   - Qt tells when it has removed the C++ QDesignerFormEditorInterface. Every
     call on the cute object, and every use of it as an argument, then raises
@@ -612,6 +615,12 @@ class QDesignerFormEditorInterface(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QObjectList QDesignerFormEditorInterface::pluginInstances() const
+    if self.uglySide.isOurs():
+      #  Qt reads them through the manager of the plugins, which Designer
+      #  alone gives an editor: by hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """%r has no plugins: Qt Designer alone loads them, for an
+      editor of its own."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
     address = self.uglySide.call(
         'ritual_ZNK28QDesignerFormEditorInterface15pluginInstancesEv',
     )
@@ -786,10 +795,9 @@ class QDesignerFormEditorInterface(QObject):
     )
 
   @overload(QDesignerSettingsInterface)
-  @overload(NoneType)
   def setSettingsManager(
       self,
-      settingsManager: Optional[QDesignerSettingsInterface],
+      settingsManager: QDesignerSettingsInterface,
   ) -> None:
     """
     Calls Qt's 'void QDesignerFormEditorInterface::setSettingsManager(
@@ -801,9 +809,8 @@ class QDesignerFormEditorInterface(QObject):
     Parameters
     ----------
 
-    settingsManager : Optional[QDesignerSettingsInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    settingsManager : QDesignerSettingsInterface
+      Passed on as the address of its C++ object.
     """
     #  void QDesignerFormEditorInterface::setSettingsManager(
     #      QDesignerSettingsInterface *settingsManager)
@@ -838,7 +845,7 @@ class QDesignerFormEditorInterface(QObject):
     self.uglySide.call(
         'ritual_ZN28QDesignerFormEditorInterface18setGradientManagerEP17QtG'
         'radientManager',
-        manager,
+        self._anAddress(manager),
     )
 
   @overload(QList[QDesignerOptionsPageInterface])

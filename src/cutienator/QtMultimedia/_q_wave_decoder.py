@@ -75,9 +75,10 @@ class QWaveDecoder(QIODevice):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaveDecoder.
   - Qt tells when it has removed the C++ QWaveDecoder. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -316,14 +317,11 @@ class QWaveDecoder(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QIODevice)
-  @overload(NoneType)
   @overload(QIODevice, QObject)
   @overload(QIODevice, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      device: Optional[QIODevice],
+      device: QIODevice,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -335,10 +333,10 @@ class QWaveDecoder(QIODevice):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
+    device : QIODevice
       Passed on as the address of its C++ object, which Qt goes on using: it
       stays Python's own, and the QWaveDecoder holds it for as long as it
-      lives. None is passed on as no object.
+      lives.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -352,14 +350,11 @@ class QWaveDecoder(QIODevice):
     self._holdDevice(device)
 
   @overload(QIODevice, QAudioFormat)
-  @overload(NoneType, QAudioFormat)
   @overload(QIODevice, QAudioFormat, QObject)
   @overload(QIODevice, QAudioFormat, NoneType)
-  @overload(NoneType, QAudioFormat, QObject)
-  @overload(NoneType, QAudioFormat, NoneType)
   def __init__(
       self,
-      device: Optional[QIODevice],
+      device: QIODevice,
       format: QAudioFormat,
       parent: Optional[QObject] = None,
   ) -> None:
@@ -373,10 +368,10 @@ class QWaveDecoder(QIODevice):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
+    device : QIODevice
       Passed on as the address of its C++ object, which Qt goes on using: it
       stays Python's own, and the QWaveDecoder holds it for as long as it
-      lives. None is passed on as no object.
+      lives.
 
     format : QAudioFormat
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays

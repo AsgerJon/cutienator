@@ -602,12 +602,23 @@ QWaylandQtTextInputMethod *ritual_cute_qt_text_input_method_new(
 //  void QWaylandQtTextInputMethod::add(::wl_client *client, uint32_t id,
 //      int version): written by hand on 2026-12-06.
 extern "C" Q_DECL_EXPORT
-void ritual_cute_qt_text_input_method_add(
+bool ritual_cute_qt_text_input_method_add(
     QWaylandQtTextInputMethod *self,
     ::wl_client *client,
     unsigned int id,
     int version) {
-  self->add(client, uint32_t(id), version);
+  //  By hand, 2026-12-23 (the ledger's P247), as the 'add' of
+  //  QWaylandTextInput in q_wayland_text_input.cpp: false where the client
+  //  names an object by 'id' already, or cannot ask for that number.
+  using Server = QtWaylandServer::qt_text_input_method_v1;
+  if (id != 0 && wl_client_get_object(client, id)) return false;
+  ::wl_resource *handle = wl_resource_create(
+      client, Server::interface(), version, id);
+  if (!handle) return false;
+  auto *d = self->d_func();
+  Server::Resource *resource = d->Server::bind(handle);
+  d->Server::m_resource_map.insert(client, resource);
+  return true;
 }
 
 //  QWaylandSurface *QWaylandQtTextInputMethod::focusedSurface() const:

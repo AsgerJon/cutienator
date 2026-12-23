@@ -931,6 +931,7 @@ class QMenuBar(QWidget):
       object.
     """
     #  void QMenuBar::paintEvent(QPaintEvent *a0)
+    self._needEvent(e)
     ritual = 'ritual_ZN8QMenuBar10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN8QMenuBar10paintEventEP11QPaintEvent'

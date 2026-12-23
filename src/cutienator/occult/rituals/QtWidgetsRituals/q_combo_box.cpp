@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qcombobox.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qcombobox.h, Qt 6.12.0. Changes made here are lost, save
+//  'CuteLabelByStyle', written by hand on 2026-12-23, and kept by hand;
+//  see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(combobox)
@@ -13,6 +15,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
+#include <QtWidgets/qabstractitemdelegate.h>
 #include <cstring>
 
 //  Only a class built on QComboBox may call these functions of it.
@@ -34,6 +37,45 @@ struct OwnQComboBox : QComboBox {
   using QComboBox::inputMethodEvent;
   using QComboBox::initStyleOption;
 };
+
+//  Has the style draw and measure the label of a combo box, for as long as
+//  this is there, where the program asked for 'UseDelegate' and no item is
+//  the current one. The delegate Qt gives a combo box in most styles asks the
+//  model of the index it is handed, and an index of nothing has none: the
+//  program ended as such a box was shown before it had items. A delegate of
+//  the program's own is handed the index as before. By hand on 2026-12-23
+//  (the ledger's P247).
+namespace {
+class CuteLabelByStyle {
+public:
+  explicit CuteLabelByStyle(const QComboBox *box)
+      : box(const_cast<QComboBox *>(box)) {
+    isOn = box->labelDrawingMode() ==
+               QComboBox::LabelDrawingMode::UseDelegate &&
+           box->currentIndex() < 0 && box->itemDelegate() &&
+           box->itemDelegate()->inherits("QComboMenuDelegate");
+    if (isOn) draw(QComboBox::LabelDrawingMode::UseStyle);
+  }
+  ~CuteLabelByStyle() {
+    if (isOn) draw(QComboBox::LabelDrawingMode::UseDelegate);
+  }
+  CuteLabelByStyle(const CuteLabelByStyle &) = delete;
+  CuteLabelByStyle &operator=(const CuteLabelByStyle &) = delete;
+
+private:
+  //  Qt has the box painted anew at each change, and this runs in the middle
+  //  of a painting: it is told not to for that long.
+  void draw(QComboBox::LabelDrawingMode mode) {
+    const bool was = box->testAttribute(Qt::WA_UpdatesDisabled);
+    box->setAttribute(Qt::WA_UpdatesDisabled, true);
+    box->setLabelDrawingMode(mode);
+    box->setAttribute(Qt::WA_UpdatesDisabled, was);
+  }
+
+  QComboBox *box;
+  bool isOn;
+};
+}  // namespace
 
 //  A QComboBox that Python can take functions over in. Every QComboBox
 //  Python makes is one. Each function below asks the Python
@@ -472,6 +514,7 @@ public:
       const QSize * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    const CuteLabelByStyle label(this);
     return QComboBox::sizeHint();
   }
 #endif  // QT_CONFIG(combobox)
@@ -485,6 +528,7 @@ public:
       const QSize * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    const CuteLabelByStyle label(this);
     return QComboBox::minimumSizeHint();
   }
 #endif  // QT_CONFIG(combobox)
@@ -604,6 +648,7 @@ public:
       cuteCall(this, e, &cuteHandled);
       if (cuteHandled) return;
     }
+    const CuteLabelByStyle label(this);
     QComboBox::paintEvent(e);
   }
 #endif  // QT_CONFIG(combobox)
@@ -1635,12 +1680,14 @@ void ritual_ZN9QComboBox7setViewEP17QAbstractItemView(
 //  QSize QComboBox::sizeHint() const
 extern "C" Q_DECL_EXPORT
 QSize *ritual_ZNK9QComboBox8sizeHintEv(const QComboBox *self) {
+  const CuteLabelByStyle label(self);
   return new QSize(self->sizeHint());
 }
 
 //  QSize QComboBox::minimumSizeHint() const
 extern "C" Q_DECL_EXPORT
 QSize *ritual_ZNK9QComboBox15minimumSizeHintEv(const QComboBox *self) {
+  const CuteLabelByStyle label(self);
   return new QSize(self->minimumSizeHint());
 }
 
@@ -1911,12 +1958,14 @@ void ritual_own_ZN9QComboBox8setModelEP18QAbstractItemModel(
 //  QSize QComboBox::sizeHint() const
 extern "C" Q_DECL_EXPORT
 QSize *ritual_own_ZNK9QComboBox8sizeHintEv(const QComboBox *self) {
+  const CuteLabelByStyle label(self);
   return new QSize(self->QComboBox::sizeHint());
 }
 
 //  QSize QComboBox::minimumSizeHint() const
 extern "C" Q_DECL_EXPORT
 QSize *ritual_own_ZNK9QComboBox15minimumSizeHintEv(const QComboBox *self) {
+  const CuteLabelByStyle label(self);
   return new QSize(self->QComboBox::minimumSizeHint());
 }
 
@@ -1983,6 +2032,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN9QComboBox10paintEventEP11QPaintEvent(
     QComboBox *self,
     QPaintEvent *e) {
+  const CuteLabelByStyle label(self);
   static_cast<OwnQComboBox *>(self)->OwnQComboBox::paintEvent(e);
 }
 

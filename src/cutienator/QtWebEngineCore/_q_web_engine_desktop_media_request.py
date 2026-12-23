@@ -5,7 +5,10 @@ QWebEngineDesktopMediaRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginedesktopmediarequest.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save '_needIndex', 'selectScreen', 'selectWindow', written
+#  by hand on 2026-12-23, and '_needPage', 'screensModel', 'windowsModel',
+#  'cancel', 'swap', '__init__', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +20,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QAbstractListModel, QModelIndex
 else:
@@ -102,6 +105,9 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
 
   #  Fallback Variables
 
+  #  Whether it is one of a program, of no page; see '_needPage'.
+  __asks_nothing__ = False
+
   #  Private Variables
 
   #  Public Variables
@@ -129,6 +135,7 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractListModel *QWebEngineDesktopMediaRequest::screensModel()
     #      const
+    self._needPage()
     address = self.uglySide.call(
         'ritual_ZNK29QWebEngineDesktopMediaRequest12screensModelEv',
     )
@@ -152,6 +159,7 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractListModel *QWebEngineDesktopMediaRequest::windowsModel()
     #      const
+    self._needPage()
     address = self.uglySide.call(
         'ritual_ZNK29QWebEngineDesktopMediaRequest12windowsModelEv',
     )
@@ -197,6 +205,7 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebenginedesktopmediarequest.html
     """
     #  QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest()
+    self.__asks_nothing__ = True
     self._noteCreation(
         QWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
             'QtWebEngineCore',
@@ -223,6 +232,7 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineDesktopMediaRequest::QWebEngineDesktopMediaRequest(const
     #      QWebEngineDesktopMediaRequest &other)
+    self.__asks_nothing__ = other.__asks_nothing__
     self._noteCreation(
         QWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
             'QtWebEngineCore',
@@ -270,10 +280,33 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineDesktopMediaRequest::swap(QWebEngineDesktopMediaRequest
     #      &other)
+    held = self.__asks_nothing__
+    self.__asks_nothing__ = other.__asks_nothing__
+    other.__asks_nothing__ = held
     self.uglySide.call(
         'ritual_ZN29QWebEngineDesktopMediaRequest4swapERS_',
         self._valueOf(other),
     )
+
+  def _needPage(self) -> None:
+    """
+    Raises RuntimeError where no page asked for anything, as for a
+    'QWebEngineDesktopMediaRequest()' of a program: Qt would read through
+    nothing. Written by hand on 2026-12-23 (the ledger's P247).
+    """
+    if self.__asks_nothing__:
+      raise RuntimeError('No page asks for a screen or a window here')
+
+  def _needIndex(self, index: QModelIndex, model: Any) -> None:
+    """
+    Raises ValueError for an index of another model than the one the request
+    shows: Qt would choose by its row alone. Written by hand on 2026-12-23
+    (the ledger's P247).
+    """
+    if index.isValid() and index.model() is not model:
+      info = """The index is one of another model: a request has a model of
+        its own for the screens and one for the windows"""
+      raise ValueError(' '.join(info.split()))
 
   @overload(QModelIndex)
   def selectScreen(self, index: QModelIndex) -> None:
@@ -293,6 +326,7 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineDesktopMediaRequest::selectScreen(const QModelIndex
     #      &index) const
+    self._needIndex(index, QWebEngineDesktopMediaRequest.screensModel(self))
     self.uglySide.call(
         'ritual_ZNK29QWebEngineDesktopMediaRequest12selectScreenERK11QModel'
         'Index',
@@ -317,6 +351,7 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineDesktopMediaRequest::selectWindow(const QModelIndex
     #      &index) const
+    self._needIndex(index, QWebEngineDesktopMediaRequest.windowsModel(self))
     self.uglySide.call(
         'ritual_ZNK29QWebEngineDesktopMediaRequest12selectWindowERK11QModel'
         'Index',
@@ -331,4 +366,5 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qwebenginedesktopmediarequest.html#cancel
     """
     #  void QWebEngineDesktopMediaRequest::cancel() const
+    self._needPage()
     self.uglySide.call('ritual_ZNK29QWebEngineDesktopMediaRequest6cancelEv')

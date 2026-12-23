@@ -5,8 +5,9 @@ QAbstractConcatenable binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qstringbuilder.h, Qt 6.12.0. Changes made here are lost, save
-#  'convertFromAscii', 'convertFromUtf8', written by hand on 2026-12-06 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'convertFromAscii', 'convertFromUtf8', written by hand on 2026-12-06, and
+#  'appendLatin1To', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -27,10 +28,6 @@ else:
   #  see 'WAIT'.
   QChar = WAIT['QChar']
   QLatin1String = WAIT['QLatin1String']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
@@ -82,8 +79,7 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QLatin1String, QChar)
-  @overload(QLatin1String, NoneType)
-  def appendLatin1To(in_: QLatin1String, out: Optional[QChar]) -> None:
+  def appendLatin1To(in_: QLatin1String, out: QChar) -> None:
     """
     Calls Qt's 'void QAbstractConcatenable::appendLatin1To(QLatin1StringView
     in, QChar *out)'.
@@ -98,17 +94,28 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QLatin1String, which stays
       Python's own.
 
-    out : Optional[QChar]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    out : QChar
+      Where the first letter goes, as one in the letters of a QString that
+      'QString.data' gives. As in C++, there has to be room there for all of
+      them.
+
+    Raises
+    ------
+
+    ValueError
+      'out' is a QChar the program made, which has room for one letter, and
+      there are more.
     """
     #  void QAbstractConcatenable::appendLatin1To(QLatin1StringView in, QChar
     #      *out)
+    #  By hand on 2026-12-23 (the ledger's P247): a look for the room.
+    from . import QChar as Letter
+    room = Letter._roomAt(out, in_.size())
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN21QAbstractConcatenable14appendLatin1ToE13QLatin1StringP5'
         'QChar',
-        CuteMixin._valueOf(in_), CuteMixin._addressOf(out),
+        CuteMixin._valueOf(in_), room,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,7 +233,7 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(str, QChar)
-  def convertFromAscii(a: str, out: QChar) -> QChar:
+  def convertFromAscii(a: str, out: QChar) -> Optional[QChar]:
     """
     Writes one letter at 'out' and gives the place after it, as Qt's
     'void QAbstractConcatenable::convertFromAscii(char a, QChar *&out)'
@@ -254,9 +261,10 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    QChar
+    Optional[QChar]
       The QChar right after the one written, where Qt left 'out': a cute
-      object standing for that place, which Python does not own.
+      object standing for that place, which Python does not own. None where
+      'out' is a QChar the program made: nothing lies after it.
 
     Raises
     ------
@@ -285,13 +293,15 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
         a.encode('latin-1'), ctypes.addressof(cell),
     )
     from . import QChar as Letter
+    if out.uglySide.isOwned():
+      return None
     return Letter._cuteAt(cell.value)
 
   @staticmethod
   @overload(WAIT['QByteArrayView'], QChar)
   @overload(bytes, QChar)
   @overload(bytearray, QChar)
-  def convertFromUtf8(in_: object, out: QChar) -> QChar:
+  def convertFromUtf8(in_: object, out: QChar) -> Optional[QChar]:
     """
     Writes the text of UTF-8 bytes at 'out', letter after letter, and
     gives the place after the last, as Qt's 'void
@@ -323,10 +333,18 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    QChar
+    Optional[QChar]
       The QChar right after the last one written, where Qt left 'out': a
       cute object standing for that place, which Python does not own. The
-      one given, where 'in_' is empty.
+      one given, where 'in_' is empty. None where 'out' is a QChar the
+      program made: nothing lies after it.
+
+    Raises
+    ------
+
+    ValueError
+      'out' is a QChar the program made, which has room for one letter, and
+      there are more bytes.
     """
     #  Brought in here: ClassGenerator keeps a function written by hand,
     #  and not a line at the top of the file bringing in for it.
@@ -337,7 +355,7 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
       in_ = QByteArrayView.fromArray(in_)
     #  Qt's reference to a pointer is the address of a pointer Python
     #  holds for the call, and reads afterwards.
-    cell = ctypes.c_void_p(CuteMixin._valueOf(out, 'QChar'))
+    cell = ctypes.c_void_p(Letter._roomAt(out, in_.size()))
     #  static void QAbstractConcatenable::convertFromUtf8(QByteArrayView
     #      in, QChar *&out)
     Rituals.callFrom(
@@ -346,6 +364,8 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
         'ewRP5QChar',
         CuteMixin._valueOf(in_), ctypes.addressof(cell),
     )
+    if out.uglySide.isOwned():
+      return None if in_.size() else out
     return Letter._cuteAt(cell.value)
 
   @staticmethod

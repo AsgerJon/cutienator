@@ -32,6 +32,7 @@
     "ritual_ZN10QtTaskTree9QTaskTree6cancelEv": ["nothing", "address"],
     "ritual_ZNK10QtTaskTree9QTaskTree9isRunningEv": ["bool", "address"],
     "ritual_ZN10QtTaskTree9QTaskTree11runBlockingEv": ["int", "address"],
+    "ritual_cute_task_tree_run_blocking": ["int", "address"],
     "ritual_ZN10QtTaskTree9QTaskTree11runBlockingERKNS_5GroupE": [
       "int", "address"
     ],

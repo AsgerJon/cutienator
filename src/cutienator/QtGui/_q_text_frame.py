@@ -12,7 +12,8 @@ QTextFrame binding of the Qt C++
 #  'iterator.__of_cell__', 'iterator._cuteIn', 'iterator._cellAddress',
 #  'iterator._findPlace', 'iterator.__eq__', 'iterator.__ne__', written by
 #  hand on 2026-12-17, and '__init__', written by hand on 2026-12-22, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'setFrameFormat', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -795,8 +796,15 @@ class QTextFrame(QTextObject):
     format : QTextFrameFormat
       Passed on as a value: Qt reads the C++ QTextFrameFormat, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextFrame::setFrameFormat(const QTextFrameFormat &format)
+    self._needDocument()
     self.uglySide.call(
         'ritual_ZN10QTextFrame14setFrameFormatERK16QTextFrameFormat',
         self._valueOf(format),

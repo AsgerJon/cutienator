@@ -7,11 +7,12 @@ QScxmlCompiler binding of the Qt C++
 #  QtScxml/qscxmlcompiler.h, Qt 6.12.0. Changes made here are lost, save
 #  'Loader.__doc__', 'Loader.__virtual_functions__', 'Loader.load', written
 #  by hand on 2026-12-12, and '__init__', '__copy__', '__deepcopy__', written
-#  by hand on 2026-12-15 and 2026-12-16, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt. Taken out by hand on
-#  2026-12-12: 'Loader.__virtual_left_out__', which held 'load' alone, now
-#  among the virtual functions: the 'QStringList *errors' Qt hands it is a
-#  cute QList[str] standing on Qt's own list.
+#  by hand on 2026-12-15 and 2026-12-16, and '__has_reader__', '__init__' and
+#  'compile', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  'Loader.__virtual_left_out__', which held 'load' alone, now among the
+#  virtual functions: the 'QStringList *errors' Qt hands it is a cute
+#  QList[str] standing on Qt's own list.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -304,6 +305,10 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlCompiler'
 
+  #  Whether it was made with a QXmlStreamReader, which 'compile' reads by.
+  #  Written by hand on 2026-12-23 (the ledger's P247).
+  __has_reader__ = True
+
   #  What C++ makes a QScxmlCompiler of, unasked, where a QScxmlCompiler is
   #  taken: the one argument of each constructor Qt does not declare
   #  'explicit'. A call given one of these where a QScxmlCompiler is taken
@@ -480,6 +485,7 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
         self._madeOnAddress(xmlReader),
     ))
     self._getUglySide()
+    self.__has_reader__ = xmlReader is not None
 
   @overload(THIS)
   def __init__(self, other: QScxmlCompiler) -> None:
@@ -538,6 +544,10 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QScxmlStateMachine *QScxmlCompiler::compile()
+    if not self.__has_reader__:
+      #  Qt reads by it at once: by hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """%r has no QXmlStreamReader to read a document by."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
     address = self.uglySide.call('ritual_ZN14QScxmlCompiler7compileEv')
     from . import QScxmlStateMachine
     return QScxmlStateMachine._cuteAt(address)

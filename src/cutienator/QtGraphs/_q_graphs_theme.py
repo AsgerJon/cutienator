@@ -1964,7 +1964,7 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qgraphstheme.html#handleBaseColorUpdate
     """
     #  void QGraphsTheme::handleBaseColorUpdate()
-    sender = self.sender()
+    sender = QGraphsTheme.sender(self)
     if sender is None or not sender.inherits('QQuickGraphsColor'):
       #  By hand on 2026-12-23 (the ledger's P246).
       infoSpec = """'handleBaseColorUpdate' is what a color of the theme calls as it changes: Qt
@@ -1980,7 +1980,7 @@ class QGraphsTheme(QObject, QQmlParserStatus):
     https://doc.qt.io/qt-6/qgraphstheme.html#handleBaseGradientUpdate
     """
     #  void QGraphsTheme::handleBaseGradientUpdate()
-    sender = self.sender()
+    sender = QGraphsTheme.sender(self)
     if sender is None or not sender.inherits('QQuickGradient'):
       #  By hand on 2026-12-23 (the ledger's P246).
       infoSpec = """'handleBaseGradientUpdate' is what a gradient of the theme calls as it changes: Qt

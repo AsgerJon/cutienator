@@ -74,9 +74,10 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
     creates it: Qt reads what it is handed as it is then.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python removes the C++ QTextEncoder a program made when its cute object
     goes, unless Qt was handed its address. One Qt made and handed out is
     Qt's, and stays.
@@ -137,8 +138,7 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QTextCodec)
-  @overload(NoneType)
-  def __init__(self, codec: Optional[QTextCodec]) -> None:
+  def __init__(self, codec: QTextCodec) -> None:
     """
     Calls Qt's 'QTextEncoder::QTextEncoder(const QTextCodec *codec)' at once,
     as C++ does: Qt reads what it is handed as it is now.
@@ -148,9 +148,8 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    codec : Optional[QTextCodec]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    codec : QTextCodec
+      Passed on as the address of its C++ object.
     """
     #  QTextEncoder::QTextEncoder(const QTextCodec *codec)
     self._noteCreation(QTextEncoder, lambda: Rituals.callFrom(
@@ -160,10 +159,9 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(QTextCodec, QStringConverterBase.Flags)
-  @overload(NoneType, QStringConverterBase.Flags)
   def __init__(
       self,
-      codec: Optional[QTextCodec],
+      codec: QTextCodec,
       flags: QStringConverterBase.Flags,
   ) -> None:
     """
@@ -176,9 +174,8 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    codec : Optional[QTextCodec]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    codec : QTextCodec
+      Passed on as the address of its C++ object.
 
     flags : QStringConverterBase.Flags
       Passed on as its number.

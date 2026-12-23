@@ -46,6 +46,9 @@
       "address", "address"
     ],
     "ritual_meta_type_QProtobufMessage": ["address"],
-    "ritual_method_list_QProtobufMessage": ["address"]
+    "ritual_method_list_QProtobufMessage": ["address"],
+    "ritual_cute_protobuf_has_fields": ["bool", "address"],
+    "ritual_cute_protobuf_can_copy": ["bool", "address"],
+    "ritual_cute_protobuf_same_class": ["bool", "address", "address"]
   }
 }

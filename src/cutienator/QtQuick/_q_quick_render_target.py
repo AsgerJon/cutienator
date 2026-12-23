@@ -348,7 +348,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget16fromMetalTextureEP10MTLTextureRK5QS'
         'izei',
-        texture, CuteMixin._valueOf(pixelSize), sampleCount,
+        CuteMixin._anAddress(texture), CuteMixin._valueOf(pixelSize),
+        sampleCount,
     )
     return QQuickRenderTarget._cuteOwning(address)
 
@@ -400,7 +401,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget16fromMetalTextureEP10MTLTexturejRK5Q'
         'Sizei',
-        texture, format, CuteMixin._valueOf(pixelSize), sampleCount,
+        CuteMixin._anAddress(texture), format,
+        CuteMixin._valueOf(pixelSize), sampleCount,
     )
     return QQuickRenderTarget._cuteOwning(address)
 
@@ -464,7 +466,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget16fromMetalTextureEP10MTLTexturejj5QS'
         'izeii6QFlagsINS_4FlagEE',
-        texture, format, viewFormat, CuteMixin._valueOf(pixelSize),
+        CuteMixin._anAddress(texture), format, viewFormat,
+        CuteMixin._valueOf(pixelSize),
         sampleCount, arraySize, flags.value,
     )
     return QQuickRenderTarget._cuteOwning(address)

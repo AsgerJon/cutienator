@@ -11,6 +11,52 @@
 #include <QtQml/QQmlListProperty>
 #include <QtCore/QObject>
 
+#include <QtWaylandCompositor/qwaylandclient.h>
+#if __has_include(<wayland-server-core.h>)
+#include <cstdlib>
+#include <wayland-server-core.h>
+#include <wayland-server-protocol.h>
+
+//  By hand, 2026-12-23 (the ledger's P247): Qt hands what
+//  'wl_resource_create' gave on without a look, and libwayland gives nothing
+//  for a number that the client has not asked for as its next one. Nor may
+//  the client name another object by it. Null for both, with nothing bound;
+//  0 has libwayland choose the number. As in q_wayland_text_input.cpp.
+static ::wl_resource *cuteResource(
+    const ::wl_interface *interface,
+    ::wl_client *client,
+    unsigned int id,
+    int version) {
+  if (id != 0 && wl_client_get_object(client, id)) return nullptr;
+  return wl_resource_create(client, interface, version, id);
+}
+#endif  // __has_include(<wayland-server-core.h>)
+
+//  Qt's 'QWaylandSurface::initialize', with a look first whether libwayland
+//  makes anything of the number: false where not. Qt's own makes it again in
+//  the same place, and what the look made is then in no list of libwayland's,
+//  which frees one so. As in q_wayland_surface.cpp.
+static bool cuteInitialize(
+    QWaylandSurface *self,
+    QWaylandCompositor *compositor,
+    QWaylandClient *client,
+    unsigned int id,
+    int version) {
+#if __has_include(<wayland-server-core.h>)
+  ::wl_resource *look = nullptr;
+  if (id != 0) {
+    look = cuteResource(
+        &wl_surface_interface, client->client(), id, version);
+    if (!look) return false;
+  }
+  self->initialize(compositor, client, id, version);
+  std::free(look);
+#else
+  self->initialize(compositor, client, id, version);
+#endif  // __has_include(<wayland-server-core.h>)
+  return true;
+}
+
 //  A QWaylandQuickSurface that Python can take functions over in. Every QWaylandQuickSurface
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
@@ -315,7 +361,12 @@ QWaylandQuickSurface *ritual_ZN20QWaylandQuickSurfaceC1EP18QWaylandCompositorP14
     QWaylandClient *client,
     quint32 id,
     int version) {
-  return new CuteQWaylandQuickSurface(compositor, client, id, version);
+  //  By hand, 2026-12-23 (the ledger's P247): null where the client cannot
+  //  have that number.
+  QWaylandQuickSurface *made = new CuteQWaylandQuickSurface();
+  if (cuteInitialize(made, compositor, client, id, version)) return made;
+  delete made;
+  return nullptr;
 }
 
 //  QWaylandQuickSurface::~QWaylandQuickSurface()

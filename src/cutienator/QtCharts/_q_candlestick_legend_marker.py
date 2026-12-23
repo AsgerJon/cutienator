@@ -193,15 +193,12 @@ class QCandlestickLegendMarker(QLegendMarker):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QCandlestickSeries, QLegend)
-  @overload(QCandlestickSeries, NoneType)
   @overload(QCandlestickSeries, QLegend, QObject)
   @overload(QCandlestickSeries, QLegend, NoneType)
-  @overload(QCandlestickSeries, NoneType, QObject)
-  @overload(QCandlestickSeries, NoneType, NoneType)
   def __init__(
       self,
       series: QCandlestickSeries,
-      legend: Optional[QLegend],
+      legend: QLegend,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -219,9 +216,8 @@ class QCandlestickLegendMarker(QLegendMarker):
     series : QCandlestickSeries
       Passed on as the address of its C++ object.
 
-    legend : Optional[QLegend]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    legend : QLegend
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no

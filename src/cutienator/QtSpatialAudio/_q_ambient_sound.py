@@ -4,7 +4,10 @@ QAmbientSound binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSpatialAudio/qambientsound.h, Qt 6.12.0. Changes made here are lost.
+#  QtSpatialAudio/qambientsound.h, Qt 6.12.0. Changes made here are lost,
+#  save '__paused_here__', '__starts_anew__', '_callPause', 'play', 'pause'
+#  and 'stop', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -161,6 +164,11 @@ class QAmbientSound(QObject):
   #  Fallback Variables
 
   #  Private Variables
+  #  Whether the program paused the sound last, and whether it had not begun
+  #  then; see '_callPause'. Written by hand on 2026-12-23 (the ledger's
+  #  P247).
+  __paused_here__ = False
+  __starts_anew__ = False
 
   #  Public Variables
 
@@ -410,6 +418,22 @@ class QAmbientSound(QObject):
     #  void QAmbientSound::volumeChanged()
     self.uglySide.call('ritual_ZN13QAmbientSound13volumeChangedEv')
 
+  def _callPause(self) -> None:
+    """
+    Pauses the sound where Qt ends the program: 'pause()' of one that does
+    not play reads the samples of its source, which are there only once Qt
+    has loaded them, and nothing says when. So the sound is told to play
+    first, which looks for them, and then to pause. Qt starts a sound paused
+    in this way anew at 'play()' only after 'stop()'; see 'play'. Written by
+    hand on 2026-12-23 (the ledger's P247).
+    """
+    if not self.__paused_here__:
+      self.uglySide.call('ritual_ZN13QAmbientSound4playEv')
+      if not QAmbientSound.autoPlay(self):
+        self.__starts_anew__ = True
+    self.uglySide.call('ritual_ZN13QAmbientSound5pauseEv')
+    self.__paused_here__ = True
+
   def play(self) -> None:
     """
     Calls Qt's 'void QAmbientSound::play()'.
@@ -417,6 +441,10 @@ class QAmbientSound(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qambientsound.html#play
     """
     #  void QAmbientSound::play()
+    if self.__paused_here__ and self.__starts_anew__:
+      #  Paused before it began: see '_callPause'.
+      self.uglySide.call('ritual_ZN13QAmbientSound4stopEv')
+    self.__paused_here__ = self.__starts_anew__ = False
     self.uglySide.call('ritual_ZN13QAmbientSound4playEv')
 
   def pause(self) -> None:
@@ -426,7 +454,7 @@ class QAmbientSound(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qambientsound.html#pause
     """
     #  void QAmbientSound::pause()
-    self.uglySide.call('ritual_ZN13QAmbientSound5pauseEv')
+    self._callPause()
 
   def stop(self) -> None:
     """
@@ -435,4 +463,5 @@ class QAmbientSound(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qambientsound.html#stop
     """
     #  void QAmbientSound::stop()
+    self.__paused_here__, self.__starts_anew__ = False, True
     self.uglySide.call('ritual_ZN13QAmbientSound4stopEv')

@@ -172,8 +172,7 @@ class QLayout(QObject, QLayoutItem):
 
   @staticmethod
   @overload(QWidget, QSize)
-  @overload(NoneType, QSize)
-  def closestAcceptableSize(w: Optional[QWidget], s: QSize) -> QSize:
+  def closestAcceptableSize(w: QWidget, s: QSize) -> QSize:
     """
     Calls Qt's 'QSize QLayout::closestAcceptableSize(const QWidget *w, const
     QSize &s)'.
@@ -183,9 +182,8 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    w : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    w : QWidget
+      Passed on as the address of its C++ object.
 
     s : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
@@ -1578,8 +1576,7 @@ class QLayout(QObject, QLayoutItem):
     self.uglySide.call(ritual, self._addressOf(e))
 
   @overload(THIS)
-  @overload(NoneType)
-  def addChildLayout(self, l: Optional[QLayout]) -> None:
+  def addChildLayout(self, l: QLayout) -> None:
     """
     Calls Qt's 'void QLayout::addChildLayout(QLayout *l)'.
 
@@ -1588,9 +1585,8 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    l : Optional[QLayout]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    l : QLayout
+      Passed on as the address of its C++ object.
     """
     #  void QLayout::addChildLayout(QLayout *l)
     self.uglySide.call(
@@ -1598,8 +1594,7 @@ class QLayout(QObject, QLayoutItem):
     )
 
   @overload(QWidget)
-  @overload(NoneType)
-  def addChildWidget(self, w: Optional[QWidget]) -> None:
+  def addChildWidget(self, w: QWidget) -> None:
     """
     Calls Qt's 'void QLayout::addChildWidget(QWidget *w)'.
 
@@ -1608,9 +1603,8 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    w : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    w : QWidget
+      Passed on as the address of its C++ object.
     """
     #  void QLayout::addChildWidget(QWidget *w)
     self.uglySide.call(
@@ -1618,8 +1612,7 @@ class QLayout(QObject, QLayoutItem):
     )
 
   @overload(THIS)
-  @overload(NoneType)
-  def adoptLayout(self, layout: Optional[QLayout]) -> bool:
+  def adoptLayout(self, layout: QLayout) -> bool:
     """
     Calls Qt's 'bool QLayout::adoptLayout(QLayout *layout)'.
 
@@ -1628,9 +1621,8 @@ class QLayout(QObject, QLayoutItem):
     Parameters
     ----------
 
-    layout : Optional[QLayout]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    layout : QLayout
+      Passed on as the address of its C++ object.
     """
     #  bool QLayout::adoptLayout(QLayout *layout)
     return self.uglySide.call(

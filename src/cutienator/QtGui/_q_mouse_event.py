@@ -30,10 +30,6 @@ else:
   QPointF = WAIT['QPointF']
   QPointingDevice = WAIT['QPointingDevice']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QMouseEvent(QSinglePointEvent):
   """
@@ -347,10 +343,6 @@ class QMouseEvent(QSinglePointEvent):
       QEvent.Type, QPointF, Qt.MouseButton, Qt.MouseButtons,
       Qt.KeyboardModifiers, QPointingDevice,
   )
-  @overload(
-      QEvent.Type, QPointF, Qt.MouseButton, Qt.MouseButtons,
-      Qt.KeyboardModifiers, NoneType,
-  )
   def __init__(
       self,
       type: QEvent.Type,
@@ -358,7 +350,7 @@ class QMouseEvent(QSinglePointEvent):
       button: Qt.MouseButton,
       buttons: Qt.MouseButtons,
       modifiers: Qt.KeyboardModifiers,
-      device: Optional[QPointingDevice] = ...,
+      device: QPointingDevice = ...,
   ) -> None:
     """
     Calls Qt's 'QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
@@ -387,10 +379,9 @@ class QMouseEvent(QSinglePointEvent):
     modifiers : Qt.KeyboardModifiers
       Passed on as its number.
 
-    device : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: what
-      'QPointingDevice.primaryPointingDevice()' gives is then passed on.
+    device : QPointingDevice
+      Passed on as the address of its C++ object. May be left out, as in Qt:
+      what 'QPointingDevice.primaryPointingDevice()' gives is then passed on.
     """
     #  QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
     #      Qt::MouseButton button, Qt::MouseButtons buttons,
@@ -415,10 +406,6 @@ class QMouseEvent(QSinglePointEvent):
       QEvent.Type, QPointF, QPointF, Qt.MouseButton, Qt.MouseButtons,
       Qt.KeyboardModifiers, QPointingDevice,
   )
-  @overload(
-      QEvent.Type, QPointF, QPointF, Qt.MouseButton, Qt.MouseButtons,
-      Qt.KeyboardModifiers, NoneType,
-  )
   def __init__(
       self,
       type: QEvent.Type,
@@ -427,7 +414,7 @@ class QMouseEvent(QSinglePointEvent):
       button: Qt.MouseButton,
       buttons: Qt.MouseButtons,
       modifiers: Qt.KeyboardModifiers,
-      device: Optional[QPointingDevice] = ...,
+      device: QPointingDevice = ...,
   ) -> None:
     """
     Calls Qt's 'QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
@@ -460,10 +447,9 @@ class QMouseEvent(QSinglePointEvent):
     modifiers : Qt.KeyboardModifiers
       Passed on as its number.
 
-    device : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: what
-      'QPointingDevice.primaryPointingDevice()' gives is then passed on.
+    device : QPointingDevice
+      Passed on as the address of its C++ object. May be left out, as in Qt:
+      what 'QPointingDevice.primaryPointingDevice()' gives is then passed on.
     """
     #  QMouseEvent::QMouseEvent(Type type, const QPointF &localPos, const
     #      QPointF &globalPos, Qt::MouseButton button, Qt::MouseButtons
@@ -490,10 +476,6 @@ class QMouseEvent(QSinglePointEvent):
       QEvent.Type, QPointF, QPointF, QPointF, Qt.MouseButton,
       Qt.MouseButtons, Qt.KeyboardModifiers, QPointingDevice,
   )
-  @overload(
-      QEvent.Type, QPointF, QPointF, QPointF, Qt.MouseButton,
-      Qt.MouseButtons, Qt.KeyboardModifiers, NoneType,
-  )
   def __init__(
       self,
       type: QEvent.Type,
@@ -503,7 +485,7 @@ class QMouseEvent(QSinglePointEvent):
       button: Qt.MouseButton,
       buttons: Qt.MouseButtons,
       modifiers: Qt.KeyboardModifiers,
-      device: Optional[QPointingDevice] = ...,
+      device: QPointingDevice = ...,
   ) -> None:
     """
     Calls Qt's 'QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
@@ -541,10 +523,9 @@ class QMouseEvent(QSinglePointEvent):
     modifiers : Qt.KeyboardModifiers
       Passed on as its number.
 
-    device : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: what
-      'QPointingDevice.primaryPointingDevice()' gives is then passed on.
+    device : QPointingDevice
+      Passed on as the address of its C++ object. May be left out, as in Qt:
+      what 'QPointingDevice.primaryPointingDevice()' gives is then passed on.
     """
     #  QMouseEvent::QMouseEvent(Type type, const QPointF &localPos, const
     #      QPointF &scenePos, const QPointF &globalPos, Qt::MouseButton
@@ -572,10 +553,6 @@ class QMouseEvent(QSinglePointEvent):
       Qt.MouseButtons, Qt.KeyboardModifiers, Qt.MouseEventSource,
       QPointingDevice,
   )
-  @overload(
-      QEvent.Type, QPointF, QPointF, QPointF, Qt.MouseButton,
-      Qt.MouseButtons, Qt.KeyboardModifiers, Qt.MouseEventSource, NoneType,
-  )
   def __init__(
       self,
       type: QEvent.Type,
@@ -586,7 +563,7 @@ class QMouseEvent(QSinglePointEvent):
       buttons: Qt.MouseButtons,
       modifiers: Qt.KeyboardModifiers,
       source: Qt.MouseEventSource,
-      device: Optional[QPointingDevice] = ...,
+      device: QPointingDevice = ...,
   ) -> None:
     """
     Calls Qt's 'QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
@@ -627,10 +604,9 @@ class QMouseEvent(QSinglePointEvent):
     source : Qt.MouseEventSource
       Passed on as its number.
 
-    device : Optional[QPointingDevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: what
-      'QPointingDevice.primaryPointingDevice()' gives is then passed on.
+    device : QPointingDevice
+      Passed on as the address of its C++ object. May be left out, as in Qt:
+      what 'QPointingDevice.primaryPointingDevice()' gives is then passed on.
     """
     #  QMouseEvent::QMouseEvent(Type type, const QPointF &localPos, const
     #      QPointF &scenePos, const QPointF &globalPos, Qt::MouseButton

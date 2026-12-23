@@ -6,6 +6,19 @@
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
+//  What Qt reads for an extension whose 'extensionInterface' gives nothing:
+//  it takes the name of the interface without a look, and there it is a
+//  'wl_interface' (wayland-util.h) with an empty name and nothing in it. By
+//  hand, 2026-12-23 (the ledger's P247).
+static const struct {
+  const char *name;
+  int version;
+  int methodCount;
+  const void *methods;
+  int eventCount;
+  const void *events;
+} cuteNoInterface = {"", 0, 0, nullptr, 0, nullptr};
+
 //  A QWaylandShellSurface that Python can take functions over in. Every QWaylandShellSurface
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
@@ -149,9 +162,9 @@ public:
       int cuteHandled = 0;
       CuteQWaylandShellSurfaceCall3 cuteCall = reinterpret_cast<CuteQWaylandShellSurfaceCall3>(taken[3]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<const struct wl_interface *>(cuteGiven);
+      if (cuteHandled && cuteGiven) return static_cast<const struct wl_interface *>(cuteGiven);
     }
-    return nullptr;
+    return reinterpret_cast<const struct wl_interface *>(&cuteNoInterface);
   }
 
 #if !defined(QT_NO_QOBJECT)

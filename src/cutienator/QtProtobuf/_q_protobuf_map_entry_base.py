@@ -162,7 +162,7 @@ class QProtobufMapEntryBase(QProtobufMessage):
         'QtProtobuf',
         'ritual_ZN21QProtobufMapEntryBaseC1E9QMetaTypeS0_PFvP7QObjectN11QMe'
         'taObject4CallEiPPvE',
-        self._valueOf(key), self._valueOf(value), metaCall,
+        self._valueOf(key), self._valueOf(value), self._anAddress(metaCall),
     ))
     self._getUglySide()
 

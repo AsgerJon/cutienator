@@ -5,8 +5,8 @@ QXmlSimpleReader binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost, save 'parse',
-#  '__kept_input__', written by hand on 2026-12-15 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__kept_input__', written by hand on 2026-12-15, and 'parse', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -78,9 +78,10 @@ class QXmlSimpleReader(QXmlReader):
     'QXmlSimpleReader(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QXmlSimpleReader.
   """
 
@@ -647,30 +648,23 @@ class QXmlSimpleReader(QXmlReader):
     return self.uglySide.call(ritual, self._valueOf(input))
 
   @overload(NoneType)
-  def parse(self, input: Optional[QXmlInputSource]) -> bool:
+  def parse(self, input: None) -> bool:
     """
-    Calls Qt's 'bool QXmlSimpleReader::parse(const QXmlInputSource *input)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qxmlsimplereader.html#parse
+    Raises TypeError: a QXmlReader takes None here, and this one reads
+    through it. Written by hand on 2026-12-23 (the ledger's P247).
 
     Parameters
     ----------
 
-    input : Optional[QXmlInputSource]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    input : None
+      Nothing to parse.
     """
-    #  bool QXmlSimpleReader::parse(const QXmlInputSource *input)
-    ritual = 'ritual_ZN16QXmlSimpleReader5parseEPK15QXmlInputSource'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN16QXmlSimpleReader5parseEPK15QXmlInputSource'
-    return self.uglySide.call(ritual, self._addressOf(input))
+    raise TypeError("'parse' takes a QXmlInputSource, not None")
 
   @overload(QXmlInputSource, bool)
-  @overload(NoneType, bool)
   def parse(
       self,
-      input: Optional[QXmlInputSource],
+      input: QXmlInputSource,
       incremental: bool,
   ) -> bool:
     """
@@ -682,11 +676,10 @@ class QXmlSimpleReader(QXmlReader):
     Parameters
     ----------
 
-    input : Optional[QXmlInputSource]
-      Passed on as the address of its C++ object, which 'parseContinue'
-      goes on reading: it stays Python's own, and the QXmlSimpleReader
-      holds it until it is handed another one, or goes. None is passed on
-      as no object.
+    input : QXmlInputSource
+      Passed on as the address of its C++ object, which 'parseContinue' goes
+      on reading: it stays Python's own, and the QXmlSimpleReader holds it
+      until it is handed another one, or goes.
 
     incremental : bool
       Passed on as it is.

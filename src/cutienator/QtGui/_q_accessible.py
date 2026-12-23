@@ -1554,7 +1554,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN11QAccessible14installFactoryEPFP20QAccessibleInterfaceRK'
         '7QStringP7QObjectE',
-        factory,
+        CuteMixin._anAddress(factory),
     )
 
   @staticmethod
@@ -1579,7 +1579,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN11QAccessible13removeFactoryEPFP20QAccessibleInterfaceRK7'
         'QStringP7QObjectE',
-        factory,
+        CuteMixin._anAddress(factory),
     )
 
   @staticmethod
@@ -1613,7 +1613,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN11QAccessible20installUpdateHandlerEPFvP16QAccessibleEven'
         'tE',
-        handler,
+        CuteMixin._anAddress(handler),
     )
 
   @staticmethod
@@ -1647,7 +1647,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QAccessible24installRootObjectHandlerEPFvP7QObjectE',
-        handler,
+        CuteMixin._anAddress(handler),
     )
 
   @staticmethod

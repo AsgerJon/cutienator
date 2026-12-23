@@ -187,15 +187,12 @@ class QXYLegendMarker(QLegendMarker):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QXYSeries, QLegend)
-  @overload(QXYSeries, NoneType)
   @overload(QXYSeries, QLegend, QObject)
   @overload(QXYSeries, QLegend, NoneType)
-  @overload(QXYSeries, NoneType, QObject)
-  @overload(QXYSeries, NoneType, NoneType)
   def __init__(
       self,
       series: QXYSeries,
-      legend: Optional[QLegend],
+      legend: QLegend,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -211,9 +208,8 @@ class QXYLegendMarker(QLegendMarker):
     series : QXYSeries
       Passed on as the address of its C++ object.
 
-    legend : Optional[QLegend]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    legend : QLegend
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no

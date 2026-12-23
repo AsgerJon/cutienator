@@ -5,7 +5,9 @@ QWaylandQuickCompositor binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandquickcompositor.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save 'create', 'grabSurface' and 'componentComplete',
+#  written by hand on 2026-12-23 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -252,16 +254,17 @@ class QWaylandQuickCompositor(QWaylandCompositor):
     https://doc.qt.io/qt-6/qwaylandquickcompositor.html#create
     """
     #  void QWaylandQuickCompositor::create()
+    if QWaylandQuickCompositor.isCreated(self):
+      raise RuntimeError('This QWaylandQuickCompositor is created already')
     ritual = 'ritual_ZN23QWaylandQuickCompositor6createEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN23QWaylandQuickCompositor6createEv'
     self.uglySide.call(ritual)
 
   @overload(QWaylandSurfaceGrabber, QWaylandBufferRef)
-  @overload(NoneType, QWaylandBufferRef)
   def grabSurface(
       self,
-      grabber: Optional[QWaylandSurfaceGrabber],
+      grabber: QWaylandSurfaceGrabber,
       buffer: QWaylandBufferRef,
   ) -> None:
     """
@@ -275,9 +278,10 @@ class QWaylandQuickCompositor(QWaylandCompositor):
     Parameters
     ----------
 
-    grabber : Optional[QWaylandSurfaceGrabber]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    grabber : QWaylandSurfaceGrabber
+      Passed on as the address of its C++ object. Where 'buffer' has no
+      buffer in it, its 'failed' says so ('NoBufferAttached'), as from its
+      own 'grab': Qt reads the buffer without a look.
 
     buffer : QWaylandBufferRef
       Passed on as a value: Qt reads the C++ QWaylandBufferRef, which stays
@@ -285,6 +289,9 @@ class QWaylandQuickCompositor(QWaylandCompositor):
     """
     #  void QWaylandQuickCompositor::grabSurface(QWaylandSurfaceGrabber
     #      *grabber, const QWaylandBufferRef &buffer)
+    if not buffer.hasBuffer():
+      grabber.failed.emit(QWaylandSurfaceGrabber.Error.NoBufferAttached)
+      return
     ritual = (
         'ritual_ZN23QWaylandQuickCompositor11grabSurfaceEP22QWaylandSurface'
         'GrabberRK17QWaylandBufferRef')
@@ -317,6 +324,8 @@ class QWaylandQuickCompositor(QWaylandCompositor):
     https://doc.qt.io/qt-6/qwaylandquickcompositor.html#componentComplete
     """
     #  void QWaylandQuickCompositor::componentComplete()
+    if QWaylandQuickCompositor.isCreated(self):
+      return  # All it does is to call 'create'.
     ritual = 'ritual_ZN23QWaylandQuickCompositor17componentCompleteEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN23QWaylandQuickCompositor17componentCompleteEv'

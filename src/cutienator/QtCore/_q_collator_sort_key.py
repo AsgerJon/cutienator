@@ -395,7 +395,7 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     #  QCollatorSortKey::QCollatorSortKey(QCollatorSortKeyPrivate *a0)
     self._noteCreation(QCollatorSortKey, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCollatorSortKeyC1EP23QCollatorSortKeyPrivate',
-        a0,
+        self._anAddress(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

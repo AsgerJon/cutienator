@@ -104,7 +104,7 @@ FORMS = (
     ('QtNetworkAuth', 'QAbstractOAuth', 'post', ('url', 'parameters'), 1,
      (IT, IT)),
     ('QtNetworkAuth', 'QAbstractOAuth', 'prepareRequest', ('request', 'verb',
-     'body'), 2, (None, IT, IT)),
+     'body'), 2, (IT, IT, IT)),
     ('QtNetworkAuth', 'QAbstractOAuth', 'put', ('url', 'parameters'), 1, (IT,
      IT)),
     ('QtNetworkAuth', 'QOAuthHttpServerReplyHandler', 'listen', ('address',
@@ -131,11 +131,11 @@ FORMS = (
     ('QtWidgets', 'QStyle', 'drawComplexControl', ('cc', 'opt', 'p',
      'widget'), 3, (0, IT, IT, None)),
     ('QtWidgets', 'QStyle', 'drawControl', ('element', 'opt', 'p', 'w'), 3,
-     (0, None, IT, None)),
+     (0, IT, IT, None)),
     ('QtWidgets', 'QStyle', 'drawPrimitive', ('pe', 'opt', 'p', 'w'), 3, (0,
      IT, IT, None)),
     ('QtWidgets', 'QStyle', 'hitTestComplexControl', ('cc', 'opt', 'pt',
-     'widget'), 3, (0, None, IT, None)),
+     'widget'), 3, (0, IT, IT, None)),
     ('QtWidgets', 'QStyle', 'layoutSpacing', ('control1', 'control2',
      'orientation', 'option', 'widget'), 3, (0, 0, 0, None, None)),
     ('QtWidgets', 'QStyle', 'pixelMetric', ('metric', 'option', 'widget'), 1,
@@ -149,9 +149,9 @@ FORMS = (
     ('QtWidgets', 'QStyle', 'styleHint', ('stylehint', 'opt', 'widget',
      'returnData'), 1, (0, None, None, None)),
     ('QtWidgets', 'QStyle', 'subControlRect', ('cc', 'opt', 'sc', 'widget'),
-     3, (0, None, 0, None)),
+     3, (0, IT, 0, None)),
     ('QtWidgets', 'QStyle', 'subElementRect', ('subElement', 'option',
-     'widget'), 2, (0, None, None)),
+     'widget'), 2, (0, IT, None)),
 )
 
 
@@ -218,6 +218,10 @@ class TestLedgerP160LeftOut(BaseTest):
         return value
     if issubclass(kind, CuteNum):
       return [*kind][0]
+    if kind.__name__ == 'QPainter':
+      #  One at work on something: another is refused (the ledger's P247).
+      from cutienator.QtGui import QImage
+      return kind(QImage(4, 4, QImage.Format.Format_ARGB32))
     return kind()
 
   @staticmethod

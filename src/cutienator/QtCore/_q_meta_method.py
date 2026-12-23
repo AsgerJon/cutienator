@@ -8,7 +8,10 @@ QMetaMethod binding of the Qt C++
 #  'fromSignal', written by hand on 2026-12-06, and 'invoke', '_checkCount',
 #  '_checkTarget', 'invokeOnGadget', '_findGadget', written by hand on
 #  2026-12-17, and 'getParameterTypes', written by hand on 2026-12-18, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'nameView', written by hand on 2026-12-23, and 'Data._needData',
+#  'Data.name', 'Data.argc', 'Data.parameters', 'Data.tag', 'Data.flags',
+#  'Data.metaTypeOffset', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -215,6 +218,22 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def _needData(self) -> None:
+      """
+      Refuses to read what is noted of a method where there is none. Written
+      by hand on 2026-12-23 (the ledger's P247).
+
+      Raises
+      ------
+
+      RuntimeError
+        This is the Data of no method, as 'QMetaMethod.Data()' makes one.
+      """
+      if self.d is None:
+        info = """This QMetaMethod.Data is of no method, so there is nothing
+        to read."""
+        raise RuntimeError(' '.join(info.split()))
+
     @d.GET
     def _getD(self) -> Optional[int]:
       """
@@ -230,6 +249,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#name
       """
       #  uint QMetaMethod::Data::name() const
+      self._needData()
       return self.uglySide.call('ritual_ZNK11QMetaMethod4Data4nameEv')
 
     def argc(self) -> int:
@@ -239,6 +259,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#argc
       """
       #  uint QMetaMethod::Data::argc() const
+      self._needData()
       return self.uglySide.call('ritual_ZNK11QMetaMethod4Data4argcEv')
 
     def parameters(self) -> int:
@@ -248,6 +269,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#parameters
       """
       #  uint QMetaMethod::Data::parameters() const
+      self._needData()
       return self.uglySide.call('ritual_ZNK11QMetaMethod4Data10parametersEv')
 
     def tag(self) -> int:
@@ -257,6 +279,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#tag
       """
       #  uint QMetaMethod::Data::tag() const
+      self._needData()
       return self.uglySide.call('ritual_ZNK11QMetaMethod4Data3tagEv')
 
     def flags(self) -> int:
@@ -266,6 +289,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qmetamethod-data.html#flags
       """
       #  uint QMetaMethod::Data::flags() const
+      self._needData()
       return self.uglySide.call('ritual_ZNK11QMetaMethod4Data5flagsEv')
 
     def metaTypeOffset(self) -> int:
@@ -276,6 +300,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qmetamethod-data.html#metaTypeOffset
       """
       #  uint QMetaMethod::Data::metaTypeOffset() const
+      self._needData()
       return self.uglySide.call(
           'ritual_ZNK11QMetaMethod4Data14metaTypeOffsetEv',
       )
@@ -497,8 +522,12 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       A new cute QByteArrayView around the copy Qt gave back. Python owns it.
     """
     #  QByteArrayView QMetaMethod::nameView() const
-    address = self.uglySide.call('ritual_ZNK11QMetaMethod8nameViewEv')
     from . import QByteArrayView
+    if not QMetaMethod.isValid(self):
+      #  Qt looks whether there is a method in 'name()' alone: by hand on
+      #  2026-12-23 (the ledger's P247).
+      return QByteArrayView()
+    address = self.uglySide.call('ritual_ZNK11QMetaMethod8nameViewEv')
     return QByteArrayView._cuteOwning(address)
 
   def typeName(self) -> Optional[str]:

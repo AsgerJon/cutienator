@@ -369,14 +369,18 @@ class FunctionPlan:
     for parameter in parameters:
       #  C++ lets nothing be given wherever an address is taken; a
       #  reference always names an object.
-      if parameter['kind'] in ('address', 'chars') and not parameter.get(
-          'reference'):
+      if parameter['kind'] in (
+          'address', 'chars', 'handle') and not parameter.get('reference'):
         place = shown.index(parameter) if parameter in shown else -1
         never = self.isNeverNone(plan, place, parameter)
         #  Of these events None is refused inside, where it is.
         parameter['needed'] = never and plan['name'] in QUIET_EVENTS
         parameter['neverNone'] = never and not parameter['needed']
         parameter['nullable'] = not parameter['neverNone']
+        if never and parameter['kind'] == 'handle':
+          #  Nor is it 0, which says the same as None.
+          parameter['passed'] = re.sub(
+              r'(_anAddress\(.*)\)$', r'\1, True)', parameter['passed'])
       elif (parameter['default'] or dict()).get('null'):
         #  Text Qt fills in as a null QString: None stands for it, and
         #  only where it is left out; no signature takes None for it.
@@ -828,7 +832,7 @@ class FunctionPlan:
       if found is None and kind == 'address':
         #  An address of something no cute class stands for, as a
         #  'struct wl_resource *' of Wayland: an address as a number.
-        return dict(self._planHandle(record, pointed),
+        return dict(self._planHandle(record, pointed, helper),
                     otherwise=self._isHandedOtherwise(pointed))
       if found is None:
         return "names '%s', which has no cute class yet" % pointed
@@ -1094,18 +1098,24 @@ class FunctionPlan:
     return generator._findMapSpecialization(plain) is not None
 
   @staticmethod
-  def _planHandle(record: Record, pointed: str) -> Record:
+  def _planHandle(record: Record, pointed: str, helper: str) -> Record:
     """
     Says how an address of something no cute class stands for looks in
     Python, as 'struct wl_resource *', OpenGL's 'GLsync' or the address
     of a function: a number, passed on as it is, or None for no
-    address. What lies there is for whoever got the address to know.
+    address. What lies there is for whoever got the address to know. A
+    number that is no address is refused by 'CuteMixin._anAddress', but
+    not where OpenGL takes places in a buffer in this way, as 'const
+    GLvoid *indices', nor for its 'GLsync'.
     """
     infoSpec = """The address of a '%s', which no cute class stands
     for, as a number: an int, passed on as it is."""
+    passed = record['name']
+    if re.search(r'\bGLvoid\b|__GLsync\b|\bGLsync\b', pointed) is None:
+      passed = '%s._anAddress(%s)' % (helper, passed)
     return dict(
         record, kind='handle', entry='int', annotation='int',
-        passed=record['name'], nullable=True, key='int',
+        passed=passed, nullable=True, key='int',
         words=' '.join((infoSpec % pointed.strip()).split()),
     )
 
@@ -1128,9 +1138,9 @@ class FunctionPlan:
     """
     plain = argument['plain'].strip()
     if argument['passing']['kind'] == 'function address':
-      return self._planHandle(record, plain)
+      return self._planHandle(record, plain, helper)
     if not plain.endswith('*') and not plain.endswith('const'):
-      return self._planHandle(record, plain)
+      return self._planHandle(record, plain, helper)
     bare = re.sub(r'\*\s*const$', '*', plain).strip()
     if bare.count('*') == 1:
       plainArgument = dict(argument, plain=bare)

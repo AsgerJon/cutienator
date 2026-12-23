@@ -10,6 +10,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtWaylandCompositor/qwaylandcompositor.h>
 #include <QtCore/qmetatype.h>
 
 //  Only a class built on QWaylandOutput may call these functions of it.
@@ -17,6 +18,43 @@
 struct OwnQWaylandOutput : QWaylandOutput {
   using QWaylandOutput::event;
   using QWaylandOutput::initialize;
+};
+
+//  An output tells its compositor when it goes, and Qt removes only those
+//  outputs with a compositor that are initialized or its default one: any
+//  other then told a compositor that was gone. It goes with it too. By hand,
+//  2026-12-23 (the ledger's P247); the same function stands in
+//  q_wayland_quick_output.cpp.
+static void cuteGoWithCompositor(QWaylandOutput *output) {
+  QWaylandCompositor *compositor = output->compositor();
+  if (!compositor) return;
+  QObject::connect(compositor, &QObject::destroyed, output,
+                   [output, compositor] {
+    if (output->compositor() == compositor
+        && !compositor->outputs().contains(output)) {
+      delete output;
+    }
+  });
+}
+
+//  An output is initialized once, and only for a compositor that is created:
+//  Qt only asserts both, and calls 'initialize' itself, for the event that
+//  the compositor sends, also where a program has called it before. A second
+//  time puts the output twice into libwayland's lists. By hand, 2026-12-23
+//  (the ledger's P247); the same class stands in q_wayland_quick_output.cpp.
+struct CuteOnceInitialized {
+  bool cuteInitialized = false;
+  virtual ~CuteOnceInitialized() = default;
+
+  static bool mayInitialize(const QWaylandOutput *output) {
+    const QWaylandCompositor *compositor = output->compositor();
+    if (!compositor || !compositor->isCreated()) return false;
+    //  One that Qt made for itself is initialized by Qt alone.
+    auto *once = dynamic_cast<const CuteOnceInitialized *>(output);
+    if (!once || once->cuteInitialized) return false;
+    const_cast<CuteOnceInitialized *>(once)->cuteInitialized = true;
+    return true;
+  }
 };
 
 //  A QWaylandOutput that Python can take functions over in. Every QWaylandOutput
@@ -45,7 +83,7 @@ typedef void (*CuteQWaylandOutputCall7)(const void *, const QMetaMethod *, int *
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQWaylandOutputCall8)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-class CuteQWaylandOutput : public QWaylandOutput {
+class CuteQWaylandOutput : public QWaylandOutput, public CuteOnceInitialized {
 public:
   using QWaylandOutput::QWaylandOutput;
   void *taken[9] = {};
@@ -136,7 +174,7 @@ public:
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
-    QWaylandOutput::initialize();
+    if (mayInitialize(this)) QWaylandOutput::initialize();
   }
 
 #if !defined(QT_NO_QOBJECT)
@@ -312,7 +350,9 @@ extern "C" Q_DECL_EXPORT
 QWaylandOutput *ritual_ZN14QWaylandOutputC1EP18QWaylandCompositorP7QWindow(
     QWaylandCompositor *compositor,
     QWindow *window) {
-  return new CuteQWaylandOutput(compositor, window);
+  QWaylandOutput *made = new CuteQWaylandOutput(compositor, window);
+  cuteGoWithCompositor(made);
+  return made;
 }
 
 //  QWaylandOutput::~QWaylandOutput()
@@ -349,7 +389,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QWaylandOutput13setCompositorEP18QWaylandCompositor(
     QWaylandOutput *self,
     QWaylandCompositor *compositor) {
+  if (self->compositor() == compositor) return;
   self->setCompositor(compositor);
+  cuteGoWithCompositor(self);
 }
 
 //  QWindow *QWaylandOutput::window() const
@@ -718,6 +760,7 @@ bool ritual_own_ZN14QWaylandOutput5eventEP6QEvent(
 //  void QWaylandOutput::initialize()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN14QWaylandOutput10initializeEv(QWaylandOutput *self) {
+  if (!CuteOnceInitialized::mayInitialize(self)) return;
   static_cast<OwnQWaylandOutput *>(self)->OwnQWaylandOutput::initialize();
 }
 

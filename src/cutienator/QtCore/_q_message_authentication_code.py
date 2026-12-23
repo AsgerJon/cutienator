@@ -31,10 +31,6 @@ else:
   QByteArrayView = WAIT['QByteArrayView']
   QIODevice = WAIT['QIODevice']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
   """
@@ -386,8 +382,7 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QIODevice)
-  @overload(NoneType)
-  def addData(self, device: Optional[QIODevice]) -> bool:
+  def addData(self, device: QIODevice) -> bool:
     """
     Calls Qt's 'bool QMessageAuthenticationCode::addData(QIODevice *device)'.
 
@@ -397,9 +392,8 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
-      Passed on as the address of its C++ object, which Qt reads for the call
-      alone: it stays Python's own. None is passed on as no object.
+    device : QIODevice
+      Passed on as the address of its C++ object.
     """
     #  bool QMessageAuthenticationCode::addData(QIODevice *device)
     return self.uglySide.call(

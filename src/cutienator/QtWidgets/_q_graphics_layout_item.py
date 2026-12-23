@@ -7,8 +7,10 @@ QGraphicsLayoutItem binding of the Qt C++
 #  QtWidgets/qgraphicslayoutitem.h, Qt 6.12.0. Changes made here are lost,
 #  save '__init__', 'setOwnedByLayout', 'setParentLayoutItem', written by
 #  hand on 2026-12-20, and 'sizeHint', written by hand on 2026-12-22, and
-#  '_findHolderAt', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_findHolderAt', written by hand on 2026-12-23, and 'setParentLayoutItem',
+#  '_checkParentItem', written by hand on 2026-12-23, and '_refuseCount',
+#  'effectiveSizeHint', '_cuteSizeHint', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -81,9 +83,10 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGraphicsLayoutItem.
   - A class of a program built on QGraphicsLayoutItem writes a function of
     '__virtual_functions__' in the shape of the cute function of its name.
@@ -96,6 +99,24 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseCount(which: Qt.SizeHint) -> None:
+    """
+    Refuses 'NSizeHints', which is no size hint but says how many there are:
+    Qt reads the size at that place without a look, past the last one. By
+    hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is that.
+    """
+    if which.value == Qt.SizeHint.NSizeHints.value:
+      infoSpec = """'NSizeHints' is no size hint: it says how many there
+      are, and Qt would read past the last one."""
+      raise ValueError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,9 +415,16 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'which' is 'NSizeHints', which says how many there are.
     """
     #  QSizeF QGraphicsLayoutItem::effectiveSizeHint(Qt::SizeHint which,
     #      const QSizeF &constraint) const
+    self._refuseCount(which)
     if constraint is None:
       from ..QtCore import QSizeF
       constraint = QSizeF()
@@ -543,6 +571,7 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     class of Qt's own, and refuse one of a class of a program."""
     #  QSizeF QGraphicsLayoutItem::sizeHint(Qt::SizeHint which, const QSizeF
     #      &constraint) const
+    self._refuseCount(which)
     if self.uglySide.isOurs():
       infoSpec = """Qt's QGraphicsLayoutItem has no 'sizeHint' of its own:
       it is an abstract method, which '%s' writes itself."""
@@ -911,6 +940,20 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN19QGraphicsLayoutItem11setGeometryERK6QRectF'
     self._callAs('QGraphicsLayoutItem', ritual, self._valueOf(rect))
 
+  def _checkParentItem(self, parent: Optional[QGraphicsLayoutItem]) -> None:
+    """
+    Raises ValueError where a widget is to lie in another: Qt asks that one
+    whether it is a layout as it goes, with the widgets that are its
+    children, and reads what is gone by then. Written by hand on 2026-12-23
+    (the ledger's P247).
+    """
+    from . import QGraphicsWidget
+    if isinstance(self, QGraphicsWidget) and (
+        isinstance(parent, QGraphicsWidget)):
+      info = """A QGraphicsWidget lies in a layout, and another one is its
+        parent: 'layout.addItem' and 'setParentItem' say so"""
+      raise ValueError(' '.join(info.split()))
+
   @overload(THIS)
   @overload(NoneType)
   def setParentLayoutItem(
@@ -934,9 +977,16 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     parent : Optional[QGraphicsLayoutItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      This is a QGraphicsWidget, and 'parent' is one, which is no layout.
     """
     #  void QGraphicsLayoutItem::setParentLayoutItem(QGraphicsLayoutItem
     #      *parent)
+    self._checkParentItem(parent)
     self._callAs(
         'QGraphicsLayoutItem',
         'ritual_ZN19QGraphicsLayoutItem19setParentLayoutItemEPS_',

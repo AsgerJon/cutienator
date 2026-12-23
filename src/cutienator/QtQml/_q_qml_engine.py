@@ -380,7 +380,7 @@ class QQmlEngine(QJSEngine):
       no object.
     """
     #  QQmlAbstractUrlInterceptor *QQmlEngine::urlInterceptor() const
-    if not len(self.urlInterceptors()):
+    if not len(QQmlEngine.urlInterceptors(self)):
       #  Qt gives the last one without a look whether there is any: by hand
       #  on 2026-12-23 (the ledger's P246).
       return None
@@ -979,10 +979,9 @@ class QQmlEngine(QJSEngine):
     )
 
   @overload(QQmlAbstractUrlInterceptor)
-  @overload(NoneType)
   def addUrlInterceptor(
       self,
-      urlInterceptor: Optional[QQmlAbstractUrlInterceptor],
+      urlInterceptor: QQmlAbstractUrlInterceptor,
   ) -> None:
     """
     Calls Qt's 'void QQmlEngine::addUrlInterceptor(QQmlAbstractUrlInterceptor
@@ -993,9 +992,8 @@ class QQmlEngine(QJSEngine):
     Parameters
     ----------
 
-    urlInterceptor : Optional[QQmlAbstractUrlInterceptor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    urlInterceptor : QQmlAbstractUrlInterceptor
+      Passed on as the address of its C++ object.
     """
     #  void QQmlEngine::addUrlInterceptor(QQmlAbstractUrlInterceptor
     #      *urlInterceptor)

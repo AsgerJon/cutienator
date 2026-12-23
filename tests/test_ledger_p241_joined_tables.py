@@ -258,13 +258,17 @@ class TestJoinedTables(TestCase):
     last = proxy.index(5, 0)
     second.blockSignals(True)
     second.setRowCount(1)
-    second.blockSignals(False)
     self.assertFalse(proxy.index(5, 0).isValid())
     self.assertEqual(proxy.flags(last), Qt.ItemFlag.NoItemFlags)
     self.assertEqual(len(proxy.itemData(last)), 0)
     self.assertFalse(proxy.setData(last, 'x'))
     self.assertFalse(proxy.setItemData(last, {0: 'x'}))
     self.assertFalse(proxy.span(last).isValid())
+    second.blockSignals(False)
+    #  Now the proxy has heard of it: 'second' says so (the ledger's P248).
+    self.assertEqual(proxy.rowCount(), 4)
+    with self.assertRaises(RuntimeError):
+      proxy.flags(last)
     self.app.processEvents()
     view.grab()
     second.appendRow([QStandardItem('new'), QStandardItem('new')])

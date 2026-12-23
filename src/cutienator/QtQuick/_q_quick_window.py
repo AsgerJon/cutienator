@@ -1506,10 +1506,9 @@ class QQuickWindow(QWindow):
     self.uglySide.call('ritual_ZN12QQuickWindow19endExternalCommandsEv')
 
   @overload(QRunnable, RenderStage)
-  @overload(NoneType, RenderStage)
   def scheduleRenderJob(
       self,
-      job: Optional[QRunnable],
+      job: QRunnable,
       schedule: RenderStage,
   ) -> None:
     """
@@ -1522,9 +1521,8 @@ class QQuickWindow(QWindow):
     Parameters
     ----------
 
-    job : Optional[QRunnable]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    job : QRunnable
+      Passed on as the address of its C++ object.
 
     schedule : RenderStage
       Passed on as its number.

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDBus/qdbusabstractinterface.h, Qt 6.12.0. Changes made here are lost.
+//  QtDBus/qdbusabstractinterface.h, Qt 6.12.0. Edited by hand on 2026-12-23 (the
+//  ledger's P247): cuteHasNoBus, before each call. Kept as it is when the
+//  generator runs again.
 #include <QtDBus/qtdbusglobal.h>
 #if !defined(QT_NO_DBUS)
 #include <QtDBus/qdbusabstractinterface.h>
@@ -12,6 +14,18 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+
+//  By hand on 2026-12-23 (the ledger's P247): whether an interface of no
+//  service is one of no bus either. Qt asks the bus then which kind it is,
+//  through nothing. For the rituals of all that calls or reads a property.
+static bool cuteHasNoBus(const QDBusAbstractInterface *self) {
+  return self->service().isEmpty() && !self->connection().isConnected();
+}
+static QDBusError cuteNoBusError() {
+  return QDBusError(
+      QDBusError::Disconnected,
+      QStringLiteral("Not connected to D-Bus server"));
+}
 
 //  Only a class built on QDBusAbstractInterface may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -377,6 +391,9 @@ QDBusMessage *ritual_ZN22QDBusAbstractInterface4callEN5QDBus8CallModeERK7QString
     QDBusAbstractInterface *self,
     QDBus::CallMode mode,
     const QString *method) {
+  if (cuteHasNoBus(self))
+    return new QDBusMessage(
+        QDBusMessage::createError(cuteNoBusError()));
   return new QDBusMessage(self->call(mode, *method));
 }
 
@@ -388,6 +405,9 @@ QDBusMessage *ritual_ZN22QDBusAbstractInterface20callWithArgumentListEN5QDBus8Ca
     QDBus::CallMode mode,
     const QString *method,
     const QList<QVariant> *args) {
+  if (cuteHasNoBus(self))
+    return new QDBusMessage(
+        QDBusMessage::createError(cuteNoBusError()));
   return new QDBusMessage(self->callWithArgumentList(mode, *method, *args));
 }
 
@@ -402,6 +422,8 @@ bool ritual_ZN22QDBusAbstractInterface16callWithCallbackERK7QStringRK5QListI8QVa
     QObject *receiver,
     const char *member,
     const char *errorSlot) {
+  if (cuteHasNoBus(self))
+    return false;
   return self->callWithCallback(*method, *args, receiver, member, errorSlot);
 }
 
@@ -414,6 +436,8 @@ bool ritual_ZN22QDBusAbstractInterface16callWithCallbackERK7QStringRK5QListI8QVa
     const QList<QVariant> *args,
     QObject *receiver,
     const char *member) {
+  if (cuteHasNoBus(self))
+    return false;
   return self->callWithCallback(*method, *args, receiver, member);
 }
 
@@ -422,6 +446,9 @@ extern "C" Q_DECL_EXPORT
 QDBusPendingCall *ritual_ZN22QDBusAbstractInterface9asyncCallERK7QString(
     QDBusAbstractInterface *self,
     const QString *method) {
+  if (cuteHasNoBus(self))
+    return new QDBusPendingCall(
+        QDBusPendingCall::fromError(cuteNoBusError()));
   return new QDBusPendingCall(self->asyncCall(*method));
 }
 
@@ -432,6 +459,9 @@ QDBusPendingCall *ritual_ZN22QDBusAbstractInterface25asyncCallWithArgumentListER
     QDBusAbstractInterface *self,
     const QString *method,
     const QList<QVariant> *args) {
+  if (cuteHasNoBus(self))
+    return new QDBusPendingCall(
+        QDBusPendingCall::fromError(cuteNoBusError()));
   return new QDBusPendingCall(
       self->asyncCallWithArgumentList(
           *method,
@@ -478,6 +508,8 @@ extern "C" Q_DECL_EXPORT
 QVariant *ritual_ZNK22QDBusAbstractInterface15internalPropGetEPKc(
     const QDBusAbstractInterface *self,
     const char *propname) {
+  if (cuteHasNoBus(self))
+    return new QVariant();
   return new QVariant(self->internalPropGet(propname));
 }
 
@@ -488,6 +520,8 @@ void ritual_ZN22QDBusAbstractInterface15internalPropSetEPKcRK8QVariant(
     QDBusAbstractInterface *self,
     const char *propname,
     const QVariant *value) {
+  if (cuteHasNoBus(self))
+    return;
   self->internalPropSet(propname, *value);
 }
 
@@ -499,6 +533,9 @@ QDBusMessage *ritual_ZNK22QDBusAbstractInterface17internalConstCallEN5QDBus8Call
     QDBus::CallMode mode,
     const QString *method,
     const QList<QVariant> *args) {
+  if (cuteHasNoBus(self))
+    return new QDBusMessage(
+        QDBusMessage::createError(cuteNoBusError()));
   return new QDBusMessage(self->internalConstCall(mode, *method, *args));
 }
 

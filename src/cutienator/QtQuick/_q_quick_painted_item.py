@@ -6,8 +6,8 @@ QQuickPaintedItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickpainteditem.h, Qt 6.12.0. Changes made here are lost, save
 #  'itemChange', written by hand on 2026-12-22, and 'updatePaintNode',
-#  written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-22, and 'updatePaintNode', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -853,6 +853,18 @@ class QQuickPaintedItem(QQuickItem):
     """
     #  QSGNode *QQuickPaintedItem::updatePaintNode(QSGNode *a0,
     #      UpdatePaintNodeData *a1)
+    if oldNode is not None and not oldNode._isNamed('PainterNode'):
+      #  Qt reads it as the node it made here before, whatever it is: by hand
+      #  on 2026-12-23 (the ledger's P247).
+      infoSpec = """'updatePaintNode' of %r takes the node it gave the last
+      time, not %r."""
+      raise TypeError(' '.join((infoSpec % (self, oldNode)).split()))
+    if QQuickPaintedItem.window(self) is None and (
+        oldNode is not None
+        or min(QQuickPaintedItem.width(self),
+               QQuickPaintedItem.height(self)) > 0):
+      infoSpec = """%r is in no window, which draws it."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
     ritual = (
         'ritual_ZN17QQuickPaintedItem15updatePaintNodeEP7QSGNodePN10QQuickI'
         'tem19UpdatePaintNodeDataE')

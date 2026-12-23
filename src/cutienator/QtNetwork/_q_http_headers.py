@@ -9,7 +9,8 @@ QHttpHeaders binding of the Qt C++
 #  'fromListOfPairs', 'intValues', 'toListOfPairs', written by hand on
 #  2026-12-06, and 'valueAt', 'nameAt', 'intValueAt', 'dateTimeValueAt',
 #  'replace', 'removeAt', 'insert', 'reserve', written by hand on 2026-12-18,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'intValue' and 'dateTimeValue', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -753,6 +754,10 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<qint64> QHttpHeaders::intValue(QAnyStringView name)
     #      const
+    if QHttpHeaders.isEmpty(self):
+      #  Qt reads through nothing in headers that never held one: by hand
+      #  on 2026-12-23 (the ledger's P247), as 'intValues' does.
+      return None
     address = self.uglySide.call(
         'ritual_ZNK12QHttpHeaders8intValueE14QAnyStringView', name,
     )
@@ -783,6 +788,10 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<qint64> QHttpHeaders::intValue(WellKnownHeader name)
     #      const
+    if QHttpHeaders.isEmpty(self):
+      #  Qt reads through nothing in headers that never held one: by hand
+      #  on 2026-12-23 (the ledger's P247), as 'intValues' does.
+      return None
     address = self.uglySide.call(
         'ritual_ZNK12QHttpHeaders8intValueENS_15WellKnownHeaderE',
         name.value,
@@ -849,6 +858,10 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<QDateTime> QHttpHeaders::dateTimeValue(QAnyStringView
     #      name) const
+    if QHttpHeaders.isEmpty(self):
+      #  Qt reads through nothing in headers that never held one: by hand
+      #  on 2026-12-23 (the ledger's P247), as 'intValues' does.
+      return None
     address = self.uglySide.call(
         'ritual_ZNK12QHttpHeaders13dateTimeValueE14QAnyStringView', name,
     )
@@ -880,6 +893,10 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  std::optional<QDateTime> QHttpHeaders::dateTimeValue(WellKnownHeader
     #      name) const
+    if QHttpHeaders.isEmpty(self):
+      #  Qt reads through nothing in headers that never held one: by hand
+      #  on 2026-12-23 (the ledger's P247), as 'intValues' does.
+      return None
     address = self.uglySide.call(
         'ritual_ZNK12QHttpHeaders13dateTimeValueENS_15WellKnownHeaderE',
         name.value,

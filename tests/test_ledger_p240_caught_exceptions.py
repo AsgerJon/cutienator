@@ -8,6 +8,7 @@ later. One that nobody catches comes out of the loop, as before.
 from __future__ import annotations
 
 import os
+import threading
 import time
 from typing import Any, Callable
 from unittest import TestCase
@@ -17,7 +18,7 @@ os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 from cutienator.cute import Signal  # NOQA
 from cutienator.occult import Rituals  # NOQA
 from cutienator.QtCore import QEventLoop, QObject, QThread  # NOQA
-from cutienator.QtCore import QPoint, Qt, QTimer  # NOQA
+from cutienator.QtCore import QPoint, Qt, QTimer, QUrl  # NOQA
 from cutienator.QtWidgets import QApplication, QDialog, QMainWindow  # NOQA
 from cutienator.QtWidgets import QMenu, QMessageBox, QWidget  # NOQA
 
@@ -334,3 +335,38 @@ class TestCaughtExceptions(TestCase):
       with self.assertRaises(Mine):
         self.app.exec()
     self.assertEqual(quits, [1, 1])
+
+  def test_a_thread_of_its_own_of_qt(self) -> None:
+    """A QQmlEngine loads by a thread it has made, whose loop nobody starts
+    again: what a function raises there ends the program's call, and the
+    engine goes on loading."""
+    if 'QtQml' not in Rituals.getInstalledParts():
+      self.skipTest('QtQml is not here')
+    from cutienator.QtQml import QQmlAbstractUrlInterceptor
+    from cutienator.QtQml import QQmlComponent, QQmlEngine
+    main, asked = threading.get_ident(), []
+
+    class Looks(QQmlAbstractUrlInterceptor):
+      """Fails once, in the thread of the engine."""
+
+      def intercept(self, path: Any, type_: Any) -> Any:
+        """Asked for each file."""
+        if threading.get_ident() != main:
+          asked.append(path)
+          if len(asked) == 1:
+            raise Mine('in the thread of the engine')
+        return path
+
+    engine, looks = QQmlEngine(), Looks()
+    engine.addUrlInterceptor(looks)
+    with self.assertRaises(Mine):
+      engine.setExternalSingletonInstance('a', 'a', None)
+    before = time.perf_counter()
+    for _ in range(2):
+      self.assertFalse(engine.setExternalSingletonInstance('a', 'a', None))
+    component = QQmlComponent(engine)
+    component.setData(b'import QtQml; QtObject {}', QUrl())
+    self.assertTrue(component.isReady(), component.errorString())
+    self.assertLess(time.perf_counter() - before, 5)
+    self.assertGreater(len(asked), 1)
+    engine.removeUrlInterceptor(looks)

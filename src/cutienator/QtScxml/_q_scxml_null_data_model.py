@@ -4,7 +4,11 @@ QScxmlNullDataModel binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtScxml/qscxmlnulldatamodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtScxml/qscxmlnulldatamodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'evaluateToString', 'evaluateToBool', 'evaluateToVariant',
+#  'evaluateToVoid', 'evaluateAssignment', 'evaluateInitialization' and
+#  'evaluateForeach', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -401,6 +405,7 @@ class QScxmlNullDataModel(QScxmlDataModel):
     #  QString
     #      QScxmlNullDataModel::evaluateToString(QScxmlExecutableContent::
     #      EvaluatorId id, bool *ok)
+    self._needEvaluator(id)
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZN19QScxmlNullDataModel16evaluateToStringEiPb',
@@ -432,6 +437,7 @@ class QScxmlNullDataModel(QScxmlDataModel):
     """
     #  bool QScxmlNullDataModel::evaluateToBool(QScxmlExecutableContent::
     #      EvaluatorId id, bool *ok)
+    self._needEvaluator(id)
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZN19QScxmlNullDataModel14evaluateToBoolEiPb',
@@ -465,6 +471,7 @@ class QScxmlNullDataModel(QScxmlDataModel):
     #  QVariant
     #      QScxmlNullDataModel::evaluateToVariant(QScxmlExecutableContent::
     #      EvaluatorId id, bool *ok)
+    self._needMachine()
     ok = ctypes.c_bool()
     address = self.uglySide.call(
         'ritual_ZN19QScxmlNullDataModel17evaluateToVariantEiPb',
@@ -498,6 +505,7 @@ class QScxmlNullDataModel(QScxmlDataModel):
     """
     #  void QScxmlNullDataModel::evaluateToVoid(QScxmlExecutableContent::
     #      EvaluatorId id, bool *ok)
+    self._needMachine()
     ok = ctypes.c_bool()
     self.uglySide.call(
         'ritual_ZN19QScxmlNullDataModel14evaluateToVoidEiPb',
@@ -529,6 +537,7 @@ class QScxmlNullDataModel(QScxmlDataModel):
     """
     #  void QScxmlNullDataModel::evaluateAssignment(QScxmlExecutableContent::
     #      EvaluatorId id, bool *ok)
+    self._needMachine()
     ok = ctypes.c_bool()
     self.uglySide.call(
         'ritual_ZN19QScxmlNullDataModel18evaluateAssignmentEiPb',
@@ -560,6 +569,7 @@ class QScxmlNullDataModel(QScxmlDataModel):
     """
     #  void QScxmlNullDataModel::evaluateInitialization(
     #      QScxmlExecutableContent::EvaluatorId id, bool *ok)
+    self._needMachine()
     ok = ctypes.c_bool()
     self.uglySide.call(
         'ritual_ZN19QScxmlNullDataModel22evaluateInitializationEiPb',
@@ -598,6 +608,7 @@ class QScxmlNullDataModel(QScxmlDataModel):
     """
     #  void QScxmlNullDataModel::evaluateForeach(QScxmlExecutableContent::
     #      EvaluatorId id, bool *ok, ForeachLoopBody *body)
+    self._needMachine()
     ok = ctypes.c_bool()
     self.uglySide.call(
         'ritual_ZN19QScxmlNullDataModel15evaluateForeachEiPbPN15QScxmlDataM'

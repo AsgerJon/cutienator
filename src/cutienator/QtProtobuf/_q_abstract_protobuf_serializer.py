@@ -8,10 +8,11 @@ QAbstractProtobufSerializer binding of the Qt C++
 #  lost, save '__init__', '__virtual_functions__' (with 'serializeMessage'
 #  and 'deserializeMessage'), 'serializeMessage', 'deserializeMessage',
 #  written by hand on 2026-12-12 (the object made at once and owned by
-#  Python, written anew that day) and kept by hand; see
-#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
-#  '__virtual_left_out__', which held the functions serializeMessage and
-#  deserializeMessage alone, now among the virtual functions.
+#  Python, written anew that day), and 'serialize', 'deserialize', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  Taken out by hand on 2026-12-12: '__virtual_left_out__', which held the
+#  functions serializeMessage and deserializeMessage alone, now among the
+#  virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -72,9 +73,10 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     at once by its '__init__'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes a C++ QAbstractProtobufSerializer Qt hands out.
     One a class of a program makes is Python's own, removed when its cute
     object goes, until it is handed to Qt: 'QGrpcSerializationFormat(
@@ -177,8 +179,7 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QProtobufMessage)
-  @overload(NoneType)
-  def serialize(self, message: Optional[QProtobufMessage]) -> QByteArray:
+  def serialize(self, message: QProtobufMessage) -> QByteArray:
     """
     Calls Qt's 'QByteArray QAbstractProtobufSerializer::serialize(const
     QProtobufMessage *message) const'.
@@ -189,9 +190,8 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    message : Optional[QProtobufMessage]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    message : QProtobufMessage
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -199,6 +199,7 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
+    message._needFields()
     #  QByteArray QAbstractProtobufSerializer::serialize(const
     #      QProtobufMessage *message) const
     address = self.uglySide.call(
@@ -210,10 +211,9 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @overload(QProtobufMessage, QByteArrayView)
-  @overload(NoneType, QByteArrayView)
   def deserialize(
       self,
-      message: Optional[QProtobufMessage],
+      message: QProtobufMessage,
       data: QByteArrayView,
   ) -> bool:
     """
@@ -227,14 +227,14 @@ class QAbstractProtobufSerializer(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    message : Optional[QProtobufMessage]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    message : QProtobufMessage
+      Passed on as the address of its C++ object.
 
     data : QByteArrayView
       Passed on as a value: Qt reads the C++ QByteArrayView, which stays
       Python's own.
     """
+    message._needFields()
     #  bool QAbstractProtobufSerializer::deserialize(QProtobufMessage
     #      *message, QByteArrayView data) const
     return self.uglySide.call(

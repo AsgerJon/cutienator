@@ -5,10 +5,12 @@ QWebView binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebView/qwebview.h, Qt 6.12.0. Changes made here are lost, save
-#  'runJavaScript', written by hand on 2026-12-06 and kept by hand; see
+#  'runJavaScript', written by hand on 2026-12-06, and '_needPlugin',
+#  '__init__', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import os
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -370,6 +372,22 @@ class QWebView(QWindow):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _needPlugin() -> None:
+    """
+    Raises RuntimeError where Qt has no plugin that shows a page: it would
+    end the program ("No WebView plug-in found!"). Written by hand on
+    2026-12-23 (the ledger's P247).
+    """
+    from ..QtCore import QCoreApplication
+    for path in QCoreApplication.libraryPaths():
+      folder = os.path.join(str(path), 'webview')
+      if os.path.isdir(folder) and os.listdir(folder):
+        return
+    info = """Qt has no plugin for a QWebView here: it looks for one in the
+      folder 'webview' beside its other plugins"""
+    raise RuntimeError(' '.join(info.split()))
+
   @overload()
   @overload(QScreen)
   @overload(NoneType)
@@ -388,6 +406,7 @@ class QWebView(QWindow):
       object. May be left out, as in Qt: it is then None.
     """
     #  QWebView::QWebView(QScreen *screen)
+    self._needPlugin()
     self._noteCreation(QWebView, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN8QWebViewC1EP7QScreen',
         self._addressOf(screen),
@@ -409,6 +428,7 @@ class QWebView(QWindow):
       object.
     """
     #  QWebView::QWebView(QWindow *parent)
+    self._needPlugin()
     self._noteCreation(QWebView, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN8QWebViewC1EP7QWindow',
         self._addressOf(parent),

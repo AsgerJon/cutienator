@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-23: whether a tree is at a row it may draw.",
+    "See cute_tree_rows.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_tree_has_row": ["bool", "address"]
+  }
+}

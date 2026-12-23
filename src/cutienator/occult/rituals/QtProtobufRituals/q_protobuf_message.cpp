@@ -3,18 +3,38 @@
 //  save 'ritual_cute_protobuf_message_pointer_get', written by hand on
 //  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtProtobuf/qprotobufmessage.h>
+#include <QtProtobuf/qprotobufpropertyordering.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qmetaobject.h>
+#include <QtCore/qmetatype.h>
+
+//  Written by hand on 2026-12-23 (the ledger's P247). What a message is, is
+//  its QMetaObject: Qt reads and writes the properties by the function in
+//  it, without a look whether there is one, and copies and removes a message
+//  by its QMetaType. A copy made as a plain QProtobufMessage has no place
+//  for the fields of the class that 'qtprotobufgen' wrote, and Qt reads them
+//  all the same.
+static bool cuteReadable(const QProtobufMessage *self) {
+  const QMetaObject *description = self->d_ptr ? self->metaObject() : nullptr;
+  return description && description->d.static_metacall;
+}
+
+static QMetaType cuteTypeOf(const QProtobufMessage *self) {
+  const QMetaObject *description = self->d_ptr ? self->metaObject() : nullptr;
+  return description ? description->metaType() : QMetaType();
+}
 
 //  QVariant QProtobufMessage::property(QAnyStringView propertyName) const
 extern "C" Q_DECL_EXPORT
 QVariant *ritual_ZNK16QProtobufMessage8propertyE14QAnyStringView(
     const QProtobufMessage *self,
     const QString *propertyName) {
+  if (!cuteReadable(self)) return new QVariant();
   return new QVariant(self->property(QAnyStringView(*propertyName)));
 }
 
@@ -25,6 +45,7 @@ bool ritual_ZN16QProtobufMessage11setPropertyE14QAnyStringViewRK8QVariant(
     QProtobufMessage *self,
     const QString *propertyName,
     const QVariant *value) {
+  if (!cuteReadable(self)) return false;
   return self->setProperty(QAnyStringView(*propertyName), *value);
 }
 
@@ -35,6 +56,7 @@ bool ritual_ZN16QProtobufMessage11setPropertyE14QAnyStringViewO8QVariant(
     QProtobufMessage *self,
     const QString *propertyName,
     QVariant *value) {
+  if (!cuteReadable(self)) return false;
   return self->setProperty(QAnyStringView(*propertyName), std::move(*value));
 }
 
@@ -71,14 +93,21 @@ bool ritual_ZN16QProtobufMessage11deserializeEP27QAbstractProtobufSerializer14QB
 //  QProtobufMessage::~QProtobufMessage()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN16QProtobufMessageD1Ev(QProtobufMessage *self) {
-  delete self;
+  //  As Qt's QProtobufMessageDeleter does: by the type it was made of.
+  const QMetaType type = cuteTypeOf(self);
+  if (type.isDestructible()) {
+    type.destroy(self);
+  } else {
+    delete self;
+  }
 }
 
 //  QProtobufMessage::QProtobufMessage(const QProtobufMessage &other)
 extern "C" Q_DECL_EXPORT
 QProtobufMessage *ritual_ZN16QProtobufMessageC1ERKS_(
     const QProtobufMessage *other) {
-  return new QProtobufMessage(*other);
+  //  Nothing where Qt cannot copy one of its class.
+  return static_cast<QProtobufMessage *>(cuteTypeOf(other).create(other));
 }
 
 //  QProtobufMessage &QProtobufMessage::operator=(const QProtobufMessage
@@ -195,4 +224,28 @@ QMetaType *ritual_meta_type_QProtobufMessage() {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QProtobufMessage() {
   return &QProtobufMessage::staticMetaObject;
+}
+
+//  Written by hand on 2026-12-23 (the ledger's P247), for
+//  QProtobufMessage._needFields: whether a message has a description of its
+//  fields.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_protobuf_has_fields(const QProtobufMessage *self) {
+  const auto *ordering = self->propertyOrdering();
+  return ordering && ordering->data && cuteReadable(self);
+}
+
+//  Written by hand on 2026-12-23 (the ledger's P247), for
+//  QProtobufMessage.__init__ and 'swap': whether Qt can copy a message
+//  whole, and whether two messages are of one class.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_protobuf_can_copy(const QProtobufMessage *self) {
+  return cuteTypeOf(self).isCopyConstructible();
+}
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_protobuf_same_class(
+    const QProtobufMessage *self,
+    const QProtobufMessage *other) {
+  return self->metaObject() == other->metaObject();
 }

@@ -5,8 +5,8 @@ QSGMaterial binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qsgmaterial.h, Qt 6.12.0. Changes made here are lost, save
-#  '__ugly_class__', written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__ugly_class__', written by hand on 2026-12-22, and '_isLike', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -232,6 +232,19 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     )
     from . import QSGMaterialShader
     return QSGMaterialShader._cuteAt(address)
+
+  def _isLike(self, other: QSGMaterial, cls: type) -> bool:
+    """
+    Says whether another material is of the class of Qt whose function
+    'compare' is about to read it as one: by its cute class, or, where Qt
+    made it, by what 'type()' says of both. Written by hand on 2026-12-23
+    (the ledger's P247).
+    """
+    if isinstance(other, cls):
+      return True
+    mine, its = self.type(), other.type()
+    return None not in (mine, its) and \
+        mine.uglySide.getAddress() == its.uglySide.getAddress()
 
   @overload(THIS)
   def compare(self, other: QSGMaterial) -> int:

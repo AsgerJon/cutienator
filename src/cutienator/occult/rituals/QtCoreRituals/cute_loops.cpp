@@ -72,6 +72,25 @@ QCoreApplicationPrivate *cuteAppHere() {
   return static_cast<QCoreApplicationPrivate *>(QObjectPrivate::get(app));
 }
 
+}  // namespace
+
+//  Whether a program made it, asked in the files of these classes.
+bool cuteIsMadeThread(const QThread *thread);
+bool cuteIsMadeLoop(const QEventLoop *loop);
+
+namespace {
+
+//  Whether the innermost loop here is one that a program runs. A thread of
+//  Qt's own, as the one a QQmlEngine loads by, or that of D-Bus, has a loop
+//  that nobody starts again: whoever asks that thread next would wait for
+//  ever.
+bool cuteMayEnd(const QEventLoop *loop) {
+  QThread *thread = QThread::currentThread();
+  auto *held = static_cast<QThreadPrivate *>(QObjectPrivate::get(thread));
+  return QThread::isMainThread() || held->data->isAdopted ||
+         cuteIsMadeThread(thread) || cuteIsMadeLoop(loop);
+}
+
 //  Tells the innermost loop of a thread as its events turn, for as long as
 //  the exception is on its way there. By the signals of the dispatcher and
 //  not by a timer: that would be work, and 'processEvents' with a time given
@@ -101,7 +120,7 @@ private:
       return;
     }
     QEventLoop *loop = loops.last();
-    if (!loop->isRunning())
+    if (!loop->isRunning() || !cuteMayEnd(loop))
       return;
     const auto *app = cuteAppHere();
     {

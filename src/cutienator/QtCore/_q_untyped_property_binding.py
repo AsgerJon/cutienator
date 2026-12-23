@@ -282,7 +282,7 @@ class QUntypedPropertyBinding(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN23QUntypedPropertyBindingC1E9QMetaTypePKN9QtPrivate21Bind'
         'ingFunctionVTableEPvRK30QPropertyBindingSourceLocation',
-        self._valueOf(metaType), vtable, function[0],
+        self._valueOf(metaType), self._anAddress(vtable), function[0],
         self._valueOf(location),
     ))
     self._getUglySide()

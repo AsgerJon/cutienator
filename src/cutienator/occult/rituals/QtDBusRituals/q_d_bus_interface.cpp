@@ -12,6 +12,7 @@
 #include <QtDBus/qdbusinterface.h>
 #include <QtCore/qstring.h>
 #include <QtDBus/qdbusconnection.h>
+#include <QtDBus/qdbuserror.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
@@ -259,11 +260,22 @@ QDBusInterface *ritual_ZN14QDBusInterfaceC1ERK7QStringS2_S2_RK15QDBusConnectionP
     const QString *interface,
     const QDBusConnection *connection,
     QObject *parent) {
+  //  By hand on 2026-12-23 (the ledger's P247): Qt sees that a name cannot
+  //  be, as a path without its '/', and asks for the object all the same,
+  //  where the D-Bus library ends the program. Of no bus nothing is asked,
+  //  and 'isValid' and 'lastError' say what is wrong.
+  const QDBusConnection noBus((QString()));
+  const QString named = service->isEmpty() ? QStringLiteral("a.b") : *service;
+  const QDBusError::ErrorType wrong =
+      QDBusInterface(named, *path, *interface, noBus).lastError().type();
+  const bool canBe = wrong != QDBusError::InvalidService &&
+      wrong != QDBusError::InvalidObjectPath &&
+      wrong != QDBusError::InvalidInterface;
   return new CuteQDBusInterface(
       *service,
       *path,
       *interface,
-      *connection,
+      canBe ? *connection : noBus,
       parent);
 }
 

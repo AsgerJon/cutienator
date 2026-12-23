@@ -5,7 +5,8 @@ QWaylandResource binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandresource.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '_needResource', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -94,6 +95,15 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _needResource(self) -> None:
+    """
+    Raises RuntimeError where this stands for nothing, as
+    'QWaylandResource()' does: Qt hands it to Wayland without a look.
+    Written by hand on 2026-12-23 (the ledger's P247).
+    """
+    if QWaylandResource.resource(self) is None:
+      raise RuntimeError('This QWaylandResource stands for no resource')
 
   def resource(self) -> Optional[int]:
     """
@@ -198,7 +208,7 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandResource, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN16QWaylandResourceC1EP11wl_resource',
-        resource,
+        self._anAddress(resource),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4,7 +4,10 @@ Qt3DExtras::QCuboidGeometryView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qcuboidgeometryview.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qcuboidgeometryview.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setYZMeshResolution', 'setXZMeshResolution', 'setXYMeshResolution',
+#  '__ugly_class__', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,6 +17,8 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from .. import Qt3DCore
+from .. import Qt3DExtras
+from ._shape_ugly import ShapeUgly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -141,6 +146,9 @@ class QCuboidGeometryView(Qt3DCore.QGeometryView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QCuboidGeometryView'
+  #  Its functions read through the parts it was made with: what stands for
+  #  one looks whether they are there; see 'ShapeUgly'.
+  __ugly_class__ = ShapeUgly
   #  The signals Qt declares in Qt3DExtras::QCuboidGeometryView, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = (
@@ -366,9 +374,16 @@ class QCuboidGeometryView(Qt3DCore.QGeometryView):
 
     resolution : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 2 corners one way or the other.
     """
     #  void Qt3DExtras::QCuboidGeometryView::setYZMeshResolution(const QSize
     #      &resolution)
+    Qt3DExtras.QCuboidGeometry._refuseTooFew(resolution)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras19QCuboidGeometryView19setYZMeshResolutionERK'
         '5QSize',
@@ -390,9 +405,16 @@ class QCuboidGeometryView(Qt3DCore.QGeometryView):
 
     resolution : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 2 corners one way or the other.
     """
     #  void Qt3DExtras::QCuboidGeometryView::setXZMeshResolution(const QSize
     #      &resolution)
+    Qt3DExtras.QCuboidGeometry._refuseTooFew(resolution)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras19QCuboidGeometryView19setXZMeshResolutionERK'
         '5QSize',
@@ -414,9 +436,16 @@ class QCuboidGeometryView(Qt3DCore.QGeometryView):
 
     resolution : QSize
       Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 2 corners one way or the other.
     """
     #  void Qt3DExtras::QCuboidGeometryView::setXYMeshResolution(const QSize
     #      &resolution)
+    Qt3DExtras.QCuboidGeometry._refuseTooFew(resolution)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras19QCuboidGeometryView19setXYMeshResolutionERK'
         '5QSize',

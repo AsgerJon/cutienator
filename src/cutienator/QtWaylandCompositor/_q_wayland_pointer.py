@@ -5,7 +5,8 @@ QWaylandPointer binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandpointer.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'sendMouseMoveEvent', 'addClient' and 'sendButton', written by
+#  hand on 2026-12-23 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -435,14 +436,11 @@ class QWaylandPointer(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandSeat)
-  @overload(NoneType)
   @overload(QWaylandSeat, QObject)
   @overload(QWaylandSeat, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      seat: Optional[QWaylandSeat],
+      seat: QWaylandSeat,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -455,9 +453,8 @@ class QWaylandPointer(QWaylandObject):
     Parameters
     ----------
 
-    seat : Optional[QWaylandSeat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    seat : QWaylandSeat
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -568,9 +565,18 @@ class QWaylandPointer(QWaylandObject):
     outputSpacePos : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      The surface of 'view' is of no client.
     """
     #  void QWaylandPointer::sendMouseMoveEvent(QWaylandView *view, const
     #      QPointF &localPos, const QPointF &outputSpacePos)
+    surface = None if view is None else view.surface()
+    if surface is not None and not surface.isCursorSurface():
+      surface._needClient()
     ritual = (
         'ritual_ZN15QWaylandPointer18sendMouseMoveEventEP12QWaylandViewRK7Q'
         'PointFS4_')
@@ -618,10 +624,9 @@ class QWaylandPointer(QWaylandObject):
     self.uglySide.call(ritual, orientation.value, delta)
 
   @overload(QWaylandClient, int, int)
-  @overload(NoneType, int, int)
   def addClient(
       self,
-      client: Optional[QWaylandClient],
+      client: QWaylandClient,
       id: int,
       version: int,
   ) -> None:
@@ -634,28 +639,33 @@ class QWaylandPointer(QWaylandObject):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
 
     version : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The client names another object by 'id', or cannot ask for that number
+      next: libwayland makes nothing of it, and tells the client so.
     """
     #  void QWaylandPointer::addClient(QWaylandClient *client, uint32_t id,
     #      uint32_t version)
-    ritual = 'ritual_ZN15QWaylandPointer9addClientEP14QWaylandClientjj'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN15QWaylandPointer9addClientEP14QWaylandClientjj'
-    self.uglySide.call(ritual, self._addressOf(client), id, version)
+    self._needBound(self.uglySide.call(
+        'ritual_cute_pointer_add_client',
+        self._addressOf(client), id, version,
+    ), id)
 
   @overload(int, int, Qt.MouseButton, int)
-  @overload(NoneType, int, Qt.MouseButton, int)
   def sendButton(
       self,
-      resource: Optional[int],
+      resource: int,
       time: int,
       button: Qt.MouseButton,
       state: int,
@@ -669,10 +679,9 @@ class QWaylandPointer(QWaylandObject):
     Parameters
     ----------
 
-    resource : Optional[int]
+    resource : int
       The address of a 'struct wl_resource', which no cute class stands for,
-      as a number: an int, passed on as it is. None is passed on as no
-      address.
+      as a number: an int, passed on as it is.
 
     time : int
       Passed on as it is.
@@ -682,13 +691,19 @@ class QWaylandPointer(QWaylandObject):
 
     state : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      'resource' is no address, as 0: libwayland reads there at once.
     """
     #  uint QWaylandPointer::sendButton(struct wl_resource *resource,
     #      uint32_t time, Qt::MouseButton button, uint32_t state)
     return self.uglySide.call(
         'ritual_ZN15QWaylandPointer10sendButtonEP11wl_resourcejN2Qt11MouseB'
         'uttonEj',
-        resource, time, button.value, state,
+        self._anAddress(resource, True), time, button.value, state,
     )
 
   def outputChanged(self) -> None:

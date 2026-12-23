@@ -224,3 +224,4 @@ class TestStubsByHandG07QtCore(BaseTest):
     carrier = QUnhandledException._cuteOwning(address)
     self.assertIsNone(self._orSkip(carrier.exception))
     self.assertIsNone(self._orSkip(QUnhandledException(carrier).exception))
+    self.assertRaises(RuntimeError, carrier.raise_)

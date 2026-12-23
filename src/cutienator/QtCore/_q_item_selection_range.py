@@ -4,7 +4,9 @@ QItemSelectionRange binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost, save
+#  'intersected', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -329,6 +331,9 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     """
     #  QItemSelectionRange QItemSelectionRange::intersected(const
     #      QItemSelectionRange &other) const
+    if QItemSelectionRange.model(self) is None:
+      #  Of a range of nothing Qt would ask the model for an index.
+      return QItemSelectionRange()
     address = self.uglySide.call(
         'ritual_ZNK19QItemSelectionRange11intersectedERKS_',
         self._valueOf(other),

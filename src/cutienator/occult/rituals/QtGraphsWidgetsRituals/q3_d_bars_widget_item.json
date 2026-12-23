@@ -2,7 +2,7 @@
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
     "QtGraphsWidgets/q3dbarswidgetitem.h, Qt 6.12.0. Changes made here",
-    "are lost."
+    "are lost. Edited by hand on 2026-12-23: see the ritual file."
   ],
   "parts first": [
     "QtGraphsWidgets", "QtGraphs", "QtQuickWidgets", "QtCore", "QtGui",
@@ -133,6 +133,7 @@
     "ritual_method_list_Q3DBarsWidgetItem": ["address"],
     "ritual_own_ZN17Q3DBarsWidgetItem5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_cute_bar_slice_is_there": ["bool", "address", "int", "int"]
   }
 }

@@ -4,7 +4,9 @@ QDockWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qdockwidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qdockwidget.h, Qt 6.12.0. Changes made here are lost, save
+#  '_hasMainWindow', 'dockLocation', 'setDockLocation', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -299,7 +301,9 @@ class QDockWidget(QWidget):
 
   def dockLocation(self) -> Qt.DockWidgetArea:
     """
-    Calls Qt's 'Qt::DockWidgetArea QDockWidget::dockLocation() const'.
+    Calls Qt's 'Qt::DockWidgetArea QDockWidget::dockLocation() const'. One
+    that is in no QMainWindow is in none of its areas: NoDockWidgetArea, by
+    hand on 2026-12-23 (the ledger's P247).
 
     Qt's own words: https://doc.qt.io/qt-6/qdockwidget.html#dockLocation
 
@@ -312,6 +316,8 @@ class QDockWidget(QWidget):
       'Qt.DockWidgetArea(number)' gives.
     """
     #  Qt::DockWidgetArea QDockWidget::dockLocation() const
+    if not (QDockWidget.isFloating(self) or self._hasMainWindow()):
+      return Qt.DockWidgetArea.NoDockWidgetArea
     return Qt.DockWidgetArea(self.uglySide.call(
         'ritual_ZNK11QDockWidget12dockLocationEv',
     ))
@@ -471,8 +477,19 @@ class QDockWidget(QWidget):
 
     area : Qt.DockWidgetArea
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is in no QMainWindow.
     """
     #  void QDockWidget::setDockLocation(Qt::DockWidgetArea area)
+    floats = not area.value and not QDockWidget.isFloating(self)
+    if not (floats or self._hasMainWindow()):
+      infoSpec = """This %s is in no QMainWindow, and only one has areas to
+      put it in: call 'addDockWidget' of the main window."""
+      raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
     self.uglySide.call(
         'ritual_ZN11QDockWidget15setDockLocationEN2Qt14DockWidgetAreaE',
         area.value,
@@ -584,6 +601,18 @@ class QDockWidget(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _hasMainWindow(self) -> bool:
+    """Says whether this dock widget is inside a QMainWindow, at any depth,
+    where Qt looks for one without asking whether there is. By hand on
+    2026-12-23 (the ledger's P247)."""
+    from . import QMainWindow
+    above = QWidget.parentWidget(self)
+    while above is not None:
+      if isinstance(above, QMainWindow):
+        return True
+      above = QWidget.parentWidget(above)
+    return False
 
   @overload(DockWidgetFeatures)
   def featuresChanged(self, features: DockWidgetFeatures) -> None:

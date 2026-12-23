@@ -5,8 +5,9 @@ QWaylandQuickSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandquicksurface.h, Qt 6.12.0. Changes made here
-#  are lost, save 'data', written by hand on 2026-12-07 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  are lost, save 'data', written by hand on 2026-12-07, and '__init__',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -80,9 +81,10 @@ class QWaylandQuickSurface(QWaylandSurface):
     'QWaylandQuickSurface(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandQuickSurface.
   - Qt tells when it has removed the C++ QWaylandQuickSurface. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -142,9 +144,7 @@ class QWaylandQuickSurface(QWaylandSurface):
   @staticmethod
   @overload(int, QObject)
   @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+  def appendFunction(list: int, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void
     QWaylandQuickSurface::appendFunction(QQmlListProperty<QObject> *list,
@@ -156,10 +156,9 @@ class QWaylandQuickSurface(QWaylandSurface):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -171,13 +170,12 @@ class QWaylandQuickSurface(QWaylandSurface):
         'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurface14appendFunctionEP16QQmlListPropert'
         'yI7QObjectEPS1_',
-        list, CuteMixin._addressOf(object),
+        CuteMixin._anAddress(list, True), CuteMixin._addressOf(object),
     )
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def countFunction(list: Optional[int]) -> int:
+  def countFunction(list: int) -> int:
     """
     Calls Qt's 'qsizetype
     QWaylandQuickSurface::countFunction(QQmlListProperty<QObject> *list)'.
@@ -188,10 +186,9 @@ class QWaylandQuickSurface(QWaylandSurface):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  qsizetype
     #      QWaylandQuickSurface::countFunction(QQmlListProperty<QObject>
@@ -200,13 +197,12 @@ class QWaylandQuickSurface(QWaylandSurface):
         'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurface13countFunctionEP16QQmlListProperty'
         'I7QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   @staticmethod
   @overload(int, int)
-  @overload(NoneType, int)
-  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+  def atFunction(list: int, index: int) -> Optional[QObject]:
     """
     Calls Qt's 'QObject
     *QWaylandQuickSurface::atFunction(QQmlListProperty<QObject> *list,
@@ -218,10 +214,9 @@ class QWaylandQuickSurface(QWaylandSurface):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     index : int
       Passed on as it is.
@@ -239,14 +234,13 @@ class QWaylandQuickSurface(QWaylandSurface):
         'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurface10atFunctionEP16QQmlListPropertyI7Q'
         'ObjectEx',
-        list, index,
+        CuteMixin._anAddress(list, True), index,
     )
     return QObject._cuteAt(address)
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def clearFunction(list: Optional[int]) -> None:
+  def clearFunction(list: int) -> None:
     """
     Calls Qt's 'void
     QWaylandQuickSurface::clearFunction(QQmlListProperty<QObject> *list)'.
@@ -257,10 +251,9 @@ class QWaylandQuickSurface(QWaylandSurface):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  void QWaylandQuickSurface::clearFunction(QQmlListProperty<QObject>
     #      *list)
@@ -268,7 +261,7 @@ class QWaylandQuickSurface(QWaylandSurface):
         'QtWaylandCompositor',
         'ritual_ZN20QWaylandQuickSurface13clearFunctionEP16QQmlListProperty'
         'I7QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,13 +377,10 @@ class QWaylandQuickSurface(QWaylandSurface):
     ))
 
   @overload(QWaylandCompositor, QWaylandClient, int, int)
-  @overload(QWaylandCompositor, NoneType, int, int)
-  @overload(NoneType, QWaylandClient, int, int)
-  @overload(NoneType, NoneType, int, int)
   def __init__(
       self,
-      compositor: Optional[QWaylandCompositor],
-      client: Optional[QWaylandClient],
+      compositor: QWaylandCompositor,
+      client: QWaylandClient,
       id: int,
       version: int,
   ) -> None:
@@ -405,28 +395,35 @@ class QWaylandQuickSurface(QWaylandSurface):
     Parameters
     ----------
 
-    compositor : Optional[QWaylandCompositor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    compositor : QWaylandCompositor
+      Passed on as the address of its C++ object.
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
 
     version : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      The client names another object by 'id', or cannot ask for that number
+      next: libwayland makes nothing of it, and tells the client so.
     """
     #  QWaylandQuickSurface::QWaylandQuickSurface(QWaylandCompositor
     #      *compositor, QWaylandClient *client, quint32 id, int version)
-    self._noteCreation(QWaylandQuickSurface, lambda: Rituals.callFrom(
-        'QtWaylandCompositor',
-        'ritual_ZN20QWaylandQuickSurfaceC1EP18QWaylandCompositorP14QWayland'
-        'Clientji',
-        self._addressOf(compositor), self._addressOf(client), id, version,
-    ))
+    self._noteCreation(QWaylandQuickSurface, lambda: self._needBound(
+        Rituals.callFrom(
+            'QtWaylandCompositor',
+            'ritual_ZN20QWaylandQuickSurfaceC1EP18QWaylandCompositorP14QWay'
+            'landClientji',
+            self._addressOf(compositor), self._addressOf(client), id,
+            version,
+        ), id))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

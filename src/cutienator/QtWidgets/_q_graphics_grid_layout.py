@@ -11,7 +11,8 @@ QGraphicsGridLayout binding of the Qt C++
 #  'setColumnPreferredWidth', 'setColumnMaximumWidth', 'setColumnFixedWidth',
 #  'setRowAlignment', 'setColumnAlignment', 'addItem', '_cuteGridFor',
 #  written by hand on 2026-12-18, and '__init__', written by hand on
-#  2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-20, and 'sizeHint', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -85,9 +86,10 @@ class QGraphicsGridLayout(QGraphicsLayout):
     that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGraphicsGridLayout.
   """
 
@@ -546,9 +548,16 @@ class QGraphicsGridLayout(QGraphicsLayout):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'which' is 'NSizeHints', which says how many there are.
     """
     #  QSizeF QGraphicsGridLayout::sizeHint(Qt::SizeHint which, const QSizeF
     #      &constraint) const
+    self._refuseCount(which)
     if constraint is None:
       from ..QtCore import QSizeF
       constraint = QSizeF()

@@ -167,9 +167,10 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     never reaches C++. Of the functions giving or taking a Dom class, one
     refuses None where Qt reads the object without looking, and takes it
     elsewhere, as Qt does.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAbstractFormBuilder.
   - A class of a program built on QAbstractFormBuilder can write anew each
     function Qt calls itself, those giving or taking a Dom class among
@@ -893,13 +894,11 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     return QWidget._cuteAt(address)
 
   @overload(QIODevice, QWidget)
-  @overload(QIODevice, NoneType)
   @overload(NoneType, QWidget)
-  @overload(NoneType, NoneType)
   def save(
       self,
       dev: Optional[QIODevice],
-      widget: Optional[QWidget],
+      widget: QWidget,
   ) -> None:
     """
     Calls Qt's 'void QAbstractFormBuilder::save(QIODevice *dev, QWidget
@@ -914,9 +913,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt writes into for
       the call alone: it stays Python's own. None is passed on as no object.
 
-    widget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    widget : QWidget
+      Passed on as the address of its C++ object.
     """
     #  void QAbstractFormBuilder::save(QIODevice *dev, QWidget *widget)
     ritual = 'ritual_ZN20QAbstractFormBuilder4saveEP9QIODeviceP7QWidget'

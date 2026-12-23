@@ -6,7 +6,8 @@ QQmlComponent binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qqmlcomponent.h, Qt 6.12.0. Changes made here are lost, save
 #  'qmlAttachedProperties', written by hand on 2026-12-16, and '__init__',
-#  written by hand on 2026-12-19, and kept by hand; see
+#  written by hand on 2026-12-19, and '_needEngine', 'create', 'loadUrl' and
+#  'loadFromModule', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -421,6 +422,22 @@ class QQmlComponent(QObject):
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
 
+  def _needEngine(self) -> None:
+    """
+    Refuses what Qt does with the engine of the component where there is
+    none. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      It was made without one.
+    """
+    if QQmlComponent.engine(self) is None:
+      infoSpec = """%r has no engine: 'QQmlComponent(engine)' makes one that
+      has."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
   def engine(self) -> Optional[QQmlEngine]:
     """
     Calls Qt's 'QQmlEngine *QQmlComponent::engine() const'.
@@ -655,14 +672,11 @@ class QQmlComponent(QObject):
     ))
 
   @overload(QQmlEngine, QUrl)
-  @overload(NoneType, QUrl)
   @overload(QQmlEngine, QUrl, QObject)
   @overload(QQmlEngine, QUrl, NoneType)
-  @overload(NoneType, QUrl, QObject)
-  @overload(NoneType, QUrl, NoneType)
   def __init__(
       self,
-      engine: Optional[QQmlEngine],
+      engine: QQmlEngine,
       url: QUrl,
       parent: Optional[QObject] = None,
   ) -> None:
@@ -675,10 +689,10 @@ class QQmlComponent(QObject):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. It is kept until Qt removes it: what the component creates goes
-      on using it after the component is gone.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object. It is kept until Qt removes
+      it: what the component creates goes on using it after the component is
+      gone.
 
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -697,14 +711,11 @@ class QQmlComponent(QObject):
     ))
 
   @overload(QQmlEngine, QUrl, CompilationMode)
-  @overload(NoneType, QUrl, CompilationMode)
   @overload(QQmlEngine, QUrl, CompilationMode, QObject)
   @overload(QQmlEngine, QUrl, CompilationMode, NoneType)
-  @overload(NoneType, QUrl, CompilationMode, QObject)
-  @overload(NoneType, QUrl, CompilationMode, NoneType)
   def __init__(
       self,
-      engine: Optional[QQmlEngine],
+      engine: QQmlEngine,
       url: QUrl,
       mode: CompilationMode,
       parent: Optional[QObject] = None,
@@ -719,10 +730,10 @@ class QQmlComponent(QObject):
     Parameters
     ----------
 
-    engine : Optional[QQmlEngine]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. It is kept until Qt removes it: what the component creates goes
-      on using it after the component is gone.
+    engine : QQmlEngine
+      Passed on as the address of its C++ object. It is kept until Qt removes
+      it: what the component creates goes on using it after the component is
+      gone.
 
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
@@ -926,6 +937,8 @@ class QQmlComponent(QObject):
     """
     #  void QQmlComponent::create(QQmlIncubator &a0, QQmlContext *context,
     #      QQmlContext *forContext)
+    if context is None:
+      self._needEngine()
     self.uglySide.call(
         'ritual_ZN13QQmlComponent6createER13QQmlIncubatorP11QQmlContextS3_',
         self._addressOf(incubator), self._addressOf(context),
@@ -1028,6 +1041,7 @@ class QQmlComponent(QObject):
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
     """
     #  void QQmlComponent::loadUrl(const QUrl &url)
+    self._needEngine()
     self.uglySide.call(
         'ritual_ZN13QQmlComponent7loadUrlERK4QUrl', self._valueOf(url),
     )
@@ -1050,6 +1064,7 @@ class QQmlComponent(QObject):
       Passed on as its number.
     """
     #  void QQmlComponent::loadUrl(const QUrl &url, CompilationMode mode)
+    self._needEngine()
     self.uglySide.call(
         'ritual_ZN13QQmlComponent7loadUrlERK4QUrlNS_15CompilationModeE',
         self._valueOf(url), mode.value,
@@ -1084,6 +1099,7 @@ class QQmlComponent(QObject):
     """
     #  void QQmlComponent::loadFromModule(QAnyStringView uri, QAnyStringView
     #      typeName, QQmlComponent::CompilationMode mode)
+    self._needEngine()
     self.uglySide.call(
         'ritual_ZN13QQmlComponent14loadFromModuleE14QAnyStringViewS0_NS_15C'
         'ompilationModeE',

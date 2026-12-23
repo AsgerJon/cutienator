@@ -4,7 +4,10 @@ QQmlContext binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlcontext.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlcontext.h, Qt 6.12.0. Changes made here are lost, save
+#  'contextProperty', 'objectForName', 'findObjectRecursively',
+#  'findObjectsRecursively' and 'importedScript', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -515,10 +518,14 @@ class QQmlContext(QObject):
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
     #  QVariant QQmlContext::contextProperty(const QString &a0) const
+    from ..QtCore import QVariant
+    if not QQmlContext.isValid(self):
+      #  Qt looks for it in a context above, which one with no engine has
+      #  not: by hand on 2026-12-23 (the ledger's P247).
+      return QVariant()
     address = self.uglySide.call(
         'ritual_ZNK11QQmlContext15contextPropertyERK7QString', name,
     )
-    from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
   @overload(QObject)
@@ -570,6 +577,10 @@ class QQmlContext(QObject):
       no object.
     """
     #  QObject *QQmlContext::objectForName(const QString &a0) const
+    if not QQmlContext.isValid(self):
+      #  Qt looks for it in a context above, which one with no engine has
+      #  not: by hand on 2026-12-23 (the ledger's P247).
+      return None
     address = self.uglySide.call(
         'ritual_ZNK11QQmlContext13objectForNameERK7QString', name,
     )
@@ -598,6 +609,10 @@ class QQmlContext(QObject):
       no object.
     """
     #  QObject *QQmlContext::findObjectRecursively(const QString &id) const
+    if not QQmlContext.isValid(self):
+      #  Qt looks for it in a context above, which one with no engine has
+      #  not: by hand on 2026-12-23 (the ledger's P247).
+      return None
     address = self.uglySide.call(
         'ritual_ZNK11QQmlContext21findObjectRecursivelyERK7QString', id,
     )
@@ -626,6 +641,10 @@ class QQmlContext(QObject):
     """
     #  QList<QObject *> QQmlContext::findObjectsRecursively(const QString
     #      &id) const
+    if not QQmlContext.isValid(self):
+      #  Qt looks for it in a context above, which one with no engine has
+      #  not: by hand on 2026-12-23 (the ledger's P247).
+      return QList[QObject]()
     address = self.uglySide.call(
         'ritual_ZNK11QQmlContext22findObjectsRecursivelyERK7QString', id,
     )
@@ -695,10 +714,19 @@ class QQmlContext(QObject):
       A new cute QJSValue around the copy Qt gave back. Python owns it.
     """
     #  QJSValue QQmlContext::importedScript(const QString &name) const
+    from . import QJSValue, QQmlEngine
+    #  Qt looks among what the document of the context imports, without a
+    #  look whether there is a document: there is one where the context is
+    #  that of its own context object, as a component makes it. By hand on
+    #  2026-12-23 (the ledger's P247).
+    engine, top = QQmlContext.engine(self), QQmlContext.contextObject(self)
+    if self.uglySide.isOurs() or engine is None or top is None or \
+        self is engine.rootContext() or \
+        QQmlEngine.contextForObject(top) is not self:
+      return QJSValue(QJSValue.SpecialValue.UndefinedValue)
     address = self.uglySide.call(
         'ritual_ZNK11QQmlContext14importedScriptERK7QString', name,
     )
-    from . import QJSValue
     return QJSValue._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

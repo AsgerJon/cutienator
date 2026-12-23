@@ -4,7 +4,9 @@ QStaticPlugin binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qplugin.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qplugin.h, Qt 6.12.0. Changes made here are lost, save '__init__',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -188,15 +190,16 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
 
     i : int
       The address of a 'QObject *(*)()', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      number: an int, passed on as it is.
 
     m : int
       The address of a 'QPluginMetaData (*)()', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+      for, as a number: an int, passed on as it is.
     """
     #  QStaticPlugin::QStaticPlugin(QtPluginInstanceFunction i,
     #      QtPluginMetaDataFunction m)
+    #  Qt calls 'm' as it makes the QStaticPlugin
+    i, m = self._anAddress(i, True), self._anAddress(m, True)
     self._noteCreation(QStaticPlugin, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN13QStaticPluginC1EPFP7QObjectvEPF15QPluginMetaDatavE',

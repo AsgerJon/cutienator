@@ -625,7 +625,7 @@ class QTextCodec(QStringConverterBase):
     return self.uglySide.call(
         'ritual_ZNK10QTextCodec9toUnicodeEPKciPN20QStringConverterBase5Stat'
         'eE',
-        in_, len(in_), state,
+        in_, len(in_), self._anAddress(state),
     )
 
   @overload(str)
@@ -699,7 +699,7 @@ class QTextCodec(QStringConverterBase):
     address = self.uglySide.call(
         'ritual_ZNK10QTextCodec11fromUnicodeEPK5QChariPN20QStringConverterB'
         'ase5StateE',
-        letters._oneAt(in_, length), length, state,
+        letters._oneAt(in_, length), length, self._anAddress(state),
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)

@@ -310,20 +310,12 @@ class QWaylandTextInputV3(CuteMixin, metaclass=MetaCute):
       raise OverflowError(
           "'version' is an 'int', from -2147483648 to 2147483647, but %d "
           "was given." % version)
-    if id:
-      #  Qt's check, which its own build leaves out, asked of the Wayland
-      #  server library Qt's library runs on.
-      import ctypes
-      lookup = ctypes.CDLL('libwayland-server.so.0').wl_client_get_object
-      lookup.restype = ctypes.c_void_p
-      lookup.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
-      if lookup(client, id):
-        raise ValueError(
-            "The client already has an object of number %d: Qt binds an "
-            "object to a number once." % id)
+    client = self._anAddress(client, True)
     #  void QWaylandTextInputV3::add(::wl_client *client, uint32_t id, int
     #      version), by hand
-    self.uglySide.call('ritual_cute_text_input_v3_add', client, id, version)
+    from . import QWaylandObject
+    QWaylandObject._needBound(self.uglySide.call(
+        'ritual_cute_text_input_v3_add', client, id, version), id)
 
   def focus(self) -> Optional[QWaylandSurface]:
     """

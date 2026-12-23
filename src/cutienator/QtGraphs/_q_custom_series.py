@@ -585,8 +585,7 @@ class QCustomSeries(QAbstractSeries):
     self.uglySide.call(ritual)
 
   @overload(QQuickItem, int)
-  @overload(NoneType, int)
-  def updateDelegate(self, item: Optional[QQuickItem], index: int) -> None:
+  def updateDelegate(self, item: QQuickItem, index: int) -> None:
     """
     Calls Qt's 'void QCustomSeries::updateDelegate(QQuickItem *item,
     qsizetype index)'.
@@ -596,9 +595,8 @@ class QCustomSeries(QAbstractSeries):
     Parameters
     ----------
 
-    item : Optional[QQuickItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    item : QQuickItem
+      Passed on as the address of its C++ object.
 
     index : int
       Passed on as it is.

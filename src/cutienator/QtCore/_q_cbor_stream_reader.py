@@ -9,7 +9,8 @@ QCborStreamReader binding of the Qt C++
 #  'readUtf8String', written by hand on 2026-12-06, and 'toNegativeInteger',
 #  'toTag', written by hand on 2026-12-07, and 'setDevice', '__init__',
 #  written by hand on 2026-12-15, and 'addData', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and 'enterContainer', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -924,12 +925,17 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
 
   def enterContainer(self) -> bool:
     """
-    Calls Qt's 'bool QCborStreamReader::enterContainer()'.
+    Calls Qt's 'bool QCborStreamReader::enterContainer()'. Gives False where
+    the current item is neither an array nor a map.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcborstreamreader.html#enterContainer
     """
     #  bool QCborStreamReader::enterContainer()
+    if not QCborStreamReader.isContainer(self):
+      #  Qt takes what is there for an array or a map: by hand on 2026-12-23
+      #  (the ledger's P247).
+      return False
     return self.uglySide.call(
         'ritual_ZN17QCborStreamReader14enterContainerEv',
     )

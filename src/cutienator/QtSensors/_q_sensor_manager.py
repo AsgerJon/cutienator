@@ -28,10 +28,6 @@ else:
   QSensor = WAIT['QSensor']
   QSensorBackendFactory = WAIT['QSensorBackendFactory']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QSensorManager(CuteMixin, metaclass=MetaCute):
   """
@@ -64,9 +60,10 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
     is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QSensorManager back gives a copy the ritual made for
     Python, in a new cute QSensorManager.
   """
@@ -77,11 +74,10 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QByteArray, QByteArray, QSensorBackendFactory)
-  @overload(QByteArray, QByteArray, NoneType)
   def registerBackend(
       type: QByteArray,
       identifier: QByteArray,
-      factory: Optional[QSensorBackendFactory],
+      factory: QSensorBackendFactory,
   ) -> None:
     """
     Calls Qt's 'void QSensorManager::registerBackend(const QByteArray &type,
@@ -101,9 +97,8 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
 
-    factory : Optional[QSensorBackendFactory]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    factory : QSensorBackendFactory
+      Passed on as the address of its C++ object.
     """
     #  void QSensorManager::registerBackend(const QByteArray &type, const
     #      QByteArray &identifier, QSensorBackendFactory *factory)
@@ -175,8 +170,7 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
 
   @staticmethod
   @overload(QSensor)
-  @overload(NoneType)
-  def createBackend(sensor: Optional[QSensor]) -> Optional[QSensorBackend]:
+  def createBackend(sensor: QSensor) -> Optional[QSensorBackend]:
     """
     Calls Qt's 'QSensorBackend *QSensorManager::createBackend(QSensor
     *sensor)'.
@@ -186,9 +180,8 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    sensor : Optional[QSensor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    sensor : QSensor
+      Passed on as the address of its C++ object.
 
     Returns
     -------

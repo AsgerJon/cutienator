@@ -6,6 +6,48 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtWaylandCompositor/qwaylandclient.h>
+#if __has_include(<wayland-server-core.h>)
+#include <QtWaylandCompositor/private/qwaylandtouch_p.h>
+#include <wayland-server-core.h>
+
+//  By hand, 2026-12-23 (the ledger's P247): Qt hands what
+//  'wl_resource_create' gave on without a look, and libwayland gives nothing
+//  for a number that the client has not asked for as its next one. Nor may
+//  the client name another object by it. Null for both, with nothing bound;
+//  0 has libwayland choose the number. As in q_wayland_text_input.cpp.
+static ::wl_resource *cuteResource(
+    const ::wl_interface *interface,
+    ::wl_client *client,
+    unsigned int id,
+    int version) {
+  if (id != 0 && wl_client_get_object(client, id)) return nullptr;
+  return wl_resource_create(client, interface, version, id);
+}
+#endif
+
+//  Qt's 'QWaylandTouch::addClient', with a look at what libwayland gave: false
+//  where it gave nothing.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_touch_add_client(
+    QWaylandTouch *self,
+    QWaylandClient *client,
+    unsigned int id,
+    unsigned int version) {
+#if __has_include(<wayland-server-core.h>)
+  using Server = QtWaylandServer::wl_touch;
+  ::wl_resource *handle = cuteResource(
+      Server::interface(), client->client(), id,
+      int(qMin<uint32_t>(Server::interfaceVersion(), version)));
+  if (!handle) return false;
+  auto *d = self->d_func();
+  Server::Resource *resource = d->Server::bind(handle);
+  d->Server::m_resource_map.insert(client->client(), resource);
+#else
+  self->QWaylandTouch::addClient(client, id, version);
+#endif
+  return true;
+}
 
 //  A QWaylandTouch that Python can take functions over in. Every QWaylandTouch
 //  Python makes is one. Each function below asks the Python

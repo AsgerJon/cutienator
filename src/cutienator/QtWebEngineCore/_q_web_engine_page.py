@@ -8,8 +8,9 @@ QWebEnginePage binding of the Qt C++
 #  save 'findText', 'toHtml', 'toPlainText', written by hand on 2026-12-06,
 #  and 'runJavaScript', 'printToPdf', '_paperOfQt', '_checkNamed', 'action',
 #  'save', 'setLifecycleState', '_refuseDiscarded', written by hand on
-#  2026-12-16, and 'setWebChannel', written by hand on 2026-12-20, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-16, and 'setWebChannel', written by hand on 2026-12-20, and
+#  'findText', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -3281,6 +3282,7 @@ class QWebEnginePage(QObject):
 
     def handed(result: int) -> None:
       """Hands the callback a copy of the result Qt hands the functor."""
+      from . import QWebEngineFindTextResult
       resultCallback(QWebEngineFindTextResult._cuteOwning(Rituals.callFrom(
           'QtWebEngineCore', 'ritual_ZN24QWebEngineFindTextResultC1ERKS_',
           result)))

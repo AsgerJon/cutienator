@@ -4,7 +4,9 @@ Qt3DExtras::QTorusGeometry binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qtorusgeometry.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qtorusgeometry.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseTooFew', 'setRings', 'setSlices', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -329,8 +331,15 @@ class QTorusGeometry(Qt3DCore.QGeometry):
 
     rings : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
     """
     #  void Qt3DExtras::QTorusGeometry::setRings(int rings)
+    self._refuseTooFew(rings=rings)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras14QTorusGeometry8setRingsEi', rings,
     )
@@ -348,8 +357,15 @@ class QTorusGeometry(Qt3DCore.QGeometry):
 
     slices : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
     """
     #  void Qt3DExtras::QTorusGeometry::setSlices(int slices)
+    self._refuseTooFew(slices=slices)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras14QTorusGeometry9setSlicesEi', slices,
     )
@@ -434,6 +450,27 @@ class QTorusGeometry(Qt3DCore.QGeometry):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseTooFew(rings: int = 1, slices: int = 1) -> None:
+    """
+    Refuses a number of rings or of slices no torus has. Qt makes room for as
+    many corners as the numbers give, which for these is none or far too
+    much, and writes more past its end. Also what 'QTorusGeometryView' and
+    'QTorusMesh' ask. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
+    """
+    if rings < 1:
+      infoSpec = 'a torus has at least 1 ring, not %d'
+      raise ValueError(infoSpec % rings)
+    if slices < 1:
+      infoSpec = 'a torus has at least 1 slice, not %d'
+      raise ValueError(infoSpec % slices)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,7 +19,7 @@
       "address", "address", "address"
     ],
     "ritual_cute_qt_text_input_method_add": [
-      "nothing", "address", "address", "unsigned int", "int"
+      "bool", "address", "address", "unsigned int", "int"
     ],
     "ritual_cute_qt_text_input_method_focused_surface": [
       "address", "address"

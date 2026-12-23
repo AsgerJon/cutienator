@@ -11,8 +11,12 @@ QScxmlDataModel binding of the Qt C++
 #  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
 #  '__virtual_left_out__' and 'ForeachLoopBody.__virtual_left_out__', which
 #  held the seven functions evaluating an id and 'run', each among the
-#  virtual functions already: the 'bool *ok' Qt hands each is a number
-#  given back, which 'CuteMixin' writes where Qt says.
+#  virtual functions already: the 'bool *ok' Qt hands each is a number given
+#  back, which 'CuteMixin' writes where Qt says. So are, for the ledger's
+#  P247: '_needMachine', '_needEvaluator', 'evaluateToString',
+#  'evaluateToBool', 'evaluateToVariant', 'evaluateToVoid',
+#  'evaluateAssignment', 'evaluateInitialization' and 'evaluateForeach',
+#  written by hand on 2026-12-23.
 from __future__ import annotations
 
 import ctypes
@@ -549,6 +553,50 @@ class QScxmlDataModel(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def _needMachine(self) -> QScxmlStateMachine:
+    """
+    Gives the state machine of the model, which Qt reads without a look.
+    Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      It has none: 'setStateMachine', or 'setDataModel' of the machine, gives
+      it one.
+    """
+    machine = QScxmlDataModel.stateMachine(self)
+    if machine is None:
+      infoSpec = """%r is the model of no QScxmlStateMachine: its
+      'setDataModel' takes this one."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+    return machine
+
+  def _needEvaluator(self, id: int, what: str = 'evaluator') -> None:
+    """
+    Refuses the number of an evaluator Qt cannot be asked for, or of an
+    'assignment' or a 'foreach': it reads its table there without a look.
+    Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      The model has no machine, or that no table.
+    ValueError
+      The table has none of that number.
+    """
+    table = self._needMachine().tableData()
+    if table is None:
+      infoSpec = """The state machine of %r has no table to evaluate from:
+      'setTableData' gives it one."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+    if table.uglySide.isOurs():
+      if id < 0:
+        raise ValueError('There is no %s %d.' % (what, id))
+    else:
+      table._needKnown(what, id)
+
   def stateMachine(self) -> Optional[QScxmlStateMachine]:
     """
     Calls Qt's 'QScxmlStateMachine *QScxmlDataModel::stateMachine() const'.
@@ -910,6 +958,7 @@ class QScxmlDataModel(QObject):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needEvaluator(id)
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZN15QScxmlDataModel16evaluateToStringEiPb',
@@ -959,6 +1008,7 @@ class QScxmlDataModel(QObject):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needEvaluator(id)
     ok = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZN15QScxmlDataModel14evaluateToBoolEiPb',
@@ -1009,6 +1059,7 @@ class QScxmlDataModel(QObject):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needEvaluator(id)
     ok = ctypes.c_bool()
     address = self.uglySide.call(
         'ritual_ZN15QScxmlDataModel17evaluateToVariantEiPb',
@@ -1060,6 +1111,7 @@ class QScxmlDataModel(QObject):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needEvaluator(id)
     ok = ctypes.c_bool()
     self.uglySide.call(
         'ritual_ZN15QScxmlDataModel14evaluateToVoidEiPb',
@@ -1110,6 +1162,7 @@ class QScxmlDataModel(QObject):
       its own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needEvaluator(id, 'assignment')
     ok = ctypes.c_bool()
     self.uglySide.call(
         'ritual_ZN15QScxmlDataModel18evaluateAssignmentEiPb',
@@ -1160,6 +1213,7 @@ class QScxmlDataModel(QObject):
       of its own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needEvaluator(id, 'assignment')
     ok = ctypes.c_bool()
     self.uglySide.call(
         'ritual_ZN15QScxmlDataModel22evaluateInitializationEiPb',
@@ -1217,6 +1271,7 @@ class QScxmlDataModel(QObject):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needEvaluator(id, 'foreach')
     ok = ctypes.c_bool()
     self.uglySide.call(
         'ritual_ZN15QScxmlDataModel15evaluateForeachEiPbPNS_15ForeachLoopBo'

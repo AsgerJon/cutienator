@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qfiledevice.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
-//  hand, rituals for functions the generator leaves out: 1. Kept as it is
-//  when the generator runs again.
+//  hand, rituals for functions the generator leaves out: 1; and on
+//  2026-12-23: 'open' of the Cute++ class. Kept as it is when the generator
+//  runs again.
 #include <QtCore/qfiledevice.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qdatetime.h>
@@ -351,7 +352,11 @@ public:
       bool cuteGiven = cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
-    return QIODevice::open(mode);
+    //  A QFileDevice alone stands for no file, and Qt reads through what
+    //  would know it once this is open, as 'QImage.load' and 'save' try to.
+    //  By hand on 2026-12-23 (the ledger's P247).
+    setErrorString(QStringLiteral("A QFileDevice alone stands for no file"));
+    return false;
   }
 
   //  bool QIODevice::reset()

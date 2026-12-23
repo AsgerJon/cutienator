@@ -26,10 +26,6 @@ else:
   #  see 'WAIT'.
   QThreadPool = WAIT['QThreadPool']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class BlockSizeManager(CuteMixin, metaclass=MetaCute):
   """
@@ -58,9 +54,10 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
     handed as that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QtConcurrent::BlockSizeManager.
   """
 
@@ -105,10 +102,9 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QThreadPool, int)
-  @overload(NoneType, int)
   def __init__(
       self,
-      pool: Optional[QThreadPool],
+      pool: QThreadPool,
       iterationCount: int,
   ) -> None:
     """
@@ -122,10 +118,10 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pool : Optional[QThreadPool]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    pool : QThreadPool
+      Passed on as the address of its C++ object. Qt goes on reading it, so
+      the object made holds it for as long as it lives itself; the program
+      may let go of it.
 
     iterationCount : int
       Passed on as it is.

@@ -4,7 +4,9 @@ QLegend binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qlegend.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qlegend.h, Qt 6.12.0. Changes made here are lost, save
+#  'setLayout', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,7 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject
   from ..QtGui import QBrush, QColor, QFont, QHideEvent, QPainter, QPen
   from ..QtGui import QShowEvent
-  from ..QtWidgets import QStyleOptionGraphicsItem, QWidget
+  from ..QtWidgets import QGraphicsLayout, QStyleOptionGraphicsItem, QWidget
   from . import QAbstractSeries, QLegendMarker
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -400,6 +402,25 @@ class QLegend(QGraphicsWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def setLayout(self, layout: Optional[QGraphicsLayout]) -> None:
+    """
+    Raises RuntimeError. Qt has 'void QGraphicsWidget::setLayout(
+    QGraphicsLayout *layout)', which removes the layout there was, and a
+    QLegend lays out its parts by its own for good. 'layout()' gives it, as
+    for 'chart.layout().setContentsMargins(0, 0, 0, 0)'. Written by hand on
+    2026-12-23 (the ledger's P247).
+
+    Parameters
+    ----------
+
+    layout : Optional[QGraphicsLayout]
+      What a QGraphicsWidget would take.
+    """
+    infoSpec = """A %s keeps the layout it was made with: 'layout()' gives
+      it"""
+    info = infoSpec % type(self).__name__
+    raise RuntimeError(' '.join(info.split()))
 
   @overload(QBrush)
   def setBrush(self, brush: QBrush) -> None:

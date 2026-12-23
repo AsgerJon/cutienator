@@ -1,7 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvaspainter.h, Qt 6.12.0. Changes made here are lost,
-//  save the one at the end, for 'addImage' of a QRhiTexture, written by hand
-//  on 2026-12-22.
+//  save the two at the end, for 'addImage' of a QRhiTexture, written by hand
+//  on 2026-12-22, and for the colors of a gradient, on 2026-12-23.
 #include <QtCanvasPainter/qcanvaspainter.h>
 #include <QtGui/qcolor.h>
 #include <QtCanvasPainter/qcanvasbrush.h>
@@ -18,6 +18,7 @@
 #include <QtCanvasPainter/qcanvasoffscreencanvas.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qmetatype.h>
+#include <QtCanvasPainter/private/qcanvasgradient_p.h>
 
 //  QCanvasPainter::QCanvasPainter()
 extern "C" Q_DECL_EXPORT
@@ -1008,4 +1009,21 @@ QCanvasImage *ritual_cute_canvas_painter_add_texture(
       self->addImage(
           texture,
           QFlags<QCanvasPainter::ImageFlag>::fromInt(flags)));
+}
+
+//  How many colors the gradient of a brush has, 0 for a brush of another
+//  kind. Of more than 2 Qt makes an image as the brush is set, with what the
+//  painter draws with, which one made by a program has not (P247).
+extern "C" Q_DECL_EXPORT
+int ritual_cute_canvas_gradient_stops(const QCanvasBrush *brush) {
+  switch (brush->type()) {
+    case QCanvasBrush::BrushType::LinearGradient:
+    case QCanvasBrush::BrushType::RadialGradient:
+    case QCanvasBrush::BrushType::ConicalGradient:
+    case QCanvasBrush::BrushType::BoxGradient:
+      return int(static_cast<const QCanvasGradientBrushPrivate *>(
+          QCanvasBrushPrivate::get(*brush))->gradientStops.size());
+    default:
+      return 0;
+  }
 }

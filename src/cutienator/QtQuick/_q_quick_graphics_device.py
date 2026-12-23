@@ -242,7 +242,7 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN20QQuickGraphicsDevice25fromDeviceAndCommandQueueEP9MTLDe'
         'viceP15MTLCommandQueue',
-        device, commandQueue,
+        CuteMixin._anAddress(device), CuteMixin._anAddress(commandQueue),
     )
     return QQuickGraphicsDevice._cuteOwning(address)
 
@@ -282,7 +282,7 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN20QQuickGraphicsDevice18fromPhysicalDeviceEP18VkPhysicalD'
         'evice_T',
-        physicalDevice,
+        CuteMixin._anAddress(physicalDevice),
     )
     return QQuickGraphicsDevice._cuteOwning(address)
 
@@ -343,7 +343,8 @@ class QQuickGraphicsDevice(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN20QQuickGraphicsDevice17fromDeviceObjectsEP18VkPhysicalDe'
         'vice_TP10VkDevice_Tii',
-        physicalDevice, device, queueFamilyIndex, queueIndex,
+        CuteMixin._anAddress(physicalDevice), CuteMixin._anAddress(device),
+        queueFamilyIndex, queueIndex,
     )
     return QQuickGraphicsDevice._cuteOwning(address)
 

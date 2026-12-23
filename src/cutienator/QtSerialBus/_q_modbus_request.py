@@ -158,7 +158,7 @@ class QModbusRequest(QModbusPdu):
         'QtSerialBus',
         'ritual_ZN14QModbusRequest26registerDataSizeCalculatorEN10QModbusPd'
         'u12FunctionCodeEPFiRKS_E',
-        fc.value, func,
+        fc.value, CuteMixin._anAddress(func),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

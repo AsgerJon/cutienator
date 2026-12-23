@@ -52,8 +52,9 @@ QOpenGLExtraFunctions binding of the Qt C++
 #  'glTexParameterIuiv', 'glGetTexParameterIiv', 'glGetTexParameterIuiv',
 #  'glSamplerParameterIiv', 'glSamplerParameterIuiv',
 #  'glGetSamplerParameterIiv', 'glGetSamplerParameterIuiv', written by hand
-#  on 2026-12-18, and '__init__', written by hand on 2026-12-19, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-18, and '__init__', written by hand on 2026-12-19, and
+#  'glDebugMessageCallback', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -198,9 +199,10 @@ class QOpenGLExtraFunctions(QOpenGLFunctions):
     Qt reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QOpenGLExtraFunctions back gives a copy the ritual
     made for Python, in a new cute QOpenGLExtraFunctions.
   """
@@ -8066,11 +8068,13 @@ class QOpenGLExtraFunctions(QOpenGLFunctions):
     """
     #  void QOpenGLExtraFunctions::glDebugMessageCallback(GLDEBUGPROC
     #      callback, const void *userParam)
-    userParam = self._memoryOf(userParam, None, False)
+    #  OpenGL hands an int back as it is and never reads there.
+    userParam = (userParam, None) if isinstance(
+        userParam, int) else self._memoryOf(userParam, None, False)
     self.uglySide.call(
         'ritual_ZN21QOpenGLExtraFunctions22glDebugMessageCallbackEPFvjjjjiP'
         'KcPKvES3_',
-        callback, userParam[0],
+        self._anAddress(callback), userParam[0],
     )
 
   @overload(int, int, object, object, object, object, object, object)

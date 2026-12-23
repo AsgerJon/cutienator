@@ -441,6 +441,6 @@ class TestLedgerP7LentBySignals(BaseTest):
     from cutienator.QtGraphs import QCustom3DVolume
     volume = QCustom3DVolume()
     volume.textureDataChanged.connect(self.seen.append)
-    volume.textureDataChanged.emit(4096)
+    volume.textureDataChanged.emit(0x10000)
     volume.textureDataChanged.emit(None)
-    self.assertEqual(self.seen, [4096, 0])
+    self.assertEqual(self.seen, [0x10000, 0])

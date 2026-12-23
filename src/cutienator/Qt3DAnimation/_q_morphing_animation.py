@@ -4,7 +4,10 @@ Qt3DAnimation::QMorphingAnimation binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DAnimation/qmorphinganimation.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DAnimation/qmorphinganimation.h, Qt 6.12.0. Changes made here are lost,
+#  save '_checkPosition', '_checkSome', 'setWeights', 'getWeights',
+#  'setMorphTargets', 'setTargetPositions', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -344,9 +347,16 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      There is none in the list.
     """
     #  void Qt3DAnimation::QMorphingAnimation::setMorphTargets(const
     #      QVector<Qt3DAnimation::QMorphTarget *> &targets)
+    self._checkSome(targets, 'morph target')
     self.uglySide.call(
         'ritual_ZN13Qt3DAnimation18QMorphingAnimation15setMorphTargetsERK5Q'
         'ListIPNS_12QMorphTargetEE',
@@ -372,9 +382,16 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    IndexError
+      There is no target position of that number.
     """
     #  void Qt3DAnimation::QMorphingAnimation::setWeights(int positionIndex,
     #      const QVector<float> &weights)
+    self._checkPosition(positionIndex)
     self.uglySide.call(
         'ritual_ZN13Qt3DAnimation18QMorphingAnimation10setWeightsEiRK5QList'
         'IfE',
@@ -398,9 +415,16 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      There is none in the list.
     """
     #  void Qt3DAnimation::QMorphingAnimation::setTargetPositions(const
     #      QVector<float> &targetPositions)
+    self._checkSome(targetPositions, 'target position')
     self.uglySide.call(
         'ritual_ZN13Qt3DAnimation18QMorphingAnimation18setTargetPositionsER'
         'K5QListIfE',
@@ -548,6 +572,41 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _checkPosition(self, positionIndex: int) -> None:
+    """
+    Looks whether there is a target position of that number, which has the
+    weights Qt then reads or writes without looking. Written by hand on
+    2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    IndexError
+      There is none.
+    """
+    count = len(QMorphingAnimation.targetPositions(self))
+    if not 0 <= positionIndex < count:
+      infoSpec = """a QMorphingAnimation of %d target positions has none
+      numbered %d: 'setTargetPositions' comes first"""
+      info = infoSpec % (count, positionIndex)
+      raise IndexError(' '.join(info.split()))
+
+  @staticmethod
+  def _checkSome(given: QList, what: str) -> None:
+    """
+    Refuses an empty list, whose first Qt reads. Written by hand on
+    2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      There is nothing in it.
+    """
+    if not len(given):
+      infoSpec = 'a QMorphingAnimation needs at least one %s'
+      raise ValueError(infoSpec % what)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -640,9 +699,16 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
 
     QList['float']
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    IndexError
+      There is no target position of that number.
     """
     #  QVector<float> Qt3DAnimation::QMorphingAnimation::getWeights(int
     #      positionIndex)
+    self._checkPosition(positionIndex)
     address = self.uglySide.call(
         'ritual_ZN13Qt3DAnimation18QMorphingAnimation10getWeightsEi',
         positionIndex,

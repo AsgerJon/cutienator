@@ -5,7 +5,8 @@ QWaylandCompositorExtension binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandcompositorextension.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save 'setExtensionContainer', written by hand on 2026-12-23
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -308,9 +309,22 @@ class QWaylandCompositorExtension(QWaylandObject):
     container : Optional[QWaylandObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is initialized, and so in the list of the container it has: that
+      one would keep it there when it is gone.
     """
     #  void QWaylandCompositorExtension::setExtensionContainer(QWaylandObject
     #      *container)
+    if QWaylandCompositorExtension.isInitialized(self):
+      if QWaylandCompositorExtension.extensionContainer(self) is container:
+        return
+      info = """This extension is initialized already, and stays with the
+        container it has"""
+      raise RuntimeError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_ZN27QWaylandCompositorExtension21setExtensionContainerEP14Q'
         'WaylandObject',

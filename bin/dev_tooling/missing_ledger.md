@@ -1301,6 +1301,99 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P249. Found and mended 2026-12-23, by hand: 'QJsonValue([1, 2])' and
+  'QCborValue({...})' raised 'IllegalInstantiation' in a program that names no
+  QJsonArray, no QCborArray: the function made one of a class that nobody had
+  brought in. So did 'headerDataChanged.emit(...)' of a model before the first
+  QModelIndex, and the functions a program hands to 'findText' and to the two
+  that ask for an icon of QtWebEngineCore. A look through all class files
+  found 59 such uses, and these six come before the class is there.
+- P248. Found and mended 2026-12-23, by hand, the point P242 left open, and
+  wider than it said: 'model.blockSignals(True); model.clear();
+  model.blockSignals(False)' on a tree of a QStandardItemModel, as many do. A
+  plain QTreeView kept places inside of items that were gone and read there as
+  it drew next; so did the proxies that hand on. 32 of 84 ways ended the
+  program, with 'removeRow', 'setRowCount(0)', 'takeRow' and a QSignalBlocker.
+  - Qt's own views and proxies are told that the layout will change before the
+    rows go, and that it has as the signals are open again: what is chosen and
+    what is open stays. Where nobody opens them, they are told as the program
+    is back in its loop, or as a view is asked for something before. No row
+    went: nothing is sent.
+  - The functions of the program hear nothing: it has blocked the signals.
+  - 'cute_quiet_rows.cpp', and 'ViewUgly' ('occult/_view_ugly.py'), which a
+    view calls Qt by. In it too: the rows of a QTreeWidget, a proxy whose own
+    signals are blocked, a QSignalBlocker, one item put in the place of
+    another, and 'beginRemoveRows' of a model of the program. 164 ways tried.
+  - The first of it, never committed, told the program's functions as well,
+    and one that asks for the layout was called without end. A reader found
+    it, and nine more; written anew.
+- P247. Found and mended 2026-12-23, by hand: plain arguments that ended the
+  program. A walk called every function of 1,791 classes with 0, 1, -1, 300,
+  -300, empty text, an index of nothing or of another model, and None, on an
+  object just made and on one with something in it: 509,237 calls, 1,386 of
+  which ended the program, in 228 functions; and 7,286 calls in 58 packages
+  never walked before, 509 of which did, in 78 functions. It runs under an
+  allocator that puts nothing readable beside each block of memory, so that
+  a read past the end, silent before, ends the program at once
+  (`tmp/keep/plain_arguments/`). A wider walk after it, also of functions that
+  take nothing, of inner classes, and on objects made with None: 946,556 calls
+  in 117 packages, 1,386 of which ended the program, in 183 functions (the
+  same number as before by chance).
+  - A number that is no address is refused where Qt takes the address of what
+    no cute class stands for: 'QTextStream(1)', the number of a file, and
+    'QMessageLogger().debug(5)' ('CuteMixin._anAddress', 120 functions, and
+    ClassGenerator writes it).
+  - What Qt keeps private in a class was open through the class above it:
+    'setModel' of a QListWidget, QTreeWidget and QTableWidget, and
+    'QSaveFile.close()', after which 'commit()' saved nothing. RuntimeError
+    says what to do.
+  - A property read or written on an object of another class (TypeError), rows
+    past the end of a QRangeModel (False), an index of another model or whose
+    row is gone there (ValueError, RuntimeError), a part of a picture that is
+    not in it for 'drawPixmapFragments' and 'qDrawBorderPixmap' (ValueError).
+  - An object that is not ready says so (RuntimeError), where Qt has no answer
+    of its own for it: an entry of no listing, a style, a server that does not
+    listen, a component with no engine, a machine with no table.
+  - 'QFileSystemModel().remove(QModelIndex())' had Qt remove the folder the
+    program runs in, with all that is in it. False now, as for any index of
+    nothing.
+  - A painter that paints nothing, as one made on a widget outside of its
+    'paintEvent', is refused wherever it is handed to Qt (RuntimeError,
+    'QPainter._lookBeforeHanding'): some functions ended the program, others
+    did nothing. One begun on a picture of no size, as a delegate makes for a
+    row 0 high, draws nothing, as in Qt: Qt is handed another in its place
+    ('_noteDevice'). A second reader found that the first of it raised there.
+  - The number that says how many members there are, as 'NColorRoles' and
+    'NumPresets', where Qt read past its table (ValueError); a loop over all
+    members of such a class meets it.
+  - An index of another model, for a QFileSystemModel, the models Qt makes for
+    a QTreeWidget and its like, and the functions of views that hand it on
+    without a look (ValueError). 'QRangeModel.match' from an index of nothing
+    finds nothing: a QComboBox of an empty one ended the program.
+  - A copy of a message of QtProtobuf had no room for its fields: 'copy.copy'
+    makes one of its own class. 'QTaskTree.runBlocking' with no recipe waited
+    for ever (RuntimeError).
+  - The proxies of the graphs hear their model themselves, by
+    'cute_model_proxies.cpp' in QtGraphs and in QtDataVisualization: a model
+    given and filled in the same turn, or a column put in, ended the program. A
+    sphere of 1 ring and its like, as mesh, view and geometry, raise ValueError
+    ('ShapeUgly').
+  - Ordinary use among them: 'sound.setSource(url); sound.pause()',
+    'QHttpHeaders().intValue(...)', an axis at no side of a chart, a
+    QQmlComponent that goes while it loads.
+  - An exception a function of the program raised in a thread Qt has made for
+    itself ended the loop of that thread since P240, and a QQmlEngine waited
+    for it without an end. Such a loop is left alone ('cuteMayEnd').
+  - 'query.bindValue(1, 7); query.bindValue(2, 8)' of SQLite, places counted
+    from 1, ended the program in 'exec': 'Parameter count mismatch' now.
+  - A check names the class it asks, 'QQmlComponent.engine(self)': by
+    'self.engine()' it met what a class of the program had put there, as
+    'self.engine = engine'. A third reader found it; 118 places, some of
+    P232 to P246 among them.
+  OPEN: the classes of QtHttpServer, QtGrpc and QtBluetooth, deferred. What a
+  property is by its name goes past the class file: 'mesh.setProperty("rings",
+  0)', 'bars.property("barThickness")' before 'setWidget', a QPropertyAnimation
+  and QML. A QTextDocument of a TextEdit in QML that is removed.
 - P246. Found and mended 2026-12-23, by hand, by the walks of P244 and P245:
   17 calls that ended the program each by itself. 'QLCDNumber(0)',
   'QAudioEngine(0)', a QChart of the type 'ChartTypeUndefined',
@@ -1314,9 +1407,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   window shown after 'overrideWindowFlags(Qt.WindowType.Widget)'.
   ValueError, TypeError or RuntimeError say what is wrong; what can be done
   is done.
-  OPEN: a 'QItemModelBarDataProxy' of QtGraphs, and those for scatter and
-  surface, with a model and no series as the events turn: Qt reads through
-  the series in many places. Handed to its series before that, it is fine.
+  What it left open, a 'QItemModelBarDataProxy' and its like with a model and
+  no series, is in P247.
   Found by a reader beside: with a filter on the application that hands on by
   'super().eventFilter(watched, event)', as many do, 'window.menuBar()' was a
   plain QWidget for good, made as Qt was still at its constructor. A cute
@@ -1379,8 +1471,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     looks once more as the program is back in the loop ('CuteFilterEar'). What
     a view holds of it is let go of where rows came or went in the middle of a
     change of the layout, which ended the program too.
-  OPEN: rows of a tree that go with the signals of the model blocked, or its
-  'clear()', under a proxy whose view has them chosen.
+  What it left open, rows that go while signals are blocked, is P248.
 - P241. Found and mended 2026-12-23, by hand, the point P237 left open: a source
   of a QConcatenateTablesProxyModel goes, by 'deleteLater' or with its parent.
   Qt keeps its address: 32 of 41 ways ended the program, some with no source

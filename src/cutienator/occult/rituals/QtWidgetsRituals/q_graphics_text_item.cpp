@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteHaveText', written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
@@ -42,6 +44,13 @@ struct OwnQGraphicsTextItem : QGraphicsTextItem {
   using QGraphicsTextItem::setExtension;
   using QGraphicsTextItem::extension;
 };
+
+//  Has an item make what holds its text, if there is none yet. Qt makes it as
+//  a text is set, and reads it as a button of the mouse is pressed or let go
+//  without a look. By hand on 2026-12-23 (the ledger's P247).
+#if QT_CONFIG(graphicsview)
+static void cuteHaveText(const QGraphicsTextItem *item) { item->document(); }
+#endif  // QT_CONFIG(graphicsview)
 
 //  A QGraphicsTextItem that Python can take functions over in. Every QGraphicsTextItem
 //  Python makes is one. Each function below asks the Python
@@ -562,6 +571,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
+    cuteHaveText(this);
     QGraphicsTextItem::mousePressEvent(event);
   }
 #endif  // QT_CONFIG(graphicsview)
@@ -590,6 +600,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
+    cuteHaveText(this);
     QGraphicsTextItem::mouseReleaseEvent(event);
   }
 #endif  // QT_CONFIG(graphicsview)
@@ -605,6 +616,7 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
+    cuteHaveText(this);
     QGraphicsTextItem::mouseDoubleClickEvent(event);
   }
 #endif  // QT_CONFIG(graphicsview)
@@ -1381,6 +1393,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QGraphicsTextItem15mousePressEventEP24QGraphicsSceneMouseEvent(
     QGraphicsTextItem *self,
     QGraphicsSceneMouseEvent *event) {
+  cuteHaveText(self);
   self->mousePressEvent(event);
 }
 
@@ -1398,6 +1411,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QGraphicsTextItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent(
     QGraphicsTextItem *self,
     QGraphicsSceneMouseEvent *event) {
+  cuteHaveText(self);
   self->mouseReleaseEvent(event);
 }
 
@@ -1407,6 +1421,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QGraphicsTextItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent(
     QGraphicsTextItem *self,
     QGraphicsSceneMouseEvent *event) {
+  cuteHaveText(self);
   self->mouseDoubleClickEvent(event);
 }
 
@@ -1637,6 +1652,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN17QGraphicsTextItem15mousePressEventEP24QGraphicsSceneMouseEvent(
     QGraphicsTextItem *self,
     QGraphicsSceneMouseEvent *event) {
+  cuteHaveText(self);
   static_cast<OwnQGraphicsTextItem *>(self)->OwnQGraphicsTextItem::mousePressEvent(
       event);
 }
@@ -1656,6 +1672,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN17QGraphicsTextItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent(
     QGraphicsTextItem *self,
     QGraphicsSceneMouseEvent *event) {
+  cuteHaveText(self);
   static_cast<OwnQGraphicsTextItem *>(self)->OwnQGraphicsTextItem::mouseReleaseEvent(
       event);
 }
@@ -1666,6 +1683,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN17QGraphicsTextItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent(
     QGraphicsTextItem *self,
     QGraphicsSceneMouseEvent *event) {
+  cuteHaveText(self);
   static_cast<OwnQGraphicsTextItem *>(self)->OwnQGraphicsTextItem::mouseDoubleClickEvent(
       event);
 }

@@ -6,8 +6,9 @@ QSqlResult binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSql/qsqlresult.h, Qt 6.12.0. Changes made here are lost, save
 #  'boundValues', written by hand on 2026-12-17, and 'fetch',
-#  'boundValueName', 'bindValue', written by hand on 2026-12-18, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'boundValueName', 'bindValue', written by hand on 2026-12-18, and
+#  '_needDriver', '_needRows', 'exec', 'prepare' and 'execBatch', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -423,6 +424,42 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSqlResult::isForwardOnly() const
     return self.uglySide.call('ritual_ZNK10QSqlResult13isForwardOnlyEv')
+
+  def _needDriver(self) -> None:
+    """
+    Refuses what Qt does by the driver of the result where there is none.
+    Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      It was made with None.
+    """
+    if QSqlResult.driver(self) is None:
+      infoSpec = """%r has no QSqlDriver, which writes the values into a
+      query."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
+  @staticmethod
+  def _needRows(values: QList[QVariant]) -> None:
+    """
+    Refuses to execute a batch whose lists are of different lengths: Qt takes
+    a value out of each for as many rows as the first has, without a look.
+    Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      One of the lists is shorter than the first.
+    """
+    sizes = [len(one.toList()) for one in values]
+    if sizes and min(sizes) < sizes[0]:
+      infoSpec = """A batch takes a list of values for each placeholder, all
+      of one length: the first here has %d, and another %d."""
+      raise ValueError(' '.join(
+          (infoSpec % (sizes[0], min(sizes))).split()))
 
   def driver(self) -> Optional[QSqlDriver]:
     """
@@ -984,6 +1021,8 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qsqlresult.html#exec
     """
     #  bool QSqlResult::exec()
+    if QSqlResult.boundValueCount(self):
+      self._needDriver()
     ritual = 'ritual_ZN10QSqlResult4execEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSqlResult4execEv'
@@ -1003,6 +1042,7 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QSqlResult::prepare(const QString &query)
+    self._needDriver()
     ritual = 'ritual_ZN10QSqlResult7prepareERK7QString'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSqlResult7prepareERK7QString'
@@ -1464,6 +1504,9 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then False.
     """
     #  bool QSqlResult::execBatch(bool arrayBind)
+    self._needRows(QSqlResult.boundValues(self))
+    if QSqlResult.boundValueCount(self):
+      self._needDriver()
     ritual = 'ritual_ZN10QSqlResult9execBatchEb'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QSqlResult9execBatchEb'

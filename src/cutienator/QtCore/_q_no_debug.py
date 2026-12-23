@@ -176,7 +176,7 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     """
     #  QNoDebug &QNoDebug::operator<<(QTextStreamFunction a0)
     address = self.uglySide.call(
-        'ritual_ZN8QNoDebuglsEPFR11QTextStreamS1_E', a0,
+        'ritual_ZN8QNoDebuglsEPFR11QTextStreamS1_E', self._anAddress(a0),
     )
     return QNoDebug._cuteAt(address)
 

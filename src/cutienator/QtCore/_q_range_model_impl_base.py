@@ -917,8 +917,7 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QRangeModel)
-  @overload(NoneType)
-  def __init__(self, itemModel: Optional[QRangeModel]) -> None:
+  def __init__(self, itemModel: QRangeModel) -> None:
     """
     Notes what was given, for Qt's
     'QRangeModelImplBase::QRangeModelImplBase(QRangeModel *itemModel)', which
@@ -930,10 +929,10 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    itemModel : Optional[QRangeModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. Qt goes on reading it, so the object made holds it for as long
-      as it lives itself; the program may let go of it.
+    itemModel : QRangeModel
+      Passed on as the address of its C++ object. Qt goes on reading it, so
+      the object made holds it for as long as it lives itself; the program
+      may let go of it.
     """
     #  QRangeModelImplBase::QRangeModelImplBase(QRangeModel *itemModel)
     #  Written by hand on 2026-12-12: no QRangeModelImpl fills this one in;

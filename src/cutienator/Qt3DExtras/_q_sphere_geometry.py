@@ -4,7 +4,9 @@ Qt3DExtras::QSphereGeometry binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qspheregeometry.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qspheregeometry.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseTooFew', 'setRings', 'setSlices', written by hand on 2026-12-23,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -354,8 +356,15 @@ class QSphereGeometry(Qt3DCore.QGeometry):
 
     rings : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 2.
     """
     #  void Qt3DExtras::QSphereGeometry::setRings(int rings)
+    self._refuseTooFew(rings=rings)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras15QSphereGeometry8setRingsEi', rings,
     )
@@ -373,8 +382,15 @@ class QSphereGeometry(Qt3DCore.QGeometry):
 
     slices : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
     """
     #  void Qt3DExtras::QSphereGeometry::setSlices(int slices)
+    self._refuseTooFew(slices=slices)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras15QSphereGeometry9setSlicesEi', slices,
     )
@@ -458,6 +474,27 @@ class QSphereGeometry(Qt3DCore.QGeometry):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseTooFew(rings: int = 2, slices: int = 1) -> None:
+    """
+    Refuses a number of rings or of slices no sphere has. Qt makes room for
+    as many corners as the numbers give, which for these is none or far too
+    much, and writes more past its end. Also what 'QSphereGeometryView' and
+    'QSphereMesh' ask. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 2, or than 1.
+    """
+    if rings < 2:
+      infoSpec = 'a sphere has at least 2 rings, not %d'
+      raise ValueError(infoSpec % rings)
+    if slices < 1:
+      infoSpec = 'a sphere has at least 1 slice, not %d'
+      raise ValueError(infoSpec % slices)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

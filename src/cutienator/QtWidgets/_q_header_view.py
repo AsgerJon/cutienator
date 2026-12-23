@@ -2533,8 +2533,7 @@ class QHeaderView(QAbstractItemView):
     self.uglySide.call(ritual, self._addressOf(option), logicalIndex)
 
   @overload(QStyleOptionHeader)
-  @overload(NoneType)
-  def initStyleOption(self, option: Optional[QStyleOptionHeader]) -> None:
+  def initStyleOption(self, option: QStyleOptionHeader) -> None:
     """
     Calls Qt's 'void QHeaderView::initStyleOption(QStyleOptionHeader *option)
     const'.
@@ -2544,9 +2543,8 @@ class QHeaderView(QAbstractItemView):
     Parameters
     ----------
 
-    option : Optional[QStyleOptionHeader]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionHeader
+      Passed on as the address of its C++ object.
     """
     #  void QHeaderView::initStyleOption(QStyleOptionHeader *option) const
     self.uglySide.call(
@@ -2555,7 +2553,7 @@ class QHeaderView(QAbstractItemView):
     )
 
   @overload(QStyleOptionFrame)
-  def initStyleOption(self, option: Optional[QStyleOptionFrame]) -> None:
+  def initStyleOption(self, option: QStyleOptionFrame) -> None:
     """
     Calls Qt's 'void QHeaderView::initStyleOption(QStyleOptionFrame *option)
     const'.
@@ -2565,9 +2563,8 @@ class QHeaderView(QAbstractItemView):
     Parameters
     ----------
 
-    option : Optional[QStyleOptionFrame]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    option : QStyleOptionFrame
+      Passed on as the address of its C++ object.
     """
     #  void QHeaderView::initStyleOption(QStyleOptionFrame *option) const
     self.uglySide.call(

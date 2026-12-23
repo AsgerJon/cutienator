@@ -763,7 +763,7 @@ class TestLedgerDevicesHandedOver(BaseTest):
     for path in glob.glob(pattern, recursive=True):
       with open(path, encoding='utf-8') as file:
         text = file.read()
-      if 'Optional[QIODevice]' not in text or '_addressOf(' not in text:
+      if 'QIODevice' not in text or '_addressOf(' not in text:
         continue
       lines = text.split('\n')
       for cls in ast.walk(ast.parse(text)):
@@ -775,7 +775,9 @@ class TestLedgerDevicesHandedOver(BaseTest):
           head = '\n'.join(lines[node.lineno - 1:node.body[0].lineno])
           body = '\n'.join(lines[node.lineno - 1:node.end_lineno])
           for arg in node.args.args:
-            if '%s: Optional[QIODevice]' % arg.arg not in head:
+            #  With None or without it, as Qt can do with none or not.
+            if not any('%s: %s' % (arg.arg, kind) in head for kind in (
+                'Optional[QIODevice]', 'QIODevice,', 'QIODevice)')):
               continue
             if '_addressOf(%s)' % arg.arg in body:
               left.append('%s.%s' % (cls.name, node.name))

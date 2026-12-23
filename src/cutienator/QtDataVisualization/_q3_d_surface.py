@@ -78,9 +78,10 @@ class Q3DSurface(QAbstract3DGraph):
     it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ Q3DSurface.
   - Qt tells when it has removed the C++ Q3DSurface. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
@@ -494,8 +495,7 @@ class Q3DSurface(QAbstract3DGraph):
     )
 
   @overload(QValue3DAxis)
-  @overload(NoneType)
-  def addAxis(self, axis: Optional[QValue3DAxis]) -> None:
+  def addAxis(self, axis: QValue3DAxis) -> None:
     """
     Calls Qt's 'void Q3DSurface::addAxis(QValue3DAxis *axis)'.
 
@@ -504,9 +504,8 @@ class Q3DSurface(QAbstract3DGraph):
     Parameters
     ----------
 
-    axis : Optional[QValue3DAxis]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    axis : QValue3DAxis
+      Passed on as the address of its C++ object.
     """
     #  void Q3DSurface::addAxis(QValue3DAxis *axis)
     self.uglySide.call(

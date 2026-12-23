@@ -5,8 +5,8 @@ Q3DSurfaceWidgetItem binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphsWidgets/q3dsurfacewidgetitem.h, Qt 6.12.0. Changes made here are
-#  lost, save '_needWidget', 'setAxisX', 'setAxisY', 'setAxisZ', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save 'renderSliceToImage', written by hand on 2026-12-23, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -337,7 +337,6 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DSurfaceWidgetItem::setAxisX(QValue3DAxis *axis)
-    self._needWidget('setAxisX')
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem8setAxisXEP12QValue3DAxis',
         self._addressOf(axis),
@@ -359,7 +358,6 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DSurfaceWidgetItem::setAxisY(QValue3DAxis *axis)
-    self._needWidget('setAxisY')
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem8setAxisYEP12QValue3DAxis',
         self._addressOf(axis),
@@ -381,7 +379,6 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
       object.
     """
     #  void Q3DSurfaceWidgetItem::setAxisZ(QValue3DAxis *axis)
-    self._needWidget('setAxisZ')
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem8setAxisZEP12QValue3DAxis',
         self._addressOf(axis),
@@ -457,24 +454,6 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def _needWidget(self, name: str) -> None:
-    """
-    Looks whether the graph is in a widget: what draws it is made there, and
-    Qt reads through nothing where a function wants it sooner. Written by
-    hand on 2026-12-23 (the ledger's P246).
-
-    Raises
-    ------
-
-    RuntimeError
-      It is in none yet.
-    """
-    if self.widget() is None:
-      infoSpec = """'%s' needs the widget the graph is shown in: call
-      'setWidget' of this %s first."""
-      info = infoSpec % (name, type(self).__name__)
-      raise RuntimeError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -586,9 +565,22 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
 
     sliceType : QtGraphs3D.SliceCaptureType
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      The graph has not drawn its series as they are now. Or there is no
+      graph yet: see 'setWidget'.
     """
     #  void Q3DSurfaceWidgetItem::renderSliceToImage(int index, int
     #      requestedIndex, QtGraphs3D::SliceCaptureType sliceType)
+    if not self.uglySide.call(
+        'ritual_cute_surface_slice_is_there',
+        index, requestedIndex, sliceType.value):
+      info = """the graph has not drawn what is in its series yet, so there
+      is no slice of it: it does as its widget is on the screen"""
+      raise RuntimeError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem18renderSliceToImageEiiN10QtGraphs3'
         'D16SliceCaptureTypeE',

@@ -1264,6 +1264,7 @@ class QGraphicsTextItem(QGraphicsObject):
       object.
     """
     #  void QGraphicsTextItem::focusOutEvent(QFocusEvent *event)
+    self._needEvent(event)
     ritual = 'ritual_ZN17QGraphicsTextItem13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = (

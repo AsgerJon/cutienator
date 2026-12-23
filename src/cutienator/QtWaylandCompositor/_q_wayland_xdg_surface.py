@@ -5,7 +5,8 @@ QWaylandXdgSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandxdgshell.h, Qt 6.12.0. Changes made here are
-#  lost, save 'data', written by hand on 2026-12-07 and kept by hand; see
+#  lost, save 'data', written by hand on 2026-12-07, and '__init__',
+#  'initialize', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -78,9 +79,10 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     'QWaylandXdgSurface(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandXdgSurface.
   - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
     QObject, which reads as a sequence of Python and holds the surface
@@ -137,9 +139,7 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(int, QObject)
   @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+  def appendFunction(list: int, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void
     QWaylandXdgSurface::appendFunction(QQmlListProperty<QObject> *list,
@@ -151,10 +151,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -166,13 +165,12 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface14appendFunctionEP16QQmlListPropertyI'
         '7QObjectEPS1_',
-        list, CuteMixin._addressOf(object),
+        CuteMixin._anAddress(list, True), CuteMixin._addressOf(object),
     )
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def countFunction(list: Optional[int]) -> int:
+  def countFunction(list: int) -> int:
     """
     Calls Qt's 'qsizetype
     QWaylandXdgSurface::countFunction(QQmlListProperty<QObject> *list)'.
@@ -183,10 +181,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  qsizetype QWaylandXdgSurface::countFunction(QQmlListProperty<QObject>
     #      *list)
@@ -194,13 +191,12 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface13countFunctionEP16QQmlListPropertyI7'
         'QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   @staticmethod
   @overload(int, int)
-  @overload(NoneType, int)
-  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+  def atFunction(list: int, index: int) -> Optional[QObject]:
     """
     Calls Qt's 'QObject
     *QWaylandXdgSurface::atFunction(QQmlListProperty<QObject> *list,
@@ -211,10 +207,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     index : int
       Passed on as it is.
@@ -232,15 +227,14 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface10atFunctionEP16QQmlListPropertyI7QOb'
         'jectEx',
-        list, index,
+        CuteMixin._anAddress(list, True), index,
     )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def clearFunction(list: Optional[int]) -> None:
+  def clearFunction(list: int) -> None:
     """
     Calls Qt's 'void
     QWaylandXdgSurface::clearFunction(QQmlListProperty<QObject> *list)'.
@@ -251,10 +245,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  void QWaylandXdgSurface::clearFunction(QQmlListProperty<QObject>
     #      *list)
@@ -262,7 +255,7 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface13clearFunctionEP16QQmlListPropertyI7'
         'QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   @staticmethod
@@ -336,7 +329,7 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface12fromResourceEP11wl_resource',
-        resource,
+        CuteMixin._anAddress(resource),
     )
     return QWaylandXdgSurface._cuteAt(address)
 
@@ -567,13 +560,10 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QWaylandXdgShell, QWaylandSurface, QWaylandResource)
-  @overload(QWaylandXdgShell, NoneType, QWaylandResource)
-  @overload(NoneType, QWaylandSurface, QWaylandResource)
-  @overload(NoneType, NoneType, QWaylandResource)
   def __init__(
       self,
-      xdgShell: Optional[QWaylandXdgShell],
-      surface: Optional[QWaylandSurface],
+      xdgShell: QWaylandXdgShell,
+      surface: QWaylandSurface,
       resource: QWaylandResource,
   ) -> None:
     """
@@ -588,13 +578,11 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    xdgShell : Optional[QWaylandXdgShell]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    xdgShell : QWaylandXdgShell
+      Passed on as the address of its C++ object.
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     resource : QWaylandResource
       Passed on as a value: Qt reads the C++ QWaylandResource, which stays
@@ -602,6 +590,7 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandXdgSurface::QWaylandXdgSurface(QWaylandXdgShell *xdgShell,
     #      QWaylandSurface *surface, const QWaylandResource &resource)
+    resource._needResource()
     self._noteCreation(QWaylandXdgSurface, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurfaceC1EP16QWaylandXdgShellP15QWaylandSurf'
@@ -631,13 +620,10 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandXdgShell, QWaylandSurface, QWaylandResource)
-  @overload(QWaylandXdgShell, NoneType, QWaylandResource)
-  @overload(NoneType, QWaylandSurface, QWaylandResource)
-  @overload(NoneType, NoneType, QWaylandResource)
   def initialize(
       self,
-      xdgShell: Optional[QWaylandXdgShell],
-      surface: Optional[QWaylandSurface],
+      xdgShell: QWaylandXdgShell,
+      surface: QWaylandSurface,
       resource: QWaylandResource,
   ) -> None:
     """
@@ -649,13 +635,11 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    xdgShell : Optional[QWaylandXdgShell]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    xdgShell : QWaylandXdgShell
+      Passed on as the address of its C++ object.
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     resource : QWaylandResource
       Passed on as a value: Qt reads the C++ QWaylandResource, which stays
@@ -663,6 +647,7 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     """
     #  void QWaylandXdgSurface::initialize(QWaylandXdgShell *xdgShell,
     #      QWaylandSurface *surface, const QWaylandResource &resource)
+    resource._needResource()
     self.uglySide.call(
         'ritual_ZN18QWaylandXdgSurface10initializeEP16QWaylandXdgShellP15QW'
         'aylandSurfaceRK16QWaylandResource',

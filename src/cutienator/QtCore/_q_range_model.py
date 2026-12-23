@@ -7,7 +7,10 @@ QRangeModel binding of the Qt C++
 #  QtCore/qrangemodel.h, Qt 6.12.0. Changes made here are lost, save 'data',
 #  'match', 'setSortRole', 'sortRoleChanged', written by hand on 2026-12-07,
 #  and '__init__', '_getRangeRituals', '_rangeRitual' and '_variantRange',
-#  written by hand on 2026-12-14, and kept by hand; see
+#  written by hand on 2026-12-14, and 'insertRow', 'insertColumn', written by
+#  hand on 2026-12-23, and '_ownIndex', 'data', 'itemData', 'setData',
+#  'setItemData', 'clearItemData', 'multiData', 'match', 'flags', 'mimeData',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -443,7 +446,7 @@ class QRangeModel(QAbstractItemModel):
     ritual = 'ritual_ZNK11QRangeModel5flagsERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QRangeModel5flagsERK11QModelIndex'
-    return Qt.ItemFlags(self.uglySide.call(ritual, self._valueOf(index)))
+    return Qt.ItemFlags(self.uglySide.call(ritual, self._ownIndex(index)))
 
   @overload(int, Qt.Orientation)
   @overload(int, Qt.Orientation, int)
@@ -523,7 +526,7 @@ class QRangeModel(QAbstractItemModel):
     ritual = 'ritual_ZNK11QRangeModel4dataERK11QModelIndexi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QRangeModel4dataERK11QModelIndexi'
-    address = self.uglySide.call(ritual, self._valueOf(index), role.value)
+    address = self.uglySide.call(ritual, self._ownIndex(index), role.value)
     from . import QVariant
     return QVariant._cuteOwning(address)
 
@@ -556,7 +559,7 @@ class QRangeModel(QAbstractItemModel):
     ritual = 'ritual_ZNK11QRangeModel4dataERK11QModelIndexi'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QRangeModel4dataERK11QModelIndexi'
-    address = self.uglySide.call(ritual, self._valueOf(index), role)
+    address = self.uglySide.call(ritual, self._ownIndex(index), role)
     from . import QVariant
     return QVariant._cuteOwning(address)
 
@@ -586,7 +589,7 @@ class QRangeModel(QAbstractItemModel):
     ritual = 'ritual_ZNK11QRangeModel8itemDataERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QRangeModel8itemDataERK11QModelIndex'
-    address = self.uglySide.call(ritual, self._valueOf(index))
+    address = self.uglySide.call(ritual, self._ownIndex(index))
     from . import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -687,10 +690,9 @@ class QRangeModel(QAbstractItemModel):
     return QModelIndex._cuteOwning(address)
 
   @overload(QMimeData, Qt.DropAction, int, int, QModelIndex)
-  @overload(NoneType, Qt.DropAction, int, int, QModelIndex)
   def canDropMimeData(
       self,
-      data: Optional[QMimeData],
+      data: QMimeData,
       action: Qt.DropAction,
       row: int,
       column: int,
@@ -706,9 +708,8 @@ class QRangeModel(QAbstractItemModel):
     Parameters
     ----------
 
-    data : Optional[QMimeData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    data : QMimeData
+      Passed on as the address of its C++ object.
 
     action : Qt.DropAction
       Passed on as its number.
@@ -766,6 +767,8 @@ class QRangeModel(QAbstractItemModel):
     ritual = 'ritual_ZNK11QRangeModel8mimeDataERK5QListI11QModelIndexE'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK11QRangeModel8mimeDataERK5QListI11QModelIndexE'
+    for index in indexes:
+      self._ownIndex(index)
     address = self.uglySide.call(ritual, self._valueOf(indexes))
     from . import QMimeData
     return QMimeData._cuteAt(address)
@@ -844,7 +847,7 @@ class QRangeModel(QAbstractItemModel):
           'FlagsIN2Qt9MatchFlagEE')
     address = self.uglySide.call(
         ritual,
-        self._valueOf(start), role.value, self._valueOf(value), hits,
+        self._ownIndex(start), role.value, self._valueOf(value), hits,
         flags.value,
     )
     from . import QModelIndex
@@ -904,7 +907,7 @@ class QRangeModel(QAbstractItemModel):
           'FlagsIN2Qt9MatchFlagEE')
     address = self.uglySide.call(
         ritual,
-        self._valueOf(start), role, self._valueOf(value), hits, flags.value,
+        self._ownIndex(start), role, self._valueOf(value), hits, flags.value,
     )
     from . import QModelIndex
     return QList[QModelIndex]._cuteOwning(address)
@@ -1103,7 +1106,7 @@ class QRangeModel(QAbstractItemModel):
       ritual = (
           'ritual_own_ZN11QRangeModel7setDataERK11QModelIndexRK8QVarianti')
     return self.uglySide.call(
-        ritual, self._valueOf(index), self._valueOf(data), role,
+        ritual, self._ownIndex(index), self._valueOf(data), role,
     )
 
   @overload(QModelIndex, QMap[int, QVariant])
@@ -1140,7 +1143,7 @@ class QRangeModel(QAbstractItemModel):
           'ritual_own_ZN11QRangeModel11setItemDataERK11QModelIndexRK4QMapIi'
           '8QVariantE')
     return self.uglySide.call(
-        ritual, self._valueOf(index), self._valueOf(data),
+        ritual, self._ownIndex(index), self._valueOf(data),
     )
 
   @overload(QHash[int, QByteArray])
@@ -1493,6 +1496,24 @@ class QRangeModel(QAbstractItemModel):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _ownIndex(self, index: QModelIndex) -> int:
+    """
+    Gives what a ritual takes in the place of an index Qt reads the range
+    by. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is one of another model, whose rows say nothing of this range.
+    """
+    address = self._valueOf(index)
+    if not self.uglySide.call('ritual_cute_range_has_index', address):
+      info = """This index is one of another model: ask the QRangeModel for
+      one, by 'index'."""
+      raise ValueError(' '.join(info.split()))
+    return address
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1527,7 +1548,7 @@ class QRangeModel(QAbstractItemModel):
     ritual = 'ritual_ZN11QRangeModel13clearItemDataERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QRangeModel13clearItemDataERK11QModelIndex'
-    return self.uglySide.call(ritual, self._valueOf(index))
+    return self.uglySide.call(ritual, self._ownIndex(index))
 
   @overload(int, int)
   @overload(int, int, QModelIndex)
@@ -1649,6 +1670,60 @@ class QRangeModel(QAbstractItemModel):
         self._valueOf(sourceParent), sourceColumn, count,
         self._valueOf(destParent), destColumn,
     )
+
+  @overload(int)
+  @overload(int, QModelIndex)
+  def insertRow(
+      self,
+      row: int,
+      parent: Optional[QModelIndex] = None,
+  ) -> bool:
+    """
+    As Qt's 'bool QAbstractItemModel::insertRow(int row, const QModelIndex
+    &parent)', by 'insertRows', which looks at the place first. Written by
+    hand on 2026-12-23 (the ledger's P247).
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#insertRow
+
+    Parameters
+    ----------
+
+    row : int
+      Where the new one is put.
+
+    parent : Optional[QModelIndex]
+      Where it is put in. May be left out, as in Qt: it is then the top.
+    """
+    if parent is None:
+      return self.insertRows(row, 1)
+    return self.insertRows(row, 1, parent)
+
+  @overload(int)
+  @overload(int, QModelIndex)
+  def insertColumn(
+      self,
+      column: int,
+      parent: Optional[QModelIndex] = None,
+  ) -> bool:
+    """
+    As Qt's 'bool QAbstractItemModel::insertColumn(int column, const
+    QModelIndex &parent)', by 'insertColumns', which looks at the place
+    first. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractitemmodel.html#insertColumn
+
+    Parameters
+    ----------
+
+    column : int
+      Where the new one is put.
+
+    parent : Optional[QModelIndex]
+      Where it is put in. May be left out, as in Qt: it is then the top.
+    """
+    if parent is None:
+      return self.insertColumns(column, 1)
+    return self.insertColumns(column, 1, parent)
 
   @overload(int, int)
   @overload(int, int, QModelIndex)
@@ -1882,7 +1957,7 @@ class QRangeModel(QAbstractItemModel):
           'ritual_own_ZNK11QRangeModel9multiDataERK11QModelIndex18QModelRol'
           'eDataSpan')
     self.uglySide.call(
-        ritual, self._valueOf(index), self._valueOf(roleDataSpan),
+        ritual, self._ownIndex(index), self._valueOf(roleDataSpan),
     )
 
   @overload(int)

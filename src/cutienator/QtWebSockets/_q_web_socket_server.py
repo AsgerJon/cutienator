@@ -7,8 +7,9 @@ QWebSocketServer binding of the Qt C++
 #  QtWebSockets/qwebsocketserver.h, Qt 6.12.0. Changes made here are lost,
 #  save '_cuteVersionList', 'supportedVersions', written by hand on
 #  2026-12-07, and 'handleConnection', written by hand on 2026-12-16, and
-#  'listen', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'listen', written by hand on 2026-12-17, and '_needListening',
+#  'pauseAccepting', 'resumeAccepting', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -836,6 +837,23 @@ class QWebSocketServer(QObject):
     from . import QWebSocket
     return QWebSocket._cuteAt(address)
 
+  def _needListening(self) -> None:
+    """
+    Refuses what Qt does with the socket the server listens by, where there
+    is none; as in QTcpServer. Written by hand on 2026-12-23 (the ledger's
+    P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      The server does not listen: 'listen' comes first.
+    """
+    if not QWebSocketServer.isListening(self):
+      infoSpec = """%r does not listen, so it takes no connections to pause
+      or to go on with."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+
   def pauseAccepting(self) -> None:
     """
     Calls Qt's 'void QWebSocketServer::pauseAccepting()'.
@@ -844,6 +862,7 @@ class QWebSocketServer(QObject):
     https://doc.qt.io/qt-6/qwebsocketserver.html#pauseAccepting
     """
     #  void QWebSocketServer::pauseAccepting()
+    self._needListening()
     self.uglySide.call('ritual_ZN16QWebSocketServer14pauseAcceptingEv')
 
   def resumeAccepting(self) -> None:
@@ -854,6 +873,7 @@ class QWebSocketServer(QObject):
     https://doc.qt.io/qt-6/qwebsocketserver.html#resumeAccepting
     """
     #  void QWebSocketServer::resumeAccepting()
+    self._needListening()
     self.uglySide.call('ritual_ZN16QWebSocketServer15resumeAcceptingEv')
 
   @overload(QTcpSocket)

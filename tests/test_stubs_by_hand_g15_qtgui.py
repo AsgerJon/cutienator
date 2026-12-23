@@ -74,7 +74,7 @@ class TestStubsByHandG15QtGui(BaseTest):
     handle = self._orSkip(vulkan.vkInstance)
     self.assertIsInstance(handle, int)
     self.assertEqual(handle, 0)
-    for number in (0x1234, 2 ** 64 - 1, 1):
+    for number in (0x12340, 2 ** 64 - 1, 0x10000):
       vulkan.setVkInstance(number)
       self.assertEqual(vulkan.vkInstance(), number)
     vulkan.setVkInstance(None)

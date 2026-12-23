@@ -82,9 +82,10 @@ class QPolygon(QList[QPoint]):
     C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QPolygon back gives a copy the ritual made for
     Python, in a new cute QPolygon.
   """
@@ -642,13 +643,17 @@ class QPolygon(QList[QPoint]):
   @staticmethod
   def _checkNumbers(points: object, nPoints: int) -> None:
     """Raises ValueError where what is handed as the numbers of points, two
-    for each, has fewer. Of an address nobody can tell. By hand."""
-    if isinstance(points, int):
+    for each, has fewer, or is a number that is no address, as the 4 of
+    'QPolygon(4, 4)'. Of another address nobody can tell. By hand."""
+    if isinstance(points, int) and nPoints >= 0:
+      QPolygon._memoryHolds(
+          (points, None), 2 * nPoints, ctypes.sizeof(ctypes.c_int),
+          'QPolygon::setPoints')
       return
     count = 0
     if isinstance(points, (list, tuple)):
       count = len(points)
-    elif points is not None:
+    elif points is not None and not isinstance(points, int):
       count = memoryview(points).nbytes // ctypes.sizeof(ctypes.c_int)
     if nPoints < 0 or count < 2 * nPoints:
       infoSpec = """%d points have two numbers each, and %d were

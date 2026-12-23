@@ -4,7 +4,9 @@ Qt3DRender::QTextureImageData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qtextureimagedata.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qtextureimagedata.h, Qt 6.12.0. Changes made here are lost,
+#  save 'data', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -336,6 +338,10 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK10Qt3DRender17QTextureImageData4dataEiii',
         layer, face, mipmapLevel,
     )
+    if address is None:
+      info = """the data of this QTextureImageData has fewer bytes than its
+      width, height, depth, layers, faces, mip levels and block size make"""
+      raise ValueError(' '.join(info.split()))
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 

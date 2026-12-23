@@ -5,8 +5,8 @@ QListWidget binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qlistwidget.h, Qt 6.12.0. Changes made here are lost, save
-#  'takeItem', written by hand on 2026-12-14 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'takeItem', written by hand on 2026-12-14, and 'setModel', written by hand
+#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,6 +21,7 @@ from . import QAbstractItemView, QListView, QWidget
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from ..QtCore import QAbstractItemModel
   from ..QtCore import QEvent, QMetaObject, QMimeData, QModelIndex, QPoint
   from ..QtCore import QRect
   from ..QtGui import QDropEvent
@@ -699,6 +700,23 @@ class QListWidget(QListView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def setModel(self, model: Optional[QAbstractItemModel]) -> None:
+    """
+    Raises 'RuntimeError'. Qt has 'void QListWidget::setModel(
+    QAbstractItemModel *model)' and keeps it private: a QListWidget has a
+    model of its own that nobody changes. A 'QListView' takes any model.
+
+    Parameters
+    ----------
+
+    model : Optional[QAbstractItemModel]
+      What a 'QListView' would take.
+    """
+    infoSpec = """A %s keeps the model it was made with. A 'QListView'
+      shows a model of your own"""
+    info = infoSpec % type(self).__name__
+    raise RuntimeError(' '.join(info.split()))
 
   @overload(QItemSelectionModel)
   def setSelectionModel(

@@ -190,15 +190,12 @@ class QBoxPlotLegendMarker(QLegendMarker):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QBoxPlotSeries, QLegend)
-  @overload(QBoxPlotSeries, NoneType)
   @overload(QBoxPlotSeries, QLegend, QObject)
   @overload(QBoxPlotSeries, QLegend, NoneType)
-  @overload(QBoxPlotSeries, NoneType, QObject)
-  @overload(QBoxPlotSeries, NoneType, NoneType)
   def __init__(
       self,
       series: QBoxPlotSeries,
-      legend: Optional[QLegend],
+      legend: QLegend,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -215,9 +212,8 @@ class QBoxPlotLegendMarker(QLegendMarker):
     series : QBoxPlotSeries
       Passed on as the address of its C++ object.
 
-    legend : Optional[QLegend]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    legend : QLegend
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no

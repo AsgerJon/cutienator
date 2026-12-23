@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCanvasPainter/qcanvaspath.h, Qt 6.12.0. Changes made here are lost.
+//  QtCanvasPainter/qcanvaspath.h, Qt 6.12.0. Changes made here are lost,
+//  save 'cuteHasPoint' and the bodies of the rituals of 'positionAt' and
+//  'sliced', written by hand on 2026-12-23, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCanvasPainter/qcanvaspath.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/qpoint.h>
@@ -9,6 +12,15 @@
 #include <QtCore/qstring.h>
 #include <QtGui/qpainterpath.h>
 #include <QtCore/qmetatype.h>
+
+//  Whether a path has a point by the command of a number, which Qt takes the
+//  last number before of without looking: none does while every command so
+//  far only closes a part, or turns one (P247).
+static bool cuteHasPoint(const QCanvasPath *path, qsizetype index) {
+  QCanvasPath before;
+  before.addPath(*path, 0, qMax(index, qsizetype(0)) + 1);
+  return before.commandsDataSize() > 0;
+}
 
 //  QCanvasPath::QCanvasPath()
 extern "C" Q_DECL_EXPORT
@@ -456,6 +468,8 @@ extern "C" Q_DECL_EXPORT
 QPointF *ritual_ZNK11QCanvasPath10positionAtEx(
     const QCanvasPath *self,
     qsizetype index) {
+  if (!cuteHasPoint(self, index))
+    return new QPointF();
   return new QPointF(self->positionAt(index));
 }
 
@@ -467,6 +481,16 @@ QCanvasPath *ritual_ZNK11QCanvasPath6slicedExxRK10QTransform(
     qsizetype start,
     qsizetype count,
     const QTransform *transform) {
+  //  As 'addPath' has it for the same two numbers: what lies outside is left
+  //  out. Qt means to and reads the first command before.
+  start = qMax(start, qsizetype(0));
+  count = qMax(count, qsizetype(0));
+  if (start < self->commandsSize() && !cuteHasPoint(self, start)) {
+    //  Qt begins the slice where this command ends, which is nowhere yet.
+    auto *made = new QCanvasPath();
+    made->addPath(*self, start, count, *transform);
+    return made;
+  }
   return new QCanvasPath(self->sliced(start, count, *transform));
 }
 

@@ -15,7 +15,10 @@ QImage binding of the Qt C++
 #  'smoothScaled', written by hand on 2026-12-18, and 'fromData',
 #  '_cuteBytesFit', '_cuteXpmFits', written by hand on 2026-12-18, and
 #  'bits', 'constBits', 'scanLine', 'constScanLine', '_pixelsView',
-#  '_dropPixels', written by hand on 2026-12-22, and kept by hand; see
+#  '_dropPixels', written by hand on 2026-12-22, and '_refuseCount',
+#  'toPixelFormat', 'convertToFormat_inplace', 'convertedToColorSpace',
+#  'colorTransformed', 'convertToColorSpace', 'applyColorTransform',
+#  '__init__', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -137,9 +140,10 @@ class QImage(QPaintDevice):
   - The C++ QImage is created at the first use, not by 'QImage(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QImage back gives a copy the ritual made for Python,
     in a new cute QImage.
   - A QImage made over memory, as 'QImage(data, width, height, format)',
@@ -207,6 +211,24 @@ class QImage(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseCount(format: Format) -> None:
+    """
+    Refuses 'NImageFormats', which is no format but says how many there are:
+    Qt reads what it knows of the format at that place, past the last one. By
+    hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is that.
+    """
+    if format.value == QImage.Format.NImageFormats.value:
+      infoSpec = """'NImageFormats' is no format: it says how many there
+      are, and Qt would read past the last one."""
+      raise ValueError(' '.join(infoSpec.split()))
 
   @staticmethod
   @overload(QTransform, int, int)
@@ -393,8 +415,15 @@ class QImage(QPaintDevice):
 
     QPixelFormat
       A new cute QPixelFormat around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'format' is 'NImageFormats', which says how many there are.
     """
     #  QPixelFormat QImage::toPixelFormat(QImage::Format format)
+    QImage._refuseCount(format)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImage13toPixelFormatENS_6FormatE', format.value,
     )
@@ -1640,9 +1669,16 @@ class QImage(QPaintDevice):
 
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'format' is 'NImageFormats', which says how many there are.
     """
     #  QImage QImage::convertedToColorSpace(const QColorSpace &colorSpace,
     #      QImage::Format format, Qt::ImageConversionFlags flags) const
+    self._refuseCount(format)
     address = self.uglySide.call(
         'ritual_ZNKR6QImage21convertedToColorSpaceERK11QColorSpaceNS_6Forma'
         'tE6QFlagsIN2Qt19ImageConversionFlagEE',
@@ -1713,9 +1749,16 @@ class QImage(QPaintDevice):
 
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'format' is 'NImageFormats', which says how many there are.
     """
     #  QImage QImage::colorTransformed(const QColorTransform &transform,
     #      QImage::Format format, Qt::ImageConversionFlags flags) const
+    self._refuseCount(format)
     address = self.uglySide.call(
         'ritual_ZNKR6QImage16colorTransformedERK15QColorTransformNS_6Format'
         'E6QFlagsIN2Qt19ImageConversionFlagEE',
@@ -2608,10 +2651,13 @@ class QImage(QPaintDevice):
     #      format, QImageCleanupFunction cleanupFunction, void *cleanupInfo)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
     self._cuteBytesFit(data, width, height, 0, format)
-    cleanupInfo = self._memoryOf(cleanupInfo, None, True)
+    #  Qt hands an int back as it is and never reads there: any will do.
+    cleanupInfo = (cleanupInfo, None) if isinstance(
+        cleanupInfo, int) else self._memoryOf(cleanupInfo, None, True)
     self._noteCreation(QImage, lambda: self._cuteOver(
         'ritual_ZN6QImageC1EPKhiiNS_6FormatEPFvPvES3_',
-        data, width, height, format.value, cleanupFunction, cleanupInfo[0],
+        data, width, height, format.value, self._anAddress(cleanupFunction),
+        cleanupInfo[0],
     ))
     self._getUglySide()
 
@@ -2687,10 +2733,13 @@ class QImage(QPaintDevice):
     #      cleanupFunction, void *cleanupInfo)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
     self._cuteBytesFit(data, width, height, bytesPerLine, format)
-    cleanupInfo = self._memoryOf(cleanupInfo, None, True)
+    #  Qt hands an int back as it is and never reads there: any will do.
+    cleanupInfo = (cleanupInfo, None) if isinstance(
+        cleanupInfo, int) else self._memoryOf(cleanupInfo, None, True)
     self._noteCreation(QImage, lambda: self._cuteOver(
         'ritual_ZN6QImageC1EPKhiixNS_6FormatEPFvPvES3_',
-        data, width, height, bytesPerLine, format.value, cleanupFunction,
+        data, width, height, bytesPerLine, format.value,
+        self._anAddress(cleanupFunction),
         cleanupInfo[0],
     ))
     self._getUglySide()
@@ -3280,9 +3329,13 @@ class QImage(QPaintDevice):
     RuntimeError
       A QPainter is at work on this image. C++ ends the program at the
       painter's next line then.
+
+    ValueError
+      'format' is 'NImageFormats', which says how many there are.
     """
     #  void QImage::convertToColorSpace(const QColorSpace &colorSpace,
     #      QImage::Format format, Qt::ImageConversionFlags flags)
+    self._refuseCount(format)
     self._refusePainted('convertToColorSpace')
     self.uglySide.call(
         'ritual_ZN6QImage19convertToColorSpaceERK11QColorSpaceNS_6FormatE6Q'
@@ -3355,9 +3408,13 @@ class QImage(QPaintDevice):
     RuntimeError
       A QPainter is at work on this image. C++ ends the program at the
       painter's next line then.
+
+    ValueError
+      'format' is 'NImageFormats', which says how many there are.
     """
     #  void QImage::applyColorTransform(const QColorTransform &transform,
     #      QImage::Format format, Qt::ImageConversionFlags flags)
+    self._refuseCount(format)
     self._refusePainted('applyColorTransform')
     self.uglySide.call(
         'ritual_ZN6QImage19applyColorTransformERK15QColorTransformNS_6Forma'
@@ -3665,9 +3722,13 @@ class QImage(QPaintDevice):
     RuntimeError
       A QPainter is at work on this picture and the format is another one,
       in which C++ ends the program or the painter goes on in wrong colors.
+
+    ValueError
+      'format' is 'NImageFormats', which says how many there are.
     """
     #  bool QImage::convertToFormat_inplace(Format format,
     #      Qt::ImageConversionFlags flags)
+    self._refuseCount(format)
     if format is not QImage.format(self):
       self._refusePainted('convertToFormat_inplace')
     return self.uglySide.call(

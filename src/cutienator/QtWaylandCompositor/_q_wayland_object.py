@@ -75,9 +75,10 @@ class QWaylandObject(QObject):
     watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandObject.
   - Qt tells when it has removed the C++ QWaylandObject. Every call on the
     cute object, and every use of it as an argument, then raises
@@ -163,6 +164,41 @@ class QWaylandObject(QObject):
   extension_vector = Field()
 
   #  Virtual Variables
+
+  @staticmethod
+  def _needBound(given: Optional[int], id: int) -> int:
+    """
+    Gives what a ritual gave that makes a Wayland object of a client, and
+    refuses nothing: Qt goes on with what libwayland made without a look.
+    Written by hand on 2026-12-23 (the ledger's P247).
+
+    Parameters
+    ----------
+
+    given : Optional[int]
+      What the ritual gave: an address, or whether something was bound.
+
+    id : int
+      The number the object was to have.
+
+    Returns
+    -------
+
+    int
+      The same.
+
+    Raises
+    ------
+
+    ValueError
+      Nothing was made.
+    """
+    if given:
+      return given
+    infoSpec = """The client cannot have a new object of number %d: it names
+      one by it already, or it is not the next it may ask for. With 0
+      libwayland chooses the number."""
+    raise ValueError(' '.join((infoSpec % id).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,16 +402,16 @@ class QWaylandObject(QObject):
     #  QWaylandCompositorExtension *QWaylandObject::extension(const
     #      wl_interface *interface)
     address = self.uglySide.call(
-        'ritual_ZN14QWaylandObject9extensionEPK12wl_interface', interface,
+        'ritual_ZN14QWaylandObject9extensionEPK12wl_interface',
+        self._anAddress(interface),
     )
     from . import QWaylandCompositorExtension
     return QWaylandCompositorExtension._cuteAt(address)
 
   @overload(QWaylandCompositorExtension)
-  @overload(NoneType)
   def addExtension(
       self,
-      extension: Optional[QWaylandCompositorExtension],
+      extension: QWaylandCompositorExtension,
   ) -> None:
     """
     Calls Qt's 'void QWaylandObject::addExtension(QWaylandCompositorExtension
@@ -386,9 +422,8 @@ class QWaylandObject(QObject):
     Parameters
     ----------
 
-    extension : Optional[QWaylandCompositorExtension]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    extension : QWaylandCompositorExtension
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandObject::addExtension(QWaylandCompositorExtension
     #      *extension)
@@ -399,10 +434,9 @@ class QWaylandObject(QObject):
     )
 
   @overload(QWaylandCompositorExtension)
-  @overload(NoneType)
   def removeExtension(
       self,
-      extension: Optional[QWaylandCompositorExtension],
+      extension: QWaylandCompositorExtension,
   ) -> None:
     """
     Calls Qt's 'void
@@ -414,9 +448,8 @@ class QWaylandObject(QObject):
     Parameters
     ----------
 
-    extension : Optional[QWaylandCompositorExtension]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    extension : QWaylandCompositorExtension
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandObject::removeExtension(QWaylandCompositorExtension
     #      *extension)

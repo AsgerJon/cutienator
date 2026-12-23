@@ -1183,6 +1183,7 @@ class QLabel(QFrame):
       object.
     """
     #  void QLabel::focusInEvent(QFocusEvent *ev)
+    self._needEvent(ev)
     ritual = 'ritual_ZN6QLabel12focusInEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QLabel12focusInEventEP11QFocusEvent'
@@ -1204,6 +1205,7 @@ class QLabel(QFrame):
       object.
     """
     #  void QLabel::focusOutEvent(QFocusEvent *ev)
+    self._needEvent(ev)
     ritual = 'ritual_ZN6QLabel13focusOutEventEP11QFocusEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN6QLabel13focusOutEventEP11QFocusEvent'

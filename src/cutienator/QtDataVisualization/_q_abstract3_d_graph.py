@@ -1094,10 +1094,9 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstract3DInputHandler)
-  @overload(NoneType)
   def addInputHandler(
       self,
-      inputHandler: Optional[QAbstract3DInputHandler],
+      inputHandler: QAbstract3DInputHandler,
   ) -> None:
     """
     Calls Qt's 'void
@@ -1110,9 +1109,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    inputHandler : Optional[QAbstract3DInputHandler]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    inputHandler : QAbstract3DInputHandler
+      Passed on as the address of its C++ object.
     """
     #  void QAbstract3DGraph::addInputHandler(QAbstract3DInputHandler
     #      *inputHandler)
@@ -1152,8 +1150,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     )
 
   @overload(Q3DTheme)
-  @overload(NoneType)
-  def addTheme(self, theme: Optional[Q3DTheme]) -> None:
+  def addTheme(self, theme: Q3DTheme) -> None:
     """
     Calls Qt's 'void QAbstract3DGraph::addTheme(Q3DTheme *theme)'.
 
@@ -1162,9 +1159,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     Parameters
     ----------
 
-    theme : Optional[Q3DTheme]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    theme : Q3DTheme
+      Passed on as the address of its C++ object.
     """
     #  void QAbstract3DGraph::addTheme(Q3DTheme *theme)
     self.uglySide.call(

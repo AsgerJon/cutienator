@@ -16,7 +16,8 @@ QMetaObject binding of the Qt C++
 #  '__init__', '_getUglySide', written by hand on 2026-12-22, and
 #  'staticMetaObject', '_keptForGood', '__kept_for_good__', written by hand
 #  on 2026-12-22, and 'connectSlotsByName', 'staticMetaObject', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and 'SuperData.__init__', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -789,7 +790,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       self._getUglySide()
 
     @overload(int)
-    def __init__(self, g: Optional[int]) -> None:
+    def __init__(self, g: int) -> None:
       """
       Notes what was given, for Qt's
       'QMetaObject::SuperData::SuperData(Getter g)', which is called at the
@@ -801,12 +802,12 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
       Parameters
       ----------
 
-      g : Optional[int]
+      g : int
         The address of a 'const QMetaObject *(*)()', which no cute class
-        stands for, as a number: an int, passed on as it is. None is passed
-        on as no address.
+        stands for, as a number: an int, passed on as it is.
       """
-      #  QMetaObject::SuperData::SuperData(Getter g)
+      #  QMetaObject::SuperData::SuperData(Getter g), which calls it
+      g = self._anAddress(g, True)
       self._noteCreation(QMetaObject.SuperData, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QMetaObject9SuperDataC1EPFPKS_vE', g,
       ))

@@ -169,7 +169,8 @@ class QPropertyObserver(QPropertyObserverBase):
       it is. None is passed on as no address.
     """
     #  QPropertyObserver::QPropertyObserver(ChangeHandler changeHandler)
-    self.__change_handler__ = changeHandler or None
+    changeHandler = self._anAddress(changeHandler)
+    self.__change_handler__ = changeHandler
     self._noteCreation(QPropertyObserver, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QPropertyObserverC1EPFvPS_P20QUntypedPropertyDataE',

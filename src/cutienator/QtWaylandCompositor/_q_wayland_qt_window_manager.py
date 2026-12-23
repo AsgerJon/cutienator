@@ -69,9 +69,10 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
     that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandQtWindowManager.
   """
 
@@ -340,8 +341,7 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandClient)
-  @overload(NoneType)
-  def sendQuitMessage(self, client: Optional[QWaylandClient]) -> None:
+  def sendQuitMessage(self, client: QWaylandClient) -> None:
     """
     Calls Qt's 'void QWaylandQtWindowManager::sendQuitMessage(QWaylandClient
     *client)'.
@@ -352,9 +352,8 @@ class QWaylandQtWindowManager(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandQtWindowManager::sendQuitMessage(QWaylandClient *client)
     self.uglySide.call(

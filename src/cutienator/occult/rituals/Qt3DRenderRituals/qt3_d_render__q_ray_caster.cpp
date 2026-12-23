@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DRender/qraycaster.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DRender/qraycaster.h, Qt 6.12.0. Changes made here are lost, save the
+//  first lines of the ritual of 'pick', which ask 'cuteCanPick', written by
+//  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DRender/qraycaster.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
@@ -7,6 +9,9 @@
 #include <cstring>
 #include <Qt3DRender/Qt3DRender>
 #include <QtGui/QVector3D>
+
+//  See qt3_d_render__q_abstract_ray_caster.cpp.
+bool cuteCanPick(Qt3DRender::QAbstractRayCaster *caster);
 
 //  A Qt3DRender::QRayCaster that Python can take functions over in. Every Qt3DRender::QRayCaster
 //  Python makes is one. Each function below asks the Python
@@ -342,6 +347,12 @@ Qt3DRender::QAbstractRayCaster::Hits *ritual_ZN10Qt3DRender10QRayCaster4pickERK9
     const QVector3D *origin,
     const QVector3D *direction,
     float length) {
+  if (!cuteCanPick(self)) {
+    self->setOrigin(*origin);
+    self->setDirection(*direction);
+    self->setLength(length);
+    return new Qt3DRender::QAbstractRayCaster::Hits();
+  }
   return new Qt3DRender::QAbstractRayCaster::Hits(
       self->pick(
           *origin,

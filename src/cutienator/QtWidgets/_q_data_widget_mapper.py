@@ -4,7 +4,9 @@ QDataWidgetMapper binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qdatawidgetmapper.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qdatawidgetmapper.h, Qt 6.12.0. Changes made here are lost, save
+#  'setRootIndex', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -470,8 +472,22 @@ class QDataWidgetMapper(QObject):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  void QDataWidgetMapper::setRootIndex(const QModelIndex &index)
+    if index.isValid() and self.uglySide.call(
+        'ritual_ZNK17QDataWidgetMapper5modelEv') != index.uglySide.call(
+            'ritual_ZNK11QModelIndex5modelEv'):
+      #  By hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """The root is a row of 'model()', which this %s asks for
+      its children, and an index of another model was given: ask 'model()'
+      for one."""
+      raise ValueError(' '.join((infoSpec % type(self).__name__).split()))
     self.uglySide.call(
         'ritual_ZN17QDataWidgetMapper12setRootIndexERK11QModelIndex',
         self._valueOf(index),

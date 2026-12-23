@@ -6,7 +6,9 @@ QAbstractProxyModel binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractproxymodel.h, Qt 6.12.0. Changes made here are lost, save
 #  'bindableSourceModel', 'sourceModelChanged', written by hand on
-#  2026-12-04 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-04, and '_rowsGo', written by hand on 2026-12-23, and
+#  'blockSignals', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +16,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, Signal, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, ViewUgly
 from . import Qt, QAbstractItemModel, QHash, QList, QMap, QObject
 from . import QStringList
 
@@ -82,9 +84,10 @@ class QAbstractProxyModel(QAbstractItemModel):
     'QAbstractProxyModel(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QAbstractProxyModel.
   - Qt tells when it has removed the C++ QAbstractProxyModel. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -233,6 +236,38 @@ class QAbstractProxyModel(QAbstractItemModel):
     )
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(bool)
+  def blockSignals(self, b: bool) -> bool:
+    """
+    As 'QAbstractItemModel.blockSignals'. A proxy changes its rows by itself,
+    as its filter or its source changes: while nobody hears it, it is taken
+    to do so all the time. Written by hand on 2026-12-23 (the ledger's P248).
+
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#blockSignals
+
+    Parameters
+    ----------
+
+    b : bool
+      Passed on as it is.
+    """
+    if b:
+      ViewUgly.learnCounts()
+      Rituals.callFrom(
+          'QtCore', 'ritual_cute_rows_close', self.uglySide.getAddress())
+    return super().blockSignals(b)
+
+  def _rowsGo(self) -> None:
+    """
+    As 'QAbstractItemModel._rowsGo', for the model this one shows as well:
+    Qt takes the rows out there. Written by hand on 2026-12-23 (the ledger's
+    P248).
+    """
+    super()._rowsGo()
+    source = QAbstractProxyModel.sourceModel(self)
+    if source is not None:
+      source._rowsGo()
 
   def sourceModel(self) -> Optional[QAbstractItemModel]:
     """
@@ -752,10 +787,9 @@ class QAbstractProxyModel(QAbstractItemModel):
     return QMimeData._cuteAt(address)
 
   @overload(QMimeData, Qt.DropAction, int, int, QModelIndex)
-  @overload(NoneType, Qt.DropAction, int, int, QModelIndex)
   def canDropMimeData(
       self,
-      data: Optional[QMimeData],
+      data: QMimeData,
       action: Qt.DropAction,
       row: int,
       column: int,
@@ -772,9 +806,8 @@ class QAbstractProxyModel(QAbstractItemModel):
     Parameters
     ----------
 
-    data : Optional[QMimeData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    data : QMimeData
+      Passed on as the address of its C++ object.
 
     action : Qt.DropAction
       Passed on as its number.

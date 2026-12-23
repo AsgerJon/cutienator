@@ -6,7 +6,8 @@ QSignalBlocker binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qobject.h, Qt 6.12.0. Changes made here are lost, save '__init__',
 #  written by hand on 2026-12-19, and '__enter__', '__exit__', written by
-#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-22, and '__init__', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, ViewUgly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Optional
@@ -168,6 +169,8 @@ class QSignalBlocker(CuteMixin, metaclass=MetaCute):
       as it lives itself; the program may let go of it.
     """
     #  QSignalBlocker::QSignalBlocker(QObject *o)
+    #  Rows may go in silence now: by hand on 2026-12-23 (the ledger's P248).
+    ViewUgly.learnCounts()
     self._noteCreation(QSignalBlocker, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QSignalBlockerC1EP7QObject',
         self._madeOnAddress(o),

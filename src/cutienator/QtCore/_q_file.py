@@ -1238,7 +1238,7 @@ class QFile(QFileDevice):
     return self.uglySide.call(
         'ritual_ZN5QFile4openEP8_IO_FILE6QFlagsIN13QIODeviceBase12OpenModeF'
         'lagEES2_IN11QFileDevice14FileHandleFlagEE',
-        f, ioFlags.value, handleFlags.value,
+        self._anAddress(f), ioFlags.value, handleFlags.value,
     )
 
   @overload(int)

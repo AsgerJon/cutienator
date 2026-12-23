@@ -5,8 +5,9 @@ QWaylandIviSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandivisurface.h, Qt 6.12.0. Changes made here are
-#  lost, save 'data', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  lost, save 'data', written by hand on 2026-12-07, and '__init__',
+#  'initialize', 'createIntegration', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -77,9 +78,10 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     'QWaylandIviSurface(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandIviSurface.
   - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
     QObject, which reads as a sequence of Python and holds the surface
@@ -136,9 +138,7 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(int, QObject)
   @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+  def appendFunction(list: int, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void
     QWaylandIviSurface::appendFunction(QQmlListProperty<QObject> *list,
@@ -150,10 +150,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -165,13 +164,12 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface14appendFunctionEP16QQmlListPropertyI'
         '7QObjectEPS1_',
-        list, CuteMixin._addressOf(object),
+        CuteMixin._anAddress(list, True), CuteMixin._addressOf(object),
     )
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def countFunction(list: Optional[int]) -> int:
+  def countFunction(list: int) -> int:
     """
     Calls Qt's 'qsizetype
     QWaylandIviSurface::countFunction(QQmlListProperty<QObject> *list)'.
@@ -182,10 +180,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  qsizetype QWaylandIviSurface::countFunction(QQmlListProperty<QObject>
     #      *list)
@@ -193,13 +190,12 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface13countFunctionEP16QQmlListPropertyI7'
         'QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   @staticmethod
   @overload(int, int)
-  @overload(NoneType, int)
-  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+  def atFunction(list: int, index: int) -> Optional[QObject]:
     """
     Calls Qt's 'QObject
     *QWaylandIviSurface::atFunction(QQmlListProperty<QObject> *list,
@@ -210,10 +206,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     index : int
       Passed on as it is.
@@ -231,15 +226,14 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface10atFunctionEP16QQmlListPropertyI7QOb'
         'jectEx',
-        list, index,
+        CuteMixin._anAddress(list, True), index,
     )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def clearFunction(list: Optional[int]) -> None:
+  def clearFunction(list: int) -> None:
     """
     Calls Qt's 'void
     QWaylandIviSurface::clearFunction(QQmlListProperty<QObject> *list)'.
@@ -250,10 +244,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  void QWaylandIviSurface::clearFunction(QQmlListProperty<QObject>
     #      *list)
@@ -261,7 +254,7 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface13clearFunctionEP16QQmlListPropertyI7'
         'QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   @staticmethod
@@ -356,7 +349,7 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurface12fromResourceEP11wl_resource',
-        resource,
+        CuteMixin._anAddress(resource),
     )
     return QWaylandIviSurface._cuteAt(address)
 
@@ -494,13 +487,10 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QWaylandIviApplication, QWaylandSurface, int, QWaylandResource)
-  @overload(QWaylandIviApplication, NoneType, int, QWaylandResource)
-  @overload(NoneType, QWaylandSurface, int, QWaylandResource)
-  @overload(NoneType, NoneType, int, QWaylandResource)
   def __init__(
       self,
-      application: Optional[QWaylandIviApplication],
-      surface: Optional[QWaylandSurface],
+      application: QWaylandIviApplication,
+      surface: QWaylandSurface,
       iviId: int,
       resource: QWaylandResource,
   ) -> None:
@@ -516,13 +506,11 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    application : Optional[QWaylandIviApplication]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    application : QWaylandIviApplication
+      Passed on as the address of its C++ object.
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     iviId : int
       Passed on as it is.
@@ -534,6 +522,7 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     #  QWaylandIviSurface::QWaylandIviSurface(QWaylandIviApplication
     #      *application, QWaylandSurface *surface, uint iviId, const
     #      QWaylandResource &resource)
+    resource._needResource()
     self._noteCreation(QWaylandIviSurface, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandIviSurfaceC1EP22QWaylandIviApplicationP15QWayla'
@@ -563,13 +552,10 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandIviApplication, QWaylandSurface, int, QWaylandResource)
-  @overload(QWaylandIviApplication, NoneType, int, QWaylandResource)
-  @overload(NoneType, QWaylandSurface, int, QWaylandResource)
-  @overload(NoneType, NoneType, int, QWaylandResource)
   def initialize(
       self,
-      iviApplication: Optional[QWaylandIviApplication],
-      surface: Optional[QWaylandSurface],
+      iviApplication: QWaylandIviApplication,
+      surface: QWaylandSurface,
       iviId: int,
       resource: QWaylandResource,
   ) -> None:
@@ -583,13 +569,11 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    iviApplication : Optional[QWaylandIviApplication]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    iviApplication : QWaylandIviApplication
+      Passed on as the address of its C++ object.
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     iviId : int
       Passed on as it is.
@@ -601,6 +585,7 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     #  void QWaylandIviSurface::initialize(QWaylandIviApplication
     #      *iviApplication, QWaylandSurface *surface, uint iviId, const
     #      QWaylandResource &resource)
+    resource._needResource()
     self.uglySide.call(
         'ritual_ZN18QWaylandIviSurface10initializeEP22QWaylandIviApplicatio'
         'nP15QWaylandSurfacejRK16QWaylandResource',
@@ -629,10 +614,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QWaylandQuickShellSurfaceItem)
-  @overload(NoneType)
   def createIntegration(
       self,
-      item: Optional[QWaylandQuickShellSurfaceItem],
+      item: QWaylandQuickShellSurfaceItem,
   ) -> Optional[QWaylandQuickShellIntegration]:
     """
     Calls Qt's 'QWaylandQuickShellIntegration
@@ -645,9 +629,8 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    item : Optional[QWaylandQuickShellSurfaceItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    item : QWaylandQuickShellSurfaceItem
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -655,9 +638,19 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     Optional[QWaylandQuickShellIntegration]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    ValueError
+      'item' has another shell surface, or none: Qt takes it from there.
     """
     #  QWaylandQuickShellIntegration *QWaylandIviSurface::createIntegration(
     #      QWaylandQuickShellSurfaceItem *item)
+    if not isinstance(item.shellSurface(), QWaylandIviSurface):
+      info = """The item has no shell surface of this class: Qt calls this
+        itself, when 'setShellSurface' gives it one"""
+      raise ValueError(' '.join(info.split()))
     ritual = (
         'ritual_ZN18QWaylandIviSurface17createIntegrationEP29QWaylandQuickS'
         'hellSurfaceItem')

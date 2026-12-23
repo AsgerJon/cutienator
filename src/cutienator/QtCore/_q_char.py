@@ -8,8 +8,9 @@ QChar binding of the Qt C++
 #  2026-12-06, and '__init__', its forms taking a letter, a number, a special
 #  character and a QLatin1Char, '_isOneLetter', '__cast_as__' and '__doc__',
 #  written by hand on 2026-12-16, and '_oneAt', written by hand on
-#  2026-12-17, and 'fromLatin1', written by hand on 2026-12-22, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'fromLatin1', written by hand on 2026-12-22, and
+#  '_roomAt', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -2494,7 +2495,7 @@ class QChar(CuteMixin, metaclass=MetaCute):
       it meets a zero. A text is handed over as a str.
     """
     if letter is None:
-      if count <= 0:
+      if count == 0:
         return None
     elif count in (0, 1) or not letter.uglySide.isOwned():
       return letter._valueOf(letter)
@@ -2502,6 +2503,25 @@ class QChar(CuteMixin, metaclass=MetaCute):
     which says by itself how many there are."""
     given = 'One QChar is given' if letter is not None else 'None is given'
     raise ValueError(' '.join((infoSpec % (given, count)).split()))
+
+  @staticmethod
+  def _roomAt(letter: QChar, count: int) -> int:
+    """
+    Gives the address of a letter for a function of Qt that writes as many
+    letters from there on. See '_oneAt', which is for reading. Written by
+    hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      The program made the letter, which is one, and there are more.
+    """
+    if count > 1 and letter.uglySide.isOwned():
+      infoSpec = """There is room for one letter in a QChar, and none for
+      %d: 'QString.data' gives a place in the letters of a text."""
+      raise ValueError(' '.join((infoSpec % count).split()))
+    return letter._valueOf(letter)
 
   @staticmethod
   @overload(int)

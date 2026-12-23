@@ -5,8 +5,9 @@ QWaylandQuickOutput binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandquickoutput.h, Qt 6.12.0. Changes made here
-#  are lost, save 'data', written by hand on 2026-12-07 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  are lost, save 'data', written by hand on 2026-12-07, and 'initialize',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -81,9 +82,10 @@ class QWaylandQuickOutput(QWaylandOutput):
     'QWaylandQuickOutput(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandQuickOutput.
   - Qt tells when it has removed the C++ QWaylandQuickOutput. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -143,9 +145,7 @@ class QWaylandQuickOutput(QWaylandOutput):
   @staticmethod
   @overload(int, QObject)
   @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+  def appendFunction(list: int, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void
     QWaylandQuickOutput::appendFunction(QQmlListProperty<QObject> *list,
@@ -157,10 +157,9 @@ class QWaylandQuickOutput(QWaylandOutput):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -172,13 +171,12 @@ class QWaylandQuickOutput(QWaylandOutput):
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutput14appendFunctionEP16QQmlListProperty'
         'I7QObjectEPS1_',
-        list, CuteMixin._addressOf(object),
+        CuteMixin._anAddress(list, True), CuteMixin._addressOf(object),
     )
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def countFunction(list: Optional[int]) -> int:
+  def countFunction(list: int) -> int:
     """
     Calls Qt's 'qsizetype
     QWaylandQuickOutput::countFunction(QQmlListProperty<QObject> *list)'.
@@ -189,10 +187,9 @@ class QWaylandQuickOutput(QWaylandOutput):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  qsizetype QWaylandQuickOutput::countFunction(QQmlListProperty<QObject>
     #      *list)
@@ -200,13 +197,12 @@ class QWaylandQuickOutput(QWaylandOutput):
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutput13countFunctionEP16QQmlListPropertyI'
         '7QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   @staticmethod
   @overload(int, int)
-  @overload(NoneType, int)
-  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+  def atFunction(list: int, index: int) -> Optional[QObject]:
     """
     Calls Qt's 'QObject
     *QWaylandQuickOutput::atFunction(QQmlListProperty<QObject> *list,
@@ -218,10 +214,9 @@ class QWaylandQuickOutput(QWaylandOutput):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     index : int
       Passed on as it is.
@@ -239,14 +234,13 @@ class QWaylandQuickOutput(QWaylandOutput):
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutput10atFunctionEP16QQmlListPropertyI7QO'
         'bjectEx',
-        list, index,
+        CuteMixin._anAddress(list, True), index,
     )
     return QObject._cuteAt(address)
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def clearFunction(list: Optional[int]) -> None:
+  def clearFunction(list: int) -> None:
     """
     Calls Qt's 'void
     QWaylandQuickOutput::clearFunction(QQmlListProperty<QObject> *list)'.
@@ -257,10 +251,9 @@ class QWaylandQuickOutput(QWaylandOutput):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  void QWaylandQuickOutput::clearFunction(QQmlListProperty<QObject>
     #      *list)
@@ -268,7 +261,7 @@ class QWaylandQuickOutput(QWaylandOutput):
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutput13clearFunctionEP16QQmlListPropertyI'
         '7QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,11 +378,9 @@ class QWaylandQuickOutput(QWaylandOutput):
 
   @overload(QWaylandCompositor, QWindow)
   @overload(QWaylandCompositor, NoneType)
-  @overload(NoneType, QWindow)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      compositor: Optional[QWaylandCompositor],
+      compositor: QWaylandCompositor,
       window: Optional[QWindow],
   ) -> None:
     """
@@ -403,9 +394,8 @@ class QWaylandQuickOutput(QWaylandOutput):
     Parameters
     ----------
 
-    compositor : Optional[QWaylandCompositor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    compositor : QWaylandCompositor
+      Passed on as the address of its C++ object.
 
     window : Optional[QWindow]
       Passed on as the address of its C++ object. None is passed on as no
@@ -511,8 +501,18 @@ class QWaylandQuickOutput(QWaylandOutput):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandquickoutput.html#initialize
+
+    The compositor calls it as well, once it is created; an output that is
+    initialized already is left as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has no compositor, or one that is not created yet.
     """
     #  void QWaylandQuickOutput::initialize()
+    self._needCreated()
     ritual = 'ritual_ZN19QWaylandQuickOutput10initializeEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QWaylandQuickOutput10initializeEv'

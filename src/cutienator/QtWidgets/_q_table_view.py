@@ -1600,6 +1600,7 @@ class QTableView(QAbstractItemView):
       object.
     """
     #  void QTableView::paintEvent(QPaintEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN10QTableView10paintEventEP11QPaintEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN10QTableView10paintEventEP11QPaintEvent'

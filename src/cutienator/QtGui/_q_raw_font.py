@@ -6,8 +6,9 @@ QRawFont binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qrawfont.h, Qt 6.12.0. Changes made here are lost, save
 #  'glyphIndexesForChars', written by hand on 2026-12-17, and
-#  'advancesForGlyphIndexes', written by hand on 2026-12-18, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'advancesForGlyphIndexes', written by hand on 2026-12-18, and 'fromFont',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -83,9 +84,10 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QRawFont back gives a copy the ritual made for
     Python, in a new cute QRawFont.
   """
@@ -147,9 +149,17 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
 
     QRawFont
       A new cute QRawFont around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'writingSystem' is 'WritingSystemsCount', which says how many there
+      are.
     """
     #  QRawFont QRawFont::fromFont(const QFont &font,
     #      QFontDatabase::WritingSystem writingSystem)
+    QFontDatabase._refuseCount(writingSystem)
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN8QRawFont8fromFontERK5QFontN13QFontDatabase13WritingSyste'

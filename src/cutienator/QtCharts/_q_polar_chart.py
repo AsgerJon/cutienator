@@ -5,8 +5,9 @@ QPolarChart binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCharts/qpolarchart.h, Qt 6.12.0. Changes made here are lost, save
-#  'axisPolarOrientation', written by hand on 2026-12-16 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'axisPolarOrientation', written by hand on 2026-12-16, and '_watchLabels',
+#  'addAxis', 'createDefaultAxes', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -341,6 +342,50 @@ class QPolarChart(QChart):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _watchLabels(axis: Optional[QAbstractAxis]) -> None:
+    """
+    Has an axis hide its labels for as long as its range is from a number to
+    the same one, as before there is a series: Qt makes none then, and reads
+    them all the same. Written by hand on 2026-12-23 (the ledger's P247).
+    """
+    if axis is not None:
+      Rituals.callFrom(
+          'QtCharts', 'ritual_cute_polar_labels',
+          CuteMixin._valueOf(axis, 'QAbstractAxis'))
+
+  @overload(QAbstractAxis, Qt.Alignment)
+  def addAxis(self, axis: QAbstractAxis, alignment: Qt.Alignment) -> None:
+    """
+    As 'QChart.addAxis', which a polar chart has too. Written by hand on
+    2026-12-23 (the ledger's P247).
+
+    Qt's own words: https://doc.qt.io/qt-6/qchart.html#addAxis
+
+    Parameters
+    ----------
+
+    axis : QAbstractAxis
+      Passed on as the address of its C++ object.
+
+    alignment : Qt.Alignment
+      AlignTop and AlignBottom are around the chart, AlignLeft and AlignRight
+      from its middle out.
+    """
+    self._watchLabels(axis)
+    QChart.addAxis(self, axis, alignment)
+
+  def createDefaultAxes(self) -> None:
+    """
+    As 'QChart.createDefaultAxes'. Written by hand on 2026-12-23 (the
+    ledger's P247).
+
+    Qt's own words: https://doc.qt.io/qt-6/qchart.html#createDefaultAxes
+    """
+    QChart.createDefaultAxes(self)
+    for axis in QChart.axes(self):
+      self._watchLabels(axis)
+
   @overload(QAbstractAxis, PolarOrientation)
   @overload(NoneType, PolarOrientation)
   def addAxis(
@@ -366,6 +411,7 @@ class QPolarChart(QChart):
     """
     #  void QPolarChart::addAxis(QAbstractAxis *axis, PolarOrientation
     #      polarOrientation)
+    self._watchLabels(axis)
     self.uglySide.call(
         'ritual_ZN11QPolarChart7addAxisEP13QAbstractAxisNS_16PolarOrientati'
         'onE',

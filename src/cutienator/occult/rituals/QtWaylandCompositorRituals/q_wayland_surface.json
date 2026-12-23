@@ -20,6 +20,9 @@
       "address", "address", "address", "unsigned int", "int"
     ],
     "ritual_ZN15QWaylandSurfaceD1Ev": ["nothing", "address"],
+    "ritual_cute_surface_initialize": [
+      "bool", "address", "address", "address", "unsigned int", "int"
+    ],
     "ritual_ZN15QWaylandSurface10initializeEP18QWaylandCompositorP14QWaylandClientji": [
       "nothing", "address", "address", "address", "unsigned int", "int"
     ],

@@ -9,9 +9,12 @@ QScxmlTableData binding of the Qt C++
 #  'dataNames', written by hand on 2026-12-12 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
 #  '__virtual_left_out__', which held 'instructions' and 'dataNames', now
-#  among the virtual functions.
+#  among the virtual functions. So are, for the ledger's P247: '_needKnown',
+#  'string', 'evaluatorInfo', 'assignmentInfo', 'foreachInfo' and
+#  'serviceFactory', written by hand on 2026-12-23.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -183,6 +186,30 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _needKnown(self, what: str, id: int) -> None:
+    """
+    Refuses the number of something the table has not: Qt reads there without
+    a look. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      There is none of that number.
+    RuntimeError
+      It is a table of a class of C++ that does not say how many it has.
+    """
+    kinds = ('string', 'evaluator', 'assignment', 'foreach', 'factory')
+    count = self.uglySide.call('ritual_cute_table_count', kinds.index(what))
+    if count < 0:
+      infoSpec = """This table was compiled into C++, and does not say how
+      many it has of each, so it cannot be asked for the %s %d."""
+      raise RuntimeError(' '.join((infoSpec % (what, id)).split()))
+    if not 0 <= id < count:
+      infoSpec = """There is no %s %d in this table, which has %d of them,
+      counted from 0."""
+      raise ValueError(' '.join((infoSpec % (what, id, count)).split()))
+
   @overload(int)
   @AbstractCute
   def string(self, id: int) -> str:
@@ -221,6 +248,10 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    if id == -1:
+      #  Qt's 'NoString'.
+      return ''
+    self._needKnown('string', id)
     return self.uglySide.call('ritual_ZNK15QScxmlTableData6stringEi', id)
 
   @overload(int)
@@ -269,6 +300,7 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needKnown('evaluator', evaluatorId)
     address = self.uglySide.call(
         'ritual_ZNK15QScxmlTableData13evaluatorInfoEi', evaluatorId,
     )
@@ -321,6 +353,7 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needKnown('assignment', assignmentId)
     address = self.uglySide.call(
         'ritual_ZNK15QScxmlTableData14assignmentInfoEi', assignmentId,
     )
@@ -372,6 +405,7 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needKnown('foreach', foreachId)
     address = self.uglySide.call(
         'ritual_ZNK15QScxmlTableData11foreachInfoEi', foreachId,
     )
@@ -518,6 +552,7 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    self._needKnown('factory', id)
     address = self.uglySide.call(
         'ritual_ZNK15QScxmlTableData14serviceFactoryEi', id,
     )

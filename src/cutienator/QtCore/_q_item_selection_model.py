@@ -5,8 +5,9 @@ QItemSelectionModel binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qitemselectionmodel.h, Qt 6.12.0. Changes made here are lost, save
-#  'bindableModel', written by hand on 2026-12-04 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'bindableModel', written by hand on 2026-12-04, and '_refuseOther',
+#  'select', 'setCurrentIndex', written by hand on 2026-12-23, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -558,6 +559,23 @@ class QItemSelectionModel(QObject):
     from . import QItemSelection
     return QItemSelection._cuteOwning(address)
 
+  def _refuseOther(self, index: QModelIndex, function: str) -> None:
+    """
+    Refuses an index of another model where the one shown here reads what is
+    at the address inside of an index without a look, as that of a
+    QTreeWidget: the program ended there. Any other finds out itself. By hand
+    on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is one.
+    """
+    model = QItemSelectionModel.model(self)
+    if model is not None:
+      model._refuseOtherModelIndex(index, function)
+
   def model(self) -> Optional[QAbstractItemModel]:
     """
     Calls Qt's 'const QAbstractItemModel *QItemSelectionModel::model()
@@ -625,9 +643,17 @@ class QItemSelectionModel(QObject):
 
     command : SelectionFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is one of another model, and Qt made the one shown here, as
+      that of a QTreeWidget; see '_refuseOther'.
     """
     #  void QItemSelectionModel::setCurrentIndex(const QModelIndex &index,
     #      QItemSelectionModel::SelectionFlags command)
+    self._refuseOther(index, 'setCurrentIndex')
     ritual = (
         'ritual_ZN19QItemSelectionModel15setCurrentIndexERK11QModelIndex6QF'
         'lagsINS_13SelectionFlagEE')
@@ -745,9 +771,17 @@ class QItemSelectionModel(QObject):
 
     command : SelectionFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is one of another model, and Qt made the one shown here, as
+      that of a QTreeWidget; see '_refuseOther'.
     """
     #  void QItemSelectionModel::select(const QModelIndex &index,
     #      QItemSelectionModel::SelectionFlags command)
+    self._refuseOther(index, 'select')
     ritual = (
         'ritual_ZN19QItemSelectionModel6selectERK11QModelIndex6QFlagsINS_13'
         'SelectionFlagEE')

@@ -1769,6 +1769,8 @@ class QWebEngineProfile(QObject):
 
     def handed(icon: int, iconUrl: int) -> None:
       """Hands the callback copies of what Qt hands the functor."""
+      from ..QtCore import QUrl
+      from ..QtGui import QIcon
       iconAvailableCallback(
           QIcon._cuteOwning(Rituals.callFrom(
               'QtGui', 'ritual_ZN5QIconC1ERKS_', icon)),
@@ -1854,6 +1856,8 @@ class QWebEngineProfile(QObject):
 
     def handed(icon: int, firstUrl: int, secondUrl: int) -> None:
       """Hands the callback copies of what Qt hands the functor."""
+      from ..QtCore import QUrl
+      from ..QtGui import QIcon
       iconAvailableCallback(
           QIcon._cuteOwning(Rituals.callFrom(
               'QtGui', 'ritual_ZN5QIconC1ERKS_', icon)),

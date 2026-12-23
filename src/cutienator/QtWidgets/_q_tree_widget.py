@@ -7,7 +7,10 @@ QTreeWidget binding of the Qt C++
 #  QtWidgets/qtreewidget.h, Qt 6.12.0. Changes made here are lost, save
 #  'addTopLevelItems', 'insertTopLevelItems', 'takeTopLevelItem', written by
 #  hand on 2026-12-14, and 'setColumnCount', written by hand on 2026-12-18,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'setModel', written by hand on 2026-12-23, and '_rowsGo', 'clear',
+#  'takeTopLevelItem', written by hand on 2026-12-23, and 'itemFromIndex',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,13 +18,14 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, Ugly, ViewUgly
 from ..QtCore import Qt, QItemSelectionModel, QList, QStringList
 from . import QAbstractItemView, QTreeView, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
+  from ..QtCore import QAbstractItemModel
   from ..QtCore import QEvent, QMetaObject, QMimeData, QModelIndex, QPoint
   from ..QtCore import QRect
   from ..QtGui import QDropEvent
@@ -726,9 +730,16 @@ class QTreeWidget(QTreeView):
     Optional[QTreeWidgetItem]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QTreeWidgetItem *QTreeWidget::itemFromIndex(const QModelIndex &index)
     #      const
+    self._refuseOtherModelIndex(index, 'itemFromIndex')
     address = self.uglySide.call(
         'ritual_ZNK11QTreeWidget13itemFromIndexERK11QModelIndex',
         self._valueOf(index),
@@ -829,6 +840,23 @@ class QTreeWidget(QTreeView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def setModel(self, model: Optional[QAbstractItemModel]) -> None:
+    """
+    Raises 'RuntimeError'. Qt has 'void QTreeWidget::setModel(
+    QAbstractItemModel *model)' and keeps it private: a QTreeWidget has a
+    model of its own that nobody changes. A 'QTreeView' takes any model.
+
+    Parameters
+    ----------
+
+    model : Optional[QAbstractItemModel]
+      What a 'QTreeView' would take.
+    """
+    infoSpec = """A %s keeps the model it was made with. A 'QTreeView'
+      shows a model of your own"""
+    info = infoSpec % type(self).__name__
+    raise RuntimeError(' '.join(info.split()))
 
   @overload(int)
   def setColumnCount(self, columns: int) -> None:
@@ -1218,9 +1246,9 @@ class QTreeWidget(QTreeView):
       None when Qt gave back no object.
     """
     #  QTreeWidgetItem *QTreeWidget::takeTopLevelItem(int index)
-    address = self.uglySide.call(
-        'ritual_ZN11QTreeWidget16takeTopLevelItemEi', index,
-    )
+    self._rowsGo()
+    address = Ugly.call(
+        self.uglySide, 'ritual_ZN11QTreeWidget16takeTopLevelItemEi', index)
     from . import QTreeWidgetItem
     return self._takenOut(address, QTreeWidgetItem)
 
@@ -1520,6 +1548,19 @@ class QTreeWidget(QTreeView):
         self._addressOf(item),
     )
 
+  def _rowsGo(self) -> None:
+    """
+    Says that Qt takes items out of the model inside of this tree now, whose
+    signals a program may have blocked; see 'QAbstractItemModel._rowsGo'.
+    The ritual that takes them out is run by 'Ugly.call' then: a 'ViewUgly'
+    would tell the tree first that it is done. Written by hand on 2026-12-23
+    (the ledger's P248).
+    """
+    ViewUgly.learnCounts()
+    Rituals.callFrom(
+        'QtCore', 'ritual_cute_rows_go',
+        self.uglySide.call('ritual_ZNK17QAbstractItemView5modelEv'))
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QTreeWidget::clear()'.
@@ -1527,7 +1568,8 @@ class QTreeWidget(QTreeView):
     Qt's own words: https://doc.qt.io/qt-6/qtreewidget.html#clear
     """
     #  void QTreeWidget::clear()
-    self.uglySide.call('ritual_ZN11QTreeWidget5clearEv')
+    self._rowsGo()
+    Ugly.call(self.uglySide, 'ritual_ZN11QTreeWidget5clearEv')
 
   @overload(QTreeWidgetItem, int)
   @overload(NoneType, int)

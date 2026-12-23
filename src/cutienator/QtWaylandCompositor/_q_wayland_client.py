@@ -187,7 +187,7 @@ class QWaylandClient(QObject):
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandClient12fromWlClientEP18QWaylandCompositorP9wl_'
         'client',
-        CuteMixin._addressOf(compositor), wlClient,
+        CuteMixin._addressOf(compositor), CuteMixin._anAddress(wlClient),
     )
     return QWaylandClient._cuteAt(address)
 

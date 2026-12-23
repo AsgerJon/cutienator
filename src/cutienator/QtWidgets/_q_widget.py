@@ -10,7 +10,9 @@ QWidget binding of the Qt C++
 #  'setTabOrder', written by hand on 2026-12-16, and 'addAction',
 #  '_triggering', 'setTabOrder', written by hand on 2026-12-17, and
 #  '_createUglySide', written by hand on 2026-12-22, and 'setParent', written
-#  by hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-23, and 'setBackgroundRole', 'setForegroundRole',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3242,8 +3244,15 @@ class QWidget(QObject, QPaintDevice):
 
     role : QPalette.ColorRole
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'role' is 'NColorRoles', which says how many there are.
     """
     #  void QWidget::setBackgroundRole(QPalette::ColorRole a0)
+    QPalette._refuseCount(role)
     self.uglySide.call(
         'ritual_ZN7QWidget17setBackgroundRoleEN8QPalette9ColorRoleE',
         role.value,
@@ -3261,8 +3270,15 @@ class QWidget(QObject, QPaintDevice):
 
     role : QPalette.ColorRole
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      'role' is 'NColorRoles', which says how many there are.
     """
     #  void QWidget::setForegroundRole(QPalette::ColorRole a0)
+    QPalette._refuseCount(role)
     self.uglySide.call(
         'ritual_ZN7QWidget17setForegroundRoleEN8QPalette9ColorRoleE',
         role.value,
@@ -4077,6 +4093,23 @@ class QWidget(QObject, QPaintDevice):
     )
     if parent is not None:
       self.uglySide.keepCuteSide()
+
+  @overload(QObject)
+  def setParent(self, parent: QObject) -> None:
+    """
+    Refuses what is no widget. Qt has 'QObject::setParent' for those, and
+    says that a widget is not to be handed to it: 'parentWidget' reads the
+    parent as a widget, and its end ended the program. By hand on 2026-12-23
+    (the ledger's P247).
+
+    Raises
+    ------
+
+    TypeException
+      Always.
+    """
+    from worktoy.waitaminute import TypeException
+    raise TypeException('parent', parent, QWidget, NoneType)
 
   @overload(THIS, Qt.WindowFlags)
   @overload(NoneType, Qt.WindowFlags)

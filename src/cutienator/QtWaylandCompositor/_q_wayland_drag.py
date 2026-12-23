@@ -251,8 +251,7 @@ class QWaylandDrag(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandSeat)
-  @overload(NoneType)
-  def __init__(self, seat: Optional[QWaylandSeat]) -> None:
+  def __init__(self, seat: QWaylandSeat) -> None:
     """
     Calls Qt's 'QWaylandDrag::QWaylandDrag(QWaylandSeat *seat)' at once: Qt
     watches the object from then on.
@@ -262,9 +261,8 @@ class QWaylandDrag(QObject):
     Parameters
     ----------
 
-    seat : Optional[QWaylandSeat]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    seat : QWaylandSeat
+      Passed on as the address of its C++ object.
     """
     #  QWaylandDrag::QWaylandDrag(QWaylandSeat *seat)
     self._noteCreation(QWaylandDrag, lambda: Rituals.callFrom(

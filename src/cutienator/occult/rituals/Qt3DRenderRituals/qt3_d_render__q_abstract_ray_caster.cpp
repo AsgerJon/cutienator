@@ -1,11 +1,49 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DRender/qabstractraycaster.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DRender/qabstractraycaster.h, Qt 6.12.0. Changes made here are lost,
+//  save 'cuteCanPick' with 'CutePickLook', written by hand on 2026-12-23,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DRender/qabstractraycaster.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 #include <Qt3DRender/Qt3DRender>
 #include <QtCore/QList>
+#include <Qt3DCore/qaspectengine.h>
+#include <Qt3DCore/private/qnode_p.h>
+#include <Qt3DCore/private/qscene_p.h>
+#include <Qt3DRender/qrenderaspect.h>
+#include <Qt3DRender/private/qrenderaspect_p.h>
+#include <Qt3DRender/private/raycastingjob_p.h>
+
+//  Whether 'pick' of a ray caster has what it reads: a scene with an engine,
+//  which it has once an entity above it is the root of one, and a frame
+//  graph, which the engine reads a frame later. Qt reads through all of it
+//  without a look, and answers with no hits where the engine has nothing
+//  that renders.
+struct CutePickLook : Qt3DRender::Render::AbstractPickingJob {
+  static bool isReady(const Qt3DRender::Render::AbstractPickingJob *job) {
+    return job->*(&CutePickLook::m_node)
+        && job->*(&CutePickLook::m_manager)
+        && job->*(&CutePickLook::m_frameGraphRoot)
+        && job->*(&CutePickLook::m_renderSettings);
+  }
+};
+
+bool cuteCanPick(Qt3DRender::QAbstractRayCaster *caster) {
+  const Qt3DCore::QScene *const scene =
+      Qt3DCore::QNodePrivate::get(caster)->scene();
+  if (!scene || !scene->engine())
+    return false;
+  const auto aspects = scene->engine()->aspects();
+  for (Qt3DCore::QAbstractAspect *aspect : aspects) {
+    if (auto *own = qobject_cast<Qt3DRender::QRenderAspect *>(aspect)) {
+      const auto &job =
+          Qt3DRender::QRenderAspectPrivate::get(own)->m_rayCastingJob;
+      return job && CutePickLook::isReady(job.data());
+    }
+  }
+  return true;
+}
 
 //  A Qt3DRender::QAbstractRayCaster that Python can take functions over in. Every Qt3DRender::QAbstractRayCaster
 //  Python makes is one. Each function below asks the Python

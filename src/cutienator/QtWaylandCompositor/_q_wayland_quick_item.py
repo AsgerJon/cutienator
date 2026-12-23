@@ -644,6 +644,10 @@ class QWaylandQuickItem(QQuickItem):
       object.
     """
     #  void QWaylandQuickItem::setSurface(QWaylandSurface *surface)
+    if surface is not None and surface.compositor() is None:
+      info = """This QWaylandSurface has no compositor yet: 'initialize'
+        gives it one"""
+      raise RuntimeError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_ZN17QWaylandQuickItem10setSurfaceEP15QWaylandSurface',
         self._addressOf(surface),
@@ -1188,6 +1192,8 @@ class QWaylandQuickItem(QQuickItem):
     Qt's own words: https://doc.qt.io/qt-6/qwaylandquickitem.html#raise
     """
     #  void QWaylandQuickItem::raise()
+    if QWaylandQuickItem.parentItem(self) is None:
+      return  # Nothing to be above of, and Qt goes through the parent.
     self.uglySide.call('ritual_ZN17QWaylandQuickItem5raiseEv')
 
   def lower(self) -> None:
@@ -1197,6 +1203,8 @@ class QWaylandQuickItem(QQuickItem):
     Qt's own words: https://doc.qt.io/qt-6/qwaylandquickitem.html#lower
     """
     #  void QWaylandQuickItem::lower()
+    if QWaylandQuickItem.parentItem(self) is None:
+      return  # Nothing to be below of, and Qt goes through the parent.
     self.uglySide.call('ritual_ZN17QWaylandQuickItem5lowerEv')
 
   @overload(QPointF)
@@ -1227,6 +1235,8 @@ class QWaylandQuickItem(QQuickItem):
     """
     #  void QWaylandQuickItem::sendMouseMoveEvent(const QPointF &position,
     #      QWaylandSeat *seat)
+    if seat is None and QWaylandQuickItem.compositor(self) is None:
+      return  # No seat: Qt then sends nothing, but asks the compositor.
     self.uglySide.call(
         'ritual_ZN17QWaylandQuickItem18sendMouseMoveEventERK7QPointFP12QWay'
         'landSeat',
@@ -1393,13 +1403,11 @@ class QWaylandQuickItem(QQuickItem):
     )
 
   @overload(QSGNode, QQuickItem.UpdatePaintNodeData)
-  @overload(QSGNode, NoneType)
   @overload(NoneType, QQuickItem.UpdatePaintNodeData)
-  @overload(NoneType, NoneType)
   def updatePaintNode(
       self,
       oldNode: Optional[QSGNode],
-      data: Optional[QQuickItem.UpdatePaintNodeData],
+      data: QQuickItem.UpdatePaintNodeData,
   ) -> Optional[QSGNode]:
     """
     Calls Qt's 'QSGNode *QWaylandQuickItem::updatePaintNode(QSGNode *oldNode,
@@ -1415,9 +1423,8 @@ class QWaylandQuickItem(QQuickItem):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    data : Optional[QQuickItem.UpdatePaintNodeData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    data : QQuickItem.UpdatePaintNodeData
+      Passed on as the address of its C++ object.
 
     Returns
     -------

@@ -5,8 +5,8 @@ QGraphicsAnchorLayout binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsanchorlayout.h, Qt 6.12.0. Changes made here are lost,
-#  save '__init__', written by hand on 2026-12-20 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save '__init__', written by hand on 2026-12-20, and 'sizeHint', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -73,9 +73,10 @@ class QGraphicsAnchorLayout(QGraphicsLayout):
     that is at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QGraphicsAnchorLayout.
   """
 
@@ -207,9 +208,21 @@ class QGraphicsAnchorLayout(QGraphicsLayout):
 
     QSizeF
       A new cute QSizeF around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'which' is 'NSizeHints', which says how many there are.
     """
     #  QSizeF QGraphicsAnchorLayout::sizeHint(Qt::SizeHint which, const
     #      QSizeF &constraint) const
+    self._refuseCount(which)
+    if which.value == Qt.SizeHint.MinimumDescent.value:
+      #  Qt keeps three sizes for an anchor layout, and reads past them for
+      #  this one. A QGraphicsWidget answers so too.
+      from ..QtCore import QSizeF
+      return QSizeF()
     if constraint is None:
       from ..QtCore import QSizeF
       constraint = QSizeF()

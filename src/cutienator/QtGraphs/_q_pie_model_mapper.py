@@ -546,9 +546,10 @@ class QPieModelMapper(QObject):
     https://doc.qt.io/qt-6/qpiemodelmapper.html#onSliceLabelChanged
     """
     #  void QPieModelMapper::onSliceLabelChanged()
-    sender = self.sender()
+    sender = QPieModelMapper.sender(self)
     if sender is None or not sender.inherits('QPieSlice') or (
-        self.series() is None or self.model() is None):
+        QPieModelMapper.series(self) is None
+        or QPieModelMapper.model(self) is None):
       #  By hand on 2026-12-23 (the ledger's P246).
       infoSpec = """'onSliceLabelChanged' is what a slice of the series calls as it
       changes: Qt reads through the one that does, the series and the
@@ -564,9 +565,10 @@ class QPieModelMapper(QObject):
     https://doc.qt.io/qt-6/qpiemodelmapper.html#onSliceValueChanged
     """
     #  void QPieModelMapper::onSliceValueChanged()
-    sender = self.sender()
+    sender = QPieModelMapper.sender(self)
     if sender is None or not sender.inherits('QPieSlice') or (
-        self.series() is None or self.model() is None):
+        QPieModelMapper.series(self) is None
+        or QPieModelMapper.model(self) is None):
       #  By hand on 2026-12-23 (the ledger's P246).
       infoSpec = """'onSliceValueChanged' is what a slice of the series calls as it
       changes: Qt reads through the one that does, the series and the

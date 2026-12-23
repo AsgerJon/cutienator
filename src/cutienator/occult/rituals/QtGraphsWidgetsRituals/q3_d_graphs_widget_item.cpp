@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphsWidgets/q3dgraphswidgetitem.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save what the ritual of 'setWidget' does after Qt's own and
+//  'ritual_cute_widget_graph_is_there', written by hand on 2026-12-23, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphsWidgets/q3dgraphswidgetitem.h>
 #include <QtCore/qstring.h>
 #include <QtGraphs/QtGraphs>
@@ -21,6 +23,10 @@
 #include <QtCore/QSharedPointer>
 #include <QtQuick/QQuickItemGrabResult>
 #include <QtCore/QSize>
+#include <QtQuick/qquickitem.h>
+#include <QtQuickWidgets/qquickwidget.h>
+#include <QtCore/private/qobject_p.h>
+#include <QtGraphsWidgets/private/q3dgraphswidgetitem_p.h>
 
 //  Only a class built on Q3DGraphsWidgetItem may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1146,6 +1152,32 @@ void ritual_ZN19Q3DGraphsWidgetItem9setWidgetEP12QQuickWidget(
     Q3DGraphsWidgetItem *self,
     QQuickWidget *widget) {
   self->setWidget(widget);
+  //  The graph is of the item, and of the QQuickWidget as well, which
+  //  removes what it shows as it goes, or as it shows something else: Qt
+  //  went on using it, and removed it again with the item (P247).
+  auto *const own = static_cast<Q3DGraphsWidgetItemPrivate *>(
+      QObjectPrivate::get(self));
+  if (!widget)
+    return;
+  const auto *const graph = own->m_graphsItem.get();
+  if (graph && widget->rootObject())
+    QObject::connect(
+        widget->rootObject(), &QObject::destroyed, self, [own, graph] {
+          if (own->m_graphsItem.get() == graph)
+            static_cast<void>(own->m_graphsItem.release());
+        });
+  QObject::connect(widget, &QObject::destroyed, self, [own, widget] {
+    if (own->m_widget == widget)
+      own->m_widget = nullptr;
+  });
+}
+
+//  Whether an item has its graph, which every function of Qt reads through
+//  without a look; see 'WidgetGraphUgly'.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_widget_graph_is_there(Q3DGraphsWidgetItem *self) {
+  return static_cast<Q3DGraphsWidgetItemPrivate *>(
+      QObjectPrivate::get(self))->m_graphsItem != nullptr;
 }
 
 

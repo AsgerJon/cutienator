@@ -4,7 +4,12 @@ QDesignerIntegration binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDesigner/abstractintegration.h, Qt 6.12.0. Changes made here are lost.
+#  QtDesigner/abstractintegration.h, Qt 6.12.0. Changes made here are lost,
+#  save '_needForms', '_needPropertyEditor', '_needChosen', 'contextHelpId',
+#  'setResourceFileWatcherBehaviour', 'updateProperty', 'resetProperty',
+#  'addDynamicProperty', 'removeDynamicProperty', 'updateActiveFormWindow'
+#  and 'updateSelection', written by hand on 2026-12-23, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +22,7 @@ from ..QtCore import QObject
 from . import QDesignerIntegrationInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject, QVariant
   from ..QtWidgets import QWidget
@@ -82,9 +87,10 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QDesignerIntegration.
   - Qt tells when it has removed the C++ QDesignerIntegration. Every call on
     the cute object, and every use of it as an argument, then raises
@@ -140,9 +146,8 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
 
   @staticmethod
   @overload(QDesignerFormEditorInterface)
-  @overload(NoneType)
   def initializePlugins(
-      formEditor: Optional[QDesignerFormEditorInterface],
+      formEditor: QDesignerFormEditorInterface,
   ) -> None:
     """
     Calls Qt's 'void
@@ -155,9 +160,8 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     Parameters
     ----------
 
-    formEditor : Optional[QDesignerFormEditorInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    formEditor : QDesignerFormEditorInterface
+      Passed on as the address of its C++ object.
     """
     #  void QDesignerIntegration::initializePlugins(
     #      QDesignerFormEditorInterface *formEditor)
@@ -213,6 +217,72 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def _needForms(self) -> Any:
+    """
+    Gives the form the editor works on, or None, where Qt asks the manager of
+    the forms for it without a look. Written by hand on 2026-12-23 (the
+    ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      The editor has no manager of its forms, or the form no cursor.
+    """
+    manager = QDesignerIntegration.core(self).formWindowManager()
+    if manager is None:
+      infoSpec = """The editor of %r has no manager of its forms:
+      'setFormManager' gives it one."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+    form = manager.activeFormWindow()
+    if form is not None and form.cursor() is None:
+      infoSpec = """%r has no cursor, which says what is chosen in it."""
+      raise RuntimeError(' '.join((infoSpec % (form,)).split()))
+    return form
+
+  def _needPropertyEditor(self) -> Any:
+    """
+    Gives the property editor of the editor, which Qt asks for the object it
+    shows without a look. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      There is none.
+    """
+    editor = QDesignerIntegration.core(self).propertyEditor()
+    if editor is None:
+      infoSpec = """The editor of %r has no property editor:
+      'setPropertyEditor' gives it one."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
+    return editor
+
+  def _needChosen(self) -> None:
+    """
+    Sees that there is an object to change, before Qt looks for it: with no
+    form at work Qt does nothing, and with one it reads through the property
+    editor and what that shows. Written by hand on 2026-12-23 (the ledger's
+    P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      One of them is missing.
+    """
+    if self._needForms() is None:
+      return
+    editor = self._needPropertyEditor()
+    inspector = QDesignerIntegration.core(self).objectInspector()
+    if inspector is not None and not inspector.uglySide.isOurs():
+      #  That of Designer itself says what is chosen.
+      return
+    if editor.object() is None:
+      infoSpec = """The property editor of the editor of %r shows no object
+      to change."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
 
   def headerSuffix(self) -> str:
     """
@@ -344,6 +414,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
       The text Qt gave back.
     """
     #  QString QDesignerIntegration::contextHelpId() const
+    self._needPropertyEditor()
     ritual = 'ritual_ZNK20QDesignerIntegration13contextHelpIdEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QDesignerIntegration13contextHelpIdEv'
@@ -441,6 +512,13 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     """
     #  void QDesignerIntegration::setResourceFileWatcherBehaviour(
     #      ResourceFileWatcherBehaviour behaviour)
+    if QDesignerIntegration.core(self).uglySide.isOurs() and \
+        behaviour != QDesignerIntegration.resourceFileWatcherBehaviour(self):
+      #  Qt tells the resources of the editor, which Designer alone gives
+      #  one: by hand on 2026-12-23 (the ledger's P247).
+      infoSpec = """The editor of %r has no resources to watch: Qt Designer
+      alone gives them to one of its own."""
+      raise RuntimeError(' '.join((infoSpec % (self,)).split()))
     ritual = (
         'ritual_ZN20QDesignerIntegration31setResourceFileWatcherBehaviourEN'
         '29QDesignerIntegrationInterface28ResourceFileWatcherBehaviourE')
@@ -464,14 +542,11 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QDesignerFormEditorInterface)
-  @overload(NoneType)
   @overload(QDesignerFormEditorInterface, QObject)
   @overload(QDesignerFormEditorInterface, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
   def __init__(
       self,
-      core: Optional[QDesignerFormEditorInterface],
+      core: QDesignerFormEditorInterface,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -485,9 +560,8 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     Parameters
     ----------
 
-    core : Optional[QDesignerFormEditorInterface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    core : QDesignerFormEditorInterface
+      Passed on as the address of its C++ object.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -591,6 +665,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     """
     #  void QDesignerIntegration::updateProperty(const QString &name, const
     #      QVariant &value, bool enableSubPropertyHandling)
+    self._needChosen()
     ritual = (
         'ritual_ZN20QDesignerIntegration14updatePropertyERK7QStringRK8QVari'
         'antb')
@@ -623,6 +698,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     """
     #  void QDesignerIntegration::updateProperty(const QString &name, const
     #      QVariant &value)
+    self._needChosen()
     ritual = (
         'ritual_ZN20QDesignerIntegration14updatePropertyERK7QStringRK8QVari'
         'ant')
@@ -648,6 +724,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QDesignerIntegration::resetProperty(const QString &name)
+    self._needChosen()
     ritual = 'ritual_ZN20QDesignerIntegration13resetPropertyERK7QString'
     if self.uglySide.isOurs():
       ritual = (
@@ -675,6 +752,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     """
     #  void QDesignerIntegration::addDynamicProperty(const QString &name,
     #      const QVariant &value)
+    self._needChosen()
     ritual = (
         'ritual_ZN20QDesignerIntegration18addDynamicPropertyERK7QStringRK8Q'
         'Variant')
@@ -700,6 +778,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QDesignerIntegration::removeDynamicProperty(const QString &name)
+    self._needChosen()
     ritual = (
         'ritual_ZN20QDesignerIntegration21removeDynamicPropertyERK7QString')
     if self.uglySide.isOurs():
@@ -731,6 +810,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     """
     #  void QDesignerIntegration::updateActiveFormWindow(
     #      QDesignerFormWindowInterface *formWindow)
+    self._needForms()
     ritual = (
         'ritual_ZN20QDesignerIntegration22updateActiveFormWindowEP28QDesign'
         'erFormWindowInterface')
@@ -781,6 +861,7 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     https://doc.qt.io/qt-6/qdesignerintegration.html#updateSelection
     """
     #  void QDesignerIntegration::updateSelection()
+    self._needForms()
     ritual = 'ritual_ZN20QDesignerIntegration15updateSelectionEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QDesignerIntegration15updateSelectionEv'

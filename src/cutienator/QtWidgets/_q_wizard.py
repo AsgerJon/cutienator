@@ -4,7 +4,9 @@ QWizard binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qwizard.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qwizard.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseCount', 'pixmap', 'setPixmap', written by hand on 2026-12-23, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -184,6 +186,24 @@ class QWizard(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseCount(which: WizardPixmap) -> None:
+    """
+    Refuses 'NPixmaps', which is no pixmap but says how many there are: Qt
+    reads and writes at that place without a look, past the last one. By hand
+    on 2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is that.
+    """
+    if which.value == QWizard.WizardPixmap.NPixmaps.value:
+      infoSpec = """'NPixmaps' is no pixmap: it says how many there
+      are, and Qt would read past the last one."""
+      raise ValueError(' '.join(infoSpec.split()))
 
   @staticmethod
   @overload(str)
@@ -613,8 +633,15 @@ class QWizard(QDialog):
 
     QPixmap
       A new cute QPixmap around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'which' is 'NPixmaps', which says how many there are.
     """
     #  QPixmap QWizard::pixmap(WizardPixmap which) const
+    self._refuseCount(which)
     address = self.uglySide.call(
         'ritual_ZNK7QWizard6pixmapENS_12WizardPixmapE', which.value,
     )
@@ -913,8 +940,15 @@ class QWizard(QDialog):
     pixmap : QPixmap
       Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'which' is 'NPixmaps', which says how many there are.
     """
     #  void QWizard::setPixmap(WizardPixmap which, const QPixmap &pixmap)
+    self._refuseCount(which)
     self.uglySide.call(
         'ritual_ZN7QWizard9setPixmapENS_12WizardPixmapERK7QPixmap',
         which.value, self._valueOf(pixmap),

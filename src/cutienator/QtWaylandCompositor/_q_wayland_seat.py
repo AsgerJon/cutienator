@@ -4,7 +4,10 @@ QWaylandSeat binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWaylandCompositor/qwaylandseat.h, Qt 6.12.0. Changes made here are lost.
+#  QtWaylandCompositor/qwaylandseat.h, Qt 6.12.0. Changes made here are
+#  lost, save '_needDevice', 'setKeyboardFocus' and the 'send...' functions
+#  of mouse, key and touch, written by hand on 2026-12-23 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -193,7 +196,7 @@ class QWaylandSeat(QWaylandObject):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN12QWaylandSeat16fromSeatResourceEP11wl_resource',
-        resource,
+        CuteMixin._anAddress(resource),
     )
     return QWaylandSeat._cuteAt(address)
 
@@ -252,6 +255,23 @@ class QWaylandSeat(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _needDevice(self, name: str) -> None:
+    """
+    Raises RuntimeError where this seat has no 'pointer', 'keyboard' or
+    'touch', as before its compositor is created: Qt goes through it without
+    a look. Written by hand on 2026-12-23 (the ledger's P247).
+
+    Parameters
+    ----------
+
+    name : str
+      Which of the three.
+    """
+    if getattr(QWaylandSeat, name)(self) is None:
+      infoSpec = """This QWaylandSeat has no %s: it gets what its
+        capabilities name when its compositor is created"""
+      raise RuntimeError(' '.join((infoSpec % name).split()))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -485,8 +505,16 @@ class QWaylandSeat(QWaylandObject):
     surface : Optional[QWaylandSurface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      'surface' is of no client.
     """
     #  bool QWaylandSeat::setKeyboardFocus(QWaylandSurface *surface)
+    if surface is not None and QWaylandSeat.keyboard(self) is not None:
+      surface._needClient()
     return self.uglySide.call(
         'ritual_ZN12QWaylandSeat16setKeyboardFocusEP15QWaylandSurface',
         self._addressOf(surface),
@@ -505,12 +533,10 @@ class QWaylandSeat(QWaylandObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandCompositor)
-  @overload(NoneType)
   @overload(QWaylandCompositor, CapabilityFlags)
-  @overload(NoneType, CapabilityFlags)
   def __init__(
       self,
-      compositor: Optional[QWaylandCompositor],
+      compositor: QWaylandCompositor,
       capabilityFlags: CapabilityFlags = CapabilityFlags.DefaultCapabilities,
   ) -> None:
     """
@@ -523,9 +549,8 @@ class QWaylandSeat(QWaylandObject):
     Parameters
     ----------
 
-    compositor : Optional[QWaylandCompositor]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    compositor : QWaylandCompositor
+      Passed on as the address of its C++ object.
 
     capabilityFlags : CapabilityFlags
       Passed on as its number. May be left out, as in Qt: it is then
@@ -588,6 +613,7 @@ class QWaylandSeat(QWaylandObject):
       Passed on as its number.
     """
     #  void QWaylandSeat::sendMousePressEvent(Qt::MouseButton button)
+    self._needDevice('pointer')
     self.uglySide.call(
         'ritual_ZN12QWaylandSeat19sendMousePressEventEN2Qt11MouseButtonE',
         button.value,
@@ -609,6 +635,7 @@ class QWaylandSeat(QWaylandObject):
       Passed on as its number.
     """
     #  void QWaylandSeat::sendMouseReleaseEvent(Qt::MouseButton button)
+    self._needDevice('pointer')
     self.uglySide.call(
         'ritual_ZN12QWaylandSeat21sendMouseReleaseEventEN2Qt11MouseButtonE',
         button.value,
@@ -645,9 +672,19 @@ class QWaylandSeat(QWaylandObject):
     outputSpacePos : Optional[QPointF]
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own. May be left out, as in Qt: a new 'QPointF()' is then passed on.
+
+    Raises
+    ------
+
+    RuntimeError
+      This seat has no pointer, or the surface of 'surface' is of no client.
     """
     #  void QWaylandSeat::sendMouseMoveEvent(QWaylandView *surface, const
     #      QPointF &localPos, const QPointF &outputSpacePos)
+    shown = None if surface is None else surface.surface()
+    if shown is not None and not shown.isCursorSurface():
+      shown._needClient()
+    self._needDevice('pointer')
     if outputSpacePos is None:
       from ..QtCore import QPointF
       outputSpacePos = QPointF()
@@ -682,6 +719,7 @@ class QWaylandSeat(QWaylandObject):
     """
     #  void QWaylandSeat::sendMouseWheelEvent(Qt::Orientation orientation,
     #      int delta)
+    self._needDevice('pointer')
     self.uglySide.call(
         'ritual_ZN12QWaylandSeat19sendMouseWheelEventEN2Qt11OrientationEi',
         orientation.value, delta,
@@ -702,6 +740,7 @@ class QWaylandSeat(QWaylandObject):
       Passed on as it is.
     """
     #  void QWaylandSeat::sendKeyPressEvent(uint code)
+    self._needDevice('keyboard')
     self.uglySide.call('ritual_ZN12QWaylandSeat17sendKeyPressEventEj', code)
 
   @overload(int)
@@ -719,6 +758,7 @@ class QWaylandSeat(QWaylandObject):
       Passed on as it is.
     """
     #  void QWaylandSeat::sendKeyReleaseEvent(uint code)
+    self._needDevice('keyboard')
     self.uglySide.call(
         'ritual_ZN12QWaylandSeat19sendKeyReleaseEventEj', code,
     )
@@ -802,10 +842,9 @@ class QWaylandSeat(QWaylandObject):
     )
 
   @overload(QWaylandSurface, int, QPointF, Qt.TouchPointState)
-  @overload(NoneType, int, QPointF, Qt.TouchPointState)
   def sendTouchPointEvent(
       self,
-      surface: Optional[QWaylandSurface],
+      surface: QWaylandSurface,
       id: int,
       point: QPointF,
       state: Qt.TouchPointState,
@@ -820,9 +859,8 @@ class QWaylandSeat(QWaylandObject):
     Parameters
     ----------
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
@@ -833,9 +871,17 @@ class QWaylandSeat(QWaylandObject):
 
     state : Qt.TouchPointState
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      'surface' is of no client.
     """
     #  uint QWaylandSeat::sendTouchPointEvent(QWaylandSurface *surface, int
     #      id, const QPointF &point, Qt::TouchPointState state)
+    if QWaylandSeat.touch(self) is not None:
+      surface._needClient()
     return self.uglySide.call(
         'ritual_ZN12QWaylandSeat19sendTouchPointEventEP15QWaylandSurfaceiRK'
         '7QPointFN2Qt15TouchPointStateE',
@@ -843,10 +889,9 @@ class QWaylandSeat(QWaylandObject):
     )
 
   @overload(QWaylandSurface, int, QPointF)
-  @overload(NoneType, int, QPointF)
   def sendTouchPointPressed(
       self,
-      surface: Optional[QWaylandSurface],
+      surface: QWaylandSurface,
       id: int,
       position: QPointF,
   ) -> int:
@@ -860,9 +905,8 @@ class QWaylandSeat(QWaylandObject):
     Parameters
     ----------
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
@@ -870,9 +914,17 @@ class QWaylandSeat(QWaylandObject):
     position : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      'surface' is of no client.
     """
     #  uint QWaylandSeat::sendTouchPointPressed(QWaylandSurface *surface, int
     #      id, const QPointF &position)
+    if QWaylandSeat.touch(self) is not None:
+      surface._needClient()
     return self.uglySide.call(
         'ritual_ZN12QWaylandSeat21sendTouchPointPressedEP15QWaylandSurfacei'
         'RK7QPointF',
@@ -880,10 +932,9 @@ class QWaylandSeat(QWaylandObject):
     )
 
   @overload(QWaylandSurface, int, QPointF)
-  @overload(NoneType, int, QPointF)
   def sendTouchPointReleased(
       self,
-      surface: Optional[QWaylandSurface],
+      surface: QWaylandSurface,
       id: int,
       position: QPointF,
   ) -> int:
@@ -897,9 +948,8 @@ class QWaylandSeat(QWaylandObject):
     Parameters
     ----------
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
@@ -907,9 +957,17 @@ class QWaylandSeat(QWaylandObject):
     position : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      'surface' is of no client.
     """
     #  uint QWaylandSeat::sendTouchPointReleased(QWaylandSurface *surface,
     #      int id, const QPointF &position)
+    if QWaylandSeat.touch(self) is not None:
+      surface._needClient()
     return self.uglySide.call(
         'ritual_ZN12QWaylandSeat22sendTouchPointReleasedEP15QWaylandSurface'
         'iRK7QPointF',
@@ -917,10 +975,9 @@ class QWaylandSeat(QWaylandObject):
     )
 
   @overload(QWaylandSurface, int, QPointF)
-  @overload(NoneType, int, QPointF)
   def sendTouchPointMoved(
       self,
-      surface: Optional[QWaylandSurface],
+      surface: QWaylandSurface,
       id: int,
       position: QPointF,
   ) -> int:
@@ -934,9 +991,8 @@ class QWaylandSeat(QWaylandObject):
     Parameters
     ----------
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     id : int
       Passed on as it is.
@@ -944,9 +1000,17 @@ class QWaylandSeat(QWaylandObject):
     position : QPointF
       Passed on as a value: Qt reads the C++ QPointF, which stays Python's
       own.
+
+    Raises
+    ------
+
+    RuntimeError
+      'surface' is of no client.
     """
     #  uint QWaylandSeat::sendTouchPointMoved(QWaylandSurface *surface, int
     #      id, const QPointF &position)
+    if QWaylandSeat.touch(self) is not None:
+      surface._needClient()
     return self.uglySide.call(
         'ritual_ZN12QWaylandSeat19sendTouchPointMovedEP15QWaylandSurfaceiRK'
         '7QPointF',
@@ -954,8 +1018,7 @@ class QWaylandSeat(QWaylandObject):
     )
 
   @overload(QWaylandClient)
-  @overload(NoneType)
-  def sendTouchFrameEvent(self, client: Optional[QWaylandClient]) -> None:
+  def sendTouchFrameEvent(self, client: QWaylandClient) -> None:
     """
     Calls Qt's 'void QWaylandSeat::sendTouchFrameEvent(QWaylandClient
     *client)'.
@@ -966,9 +1029,8 @@ class QWaylandSeat(QWaylandObject):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandSeat::sendTouchFrameEvent(QWaylandClient *client)
     self.uglySide.call(
@@ -977,8 +1039,7 @@ class QWaylandSeat(QWaylandObject):
     )
 
   @overload(QWaylandClient)
-  @overload(NoneType)
-  def sendTouchCancelEvent(self, client: Optional[QWaylandClient]) -> None:
+  def sendTouchCancelEvent(self, client: QWaylandClient) -> None:
     """
     Calls Qt's 'void QWaylandSeat::sendTouchCancelEvent(QWaylandClient
     *client)'.
@@ -989,9 +1050,8 @@ class QWaylandSeat(QWaylandObject):
     Parameters
     ----------
 
-    client : Optional[QWaylandClient]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    client : QWaylandClient
+      Passed on as the address of its C++ object.
     """
     #  void QWaylandSeat::sendTouchCancelEvent(QWaylandClient *client)
     self.uglySide.call(
@@ -1000,10 +1060,9 @@ class QWaylandSeat(QWaylandObject):
     )
 
   @overload(QWaylandSurface, QTouchEvent)
-  @overload(NoneType, QTouchEvent)
   def sendFullTouchEvent(
       self,
-      surface: Optional[QWaylandSurface],
+      surface: QWaylandSurface,
       event: QTouchEvent,
   ) -> None:
     """
@@ -1016,15 +1075,22 @@ class QWaylandSeat(QWaylandObject):
     Parameters
     ----------
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     event : QTouchEvent
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    RuntimeError
+      'surface' is of no client.
     """
     #  void QWaylandSeat::sendFullTouchEvent(QWaylandSurface *surface,
     #      QTouchEvent *event)
+    if QWaylandSeat.touch(self) is not None:
+      surface._needClient()
     self.uglySide.call(
         'ritual_ZN12QWaylandSeat18sendFullTouchEventEP15QWaylandSurfaceP11Q'
         'TouchEvent',

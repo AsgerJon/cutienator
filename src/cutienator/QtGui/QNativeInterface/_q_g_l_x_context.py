@@ -286,7 +286,8 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN16QNativeInterface11QGLXContext10fromNativeEP15__GLXconte'
         'xtRecP14QOpenGLContext',
-        configBasedContext, CuteMixin._addressOf(shareContext),
+        CuteMixin._anAddress(configBasedContext),
+        CuteMixin._addressOf(shareContext),
     )
     from .. import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
@@ -345,7 +346,7 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN16QNativeInterface11QGLXContext10fromNativeEP15__GLXconte'
         'xtRecPvP14QOpenGLContext',
-        visualBasedContext, visualInfo[0],
+        CuteMixin._anAddress(visualBasedContext), visualInfo[0],
         CuteMixin._addressOf(shareContext),
     )
     from .. import QOpenGLContext

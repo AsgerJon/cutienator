@@ -1433,6 +1433,7 @@ class QListView(QAbstractItemView):
       object.
     """
     #  void QListView::resizeEvent(QResizeEvent *e)
+    self._needEvent(e)
     ritual = 'ritual_ZN9QListView11resizeEventEP12QResizeEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QListView11resizeEventEP12QResizeEvent'

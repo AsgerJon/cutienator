@@ -5,7 +5,9 @@ QWaylandWlShellSurface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandwlshell.h, Qt 6.12.0. Changes made here are
-#  lost, save 'data', written by hand on 2026-12-07 and kept by hand; see
+#  lost, save 'data', written by hand on 2026-12-07, and '__init__',
+#  'initialize', 'createIntegration', 'ping', written by hand on
+#  2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -90,9 +92,10 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     'QWaylandWlShellSurface(...)'.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - Python never removes the C++ QWaylandWlShellSurface.
   - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
     QObject, which reads as a sequence of Python and holds the surface
@@ -181,9 +184,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   @staticmethod
   @overload(int, QObject)
   @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
-  def appendFunction(list: Optional[int], object: Optional[QObject]) -> None:
+  def appendFunction(list: int, object: Optional[QObject]) -> None:
     """
     Calls Qt's 'void
     QWaylandWlShellSurface::appendFunction(QQmlListProperty<QObject> *list,
@@ -195,10 +196,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     object : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -210,13 +210,12 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface14appendFunctionEP16QQmlListPrope'
         'rtyI7QObjectEPS1_',
-        list, CuteMixin._addressOf(object),
+        CuteMixin._anAddress(list, True), CuteMixin._addressOf(object),
     )
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def countFunction(list: Optional[int]) -> int:
+  def countFunction(list: int) -> int:
     """
     Calls Qt's 'qsizetype
     QWaylandWlShellSurface::countFunction(QQmlListProperty<QObject> *list)'.
@@ -227,10 +226,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  qsizetype
     #      QWaylandWlShellSurface::countFunction(QQmlListProperty<QObject>
@@ -239,13 +237,12 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface13countFunctionEP16QQmlListProper'
         'tyI7QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   @staticmethod
   @overload(int, int)
-  @overload(NoneType, int)
-  def atFunction(list: Optional[int], index: int) -> Optional[QObject]:
+  def atFunction(list: int, index: int) -> Optional[QObject]:
     """
     Calls Qt's 'QObject
     *QWaylandWlShellSurface::atFunction(QQmlListProperty<QObject> *list,
@@ -257,10 +254,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
 
     index : int
       Passed on as it is.
@@ -278,15 +274,14 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface10atFunctionEP16QQmlListPropertyI'
         '7QObjectEx',
-        list, index,
+        CuteMixin._anAddress(list, True), index,
     )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
   @staticmethod
   @overload(int)
-  @overload(NoneType)
-  def clearFunction(list: Optional[int]) -> None:
+  def clearFunction(list: int) -> None:
     """
     Calls Qt's 'void
     QWaylandWlShellSurface::clearFunction(QQmlListProperty<QObject> *list)'.
@@ -297,10 +292,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    list : Optional[int]
+    list : int
       The address of a 'QQmlListProperty<QObject>', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      stands for, as a number: an int, passed on as it is.
     """
     #  void QWaylandWlShellSurface::clearFunction(QQmlListProperty<QObject>
     #      *list)
@@ -308,7 +302,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface13clearFunctionEP16QQmlListProper'
         'tyI7QObjectE',
-        list,
+        CuteMixin._anAddress(list, True),
     )
 
   @staticmethod
@@ -406,7 +400,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface12fromResourceEP11wl_resource',
-        res,
+        CuteMixin._anAddress(res),
     )
     return QWaylandWlShellSurface._cuteAt(address)
 
@@ -773,13 +767,10 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     ))
 
   @overload(QWaylandWlShell, QWaylandSurface, QWaylandResource)
-  @overload(QWaylandWlShell, NoneType, QWaylandResource)
-  @overload(NoneType, QWaylandSurface, QWaylandResource)
-  @overload(NoneType, NoneType, QWaylandResource)
   def __init__(
       self,
-      shell: Optional[QWaylandWlShell],
-      surface: Optional[QWaylandSurface],
+      shell: QWaylandWlShell,
+      surface: QWaylandSurface,
       resource: QWaylandResource,
   ) -> None:
     """
@@ -794,13 +785,11 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    shell : Optional[QWaylandWlShell]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    shell : QWaylandWlShell
+      Passed on as the address of its C++ object.
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     resource : QWaylandResource
       Passed on as a value: Qt reads the C++ QWaylandResource, which stays
@@ -808,6 +797,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandWlShellSurface::QWaylandWlShellSurface(QWaylandWlShell *shell,
     #      QWaylandSurface *surface, const QWaylandResource &resource)
+    resource._needResource()
     self._noteCreation(QWaylandWlShellSurface, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurfaceC1EP15QWaylandWlShellP15QWaylandS'
@@ -837,13 +827,10 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QWaylandWlShell, QWaylandSurface, QWaylandResource)
-  @overload(QWaylandWlShell, NoneType, QWaylandResource)
-  @overload(NoneType, QWaylandSurface, QWaylandResource)
-  @overload(NoneType, NoneType, QWaylandResource)
   def initialize(
       self,
-      shell: Optional[QWaylandWlShell],
-      surface: Optional[QWaylandSurface],
+      shell: QWaylandWlShell,
+      surface: QWaylandSurface,
       resource: QWaylandResource,
   ) -> None:
     """
@@ -856,13 +843,11 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    shell : Optional[QWaylandWlShell]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    shell : QWaylandWlShell
+      Passed on as the address of its C++ object.
 
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    surface : QWaylandSurface
+      Passed on as the address of its C++ object.
 
     resource : QWaylandResource
       Passed on as a value: Qt reads the C++ QWaylandResource, which stays
@@ -870,6 +855,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     """
     #  void QWaylandWlShellSurface::initialize(QWaylandWlShell *shell,
     #      QWaylandSurface *surface, const QWaylandResource &resource)
+    resource._needResource()
     self.uglySide.call(
         'ritual_ZN22QWaylandWlShellSurface10initializeEP15QWaylandWlShellP1'
         '5QWaylandSurfaceRK16QWaylandResource',
@@ -958,10 +944,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN22QWaylandWlShellSurface13sendPopupDoneEv')
 
   @overload(QWaylandQuickShellSurfaceItem)
-  @overload(NoneType)
   def createIntegration(
       self,
-      item: Optional[QWaylandQuickShellSurfaceItem],
+      item: QWaylandQuickShellSurfaceItem,
   ) -> Optional[QWaylandQuickShellIntegration]:
     """
     Calls Qt's 'QWaylandQuickShellIntegration
@@ -974,9 +959,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    item : Optional[QWaylandQuickShellSurfaceItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    item : QWaylandQuickShellSurfaceItem
+      Passed on as the address of its C++ object.
 
     Returns
     -------
@@ -984,10 +968,20 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Optional[QWaylandQuickShellIntegration]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    ValueError
+      'item' has another shell surface, or none: Qt takes it from there.
     """
     #  QWaylandQuickShellIntegration
     #      *QWaylandWlShellSurface::createIntegration(
     #      QWaylandQuickShellSurfaceItem *item)
+    if not isinstance(item.shellSurface(), QWaylandWlShellSurface):
+      info = """The item has no shell surface of this class: Qt calls this
+        itself, when 'setShellSurface' gives it one"""
+      raise ValueError(' '.join(info.split()))
     ritual = (
         'ritual_ZN22QWaylandWlShellSurface17createIntegrationEP29QWaylandQu'
         'ickShellSurfaceItem')
@@ -1006,6 +1000,10 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#ping
     """
     #  void QWaylandWlShellSurface::ping()
+    if QWaylandWlShellSurface.surface(self) is None:
+      info = """This QWaylandWlShellSurface has no surface yet: 'initialize'
+        gives it one"""
+      raise RuntimeError(' '.join(info.split()))
     self.uglySide.call('ritual_ZN22QWaylandWlShellSurface4pingEv')
 
   def surfaceChanged(self) -> None:

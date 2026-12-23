@@ -1,9 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qpolarchart.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qpolarchart.h, Qt 6.12.0. Edited by hand on 2026-12-23 (the
+//  ledger's P247): ritual_cute_polar_labels, at the end. Kept as it is when
+//  the generator runs again.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtCharts/qpolarchart.h>
 #include <QtCore/qstring.h>
 #include <QtCharts/qabstractaxis.h>
+#include <QtCharts/qdatetimeaxis.h>
+#include <QtCharts/qlogvalueaxis.h>
+#include <QtCharts/qvalueaxis.h>
+#include <QtCore/qdatetime.h>
+#include <QtCore/qhash.h>
 #include <QtCore/qrect.h>
 #include <QtGui/qpainterpath.h>
 #include <QtCore/qsize.h>
@@ -12,6 +19,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <memory>
 
 //  A QPolarChart that Python can take functions over in. Every QPolarChart
 //  Python makes is one. Each function below asks the Python
@@ -1624,4 +1632,77 @@ bool ritual_take_QPolarChart(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QPolarChart() {
   return &QPolarChart::staticMetaObject;
+}
+
+//  Written by hand on 2026-12-23 (the ledger's P247), for
+//  QPolarChart._watchLabels. A polar chart reads a label for each mark of the
+//  axis that goes around, and makes none for a range from a number to the
+//  same one, as an axis has before there is a series: the program ended as
+//  the chart was shown. The labels are hidden for as long as that is so. What
+//  the program wants meanwhile is kept, and is what 'labelsVisible' gives:
+//  the rituals of q_abstract_axis.cpp ask the two functions here.
+struct CutePolarLabels {
+  bool areHidden = false;
+  bool areWanted = true;
+  bool isAtWork = false;
+};
+
+static QHash<const QAbstractAxis *, std::shared_ptr<CutePolarLabels>> &
+cutePolarLabels() {
+  static QHash<const QAbstractAxis *, std::shared_ptr<CutePolarLabels>> all;
+  return all;
+}
+
+bool cutePolarLabelsWanted(const QAbstractAxis *axis) {
+  const auto held = cutePolarLabels().value(axis);
+  return held && held->areHidden ? held->areWanted : axis->labelsVisible();
+}
+
+void cuteWantPolarLabels(QAbstractAxis *axis, bool visible) {
+  const auto held = cutePolarLabels().value(axis);
+  if (!held || !held->areHidden) {
+    axis->setLabelsVisible(visible);
+    return;
+  }
+  if (held->areWanted == visible) return;
+  held->areWanted = visible;
+  held->isAtWork = true;
+  emit axis->labelsVisibleChanged(visible);
+  held->isAtWork = false;
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_polar_labels(QAbstractAxis *axis) {
+  auto *numbers = qobject_cast<QValueAxis *>(axis);
+  auto *powers = qobject_cast<QLogValueAxis *>(axis);
+  auto *times = qobject_cast<QDateTimeAxis *>(axis);
+  if (!numbers && !powers && !times) return;
+  if (cutePolarLabels().contains(axis)) return;
+  const auto held = std::make_shared<CutePolarLabels>();
+  cutePolarLabels().insert(axis, held);
+  QObject::connect(axis, &QObject::destroyed,
+                   [axis] { cutePolarLabels().remove(axis); });
+  const auto look = [=] {
+    if (held->isAtWork) return;
+    held->isAtWork = true;
+    const bool isEmpty = numbers ? numbers->max() <= numbers->min()
+        : powers               ? powers->max() <= powers->min()
+                               : times->max() <= times->min();
+    if (isEmpty && axis->labelsVisible()) {
+      held->areHidden = held->areWanted = true;
+      axis->setLabelsVisible(false);
+    } else if (!isEmpty && held->areHidden) {
+      held->areHidden = false;
+      if (held->areWanted) axis->setLabelsVisible(true);
+    }
+    held->isAtWork = false;
+  };
+  if (numbers)
+    QObject::connect(numbers, &QValueAxis::rangeChanged, axis, look);
+  else if (powers)
+    QObject::connect(powers, &QLogValueAxis::rangeChanged, axis, look);
+  else
+    QObject::connect(times, &QDateTimeAxis::rangeChanged, axis, look);
+  QObject::connect(axis, &QAbstractAxis::labelsVisibleChanged, axis, look);
+  look();
 }

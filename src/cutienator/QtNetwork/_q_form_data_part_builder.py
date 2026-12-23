@@ -4,7 +4,10 @@ QFormDataPartBuilder binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtNetwork/qformdatabuilder.h, Qt 6.12.0. Changes made here are lost.
+#  QtNetwork/qformdatabuilder.h, Qt 6.12.0. Changes made here are lost, save
+#  '__kept_builder__', '_needBuilder', '_samePart', 'setBody',
+#  'setBodyDevice', 'setHeaders', '__init__' and 'swap', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -27,10 +30,6 @@ else:
   QByteArrayView = WAIT['QByteArrayView']
   QHttpHeaders = WAIT['QHttpHeaders']
   QIODevice = WAIT['QIODevice']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
@@ -69,9 +68,10 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     reads as it is then, as C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QFormDataPartBuilder back gives a copy the ritual
     made for Python, in a new cute QFormDataPartBuilder.
   """
@@ -93,6 +93,10 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   #  removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN20QFormDataPartBuilderD1Ev'
 
+  #  The QFormDataBuilder this is a part of, which holds what is written
+  #  here, or None. Written by hand on 2026-12-23 (the ledger's P247).
+  __kept_builder__ = None
+
   #  Fallback Variables
 
   #  Private Variables
@@ -108,6 +112,30 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _needBuilder(self) -> None:
+    """
+    Refuses to write where there is no form. Written by hand on 2026-12-23
+    (the ledger's P247).
+
+    Raises
+    ------
+
+    RuntimeError
+      This is a part of no QFormDataBuilder, as 'QFormDataPartBuilder()'
+      makes one: Qt writes through nothing.
+    """
+    if self.__kept_builder__ is None:
+      info = """A QFormDataPartBuilder writes into the QFormDataBuilder whose
+      'part(name)' gave it, and this one is of none."""
+      raise RuntimeError(' '.join(info.split()))
+
+  def _samePart(self, address: int) -> QFormDataPartBuilder:
+    """Gives the cute object around what Qt gave back: this very part, of the
+    same builder. Written by hand on 2026-12-23 (the ledger's P247)."""
+    part = QFormDataPartBuilder._cuteOwning(address)
+    part.__kept_builder__ = self.__kept_builder__
+    return part
 
   @overload(QByteArrayView)
   @overload(QByteArrayView, str)
@@ -151,22 +179,20 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QFormDataPartBuilder QFormDataPartBuilder::setBody(QByteArrayView
     #      data, QAnyStringView fileName, QAnyStringView mimeType)
+    self._needBuilder()
     address = self.uglySide.call(
         'ritual_ZN20QFormDataPartBuilder7setBodyE14QByteArrayView14QAnyStri'
         'ngViewS1_',
         self._valueOf(data), fileName, mimeType,
     )
-    return QFormDataPartBuilder._cuteOwning(address)
+    return self._samePart(address)
 
   @overload(QIODevice)
-  @overload(NoneType)
   @overload(QIODevice, str)
-  @overload(NoneType, str)
   @overload(QIODevice, str, str)
-  @overload(NoneType, str, str)
   def setBodyDevice(
       self,
-      body: Optional[QIODevice],
+      body: QIODevice,
       fileName: Optional[str] = None,
       mimeType: Optional[str] = None,
   ) -> QFormDataPartBuilder:
@@ -181,9 +207,8 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    body : Optional[QIODevice]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    body : QIODevice
+      Passed on as the address of its C++ object.
 
     fileName : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left
@@ -204,12 +229,13 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QFormDataPartBuilder QFormDataPartBuilder::setBodyDevice(QIODevice
     #      *body, QAnyStringView fileName, QAnyStringView mimeType)
+    self._needBuilder()
     address = self.uglySide.call(
         'ritual_ZN20QFormDataPartBuilder13setBodyDeviceEP9QIODevice14QAnySt'
         'ringViewS2_',
         self._addressOf(body), fileName, mimeType,
     )
-    return QFormDataPartBuilder._cuteOwning(address)
+    return self._samePart(address)
 
   @overload(QHttpHeaders)
   def setHeaders(self, headers: QHttpHeaders) -> QFormDataPartBuilder:
@@ -236,11 +262,12 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QFormDataPartBuilder QFormDataPartBuilder::setHeaders(const
     #      QHttpHeaders &headers)
+    self._needBuilder()
     address = self.uglySide.call(
         'ritual_ZN20QFormDataPartBuilder10setHeadersERK12QHttpHeaders',
         self._valueOf(headers),
     )
-    return QFormDataPartBuilder._cuteOwning(address)
+    return self._samePart(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,6 +332,7 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
     self._getUglySide()
+    self.__kept_builder__ = other.__kept_builder__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,3 +373,5 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QFormDataPartBuilder4swapERS_', self._valueOf(other),
     )
+    self.__kept_builder__, other.__kept_builder__ = (
+        other.__kept_builder__, self.__kept_builder__)

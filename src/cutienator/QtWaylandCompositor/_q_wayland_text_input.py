@@ -332,6 +332,7 @@ class QWaylandTextInput(CuteMixin, metaclass=MetaCute):
       raise OverflowError(
           "'version' is an 'int', from -2147483648 to 2147483647, but %d "
           "was given." % version)
+    client = self._anAddress(client, True)
     #  void QWaylandTextInput::add(::wl_client *client, uint32_t id, int
     #      version), by hand
     added = self.uglySide.call(

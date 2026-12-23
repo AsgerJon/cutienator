@@ -7,8 +7,8 @@ QGuiApplication binding of the Qt C++
 #  QtGui/qguiapplication.h, Qt 6.12.0. Changes made here are lost, save
 #  'platformNativeInterface', written by hand on 2026-12-15, and
 #  '__compress_ritual__', written by hand on 2026-12-21, and
-#  '_refuseMissing', written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_refuseMissing', written by hand on 2026-12-22, and 'notify', written by
+#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1368,6 +1368,10 @@ class QGuiApplication(QCoreApplication):
       Passed on as the address of its C++ object.
     """
     #  bool QGuiApplication::notify(QObject *a0, QEvent *a1)
+    if object is None:
+      #  What QCoreApplication and QApplication answer; Qt's own function of
+      #  this class reads it. By hand on 2026-12-23 (the ledger's P247).
+      return True
     ritual = 'ritual_ZN15QGuiApplication6notifyEP7QObjectP6QEvent'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QGuiApplication6notifyEP7QObjectP6QEvent'

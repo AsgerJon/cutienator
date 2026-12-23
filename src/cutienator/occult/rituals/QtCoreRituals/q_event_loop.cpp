@@ -358,3 +358,9 @@ bool ritual_own_ZN10QEventLoop5eventEP6QEvent(
     QEvent *event) {
   return self->QEventLoop::event(event);
 }
+
+//  Whether a program made this loop; cute_loops.cpp asks (by hand on
+//  2026-12-23, the ledger's P247).
+bool cuteIsMadeLoop(const QEventLoop *loop) {
+  return dynamic_cast<const CuteQEventLoop *>(loop) != nullptr;
+}

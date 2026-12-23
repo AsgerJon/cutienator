@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qabstractaxis.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qabstractaxis.h, Qt 6.12.0. Edited by hand on 2026-12-23 (the
+//  ledger's P247): the rituals of labelsVisible and setLabelsVisible. Kept as
+//  it is when the generator runs again.
 #include <QtCharts/qabstractaxis.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qpen.h>
@@ -446,10 +448,16 @@ QColor *ritual_ZN13QAbstractAxis18minorGridLineColorEv(QAbstractAxis *self) {
   return new QColor(self->minorGridLineColor());
 }
 
+//  By hand on 2026-12-23 (the ledger's P247): a polar chart hides the labels
+//  of an axis with no range yet; what the program wants of them is kept in
+//  q_polar_chart.cpp.
+bool cutePolarLabelsWanted(const QAbstractAxis *axis);
+void cuteWantPolarLabels(QAbstractAxis *axis, bool visible);
+
 //  bool QAbstractAxis::labelsVisible() const
 extern "C" Q_DECL_EXPORT
 bool ritual_ZNK13QAbstractAxis13labelsVisibleEv(const QAbstractAxis *self) {
-  return self->labelsVisible();
+  return cutePolarLabelsWanted(self);
 }
 
 //  void QAbstractAxis::setLabelsVisible(bool visible)
@@ -457,7 +465,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QAbstractAxis16setLabelsVisibleEb(
     QAbstractAxis *self,
     bool visible) {
-  self->setLabelsVisible(visible);
+  cuteWantPolarLabels(self, visible);
 }
 
 //  void QAbstractAxis::setLabelsBrush(const QBrush &brush)

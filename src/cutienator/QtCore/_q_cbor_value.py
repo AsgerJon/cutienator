@@ -1799,6 +1799,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QCborArray, which stays Python's
       own. A list or a tuple of values is made one first.
     """
+    from . import QCborArray
     if not isinstance(a, QCborArray):
       a = QCborArray(a)
     #  QCborValue::QCborValue(const QCborArray &a)
@@ -1822,6 +1823,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QCborMap, which stays Python's
       own. A dict of values is made one first.
     """
+    from . import QCborMap
     if not isinstance(m, QCborMap):
       m = QCborMap(m)
     #  QCborValue::QCborValue(const QCborMap &m)

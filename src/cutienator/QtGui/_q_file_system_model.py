@@ -6,7 +6,11 @@ QFileSystemModel binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qfilesystemmodel.h, Qt 6.12.0. Changes made here are lost, save
 #  'data', 'myComputer', written by hand on 2026-12-07, and 'permissions',
-#  written by hand on 2026-12-17, and kept by hand; see
+#  written by hand on 2026-12-17, and '_refuseOtherModelIndex', 'index',
+#  'sibling', 'hasChildren', 'canFetchMore', 'fetchMore', 'rowCount',
+#  'flags', 'fileInfo', 'filePath', 'isDir', 'size', 'type', 'lastModified',
+#  'permissions', 'mkdir', 'rmdir', 'setData', 'dropMimeData', 'mimeData',
+#  'remove', written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -270,12 +274,19 @@ class QFileSystemModel(QAbstractItemModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  QModelIndex QFileSystemModel::index(int row, int column, const
     #      QModelIndex &parent) const
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'index')
     ritual = 'ritual_ZNK16QFileSystemModel5indexEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QFileSystemModel5indexEiiRK11QModelIndex'
@@ -370,9 +381,16 @@ class QFileSystemModel(QAbstractItemModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'idx' is a valid index of another model.
     """
     #  QModelIndex QFileSystemModel::sibling(int row, int column, const
     #      QModelIndex &idx) const
+    self._refuseOtherModelIndex(idx, 'sibling')
     ritual = 'ritual_ZNK16QFileSystemModel7siblingEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QFileSystemModel7siblingEiiRK11QModelIndex'
@@ -396,11 +414,18 @@ class QFileSystemModel(QAbstractItemModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  bool QFileSystemModel::hasChildren(const QModelIndex &parent) const
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'hasChildren')
     ritual = 'ritual_ZNK16QFileSystemModel11hasChildrenERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -421,8 +446,15 @@ class QFileSystemModel(QAbstractItemModel):
     parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  bool QFileSystemModel::canFetchMore(const QModelIndex &parent) const
+    self._refuseOtherModelIndex(parent, 'canFetchMore')
     ritual = 'ritual_ZNK16QFileSystemModel12canFetchMoreERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -445,11 +477,18 @@ class QFileSystemModel(QAbstractItemModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  int QFileSystemModel::rowCount(const QModelIndex &parent) const
     if parent is None:
       from ..QtCore import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'rowCount')
     ritual = 'ritual_ZNK16QFileSystemModel8rowCountERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QFileSystemModel8rowCountERK11QModelIndex'
@@ -724,8 +763,15 @@ class QFileSystemModel(QAbstractItemModel):
 
     Qt.ItemFlags
       The value standing for the combination Qt gave back.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  Qt::ItemFlags QFileSystemModel::flags(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'flags')
     ritual = 'ritual_ZNK16QFileSystemModel5flagsERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK16QFileSystemModel5flagsERK11QModelIndex'
@@ -772,9 +818,17 @@ class QFileSystemModel(QAbstractItemModel):
     Optional[QMimeData]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    ValueError
+      One of them is an index of another model.
     """
     #  QMimeData *QFileSystemModel::mimeData(const QModelIndexList &indexes)
     #      const
+    for index in indexes:
+      self._refuseOtherModelIndex(index, 'mimeData')
     ritual = 'ritual_ZNK16QFileSystemModel8mimeDataERK5QListI11QModelIndexE'
     if self.uglySide.isOurs():
       ritual = (
@@ -1002,8 +1056,15 @@ class QFileSystemModel(QAbstractItemModel):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QString QFileSystemModel::filePath(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'filePath')
     return self.uglySide.call(
         'ritual_ZNK16QFileSystemModel8filePathERK11QModelIndex',
         self._valueOf(index),
@@ -1023,8 +1084,15 @@ class QFileSystemModel(QAbstractItemModel):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  bool QFileSystemModel::isDir(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'isDir')
     return self.uglySide.call(
         'ritual_ZNK16QFileSystemModel5isDirERK11QModelIndex',
         self._valueOf(index),
@@ -1044,8 +1112,15 @@ class QFileSystemModel(QAbstractItemModel):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  qint64 QFileSystemModel::size(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'size')
     return self.uglySide.call(
         'ritual_ZNK16QFileSystemModel4sizeERK11QModelIndex',
         self._valueOf(index),
@@ -1071,8 +1146,15 @@ class QFileSystemModel(QAbstractItemModel):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QString QFileSystemModel::type(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'type')
     return self.uglySide.call(
         'ritual_ZNK16QFileSystemModel4typeERK11QModelIndex',
         self._valueOf(index),
@@ -1098,9 +1180,16 @@ class QFileSystemModel(QAbstractItemModel):
 
     QDateTime
       A new cute QDateTime around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QDateTime QFileSystemModel::lastModified(const QModelIndex &index)
     #      const
+    self._refuseOtherModelIndex(index, 'lastModified')
     address = self.uglySide.call(
         'ritual_ZNK16QFileSystemModel12lastModifiedERK11QModelIndex',
         self._valueOf(index),
@@ -1132,9 +1221,16 @@ class QFileSystemModel(QAbstractItemModel):
 
     QDateTime
       A new cute QDateTime around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QDateTime QFileSystemModel::lastModified(const QModelIndex &index,
     #      const QTimeZone &tz) const
+    self._refuseOtherModelIndex(index, 'lastModified')
     address = self.uglySide.call(
         'ritual_ZNK16QFileSystemModel12lastModifiedERK11QModelIndexRK9QTime'
         'Zone',
@@ -1219,9 +1315,16 @@ class QFileSystemModel(QAbstractItemModel):
 
     QFileDevice.Permissions
       The value standing for the combination Qt gave back.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QFile::Permissions QFileSystemModel::permissions(const QModelIndex
     #      &index) const
+    self._refuseOtherModelIndex(index, 'permissions')
     address = self.uglySide.call(
         'ritual_ZNK16QFileSystemModel11permissionsERK11QModelIndex',
         self._valueOf(index),
@@ -1230,6 +1333,36 @@ class QFileSystemModel(QAbstractItemModel):
         address, ctypes.c_int, 'QtGui',
         'ritual_drop_QFileSystemModel__QFile_Permissions',
     ))
+
+  def _refuseOtherModelIndex(
+      self, index: QModelIndex, function: str) -> None:
+    """
+    Refuses an index that stands for no file of this model, before 'function'
+    hands it to Qt: a valid one of another model, or one 'createIndex' made
+    around nothing. Qt reads the file at the address inside of it without a
+    look, and the program ended there. An index of nothing passes: Qt answers
+    it as the top of the tree. As in QPdfBookmarkModel, by hand on 2026-12-23
+    (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is one of these.
+    """
+    if not index.isValid():
+      return
+    ugly = index.uglySide
+    where = ugly.call('ritual_ZNK11QModelIndex5modelEv')
+    if where == self.uglySide.getAddress() and index.internalId():
+      return
+    infoSpec = """Qt's 'QFileSystemModel::%s' reads the file an index of this
+    model stands for, and was given an index of %s: ask this model for one,
+    by 'index', and a proxy model by 'mapToSource'."""
+    info = infoSpec % (
+        function, 'no file' if where == self.uglySide.getAddress()
+        else 'another model')
+    raise ValueError(' '.join(info.split()))
 
   @overload(QModelIndex)
   def fileInfo(self, index: QModelIndex) -> QFileInfo:
@@ -1251,8 +1384,15 @@ class QFileSystemModel(QAbstractItemModel):
 
     QFileInfo
       A new cute QFileInfo around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QFileInfo QFileSystemModel::fileInfo(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'fileInfo')
     address = self.uglySide.call(
         'ritual_ZNK16QFileSystemModel8fileInfoERK11QModelIndex',
         self._valueOf(index),
@@ -1291,9 +1431,16 @@ class QFileSystemModel(QAbstractItemModel):
 
     role : int
       Passed on as it is. May be left out, as in Qt: it is then 2.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  bool QFileSystemModel::setData(const QModelIndex &index, const
     #      QVariant &value, int role)
+    self._refuseOtherModelIndex(index, 'setData')
     ritual = (
         'ritual_ZN16QFileSystemModel7setDataERK11QModelIndexRK8QVarianti')
     if self.uglySide.isOurs():
@@ -1632,8 +1779,15 @@ class QFileSystemModel(QAbstractItemModel):
     parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  void QFileSystemModel::fetchMore(const QModelIndex &parent)
+    self._refuseOtherModelIndex(parent, 'fetchMore')
     ritual = 'ritual_ZN16QFileSystemModel9fetchMoreERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QFileSystemModel9fetchMoreERK11QModelIndex'
@@ -1688,8 +1842,8 @@ class QFileSystemModel(QAbstractItemModel):
     ----------
 
     data : Optional[QMimeData]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object. None is refused, as Qt
+      reads it without a look.
 
     action : Qt.DropAction
       Passed on as its number.
@@ -1703,10 +1857,24 @@ class QFileSystemModel(QAbstractItemModel):
     parent : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    TypeException
+      There is no data.
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  bool QFileSystemModel::dropMimeData(const QMimeData *data,
     #      Qt::DropAction action, int row, int column, const QModelIndex
     #      &parent)
+    if data is None:
+      from worktoy.waitaminute import TypeException
+      from ..QtCore import QMimeData
+      raise TypeException('data', data, QMimeData)
+    self._refuseOtherModelIndex(parent, 'dropMimeData')
     ritual = (
         'ritual_ZN16QFileSystemModel12dropMimeDataEPK9QMimeDataN2Qt10DropAc'
         'tionEiiRK11QModelIndex')
@@ -1743,9 +1911,16 @@ class QFileSystemModel(QAbstractItemModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  QModelIndex QFileSystemModel::mkdir(const QModelIndex &parent, const
     #      QString &name)
+    self._refuseOtherModelIndex(parent, 'mkdir')
     address = self.uglySide.call(
         'ritual_ZN16QFileSystemModel5mkdirERK11QModelIndexRK7QString',
         self._valueOf(parent), name,
@@ -1766,8 +1941,15 @@ class QFileSystemModel(QAbstractItemModel):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  bool QFileSystemModel::rmdir(const QModelIndex &index)
+    self._refuseOtherModelIndex(index, 'rmdir')
     return self.uglySide.call(
         'ritual_ZN16QFileSystemModel5rmdirERK11QModelIndex',
         self._valueOf(index),
@@ -1776,7 +1958,10 @@ class QFileSystemModel(QAbstractItemModel):
   @overload(QModelIndex)
   def remove(self, index: QModelIndex) -> bool:
     """
-    Calls Qt's 'bool QFileSystemModel::remove(const QModelIndex &index)'.
+    Calls Qt's 'bool QFileSystemModel::remove(const QModelIndex &index)'. An
+    index of nothing stands for no file, and False is given, by hand on
+    2026-12-23 (the ledger's P247): Qt removed the folder the program runs
+    in, with all that is in it.
 
     Qt's own words: https://doc.qt.io/qt-6/qfilesystemmodel.html#remove
 
@@ -1786,8 +1971,19 @@ class QFileSystemModel(QAbstractItemModel):
     index : QModelIndex
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  bool QFileSystemModel::remove(const QModelIndex &index)
+    if not index.isValid():
+      #  Qt has no path for it, reads that as the folder the program runs in,
+      #  and removes all that is in there.
+      return False
+    self._refuseOtherModelIndex(index, 'remove')
     return self.uglySide.call(
         'ritual_ZN16QFileSystemModel6removeERK11QModelIndex',
         self._valueOf(index),

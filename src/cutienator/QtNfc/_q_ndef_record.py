@@ -5,7 +5,8 @@ QNdefRecord binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNfc/qndefrecord.h, Qt 6.12.0. Changes made here are lost, save
-#  'isRecordType', written by hand on 2026-12-06 and kept by hand; see
+#  'isRecordType', written by hand on 2026-12-06, and '_filled', '__init__',
+#  written by hand on 2026-12-23, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -366,6 +367,19 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _filled(other: QNdefRecord) -> QNdefRecord:
+    """
+    Gives a record, or, for one with no payload, a copy that Qt can ask for
+    its type: it does so without a look, and 'QNdefRecord()' holds nothing
+    to ask. Written by hand on 2026-12-23 (the ledger's P247).
+    """
+    if not QNdefRecord.isEmpty(other):
+      return other
+    filled = QNdefRecord(other)
+    filled.setTypeNameFormat(QNdefRecord.typeNameFormat(other))
+    return filled
+
   @overload()
   def __init__(self) -> None:
     """
@@ -430,6 +444,7 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefRecord::QNdefRecord(const QNdefRecord &other, TypeNameFormat
     #      typeNameFormat, const QByteArray &type)
+    other = self._filled(other)
     self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
         'QtNfc',
         'ritual_ZN11QNdefRecordC1ERKS_NS_14TypeNameFormatERK10QByteArray',
@@ -462,6 +477,7 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefRecord::QNdefRecord(const QNdefRecord &other, TypeNameFormat
     #      typeNameFormat)
+    other = self._filled(other)
     self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN11QNdefRecordC1ERKS_NS_14TypeNameFormatE',
         self._valueOf(other), typeNameFormat.value,

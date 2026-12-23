@@ -4,7 +4,10 @@ Qt3DExtras::QConeGeometryView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qconegeometryview.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qconegeometryview.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setRings', 'setSlices', '__ugly_class__', 'setHasTopEndcap',
+#  'setHasBottomEndcap', written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,6 +17,8 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin
 from ..occult import Rituals
 from .. import Qt3DCore
+from .. import Qt3DExtras
+from ._shape_ugly import ShapeUgly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -134,6 +139,9 @@ class QConeGeometryView(Qt3DCore.QGeometryView):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DExtras::QConeGeometryView'
+  #  Its functions read through the parts it was made with: what stands for
+  #  one looks whether they are there; see 'ShapeUgly'.
+  __ugly_class__ = ShapeUgly
   #  The signals Qt declares in Qt3DExtras::QConeGeometryView, by name;
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = (
@@ -289,6 +297,7 @@ class QConeGeometryView(Qt3DCore.QGeometryView):
         'ritual_ZN10Qt3DExtras17QConeGeometryView15setHasTopEndcapEb',
         hasTopEndcap,
     )
+    QConeGeometryView.geometry(self)._numberCorners(True)
 
   @overload(bool)
   def setHasBottomEndcap(self, hasBottomEndcap: bool) -> None:
@@ -311,6 +320,7 @@ class QConeGeometryView(Qt3DCore.QGeometryView):
         'ritual_ZN10Qt3DExtras17QConeGeometryView18setHasBottomEndcapEb',
         hasBottomEndcap,
     )
+    QConeGeometryView.geometry(self)._numberCorners(True)
 
   @overload(float)
   def setTopRadius(self, topRadius: float) -> None:
@@ -368,11 +378,19 @@ class QConeGeometryView(Qt3DCore.QGeometryView):
 
     rings : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
     """
     #  void Qt3DExtras::QConeGeometryView::setRings(int rings)
+    Qt3DExtras.QConeGeometry._refuseTooFew(rings=rings)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras17QConeGeometryView8setRingsEi', rings,
     )
+    QConeGeometryView.geometry(self)._numberCorners(False)
 
   @overload(int)
   def setSlices(self, slices: int) -> None:
@@ -387,11 +405,19 @@ class QConeGeometryView(Qt3DCore.QGeometryView):
 
     slices : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      There are fewer than 1.
     """
     #  void Qt3DExtras::QConeGeometryView::setSlices(int slices)
+    Qt3DExtras.QConeGeometry._refuseTooFew(slices=slices)
     self.uglySide.call(
         'ritual_ZN10Qt3DExtras17QConeGeometryView9setSlicesEi', slices,
     )
+    QConeGeometryView.geometry(self)._numberCorners(False)
 
   @overload(float)
   def setLength(self, length: float) -> None:

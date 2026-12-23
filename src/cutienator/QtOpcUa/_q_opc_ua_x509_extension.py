@@ -246,7 +246,7 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaX509Extension, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN19QOpcUaX509ExtensionC1EP23QOpcUaX509ExtensionData',
-        a0,
+        self._anAddress(a0),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

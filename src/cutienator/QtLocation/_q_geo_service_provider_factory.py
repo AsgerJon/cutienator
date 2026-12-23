@@ -259,7 +259,8 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
           'EPS1_')
     address = self.uglySide.call(
         ritual,
-        self._valueOf(parameters), error, self._addressOf(errorString),
+        self._valueOf(parameters), self._anAddress(error),
+        self._addressOf(errorString),
     )
     from . import QGeoCodingManagerEngine
     return QGeoCodingManagerEngine._cuteAt(address)
@@ -321,7 +322,8 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
           'S1_')
     address = self.uglySide.call(
         ritual,
-        self._valueOf(parameters), error, self._addressOf(errorString),
+        self._valueOf(parameters), self._anAddress(error),
+        self._addressOf(errorString),
     )
     from . import QGeoRoutingManagerEngine
     return QGeoRoutingManagerEngine._cuteAt(address)
@@ -383,7 +385,8 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
           '_')
     address = self.uglySide.call(
         ritual,
-        self._valueOf(parameters), error, self._addressOf(errorString),
+        self._valueOf(parameters), self._anAddress(error),
+        self._addressOf(errorString),
     )
     from . import QPlaceManagerEngine
     return QPlaceManagerEngine._cuteAt(address)

@@ -5,8 +5,9 @@ QTextList binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextlist.h, Qt 6.12.0. Changes made here are lost, save '__init__',
-#  written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-22, and 'setFormat', written by hand on
+#  2026-12-23, and '_needBlock', 'add', 'remove', written by hand on
+#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -204,6 +205,27 @@ class QTextList(QTextBlockGroup):
     from . import QTextBlock
     return QTextBlock._cuteOwning(address)
 
+  def _needBlock(self, block: QTextBlock) -> None:
+    """
+    Refuses a block of nothing, or of another document: Qt writes the format
+    of the block at a place in the document of this list. By hand on
+    2026-12-23 (the ledger's P247).
+
+    Raises
+    ------
+
+    ValueError
+      It is one.
+    """
+    #  A block whose text is gone says so as it is handed over.
+    self._valueOf(block)
+    if block.isValid():
+      mine, its = QTextList.document(self), block.document()
+      if mine is not None and its is not None and (
+          mine.uglySide.getAddress() == its.uglySide.getAddress()):
+        return
+    raise ValueError('This is no block of the document of the list')
+
   @overload(QTextBlock)
   def itemNumber(self, blockIt: QTextBlock) -> int:
     """
@@ -285,8 +307,15 @@ class QTextList(QTextBlockGroup):
     format : QTextListFormat
       Passed on as a value: Qt reads the C++ QTextListFormat, which stays
       Python's own.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is in no document; see 'QTextObject._needDocument'.
     """
     #  void QTextList::setFormat(const QTextListFormat &format)
+    self._needDocument()
     self.uglySide.call(
         'ritual_ZN9QTextList9setFormatERK15QTextListFormat',
         self._valueOf(format),
@@ -374,8 +403,15 @@ class QTextList(QTextBlockGroup):
     block : QTextBlock
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'block' is no block of the document of this list.
     """
     #  void QTextList::remove(const QTextBlock &a0)
+    self._needBlock(block)
     self.uglySide.call(
         'ritual_ZN9QTextList6removeERK10QTextBlock', self._valueOf(block),
     )
@@ -393,8 +429,15 @@ class QTextList(QTextBlockGroup):
     block : QTextBlock
       Passed on as a value: Qt reads the C++ QTextBlock, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      'block' is no block of the document of this list.
     """
     #  void QTextList::add(const QTextBlock &block)
+    self._needBlock(block)
     self.uglySide.call(
         'ritual_ZN9QTextList3addERK10QTextBlock', self._valueOf(block),
     )

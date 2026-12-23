@@ -5,8 +5,9 @@ QBitmap binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qbitmap.h,
 #  Qt 6.12.0. Changes made here are lost, save 'swap', written by hand on
-#  2026-12-17, and 'fromData', written by hand on 2026-12-18, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'fromData', written by hand on 2026-12-18, and 'fromData',
+#  written by hand on 2026-12-23, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -77,9 +78,10 @@ class QBitmap(QPixmap):
     C++ does; else at the first use.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
-  - None is taken wherever Qt takes an object by its address, or text as C
-    has it, and is passed on as nothing. Whether Qt can do with nothing there
-    is as in C++.
+  - None is taken where Qt takes an object by its address, or text as C has
+    it, and is passed on as nothing. Whether Qt can do with nothing there is
+    as in C++; where it is known to end the program, as for an event, None is
+    refused.
   - A function giving a QBitmap back gives a copy the ritual made for Python,
     in a new cute QBitmap.
   """
@@ -174,9 +176,18 @@ class QBitmap(QPixmap):
       The memory holds fewer bytes than the bitmap takes, (width + 7) / 8 for
       each line, or None is given, or the width is so far below 0 that Qt
       copies a count below 0.
+
+    'monoFormat' is neither Format_Mono nor Format_MonoLSB.
     """
     #  QBitmap QBitmap::fromData(const QSize &size, const uchar *bits,
     #      QImage::Format monoFormat)
+    formats = QImage.Format
+    if monoFormat.value not in (
+        formats.Format_Mono.value, formats.Format_MonoLSB.value):
+      infoSpec = """A QBitmap is made of pixels of one bit, in the format
+      Format_Mono or Format_MonoLSB, and %s was given: Qt would copy into an
+      image that is not there."""
+      raise ValueError(' '.join((infoSpec % monoFormat.name).split()))
     bits = CuteMixin._memoryOf(bits, ctypes.c_ubyte, False)
     width, height = size.width(), size.height()
     if height > 0 and width + 7 <= -8:

@@ -867,7 +867,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     #  QString QString::vasprintf(const char *format, __va_list_tag *ap)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QString9vasprintfEPKcP13__va_list_tag',
-        CuteMixin._bytesOf(format), ap,
+        CuteMixin._bytesOf(format), CuteMixin._anAddress(ap),
     )
 
   @staticmethod
@@ -1235,7 +1235,8 @@ class QString(CuteMixin, metaclass=MetaCute):
     """
     #  QString QString::fromWCharArray(const wchar_t *string, qsizetype size)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QString14fromWCharArrayEPKwx', string, size,
+        'QtCore', 'ritual_ZN7QString14fromWCharArrayEPKwx',
+        CuteMixin._anAddress(string), size,
     )
 
   @staticmethod
@@ -3173,8 +3174,7 @@ class QString(CuteMixin, metaclass=MetaCute):
     return QList['quint32']._cuteOwning(address)
 
   @overload(int)
-  @overload(NoneType)
-  def toWCharArray(self, array: Optional[int]) -> int:
+  def toWCharArray(self, array: int) -> int:
     """
     Calls Qt's 'qsizetype QString::toWCharArray(wchar_t *array) const'.
 
@@ -3183,12 +3183,15 @@ class QString(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    array : Optional[int]
+    array : int
       The address of a 'wchar_t', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      number: an int, passed on as it is. All of the text is written there.
     """
     #  qsizetype QString::toWCharArray(wchar_t *array) const
-    return self.uglySide.call('ritual_ZNK7QString12toWCharArrayEPw', array)
+    return self.uglySide.call(
+        'ritual_ZNK7QString12toWCharArrayEPw',
+        self._anAddress(array, True),
+    )
 
   @overload(str)
   @overload(str, Qt.CaseSensitivity)

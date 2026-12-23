@@ -1945,8 +1945,7 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     return given, ok.value
 
   @overload(int)
-  @overload(NoneType)
-  def toWCharArray(self, array: Optional[int]) -> int:
+  def toWCharArray(self, array: int) -> int:
     """
     Calls Qt's 'qsizetype QStringView::toWCharArray(wchar_t *array) const'.
 
@@ -1955,13 +1954,14 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    array : Optional[int]
+    array : int
       The address of a 'wchar_t', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      number: an int, passed on as it is. All of the text is written there.
     """
     #  qsizetype QStringView::toWCharArray(wchar_t *array) const
     return self.uglySide.call(
-        'ritual_ZNK11QStringView12toWCharArrayEPw', array,
+        'ritual_ZNK11QStringView12toWCharArrayEPw',
+        self._anAddress(array, True),
     )
 
   @overload(str)
