@@ -239,8 +239,7 @@ class TestWhatItIs(BaseTest):
     from cutienator.Qt3DCore import QBoundingVolume, QGeometry
     from cutienator.Qt3DCore import QGeometryView
     from cutienator.Qt3DExtras import QTorusMesh
-    with self.assertRaises(RuntimeError):
-      QTorusMesh().updateImplicitBounds()
+    self.assertTrue(QTorusMesh().updateImplicitBounds())
     volume, view = QBoundingVolume(), QGeometryView()
     self.assertFalse(volume.updateImplicitBounds())
     volume.setView(view)

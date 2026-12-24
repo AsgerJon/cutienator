@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QAudioOutput": ["int", "address"],
+    "ritual_cute_place_QAudioOutput": ["address", "address", "address"],
     "ritual_ZNK12QAudioOutput10metaObjectEv": ["address", "address"],
     "ritual_ZN12QAudioOutput11qt_metacastEPKc": [
       "address", "address", "chars"

@@ -7,7 +7,8 @@ QGraphicsLinearLayout binding of the Qt C++
 #  QtWidgets/qgraphicslinearlayout.h, Qt 6.12.0. Changes made here are lost,
 #  save 'setItemSpacing', written by hand on 2026-12-18, and '__init__',
 #  written by hand on 2026-12-20, and 'sizeHint', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'addItem', 'insertItem', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -615,6 +616,8 @@ class QGraphicsLinearLayout(QGraphicsLayout):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if item is not None:
+      QGraphicsLayoutItem._refuseLyingIn(item, self)
     #  void QGraphicsLinearLayout::addItem(QGraphicsLayoutItem *item)
     self.uglySide.call(
         'ritual_ZN21QGraphicsLinearLayout7addItemEP19QGraphicsLayoutItem',
@@ -665,6 +668,8 @@ class QGraphicsLinearLayout(QGraphicsLayout):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if item is not None:
+      QGraphicsLayoutItem._refuseLyingIn(item, self)
     #  void QGraphicsLinearLayout::insertItem(int index, QGraphicsLayoutItem
     #      *item)
     self.uglySide.call(

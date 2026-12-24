@@ -4,6 +4,8 @@
     "QtWidgets/qlabel.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QLabel": ["int", "address"],
+    "ritual_cute_place_QLabel": ["address", "address", "address"],
     "ritual_ZNK6QLabel10metaObjectEv": ["address", "address"],
     "ritual_ZN6QLabel11qt_metacastEPKc": ["address", "address", "chars"],
     "ritual_ZN6QLabel11qt_metacallEN11QMetaObject4CallEiPPv": [

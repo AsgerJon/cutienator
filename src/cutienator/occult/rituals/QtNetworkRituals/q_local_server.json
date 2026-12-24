@@ -4,6 +4,8 @@
     "QtNetwork/qlocalserver.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QLocalServer": ["int", "address"],
+    "ritual_cute_place_QLocalServer": ["address", "address", "address"],
     "ritual_ZNK12QLocalServer10metaObjectEv": ["address", "address"],
     "ritual_ZN12QLocalServer11qt_metacastEPKc": [
       "address", "address", "chars"

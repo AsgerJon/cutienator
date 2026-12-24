@@ -5,8 +5,8 @@ Qt3DCore::QBoundingVolume binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DCore/qboundingvolume.h, Qt 6.12.0. Changes made here are lost, save
-#  'updateImplicitBounds', 'setView', '_hasPositions', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'updateImplicitBounds', 'setView', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -430,67 +430,37 @@ class QBoundingVolume(Qt3DCore.QComponent):
 
   def updateImplicitBounds(self) -> bool:
     """
-    Calls Qt's 'bool Qt3DCore::QBoundingVolume::updateImplicitBounds()'.
+    Computes the bounds of the geometry of the view at once, in this thread:
+    'implicitMinPoint' and 'implicitMaxPoint' have them from then on. For
+    Qt's 'bool Qt3DCore::QBoundingVolume::updateImplicitBounds()', which
+    always ends the program in Qt 6.12. Written by hand on 2026-12-24 (the
+    ledger's P286).
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qboundingvolume.html#updateImplicitBounds
 
+    Returns
+    -------
+
+    bool
+      Whether there was something to compute them from: a view with a
+      geometry whose positions are three floats or more each.
+
     Raises
     ------
 
-    RuntimeError
-      There are positions to compute from: Qt 6.12 reads through nothing then
-      and ends the program, in C++ too. It computes the bounds of what is in
-      a scene by itself, as a frame is drawn. By hand on 2026-12-24 (the
-      ledger's P282).
+    ValueError
+      A buffer holds less than its attribute says, or an index names a point
+      that is not there: Qt would read past the end.
     """
-    #  Qt reads the geometry of the view without a look, and a view just made
-    #  has none (the ledger's P272).
-    view = QBoundingVolume.view(self)
-    if view is None or Qt3DCore.QGeometryView.geometry(view) is None:
-      return False
-    if self._hasPositions(view):
-      info = """Qt 6.12 ends the program as it computes the bounds here, in
-      C++ too. It computes those of a shape in a scene as a frame is drawn:
-      'implicitMinPoint' and 'implicitMaxPoint' have them from then on."""
-      raise RuntimeError(' '.join(info.split()))
-    #  bool Qt3DCore::QBoundingVolume::updateImplicitBounds()
-    return self.uglySide.call(
-        'ritual_ZN8Qt3DCore15QBoundingVolume20updateImplicitBoundsEv',
-    )
-
-  @staticmethod
-  def _hasPositions(view: Qt3DCore.QGeometryView) -> bool:
-    """
-    Whether Qt finds positions in the geometry of a view to compute the
-    bounds from, as 'findBoundingVolumeComputeData' of its source looks for
-    them. Written by hand on 2026-12-24 (the ledger's P282).
-
-    Parameters
-    ----------
-
-    view : Qt3DCore.QGeometryView
-      One that has a geometry.
-    """
-    View, Attribute = Qt3DCore.QGeometryView, Qt3DCore.QAttribute
-    geometry = View.geometry(view)
-    if not View.isEnabled(view) or (
-        View.primitiveType(view) is View.PrimitiveType.Patches):
-      return False
-    place = Qt3DCore.QGeometry.boundingVolumePositionAttribute(geometry)
-    if place is None:
-      name = Attribute.defaultPositionAttributeName()
-      for each in Qt3DCore.QGeometry.attributes(geometry):
-        if Attribute.name(each) == name:
-          place = each
-          break
-      else:
-        return False
-    return (Attribute.attributeType(place) is (
-                Attribute.AttributeType.VertexAttribute) and
-            Attribute.vertexBaseType(place) is (
-                Attribute.VertexBaseType.Float) and
-            Attribute.vertexSize(place) > 2)
+    found = self.uglySide.call('ritual_cute_update_implicit_bounds')
+    if found < 0:
+      infoSpec = """The geometry of this %s names points its buffers do not
+      hold: look at 'count', 'byteOffset' and 'byteStride' of its attributes,
+      at 'vertexCount' of its view, and at the indexes."""
+      info = infoSpec % type(self).__name__
+      raise ValueError(' '.join(info.split()))
+    return True if found else False
 
   @overload(WAIT['Qt3DCore.QGeometryView'])
   @overload(NoneType)

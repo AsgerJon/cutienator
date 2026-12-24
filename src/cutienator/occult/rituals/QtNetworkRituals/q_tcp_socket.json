@@ -4,6 +4,8 @@
     "QtNetwork/qtcpsocket.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QTcpSocket": ["int", "address"],
+    "ritual_cute_place_QTcpSocket": ["address", "address", "address"],
     "ritual_ZNK10QTcpSocket10metaObjectEv": ["address", "address"],
     "ritual_ZN10QTcpSocket11qt_metacastEPKc": [
       "address", "address", "chars"

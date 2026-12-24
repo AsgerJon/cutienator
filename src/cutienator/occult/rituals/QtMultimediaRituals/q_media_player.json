@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QMediaPlayer": ["int", "address"],
+    "ritual_cute_place_QMediaPlayer": ["address", "address", "address"],
     "ritual_ZNK12QMediaPlayer10metaObjectEv": ["address", "address"],
     "ritual_ZN12QMediaPlayer11qt_metacastEPKc": [
       "address", "address", "chars"

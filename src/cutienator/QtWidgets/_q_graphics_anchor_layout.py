@@ -6,7 +6,9 @@ QGraphicsAnchorLayout binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicsanchorlayout.h, Qt 6.12.0. Changes made here are lost,
 #  save '__init__', written by hand on 2026-12-20, and 'sizeHint', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and 'addAnchor', 'addCornerAnchors', 'addAnchors',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -438,6 +440,9 @@ class QGraphicsAnchorLayout(QGraphicsLayout):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    for item in (firstItem, secondItem):
+      if item is not None and item is not self:
+        QGraphicsLayoutItem._refuseLyingIn(item, self)
     #  QGraphicsAnchor *QGraphicsAnchorLayout::addAnchor(QGraphicsLayoutItem
     #      *firstItem, Qt::AnchorPoint firstEdge, QGraphicsLayoutItem
     #      *secondItem, Qt::AnchorPoint secondEdge)
@@ -545,6 +550,9 @@ class QGraphicsAnchorLayout(QGraphicsLayout):
     secondCorner : Qt.Corner
       Passed on as its number.
     """
+    for item in (firstItem, secondItem):
+      if item is not None and item is not self:
+        QGraphicsLayoutItem._refuseLyingIn(item, self)
     #  void QGraphicsAnchorLayout::addCornerAnchors(QGraphicsLayoutItem
     #      *firstItem, Qt::Corner firstCorner, QGraphicsLayoutItem
     #      *secondItem, Qt::Corner secondCorner)
@@ -594,6 +602,9 @@ class QGraphicsAnchorLayout(QGraphicsLayout):
       Passed on as its number. May be left out, as in Qt: it is then
       Qt.Orientations.Horizontal | Qt.Orientations.Vertical.
     """
+    for item in (firstItem, secondItem):
+      if item is not None and item is not self:
+        QGraphicsLayoutItem._refuseLyingIn(item, self)
     #  void QGraphicsAnchorLayout::addAnchors(QGraphicsLayoutItem *firstItem,
     #      QGraphicsLayoutItem *secondItem, Qt::Orientations orientations)
     self.uglySide.call(

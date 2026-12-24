@@ -1,5 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DCore/qgeometry.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DCore/qgeometry.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteAttributesTold', 'cuteBoundingTold', 'cuteNameBounding',
+//  'CuteQt3DCore_QGeometry', 'CutePlacedQt3DCore_QGeometry',
+//  'ritual_cute_placed_size_Qt3DCore_QGeometry',
+//  'ritual_cute_place_Qt3DCore_QGeometry', 'attributes',
+//  'boundingVolumePositionAttribute', 'setBoundingVolumePositionAttribute',
+//  written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
+#include <new>
 #include <Qt3DCore/qgeometry.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
@@ -7,6 +15,13 @@
 #include <cstring>
 #include <QtCore/QList>
 #include <Qt3DCore/Qt3DCore>
+
+//  Of cute_points.cpp.
+QList<Qt3DCore::QAttribute *> cuteAttributesTold(
+    const Qt3DCore::QGeometry *geometry);
+Qt3DCore::QAttribute *cuteBoundingTold(const Qt3DCore::QGeometry *geometry);
+void cuteNameBounding(
+    Qt3DCore::QGeometry *geometry, Qt3DCore::QAttribute *attribute);
 
 //  A Qt3DCore::QGeometry that Python can take functions over in. Every Qt3DCore::QGeometry
 //  Python makes is one. Each function below asks the Python
@@ -184,8 +199,19 @@ public:
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
 
+  //  By hand on 2026-12-24 (the ledger's P288): the function reading and
+  //  writing the properties of the list (cuteMetaProperty of
+  //  cute_slot_object), handed over by ritual_cute_set_class_properties.
+  bool (*cuteMetaProperty)(QObject *, const QMetaObject *,
+                           QMetaObject::Call, int, void **) = nullptr;
+
+  //  The list QML makes for one object that adds something to it, as a
+  //  property of 'Page { property int extra }', stands in front of
+  //  the list of its class, as for every class moc wrote.
   const QMetaObject *metaObject() const override {
-    return cuteClassMeta ? cuteClassMeta : Qt3DCore::QGeometry::metaObject();
+    if (cuteClassMeta && !QObject::d_ptr->metaObject)
+      return cuteClassMeta;
+    return Qt3DCore::QGeometry::metaObject();
   }
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
@@ -208,6 +234,19 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-24: the function of the properties, and each
+    //  read and write of one handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757466) {
+      cuteMetaProperty = reinterpret_cast<bool (*)(
+          QObject *, const QMetaObject *, QMetaObject::Call, int,
+          void **)>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteClassMeta && cuteMetaProperty
+        && cuteMetaProperty(this, cuteClassMeta, cuteKind, cuteIndex,
+                            cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -265,6 +304,43 @@ Qt3DCore::QGeometry *ritual_ZN8Qt3DCore9QGeometryC1EPNS_5QNodeE(
   return new CuteQt3DCore_QGeometry(parent);
 }
 
+//  By hand on 2026-12-24 (the ledger's P288): an object of a class of
+//  Python made in memory QML reserved for it, for a class of Python that
+//  is a type of QML. It is to QML what Qt's own 'QQmlPrivate::
+//  QQmlElement' is: as it goes, QML lets go of it first, by the function
+//  'end' a ritual of QtQml hands over, and its memory is given back
+//  without its size, as QML keeps more behind it.
+class CutePlacedQt3DCore_QGeometry final : public CuteQt3DCore_QGeometry {
+public:
+  typedef void (*CuteEnd)(QObject *);
+  explicit CutePlacedQt3DCore_QGeometry(CuteEnd end)
+      : CuteQt3DCore_QGeometry(static_cast<Qt3DCore::QNode *>(nullptr)),
+        cuteEnd(end) {}
+  ~CutePlacedQt3DCore_QGeometry() override { cuteEnd(this); }
+  static void operator delete(void *memory) { ::operator delete(memory); }
+  static void operator delete(void *, void *) {}
+
+private:
+  CuteEnd cuteEnd;
+};
+
+//  How many bytes such an object takes. Where its QQmlParserStatus
+//  begins is written to 'status': -1, as it has none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_placed_size_Qt3DCore_QGeometry(int *status) {
+  *status = -1;
+  return static_cast<int>(sizeof(CutePlacedQt3DCore_QGeometry));
+}
+
+//  Makes one at 'memory' and gives its address.
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QGeometry *ritual_cute_place_Qt3DCore_QGeometry(
+    void *memory,
+    void *end) {
+  return new (memory) CutePlacedQt3DCore_QGeometry(
+      reinterpret_cast<CutePlacedQt3DCore_QGeometry::CuteEnd>(end));
+}
+
 //  Qt3DCore::QGeometry::~QGeometry()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore9QGeometryD1Ev(Qt3DCore::QGeometry *self) {
@@ -275,7 +351,7 @@ void ritual_ZN8Qt3DCore9QGeometryD1Ev(Qt3DCore::QGeometry *self) {
 extern "C" Q_DECL_EXPORT
 QList<Qt3DCore::QAttribute *> *ritual_ZNK8Qt3DCore9QGeometry10attributesEv(
     const Qt3DCore::QGeometry *self) {
-  return new QList<Qt3DCore::QAttribute *>(self->attributes());
+  return new QList<Qt3DCore::QAttribute *>(cuteAttributesTold(self));
 }
 
 //  void Qt3DCore::QGeometry::addAttribute(Qt3DCore::QAttribute *attribute)
@@ -299,7 +375,7 @@ void ritual_ZN8Qt3DCore9QGeometry15removeAttributeEPNS_10QAttributeE(
 extern "C" Q_DECL_EXPORT
 Qt3DCore::QAttribute *ritual_ZNK8Qt3DCore9QGeometry31boundingVolumePositionAttributeEv(
     const Qt3DCore::QGeometry *self) {
-  return self->boundingVolumePositionAttribute();
+  return cuteBoundingTold(self);
 }
 
 //  QVector3D Qt3DCore::QGeometry::minExtent() const
@@ -322,7 +398,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore9QGeometry34setBoundingVolumePositionAttributeEPNS_10QAttributeE(
     Qt3DCore::QGeometry *self,
     Qt3DCore::QAttribute *boundingVolumePositionAttribute) {
-  self->setBoundingVolumePositionAttribute(boundingVolumePositionAttribute);
+  cuteNameBounding(self, boundingVolumePositionAttribute);
 }
 
 //  void

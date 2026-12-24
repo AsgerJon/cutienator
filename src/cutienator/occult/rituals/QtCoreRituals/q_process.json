@@ -5,6 +5,8 @@
     "file."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QProcess": ["int", "address"],
+    "ritual_cute_place_QProcess": ["address", "address", "address"],
     "ritual_ZNK8QProcess10metaObjectEv": ["address", "address"],
     "ritual_ZN8QProcess11qt_metacastEPKc": ["address", "address", "chars"],
     "ritual_ZN8QProcess11qt_metacallEN11QMetaObject4CallEiPPv": [

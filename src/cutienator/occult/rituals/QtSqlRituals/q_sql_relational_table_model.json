@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QSqlRelationalTableModel": ["int", "address"],
+    "ritual_cute_place_QSqlRelationalTableModel": ["address", "address", "address"],
     "ritual_ZNK24QSqlRelationalTableModel10metaObjectEv": [
       "address", "address"
     ],

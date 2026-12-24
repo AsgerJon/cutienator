@@ -4,6 +4,8 @@
     "QtGui/qsyntaxhighlighter.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QSyntaxHighlighter": ["int", "address"],
+    "ritual_cute_place_QSyntaxHighlighter": ["address", "address", "address"],
     "ritual_ZNK18QSyntaxHighlighter10metaObjectEv": ["address", "address"],
     "ritual_ZN18QSyntaxHighlighter11qt_metacastEPKc": [
       "address", "address", "chars"

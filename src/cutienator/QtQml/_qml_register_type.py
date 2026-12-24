@@ -138,11 +138,14 @@ class _Function(BaseObject, metaclass=MetaCute):
       'QQmlComponent.create()'. QML has an object all the same: where the
       '__init__' of Qt's class had not run yet, one that answers for nothing
       of the program's.
-    - The class is built on QObject, QTimer, QAbstractItemModel,
-      QAbstractListModel, QAbstractTableModel, QSortFilterProxyModel,
-      QIdentityProxyModel, QQuickItem, QQuickPaintedItem, QQuickRhiItem,
-      QQuickFramebufferObject, QQuickWindow or QCanvasPainterItem, or on
-      another class of the program that is.
+    - The class is built on QObject or QTimer; on QAbstractItemModel or a
+      model of Qt, as QStandardItemModel, QFileSystemModel or QSqlTableModel;
+      on QQuickItem or an item built on it, QQuickWindow or QQuickView; on an
+      animation, a validator, a socket or a server of Qt; on QThread,
+      QProcess, QSettings, QAction, QUndoStack, QMediaPlayer, QCamera, a node
+      of Qt 3D, QWidget, QLineEdit, QLabel or QPushButton, and a few more;
+      or on another class of the program that is. Any other class of Qt has
+      no ritual for it yet (NotImplementedError); see the ledger's P288.
     - The enumerating classes written in its body are known by their members,
       as 'Page.Kind.Two' and 'Page.Two'; see 'CuteNum'.
     - One built on QQmlParserStatus as well, 'class Page(QObject,

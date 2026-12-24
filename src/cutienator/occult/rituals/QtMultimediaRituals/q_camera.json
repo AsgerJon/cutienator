@@ -4,6 +4,8 @@
     "QtMultimedia/qcamera.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QCamera": ["int", "address"],
+    "ritual_cute_place_QCamera": ["address", "address", "address"],
     "ritual_ZNK7QCamera10metaObjectEv": ["address", "address"],
     "ritual_ZN7QCamera11qt_metacastEPKc": ["address", "address", "chars"],
     "ritual_ZN7QCamera11qt_metacallEN11QMetaObject4CallEiPPv": [

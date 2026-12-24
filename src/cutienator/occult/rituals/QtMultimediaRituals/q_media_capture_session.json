@@ -5,6 +5,8 @@
     "are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QMediaCaptureSession": ["int", "address"],
+    "ritual_cute_place_QMediaCaptureSession": ["address", "address", "address"],
     "ritual_ZNK20QMediaCaptureSession10metaObjectEv": ["address", "address"],
     "ritual_ZN20QMediaCaptureSession11qt_metacastEPKc": [
       "address", "address", "chars"

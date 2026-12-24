@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QItemSelectionModel": ["int", "address"],
+    "ritual_cute_place_QItemSelectionModel": ["address", "address", "address"],
     "ritual_ZNK19QItemSelectionModel10metaObjectEv": ["address", "address"],
     "ritual_ZN19QItemSelectionModel11qt_metacastEPKc": [
       "address", "address", "chars"

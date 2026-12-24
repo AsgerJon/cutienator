@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QImageCapture": ["int", "address"],
+    "ritual_cute_place_QImageCapture": ["address", "address", "address"],
     "ritual_ZNK13QImageCapture10metaObjectEv": ["address", "address"],
     "ritual_ZN13QImageCapture11qt_metacastEPKc": [
       "address", "address", "chars"

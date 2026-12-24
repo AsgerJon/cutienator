@@ -5,6 +5,8 @@
     "constructor, added by hand on 2026-12-02."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QValidator": ["int", "address"],
+    "ritual_cute_place_QValidator": ["address", "address", "address"],
     "ritual_ZN10QValidatorC1EP7QObject": ["address", "address"],
     "ritual_ZNK10QValidator10metaObjectEv": ["address", "address"],
     "ritual_ZN10QValidator11qt_metacastEPKc": [

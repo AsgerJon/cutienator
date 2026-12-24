@@ -40,6 +40,11 @@ QObject *cuteHearsNodes() {
   return one;
 }
 
+//  Of cute_points.cpp.
+void cuteLookAtPoints(Qt3DCore::QNode *node);
+void cuteDropPoints(
+    Qt3DCore::QGeometry *geometry, Qt3DCore::QAttribute *attribute);
+
 namespace {
 
 using Qt3DCore::QNode;
@@ -150,6 +155,8 @@ void ritual_cute_hold_part(QNode *user, QNode *part) {
     ritual_cute_attribute_always(attribute);
   if (auto *view = qobject_cast<Qt3DCore::QGeometryView *>(part))
     ritual_cute_view_always(view);
+  if (qobject_cast<Qt3DCore::QGeometryView *>(part)) cuteLookAtPoints(part);
+  else cuteLookAtPoints(user);
   if (!user || !part || user == part || heldParts().contains({user, part}))
     return;
   heldParts().insert({user, part}, nullptr);
@@ -162,6 +169,9 @@ void ritual_cute_hold_part(QNode *user, QNode *part) {
 extern "C" Q_DECL_EXPORT
 void ritual_cute_let_part(QNode *user, QNode *part) {
   if (auto *held = heldParts().value({user, part})) held->end();
+  if (auto *geometry = qobject_cast<Qt3DCore::QGeometry *>(user))
+    if (auto *attribute = qobject_cast<Qt3DCore::QAttribute *>(part))
+      cuteDropPoints(geometry, attribute);
 }
 
 //  The buffer of an attribute that has none.

@@ -915,6 +915,8 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
         infoSpec = """A %s has this %s already: a layout belongs to one."""
         info = infoSpec % (type(holder).__name__, type(layout).__name__)
         raise ValueError(' '.join(info.split()))
+    if layout is not None:
+      QGraphicsLayoutItem._refuseLyingIn(layout, self)
     #  void QGraphicsWidget::setLayout(QGraphicsLayout *layout)
     self.uglySide.call(
         'ritual_ZN15QGraphicsWidget9setLayoutEP15QGraphicsLayout',

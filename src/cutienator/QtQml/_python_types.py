@@ -314,13 +314,12 @@ class PythonTypes:
     for holder in type_._mainOrder():
       if '__qt_class__' in vars(holder):
         break
-    infoSpec = """QML can make no object of '%s' yet, as it is built on %s.
-    A class QML makes objects of is built on one of these: QObject, QTimer,
-    QAbstractItemModel,
-    QAbstractListModel, QAbstractTableModel, QSortFilterProxyModel,
-    QIdentityProxyModel, QQuickItem, QQuickPaintedItem, QQuickRhiItem,
-    QQuickFramebufferObject, QQuickWindow, QCanvasPainterItem."""
-    info = infoSpec % (type_.__name__, holder.__name__)
+    infoSpec = """QML can make no object of '%s' yet, as it is built on %s,
+    which has no ritual for that. QObject has one, and so have the items and
+    windows of QtQuick, the models, animations, validators and sockets of Qt,
+    QThread, QProcess, QAction, QMediaPlayer, QWidget and others: a class
+    built on QObject may hold an object of %s and hand on what QML needs."""
+    info = infoSpec % (type_.__name__, holder.__name__, holder.__name__)
     raise NotImplementedError(' '.join(info.split()))
 
   @classmethod

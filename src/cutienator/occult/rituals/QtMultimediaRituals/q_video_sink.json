@@ -5,6 +5,8 @@
     "ritual file."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QVideoSink": ["int", "address"],
+    "ritual_cute_place_QVideoSink": ["address", "address", "address"],
     "ritual_ZNK10QVideoSink10metaObjectEv": ["address", "address"],
     "ritual_ZN10QVideoSink11qt_metacastEPKc": [
       "address", "address", "chars"

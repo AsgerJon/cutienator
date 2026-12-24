@@ -1,10 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qtranslator.h, Qt 6.12.0. Changes made here are lost.
-//  Edited by hand on 2026-12-15: ritual_cute_translator_load_data added at
-//  the end, with the member 'cuteWords' of CuteQTranslator and two includes,
-//  for the words of a translation that are in memory of Python. And on
-//  2026-12-22: 'translate' of CuteQTranslator gives no text, 'QString()',
-//  where the function of Python has none.
+//  QtCore/qtranslator.h, Qt 6.12.0. Changes made here are lost, save
+//  'CuteQTranslator', 'CutePlacedQTranslator',
+//  'ritual_cute_placed_size_QTranslator', 'ritual_cute_place_QTranslator',
+//  written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt. Edited by hand on 2026-12-15:
+//  ritual_cute_translator_load_data added at the end, with the member
+//  'cuteWords' of CuteQTranslator and two includes, for the words of a
+//  translation that are in memory of Python. And on 2026-12-22: 'translate'
+//  of CuteQTranslator gives no text, 'QString()', where the function of
+//  Python has none.
+#include <new>
 #include <QtCore/qglobal.h>
 #if !defined(QT_NO_TRANSLATION)
 #include <QtCore/qtranslator.h>
@@ -248,8 +253,19 @@ public:
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
 
+  //  By hand on 2026-12-24 (the ledger's P288): the function reading and
+  //  writing the properties of the list (cuteMetaProperty of
+  //  cute_slot_object), handed over by ritual_cute_set_class_properties.
+  bool (*cuteMetaProperty)(QObject *, const QMetaObject *,
+                           QMetaObject::Call, int, void **) = nullptr;
+
+  //  The list QML makes for one object that adds something to it, as a
+  //  property of 'Page { property int extra }', stands in front of
+  //  the list of its class, as for every class moc wrote.
   const QMetaObject *metaObject() const override {
-    return cuteClassMeta ? cuteClassMeta : QTranslator::metaObject();
+    if (cuteClassMeta && !QObject::d_ptr->metaObject)
+      return cuteClassMeta;
+    return QTranslator::metaObject();
   }
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
@@ -272,6 +288,19 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-24: the function of the properties, and each
+    //  read and write of one handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757466) {
+      cuteMetaProperty = reinterpret_cast<bool (*)(
+          QObject *, const QMetaObject *, QMetaObject::Call, int,
+          void **)>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteClassMeta && cuteMetaProperty
+        && cuteMetaProperty(this, cuteClassMeta, cuteKind, cuteIndex,
+                            cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -325,6 +354,43 @@ QString *ritual_ZN11QTranslator2trEPKcS1_i(
 extern "C" Q_DECL_EXPORT
 QTranslator *ritual_ZN11QTranslatorC1EP7QObject(QObject *parent) {
   return new CuteQTranslator(parent);
+}
+
+//  By hand on 2026-12-24 (the ledger's P288): an object of a class of
+//  Python made in memory QML reserved for it, for a class of Python that
+//  is a type of QML. It is to QML what Qt's own 'QQmlPrivate::
+//  QQmlElement' is: as it goes, QML lets go of it first, by the function
+//  'end' a ritual of QtQml hands over, and its memory is given back
+//  without its size, as QML keeps more behind it.
+class CutePlacedQTranslator final : public CuteQTranslator {
+public:
+  typedef void (*CuteEnd)(QObject *);
+  explicit CutePlacedQTranslator(CuteEnd end)
+      : CuteQTranslator(static_cast<QObject *>(nullptr)),
+        cuteEnd(end) {}
+  ~CutePlacedQTranslator() override { cuteEnd(this); }
+  static void operator delete(void *memory) { ::operator delete(memory); }
+  static void operator delete(void *, void *) {}
+
+private:
+  CuteEnd cuteEnd;
+};
+
+//  How many bytes such an object takes. Where its QQmlParserStatus
+//  begins is written to 'status': -1, as it has none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_placed_size_QTranslator(int *status) {
+  *status = -1;
+  return static_cast<int>(sizeof(CutePlacedQTranslator));
+}
+
+//  Makes one at 'memory' and gives its address.
+extern "C" Q_DECL_EXPORT
+QTranslator *ritual_cute_place_QTranslator(
+    void *memory,
+    void *end) {
+  return new (memory) CutePlacedQTranslator(
+      reinterpret_cast<CutePlacedQTranslator::CuteEnd>(end));
 }
 
 //  QTranslator::~QTranslator()

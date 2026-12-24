@@ -393,7 +393,7 @@ class QMediaCaptureSession(QObject):
     address = self.uglySide.call(
         'ritual_cute_media_capture_session_platform')
     from . import QPlatformMediaCaptureSession
-    return QPlatformMediaCaptureSession._cuteAt(address)
+    return self._keepsPart(QPlatformMediaCaptureSession._cuteAt(address))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

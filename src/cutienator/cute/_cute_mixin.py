@@ -2996,6 +2996,8 @@ class CuteMixin(BaseObject):
   #  C++ object holding the member lives as long as this one. See
   #  '_cuteInside'.
   __held_inside__: Optional[Any] = None
+  #  What this one has though it is no child of it; see '_keepsPart'.
+  __kept_parts__: Optional[list] = None
   #  For an object standing for what C++ lent a Python function for a
   #  call: a weak reference to each cute object '_cuteInside' made for a
   #  member of it since, as the 'rect' of a style option. A QRhi and what
@@ -5328,6 +5330,19 @@ class CuteMixin(BaseObject):
         handed or not found.uglySide.isOurs()):
       object.__setattr__(found, '__removed_with__', owner)
     return found
+
+  def _keepsPart(self, part: Any) -> Any:
+    """
+    Notes of a QObject that this one has, and removes as it goes, though it
+    is no child of it, as the QIODevice of 'QAudioSource.start()': it cannot
+    be the parent of this one; see 'QObject._refuseCircle'. Gives the part.
+    Written by hand on 2026-12-24 (the ledger's P289).
+    """
+    if part is not None:
+      kept = [ref for ref in self.__kept_parts__ or () if (
+          ref() is not None and ref() is not part)]
+      self.__kept_parts__ = [*kept, weakref.ref(part)]
+    return part
 
   def _lookBeforeHanding(self) -> Optional[CuteMixin]:
     """

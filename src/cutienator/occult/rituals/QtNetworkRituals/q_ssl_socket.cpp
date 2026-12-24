@@ -1,12 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtNetwork/qsslsocket.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_ssl_protocol_list_make, _add, _size, _at and _drop,
-//  ritual_cute_implemented_class_list_make, _add, _size, _at and _drop,
-//  and ritual_cute_supported_feature_list_make, _add, _size, _at and
-//  _drop, written by hand on 2026-12-07 and kept by hand, at the end of
-//  the file, and ritual_cute_ssl_socket_has_socket, written by hand on
-//  2026-12-22 (the ledger's P217), the last one; see
-//  bin/dev_tooling/by_hand.txt.
+//  ritual_cute_implemented_class_list_make, _add, _size, _at and _drop, and
+//  ritual_cute_supported_feature_list_make, _add, _size, _at and _drop,
+//  written by hand on 2026-12-07 and kept by hand, at the end of the file,
+//  and ritual_cute_ssl_socket_has_socket, written by hand on 2026-12-22 (the
+//  ledger's P217), the last one; see bin/dev_tooling/by_hand.txt. Edited by
+//  hand on 2026-12-24 (the ledger's P288): 'CuteQSslSocket',
+//  'CutePlacedQSslSocket', 'ritual_cute_placed_size_QSslSocket',
+//  'ritual_cute_place_QSslSocket'.
+#include <new>
 #include <QtNetwork/qtnetworkglobal.h>
 #if !defined(QT_NO_SSL)
 #include <QtNetwork/qsslsocket.h>
@@ -794,8 +797,19 @@ public:
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
 
+  //  By hand on 2026-12-24 (the ledger's P288): the function reading and
+  //  writing the properties of the list (cuteMetaProperty of
+  //  cute_slot_object), handed over by ritual_cute_set_class_properties.
+  bool (*cuteMetaProperty)(QObject *, const QMetaObject *,
+                           QMetaObject::Call, int, void **) = nullptr;
+
+  //  The list QML makes for one object that adds something to it, as a
+  //  property of 'Page { property int extra }', stands in front of
+  //  the list of its class, as for every class moc wrote.
   const QMetaObject *metaObject() const override {
-    return cuteClassMeta ? cuteClassMeta : QSslSocket::metaObject();
+    if (cuteClassMeta && !QObject::d_ptr->metaObject)
+      return cuteClassMeta;
+    return QSslSocket::metaObject();
   }
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
@@ -818,6 +832,19 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-24: the function of the properties, and each
+    //  read and write of one handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757466) {
+      cuteMetaProperty = reinterpret_cast<bool (*)(
+          QObject *, const QMetaObject *, QMetaObject::Call, int,
+          void **)>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteClassMeta && cuteMetaProperty
+        && cuteMetaProperty(this, cuteClassMeta, cuteKind, cuteIndex,
+                            cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -871,6 +898,43 @@ QString *ritual_ZN10QSslSocket2trEPKcS1_i(
 extern "C" Q_DECL_EXPORT
 QSslSocket *ritual_ZN10QSslSocketC1EP7QObject(QObject *parent) {
   return new CuteQSslSocket(parent);
+}
+
+//  By hand on 2026-12-24 (the ledger's P288): an object of a class of
+//  Python made in memory QML reserved for it, for a class of Python that
+//  is a type of QML. It is to QML what Qt's own 'QQmlPrivate::
+//  QQmlElement' is: as it goes, QML lets go of it first, by the function
+//  'end' a ritual of QtQml hands over, and its memory is given back
+//  without its size, as QML keeps more behind it.
+class CutePlacedQSslSocket final : public CuteQSslSocket {
+public:
+  typedef void (*CuteEnd)(QObject *);
+  explicit CutePlacedQSslSocket(CuteEnd end)
+      : CuteQSslSocket(static_cast<QObject *>(nullptr)),
+        cuteEnd(end) {}
+  ~CutePlacedQSslSocket() override { cuteEnd(this); }
+  static void operator delete(void *memory) { ::operator delete(memory); }
+  static void operator delete(void *, void *) {}
+
+private:
+  CuteEnd cuteEnd;
+};
+
+//  How many bytes such an object takes. Where its QQmlParserStatus
+//  begins is written to 'status': -1, as it has none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_placed_size_QSslSocket(int *status) {
+  *status = -1;
+  return static_cast<int>(sizeof(CutePlacedQSslSocket));
+}
+
+//  Makes one at 'memory' and gives its address.
+extern "C" Q_DECL_EXPORT
+QSslSocket *ritual_cute_place_QSslSocket(
+    void *memory,
+    void *end) {
+  return new (memory) CutePlacedQSslSocket(
+      reinterpret_cast<CutePlacedQSslSocket::CuteEnd>(end));
 }
 
 //  QSslSocket::~QSslSocket()

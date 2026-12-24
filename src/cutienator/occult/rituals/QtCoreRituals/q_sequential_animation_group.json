@@ -5,6 +5,8 @@
     "are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QSequentialAnimationGroup": ["int", "address"],
+    "ritual_cute_place_QSequentialAnimationGroup": ["address", "address", "address"],
     "ritual_ZNK25QSequentialAnimationGroup10metaObjectEv": [
       "address", "address"
     ],

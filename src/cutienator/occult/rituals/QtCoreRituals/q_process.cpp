@@ -3,14 +3,16 @@
 //  ritual_cute_process_set_child_process_modifier, written by hand on
 //  2026-12-06 (its functor a struct of its own, CuteChildProcessModifier,
 //  since 2026-12-12), and ritual_cute_process_child_process_modifier_is_set,
-//  _key and _call, written by hand on 2026-12-12, and kept by hand; see
-//  bin/dev_tooling/by_hand.txt.
-//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
-//  no longer overrides setupChildProcess, Qt's private trap that forbids
-//  the old way (QProcess::setChildProcessModifier is the new one); its key
-//  and typedef went with it, and its slot stays, unused. The ritual
-//  removing a Use_setChildProcessModifier_Instead, a private type, went
-//  too.
+//  _key and _call, written by hand on 2026-12-12, and 'CuteQProcess',
+//  'CutePlacedQProcess', 'ritual_cute_placed_size_QProcess',
+//  'ritual_cute_place_QProcess', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt. Edited by hand on 2026-12-08 (Qt's
+//  public API alone): the Cute++ class no longer overrides
+//  setupChildProcess, Qt's private trap that forbids the old way
+//  (QProcess::setChildProcessModifier is the new one); its key and typedef
+//  went with it, and its slot stays, unused. The ritual removing a
+//  Use_setChildProcessModifier_Instead, a private type, went too.
+#include <new>
 #include <QtCore/qglobal.h>
 #if (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
 #if QT_CONFIG(processenvironment)
@@ -577,8 +579,19 @@ public:
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
 
+  //  By hand on 2026-12-24 (the ledger's P288): the function reading and
+  //  writing the properties of the list (cuteMetaProperty of
+  //  cute_slot_object), handed over by ritual_cute_set_class_properties.
+  bool (*cuteMetaProperty)(QObject *, const QMetaObject *,
+                           QMetaObject::Call, int, void **) = nullptr;
+
+  //  The list QML makes for one object that adds something to it, as a
+  //  property of 'Page { property int extra }', stands in front of
+  //  the list of its class, as for every class moc wrote.
   const QMetaObject *metaObject() const override {
-    return cuteClassMeta ? cuteClassMeta : QProcess::metaObject();
+    if (cuteClassMeta && !QObject::d_ptr->metaObject)
+      return cuteClassMeta;
+    return QProcess::metaObject();
   }
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
@@ -601,6 +614,19 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-24: the function of the properties, and each
+    //  read and write of one handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757466) {
+      cuteMetaProperty = reinterpret_cast<bool (*)(
+          QObject *, const QMetaObject *, QMetaObject::Call, int,
+          void **)>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteClassMeta && cuteMetaProperty
+        && cuteMetaProperty(this, cuteClassMeta, cuteKind, cuteIndex,
+                            cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -648,6 +674,43 @@ QString *ritual_ZN8QProcess2trEPKcS1_i(const char *s, const char *c, int n) {
 extern "C" Q_DECL_EXPORT
 QProcess *ritual_ZN8QProcessC1EP7QObject(QObject *parent) {
   return new CuteQProcess(parent);
+}
+
+//  By hand on 2026-12-24 (the ledger's P288): an object of a class of
+//  Python made in memory QML reserved for it, for a class of Python that
+//  is a type of QML. It is to QML what Qt's own 'QQmlPrivate::
+//  QQmlElement' is: as it goes, QML lets go of it first, by the function
+//  'end' a ritual of QtQml hands over, and its memory is given back
+//  without its size, as QML keeps more behind it.
+class CutePlacedQProcess final : public CuteQProcess {
+public:
+  typedef void (*CuteEnd)(QObject *);
+  explicit CutePlacedQProcess(CuteEnd end)
+      : CuteQProcess(static_cast<QObject *>(nullptr)),
+        cuteEnd(end) {}
+  ~CutePlacedQProcess() override { cuteEnd(this); }
+  static void operator delete(void *memory) { ::operator delete(memory); }
+  static void operator delete(void *, void *) {}
+
+private:
+  CuteEnd cuteEnd;
+};
+
+//  How many bytes such an object takes. Where its QQmlParserStatus
+//  begins is written to 'status': -1, as it has none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_placed_size_QProcess(int *status) {
+  *status = -1;
+  return static_cast<int>(sizeof(CutePlacedQProcess));
+}
+
+//  Makes one at 'memory' and gives its address.
+extern "C" Q_DECL_EXPORT
+QProcess *ritual_cute_place_QProcess(
+    void *memory,
+    void *end) {
+  return new (memory) CutePlacedQProcess(
+      reinterpret_cast<CutePlacedQProcess::CuteEnd>(end));
 }
 
 //  QProcess::~QProcess()

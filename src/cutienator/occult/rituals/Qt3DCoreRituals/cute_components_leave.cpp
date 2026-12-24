@@ -51,6 +51,8 @@ void cuteKeepJoints();
 //  See cute_held_parts.cpp.
 bool cuteKeepHeldParts(Qt3DCore::QNode *node, Qt3DCore::QNode *parent);
 extern "C" void ritual_cute_node_used(Qt3DCore::QNode *node);
+//  See cute_points.cpp.
+void cuteLookAtPoints(Qt3DCore::QNode *node);
 
 namespace {
 
@@ -385,6 +387,7 @@ void ritual_cute_node_stands(Qt3DCore::QNode *node) {
     CuteLeaving::here()->hear(component);
   CuteLeaving::here()->hearAllFrom(node);
   ritual_cute_node_used(node);
+  cuteLookAtPoints(node);
 }
 
 //  Called as a QRenderCapture is asked for a picture.

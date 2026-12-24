@@ -5,8 +5,8 @@ Qt3DRender::QTextureDataUpdate binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/qtexturedataupdate.h, Qt 6.12.0. Changes made here are lost,
-#  save 'setData', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save 'setData', written by hand on 2026-12-06 and 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -364,7 +364,17 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     TypeError
       The image data is not Python's alone: Qt holds it by its address,
       and a shared pointer would remove it a second time.
+
+    ValueError
+      It has fewer bytes than its width, height, depth, layers and format
+      make, and Qt reads as many as those (2026-12-24, the ledger's P290).
     """
+    if data is not None and data.uglySide.call(
+        'ritual_cute_picture_lacks',
+        max(Qt3DRender.QTextureImageData.layers(data), 1)):
+      info = """This QTextureImageData has fewer bytes than its width,
+      height, depth, layers and format make, and Qt reads as many as those."""
+      raise ValueError(' '.join(info.split()))
     held = self._sharedOf(
         data, 'Qt3DRender',
         'Qt3DRender_QTextureDataUpdate__qsp_Qt3DRender_QTextureImageData')

@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_Qt3DRender_QGeometryRenderer": ["int", "address"],
+    "ritual_cute_place_Qt3DRender_QGeometryRenderer": ["address", "address", "address"],
     "ritual_ZNK10Qt3DRender17QGeometryRenderer10metaObjectEv": [
       "address", "address"
     ],

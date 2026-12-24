@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QTransposeProxyModel": ["int", "address"],
+    "ritual_cute_place_QTransposeProxyModel": ["address", "address", "address"],
     "ritual_ZNK20QTransposeProxyModel10metaObjectEv": ["address", "address"],
     "ritual_ZN20QTransposeProxyModel11qt_metacastEPKc": [
       "address", "address", "chars"

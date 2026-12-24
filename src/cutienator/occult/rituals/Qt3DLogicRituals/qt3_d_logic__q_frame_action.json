@@ -4,6 +4,8 @@
     "Qt3DLogic/qframeaction.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_Qt3DLogic_QFrameAction": ["int", "address"],
+    "ritual_cute_place_Qt3DLogic_QFrameAction": ["address", "address", "address"],
     "ritual_ZNK9Qt3DLogic12QFrameAction10metaObjectEv": [
       "address", "address"
     ],

@@ -555,7 +555,8 @@ class QAudioSink(QObject):
     #  QIODevice *QAudioSink::start()
     address = self.uglySide.call('ritual_ZN10QAudioSink5startEv')
     from ..QtCore import QIODevice
-    return self._keptByQt(QIODevice._cuteAt(address), 'its QAudioSink')
+    return self._keepsPart(
+        self._keptByQt(QIODevice._cuteAt(address), 'its QAudioSink'))
 
   @overload(object)
   def start(self, callback: Callable[[memoryview], Any]) -> None:

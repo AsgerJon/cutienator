@@ -4,6 +4,8 @@
     "QtMultimedia/qaudioinput.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QAudioInput": ["int", "address"],
+    "ritual_cute_place_QAudioInput": ["address", "address", "address"],
     "ritual_ZNK11QAudioInput10metaObjectEv": ["address", "address"],
     "ritual_ZN11QAudioInput11qt_metacastEPKc": [
       "address", "address", "chars"

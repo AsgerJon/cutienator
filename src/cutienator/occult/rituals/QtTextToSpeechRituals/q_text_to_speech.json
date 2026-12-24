@@ -5,6 +5,8 @@
     "lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QTextToSpeech": ["int", "address"],
+    "ritual_cute_place_QTextToSpeech": ["address", "address", "address"],
     "ritual_ZNK13QTextToSpeech10metaObjectEv": ["address", "address"],
     "ritual_ZN13QTextToSpeech11qt_metacastEPKc": [
       "address", "address", "chars"

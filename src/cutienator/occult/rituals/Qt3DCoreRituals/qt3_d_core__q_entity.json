@@ -5,6 +5,8 @@
     "file."
   ],
   "sigils": {
+    "ritual_cute_placed_size_Qt3DCore_QEntity": ["int", "address"],
+    "ritual_cute_place_Qt3DCore_QEntity": ["address", "address", "address"],
     "ritual_ZNK8Qt3DCore7QEntity10metaObjectEv": ["address", "address"],
     "ritual_ZN8Qt3DCore7QEntity11qt_metacastEPKc": [
       "address", "address", "chars"

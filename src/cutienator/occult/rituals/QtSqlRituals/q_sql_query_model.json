@@ -4,6 +4,8 @@
     "QtSql/qsqlquerymodel.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QSqlQueryModel": ["int", "address"],
+    "ritual_cute_place_QSqlQueryModel": ["address", "address", "address"],
     "ritual_ZNK14QSqlQueryModel10metaObjectEv": ["address", "address"],
     "ritual_ZN14QSqlQueryModel11qt_metacastEPKc": [
       "address", "address", "chars"

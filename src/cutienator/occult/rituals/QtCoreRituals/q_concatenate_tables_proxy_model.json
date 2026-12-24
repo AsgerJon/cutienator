@@ -6,6 +6,8 @@
     "bin/dev_tooling/by_hand.txt."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QConcatenateTablesProxyModel": ["int", "address"],
+    "ritual_cute_place_QConcatenateTablesProxyModel": ["address", "address", "address"],
     "ritual_ZNK28QConcatenateTablesProxyModel10metaObjectEv": [
       "address", "address"
     ],

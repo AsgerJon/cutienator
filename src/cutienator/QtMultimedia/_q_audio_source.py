@@ -565,7 +565,8 @@ class QAudioSource(QObject):
     #  QIODevice *QAudioSource::start()
     address = self.uglySide.call('ritual_ZN12QAudioSource5startEv')
     from ..QtCore import QIODevice
-    return self._keptByQt(QIODevice._cuteAt(address), 'its QAudioSource')
+    return self._keepsPart(
+        self._keptByQt(QIODevice._cuteAt(address), 'its QAudioSource'))
 
   @overload(object)
   def start(self, callback: Callable[[memoryview], Any]) -> None:

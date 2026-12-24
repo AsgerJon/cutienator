@@ -5,6 +5,8 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QThread": ["int", "address"],
+    "ritual_cute_place_QThread": ["address", "address", "address"],
     "ritual_ZNK7QThread10metaObjectEv": ["address", "address"],
     "ritual_ZN7QThread11qt_metacastEPKc": ["address", "address", "chars"],
     "ritual_ZN7QThread11qt_metacallEN11QMetaObject4CallEiPPv": [

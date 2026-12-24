@@ -4,6 +4,8 @@
     "QtGui/qactiongroup.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QActionGroup": ["int", "address"],
+    "ritual_cute_place_QActionGroup": ["address", "address", "address"],
     "ritual_map_make_QHash_QString_QActionGroup_ptr": ["address"],
     "ritual_map_put_QHash_QString_QActionGroup_ptr": ["nothing", "address", "text", "address"],
     "ritual_map_size_QHash_QString_QActionGroup_ptr": ["long long", "address"],

@@ -11,8 +11,9 @@ QGraphicsLayoutItem binding of the Qt C++
 #  '_checkParentItem', written by hand on 2026-12-23, and '_refuseCount',
 #  'effectiveSizeHint', '_cuteSizeHint', written by hand on 2026-12-23, and
 #  '_refuseCount', written by hand on 2026-12-23, and 'setGraphicsItem',
-#  '_cuteAnew', '__layout_classes__', written by hand on 2026-12-24, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  '_cuteAnew', '__layout_classes__', written by hand on 2026-12-24, and
+#  '_refuseLyingIn', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -945,14 +946,47 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN19QGraphicsLayoutItem11setGeometryERK6QRectF'
     self._callAs('QGraphicsLayoutItem', ritual, self._valueOf(rect))
 
+  def _refuseLyingIn(self, parent: QGraphicsLayoutItem) -> None:
+    """
+    Looks whether this one may lie in another: Qt goes around for ever, or
+    ends the program, where a widget is put into its own layout, or a layout
+    into one that lies in it. Written by hand on 2026-12-24 (the ledger's
+    P289).
+
+    Raises
+    ------
+
+    ValueError
+      It may not.
+    """
+    if not Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_layout_item_is_above',
+        self._addressAs('QGraphicsLayoutItem'),
+        parent._addressAs('QGraphicsLayoutItem')):
+      return
+    infoSpec = """This %s cannot lie in the %s: it is this very one, or that
+    one lies in it."""
+    info = infoSpec % (type(self).__name__, type(parent).__name__)
+    raise ValueError(' '.join(info.split()))
+
   def _checkParentItem(self, parent: Optional[QGraphicsLayoutItem]) -> None:
     """
     Raises ValueError where a widget is to lie in another: Qt asks that one
     whether it is a layout as it goes, with the widgets that are its
     children, and reads what is gone by then. Written by hand on 2026-12-23
-    (the ledger's P247).
+    (the ledger's P247). And where one is to lie in itself, or in a layout
+    Qt made for itself, as that of a QChart, which goes without a word
+    (2026-12-24, P289).
     """
-    from . import QGraphicsWidget
+    from . import QGraphicsLayout, QGraphicsWidget
+    if parent is None:
+      return
+    QGraphicsLayoutItem._refuseLyingIn(self, parent)
+    if isinstance(parent, QGraphicsLayout) and not parent.uglySide.isOurs():
+      infoSpec = """This %s is Qt's own, and says to nobody that it goes: a
+      %s lies in a layout of the program."""
+      info = infoSpec % (type(parent).__name__, type(self).__name__)
+      raise ValueError(' '.join(info.split()))
     if isinstance(self, QGraphicsWidget) and (
         isinstance(parent, QGraphicsWidget)):
       info = """A QGraphicsWidget lies in a layout, and another one is its

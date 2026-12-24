@@ -5,6 +5,8 @@
     "ritual file."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QVariantAnimation": ["int", "address"],
+    "ritual_cute_place_QVariantAnimation": ["address", "address", "address"],
     "ritual_ZNK17QVariantAnimation10metaObjectEv": ["address", "address"],
     "ritual_ZN17QVariantAnimation11qt_metacastEPKc": [
       "address", "address", "chars"

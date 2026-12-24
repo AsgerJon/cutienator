@@ -2,8 +2,9 @@
 //  QtQuick3D/qquick3dinstancing.h, Qt 6.12.0. Edited by hand on 2026-12-22:
 //  ritual_cute_placed_size_QQuick3DInstancing and
 //  ritual_cute_place_QQuick3DInstancing added, for a class of Python that is
-//  a type of QML (the ledger's P197). Kept as they are when RitualGenerator
-//  writes the file again.
+//  a type of QML (the ledger's P197). By hand on 2026-12-24 (P291): how many
+//  rows 'getInstanceBuffer' has. Kept as they are when RitualGenerator writes
+//  the file again.
 #include <QtQml/qqml.h>
 #include <QtQuick3D/qquick3dinstancing.h>
 #include <QtCore/qstring.h>
@@ -13,6 +14,7 @@
 #include <QtGui/qcolor.h>
 #include <QtQuick3D/qquick3dobject.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qdebug.h>
 #include <cstring>
 
 //  Only a class built on QQuick3DInstancing may call these functions of it.
@@ -137,7 +139,21 @@ public:
       int cuteHandled = 0;
       CuteQQuick3DInstancingCall0 cuteCall = reinterpret_cast<CuteQQuick3DInstancingCall0>(taken[0]);
       const QByteArray * cuteGiven = cuteCall(this, instanceCount, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
+      //  By hand on 2026-12-24 (the ledger's P291): Qt reads as many rows
+      //  as the program says there are.
+      if (cuteHandled && cuteGiven) {
+        const auto most = int(
+            cuteGiven->size() / qsizetype(sizeof(InstanceTableEntry)));
+        if (instanceCount && *instanceCount > most) {
+          qWarning().noquote()
+              << "The table 'getInstanceBuffer' of this"
+              << metaObject()->className() << "gave has" << most
+              << "rows, and it said" << *instanceCount
+              << "- those that are not there are not drawn.";
+          *instanceCount = most;
+        }
+        return *cuteGiven;
+      }
     }
     return QByteArray();
   }

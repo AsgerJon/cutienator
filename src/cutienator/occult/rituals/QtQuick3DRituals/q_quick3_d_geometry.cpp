@@ -2,8 +2,9 @@
 //  QtQuick3D/qquick3dgeometry.h, Qt 6.12.0. Edited by hand on 2026-12-22:
 //  ritual_cute_placed_size_QQuick3DGeometry and
 //  ritual_cute_place_QQuick3DGeometry added, for a class of Python that is a
-//  type of QML (the ledger's P197). Kept as they are when RitualGenerator
-//  writes the file again.
+//  type of QML (the ledger's P197). By hand on 2026-12-24 (P291):
+//  CuteShapeHeld, and what asks it as Qt takes the geometry over. Kept as
+//  they are when RitualGenerator writes the file again.
 #include <QtQml/qqml.h>
 #include <QtQuick3D/qquick3dgeometry.h>
 #include <QtCore/qstring.h>
@@ -11,7 +12,149 @@
 #include <QtGui/qvectornd.h>
 #include <QtQuick3D/qquick3dobject.h>
 #include <QtCore/qmetaobject.h>
+#include <QtCore/qdebug.h>
+#include <algorithm>
 #include <cstring>
+
+namespace {
+
+typedef QQuick3DGeometry::Attribute CuteAttribute;
+
+//  How many bytes a point has of an attribute.
+qint64 sizeOf(CuteAttribute::Semantic semantic) {
+  switch (semantic) {
+  case CuteAttribute::TexCoord0Semantic:
+  case CuteAttribute::TexCoord1Semantic:
+    return 2 * 4;
+  case CuteAttribute::JointSemantic:
+  case CuteAttribute::WeightSemantic:
+  case CuteAttribute::ColorSemantic:
+    return 4 * 4;
+  default:
+    return 3 * 4;
+  }
+}
+
+//  The largest index there is, or -1 for none.
+template <typename Index>
+qint64 highestOf(const QByteArray &data) {
+  qint64 highest = -1;
+  const qsizetype count = data.size() / qsizetype(sizeof(Index));
+  for (qsizetype at = 0; at < count; ++at) {
+    Index index;
+    std::memcpy(&index, data.constData() + at * qsizetype(sizeof(Index)),
+                sizeof(Index));
+    highest = std::max(highest, qint64(index));
+  }
+  return highest;
+}
+
+//  Whether 'size' bytes of the point 'last' are there, 'stride' bytes from one
+//  point to the next. None of these numbers has more than 32 bits.
+bool holds(const QByteArray &data, qint64 last, qint64 stride, qint64 offset,
+           qint64 size) {
+  return offset >= 0 && last * stride + offset + size <= data.size();
+}
+
+//  What is wrong with a geometry, or null for nothing. Qt divides by its
+//  stride, and by how many attributes its first target has; and to find what
+//  is under the mouse it reads the points its indexes name, without a look.
+const char *wrongWith(const QQuick3DGeometry *self) {
+  const QByteArray points = self->vertexData(), indexes = self->indexData();
+  const qint64 stride = self->stride();
+  if (stride < 1)
+    return points.isEmpty() ? "" : "has no stride: call 'setStride'";
+  const qint64 count = points.size() / stride;
+  qint64 last = count - 1;
+  const bool isTriangles =
+      self->primitiveType() == QQuick3DGeometry::PrimitiveType::Triangles;
+  for (int at = 0; at < self->attributeCount(); ++at) {
+    const CuteAttribute one = self->attribute(at);
+    if (one.semantic != CuteAttribute::IndexSemantic || indexes.isEmpty())
+      continue;
+    //  Of what is no list of triangles the graphics card alone reads them,
+    //  and one of them may have a strip begin anew.
+    if (!isTriangles)
+      last = -1;
+    else if (one.componentType == CuteAttribute::U16Type)
+      last = highestOf<quint16>(indexes);
+    else
+      last = highestOf<quint32>(indexes);
+  }
+  for (int at = 0; at < self->attributeCount(); ++at) {
+    const CuteAttribute one = self->attribute(at);
+    if (one.semantic == CuteAttribute::IndexSemantic)
+      continue;
+    if (last >= 0 &&
+        !holds(points, last, stride, one.offset, sizeOf(one.semantic)))
+      return "names points its vertex data do not hold: look at its indexes, "
+             "at its stride and at the offsets of its attributes";
+  }
+  const QByteArray targets = self->targetData();
+  if (targets.isEmpty())
+    return nullptr;
+  bool isFirst = false;
+  for (int at = 0; at < self->targetAttributeCount(); ++at) {
+    const auto target = self->targetAttribute(at);
+    const auto semantic = target.attr.semantic;
+    if (semantic == CuteAttribute::IndexSemantic ||
+        semantic == CuteAttribute::JointSemantic ||
+        semantic == CuteAttribute::WeightSemantic)
+      continue;
+    isFirst = isFirst || !target.targetId;
+    const qint64 size = sizeOf(semantic);
+    const qint64 step = target.stride < 1 ? size : target.stride;
+    if (count && !holds(targets, count - 1, step, target.attr.offset,
+                        step == 16 ? 16 : size))
+      return "names points its target data do not hold: look at the strides "
+             "and the offsets of its target attributes";
+  }
+  return isFirst ? nullptr
+                 : "has target data, and no target attribute of the id 0";
+}
+
+//  Hands Qt an empty geometry, where one has something wrong, for as long as
+//  this lives: Qt takes over what a geometry holds as it is drawn next, in
+//  'updateSpatialNode'. The program keeps what it gave, and is told why
+//  nothing is drawn.
+class CuteShapeHeld {
+public:
+  explicit CuteShapeHeld(QQuick3DGeometry *self) : m_self(self) {
+    const char *wrong = wrongWith(self);
+    if (!wrong)
+      return;
+    m_isHeld = true;
+    if (*wrong)
+      qWarning().noquote() << "This" << self->metaObject()->className()
+                           << wrong << "- it is not drawn until then.";
+    m_points = self->vertexData();
+    m_indexes = self->indexData();
+    m_targets = self->targetData();
+    m_stride = self->stride();
+    self->setVertexData({});
+    self->setIndexData({});
+    self->setTargetData({});
+    self->setStride(1);
+  }
+  ~CuteShapeHeld() {
+    if (!m_isHeld)
+      return;
+    m_self->setVertexData(m_points);
+    m_self->setIndexData(m_indexes);
+    m_self->setTargetData(m_targets);
+    m_self->setStride(m_stride);
+  }
+  CuteShapeHeld(const CuteShapeHeld &) = delete;
+  CuteShapeHeld &operator=(const CuteShapeHeld &) = delete;
+
+private:
+  QQuick3DGeometry *const m_self;
+  QByteArray m_points, m_indexes, m_targets;
+  int m_stride = 0;
+  bool m_isHeld = false;
+};
+
+}  // namespace
 
 //  Only a class built on QQuick3DGeometry may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -135,6 +278,7 @@ public:
       void * given = call(this, node, &handled);
       if (handled) return static_cast<QSSGRenderGraphObject *>(given);
     }
+    const CuteShapeHeld held(this);
     return QQuick3DGeometry::updateSpatialNode(node);
   }
 
@@ -729,6 +873,7 @@ extern "C" Q_DECL_EXPORT
 QSSGRenderGraphObject *ritual_own_ZN16QQuick3DGeometry17updateSpatialNodeEP21QSSGRenderGraphObject(
     QQuick3DGeometry *self,
     QSSGRenderGraphObject *node) {
+  const CuteShapeHeld held(self);
   return static_cast<OwnQQuick3DGeometry *>(self)->OwnQQuick3DGeometry::updateSpatialNode(
       node);
 }

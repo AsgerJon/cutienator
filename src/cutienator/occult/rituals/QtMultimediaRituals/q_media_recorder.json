@@ -5,6 +5,8 @@
     "ritual file."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QMediaRecorder": ["int", "address"],
+    "ritual_cute_place_QMediaRecorder": ["address", "address", "address"],
     "ritual_ZNK14QMediaRecorder10metaObjectEv": ["address", "address"],
     "ritual_ZN14QMediaRecorder11qt_metacastEPKc": [
       "address", "address", "chars"

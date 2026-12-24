@@ -4,6 +4,8 @@
     "QtGui/qvalidator.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QDoubleValidator": ["int", "address"],
+    "ritual_cute_place_QDoubleValidator": ["address", "address", "address"],
     "ritual_ZNK16QDoubleValidator10metaObjectEv": ["address", "address"],
     "ritual_ZN16QDoubleValidator11qt_metacastEPKc": [
       "address", "address", "chars"

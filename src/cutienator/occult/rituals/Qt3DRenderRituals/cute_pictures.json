@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: a picture for a texture of Qt 3D has the",
+    "bytes its numbers make. See cute_pictures.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_picture_lacks": ["bool", "address", "int"]
+  }
+}

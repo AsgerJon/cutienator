@@ -4,6 +4,8 @@
     "QtWidgets/qwidget.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QWidget": ["int", "address"],
+    "ritual_cute_place_QWidget": ["address", "address", "address"],
     "ritual_map_make_QMap_int_QWidget_ptr": ["address"],
     "ritual_map_put_QMap_int_QWidget_ptr": ["nothing", "address", "int", "address"],
     "ritual_map_size_QMap_int_QWidget_ptr": ["long long", "address"],

@@ -4,6 +4,8 @@
     "cute_circles.cpp."
   ],
   "sigils": {
+    "ritual_cute_object_is_above_all": ["bool", "address", "address"],
+    "ritual_cute_layout_item_is_above": ["bool", "address", "address"],
     "ritual_cute_layout_has_room": ["bool", "address", "address"],
     "ritual_cute_row_is_above": ["bool", "address", "address"],
     "ritual_cute_item_is_above": ["bool", "address", "address"],

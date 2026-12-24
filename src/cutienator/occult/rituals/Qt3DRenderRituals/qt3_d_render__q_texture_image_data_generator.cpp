@@ -8,6 +8,11 @@
 #include <cstring>
 #include <Qt3DRender/Qt3DRender>
 #include <Qt3DRender/qtextureimagedata.h>
+#include <QtCore/qdebug.h>
+
+//  Of cute_pictures.cpp: how many bytes a picture lacks.
+quint64 cutePictureLacks(
+    const Qt3DRender::QTextureImageData *given, int layers);
 
 //  A Qt3DRender::QTextureImageDataGenerator that Python can take functions over in. Every Qt3DRender::QTextureImageDataGenerator
 //  Python makes is one. Each function below asks the Python
@@ -81,6 +86,17 @@ public:
           reinterpret_cast<CuteQt3DRender_QTextureImageDataGeneratorCall1>(
               taken[1]);
       const Qt3DRender::QTextureImageData *given = call(this, &handled);
+      //  By hand on 2026-12-24 (the ledger's P290): Qt reads as many bytes
+      //  as its numbers make. One with fewer is no picture.
+      const quint64 lacks = handled && given ? cutePictureLacks(given, 1) : 0;
+      if (lacks) {
+        qWarning().noquote()
+            << "The QTextureImageData a QTextureImageDataGenerator gave has "
+               "fewer bytes than its width, height, depth and format make, "
+               "and is not used: each row lacks"
+            << lacks;
+        return {};
+      }
       if (handled && given) {
         Qt3DRender::QTextureImageDataPtr made =
             Qt3DRender::QTextureImageDataPtr::create();

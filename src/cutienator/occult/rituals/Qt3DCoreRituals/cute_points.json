@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: Qt 3D reads no point that is not there.",
+    "See cute_points.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_lacks_points": ["bool", "address"]
+  }
+}

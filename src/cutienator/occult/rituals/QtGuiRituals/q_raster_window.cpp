@@ -1,8 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qrasterwindow.h, Qt 6.12.0. Changes made here are lost,
-//  save what is said here; see bin/dev_tooling/by_hand.txt.
-//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
-//  destructor, which lets no window be made while one goes.
+//  QtGui/qrasterwindow.h, Qt 6.12.0. Changes made here are lost, save what
+//  is said here; see bin/dev_tooling/by_hand.txt. Edited by hand on
+//  2026-12-24 (the ledger's P261): the Cute++ class has a destructor, which
+//  lets no window be made while one goes. Edited by hand on 2026-12-24 (the
+//  ledger's P288): 'CuteQRasterWindow', 'CutePlacedQRasterWindow',
+//  'ritual_cute_placed_size_QRasterWindow',
+//  'ritual_cute_place_QRasterWindow'.
+#include <new>
 #include <QtCore/qobject.h>
 #include <QtGui/qrasterwindow.h>
 #include <QtCore/qstring.h>
@@ -686,8 +690,19 @@ public:
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
 
+  //  By hand on 2026-12-24 (the ledger's P288): the function reading and
+  //  writing the properties of the list (cuteMetaProperty of
+  //  cute_slot_object), handed over by ritual_cute_set_class_properties.
+  bool (*cuteMetaProperty)(QObject *, const QMetaObject *,
+                           QMetaObject::Call, int, void **) = nullptr;
+
+  //  The list QML makes for one object that adds something to it, as a
+  //  property of 'Page { property int extra }', stands in front of
+  //  the list of its class, as for every class moc wrote.
   const QMetaObject *metaObject() const override {
-    return cuteClassMeta ? cuteClassMeta : QRasterWindow::metaObject();
+    if (cuteClassMeta && !QObject::d_ptr->metaObject)
+      return cuteClassMeta;
+    return QRasterWindow::metaObject();
   }
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
@@ -710,6 +725,19 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-24: the function of the properties, and each
+    //  read and write of one handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757466) {
+      cuteMetaProperty = reinterpret_cast<bool (*)(
+          QObject *, const QMetaObject *, QMetaObject::Call, int,
+          void **)>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteClassMeta && cuteMetaProperty
+        && cuteMetaProperty(this, cuteClassMeta, cuteKind, cuteIndex,
+                            cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -763,6 +791,43 @@ QString *ritual_ZN13QRasterWindow2trEPKcS1_i(
 extern "C" Q_DECL_EXPORT
 QRasterWindow *ritual_ZN13QRasterWindowC1EP7QWindow(QWindow *parent) {
   return new CuteQRasterWindow(parent);
+}
+
+//  By hand on 2026-12-24 (the ledger's P288): an object of a class of
+//  Python made in memory QML reserved for it, for a class of Python that
+//  is a type of QML. It is to QML what Qt's own 'QQmlPrivate::
+//  QQmlElement' is: as it goes, QML lets go of it first, by the function
+//  'end' a ritual of QtQml hands over, and its memory is given back
+//  without its size, as QML keeps more behind it.
+class CutePlacedQRasterWindow final : public CuteQRasterWindow {
+public:
+  typedef void (*CuteEnd)(QObject *);
+  explicit CutePlacedQRasterWindow(CuteEnd end)
+      : CuteQRasterWindow(static_cast<QWindow *>(nullptr)),
+        cuteEnd(end) {}
+  ~CutePlacedQRasterWindow() override { cuteEnd(this); }
+  static void operator delete(void *memory) { ::operator delete(memory); }
+  static void operator delete(void *, void *) {}
+
+private:
+  CuteEnd cuteEnd;
+};
+
+//  How many bytes such an object takes. Where its QQmlParserStatus
+//  begins is written to 'status': -1, as it has none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_placed_size_QRasterWindow(int *status) {
+  *status = -1;
+  return static_cast<int>(sizeof(CutePlacedQRasterWindow));
+}
+
+//  Makes one at 'memory' and gives its address.
+extern "C" Q_DECL_EXPORT
+QRasterWindow *ritual_cute_place_QRasterWindow(
+    void *memory,
+    void *end) {
+  return new (memory) CutePlacedQRasterWindow(
+      reinterpret_cast<CutePlacedQRasterWindow::CuteEnd>(end));
 }
 
 //  QRasterWindow::~QRasterWindow()

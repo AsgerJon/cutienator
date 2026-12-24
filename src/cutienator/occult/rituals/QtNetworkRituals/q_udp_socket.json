@@ -4,6 +4,8 @@
     "QtNetwork/qudpsocket.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QUdpSocket": ["int", "address"],
+    "ritual_cute_place_QUdpSocket": ["address", "address", "address"],
     "ritual_ZNK10QUdpSocket10metaObjectEv": ["address", "address"],
     "ritual_ZN10QUdpSocket11qt_metacastEPKc": [
       "address", "address", "chars"

@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QAbstractAnimation": ["int", "address"],
+    "ritual_cute_place_QAbstractAnimation": ["address", "address", "address"],
     "ritual_ZNK18QAbstractAnimation10metaObjectEv": ["address", "address"],
     "ritual_ZN18QAbstractAnimation11qt_metacastEPKc": [
       "address", "address", "chars"

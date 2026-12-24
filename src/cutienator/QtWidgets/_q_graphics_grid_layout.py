@@ -1462,6 +1462,8 @@ class QGraphicsGridLayout(QGraphicsLayout):
     OverflowError
       There would be more cells than Qt counts in an int.
     """
+    if item is not None:
+      QGraphicsLayoutItem._refuseLyingIn(item, self)
     #  void QGraphicsGridLayout::addItem(QGraphicsLayoutItem *item, int row,
     #      int column, int rowSpan, int columnSpan, Qt::Alignment alignment)
     if row >= 0 and column >= 0 and rowSpan >= 1 and columnSpan >= 1:
@@ -1526,6 +1528,8 @@ class QGraphicsGridLayout(QGraphicsLayout):
     OverflowError
       There would be more cells than Qt counts in an int.
     """
+    if item is not None:
+      QGraphicsLayoutItem._refuseLyingIn(item, self)
     #  void QGraphicsGridLayout::addItem(QGraphicsLayoutItem *item, int row,
     #      int column, Qt::Alignment alignment)
     if row >= 0 and column >= 0:

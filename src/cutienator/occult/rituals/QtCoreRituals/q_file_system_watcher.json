@@ -5,6 +5,8 @@
     "lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QFileSystemWatcher": ["int", "address"],
+    "ritual_cute_place_QFileSystemWatcher": ["address", "address", "address"],
     "ritual_ZNK18QFileSystemWatcher10metaObjectEv": ["address", "address"],
     "ritual_ZN18QFileSystemWatcher11qt_metacastEPKc": [
       "address", "address", "chars"

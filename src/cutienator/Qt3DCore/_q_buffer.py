@@ -4,7 +4,9 @@ Qt3DCore::QBuffer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qbuffer.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qbuffer.h, Qt 6.12.0. Changes made here are lost, save
+#  'updateData', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -391,7 +393,20 @@ class QBuffer(Qt3DCore.QNode):
     bytes : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      They do not all lie inside of what the buffer holds, which Qt takes for
+      granted. By hand on 2026-12-24 (the ledger's P287).
     """
+    size, held = bytes.size(), Qt3DCore.QBuffer.data(self).size()
+    if offset < 0 or offset + size > held:
+      infoSpec = """%d bytes from %d on do not lie inside of this %s, which
+      holds %d."""
+      info = infoSpec % (size, offset, type(self).__name__, held)
+      raise ValueError(' '.join(info.split()))
     #  void Qt3DCore::QBuffer::updateData(int offset, const QByteArray
     #      &bytes)
     self.uglySide.call(

@@ -1301,6 +1301,91 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P291. Found and mended 2026-12-24, by hand, on P287: what a program hands
+  Qt Quick 3D. A click on a model whose QQuick3DGeometry has no stride ended
+  the program, as Qt divides by it; so did one whose indexes or offsets name
+  points that are not there, and target data with no target of the id 0. Qt
+  gets an empty geometry in the place of such a one, as it takes it over
+  ('CuteShapeHeld' in q_quick3_d_geometry.cpp): it is not drawn, the program
+  keeps what it gave, and Qt says why. A geometry with nothing in it yet is
+  no fault. A QQuick3DInstancing whose 'getInstanceBuffer' says more rows
+  than its table has: those that are there are drawn, and Qt says so.
+  Open: a list of triangles with no attribute for its positions, that is
+  pickable.
+- P290. Found and mended 2026-12-24, by hand, on P287: a picture a program
+  makes for a texture of Qt 3D, a QTextureImageData, with fewer bytes than
+  its width, height, depth and format make. The older part that draws, by
+  OpenGL (QT3D_RENDERER=opengl), handed its address to the graphics card,
+  which read past the end: the program ended. The newer one, by QRhi, looks
+  for itself.
+  'QTextureDataUpdate.setData' raises ValueError; what the generator of a
+  texture gives is no picture then, and Qt says so ('cute_pictures.cpp').
+  Open: one that says no width, or is smaller than the level of its texture,
+  with the older part.
+- P289. Found and mended 2026-12-24, by hand, by the walk of what does not
+  fit over QtCharts: circles in a QGraphicsScene, on P231. Each ended the
+  program, or never came back; ValueError now.
+  - 'layout.addItem(widget)' with the widget whose layout it is, and a layout
+    put into one that lies in it, by each of the ways into a
+    QGraphicsLinearLayout, a QGraphicsGridLayout, a QGraphicsAnchorLayout and
+    a layout of the program, 'setLayout' and 'setParentLayoutItem'.
+  - A QGraphicsObject is in two trees, that of the items and that of the
+    QObjects, and each takes along what is below as it goes: a QChart whose
+    parent is its own title closed a circle through both. The two are walked
+    up together ('cute_circles.cpp').
+  - 'setParentLayoutItem' with a layout Qt made for itself, as that of
+    another QChart, which goes without a word.
+  - A QAudioSource or a QAudioSink given the QIODevice of its own 'start()'
+    as its parent, and a QMediaCaptureSession its own 'platformSession()':
+    each has it without being its parent ('CuteMixin._keepsPart').
+- P288. Built 2026-12-24, by hand: QML makes objects of classes of a program
+  built on 65 more classes of Qt, as 'class Fruits(QStandardItemModel)' and
+  'class Player(QMediaPlayer)'; it did so of 18, and 'qmlRegisterType'
+  refused any other (NotImplementedError), where PySide6 takes all. They are
+  the models, animations, validators, sockets and servers, QThread, QProcess,
+  QSettings, QFile, QBuffer, QAction, the undo classes, QTextDocument,
+  QSyntaxHighlighter, QWindow, QQuickView, what plays, records and films,
+  QSerialPort, QTextToSpeech, six nodes of Qt 3D and its
+  QMaterial and QFrameAction, QWidget, QLineEdit, QLabel and QPushButton
+  ('tmp/keep/exceptions/placing_list.txt'). Each ritual file has the two
+  rituals and the Cute++ class that q_timer.cpp has since P128.
+  - So an extension type of C++ ('qmlRegisterExtendedType', the open end of
+    P210) is a class of Python built on the class it extends: 'class
+    Edit(QLineEdit)' with a Property 'leftMargin' is PySide6's example
+    'extended'.
+  - Open: about 850 more classes, a change of RitualGenerator's
+    CuteClassExpert by the rule of a hundred places; and QQmlPropertyMap,
+    which answers for its properties itself.
+- P287. Found and mended 2026-12-24, by hand, with P286: Qt 3D read points
+  that are not there. With each frame it computes the bounds of the shapes
+  that changed, and looks for the triangle under the mouse where that is
+  asked for; it reads as many points as 'count', 'vertexCount', 'byteOffset',
+  'byteStride' and the indexes say there are, and asks nowhere how long the
+  buffer is. A count that is too large ended the program with the next frame,
+  or gave bounds of nonsense; in C++ alone as well.
+  - Each geometry a program made or has met is looked at as anything of it
+    changes, before a frame can come ('cute_points.cpp'). One that names
+    points its buffers do not hold gives up its attributes until all are
+    there: nothing is read, nothing is drawn, the program is told its own
+    attributes as ever, and one message of Qt says why nothing is drawn. So
+    the parts of a geometry may be given in any order, as before.
+  - An index of 65535 that has a strip begin anew names no point where
+    'primitiveRestartEnabled' and 'restartIndexValue' say so.
+  - 'boundingVolumePositionAttribute' is forgotten as that attribute goes: Qt
+    keeps its address, and reads it with the next frame.
+  - 'QBuffer.updateData' refuses what does not lie inside of the buffer
+    (ValueError), which Qt takes for granted.
+  - New points cost 2 microseconds more each time, and 600,000 new indexes
+    less than a millisecond.
+  - Open: a geometry QML makes and Python never meets; one whose signals the
+    program blocks as it changes it; and what the graphics card reads of the
+    other attributes, as normals, which is up to its driver.
+- P286. Built 2026-12-24, by hand, on his word: 'updateImplicitBounds()' of a
+  shape of Qt 3D works, which always ends the program in Qt 6.12 (P282). Qt
+  computes the bounds from data that name the volume they are for, and its
+  own function never sets that. 'cute_implicit_bounds.cpp' does, by two
+  private headers of Qt (qboundingvolume_p.h, calcboundingvolumejob_p.h).
+  ValueError where a buffer holds less than its attribute says.
 - P285. Found and mended 2026-12-24, by hand: a window the program closes
   right after it caught an exception stayed, where a key, a click or a
   movement of the mouse was waiting still: 'close()' gave False, as if the
@@ -1439,7 +1524,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     87 ways ended the program, a plain material with a parameter among them.
     Whoever names it has it in the scene now ('cute_held_parts.cpp'), so
     'setParent' out of it gives it that one as its parent. Open: a part two
-    scenes have.
+    scenes have; and 'children()' and 'findChildren()' of a QArmature, a
+    QAttribute or a QGeometryView with nothing in it show the empty part that
+    stands in for it (P277 too).
 - P279. Built 2026-12-24, by hand: 'Signal(dict)' takes a dict whatever its
   keys are, as in PySide6: '{1: 'a'}' raised TypeException, since a map of Qt
   has text alone as its keys. Such a dict crosses as itself, also where the

@@ -1,21 +1,23 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qwindow.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by hand,
 //  instances of templates of the class: 5. Kept as it is when the generator
-//  runs again.
-//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
-//  no longer overrides surfaceHandle, which the class overrides privately
-//  and which gives a type of Qt's platform plugins (QPlatformSurface); its
-//  key and typedef went with it, and its slot stays, unused.
-//  Edited by hand on 2026-12-14 (Qt's public API alone; the ledger's P30
-//  and P61): the 5 instances of the template 'nativeInterface' went. Each
-//  was for a class of 'QNativeInterface::Private', which Qt declares in
-//  its private header 'qpa/qplatformwindow_p.h' alone, so the line that
-//  read that header went with them. Qt declares no native interface of a
-//  QWindow in its public API.
-//  Edited by hand on 2026-12-15: ritual_cute_window_handle added at the end,
-//  for QWindow.handle, which gives a QPlatformWindow, an eldritch class.
-//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
-//  destructor, which lets no window be made while one goes.
+//  runs again. Edited by hand on 2026-12-08 (Qt's public API alone): the
+//  Cute++ class no longer overrides surfaceHandle, which the class overrides
+//  privately and which gives a type of Qt's platform plugins
+//  (QPlatformSurface); its key and typedef went with it, and its slot stays,
+//  unused. Edited by hand on 2026-12-14 (Qt's public API alone; the ledger's
+//  P30 and P61): the 5 instances of the template 'nativeInterface' went.
+//  Each was for a class of 'QNativeInterface::Private', which Qt declares in
+//  its private header 'qpa/qplatformwindow_p.h' alone, so the line that read
+//  that header went with them. Qt declares no native interface of a QWindow
+//  in its public API. Edited by hand on 2026-12-15:
+//  ritual_cute_window_handle added at the end, for QWindow.handle, which
+//  gives a QPlatformWindow, an eldritch class. Edited by hand on 2026-12-24
+//  (the ledger's P261): the Cute++ class has a destructor, which lets no
+//  window be made while one goes. Edited by hand on 2026-12-24 (the ledger's
+//  P288): 'CuteQWindow', 'CutePlacedQWindow',
+//  'ritual_cute_placed_size_QWindow', 'ritual_cute_place_QWindow'.
+#include <new>
 #include <QtCore/qobject.h>
 #include <QtGui/qwindow.h>
 #include <QtCore/qstring.h>
@@ -643,8 +645,19 @@ public:
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
 
+  //  By hand on 2026-12-24 (the ledger's P288): the function reading and
+  //  writing the properties of the list (cuteMetaProperty of
+  //  cute_slot_object), handed over by ritual_cute_set_class_properties.
+  bool (*cuteMetaProperty)(QObject *, const QMetaObject *,
+                           QMetaObject::Call, int, void **) = nullptr;
+
+  //  The list QML makes for one object that adds something to it, as a
+  //  property of 'Page { property int extra }', stands in front of
+  //  the list of its class, as for every class moc wrote.
   const QMetaObject *metaObject() const override {
-    return cuteClassMeta ? cuteClassMeta : QWindow::metaObject();
+    if (cuteClassMeta && !QObject::d_ptr->metaObject)
+      return cuteClassMeta;
+    return QWindow::metaObject();
   }
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
@@ -667,6 +680,19 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-24: the function of the properties, and each
+    //  read and write of one handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757466) {
+      cuteMetaProperty = reinterpret_cast<bool (*)(
+          QObject *, const QMetaObject *, QMetaObject::Call, int,
+          void **)>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteClassMeta && cuteMetaProperty
+        && cuteMetaProperty(this, cuteClassMeta, cuteKind, cuteIndex,
+                            cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -722,6 +748,43 @@ QWindow *ritual_ZN7QWindowC1EP7QScreen(QScreen *screen) {
 extern "C" Q_DECL_EXPORT
 QWindow *ritual_ZN7QWindowC1EPS_(QWindow *parent) {
   return new CuteQWindow(parent);
+}
+
+//  By hand on 2026-12-24 (the ledger's P288): an object of a class of
+//  Python made in memory QML reserved for it, for a class of Python that
+//  is a type of QML. It is to QML what Qt's own 'QQmlPrivate::
+//  QQmlElement' is: as it goes, QML lets go of it first, by the function
+//  'end' a ritual of QtQml hands over, and its memory is given back
+//  without its size, as QML keeps more behind it.
+class CutePlacedQWindow final : public CuteQWindow {
+public:
+  typedef void (*CuteEnd)(QObject *);
+  explicit CutePlacedQWindow(CuteEnd end)
+      : CuteQWindow(static_cast<QWindow *>(nullptr)),
+        cuteEnd(end) {}
+  ~CutePlacedQWindow() override { cuteEnd(this); }
+  static void operator delete(void *memory) { ::operator delete(memory); }
+  static void operator delete(void *, void *) {}
+
+private:
+  CuteEnd cuteEnd;
+};
+
+//  How many bytes such an object takes. Where its QQmlParserStatus
+//  begins is written to 'status': -1, as it has none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_placed_size_QWindow(int *status) {
+  *status = -1;
+  return static_cast<int>(sizeof(CutePlacedQWindow));
+}
+
+//  Makes one at 'memory' and gives its address.
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_cute_place_QWindow(
+    void *memory,
+    void *end) {
+  return new (memory) CutePlacedQWindow(
+      reinterpret_cast<CutePlacedQWindow::CuteEnd>(end));
 }
 
 //  QWindow::~QWindow()

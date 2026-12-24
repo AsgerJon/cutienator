@@ -5,6 +5,8 @@
     "file."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QSslSocket": ["int", "address"],
+    "ritual_cute_place_QSslSocket": ["address", "address", "address"],
     "ritual_ZNK10QSslSocket10metaObjectEv": ["address", "address"],
     "ritual_ZN10QSslSocket11qt_metacastEPKc": [
       "address", "address", "chars"

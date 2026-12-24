@@ -1,5 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtSql/qsqlrelationaltablemodel.h, Qt 6.12.0. Changes made here are lost.
+//  QtSql/qsqlrelationaltablemodel.h, Qt 6.12.0. Changes made here are lost,
+//  save 'CuteQSqlRelationalTableModel',
+//  'CutePlacedQSqlRelationalTableModel',
+//  'ritual_cute_placed_size_QSqlRelationalTableModel',
+//  'ritual_cute_place_QSqlRelationalTableModel', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#include <new>
 #include <QtCore/qglobal.h>
 #include <QtSql/qtsqlglobal.h>
 #if QT_CONFIG(sqlmodel)
@@ -1540,8 +1546,19 @@ public:
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
 
+  //  By hand on 2026-12-24 (the ledger's P288): the function reading and
+  //  writing the properties of the list (cuteMetaProperty of
+  //  cute_slot_object), handed over by ritual_cute_set_class_properties.
+  bool (*cuteMetaProperty)(QObject *, const QMetaObject *,
+                           QMetaObject::Call, int, void **) = nullptr;
+
+  //  The list QML makes for one object that adds something to it, as a
+  //  property of 'Page { property int extra }', stands in front of
+  //  the list of its class, as for every class moc wrote.
   const QMetaObject *metaObject() const override {
-    return cuteClassMeta ? cuteClassMeta : QSqlRelationalTableModel::metaObject();
+    if (cuteClassMeta && !QObject::d_ptr->metaObject)
+      return cuteClassMeta;
+    return QSqlRelationalTableModel::metaObject();
   }
 
   //  Takes the extra method list (the index -0x43757465 is 'Cute'
@@ -1564,6 +1581,19 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-24: the function of the properties, and each
+    //  read and write of one handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757466) {
+      cuteMetaProperty = reinterpret_cast<bool (*)(
+          QObject *, const QMetaObject *, QMetaObject::Call, int,
+          void **)>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteClassMeta && cuteMetaProperty
+        && cuteMetaProperty(this, cuteClassMeta, cuteKind, cuteIndex,
+                            cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -1621,6 +1651,43 @@ QSqlRelationalTableModel *ritual_ZN24QSqlRelationalTableModelC1EP7QObjectRK12QSq
     QObject *parent,
     const QSqlDatabase *db) {
   return new CuteQSqlRelationalTableModel(parent, *db);
+}
+
+//  By hand on 2026-12-24 (the ledger's P288): an object of a class of
+//  Python made in memory QML reserved for it, for a class of Python that
+//  is a type of QML. It is to QML what Qt's own 'QQmlPrivate::
+//  QQmlElement' is: as it goes, QML lets go of it first, by the function
+//  'end' a ritual of QtQml hands over, and its memory is given back
+//  without its size, as QML keeps more behind it.
+class CutePlacedQSqlRelationalTableModel final : public CuteQSqlRelationalTableModel {
+public:
+  typedef void (*CuteEnd)(QObject *);
+  explicit CutePlacedQSqlRelationalTableModel(CuteEnd end)
+      : CuteQSqlRelationalTableModel(static_cast<QObject *>(nullptr)),
+        cuteEnd(end) {}
+  ~CutePlacedQSqlRelationalTableModel() override { cuteEnd(this); }
+  static void operator delete(void *memory) { ::operator delete(memory); }
+  static void operator delete(void *, void *) {}
+
+private:
+  CuteEnd cuteEnd;
+};
+
+//  How many bytes such an object takes. Where its QQmlParserStatus
+//  begins is written to 'status': -1, as it has none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_placed_size_QSqlRelationalTableModel(int *status) {
+  *status = -1;
+  return static_cast<int>(sizeof(CutePlacedQSqlRelationalTableModel));
+}
+
+//  Makes one at 'memory' and gives its address.
+extern "C" Q_DECL_EXPORT
+QSqlRelationalTableModel *ritual_cute_place_QSqlRelationalTableModel(
+    void *memory,
+    void *end) {
+  return new (memory) CutePlacedQSqlRelationalTableModel(
+      reinterpret_cast<CutePlacedQSqlRelationalTableModel::CuteEnd>(end));
 }
 
 //  QSqlRelationalTableModel::~QSqlRelationalTableModel()

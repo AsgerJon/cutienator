@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: the bounds of a shape of Qt 3D, computed",
+    "when a program asks. See cute_implicit_bounds.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_update_implicit_bounds": ["int", "address"]
+  }
+}

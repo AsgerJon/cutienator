@@ -5,6 +5,8 @@
     "see the ritual file."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QTextDocument": ["int", "address"],
+    "ritual_cute_place_QTextDocument": ["address", "address", "address"],
     "ritual_ZNK13QTextDocument10metaObjectEv": ["address", "address"],
     "ritual_ZN13QTextDocument11qt_metacastEPKc": [
       "address", "address", "chars"

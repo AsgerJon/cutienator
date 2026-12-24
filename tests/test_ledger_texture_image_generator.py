@@ -33,6 +33,7 @@ SEEN = []  # type: List[Any]
 
 def _classes() -> Any:
   """The generator and the image of a program, made once."""
+  from cutienator.QtCore import QByteArray
   from cutienator.Qt3DRender import (
     QAbstractTextureImage, QTextureImageData, QTextureImageDataGenerator)
   if 'Gen' in _classes.__dict__:
@@ -47,11 +48,13 @@ def _classes() -> Any:
       self.width = width
 
     def __call__(self) -> Any:
-      """A QTextureImageData of the width, two high."""
+      """A QTextureImageData of the width, two high, four bytes a point:
+      one with fewer is no picture (P290)."""
       SEEN.append(('called', self.width))
       data = QTextureImageData()
       data.setWidth(self.width)
       data.setHeight(2)
+      data.setData(QByteArray(bytes(2 * 4 * self.width)), 4, False)
       return data
 
     def __eq__(self, other: Any) -> bool:

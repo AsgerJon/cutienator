@@ -5,6 +5,8 @@
     "are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QNetworkAccessManager": ["int", "address"],
+    "ritual_cute_place_QNetworkAccessManager": ["address", "address", "address"],
     "ritual_ZNK21QNetworkAccessManager10metaObjectEv": [
       "address", "address"
     ],

@@ -4,6 +4,8 @@
     "QtCore/qsettings.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_cute_placed_size_QSettings": ["int", "address"],
+    "ritual_cute_place_QSettings": ["address", "address", "address"],
     "ritual_ZNK9QSettings10metaObjectEv": ["address", "address"],
     "ritual_ZN9QSettings11qt_metacastEPKc": ["address", "address", "chars"],
     "ritual_ZN9QSettings11qt_metacallEN11QMetaObject4CallEiPPv": [

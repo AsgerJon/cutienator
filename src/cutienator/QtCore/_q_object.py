@@ -22,6 +22,7 @@ QObject binding of the Qt C++
 from __future__ import annotations
 
 import ctypes
+import sys
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -1090,7 +1091,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     """
     Looks whether an object may be the parent of this one: Qt goes around for
     ever where one is inside of the other, or is it. Written by hand on
-    2026-12-23 (the ledger's P231).
+    2026-12-23 (the ledger's P231). Where there are items of a scene, by
+    their tree too: a QGraphicsObject is in both (2026-12-24, P289).
 
     Raises
     ------
@@ -1098,10 +1100,22 @@ class QObject(CuteMixin, metaclass=MetaCute):
     ValueError
       It may not.
     """
-    if parent is None or not Rituals.callFrom(
-        'QtCore', 'ritual_cute_object_is_above',
-        int(self.uglySide.getAddress()), parent._addressAs('QObject'),
-        False):
+    if parent is None:
+      return
+    parts = [ref() for ref in self.__kept_parts__ or ()]
+    for one in (self, *parts):
+      if one is None or one.uglySide.isGone():
+        continue
+      own, other = one._addressAs('QObject'), parent._addressAs('QObject')
+      if 'cutienator.QtWidgets' in sys.modules:
+        isAbove = Rituals.callFrom(
+            'QtWidgets', 'ritual_cute_object_is_above_all', own, other)
+      else:
+        isAbove = Rituals.callFrom(
+            'QtCore', 'ritual_cute_object_is_above', own, other, False)
+      if isAbove:
+        break
+    else:
       return
     infoSpec = """The %s cannot be the parent of this %s: it is this very
     one or is inside of it, and Qt would go around for ever."""

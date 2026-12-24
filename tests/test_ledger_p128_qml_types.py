@@ -796,12 +796,12 @@ class TestLedgerP128QmlTypes(BaseTest):
 
   def test_refused(self) -> None:
     """What cannot be a type of QML, each with its own word."""
-    from cutienator.QtCore import QAbstractListModel, QObject, QThread
-    from cutienator.QtCore import QTimer
+    from cutienator.QtCore import QAbstractListModel, QObject, QTimer
+    from cutienator.QtGui import QPdfWriter
     from cutienator.QtQml import qmlRegisterSingletonInstance
     from cutienator.QtQml import qmlRegisterSingletonType, qmlRegisterType
 
-    class Far(QThread):
+    class Far(QPdfWriter):
       """On a class QML makes no object of."""
 
     class Open(QAbstractListModel):
