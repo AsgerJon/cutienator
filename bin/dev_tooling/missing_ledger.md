@@ -1301,15 +1301,25 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
-- P276. FOUND 2026-12-24, OPEN: a QRenderCapture of Qt 3D that is removed, or
-  leaves the scene, after a picture asked for by 'requestCapture' was drawn
-  and before the next frame ends the program with that frame.
-  - Why, from Qt's source: 'Renderer::jobsDone' looks up each capture that
-    was drawn by its number, and calls 'syncRenderCapturesToFrontend' of what
-    it finds, which is nothing by then.
-  - What helps a program now: to remove it once 'isComplete()' of the
-    QRenderCaptureReply is True, which was fine 10 of 10 times.
-  - Found by two walks, on the state before P275 as well.
+- P276. Found and mended 2026-12-24, by hand: a QRenderCapture of Qt 3D that
+  leaves its scene while a picture asked for by 'requestCapture' is on its
+  way ended the program with one of the next frames: by 'setParent' to None
+  or to a node that is not in the scene, and with a node above it, by that
+  one's 'deleteLater' or 'setParent'. Its own 'deleteLater' was mended
+  already (P272), and waited for ever where no picture came, as for one that
+  is not drawn.
+  - Why, from Qt's source: what draws looks up each capture by its number as
+    its picture is there, some frames later on some systems, and uses what it
+    finds, which is nothing by then.
+  - Now it waits as a component does (P275), in 'cute_components_leave.cpp':
+    it has its new parent at once, or none, and leaves the scene once the
+    picture has come. Where none comes within 20 frames that were drawn, it
+    goes without: no picture is that long on its way.
+  - One that is removed on its own is drawn on for ten of these, so a picture
+    asked for just before still comes. One that leaves with its frame graph
+    is drawn no more: its picture comes only where it was on its way.
+  - The settings of a scene hold their frame graph also where that leaves so
+    ('cuteBringIntoScene').
 - P275. Found and mended 2026-12-24, by hand, with the user's yes to Qt's
   private QChangeArbiter: a component of Qt 3D that leaves an entity which
   stays in the scene ended the program with the next frame, in C++ alone as

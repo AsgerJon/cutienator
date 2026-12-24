@@ -4,6 +4,7 @@
     "before it leaves the scene. See cute_components_leave.cpp."
   ],
   "sigils": {
-    "ritual_cute_node_stands": ["nothing", "address"]
+    "ritual_cute_node_stands": ["nothing", "address"],
+    "ritual_cute_picture_awaited": ["nothing", "address", "address"]
   }
 }

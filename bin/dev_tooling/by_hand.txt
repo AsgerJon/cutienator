@@ -5612,3 +5612,6 @@ Qt3DCore Qt3DCore::QNode _q_node EDITED a component leaves its entities before t
 Qt3DCore Qt3DCore::QEntity qt3_d_core__q_entity EDITED a component leaves its entities before the scene, by hand on 2026-12-24 (the ledger's P275)
 Qt3DCore Qt3DCore::QNode qt3_d_core__q_node EDITED a component leaves its entities before the scene, by hand on 2026-12-24 (the ledger's P275)
 Qt3DCore - cute_components_leave EDITED written whole: a component leaves its entities before the scene, by hand on 2026-12-24 (the ledger's P275)
+Qt3DRender Qt3DRender::QRenderCapture _q_render_capture EDITED a capture waits for its picture before it leaves the scene, by hand on 2026-12-24 (the ledger's P276)
+Qt3DCore - cute_components_leave EDITED a capture waits for its picture before it leaves the scene, by hand on 2026-12-24 (the ledger's P276)
+Qt3DRender - cute_drawing EDITED a capture waits for its picture before it leaves the scene, by hand on 2026-12-24 (the ledger's P276)

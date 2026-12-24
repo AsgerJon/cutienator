@@ -5,8 +5,7 @@ Qt3DRender::QRenderCapture binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/qrendercapture.h, Qt 6.12.0. Changes made here are lost, save
-#  '__replies_awaited__', '__goes_when_complete__', '_awaited', '_noteReply',
-#  'deleteLater', 'requestCapture', written by hand on 2026-12-24, and kept
+#  '_noteReply', 'requestCapture', written by hand on 2026-12-24, and kept
 #  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -20,7 +19,7 @@ from .. import Qt3DCore
 from .. import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional, Tuple
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRect
 else:
@@ -219,52 +218,21 @@ class QRenderCapture(Qt3DRender.QFrameGraphNode):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  #  The replies whose pictures have not come, as far as is known.
-  __replies_awaited__ = ()  # type: Tuple[Any, ...]
-  #  Whether it goes as the last of them has come.
-  __goes_when_complete__ = False  # type: bool
-
-  def _awaited(self) -> Tuple[Qt3DRender.QRenderCaptureReply, ...]:
-    """Gives the replies whose pictures have not come yet, and lets go of the
-    others."""
-    kind = Qt3DRender.QRenderCaptureReply
-    self.__replies_awaited__ = (*(
-        reply for reply in self.__replies_awaited__
-        if not reply.uglySide.isGone() and not kind.isComplete(reply)),)
-    return self.__replies_awaited__
-
   def _noteReply(
       self,
       reply: Optional[Qt3DRender.QRenderCaptureReply],
   ) -> Optional[Qt3DRender.QRenderCaptureReply]:
-    """Notes a reply whose picture is to come, for 'deleteLater', and gives
-    it back. Written by hand on 2026-12-24 (the ledger's P272)."""
+    """
+    Notes a reply whose picture is to come, and gives it back: until then
+    this one stays in its scene, whatever asks it to go. Written by hand on
+    2026-12-24 (the ledger's P272 and P276); see 'cute_components_leave.cpp'
+    of Qt3DCore.
+    """
     if reply is not None:
-      self.__replies_awaited__ = (*self._awaited(), reply)
+      Rituals.callFrom(
+          'Qt3DCore', 'ritual_cute_picture_awaited',
+          self.uglySide.getAddress(), reply.uglySide.getAddress())
     return reply
-
-  def deleteLater(self) -> None:
-    """
-    Calls Qt's 'void QObject::deleteLater()', as 'QObject.deleteLater' does,
-    once every picture asked for has come: until then the renderer looks for
-    this one in each frame, and one removed before ended the program. Written
-    by hand on 2026-12-24 (the ledger's P272).
-
-    Qt's own words: https://doc.qt.io/qt-6/qobject.html#deleteLater
-    """
-    awaited = self._awaited()
-    if not awaited:
-      super().deleteLater()
-    elif not self.__goes_when_complete__:
-      self.__goes_when_complete__ = True
-
-      def look() -> None:
-        """Asks again as a picture has come."""
-        self.__goes_when_complete__ = False
-        if not self.uglySide.isGone():
-          QRenderCapture.deleteLater(self)
-
-      awaited[0].completed._connectForGood(look)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,13 +137,21 @@ static void cutePutUnderSurface(
 //  the settings hold it. Where that node is no part of the scene that is
 //  drawn, the engine knows nothing of the frame graph and reads it all the
 //  same: the settings hold it then too.
+//  One that is on its way out of the scene is in it for some frames more,
+//  below no node of it; see 'cute_components_leave.cpp' of Qt3DCore.
+static const Qt3DCore::QNode *cuteTopOf(const Qt3DCore::QNode *node) {
+  while (node->parentNode()) node = node->parentNode();
+  return node;
+}
+
 static void cuteBringIntoScene(void *address) {
   auto *settings = static_cast<Qt3DRender::QRenderSettings *>(address);
   Qt3DCore::QNode *node = settings->activeFrameGraph();
   const auto *scene = Qt3DCore::QNodePrivate::get(settings)->m_scene;
-  if (!node || !scene || Qt3DCore::QNodePrivate::get(node)->m_scene == scene)
-    return;
-  if (Qt3DCore::QNodePrivate::get(node)->m_scene) {
+  if (!node || !scene) return;
+  const auto *own = Qt3DCore::QNodePrivate::get(node)->m_scene;
+  if (own == scene && cuteTopOf(node) == cuteTopOf(settings)) return;
+  if (own && own != scene) {
     //  The other scene goes on drawing by it.
     settings->setActiveFrameGraph(nullptr);
     return;

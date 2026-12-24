@@ -25,6 +25,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 #  A scene that is drawn, and each way a component leaves it.
 DRAWN = '''
 import gc, sys, time
+from cutienator.QtCore import QTimer
 from cutienator.QtWidgets import QApplication
 from cutienator.Qt3DCore import QEntity, QNode
 from cutienator.Qt3DExtras import QPhongMaterial, Qt3DWindow, QTorusMesh
@@ -32,10 +33,9 @@ from cutienator.Qt3DRender import QDirectionalLight, QLayer, QLevelOfDetail
 from cutienator.Qt3DRender import QPointLight, QShaderData
 app = QApplication(sys.argv[:1])
 def spin(seconds=.04):
-  end = time.time() + seconds
-  while time.time() < end:
-    app.processEvents()
-    time.sleep(.002)
+  #  In a loop of Qt's own: 'processEvents' leaves what 'deleteLater' asked.
+  QTimer.singleShot(int(seconds * 1000), app.quit)
+  app.exec()
 root, view = QEntity(), Qt3DWindow()
 body = QEntity(root)
 for part in (QTorusMesh(body), QPhongMaterial(body)):
@@ -83,6 +83,53 @@ for kind in (QPointLight, QDirectionalLight, QLayer, QLevelOfDetail,
     gc.collect()
     spin()
 print('went on')
+'''
+
+#  A QRenderCapture leaves while its picture is on its way, in many moments.
+CAPTURE = DRAWN[:DRAWN.index('held = []')] + '''
+from cutienator.Qt3DRender import QCameraSelector, QClearBuffers
+from cutienator.Qt3DRender import QRenderCapture, QViewport
+held, gone, complete, asked = [], [], [], 0
+def alone(up, one):
+  one.setParent(None)
+  held.append(one)
+def removed(up, one):
+  one.setParent(None)
+  one.deleteLater()
+def later(up, one):
+  one.deleteLater()
+def outside(up, one):
+  held.append(QNode())
+  one.setParent(held[-1])
+def above(up, one):
+  up.deleteLater()
+def aboveAlone(up, one):
+  up.setParent(None)
+  held.append(up)
+for way in (alone, removed, later, outside, above, aboveAlone):
+  for moment in range(0, 24, 2):
+    up = QViewport(view.activeFrameGraph())
+    one = QRenderCapture(up)
+    spin(.02)
+    reply = one.requestCapture()
+    reply.completed.connect(lambda: complete.append(1))
+    one.destroyed.connect(lambda *_: gone.append(1))
+    spin(.003 * moment)
+    way(up, one)
+    asked += 1 if way in (removed, later, above) else 0
+    up = one = reply = None
+    gc.collect()
+    spin(.02)
+#  One that is not drawn goes as well.
+aside = QRenderCapture(root)
+aside.requestCapture()
+aside.destroyed.connect(lambda *_: gone.append(1))
+aside.deleteLater()
+end = time.time() + 20
+while len(gone) <= asked and time.time() < end:
+  spin()
+print('went on' if len(gone) == asked + 1 and complete else (
+    len(gone), asked, len(complete)))
 '''
 
 #  Two lights in one entity, one of which belongs to another.
@@ -256,6 +303,34 @@ class TestComponentsLeave(BaseTest):
     self.assertEqual(self._of(self.other), [])
     self._waitsForFrame(self.one)
 
+  def test_others_leave_as_one_does(self) -> None:
+    """What a program does as it hears of one leaving: many more leave."""
+    from cutienator.Qt3DCore import QEntity, QTransform
+    rooms = [QEntity(self.root) for _ in range(40)]
+    parts = [QTransform() for _ in rooms]
+    for room, part in zip(rooms, parts):
+      room.addComponent(part)
+    self.engine.processFrame()
+    heard = []  # type: List[Any]
+
+    def hear(entity: Any) -> None:
+      """The first one takes all the others along."""
+      heard.append(entity)
+      for number, part in enumerate(parts):
+        part.deleteLater() if number % 2 else part.setParent(None)
+
+    self.one.removedFromEntity.connect(hear)
+    self.one.deleteLater()
+    self._settle()
+    self.assertEqual(len(heard), 1)
+    self.engine.processFrame()
+    self.assertTrue(self._wait(self.one.uglySide.isGone))
+    self.engine.processFrame()
+    self.assertTrue(self._wait(
+        lambda: all(part.uglySide.isGone() for part in parts[1::2])))
+    self.assertFalse(any(part.uglySide.isGone() for part in parts[::2]))
+    self.assertFalse(any(self._of(room) for room in rooms))
+
   def test_both_entities_go(self) -> None:
     """No frame is waited for then."""
     self.other.addComponent(self.one)
@@ -304,6 +379,45 @@ class TestComponentsLeave(BaseTest):
     self._waitsForFrame(second)
     self.assertEqual(self._of(room), [])
 
+  def test_a_capture_with_no_scene(self) -> None:
+    """No picture comes: it goes at once, and takes its reply along."""
+    if 'Qt3DRender' not in Rituals.getInstalledParts():
+      raise unittest.SkipTest('Qt3DRender is not installed here')
+    from cutienator.Qt3DRender import QRenderCapture
+    capture = QRenderCapture()
+    reply = capture.requestCapture()
+    reply.deleteLater()
+    self._settle()
+    self.assertFalse(reply.uglySide.isGone())
+    capture.deleteLater()
+    self._settle()
+    self.assertTrue(capture.uglySide.isGone())
+    self.assertTrue(reply.uglySide.isGone())
+
+  def test_a_frame_graph_that_leaves(self) -> None:
+    """The settings hold the one they draw by, also where it leaves with a
+    capture that waits for its picture."""
+    if 'Qt3DRender' not in Rituals.getInstalledParts():
+      raise unittest.SkipTest('Qt3DRender is not installed here')
+    from cutienator.Qt3DCore import QEntity
+    from cutienator.Qt3DRender import QRenderCapture, QRenderSettings
+    from cutienator.Qt3DRender import QViewport
+    place, settings = QEntity(self.root), QRenderSettings()
+    self.root.addComponent(settings)
+    graph = QViewport(place)
+    capture = QRenderCapture(graph)
+    settings.setActiveFrameGraph(graph)
+    self.engine.processFrame()
+    reply = capture.requestCapture()
+    place.setParent(None)
+    self.assertIs(graph.parentNode(), settings)
+    self.assertIs(capture.parentNode(), graph)
+    self.assertFalse(reply.isComplete())
+    for _ in range(3):
+      self.engine.processFrame()
+      self._settle()
+    self.assertIs(graph.parentNode(), settings)
+
   def test_no_scene(self) -> None:
     """There is no frame to wait for."""
     from cutienator.Qt3DCore import QEntity, QTransform
@@ -317,11 +431,21 @@ class TestComponentsLeave(BaseTest):
   def test_drawn(self) -> None:
     """Seven ways of leaving a scene that is drawn, in a program of its
     own: each ended it for some of the seven classes."""
+    self._draws(DRAWN)
+
+  def test_a_capture(self) -> None:
+    """Six ways a QRenderCapture leaves while its picture is on its way (the
+    ledger's P276): five ended the program. It goes once the picture has
+    come, or once none can come any more."""
+    self._draws(CAPTURE)
+
+  def _draws(self, script: str) -> None:
+    """Runs a program that draws a scene, where there is OpenGL."""
     for part in ('Qt3DExtras', 'Qt3DRender'):
       if part not in Rituals.getInstalledParts():
         raise unittest.SkipTest('%s is not installed here' % part)
     out = subprocess.run(
-        [sys.executable, '-B', '-c', DRAWN], stdout=subprocess.PIPE,
+        [sys.executable, '-B', '-c', script], stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, env={**os.environ}, timeout=100)
     said = out.stdout.decode().strip()
     if said == 'no OpenGL':
