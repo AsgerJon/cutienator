@@ -1,8 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DCore/qentity.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 3; and on 2026-12-24:
-//  'cuteForgetAsItGoes' behind 'addComponent' (the ledger's P260). Kept as it
-//  is when the generator runs again.
+//  'cuteForgetAsItGoes' behind 'addComponent' (the ledger's P260). Kept as
+//  it is when the generator runs again. Edited by hand on 2026-12-24 (the
+//  ledger's P275): 'cuteHearComponent', 'addComponent', 'removeComponent'.
 #include <Qt3DCore/qentity.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -14,6 +15,10 @@
 
 //  Of cute_scene_parts.cpp.
 void cuteForgetAsItGoes(
+    Qt3DCore::QEntity *entity, Qt3DCore::QComponent *component);
+
+//  Of cute_components_leave.cpp.
+void cuteHearComponent(
     Qt3DCore::QEntity *entity, Qt3DCore::QComponent *component);
 
 //  A Qt3DCore::QEntity that Python can take functions over in. Every Qt3DCore::QEntity
@@ -293,6 +298,7 @@ void ritual_ZN8Qt3DCore7QEntity12addComponentEPNS_10QComponentE(
     Qt3DCore::QComponent *comp) {
   self->addComponent(comp);
   cuteForgetAsItGoes(self, comp);
+  cuteHearComponent(self, comp);
 }
 
 //  void Qt3DCore::QEntity::removeComponent(QComponent *comp)
@@ -301,6 +307,7 @@ void ritual_ZN8Qt3DCore7QEntity15removeComponentEPNS_10QComponentE(
     Qt3DCore::QEntity *self,
     Qt3DCore::QComponent *comp) {
   self->removeComponent(comp);
+  cuteHearComponent(self, comp);
 }
 
 //  QEntity *Qt3DCore::QEntity::parentEntity() const

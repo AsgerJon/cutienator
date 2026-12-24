@@ -1,11 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DCore/qnode.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DCore/qnode.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteSetParentOfNode', 'setParent', written by hand on 2026-12-24, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DCore/qnode.h>
 #include <QtCore/qstring.h>
 #include <Qt3DCore/qnodeid.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 #include <Qt3DCore/Qt3DCore>
+
+//  Of cute_components_leave.cpp.
+void cuteSetParentOfNode(Qt3DCore::QNode *node, Qt3DCore::QNode *parent);
 
 //  A Qt3DCore::QNode that Python can take functions over in. Every Qt3DCore::QNode
 //  Python makes is one. Each function below asks the Python
@@ -315,7 +320,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore5QNode9setParentEPS0_(
     Qt3DCore::QNode *self,
     Qt3DCore::QNode *parent) {
-  self->setParent(parent);
+  cuteSetParentOfNode(self, parent);
 }
 
 //  void Qt3DCore::QNode::setEnabled(bool isEnabled)

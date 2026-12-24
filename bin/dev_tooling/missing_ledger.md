@@ -1301,26 +1301,42 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
-- P275. FOUND 2026-12-24, OPEN: a component that is taken out of an entity of
-  Qt 3D which stays in the scene, and is then removed before the next frame,
-  by 'deleteLater' as by letting go of it, ends the program with that frame.
-  Tried: a QPointLight, a QDirectionalLight, a QLayer, a QLevelOfDetail, a
-  QShaderData and a QPhongMaterial end it; a QTorusMesh, a QTransform, a
-  QObjectPicker, a QEnvironmentLight and a QRayCaster did not. A program of
-  C++ alone ends as well (tried with the light and the layer).
+- P276. FOUND 2026-12-24, OPEN: a QRenderCapture of Qt 3D that is removed, or
+  leaves the scene, after a picture asked for by 'requestCapture' was drawn
+  and before the next frame ends the program with that frame.
+  - Why, from Qt's source: 'Renderer::jobsDone' looks up each capture that
+    was drawn by its number, and calls 'syncRenderCapturesToFrontend' of what
+    it finds, which is nothing by then.
+  - What helps a program now: to remove it once 'isComplete()' of the
+    QRenderCaptureReply is True, which was fine 10 of 10 times.
+  - Found by two walks, on the state before P275 as well.
+- P275. Found and mended 2026-12-24, by hand, with the user's yes to Qt's
+  private QChangeArbiter: a component of Qt 3D that leaves an entity which
+  stays in the scene ended the program with the next frame, in C++ alone as
+  well. Tried with a QPointLight, a QDirectionalLight, a QLayer, a
+  QLevelOfDetail, a QShaderData and a QPhongMaterial; a QTorusMesh and a
+  QRenderSettings ended it only in the last way.
+  - The ways: 'deleteLater' of the component, with 'removeComponent' before
+    it or without; 'setParent' to None or to a node that is not in the scene;
+    and a component two entities have, or that was moved from one to the
+    other, whose first entity goes: that is its parent, and takes it along.
   - Why, from Qt's source: 'QEntity::removeComponent' notes the change for
-    the next frame, with the address of the component. As the component goes,
-    'QChangeArbiter::removeDirtyFrontEndNode' throws that note away. The
-    renderer's side of the entity keeps the number of the component, finds
-    none by it, and 'Entity::renderComponents' hands the null address on to
-    the jobs. Where the material ends it was not looked up.
-  - What helps a program now: to remove the component some frames after
-    'removeComponent' (tried with a light, a layer, a level of detail, a
-    QShaderData and a material), or to remove its entity with it (tried with
-    a light, a level of detail and a material).
-  - Ways to mend it: keep the component until a frame has run. No public
-    function of Qt says when that is, but for a QFrameAction, which needs the
-    aspect of Qt 3D Logic; its private 'QChangeArbiter' knows.
+    the next frame, with the address of the component. A frame clears what is
+    gone first and reads the notes after that. A note about a component that
+    is gone is thrown away, and what draws the entity looks for it still; or
+    it was read by an address that was no more, as the hook of P260 looked
+    once, as the component was added.
+  - Now a component waits until a frame has read the note, in the ritual file
+    'cute_components_leave.cpp': one that is to be removed goes some
+    thousandths of a second later, and one given another parent has it at
+    once. One that leaves the scene leaves the entities that stay:
+    'components()' has it no more. Where no frame comes it waits, and is
+    looked for once a second.
+  - A QRenderSettings waits for nothing: no entity is asked for it, and all
+    of a scene are read into one place.
+  - So does a component that C++ or QML made, from the moment Python meets it
+    or a node above it ('QNode._startStanding'). What QML removes by itself,
+    with no Python in between, goes as Qt has it.
 - P274. Found and mended 2026-12-24, by hand: objects handed to where they
   cannot be. A walk hands each function that takes an object the very one it
   is called of, two to each other, what it hands out itself, what another of

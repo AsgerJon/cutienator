@@ -6,7 +6,8 @@ Qt3DCore::QNode binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DCore/qnode.h, Qt 6.12.0. Changes made here are lost, save 'setParent',
 #  written by hand on 2026-12-23, and '__checked_writes__', written by hand
-#  on 2026-12-23, and 'setParent', written by hand on 2026-12-24, and kept by
+#  on 2026-12-23, and 'setParent', written by hand on 2026-12-24, and
+#  'setParent', '_startStanding', written by hand on 2026-12-24, and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -255,6 +256,11 @@ class QNode(QObject):
     """
     Calls Qt's 'void Qt3DCore::QNode::setParent(QNode *parent)'.
 
+    A component that leaves the scene so, or by going along with the node, is
+    taken out of each QEntity that stays: that one was drawn with a component
+    that is no more, and ended the program. By hand on 2026-12-24 (the
+    ledger's P275); see 'cute_components_leave.cpp'.
+
     Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qnode.html#setParent
 
     Parameters
@@ -332,6 +338,17 @@ class QNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _startStanding(self) -> None:
+    """
+    A node that C++ or QML made is met by Python: from here on a component
+    of it leaves its entities before it leaves the scene, as one Python made
+    does. Written by hand on 2026-12-24 (the ledger's P275); see
+    'cute_components_leave.cpp'.
+    """
+    super()._startStanding()
+    Rituals.callFrom(
+        'Qt3DCore', 'ritual_cute_node_stands', self.uglySide.getAddress())
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

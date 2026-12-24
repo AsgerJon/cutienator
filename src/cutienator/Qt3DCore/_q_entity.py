@@ -5,7 +5,8 @@ Qt3DCore::QEntity binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DCore/qentity.h, Qt 6.12.0. Changes made here are lost, save
-#  'componentsOfType', written by hand on 2026-12-06 and kept by hand; see
+#  'componentsOfType', written by hand on 2026-12-06, and 'removeComponent',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -289,6 +290,10 @@ class QEntity(Qt3DCore.QNode):
   def removeComponent(self, comp: Qt3DCore.QComponent) -> None:
     """
     Calls Qt's 'void Qt3DCore::QEntity::removeComponent(QComponent *comp)'.
+
+    A program may remove the component right after it, by 'deleteLater': it
+    goes once a frame has read that it was taken out. By hand on 2026-12-24
+    (the ledger's P275); see 'cute_components_leave.cpp'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qentity.html#removeComponent
