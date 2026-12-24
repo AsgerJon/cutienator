@@ -260,7 +260,7 @@ class TestLedgerEldritchWebView(BaseTest):
         touchHandleDelegate=type(None))
     for name, cls in wanted.items():
       self.assertIsInstance(getattr(self.view, name)(), cls, name)
-    self.assertEqual(self.view.title(), 'Hej')
+    self.assertTrue(self._wait(lambda: self.view.title() == 'Hej'))
     self.assertEqual(self.view.loadProgress(), 100)
     self.assertEqual(self.view.profile().objectName(), 'first')
     self.assertGreater(self.view.renderProcessPid(), 0)
@@ -687,7 +687,7 @@ class TestLedgerEldritchWebView(BaseTest):
     self.assertIsInstance(
         seen[0][0], QQuickWebEngineView.RenderProcessTerminationStatus)
     self._load(self.view)
-    self.assertEqual(self.view.title(), 'Hej')
+    self.assertTrue(self._wait(lambda: self.view.title() == 'Hej'))
 
   def test_signals_sent_by_a_program(self) -> None:
     """Every signal whose arguments a program has is sent by 'emit' too, and
@@ -756,7 +756,7 @@ class TestLedgerEldritchWebView(BaseTest):
     self._settle()
     self.assertEqual(gone, [])
     self._load(self.view)
-    self.assertEqual(self.view.title(), 'Hej')
+    self.assertTrue(self._wait(lambda: self.view.title() == 'Hej'))
     self.view.setProfile(self.second.profile())
     self.assertTrue(self._wait(lambda: gone, 5))
     self._load(self.view)

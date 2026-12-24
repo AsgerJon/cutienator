@@ -5602,3 +5602,8 @@ QtWidgets QTreeWidget q_tree_widget EDITED one goes that was handed over, or doe
 QtCharts - cute_before_removal EDITED written whole: what is called before an object goes, by hand on 2026-12-24 (the ledger's P272)
 QtDataVisualization - cute_before_removal EDITED written whole: what is called before an object goes, by hand on 2026-12-24 (the ledger's P272)
 QtGraphsWidgets - cute_before_removal EDITED written whole: what is called before an object goes, by hand on 2026-12-24 (the ledger's P272)
+QtMultimediaWidgets QVideoWidget _q_video_widget EDITED a part Qt made inside of a widget, and a module registered twice, by hand on 2026-12-24 (the ledger's P272 and P274)
+QtQml QQmlModuleRegistration _q_qml_module_registration EDITED a part Qt made inside of a widget, and a module registered twice, by hand on 2026-12-24 (the ledger's P272 and P274)
+QtWidgets QLayout _q_layout EDITED a part Qt made inside of a widget, and a module registered twice, by hand on 2026-12-24 (the ledger's P272 and P274)
+QtWidgets QWidget _q_widget EDITED a part Qt made inside of a widget, and a module registered twice, by hand on 2026-12-24 (the ledger's P272 and P274)
+QtWebEngineWidgets QWebEngineView _q_web_engine_view EDITED a part Qt made inside of a widget, by hand on 2026-12-24 (the ledger's P272)

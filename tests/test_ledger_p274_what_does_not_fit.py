@@ -6,6 +6,8 @@ themselves, to each other in a circle, or back to what gave them.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ctypes
+import gc
 import sys
 import unittest
 
@@ -397,6 +399,23 @@ class TestWhatDoesNotFit(BaseTest):
     self.assertIsNone(QOpenGLContext.currentContext())
     with self.assertRaises(RuntimeError):
       Mine().createFramebufferObject(QSize(9, 9))
+
+  def test_a_module_registered_twice(self) -> None:
+    """Qt ends the program there; one that has gone gives its name back."""
+    self._needs('QtQml')
+    from cutienator.QtQml import QQmlModuleRegistration
+    call = ctypes.CFUNCTYPE(None)(lambda: None)
+    where = ctypes.cast(call, ctypes.c_void_p).value
+    first = QQmlModuleRegistration('some.module', where)
+    first.uglySide.getAddress()
+    with self.assertRaises(ValueError):
+      QQmlModuleRegistration('some.module', 1, where)
+    del first
+    gc.collect()
+    second = QQmlModuleRegistration('some.module', where)
+    self.assertGreater(second.uglySide.getAddress(), 0)
+    del second
+    gc.collect()
 
   def test_a_proxy_handed_back(self) -> None:
     """A series that is handed the proxy it has keeps it."""

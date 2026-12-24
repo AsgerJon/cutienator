@@ -1046,7 +1046,8 @@ app.exec()
     split.addWidget(W.QLabel('b'))
     action, combo, edit = bar.addAction('a'), W.QComboBox(), W.QLineEdit()
     between = bar.addSeparator()
-    table = W.QTableWidget(2, 2)
+    table, window = W.QTableWidget(2, 2), W.QMainWindow()
+    dock, box = W.QDockWidget(), W.QMessageBox()
     combo.setEditable(True)
     edit.setClearButtonEnabled(True)
     wizard, days, tabs = W.QWizard(), W.QCalendarWidget(), W.QTabWidget()
@@ -1059,12 +1060,16 @@ app.exec()
         wizard.button(button), tabs.findChild(W.QStackedWidget),
         days.findChild(W.QToolButton, 'qt_calendar_prevmonth'),
         table.findChild(W.QAbstractButton),
+        window.layout(), bar.layout(), dock.layout(), box.layout(),
+        *wizard.findChildren(W.QLayout),
     ]
     for number, part in enumerate(parts):
       with self.subTest(number=number):
         self._stays(part)
     with self.assertRaises(RuntimeError):
       W.QWidgetAction(bar).deleteWidget(parts[1])
+    with self.assertRaises(RuntimeError):
+      W.QWidget().setLayout(window.layout())
 
   def test_what_is_no_part(self) -> None:
     """What a function made for the program, or a program put there."""
@@ -1072,14 +1077,27 @@ app.exec()
     menu = window.menuBar().addMenu('a')
     edit = W.QLineEdit()
     bar.addWidget(edit)
-    box = W.QDialogButtonBox()
+    box, message = W.QDialogButtonBox(), W.QMessageBox()
     room = W.QMdiArea()
     for one in (window.addToolBar('a'), menu, edit,
                 box.addButton(W.QDialogButtonBox.StandardButton.Ok),
+                message.addButton(W.QMessageBox.StandardButton.Ok),
                 room.addSubWindow(W.QLabel('a'))):
       self._remove(one)
     self.assertEqual(len(box.buttons()), 0)
+    self.assertEqual(len(message.buttons()), 0)
     self.assertEqual(len(room.subWindowList()), 0)
+    page, wizard = W.QWizardPage(), W.QWizard()
+    wizard.addPage(page)
+    for holder in (W.QWidget(), page):
+      layout = W.QVBoxLayout(holder)
+      layout.addWidget(W.QLabel('a'))
+      self._remove(layout)
+      self.assertIsNone(holder.layout())
+    room, other = W.QWidget(), W.QWidget()
+    layout = W.QVBoxLayout(room)
+    other.setLayout(layout)
+    self.assertIs(other.layout(), layout)
 
   def test_an_observer(self) -> None:
     """One server has it, and removes it."""

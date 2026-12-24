@@ -11,8 +11,8 @@ QLayout binding of the Qt C++
 #  'addItem', 'removeItem', '_holdsItem', '_lentItem', '_newItem', written by
 #  hand on 2026-12-23, and 'setParent', written by hand on 2026-12-24, and
 #  'setMenuBar', '_refuseRoom', 'addWidget', 'replaceWidget',
-#  'addChildWidget', written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'addChildWidget', written by hand on 2026-12-24, and '_neededBy', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1159,6 +1159,23 @@ class QLayout(QObject, QLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _neededBy(self) -> Optional[str]:
+    """
+    The layout Qt gives a QMainWindow, a QDockWidget, a QToolBar or a
+    QMessageBox, and one in a widget of several, as a QFileDialog: that goes
+    on using it without a look. Written by hand on 2026-12-24 (the ledger's
+    P272); see 'CuteMixin._neededBy' and 'QWidget._neededBy'.
+    """
+    needed, room = super()._neededBy(), QLayout.parentWidget(self)
+    if needed is not None or room is None or self.uglySide.isOurs():
+      return needed
+    kind = str(QObject.metaObject(self).className())
+    from . import QMessageBox
+    if isinstance(room, QMessageBox) or kind in (
+        'QMainWindowLayout', 'QDockWidgetLayout', 'QToolBarLayout'):
+      return 'its %s' % type(room).__name__
+    return room._insideOf()
 
   def _refuseRoom(self, widget: Optional[QWidget]) -> None:
     """

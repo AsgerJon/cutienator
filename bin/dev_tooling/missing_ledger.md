@@ -1301,6 +1301,26 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P275. FOUND 2026-12-24, OPEN: a component that is taken out of an entity of
+  Qt 3D which stays in the scene, and is then removed before the next frame,
+  by 'deleteLater' as by letting go of it, ends the program with that frame.
+  Tried: a QPointLight, a QDirectionalLight, a QLayer, a QLevelOfDetail, a
+  QShaderData and a QPhongMaterial end it; a QTorusMesh, a QTransform, a
+  QObjectPicker, a QEnvironmentLight and a QRayCaster did not. A program of
+  C++ alone ends as well (tried with the light and the layer).
+  - Why, from Qt's source: 'QEntity::removeComponent' notes the change for
+    the next frame, with the address of the component. As the component goes,
+    'QChangeArbiter::removeDirtyFrontEndNode' throws that note away. The
+    renderer's side of the entity keeps the number of the component, finds
+    none by it, and 'Entity::renderComponents' hands the null address on to
+    the jobs. Where the material ends it was not looked up.
+  - What helps a program now: to remove the component some frames after
+    'removeComponent' (tried with a light, a layer, a level of detail, a
+    QShaderData and a material), or to remove its entity with it (tried with
+    a light, a level of detail and a material).
+  - Ways to mend it: keep the component until a frame has run. No public
+    function of Qt says when that is, but for a QFrameAction, which needs the
+    aspect of Qt 3D Logic; its private 'QChangeArbiter' knows.
 - P274. Found and mended 2026-12-24, by hand: objects handed to where they
   cannot be. A walk hands each function that takes an object the very one it
   is called of, two to each other, what it hands out itself, what another of
@@ -1351,6 +1371,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     'QWebEngineFrame.printToPdf' with a QJSValue that has no function.
   - 'QQuickFramebufferObject.Renderer.createFramebufferObject' with no OpenGL
     context: RuntimeError, as all else that needs one has it.
+  - A second QQmlModuleRegistration of the same module, with which Qt ends
+    the program: ValueError. One that goes gives its name back.
   ValueError says what is wrong, where there is nothing to be done.
 - P273. Found and mended 2026-12-24, by hand: 'model.disconnect()' with
   nothing named ended the connections of Qt too, as in C++, where Qt warns of
@@ -1447,11 +1469,15 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   - A part that Qt made inside of a widget and that a program is handed for a
     place, or finds by 'findChild': the handle of a QSplitter, the button of
     an action or of a separator in a QToolBar, a button of a QWizard, the
-    QLineEdit of a QSpinBox or a QComboBox, what is in a QFileDialog or a
-    QCalendarWidget. 13 of 18 widgets tried ended the program once such a
+    QLineEdit of a QSpinBox or a QComboBox, what is in a QFileDialog, a
+    QCalendarWidget, a QVideoWidget or a QWebEngineView, and in a QWizard
+    beside its pages. 13 of 18 widgets tried ended the program once such a
     part was asked to go: RuntimeError ('QWidget._neededBy'). Not what a form
     was read into, nor what a function makes for the program, as
     'addToolBar'.
+  - The layout Qt gives a QMainWindow, a QDockWidget, a QToolBar or a
+    QMessageBox: 'window.layout().deleteLater()', as one does with that of a
+    plain widget, ended the program: RuntimeError ('QLayout._neededBy').
   What belongs to one alone raises ValueError where a second is to have it
   ('CuteMixin._refuseTaken'); what goes on being used raises RuntimeError at
   'deleteLater' and 'setParent' ('CuteMixin._neededBy'); all else lets go in

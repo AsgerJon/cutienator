@@ -5,8 +5,9 @@ QVideoWidget binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimediaWidgets/qvideowidget.h, Qt 6.12.0. Changes made here are lost,
-#  save 'videoSink', written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save 'videoSink', written by hand on 2026-12-24, and
+#  '__parts_are_its_own__', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -143,6 +144,9 @@ class QVideoWidget(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVideoWidget'
+  #  The widget that shows the picture is its own; by hand on 2026-12-24 (the
+  #  ledger's P272), see 'QWidget._insideOf'.
+  __parts_are_its_own__ = True
   #  The signals Qt declares in QVideoWidget, by name; 'MetaCute' makes each
   #  a 'Signal'.
   __qt_signals__ = ('fullScreenChanged', 'aspectRatioModeChanged')

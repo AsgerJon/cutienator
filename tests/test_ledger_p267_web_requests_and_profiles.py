@@ -224,6 +224,8 @@ class TestWebRequestsAndProfiles(BaseTest):
     self.assertIs(view.page().profile(), profile)
     self._loads(view.page(), 'one')
     view.back()
+    with self.assertRaises(RuntimeError):
+      view.layout().deleteLater()
     self._remove(view)
     self.assertTrue(self._wait(lambda: gone, 5))
 

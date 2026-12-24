@@ -9,8 +9,8 @@ QWebEngineView binding of the Qt C++
 #  'printToPdf', 'pageAction', 'setPage' and 'print', written by hand on
 #  2026-12-16, and 'createStandardContextMenu', written by hand on
 #  2026-12-24, and 'settings', written by hand on 2026-12-24, and '__init__',
-#  written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-24, and '__parts_are_its_own__', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -214,6 +214,9 @@ class QWebEngineView(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWebEngineView'
+  #  Its layout, and the widget that shows the page, are its own; by hand on
+  #  2026-12-24 (the ledger's P272), see 'QWidget._insideOf'.
+  __parts_are_its_own__ = True
   #  The signals Qt declares in QWebEngineView, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (

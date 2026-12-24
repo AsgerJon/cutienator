@@ -4,9 +4,12 @@ QQmlModuleRegistration binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQml/qqmlmoduleregistration.h, Qt 6.12.0. Changes made here are lost.
+#  QtQml/qqmlmoduleregistration.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', '__named_modules__', '_noteName', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -133,9 +136,16 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
     registerFunction : int
       The address of a 'void (*)()', which no cute class stands for, as a
       number: an int, passed on as it is. None is passed on as no address.
+
+    Raises
+    ------
+
+    ValueError
+      There is one of that name already; see '_noteName'.
     """
     #  QQmlModuleRegistration::QQmlModuleRegistration(const char *uri, void
     #      (*)() registerFunction)
+    self._noteName(uri)
     self._noteCreation(QQmlModuleRegistration, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN22QQmlModuleRegistrationC1EPKcPFvvE',
         self._bytesOf(uri), self._anAddress(registerFunction),
@@ -169,9 +179,16 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
     registerFunction : int
       The address of a 'void (*)()', which no cute class stands for, as a
       number: an int, passed on as it is. None is passed on as no address.
+
+    Raises
+    ------
+
+    ValueError
+      There is one of that name already; see '_noteName'.
     """
     #  QQmlModuleRegistration::QQmlModuleRegistration(const char *uri, int
     #      majorVersion, void (*)() registerFunction)
+    self._noteName(uri)
     self._noteCreation(QQmlModuleRegistration, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN22QQmlModuleRegistrationC1EPKciPFvvE',
         self._bytesOf(uri), majorVersion, self._anAddress(registerFunction),
@@ -180,6 +197,30 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Those there are, by the names of their modules, weakly: one that goes
+  #  takes its name back.
+  __named_modules__ = weakref.WeakValueDictionary()
+
+  def _noteName(self, uri: str) -> None:
+    """
+    Refuses a second one for the same module: Qt ends the program there, with
+    'Cannot add multiple registrations'. Written by hand on 2026-12-24 (the
+    ledger's P274).
+
+    Raises
+    ------
+
+    ValueError
+      There is one of that name.
+    """
+    names = QQmlModuleRegistration.__named_modules__
+    if names.get(uri, self) is not self:
+      infoSpec = """The module '%s' has a %s already, and there may be one of
+      it alone."""
+      info = infoSpec % (uri, type(self).__name__)
+      raise ValueError(' '.join(info.split()))
+    names[uri] = self
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

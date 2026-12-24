@@ -14,7 +14,9 @@ QWidget binding of the Qt C++
 #  written by hand on 2026-12-23, and 'setAttribute', 'testAttribute',
 #  written by hand on 2026-12-23, and 'sharedPainter', written by hand on
 #  2026-12-24, and 'setLayout', 'setParent', '_neededBy', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and '__parts_are_its_own__', 'setLayout', '_neededBy',
+#  '_insideOf', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -464,6 +466,9 @@ class QWidget(QObject, QPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWidget'
+  #  Whether all that Qt made inside of a widget of the class is for its own
+  #  use, as in a QVideoWidget; see '_insideOf'.
+  __parts_are_its_own__ = False  # type: bool
   #  The signals Qt declares in QWidget, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = (
@@ -4064,7 +4069,15 @@ class QWidget(QObject, QPaintDevice):
     ValueError
       This widget is in the layout, or is inside of a widget that is: Qt
       would go around for ever (the ledger's P274).
+
+    RuntimeError
+      It is the layout Qt gave another widget for its own use, as that of a
+      QMainWindow; see 'QLayout._neededBy'.
     """
+    if l is not None:
+      from . import QLayout as Layout
+      if Layout.parentWidget(l) is not self:
+        l._refuseMoving()
     if l is not None and Rituals.callFrom(
         'QtWidgets', 'ritual_cute_layout_has_room',
         self._lentAddressOf(l), self._lentAddressOf(self)):
@@ -4393,10 +4406,8 @@ class QWidget(QObject, QPaintDevice):
       return 'its QSplitter' if isinstance(holder, QSplitter) else None
     if self.uglySide.isOurs():
       return None
-    from . import QAbstractSpinBox, QCalendarWidget, QColorDialog, QComboBox
-    from . import QErrorMessage, QFileDialog, QFontDialog, QInputDialog
-    from . import QLineEdit, QProgressDialog, QTabBar, QTableView, QToolBar
-    from . import QWizard
+    from . import QAbstractSpinBox, QComboBox, QLineEdit, QTabBar
+    from . import QTableView, QToolBar
     name, part = type(holder).__name__, False
     kind = str(QObject.metaObject(self).className())
     if isinstance(holder, QToolBar):
@@ -4410,17 +4421,29 @@ class QWidget(QObject, QPaintDevice):
       part = kind == 'QTableCornerButton'
     if not part and not isinstance(self, QTabBar):
       part = str(QObject.objectName(self)).startswith('qt_')
-    while not part and holder is not None and not holder.uglySide.isOurs():
-      holder = QWidget.parentWidget(holder)
-    if not part and isinstance(holder, QWizard):
-      name, stretch = 'QWizard', QWizard.WizardButton.Stretch
-      part = any(QWizard.button(holder, which) is self
-                 for which in QWizard.WizardButton if which is not stretch)
+    return 'its %s' % name if part else holder._insideOf()
+
+  def _insideOf(self) -> Optional[str]:
+    """
+    Names the widget of several that this widget is, or that Qt made it a
+    part of, as 'its QFileDialog', where all that Qt made inside is for its
+    own use; None for any other. What is on a page of a QWizard is the
+    program's own, or that of its form. Written by hand on 2026-12-24 (the
+    ledger's P272); see '_neededBy'.
+    """
+    from . import QCalendarWidget, QColorDialog, QErrorMessage, QFileDialog
+    from . import QFontDialog, QInputDialog, QProgressDialog, QWizard
+    from . import QWizardPage
     whole = (QCalendarWidget, QColorDialog, QErrorMessage, QFileDialog,
-             QFontDialog, QInputDialog, QProgressDialog)
-    if not part and isinstance(holder, whole):
-      part, name = True, type(holder).__name__
-    return 'its %s' % name if part else None
+             QFontDialog, QInputDialog, QProgressDialog, QWizard)
+    each = self
+    while each is not None and not isinstance(each, QWizardPage):
+      if each.__parts_are_its_own__ or isinstance(each, whole):
+        return 'its %s' % type(each).__name__
+      if each.uglySide.isOurs():
+        return None
+      each = QWidget.parentWidget(each)
+    return None
 
   def _createUglySide(self) -> None:
     """
