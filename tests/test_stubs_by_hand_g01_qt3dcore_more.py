@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import gc
 import sys
+import time
 import unittest
 from typing import TYPE_CHECKING
 
@@ -91,6 +92,10 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
     self.assertEqual(len(held), before + 1)
     engine.processFrame()
     self.assertEqual(ran, ['run', 'post'])
+    #  The thread of Qt that ran it may let go of it a moment later.
+    end = time.monotonic() + 10
+    while len(held) > before and time.monotonic() < end:
+      time.sleep(0.005)
     self.assertEqual(len(held), before)
     engine.processFrame()
     self.assertEqual(ran, ['run', 'post'])
