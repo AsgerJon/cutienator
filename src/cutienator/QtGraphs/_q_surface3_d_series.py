@@ -7,7 +7,8 @@ QSurface3DSeries binding of the Qt C++
 #  QtGraphs/qsurface3dseries.h, Qt 6.12.0. Changes made here are lost, save
 #  'setShading', written by hand on 2026-12-07, and 'shadingChanged', written
 #  by hand on 2026-12-12, and 'clearRow', written by hand on 2026-12-18, and
-#  '__checked_writes__', written by hand on 2026-12-23, and kept by hand; see
+#  '__checked_writes__', written by hand on 2026-12-23, and 'setDataProxy',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -513,6 +514,10 @@ class QSurface3DSeries(QAbstract3DSeries):
     proxy : QSurfaceDataProxy
       Passed on as the address of its C++ object.
     """
+    if proxy is not None and proxy is QSurface3DSeries.dataProxy(self):
+      #  Qt removes the one before, and then uses this one; by hand on
+      #  2026-12-24 (the ledger's P274).
+      return
     #  void QSurface3DSeries::setDataProxy(QSurfaceDataProxy *proxy)
     self.uglySide.call(
         'ritual_ZN16QSurface3DSeries12setDataProxyEP17QSurfaceDataProxy',

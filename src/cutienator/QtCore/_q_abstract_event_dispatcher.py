@@ -5,8 +5,8 @@ QAbstractEventDispatcher binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstracteventdispatcher.h, Qt 6.12.0. Changes made here are lost,
-#  save 'instance', written by hand on 2026-12-16 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save 'instance', written by hand on 2026-12-16, and '_neededBy', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1007,6 +1007,14 @@ class QAbstractEventDispatcher(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _neededBy(self) -> Optional[str]:
+    """The thread it works for goes on asking it, and removes it. Written by
+    hand on 2026-12-24 (the ledger's P272); see 'CuteMixin._neededBy'."""
+    thread = QObject.thread(self)
+    if QAbstractEventDispatcher.instance(thread) is self:
+      return 'its thread'
+    return super()._neededBy()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

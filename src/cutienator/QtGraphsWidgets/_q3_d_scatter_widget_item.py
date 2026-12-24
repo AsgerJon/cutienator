@@ -6,7 +6,9 @@ Q3DScatterWidgetItem binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphsWidgets/q3dscatterwidgetitem.h, Qt 6.12.0. Changes made here are
 #  lost, save '__checked_reads__', '__checked_writes__', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'setAxisX', 'setAxisY', 'setAxisZ', '_ownAxes',
+#  'addSeries', 'addAxis', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -19,7 +21,7 @@ from ..QtCore import QList, QObject
 from . import Q3DGraphsWidgetItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, List, Optional
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtGraphs import QScatter3DSeries, QValue3DAxis
@@ -322,8 +324,19 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
     axis : Optional[QValue3DAxis]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it, or this one as another axis; see
+      '_refuseShared'.
     """
     #  void Q3DScatterWidgetItem::setAxisX(QValue3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
+    self._refuseTwoPlaces(
+        axis, Q3DScatterWidgetItem.axisY(self),
+        Q3DScatterWidgetItem.axisZ(self))
     self.uglySide.call(
         'ritual_ZN20Q3DScatterWidgetItem8setAxisXEP12QValue3DAxis',
         self._addressOf(axis),
@@ -343,8 +356,19 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
     axis : Optional[QValue3DAxis]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it, or this one as another axis; see
+      '_refuseShared'.
     """
     #  void Q3DScatterWidgetItem::setAxisY(QValue3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
+    self._refuseTwoPlaces(
+        axis, Q3DScatterWidgetItem.axisX(self),
+        Q3DScatterWidgetItem.axisZ(self))
     self.uglySide.call(
         'ritual_ZN20Q3DScatterWidgetItem8setAxisYEP12QValue3DAxis',
         self._addressOf(axis),
@@ -364,8 +388,19 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
     axis : Optional[QValue3DAxis]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it, or this one as another axis; see
+      '_refuseShared'.
     """
     #  void Q3DScatterWidgetItem::setAxisZ(QValue3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
+    self._refuseTwoPlaces(
+        axis, Q3DScatterWidgetItem.axisX(self),
+        Q3DScatterWidgetItem.axisY(self))
     self.uglySide.call(
         'ritual_ZN20Q3DScatterWidgetItem8setAxisZEP12QValue3DAxis',
         self._addressOf(axis),
@@ -411,6 +446,13 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _ownAxes(self) -> List[Any]:
+    """Gives the axes this graph has, those too that Qt made for it. Written
+    by hand on 2026-12-24 (the ledger's P272); see '_refuseShared'."""
+    kind = Q3DScatterWidgetItem
+    return [*kind.axes(self), kind.axisX(self), kind.axisY(self),
+            kind.axisZ(self)]
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,8 +483,16 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
 
     series : QScatter3DSeries
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DScatterWidgetItem::addSeries(QScatter3DSeries *series)
+    self._refuseShared(
+        series, Q3DScatterWidgetItem.seriesList(self), 'removeSeries')
     self.uglySide.call(
         'ritual_ZN20Q3DScatterWidgetItem9addSeriesEP16QScatter3DSeries',
         self._addressOf(series),
@@ -481,8 +531,15 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
 
     axis : QValue3DAxis
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DScatterWidgetItem::addAxis(QValue3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
     self.uglySide.call(
         'ritual_ZN20Q3DScatterWidgetItem7addAxisEP12QValue3DAxis',
         self._addressOf(axis),

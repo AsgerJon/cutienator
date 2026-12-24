@@ -1,13 +1,15 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qdatawidgetmapper.h, Qt 6.12.0. Changes made here are lost,
 //  save what 'setItemDelegate' does after Qt's own, written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-23, and 'setModel', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(datawidgetmapper)
 #if QT_CONFIG(datawidgetmapper)
 #include <QtWidgets/qdatawidgetmapper.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qabstractitemmodel.h>
+#include <QtCore/qstringlistmodel.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
@@ -303,6 +305,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QDataWidgetMapper8setModelEP18QAbstractItemModel(
     QDataWidgetMapper *self,
     QAbstractItemModel *model) {
+  //  By hand on 2026-12-24 (the ledger's P272): with none Qt asked what is
+  //  not there. As one goes it takes the empty model it began with again.
+  if (!model) {
+    QStringListModel none;
+    self->setModel(&none);
+    return;
+  }
   self->setModel(model);
 }
 

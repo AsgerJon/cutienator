@@ -4,9 +4,12 @@ QItemEditorCreatorBase binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qitemeditorfactory.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qitemeditorfactory.h, Qt 6.12.0. Changes made here are lost,
+#  save '__held_by_factory__', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -73,6 +76,9 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QItemEditorCreatorBase'
+  #  The Ugly of the QItemEditorFactory that has it, by a weak reference, and
+  #  removes it; see 'QItemEditorFactory.registerEditor'.
+  __held_by_factory__ = None  # type: Optional[weakref.ref]
 
   #  A C++ QItemEditorCreatorBase Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see

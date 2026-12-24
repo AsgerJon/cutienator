@@ -10,8 +10,8 @@ QGridLayout binding of the Qt C++
 #  'setColumnMinimumWidth', 'setDefaultPositioning', 'addWidget',
 #  'addLayout', 'addItem', written by hand on 2026-12-18, and 'itemAt',
 #  'itemAtPosition', 'takeAt', written by hand on 2026-12-23, and 'addItem',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and 'addWidget', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -937,6 +937,7 @@ class QGridLayout(QLayout):
     w : QWidget
       Passed on as the address of its C++ object.
     """
+    self._refuseRoom(w)
     #  void QGridLayout::addWidget(QWidget *w)
     self.uglySide.call(
         'ritual_ZN11QGridLayout9addWidgetEP7QWidget', self._addressOf(w),

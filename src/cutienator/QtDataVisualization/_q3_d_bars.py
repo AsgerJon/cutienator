@@ -7,7 +7,9 @@ Q3DBars binding of the Qt C++
 #  QtDataVisualization/q3dbars.h, Qt 6.12.0. Changes made here are lost, save
 #  'insertSeries', written by hand on 2026-12-23, and '__checked_reads__',
 #  '__checked_writes__', written by hand on 2026-12-23, and '__init__',
-#  written by hand on 2026-12-24, and kept by hand; see
+#  written by hand on 2026-12-24, and 'setPrimarySeries', 'setRowAxis',
+#  'setColumnAxis', 'setValueAxis', '_ownAxes', 'addSeries', 'insertSeries',
+#  'addAxis', written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -22,7 +24,7 @@ from ..QtGui import QWindow
 from . import QAbstract3DGraph
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, List, Optional
 
   from ..QtCore import QMetaObject, QSizeF
   from ..QtGui import QSurfaceFormat
@@ -414,8 +416,16 @@ class Q3DBars(QAbstract3DGraph):
     series : Optional[QBar3DSeries]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DBars::setPrimarySeries(QBar3DSeries *series)
+    self._refuseShared(
+        series, Q3DBars.seriesList(self), 'removeSeries')
     self.uglySide.call(
         'ritual_ZN7Q3DBars16setPrimarySeriesEP12QBar3DSeries',
         self._addressOf(series),
@@ -526,8 +536,17 @@ class Q3DBars(QAbstract3DGraph):
     axis : Optional[QCategory3DAxis]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it, or this one as another axis; see
+      '_refuseShared'.
     """
     #  void Q3DBars::setRowAxis(QCategory3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
+    self._refuseTwoPlaces(axis, Q3DBars.columnAxis(self))
     self.uglySide.call(
         'ritual_ZN7Q3DBars10setRowAxisEP15QCategory3DAxis',
         self._addressOf(axis),
@@ -547,8 +566,17 @@ class Q3DBars(QAbstract3DGraph):
     axis : Optional[QCategory3DAxis]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it, or this one as another axis; see
+      '_refuseShared'.
     """
     #  void Q3DBars::setColumnAxis(QCategory3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
+    self._refuseTwoPlaces(axis, Q3DBars.rowAxis(self))
     self.uglySide.call(
         'ritual_ZN7Q3DBars13setColumnAxisEP15QCategory3DAxis',
         self._addressOf(axis),
@@ -568,8 +596,15 @@ class Q3DBars(QAbstract3DGraph):
     axis : Optional[QValue3DAxis]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DBars::setValueAxis(QValue3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
     self.uglySide.call(
         'ritual_ZN7Q3DBars12setValueAxisEP12QValue3DAxis',
         self._addressOf(axis),
@@ -644,6 +679,13 @@ class Q3DBars(QAbstract3DGraph):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _ownAxes(self) -> List[Any]:
+    """Gives the axes this graph has, those too that Qt made for it. Written
+    by hand on 2026-12-24 (the ledger's P272); see '_refuseShared'."""
+    kind = Q3DBars
+    return [*kind.axes(self), kind.rowAxis(self), kind.columnAxis(self),
+            kind.valueAxis(self)]
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,8 +716,16 @@ class Q3DBars(QAbstract3DGraph):
     series : Optional[QBar3DSeries]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DBars::addSeries(QBar3DSeries *series)
+    self._refuseShared(
+        series, Q3DBars.seriesList(self), 'removeSeries')
     self.uglySide.call(
         'ritual_ZN7Q3DBars9addSeriesEP12QBar3DSeries',
         self._addressOf(series),
@@ -723,10 +773,15 @@ class Q3DBars(QAbstract3DGraph):
     Raises
     ------
 
+    ValueError
+      Another graph has it; see '_refuseShared'.
+
     IndexError
       There is no such place, and it is not the one behind the last.
     """
     #  void Q3DBars::insertSeries(int index, QBar3DSeries *series)
+    self._refuseShared(
+        series, Q3DBars.seriesList(self), 'removeSeries')
     count = len(Q3DBars.seriesList(self))
     if not 0 <= index <= count:
       infoSpec = """a graph of %d series has no place %d to put one at"""
@@ -748,8 +803,15 @@ class Q3DBars(QAbstract3DGraph):
 
     axis : QAbstract3DAxis
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DBars::addAxis(QAbstract3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
     self.uglySide.call(
         'ritual_ZN7Q3DBars7addAxisEP15QAbstract3DAxis',
         self._addressOf(axis),

@@ -6,7 +6,9 @@ QPieSlice binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGraphs/qpieslice.h, Qt 6.12.0. Changes made here are lost, save
 #  'sliceChildren', written by hand on 2026-12-07, and 'deleteLater' and
-#  'take', on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'take', on 2026-12-16, and 'append', 'insert', 'replace', 'replaceAll',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -868,6 +870,8 @@ class QPieSlice(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if slice is not None:
+      slice._refuseCircle(self)
     #  bool QPieSlice::append(QPieSlice *slice)
     return self.uglySide.call(
         'ritual_ZN9QPieSlice6appendEPS_', self._addressOf(slice),
@@ -888,6 +892,9 @@ class QPieSlice(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
+    for each in slices:
+      if each is not None:
+        each._refuseCircle(self)
     #  bool QPieSlice::append(const QList<QPieSlice *> &slices)
     return self.uglySide.call(
         'ritual_ZN9QPieSlice6appendERK5QListIPS_E', self._valueOf(slices),
@@ -941,6 +948,8 @@ class QPieSlice(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if slice is not None:
+      slice._refuseCircle(self)
     #  bool QPieSlice::insert(qsizetype index, QPieSlice *slice)
     return self.uglySide.call(
         'ritual_ZN9QPieSlice6insertExPS_', index, self._addressOf(slice),
@@ -1009,6 +1018,8 @@ class QPieSlice(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if slice is not None:
+      slice._refuseCircle(self)
     #  bool QPieSlice::replace(qsizetype index, QPieSlice *slice)
     return self.uglySide.call(
         'ritual_ZN9QPieSlice7replaceExPS_', index, self._addressOf(slice),
@@ -1040,6 +1051,8 @@ class QPieSlice(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if newSlice is not None:
+      newSlice._refuseCircle(self)
     #  bool QPieSlice::replace(QPieSlice *oldSlice, QPieSlice *newSlice)
     return self.uglySide.call(
         'ritual_ZN9QPieSlice7replaceEPS_S0_',
@@ -1083,6 +1096,9 @@ class QPieSlice(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
+    for each in slices:
+      if each is not None:
+        each._refuseCircle(self)
     #  bool QPieSlice::replaceAll(const QList<QPieSlice *> &slices)
     return self.uglySide.call(
         'ritual_ZN9QPieSlice10replaceAllERK5QListIPS_E',

@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylandview.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'setOutput', written by hand on 2026-12-24, and kept by hand;
+//  see bin/dev_tooling/by_hand.txt.
 #include <QtWaylandCompositor/qwaylandview.h>
 #include <QtCore/qstring.h>
 #include <QtWaylandCompositor/qwaylandbufferref.h>
@@ -389,6 +390,12 @@ void ritual_ZN12QWaylandView9setOutputEP14QWaylandOutput(
     QWaylandView *self,
     QWaylandOutput *output) {
   self->setOutput(output);
+  //  By hand on 2026-12-24 (the ledger's P272): Qt keeps its bare address.
+  if (output)
+    QObject::connect(output, &QObject::destroyed, self, [self, output] {
+      if (self->output() == output)
+        self->setOutput(nullptr);
+    });
 }
 
 //  void QWaylandView::bufferCommitted(const QWaylandBufferRef &buffer, const

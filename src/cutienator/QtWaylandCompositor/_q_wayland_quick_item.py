@@ -1240,6 +1240,8 @@ class QWaylandQuickItem(QQuickItem):
     #      QWaylandSeat *seat)
     if seat is None and QWaylandQuickItem.compositor(self) is None:
       return  # No seat: Qt then sends nothing, but asks the compositor.
+    if seat is not None:
+      seat._needDevice('pointer')
     self.uglySide.call(
         'ritual_ZN17QWaylandQuickItem18sendMouseMoveEventERK7QPointFP12QWay'
         'landSeat',

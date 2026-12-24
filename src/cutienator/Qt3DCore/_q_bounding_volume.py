@@ -4,7 +4,9 @@ Qt3DCore::QBoundingVolume binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qboundingvolume.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qboundingvolume.h, Qt 6.12.0. Changes made here are lost, save
+#  'updateImplicitBounds', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -431,6 +433,11 @@ class QBoundingVolume(Qt3DCore.QComponent):
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qboundingvolume.html#updateImplicitBounds
     """
+    #  Qt reads the geometry of the view without a look, and a view just made
+    #  has none (the ledger's P272).
+    view = QBoundingVolume.view(self)
+    if view is None or Qt3DCore.QGeometryView.geometry(view) is None:
+      return False
     #  bool Qt3DCore::QBoundingVolume::updateImplicitBounds()
     return self.uglySide.call(
         'ritual_ZN8Qt3DCore15QBoundingVolume20updateImplicitBoundsEv',

@@ -1,10 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qabstractitemview.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qabstractitemview.h, Qt 6.12.0. Changes made here are lost,
+//  save 'CuteCellWidget', 'cuteSetCellWidget', 'setIndexWidget',
+//  'setItemDelegateForRow', 'setItemDelegateForColumn', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #include <QtWidgets/qabstractitemview.h>
+#include <QtWidgets/qstyleditemdelegate.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qabstractitemmodel.h>
 #include <QtCore/qsize.h>
@@ -2619,6 +2623,40 @@ bool ritual_ZNK17QAbstractItemView22isPersistentEditorOpenERK11QModelIndex(
   return self->isPersistentEditorOpen(*index);
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): a widget in a cell that goes
+//  tells its view, as an editor of Qt's own does. The view kept its bare
+//  address and showed what was no more. In 'QAbstractItemView::
+//  editorDestroyed' itself, which a program may write anew, and which ends
+//  the editing of another cell.
+namespace {
+
+class CuteCellWidget final : public QAbstractItemView {
+public:
+  static void leave(QObject *object, QObject *user) {
+    auto *view = qobject_cast<QAbstractItemView *>(user);
+    if (!view)  // the view is on its way out itself
+      return;
+    auto *self = static_cast<CuteCellWidget *>(view);
+    const auto state = self->state();
+    self->QAbstractItemView::editorDestroyed(object);
+    self->setState(state);
+  }
+};
+
+}  // namespace
+
+//  Called by the rituals of QTableWidget, QListWidget and QTreeWidget too.
+void cuteSetCellWidget(
+    QAbstractItemView *self, const QModelIndex &index, QWidget *widget) {
+  const bool same = self->indexWidget(index) == widget;
+  self->setIndexWidget(index, widget);
+  if (widget && !same && self->indexWidget(index) == widget)
+    QObject::connect(widget, &QObject::destroyed, self,
+                     [self](QObject *object) {
+                       CuteCellWidget::leave(object, self);
+                     });
+}
+
 //  void QAbstractItemView::setIndexWidget(const QModelIndex &index, QWidget
 //      *widget)
 extern "C" Q_DECL_EXPORT
@@ -2626,7 +2664,7 @@ void ritual_ZN17QAbstractItemView14setIndexWidgetERK11QModelIndexP7QWidget(
     QAbstractItemView *self,
     const QModelIndex *index,
     QWidget *widget) {
-  self->setIndexWidget(*index, widget);
+  cuteSetCellWidget(self, *index, widget);
 }
 
 //  QWidget *QAbstractItemView::indexWidget(const QModelIndex &index) const
@@ -2645,6 +2683,20 @@ void ritual_ZN17QAbstractItemView21setItemDelegateForRowEiP21QAbstractItemDelega
     int row,
     QAbstractItemDelegate *delegate) {
   self->setItemDelegateForRow(row, delegate);
+  //  By hand on 2026-12-24 (the ledger's P272): a view found no delegate
+  //  where that of a row had gone, and not the one of all, and asked it to
+  //  paint.
+  if (delegate)
+    QObject::connect(delegate, &QObject::destroyed, self, [self, row] {
+      auto *view = qobject_cast<QAbstractItemView *>(
+          static_cast<QObject *>(self));
+      if (!view || view->itemDelegateForRow(row))
+        return;
+      //  Qt takes out only one that is still there.
+      QStyledItemDelegate other;
+      view->setItemDelegateForRow(row, &other);
+      view->setItemDelegateForRow(row, nullptr);
+    });
 }
 
 //  QAbstractItemDelegate *QAbstractItemView::itemDelegateForRow(int row)
@@ -2664,6 +2716,17 @@ void ritual_ZN17QAbstractItemView24setItemDelegateForColumnEiP21QAbstractItemDel
     int column,
     QAbstractItemDelegate *delegate) {
   self->setItemDelegateForColumn(column, delegate);
+  //  As for a row, by hand on 2026-12-24.
+  if (delegate)
+    QObject::connect(delegate, &QObject::destroyed, self, [self, column] {
+      auto *view = qobject_cast<QAbstractItemView *>(
+          static_cast<QObject *>(self));
+      if (!view || view->itemDelegateForColumn(column))
+        return;
+      QStyledItemDelegate other;
+      view->setItemDelegateForColumn(column, &other);
+      view->setItemDelegateForColumn(column, nullptr);
+    });
 }
 
 //  QAbstractItemDelegate *QAbstractItemView::itemDelegateForColumn(int

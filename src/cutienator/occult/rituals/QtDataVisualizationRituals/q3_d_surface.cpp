@@ -1,9 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDataVisualization/q3dsurface.h, Qt 6.12.0. Changes made here are lost,
 //  save the look at some properties ('cuteChecked'), written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
-//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
-//  destructor, which lets no window be made while one goes.
+//  2026-12-23, and 'cuteBeforeRemovalOnce', 'cuteOutFirst', 'cuteHeard',
+//  'addSeries', 'setAxisX', 'axisX', 'setAxisY', 'axisY', 'setAxisZ',
+//  'axisZ', 'addAxis', 'axes', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt. Edited by hand on 2026-12-24 (the
+//  ledger's P261): the Cute++ class has a destructor, which lets no window
+//  be made while one goes.
 #include <QtCore/qobject.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtDataVisualization/q3dsurface.h>
@@ -729,12 +732,49 @@ void ritual_ZN10Q3DSurfaceD1Ev(Q3DSurface *self) {
   delete self;
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): a series or an axis is taken
+//  out of the graph before it goes, be it one the program made or one of the
+//  graph's own, which makes another in its place then; see
+//  cute_before_removal.cpp.
+#include <functional>
+void cuteBeforeRemovalOnce(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+static void cuteOutFirst(Q3DSurface *self, QSurface3DSeries *series) {
+  cuteBeforeRemovalOnce(series, self, [self, series] {
+    self->removeSeries(series);
+    return false;
+  });
+}
+
+static void cuteOutFirst(Q3DSurface *self, QValue3DAxis *axis) {
+  cuteBeforeRemovalOnce(axis, self, [self, axis] {
+    self->releaseAxis(axis);
+    return false;
+  });
+}
+
+template <typename T>
+static T *cuteHeard(const Q3DSurface *self, T *thing) {
+  cuteOutFirst(const_cast<Q3DSurface *>(self), thing);
+  return thing;
+}
+
+template <typename T>
+static QList<T *> *cuteHeard(
+    const Q3DSurface *self, const QList<T *> &things) {
+  for (T *thing : things)
+    cuteOutFirst(const_cast<Q3DSurface *>(self), thing);
+  return new QList<T *>(things);
+}
+
 //  void Q3DSurface::addSeries(QSurface3DSeries *series)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10Q3DSurface9addSeriesEP16QSurface3DSeries(
     Q3DSurface *self,
     QSurface3DSeries *series) {
   self->addSeries(series);
+  cuteOutFirst(self, series);
 }
 
 //  void Q3DSurface::removeSeries(QSurface3DSeries *series)
@@ -758,12 +798,13 @@ void ritual_ZN10Q3DSurface8setAxisXEP12QValue3DAxis(
     Q3DSurface *self,
     QValue3DAxis *axis) {
   self->setAxisX(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  QValue3DAxis *Q3DSurface::axisX() const
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK10Q3DSurface5axisXEv(const Q3DSurface *self) {
-  return self->axisX();
+  return cuteHeard(self, self->axisX());
 }
 
 //  void Q3DSurface::setAxisY(QValue3DAxis *axis)
@@ -772,12 +813,13 @@ void ritual_ZN10Q3DSurface8setAxisYEP12QValue3DAxis(
     Q3DSurface *self,
     QValue3DAxis *axis) {
   self->setAxisY(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  QValue3DAxis *Q3DSurface::axisY() const
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK10Q3DSurface5axisYEv(const Q3DSurface *self) {
-  return self->axisY();
+  return cuteHeard(self, self->axisY());
 }
 
 //  void Q3DSurface::setAxisZ(QValue3DAxis *axis)
@@ -786,12 +828,13 @@ void ritual_ZN10Q3DSurface8setAxisZEP12QValue3DAxis(
     Q3DSurface *self,
     QValue3DAxis *axis) {
   self->setAxisZ(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  QValue3DAxis *Q3DSurface::axisZ() const
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK10Q3DSurface5axisZEv(const Q3DSurface *self) {
-  return self->axisZ();
+  return cuteHeard(self, self->axisZ());
 }
 
 //  void Q3DSurface::addAxis(QValue3DAxis *axis)
@@ -800,6 +843,7 @@ void ritual_ZN10Q3DSurface7addAxisEP12QValue3DAxis(
     Q3DSurface *self,
     QValue3DAxis *axis) {
   self->addAxis(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  void Q3DSurface::releaseAxis(QValue3DAxis *axis)
@@ -814,7 +858,7 @@ void ritual_ZN10Q3DSurface11releaseAxisEP12QValue3DAxis(
 extern "C" Q_DECL_EXPORT
 QList<QValue3DAxis *> *ritual_ZNK10Q3DSurface4axesEv(
     const Q3DSurface *self) {
-  return new QList<QValue3DAxis *>(self->axes());
+  return cuteHeard(self, self->axes());
 }
 
 //  QSurface3DSeries *Q3DSurface::selectedSeries() const

@@ -10,7 +10,8 @@ QTreeWidget binding of the Qt C++
 #  and 'setModel', written by hand on 2026-12-23, and '_rowsGo', 'clear',
 #  'takeTopLevelItem', written by hand on 2026-12-23, and 'itemFromIndex',
 #  written by hand on 2026-12-23, and '__checked_writes__', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'setHeaderItem', 'setSelectionModel', written by hand
+#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -899,7 +900,18 @@ class QTreeWidget(QTreeView):
     item : Optional[QTreeWidgetItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has the item already; see '_refuseTaken'.
     """
+    before = QTreeWidget.headerItem(self)
+    if item is not None and item is before:
+      #  Qt removes the one before, and then uses this one.
+      return
+    self._refuseTaken(item)
     #  void QTreeWidget::setHeaderItem(QTreeWidgetItem *item)
     self.uglySide.call(
         'ritual_ZN11QTreeWidget13setHeaderItemEP15QTreeWidgetItem',
@@ -1084,7 +1096,20 @@ class QTreeWidget(QTreeView):
 
     selectionModel : QItemSelectionModel
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      It selects in another model than that of this one, which Qt refuses
+      with a warning, and then went on without any (the ledger's P274).
     """
+    from ..QtCore import QItemSelectionModel as Chosen
+    if selectionModel is not None and (
+        Chosen.model(selectionModel) is not QTreeWidget.model(self)):
+      infoSpec = """This %s selects in another model than that of this %s."""
+      info = infoSpec % (type(selectionModel).__name__, type(self).__name__)
+      raise ValueError(' '.join(info.split()))
     #  void QTreeWidget::setSelectionModel(QItemSelectionModel
     #      *selectionModel)
     ritual = (

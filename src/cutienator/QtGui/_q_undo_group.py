@@ -4,7 +4,9 @@ QUndoGroup binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qundogroup.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qundogroup.h, Qt 6.12.0. Changes made here are lost, save
+#  'setActiveStack', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -375,6 +377,11 @@ class QUndoGroup(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    #  Qt's own words are that one which is not in the group changes nothing.
+    #  Its code takes it, and is not told as it goes (the ledger's P272).
+    if stack is not None and not any(
+        each is stack for each in QUndoGroup.stacks(self)):
+      return
     #  void QUndoGroup::setActiveStack(QUndoStack *stack)
     self.uglySide.call(
         'ritual_ZN10QUndoGroup14setActiveStackEP10QUndoStack',

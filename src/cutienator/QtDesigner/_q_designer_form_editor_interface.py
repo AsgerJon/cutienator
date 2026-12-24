@@ -5,8 +5,9 @@ QDesignerFormEditorInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractformeditor.h, Qt 6.12.0. Changes made here are lost,
-#  save 'pluginInstances', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  save 'pluginInstances', written by hand on 2026-12-23, and
+#  'setSettingsManager', 'setPromotion', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -811,7 +812,15 @@ class QDesignerFormEditorInterface(QObject):
 
     settingsManager : QDesignerSettingsInterface
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it already; see '_refuseTaken'.
     """
+    self._refuseTaken(
+        settingsManager, QDesignerFormEditorInterface.settingsManager(self))
     #  void QDesignerFormEditorInterface::setSettingsManager(
     #      QDesignerSettingsInterface *settingsManager)
     self.uglySide.call(
@@ -980,7 +989,15 @@ class QDesignerFormEditorInterface(QObject):
     promotion : Optional[QDesignerPromotionInterface]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it already; see '_refuseTaken'.
     """
+    self._refuseTaken(
+        promotion, QDesignerFormEditorInterface.promotion(self))
     #  void QDesignerFormEditorInterface::setPromotion(
     #      QDesignerPromotionInterface *promotion)
     self.uglySide.call(

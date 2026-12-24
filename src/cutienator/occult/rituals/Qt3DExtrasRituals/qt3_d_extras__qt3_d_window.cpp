@@ -1,9 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DExtras/qt3dwindow.h, Qt 6.12.0. Changes made here are lost, save
-//  'cuteMayDraw', written by hand on 2026-12-24 (the ledger's P260), and kept
-//  by hand; see bin/dev_tooling/by_hand.txt.
-//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
-//  destructor, which lets no window be made while one goes.
+//  'cuteMayDraw', written by hand on 2026-12-24 (the ledger's P260), and
+//  'setRootEntity', written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt. Edited by hand on 2026-12-24 (the ledger's
+//  P261): the Cute++ class has a destructor, which lets no window be made
+//  while one goes.
+#include <QtCore/qhash.h>
 #include <QtCore/qobject.h>
 #include <QtGui/qtguiglobal.h>
 #include <Qt3DExtras/qt3dwindow.h>
@@ -734,6 +736,21 @@ void ritual_ZN10Qt3DExtras10Qt3DWindow13setRootEntityEPN8Qt3DCore7QEntityE(
     Qt3DExtras::Qt3DWindow *self,
     Qt3DCore::QEntity *root) {
   self->setRootEntity(root);
+  //  By hand on 2026-12-24 (the ledger's P272): Qt keeps the bare address of
+  //  the root, and asks it as another one comes.
+  static QHash<const QObject *, const QObject *> roots;
+  if (!roots.contains(self))
+    QObject::connect(self, &QObject::destroyed, [](const QObject *gone) {
+      roots.remove(gone);
+    });
+  roots.insert(self, root);
+  if (root)
+    QObject::connect(
+        root, &Qt3DCore::QNode::nodeDestroyed, self, [self, root] {
+          if (roots.value(self) != root) return;
+          roots.insert(self, nullptr);
+          self->setRootEntity(nullptr);
+        });
 }
 
 //  void

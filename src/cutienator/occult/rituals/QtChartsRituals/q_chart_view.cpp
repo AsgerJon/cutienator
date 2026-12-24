@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qchartview.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qchartview.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteBeforeRemoval', 'cuteChartHears', 'QChartView', 'chart', 'setChart',
+//  written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtCharts/qchartview.h>
@@ -1283,12 +1286,39 @@ QChartView *ritual_ZN10QChartViewC1EP7QWidget(QWidget *parent) {
   return new CuteQChartView(parent);
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): a chart that goes gives way to
+//  an empty one before it does; see cute_before_removal.cpp.
+#include <QtCore/qhash.h>
+#include <QtCore/qpointer.h>
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+static QChart *cuteChartHears(QChartView *view, QChart *chart) {
+  static QHash<const QObject *, QPointer<QChartView>> heard;
+  if (!chart || heard.value(chart) == view)
+    return chart;
+  if (!heard.contains(chart))
+    QObject::connect(chart, &QObject::destroyed, [](const QObject *gone) {
+      heard.remove(gone);
+    });
+  heard.insert(chart, view);
+  cuteBeforeRemoval(chart, view, [view, chart] {
+    if (view->chart() == chart)
+      view->setChart(new QChart());
+    return false;
+  });
+  return chart;
+}
+
 //  QChartView::QChartView(QChart *chart, QWidget *parent)
 extern "C" Q_DECL_EXPORT
 QChartView *ritual_ZN10QChartViewC1EP6QChartP7QWidget(
     QChart *chart,
     QWidget *parent) {
-  return new CuteQChartView(chart, parent);
+  auto *view = new CuteQChartView(chart, parent);
+  cuteChartHears(view, chart);
+  return view;
 }
 
 //  QChartView::~QChartView()
@@ -1314,7 +1344,7 @@ int ritual_ZNK10QChartView10rubberBandEv(const QChartView *self) {
 //  QChart *QChartView::chart() const
 extern "C" Q_DECL_EXPORT
 QChart *ritual_ZNK10QChartView5chartEv(const QChartView *self) {
-  return self->chart();
+  return cuteChartHears(const_cast<QChartView *>(self), self->chart());
 }
 
 //  void QChartView::setChart(QChart *chart)
@@ -1323,6 +1353,7 @@ void ritual_ZN10QChartView8setChartEP6QChart(
     QChartView *self,
     QChart *chart) {
   self->setChart(chart);
+  cuteChartHears(self, chart);
 }
 
 //  void QChartView::resizeEvent(QResizeEvent *event)

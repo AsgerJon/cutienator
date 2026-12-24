@@ -24,7 +24,8 @@ QOpenGLFunctions binding of the Qt C++
 #  'glUniformMatrix4fv', 'glVertexAttrib1fv', 'glVertexAttrib2fv',
 #  'glVertexAttrib3fv', 'glVertexAttrib4fv', written by hand on 2026-12-18,
 #  and '__init__', written by hand on 2026-12-19, and 'glGetString', written
-#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-24, and '__init__', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -362,7 +363,22 @@ class QOpenGLFunctions(GlMemory, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object. Qt goes on reading it, so the object made holds it for as long
       as it lives itself; the program may let go of it.
+
+    Raises
+    ------
+
+    ValueError
+      'create' of the context was not called, or gave False: it has no
+      functions, and Qt read an address where there was none (the ledger's
+      P272).
     """
+    if context is not None:
+      from . import QOpenGLContext as Context
+      if Context.shareGroup(context) is None:
+        infoSpec = """This %s was not created, and has no functions: call its
+        'create' first."""
+        info = infoSpec % type(context).__name__
+        raise ValueError(' '.join(info.split()))
     #  QOpenGLFunctions::QOpenGLFunctions(QOpenGLContext *context)
     self._noteCreation(QOpenGLFunctions, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QOpenGLFunctionsC1EP14QOpenGLContext',

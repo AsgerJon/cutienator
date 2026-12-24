@@ -1,0 +1,11 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: what is called before an object goes.",
+    "It has no rituals. See cute_before_removal.cpp."
+  ],
+  "parts first": [
+    "QtGraphsWidgets", "QtGraphs", "QtQuickWidgets", "QtCore", "QtGui",
+    "QtQuick", "QtQml", "QtWidgets", "QtQmlIntegration"
+  ],
+  "sigils": {}
+}

@@ -8,8 +8,8 @@ QMenu binding of the Qt C++
 #  'platformMenu', 'setPlatformMenu' and '__doc__', written by hand on
 #  2026-12-15, and 'menuInAction', 'exec', written by hand on 2026-12-16, and
 #  'addAction', written by hand on 2026-12-17, and 'exec', '_runLoop',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and '_beWindow', 'popup', 'exec', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -742,6 +742,21 @@ class QMenu(QWidget):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _beWindow(menu: Optional[QMenu]) -> None:
+    """
+    Has a menu Qt made be a window as it is opened, where it was made a plain
+    part of another widget; one of the program is by itself, see
+    'cuteOpensAsWindow' in q_menu.cpp. Written by hand on 2026-12-24 (the
+    ledger's P274).
+    """
+    if menu is None or menu.uglySide.isOurs() or QWidget.isWindow(menu):
+      return
+    from ..QtCore import Qt
+    QWidget.setParent(
+        menu, QWidget.parentWidget(menu),
+        QWidget.windowFlags(menu) | Qt.WindowType.Popup)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1309,6 +1324,7 @@ class QMenu(QWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
+    QMenu._beWindow(self)
     #  void QMenu::popup(const QPoint &pos, QAction *at)
     self.uglySide.call(
         'ritual_ZN5QMenu5popupERK6QPointP7QAction',
@@ -1341,6 +1357,7 @@ class QMenu(QWidget):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    QMenu._beWindow(self)
     #  QAction *QMenu::exec()
     address = self._runLoop('ritual_ZN5QMenu4execEv')
     from ..QtGui import QAction
@@ -1377,6 +1394,7 @@ class QMenu(QWidget):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    QMenu._beWindow(self)
     #  QAction *QMenu::exec(const QPoint &pos, QAction *at)
     address = self._runLoop(
         'ritual_ZN5QMenu4execERK6QPointP7QAction',

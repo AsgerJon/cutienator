@@ -6,8 +6,8 @@ QQuickRenderControl binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick/qquickrendercontrol.h, Qt 6.12.0. Changes made here are lost, save
 #  'rhi', 'commandBuffer', written by hand on 2026-12-14, and '__init__',
-#  written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-22, and 'prepareThread', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -423,7 +423,19 @@ class QQuickRenderControl(QObject):
 
     targetThread : QThread
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no QQuickWindow made with this one: Qt moves what it draws
+      with too, and read an address where there was none.
     """
+    if QQuickRenderControl.window(self) is None:
+      infoSpec = """This %s has no window, and Qt moves that of its window
+      too: make a QQuickWindow with it first."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
     #  void QQuickRenderControl::prepareThread(QThread *targetThread)
     self.uglySide.call(
         'ritual_ZN19QQuickRenderControl13prepareThreadEP7QThread',

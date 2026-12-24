@@ -7,7 +7,9 @@ QSqlDatabase binding of the Qt C++
 #  QtSql/qsqldatabase.h, Qt 6.12.0. Changes made here are lost, save
 #  'addDatabase', 'database', 'contains', written by hand on 2026-12-17, and
 #  'defaultConnection', 'cloneDatabase', '_wantApplication', written by hand
-#  on 2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-17, and 'addDatabase', 'driver', '__init__', '_refuseShared',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -181,6 +183,7 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     QSqlDatabase
       A new cute QSqlDatabase around the copy Qt gave back. Python owns it.
     """
+    QSqlDatabase._refuseShared(driver)
     #  QSqlDatabase QSqlDatabase::addDatabase(QSqlDriver *driver, const
     #      QString &connectionName)
     address = Rituals.callFrom(
@@ -188,6 +191,7 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
         'ritual_ZN12QSqlDatabase11addDatabaseEP10QSqlDriverRK7QString',
         CuteMixin._addressOf(driver), connectionName,
     )
+    CuteMixin._keptByQt(driver, 'its QSqlDatabase', handed=True)
     return QSqlDatabase._cuteOwning(address)
 
   @staticmethod
@@ -791,7 +795,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     #  QSqlDriver *QSqlDatabase::driver() const
     address = self.uglySide.call('ritual_ZNK12QSqlDatabase6driverEv')
     from . import QSqlDriver
-    return QSqlDriver._cuteAt(address)
+    return self._keptByQt(
+        QSqlDriver._cuteAt(address), 'its QSqlDatabase', handed=True)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1025,16 +1030,36 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     driver : QSqlDriver
       Passed on as the address of its C++ object.
     """
+    self._refuseShared(driver)
     #  QSqlDatabase::QSqlDatabase(QSqlDriver *driver)
     self._noteCreation(QSqlDatabase, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabaseC1EP10QSqlDriver',
         self._addressOf(driver),
     ))
     self._getUglySide()
+    self._keptByQt(driver, 'its QSqlDatabase', handed=True)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseShared(driver: QSqlDriver) -> None:
+    """
+    Refuses a driver that a database has already: the database removes it as
+    the last copy of it goes, and two of them removed it twice. Written by
+    hand on 2026-12-24 (the ledger's P272).
+
+    Raises
+    ------
+
+    ValueError
+      One has it.
+    """
+    if driver.__removed_with__ is not None:
+      infoSpec = """A QSqlDatabase has this %s already, and removes it. Use a
+      copy of that one, or 'QSqlDatabase.cloneDatabase'."""
+      raise ValueError(' '.join((infoSpec % type(driver).__name__).split()))
 
   @staticmethod
   def _wantApplication(name: str) -> None:

@@ -15,7 +15,9 @@ QStandardItemModel binding of the Qt C++
 #  on 2026-12-23, and 'mimeData', written by hand on 2026-12-23, and 'clear',
 #  'setRowCount', 'setColumnCount', 'removeRows', 'removeColumns',
 #  'takeItem', 'takeRow', 'takeColumn', 'setItem', written by hand on
-#  2026-12-23, and '_cellGoes', written by hand on 2026-12-23, and kept by
+#  2026-12-23, and '_cellGoes', written by hand on 2026-12-23, and 'setItem',
+#  '_refuseRoot', 'setItemPrototype', 'appendRow', 'appendColumn',
+#  'insertRow', 'insertColumn', written by hand on 2026-12-24, and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1118,6 +1120,9 @@ class QStandardItemModel(QAbstractItemModel):
     Raises
     ------
 
+    ValueError
+      It is not to be put there; see '_refuseRoot'.
+
     OverflowError
       There would be more cells than Qt counts in an int.
 
@@ -1126,6 +1131,7 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  void QStandardItemModel::setItem(int row, int column, QStandardItem
     #      *item)
+    self._refuseRoot(item)
     rows, columns = self._askVirtual('rowCount'), self._askVirtual(
         'columnCount')
     self._cellsFor(rows, row + 1 - rows, max(columns, column + 1), 8,
@@ -1160,6 +1166,9 @@ class QStandardItemModel(QAbstractItemModel):
     Raises
     ------
 
+    ValueError
+      It is not to be put there; see '_refuseRoot'.
+
     OverflowError
       There would be more cells than Qt counts in an int.
 
@@ -1167,6 +1176,7 @@ class QStandardItemModel(QAbstractItemModel):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItemModel::setItem(int row, QStandardItem *item)
+    self._refuseRoot(item)
     rows, columns = self._askVirtual('rowCount'), self._askVirtual(
         'columnCount')
     self._cellsFor(rows, row + 1 - rows, max(columns, 1), 8,
@@ -1319,6 +1329,24 @@ class QStandardItemModel(QAbstractItemModel):
         self._valueOf(labels),
     )
 
+  @staticmethod
+  def _refuseRoot(*items) -> None:
+    """
+    Refuses an item that Qt would put into a model and that is not to be
+    there, as the 'invisibleRootItem' of one; see
+    'QStandardItem._refuseInside'. Written by hand on 2026-12-24 (the
+    ledger's P274).
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there.
+    """
+    from . import QStandardItem
+    for item in items:
+      QStandardItem._refuseInside(item)
+
   def _cellGoes(self, row: int, column: int) -> None:
     """
     As '_rowsGo', where one item goes and its row stays: the views have
@@ -1413,7 +1441,14 @@ class QStandardItemModel(QAbstractItemModel):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it already; see '_refuseTaken'.
     """
+    self._refuseTaken(item, QStandardItemModel.itemPrototype(self))
     #  void QStandardItemModel::setItemPrototype(const QStandardItem *item)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel16setItemPrototypeEPK13QStandardItem',
@@ -1892,9 +1927,16 @@ class QStandardItemModel(QAbstractItemModel):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseRoot'.
     """
     #  void QStandardItemModel::appendRow(const QList<QStandardItem *>
     #      &items)
+    self._refuseRoot(*items)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel9appendRowERK5QListIP13QStandardItemE',
@@ -1915,8 +1957,15 @@ class QStandardItemModel(QAbstractItemModel):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is not to be put there; see '_refuseRoot'.
     """
     #  void QStandardItemModel::appendRow(QStandardItem *item)
+    self._refuseRoot(item)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel9appendRowEP13QStandardItem',
         self._addressOf(item),
@@ -1938,9 +1987,16 @@ class QStandardItemModel(QAbstractItemModel):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseRoot'.
     """
     #  void QStandardItemModel::appendColumn(const QList<QStandardItem *>
     #      &items)
+    self._refuseRoot(*items)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel12appendColumnERK5QListIP13QStandardI'
@@ -1966,9 +2022,16 @@ class QStandardItemModel(QAbstractItemModel):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseRoot'.
     """
     #  void QStandardItemModel::insertRow(int row, const QList<QStandardItem
     #      *> &items)
+    self._refuseRoot(*items)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel9insertRowEiRK5QListIP13QStandardItem'
@@ -1994,8 +2057,15 @@ class QStandardItemModel(QAbstractItemModel):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is not to be put there; see '_refuseRoot'.
     """
     #  void QStandardItemModel::insertRow(int row, QStandardItem *item)
+    self._refuseRoot(item)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel9insertRowEiP13QStandardItem',
         row, self._addressOf(item),
@@ -2053,9 +2123,16 @@ class QStandardItemModel(QAbstractItemModel):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseRoot'.
     """
     #  void QStandardItemModel::insertColumn(int column, const
     #      QList<QStandardItem *> &items)
+    self._refuseRoot(*items)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN18QStandardItemModel12insertColumnEiRK5QListIP13QStandard'

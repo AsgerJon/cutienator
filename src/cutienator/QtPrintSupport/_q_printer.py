@@ -7,6 +7,7 @@ QPrinter binding of the Qt C++
 #  QtPrintSupport/qprinter.h, Qt 6.12.0. Changes made here are lost, save
 #  '__ugly_class__', written by hand on 2026-12-24, and 'printEngine',
 #  written by hand on 2026-12-24, and 'paintEngine', written by hand on
+#  2026-12-24, and 'setEngines', '_keepsEngines', written by hand on
 #  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1078,9 +1079,18 @@ class QPrinter(QPagedPaintDevice):
     paintEngine : Optional[QPaintEngine]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      There is no print engine, or one is not the program's own; see
+      '_keepsEngines'.
     """
     #  void QPrinter::setEngines(QPrintEngine *printEngine, QPaintEngine
     #      *paintEngine)
+    if self._keepsEngines(printEngine, paintEngine):
+      return
     self.uglySide.call(
         'ritual_ZN8QPrinter10setEnginesEP12QPrintEngineP12QPaintEngine',
         self._addressOf(printEngine), self._addressOf(paintEngine),
@@ -1157,6 +1167,41 @@ class QPrinter(QPagedPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _keepsEngines(
+      self,
+      printEngine: Optional[QPrintEngine],
+      paintEngine: Optional[QPaintEngine],
+  ) -> bool:
+    """
+    Says whether 'setEngines' is handed the two engines the printer has,
+    where there is nothing to do, and refuses what Qt cannot go on with. Qt
+    asks the print engine for all a printer says, and removes the two a
+    printer was made with as others come: they are one object. An engine Qt
+    made goes with what it came from, so a program hands over engines of its
+    own. Written by hand on 2026-12-24 (the ledger's P274).
+
+    Raises
+    ------
+
+    ValueError
+      There is no print engine, or one is not the program's own.
+    """
+    if printEngine is not None and (
+        QPrinter.printEngine(self) is printEngine) and (
+        QPrinter.paintEngine(self) is paintEngine):
+      return True
+    for engine, name in (
+        (printEngine, 'print engine'), (paintEngine, 'paint engine')):
+      if engine is not None and not engine.uglySide.isOurs():
+        infoSpec = """Qt made this %s, and removes it with what it came from:
+        hand over one of a class of your own."""
+        raise ValueError(' '.join((infoSpec % name).split()))
+    if printEngine is None:
+      infoSpec = """A QPrinter asks its print engine for all it says, and
+      cannot be without one."""
+      raise ValueError(' '.join(infoSpec.split()))
+    return False
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

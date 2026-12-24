@@ -12,7 +12,8 @@ QGraphicsScene binding of the Qt C++
 #  'createItemGroup', written by hand on 2026-12-23, and 'addText', written
 #  by hand on 2026-12-23, and 'createItemGroup', written by hand on
 #  2026-12-23, and '_cuteHandItems', written by hand on 2026-12-23, and
-#  '__checked_writes__', written by hand on 2026-12-23, and kept by hand; see
+#  '__checked_writes__', written by hand on 2026-12-23, and 'setStyle',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1636,7 +1637,16 @@ class QGraphicsScene(QObject):
     style : Optional[QStyle]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is the style of the application, which the scene would take for its
+      own, and remove as it goes (the ledger's P272).
     """
+    if style is not None:
+      style._refuseMoving()
     #  void QGraphicsScene::setStyle(QStyle *style)
     self.uglySide.call(
         'ritual_ZN14QGraphicsScene8setStyleEP6QStyle',

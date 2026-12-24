@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qareaseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qareaseries.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteBeforeRemoval', 'cuteLineHears', 'QAreaSeries', 'setUpperSeries',
+//  'setLowerSeries', written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCharts/qchartglobal.h>
 #if QT_CONFIG(charts_area_chart)
 #include <QtCharts/qareaseries.h>
@@ -283,13 +286,58 @@ QAreaSeries *ritual_ZN11QAreaSeriesC1EP7QObject(QObject *parent) {
   return new CuteQAreaSeries(parent);
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): what draws an area keeps the
+//  bare addresses of its two lines, and of those it had before, for as long
+//  as it is in its chart. As a line goes the area is taken out of the chart,
+//  and put into it again without that line: with none above it draws
+//  nothing.
+#include <QtCharts/qabstractaxis.h>
+#include <QtCharts/qchart.h>
+#include <QtCharts/qlineseries.h>
+#include <functional>
+#include <memory>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+static void cuteLineHears(QAreaSeries *self, QLineSeries *line) {
+  if (!line)
+    return;
+  const auto gone = std::make_shared<bool>(false);
+  const auto call = [self, line, gone] {
+    if (*gone)
+      return false;
+    *gone = true;
+    QChart *chart = self->chart();
+    const QList<QAbstractAxis *> axes = self->attachedAxes();
+    if (chart)
+      chart->removeSeries(self);
+    if (self->upperSeries() == line)
+      self->setUpperSeries(new QLineSeries(self));
+    if (self->lowerSeries() == line)
+      self->setLowerSeries(nullptr);
+    if (chart) {
+      chart->addSeries(self);
+      for (QAbstractAxis *axis : axes)
+        self->attachAxis(axis);
+    }
+    return false;
+  };
+  cuteBeforeRemoval(line, self, call);
+  //  With its parent it goes at once.
+  QObject::connect(line, &QObject::destroyed, self, call);
+}
+
 //  QAreaSeries::QAreaSeries(QLineSeries *upperSeries, QLineSeries
 //      *lowerSeries)
 extern "C" Q_DECL_EXPORT
 QAreaSeries *ritual_ZN11QAreaSeriesC1EP11QLineSeriesS1_(
     QLineSeries *upperSeries,
     QLineSeries *lowerSeries) {
-  return new CuteQAreaSeries(upperSeries, lowerSeries);
+  //  Qt makes it a child of the line above. It is one of its chart, and
+  //  holds the line instead; see the constructor of the cute class.
+  auto *self = new CuteQAreaSeries(upperSeries, lowerSeries);
+  self->setParent(nullptr);
+  return self;
 }
 
 //  QAreaSeries::~QAreaSeries()
@@ -311,6 +359,7 @@ void ritual_ZN11QAreaSeries14setUpperSeriesEP11QLineSeries(
     QAreaSeries *self,
     QLineSeries *series) {
   self->setUpperSeries(series);
+  cuteLineHears(self, series);
 }
 
 //  QLineSeries *QAreaSeries::upperSeries() const
@@ -326,6 +375,7 @@ void ritual_ZN11QAreaSeries14setLowerSeriesEP11QLineSeries(
     QAreaSeries *self,
     QLineSeries *series) {
   self->setLowerSeries(series);
+  cuteLineHears(self, series);
 }
 
 //  QLineSeries *QAreaSeries::lowerSeries() const

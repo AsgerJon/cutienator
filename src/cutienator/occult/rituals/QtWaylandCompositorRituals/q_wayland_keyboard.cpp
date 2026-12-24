@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylandkeyboard.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'QWaylandKeyboard', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWaylandCompositor/qwaylandkeyboard.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -388,7 +389,13 @@ extern "C" Q_DECL_EXPORT
 QWaylandKeyboard *ritual_ZN16QWaylandKeyboardC1EP12QWaylandSeatP7QObject(
     QWaylandSeat *seat,
     QObject *parent) {
-  return new CuteQWaylandKeyboard(seat, parent);
+  auto *made = new CuteQWaylandKeyboard(seat, parent);
+  //  By hand on 2026-12-24 (the ledger's P272): it goes with its seat, which
+  //  Qt has it ask without a look, a keyboard as it goes too.
+  QObject::connect(seat, &QObject::destroyed, made, [made] {
+    delete made;
+  });
+  return made;
 }
 
 //  QWaylandSeat *QWaylandKeyboard::seat() const

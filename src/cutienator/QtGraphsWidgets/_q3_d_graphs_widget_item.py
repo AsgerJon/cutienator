@@ -8,7 +8,9 @@ Q3DGraphsWidgetItem binding of the Qt C++
 #  lost, save 'setGridLineType', 'setSelectionMode', 'setShadowQuality',
 #  written by hand on 2026-12-12, and '__ugly_class__', written by hand on
 #  2026-12-23, and '__checked_reads__', '__checked_writes__', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'selectedAxis', 'setActiveTheme', '_ownAxes',
+#  '_refuseTwoPlaces', '_refuseShared', 'addTheme', 'addCustomItem', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -22,7 +24,7 @@ from ..QtGraphs import QtGraphs3D
 from ._widget_graph_ugly import WidgetGraphUgly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, List, Optional
 
   from ..QtCore import QEvent, QLocale, QMetaObject, QPoint, QSize
   from ..QtGui import QColor, QEventPoint, QVector2D, QVector3D, QWheelEvent
@@ -662,6 +664,7 @@ class Q3DGraphsWidgetItem(QObject):
       no object.
     """
     #  QAbstract3DAxis *Q3DGraphsWidgetItem::selectedAxis() const
+    self._ownAxes()
     address = self.uglySide.call(
         'ritual_ZNK19Q3DGraphsWidgetItem12selectedAxisEv',
     )
@@ -1123,8 +1126,16 @@ class Q3DGraphsWidgetItem(QObject):
 
     activeTheme : QGraphsTheme
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DGraphsWidgetItem::setActiveTheme(QGraphsTheme *activeTheme)
+    self._refuseShared(
+        activeTheme, Q3DGraphsWidgetItem.themes(self), 'releaseTheme')
     self.uglySide.call(
         'ritual_ZN19Q3DGraphsWidgetItem14setActiveThemeEP12QGraphsTheme',
         self._addressOf(activeTheme),
@@ -1981,6 +1992,67 @@ class Q3DGraphsWidgetItem(QObject):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _ownAxes(self) -> List[Any]:
+    """Gives the axes this graph has, those too that Qt made for it, as each
+    class of graph writes it: C++ hears of the end of each it handed out.
+    Written by hand on 2026-12-24 (the ledger's P272)."""
+    return []
+
+  @staticmethod
+  def _refuseTwoPlaces(axis: Any, *others) -> None:
+    """
+    Refuses an axis as a second one of the same graph, as that of the rows
+    and of the columns: 'releaseAxis' takes it out of one place, and the
+    graph went on drawing it in the other after its end. Written by hand on
+    2026-12-24 (the ledger's P272).
+
+    Raises
+    ------
+
+    ValueError
+      It is one of the others.
+    """
+    if axis is not None and any(axis is other for other in others):
+      infoSpec = """This %s is another axis of this graph already: make one
+      for each."""
+      raise ValueError(' '.join((infoSpec % type(axis).__name__).split()))
+
+  def _refuseShared(self, thing: Any, own: Any, name: str) -> None:
+    """
+    Refuses a series, an axis, an item, a theme or an input handler that
+    another graph has: Qt takes it for both, and the one goes on drawing it
+    after the other has removed it. Written by hand on 2026-12-24 (the
+    ledger's P272).
+
+    Parameters
+    ----------
+
+    thing : Any
+      What is about to be handed over; None is let through.
+
+    own : Any
+      Those of its sort this graph has.
+
+    name : str
+      The function that takes it out of a graph.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it.
+    """
+    holder = None if thing is None else QObject.parent(thing)
+    if holder is None or any(each is thing for each in own):
+      return
+    kind = str(QObject.metaObject(holder).className())
+    #  The theme a graph made for itself is one of its scene.
+    if kind.startswith('QQuickGraphs') or kind == 'Q3DScene':
+      infoSpec = """Another graph has this %s: take it out of that one first,
+      by '%s'."""
+      info = infoSpec % (type(thing).__name__, name)
+      raise ValueError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2009,8 +2081,16 @@ class Q3DGraphsWidgetItem(QObject):
 
     theme : QGraphsTheme
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DGraphsWidgetItem::addTheme(QGraphsTheme *theme)
+    self._refuseShared(
+        theme, Q3DGraphsWidgetItem.themes(self), 'releaseTheme')
     self.uglySide.call(
         'ritual_ZN19Q3DGraphsWidgetItem8addThemeEP12QGraphsTheme',
         self._addressOf(theme),
@@ -2064,8 +2144,16 @@ class Q3DGraphsWidgetItem(QObject):
     item : Optional[QCustom3DItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  qsizetype Q3DGraphsWidgetItem::addCustomItem(QCustom3DItem *item)
+    self._refuseShared(
+        item, Q3DGraphsWidgetItem.customItems(self), 'releaseCustomItem')
     return self.uglySide.call(
         'ritual_ZN19Q3DGraphsWidgetItem13addCustomItemEP13QCustom3DItem',
         self._addressOf(item),

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qtabwidget.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qtabwidget.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteTabBarHears', 'tabBar', 'setTabBar', written by hand on 2026-12-24,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(tabwidget)
@@ -1383,6 +1385,42 @@ bool ritual_ZNK10QTabWidget17hasHeightForWidthEv(const QTabWidget *self) {
 void cuteBeforeRemoval(
     QObject *object, QObject *user, std::function<bool()> call);
 
+//  By hand on 2026-12-24 (the ledger's P272): the bar of a tab widget that
+//  goes gives way to one with the same tabs, before it does, as the tab
+//  widget kept its bare address.
+#include <QtCore/qset.h>
+#include <QtWidgets/qtabbar.h>
+static QTabBar *cuteTabBarHears(QTabWidget *self, QTabBar *bar) {
+  static QSet<const QObject *> heard;
+  if (!bar || heard.contains(bar))
+    return bar;
+  heard.insert(bar);
+  QObject::connect(bar, &QObject::destroyed, [](const QObject *gone) {
+    heard.remove(gone);
+  });
+  cuteBeforeRemoval(bar, self, [self, bar] {
+    if (self->tabBar() != bar)
+      return false;
+    auto *other = new QTabBar(self);
+    other->setShape(bar->shape());
+    other->setTabsClosable(bar->tabsClosable());
+    other->setMovable(bar->isMovable());
+    for (int tab = 0; tab < bar->count(); ++tab) {
+      other->addTab(bar->tabIcon(tab), bar->tabText(tab));
+      other->setTabData(tab, bar->tabData(tab));
+      other->setTabToolTip(tab, bar->tabToolTip(tab));
+      other->setTabWhatsThis(tab, bar->tabWhatsThis(tab));
+      other->setTabEnabled(tab, bar->isTabEnabled(tab));
+      other->setTabVisible(tab, bar->isTabVisible(tab));
+    }
+    other->setCurrentIndex(bar->currentIndex());
+    self->setTabBar(other);  // which removes the one before
+    other->show();
+    return true;
+  });
+  return bar;
+}
+
 //  void QTabWidget::setCornerWidget(QWidget *w, Qt::Corner corner)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QTabWidget15setCornerWidgetEP7QWidgetN2Qt6CornerE(
@@ -1484,7 +1522,7 @@ void ritual_ZN10QTabWidget5clearEv(QTabWidget *self) {
 //  QTabBar *QTabWidget::tabBar() const
 extern "C" Q_DECL_EXPORT
 QTabBar *ritual_ZNK10QTabWidget6tabBarEv(const QTabWidget *self) {
-  return self->tabBar();
+  return cuteTabBarHears(const_cast<QTabWidget *>(self), self->tabBar());
 }
 
 //  void QTabWidget::setCurrentIndex(int index)
@@ -1579,6 +1617,7 @@ void ritual_ZN10QTabWidget9setTabBarEP7QTabBar(
     QTabWidget *self,
     QTabBar *a0) {
   self->setTabBar(a0);
+  cuteTabBarHears(self, a0);
 }
 
 //  void QTabWidget::changeEvent(QEvent *a0)

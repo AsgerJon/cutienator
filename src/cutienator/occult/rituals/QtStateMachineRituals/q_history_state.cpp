@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtStateMachine/qhistorystate.h, Qt 6.12.0. Changes made here are lost,
 //  save what the constructors do after Qt's own, written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-23, and 'setDefaultTransition', written by hand on 2026-12-24,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtStateMachine/qhistorystate.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -343,6 +344,13 @@ void ritual_ZN13QHistoryState20setDefaultTransitionEP19QAbstractTransition(
     QHistoryState *self,
     QAbstractTransition *transition) {
   self->setDefaultTransition(transition);
+  //  By hand on 2026-12-24 (the ledger's P272): 'defaultState' asks it.
+  if (transition)
+    QObject::connect(transition, &QObject::destroyed, self,
+                     [self, transition] {
+                       if (self->defaultTransition() == transition)
+                         self->setDefaultTransition(nullptr);
+                     });
 }
 
 //  QBindable<QAbstractTransition *>

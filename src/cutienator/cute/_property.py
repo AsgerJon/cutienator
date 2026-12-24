@@ -436,8 +436,8 @@ class Property(Field):
 
     #  Only the connection is kept: the signal of the object holds the
     #  object, which would never go.
-    self.__notify_links__[id(instance)] = getattr(instance, name).connect(
-        changed)
+    signal = getattr(instance, name)
+    self.__notify_links__[id(instance)] = signal._connectForGood(changed)
     weakref.finalize(instance, self.__notify_links__.pop, id(instance),
                      None)
 

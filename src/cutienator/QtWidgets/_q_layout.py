@@ -10,7 +10,9 @@ QLayout binding of the Qt C++
 #  '_foundItem', '_takenItem', written by hand on 2026-12-23, and 'indexOf',
 #  'addItem', 'removeItem', '_holdsItem', '_lentItem', '_newItem', written by
 #  hand on 2026-12-23, and 'setParent', written by hand on 2026-12-24, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'setMenuBar', '_refuseRoom', 'addWidget', 'replaceWidget',
+#  'addChildWidget', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1078,6 +1080,7 @@ class QLayout(QObject, QLayoutItem):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseRoom(w)
     #  void QLayout::setMenuBar(QWidget *w)
     self.uglySide.call(
         'ritual_ZN7QLayout10setMenuBarEP7QWidget', self._addressOf(w),
@@ -1156,6 +1159,24 @@ class QLayout(QObject, QLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _refuseRoom(self, widget: Optional[QWidget]) -> None:
+    """
+    Refuses the widget this layout is for as something in it. Qt says so
+    itself where it is told by some functions, and goes around for ever where
+    it is told by others. Written by hand on 2026-12-24 (the ledger's P274).
+
+    Raises
+    ------
+
+    ValueError
+      It is that one.
+    """
+    if widget is not None and widget is QLayout.parentWidget(self):
+      infoSpec = """This %s places what is in this %s, and cannot place that
+      one too: Qt would go around for ever."""
+      info = infoSpec % (type(self).__name__, type(widget).__name__)
+      raise ValueError(' '.join(info.split()))
 
   def _foundItem(self, item: Optional[QLayoutItem]) -> Optional[QLayoutItem]:
     """
@@ -1358,6 +1379,7 @@ class QLayout(QObject, QLayoutItem):
     w : QWidget
       Passed on as the address of its C++ object.
     """
+    self._refuseRoom(w)
     #  void QLayout::addWidget(QWidget *w)
     self.uglySide.call(
         'ritual_ZN7QLayout9addWidgetEP7QWidget', self._addressOf(w),
@@ -1535,6 +1557,7 @@ class QLayout(QObject, QLayoutItem):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    self._refuseRoom(to)
     #  QLayoutItem *QLayout::replaceWidget(QWidget *from, QWidget *to,
     #      Qt::FindChildOptions options)
     ritual = (
@@ -1640,6 +1663,7 @@ class QLayout(QObject, QLayoutItem):
     w : QWidget
       Passed on as the address of its C++ object.
     """
+    self._refuseRoom(w)
     #  void QLayout::addChildWidget(QWidget *w)
     self.uglySide.call(
         'ritual_ZN7QLayout14addChildWidgetEP7QWidget', self._addressOf(w),

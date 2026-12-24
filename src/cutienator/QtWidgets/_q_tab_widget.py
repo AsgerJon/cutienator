@@ -4,7 +4,9 @@ QTabWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qtabwidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qtabwidget.h, Qt 6.12.0. Changes made here are lost, save
+#  'setTabBar', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1065,7 +1067,21 @@ class QTabWidget(QWidget):
 
     tb : QTabBar
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      It is the bar of another QTabWidget (the ledger's P274).
     """
+    if tb is QTabWidget.tabBar(self):
+      #  Qt removes the one before, and then uses this one.
+      return
+    other = QWidget.parentWidget(tb)
+    if isinstance(other, QTabWidget) and tb is QTabWidget.tabBar(other):
+      infoSpec = """This %s is the bar of another %s already."""
+      info = infoSpec % (type(tb).__name__, type(other).__name__)
+      raise ValueError(' '.join(info.split()))
     #  void QTabWidget::setTabBar(QTabBar *a0)
     self.uglySide.call(
         'ritual_ZN10QTabWidget9setTabBarEP7QTabBar', self._addressOf(tb),

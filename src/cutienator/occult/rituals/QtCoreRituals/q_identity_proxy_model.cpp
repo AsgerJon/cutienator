@@ -6,7 +6,9 @@
 //  'ritual_cute_place_QIdentityProxyModel' added, for a class of Python that
 //  is a type of QML. Kept as it is when RitualGenerator writes the file
 //  again. By hand too: what 'setSourceModel' does after Qt's own, written by
-//  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  hand on 2026-12-23, and 'cuteIndexFits', 'CuteQIdentityProxyModel',
+//  written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #include <new>
 #if QT_CONFIG(identityproxymodel) && QT_CONFIG(proxymodel)
@@ -256,6 +258,19 @@ typedef void (*CuteQIdentityProxyModelCall47)(const void *, const QMetaMethod *,
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQIdentityProxyModelCall48)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  By hand on 2026-12-24 (the ledger's P274): whether an index is one of a
+//  model. Qt's class trusts that it is, and hands what is at the address
+//  inside of it on to the source model. An index of another gives none, as
+//  with a QSortFilterProxyModel, which looks itself.
+static bool cuteIndexFits(
+    const QModelIndex &index, const QAbstractItemModel *model,
+    const char *function) {
+  if (!index.isValid() || index.model() == model)
+    return true;
+  qWarning("%s: index of another model", function);
+  return false;
+}
+
 class CuteQIdentityProxyModel : public QIdentityProxyModel {
 public:
   using QIdentityProxyModel::QIdentityProxyModel;
@@ -684,6 +699,9 @@ public:
       const QModelIndex * cuteGiven = cuteCall(this, &sourceIndex, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    if (!cuteIndexFits(
+            sourceIndex, sourceModel(), "QIdentityProxyModel::mapFromSource"))
+      return QModelIndex();
     return QIdentityProxyModel::mapFromSource(sourceIndex);
   }
 #endif  // QT_CONFIG(identityproxymodel)
@@ -700,6 +718,8 @@ public:
       const QModelIndex * cuteGiven = cuteCall(this, &proxyIndex, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    if (!cuteIndexFits(proxyIndex, this, "QIdentityProxyModel::mapToSource"))
+      return QModelIndex();
     return QIdentityProxyModel::mapToSource(proxyIndex);
   }
 #endif  // QT_CONFIG(identityproxymodel)

@@ -4,7 +4,8 @@ QDrag binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qdrag.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'setMimeData', written by hand
+#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -347,12 +348,21 @@ class QDrag(QObject):
 
     data : Optional[QMimeData]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. The drag has it from then on, and removes it: 'deleteLater' of
+      it raises RuntimeError.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it already, and removes it; see '_refuseTaken'.
     """
     #  void QDrag::setMimeData(QMimeData *data)
+    self._refuseTaken(data, QDrag.mimeData(self))
     self.uglySide.call(
         'ritual_ZN5QDrag11setMimeDataEP9QMimeData', self._addressOf(data),
     )
+    self._keptByQt(data, 'its QDrag', handed=True)
 
   @overload(QPixmap)
   def setPixmap(self, pixmap: QPixmap) -> None:

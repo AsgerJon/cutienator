@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylandtouch.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'QWaylandTouch', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWaylandCompositor/qwaylandtouch.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
@@ -395,7 +396,13 @@ extern "C" Q_DECL_EXPORT
 QWaylandTouch *ritual_ZN13QWaylandTouchC1EP12QWaylandSeatP7QObject(
     QWaylandSeat *seat,
     QObject *parent) {
-  return new CuteQWaylandTouch(seat, parent);
+  auto *made = new CuteQWaylandTouch(seat, parent);
+  //  By hand on 2026-12-24 (the ledger's P272): it goes with its seat, which
+  //  Qt has it ask without a look, a keyboard as it goes too.
+  QObject::connect(seat, &QObject::destroyed, made, [made] {
+    delete made;
+  });
+  return made;
 }
 
 //  QWaylandSeat *QWaylandTouch::seat() const

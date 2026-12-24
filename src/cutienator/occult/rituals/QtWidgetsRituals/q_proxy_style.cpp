@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qproxystyle.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qproxystyle.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteGivesBack', 'QProxyStyle', 'setBaseStyle', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if !defined(QT_NO_STYLE_PROXY)
 #include <QtWidgets/qproxystyle.h>
@@ -874,10 +876,28 @@ QString *ritual_ZN11QProxyStyle2trEPKcS1_i(
   return new QString(QProxyStyle::tr(s, c, n));
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): a QProxyStyle takes the style
+//  it is built on for its own, and has that ask it for all it needs. With
+//  'QProxyStyle(app.style())' that is the one every widget goes on using,
+//  and it went with the QProxyStyle. Where that goes first, one that changes
+//  nothing takes its place, and is the application's own.
+#include <QtCore/qpointer.h>
+#include <QtWidgets/qapplication.h>
+static void cuteGivesBack(QProxyStyle *self, QStyle *style) {
+  if (!style || QApplication::style() != style) return;
+  const QPointer<QStyle> kept = style;
+  QObject::connect(self, &QObject::destroyed, [kept] {
+    if (kept && qApp && QApplication::style() == kept)
+      (new QProxyStyle(kept))->setParent(qApp);
+  });
+}
+
 //  QProxyStyle::QProxyStyle(QStyle *style)
 extern "C" Q_DECL_EXPORT
 QProxyStyle *ritual_ZN11QProxyStyleC1EP6QStyle(QStyle *style) {
-  return new CuteQProxyStyle(style);
+  auto *self = new CuteQProxyStyle(style);
+  cuteGivesBack(self, style);
+  return self;
 }
 
 //  QProxyStyle::QProxyStyle(const QString &key)
@@ -904,6 +924,7 @@ void ritual_ZN11QProxyStyle12setBaseStyleEP6QStyle(
     QProxyStyle *self,
     QStyle *style) {
   self->setBaseStyle(style);
+  cuteGivesBack(self, style);
 }
 
 //  void QProxyStyle::drawPrimitive(PrimitiveElement element, const

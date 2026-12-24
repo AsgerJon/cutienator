@@ -8,8 +8,9 @@ QWebEngineView binding of the Qt C++
 #  lost, save 'findText', written by hand on 2026-12-06, and 'forPage',
 #  'printToPdf', 'pageAction', 'setPage' and 'print', written by hand on
 #  2026-12-16, and 'createStandardContextMenu', written by hand on
-#  2026-12-24, and 'settings', written by hand on 2026-12-24, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and 'settings', written by hand on 2026-12-24, and '__init__',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -720,6 +721,12 @@ class QWebEngineView(QWidget):
         'ritual_ZN14QWebEngineViewC1EP17QWebEngineProfileP7QWidget',
         self._addressOf(profile), self._addressOf(parent),
     ))
+    #  The profile stays while the page of the view has it; by hand on
+    #  2026-12-24 (the ledger's P272).
+    Rituals.callFrom(
+        'QtWebEngineCore', 'ritual_cute_note_page_of_view',
+        self.uglySide.call('ritual_ZNK14QWebEngineView4pageEv'),
+        profile is None)
 
   @overload(QWebEnginePage)
   @overload(QWebEnginePage, QWidget)

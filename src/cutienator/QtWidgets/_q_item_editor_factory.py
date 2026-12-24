@@ -4,9 +4,12 @@ QItemEditorFactory binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qitemeditorfactory.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qitemeditorfactory.h, Qt 6.12.0. Changes made here are lost,
+#  save '__with_editors__', '__init__', 'registerEditor', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -16,7 +19,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Set
 
   from ..QtCore import QByteArray
   from . import QItemEditorCreatorBase, QWidget
@@ -128,6 +131,8 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QItemEditorFactory'
+  #  Where the C++ objects are that an editor was registered with.
+  __with_editors__ = set()  # type: Set[int]
 
   #  A C++ QItemEditorFactory Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -284,6 +289,8 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QItemEditorFactory, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QItemEditorFactoryC1Ev',
     ))
+    #  One that was there before has gone.
+    QItemEditorFactory.__with_editors__.discard(self.uglySide.getAddress())
 
   @overload(THIS)
   def __init__(self, other: QItemEditorFactory) -> None:
@@ -301,7 +308,20 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
     other : QItemEditorFactory
       Passed on as a value: Qt reads the C++ QItemEditorFactory, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      An editor was registered with the other one: the copy would have the
+      same QItemEditorCreatorBase, and both remove it. Written by hand on
+      2026-12-24 (the ledger's P272).
     """
+    if other.uglySide.getAddress() in QItemEditorFactory.__with_editors__:
+      infoSpec = """This %s has editors registered, which it removes, and a
+      copy of it would remove them too: register them with each."""
+      info = infoSpec % type(other).__name__
+      raise ValueError(' '.join(info.split()))
     #  QItemEditorFactory::QItemEditorFactory(const QItemEditorFactory
     #      &other)
     self._noteCreation(QItemEditorFactory, lambda: Rituals.callFrom(
@@ -352,8 +372,25 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
 
     creator : Optional[QItemEditorCreatorBase]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. The factory removes it, once no type has it.
+
+    Raises
+    ------
+
+    ValueError
+      Another factory has it: both would remove it. Written by hand on
+      2026-12-24 (the ledger's P272).
     """
+    if creator is not None:
+      other = creator.__held_by_factory__
+      other = None if other is None else other()
+      if other is not None and other is not self.uglySide:
+        infoSpec = """Another QItemEditorFactory has this %s, and removes it:
+        make one for each."""
+        info = infoSpec % type(creator).__name__
+        raise ValueError(' '.join(info.split()))
+      creator.__held_by_factory__ = weakref.ref(self.uglySide)
+      QItemEditorFactory.__with_editors__.add(self.uglySide.getAddress())
     #  void QItemEditorFactory::registerEditor(int userType,
     #      QItemEditorCreatorBase *creator)
     self.uglySide.call(

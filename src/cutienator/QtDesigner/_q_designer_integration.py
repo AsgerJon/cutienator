@@ -8,8 +8,9 @@ QDesignerIntegration binding of the Qt C++
 #  save '_needForms', '_needPropertyEditor', '_needChosen', 'contextHelpId',
 #  'setResourceFileWatcherBehaviour', 'updateProperty', 'resetProperty',
 #  'addDynamicProperty', 'removeDynamicProperty', 'updateActiveFormWindow'
-#  and 'updateSelection', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  and 'updateSelection', written by hand on 2026-12-23, and '__init__',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -575,6 +576,10 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
         '7QObject',
         self._addressOf(core), self._addressOf(parent),
     ))
+    #  It asks the core in most of what it does, and is of no use without; by
+    #  hand on 2026-12-24 (the ledger's P272).
+    if core is not None:
+      self.uglySide.readDevices(core.uglySide)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

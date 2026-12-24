@@ -4,7 +4,9 @@ QMdiSubWindow binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qmdisubwindow.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qmdisubwindow.h, Qt 6.12.0. Changes made here are lost, save
+#  'setSystemMenu', 'showSystemMenu', written by hand on 2026-12-24, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -507,8 +509,13 @@ class QMdiSubWindow(QWidget):
 
     systemMenu : Optional[QMenu]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. It becomes a child of this one, and stays the window of its own
+      that a menu is: Qt made a plain part of the sub window of it, and
+      'showSystemMenu' ended the program.
     """
+    if systemMenu is not None and (
+        QWidget.parentWidget(systemMenu) is not self):
+      QWidget.setParent(systemMenu, self, QWidget.windowFlags(systemMenu))
     #  void QMdiSubWindow::setSystemMenu(QMenu *systemMenu)
     self.uglySide.call(
         'ritual_ZN13QMdiSubWindow13setSystemMenuEP5QMenu',
@@ -626,6 +633,9 @@ class QMdiSubWindow(QWidget):
 
     Qt's own words: https://doc.qt.io/qt-6/qmdisubwindow.html#showSystemMenu
     """
+    menu = QMdiSubWindow.systemMenu(self)
+    if menu is not None:
+      menu._beWindow(menu)
     #  void QMdiSubWindow::showSystemMenu()
     self.uglySide.call('ritual_ZN13QMdiSubWindow14showSystemMenuEv')
 

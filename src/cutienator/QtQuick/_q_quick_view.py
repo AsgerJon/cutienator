@@ -4,7 +4,9 @@ QQuickView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuick/qquickview.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuick/qquickview.h, Qt 6.12.0. Changes made here are lost, save
+#  'setContent', '__init__', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -465,9 +467,18 @@ class QQuickView(QQuickWindow):
     item : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is no item a view can show; see 'QQuickItem._refuseContent'. One
+      that is no QQuickItem raises TypeError.
     """
     #  void QQuickView::setContent(const QUrl &url, QQmlComponent *component,
     #      QObject *item)
+    from . import QQuickItem
+    QQuickItem._refuseContent(item)
     self.uglySide.call(
         'ritual_ZN10QQuickView10setContentERK4QUrlP13QQmlComponentP7QObject',
         self._valueOf(url), self._addressOf(component),
@@ -631,6 +642,7 @@ class QQuickView(QQuickWindow):
         'QtQuick', 'ritual_ZN10QQuickViewC1ERK4QUrlP19QQuickRenderControl',
         self._valueOf(source), self._addressOf(renderControl),
     ))
+    self.__render_control__ = renderControl
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

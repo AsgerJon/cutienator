@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qlistwidget.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qlistwidget.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteSetCellWidget', 'setItemWidget', written by hand on 2026-12-24, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(listwidget)
@@ -2589,13 +2591,18 @@ QWidget *ritual_ZNK11QListWidget10itemWidgetEP15QListWidgetItem(
   return self->itemWidget(item);
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): what Qt writes in its header,
+//  and the widget tells the view of its end; see q_abstract_item_view.cpp.
+void cuteSetCellWidget(
+    QAbstractItemView *self, const QModelIndex &index, QWidget *widget);
+
 //  void QListWidget::setItemWidget(QListWidgetItem *item, QWidget *widget)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QListWidget13setItemWidgetEP15QListWidgetItemP7QWidget(
     QListWidget *self,
     QListWidgetItem *item,
     QWidget *widget) {
-  self->setItemWidget(item, widget);
+  cuteSetCellWidget(self, self->indexFromItem(item), widget);
 }
 
 //  void QListWidget::removeItemWidget(QListWidgetItem *item)

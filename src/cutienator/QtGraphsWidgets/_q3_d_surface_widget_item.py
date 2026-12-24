@@ -7,7 +7,9 @@ Q3DSurfaceWidgetItem binding of the Qt C++
 #  QtGraphsWidgets/q3dsurfacewidgetitem.h, Qt 6.12.0. Changes made here are
 #  lost, save 'renderSliceToImage', written by hand on 2026-12-23, and
 #  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-23,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'setAxisX', 'setAxisY', 'setAxisZ', '_ownAxes', 'addSeries',
+#  'addAxis', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,7 +23,7 @@ from ..QtGraphs import QtGraphs3D
 from . import Q3DGraphsWidgetItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, List, Optional
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtGui import QImage
@@ -340,8 +342,19 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     axis : Optional[QValue3DAxis]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it, or this one as another axis; see
+      '_refuseShared'.
     """
     #  void Q3DSurfaceWidgetItem::setAxisX(QValue3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
+    self._refuseTwoPlaces(
+        axis, Q3DSurfaceWidgetItem.axisY(self),
+        Q3DSurfaceWidgetItem.axisZ(self))
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem8setAxisXEP12QValue3DAxis',
         self._addressOf(axis),
@@ -361,8 +374,19 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     axis : Optional[QValue3DAxis]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it, or this one as another axis; see
+      '_refuseShared'.
     """
     #  void Q3DSurfaceWidgetItem::setAxisY(QValue3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
+    self._refuseTwoPlaces(
+        axis, Q3DSurfaceWidgetItem.axisX(self),
+        Q3DSurfaceWidgetItem.axisZ(self))
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem8setAxisYEP12QValue3DAxis',
         self._addressOf(axis),
@@ -382,8 +406,19 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     axis : Optional[QValue3DAxis]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it, or this one as another axis; see
+      '_refuseShared'.
     """
     #  void Q3DSurfaceWidgetItem::setAxisZ(QValue3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
+    self._refuseTwoPlaces(
+        axis, Q3DSurfaceWidgetItem.axisX(self),
+        Q3DSurfaceWidgetItem.axisY(self))
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem8setAxisZEP12QValue3DAxis',
         self._addressOf(axis),
@@ -448,6 +483,13 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _ownAxes(self) -> List[Any]:
+    """Gives the axes this graph has, those too that Qt made for it. Written
+    by hand on 2026-12-24 (the ledger's P272); see '_refuseShared'."""
+    kind = Q3DSurfaceWidgetItem
+    return [*kind.axes(self), kind.axisX(self), kind.axisY(self),
+            kind.axisZ(self)]
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,8 +520,16 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
 
     series : QSurface3DSeries
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DSurfaceWidgetItem::addSeries(QSurface3DSeries *series)
+    self._refuseShared(
+        series, Q3DSurfaceWidgetItem.seriesList(self), 'removeSeries')
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem9addSeriesEP16QSurface3DSeries',
         self._addressOf(series),
@@ -518,8 +568,15 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
 
     axis : QValue3DAxis
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void Q3DSurfaceWidgetItem::addAxis(QValue3DAxis *axis)
+    self._refuseShared(axis, self._ownAxes(), 'releaseAxis')
     self.uglySide.call(
         'ritual_ZN20Q3DSurfaceWidgetItem7addAxisEP12QValue3DAxis',
         self._addressOf(axis),

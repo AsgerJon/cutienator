@@ -7,8 +7,8 @@ QDesignerWidgetDataBaseInterface binding of the Qt C++
 #  QtDesigner/abstractwidgetdatabase.h, Qt 6.12.0. Changes made here are
 #  lost, save 'item', written by hand on 2026-12-18, and '_getM_items',
 #  written by hand on 2026-12-23, and '_heldCount', 'item' and 'insert',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and 'insert', 'append', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -656,10 +656,17 @@ class QDesignerWidgetDataBaseInterface(QObject):
 
     item : QDesignerWidgetDataBaseItemInterface
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it already; see '_refuseTaken'.
     """
     #  void QDesignerWidgetDataBaseInterface::insert(int index,
     #      QDesignerWidgetDataBaseItemInterface *item)
     self._placeAt(index, self._heldCount() + 1)
+    self._refuseTaken(item)
     ritual = (
         'ritual_ZN32QDesignerWidgetDataBaseInterface6insertEiP36QDesignerWi'
         'dgetDataBaseItemInterface')
@@ -686,7 +693,14 @@ class QDesignerWidgetDataBaseInterface(QObject):
 
     item : QDesignerWidgetDataBaseItemInterface
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it already; see '_refuseTaken'.
     """
+    self._refuseTaken(item)
     #  void QDesignerWidgetDataBaseInterface::append(
     #      QDesignerWidgetDataBaseItemInterface *item)
     ritual = (

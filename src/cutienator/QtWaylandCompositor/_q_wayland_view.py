@@ -4,7 +4,9 @@ QWaylandView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWaylandCompositor/qwaylandview.h, Qt 6.12.0. Changes made here are lost.
+#  QtWaylandCompositor/qwaylandview.h, Qt 6.12.0. Changes made here are lost,
+#  save 'surfaceResource', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -322,7 +324,11 @@ class QWaylandView(QObject):
       when Qt gave back no address.
     """
     #  struct wl_resource *QWaylandView::surfaceResource() const
-    return self.uglySide.call('ritual_ZNK12QWaylandView15surfaceResourceEv')
+    #  Asked of the surface, which looks whether it has one; by hand on
+    #  2026-12-24 (the ledger's P272).
+    from . import QWaylandSurface as Surface
+    surface = QWaylandView.surface(self)
+    return None if surface is None else Surface.resource(surface)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,8 +8,8 @@ QQuickFramebufferObject binding of the Qt C++
 #  save '__doc__', '__take_ritual__', '__init__', written by hand on
 #  2026-12-12, and 'updatePaintNode', written by hand on 2026-12-22, and
 #  'updatePaintNode', written by hand on 2026-12-23, and 'updatePaintNode',
-#  written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-24, and 'createFramebufferObject', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
-from ..occult import Rituals, SceneUgly
+from ..occult import GlUgly, Rituals, SceneUgly
 from . import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -326,7 +326,16 @@ class QQuickFramebufferObject(QQuickItem):
       Optional[QOpenGLFramebufferObject]
         The cute object standing for what Qt gave back. None when Qt gave
         back no object.
+
+      Raises
+      ------
+
+      RuntimeError
+        No QOpenGLContext is current, as outside of the rendering of a
+        window (the ledger's P274).
       """
+      GlUgly.needContext(
+          'QQuickFramebufferObject.Renderer.createFramebufferObject')
       #  QOpenGLFramebufferObject
       #      *QQuickFramebufferObject::Renderer::createFramebufferObject(
       #      const QSize &size)

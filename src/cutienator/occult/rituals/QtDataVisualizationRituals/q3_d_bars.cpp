@@ -1,9 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDataVisualization/q3dbars.h, Qt 6.12.0. Changes made here are lost,
 //  save the look at some properties ('cuteChecked'), written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
-//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
-//  destructor, which lets no window be made while one goes.
+//  2026-12-23, and 'cuteBeforeRemovalOnce', 'cuteOutFirst', 'cuteHeard',
+//  'setPrimarySeries', 'addSeries', 'insertSeries', 'setRowAxis', 'rowAxis',
+//  'setColumnAxis', 'columnAxis', 'setValueAxis', 'valueAxis', 'addAxis',
+//  'axes', written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt. Edited by hand on 2026-12-24 (the ledger's
+//  P261): the Cute++ class has a destructor, which lets no window be made
+//  while one goes.
 #include <QtCore/qobject.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtDataVisualization/q3dbars.h>
@@ -723,12 +727,48 @@ void ritual_ZN7Q3DBarsD1Ev(Q3DBars *self) {
   delete self;
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): a series or an axis is taken
+//  out of the graph before it goes, be it one the program made or one of the
+//  graph's own, which makes another in its place then; see
+//  cute_before_removal.cpp.
+#include <functional>
+void cuteBeforeRemovalOnce(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+static void cuteOutFirst(Q3DBars *self, QBar3DSeries *series) {
+  cuteBeforeRemovalOnce(series, self, [self, series] {
+    self->removeSeries(series);
+    return false;
+  });
+}
+
+static void cuteOutFirst(Q3DBars *self, QAbstract3DAxis *axis) {
+  cuteBeforeRemovalOnce(axis, self, [self, axis] {
+    self->releaseAxis(axis);
+    return false;
+  });
+}
+
+template <typename T>
+static T *cuteHeard(const Q3DBars *self, T *thing) {
+  cuteOutFirst(const_cast<Q3DBars *>(self), thing);
+  return thing;
+}
+
+template <typename T>
+static QList<T *> *cuteHeard(const Q3DBars *self, const QList<T *> &things) {
+  for (T *thing : things)
+    cuteOutFirst(const_cast<Q3DBars *>(self), thing);
+  return new QList<T *>(things);
+}
+
 //  void Q3DBars::setPrimarySeries(QBar3DSeries *series)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN7Q3DBars16setPrimarySeriesEP12QBar3DSeries(
     Q3DBars *self,
     QBar3DSeries *series) {
   self->setPrimarySeries(series);
+  cuteOutFirst(self, series);
 }
 
 //  QBar3DSeries *Q3DBars::primarySeries() const
@@ -743,6 +783,7 @@ void ritual_ZN7Q3DBars9addSeriesEP12QBar3DSeries(
     Q3DBars *self,
     QBar3DSeries *series) {
   self->addSeries(series);
+  cuteOutFirst(self, series);
 }
 
 //  void Q3DBars::removeSeries(QBar3DSeries *series)
@@ -760,6 +801,7 @@ void ritual_ZN7Q3DBars12insertSeriesEiP12QBar3DSeries(
     int index,
     QBar3DSeries *series) {
   self->insertSeries(index, series);
+  cuteOutFirst(self, series);
 }
 
 //  QList<QBar3DSeries *> Q3DBars::seriesList() const
@@ -845,12 +887,13 @@ void ritual_ZN7Q3DBars10setRowAxisEP15QCategory3DAxis(
     Q3DBars *self,
     QCategory3DAxis *axis) {
   self->setRowAxis(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  QCategory3DAxis *Q3DBars::rowAxis() const
 extern "C" Q_DECL_EXPORT
 QCategory3DAxis *ritual_ZNK7Q3DBars7rowAxisEv(const Q3DBars *self) {
-  return self->rowAxis();
+  return cuteHeard(self, self->rowAxis());
 }
 
 //  void Q3DBars::setColumnAxis(QCategory3DAxis *axis)
@@ -859,12 +902,13 @@ void ritual_ZN7Q3DBars13setColumnAxisEP15QCategory3DAxis(
     Q3DBars *self,
     QCategory3DAxis *axis) {
   self->setColumnAxis(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  QCategory3DAxis *Q3DBars::columnAxis() const
 extern "C" Q_DECL_EXPORT
 QCategory3DAxis *ritual_ZNK7Q3DBars10columnAxisEv(const Q3DBars *self) {
-  return self->columnAxis();
+  return cuteHeard(self, self->columnAxis());
 }
 
 //  void Q3DBars::setValueAxis(QValue3DAxis *axis)
@@ -873,12 +917,13 @@ void ritual_ZN7Q3DBars12setValueAxisEP12QValue3DAxis(
     Q3DBars *self,
     QValue3DAxis *axis) {
   self->setValueAxis(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  QValue3DAxis *Q3DBars::valueAxis() const
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK7Q3DBars9valueAxisEv(const Q3DBars *self) {
-  return self->valueAxis();
+  return cuteHeard(self, self->valueAxis());
 }
 
 //  void Q3DBars::addAxis(QAbstract3DAxis *axis)
@@ -887,6 +932,7 @@ void ritual_ZN7Q3DBars7addAxisEP15QAbstract3DAxis(
     Q3DBars *self,
     QAbstract3DAxis *axis) {
   self->addAxis(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  void Q3DBars::releaseAxis(QAbstract3DAxis *axis)
@@ -900,7 +946,7 @@ void ritual_ZN7Q3DBars11releaseAxisEP15QAbstract3DAxis(
 //  QList<QAbstract3DAxis *> Q3DBars::axes() const
 extern "C" Q_DECL_EXPORT
 QList<QAbstract3DAxis *> *ritual_ZNK7Q3DBars4axesEv(const Q3DBars *self) {
-  return new QList<QAbstract3DAxis *>(self->axes());
+  return cuteHeard(self, self->axes());
 }
 
 //  QBar3DSeries *Q3DBars::selectedSeries() const

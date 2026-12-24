@@ -4,12 +4,12 @@ QFileDevice binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qfiledevice.h, Qt 6.12.0. Changes made here are lost, save
-#  'map', written by hand on 2026-12-06, and 'readData',
-#  'readLineData', written by hand on 2026-12-18, and 'readData',
-#  'readLineData', 'writeData', written by hand on 2026-12-22, and
-#  '_lookBeforeOpening', written by hand on 2026-12-22, and '_endMapped',
-#  'map', 'unmap', 'close', written by hand on 2026-12-23, and kept by hand;
+#  QtCore/qfiledevice.h, Qt 6.12.0. Changes made here are lost, save 'map',
+#  written by hand on 2026-12-06, and 'readData', 'readLineData', written by
+#  hand on 2026-12-18, and 'readData', 'readLineData', 'writeData', written
+#  by hand on 2026-12-22, and '_lookBeforeOpening', written by hand on
+#  2026-12-22, and '_endMapped', 'map', 'unmap', 'close', written by hand on
+#  2026-12-23, and 'map', written by hand on 2026-12-24, and kept by hand;
 #  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -883,7 +883,7 @@ class QFileDevice(QIODevice):
     writable = bool(private) or QFileDevice.isWritable(self)
     if not self.__closing_watched__:
       self.__closing_watched__ = True
-      self.aboutToClose.connect(self._endMapped)
+      self.aboutToClose._connectForGood(self._endMapped)
     if address not in self.__mapped_places__:
       self.__mapped_places__ = (*self.__mapped_places__, address)
     return LentMemory.lend(self, address, int(size), writable)

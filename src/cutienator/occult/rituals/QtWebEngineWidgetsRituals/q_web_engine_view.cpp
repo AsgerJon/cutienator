@@ -1,8 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineWidgets/qwebengineview.h, Qt 6.12.0. Changes made here are
 //  lost, save ritual_cute_web_engine_view_find_text, written by hand on
-//  2026-12-06, and ritual_cute_web_engine_view_print_to_pdf, written by
-//  hand on 2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-06, and ritual_cute_web_engine_view_print_to_pdf, written by hand
+//  on 2026-12-16, and 'CuteQWebEngineView',
+//  'ritual_own_ZN14QWebEngineView16contextMenuEventEP17QContextMenuEvent',
+//  written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtWebEngineWidgets/qwebengineview.h>
@@ -386,6 +389,9 @@ public:
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
+    //  By hand on 2026-12-24 (the ledger's P274): nobody asked for a menu,
+    //  and Qt reads what was asked for.
+    if (!lastContextMenuRequest()) return;
     QWebEngineView::contextMenuEvent(a0);
   }
 #endif  // QT_CONFIG(contextmenu)
@@ -1542,6 +1548,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN14QWebEngineView16contextMenuEventEP17QContextMenuEvent(
     QWebEngineView *self,
     QContextMenuEvent *a0) {
+  if (!self->lastContextMenuRequest()) return;
   static_cast<OwnQWebEngineView *>(self)->OwnQWebEngineView::contextMenuEvent(
       a0);
 }

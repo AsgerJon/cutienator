@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylandpointer.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'QWaylandPointer', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWaylandCompositor/qwaylandpointer.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
@@ -397,7 +398,13 @@ extern "C" Q_DECL_EXPORT
 QWaylandPointer *ritual_ZN15QWaylandPointerC1EP12QWaylandSeatP7QObject(
     QWaylandSeat *seat,
     QObject *parent) {
-  return new CuteQWaylandPointer(seat, parent);
+  auto *made = new CuteQWaylandPointer(seat, parent);
+  //  By hand on 2026-12-24 (the ledger's P272): it goes with its seat, which
+  //  Qt has it ask without a look, a keyboard as it goes too.
+  QObject::connect(seat, &QObject::destroyed, made, [made] {
+    delete made;
+  });
+  return made;
 }
 
 //  QWaylandSeat *QWaylandPointer::seat() const

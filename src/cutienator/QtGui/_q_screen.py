@@ -6,7 +6,8 @@ QScreen binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qscreen.h,
 #  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
 #  hand on 2026-12-06 and again on 2026-12-14, and 'handle' and
-#  '__platform_side__', written by hand on 2026-12-15, and kept by hand; see
+#  '__platform_side__', written by hand on 2026-12-15, and
+#  '__removed_with__', written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -157,6 +158,9 @@ class QScreen(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScreen'
+  #  What Qt removes the one there is together with: the application goes on
+  #  using it. See 'CuteMixin.__removed_with__'.
+  __removed_with__ = 'the QGuiApplication'
   #  The signals Qt declares in QScreen, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = (

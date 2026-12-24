@@ -4,7 +4,9 @@ QAreaSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qareaseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qareaseries.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -690,6 +692,12 @@ class QAreaSeries(QAbstractSeries):
         'QtCharts', 'ritual_ZN11QAreaSeriesC1EP11QLineSeriesS1_',
         self._addressOf(upperSeries), self._addressOf(lowerSeries),
     ))
+    #  It holds the two lines, as where they are set later; by hand on
+    #  2026-12-24 (the ledger's P272).
+    if upperSeries is not None:
+      QAreaSeries.setUpperSeries(self, upperSeries)
+    if lowerSeries is not None:
+      QAreaSeries.setLowerSeries(self, lowerSeries)
 
   @overload()
   @overload(QObject)

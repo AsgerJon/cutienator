@@ -9,7 +9,8 @@ Qt3DCore::QAspectEngine binding of the Qt C++
 #  'setRootEntity', '_letRootsGo', written by hand on 2026-12-22, and
 #  '_shareAlone', written by hand on 2026-12-22, and 'unregisterAspect',
 #  '_beforeLosing', written by hand on 2026-12-24, and 'processFrame',
-#  written by hand on 2026-12-24, and kept by hand; see
+#  written by hand on 2026-12-24, and 'aspects', 'aspect', '_refuseHad',
+#  'registerAspect', written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -278,7 +279,10 @@ class QAspectEngine(QObject):
     address = self.uglySide.call(
         'ritual_ZNK8Qt3DCore13QAspectEngine7aspectsEv',
     )
-    return QList[Qt3DCore.QAbstractAspect]._cuteOwning(address)
+    given = QList[Qt3DCore.QAbstractAspect]._cuteOwning(address)
+    for aspect in given:
+      self._keptByQt(aspect, 'its QAspectEngine', handed=True)
+    return given
 
   @overload(str)
   def aspect(self, name: str) -> Optional[Qt3DCore.QAbstractAspect]:
@@ -306,7 +310,8 @@ class QAspectEngine(QObject):
     address = self.uglySide.call(
         'ritual_ZNK8Qt3DCore13QAspectEngine6aspectERK7QString', name,
     )
-    return Qt3DCore.QAbstractAspect._cuteAt(address)
+    return self._keptByQt(
+        Qt3DCore.QAbstractAspect._cuteAt(address), 'its QAspectEngine', True)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def lookupNode(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QNode]:
@@ -502,6 +507,27 @@ class QAspectEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  def _refuseHad(aspect: Qt3DCore.QAbstractAspect) -> None:
+    """
+    Refuses an aspect that an engine has already, and takes any other from
+    its parent, as an engine removes those it has. Written by hand on
+    2026-12-24 (the ledger's P272).
+
+    Raises
+    ------
+
+    ValueError
+      One has it.
+    """
+    if aspect.__removed_with__ is not None:
+      infoSpec = """An engine has this %s already, and removes it: hand over
+      a new one."""
+      info = infoSpec % type(aspect).__name__
+      raise ValueError(' '.join(info.split()))
+    if QObject.parent(aspect) is not None:
+      QObject.setParent(aspect, None)
+
+  @staticmethod
   def _shareAlone(root: Qt3DCore.QEntity, tag: str) -> int:
     """
     Gives the address of the first QSharedPointer<Qt3DCore::QEntity> to a
@@ -557,14 +583,25 @@ class QAspectEngine(QObject):
     ----------
 
     aspect : Qt3DCore.QAbstractAspect
-      Passed on as the address of its C++ object.
+      Passed on as the address of its C++ object. The engine has it from
+      then on, and removes it: 'deleteLater' and 'setParent' of it raise
+      RuntimeError, 'unregisterAspect' takes it out.
+
+    Raises
+    ------
+
+    ValueError
+      An engine has the aspect already, this one or another: both would
+      remove it.
     """
+    QAspectEngine._refuseHad(aspect)
     #  void Qt3DCore::QAspectEngine::registerAspect(QAbstractAspect *aspect)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore13QAspectEngine14registerAspectEPNS_15QAbstractA'
         'spectE',
         self._addressOf(aspect),
     )
+    self._keptByQt(aspect, 'its QAspectEngine', handed=True)
 
   @overload(str)
   def registerAspect(self, name: str) -> None:

@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylandcompositorextension.h, Qt 6.12.0. Changes
-//  made here are lost.
+//  made here are lost, save 'addExtension', written by hand on 2026-12-24,
+//  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWaylandCompositor/qwaylandcompositorextension.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -294,6 +295,12 @@ void ritual_ZN14QWaylandObject12addExtensionEP27QWaylandCompositorExtension(
     QWaylandObject *self,
     QWaylandCompositorExtension *extension) {
   self->addExtension(extension);
+  //  By hand on 2026-12-24 (the ledger's P272): it tells those it has as it
+  //  goes, and 'removeExtension' leaves one that was never initialized.
+  if (extension)
+    QObject::connect(extension, &QObject::destroyed, self, [self, extension] {
+      self->extension_vector.removeAll(extension);
+    });
 }
 
 //  void QWaylandObject::removeExtension(QWaylandCompositorExtension

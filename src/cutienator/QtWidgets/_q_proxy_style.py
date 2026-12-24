@@ -6,7 +6,8 @@ QProxyStyle binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qproxystyle.h, Qt 6.12.0. Changes made here are lost, save
 #  'drawItemText', 'generatedIconPixmap', 'subElementRect', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'setBaseStyle', written by hand on 2026-12-24, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -935,7 +936,23 @@ class QProxyStyle(QCommonStyle):
     style : Optional[QStyle]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is this very one, or is built on this one: each would ask the other
+      for ever (the ledger's P274).
     """
+    other = style
+    while isinstance(other, QProxyStyle):
+      if other is self:
+        infoSpec = """A %s cannot be what this %s is built on: it is this
+        very one, or is built on it, and they would ask each other for
+        ever."""
+        info = infoSpec % (type(style).__name__, type(self).__name__)
+        raise ValueError(' '.join(info.split()))
+      other = QProxyStyle.baseStyle(other)
     #  void QProxyStyle::setBaseStyle(QStyle *style)
     self.uglySide.call(
         'ritual_ZN11QProxyStyle12setBaseStyleEP6QStyle',

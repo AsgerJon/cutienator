@@ -5,8 +5,9 @@ QInputDevice binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qinputdevice.h, Qt 6.12.0. Changes made here are lost, save
-#  '_cuteDeviceList' and 'devices', written by hand on 2026-12-07 and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  '_cuteDeviceList' and 'devices', written by hand on 2026-12-07, and
+#  '_neededBy', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -520,6 +521,14 @@ class QInputDevice(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _neededBy(self) -> Optional[str]:
+    """A device Qt found is asked with the next event of the mouse or a key.
+    One the program made it may remove. Written by hand on 2026-12-24 (the
+    ledger's P272); see 'CuteMixin._neededBy'."""
+    if not self.uglySide.isOurs():
+      return 'the QGuiApplication'
+    return super()._neededBy()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

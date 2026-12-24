@@ -8,9 +8,11 @@ QAbstractItemView binding of the Qt C++
 #  'scrollTo', written by hand on 2026-12-17, and '__ugly_class__', written
 #  by hand on 2026-12-23, and '_refuseOtherModelIndex', 'setCurrentIndex',
 #  'setState', written by hand on 2026-12-23, and '_modelLooks', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and '__popup_of__', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -316,6 +318,9 @@ class QAbstractItemView(QAbstractScrollArea):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemView'
+  #  The Ugly of the QCompleter that shows it, by a weak reference; see
+  #  'QCompleter.setPopup'.
+  __popup_of__ = None  # type: Optional[weakref.ref]
 
   #  What stands for its C++ object is told first of rows that went while the
   #  signals of the model were blocked. By hand on 2026-12-23 (the ledger's

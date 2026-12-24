@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylandseat.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'QWaylandSeat', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWaylandCompositor/qwaylandseat.h>
 #include <QtCore/qstring.h>
@@ -298,9 +299,15 @@ extern "C" Q_DECL_EXPORT
 QWaylandSeat *ritual_ZN12QWaylandSeatC1EP18QWaylandCompositor6QFlagsINS_14CapabilityFlagEE(
     QWaylandCompositor *compositor,
     int capabilityFlags) {
-  return new CuteQWaylandSeat(
+  auto *seat = new CuteQWaylandSeat(
       compositor,
       QFlags<QWaylandSeat::CapabilityFlag>::fromInt(capabilityFlags));
+  //  By hand on 2026-12-24 (the ledger's P272): it goes with its compositor,
+  //  as an output does. Qt has it ask one that is no more, as it goes too.
+  QObject::connect(compositor, &QObject::destroyed, seat, [seat] {
+    delete seat;
+  });
+  return seat;
 }
 
 //  QWaylandSeat::~QWaylandSeat()

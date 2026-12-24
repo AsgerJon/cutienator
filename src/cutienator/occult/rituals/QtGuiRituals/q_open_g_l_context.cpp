@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qopenglcontext.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 4. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-24 (the ledger's P272):
+//  'setShareContext'.
 #include <QtGui/qtguiglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtGui/qopenglcontext.h>
@@ -294,6 +295,11 @@ void ritual_ZN14QOpenGLContext15setShareContextEPS_(
     QOpenGLContext *self,
     QOpenGLContext *shareContext) {
   self->setShareContext(shareContext);
+  //  By hand on 2026-12-24 (the ledger's P272): 'create' asks it.
+  if (shareContext)
+    QObject::connect(shareContext, &QObject::destroyed, self, [self] {
+      self->setShareContext(nullptr);
+    });
 }
 
 //  void QOpenGLContext::setScreen(QScreen *screen)

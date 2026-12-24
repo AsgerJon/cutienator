@@ -5,8 +5,9 @@ QWebEngineFrame binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebengineframe.h, Qt 6.12.0. Changes made here are lost,
-#  save 'runJavaScript' and 'printToPdf', written by hand on 2026-12-16 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  save 'runJavaScript' and 'printToPdf', written by hand on 2026-12-16, and
+#  'printToPdf', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -623,8 +624,19 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     callback : QJSValue
       Passed on as a value: Qt reads the C++ QJSValue, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      There is no function in it (the ledger's P274).
     """
     #  void QWebEngineFrame::printToPdf(const QJSValue &callback)
+    if callback.isUndefined():
+      infoSpec = """There is no function in this %s: Qt calls it with the
+      result, and ended the program."""
+      info = infoSpec % type(callback).__name__
+      raise ValueError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_ZN15QWebEngineFrame10printToPdfERK8QJSValue',
         self._valueOf(callback),

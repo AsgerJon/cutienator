@@ -16,7 +16,9 @@ QStandardItem binding of the Qt C++
 #  'setColumnCount', 'setChild', 'removeRow', 'removeColumn', 'removeRows',
 #  'removeColumns', 'takeChild', 'takeRow', 'takeColumn', '_rowsGo', written
 #  by hand on 2026-12-23, and '_cellGoes', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'setChild', '_refuseInside', 'insertRow', 'insertColumn', 'insertRows',
+#  'appendRow', 'appendRows', 'appendColumn', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1372,6 +1374,9 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     Raises
     ------
 
+    ValueError
+      It is not to be put there; see '_refuseInside'.
+
     OverflowError
       There would be more cells than Qt counts in an int.
 
@@ -1379,6 +1384,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setChild(int row, int column, QStandardItem *item)
+    QStandardItem._refuseInside(item, self)
     rows = QStandardItem.rowCount(self)
     columns = QStandardItem.columnCount(self)
     self._cellsFor(rows, row + 1 - rows, max(columns, column + 1), 8,
@@ -1412,6 +1418,9 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     Raises
     ------
 
+    ValueError
+      It is not to be put there; see '_refuseInside'.
+
     OverflowError
       There would be more cells than Qt counts in an int.
 
@@ -1419,6 +1428,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       The system has no room for so many cells: C++ would end the program.
     """
     #  void QStandardItem::setChild(int row, QStandardItem *item)
+    QStandardItem._refuseInside(item, self)
     rows = QStandardItem.rowCount(self)
     columns = QStandardItem.columnCount(self)
     self._cellsFor(rows, row + 1 - rows, max(columns, 1), 8,
@@ -1588,6 +1598,49 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _refuseInside(
+      item: Optional[QStandardItem],
+      place: Optional[QStandardItem] = None,
+  ) -> None:
+    """
+    Looks whether an item may be put inside of another, or of a model: Qt
+    takes one that is in no item yet. The 'invisibleRootItem' of a model is
+    in none, and its model removes it; an item put inside of itself, or of
+    one it has, goes around for ever. Written by hand on 2026-12-24 (the
+    ledger's P274).
+
+    Parameters
+    ----------
+
+    item : Optional[QStandardItem]
+      The item, or None, which is let through.
+
+    place : Optional[QStandardItem]
+      The one it is to be put in, or None for a model.
+
+    Raises
+    ------
+
+    ValueError
+      It is not to be put there.
+    """
+    if item is None:
+      return
+    wrong = Rituals.callFrom(
+        'QtGui', 'ritual_cute_item_fits_not',
+        int(item.uglySide.getAddress()),
+        None if place is None else int(place.uglySide.getAddress()))
+    if not wrong:
+      return
+    infoSpec = """This QStandardItem is the 'invisibleRootItem' of a model,
+    which has it for as long as it is there."""
+    if wrong == 2:
+      infoSpec = """A QStandardItem cannot be put inside of this one: it is
+      this very one, or this one is inside of it, and Qt would go around for
+      ever."""
+    raise ValueError(' '.join(infoSpec.split()))
+
   def _startStanding(self) -> None:
     """
     What is to be done as a new cute object stands in front of an item Python
@@ -1665,9 +1718,17 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseInside'.
     """
     #  void QStandardItem::insertRow(int row, const QList<QStandardItem *>
     #      &items)
+    for item in items:
+      QStandardItem._refuseInside(item, self)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem9insertRowEiRK5QListIPS_E',
@@ -1691,8 +1752,15 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is not to be put there; see '_refuseInside'.
     """
     #  void QStandardItem::insertRow(int row, QStandardItem *item)
+    QStandardItem._refuseInside(item, self)
     self.uglySide.call(
         'ritual_ZN13QStandardItem9insertRowEiPS_',
         row, self._addressOf(item),
@@ -1716,9 +1784,17 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseInside'.
     """
     #  void QStandardItem::insertColumn(int column, const QList<QStandardItem
     #      *> &items)
+    for item in items:
+      QStandardItem._refuseInside(item, self)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem12insertColumnEiRK5QListIPS_E',
@@ -1743,9 +1819,17 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseInside'.
     """
     #  void QStandardItem::insertRows(int row, const QList<QStandardItem *>
     #      &items)
+    for item in items:
+      QStandardItem._refuseInside(item, self)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem10insertRowsEiRK5QListIPS_E',
@@ -1911,8 +1995,16 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseInside'.
     """
     #  void QStandardItem::appendRow(const QList<QStandardItem *> &items)
+    for item in items:
+      QStandardItem._refuseInside(item, self)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem9appendRowERK5QListIPS_E',
@@ -1933,8 +2025,15 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     item : Optional[QStandardItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is not to be put there; see '_refuseInside'.
     """
     #  void QStandardItem::appendRow(QStandardItem *item)
+    QStandardItem._refuseInside(item, self)
     self.uglySide.call(
         'ritual_ZN13QStandardItem9appendRowEPS_', self._addressOf(item),
     )
@@ -1954,8 +2053,16 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseInside'.
     """
     #  void QStandardItem::appendRows(const QList<QStandardItem *> &items)
+    for item in items:
+      QStandardItem._refuseInside(item, self)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem10appendRowsERK5QListIPS_E',
@@ -1977,8 +2084,16 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      One is not to be put there; see '_refuseInside'.
     """
     #  void QStandardItem::appendColumn(const QList<QStandardItem *> &items)
+    for item in items:
+      QStandardItem._refuseInside(item, self)
     self._handedIn(items, QStandardItem)
     self.uglySide.call(
         'ritual_ZN13QStandardItem12appendColumnERK5QListIPS_E',

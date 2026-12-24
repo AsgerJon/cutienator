@@ -5,7 +5,8 @@
 //  hand on 2026-12-13 (the ledger's P61): the line reading Qt's private
 //  header <QtWidgets/private/qfiledialog_p.h> taken out, as nothing here
 //  needs it: the file compiles and links without it. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-24 (the ledger's P272):
+//  'cuteBeforeRemoval', 'setProxyModel'.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
@@ -1503,12 +1504,23 @@ QList<QString> *ritual_ZNK11QFileDialog16supportedSchemesEv(
 }
 
 #if QT_CONFIG(proxymodel)
+//  By hand on 2026-12-24 (the ledger's P272): the dialog lets go of its
+//  proxy before that goes, as its views went on asking it.
+#include <functional>
+void cuteBeforeRemoval(
+    QObject *object, QObject *user, std::function<bool()> call);
+
 //  void QFileDialog::setProxyModel(QAbstractProxyModel *model)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN11QFileDialog13setProxyModelEP19QAbstractProxyModel(
     QFileDialog *self,
     QAbstractProxyModel *model) {
   self->setProxyModel(model);
+  cuteBeforeRemoval(model, self, [self, model] {
+    if (self->proxyModel() == model)
+      self->setProxyModel(nullptr);
+    return false;
+  });
 }
 #endif  // QT_CONFIG(proxymodel)
 

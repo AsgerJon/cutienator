@@ -12,8 +12,9 @@ QFormLayout binding of the Qt C++
 #  'takeAt', written by hand on 2026-12-23, and 'addItem', 'setItem', written
 #  by hand on 2026-12-23, and 'takeRow', '_takenRow',
 #  'TakeRowResult.labelItem', 'TakeRowResult.fieldItem',
-#  'TakeRowResult.__init__', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'TakeRowResult.__init__', written by hand on 2026-12-23, and 'setWidget',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1103,6 +1104,7 @@ class QFormLayout(QLayout):
     MemoryError
       The system has no room for so many cells: C++ would end the program.
     """
+    self._refuseRoom(widget)
     #  void QFormLayout::setWidget(int row, ItemRole role, QWidget *widget)
     self._cellsFor(
         QFormLayout.rowCount(self), row + 1 - QFormLayout.rowCount(self), 2,

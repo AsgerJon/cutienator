@@ -10,7 +10,8 @@ QWaylandOutput binding of the Qt C++
 #  'setTransform', '__doc__', written by hand on 2026-12-12, and
 #  '_needCreated', 'initialize', 'sendFrameCallbacks' and 'surfaceEnter',
 #  written by hand on 2026-12-23, and '__checked_writes__', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'update', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -973,6 +974,10 @@ class QWaylandOutput(QWaylandObject):
 
     Qt's own words: https://doc.qt.io/qt-6/qwaylandoutput.html#update
     """
+    if QWaylandOutput.window(self) is None:
+      #  There is none, or it has gone, which Qt is not told; by hand on
+      #  2026-12-24 (the ledger's P272).
+      return
     #  void QWaylandOutput::update()
     ritual = 'ritual_ZN14QWaylandOutput6updateEv'
     if self.uglySide.isOurs():

@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylanddrag.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'QWaylandDrag', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
 #if QT_CONFIG(draganddrop)
@@ -263,7 +264,13 @@ QString *ritual_ZN12QWaylandDrag2trEPKcS1_i(
 //  QWaylandDrag::QWaylandDrag(QWaylandSeat *seat)
 extern "C" Q_DECL_EXPORT
 QWaylandDrag *ritual_ZN12QWaylandDragC1EP12QWaylandSeat(QWaylandSeat *seat) {
-  return new CuteQWaylandDrag(seat);
+  auto *made = new CuteQWaylandDrag(seat);
+  //  By hand on 2026-12-24 (the ledger's P272): it goes with its seat, which
+  //  Qt has it ask without a look, a keyboard as it goes too.
+  QObject::connect(seat, &QObject::destroyed, made, [made] {
+    delete made;
+  });
+  return made;
 }
 
 //  QWaylandSurface *QWaylandDrag::icon() const

@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qlineedit.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qlineedit.h, Qt 6.12.0. Changes made here are lost, save
+//  'CuteQLineEdit', 'ritual_own_ZN9QLineEdit10timerEventEP11QTimerEvent',
+//  written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(lineedit)
@@ -718,6 +721,9 @@ public:
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
+    //  By hand on 2026-12-24 (the ledger's P274): no timer has the number 0,
+    //  and Qt takes it for its own that does not run, and drags for ever.
+    if (a0->timerId() <= 0) return;
     QLineEdit::timerEvent(a0);
   }
 #endif  // QT_CONFIG(lineedit)
@@ -2020,6 +2026,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN9QLineEdit10timerEventEP11QTimerEvent(
     QLineEdit *self,
     QTimerEvent *a0) {
+  if (a0 && a0->timerId() <= 0) return;
   self->QLineEdit::timerEvent(a0);
 }
 

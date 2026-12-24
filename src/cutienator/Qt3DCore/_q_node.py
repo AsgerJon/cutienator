@@ -6,7 +6,8 @@ Qt3DCore::QNode binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DCore/qnode.h, Qt 6.12.0. Changes made here are lost, save 'setParent',
 #  written by hand on 2026-12-23, and '__checked_writes__', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'setParent', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -262,7 +263,15 @@ class QNode(QObject):
     parent : Optional[QNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is the root of a scene, which its engine shares; see
+      'QObject._refuseMoving'.
     """
+    self._refuseMoving()
     self._refuseCircle(parent)
     #  void Qt3DCore::QNode::setParent(QNode *parent)
     self.uglySide.call(

@@ -11,7 +11,8 @@ QFileSystemModel binding of the Qt C++
 #  'flags', 'fileInfo', 'filePath', 'isDir', 'size', 'type', 'lastModified',
 #  'permissions', 'mkdir', 'rmdir', 'setData', 'dropMimeData', 'mimeData',
 #  'remove', written by hand on 2026-12-23, and 'iconProvider', written by
-#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-24, and 'setIconProvider', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1496,7 +1497,20 @@ class QFileSystemModel(QAbstractItemModel):
     provider : Optional[QAbstractFileIconProvider]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is the one Qt made for another QFileSystemModel, and goes with that
+      (the ledger's P272).
     """
+    if provider is not None and not provider.uglySide.isOurs() and (
+        provider is not QFileSystemModel.iconProvider(self)):
+      infoSpec = """This %s is one that Qt made for another %s, and goes with
+      that: make one, as 'QFileIconProvider()'."""
+      info = infoSpec % (type(provider).__name__, type(self).__name__)
+      raise ValueError(' '.join(info.split()))
     #  void QFileSystemModel::setIconProvider(QAbstractFileIconProvider
     #      *provider)
     self.uglySide.call(

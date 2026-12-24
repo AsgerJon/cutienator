@@ -7,8 +7,9 @@ Qt3DRender::QRenderSettings binding of the Qt C++
 #  Qt3DRender/qrendersettings.h, Qt 6.12.0. Changes made here are lost, save
 #  'activeFrameGraph', '_frameGraphAt', '__init__', written by hand on
 #  2026-12-24, and 'pickingSettings', written by hand on 2026-12-24, and
-#  'renderCapabilities', written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'renderCapabilities', written by hand on 2026-12-24, and
+#  'setActiveFrameGraph', '_refuseElsewhere', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -273,7 +274,14 @@ class QRenderSettings(Qt3DCore.QComponent):
     activeFrameGraph : Optional[Qt3DRender.QFrameGraphNode]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is in the scene of another window; see '_refuseElsewhere'.
     """
+    self._refuseElsewhere(activeFrameGraph)
     #  void Qt3DRender::QRenderSettings::setActiveFrameGraph(QFrameGraphNode
     #      *activeFrameGraph)
     self.uglySide.call(
@@ -346,6 +354,27 @@ class QRenderSettings(Qt3DCore.QComponent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _refuseElsewhere(
+      self, node: Optional[Qt3DRender.QFrameGraphNode]) -> None:
+    """
+    Refuses a frame graph that another window draws by. One node is in one
+    scene, and the renderer of these settings found none where it looked,
+    which ended the program. Written by hand on 2026-12-24 (the ledger's
+    P272).
+
+    Raises
+    ------
+
+    ValueError
+      It is in another scene than these settings are.
+    """
+    if node is not None and Rituals.callFrom(
+        'Qt3DRender', 'ritual_cute_frame_graph_elsewhere',
+        self._addressOf(self), self._lentAddressOf(node)):
+      infoSpec = """This %s is in the scene of another window, which draws by
+      it: make one for this scene."""
+      raise ValueError(' '.join((infoSpec % type(node).__name__).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

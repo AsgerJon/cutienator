@@ -433,8 +433,10 @@ class Ugly:
       r'\d(?:(?:add|insert|set|replace)(?:Widget|Layout|PermanentWidget)|'
       r'(?:add|insert)(?:Tab|Row|Item|ToolBar|DockWidget)|addSubWindow|'
       r'addChild(?:Widget|Layout)|addScrollBarWidget|addPage|'
-      r'set(?:Central|Menu|Corner|TitleBar|Side|Item|Index|Cell)Widget|'
-      r'set(?:Viewport|MenuBar|StatusBar|Page)|(?:set|add)SourceModel)E')
+      r'set(?:Central|Menu|Corner|TitleBar|Side|Item|Index|Cell|Preview)'
+      r'Widget|'
+      r'set(?:Viewport|MenuBar|StatusBar|Page|TabButton)|'
+      r'(?:set|add)SourceModel)E')
   __placing_rituals__ = dict()  # type: Dict[str, bool]
   #  The parts whose Cute++ classes that are no QObject tell of their end,
   #  the function each was handed for it, and the lock it is handed under;
@@ -2219,14 +2221,22 @@ class Ugly:
     if stays:
       Ugly.releaseGone()
 
-  def _refuseCircle(self, args: Tuple[Any, ...], taken: List[Any]) -> None:
+  def _refuseCircle(
+      self,
+      args: Tuple[Any, ...],
+      taken: List[Any],
+      ritualName: str,
+  ) -> None:
     """
     Looks whether Qt may be handed some objects to put inside of this one: it
     goes around for ever, or ends the program, where this one is inside of
     one of them, or is it, as in 'area.setWidget(window)' with the area in
     the window. The very widget a layout is for Qt refuses itself, with a
     warning. Written by hand on 2026-12-23 (the ledger's P231). So is a model
-    that shows what this one has, as the source of this one (P241).
+    that shows what this one has, as the source of this one (P241). And so is
+    a part that Qt made for its own inside of a widget, as the viewport of a
+    view as the widget of a cell: it has what is put there inside of itself
+    (2026-12-24, P274).
 
     Parameters
     ----------
@@ -2237,6 +2247,9 @@ class Ugly:
     taken : List[Any]
       The Uglies of what was handed over among them, which Qt is not handed
       after all where one is refused.
+
+    ritualName : str
+      The ritual about to be called.
 
     Raises
     ------
@@ -2261,15 +2274,30 @@ class Ugly:
       if type(address) is not int:
         continue
       other = Ugly.__by_address__.get(address, None)
-      if other is None or not isinstance(
-          other._liveSide(), QObject) or not Rituals.callFrom(
-              'QtCore', ritual, address, int(self.getAddress()), *more):
+      if other is None or not isinstance(other._liveSide(), QObject):
         continue
+      if not Rituals.callFrom(
+          'QtCore', ritual, address, int(self.getAddress()), *more):
+        if more != (False,) or 'setViewport' in ritualName or (
+            not Ugly._isInnerPart(other._liveSide(), side)):
+          continue
+        infoSpec = """This %s is a part of the %s that Qt made for its own,
+        and is nothing to put inside of it."""
       for ugly in taken:
         ugly.keepFor()
       info = infoSpec % (
           type(other._liveSide()).__name__, type(side).__name__)
       raise ValueError(' '.join(info.split()))
+
+  @staticmethod
+  def _isInnerPart(part: Any, whole: Any) -> bool:
+    """Says whether something is a widget Qt made inside of another for its
+    own use, which it tells by names as 'qt_scrollarea_viewport'. Written by
+    hand on 2026-12-24 (the ledger's P274)."""
+    from ..QtCore import QObject
+    if QObject.parent(part) is not whole:
+      return False
+    return str(QObject.objectName(part)).startswith('qt_')
 
   def _settleHanded(
       self,
@@ -2534,7 +2562,7 @@ class Ugly:
       isPlacing = bool(Ugly.__placing_words__.search(ritualName))
       Ugly.__placing_rituals__[ritualName] = isPlacing
     if isPlacing:
-      self._refuseCircle(args, taken or [])
+      self._refuseCircle(args, taken or [], ritualName)
     out = Rituals.callFrom(
         self.__part_name__, ritualName, self.getAddress(), *args)
     if isPlacing and self.__part_name__ == 'QtWidgets':

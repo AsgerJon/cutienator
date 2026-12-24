@@ -15,8 +15,9 @@ QQuickItem binding of the Qt C++
 #  'UpdatePaintNodeData._cuteEndCall', written by hand on 2026-12-22, and
 #  'UpdatePaintNodeData.__init__', written by hand on 2026-12-22, and
 #  'grabTouchPoints', written by hand on 2026-12-23, and 'deleteLater',
-#  written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-24, and 'textureProvider',
+#  'setContainmentMask', '_refuseContent', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2575,6 +2576,9 @@ class QQuickItem(QObject, QQmlParserStatus):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    window = QQuickItem.window(self)
+    if window is not None and window._hasLostControl():
+      return None
     #  QSGTextureProvider *QQuickItem::textureProvider() const
     ritual = 'ritual_ZNK10QQuickItem15textureProviderEv'
     if self.uglySide.isOurs():
@@ -3257,7 +3261,22 @@ class QQuickItem(QObject, QQmlParserStatus):
     mask : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      The mask has this item as its own mask, or one of those behind it has:
+      each would ask the next one for ever (the ledger's P274).
     """
+    other = mask
+    while isinstance(other, QQuickItem) and other is not self:
+      other = QQuickItem.containmentMask(other)
+      if other is self:
+        infoSpec = """This %s is a mask of that %s already, and each would
+        ask the other for ever."""
+        info = infoSpec % (type(self).__name__, type(mask).__name__)
+        raise ValueError(' '.join(info.split()))
     #  void QQuickItem::setContainmentMask(QObject *mask)
     self.uglySide.call(
         'ritual_ZN10QQuickItem18setContainmentMaskEP7QObject',
@@ -3338,6 +3357,35 @@ class QQuickItem(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseContent(item: Any) -> None:
+    """
+    Refuses what a QQuickView or a QQuickWidget cannot show by 'setContent'.
+    Qt shows a QQuickItem alone, and removes anything else it is handed, be
+    it the view itself; and the 'contentItem' of a window is what the window
+    has its items in. Written by hand on 2026-12-24 (the ledger's P274).
+
+    Raises
+    ------
+
+    TypeException
+      It is no QQuickItem. A TypeError.
+
+    ValueError
+      It is the 'contentItem' of a window.
+    """
+    if item is None:
+      return
+    if not isinstance(item, QQuickItem):
+      raise TypeException('item', item, QQuickItem)
+    from . import QQuickWindow
+    window = QQuickItem.window(item)
+    if window is not None and QQuickWindow.contentItem(window) is item:
+      infoSpec = """This %s is what a %s has its items in, and cannot be one
+      of them."""
+      info = infoSpec % (type(item).__name__, type(window).__name__)
+      raise ValueError(' '.join(info.split()))
 
   def _startStanding(self) -> None:
     """

@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
 
 class TestWebRequestsAndProfiles(BaseTest):
-  """The ledger's P267, P269 and P270."""
+  """The ledger's P267, P269, P270 and a part of P272."""
 
   @classmethod
   def setUpClass(cls) -> None:
@@ -211,6 +211,37 @@ class TestWebRequestsAndProfiles(BaseTest):
     self._refused(page.title)
     self.assertIsNot(view.page(), page)
     self._loads(view.page(), 'two')
+
+  def test_the_profile_of_a_view(self) -> None:
+    """One a view was made with stays while its page is there (P272)."""
+    from cutienator.QtWebEngineCore import QWebEngineProfile
+    from cutienator.QtWebEngineWidgets import QWebEngineView
+    profile, gone = QWebEngineProfile(), []
+    profile.destroyed.connect(lambda *_: gone.append(True))
+    view = QWebEngineView(profile)
+    self._remove(profile)
+    self.assertFalse(self._wait(lambda: gone, 0.3))
+    self.assertIs(view.page().profile(), profile)
+    self._loads(view.page(), 'one')
+    view.back()
+    self._remove(view)
+    self.assertTrue(self._wait(lambda: gone, 5))
+
+  def test_a_channel_that_goes(self) -> None:
+    """The page has none then, and takes another one (P272)."""
+    from cutienator.QtCore import QObject
+    from cutienator.QtWebChannel import QWebChannel
+    from cutienator.QtWebEngineCore import QWebEnginePage
+    page = QWebEnginePage()
+    self._loads(page, 'one')
+    for withParent in (False, True):
+      channel, room = QWebChannel(), QObject()
+      page.setWebChannel(channel)
+      if withParent:
+        channel.setParent(room)
+      self._remove(room if withParent else channel)
+      self.assertIsNone(page.webChannel())
+      self._loads(page, 'two')
 
   def test_the_common_profile(self) -> None:
     """That of pages made with none named is Qt's, and stays."""

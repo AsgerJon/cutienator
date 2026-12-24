@@ -7,7 +7,8 @@ QGraphicsWidget binding of the Qt C++
 #  QtWidgets/qgraphicswidget.h, Qt 6.12.0. Changes made here are lost, save
 #  'ItemType', written by hand on 2026-12-13, and 'setTabOrder', written by
 #  hand on 2026-12-16, and 'sizeHint', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'setLayout', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -900,7 +901,20 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     layout : Optional[QGraphicsLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another QGraphicsWidget has the layout: Qt says so, and keeps it for
+      both all the same, and both remove it (the ledger's P272).
     """
+    if layout is not None:
+      holder = QGraphicsLayoutItem.parentLayoutItem(layout)
+      if holder is not None and holder is not self:
+        infoSpec = """A %s has this %s already: a layout belongs to one."""
+        info = infoSpec % (type(holder).__name__, type(layout).__name__)
+        raise ValueError(' '.join(info.split()))
     #  void QGraphicsWidget::setLayout(QGraphicsLayout *layout)
     self.uglySide.call(
         'ritual_ZN15QGraphicsWidget9setLayoutEP15QGraphicsLayout',

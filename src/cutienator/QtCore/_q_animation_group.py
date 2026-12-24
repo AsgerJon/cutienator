@@ -4,7 +4,9 @@ QAnimationGroup binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qanimationgroup.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qanimationgroup.h, Qt 6.12.0. Changes made here are lost, save
+#  'addAnimation', 'insertAnimation', written by hand on 2026-12-24, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -312,8 +314,15 @@ class QAnimationGroup(QAbstractAnimation):
 
     animation : QAbstractAnimation
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      The group is the animation, or is inside of it.
     """
     #  void QAnimationGroup::addAnimation(QAbstractAnimation *animation)
+    QObject._refuseCircle(animation, self)
     self.uglySide.call(
         'ritual_ZN15QAnimationGroup12addAnimationEP18QAbstractAnimation',
         self._addressOf(animation),
@@ -340,9 +349,16 @@ class QAnimationGroup(QAbstractAnimation):
 
     animation : QAbstractAnimation
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      The group is the animation, or is inside of it.
     """
     #  void QAnimationGroup::insertAnimation(int index, QAbstractAnimation
     #      *animation)
+    QObject._refuseCircle(animation, self)
     self.uglySide.call(
         'ritual_ZN15QAnimationGroup15insertAnimationEiP18QAbstractAnimation',
         index, self._addressOf(animation),

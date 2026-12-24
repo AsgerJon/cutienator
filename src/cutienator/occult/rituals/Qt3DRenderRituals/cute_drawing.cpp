@@ -8,6 +8,7 @@
 //  frame. So does a branch of it that draws and names no surface, as one that
 //  draws into a texture: Qt makes a swap chain for it all the same.
 #include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
 #include <QtCore/qobject.h>
 #include <QtCore/qpointer.h>
 #include <QtGui/qoffscreensurface.h>
@@ -22,6 +23,8 @@
 #include <Qt3DRender/qrendersettings.h>
 #include <Qt3DRender/qrendersurfaceselector.h>
 #include <Qt3DCore/private/qnode_p.h>
+#include <memory>
+#include <utility>
 
 static bool cuteHasOpenGL() {
 #if QT_CONFIG(opengl)
@@ -140,9 +143,52 @@ static void cuteBringIntoScene(void *address) {
   const auto *scene = Qt3DCore::QNodePrivate::get(settings)->m_scene;
   if (!node || !scene || Qt3DCore::QNodePrivate::get(node)->m_scene == scene)
     return;
+  if (Qt3DCore::QNodePrivate::get(node)->m_scene) {
+    //  The other scene goes on drawing by it.
+    settings->setActiveFrameGraph(nullptr);
+    return;
+  }
   while (qobject_cast<Qt3DRender::QFrameGraphNode *>(node->parentNode()))
     node = node->parentNode();
   node->setParent(settings);
+}
+
+//  The way from the frame graph some settings draw by to the top of the
+//  scene. By hand on 2026-12-24 (the ledger's P272): where the frame graph,
+//  or a node it hangs on, is given another parent, as by 'setParent(None)',
+//  it may have left the scene, and the settings hold it from then on.
+struct CuteWayUp {
+  Qt3DRender::QRenderSettings *settings;
+  QList<QMetaObject::Connection> links;
+  bool moving = false;
+};
+
+static void cuteWatchWayUp(const std::shared_ptr<CuteWayUp> &way) {
+  for (const auto &link : std::as_const(way->links))
+    QObject::disconnect(link);
+  way->links.clear();
+  Qt3DCore::QNode *node = way->settings->activeFrameGraph();
+  for (; node; node = node->parentNode())
+    way->links.append(QObject::connect(
+        node, &Qt3DCore::QNode::parentChanged, way->settings, [way] {
+          if (way->moving) return;
+          way->moving = true;
+          cuteBringIntoScene(way->settings);
+          way->moving = false;
+          cuteWatchWayUp(way);
+        }));
+}
+
+//  Whether a frame graph is in another scene than the settings are in, that
+//  of another window: one node is in one scene alone. By hand on 2026-12-24
+//  (the ledger's P272).
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_frame_graph_elsewhere(
+    Qt3DRender::QRenderSettings *settings,
+    Qt3DRender::QFrameGraphNode *node) {
+  const auto *here = Qt3DCore::QNodePrivate::get(settings)->m_scene;
+  const auto *there = Qt3DCore::QNodePrivate::get(node)->m_scene;
+  return here && there && here != there;
 }
 
 //  Where that is, for the window, which asks for it as it is shown first.
@@ -157,11 +203,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_frame_graph_always(
     Qt3DRender::QRenderSettings *settings, QWindow *window) {
   QPointer<CuteDrawsNothing> nothing;
-  const auto fill = [settings, window, nothing](
+  const auto way = std::make_shared<CuteWayUp>(CuteWayUp{settings, {}});
+  const auto fill = [settings, window, nothing, way](
       Qt3DRender::QFrameGraphNode *node) mutable {
     if (node) {
       cutePutUnderSurface(node, window);
       cuteBringIntoScene(settings);
+      cuteWatchWayUp(way);
       return;
     }
     if (!nothing) nothing = new CuteDrawsNothing(settings);
@@ -170,12 +218,30 @@ void ritual_cute_frame_graph_always(
   QObject::connect(
       settings, &Qt3DRender::QRenderSettings::activeFrameGraphChanged,
       settings, fill);
+  //  Qt 3D reads the settings of a scene from every QRenderSettings in it
+  //  into one place. One that goes, or is taken out of the scene, left its
+  //  frame graph there, which went with it: those that stay are read once
+  //  more. By hand on 2026-12-24 (the ledger's P272).
+  const auto holder = std::make_shared<QPointer<Qt3DCore::QNode>>(
+      settings->parentNode());
+  const auto leave = [settings, holder] {
+    Qt3DCore::QNode *top = *holder;
+    *holder = settings->parentNode();
+    if (!top) return;
+    while (top->parentNode()) top = top->parentNode();
+    for (auto *other : top->findChildren<Qt3DRender::QRenderSettings *>())
+      if (other != settings) Qt3DCore::QNodePrivate::get(other)->update();
+  };
+  QObject::connect(
+      settings, &Qt3DCore::QNode::parentChanged, settings, leave);
+  QObject::connect(settings, &Qt3DCore::QNode::nodeDestroyed, leave);
   if (!settings->activeFrameGraph()) {
     auto *first = new CuteDrawsNothing(settings);
     settings->setActiveFrameGraph(first);
   } else {
     cutePutUnderSurface(settings->activeFrameGraph(), window);
   }
+  cuteWatchWayUp(way);
 }
 
 //  What a program is told the frame graph is: none where it is that one.

@@ -2,7 +2,8 @@
 //  QtWidgets/qmenu.h, Qt 6.12.0. Changes made here are lost, save the
 //  rituals 'ritual_cute_menu_platform_menu' and
 //  'ritual_cute_menu_set_platform_menu', added by hand on 2026-12-15 and
-//  kept by hand; see bin/dev_tooling/by_hand.txt.
+//  kept by hand; see bin/dev_tooling/by_hand.txt. Edited by hand on
+//  2026-12-24 (the ledger's P272): 'cuteOpensAsWindow', 'QMenu'.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
@@ -1092,10 +1093,23 @@ QString *ritual_ZN5QMenu2trEPKcS1_i(const char *s, const char *c, int n) {
   return new QString(QMenu::tr(s, c, n));
 }
 
+//  By hand on 2026-12-24 (the ledger's P274): a menu that was made a plain
+//  part of another widget, by 'setParent' or by a layout, is a window again
+//  as it is opened, by the program or by a button. Qt asks its window
+//  without a look whether it is one.
+static QMenu *cuteOpensAsWindow(QMenu *menu) {
+  QObject::connect(menu, &QMenu::aboutToShow, menu, [menu] {
+    if (!menu->isWindow())
+      menu->setParent(
+          menu->parentWidget(), menu->windowFlags() | Qt::Popup);
+  });
+  return menu;
+}
+
 //  QMenu::QMenu(QWidget *parent)
 extern "C" Q_DECL_EXPORT
 QMenu *ritual_ZN5QMenuC1EP7QWidget(QWidget *parent) {
-  return new CuteQMenu(parent);
+  return cuteOpensAsWindow(new CuteQMenu(parent));
 }
 
 //  QMenu::QMenu(const QString &title, QWidget *parent)
@@ -1103,7 +1117,7 @@ extern "C" Q_DECL_EXPORT
 QMenu *ritual_ZN5QMenuC1ERK7QStringP7QWidget(
     const QString *title,
     QWidget *parent) {
-  return new CuteQMenu(*title, parent);
+  return cuteOpensAsWindow(new CuteQMenu(*title, parent));
 }
 
 //  QMenu::~QMenu()

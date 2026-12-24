@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qnetworkaccessmanager.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qnetworkaccessmanager.h, Qt 6.12.0. Changes made here are lost,
+//  save 'setCookieJar', written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtNetwork/qnetworkaccessmanager.h>
 #include <QtCore/qstring.h>
 #include <QtNetwork/qnetworkproxy.h>
@@ -404,7 +406,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QNetworkAccessManager12setCookieJarEP17QNetworkCookieJar(
     QNetworkAccessManager *self,
     QNetworkCookieJar *cookieJar) {
+  //  By hand on 2026-12-24 (the ledger's P272): Qt keeps the bare address of
+  //  a jar, which managers may share. Where it goes each gets an empty one.
+  QNetworkCookieJar *before = self->cookieJar();
+  if (before == cookieJar)
+    return;
+  if (before)
+    QObject::disconnect(before, &QObject::destroyed, self, nullptr);
   self->setCookieJar(cookieJar);
+  if (cookieJar)
+    QObject::connect(cookieJar, &QObject::destroyed, self, [self, cookieJar] {
+      if (self->cookieJar() != cookieJar)
+        return;
+      cookieJar->setParent(nullptr);  // or Qt removes it once more
+      self->setCookieJar(new QNetworkCookieJar(self));
+    });
 }
 
 //  void QNetworkAccessManager::setStrictTransportSecurityEnabled(bool

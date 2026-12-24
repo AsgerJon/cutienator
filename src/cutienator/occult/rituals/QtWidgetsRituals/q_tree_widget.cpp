@@ -1,8 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qtreewidget.h, Qt 6.12.0. Changes made here are lost, save
 //  'CuteAtARow', written by hand on 2026-12-23, and the look at some
-//  properties ('cuteChecked'), written by hand on 2026-12-23, and kept by
-//  hand; see bin/dev_tooling/by_hand.txt.
+//  properties ('cuteChecked'), written by hand on 2026-12-23, and
+//  'cuteSetCellWidget', 'setItemWidget', written by hand on 2026-12-24, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(treewidget)
@@ -2712,6 +2713,11 @@ QWidget *ritual_ZNK11QTreeWidget10itemWidgetEP15QTreeWidgetItemi(
   return self->itemWidget(item, column);
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): what Qt writes in its header,
+//  and the widget tells the view of its end; see q_abstract_item_view.cpp.
+void cuteSetCellWidget(
+    QAbstractItemView *self, const QModelIndex &index, QWidget *widget);
+
 //  void QTreeWidget::setItemWidget(QTreeWidgetItem *item, int column,
 //      QWidget *widget)
 extern "C" Q_DECL_EXPORT
@@ -2720,7 +2726,7 @@ void ritual_ZN11QTreeWidget13setItemWidgetEP15QTreeWidgetItemiP7QWidget(
     QTreeWidgetItem *item,
     int column,
     QWidget *widget) {
-  self->setItemWidget(item, column, widget);
+  cuteSetCellWidget(self, self->indexFromItem(item, column), widget);
 }
 
 //  void QTreeWidget::removeItemWidget(QTreeWidgetItem *item, int column)

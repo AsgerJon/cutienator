@@ -10,7 +10,9 @@ QTableWidget binding of the Qt C++
 #  'takeVerticalHeaderItem', 'setItem', 'setHorizontalHeaderItem',
 #  'setVerticalHeaderItem', written by hand on 2026-12-23, and 'setModel',
 #  written by hand on 2026-12-23, and '__checked_writes__', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'setVerticalHeaderItem', 'setHorizontalHeaderItem',
+#  'setItemPrototype', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1040,12 +1042,20 @@ class QTableWidget(QTableView):
     item : Optional[QTableWidgetItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has the item already; see '_refuseTaken'.
     """
     #  void QTableWidget::setVerticalHeaderItem(int row, QTableWidgetItem
     #      *item)
     if not 0 <= row < QTableWidget.rowCount(self):
       #  As for 'setItem' (2026-12-23, the ledger's P225).
       return
+    self._refuseTaken(
+        item, QTableWidget.verticalHeaderItem(self, row))
     self.uglySide.call(
         'ritual_ZN12QTableWidget21setVerticalHeaderItemEiP16QTableWidgetIte'
         'm',
@@ -1075,12 +1085,20 @@ class QTableWidget(QTableView):
     item : Optional[QTableWidgetItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has the item already; see '_refuseTaken'.
     """
     #  void QTableWidget::setHorizontalHeaderItem(int column,
     #      QTableWidgetItem *item)
     if not 0 <= column < QTableWidget.columnCount(self):
       #  As for 'setItem' (2026-12-23, the ledger's P225).
       return
+    self._refuseTaken(
+        item, QTableWidget.horizontalHeaderItem(self, column))
     self.uglySide.call(
         'ritual_ZN12QTableWidget23setHorizontalHeaderItemEiP16QTableWidgetI'
         'tem',
@@ -1339,7 +1357,14 @@ class QTableWidget(QTableView):
     item : Optional[QTableWidgetItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has the item already; see '_refuseTaken'.
     """
+    self._refuseTaken(item, QTableWidget.itemPrototype(self))
     #  void QTableWidget::setItemPrototype(const QTableWidgetItem *item)
     self.uglySide.call(
         'ritual_ZN12QTableWidget16setItemPrototypeEPK16QTableWidgetItem',

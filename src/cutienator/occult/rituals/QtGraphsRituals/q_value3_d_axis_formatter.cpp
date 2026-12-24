@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGraphs/qvalue3daxisformatter.h, Qt 6.12.0. Changes made here are lost.
+//  QtGraphs/qvalue3daxisformatter.h, Qt 6.12.0. Changes made here are lost,
+//  save 'CuteNoAxis', 'setAxis', 'axis', written by hand on 2026-12-24, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
 #include <QtGraphs/QtGraphs>
@@ -416,12 +418,27 @@ bool ritual_ZNK21QValue3DAxisFormatter9allowZeroEv(
   return self->allowZero();
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): a formatter whose axis goes
+//  has one that is shown nowhere, as Qt has no way to say none, and tells
+//  the program of none. It asked the one that was no more.
+class CuteNoAxis : public QValue3DAxis {
+public:
+  using QValue3DAxis::QValue3DAxis;
+};
+
 //  void QValue3DAxisFormatter::setAxis(QValue3DAxis *axis)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN21QValue3DAxisFormatter7setAxisEP12QValue3DAxis(
     QValue3DAxisFormatter *self,
     QValue3DAxis *axis) {
   self->setAxis(axis);
+  const void *kept = self->axis();
+  QObject::connect(axis, &QObject::destroyed, self, [self, kept] {
+    auto *formatter = qobject_cast<QValue3DAxisFormatter *>(
+        static_cast<QObject *>(self));
+    if (formatter && formatter->axis() == kept)
+      formatter->setAxis(new CuteNoAxis(formatter));
+  });
 }
 
 //  QValue3DAxisFormatter *QValue3DAxisFormatter::createNewInstance() const
@@ -484,7 +501,9 @@ void ritual_ZN21QValue3DAxisFormatter9markDirtyEb(
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK21QValue3DAxisFormatter4axisEv(
     const QValue3DAxisFormatter *self) {
-  return self->axis();
+  auto *axis = self->axis();
+  return axis && axis->parent() == self && dynamic_cast<CuteNoAxis *>(axis)
+      ? nullptr : axis;
 }
 
 //  const QList<float> &QValue3DAxisFormatter::gridPositions() const

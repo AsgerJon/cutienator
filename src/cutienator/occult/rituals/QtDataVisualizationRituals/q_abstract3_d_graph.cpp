@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDataVisualization/qabstract3dgraph.h, Qt 6.12.0. Changes made here are
 //  lost, save the look at some properties ('cuteChecked'), written by hand
-//  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  on 2026-12-23, and 'cuteBeforeRemovalOnce', 'cuteOutFirst', 'cuteHeard',
+//  'addInputHandler', 'setActiveInputHandler', 'activeInputHandler',
+//  'inputHandlers', 'addCustomItem', written by hand on 2026-12-24, and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtDataVisualization/qabstract3dgraph.h>
 #include <QtCore/qstring.h>
@@ -724,6 +727,41 @@ void ritual_ZN16QAbstract3DGraphD1Ev(QAbstract3DGraph *self) {
   delete self;
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): what a graph was given is
+//  taken out of it before it goes; see cute_before_removal.cpp.
+#include <functional>
+void cuteBeforeRemovalOnce(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+static void cuteOutFirst(
+    QAbstract3DGraph *self, QAbstract3DInputHandler *handler) {
+  cuteBeforeRemovalOnce(handler, self, [self, handler] {
+    self->releaseInputHandler(handler);
+    return false;
+  });
+}
+
+static void cuteOutFirst(QAbstract3DGraph *self, QCustom3DItem *item) {
+  cuteBeforeRemovalOnce(item, self, [self, item] {
+    self->releaseCustomItem(item);
+    return false;
+  });
+}
+
+template <typename T>
+static T *cuteHeard(const QAbstract3DGraph *self, T *thing) {
+  cuteOutFirst(const_cast<QAbstract3DGraph *>(self), thing);
+  return thing;
+}
+
+template <typename T>
+static QList<T *> *cuteHeard(
+    const QAbstract3DGraph *self, const QList<T *> &things) {
+  for (T *thing : things)
+    cuteOutFirst(const_cast<QAbstract3DGraph *>(self), thing);
+  return new QList<T *>(things);
+}
+
 //  void QAbstract3DGraph::addInputHandler(QAbstract3DInputHandler
 //      *inputHandler)
 extern "C" Q_DECL_EXPORT
@@ -731,6 +769,7 @@ void ritual_ZN16QAbstract3DGraph15addInputHandlerEP23QAbstract3DInputHandler(
     QAbstract3DGraph *self,
     QAbstract3DInputHandler *inputHandler) {
   self->addInputHandler(inputHandler);
+  cuteOutFirst(self, inputHandler);
 }
 
 //  void QAbstract3DGraph::releaseInputHandler(QAbstract3DInputHandler
@@ -749,20 +788,21 @@ void ritual_ZN16QAbstract3DGraph21setActiveInputHandlerEP23QAbstract3DInputHandl
     QAbstract3DGraph *self,
     QAbstract3DInputHandler *inputHandler) {
   self->setActiveInputHandler(inputHandler);
+  cuteOutFirst(self, inputHandler);
 }
 
 //  QAbstract3DInputHandler *QAbstract3DGraph::activeInputHandler() const
 extern "C" Q_DECL_EXPORT
 QAbstract3DInputHandler *ritual_ZNK16QAbstract3DGraph18activeInputHandlerEv(
     const QAbstract3DGraph *self) {
-  return self->activeInputHandler();
+  return cuteHeard(self, self->activeInputHandler());
 }
 
 //  QList<QAbstract3DInputHandler *> QAbstract3DGraph::inputHandlers() const
 extern "C" Q_DECL_EXPORT
 QList<QAbstract3DInputHandler *> *ritual_ZNK16QAbstract3DGraph13inputHandlersEv(
     const QAbstract3DGraph *self) {
-  return new QList<QAbstract3DInputHandler *>(self->inputHandlers());
+  return cuteHeard(self, self->inputHandlers());
 }
 
 //  void QAbstract3DGraph::addTheme(Q3DTheme *theme)
@@ -867,7 +907,9 @@ extern "C" Q_DECL_EXPORT
 int ritual_ZN16QAbstract3DGraph13addCustomItemEP13QCustom3DItem(
     QAbstract3DGraph *self,
     QCustom3DItem *item) {
-  return self->addCustomItem(item);
+  const int place = self->addCustomItem(item);
+  cuteOutFirst(self, item);
+  return place;
 }
 
 //  void QAbstract3DGraph::removeCustomItems()

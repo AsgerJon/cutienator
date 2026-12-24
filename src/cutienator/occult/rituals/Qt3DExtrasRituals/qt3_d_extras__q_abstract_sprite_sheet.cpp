@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DExtras/qabstractspritesheet.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DExtras/qabstractspritesheet.h, Qt 6.12.0. Changes made here are lost,
+//  save 'setTexture', written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <Qt3DExtras/qabstractspritesheet.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -294,6 +296,12 @@ void ritual_ZN10Qt3DExtras20QAbstractSpriteSheet10setTextureEPN10Qt3DRender16QAb
     Qt3DExtras::QAbstractSpriteSheet *self,
     Qt3DRender::QAbstractTexture *texture) {
   self->setTexture(texture);
+  //  By hand on 2026-12-24 (the ledger's P272): Qt keeps its bare address.
+  if (texture)
+    QObject::connect(texture, &QObject::destroyed, self, [self, texture] {
+      if (self->texture() == texture)
+        self->setTexture(nullptr);
+    });
 }
 
 //  void Qt3DExtras::QAbstractSpriteSheet::setCurrentIndex(int currentIndex)

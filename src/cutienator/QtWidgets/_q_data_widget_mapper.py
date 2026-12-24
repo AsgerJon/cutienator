@@ -5,8 +5,8 @@ QDataWidgetMapper binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qdatawidgetmapper.h, Qt 6.12.0. Changes made here are lost, save
-#  'setRootIndex', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'setRootIndex', written by hand on 2026-12-23, and 'addMapping', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -657,10 +657,9 @@ class QDataWidgetMapper(QObject):
     )
 
   @overload(QWidget, int, QByteArray)
-  @overload(NoneType, int, QByteArray)
   def addMapping(
       self,
-      widget: Optional[QWidget],
+      widget: QWidget,
       section: int,
       propertyName: QByteArray,
   ) -> None:
@@ -673,9 +672,9 @@ class QDataWidgetMapper(QObject):
     Parameters
     ----------
 
-    widget : Optional[QWidget]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    widget : QWidget
+      Passed on as the address of its C++ object. Not None: Qt reads it
+      without a look, which ended the program.
 
     section : int
       Passed on as it is.

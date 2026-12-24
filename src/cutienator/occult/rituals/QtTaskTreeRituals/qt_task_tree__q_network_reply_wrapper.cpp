@@ -1,8 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtTaskTree/qnetworkreplywrappertask.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-25: 'd_func' gives the private class as
-//  QtTaskTree::<Class>Private, as the compiler needs it written.
-//  Kept as it is when the generator runs again.
+//  QtTaskTree/qnetworkreplywrappertask.h, Qt 6.12.0. Edited by hand on
+//  2026-11-25: 'd_func' gives the private class as
+//  QtTaskTree::<Class>Private, as the compiler needs it written. Kept as it
+//  is when the generator runs again. Edited by hand on 2026-12-24 (the
+//  ledger's P272): 'setNetworkAccessManager'.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qttasktreeglobal.h>
 #if QT_CONFIG(network)
@@ -352,6 +353,12 @@ void ritual_ZN10QtTaskTree20QNetworkReplyWrapper23setNetworkAccessManagerEP21QNe
     QtTaskTree::QNetworkReplyWrapper *self,
     QNetworkAccessManager *manager) {
   self->setNetworkAccessManager(manager);
+  //  By hand on 2026-12-24 (the ledger's P272): 'start' asks it, and says
+  //  that there is none where there is none.
+  if (manager)
+    QObject::connect(manager, &QObject::destroyed, self, [self] {
+      self->setNetworkAccessManager(nullptr);
+    });
 }
 
 //  QNetworkReply *QtTaskTree::QNetworkReplyWrapper::reply() const

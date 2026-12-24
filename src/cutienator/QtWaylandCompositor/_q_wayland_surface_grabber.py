@@ -5,7 +5,8 @@ QWaylandSurfaceGrabber binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandsurfacegrabber.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save '__init__', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -267,6 +268,10 @@ class QWaylandSurfaceGrabber(QObject):
         'ritual_ZN22QWaylandSurfaceGrabberC1EP15QWaylandSurfaceP7QObject',
         self._addressOf(surface), self._addressOf(parent),
     ))
+    #  It is of no use once the surface has gone, which Qt reads all the
+    #  same; by hand on 2026-12-24 (the ledger's P272).
+    if surface is not None:
+      self.uglySide.readDevices(surface.uglySide)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

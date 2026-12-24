@@ -5,8 +5,9 @@ QScatter3DSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qscatter3dseries.h, Qt 6.12.0. Changes made here are
-#  lost, save '__checked_writes__', written by hand on 2026-12-23, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save '__checked_writes__', written by hand on 2026-12-23, and
+#  'setDataProxy', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -253,6 +254,10 @@ class QScatter3DSeries(QAbstract3DSeries):
     proxy : QScatterDataProxy
       Passed on as the address of its C++ object.
     """
+    if proxy is not None and proxy is QScatter3DSeries.dataProxy(self):
+      #  Qt removes the one before, and then uses this one; by hand on
+      #  2026-12-24 (the ledger's P274).
+      return
     #  void QScatter3DSeries::setDataProxy(QScatterDataProxy *proxy)
     self.uglySide.call(
         'ritual_ZN16QScatter3DSeries12setDataProxyEP17QScatterDataProxy',

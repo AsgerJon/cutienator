@@ -7,9 +7,11 @@ QCompleter binding of the Qt C++
 #  QtWidgets/qcompleter.h, Qt 6.12.0. Changes made here are lost, save
 #  'setCompletionRole', written by hand on 2026-12-07, and 'setPopup',
 #  written by hand on 2026-12-24, and 'popup', written by hand on 2026-12-24,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'setModel', 'setPopup', 'complete', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -584,7 +586,21 @@ class QCompleter(QObject):
     c : Optional[QAbstractItemModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is the 'completionModel' of this one, or shows what that has, which
+      is itself what the model gives (the ledger's P274).
     """
+    if c is not None and Rituals.callFrom(
+        'QtCore', 'ritual_cute_model_shows', self._lentAddressOf(c),
+        self._lentAddressOf(QCompleter.completionModel(self))):
+      infoSpec = """This %s shows what this %s found in its model, and cannot
+      be that model too."""
+      info = infoSpec % (type(c).__name__, type(self).__name__)
+      raise ValueError(' '.join(info.split()))
     #  void QCompleter::setModel(QAbstractItemModel *c)
     self.uglySide.call(
         'ritual_ZN10QCompleter8setModelEP18QAbstractItemModel',
@@ -642,7 +658,21 @@ class QCompleter(QObject):
     popup : QAbstractItemView
       Passed on as the address of its C++ object. Not None: Qt reads it
       without a look, which ended the program.
+
+    Raises
+    ------
+
+    ValueError
+      Another QCompleter shows it, and removes it as it goes (the ledger's
+      P272).
     """
+    holder = popup.__popup_of__
+    holder = None if holder is None else holder()
+    if holder is not None and holder is not self.uglySide:
+      infoSpec = """Another QCompleter shows this %s, and removes it: make
+      one for each."""
+      raise ValueError(' '.join((infoSpec % type(popup).__name__).split()))
+    popup.__popup_of__ = weakref.ref(self.uglySide)
     #  void QCompleter::setPopup(QAbstractItemView *popup)
     self.uglySide.call(
         'ritual_ZN10QCompleter8setPopupEP17QAbstractItemView',
@@ -964,7 +994,22 @@ class QCompleter(QObject):
     rect : Optional[QRect]
       Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
       May be left out, as in Qt: a new 'QRect()' is then passed on.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has no widget to show a popup at, as none was set, or it has gone:
+      Qt read an address where there was none (the ledger's P272).
     """
+    inside = QCompleter.CompletionMode.InlineCompletion
+    if QCompleter.widget(self) is None and (
+        QCompleter.completionMode(self) != inside):
+      infoSpec = """This %s has no widget at which to show what it found:
+      hand it to one, as by 'QLineEdit.setCompleter', or name one by
+      'setWidget'."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
     #  void QCompleter::complete(const QRect &rect)
     if rect is None:
       from ..QtCore import QRect

@@ -3,7 +3,10 @@
 //  lost, save what the ritual of 'setWidget' does after Qt's own and
 //  'ritual_cute_widget_graph_is_there', written by hand on 2026-12-23, and
 //  the look at some properties ('cuteChecked'), written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-23, and 'cuteBeforeRemovalOnce', 'cuteOutFirst', 'cuteHeard',
+//  'addTheme', 'releaseTheme', 'activeTheme', 'themes', 'addCustomItem',
+//  'setActiveTheme', 'setWidget', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphsWidgets/q3dgraphswidgetitem.h>
 #include <QtCore/qstring.h>
 #include <QtGraphs/QtGraphs>
@@ -26,6 +29,7 @@
 #include <QtCore/QSize>
 #include <QtQuick/qquickitem.h>
 #include <QtQuickWidgets/qquickwidget.h>
+#include <QtQml/qqmlcomponent.h>
 #include <QtCore/private/qobject_p.h>
 #include <QtGraphsWidgets/private/q3dgraphswidgetitem_p.h>
 
@@ -306,12 +310,52 @@ QString *ritual_ZN19Q3DGraphsWidgetItem2trEPKcS1_i(
   return new QString(Q3DGraphsWidgetItem::tr(s, c, n));
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): an item or a theme is taken
+//  out of the graph before it goes, be it one the program made or one of the
+//  graph's own, which makes another in its place then; see
+//  cute_before_removal.cpp.
+#include <functional>
+void cuteBeforeRemovalOnce(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+static void cuteOutFirst(Q3DGraphsWidgetItem *self, QCustom3DItem *item) {
+  cuteBeforeRemovalOnce(item, self, [self, item] {
+    self->releaseCustomItem(item);
+    return false;
+  });
+}
+
+//  A graph with no theme ends the program too: it gets a new one.
+static void cuteOutFirst(Q3DGraphsWidgetItem *self, QGraphsTheme *theme) {
+  cuteBeforeRemovalOnce(theme, self, [self, theme] {
+    if (self->activeTheme() == theme)
+      self->setActiveTheme(new QGraphsTheme(self));
+    self->releaseTheme(theme);
+    return false;
+  });
+}
+
+template <typename T>
+static T *cuteHeard(const Q3DGraphsWidgetItem *self, T *thing) {
+  cuteOutFirst(const_cast<Q3DGraphsWidgetItem *>(self), thing);
+  return thing;
+}
+
+template <typename T>
+static QList<T *> *cuteHeard(
+    const Q3DGraphsWidgetItem *self, const QList<T *> &things) {
+  for (T *thing : things)
+    cuteOutFirst(const_cast<Q3DGraphsWidgetItem *>(self), thing);
+  return new QList<T *>(things);
+}
+
 //  void Q3DGraphsWidgetItem::addTheme(QGraphsTheme *theme)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN19Q3DGraphsWidgetItem8addThemeEP12QGraphsTheme(
     Q3DGraphsWidgetItem *self,
     QGraphsTheme *theme) {
   self->addTheme(theme);
+  cuteOutFirst(self, theme);
 }
 
 //  void Q3DGraphsWidgetItem::releaseTheme(QGraphsTheme *theme)
@@ -319,6 +363,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19Q3DGraphsWidgetItem12releaseThemeEP12QGraphsTheme(
     Q3DGraphsWidgetItem *self,
     QGraphsTheme *theme) {
+  //  By hand on 2026-12-24 (the ledger's P272): never without a theme.
+  if (theme && self->activeTheme() == theme)
+    self->setActiveTheme(new QGraphsTheme(self));
   self->releaseTheme(theme);
 }
 
@@ -326,14 +373,14 @@ void ritual_ZN19Q3DGraphsWidgetItem12releaseThemeEP12QGraphsTheme(
 extern "C" Q_DECL_EXPORT
 QGraphsTheme *ritual_ZNK19Q3DGraphsWidgetItem11activeThemeEv(
     const Q3DGraphsWidgetItem *self) {
-  return self->activeTheme();
+  return cuteHeard(self, self->activeTheme());
 }
 
 //  QList<QGraphsTheme *> Q3DGraphsWidgetItem::themes() const
 extern "C" Q_DECL_EXPORT
 QList<QGraphsTheme *> *ritual_ZNK19Q3DGraphsWidgetItem6themesEv(
     const Q3DGraphsWidgetItem *self) {
-  return new QList<QGraphsTheme *>(self->themes());
+  return cuteHeard(self, self->themes());
 }
 
 //  QtGraphs3D::TransparencyTechnique
@@ -484,7 +531,9 @@ extern "C" Q_DECL_EXPORT
 qsizetype ritual_ZN19Q3DGraphsWidgetItem13addCustomItemEP13QCustom3DItem(
     Q3DGraphsWidgetItem *self,
     QCustom3DItem *item) {
-  return self->addCustomItem(item);
+  const auto place = self->addCustomItem(item);
+  cuteOutFirst(self, item);
+  return place;
 }
 
 //  void Q3DGraphsWidgetItem::removeCustomItems()
@@ -776,6 +825,7 @@ void ritual_ZN19Q3DGraphsWidgetItem14setActiveThemeEP12QGraphsTheme(
     Q3DGraphsWidgetItem *self,
     QGraphsTheme *activeTheme) {
   self->setActiveTheme(activeTheme);
+  cuteOutFirst(self, activeTheme);
 }
 
 //  void Q3DGraphsWidgetItem::setTransparencyTechnique(QtGraphs3D::Transparen
@@ -1173,6 +1223,16 @@ void ritual_ZN19Q3DGraphsWidgetItem9setWidgetEP12QQuickWidget(
     Q3DGraphsWidgetItem *self,
     QQuickWidget *widget) {
   self->setWidget(widget);
+  //  By hand on 2026-12-24 (the ledger's P272): the QQmlComponent that Qt
+  //  made the graph with goes with this item, and the widget keeps its bare
+  //  address and asks it for its errors. It has no component from then on.
+  if (!widget) return;
+  const auto *component =
+      self->findChild<QQmlComponent *>(Qt::FindDirectChildrenOnly);
+  if (component)
+    QObject::connect(component, &QObject::destroyed, widget, [widget] {
+      widget->setContent(widget->source(), nullptr, widget->rootObject());
+    });
   //  The graph is of the item, and of the QQuickWidget as well, which
   //  removes what it shows as it goes, or as it shows something else: Qt
   //  went on using it, and removed it again with the item (P247).

@@ -5,6 +5,7 @@
     "lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_cute_note_page_of_view": ["nothing", "address", "bool"],
     "ritual_ZNK14QWebEnginePage10metaObjectEv": ["address", "address"],
     "ritual_ZN14QWebEnginePage11qt_metacastEPKc": [
       "address", "address", "chars"

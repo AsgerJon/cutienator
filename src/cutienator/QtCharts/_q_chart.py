@@ -7,8 +7,9 @@ QChart binding of the Qt C++
 #  QtCharts/qchart.h, Qt 6.12.0. Changes made here are lost, save '__init__',
 #  written by hand on 2026-12-23, and 'setLayout', written by hand on
 #  2026-12-23, and 'addAxis', written by hand on 2026-12-23, and '__init__',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and 'setAxisX', 'setAxisY',
+#  '_refuseShared', 'addSeries', 'addAxis', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +19,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QList, QObject
 from ..QtWidgets import QGraphicsItem, QGraphicsWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -733,6 +734,7 @@ class QChart(QGraphicsWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
+    self._refuseShared(axis, series)
     #  void QChart::setAxisX(QAbstractAxis *axis, QAbstractSeries *series)
     self.uglySide.call(
         'ritual_ZN6QChart8setAxisXEP13QAbstractAxisP15QAbstractSeries',
@@ -763,6 +765,7 @@ class QChart(QGraphicsWidget):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
+    self._refuseShared(axis, series)
     #  void QChart::setAxisY(QAbstractAxis *axis, QAbstractSeries *series)
     self.uglySide.call(
         'ritual_ZN6QChart8setAxisYEP13QAbstractAxisP15QAbstractSeries',
@@ -1215,6 +1218,38 @@ class QChart(QGraphicsWidget):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _refuseShared(
+      self,
+      axis: Optional[QAbstractAxis],
+      series: Optional[QAbstractSeries] = None,
+  ) -> None:
+    """
+    Refuses an axis or a series that another chart has: Qt took it for both,
+    and the first went on drawing it after its end. Written by hand on
+    2026-12-24 (the ledger's P272).
+
+    Raises
+    ------
+
+    ValueError
+      Another chart has it.
+    """
+    infoSpec = """Another QChart has this %s: take it out of that one first,
+    by '%s'."""
+    if series is not None:
+      from . import QAbstractSeries as Series
+      chart = Series.chart(series)
+      if chart is not None and chart is not self:
+        info = infoSpec % (type(series).__name__, 'removeSeries')
+        raise ValueError(' '.join(info.split()))
+    holder = None if axis is None else QObject.parent(axis)
+    if holder is None or (
+        QObject.metaObject(holder).className() != 'ChartDataSet'):
+      return
+    if not any(each is axis for each in QChart.axes(self)):
+      info = infoSpec % (type(axis).__name__, 'removeAxis')
+      raise ValueError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1244,6 +1279,7 @@ class QChart(QGraphicsWidget):
     series : QAbstractSeries
       Passed on as the address of its C++ object.
     """
+    self._refuseShared(None, series)
     #  void QChart::addSeries(QAbstractSeries *series)
     self.uglySide.call(
         'ritual_ZN6QChart9addSeriesEP15QAbstractSeries',
@@ -1309,6 +1345,7 @@ class QChart(QGraphicsWidget):
       It is none of the four, or more than one: Qt makes an axis that lies in
       no direction then, and reads through nothing.
     """
+    self._refuseShared(axis)
     #  void QChart::addAxis(QAbstractAxis *axis, Qt::Alignment alignment)
     #  By hand on 2026-12-23 (the ledger's P247): a look at the side. Qt
     #  itself only says so where there is none at all.

@@ -5,8 +5,8 @@ QQuickWidget binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuickWidgets/qquickwidget.h, Qt 6.12.0. Changes made here are lost, save
-#  'quickWindow', written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'quickWindow', written by hand on 2026-12-24, and 'setContent', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -558,9 +558,18 @@ class QQuickWidget(QWidget):
     item : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is no item a view can show; see 'QQuickItem._refuseContent'. One
+      that is no QQuickItem raises TypeError.
     """
     #  void QQuickWidget::setContent(const QUrl &url, QQmlComponent
     #      *component, QObject *item)
+    from ..QtQuick import QQuickItem
+    QQuickItem._refuseContent(item)
     self.uglySide.call(
         'ritual_ZN12QQuickWidget10setContentERK4QUrlP13QQmlComponentP7QObje'
         'ct',

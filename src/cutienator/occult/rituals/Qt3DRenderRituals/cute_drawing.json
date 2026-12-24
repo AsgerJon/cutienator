@@ -9,6 +9,7 @@
     "ritual_cute_3d_format_fits": ["bool", "int", "bool"],
     "ritual_cute_frame_graph_always": ["nothing", "address", "address"],
     "ritual_cute_frame_graph_bringer": ["address"],
+    "ritual_cute_frame_graph_elsewhere": ["bool", "address", "address"],
     "ritual_cute_frame_graph_told": ["address", "address"]
   }
 }

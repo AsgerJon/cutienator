@@ -3,7 +3,8 @@
 //  added by hand, rituals for functions the generator leaves out: 6. Kept as
 //  it is when the generator runs again. Also added by hand on 2026-12-22, at
 //  the end: 'setUniformValueArray' of a list of each matrix from QMatrix2x2
-//  to QMatrix4x3, 16.
+//  to QMatrix4x3, 16. Edited by hand on 2026-12-24 (the ledger's P272):
+//  'addShader'.
 #include <QtOpenGL/qopenglshaderprogram.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -302,7 +303,15 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN20QOpenGLShaderProgram9addShaderEP13QOpenGLShader(
     QOpenGLShaderProgram *self,
     QOpenGLShader *shader) {
-  return self->addShader(shader);
+  const bool added = self->addShader(shader);
+  //  By hand on 2026-12-24 (the ledger's P272): Qt means to take it out as
+  //  it goes, and asks of what class it is, which is no shader any more by
+  //  then.
+  if (added && shader)
+    QObject::connect(shader, &QObject::destroyed, self, [self, shader] {
+      self->removeShader(shader);
+    });
+  return added;
 }
 
 //  void QOpenGLShaderProgram::removeShader(QOpenGLShader *shader)

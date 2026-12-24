@@ -5,7 +5,8 @@ QAbstractBarSeries binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCharts/qabstractbarseries.h, Qt 6.12.0. Changes made here are lost, save
-#  'insert', written by hand on 2026-12-18 and kept by hand; see
+#  'insert', written by hand on 2026-12-18, and '_refuseShared', 'append',
+#  'insert', written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
 from . import QAbstractSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -453,6 +454,34 @@ class QAbstractBarSeries(QAbstractSeries):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _refuseShared(self, *sets) -> None:
+    """
+    Refuses a set of bars that another series has: Qt takes it for both, and
+    the one goes on drawing it after the other has removed it. Written by
+    hand on 2026-12-24 (the ledger's P272).
+
+    Parameters
+    ----------
+
+    sets : Optional[QBarSet]
+      Those about to be handed over; None is let through.
+
+    Raises
+    ------
+
+    ValueError
+      Another series has one.
+    """
+    for each in sets:
+      holder = None if each is None else QObject.parent(each)
+      if holder is self or not isinstance(holder, QAbstractBarSeries):
+        continue
+      if any(held is each for held in QAbstractBarSeries.barSets(holder)):
+        infoSpec = """Another %s has this QBarSet: take it out of that one
+        first, by 'take'."""
+        info = infoSpec % type(holder).__name__
+        raise ValueError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,8 +512,15 @@ class QAbstractBarSeries(QAbstractSeries):
     set : Optional[QBarSet]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another series has it; see '_refuseShared'.
     """
     #  bool QAbstractBarSeries::append(QBarSet *set)
+    self._refuseShared(set)
     return self.uglySide.call(
         'ritual_ZN18QAbstractBarSeries6appendEP7QBarSet',
         self._addressOf(set),
@@ -505,8 +541,15 @@ class QAbstractBarSeries(QAbstractSeries):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      Another series has one; see '_refuseShared'.
     """
     #  bool QAbstractBarSeries::append(const QList<QBarSet *> &sets)
+    self._refuseShared(*sets)
     return self.uglySide.call(
         'ritual_ZN18QAbstractBarSeries6appendERK5QListIP7QBarSetE',
         self._valueOf(sets),
@@ -574,11 +617,15 @@ class QAbstractBarSeries(QAbstractSeries):
     Raises
     ------
 
+    ValueError
+      Another series has it; see '_refuseShared'.
+
     IndexError
       The place is below 0 or past the last set of bars, where C++ moves
       memory that is not its own.
     """
     #  bool QAbstractBarSeries::insert(int index, QBarSet *set)
+    self._refuseShared(set)
     self._checkPart(index, 0, QAbstractBarSeries.count(self))
     return self.uglySide.call(
         'ritual_ZN18QAbstractBarSeries6insertEiP7QBarSet',

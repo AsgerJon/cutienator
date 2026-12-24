@@ -8,7 +8,10 @@ QAbstract3DGraph binding of the Qt C++
 #  lost, save '__ugly_class__', written by hand on 2026-12-23, and
 #  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-23,
 #  and 'scene', 'activeTheme', 'setActiveTheme', 'releaseTheme', written by
-#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-24, and 'selectedAxis', 'setActiveInputHandler',
+#  'setActiveTheme', '_ownAxes', '_refuseTwoPlaces', '_refuseShared',
+#  '_refuseCircle', 'addInputHandler', 'addTheme', 'addCustomItem', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,11 +21,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import GraphUgly, Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
 from ..QtGui import QOpenGLFunctions, QWindow
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, List, Optional
 
   from ..QtCore import QEvent, QLocale, QMetaObject, QSize
   from ..QtGui import QExposeEvent, QImage, QMouseEvent, QResizeEvent
@@ -540,6 +543,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
       no object.
     """
     #  QAbstract3DAxis *QAbstract3DGraph::selectedAxis() const
+    self._ownAxes()
     address = self.uglySide.call(
         'ritual_ZNK16QAbstract3DGraph12selectedAxisEv',
     )
@@ -787,9 +791,19 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     inputHandler : Optional[QAbstract3DInputHandler]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void QAbstract3DGraph::setActiveInputHandler(QAbstract3DInputHandler
     #      *inputHandler)
+    self._refuseShared(
+        inputHandler, (*QAbstract3DGraph.inputHandlers(self),
+                       QAbstract3DGraph.activeInputHandler(self)),
+        'releaseInputHandler')
     self.uglySide.call(
         'ritual_ZN16QAbstract3DGraph21setActiveInputHandlerEP23QAbstract3DI'
         'nputHandler',
@@ -811,8 +825,17 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     theme : Optional[Q3DTheme]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void QAbstract3DGraph::setActiveTheme(Q3DTheme *theme)
+    self._refuseShared(
+        theme, (*QAbstract3DGraph.themes(self),
+                QAbstract3DGraph.activeTheme(self)), 'releaseTheme')
     before = QAbstract3DGraph.activeTheme(self)
     self.uglySide.call(
         'ritual_ZN16QAbstract3DGraph14setActiveThemeEP8Q3DTheme',
@@ -1088,6 +1111,90 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _ownAxes(self) -> List[Any]:
+    """Gives the axes this graph has, those too that Qt made for it, as each
+    class of graph writes it: C++ hears of the end of each it handed out.
+    Written by hand on 2026-12-24 (the ledger's P272)."""
+    return []
+
+  @staticmethod
+  def _refuseTwoPlaces(axis: Any, *others) -> None:
+    """
+    Refuses an axis as a second one of the same graph, as that of the rows
+    and of the columns: 'releaseAxis' takes it out of one place, and the
+    graph went on drawing it in the other after its end. Written by hand on
+    2026-12-24 (the ledger's P272).
+
+    Raises
+    ------
+
+    ValueError
+      It is one of the others.
+    """
+    if axis is not None and any(axis is other for other in others):
+      infoSpec = """This %s is another axis of this graph already: make one
+      for each."""
+      raise ValueError(' '.join((infoSpec % type(axis).__name__).split()))
+
+  def _refuseShared(self, thing: Any, own: Any, name: str) -> None:
+    """
+    Refuses a series, an axis, an item, a theme or an input handler that
+    another graph has: Qt takes it for both, and the one goes on drawing it
+    after the other has removed it. Written by hand on 2026-12-24 (the
+    ledger's P272).
+
+    Parameters
+    ----------
+
+    thing : Any
+      What is about to be handed over; None is let through.
+
+    own : Any
+      Those of its sort this graph has.
+
+    name : str
+      The function that takes it out of a graph.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it.
+    """
+    holder = None if thing is None else QObject.parent(thing)
+    if holder is None or any(each is thing for each in own):
+      return
+    kind = str(QObject.metaObject(holder).className())
+    if kind.endswith('3DController') or kind == 'ThemeManager':
+      infoSpec = """Another graph has this %s: take it out of that one first,
+      by '%s'."""
+      info = infoSpec % (type(thing).__name__, name)
+      raise ValueError(' '.join(info.split()))
+
+  def _refuseCircle(self, parent: Optional[QObject]) -> None:
+    """
+    As 'QObject._refuseCircle', and refuses what a graph has inside of it
+    too, as its input handler: Qt keeps those in an object of its own, which
+    the graph removes, and each would remove the other. Written by hand on
+    2026-12-24 (the ledger's P274).
+
+    Raises
+    ------
+
+    ValueError
+      It is something of a graph.
+    """
+    super()._refuseCircle(parent)
+    top = parent
+    while top is not None and QObject.parent(top) is not None:
+      top = QObject.parent(top)
+    if top is not None and str(
+        QObject.metaObject(top).className()).endswith('3DController'):
+      infoSpec = """This %s is a part of a graph, which removes it, and
+      cannot be the parent of this %s."""
+      info = infoSpec % (type(parent).__name__, type(self).__name__)
+      raise ValueError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1122,9 +1229,19 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
 
     inputHandler : QAbstract3DInputHandler
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void QAbstract3DGraph::addInputHandler(QAbstract3DInputHandler
     #      *inputHandler)
+    self._refuseShared(
+        inputHandler, (*QAbstract3DGraph.inputHandlers(self),
+                       QAbstract3DGraph.activeInputHandler(self)),
+        'releaseInputHandler')
     self.uglySide.call(
         'ritual_ZN16QAbstract3DGraph15addInputHandlerEP23QAbstract3DInputHa'
         'ndler',
@@ -1172,8 +1289,17 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
 
     theme : Q3DTheme
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  void QAbstract3DGraph::addTheme(Q3DTheme *theme)
+    self._refuseShared(
+        theme, (*QAbstract3DGraph.themes(self),
+                QAbstract3DGraph.activeTheme(self)), 'releaseTheme')
     self.uglySide.call(
         'ritual_ZN16QAbstract3DGraph8addThemeEP8Q3DTheme',
         self._addressOf(theme),
@@ -1227,8 +1353,16 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     item : Optional[QCustom3DItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Another graph has it; see '_refuseShared'.
     """
     #  int QAbstract3DGraph::addCustomItem(QCustom3DItem *item)
+    self._refuseShared(
+        item, QAbstract3DGraph.customItems(self), 'releaseCustomItem')
     return self.uglySide.call(
         'ritual_ZN16QAbstract3DGraph13addCustomItemEP13QCustom3DItem',
         self._addressOf(item),

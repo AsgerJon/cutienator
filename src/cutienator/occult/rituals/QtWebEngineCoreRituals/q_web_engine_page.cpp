@@ -1,19 +1,21 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineCore/qwebenginepage.h, Qt 6.12.0. Changes made here are lost,
 //  save the look at some properties ('cuteChecked'), written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt. Edited by
-//  hand on 2026-12-05: the two runJavaScript rituals taking std::nullptr_t
-//  and the ritual of printToPdf(std::nullptr_t, ...), at the end of the
-//  file. The release of Qt 6.12.0 the four horsemen install has no nullptr_t
-//  overloads (the source RitualGenerator read is newer); see the comment
-//  there. Edited by hand on 2026-12-08: they run Qt's public functions
-//  alone. Edited by hand on 2026-12-06: ritual_cute_page_find_text,
-//  ritual_cute_page_to_html and ritual_cute_page_to_plain_text, for
-//  QWebEnginePage.findText, toHtml and toPlainText; and on 2026-12-16
-//  ritual_cute_page_run_java_script and ritual_cute_page_print_to_pdf, at
-//  the end of the file, for runJavaScript and printToPdf with a function; and
-//  on 2026-12-24 (the ledger's P270) 'cuteNoteWebPage' in the two rituals
-//  that make a page and in that of 'profile'.
+//  2026-12-23, and 'ritual_cute_note_page_of_view', 'setWebChannel', written
+//  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-05: the two runJavaScript rituals taking
+//  std::nullptr_t and the ritual of printToPdf(std::nullptr_t, ...), at the
+//  end of the file. The release of Qt 6.12.0 the four horsemen install has
+//  no nullptr_t overloads (the source RitualGenerator read is newer); see
+//  the comment there. Edited by hand on 2026-12-08: they run Qt's public
+//  functions alone. Edited by hand on 2026-12-06:
+//  ritual_cute_page_find_text, ritual_cute_page_to_html and
+//  ritual_cute_page_to_plain_text, for QWebEnginePage.findText, toHtml and
+//  toPlainText; and on 2026-12-16 ritual_cute_page_run_java_script and
+//  ritual_cute_page_print_to_pdf, at the end of the file, for runJavaScript
+//  and printToPdf with a function; and on 2026-12-24 (the ledger's P270)
+//  'cuteNoteWebPage' in the two rituals that make a page and in that of
+//  'profile'.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebEngineCore/qwebenginepage.h>
 #include <QtCore/qstring.h>
@@ -510,6 +512,15 @@ QWebEnginePage *ritual_ZN14QWebEnginePageC1EP17QWebEngineProfileP7QObject(
   return page;
 }
 
+//  Notes the page a view made for itself, 'isCommon' where no profile was
+//  named, as 'cuteNoteWebPage' does one of the program. By hand on
+//  2026-12-24 (the ledger's P272).
+extern "C" Q_DECL_EXPORT
+void ritual_cute_note_page_of_view(QWebEnginePage *page, bool isCommon) {
+  if (page)
+    cuteNoteWebPage(page, isCommon);
+}
+
 //  QWebEnginePage::~QWebEnginePage()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN14QWebEnginePageD1Ev(QWebEnginePage *self) {
@@ -847,6 +858,13 @@ void ritual_ZN14QWebEnginePage13setWebChannelEP11QWebChannelj(
     QWebChannel *a0,
     quint32 worldId) {
   self->setWebChannel(a0, worldId);
+  //  By hand on 2026-12-24 (the ledger's P272): Qt keeps the bare address of
+  //  a channel, and asks it as another one comes.
+  if (a0)
+    QObject::connect(a0, &QObject::destroyed, self, [self, a0, worldId] {
+      if (self->webChannel() == a0)
+        self->setWebChannel(nullptr, worldId);
+    });
 }
 
 //  QColor QWebEnginePage::backgroundColor() const

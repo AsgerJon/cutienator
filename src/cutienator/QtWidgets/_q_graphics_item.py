@@ -16,8 +16,9 @@ QGraphicsItem binding of the Qt C++
 #  '__holder_ritual__', written by hand on 2026-12-23, and
 #  'installSceneEventFilter', written by hand on 2026-12-24, and
 #  'removeSceneEventFilter', written by hand on 2026-12-24, and
-#  'stackBefore', written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'stackBefore', written by hand on 2026-12-24, and 'setParentItem',
+#  '_refuseCircle', 'setGroup', '_handItemChange', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3825,7 +3826,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    self._refuseCircle(parent)
+    QGraphicsItem._refuseCircle(self, parent)
     #  void QGraphicsItem::setParentItem(QGraphicsItem *parent)
     self._callAs(
         'QGraphicsItem', 'ritual_ZN13QGraphicsItem13setParentItemEPS_',
@@ -3839,7 +3840,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     """
     Looks whether an item may be the parent of this one: Qt goes around for
     ever where one is inside of the other, or is it. Written by hand on
-    2026-12-23 (the ledger's P231).
+    2026-12-23 (the ledger's P231). Called by the name of this class: a
+    QGraphicsObject has one of the same name of its QObject (P274).
 
     Raises
     ------
@@ -3876,7 +3878,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
-    self._refuseCircle(group)
+    QGraphicsItem._refuseCircle(self, group)
     #  void QGraphicsItem::setGroup(QGraphicsItemGroup *group)
     self._callAs(
         'QGraphicsItem',
@@ -4785,7 +4787,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     given = self._askVirtual('itemChange', change, value)
     if isinstance(given, QGraphicsItem):
       if change == QGraphicsItem.GraphicsItemChange.ItemParentChange:
-        self._refuseCircle(given)
+        QGraphicsItem._refuseCircle(self, given)
       from ..QtCore import QVariant
       place = ctypes.c_void_p(given._addressAs('QGraphicsItem'))
       typeId = Rituals.callFrom(

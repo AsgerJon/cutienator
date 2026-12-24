@@ -2,8 +2,11 @@
 //  QtGraphsWidgets/q3dsurfacewidgetitem.h, Qt 6.12.0. Changes made here are
 //  lost, save 'ritual_cute_surface_slice_is_there' with 'CuteSurfaceLook' at
 //  the end, written by hand on 2026-12-23, and the look at some properties
-//  ('cuteChecked'), written by hand on 2026-12-23, and kept by hand; see
-//  bin/dev_tooling/by_hand.txt.
+//  ('cuteChecked'), written by hand on 2026-12-23, and
+//  'cuteBeforeRemovalOnce', 'cuteOutFirst', 'cuteHeard', 'addSeries',
+//  'removeSeries', 'axisX', 'axisY', 'axisZ', 'addAxis', 'axes', 'setAxisX',
+//  'setAxisY', 'setAxisZ', written by hand on 2026-12-24, and kept by hand;
+//  see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #include <QtGraphsWidgets/qgraphswidgetsglobal.h>
 #if QT_CONFIG(graphs_3d_surface3d)
@@ -309,12 +312,50 @@ void ritual_ZN20Q3DSurfaceWidgetItemD1Ev(Q3DSurfaceWidgetItem *self) {
   delete self;
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): a series or an axis is taken
+//  out of the graph before it goes, be it one the program made or one of the
+//  graph's own, which makes another in its place then; see
+//  cute_before_removal.cpp.
+#include <functional>
+void cuteBeforeRemovalOnce(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+static void cuteOutFirst(
+    Q3DSurfaceWidgetItem *self, QSurface3DSeries *series) {
+  cuteBeforeRemovalOnce(series, self, [self, series] {
+    self->removeSeries(series);
+    return false;
+  });
+}
+
+static void cuteOutFirst(Q3DSurfaceWidgetItem *self, QValue3DAxis *axis) {
+  cuteBeforeRemovalOnce(axis, self, [self, axis] {
+    self->releaseAxis(axis);
+    return false;
+  });
+}
+
+template <typename T>
+static T *cuteHeard(const Q3DSurfaceWidgetItem *self, T *thing) {
+  cuteOutFirst(const_cast<Q3DSurfaceWidgetItem *>(self), thing);
+  return thing;
+}
+
+template <typename T>
+static QList<T *> *cuteHeard(
+    const Q3DSurfaceWidgetItem *self, const QList<T *> &things) {
+  for (T *thing : things)
+    cuteOutFirst(const_cast<Q3DSurfaceWidgetItem *>(self), thing);
+  return new QList<T *>(things);
+}
+
 //  void Q3DSurfaceWidgetItem::addSeries(QSurface3DSeries *series)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN20Q3DSurfaceWidgetItem9addSeriesEP16QSurface3DSeries(
     Q3DSurfaceWidgetItem *self,
     QSurface3DSeries *series) {
   self->addSeries(series);
+  cuteOutFirst(self, series);
 }
 
 //  void Q3DSurfaceWidgetItem::removeSeries(QSurface3DSeries *series)
@@ -322,7 +363,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20Q3DSurfaceWidgetItem12removeSeriesEP16QSurface3DSeries(
     Q3DSurfaceWidgetItem *self,
     QSurface3DSeries *series) {
+  //  By hand on 2026-12-24 (the ledger's P272): Qt makes what it is given a
+  //  child of this graph, be it in it or not, and it goes with that. One
+  //  that was taken out is the program's own again.
+  if (!series || !self->seriesList().contains(series))
+    return;
   self->removeSeries(series);
+  series->setParent(nullptr);
 }
 
 //  QList<QSurface3DSeries *> Q3DSurfaceWidgetItem::seriesList() const
@@ -336,21 +383,21 @@ QList<QSurface3DSeries *> *ritual_ZNK20Q3DSurfaceWidgetItem10seriesListEv(
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK20Q3DSurfaceWidgetItem5axisXEv(
     const Q3DSurfaceWidgetItem *self) {
-  return self->axisX();
+  return cuteHeard(self, self->axisX());
 }
 
 //  QValue3DAxis *Q3DSurfaceWidgetItem::axisY() const
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK20Q3DSurfaceWidgetItem5axisYEv(
     const Q3DSurfaceWidgetItem *self) {
-  return self->axisY();
+  return cuteHeard(self, self->axisY());
 }
 
 //  QValue3DAxis *Q3DSurfaceWidgetItem::axisZ() const
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK20Q3DSurfaceWidgetItem5axisZEv(
     const Q3DSurfaceWidgetItem *self) {
-  return self->axisZ();
+  return cuteHeard(self, self->axisZ());
 }
 
 //  void Q3DSurfaceWidgetItem::addAxis(QValue3DAxis *axis)
@@ -359,6 +406,7 @@ void ritual_ZN20Q3DSurfaceWidgetItem7addAxisEP12QValue3DAxis(
     Q3DSurfaceWidgetItem *self,
     QValue3DAxis *axis) {
   self->addAxis(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  void Q3DSurfaceWidgetItem::releaseAxis(QValue3DAxis *axis)
@@ -373,7 +421,7 @@ void ritual_ZN20Q3DSurfaceWidgetItem11releaseAxisEP12QValue3DAxis(
 extern "C" Q_DECL_EXPORT
 QList<QValue3DAxis *> *ritual_ZNK20Q3DSurfaceWidgetItem4axesEv(
     const Q3DSurfaceWidgetItem *self) {
-  return new QList<QValue3DAxis *>(self->axes());
+  return cuteHeard(self, self->axes());
 }
 
 //  QSurface3DSeries *Q3DSurfaceWidgetItem::selectedSeries() const
@@ -407,6 +455,7 @@ void ritual_ZN20Q3DSurfaceWidgetItem8setAxisXEP12QValue3DAxis(
     Q3DSurfaceWidgetItem *self,
     QValue3DAxis *axis) {
   self->setAxisX(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  void Q3DSurfaceWidgetItem::setAxisY(QValue3DAxis *axis)
@@ -415,6 +464,7 @@ void ritual_ZN20Q3DSurfaceWidgetItem8setAxisYEP12QValue3DAxis(
     Q3DSurfaceWidgetItem *self,
     QValue3DAxis *axis) {
   self->setAxisY(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  void Q3DSurfaceWidgetItem::setAxisZ(QValue3DAxis *axis)
@@ -423,6 +473,7 @@ void ritual_ZN20Q3DSurfaceWidgetItem8setAxisZEP12QValue3DAxis(
     Q3DSurfaceWidgetItem *self,
     QValue3DAxis *axis) {
   self->setAxisZ(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  void Q3DSurfaceWidgetItem::setFlipHorizontalGrid(bool flip)

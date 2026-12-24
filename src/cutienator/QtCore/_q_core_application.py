@@ -11,7 +11,8 @@ QCoreApplication binding of the Qt C++
 #  'removeTranslator', written by hand on 2026-12-16, and 'postEvent',
 #  'compressEvent', '_askCompress', '__compress_ritual__',
 #  '__virtual_turns__', '__virtual_functions__', written by hand on
-#  2026-12-21, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-21, and '__goes_after_loop__', 'deleteLater', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1338,6 +1339,27 @@ class QCoreApplication(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Whether it goes as its loop ends; see 'deleteLater'.
+  __goes_after_loop__ = False  # type: bool
+
+  def deleteLater(self) -> None:
+    """
+    Calls Qt's 'void QObject::deleteLater()'. In the loop of the application
+    it waits for the end of the loop, as after 'aboutToQuit': the loop goes
+    on using the application, and ended the program. Written by hand on
+    2026-12-24 (the ledger's P272).
+
+    Qt's own words: https://doc.qt.io/qt-6/qobject.html#deleteLater
+    """
+    if self.__goes_after_loop__:
+      return
+    if QObject.thread(self).loopLevel() > 0:
+      self.__goes_after_loop__ = True
+      self.aboutToQuit._connectForGood(
+          lambda: QObject.deleteLater(self))
+      return
+    super().deleteLater()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

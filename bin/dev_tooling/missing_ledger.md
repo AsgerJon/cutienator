@@ -1301,6 +1301,162 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P274. Found and mended 2026-12-24, by hand: objects handed to where they
+  cannot be. A walk hands each function that takes an object the very one it
+  is called of, two to each other, what it hands out itself, what another of
+  its class hands out, and an index or a selection of another and larger
+  model.
+  - A widget in the layout that is for it: P231 left that to Qt, which says
+    so in some functions and goes around for ever in
+    'QGridLayout.addWidget(w)', 'QFormLayout.setWidget', 'setMenuBar',
+    'replaceWidget' and the two of a QStackedLayout; and 'setLayout' of a
+    layout the widget is in already.
+  - What Qt made inside of a widget for its own use, as the viewport of a
+    view as the widget of a cell, or the page stack of a QTabWidget as a
+    page: refused in one place for all functions that put a widget into
+    another ('Ugly._isInnerPart').
+  - What a widget has, handed back to it: 'setTabBar(tabs.tabBar())' and the
+    scroll bars of an area, and the data proxy of a series of the two parts
+    with graphs: Qt removed it, and then used it. Now it stays.
+  - A page in two places of a wizard, or in two; the scroll bar or the tab
+    bar of another; the handle of a QSplitter as a widget to split.
+  - Two that ask each other for ever: a QProxyStyle built on itself, items of
+    Qt Quick as the masks of each other, pie slices in each other, a
+    QStateMachine in itself, a QCompleter on what it found itself, a tab bar
+    on its own tab, two QGraphicsWidgets in each other. The last was looked
+    for since P231, and was missed: the look had the name of another one that
+    a QObject has.
+  - A menu that was made a plain part of a widget, by
+    'menu.setParent(window)' or by a layout, ended the program as it was
+    opened, by 'popup' or by its button. It is a window again as it is
+    opened.
+  - 'QTreeWidget.setSelectionModel' of what selects in another model.
+  - 'QTextCharFormat.fontFamily' of a list of no families: no text.
+  - The 'invisibleRootItem' of a QStandardItemModel, put into a model or into
+    an item, and items in a circle: 'QStandardItem._refuseInside'. A
+    QAnimationGroup in itself, or in one that is in it.
+  - The engines of a QPrinter in 'setEngines': none to print with, or one Qt
+    made, of this printer or of another. The two it has are left as they are.
+  - An index of another model, handed to a QIdentityProxyModel or a
+    QTransposeProxyModel, as one of the source or of another proxy: Qt trusts
+    it, and the source read what the other had put into it. ValueError where
+    a program asks; where Qt does, as for a view, it is no index, with a
+    warning, as a QSortFilterProxyModel says it.
+  - 'setContent' of a QQuickView or a QQuickWidget: Qt shows a QQuickItem,
+    and removes anything else it is handed, be it the view itself. TypeError;
+    and ValueError for the 'contentItem' of a window.
+  - Events a program sends itself: the paint of a QGroupBox outside of any,
+    the menu of a QWebEngineView nobody asked for, and a QTimerEvent of the
+    number 0 for a QLineEdit, which dragged for ever;
+    'QWebEngineFrame.printToPdf' with a QJSValue that has no function.
+  - 'QQuickFramebufferObject.Renderer.createFramebufferObject' with no OpenGL
+    context: RuntimeError, as all else that needs one has it.
+  ValueError says what is wrong, where there is nothing to be done.
+- P273. Found and mended 2026-12-24, by hand: 'model.disconnect()' with
+  nothing named ended the connections of Qt too, as in C++, where Qt warns of
+  it. A view was not told any more that its model went, a page of the web
+  engine not to its view, a chart not of a slice: the end of any of them
+  ended the program. It ends every connection the program made now, by
+  'signal.connect' and by 'QObject.connect', as 'signal.disconnect()' does of
+  one signal since it is there, and leaves alone what Qt and cutienator
+  connected ('QObject._endLinks'). With a signal, a receiver or a slot named
+  it is Qt's own as before.
+- P272. Found and mended 2026-12-24, by hand: two objects of which one was
+  handed to the other, and one of them goes while the other is on the screen.
+  P245 looked at the same with nothing on the screen. Found by a walk that
+  hands a real object to each function that takes one, in five ways: what was
+  handed over is removed, or nobody holds it, or the one that took it goes,
+  or a second takes its place, or two share it. Then what is left is drawn,
+  gets the mouse and keys, and is asked all it can tell.
+  - Views: a widget in a cell ('setIndexWidget', 'setCellWidget',
+    'setItemWidget'), the delegate of a row or a column, the header item of a
+    second table or tree, the same QItemEditorCreatorBase in two factories.
+  - Widgets: the bar of a QTabWidget, which gives way to one with the same
+    tabs; a widget on two tabs; its own page stack as a page of a QTabWidget,
+    for which Qt went around for ever; the menu of a QMdiSubWindow, which was
+    no menu any more, so that 'showSystemMenu' ended the program with any;
+    the proxy of a QFileDialog; 'QCompleter.complete' with no widget; a
+    layout of two QGraphicsWidgets.
+  - The application: 'deleteLater' of its style, its screens, its clipboard,
+    its style hints, its input method, a device Qt found, the main thread and
+    the event dispatcher: RuntimeError, as in P271. 'app.deleteLater()' in
+    the loop waits for the end of the loop.
+  - Charts and graphs: the chart of a QChartView; an axis or a series of
+    another chart; a series, an axis, an item and an input handler of
+    QtDataVisualization; the axis of a QValue3DAxisFormatter.
+  - Qt 3D: an aspect in two engines; the root entity, which its engine
+    shares; a QBoundingVolume whose view has no geometry; a second
+    QRenderSettings in a scene, once it goes; the frame graph of another
+    window.
+  - Others: a QJSManagedValue without its engine; a QQuickWindow or
+    QQuickView without its QQuickRenderControl, and 'prepareThread' of one
+    without a window; the layout of another QTextDocument; the QOpenGLContext
+    one shares with, and QOpenGLFunctions of one not created; the active
+    stack of a QUndoGroup it is not in; the default way of a QHistoryState;
+    the mask generator of a QWebSocket; the manager of a
+    QNetworkReplyWrapper; the core of a QDesignerIntegration.
+  - Databases and Wayland: the driver of a QSqlDatabase, asked to go or
+    handed to a second one; the graph item of QtGraphsWidgets, whose
+    QQuickWidget goes on asking the component it was made with; the extension
+    of a QWaylandObject, the window of a QWaylandOutput, the surface of a
+    QWaylandSurfaceGrabber and of a QWaylandView, the item a
+    QWaylandQuickShellSurfaceItem moves.
+  - The style of the application: a QProxyStyle built on it,
+    'QProxyStyle(app.style())', took it along as it went, and a
+    QGraphicsScene would; the popup of two QCompleters; the icons of another
+    QFileDialog; a QRenderCapture whose picture has not come goes after it
+    has.
+  - A set of bars of another series, in QtCharts and in QtGraphs: Qt took it
+    for both; the renderer a QGraphicsSvgItem was made with, handed back to
+    it by 'setSharedRenderer': Qt removed it, and then used it.
+  - The frame graph a scene of Qt 3D is drawn by, or a node it hangs on,
+    taken out of the scene by 'setParent(None)': the QRenderSettings hold it
+    from then on, for as long as they draw by it. A second QRenderSettings in
+    a scene, taken out of it.
+  - A series, an axis, an item, a theme or an input handler of another 3D
+    graph, in QtDataVisualization and in QtGraphsWidgets ('_refuseShared'),
+    and one axis as two of the same graph: the debug build of Qt refuses
+    both. A series 'removeSeries' took out of a graph of QtGraphsWidgets went
+    with that graph all the same, as Qt leaves it a child of it: it is the
+    program's own now.
+  - Each series, axis, item and theme of a 3D graph in a QQuickWidget, and
+    the axes, the theme and the input handler such a graph, or one of
+    QtDataVisualization, made for itself: the graph takes it out before it
+    goes, and makes itself another where it needs one. The walks had missed
+    these eleven: they never had such a graph on the screen, and they left
+    out every function that takes a class of another part of Qt which nothing
+    had loaded yet.
+  - What is dragged or copied: the QMimeData of a QDrag or of the clipboard,
+    asked to go or handed to both. A QDataWidgetMapper with 'setModel(None)'.
+    The root and the aspects of a Qt3DWindow, and the texture of a sprite
+    sheet.
+  - Wayland: a QWaylandSeat without its compositor, and a pointer, a
+    keyboard, a touch and a drag without their seat, which go together now;
+    'seat.initialize()' twice; 'overrideSelection' of a compositor that was
+    not created; the output of a QWaylandQuickItem or a QWaylandView.
+  - The two lines of a QAreaSeries: the area is drawn without one that goes,
+    and holds those its constructor is given, as those that are set. A shader
+    of a QOpenGLShaderProgram, which Qt means to take out and does not.
+  - The object of a QBasicTimer, which got its events after its end; a
+    QEventLoopLocker without its loop or thread; the cookie jar of a
+    QNetworkAccessManager, which gets an empty one, and its cache, which
+    belongs to it.
+  - The QWebChannel of a web page; the profile a QWebEngineView was made
+    with, which waits now until the page of the view has gone, as P270 has it
+    of any other page; the job of two QQuickWindows.
+  - A part that Qt made inside of a widget and that a program is handed for a
+    place, or finds by 'findChild': the handle of a QSplitter, the button of
+    an action or of a separator in a QToolBar, a button of a QWizard, the
+    QLineEdit of a QSpinBox or a QComboBox, what is in a QFileDialog or a
+    QCalendarWidget. 13 of 18 widgets tried ended the program once such a
+    part was asked to go: RuntimeError ('QWidget._neededBy'). Not what a form
+    was read into, nor what a function makes for the program, as
+    'addToolBar'.
+  What belongs to one alone raises ValueError where a second is to have it
+  ('CuteMixin._refuseTaken'); what goes on being used raises RuntimeError at
+  'deleteLater' and 'setParent' ('CuteMixin._neededBy'); all else lets go in
+  time. 'QQuickWindow.grabWindow' of a closed window (P271) asks a private
+  header of Qt, 'qquickwindow_p.h', as Qt has no public way to ask.
 - P271. Found and mended 2026-12-24, by hand: objects Qt made, hands out, and
   goes on using without a look. A program that asked one to go, by
   'deleteLater', ended with the next use of its owner. Found by a walk that

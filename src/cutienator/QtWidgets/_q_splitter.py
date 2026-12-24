@@ -5,8 +5,9 @@ QSplitter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qsplitter.h, Qt 6.12.0. Changes made here are lost, save
-#  'moveSplitter', written by hand on 2026-12-18 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'moveSplitter', written by hand on 2026-12-18, and '_refuseHandle',
+#  'addWidget', 'insertWidget', 'replaceWidget', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -633,6 +634,25 @@ class QSplitter(QFrame):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _refuseHandle(widget: Optional[QWidget]) -> None:
+    """
+    Refuses the handle of a QSplitter as something to be split: it asks its
+    splitter for its size, and went on after that had gone. Written by hand
+    on 2026-12-24 (the ledger's P274).
+
+    Raises
+    ------
+
+    ValueError
+      It is one.
+    """
+    from . import QSplitterHandle
+    if isinstance(widget, QSplitterHandle):
+      infoSpec = """A %s stands between two widgets of its QSplitter, and is
+      none of them."""
+      raise ValueError(' '.join((infoSpec % type(widget).__name__).split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -662,6 +682,7 @@ class QSplitter(QFrame):
     widget : QWidget
       Passed on as the address of its C++ object.
     """
+    self._refuseHandle(widget)
     #  void QSplitter::addWidget(QWidget *widget)
     self.uglySide.call(
         'ritual_ZN9QSplitter9addWidgetEP7QWidget', self._addressOf(widget),
@@ -683,6 +704,7 @@ class QSplitter(QFrame):
     widget : QWidget
       Passed on as the address of its C++ object.
     """
+    self._refuseHandle(widget)
     #  void QSplitter::insertWidget(int index, QWidget *widget)
     self.uglySide.call(
         'ritual_ZN9QSplitter12insertWidgetEiP7QWidget',
@@ -719,6 +741,7 @@ class QSplitter(QFrame):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    self._refuseHandle(widget)
     #  QWidget *QSplitter::replaceWidget(int index, QWidget *widget)
     address = self.uglySide.call(
         'ritual_ZN9QSplitter13replaceWidgetEiP7QWidget',

@@ -9,7 +9,8 @@ QStateMachine binding of the Qt C++
 #  'bindableGlobalRestorePolicy', 'started', 'stopped', written by hand on
 #  2026-12-04, and 'postEvent', 'postDelayedEvent', written by hand on
 #  2026-12-21, and 'WrappedEvent.event', 'WrappedEvent.__init__', written by
-#  hand on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-22, and 'addState', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1045,7 +1046,15 @@ class QStateMachine(QState):
     state : Optional[QAbstractState]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is this machine, or has it inside (the ledger's P274).
     """
+    if state is not None:
+      state._refuseCircle(self)
     #  void QStateMachine::addState(QAbstractState *state)
     self.uglySide.call(
         'ritual_ZN13QStateMachine8addStateEP14QAbstractState',

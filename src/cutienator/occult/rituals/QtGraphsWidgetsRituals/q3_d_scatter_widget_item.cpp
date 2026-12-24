@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphsWidgets/q3dscatterwidgetitem.h, Qt 6.12.0. Changes made here are
 //  lost, save the look at some properties ('cuteChecked'), written by hand
-//  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  on 2026-12-23, and 'cuteBeforeRemovalOnce', 'cuteOutFirst', 'cuteHeard',
+//  'addSeries', 'removeSeries', 'axisX', 'axisY', 'axisZ', 'addAxis',
+//  'axes', 'setAxisX', 'setAxisY', 'setAxisZ', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #include <QtGraphsWidgets/qgraphswidgetsglobal.h>
 #if QT_CONFIG(graphs_3d_scatter3d)
@@ -303,12 +306,50 @@ void ritual_ZN20Q3DScatterWidgetItemD1Ev(Q3DScatterWidgetItem *self) {
   delete self;
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): a series or an axis is taken
+//  out of the graph before it goes, be it one the program made or one of the
+//  graph's own, which makes another in its place then; see
+//  cute_before_removal.cpp.
+#include <functional>
+void cuteBeforeRemovalOnce(
+    QObject *object, QObject *user, std::function<bool()> call);
+
+static void cuteOutFirst(
+    Q3DScatterWidgetItem *self, QScatter3DSeries *series) {
+  cuteBeforeRemovalOnce(series, self, [self, series] {
+    self->removeSeries(series);
+    return false;
+  });
+}
+
+static void cuteOutFirst(Q3DScatterWidgetItem *self, QValue3DAxis *axis) {
+  cuteBeforeRemovalOnce(axis, self, [self, axis] {
+    self->releaseAxis(axis);
+    return false;
+  });
+}
+
+template <typename T>
+static T *cuteHeard(const Q3DScatterWidgetItem *self, T *thing) {
+  cuteOutFirst(const_cast<Q3DScatterWidgetItem *>(self), thing);
+  return thing;
+}
+
+template <typename T>
+static QList<T *> *cuteHeard(
+    const Q3DScatterWidgetItem *self, const QList<T *> &things) {
+  for (T *thing : things)
+    cuteOutFirst(const_cast<Q3DScatterWidgetItem *>(self), thing);
+  return new QList<T *>(things);
+}
+
 //  void Q3DScatterWidgetItem::addSeries(QScatter3DSeries *series)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN20Q3DScatterWidgetItem9addSeriesEP16QScatter3DSeries(
     Q3DScatterWidgetItem *self,
     QScatter3DSeries *series) {
   self->addSeries(series);
+  cuteOutFirst(self, series);
 }
 
 //  void Q3DScatterWidgetItem::removeSeries(QScatter3DSeries *series)
@@ -316,7 +357,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20Q3DScatterWidgetItem12removeSeriesEP16QScatter3DSeries(
     Q3DScatterWidgetItem *self,
     QScatter3DSeries *series) {
+  //  By hand on 2026-12-24 (the ledger's P272): Qt makes what it is given a
+  //  child of this graph, be it in it or not, and it goes with that. One
+  //  that was taken out is the program's own again.
+  if (!series || !self->seriesList().contains(series))
+    return;
   self->removeSeries(series);
+  series->setParent(nullptr);
 }
 
 //  QList<QScatter3DSeries *> Q3DScatterWidgetItem::seriesList() const
@@ -330,21 +377,21 @@ QList<QScatter3DSeries *> *ritual_ZNK20Q3DScatterWidgetItem10seriesListEv(
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK20Q3DScatterWidgetItem5axisXEv(
     const Q3DScatterWidgetItem *self) {
-  return self->axisX();
+  return cuteHeard(self, self->axisX());
 }
 
 //  QValue3DAxis *Q3DScatterWidgetItem::axisY() const
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK20Q3DScatterWidgetItem5axisYEv(
     const Q3DScatterWidgetItem *self) {
-  return self->axisY();
+  return cuteHeard(self, self->axisY());
 }
 
 //  QValue3DAxis *Q3DScatterWidgetItem::axisZ() const
 extern "C" Q_DECL_EXPORT
 QValue3DAxis *ritual_ZNK20Q3DScatterWidgetItem5axisZEv(
     const Q3DScatterWidgetItem *self) {
-  return self->axisZ();
+  return cuteHeard(self, self->axisZ());
 }
 
 //  void Q3DScatterWidgetItem::addAxis(QValue3DAxis *axis)
@@ -353,6 +400,7 @@ void ritual_ZN20Q3DScatterWidgetItem7addAxisEP12QValue3DAxis(
     Q3DScatterWidgetItem *self,
     QValue3DAxis *axis) {
   self->addAxis(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  void Q3DScatterWidgetItem::releaseAxis(QValue3DAxis *axis)
@@ -367,7 +415,7 @@ void ritual_ZN20Q3DScatterWidgetItem11releaseAxisEP12QValue3DAxis(
 extern "C" Q_DECL_EXPORT
 QList<QValue3DAxis *> *ritual_ZNK20Q3DScatterWidgetItem4axesEv(
     const Q3DScatterWidgetItem *self) {
-  return new QList<QValue3DAxis *>(self->axes());
+  return cuteHeard(self, self->axes());
 }
 
 //  QScatter3DSeries *Q3DScatterWidgetItem::selectedSeries() const
@@ -383,6 +431,7 @@ void ritual_ZN20Q3DScatterWidgetItem8setAxisXEP12QValue3DAxis(
     Q3DScatterWidgetItem *self,
     QValue3DAxis *axis) {
   self->setAxisX(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  void Q3DScatterWidgetItem::setAxisY(QValue3DAxis *axis)
@@ -391,6 +440,7 @@ void ritual_ZN20Q3DScatterWidgetItem8setAxisYEP12QValue3DAxis(
     Q3DScatterWidgetItem *self,
     QValue3DAxis *axis) {
   self->setAxisY(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  void Q3DScatterWidgetItem::setAxisZ(QValue3DAxis *axis)
@@ -399,6 +449,7 @@ void ritual_ZN20Q3DScatterWidgetItem8setAxisZEP12QValue3DAxis(
     Q3DScatterWidgetItem *self,
     QValue3DAxis *axis) {
   self->setAxisZ(axis);
+  cuteOutFirst(self, axis);
 }
 
 //  bool Q3DScatterWidgetItem::event(QEvent *event)

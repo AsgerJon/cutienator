@@ -5,14 +5,15 @@ QThread binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost, save 'wait',
-#  'started', 'finished', written by hand on 2026-12-03, 'create', written
-#  by hand on 2026-12-06, and 'start' with what holds a QThread while its
-#  thread runs, '__running_threads__', '__running_lock__',
-#  '__running_noted__', '__wait_slice__', '__running_watched__',
-#  '_watchRunning', '_holdRunning', '_releaseRunning', '_releaseFinished',
-#  '_finishRunning', and 'run' and 'exec' with '_refuseOtherThread', which
-#  refuses them outside the thread of the QThread, written by hand on
-#  2026-12-13 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'started', 'finished', written by hand on 2026-12-03, 'create', written by
+#  hand on 2026-12-06, and 'start' with what holds a QThread while its thread
+#  runs, '__running_threads__', '__running_lock__', '__running_noted__',
+#  '__wait_slice__', '__running_watched__', '_watchRunning', '_holdRunning',
+#  '_releaseRunning', '_releaseFinished', '_finishRunning', and 'run' and
+#  'exec' with '_refuseOtherThread', which refuses them outside the thread of
+#  the QThread, written by hand on 2026-12-13, and '__of_create__',
+#  '_neededBy', '_watchRunning', 'create', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import atexit
@@ -646,6 +647,17 @@ class QThread(QObject):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Whether 'create' made it, which the program removes.
+  __of_create__ = False  # type: bool
+
+  def _neededBy(self) -> Optional[str]:
+    """What stands for a thread Qt did not start, as the one the program
+    began in, Qt removes as that thread ends. Written by hand on 2026-12-24
+    (the ledger's P272); see 'CuteMixin._neededBy'."""
+    if not self.uglySide.isOurs() and not self.__of_create__:
+      return 'the thread it stands for'
+    return super()._neededBy()
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -752,7 +764,7 @@ class QThread(QObject):
     if self.__running_watched__:
       return
     from . import Qt
-    self.finished.connect(
+    self.finished._connectForGood(
         self._releaseRunning, Qt.ConnectionType.UniqueConnection)
     self.__running_watched__ = True
 
@@ -1148,4 +1160,6 @@ class QThread(QObject):
       #  No ritual here: Qt took nothing, and never lets go of it.
       waiting.pop(key, None)
       raise
-    return QThread._cuteAt(address)
+    made = QThread._cuteAt(address)
+    made.__of_create__ = True
+    return made

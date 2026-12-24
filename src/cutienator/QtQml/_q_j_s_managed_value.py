@@ -6,8 +6,9 @@ QJSManagedValue binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qjsmanagedvalue.h, Qt 6.12.0. Changes made here are lost, save
 #  'jsMetaInstantiate', 'jsMetaType', 'prototype', written by hand on
-#  2026-12-12, and '__init__', written by hand on 2026-12-19, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-12, and '__init__', written by hand on 2026-12-19, and '__init__',
+#  '_readEngine', 'jsMetaInstantiate', 'jsMetaType', 'prototype', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -964,7 +965,7 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN15QJSManagedValueC1E8QJSValueP9QJSEngine',
         self._valueOf(value), self._madeOnAddress(engine),
     ))
-    self._getUglySide()
+    self._readEngine(engine)
 
   @overload(QJSPrimitiveValue, QJSEngine)
   def __init__(
@@ -999,7 +1000,7 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QJSManagedValueC1ERK17QJSPrimitiveValueP9QJSEngine',
         self._valueOf(value), self._madeOnAddress(engine),
     ))
-    self._getUglySide()
+    self._readEngine(engine)
 
   @overload(QVariant, QJSEngine)
   def __init__(self, variant: QVariant, engine: QJSEngine) -> None:
@@ -1029,7 +1030,7 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN15QJSManagedValueC1ERK8QVariantP9QJSEngine',
         self._valueOf(variant), self._madeOnAddress(engine),
     ))
-    self._getUglySide()
+    self._readEngine(engine)
 
   @overload(str, QJSEngine)
   def __init__(self, string: str, engine: QJSEngine) -> None:
@@ -1058,11 +1059,28 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN15QJSManagedValueC1ERK7QStringP9QJSEngine',
         string, self._madeOnAddress(engine),
     ))
-    self._getUglySide()
+    self._readEngine(engine)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _readEngine(self, engine: Optional[QJSEngine]) -> QJSManagedValue:
+    """
+    Tells that Qt goes on reading the engine, which a program can remove with
+    'deleteLater' or with its parent: this value is of no use from then on,
+    and says so with RuntimeError, where Qt read what had been the engine.
+    Written by hand on 2026-12-24 (the ledger's P272).
+
+    Returns
+    -------
+
+    QJSManagedValue
+      This cute object itself.
+    """
+    if engine is not None:
+      self.uglySide.readDevices(engine.uglySide)
+    return self
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1159,7 +1177,8 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
         self._valueOf(values),
     )
     #  A new cute object in any case: the C++ object is new.
-    return QJSManagedValue._cuteAnew(address)
+    return QJSManagedValue._cuteAnew(address)._readEngine(
+        QJSManagedValue.engine(self))
 
   def jsMetaType(self) -> QJSManagedValue:
     """
@@ -1180,7 +1199,8 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     #  QJSManagedValue QJSManagedValue::jsMetaType() const
     address = self.uglySide.call('ritual_ZNK15QJSManagedValue10jsMetaTypeEv')
     #  A new cute object in any case: the C++ object is new.
-    return QJSManagedValue._cuteAnew(address)
+    return QJSManagedValue._cuteAnew(address)._readEngine(
+        QJSManagedValue.engine(self))
 
   def prototype(self) -> QJSManagedValue:
     """
@@ -1201,4 +1221,5 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
     #  QJSManagedValue QJSManagedValue::prototype() const
     address = self.uglySide.call('ritual_ZNK15QJSManagedValue9prototypeEv')
     #  A new cute object in any case: the C++ object is new.
-    return QJSManagedValue._cuteAnew(address)
+    return QJSManagedValue._cuteAnew(address)._readEngine(
+        QJSManagedValue.engine(self))

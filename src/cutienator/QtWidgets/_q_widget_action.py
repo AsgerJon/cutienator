@@ -4,7 +4,9 @@ QWidgetAction binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qwidgetaction.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qwidgetaction.h, Qt 6.12.0. Changes made here are lost, save
+#  'deleteWidget', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -454,6 +456,10 @@ class QWidgetAction(QAction):
       Passed on as the address of its C++ object.
     """
     #  void QWidgetAction::deleteWidget(QWidget *widget)
+    if widget is not None and widget._neededBy() is not None:
+      #  Says what needs it. A container makes one of its own for an action
+      #  with no widget; by hand on 2026-12-24 (the ledger's P272).
+      return widget.deleteLater()
     ritual = 'ritual_ZN13QWidgetAction12deleteWidgetEP7QWidget'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QWidgetAction12deleteWidgetEP7QWidget'

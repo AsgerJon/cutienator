@@ -1,8 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylandquickshellsurfaceitem.h, Qt 6.12.0. Changes
 //  made here are lost, save the look at some properties ('cuteChecked'),
-//  written by hand on 2026-12-23, and kept by hand; see
-//  bin/dev_tooling/by_hand.txt.
+//  written by hand on 2026-12-23, and 'setMoveItem', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtQuick/qtquickglobal.h>
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
@@ -1071,6 +1071,12 @@ void ritual_ZN29QWaylandQuickShellSurfaceItem11setMoveItemEP10QQuickItem(
     QWaylandQuickShellSurfaceItem *self,
     QQuickItem *moveItem) {
   self->setMoveItem(moveItem);
+  //  By hand on 2026-12-24 (the ledger's P272): 'raise' and 'lower' ask it.
+  if (moveItem)
+    QObject::connect(moveItem, &QObject::destroyed, self, [self, moveItem] {
+      if (self->moveItem() == moveItem)
+        self->setMoveItem(nullptr);
+    });
 }
 
 //  bool QWaylandQuickShellSurfaceItem::autoCreatePopupItems()

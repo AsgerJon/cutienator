@@ -13,6 +13,7 @@ QWidget binding of the Qt C++
 #  by hand on 2026-12-23, and 'setBackgroundRole', 'setForegroundRole',
 #  written by hand on 2026-12-23, and 'setAttribute', 'testAttribute',
 #  written by hand on 2026-12-23, and 'sharedPainter', written by hand on
+#  2026-12-24, and 'setLayout', 'setParent', '_neededBy', written by hand on
 #  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -4056,7 +4057,21 @@ class QWidget(QObject, QPaintDevice):
     l : Optional[QLayout]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      This widget is in the layout, or is inside of a widget that is: Qt
+      would go around for ever (the ledger's P274).
     """
+    if l is not None and Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_layout_has_room',
+        self._lentAddressOf(l), self._lentAddressOf(self)):
+      infoSpec = """This %s is in the %s itself, or in something that is: a
+      layout places what is in a widget, and never the widget."""
+      info = infoSpec % (type(self).__name__, type(l).__name__)
+      raise ValueError(' '.join(info.split()))
     #  void QWidget::setLayout(QLayout *a0)
     self.uglySide.call(
         'ritual_ZN7QWidget9setLayoutEP7QLayout', self._addressOf(l),
@@ -4086,7 +4101,15 @@ class QWidget(QObject, QPaintDevice):
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is a part of a widget that goes on using it; see '_neededBy'.
     """
+    if parent is not QWidget.parentWidget(self):
+      self._refuseMoving()
     self._refuseCircle(parent)
     #  void QWidget::setParent(QWidget *parent)
     self.uglySide.call(
@@ -4139,7 +4162,15 @@ class QWidget(QObject, QPaintDevice):
 
     f : Qt.WindowFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is a part of a widget that goes on using it; see '_neededBy'.
     """
+    if parent is not QWidget.parentWidget(self):
+      self._refuseMoving()
     self._refuseCircle(parent)
     #  void QWidget::setParent(QWidget *parent, Qt::WindowFlags f)
     self.uglySide.call(
@@ -4340,6 +4371,56 @@ class QWidget(QObject, QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _neededBy(self) -> Optional[str]:
+    """
+    A part that Qt made for a widget of several, as the button of an action
+    in a QToolBar, the QLineEdit of a QSpinBox or what a QFileDialog has
+    inside: the widget goes on using it without a look, and removes it. A
+    program finds one by 'findChild', or is handed it for a place. Not a
+    widget a form was read into, nor what a function makes for the program,
+    as 'addToolBar'. Written by hand on 2026-12-24 (the ledger's P272); see
+    'CuteMixin._neededBy'.
+    """
+    needed = super()._neededBy()
+    if needed is not None:
+      return needed
+    holder = QWidget.parentWidget(self)
+    if holder is None:
+      return None
+    from . import QSplitter, QSplitterHandle
+    if isinstance(self, QSplitterHandle):
+      return 'its QSplitter' if isinstance(holder, QSplitter) else None
+    if self.uglySide.isOurs():
+      return None
+    from . import QAbstractSpinBox, QCalendarWidget, QColorDialog, QComboBox
+    from . import QErrorMessage, QFileDialog, QFontDialog, QInputDialog
+    from . import QLineEdit, QProgressDialog, QTabBar, QTableView, QToolBar
+    from . import QWizard
+    name, part = type(holder).__name__, False
+    kind = str(QObject.metaObject(self).className())
+    if isinstance(holder, QToolBar):
+      part = kind in (
+          'QToolButton', 'QToolBarSeparator', 'QToolBarExtension')
+    elif isinstance(holder, (QAbstractSpinBox, QLineEdit)):
+      part = True
+    elif isinstance(holder, QComboBox):
+      part = isinstance(self, QLineEdit)
+    elif isinstance(holder, QTableView):
+      part = kind == 'QTableCornerButton'
+    if not part and not isinstance(self, QTabBar):
+      part = str(QObject.objectName(self)).startswith('qt_')
+    while not part and holder is not None and not holder.uglySide.isOurs():
+      holder = QWidget.parentWidget(holder)
+    if not part and isinstance(holder, QWizard):
+      name, stretch = 'QWizard', QWizard.WizardButton.Stretch
+      part = any(QWizard.button(holder, which) is self
+                 for which in QWizard.WizardButton if which is not stretch)
+    whole = (QCalendarWidget, QColorDialog, QErrorMessage, QFileDialog,
+             QFontDialog, QInputDialog, QProgressDialog)
+    if not part and isinstance(holder, whole):
+      part, name = True, type(holder).__name__
+    return 'its %s' % name if part else None
 
   def _createUglySide(self) -> None:
     """

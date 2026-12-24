@@ -7,7 +7,8 @@ QMediaRecorder binding of the Qt C++
 #  QtMultimedia/qmediarecorder.h, Qt 6.12.0. Changes made here are lost, save
 #  'platformRecoder', '__platform_side__', 'setOutputDevice', 'record',
 #  '_recordInto', '__recorded_into__' and '__record_number__', written by
-#  hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-15, and '_recordInto', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import itertools
@@ -945,7 +946,7 @@ class QMediaRecorder(QObject):
       number = next(__record_numbers__)
       self.__record_number__ = number
       stopped = QMediaRecorder.RecorderState.StoppedState
-      self.recorderStateChanged.connect(
+      self.recorderStateChanged._connectForGood(
           lambda state: held.pop(number, None) if state is stopped else None)
     #  While a recording runs its own device stays, whichever is set since.
     held.setdefault(number, device)

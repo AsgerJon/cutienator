@@ -4,10 +4,11 @@ QWaylandSeat binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWaylandCompositor/qwaylandseat.h, Qt 6.12.0. Changes made here are
-#  lost, save '_needDevice', 'setKeyboardFocus' and the 'send...' functions
-#  of mouse, key and touch, written by hand on 2026-12-23 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  QtWaylandCompositor/qwaylandseat.h, Qt 6.12.0. Changes made here are lost,
+#  save '_needDevice', 'setKeyboardFocus' and the 'send...' functions of
+#  mouse, key and touch, written by hand on 2026-12-23, and 'initialize',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -591,7 +592,14 @@ class QWaylandSeat(QWaylandObject):
 
     Qt's own words: https://doc.qt.io/qt-6/qwaylandseat.html#initialize
     """
-    #  void QWaylandSeat::initialize()
+    #  void QWaylandSeat::initialize() Once, and for a compositor that is
+    #  created, as with an output: a second time puts it twice into the lists
+    #  of libwayland. By hand on 2026-12-24 (the ledger's P272).
+    from . import QWaylandCompositor as Compositor
+    compositor = QWaylandSeat.compositor(self)
+    if QWaylandSeat.isInitialized(self) or compositor is None or (
+        not Compositor.isCreated(compositor)):
+      return
     ritual = 'ritual_ZN12QWaylandSeat10initializeEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QWaylandSeat10initializeEv'

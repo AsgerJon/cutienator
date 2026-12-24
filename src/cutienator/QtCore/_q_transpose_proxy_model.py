@@ -7,7 +7,11 @@ QTransposeProxyModel binding of the Qt C++
 #  QtCore/qtransposeproxymodel.h, Qt 6.12.0. Changes made here are lost, save
 #  'insertRows', 'insertColumns', 'removeRows', 'removeColumns', 'moveRows',
 #  'moveColumns', written by hand on 2026-12-18, and 'removeRows',
-#  'removeColumns', written by hand on 2026-12-23, and kept by hand; see
+#  'removeColumns', written by hand on 2026-12-23, and '__trusts_indexes__',
+#  'rowCount', 'columnCount', 'span', 'itemData', 'mapFromSource',
+#  'mapToSource', 'parent', 'index', 'setItemData', 'insertRows',
+#  'removeRows', 'moveRows', 'insertColumns', 'removeColumns', 'moveColumns',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -145,6 +149,11 @@ class QTransposeProxyModel(QAbstractProxyModel):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTransposeProxyModel'
 
+  #  Qt's class trusts that an index is one of its own; see
+  #  'QAbstractProxyModel._refuseOtherModelIndex' (by hand on 2026-12-24, the
+  #  ledger's P274).
+  __trusts_indexes__ = True
+
   #  Fallback Variables
 
   #  Private Variables
@@ -194,11 +203,18 @@ class QTransposeProxyModel(QAbstractProxyModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  int QTransposeProxyModel::rowCount(const QModelIndex &parent) const
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'rowCount')
     ritual = 'ritual_ZNK20QTransposeProxyModel8rowCountERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -222,11 +238,18 @@ class QTransposeProxyModel(QAbstractProxyModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  int QTransposeProxyModel::columnCount(const QModelIndex &parent) const
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'columnCount')
     ritual = 'ritual_ZNK20QTransposeProxyModel11columnCountERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -299,8 +322,15 @@ class QTransposeProxyModel(QAbstractProxyModel):
 
     QSize
       A new cute QSize around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QSize QTransposeProxyModel::span(const QModelIndex &index) const
+    self._refuseOtherModelIndex(index, 'span')
     ritual = 'ritual_ZNK20QTransposeProxyModel4spanERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QTransposeProxyModel4spanERK11QModelIndex'
@@ -328,9 +358,16 @@ class QTransposeProxyModel(QAbstractProxyModel):
 
     QMap[int, QVariant]
       A new cute map around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QMap<int, QVariant> QTransposeProxyModel::itemData(const QModelIndex
     #      &index) const
+    self._refuseOtherModelIndex(index, 'itemData')
     ritual = 'ritual_ZNK20QTransposeProxyModel8itemDataERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -360,9 +397,16 @@ class QTransposeProxyModel(QAbstractProxyModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      It is a valid index of another model than the source.
     """
     #  QModelIndex QTransposeProxyModel::mapFromSource(const QModelIndex
     #      &sourceIndex) const
+    self._refuseOtherModelIndex(sourceIndex, 'mapFromSource')
     ritual = (
         'ritual_ZNK20QTransposeProxyModel13mapFromSourceERK11QModelIndex')
     if self.uglySide.isOurs():
@@ -394,9 +438,16 @@ class QTransposeProxyModel(QAbstractProxyModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'proxyIndex' is a valid index of another model.
     """
     #  QModelIndex QTransposeProxyModel::mapToSource(const QModelIndex
     #      &proxyIndex) const
+    self._refuseOtherModelIndex(proxyIndex, 'mapToSource')
     ritual = 'ritual_ZNK20QTransposeProxyModel11mapToSourceERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -426,9 +477,16 @@ class QTransposeProxyModel(QAbstractProxyModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  QModelIndex QTransposeProxyModel::parent(const QModelIndex &index)
     #      const
+    self._refuseOtherModelIndex(index, 'parent')
     ritual = 'ritual_ZNK20QTransposeProxyModel6parentERK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QTransposeProxyModel6parentERK11QModelIndex'
@@ -469,12 +527,19 @@ class QTransposeProxyModel(QAbstractProxyModel):
 
     QModelIndex
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  QModelIndex QTransposeProxyModel::index(int row, int column, const
     #      QModelIndex &parent) const
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'index')
     ritual = 'ritual_ZNK20QTransposeProxyModel5indexEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK20QTransposeProxyModel5indexEiiRK11QModelIndex'
@@ -586,9 +651,16 @@ class QTransposeProxyModel(QAbstractProxyModel):
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
       a value does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      'index' is a valid index of another model.
     """
     #  bool QTransposeProxyModel::setItemData(const QModelIndex &index, const
     #      QMap<int, QVariant> &roles)
+    self._refuseOtherModelIndex(index, 'setItemData')
     ritual = (
         'ritual_ZN20QTransposeProxyModel11setItemDataERK11QModelIndexRK4QMa'
         'pIi8QVariantE')
@@ -688,6 +760,9 @@ class QTransposeProxyModel(QAbstractProxyModel):
     Raises
     ------
 
+    ValueError
+      'parent' is a valid index of another model.
+
     OverflowError
       There would be more cells than Qt counts in an int.
 
@@ -703,6 +778,7 @@ class QTransposeProxyModel(QAbstractProxyModel):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'insertRows')
     ritual = 'ritual_ZN20QTransposeProxyModel10insertRowsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -738,6 +814,12 @@ class QTransposeProxyModel(QAbstractProxyModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  bool QTransposeProxyModel::removeRows(int row, int count, const
     #      QModelIndex &parent)
@@ -749,6 +831,7 @@ class QTransposeProxyModel(QAbstractProxyModel):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'removeRows')
     ritual = 'ritual_ZN20QTransposeProxyModel10removeRowsEiiRK11QModelIndex'
     if self.uglySide.isOurs():
       ritual = (
@@ -791,10 +874,18 @@ class QTransposeProxyModel(QAbstractProxyModel):
 
     destinationChild : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      One of the two is a valid index of another model.
     """
     #  bool QTransposeProxyModel::moveRows(const QModelIndex &sourceParent,
     #      int sourceRow, int count, const QModelIndex &destinationParent,
     #      int destinationChild)
+    self._refuseOtherModelIndex(sourceParent, 'moveRows')
+    self._refuseOtherModelIndex(destinationParent, 'moveRows')
     if not self._partThere(
         sourceRow, count, self._askVirtual('rowCount', sourceParent)):
       return False
@@ -844,6 +935,9 @@ class QTransposeProxyModel(QAbstractProxyModel):
     Raises
     ------
 
+    ValueError
+      'parent' is a valid index of another model.
+
     OverflowError
       There would be more cells than Qt counts in an int.
 
@@ -859,6 +953,7 @@ class QTransposeProxyModel(QAbstractProxyModel):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'insertColumns')
     ritual = (
         'ritual_ZN20QTransposeProxyModel13insertColumnsEiiRK11QModelIndex')
     if self.uglySide.isOurs():
@@ -895,6 +990,12 @@ class QTransposeProxyModel(QAbstractProxyModel):
       Passed on as a value: Qt reads the C++ QModelIndex, which stays
       Python's own. May be left out, as in Qt: a new 'QModelIndex()' is then
       passed on.
+
+    Raises
+    ------
+
+    ValueError
+      'parent' is a valid index of another model.
     """
     #  bool QTransposeProxyModel::removeColumns(int column, int count, const
     #      QModelIndex &parent)
@@ -906,6 +1007,7 @@ class QTransposeProxyModel(QAbstractProxyModel):
     if parent is None:
       from . import QModelIndex
       parent = QModelIndex()
+    self._refuseOtherModelIndex(parent, 'removeColumns')
     ritual = (
         'ritual_ZN20QTransposeProxyModel13removeColumnsEiiRK11QModelIndex')
     if self.uglySide.isOurs():
@@ -950,10 +1052,18 @@ class QTransposeProxyModel(QAbstractProxyModel):
 
     destinationChild : int
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      One of the two is a valid index of another model.
     """
     #  bool QTransposeProxyModel::moveColumns(const QModelIndex
     #      &sourceParent, int sourceColumn, int count, const QModelIndex
     #      &destinationParent, int destinationChild)
+    self._refuseOtherModelIndex(sourceParent, 'moveColumns')
+    self._refuseOtherModelIndex(destinationParent, 'moveColumns')
     if not self._partThere(
         sourceColumn, count, self._askVirtual('columnCount', sourceParent)):
       return False

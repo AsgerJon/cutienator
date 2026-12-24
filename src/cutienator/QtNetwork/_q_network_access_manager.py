@@ -6,8 +6,8 @@ QNetworkAccessManager binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtNetwork/qnetworkaccessmanager.h, Qt 6.12.0. Changes made here are lost,
 #  save 'get', 'post', 'put', 'sendCustomRequest', 'createRequest',
-#  '_replyReading', written by hand on 2026-12-15 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_replyReading', written by hand on 2026-12-15, and 'setCache', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -557,13 +557,22 @@ class QNetworkAccessManager(QObject):
 
     cache : Optional[QAbstractNetworkCache]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. The manager has it from then on, and removes it: 'deleteLater'
+      of it raises RuntimeError.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it already, and removes it; see '_refuseTaken'.
     """
     #  void QNetworkAccessManager::setCache(QAbstractNetworkCache *cache)
+    self._refuseTaken(cache, QNetworkAccessManager.cache(self))
     self.uglySide.call(
         'ritual_ZN21QNetworkAccessManager8setCacheEP21QAbstractNetworkCache',
         self._addressOf(cache),
     )
+    self._keptByQt(cache, 'its QNetworkAccessManager', handed=True)
 
   @overload(QNetworkCookieJar)
   @overload(NoneType)

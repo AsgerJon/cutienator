@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qtabbar.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qtabbar.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteTabButtonHears', 'setTabButton', written by hand on 2026-12-24, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtGui/qtguiglobal.h>
@@ -1512,15 +1514,17 @@ void ritual_ZN7QTabBar15setTabsClosableEb(QTabBar *self, bool closable) {
 void cuteBeforeRemoval(
     QObject *object, QObject *user, std::function<bool()> call);
 
-#include <QtCore/qset.h>
+#include <QtCore/qhash.h>
+#include <QtCore/qpointer.h>
 static QWidget *cuteTabButtonHears(QTabBar *bar, QWidget *widget) {
-  static QSet<const QObject *> heard;
-  if (!widget || heard.contains(widget))
+  static QHash<const QObject *, QPointer<QTabBar>> heard;
+  if (!widget || heard.value(widget) == bar)
     return widget;
-  heard.insert(widget);
-  QObject::connect(widget, &QObject::destroyed, [](const QObject *gone) {
-    heard.remove(gone);
-  });
+  if (!heard.contains(widget))
+    QObject::connect(widget, &QObject::destroyed, [](const QObject *gone) {
+      heard.remove(gone);
+    });
+  heard.insert(widget, bar);
   cuteBeforeRemoval(widget, bar, [bar, widget] {
     for (int tab = 0; tab < bar->count(); ++tab)
       for (const auto side : {QTabBar::LeftSide, QTabBar::RightSide})
@@ -1539,6 +1543,15 @@ void ritual_ZN7QTabBar12setTabButtonEiNS_14ButtonPositionEP7QWidget(
     int index,
     QTabBar::ButtonPosition position,
     QWidget *widget) {
+  //  By hand on 2026-12-24 (the ledger's P272): a widget that is on a tab
+  //  already, of this bar or of another, comes off that one, which went on
+  //  painting it after its end.
+  auto *before = widget && widget != self->tabButton(index, position)
+      ? qobject_cast<QTabBar *>(widget->parentWidget()) : nullptr;
+  for (int tab = 0; before && tab < before->count(); ++tab)
+    for (const auto side : {QTabBar::LeftSide, QTabBar::RightSide})
+      if (before->tabButton(tab, side) == widget)
+        before->setTabButton(tab, side, nullptr);
   self->setTabButton(index, position, widget);
   cuteTabButtonHears(self, widget);
 }

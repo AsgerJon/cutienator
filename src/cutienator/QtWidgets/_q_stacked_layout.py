@@ -7,7 +7,8 @@ QStackedLayout binding of the Qt C++
 #  QtWidgets/qstackedlayout.h, Qt 6.12.0. Changes made here are lost, save
 #  'widget', written by hand on 2026-12-17, and 'itemAt', 'takeAt', written
 #  by hand on 2026-12-23, and 'addItem', written by hand on 2026-12-23, and
-#  '__init__', written by hand on 2026-12-23, and kept by hand; see
+#  '__init__', written by hand on 2026-12-23, and 'addWidget',
+#  'insertWidget', written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -584,6 +585,7 @@ class QStackedLayout(QLayout):
     w : QWidget
       Passed on as the address of its C++ object.
     """
+    self._refuseRoom(w)
     #  int QStackedLayout::addWidget(QWidget *w)
     return self.uglySide.call(
         'ritual_ZN14QStackedLayout9addWidgetEP7QWidget', self._addressOf(w),
@@ -605,6 +607,7 @@ class QStackedLayout(QLayout):
     w : QWidget
       Passed on as the address of its C++ object.
     """
+    self._refuseRoom(w)
     #  int QStackedLayout::insertWidget(int index, QWidget *w)
     return self.uglySide.call(
         'ritual_ZN14QStackedLayout12insertWidgetEiP7QWidget',

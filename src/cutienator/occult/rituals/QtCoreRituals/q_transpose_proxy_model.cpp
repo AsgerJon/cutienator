@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qtransposeproxymodel.h, Qt 6.12.0. Changes made here are lost,
 //  save what 'setSourceModel' does after Qt's own, written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-23, and 'cuteIndexFits', 'CuteQTransposeProxyModel', written by
+//  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(proxymodel) && QT_CONFIG(transposeproxymodel)
 #if QT_CONFIG(transposeproxymodel)
@@ -246,6 +247,19 @@ typedef void (*CuteQTransposeProxyModelCall47)(const void *, const QMetaMethod *
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQTransposeProxyModelCall48)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  By hand on 2026-12-24 (the ledger's P274): whether an index is one of a
+//  model. Qt's class trusts that it is, and hands what is at the address
+//  inside of it on to the source model. An index of another gives none, as
+//  with a QSortFilterProxyModel, which looks itself.
+static bool cuteIndexFits(
+    const QModelIndex &index, const QAbstractItemModel *model,
+    const char *function) {
+  if (!index.isValid() || index.model() == model)
+    return true;
+  qWarning("%s: index of another model", function);
+  return false;
+}
+
 class CuteQTransposeProxyModel : public QTransposeProxyModel {
 public:
   using QTransposeProxyModel::QTransposeProxyModel;
@@ -770,6 +784,9 @@ public:
       const QModelIndex * cuteGiven = cuteCall(this, &sourceIndex, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    if (!cuteIndexFits(
+            sourceIndex, sourceModel(), "QTransposeProxyModel::mapFromSource"))
+      return QModelIndex();
     return QTransposeProxyModel::mapFromSource(sourceIndex);
   }
 #endif  // QT_CONFIG(transposeproxymodel)
@@ -786,6 +803,8 @@ public:
       const QModelIndex * cuteGiven = cuteCall(this, &proxyIndex, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    if (!cuteIndexFits(proxyIndex, this, "QTransposeProxyModel::mapToSource"))
+      return QModelIndex();
     return QTransposeProxyModel::mapToSource(proxyIndex);
   }
 #endif  // QT_CONFIG(transposeproxymodel)
@@ -802,6 +821,8 @@ public:
       const QModelIndex * cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
+    if (!cuteIndexFits(index, this, "QTransposeProxyModel::parent"))
+      return QModelIndex();
     return QTransposeProxyModel::parent(index);
   }
 #endif  // QT_CONFIG(transposeproxymodel)

@@ -4,7 +4,10 @@ QAbstractScrollArea binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qabstractscrollarea.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qabstractscrollarea.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setVerticalScrollBar', 'setHorizontalScrollBar', '_refuseBar',
+#  'addScrollBarWidget', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -540,6 +543,9 @@ class QAbstractScrollArea(QFrame):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if self._refuseBar(
+        scrollbar, QAbstractScrollArea.verticalScrollBar(self)):
+      return
     #  void QAbstractScrollArea::setVerticalScrollBar(QScrollBar *scrollbar)
     self.uglySide.call(
         'ritual_ZN19QAbstractScrollArea20setVerticalScrollBarEP10QScrollBar',
@@ -587,6 +593,9 @@ class QAbstractScrollArea(QFrame):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if self._refuseBar(
+        scrollbar, QAbstractScrollArea.horizontalScrollBar(self)):
+      return
     #  void QAbstractScrollArea::setHorizontalScrollBar(QScrollBar
     #      *scrollbar)
     self.uglySide.call(
@@ -760,6 +769,51 @@ class QAbstractScrollArea(QFrame):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _refuseBar(bar: Optional[QWidget], own: Optional[QWidget]) -> bool:
+    """
+    Looks at a scroll bar about to be set. Qt removes the one before and then
+    uses this one, which may be the same; and the other bar of this area, or
+    one of another, would be in two places. Written by hand on 2026-12-24
+    (the ledger's P274).
+
+    Parameters
+    ----------
+
+    bar : Optional[QWidget]
+      The scroll bar.
+
+    own : Optional[QWidget]
+      The one that is in that place now.
+
+    Returns
+    -------
+
+    bool
+      Whether it is that one, and there is nothing to do.
+
+    Raises
+    ------
+
+    ValueError
+      It is in use in another place.
+    """
+    if bar is None:
+      return False
+    if bar is own:
+      return True
+    area = QWidget.parentWidget(bar)
+    while area is not None and not isinstance(area, QAbstractScrollArea):
+      area = QWidget.parentWidget(area)
+    if area is not None and any(bar is each for each in (
+        QAbstractScrollArea.horizontalScrollBar(area),
+        QAbstractScrollArea.verticalScrollBar(area))):
+      infoSpec = """This %s is one of the two scroll bars of a %s already:
+      make another one."""
+      info = infoSpec % (type(bar).__name__, type(area).__name__)
+      raise ValueError(' '.join(info.split()))
+    return False
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -799,6 +853,13 @@ class QAbstractScrollArea(QFrame):
 
     alignment : Qt.Alignment
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      It is what Qt has a scroll bar or the contents in: it would be put
+      inside of itself (the ledger's P274).
     """
     #  void QAbstractScrollArea::addScrollBarWidget(QWidget *widget,
     #      Qt::Alignment alignment)

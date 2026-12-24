@@ -14,8 +14,10 @@ QObject binding of the Qt C++
 #  written by hand on 2026-12-17, and 'tr', written by hand on 2026-12-22,
 #  and 'inherits', written by hand on 2026-12-23, and '_refuseCircle',
 #  'setParent', written by hand on 2026-12-23, and 'property', 'setProperty',
-#  'deleteLater', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'deleteLater', written by hand on 2026-12-23, and 'connect', 'disconnect',
+#  '__named_links__', '__links_noted__', '_noteLink', '_endLinks',
+#  '_refuseMoving', 'setParent', 'deleteLater', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -30,7 +32,7 @@ from ..occult import Rituals
 from . import Qt, QHash, QList, QMetaObject, QMap, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional
+  from typing import Any, Dict, List, Never, Optional
 
   from . import QBindingStorage, QByteArray, QChildEvent, QEvent, QMetaMethod
   from . import QBindable, QThread, QTimerEvent, QVariant
@@ -257,7 +259,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         CuteMixin._lentAddressOf(receiver), CuteMixin._bytesOf(member),
         type.value,
     )
-    return QMetaObject.Connection._cuteOwning(address)
+    return QObject._noteLink(
+        sender, QMetaObject.Connection._cuteOwning(address))
 
   @staticmethod
   @overload(THIS, QMetaMethod, THIS, QMetaMethod)
@@ -323,7 +326,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         CuteMixin._lentAddressOf(receiver), CuteMixin._valueOf(method),
         type.value,
     )
-    return QMetaObject.Connection._cuteOwning(address)
+    return QObject._noteLink(
+        sender, QMetaObject.Connection._cuteOwning(address))
 
   @overload(THIS, str, str)
   @overload(THIS, str, NoneType)
@@ -386,7 +390,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         self._lentAddressOf(sender), self._bytesOf(signal),
         self._bytesOf(member), type.value,
     )
-    return QMetaObject.Connection._cuteOwning(address)
+    return QObject._noteLink(
+        sender, QMetaObject.Connection._cuteOwning(address))
 
   @overload(THIS, str, THIS, str)
   @overload(THIS, str, THIS, NoneType)
@@ -492,6 +497,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
     member : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
     """
+    named = signal, receiver, member
+    if sender is not None and all(each is None for each in named):
+      return sender._endLinks()
     #  bool QObject::disconnect(const QObject *sender, const char *signal,
     #      const QObject *receiver, const char *member)
     return Rituals.callFrom(
@@ -586,7 +594,14 @@ class QObject(CuteMixin, metaclass=MetaCute):
     member : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text. May
       be left out, as in Qt: it is then None.
+
+    With nothing named it ends every connection of this object that the
+    program made, as 'signal.disconnect()' does of one signal, and leaves
+    those Qt made; see '_endLinks'. Written by hand on 2026-12-24 (the
+    ledger's P273).
     """
+    if signal is None and receiver is None and member is None:
+      return self._endLinks()
     #  bool QObject::disconnect(const char *signal, const QObject *receiver,
     #      const char *member) const
     return self.uglySide.call(
@@ -1092,6 +1107,66 @@ class QObject(CuteMixin, metaclass=MetaCute):
     info = infoSpec % (type(parent).__name__, type(self).__name__)
     raise ValueError(' '.join(info.split()))
 
+  #  The connections 'connect' made of the names or the QMetaMethods of a
+  #  signal and a slot, by the address of the sender, and how many were noted
+  #  since those that have ended were last let go of.
+  __named_links__ = dict()  # type: Dict[int, List[QMetaObject.Connection]]
+  __links_noted__ = 0  # type: int
+
+  @staticmethod
+  def _noteLink(sender: Optional[QObject], connection: Any) -> Any:
+    """
+    Notes a connection made by 'connect', for '_endLinks', and gives it back.
+    Written by hand on 2026-12-24 (the ledger's P273).
+    """
+    if sender is None:
+      return connection
+    links = QObject.__named_links__
+    QObject.__links_noted__ += 1
+    if QObject.__links_noted__ > 1000:
+      QObject.__links_noted__ = 0
+      for address, held in [*links.items()]:
+        held[:] = [link for link in held if Rituals.callFrom(
+            'QtCore', 'ritual_cute_connection_made',
+            link.uglySide.getAddress())]
+        if not held:
+          links.pop(address, None)
+    links.setdefault(sender._addressAs('QObject'), []).append(connection)
+    return connection
+
+  def _endLinks(self) -> bool:
+    """
+    Ends every connection of the signals of this object that the program
+    made, and tells whether there was one. Qt ends its own too where nothing
+    is named, and says that it does: a view was not told any more that its
+    model went, and ended the program. Written by hand on 2026-12-24 (the
+    ledger's P273).
+    """
+    address = self._addressAs('QObject')
+    ended = Signal.endAll(address)
+    for connection in QObject.__named_links__.pop(address, ()):
+      ended = QObject.disconnect(connection) or ended
+    return ended
+
+  def _refuseMoving(self) -> None:
+    """
+    Refuses another parent for an object that goes with something else; see
+    'setParent' and 'CuteMixin._neededBy'. Written by hand on 2026-12-24 (the
+    ledger's P272).
+
+    Raises
+    ------
+
+    RuntimeError
+      It does.
+    """
+    owner = self._neededBy()
+    if owner is not None and not self.__takes_other_parent__:
+      infoSpec = """Qt goes on using the C++ %s and removes it itself,
+      together with %s: a program gives it no other parent."""
+      info = infoSpec % (type(self).__name__, owner)
+      raise RuntimeError(' '.join(info.split()))
+
   @overload(THIS)
   @overload(NoneType)
   def setParent(self, parent: Optional[QObject]) -> None:
@@ -1123,16 +1198,11 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Qt goes on using the object and removes it itself, as the
       QPlatformVideoSink of a QVideoSink: with another parent it would go
       together with that, and the next use of it by Qt would end the
-      program. See 'CuteMixin.__removed_with__', and
+      program. See 'CuteMixin._neededBy', and
       '__takes_other_parent__' for the few that may have another. Written by
       hand on 2026-12-16.
     """
-    held = False if self.__removed_with__ is None else True
-    if held and not self.__takes_other_parent__:
-      infoSpec = """Qt goes on using the C++ %s and removes it itself,
-      together with %s: a program gives it no other parent."""
-      info = infoSpec % (type(self).__name__, self.__removed_with__)
-      raise RuntimeError(' '.join(info.split()))
+    self._refuseMoving()
     self._refuseCircle(parent)
     #  void QObject::setParent(QObject *parent)
     self.uglySide.call(
@@ -1645,15 +1715,16 @@ class QObject(CuteMixin, metaclass=MetaCute):
     RuntimeError
       Qt goes on using the object and removes it itself, as the
       QPlatformVideoSink of a QVideoSink: the next use of it by Qt would
-      end the program. See 'CuteMixin.__removed_with__'.
+      end the program. See 'CuteMixin._neededBy'.
     """
-    if self.__removed_with__ is not None:
+    owner = self._neededBy()
+    if owner is not None:
       infoSpec = """Qt goes on using the C++ %s and removes it itself,
       together with %s: a program never does."""
-      info = infoSpec % (type(self).__name__, self.__removed_with__)
+      info = infoSpec % (type(self).__name__, owner)
       raise RuntimeError(' '.join(info.split()))
     #  void QObject::deleteLater()
-    if self.uglySide.isCutOff():
+    if self.uglySide.isCutOff() and not self.uglySide.isGone():
       #  Of no other use, and removed all the same; see 'Ugly.readDevices'.
       Rituals.callFrom('QtCore', 'ritual_ZN7QObject11deleteLaterEv',
                        self.uglySide.__cpp_address__)

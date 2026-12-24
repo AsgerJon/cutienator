@@ -5231,6 +5231,59 @@ class CuteMixin(BaseObject):
           self, (self.uglySide.getPartName(), ritualName))
     return found
 
+  #  Whether an object of a class Python never removes was handed over for
+  #  good already; see '_refuseTaken'.
+  __handed_over__ = False  # type: bool
+
+  @staticmethod
+  def _refuseTaken(given: Any, before: Any = None) -> None:
+    """
+    Looks whether something about to be handed to C++ for good, which removes
+    it from then on, is Python's own still, as the QTableWidgetItem of
+    'setHorizontalHeaderItem'. What something else had already was removed
+    twice. One of a class whose objects Python never removes, which names no
+    '__delete_ritual__', is noted here as handed over. Written by hand on
+    2026-12-24 (the ledger's P272).
+
+    Parameters
+    ----------
+
+    given : Any
+      The cute object, or None, which is let through.
+
+    before : Any
+      What is in that very place now: to put it there again does nothing.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it.
+    """
+    if given is None or given is before or given.uglySide.isOwned():
+      return
+    if type(given).__delete_ritual__ is None and not given.__handed_over__:
+      given.__handed_over__ = True
+      return
+    infoSpec = """Something has this %s already, and removes it: what is
+    handed over belongs to one alone. Hand over a new one."""
+    raise ValueError(' '.join((infoSpec % type(given).__name__).split()))
+
+  def _neededBy(self) -> Optional[str]:
+    """
+    Names what goes on using the C++ object of a cute QObject and removes it
+    itself, as 'its QSvgWidget', or None where a program may remove it.
+    'QObject.deleteLater' and 'QObject.setParent' ask, and refuse where there
+    is something. The class says it, or a function notes it of one object,
+    see '__removed_with__' and '_keptByQt'; a class whose objects are in use
+    now and then writes this anew, as QStyle. One that C++ shares goes as the
+    last that shares it lets go of it, and is removed twice otherwise.
+    Written by hand on 2026-12-24 (the ledger's P272).
+    """
+    if self.__removed_with__ is None and self.__smart_holds__:
+      return 'the last that shares it'
+    return self.__removed_with__
+
   @staticmethod
   def _keptByQt(
       found: Any, owner: Optional[str], handed: bool = False) -> Any:
@@ -5467,7 +5520,7 @@ class CuteMixin(BaseObject):
         return
       self.__held_device__ = held = []
       if ugly.isWatched():
-        self.destroyed.connect(lambda *_: held.clear())
+        self.destroyed._connectForGood(lambda *_: held.clear())
         if not ugly.isOurs():
           ugly.keepCuteSide()
     held[:] = devices
@@ -5477,7 +5530,7 @@ class CuteMixin(BaseObject):
     QObject. What is connected holds neither side; see 'Ugly.endUses'.
     Nothing for the application, which lives as long as the program."""
     if not self._isApplication():
-      self.destroyed.connect(lambda *_: call(address))
+      self.destroyed._connectForGood(lambda *_: call(address))
 
   def _readDevice(self, ugly: Any, device: Any) -> None:
     """

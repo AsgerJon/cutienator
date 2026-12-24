@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSvgWidgets/qgraphicssvgitem.h, Qt 6.12.0. Changes made here are lost,
 //  save what 'setSharedRenderer' does after Qt's own, written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-23, and 'setSharedRenderer', written by hand on 2026-12-24, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtSvgWidgets/qtsvgwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
@@ -1111,6 +1112,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QGraphicsSvgItem17setSharedRendererEP12QSvgRenderer(
     QGraphicsSvgItem *self,
     QSvgRenderer *renderer) {
+  //  By hand on 2026-12-24 (the ledger's P272): Qt removes the renderer the
+  //  item was made with first, and it may be this very one. All that is left
+  //  to do then is to look at its picture anew.
+  if (renderer && renderer == self->renderer()) {
+    self->setElementId(self->elementId());
+    return;
+  }
   self->setSharedRenderer(renderer);
   //  By hand on 2026-12-23 (the ledger's P251): Qt draws through the
   //  address of a renderer that is gone. The item gets one with nothing in

@@ -4,7 +4,9 @@ QClipboard binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qclipboard.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qclipboard.h, Qt 6.12.0. Changes made here are lost, save
+#  '__removed_with__', 'setMimeData', written by hand on 2026-12-24, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -147,6 +149,9 @@ class QClipboard(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QClipboard'
+  #  What Qt removes the one there is together with: the application goes on
+  #  using it. See 'CuteMixin.__removed_with__'.
+  __removed_with__ = 'the QGuiApplication'
   #  The signals Qt declares in QClipboard, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = (
@@ -423,17 +428,26 @@ class QClipboard(QObject):
 
     data : Optional[QMimeData]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. The clipboard has it from then on, and removes it:
+      'deleteLater' of it raises RuntimeError.
 
     mode : Mode
       Passed on as its number. May be left out, as in Qt: it is then
       Mode.Clipboard.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it already, and removes it; see '_refuseTaken'.
     """
     #  void QClipboard::setMimeData(QMimeData *data, Mode mode)
+    self._refuseTaken(data, QClipboard.mimeData(self, mode))
     self.uglySide.call(
         'ritual_ZN10QClipboard11setMimeDataEP9QMimeDataNS_4ModeE',
         self._addressOf(data), mode.value,
     )
+    self._keptByQt(data, 'the QClipboard', handed=True)
 
   @overload(QImage)
   @overload(QImage, Mode)

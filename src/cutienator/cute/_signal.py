@@ -2506,6 +2506,41 @@ class Signal(Object):
     Signal.__record_places__[key] = place
     return connection
 
+  def _connectForGood(self, slot: Any, *args: Any) -> Any:
+    """
+    Connects a function of cutienator itself, by 'connect'. 'disconnect' with
+    nothing named, which a program means for what it connected, does not find
+    this connection. Written by hand on 2026-12-24 (the ledger's P273).
+    """
+    connection = self.connect(slot, *args)
+    address = self._getTiedObject()._addressAs('QObject')
+    records = Signal.__sender_records__.get(
+        (address, self.getFieldName()), {})
+    for key, (_, found, __) in list(records.items()):
+      if found is connection:
+        Signal._dropRecord(key)
+    return connection
+
+  @classmethod
+  def endAll(cls, address: int) -> bool:
+    """
+    Ends every connection 'connect' made of any signal of the QObject at an
+    address, and tells whether there was one; see 'QObject._endLinks'.
+    Written by hand on 2026-12-24 (the ledger's P273).
+    """
+    from ..QtCore import QObject
+    ended = False
+    #  Copied first: another thread may connect at the same time.
+    for place in [*cls.__sender_records__]:
+      if place[0] != address:
+        continue
+      records = cls.__sender_records__.get(place, {})
+      for key, (_, connection, __) in list(records.items()):
+        cls._dropRecord(key)
+        ended = QObject.disconnect(connection) or ended
+        cls._endWatch(key)
+    return ended
+
   def _connectInClass(self, slot: Any) -> Any:
     """
     Notes a method as connected for every object: of the class the

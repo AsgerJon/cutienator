@@ -8,7 +8,9 @@ QTextDocument binding of the Qt C++
 #  '_cuteHandProvider', '_cuteTakeProvider', 'defaultResourceProvider',
 #  'resourceProvider', 'setDefaultResourceProvider', 'setResourceProvider',
 #  written by hand on 2026-12-06, and '__layout_sides__', written by hand on
-#  2026-12-17, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-17, and 'documentLayout', 'setDocumentLayout', 'appendUndoItem',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -443,7 +445,8 @@ class QTextDocument(QObject):
         'ritual_ZNK13QTextDocument14documentLayoutEv',
     )
     from . import QAbstractTextDocumentLayout
-    return QAbstractTextDocumentLayout._cuteAt(address)
+    return self._keptByQt(
+        QAbstractTextDocumentLayout._cuteAt(address), 'its QTextDocument')
 
   @overload(MetaInformation)
   def metaInformation(self, info: MetaInformation) -> str:
@@ -1365,8 +1368,23 @@ class QTextDocument(QObject):
 
     layout : Optional[QAbstractTextDocumentLayout]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. The document has it from then on, and removes it: 'deleteLater'
+      of it raises RuntimeError.
+
+    Raises
+    ------
+
+    ValueError
+      It was made for another QTextDocument, and lays out that one: it went
+      with that, and Qt went on asking it (the ledger's P272).
     """
+    if layout is not None:
+      from . import QAbstractTextDocumentLayout as Layout
+      if Layout.document(layout) is not self:
+        infoSpec = """This %s was made for another document, and goes with
+        it: make one with this %s."""
+        info = infoSpec % (type(layout).__name__, type(self).__name__)
+        raise ValueError(' '.join(info.split()))
     #  void QTextDocument::setDocumentLayout(QAbstractTextDocumentLayout
     #      *layout)
     self.uglySide.call(
@@ -1374,6 +1392,7 @@ class QTextDocument(QObject):
         'ntLayout',
         self._addressOf(layout),
     )
+    self._keptByQt(layout, 'its QTextDocument', handed=True)
 
   @overload(MetaInformation, str)
   def setMetaInformation(self, info: MetaInformation, string: str) -> None:
@@ -2244,7 +2263,14 @@ class QTextDocument(QObject):
     item : Optional[QAbstractUndoItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Something has it already; see '_refuseTaken'.
     """
+    self._refuseTaken(item)
     #  void QTextDocument::appendUndoItem(QAbstractUndoItem *a0)
     self.uglySide.call(
         'ritual_ZN13QTextDocument14appendUndoItemEP17QAbstractUndoItem',

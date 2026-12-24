@@ -9,8 +9,9 @@ QStyle binding of the Qt C++
 #  'hitTestComplexControl', 'subControlRect', 'pixelMetric',
 #  'sizeFromContents', 'styleHint', 'standardPixmap', 'standardIcon',
 #  'layoutSpacing', written by hand on 2026-12-17, and 'drawItemText',
-#  '_needWidget', 'subElementRect', written by hand on 2026-12-23, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  '_needWidget', 'subElementRect', written by hand on 2026-12-23, and
+#  '_neededBy', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -2652,6 +2653,15 @@ class QStyle(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _neededBy(self) -> Optional[str]:
+    """The style of the application is used by each widget with none of its
+    own, and goes with it or with the next 'QApplication.setStyle'. Written
+    by hand on 2026-12-24 (the ledger's P272); see 'CuteMixin._neededBy'."""
+    from . import QApplication
+    if QApplication.style() is self:
+      return 'the QApplication'
+    return super()._neededBy()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

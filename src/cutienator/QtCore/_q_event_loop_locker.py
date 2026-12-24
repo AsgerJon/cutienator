@@ -5,8 +5,8 @@ QEventLoopLocker binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qeventloop.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-19 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-19, and '__init__', written by hand
+#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -167,6 +167,10 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
         self._madeOnAddress(loop),
     ))
     self._getUglySide()
+    #  It tells the loop of its own end, and is not to where that has gone;
+    #  by hand on 2026-12-24 (the ledger's P272).
+    if loop is not None:
+      self.uglySide.readDevices(loop.uglySide)
 
   @overload(QThread)
   def __init__(self, thread: Optional[QThread]) -> None:
@@ -191,6 +195,10 @@ class QEventLoopLocker(CuteMixin, metaclass=MetaCute):
         self._madeOnAddress(thread),
     ))
     self._getUglySide()
+    #  It tells the thread of its own end, and is not to where that has gone;
+    #  by hand on 2026-12-24 (the ledger's P272).
+    if thread is not None:
+      self.uglySide.readDevices(thread.uglySide)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qstandarditemmodel.h, Qt 6.12.0. Changes made here are lost, save
+//  'ritual_cute_item_fits_not', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(standarditemmodel)
 #if QT_CONFIG(standarditemmodel)
@@ -1052,6 +1054,21 @@ extern "C" Q_DECL_EXPORT
 long long ritual_list_size_QStandardItem_ptr(
     const QList<QStandardItem *> *self) {
   return self->size();
+}
+
+//  By hand on 2026-12-24 (the ledger's P274): why an item is not to be put
+//  into another, or into a model, where 'place' is null: 1 for the
+//  'invisibleRootItem' of a model, which is in no item and which its model
+//  removes; 2 where it is the place itself or has it inside. 0 otherwise.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_item_fits_not(
+    const QStandardItem *item, const QStandardItem *place) {
+  if (item->model() && item->model()->invisibleRootItem() == item)
+    return 1;
+  for (; place; place = place->parent())
+    if (place == item)
+      return 2;
+  return 0;
 }
 
 //  const QStandardItem * &QList<QStandardItem *>::at(qsizetype i) const

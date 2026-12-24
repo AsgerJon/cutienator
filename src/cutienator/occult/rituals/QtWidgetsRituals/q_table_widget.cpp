@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qtablewidget.h, Qt 6.12.0. Changes made here are lost, save the
 //  look at some properties ('cuteChecked'), written by hand on 2026-12-23,
+//  and 'cuteSetCellWidget', 'setCellWidget', written by hand on 2026-12-24,
 //  and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
@@ -2667,6 +2668,11 @@ QWidget *ritual_ZNK12QTableWidget10cellWidgetEii(
   return self->cellWidget(row, column);
 }
 
+//  By hand on 2026-12-24 (the ledger's P272): what Qt writes in its header,
+//  and the widget tells the view of its end; see q_abstract_item_view.cpp.
+void cuteSetCellWidget(
+    QAbstractItemView *self, const QModelIndex &index, QWidget *widget);
+
 //  void QTableWidget::setCellWidget(int row, int column, QWidget *widget)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12QTableWidget13setCellWidgetEiiP7QWidget(
@@ -2674,7 +2680,8 @@ void ritual_ZN12QTableWidget13setCellWidgetEiiP7QWidget(
     int row,
     int column,
     QWidget *widget) {
-  self->setCellWidget(row, column, widget);
+  cuteSetCellWidget(
+      self, self->model()->index(row, column, QModelIndex()), widget);
 }
 
 //  void QTableWidget::removeCellWidget(int row, int column)

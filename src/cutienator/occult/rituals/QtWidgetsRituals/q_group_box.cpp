@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qgroupbox.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qgroupbox.h, Qt 6.12.0. Changes made here are lost, save
+//  'CuteQGroupBox', 'ritual_own_ZN9QGroupBox10paintEventEP11QPaintEvent',
+//  written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(groupbox)
@@ -448,6 +451,9 @@ public:
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
+    //  By hand on 2026-12-24 (the ledger's P274): outside of a paint of Qt
+    //  there is nothing to draw on, and the style drew through none.
+    if (!testAttribute(Qt::WA_WState_InPaintEvent)) return;
     QGroupBox::paintEvent(event);
   }
 #endif  // QT_CONFIG(groupbox)
@@ -1273,6 +1279,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN9QGroupBox10paintEventEP11QPaintEvent(
     QGroupBox *self,
     QPaintEvent *event) {
+  if (!self->testAttribute(Qt::WA_WState_InPaintEvent)) return;
   static_cast<OwnQGroupBox *>(self)->OwnQGroupBox::paintEvent(event);
 }
 

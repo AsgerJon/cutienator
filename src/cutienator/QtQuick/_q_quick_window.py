@@ -11,7 +11,13 @@ QQuickWindow binding of the Qt C++
 #  'createRectangleNode', 'createImageNode', 'createNinePatchNode',
 #  'createTextNode', written by hand on 2026-12-22, and 'swapChain', written
 #  by hand on 2026-12-24, and 'grabWindow', written by hand on 2026-12-24,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'isSceneGraphInitialized', 'rhi', '_watchLater',
+#  'createTextureFromRhiTexture', 'rendererInterface', 'createRectangleNode',
+#  'createImageNode', 'createNinePatchNode', 'createTextNode', '__init__',
+#  '__render_control__', '_hasLostControl', 'grabWindow',
+#  'beginExternalCommands', 'endExternalCommands', 'scheduleRenderJob',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -954,6 +960,8 @@ class QQuickWindow(QWindow):
     Qt's own words:
     https://doc.qt.io/qt-6/qquickwindow.html#isSceneGraphInitialized
     """
+    if self._hasLostControl():
+      return False
     #  bool QQuickWindow::isSceneGraphInitialized() const
     return self.uglySide.call(
         'ritual_ZNK12QQuickWindow23isSceneGraphInitializedEv',
@@ -989,6 +997,8 @@ class QQuickWindow(QWindow):
       gave, raises 'RuntimeError' from then on.
     """
     #  QRhi *QQuickWindow::rhi() const
+    if self._hasLostControl():
+      return None
     address = self.uglySide.call('ritual_cute_quick_window_rhi')
     from ..QtGui import QRhi
     rhi = QRhi._cuteAt(address)
@@ -1008,7 +1018,7 @@ class QQuickWindow(QWindow):
       return
     self.__rhi_awaited__ = True
     address = self.uglySide.getAddress()
-    self.sceneGraphInvalidated.connect(
+    self.sceneGraphInvalidated._connectForGood(
         lambda: QQuickWindow.rhi(QQuickWindow._cuteAt(address)),
         Qt.ConnectionType.DirectConnection)
 
@@ -1082,6 +1092,8 @@ class QQuickWindow(QWindow):
       would remove it twice.
     """
     texture._refuseLent('QQuickWindow.createTextureFromRhiTexture')
+    if self._hasLostControl():
+      return None
     #  QSGTexture *QQuickWindow::createTextureFromRhiTexture(QRhiTexture
     #      *texture, CreateTextureOptions options) const
     address = self.uglySide.call(
@@ -1109,6 +1121,8 @@ class QQuickWindow(QWindow):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    if self._hasLostControl():
+      return None
     #  QSGRendererInterface *QQuickWindow::rendererInterface() const
     address = self.uglySide.call(
         'ritual_ZNK12QQuickWindow17rendererInterfaceEv',
@@ -1172,6 +1186,8 @@ class QQuickWindow(QWindow):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    if self._hasLostControl():
+      return None
     #  QSGRectangleNode *QQuickWindow::createRectangleNode() const
     address = self.uglySide.call(
         'ritual_ZNK12QQuickWindow19createRectangleNodeEv',
@@ -1192,6 +1208,8 @@ class QQuickWindow(QWindow):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    if self._hasLostControl():
+      return None
     #  QSGImageNode *QQuickWindow::createImageNode() const
     address = self.uglySide.call(
         'ritual_ZNK12QQuickWindow15createImageNodeEv',
@@ -1213,6 +1231,8 @@ class QQuickWindow(QWindow):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    if self._hasLostControl():
+      return None
     #  QSGNinePatchNode *QQuickWindow::createNinePatchNode() const
     address = self.uglySide.call(
         'ritual_ZNK12QQuickWindow19createNinePatchNodeEv',
@@ -1233,6 +1253,8 @@ class QQuickWindow(QWindow):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    if self._hasLostControl():
+      return None
     #  QSGTextNode *QQuickWindow::createTextNode() const
     address = self.uglySide.call(
         'ritual_ZNK12QQuickWindow14createTextNodeEv',
@@ -1428,10 +1450,25 @@ class QQuickWindow(QWindow):
         'QtQuick', 'ritual_ZN12QQuickWindowC1EP19QQuickRenderControl',
         self._addressOf(renderControl),
     ))
+    self.__render_control__ = renderControl
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  The QQuickRenderControl the window was made with, None for none.
+  __render_control__ = None  # type: Optional[QQuickRenderControl]
+
+  def _hasLostControl(self) -> bool:
+    """
+    Says whether the QQuickRenderControl the window was made with has gone.
+    What draws goes with it, and Qt goes on asking it: 'createImageNode' and
+    each of its like, 'isSceneGraphInitialized' too, ended the program. The
+    window has no scene graph from then on. Written by hand on 2026-12-24
+    (the ledger's P272).
+    """
+    control = self.__render_control__
+    return control is not None and control.uglySide.isGone()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1467,8 +1504,13 @@ class QQuickWindow(QWindow):
     RuntimeError
       The window was closed, by 'close' or 'destroy', after it had been on
       the screen: Qt drew with what it had given back then, and ended the
-      program.
+      program. Or the QQuickRenderControl it was made with has gone.
     """
+    if self._hasLostControl():
+      infoSpec = """The QQuickRenderControl this %s was made with has gone,
+      and nothing else draws it."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
     if not Rituals.callFrom(
         'QtQuick', 'ritual_cute_quick_window_can_grab',
         self._addressOf(self)):
@@ -1510,7 +1552,9 @@ class QQuickWindow(QWindow):
     https://doc.qt.io/qt-6/qquickwindow.html#beginExternalCommands
     """
     #  void QQuickWindow::beginExternalCommands()
-    self.uglySide.call('ritual_ZN12QQuickWindow21beginExternalCommandsEv')
+    if not self._hasLostControl():
+      self.uglySide.call(
+          'ritual_ZN12QQuickWindow21beginExternalCommandsEv')
 
   def endExternalCommands(self) -> None:
     """
@@ -1520,7 +1564,8 @@ class QQuickWindow(QWindow):
     https://doc.qt.io/qt-6/qquickwindow.html#endExternalCommands
     """
     #  void QQuickWindow::endExternalCommands()
-    self.uglySide.call('ritual_ZN12QQuickWindow19endExternalCommandsEv')
+    if not self._hasLostControl():
+      self.uglySide.call('ritual_ZN12QQuickWindow19endExternalCommandsEv')
 
   @overload(QRunnable, RenderStage)
   def scheduleRenderJob(
@@ -1543,9 +1588,16 @@ class QQuickWindow(QWindow):
 
     schedule : RenderStage
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      A window has it already, and removes it; see '_refuseTaken'.
     """
     #  void QQuickWindow::scheduleRenderJob(QRunnable *job, RenderStage
     #      schedule)
+    self._refuseTaken(job)
     self.uglySide.call(
         'ritual_ZN12QQuickWindow17scheduleRenderJobEP9QRunnableNS_11RenderS'
         'tageE',

@@ -1,10 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost, save the
-//  ten rituals of each of QMap<QFont::Tag, quint32> and QMap<QFont::Tag,
-//  float>, ritual_cute_map_make_, _put_, _size_, _key_, _value_, _has_,
-//  _get_, _drop_, _meta_type_ and _meta_association_ of
-//  QMap_QFont__Tag_quint32 and of QMap_QFont__Tag_float, written by hand
-//  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  QtGui/qtextformat.h, Qt 6.12.0. Changes made here are lost, save the ten
+//  rituals of each of QMap<QFont::Tag, quint32> and QMap<QFont::Tag, float>,
+//  ritual_cute_map_make_, _put_, _size_, _key_, _value_, _has_, _get_,
+//  _drop_, _meta_type_ and _meta_association_ of QMap_QFont__Tag_quint32 and
+//  of QMap_QFont__Tag_float, written by hand on 2026-12-07 and kept by hand;
+//  see bin/dev_tooling/by_hand.txt. Edited by hand on 2026-12-24 (the
+//  ledger's P272): 'fontFamily'.
 #include <QtGui/qtextformat.h>
 #include <QtGui/qfont.h>
 #include <QtCore/qstring.h>
@@ -58,7 +59,11 @@ void ritual_ZN15QTextCharFormat13setFontFamilyERK7QString(
 extern "C" Q_DECL_EXPORT
 QString *ritual_ZNK15QTextCharFormat10fontFamilyEv(
     const QTextCharFormat *self) {
-  return new QString(self->fontFamily());
+  //  By hand on 2026-12-24 (the ledger's P274): Qt reads the first of the
+  //  families, of an empty list too.
+  const QStringList families =
+      self->property(QTextFormat::FontFamilies).toStringList();
+  return new QString(families.value(0));
 }
 #endif  // QT_DEPRECATED_SINCE(6, 1)
 

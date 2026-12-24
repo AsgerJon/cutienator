@@ -6,8 +6,9 @@ QWizard binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qwizard.h, Qt 6.12.0. Changes made here are lost, save
 #  '_refuseCount', 'pixmap', 'setPixmap', written by hand on 2026-12-23, and
-#  '_refuseCount', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_refuseCount', written by hand on 2026-12-23, and 'setPage',
+#  'setSideWidget', '_refuseUsed', 'addPage', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -709,6 +710,7 @@ class QWizard(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseUsed(page)
     #  void QWizard::setPage(int id, QWizardPage *page)
     self.uglySide.call(
         'ritual_ZN7QWizard7setPageEiP11QWizardPage',
@@ -971,6 +973,12 @@ class QWizard(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    if widget is not None and type(widget) is QWidget and (
+        not widget.uglySide.isOurs()) and (
+        QWidget.parentWidget(widget) is self):
+      infoSpec = """This is what the %s has its own parts in, and it cannot
+      stand beside them."""
+      raise ValueError(' '.join((infoSpec % type(self).__name__).split()))
     #  void QWizard::setSideWidget(QWidget *widget)
     self.uglySide.call(
         'ritual_ZN7QWizard13setSideWidgetEP7QWidget',
@@ -1102,6 +1110,29 @@ class QWizard(QDialog):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _refuseUsed(page: Optional[QWizardPage]) -> None:
+    """
+    Refuses a page that a QWizard has already, this one or another: Qt took
+    it a second time, and went on asking it as it had gone. Written by hand
+    on 2026-12-24 (the ledger's P274).
+
+    Raises
+    ------
+
+    ValueError
+      One has it.
+    """
+    from . import QWizardPage as Page
+    holder = None if page is None else Page.wizard(page)
+    if holder is not None and any(
+        QWizard.page(holder, number) is page
+        for number in QWizard.pageIds(holder)):
+      infoSpec = """A %s has this %s already: take it out of that one first,
+      by 'removePage', or make another one."""
+      info = infoSpec % (type(holder).__name__, type(page).__name__)
+      raise ValueError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1133,6 +1164,7 @@ class QWizard(QDialog):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    self._refuseUsed(page)
     #  int QWizard::addPage(QWizardPage *page)
     return self.uglySide.call(
         'ritual_ZN7QWizard7addPageEP11QWizardPage', self._addressOf(page),

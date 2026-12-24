@@ -8,7 +8,8 @@ QWaylandCompositor binding of the Qt C++
 #  lost, save 'create', 'grabSurface' and 'processWaylandEvents', written by
 #  hand on 2026-12-23, and '__checked_writes__', written by hand on
 #  2026-12-23, and 'setDefaultOutput', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'overrideSelection', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -876,8 +877,19 @@ class QWaylandCompositor(QWaylandObject):
 
     data : QMimeData
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    RuntimeError
+      It was not created, and has none: Qt reads it without a look.
     """
     #  void QWaylandCompositor::overrideSelection(const QMimeData *data)
+    if not QWaylandCompositor.isCreated(self):
+      infoSpec = """This %s was not created, and has no selection: call its
+      'create' first."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
     self.uglySide.call(
         'ritual_ZN18QWaylandCompositor17overrideSelectionEPK9QMimeData',
         self._addressOf(data),
