@@ -4,7 +4,10 @@ Qt3DRender::QRenderTarget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qrendertarget.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qrendertarget.h, Qt 6.12.0. Changes made here are lost, save
+#  'outputs', '__init__', '_startStanding', 'addOutput', 'removeOutput',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -186,9 +189,8 @@ class QRenderTarget(Qt3DCore.QComponent):
     """
     #  QList<QRenderTargetOutput *> Qt3DRender::QRenderTarget::outputs()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender13QRenderTarget7outputsEv',
-    )
+    #  But for one nobody is told of; see 'cute_targets.cpp'.
+    address = self.uglySide.call('ritual_cute_outputs_told')
     return QList[Qt3DRender.QRenderTargetOutput]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,10 +233,21 @@ class QRenderTarget(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender13QRenderTargetC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
     ))
+    #  One with no output ended the program after 64 frames; by hand on
+    #  2026-12-24 (the ledger's P277), see 'cute_targets.cpp'.
+    self.uglySide.call('ritual_cute_target_used')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _startStanding(self) -> None:
+    """
+    One that C++ or QML made is met by Python; see 'cute_targets.cpp'.
+    Written by hand on 2026-12-24 (the ledger's P277).
+    """
+    super()._startStanding()
+    self.uglySide.call('ritual_cute_target_used')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,6 +291,7 @@ class QRenderTarget(Qt3DCore.QComponent):
         'OutputE',
         self._addressOf(output),
     )
+    self.uglySide.call('ritual_cute_target_used')
 
   @overload(WAIT['Qt3DRender.QRenderTargetOutput'])
   @overload(NoneType)
@@ -306,3 +320,4 @@ class QRenderTarget(Qt3DCore.QComponent):
         'rgetOutputE',
         self._addressOf(output),
     )
+    self.uglySide.call('ritual_cute_target_used')

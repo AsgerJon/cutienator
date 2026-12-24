@@ -1,0 +1,11 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: skeletons and joints of Qt 3D that what",
+    "draws takes for granted. See cute_skeletons.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_node_used": ["nothing", "address"],
+    "ritual_cute_joint_was_read": ["bool", "address"],
+    "ritual_cute_scene_given": ["nothing"]
+  }
+}

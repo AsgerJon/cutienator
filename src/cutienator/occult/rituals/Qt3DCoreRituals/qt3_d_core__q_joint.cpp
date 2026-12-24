@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DCore/qjoint.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DCore/qjoint.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteKeepJoints', 'addChildJoint', 'removeChildJoint', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <Qt3DCore/qjoint.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qvectornd.h>
@@ -9,6 +11,9 @@
 #include <cstring>
 #include <QtCore/QList>
 #include <Qt3DCore/Qt3DCore>
+
+//  Of cute_skeletons.cpp.
+void cuteKeepJoints();
 
 //  A Qt3DCore::QJoint that Python can take functions over in. Every Qt3DCore::QJoint
 //  Python makes is one. Each function below asks the Python
@@ -330,6 +335,7 @@ void ritual_ZN8Qt3DCore6QJoint13addChildJointEPS0_(
     Qt3DCore::QJoint *self,
     Qt3DCore::QJoint *joint) {
   self->addChildJoint(joint);
+  cuteKeepJoints();
 }
 
 //  void Qt3DCore::QJoint::removeChildJoint(QJoint *joint)
@@ -338,6 +344,7 @@ void ritual_ZN8Qt3DCore6QJoint16removeChildJointEPS0_(
     Qt3DCore::QJoint *self,
     Qt3DCore::QJoint *joint) {
   self->removeChildJoint(joint);
+  cuteKeepJoints();
 }
 
 //  QList<QJoint *> Qt3DCore::QJoint::childJoints() const

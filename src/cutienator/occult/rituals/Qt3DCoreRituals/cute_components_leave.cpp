@@ -46,6 +46,10 @@
 #include <algorithm>
 #include <utility>
 
+//  Of cute_skeletons.cpp.
+void cuteKeepJoints();
+extern "C" void ritual_cute_node_used(Qt3DCore::QNode *node);
+
 namespace {
 
 using Qt3DCore::QChangeArbiter;
@@ -378,6 +382,7 @@ void ritual_cute_node_stands(Qt3DCore::QNode *node) {
   if (auto *component = qobject_cast<QComponent *>(node))
     CuteLeaving::here()->hear(component);
   CuteLeaving::here()->hearAllFrom(node);
+  ritual_cute_node_used(node);
 }
 
 //  Called as a QRenderCapture is asked for a picture.
@@ -418,4 +423,5 @@ void cuteSetParentOfNode(QNode *node, QNode *parent) {
     }
   }
   CuteLeaving::here()->hearAllFrom(node);
+  cuteKeepJoints();
 }

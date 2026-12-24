@@ -4,7 +4,9 @@ Qt3DRender::QRenderTargetOutput binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qrendertargetoutput.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qrendertargetoutput.h, Qt 6.12.0. Changes made here are lost,
+#  save 'texture', '__init__', '_startStanding', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -253,9 +255,8 @@ class QRenderTargetOutput(Qt3DCore.QNode):
       no object.
     """
     #  QAbstractTexture *Qt3DRender::QRenderTargetOutput::texture() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender19QRenderTargetOutput7textureEv',
-    )
+    #  But for one nobody is told of; see 'cute_targets.cpp'.
+    address = self.uglySide.call('ritual_cute_texture_told')
     return Qt3DRender.QAbstractTexture._cuteAt(address)
 
   def mipLevel(self) -> int:
@@ -461,10 +462,21 @@ class QRenderTargetOutput(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender19QRenderTargetOutputC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
     ))
+    #  One with no texture ended the program after 64 frames; by hand on
+    #  2026-12-24 (the ledger's P277), see 'cute_targets.cpp'.
+    self.uglySide.call('ritual_cute_output_used')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _startStanding(self) -> None:
+    """
+    One that C++ or QML made is met by Python; see 'cute_targets.cpp'.
+    Written by hand on 2026-12-24 (the ledger's P277).
+    """
+    super()._startStanding()
+    self.uglySide.call('ritual_cute_output_used')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

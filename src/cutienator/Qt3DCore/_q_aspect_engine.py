@@ -10,7 +10,8 @@ Qt3DCore::QAspectEngine binding of the Qt C++
 #  '_shareAlone', written by hand on 2026-12-22, and 'unregisterAspect',
 #  '_beforeLosing', written by hand on 2026-12-24, and 'processFrame',
 #  written by hand on 2026-12-24, and 'aspects', 'aspect', '_refuseHad',
-#  'registerAspect', written by hand on 2026-12-24, and kept by hand; see
+#  'registerAspect', written by hand on 2026-12-24, and 'setRootEntity',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -438,6 +439,9 @@ class QAspectEngine(QObject):
     finally:
       if alone:
         Rituals.callFrom('Qt3DCore', 'ritual_drop_%s' % tag, shared)
+    #  The skeletons of its armatures are to be in it; by hand on 2026-12-24
+    #  (the ledger's P277), see 'cute_skeletons.cpp'.
+    Rituals.callFrom('Qt3DCore', 'ritual_cute_scene_given')
     if root is not None:
       root.uglySide.keepCuteSide()
       address, given = self.uglySide.getAddress(), self.__roots_given__

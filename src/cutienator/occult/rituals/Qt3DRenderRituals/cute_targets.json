@@ -1,0 +1,12 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: a QRenderTarget that nothing can be drawn",
+    "into. See cute_targets.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_output_used": ["nothing", "address"],
+    "ritual_cute_texture_told": ["address", "address"],
+    "ritual_cute_target_used": ["nothing", "address"],
+    "ritual_cute_outputs_told": ["address", "address"]
+  }
+}

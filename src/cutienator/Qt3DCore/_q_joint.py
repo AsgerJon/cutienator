@@ -4,7 +4,9 @@ Qt3DCore::QJoint binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qjoint.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qjoint.h, Qt 6.12.0. Changes made here are lost, save '__init__',
+#  'addChildJoint', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -517,6 +519,7 @@ class QJoint(Qt3DCore.QNode):
         'Qt3DCore', 'ritual_ZN8Qt3DCore6QJointC1EPNS_5QNodeE',
         self._addressOf(parent),
     ))
+    self.uglySide.call('ritual_cute_node_used')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,7 +553,22 @@ class QJoint(Qt3DCore.QNode):
 
     joint : QJoint
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    RuntimeError
+      This joint is in a skeleton that is in a scene that was drawn. Qt reads
+      its joints as it comes there, once: one added later moves nothing, and
+      ended the program where there is a QArmature. By hand on 2026-12-24
+      (the ledger's P277).
     """
+    if self.uglySide.call('ritual_cute_joint_was_read') and (
+        joint not in [*QJoint.childJoints(self)]):
+      infoSpec = """Qt reads the joints of a QSkeleton once, as the skeleton
+      comes into a scene, and this one is in a scene that was drawn: make
+      another QSkeleton, and give it all its joints first."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     #  void Qt3DCore::QJoint::addChildJoint(QJoint *joint)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore6QJoint13addChildJointEPS0_',

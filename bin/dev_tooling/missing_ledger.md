@@ -1301,6 +1301,24 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P277. Mended 2026-12-24, by hand: the open ends of P260, what a scene of Qt
+  3D lacks and what draws takes for granted. 21 of 41 ways tried ended the
+  program: 6 of 10 with a QArmature, 8 of 9 with joints, 7 of 22 with a
+  QRenderTarget.
+  - A QArmature whose skeleton is outside of the scene, or leaves it, on its
+    own or with a node above it: the armature holds the skeleton then, as the
+    settings of a scene do with their frame graph ('cute_skeletons.cpp').
+  - A QJoint in a scene and in no skeleton of it, where there is an armature:
+    a skeleton nobody is told of has those. In C++ Qt looks for the skeleton
+    of each joint that is new or changed, and finds none.
+  - A joint added to a skeleton that was drawn: RuntimeError. Qt reads its
+    joints once, as its root joint (P260).
+  - A QRenderTarget with no output, an output with no texture, or with one of
+    no size or outside of the scene: Qt lets go of one of 64 batches of
+    changes with each frame it cannot draw so, and the program ended with the
+    65th. It draws into a texture of one pixel nobody is told of now
+    ('cute_targets.cpp'), until there is a better one: a texture given the
+    size of a window has none for a while.
 - P276. Found and mended 2026-12-24, by hand: a QRenderCapture of Qt 3D that
   leaves its scene while a picture asked for by 'requestCapture' is on its
   way ended the program with one of the next frames: by 'setParent' to None
@@ -1690,9 +1708,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     around for ever: ValueError, at once or as the window is shown.
   - A Q3DBars, Q3DScatter or Q3DSurface with a format of the core profile:
     RuntimeError ('cute_graph_format.cpp'); 'addSeries(None)' of the last two.
-  Open, all ends of Qt's own: a QArmature whose skeleton is outside of the
-  scene; a QJoint in a scene and in no skeleton, where there is an armature; a
-  render target nothing can be drawn into, after 64 frames.
+  Left open here and mended since, as P277: a QArmature whose skeleton is
+  outside of the scene; a QJoint in a scene and in no skeleton, where there is
+  an armature; a render target nothing can be drawn into, after 64 frames.
 - P259. Found and mended 2026-12-24, by hand: a list or an object that QML
   writes into a property of 'object' came as a closed 'QVariant(QJSValue)',
   and into a slot as a list or a dict. It is a list or a dict in both
