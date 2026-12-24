@@ -6,7 +6,8 @@ QLogValue3DAxisFormatter binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qlogvalue3daxisformatter.h, Qt 6.12.0. Changes made
 #  here are lost, save 'recalculate', written by hand on 2026-12-23, and
-#  'populateCopy', written by hand on 2026-12-23, and kept by hand; see
+#  'populateCopy', written by hand on 2026-12-23, and 'setBase',
+#  '__checked_writes__', written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -133,6 +134,10 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  What is written by its function wherever it is named; see
+  #  'CheckedProperties'.
+  __checked_writes__ = ('base',)
 
   #  Class Variables
   #  The class of Qt this class stands for.
@@ -300,7 +305,22 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
 
     base : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      It is above 0 and below 1.01, or no finite number. Qt makes a tick for
+      each power of it: next to 1 they take all memory, and below 1 it
+      reckons with a number of ticks below 0 and ends the program. By hand on
+      2026-12-24 (the ledger's P299).
     """
+    self._checkFinite("'QLogValue3DAxisFormatter.setBase'", base)
+    if 0 < base < 1.01 and base != 1:
+      infoSpec = """'QLogValue3DAxisFormatter.setBase' was handed %r, and
+      takes one of 1.01 or more, or 0: Qt cannot draw the ticks of
+      another."""
+      raise ValueError(' '.join((infoSpec % base).split()))
     #  void QLogValue3DAxisFormatter::setBase(qreal base)
     self.uglySide.call('ritual_ZN24QLogValue3DAxisFormatter7setBaseEd', base)
 

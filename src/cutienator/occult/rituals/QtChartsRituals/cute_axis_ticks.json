@@ -1,0 +1,7 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: a QValueAxis has no more ticks than can",
+    "be drawn. It has no rituals. See cute_axis_ticks.cpp."
+  ],
+  "sigils": {}
+}

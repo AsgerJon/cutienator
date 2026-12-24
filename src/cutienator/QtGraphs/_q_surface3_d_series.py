@@ -8,8 +8,8 @@ QSurface3DSeries binding of the Qt C++
 #  'setShading', written by hand on 2026-12-07, and 'shadingChanged', written
 #  by hand on 2026-12-12, and 'clearRow', written by hand on 2026-12-18, and
 #  '__checked_writes__', written by hand on 2026-12-23, and 'setDataProxy',
-#  written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-24, and 'setDataArray', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -663,7 +663,16 @@ class QSurface3DSeries(QAbstract3DSeries):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      A row is of another length than the others, which Qt reads as if each
+      were as long as the first (2026-12-24, the ledger's P292).
     """
+    from . import QSurfaceDataProxy
+    QSurfaceDataProxy._refuseRowLengths(newDataArray)
     #  void QSurface3DSeries::setDataArray(const QSurfaceDataArray
     #      &newDataArray)
     self.uglySide.call(

@@ -10,6 +10,7 @@
 #if 1
 #include <QtCanvasPainter/QtCanvasPainter>
 #include <QtCanvasPainter/qcanvaspainterwidget.h>
+#include <QtCore/qscopedvaluerollback.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qcolor.h>
 #include <QtCanvasPainter/qcanvasoffscreencanvas.h>
@@ -128,6 +129,9 @@ class CuteQCanvasPainterWidget : public QCanvasPainterWidget {
 public:
   using QCanvasPainterWidget::QCanvasPainterWidget;
   void *taken[54] = {};
+  //  Whether Qt is having it let go of what it draws with; see
+  //  'releaseResources'.
+  bool isLettingGo = false;
 
   //  By hand on 2026-12-24 (the ledger's P280), as in q_rhi_widget.cpp of
   //  QtWidgets, which this class is built on. Qt draws it by the QRhi of its
@@ -509,6 +513,9 @@ public:
 
   //  void QCanvasPainterWidget::releaseResources()
   void releaseResources() override {
+    //  By hand on 2026-12-24 (the ledger's P296): Qt calls it, and the
+    //  function of the program may call Qt's own from here alone.
+    const QScopedValueRollback<bool> letting(isLettingGo, true);
     if (taken[6]) {
       int cuteHandled = 0;
       CuteQCanvasPainterWidgetCall6 cuteCall = reinterpret_cast<CuteQCanvasPainterWidgetCall6>(taken[6]);
@@ -1336,6 +1343,15 @@ void ritual_own_ZN20QCanvasPainterWidget6renderEP17QRhiCommandBuffer(
     QRhiCommandBuffer *cb) {
   static_cast<OwnQCanvasPainterWidget *>(self)->OwnQCanvasPainterWidget::render(
       cb);
+}
+
+//  By hand on 2026-12-24 (the ledger's P296): whether Qt is calling
+//  'releaseResources' of a widget just now.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_canvas_painter_widget_lets_go(
+    const QCanvasPainterWidget *self) {
+  const auto *own = dynamic_cast<const CuteQCanvasPainterWidget *>(self);
+  return own && own->isLettingGo;
 }
 
 //  void QCanvasPainterWidget::releaseResources()

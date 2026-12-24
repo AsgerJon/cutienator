@@ -6,7 +6,8 @@ QPen binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of QtGui/qpen.h, Qt
 #  6.12.0. Changes made here are lost, save 'data_ptr', '__doc__', written by
 #  hand on 2026-12-12, and '__eq__', '__ne__', written by hand on 2026-12-13,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'setDashPattern', 'setDashOffset', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -330,7 +331,15 @@ class QPen(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      A number of it is 'nan' or 'inf': Qt never comes back from painting
+      with it. By hand on 2026-12-24 (the ledger's P297).
     """
+    self._checkFinite("'QPen.setDashPattern'", *pattern)
     #  void QPen::setDashPattern(const QList<qreal> &pattern)
     self.uglySide.call(
         'ritual_ZN4QPen14setDashPatternERK5QListIdE', self._valueOf(pattern),
@@ -348,7 +357,15 @@ class QPen(CuteMixin, metaclass=MetaCute):
 
     doffset : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      It is 'nan' or 'inf': Qt never comes back from painting with it. By
+      hand on 2026-12-24 (the ledger's P297).
     """
+    self._checkFinite("'QPen.setDashOffset'", doffset)
     #  void QPen::setDashOffset(qreal doffset)
     self.uglySide.call('ritual_ZN4QPen13setDashOffsetEd', doffset)
 

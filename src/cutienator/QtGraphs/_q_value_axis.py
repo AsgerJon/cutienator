@@ -4,7 +4,10 @@ QValueAxis binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qvalueaxis.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qvalueaxis.h, Qt 6.12.0. Changes made here are lost, save
+#  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-24,
+#  and 'setLabelFormat', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -133,6 +136,12 @@ class QValueAxis(QAbstractAxis):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QValueAxis'
+  #  What is looked at first where one of these properties is read or written
+  #  by its name; see 'CheckedProperties'.
+  __checked_reads__ = ('tickAnchor',)
+  __checked_writes__ = (
+      'pan', 'zoom', 'tickAnchor', 'tickInterval', 'labelFormat',
+  )
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
   #  The signals Qt declares in QValueAxis, by name; 'MetaCute' makes each a
@@ -434,7 +443,20 @@ class QValueAxis(QAbstractAxis):
 
     format : str
       Passed on as it is: a QString is made of it for the call.
+
+    A place for a whole number, as '%d', is made one for a float with no
+    decimals, '%.0f', which prints the same: Qt hands over a float.
+
+    Raises
+    ------
+
+    ValueError
+      It reads more than the one number Qt hands over, which Qt takes from
+      what lies in memory; see '_checkPrintf'. By hand on 2026-12-24 (the
+      ledger's P300).
     """
+    format = self._checkPrintf(
+        "'QValueAxis.setLabelFormat'", format, True)
     #  void QValueAxis::setLabelFormat(const QString &format)
     self.uglySide.call(
         'ritual_ZN10QValueAxis14setLabelFormatERK7QString', format,

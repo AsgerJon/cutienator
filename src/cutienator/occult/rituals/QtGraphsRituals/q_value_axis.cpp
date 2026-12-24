@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphs/qvalueaxis.h, Qt 6.12.0. Changes made here are lost, save the
 //  look at some properties ('cuteChecked'), written by hand on 2026-12-23,
-//  and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  and where a function of cute_axis_anchor.cpp is asked, written by hand
+//  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
 #include <QtGraphs/QtGraphs>
@@ -9,6 +10,14 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  Of cute_axis_anchor.cpp.
+void cuteLookAtAnchor(QValueAxis *axis);
+void cuteSetPan(QValueAxis *axis, qreal pan);
+void cuteSetZoom(QValueAxis *axis, qreal zoom);
+void cuteSetTickInterval(QValueAxis *axis, qreal interval);
+void cuteSetTickAnchor(QValueAxis *axis, qreal anchor);
+qreal cuteOwnAnchor(const QValueAxis *axis);
 
 //  A QValueAxis that Python can take functions over in. Every QValueAxis
 //  Python makes is one. Each function below asks the Python
@@ -298,7 +307,9 @@ QString *ritual_ZN10QValueAxis2trEPKcS1_i(
 //  QValueAxis::QValueAxis(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QValueAxis *ritual_ZN10QValueAxisC1EP7QObject(QObject *parent) {
-  return new CuteQValueAxis(parent);
+  QValueAxis *const made = new CuteQValueAxis(parent);
+  cuteLookAtAnchor(made);
+  return made;
 }
 
 //  QValueAxis::~QValueAxis()
@@ -318,6 +329,7 @@ QAbstractAxis::AxisType ritual_ZNK10QValueAxis4typeEv(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis6setMinEd(QValueAxis *self, qreal min) {
   self->setMin(min);
+  cuteLookAtAnchor(self);
 }
 
 //  qreal QValueAxis::min() const
@@ -330,6 +342,7 @@ qreal ritual_ZNK10QValueAxis3minEv(const QValueAxis *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis6setMaxEd(QValueAxis *self, qreal max) {
   self->setMax(max);
+  cuteLookAtAnchor(self);
 }
 
 //  qreal QValueAxis::max() const
@@ -345,6 +358,7 @@ void ritual_ZN10QValueAxis8setRangeEdd(
     qreal min,
     qreal max) {
   self->setRange(min, max);
+  cuteLookAtAnchor(self);
 }
 
 //  void QValueAxis::setSubTickCount(qsizetype count)
@@ -364,13 +378,13 @@ qsizetype ritual_ZNK10QValueAxis12subTickCountEv(const QValueAxis *self) {
 //  void QValueAxis::setTickAnchor(qreal anchor)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis13setTickAnchorEd(QValueAxis *self, qreal anchor) {
-  self->setTickAnchor(anchor);
+  cuteSetTickAnchor(self, anchor);
 }
 
 //  qreal QValueAxis::tickAnchor() const
 extern "C" Q_DECL_EXPORT
 qreal ritual_ZNK10QValueAxis10tickAnchorEv(const QValueAxis *self) {
-  return self->tickAnchor();
+  return cuteOwnAnchor(self);
 }
 
 //  void QValueAxis::setTickInterval(qreal interval)
@@ -378,7 +392,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis15setTickIntervalEd(
     QValueAxis *self,
     qreal interval) {
-  self->setTickInterval(interval);
+  cuteSetTickInterval(self, interval);
 }
 
 //  qreal QValueAxis::tickInterval() const
@@ -432,7 +446,7 @@ int ritual_ZNK10QValueAxis13labelDecimalsEv(const QValueAxis *self) {
 //  void QValueAxis::setZoom(qreal zoom)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis7setZoomEd(QValueAxis *self, qreal zoom) {
-  self->setZoom(zoom);
+  cuteSetZoom(self, zoom);
 }
 
 //  qreal QValueAxis::zoom() const
@@ -444,7 +458,7 @@ qreal ritual_ZNK10QValueAxis4zoomEv(const QValueAxis *self) {
 //  void QValueAxis::setPan(qreal pan)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis6setPanEd(QValueAxis *self, qreal pan) {
-  self->setPan(pan);
+  cuteSetPan(self, pan);
 }
 
 //  qreal QValueAxis::pan() const

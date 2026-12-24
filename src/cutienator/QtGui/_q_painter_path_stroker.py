@@ -4,7 +4,10 @@ QPainterPathStroker binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qpainterpath.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qpainterpath.h, Qt 6.12.0. Changes made here are lost, save
+#  'setWidth', 'setCurveThreshold', 'setDashPattern', 'setDashOffset',
+#  '__init__', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -254,7 +257,15 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
 
     width : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      It is 'nan' or 'inf': Qt never comes back from a stroke of dashes with
+      it. By hand on 2026-12-24 (the ledger's P297).
     """
+    self._checkFinite("'QPainterPathStroker.setWidth'", width)
     #  void QPainterPathStroker::setWidth(qreal width)
     self.uglySide.call('ritual_ZN19QPainterPathStroker8setWidthEd', width)
 
@@ -333,7 +344,20 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
 
     threshold : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      It is not above 0, or no finite number: Qt cuts each curve in smaller
+      pieces for ever. By hand on 2026-12-24 (the ledger's P297).
     """
+    name = "'QPainterPathStroker.setCurveThreshold'"
+    self._checkFinite(name, threshold)
+    if threshold <= 0:
+      infoSpec = """%s was handed %r, and takes a number above 0: Qt would
+      cut each curve in smaller pieces for ever."""
+      raise ValueError(' '.join((infoSpec % (name, threshold)).split()))
     #  void QPainterPathStroker::setCurveThreshold(qreal threshold)
     self.uglySide.call(
         'ritual_ZN19QPainterPathStroker17setCurveThresholdEd', threshold,
@@ -375,7 +399,15 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      A number of it is 'nan' or 'inf': Qt never comes back from a stroke
+      with it. By hand on 2026-12-24 (the ledger's P297).
     """
+    self._checkFinite("'QPainterPathStroker.setDashPattern'", *dashPattern)
     #  void QPainterPathStroker::setDashPattern(const QList<qreal>
     #      &dashPattern)
     self.uglySide.call(
@@ -396,7 +428,15 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
 
     offset : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      It is 'nan' or 'inf': Qt never comes back from a stroke of dashes with
+      it. By hand on 2026-12-24 (the ledger's P297).
     """
+    self._checkFinite("'QPainterPathStroker.setDashOffset'", offset)
     #  void QPainterPathStroker::setDashOffset(qreal offset)
     self.uglySide.call(
         'ritual_ZN19QPainterPathStroker13setDashOffsetEd', offset,
@@ -443,7 +483,14 @@ class QPainterPathStroker(CuteMixin, metaclass=MetaCute):
 
     pen : QPen
       Passed on as a value: Qt reads the C++ QPen, which stays Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      Its width is 'nan' or 'inf'; see 'setWidth'.
     """
+    self._checkFinite("The width of a 'QPainterPathStroker'", pen.widthF())
     #  QPainterPathStroker::QPainterPathStroker(const QPen &pen)
     self._noteCreation(QPainterPathStroker, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QPainterPathStrokerC1ERK4QPen',

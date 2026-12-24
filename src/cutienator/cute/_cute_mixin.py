@@ -10,6 +10,8 @@ import copy
 import ctypes
 import gc
 import importlib
+import math
+import re
 import sys
 import threading
 import weakref
@@ -36,6 +38,12 @@ from ._plain_value import PlainValue
 from ._posted_events import PostedEvents
 from ._put_on_object import PutOnObject
 from ._signal import Signal
+
+#  A place for a value in a format of 'printf', as Qt reads it; see
+#  '_checkPrintf'.
+PRINTF_PLACE = re.compile(
+    r"%(?:%|(?P<flags>[-+ #0']*)(?P<width>\*|\d*)(?:\.(?P<digits>\*|\d*))?"
+    r'(?P<size>hh|h|ll|l|L|q|j|z|t)?(?P<kind>[a-zA-Z])?)')
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Any, Callable, Dict, Iterable, List, Tuple
@@ -2217,6 +2225,96 @@ class CuteMixin(BaseObject):
     shape = type('Pair', (ctypes.Structure,), {'_fields_': fields})
     shapes[where] = shape
     return shape
+
+  @staticmethod
+  def _checkPrintf(name: str, text: str, isReal: bool = False) -> str:
+    """
+    Looks at a format as 'printf' of C has it before Qt hands it there with
+    one number: it holds one place for a number at the most, and nothing
+    that reads another value. 'printf' takes what lies in memory for each
+    further one, and '%n' writes there. Written by hand on 2026-12-24 (the
+    ledger's P300).
+
+    Parameters
+    ----------
+
+    name : str
+      What it is for, for the message, as "'QValueAxis.setLabelFormat'".
+
+    text : str
+      The format.
+
+    isReal : bool
+      Qt hands over a float whatever the place is for, as the axes of
+      QtGraphs do: one for a whole number is made one for a float with no
+      decimals, which prints the same.
+
+    Returns
+    -------
+
+    str
+      The format to hand to Qt.
+
+    Raises
+    ------
+
+    ValueError
+      It reads more than that number, or is wider than a line.
+    """
+    if len(text) < 2:
+      return text
+    places = [found for found in PRINTF_PLACE.finditer(text)
+              if found['kind'] and found['kind'] in 'diouxXeEfFgGaAcCsSpn']
+    whole = [found for found in places if found['kind'] in 'diu']
+    said = None
+    if len(places) > 1:
+      said = 'has %d places for a number, and there is one' % len(places)
+    elif any('*' in found[0] or found['size'] == 'L' for found in places):
+      said = 'takes a width or a kind of number that is not handed over'
+    elif any(found['kind'] in 'sSpn' for found in places):
+      said = 'has a place for something that is no number'
+    elif any(len(found[word] or '') > 3 for found in places
+             for word in ('width', 'digits')):
+      said = 'is wider than a line can be'
+    elif isReal and any(found['kind'] in 'oxXcC' for found in places):
+      said = 'has a place for a whole number, and Qt hands over a float'
+    if said is not None:
+      infoSpec = """%s was handed %r, which %s. A percent sign itself is
+      written twice."""
+      raise ValueError(' '.join((infoSpec % (name, text, said)).split()))
+    if isReal and whole:
+      one = whole[0]
+      new = '%' + one['flags'] + (one['width'] or '') + '.0f'
+      return text[:one.start()] + new + text[one.end():]
+    return text
+
+  @staticmethod
+  def _checkFinite(name: str, *values: float) -> None:
+    """
+    Refuses a number that is none, 'nan' or 'inf', where Qt goes round for
+    ever with it, as a dash that never ends. Written by hand on 2026-12-24
+    (the ledger's P297).
+
+    Parameters
+    ----------
+
+    name : str
+      What they are for, for the message, as "'QPen.setDashOffset'".
+
+    values : float
+      The numbers.
+
+    Raises
+    ------
+
+    ValueError
+      One of them is not finite.
+    """
+    for value in values:
+      if not math.isfinite(value):
+        infoSpec = """%s was handed %r, and takes a number that is finite: Qt
+        would go round for ever with it."""
+        raise ValueError(' '.join((infoSpec % (name, value)).split()))
 
   @staticmethod
   def _checkWhole(

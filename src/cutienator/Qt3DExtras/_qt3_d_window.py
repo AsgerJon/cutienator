@@ -7,7 +7,9 @@ Qt3DExtras::Qt3DWindow binding of the Qt C++
 #  Qt3DExtras/qt3dwindow.h, Qt 6.12.0. Changes made here are lost, save
 #  'activeFrameGraph', '__init__', '_mayDraw', '_askToDraw', written by hand
 #  on 2026-12-24, and 'setActiveFrameGraph', 'registerAspect', written by
-#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-24, and 'defaultFrameGraph', 'camera', 'renderSettings',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -212,7 +214,8 @@ class Qt3DWindow(QWindow):
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DExtras10Qt3DWindow16activeFrameGraphEv',
     )
-    return Qt3DRender.QRenderSettings._frameGraphAt(address)
+    return self._keepsPart(
+        Qt3DRender.QRenderSettings._frameGraphAt(address))
 
   def defaultFrameGraph(self) -> Optional[Qt3DExtras.QForwardRenderer]:
     """
@@ -234,7 +237,7 @@ class Qt3DWindow(QWindow):
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DExtras10Qt3DWindow17defaultFrameGraphEv',
     )
-    return Qt3DExtras.QForwardRenderer._cuteAt(address)
+    return self._keepsPart(Qt3DExtras.QForwardRenderer._cuteAt(address))
 
   def camera(self) -> Optional[Qt3DRender.QCamera]:
     """
@@ -253,7 +256,7 @@ class Qt3DWindow(QWindow):
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DExtras10Qt3DWindow6cameraEv',
     )
-    return Qt3DRender.QCamera._cuteAt(address)
+    return self._keepsPart(Qt3DRender.QCamera._cuteAt(address))
 
   def renderSettings(self) -> Optional[Qt3DRender.QRenderSettings]:
     """
@@ -275,7 +278,7 @@ class Qt3DWindow(QWindow):
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DExtras10Qt3DWindow14renderSettingsEv',
     )
-    return Qt3DRender.QRenderSettings._cuteAt(address)
+    return self._keepsPart(Qt3DRender.QRenderSettings._cuteAt(address))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

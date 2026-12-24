@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qpainter.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qpainter.h, Qt 6.12.0. Changes made here are lost, save
+//  where 'cuteWithColors' is asked, written by hand on 2026-12-24, and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qpainter.h>
 #include <QtGui/qfont.h>
 #include <QtGui/qfontmetrics.h>
@@ -24,6 +26,9 @@
 #include <QtGui/qpaintengine.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmetatype.h>
+
+//  Of cute_colors.cpp: the picture to paint for one.
+QImage cuteWithColors(const QImage &image);
 
 //  QPainter::QPainter()
 extern "C" Q_DECL_EXPORT
@@ -1442,7 +1447,7 @@ void ritual_ZN8QPainter9drawImageERK6QRectFRK6QImageS2_6QFlagsIN2Qt19ImageConver
     int flags) {
   self->drawImage(
       *targetRect,
-      *image,
+      cuteWithColors(*image),
       *sourceRect,
       QFlags<Qt::ImageConversionFlag>::fromInt(flags));
 }
@@ -1458,7 +1463,7 @@ void ritual_ZN8QPainter9drawImageERK5QRectRK6QImageS2_6QFlagsIN2Qt19ImageConvers
     int flags) {
   self->drawImage(
       *targetRect,
-      *image,
+      cuteWithColors(*image),
       *sourceRect,
       QFlags<Qt::ImageConversionFlag>::fromInt(flags));
 }
@@ -1474,7 +1479,7 @@ void ritual_ZN8QPainter9drawImageERK7QPointFRK6QImageRK6QRectF6QFlagsIN2Qt19Imag
     int flags) {
   self->drawImage(
       *p,
-      *image,
+      cuteWithColors(*image),
       *sr,
       QFlags<Qt::ImageConversionFlag>::fromInt(flags));
 }
@@ -1490,7 +1495,7 @@ void ritual_ZN8QPainter9drawImageERK6QPointRK6QImageRK5QRect6QFlagsIN2Qt19ImageC
     int flags) {
   self->drawImage(
       *p,
-      *image,
+      cuteWithColors(*image),
       *sr,
       QFlags<Qt::ImageConversionFlag>::fromInt(flags));
 }
@@ -1501,7 +1506,7 @@ void ritual_ZN8QPainter9drawImageERK6QRectFRK6QImage(
     QPainter *self,
     const QRectF *r,
     const QImage *image) {
-  self->drawImage(*r, *image);
+  self->drawImage(*r, cuteWithColors(*image));
 }
 
 //  void QPainter::drawImage(const QRect &r, const QImage &image)
@@ -1510,7 +1515,7 @@ void ritual_ZN8QPainter9drawImageERK5QRectRK6QImage(
     QPainter *self,
     const QRect *r,
     const QImage *image) {
-  self->drawImage(*r, *image);
+  self->drawImage(*r, cuteWithColors(*image));
 }
 
 //  void QPainter::drawImage(const QPointF &p, const QImage &image)
@@ -1519,7 +1524,7 @@ void ritual_ZN8QPainter9drawImageERK7QPointFRK6QImage(
     QPainter *self,
     const QPointF *p,
     const QImage *image) {
-  self->drawImage(*p, *image);
+  self->drawImage(*p, cuteWithColors(*image));
 }
 
 //  void QPainter::drawImage(const QPoint &p, const QImage &image)
@@ -1528,7 +1533,7 @@ void ritual_ZN8QPainter9drawImageERK6QPointRK6QImage(
     QPainter *self,
     const QPoint *p,
     const QImage *image) {
-  self->drawImage(*p, *image);
+  self->drawImage(*p, cuteWithColors(*image));
 }
 
 //  void QPainter::drawImage(int x, int y, const QImage &image, int sx, int
@@ -1547,7 +1552,7 @@ void ritual_ZN8QPainter9drawImageEiiRK6QImageiiii6QFlagsIN2Qt19ImageConversionFl
   self->drawImage(
       x,
       y,
-      *image,
+      cuteWithColors(*image),
       sx,
       sy,
       sw,

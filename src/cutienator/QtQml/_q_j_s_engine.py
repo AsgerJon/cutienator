@@ -12,8 +12,8 @@ QJSEngine binding of the Qt C++
 #  'toScriptValue', written by hand on 2026-12-06, and 'objectOwnership',
 #  written by hand on 2026-12-16, and 'installExtensions', written by hand on
 #  2026-12-17, and 'evaluate', written by hand on 2026-12-22, and
-#  'importModule', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'importModule', written by hand on 2026-12-23, and 'newQObject', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -660,6 +660,12 @@ class QJSEngine(QObject):
     QJSValue
       A new cute QJSValue around the copy Qt gave back. Python owns it.
     """
+    #  JavaScript owns what has no parent from here on, and what Qt removes
+    #  itself is not the program's to give away (by hand on 2026-12-24, the
+    #  ledger's P293).
+    if object is not None and object.__removed_with__ is not None:
+      QJSEngine.setObjectOwnership(
+          object, QJSEngine.ObjectOwnership.CppOwnership)
     #  QJSValue QJSEngine::newQObject(QObject *object)
     address = self.uglySide.call(
         'ritual_ZN9QJSEngine10newQObjectEP7QObject', self._addressOf(object),

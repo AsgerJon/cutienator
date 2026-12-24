@@ -8,7 +8,8 @@ QValue3DAxisFormatter binding of the Qt C++
 #  are lost, save 'gridPositions', 'labelPositions', 'labelStrings',
 #  'subGridPositions', written by hand on 2026-12-07, and 'recalculate',
 #  written by hand on 2026-12-23, and '__stays_in__', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and 'stringForValue', written by hand on 2026-12-24, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -310,7 +311,17 @@ class QValue3DAxisFormatter(QObject):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    ValueError
+      It reads more than the one number Qt hands over, which Qt takes from
+      what lies in memory; see '_checkPrintf'. By hand on 2026-12-24 (the
+      ledger's P300).
     """
+    format = self._checkPrintf(
+        "'QValue3DAxisFormatter.stringForValue'", format)
     #  QString QValue3DAxisFormatter::stringForValue(qreal value, const
     #      QString &format) const
     ritual = 'ritual_ZNK21QValue3DAxisFormatter14stringForValueEdRK7QString'

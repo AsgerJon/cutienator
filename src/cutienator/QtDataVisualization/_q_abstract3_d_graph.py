@@ -1174,9 +1174,9 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
   def _refuseCircle(self, parent: Optional[QObject]) -> None:
     """
     As 'QObject._refuseCircle', and refuses what a graph has inside of it
-    too, as its input handler: Qt keeps those in an object of its own, which
-    the graph removes, and each would remove the other. Written by hand on
-    2026-12-24 (the ledger's P274).
+    too, as its input handler or its theme: Qt keeps those in objects of its
+    own, which the graph removes, and each would remove the other. Written by
+    hand on 2026-12-24 (the ledger's P274 and P289).
 
     Raises
     ------
@@ -1188,8 +1188,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     top = parent
     while top is not None and QObject.parent(top) is not None:
       top = QObject.parent(top)
-    if top is not None and str(
-        QObject.metaObject(top).className()).endswith('3DController'):
+    kind = '' if top is None else str(QObject.metaObject(top).className())
+    if kind.endswith('3DController') or kind == 'ThemeManager':
       infoSpec = """This %s is a part of a graph, which removes it, and
       cannot be the parent of this %s."""
       info = infoSpec % (type(parent).__name__, type(self).__name__)

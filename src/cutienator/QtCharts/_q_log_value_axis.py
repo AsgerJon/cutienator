@@ -4,7 +4,10 @@ QLogValueAxis binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qlogvalueaxis.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qlogvalueaxis.h, Qt 6.12.0. Changes made here are lost, save
+#  'setBase', '__checked_writes__', written by hand on 2026-12-24, and
+#  'setLabelFormat', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -126,6 +129,10 @@ class QLogValueAxis(QAbstractAxis):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  What is written by its function wherever it is named; see
+  #  'CheckedProperties'.
+  __checked_writes__ = ('base', 'labelFormat')
 
   #  Class Variables
   #  The class of Qt this class stands for.
@@ -321,7 +328,17 @@ class QLogValueAxis(QAbstractAxis):
 
     format : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    ValueError
+      It reads more than the one number Qt hands over, which Qt takes from
+      what lies in memory; see '_checkPrintf'. By hand on 2026-12-24 (the
+      ledger's P300).
     """
+    format = self._checkPrintf(
+        "'QLogValueAxis.setLabelFormat'", format)
     #  void QLogValueAxis::setLabelFormat(const QString &format)
     self.uglySide.call(
         'ritual_ZN13QLogValueAxis14setLabelFormatERK7QString', format,
@@ -339,7 +356,21 @@ class QLogValueAxis(QAbstractAxis):
 
     base : float
       Passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      It is within a hundredth of 1, or no finite number: Qt makes a tick for
+      each power of it, which are thousands there and take all memory. By
+      hand on 2026-12-24 (the ledger's P299).
     """
+    self._checkFinite("'QLogValueAxis.setBase'", base)
+    if base != 1 and abs(base - 1) < 0.01:
+      infoSpec = """'QLogValueAxis.setBase' was handed %r, and
+      takes a base further from 1: Qt would make a tick for each power of
+      it, more than can be drawn."""
+      raise ValueError(' '.join((infoSpec % base).split()))
     #  void QLogValueAxis::setBase(qreal base)
     self.uglySide.call('ritual_ZN13QLogValueAxis7setBaseEd', base)
 

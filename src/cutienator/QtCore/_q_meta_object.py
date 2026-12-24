@@ -17,7 +17,8 @@ QMetaObject binding of the Qt C++
 #  'staticMetaObject', '_keptForGood', '__kept_for_good__', written by hand
 #  on 2026-12-22, and 'connectSlotsByName', 'staticMetaObject', written by
 #  hand on 2026-12-23, and 'SuperData.__init__', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'connect', 'disconnect', 'disconnectOne', written by hand
+#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1082,7 +1083,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
         CuteMixin._lentAddressOf(sender), signal_index,
         CuteMixin._lentAddressOf(receiver), method_index, type, types[0],
     )
-    return QMetaObject.Connection._cuteOwning(address)
+    from . import QObject
+    return QObject._noteLink(
+        sender, QMetaObject.Connection._cuteOwning(address), signal_index,
+        receiver, method_index)
 
   @staticmethod
   @overload(QObject, int, QObject, int)
@@ -1118,6 +1122,10 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     method_index : int
       Passed on as it is.
     """
+    if sender is not None:
+      ended = sender._endLinks(signal_index, receiver, method_index)
+      if ended is not None:
+        return ended
     #  bool QMetaObject::disconnect(const QObject *sender, int signal_index,
     #      const QObject *receiver, int method_index)
     return Rituals.callFrom(
@@ -1160,6 +1168,11 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
     method_index : int
       Passed on as it is.
     """
+    if sender is not None:
+      ended = sender._endLinks(
+          signal_index, receiver, method_index, isOne=True)
+      if ended is not None:
+        return ended
     #  bool QMetaObject::disconnectOne(const QObject *sender, int
     #      signal_index, const QObject *receiver, int method_index)
     return Rituals.callFrom(

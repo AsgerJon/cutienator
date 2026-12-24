@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: a picture is painted with the colors it",
+    "has. See cute_colors.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_image_lacks_colors": ["bool", "address"]
+  }
+}

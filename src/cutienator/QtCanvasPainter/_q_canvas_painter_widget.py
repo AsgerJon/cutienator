@@ -7,8 +7,8 @@ QCanvasPainterWidget binding of the Qt C++
 #  QtCanvasPainter/qcanvaspainterwidget.h, Qt 6.12.0, and kept by hand,
 #  whole, since 2026-12-16: it is built on QRhiWidget, of a package
 #  ClassGenerator does not know this one to need. 'grabCanvas' is written by
-#  hand, on 2026-12-06, and 'initialize' and 'render', on 2026-12-16. See
-#  bin/dev_tooling/by_hand.txt.
+#  hand, on 2026-12-06, and 'initialize' and 'render', on 2026-12-16, and
+#  'releaseResources', on 2026-12-24. See bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -531,7 +531,23 @@ class QCanvasPainterWidget(QRhiWidget):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanvaspainterwidget.html#releaseResources
+
+    Raises
+    ------
+
+    RuntimeError
+      It is not Qt that has the widget let go of what it draws with, as it
+      moves to another window, by calling this function, or that of the
+      program which calls this one. The widget draws on without it, and the
+      program ended; in C++ the function is protected. By hand on 2026-12-24
+      (the ledger's P296).
     """
+    if not self.uglySide.call('ritual_cute_canvas_painter_widget_lets_go'):
+      infoSpec = """Qt calls 'releaseResources' of a %s itself, as it moves
+      to another window: call it from the 'releaseResources' of your own
+      class alone."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
     #  void QCanvasPainterWidget::releaseResources()
     ritual = 'ritual_ZN20QCanvasPainterWidget16releaseResourcesEv'
     if self.uglySide.isOurs():

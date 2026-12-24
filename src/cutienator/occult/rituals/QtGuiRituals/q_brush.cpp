@@ -1,11 +1,16 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qbrush.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qbrush.h, Qt 6.12.0. Changes made here are lost, save
+//  where 'cuteWithColors' is asked, written by hand on 2026-12-24, and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qbrush.h>
 #include <QtGui/qcolor.h>
 #include <QtGui/qpixmap.h>
 #include <QtGui/qimage.h>
 #include <QtCore/qvariant.h>
 #include <QtGui/qtransform.h>
+
+//  Of cute_colors.cpp: the picture to paint for one.
+QImage cuteWithColors(const QImage &image);
 
 //  QBrush::QBrush()
 extern "C" Q_DECL_EXPORT
@@ -60,7 +65,7 @@ QBrush *ritual_ZN6QBrushC1ERK7QPixmap(const QPixmap *pixmap) {
 //  QBrush::QBrush(const QImage &image)
 extern "C" Q_DECL_EXPORT
 QBrush *ritual_ZN6QBrushC1ERK6QImage(const QImage *image) {
-  return new QBrush(*image);
+  return new QBrush(cuteWithColors(*image));
 }
 
 //  QBrush::QBrush(const QBrush &brush)
@@ -180,7 +185,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QBrush15setTextureImageERK6QImage(
     QBrush *self,
     const QImage *image) {
-  self->setTextureImage(*image);
+  self->setTextureImage(cuteWithColors(*image));
 }
 
 //  const QColor &QBrush::color() const

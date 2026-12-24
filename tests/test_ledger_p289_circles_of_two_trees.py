@@ -175,6 +175,36 @@ class TestCirclesOfTwoTrees(BaseTest):
         self._goes(other)
         self.assertTrue(one.uglySide.isGone())
 
+  def test_a_window_of_qt_3d(self) -> None:
+    """Its camera, its settings and its frame graph are its own."""
+    if 'Qt3DExtras' not in Rituals.getInstalledParts():
+      self.skipTest('Qt3DExtras is not here')
+    if os.environ.get('QT_QPA_PLATFORM') == 'offscreen':
+      self.skipTest('there is no screen')
+    from cutienator.Qt3DExtras import Qt3DWindow
+    window = Qt3DWindow()
+    for part in (window.camera(), window.renderSettings(),
+                 window.activeFrameGraph(), window.defaultFrameGraph()):
+      with self.subTest(part=type(part).__name__):
+        with self.assertRaises(ValueError):
+          window.setParent(part)
+    self._goes(window)
+
+  def test_a_graph(self) -> None:
+    """Its theme, its input handler and its axes are inside of it."""
+    if 'QtDataVisualization' not in Rituals.getInstalledParts():
+      self.skipTest('QtDataVisualization is not here')
+    from cutienator import QtDataVisualization
+    for name in ('Q3DBars', 'Q3DScatter', 'Q3DSurface'):
+      graph = getattr(QtDataVisualization, name)()
+      if not graph.hasContext():
+        self.skipTest('there is no OpenGL here')
+      for part in (graph.activeTheme(), graph.activeInputHandler()):
+        with self.subTest(name=name, part=type(part).__name__):
+          with self.assertRaises(ValueError):
+            graph.setParent(part)
+      self._goes(graph)
+
   def test_a_chart(self) -> None:
     """Its title is an item inside of it."""
     if 'QtCharts' not in Rituals.getInstalledParts():

@@ -1301,6 +1301,85 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P300. Found and mended 2026-12-24, by hand, on P299: the label format of an
+  axis, which Qt hands to 'printf' of C with one number. '%s', '%n' and a
+  second '%d' read what lies in memory, and '%n' writes there: the program
+  ended, in QtGraphs with one of them alone, in QtCharts with a second one.
+  Such a format is a ValueError now ('CuteMixin._checkPrintf'), as is one
+  wider than 999: 'setLabelFormat' of the axes of QtCharts, QtGraphs and
+  QtDataVisualization, 'setProperty' of it, and 'stringForValue' of the
+  formatters of the 3D parts. The axes of QtGraphs hand over a float whatever
+  the format says, so '%d', which Qt names as allowed, printed anything: it
+  is made '%.0f' there.
+- P299. Found and mended 2026-12-24, by hand, on P297: the ticks of an axis.
+  - QtGraphs: a QValueAxis with a range of time stamps, 1.7e12 to
+    1.7e12 + 100, froze the program, with the interval Qt picks itself too,
+    and so did a zoom of 0 and a pan or an anchor far away. Qt walks from the
+    anchor to the range one tick at a time, for each frame. The anchor is
+    moved next to the range by whole steps now, which gives the same ticks,
+    and a program reads the one it gave ('cute_axis_anchor.cpp').
+  - QtCharts: a QValueAxis with 'TicksDynamic' and an interval too small for
+    its range, or below 0, took all memory. It shows no tick now, with a
+    message, until they fit: 10,000 at most ('cute_axis_ticks.cpp').
+  - A logarithm base within a hundredth of 1, of QLogValueAxis of QtCharts
+    and of QLogValue3DAxisFormatter of both 3D parts, did so too: ValueError.
+    One below 1 ended the program in the 3D parts, and is one there too.
+  - Open: an axis made in QML that Python never changes. Qt lays it out
+    alone, as in a program of C++. And a base of 1.05 over the whole range of
+    a float with 200 divisions for each tick takes more than 1.5 GB in the 3D
+    parts. 77 other steps, sizes, bases and counts of QtCharts and QtWidgets
+    were tried, 0, below 0 and 'nan' among them.
+- P298. Found and mended 2026-12-24, by hand, by the walk of what does not
+  fit over QtSpatialAudio, on P273: a 'disconnect' that names a signal, a
+  receiver or a slot, and not all three. 'model.disconnect(view)',
+  'text.disconnect(editor)' and the end of 'destroyed' from everybody cut
+  what Qt connected for itself, or cutienator, which was not told then that
+  the object went, and ended the program. Every such 'disconnect' of QObject
+  and of QMetaObject ends each connection the program made that fits, and no
+  other. One that names all three is Qt's own as before.
+- P297. Found and mended 2026-12-24, by hand: painting that never comes back.
+  A dash pattern or a dash offset with a number that is none, 'nan' or 'inf',
+  as a division by 0 of numpy gives it, had 'drawRect', 'drawEllipse' and
+  'drawPath' go round for ever; so did the 'createStroke' of a
+  QPainterPathStroker with such a pattern, offset or width, or with a curve
+  threshold of 0 or less. ValueError now, where the number is set. Zeros and
+  numbers below 0 in a pattern, an offset as a clock gives it, and such
+  numbers in points, rectangles, transforms, gradients, texts, paths and a
+  QGraphicsScene were tried, 2,100 ways: Qt comes back from all of them.
+- P296. Found and mended 2026-12-24, by hand, by the walk of what does not
+  fit: a program that calls 'releaseResources()' of a QCanvasPainterWidget.
+  Qt does so as the widget moves to another window, and brings back what it
+  draws with then; called by the program the widget had nothing to draw with,
+  and the next frame ended the program. RuntimeError now, but from the
+  function of the program that Qt calls. In C++ it is protected.
+- P295. Found and mended 2026-12-24, by hand, on P287: a model of a program
+  whose 'changePersistentIndexList' is given fewer indexes to go to than
+  there are to move: Qt read past the end, and the program ended. ValueError.
+  Of 128 ways a model behind a view or a proxy can announce other rows than
+  it adds or removes, too many by one among them, this was the only one that
+  did.
+- P294. Found and mended 2026-12-24, by hand, on P287: a QImage of indexed
+  colors (Mono, MonoLSB, Indexed8) whose points name more colors than its
+  table has, as after 'fill(200)' of one with two. 'QPainter.drawImage' and a
+  brush of it read behind the table and painted what lay there, memory given
+  back among it; with no table at all the program ended. Such a color is a
+  clear one now, as where Qt converts the picture ('cute_colors.cpp'), and
+  the picture of the program stays as it is. Texts, their formats, input
+  methods and glyphs with numbers past the end were tried: Qt looks there.
+- P293. Found and mended 2026-12-24, by hand, by the walk of what does not
+  fit over QtQml: a part a QQmlEngine has and removes itself, its root
+  context or its QNetworkAccessManager, handed to JavaScript by 'newQObject'
+  or by a slot. JavaScript owns what has no parent, removed it, and the engine
+  did so once more: the program ended. The part stays C++'s from where the engine
+  hands it out ('QQmlEngine._keepsOwn'), 'newQObject' gives away nothing that
+  Qt removes itself, and 'engine.setParent(engine.rootContext())' is refused
+  (ValueError), as 'deleteLater' and 'setParent' of the part are.
+- P292. Found and mended 2026-12-24, by hand, on P287: a surface of QtGraphs
+  whose rows are not all of one length, or hold nothing. Qt reads each row as
+  if it were as long as the first; some such surfaces ended the program as
+  they were drawn. ValueError now, by each function of QSurfaceDataProxy that
+  takes rows and by 'QSurface3DSeries.setDataArray', as QtDataVisualization
+  has had it since 2026-12-07. The rows of bars may differ, and were tried.
 - P291. Found and mended 2026-12-24, by hand, on P287: what a program hands
   Qt Quick 3D. A click on a model whose QQuick3DGeometry has no stride ended
   the program, as Qt divides by it; so did one whose indexes or offsets name
@@ -1337,7 +1416,9 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     another QChart, which goes without a word.
   - A QAudioSource or a QAudioSink given the QIODevice of its own 'start()'
     as its parent, and a QMediaCaptureSession its own 'platformSession()':
-    each has it without being its parent ('CuteMixin._keepsPart').
+    each has it without being its parent ('CuteMixin._keepsPart'). So does a
+    graph of QtDataVisualization its theme, and a Qt3DWindow its camera, its
+    settings and its frame graph.
 - P288. Built 2026-12-24, by hand: QML makes objects of classes of a program
   built on 65 more classes of Qt, as 'class Fruits(QStandardItemModel)' and
   'class Player(QMediaPlayer)'; it did so of 18, and 'qmlRegisterType'
@@ -1693,7 +1774,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'signal.connect' and by 'QObject.connect', as 'signal.disconnect()' does of
   one signal since it is there, and leaves alone what Qt and cutienator
   connected ('QObject._endLinks'). With a signal, a receiver or a slot named
-  it is Qt's own as before.
+  see P298.
 - P272. Found and mended 2026-12-24, by hand: two objects of which one was
   handed to the other, and one of them goes while the other is on the screen.
   P245 looked at the same with nothing on the screen. Found by a walk that

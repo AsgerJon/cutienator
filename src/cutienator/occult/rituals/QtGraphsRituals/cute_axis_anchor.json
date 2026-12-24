@@ -1,0 +1,17 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: the first tick of a QValueAxis is found",
+    "at once. See cute_axis_anchor.cpp."
+  ],
+  "parts first": [
+    "QtGraphs",
+    "QtCore",
+    "QtGui",
+    "QtQuick",
+    "QtQml",
+    "QtQmlIntegration"
+  ],
+  "sigils": {
+    "ritual_cute_axis_anchor": ["double", "address"]
+  }
+}

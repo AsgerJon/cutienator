@@ -18,7 +18,8 @@ QObject binding of the Qt C++
 #  '__named_links__', '__links_noted__', '_noteLink', '_endLinks',
 #  '_refuseMoving', 'setParent', 'deleteLater', written by hand on
 #  2026-12-24, and '_refuseLeaving', 'setParent', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and '_findNamed', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -262,7 +263,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         type.value,
     )
     return QObject._noteLink(
-        sender, QMetaObject.Connection._cuteOwning(address))
+        sender, QMetaObject.Connection._cuteOwning(address), signal,
+        receiver, member)
 
   @staticmethod
   @overload(THIS, QMetaMethod, THIS, QMetaMethod)
@@ -329,7 +331,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         type.value,
     )
     return QObject._noteLink(
-        sender, QMetaObject.Connection._cuteOwning(address))
+        sender, QMetaObject.Connection._cuteOwning(address), signal,
+        receiver, method)
 
   @overload(THIS, str, str)
   @overload(THIS, str, NoneType)
@@ -393,7 +396,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         self._bytesOf(member), type.value,
     )
     return QObject._noteLink(
-        sender, QMetaObject.Connection._cuteOwning(address))
+        sender, QMetaObject.Connection._cuteOwning(address), signal, self,
+        member)
 
   @overload(THIS, str, THIS, str)
   @overload(THIS, str, THIS, NoneType)
@@ -499,9 +503,10 @@ class QObject(CuteMixin, metaclass=MetaCute):
     member : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
     """
-    named = signal, receiver, member
-    if sender is not None and all(each is None for each in named):
-      return sender._endLinks()
+    if sender is not None:
+      ended = sender._endLinks(signal, receiver, member)
+      if ended is not None:
+        return ended
     #  bool QObject::disconnect(const QObject *sender, const char *signal,
     #      const QObject *receiver, const char *member)
     return Rituals.callFrom(
@@ -547,6 +552,10 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QMetaMethod, which stays
       Python's own.
     """
+    if sender is not None:
+      ended = sender._endLinks(signal, receiver, member)
+      if ended is not None:
+        return ended
     #  bool QObject::disconnect(const QObject *sender, const QMetaMethod
     #      &signal, const QObject *receiver, const QMetaMethod &member)
     return Rituals.callFrom(
@@ -597,13 +606,14 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text. May
       be left out, as in Qt: it is then None.
 
-    With nothing named it ends every connection of this object that the
-    program made, as 'signal.disconnect()' does of one signal, and leaves
-    those Qt made; see '_endLinks'. Written by hand on 2026-12-24 (the
-    ledger's P273).
+    Where the signal, the receiver or the member is not named, it ends every
+    connection that fits and that the program made, as 'signal.disconnect()'
+    does of one signal, and leaves those Qt made; see '_endLinks'. Written by
+    hand on 2026-12-24 (the ledger's P273 and P298).
     """
-    if signal is None and receiver is None and member is None:
-      return self._endLinks()
+    ended = self._endLinks(signal, receiver, member)
+    if ended is not None:
+      return ended
     #  bool QObject::disconnect(const char *signal, const QObject *receiver,
     #      const char *member) const
     return self.uglySide.call(
@@ -638,6 +648,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
       Passed on as the bytes of the text. None is passed on as no text. May
       be left out, as in Qt: it is then None.
     """
+    ended = self._endLinks(None, receiver, member)
+    if ended is not None:
+      return ended
     #  bool QObject::disconnect(const QObject *receiver, const char *member)
     #      const
     return self.uglySide.call(
@@ -1123,18 +1136,25 @@ class QObject(CuteMixin, metaclass=MetaCute):
     raise ValueError(' '.join(info.split()))
 
   #  The connections 'connect' made of the names or the QMetaMethods of a
-  #  signal and a slot, by the address of the sender, and how many were noted
-  #  since those that have ended were last let go of.
-  __named_links__ = dict()  # type: Dict[int, List[QMetaObject.Connection]]
+  #  signal and a slot, by the address of the sender: each with the signal,
+  #  the address of the receiver and the slot; and how many were noted since
+  #  those that have ended were last let go of.
+  __named_links__ = dict()  # type: Dict[int, List[tuple]]
   __links_noted__ = 0  # type: int
 
   @staticmethod
-  def _noteLink(sender: Optional[QObject], connection: Any) -> Any:
+  def _noteLink(
+      sender: Optional[QObject],
+      connection: Any,
+      signal: Any,
+      receiver: Optional[QObject],
+      member: Any,
+  ) -> Any:
     """
     Notes a connection made by 'connect', for '_endLinks', and gives it back.
-    Written by hand on 2026-12-24 (the ledger's P273).
+    Written by hand on 2026-12-24 (the ledger's P273 and P298).
     """
-    if sender is None:
+    if sender is None or receiver is None:
       return connection
     links = QObject.__named_links__
     QObject.__links_noted__ += 1
@@ -1143,24 +1163,141 @@ class QObject(CuteMixin, metaclass=MetaCute):
       for address, held in [*links.items()]:
         held[:] = [link for link in held if Rituals.callFrom(
             'QtCore', 'ritual_cute_connection_made',
-            link.uglySide.getAddress())]
+            link[0].uglySide.getAddress())]
         if not held:
           links.pop(address, None)
-    links.setdefault(sender._addressAs('QObject'), []).append(connection)
+    links.setdefault(sender._addressAs('QObject'), []).append(
+        (connection, signal, receiver._addressAs('QObject'), member))
     return connection
 
-  def _endLinks(self) -> bool:
+  @staticmethod
+  def _findNamed(one: QObject, named: Any) -> Optional[int]:
     """
-    Ends every connection of the signals of this object that the program
-    made, and tells whether there was one. Qt ends its own too where nothing
-    is named, and says that it does: a view was not told any more that its
-    model went, and ended the program. Written by hand on 2026-12-24 (the
-    ledger's P273).
+    Finds the method index of a signal or a slot of an object. A form with
+    arguments left out counts as the whole one, as it does for Qt where a
+    connection ends. Written by hand on 2026-12-24 (the ledger's P298).
+
+    Parameters
+    ----------
+
+    one : QObject
+      The object that has it.
+
+    named : Any
+      Its name as 'SIGNAL' and 'SLOT' of C++ give it, its QMetaMethod or its
+      method index; None, one that is not valid and one below 0 name nothing.
+
+    Returns
+    -------
+
+    Optional[int]
+      The index; None where nothing is named, and -1 where the object has no
+      such method.
     """
+    from . import QMetaMethod
+    if named is None:
+      return None
+    meta = QObject.metaObject(one)
+    if isinstance(named, str):
+      text = bytes(QMetaObject.normalizedSignature(named[1:])).decode()
+      index = meta.indexOfMethod(text)
+    elif isinstance(named, QMetaMethod):
+      if not named.isValid():
+        return None
+      index = named.methodIndex()
+    elif named < 0:
+      return None
+    else:
+      index = named
+    if not 0 <= index < meta.methodCount():
+      return -1
+    if isinstance(named, QMetaMethod) and meta.method(index) != named:
+      return -1
+    cloned = QMetaMethod.Attributes.Cloned.value
+    while index and meta.method(index).attributes() & cloned:
+      index -= 1
+    return index
+
+  def _endLinks(
+      self,
+      signal: Any = None,
+      receiver: Optional[QObject] = None,
+      member: Any = None,
+      **kwargs: Any,
+  ) -> Optional[bool]:
+    """
+    Ends each connection of a signal of this object that the program made and
+    that fits what is named. Qt ends its own too where one of the three is
+    not named, and says that it does: a view was not told any more that its
+    model went, and ended the program. 'disconnectNotify' is told of each
+    connection that ends, with its signal. Written by hand on 2026-12-24 (the
+    ledger's P273 and P298).
+
+    Parameters
+    ----------
+
+    signal : Any
+      The signal, as '_findNamed' takes it.
+
+    receiver : Optional[QObject]
+      The object that has the slot.
+
+    member : Any
+      The slot, as '_findNamed' takes it.
+
+    kwargs : Any
+      'isOne' ends the first that fits alone, for 'disconnectOne' of
+      QMetaObject.
+
+    Returns
+    -------
+
+    Optional[bool]
+      Whether there was one; None where Qt has to answer: all three are
+      named, or what is named is not there, of which Qt warns.
+    """
+    from . import QMetaMethod
+    signalAt = self._findNamed(self, signal)
+    if isinstance(signal, str) and signal[:1] != '2':
+      return None
+    if receiver is None:
+      memberAt = None
+      if member is not None and not (
+          isinstance(member, QMetaMethod) and not member.isValid()):
+        if not isinstance(member, int) or member >= 0:
+          return None
+    else:
+      memberAt = self._findNamed(receiver, member)
+    if signalAt == -1 or memberAt == -1:
+      return None
+    if signalAt is not None and memberAt is not None:
+      return None
     address = self._addressAs('QObject')
-    ended = Signal.endAll(address)
-    for connection in QObject.__named_links__.pop(address, ()):
-      ended = QObject.disconnect(connection) or ended
+    receiverAt = None if receiver is None else receiver._addressAs('QObject')
+
+    def isMeant(index: Any, place: int) -> bool:
+      """Whether a connection has the signal and the receiver."""
+      if receiverAt is not None and place != receiverAt:
+        return False
+      if signalAt is None:
+        return True
+      return self._findNamed(self, index) == signalAt
+
+    ended, isOne = False, kwargs.get('isOne', False)
+    links = QObject.__named_links__.pop(address, [])
+    left = []
+    for link in links:
+      connection, name, place, slot = link
+      if (isOne and ended) or not isMeant(name, place) or (
+          memberAt is not None
+          and self._findNamed(receiver, slot) != memberAt):
+        left.append(link)
+      else:
+        ended = QObject.disconnect(connection) or ended
+    if left:
+      QObject.__named_links__.setdefault(address, []).extend(left)
+    if memberAt is None and not (isOne and ended):
+      ended = Signal.endAll(address, isMeant) or ended
     return ended
 
   def _refuseMoving(self) -> None:

@@ -5,6 +5,7 @@
     "here are lost. Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_cute_canvas_painter_widget_lets_go": ["bool", "address"],
     "ritual_ZNK20QCanvasPainterWidget10metaObjectEv": ["address", "address"],
     "ritual_ZN20QCanvasPainterWidget11qt_metacastEPKc": [
       "address", "address", "chars"

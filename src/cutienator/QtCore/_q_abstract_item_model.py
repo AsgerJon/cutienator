@@ -32,7 +32,8 @@ QAbstractItemModel binding of the Qt C++
 #  'setItemData', 'clearItemData', 'fetchMore', 'multiData', 'insertRows',
 #  'insertColumns', 'removeRows', 'removeColumns', 'moveRows', 'moveColumns',
 #  'canDropMimeData', 'dropMimeData', 'mimeData', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'changePersistentIndexList', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -4036,7 +4037,19 @@ class QAbstractItemModel(QObject):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+
+    Raises
+    ------
+
+    ValueError
+      The two are not equally long: Qt reads as many of 'to' as there are in
+      'from_'. By hand on 2026-12-24 (the ledger's P295).
     """
+    if len(from_) != len(to):
+      infoSpec = """'changePersistentIndexList' of a '%s' was given %d
+      indexes and %d to take their places: each has one."""
+      info = infoSpec % (type(self).__name__, len(from_), len(to))
+      raise ValueError(' '.join(info.split()))
     #  void QAbstractItemModel::changePersistentIndexList(const
     #      QModelIndexList &from, const QModelIndexList &to)
     self.uglySide.call(

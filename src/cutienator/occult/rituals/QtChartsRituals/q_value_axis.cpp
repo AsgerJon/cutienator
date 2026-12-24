@@ -1,9 +1,21 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qvalueaxis.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qvalueaxis.h, Qt 6.12.0. Changes made here are lost, save where
+//  a function of cute_axis_ticks.cpp is asked, written by hand on
+//  2026-12-24, and the look at some properties ('cuteChecked'), written by
+//  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCharts/qvalueaxis.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  Of cute_axis_ticks.cpp.
+void cuteWatchTicks(QValueAxis *axis);
+void cuteSetRange(QValueAxis *axis, qreal low, qreal high);
+void cuteSetMinorTickCount(QValueAxis *axis, int count);
+void cuteSetTickAnchor(QValueAxis *axis, qreal anchor);
+void cuteSetTickType(QValueAxis *axis, QValueAxis::TickType type);
+void cuteSetTickInterval(QValueAxis *axis, qreal interval);
+qreal cuteOwnInterval(const QValueAxis *axis);
 
 //  A QValueAxis that Python can take functions over in. Every QValueAxis
 //  Python makes is one. Each function below asks the Python
@@ -196,6 +208,12 @@ public:
   const QMetaObject *cuteClassMeta = nullptr;
   int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
                         void **) = nullptr;
+  //  By hand on 2026-12-24 (the ledger's P299): what asks the cute class
+  //  before Qt reads or writes some properties, and the list of these; see
+  //  'cuteCheckedProperty' of cute_slot_object.
+  bool (*cuteChecked)(QObject *, const void *, QMetaObject::Call, int,
+                      void **) = nullptr;
+  const void *cuteCheckedList = nullptr;
 
   const QMetaObject *metaObject() const override {
     return cuteClassMeta ? cuteClassMeta : QValueAxis::metaObject();
@@ -221,6 +239,20 @@ public:
           cuteArguments[1]);
       return 1;
     }
+    //  By hand on 2026-12-24: that function and its list, and each read
+    //  and write of a property handed to it.
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757467) {
+      cuteChecked = reinterpret_cast<bool (*)(
+          QObject *, const void *, QMetaObject::Call, int, void **)>(
+          cuteArguments[0]);
+      cuteCheckedList = cuteArguments[1];
+      return 1;
+    }
+    if (cuteChecked
+        && cuteChecked(this, cuteCheckedList, cuteKind, cuteIndex,
+                       cuteArguments))
+      return -1;
     if (cuteKind == QMetaObject::InvokeMetaMethod
         && cuteClassMeta && cuteMetaInvoke) {
       const QMetaObject *cuteOwner = cuteClassMeta;
@@ -273,7 +305,9 @@ QString *ritual_ZN10QValueAxis2trEPKcS1_i(
 //  QValueAxis::QValueAxis(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QValueAxis *ritual_ZN10QValueAxisC1EP7QObject(QObject *parent) {
-  return new CuteQValueAxis(parent);
+  QValueAxis *const made = new CuteQValueAxis(parent);
+  cuteWatchTicks(made);
+  return made;
 }
 
 //  QValueAxis::~QValueAxis()
@@ -292,7 +326,7 @@ QAbstractAxis::AxisType ritual_ZNK10QValueAxis4typeEv(
 //  void QValueAxis::setMin(qreal min)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis6setMinEd(QValueAxis *self, qreal min) {
-  self->setMin(min);
+  cuteSetRange(self, min, qMax(min, self->max()));
 }
 
 //  qreal QValueAxis::min() const
@@ -304,7 +338,7 @@ qreal ritual_ZNK10QValueAxis3minEv(const QValueAxis *self) {
 //  void QValueAxis::setMax(qreal max)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis6setMaxEd(QValueAxis *self, qreal max) {
-  self->setMax(max);
+  cuteSetRange(self, qMin(max, self->min()), max);
 }
 
 //  qreal QValueAxis::max() const
@@ -319,7 +353,7 @@ void ritual_ZN10QValueAxis8setRangeEdd(
     QValueAxis *self,
     qreal min,
     qreal max) {
-  self->setRange(min, max);
+  cuteSetRange(self, min, max);
 }
 
 //  void QValueAxis::setTickCount(int count)
@@ -339,7 +373,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis17setMinorTickCountEi(
     QValueAxis *self,
     int count) {
-  self->setMinorTickCount(count);
+  cuteSetMinorTickCount(self, count);
 }
 
 //  int QValueAxis::minorTickCount() const
@@ -351,7 +385,7 @@ int ritual_ZNK10QValueAxis14minorTickCountEv(const QValueAxis *self) {
 //  void QValueAxis::setTickAnchor(qreal anchor)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis13setTickAnchorEd(QValueAxis *self, qreal anchor) {
-  self->setTickAnchor(anchor);
+  cuteSetTickAnchor(self, anchor);
 }
 
 //  qreal QValueAxis::tickAnchor() const
@@ -365,13 +399,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis15setTickIntervalEd(
     QValueAxis *self,
     qreal insterval) {
-  self->setTickInterval(insterval);
+  cuteSetTickInterval(self, insterval);
 }
 
 //  qreal QValueAxis::tickInterval() const
 extern "C" Q_DECL_EXPORT
 qreal ritual_ZNK10QValueAxis12tickIntervalEv(const QValueAxis *self) {
-  return self->tickInterval();
+  return cuteOwnInterval(self);
 }
 
 //  void QValueAxis::setTickType(QValueAxis::TickType type)
@@ -379,7 +413,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QValueAxis11setTickTypeENS_8TickTypeE(
     QValueAxis *self,
     QValueAxis::TickType type) {
-  self->setTickType(type);
+  cuteSetTickType(self, type);
 }
 
 //  QValueAxis::TickType QValueAxis::tickType() const

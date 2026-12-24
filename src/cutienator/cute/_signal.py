@@ -884,10 +884,10 @@ class Signal(Object):
   __layout_keys__ = set()  # type: Set[int]
   #  What each 'connect' made, by the address of the C++ sender and the
   #  name of the signal, so that any cute object standing for the sender
-  #  finds it: the function's identity, the connection and the method
-  #  index of the form connected, by the key of the connection; and the
-  #  place of each key there. '_dropLink' lets go of both when Qt ends
-  #  the connection.
+  #  finds it: the function's identity, the connection, the method index of
+  #  the form connected and the address of the object Qt has for its
+  #  receiver, by the key of the connection; and the place of each key
+  #  there. '_dropLink' lets go of both when Qt ends the connection.
   __sender_records__ = dict()  # type: Dict[Tuple[int, str], dict]
   #  The flags and the name of each type built into Qt a signal hands
   #  over, by its number; see '_askMetaType'.
@@ -2421,7 +2421,7 @@ class Signal(Object):
     typeValue = self._readConnectionType(type_)
     if typeValue & UNIQUE_CONNECTION:
       typeValue &= ~UNIQUE_CONNECTION
-      for found, _, index in Signal.__sender_records__.get(
+      for found, _, index, __ in Signal.__sender_records__.get(
           place, {}).values():
         if found == identity and index == method.methodIndex():
           return QMetaObject.Connection()
@@ -2503,7 +2503,8 @@ class Signal(Object):
       raise RuntimeError(' '.join(info.split()))
     link[3] = connection
     records = Signal.__sender_records__.setdefault(place, {})
-    records[key] = (identity, connection, method.methodIndex())
+    records[key] = (identity, connection, method.methodIndex(),
+                    context._addressAs('QObject'))
     Signal.__record_places__[key] = place
     return connection
 
@@ -2517,17 +2518,27 @@ class Signal(Object):
     address = self._getTiedObject()._addressAs('QObject')
     records = Signal.__sender_records__.get(
         (address, self.getFieldName()), {})
-    for key, (_, found, __) in list(records.items()):
+    for key, (_, found, *__) in list(records.items()):
       if found is connection:
         Signal._dropRecord(key)
     return connection
 
   @classmethod
-  def endAll(cls, address: int) -> bool:
+  def endAll(cls, address: int, isMeant: Any = None) -> bool:
     """
     Ends every connection 'connect' made of any signal of the QObject at an
     address, and tells whether there was one; see 'QObject._endLinks'.
-    Written by hand on 2026-12-24 (the ledger's P273).
+    Written by hand on 2026-12-24 (the ledger's P273 and P298).
+
+    Parameters
+    ----------
+
+    address : int
+      Where the sender is.
+
+    isMeant : Any
+      Tells whether a connection is one to end, from the method index of its
+      signal and the address of its receiver. None ends them all.
     """
     from ..QtCore import QObject
     ended = False
@@ -2536,7 +2547,9 @@ class Signal(Object):
       if place[0] != address:
         continue
       records = cls.__sender_records__.get(place, {})
-      for key, (_, connection, __) in list(records.items()):
+      for key, (_, connection, index, receiver) in list(records.items()):
+        if isMeant is not None and not isMeant(index, receiver):
+          continue
         cls._dropRecord(key)
         ended = QObject.disconnect(connection) or ended
         cls._endWatch(key)
@@ -2599,7 +2612,7 @@ class Signal(Object):
       forms = {method.methodIndex() for method in self._findFormMethods(
           self.__chosen_form__, self._findMethods(sender), sender)}
     ended = False
-    for key, (identity, connection, index) in list(records.items()):
+    for key, (identity, connection, index, _) in list(records.items()):
       if forms is not None and index not in forms:
         hit = False
       elif what is None:

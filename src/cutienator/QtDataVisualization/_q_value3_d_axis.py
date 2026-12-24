@@ -5,8 +5,9 @@ QValue3DAxis binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qvalue3daxis.h, Qt 6.12.0. Changes made here are lost,
-#  save '__checked_writes__', written by hand on 2026-12-23, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  save '__checked_writes__', written by hand on 2026-12-23, and
+#  'setLabelFormat', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -141,7 +142,7 @@ class QValue3DAxis(QAbstract3DAxis):
   __qt_class__ = 'QValue3DAxis'
   #  What is looked at first where one of these properties is read or written
   #  by its name; see 'CheckedProperties'.
-  __checked_writes__ = ('formatter',)
+  __checked_writes__ = ('formatter', 'labelFormat')
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
   #  The signals Qt declares in QValue3DAxis, by name; 'MetaCute' makes each
@@ -297,7 +298,17 @@ class QValue3DAxis(QAbstract3DAxis):
 
     format : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    ValueError
+      It reads more than the one number Qt hands over, which Qt takes from
+      what lies in memory; see '_checkPrintf'. By hand on 2026-12-24 (the
+      ledger's P300).
     """
+    format = self._checkPrintf(
+        "'QValue3DAxis.setLabelFormat'", format)
     #  void QValue3DAxis::setLabelFormat(const QString &format)
     self.uglySide.call(
         'ritual_ZN12QValue3DAxis14setLabelFormatERK7QString', format,

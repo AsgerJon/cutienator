@@ -10,7 +10,8 @@ QQmlEngine binding of the Qt C++
 #  'addPluginPath', written by hand on 2026-12-17, and 'importPlugin',
 #  written by hand on 2026-12-22, and 'urlInterceptor', written by hand on
 #  2026-12-23, and 'networkAccessManager', written by hand on 2026-12-24, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'rootContext', '_keepsOwn', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import os
@@ -285,7 +286,19 @@ class QQmlEngine(QJSEngine):
     #  QQmlContext *QQmlEngine::rootContext() const
     address = self.uglySide.call('ritual_ZNK10QQmlEngine11rootContextEv')
     from . import QQmlContext
-    return QQmlContext._cuteAt(address)
+    return self._keepsOwn(QQmlContext._cuteAt(address))
+
+  def _keepsOwn(self, part: Any) -> Any:
+    """
+    Notes of a part this engine has and removes itself, that no one else
+    does: JavaScript, which removes what has no parent, as 'newQObject' and a
+    slot hand it over; and that it cannot be the parent of the engine. Gives
+    the part. Written by hand on 2026-12-24 (the ledger's P293).
+    """
+    if part is not None:
+      QQmlEngine.setObjectOwnership(
+          part, QQmlEngine.ObjectOwnership.CppOwnership)
+    return self._keepsPart(self._keptByQt(part, 'its QQmlEngine'))
 
   def importPathList(self) -> QStringList:
     """
@@ -364,8 +377,7 @@ class QQmlEngine(QJSEngine):
         'ritual_ZNK10QQmlEngine20networkAccessManagerEv',
     )
     from ..QtNetwork import QNetworkAccessManager
-    return self._keptByQt(
-        QNetworkAccessManager._cuteAt(address), 'its QQmlEngine')
+    return self._keepsOwn(QNetworkAccessManager._cuteAt(address))
 
   def urlInterceptor(self) -> Optional[QQmlAbstractUrlInterceptor]:
     """
