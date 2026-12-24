@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCharts/qchart.h, Qt 6.12.0. Edited by hand on 2026-12-24 (the ledger's
 //  P265): 'cuteUnindex', called by 'itemChange' and 'addSeries'. Kept as it
-//  is when the generator runs again.
+//  is when the generator runs again. Edited by hand on 2026-12-24 (the
+//  ledger's P280): 'cuteUnindex', 'cuteChartGoes', 'CuteQChart'.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtCharts/qchart.h>
 #include <QtCore/qstring.h>
@@ -28,13 +29,19 @@
 //  goes on looking for them where they were ('BoxPlotChartItem::
 //  handleDomainUpdated' has no 'prepareGeometryChange'). Once one goes, with
 //  its chart or its series, the index still names it, and the next painting
-//  reads freed memory, in a program of C++ alone as well. So a scene with such
-//  a chart is searched without an index from then on.
-static void cuteUnindex(const QChart *chart) {
+//  reads freed memory, in a program of C++ alone as well. So a scene with
+//  such a chart is searched without an index from then on; and one with a
+//  chart that has a shadow, which is an effect Qt gives an item of its own
+//  (P281, see cute_scene_index.cpp of QtWidgets).
+void cuteUnindex(const QChart *chart) {
 #if QT_CONFIG(graphicsview)
   QGraphicsScene *scene = chart->scene();
   if (!scene || scene->itemIndexMethod() == QGraphicsScene::NoIndex)
     return;
+  if (chart->isDropShadowEnabled()) {
+    scene->setItemIndexMethod(QGraphicsScene::NoIndex);
+    return;
+  }
   const auto held = chart->series();
   for (const QAbstractSeries *each : held) {
     if (each->type() == QAbstractSeries::SeriesTypeBoxPlot ||
@@ -245,9 +252,12 @@ typedef void (*CuteQChartCall62)(const void *, int, const QVariant *, int *);
 #if QT_CONFIG(graphicsview)
 typedef const QVariant * (*CuteQChartCall63)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
+//  By hand on 2026-12-24 (the ledger's P280); see q_chart_view.cpp.
+void cuteChartGoes(QChart *chart);
 class CuteQChart : public QChart {
 public:
   using QChart::QChart;
+  ~CuteQChart() override { cuteChartGoes(this); }
   void *taken[64] = {};
 
   bool take(const char *key, void *call) {
@@ -792,6 +802,11 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    //  By hand on 2026-12-24 (the ledger's P281): with a rectangle the
+    //  program wrote the scene does without its tree; see
+    //  cute_scene_index.cpp of QtWidgets.
+    if (change == ItemSceneHasChanged && scene() && taken[5])
+      scene()->setItemIndexMethod(QGraphicsScene::NoIndex);
     if (change == ItemSceneHasChanged) cuteUnindex(this);
     if (taken[10]) {
       int cuteHandled = 0;
@@ -1711,7 +1726,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QChart8setThemeENS_10ChartThemeE(
     QChart *self,
     QChart::ChartTheme theme) {
+  cuteUnindex(self);
   self->setTheme(theme);
+  cuteUnindex(self);
 }
 
 //  QChart::ChartTheme QChart::theme() const
@@ -1805,7 +1822,9 @@ bool ritual_ZNK6QChart19isBackgroundVisibleEv(const QChart *self) {
 //  void QChart::setDropShadowEnabled(bool enabled)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN6QChart20setDropShadowEnabledEb(QChart *self, bool enabled) {
+  cuteUnindex(self);
   self->setDropShadowEnabled(enabled);
+  cuteUnindex(self);
 }
 
 //  bool QChart::isDropShadowEnabled() const

@@ -2748,6 +2748,11 @@ class CuteMixin(BaseObject):
   #  same, as the gradient of a QAreaSeries, which then outlives the series
   #  it was made in: whatever has it lets go of it as it goes.
   __takes_other_parent__: bool = False
+  #  The classes of Qt that go on reading an object of this one for as long
+  #  as it is their child, each with what gives it back for the message, or
+  #  nothing: it takes no other parent there; see 'QObject._refuseLeaving'
+  #  (by hand on 2026-12-24, the ledger's P280).
+  __stays_in__: Dict[str, str] = {}
   #  The ritual of Qt's QCoreApplication that gives the application, or
   #  nothing; the ritual written by hand that runs the events posted to
   #  objects and gives how many it ran, and Qt's own, which gives nothing,

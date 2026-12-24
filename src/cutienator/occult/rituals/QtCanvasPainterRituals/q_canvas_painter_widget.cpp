@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvaspainterwidget.h, Qt 6.12.0. Changes made here are
-//  lost. Edited by hand on 2026-12-06:
-//  ritual_cute_canvas_painter_widget_grab_canvas, for
+//  lost, save 'CuteQCanvasPainterWidget', written by hand on 2026-12-24, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt. Edited by hand on
+//  2026-12-06: ritual_cute_canvas_painter_widget_grab_canvas, for
 //  QCanvasPainterWidget.grabCanvas, with the two lines bringing in QImage
 //  and std::shared_ptr for it.
 #include <QtGui/qtguiglobal.h>
@@ -16,6 +17,10 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtGui/qimage.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtCore/qscopeguard.h>
+#include <QtGui/qevent.h>
+#include <QtGui/rhi/qrhi.h>
 #include <cstring>
 #include <memory>
 
@@ -123,6 +128,65 @@ class CuteQCanvasPainterWidget : public QCanvasPainterWidget {
 public:
   using QCanvasPainterWidget::QCanvasPainterWidget;
   void *taken[54] = {};
+
+  //  By hand on 2026-12-24 (the ledger's P280), as in q_rhi_widget.cpp of
+  //  QtWidgets, which this class is built on. Qt draws it by the QRhi of its
+  //  window, and keeps the address of that where it moves to another one.
+  //  The old window goes, and its QRhi with it; and the next one to ask the
+  //  widget for it read there, be it the destructor of QRhiWidget: the
+  //  program ended, in C++ too. So Qt tells here as that QRhi goes, and the
+  //  widget is asked to paint, by which it looks for the one of the window
+  //  it is in now, and has none where that was never shown.
+  ~CuteQCanvasPainterWidget() override {
+    isEnding = true;
+    if (left)
+      left->removeCleanupCallback(&left);
+    settle();
+  }
+
+  QRhi *left = nullptr;
+  bool isLeft = false;
+  bool isEnding = false;
+
+  void watch(QRhi *old) {
+    if (left)
+      left->removeCleanupCallback(&left);
+    left = old;
+    left->addCleanupCallback(&left, [this](QRhi *) {
+      left = nullptr;
+      isLeft = true;
+      //  Not at once: the window may be going around it just now.
+      QMetaObject::invokeMethod(this, [this] { settle(); },
+                                Qt::QueuedConnection);
+    });
+  }
+
+  void settle() {
+    if (!isLeft)
+      return;
+    isLeft = false;
+    //  That it has none is no failure to be told of.
+    const QSignalBlocker blocker(this);
+    QLoggingCategory *category = QLoggingCategory::defaultCategory();
+    const bool isWarning = category->isWarningEnabled();
+    category->setEnabled(QtWarningMsg, false);
+    const bool isStill = testAttribute(Qt::WA_UpdatesDisabled);
+    setAttribute(Qt::WA_UpdatesDisabled, false);
+    //  One of no size paints nothing, by a note 'resizeEvent' makes.
+    const bool isEmpty = size().isEmpty();
+    if (isEmpty) {
+      QResizeEvent some(QSize(1, 1), size());
+      QCanvasPainterWidget::resizeEvent(&some);
+    }
+    QPaintEvent paints(rect());
+    QCanvasPainterWidget::paintEvent(&paints);
+    if (isEmpty) {
+      QResizeEvent none(size(), QSize(1, 1));
+      QCanvasPainterWidget::resizeEvent(&none);
+    }
+    setAttribute(Qt::WA_UpdatesDisabled, isStill);
+    category->setEnabled(QtWarningMsg, isWarning);
+  }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QCanvasPainterWidget19initializeResourcesEP14QCanvasPainter")) {
@@ -421,6 +485,7 @@ public:
 
   //  void QCanvasPainterWidget::initialize(QRhiCommandBuffer *cb)
   void initialize(QRhiCommandBuffer *cb) override {
+    if (isEnding) return;
     if (taken[4]) {
       int cuteHandled = 0;
       CuteQCanvasPainterWidgetCall4 cuteCall = reinterpret_cast<CuteQCanvasPainterWidgetCall4>(taken[4]);
@@ -432,6 +497,7 @@ public:
 
   //  void QCanvasPainterWidget::render(QRhiCommandBuffer *cb)
   void render(QRhiCommandBuffer *cb) override {
+    if (isEnding) return;
     if (taken[5]) {
       int cuteHandled = 0;
       CuteQCanvasPainterWidgetCall5 cuteCall = reinterpret_cast<CuteQCanvasPainterWidgetCall5>(taken[5]);
@@ -455,6 +521,12 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QCanvasPainterWidget::event(QEvent *event)
   bool event(QEvent *event) override {
+    QRhi *old = nullptr;
+    if (event->type() == QEvent::WindowAboutToChangeInternal && !isLeft)
+      old = rhi();
+    const auto after = qScopeGuard([this, old] {
+      if (old) watch(old);
+    });
     if (taken[7]) {
       int cuteHandled = 0;
       CuteQCanvasPainterWidgetCall7 cuteCall = reinterpret_cast<CuteQCanvasPainterWidgetCall7>(taken[7]);

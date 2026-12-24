@@ -5,8 +5,9 @@ QTableView binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qtableview.h, Qt 6.12.0. Changes made here are lost, save
-#  'setSpan', '_cuteSpanFits', written by hand on 2026-12-18 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setSpan', '_cuteSpanFits', written by hand on 2026-12-18, and 'setModel',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -709,7 +710,15 @@ class QTableView(QAbstractItemView):
     model : Optional[QAbstractItemModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is the popup of a QCompleter, which gives it its model; see
+      'QAbstractItemView._refuseOwnModel'.
     """
+    self._refuseOwnModel(model)
     #  void QTableView::setModel(QAbstractItemModel *model)
     ritual = 'ritual_ZN10QTableView8setModelEP18QAbstractItemModel'
     if self.uglySide.isOurs():

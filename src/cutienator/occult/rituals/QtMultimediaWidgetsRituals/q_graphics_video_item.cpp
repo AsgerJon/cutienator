@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimediaWidgets/qgraphicsvideoitem.h, Qt 6.12.0. Changes made here
-//  are lost.
+//  are lost, save 'itemChange' of the Cute++ class, written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtMultimediaWidgets/qtmultimediawidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
@@ -13,6 +14,7 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtGui/qpainterpath.h>
+#include <QtWidgets/qgraphicsscene.h>
 #include <cstring>
 
 //  Only a class built on QGraphicsVideoItem may call these functions of it.
@@ -484,6 +486,11 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    //  By hand on 2026-12-24 (the ledger's P281): with a rectangle the
+    //  program wrote the scene does without its tree; see
+    //  cute_scene_index.cpp of QtWidgets.
+    if (change == ItemSceneHasChanged && scene() && taken[0])
+      scene()->setItemIndexMethod(QGraphicsScene::NoIndex);
     if (taken[4]) {
       int cuteHandled = 0;
       CuteQGraphicsVideoItemCall4 cuteCall = reinterpret_cast<CuteQGraphicsVideoItemCall4>(taken[4]);

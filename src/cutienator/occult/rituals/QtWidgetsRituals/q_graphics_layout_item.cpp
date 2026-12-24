@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qgraphicslayoutitem.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qgraphicslayoutitem.h, Qt 6.12.0. Changes made here are lost,
+//  save 'setParentLayoutItem' and 'setGraphicsItem', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
@@ -412,6 +414,10 @@ QGraphicsLayoutItem *ritual_ZNK19QGraphicsLayoutItem16parentLayoutItemEv(
   return self->parentLayoutItem();
 }
 
+//  By hand on 2026-12-24 (the ledger's P280); see cute_layout_parents.cpp.
+void cuteNoteLayoutParent(QGraphicsLayoutItem *item);
+void cuteNoteGraphicsItem(QGraphicsLayoutItem *item);
+
 //  void QGraphicsLayoutItem::setParentLayoutItem(QGraphicsLayoutItem
 //      *parent)
 extern "C" Q_DECL_EXPORT
@@ -419,6 +425,7 @@ void ritual_ZN19QGraphicsLayoutItem19setParentLayoutItemEPS_(
     QGraphicsLayoutItem *self,
     QGraphicsLayoutItem *parent) {
   self->setParentLayoutItem(parent);
+  cuteNoteLayoutParent(self);
 }
 
 //  bool QGraphicsLayoutItem::isLayout() const
@@ -448,6 +455,7 @@ void ritual_ZN19QGraphicsLayoutItem15setGraphicsItemEP13QGraphicsItem(
     QGraphicsLayoutItem *self,
     QGraphicsItem *item) {
   self->setGraphicsItem(item);
+  cuteNoteGraphicsItem(self);
 }
 
 //  void QGraphicsLayoutItem::setOwnedByLayout(bool ownedByLayout)

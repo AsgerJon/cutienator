@@ -4,7 +4,9 @@ QMimeData binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qmimedata.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qmimedata.h, Qt 6.12.0. Changes made here are lost, save
+#  '_refuseChild', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -522,6 +524,33 @@ class QMimeData(QObject):
         'ritual_ZN9QMimeData12setColorDataERK8QVariant',
         self._valueOf(color),
     )
+
+  def _refuseChild(self, taker: QObject) -> None:
+    """
+    Refuses one that has a parent where something else is to have it for
+    good, as a QDrag or the clipboard: both would remove it. By hand on
+    2026-12-24 (the ledger's P280).
+
+    Parameters
+    ----------
+
+    taker : QObject
+      What is to have it.
+
+    Raises
+    ------
+
+    ValueError
+      It has one, and that is not the taker.
+    """
+    parent = QObject.parent(self)
+    if parent is None or parent is taker:
+      return
+    infoSpec = """This %s has a parent, a %s, which removes it, and so does
+    the %s: 'setParent(None)' takes it from the parent first."""
+    info = infoSpec % (
+        type(self).__name__, type(parent).__name__, type(taker).__name__)
+    raise ValueError(' '.join(info.split()))
 
   @overload(str, QByteArray)
   def setData(self, mimetype: str, data: QByteArray) -> None:

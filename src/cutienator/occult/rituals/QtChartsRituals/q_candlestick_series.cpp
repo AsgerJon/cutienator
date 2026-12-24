@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qcandlestickseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qcandlestickseries.h, Qt 6.12.0. Changes made here are lost,
+//  save 'cuteSetHears', 'cuteSetIsOut', 'append', 'insert', 'take', written
+//  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCharts/qchartglobal.h>
 #if QT_CONFIG(charts_candlestick_chart)
 #include <QtCharts/qcandlestickseries.h>
@@ -13,6 +15,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <utility>
 
 //  A QCandlestickSeries that Python can take functions over in. Every QCandlestickSeries
 //  Python makes is one. Each function below asks the Python
@@ -316,14 +319,38 @@ private:
 };
 }  // namespace
 
+//  By hand on 2026-12-24 (the ledger's P280): a set is in its series from
+//  here on and goes with it. Qt gives some of them no parent, or leaves them
+//  that of before, which removed them under the feet of the series. One that
+//  a model mapper removed as it came is there no more.
+static void cuteSetHears(
+    QCandlestickSeries *series,
+    const QPointer<QCandlestickSet> &set) {
+  if (!set)
+    return;
+  if (set->parent() != series)
+    set->setParent(series);
+  new CuteSetGoing(set, series);
+}
+
+//  One that is taken out of it belongs to nobody.
+static bool cuteSetIsOut(
+    const QCandlestickSeries *series,
+    bool isOut, QObject *set) {
+  if (isOut && set && set->parent() == series)
+    set->setParent(nullptr);
+  return isOut;
+}
+
 //  bool QCandlestickSeries::append(QCandlestickSet *set)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QCandlestickSeries6appendEP15QCandlestickSet(
     QCandlestickSeries *self,
     QCandlestickSet *set) {
+  const QPointer<QCandlestickSet> held(set);
   const bool isIn = self->append(set);
   if (isIn)
-    new CuteSetGoing(set, self);
+    cuteSetHears(self, held);
   return isIn;
 }
 
@@ -340,10 +367,13 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QCandlestickSeries6appendERK5QListIP15QCandlestickSetE(
     QCandlestickSeries *self,
     const QList<QCandlestickSet *> *sets) {
+  QList<QPointer<QCandlestickSet>> held;
+  for (QCandlestickSet *each : *sets)
+    held.append(each);
   const bool isIn = self->append(*sets);
   if (isIn)
-    for (QCandlestickSet *each : *sets)
-      new CuteSetGoing(each, self);
+    for (const auto &each : std::as_const(held))
+      cuteSetHears(self, each);
   return isIn;
 }
 
@@ -361,9 +391,10 @@ bool ritual_ZN18QCandlestickSeries6insertEiP15QCandlestickSet(
     QCandlestickSeries *self,
     int index,
     QCandlestickSet *set) {
+  const QPointer<QCandlestickSet> held(set);
   const bool isIn = self->insert(index, set);
   if (isIn)
-    new CuteSetGoing(set, self);
+    cuteSetHears(self, held);
   return isIn;
 }
 
@@ -372,7 +403,7 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QCandlestickSeries4takeEP15QCandlestickSet(
     QCandlestickSeries *self,
     QCandlestickSet *set) {
-  return self->take(set);
+  return cuteSetIsOut(self, self->take(set), set);
 }
 
 //  void QCandlestickSeries::clear()

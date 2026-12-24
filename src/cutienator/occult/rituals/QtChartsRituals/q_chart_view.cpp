@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCharts/qchartview.h, Qt 6.12.0. Changes made here are lost, save
 //  'cuteBeforeRemoval', 'cuteChartHears', 'QChartView', 'chart', 'setChart',
-//  written by hand on 2026-12-24, and kept by hand; see
+//  written by hand on 2026-12-24, and 'cuteViews', 'cuteChartGoes',
+//  'cuteChartHears', written by hand on 2026-12-24, and kept by hand; see
 //  bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtGui/qtguiglobal.h>
@@ -1289,18 +1290,36 @@ QChartView *ritual_ZN10QChartViewC1EP7QWidget(QWidget *parent) {
 //  By hand on 2026-12-24 (the ledger's P272): a chart that goes gives way to
 //  an empty one before it does; see cute_before_removal.cpp.
 #include <QtCore/qhash.h>
+#include <QtWidgets/qgraphicsscene.h>
 #include <QtCore/qpointer.h>
 #include <functional>
 void cuteBeforeRemoval(
     QObject *object, QObject *user, std::function<bool()> call);
 
+//  The view of each chart one has shown.
+static QHash<const QObject *, QPointer<QObject>> &cuteViews() {
+  static auto *const views = new QHash<const QObject *, QPointer<QObject>>;
+  return *views;
+}
+
+//  By hand on 2026-12-24 (the ledger's P280): a chart that Python made goes,
+//  and says so as its destructor begins, whole as it is still. Where a
+//  parent of its own takes it along, or the item it is in, no event tells of
+//  it. A view that is going itself is a plain QWidget by then.
+void cuteChartGoes(QChart *chart) {
+  QObject *const user = cuteViews().value(chart);
+  auto *const view = qobject_cast<QChartView *>(user);
+  if (view && view->chart() == chart)
+    view->setChart(new QChart());
+}
+
 static QChart *cuteChartHears(QChartView *view, QChart *chart) {
-  static QHash<const QObject *, QPointer<QChartView>> heard;
+  auto &heard = cuteViews();
   if (!chart || heard.value(chart) == view)
     return chart;
   if (!heard.contains(chart))
     QObject::connect(chart, &QObject::destroyed, [](const QObject *gone) {
-      heard.remove(gone);
+      cuteViews().remove(gone);
     });
   heard.insert(chart, view);
   cuteBeforeRemoval(chart, view, [view, chart] {

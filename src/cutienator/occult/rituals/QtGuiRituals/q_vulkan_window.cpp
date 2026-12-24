@@ -13,13 +13,14 @@
 //  ritual_cute_vulkan_window_queue_info_count,
 //  ritual_cute_vulkan_window_queue_info_at and
 //  ritual_cute_vulkan_window_queue_info_assign, written by hand on
-//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
-//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
-//  no longer overrides surfaceHandle, which the class overrides privately
-//  and which gives a type of Qt's platform plugins (QPlatformSurface); its
-//  key and typedef went with it, and its slot stays, unused.
-//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
-//  destructor, which lets no window be made while one goes.
+//  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt. Edited by
+//  hand on 2026-12-08 (Qt's public API alone): the Cute++ class no longer
+//  overrides surfaceHandle, which the class overrides privately and which
+//  gives a type of Qt's platform plugins (QPlatformSurface); its key and
+//  typedef went with it, and its slot stays, unused. Edited by hand on
+//  2026-12-24 (the ledger's P261): the Cute++ class has a destructor, which
+//  lets no window be made while one goes. Edited by hand on 2026-12-24 (the
+//  ledger's P280): 'exposeEvent' of the Cute++ class.
 #include <QtCore/qobject.h>
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(vulkan)
@@ -34,6 +35,8 @@
 #include <QtGui/qsurfaceformat.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qscopeguard.h>
+#include <QtGui/qvulkaninstance.h>
 #include <cstring>
 #include <memory>
 #include <QtCore/QList>
@@ -309,6 +312,17 @@ public:
     defined(Q_QDOC)
   //  void QVulkanWindow::exposeEvent(QExposeEvent *a0)
   void exposeEvent(QExposeEvent *a0) override {
+    //  By hand on 2026-12-24 (the ledger's P280): with an instance that was
+    //  not created, as where there is no Vulkan, Qt asks it for a surface
+    //  and the program ends. Without any it says so and draws nothing.
+    QVulkanInstance *empty = vulkanInstance();
+    if (empty && empty->isValid())
+      empty = nullptr;
+    if (empty)
+      setVulkanInstance(nullptr);
+    const auto after = qScopeGuard([this, empty] {
+      if (empty) setVulkanInstance(empty);
+    });
     if (taken[1]) {
       int cuteHandled = 0;
       CuteQVulkanWindowCall1 cuteCall = reinterpret_cast<CuteQVulkanWindowCall1>(taken[1]);

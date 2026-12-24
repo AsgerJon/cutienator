@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qgraphicslayout.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qgraphicslayout.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteNoteLayoutParent', 'addChildLayoutItem', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
@@ -358,12 +360,16 @@ bool ritual_ZN15QGraphicsLayout28instantInvalidatePropagationEv() {
   return QGraphicsLayout::instantInvalidatePropagation();
 }
 
+//  By hand on 2026-12-24 (the ledger's P280); see cute_layout_parents.cpp.
+void cuteNoteLayoutParent(QGraphicsLayoutItem *item);
+
 //  void QGraphicsLayout::addChildLayoutItem(QGraphicsLayoutItem *layoutItem)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN15QGraphicsLayout18addChildLayoutItemEP19QGraphicsLayoutItem(
     QGraphicsLayout *self,
     QGraphicsLayoutItem *layoutItem) {
   self->addChildLayoutItem(layoutItem);
+  cuteNoteLayoutParent(layoutItem);
 }
 
 //  a Python function taken by a CuteQGraphicsLayout, for the function named

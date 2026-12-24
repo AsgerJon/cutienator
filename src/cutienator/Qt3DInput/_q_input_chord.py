@@ -4,7 +4,9 @@ Qt3DInput::QInputChord binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DInput/qinputchord.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DInput/qinputchord.h, Qt 6.12.0. Changes made here are lost, save
+#  'addChord', 'removeChord', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -305,6 +307,7 @@ class QInputChord(Qt3DInput.QAbstractActionInput):
         'utE',
         self._addressOf(input),
     )
+    self._holdPart(input)
 
   @overload(Qt3DInput.QAbstractActionInput)
   @overload(NoneType)
@@ -332,6 +335,7 @@ class QInputChord(Qt3DInput.QAbstractActionInput):
         'nInputE',
         self._addressOf(input),
     )
+    self._letPart(input)
 
   @overload(int)
   def timeoutChanged(self, timeout: int) -> None:

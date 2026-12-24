@@ -1,7 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qgraphicsproxywidget.h, Qt 6.12.0. Changes made here are lost, save
-//  the look for a widget in 'inputMethodEvent', written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  QtWidgets/qgraphicsproxywidget.h, Qt 6.12.0. Changes made here are lost,
+//  save the look for a widget in 'inputMethodEvent', written by hand on
+//  2026-12-23, and 'cuteBounds', 'cuteSceneChanged',
+//  'CuteQGraphicsProxyWidget', written by hand on 2026-12-24, and kept by
+//  hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
@@ -260,6 +262,12 @@ typedef void (*CuteQGraphicsProxyWidgetCall62)(const void *, int, const QVariant
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef const QVariant * (*CuteQGraphicsProxyWidgetCall63)(const void *, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+//  By hand on 2026-12-24 (the ledger's P281); see cute_scene_index.cpp.
+QRectF cuteBounds(const QGraphicsItem *item, const QRectF &now,
+                  const QRectF &base);
+void cuteSceneChanged(const QGraphicsItem *item);
 #endif  // QT_CONFIG(graphicsview)
 class CuteQGraphicsProxyWidget : public QGraphicsProxyWidget {
 public:
@@ -719,6 +727,7 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    if (change == ItemSceneHasChanged) cuteSceneChanged(this);
     if (taken[3]) {
       int cuteHandled = 0;
       CuteQGraphicsProxyWidgetCall3 cuteCall = reinterpret_cast<CuteQGraphicsProxyWidgetCall3>(taken[3]);
@@ -1174,7 +1183,8 @@ public:
       int cuteHandled = 0;
       CuteQGraphicsProxyWidgetCall34 cuteCall = reinterpret_cast<CuteQGraphicsProxyWidgetCall34>(taken[34]);
       const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
+      if (cuteHandled && cuteGiven)
+        return cuteBounds(this, *cuteGiven, QGraphicsWidget::boundingRect());
     }
     return QGraphicsWidget::boundingRect();
   }

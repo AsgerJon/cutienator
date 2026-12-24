@@ -8,8 +8,8 @@ QTreeView binding of the Qt C++
 #  'setState', written by hand on 2026-12-23, and 'expandRecursively',
 #  'isRowHidden', 'setRowHidden', 'isFirstColumnSpanned',
 #  'setFirstColumnSpanned', 'rowsInserted', '_needRow', 'drawRow',
-#  'drawBranches', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'drawBranches', written by hand on 2026-12-23, and 'setModel', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -895,7 +895,15 @@ class QTreeView(QAbstractItemView):
     model : Optional[QAbstractItemModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is the popup of a QCompleter, which gives it its model; see
+      'QAbstractItemView._refuseOwnModel'.
     """
+    self._refuseOwnModel(model)
     #  void QTreeView::setModel(QAbstractItemModel *model)
     ritual = 'ritual_ZN9QTreeView8setModelEP18QAbstractItemModel'
     if self.uglySide.isOurs():

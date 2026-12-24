@@ -9,7 +9,8 @@ QAbstractItemView binding of the Qt C++
 #  by hand on 2026-12-23, and '_refuseOtherModelIndex', 'setCurrentIndex',
 #  'setState', written by hand on 2026-12-23, and '_modelLooks', written by
 #  hand on 2026-12-23, and '__popup_of__', written by hand on 2026-12-24, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_refuseOwnModel', 'setModel', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import weakref
@@ -1782,6 +1783,38 @@ class QAbstractItemView(QAbstractScrollArea):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _refuseOwnModel(self, model: Optional[QAbstractItemModel]) -> None:
+    """
+    Refuses a model for the popup of a QCompleter, but for the one that gives
+    it. With another one the rows chosen there are not those the QCompleter
+    has; and once that is gone, the next completion read through nothing. By
+    hand on 2026-12-24 (the ledger's P280).
+
+    Parameters
+    ----------
+
+    model : Optional[QAbstractItemModel]
+      What the program hands over.
+
+    Raises
+    ------
+
+    ValueError
+      It is another one.
+    """
+    holder = None if self.__popup_of__ is None else self.__popup_of__()
+    if holder is None or holder.isGone():
+      return
+    from . import QCompleter
+    completer = holder.getCuteSide()
+    own = QCompleter.completionModel(completer)
+    if model is not None and own is not None and (
+        model.uglySide.getAddress() == own.uglySide.getAddress()):
+      return
+    infoSpec = """The QCompleter this %s is the popup of gives it its model:
+    'setModel' of the QCompleter changes that."""
+    raise ValueError(' '.join((infoSpec % type(self).__name__).split()))
+
   @overload(QAbstractItemModel)
   @overload(NoneType)
   def setModel(self, model: Optional[QAbstractItemModel]) -> None:
@@ -1796,7 +1829,15 @@ class QAbstractItemView(QAbstractScrollArea):
     model : Optional[QAbstractItemModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is the popup of a QCompleter, which gives it its model; see
+      'QAbstractItemView._refuseOwnModel'.
     """
+    self._refuseOwnModel(model)
     #  void QAbstractItemView::setModel(QAbstractItemModel *model)
     ritual = 'ritual_ZN17QAbstractItemView8setModelEP18QAbstractItemModel'
     if self.uglySide.isOurs():

@@ -8,7 +8,8 @@ QColumnView binding of the Qt C++
 #  'createColumn', written by hand on 2026-12-23, and 'setViewport', written
 #  by hand on 2026-12-23, and 'setRootIndex', 'scrollTo', 'currentChanged',
 #  written by hand on 2026-12-23, and '__checked_writes__', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'setModel', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -438,7 +439,15 @@ class QColumnView(QAbstractItemView):
     model : Optional[QAbstractItemModel]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is the popup of a QCompleter, which gives it its model; see
+      'QAbstractItemView._refuseOwnModel'.
     """
+    self._refuseOwnModel(model)
     #  void QColumnView::setModel(QAbstractItemModel *model)
     ritual = 'ritual_ZN11QColumnView8setModelEP18QAbstractItemModel'
     if self.uglySide.isOurs():

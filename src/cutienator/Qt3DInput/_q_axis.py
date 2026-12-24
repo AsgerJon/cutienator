@@ -4,7 +4,9 @@ Qt3DInput::QAxis binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DInput/qaxis.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DInput/qaxis.h, Qt 6.12.0. Changes made here are lost, save 'addInput',
+#  'removeInput', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -271,6 +273,7 @@ class QAxis(Qt3DCore.QNode):
         'ritual_ZN9Qt3DInput5QAxis8addInputEPNS_18QAbstractAxisInputE',
         self._addressOf(input),
     )
+    self._holdPart(input)
 
   @overload(WAIT['Qt3DInput.QAbstractAxisInput'])
   @overload(NoneType)
@@ -296,6 +299,7 @@ class QAxis(Qt3DCore.QNode):
         'ritual_ZN9Qt3DInput5QAxis11removeInputEPNS_18QAbstractAxisInputE',
         self._addressOf(input),
     )
+    self._letPart(input)
 
   @overload(float)
   def valueChanged(self, value: float) -> None:

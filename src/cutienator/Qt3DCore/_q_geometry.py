@@ -4,7 +4,9 @@ Qt3DCore::QGeometry binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qgeometry.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qgeometry.h, Qt 6.12.0. Changes made here are lost, save
+#  'addAttribute', 'removeAttribute', written by hand on 2026-12-24, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -364,6 +366,7 @@ class QGeometry(Qt3DCore.QNode):
         'ritual_ZN8Qt3DCore9QGeometry12addAttributeEPNS_10QAttributeE',
         self._addressOf(attribute),
     )
+    self._holdPart(attribute)
 
   @overload(WAIT['Qt3DCore.QAttribute'])
   @overload(NoneType)
@@ -391,6 +394,7 @@ class QGeometry(Qt3DCore.QNode):
         'ritual_ZN8Qt3DCore9QGeometry15removeAttributeEPNS_10QAttributeE',
         self._addressOf(attribute),
     )
+    self._letPart(attribute)
 
   @overload(WAIT['Qt3DCore.QAttribute'])
   @overload(NoneType)

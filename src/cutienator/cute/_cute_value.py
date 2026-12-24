@@ -29,6 +29,9 @@ QVARIANTHASH, QOBJECTSTAR = 28, 39
 NULLPTR = 51
 #  QMetaType::User: every enumerating class of Qt has a number from here on.
 USER = 0x10000
+#  The one key of the QVariantMap a signal hands over for a dict whose keys
+#  are not all text; see 'CuteValue.carryInside'.
+WHOLE = 'cutienator: a dict of the program, as it is'
 #  The names of the types QtDBus wraps a value in, which are made plain
 #  before Python reads them.
 WRAPPED = ('QDBusArgument', 'QDBusVariant', 'QDBusObjectPath',
@@ -149,8 +152,7 @@ class CuteValue:
     if origin is dict:
       kind = QMap[str, QVariant]
       return ('QVariantMap', kind,
-              lambda value: {key: CuteValue._itemOf(value[key])
-                             for key in value.keys()},
+              CuteValue._dictOf,
               lambda value: kind({CuteValue._keyOf(key):
                                   CuteValue._insideOf(each)
                                   for key, each in value.items()}))
@@ -267,9 +269,8 @@ class CuteValue:
     if typeId == QVARIANTLIST:
       return [CuteValue._itemOf(each) for each in variant.toList()]
     if typeId in (QVARIANTMAP, QVARIANTHASH):
-      found = variant.toMap() if typeId == QVARIANTMAP else (
-          variant.toHash())
-      return {key: CuteValue._itemOf(found[key]) for key in found.keys()}
+      return CuteValue._dictOf(
+          variant.toMap() if typeId == QVARIANTMAP else variant.toHash())
     if typeId == NULLPTR:
       #  The null of JSON.
       return None
@@ -303,6 +304,16 @@ class CuteValue:
     """Gives what an item of a list or a map of QVariant holds, None where it
     holds nothing; see 'fromVariant'."""
     return CuteValue.fromVariant(variant) if variant.typeId() else None
+
+  @staticmethod
+  def _dictOf(found: Any) -> dict:
+    """Gives what a QVariantMap or a QVariantHash holds as a dict, and the
+    very dict of the program where one crosses in it whole; see
+    'carryInside'."""
+    out = {key: CuteValue._itemOf(found[key]) for key in found.keys()}
+    if len(out) == 1 and WHOLE in out:
+      return out[WHOLE]
+    return out
 
   @staticmethod
   def carryOf(value: Any) -> Any:
@@ -570,7 +581,9 @@ class CuteValue:
     program hands over for a list, a tuple or a dict: what Qt has no QVariant
     of, as an object of the program or an item, goes in it as it is; see
     'carryOf'. Where Qt or QML reads the list itself it is refused, by
-    'findKind'. Written by hand on 2026-12-23 (the ledger's P227).
+    'findKind'. Written by hand on 2026-12-23 (the ledger's P227). A dict
+    with a key that is no text, which no map of Qt holds, crosses as itself,
+    as in PySide6 (2026-12-24, P279).
     """
     from ..QtCore import QList, QMap, QVariant
 
@@ -582,9 +595,10 @@ class CuteValue:
         return CuteValue.carryOf(each)
 
     if isinstance(value, dict):
+      if not all(isinstance(key, str) for key in value):
+        return QMap[str, QVariant]({WHOLE: CuteValue._pythonVariant(value)})
       return QMap[str, QVariant]({
-          CuteValue._keyOf(key): carried(each)
-          for key, each in value.items()})
+          key: carried(each) for key, each in value.items()})
     return QList[QVariant]([carried(each) for each in value])
 
   @staticmethod

@@ -10,8 +10,8 @@ QWaylandOutput binding of the Qt C++
 #  'setTransform', '__doc__', written by hand on 2026-12-12, and
 #  '_needCreated', 'initialize', 'sendFrameCallbacks' and 'surfaceEnter',
 #  written by hand on 2026-12-23, and '__checked_writes__', written by hand
-#  on 2026-12-23, and 'update', written by hand on 2026-12-24, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'update', 'setCompositor', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -611,7 +611,21 @@ class QWaylandOutput(QWaylandObject):
 
     compositor : QWaylandCompositor
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has another one. Qt leaves it in the list of that one, which read
+      freed memory once the output was gone. By hand on 2026-12-24 (the
+      ledger's P280).
     """
+    held = QWaylandOutput.compositor(self)
+    if held is not None and held is not compositor:
+      infoSpec = """This %s is one of another QWaylandCompositor, and stays
+      with it."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
     #  void QWaylandOutput::setCompositor(QWaylandCompositor *compositor)
     self.uglySide.call(
         'ritual_ZN14QWaylandOutput13setCompositorEP18QWaylandCompositor',

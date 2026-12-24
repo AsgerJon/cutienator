@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
-//  'cuteHaveText', written by hand on 2026-12-23, and kept by hand; see
-//  bin/dev_tooling/by_hand.txt.
+//  'cuteHaveText', written by hand on 2026-12-23, and 'cuteBounds',
+//  'cuteSceneChanged', 'CuteQGraphicsTextItem', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
@@ -186,6 +187,12 @@ typedef const QVariant * (*CuteQGraphicsTextItemCall41)(const void *, int, const
 //  By hand on 2026-12-23 (the ledger's P227); see cute_ends.cpp. It is a
 //  QObject too, but removes its text before Qt tells of its end.
 void cuteEndOfQtWidgets(const void *object);
+#if QT_CONFIG(graphicsview)
+//  By hand on 2026-12-24 (the ledger's P281); see cute_scene_index.cpp.
+QRectF cuteBounds(const QGraphicsItem *item, const QRectF &now,
+                  const QRectF &base);
+void cuteSceneChanged(const QGraphicsItem *item);
+#endif  // QT_CONFIG(graphicsview)
 class CuteQGraphicsTextItem : public QGraphicsTextItem {
 public:
   using QGraphicsTextItem::QGraphicsTextItem;
@@ -460,7 +467,9 @@ public:
       int cuteHandled = 0;
       CuteQGraphicsTextItemCall0 cuteCall = reinterpret_cast<CuteQGraphicsTextItemCall0>(taken[0]);
       const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
+      if (cuteHandled && cuteGiven)
+        return cuteBounds(
+            this, *cuteGiven, QGraphicsTextItem::boundingRect());
     }
     return QGraphicsTextItem::boundingRect();
   }
@@ -1025,6 +1034,7 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    if (change == ItemSceneHasChanged) cuteSceneChanged(this);
     if (taken[41]) {
       int cuteHandled = 0;
       CuteQGraphicsTextItemCall41 cuteCall = reinterpret_cast<CuteQGraphicsTextItemCall41>(taken[41]);

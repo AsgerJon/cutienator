@@ -5,8 +5,9 @@ QClipboard binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qclipboard.h, Qt 6.12.0. Changes made here are lost, save
-#  '__removed_with__', 'setMimeData', written by hand on 2026-12-24, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  '__removed_with__', 'setMimeData', written by hand on 2026-12-24, and
+#  'setMimeData', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -439,9 +440,12 @@ class QClipboard(QObject):
     ------
 
     ValueError
-      Something has it already, and removes it; see '_refuseTaken'.
+      Something has it already, and removes it; see '_refuseTaken'. Or it
+      has a parent, which does; see 'QMimeData._refuseChild'.
     """
     #  void QClipboard::setMimeData(QMimeData *data, Mode mode)
+    if data is not None:
+      data._refuseChild(self)
     self._refuseTaken(data, QClipboard.mimeData(self, mode))
     self.uglySide.call(
         'ritual_ZN10QClipboard11setMimeDataEP9QMimeDataNS_4ModeE',

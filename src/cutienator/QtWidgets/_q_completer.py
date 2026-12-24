@@ -8,7 +8,8 @@ QCompleter binding of the Qt C++
 #  'setCompletionRole', written by hand on 2026-12-07, and 'setPopup',
 #  written by hand on 2026-12-24, and 'popup', written by hand on 2026-12-24,
 #  and 'setModel', 'setPopup', 'complete', written by hand on 2026-12-24, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'popup', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import weakref
@@ -334,8 +335,10 @@ class QCompleter(QObject):
     #  QAbstractItemView *QCompleter::popup() const
     address = self.uglySide.call('ritual_ZNK10QCompleter5popupEv')
     from . import QAbstractItemView
-    return self._keptByQt(
-        QAbstractItemView._cuteAt(address), 'its QCompleter')
+    popup = QAbstractItemView._cuteAt(address)
+    if popup is not None and popup.__popup_of__ is None:
+      popup.__popup_of__ = weakref.ref(self.uglySide)
+    return self._keptByQt(popup, 'its QCompleter')
 
   def caseSensitivity(self) -> Qt.CaseSensitivity:
     """

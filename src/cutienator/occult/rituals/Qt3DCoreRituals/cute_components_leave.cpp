@@ -48,6 +48,8 @@
 
 //  Of cute_skeletons.cpp.
 void cuteKeepJoints();
+//  See cute_held_parts.cpp.
+bool cuteKeepHeldParts(Qt3DCore::QNode *node, Qt3DCore::QNode *parent);
 extern "C" void ritual_cute_node_used(Qt3DCore::QNode *node);
 
 namespace {
@@ -400,6 +402,7 @@ void cuteHearComponent(QEntity *entity, QComponent *component) {
 
 //  In place of 'QNode::setParent'.
 void cuteSetParentOfNode(QNode *node, QNode *parent) {
+  if (cuteKeepHeldParts(node, parent)) return;
   auto *own = QNodePrivate::get(node);
   auto *above = parent ? QNodePrivate::get(parent) : nullptr;
   if (above && above->m_scene && above->m_scene == own->m_scene)

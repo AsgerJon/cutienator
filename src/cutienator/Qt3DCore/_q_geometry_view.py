@@ -6,7 +6,8 @@ Qt3DCore::QGeometryView binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DCore/qgeometryview.h, Qt 6.12.0. Changes made here are lost, save
 #  'geometryFactory', 'setGeometryFactory', written by hand on 2026-12-07
-#  and 2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 2026-12-12, and 'geometry', 'setGeometry', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -343,6 +344,10 @@ class QGeometryView(Qt3DCore.QNode):
     address = self.uglySide.call(
         'ritual_ZNK8Qt3DCore13QGeometryView8geometryEv',
     )
+    #  By hand on 2026-12-24 (the ledger's P280): one with none has one that
+    #  nobody is told of; see 'cute_held_parts.cpp'.
+    address = Rituals.callFrom(
+        'Qt3DCore', 'ritual_cute_geometry_told', address)
     return Qt3DCore.QGeometry._cuteAt(address)
 
   def primitiveType(self) -> PrimitiveType:
@@ -573,11 +578,14 @@ class QGeometryView(Qt3DCore.QNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    had = QGeometryView.geometry(self)
+    self.uglySide.call('ritual_cute_view_always')
     #  void Qt3DCore::QGeometryView::setGeometry(QGeometry *geometry)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore13QGeometryView11setGeometryEPNS_9QGeometryE',
         self._addressOf(geometry),
     )
+    self._holdOther(had, geometry)
 
   @overload(PrimitiveType)
   def setPrimitiveType(self, primitiveType: PrimitiveType) -> None:

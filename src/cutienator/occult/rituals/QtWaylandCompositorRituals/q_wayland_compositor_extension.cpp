@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylandcompositorextension.h, Qt 6.12.0. Changes
-//  made here are lost.
+//  made here are lost, save 'setExtensionContainer', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWaylandCompositor/qwaylandcompositorextension.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -345,7 +346,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN27QWaylandCompositorExtension21setExtensionContainerEP14QWaylandObject(
     QWaylandCompositorExtension *self,
     QWaylandObject *container) {
+  const bool isNew = self->extensionContainer() != container;
   self->setExtensionContainer(container);
+  //  By hand on 2026-12-24 (the ledger's P280): the container tells only those
+  //  that were initialized as it goes.
+  if (container && isNew)
+    QObject::connect(container, &QObject::destroyed, self, [self, container] {
+      if (self->extensionContainer() == container)
+        self->setExtensionContainer(nullptr);
+    });
 }
 
 //  void QWaylandCompositorExtension::initialize()

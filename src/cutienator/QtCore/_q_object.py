@@ -17,6 +17,7 @@ QObject binding of the Qt C++
 #  'deleteLater', written by hand on 2026-12-23, and 'connect', 'disconnect',
 #  '__named_links__', '__links_noted__', '_noteLink', '_endLinks',
 #  '_refuseMoving', 'setParent', 'deleteLater', written by hand on
+#  2026-12-24, and '_refuseLeaving', 'setParent', written by hand on
 #  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1167,6 +1168,42 @@ class QObject(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (type(self).__name__, owner)
       raise RuntimeError(' '.join(info.split()))
 
+  def _refuseLeaving(self, parent: Optional[QObject]) -> None:
+    """
+    Refuses another parent for an object its parent goes on reading: it would
+    go together with the new one, and the old one read freed memory. See
+    '__stays_in__' of 'CuteMixin'. Written by hand on 2026-12-24 (the
+    ledger's P280).
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      The parent it is to have.
+
+    Raises
+    ------
+
+    RuntimeError
+      It has another one, which reads it.
+    """
+    if not self.__stays_in__:
+      return
+    holder = QObject.parent(self)
+    if holder is None or holder is parent:
+      return
+    for name, back in self.__stays_in__.items():
+      #  The class may be one of Qt's own, which no program has a name for.
+      if not QObject.inherits(holder, name):
+        continue
+      infoSpec = """This %s is in a %s, which goes on reading it and removes
+      it itself: it takes no other parent there.%s"""
+      owner = type(holder).__name__
+      if owner == 'QObject' or name == 'QQuickGraphsItem':
+        owner = 'graph'
+      info = infoSpec % (type(self).__name__, owner, back)
+      raise RuntimeError(' '.join(info.split()))
+
   @overload(THIS)
   @overload(NoneType)
   def setParent(self, parent: Optional[QObject]) -> None:
@@ -1200,9 +1237,11 @@ class QObject(CuteMixin, metaclass=MetaCute):
       together with that, and the next use of it by Qt would end the
       program. See 'CuteMixin._neededBy', and
       '__takes_other_parent__' for the few that may have another. Written by
-      hand on 2026-12-16.
+      hand on 2026-12-16. Or its parent goes on reading it, as a series its
+      slices; see '_refuseLeaving'.
     """
     self._refuseMoving()
+    self._refuseLeaving(parent)
     self._refuseCircle(parent)
     #  void QObject::setParent(QObject *parent)
     self.uglySide.call(

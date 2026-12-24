@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import time
 from typing import TYPE_CHECKING
 
 from worktoy.work_test import BaseTest
@@ -191,17 +192,28 @@ class TestLedgerEldritchGraphicsEffectSource(BaseTest):
         what()
 
   def test_update_has_the_widget_drawn_again(self) -> None:
-    """The widget is told to draw itself."""
+    """The widget is told to draw itself. A real screen may take its time to
+    show it first."""
     effect = _Looking()
     widget = self._createWidget(effect)
+    shown, drawn = [], []
+    effect.look = shown.append
     widget.show()
-    self.app.processEvents()
-    drawn = []
+    self._turnUntil(shown)
+    #  What showing it asks for beside that is over then.
+    self._turnUntil([], 0.2)
     effect.look = drawn.append
     effect.source().update()
-    self.app.processEvents()
+    self._turnUntil(drawn)
     widget.hide()
     self.assertTrue(drawn)
+
+  def _turnUntil(self, heard: list, seconds: float = 10.) -> None:
+    """Lets the events turn until something was heard, or for so long."""
+    end = time.monotonic() + seconds
+    while not heard and time.monotonic() < end:
+      self.app.processEvents()
+      time.sleep(0.002)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  While Qt draws the effect  # # # # # # # # # # # # # # # # # # # # # #

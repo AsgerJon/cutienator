@@ -6,7 +6,8 @@ QTextObject binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qtextobject.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', written by hand on 2026-12-22, and '_needDocument',
-#  'setFormat', written by hand on 2026-12-23, and kept by hand; see
+#  'setFormat', written by hand on 2026-12-23, and '_neededBy', 'setParent',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -233,6 +234,48 @@ class QTextObject(QObject):
     infoSpec = """This %s is in no document: 'insertTable', 'insertFrame' and
     'insertList' of a QTextCursor each make one that is."""
     raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+
+  def _neededBy(self) -> Optional[str]:
+    """
+    A table, a list or a frame of a text goes with that text: Qt reads it
+    without a look wherever it lays the text out, and removes it itself. So
+    'deleteLater' and 'setParent' of one ended the program, in C++ too. By
+    hand on 2026-12-24 (the ledger's P280); see 'CuteMixin._neededBy'.
+    """
+    if not self.uglySide.isGone() and QTextObject.objectIndex(self) >= 0:
+      return ("the text it stands in (a QTextCursor removes that, by "
+              "'removeSelectedText')")
+    return super()._neededBy()
+
+  @overload(QObject)
+  @overload(NoneType)
+  def setParent(self, parent: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void QObject::setParent(QObject *parent)', where that is the
+    document already: one that is in no text, as 'QTextFrame(document)' makes
+    it, still reads the document, and lived on without it. By hand on
+    2026-12-24 (the ledger's P280).
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is another one.
+    """
+    self._refuseMoving()
+    if parent is None or parent is not QObject.parent(self):
+      infoSpec = """A %s reads the document it was made for, and goes with
+      it: a program gives it no other parent."""
+      raise RuntimeError(' '.join(
+          (infoSpec % type(self).__name__).split()))
+    QObject.setParent(self, parent)
 
   def objectIndex(self) -> int:
     """

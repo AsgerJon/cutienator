@@ -1301,6 +1301,77 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P281. Mended 2026-12-24, by hand: a QGraphicsScene goes on naming no item
+  that has left it. It finds its items by a tree of places, and takes one out
+  by the rectangle the item has at that moment. Where that became smaller
+  without 'prepareGeometryChange()', the tree went on naming an item that was
+  gone, and the next painting ended the program. A program that forgets the
+  word is an everyday thing, in C++ too.
+  - The same with an effect, where a program can say no word at all: a shadow
+    or a blur is as wide as so many pixels of the view, so that it is another
+    rectangle of the scene with every zoom; and 'setBlurRadius' says so once
+    it has happened.
+  - An item whose rectangle cannot be trusted is noted. As it leaves, the
+    scene does without its tree, and gets a new one as the events turn, once
+    for all that left together ('cute_scene_index.cpp'). Painting, looking
+    and moving with 3,000 items take as long as before.
+  - A chart with a shadow has its scene searched without a tree, as one with
+    a box plot has since P265; and so has a QChart, a QPolarChart, a QLegend,
+    a QGraphicsSvgItem or a QGraphicsVideoItem whose own 'boundingRect' the
+    program wrote.
+- P280. Found and mended 2026-12-24, by hand: what goes first. The walks went
+  over new ground: the functions a class inherits, and three objects in a
+  row. Each of these ended the program, or left an address of what was gone.
+  - A part that something goes on reading, given another parent, which goes:
+    a slice, a set of bars, a box or a candlestick of a series of QtCharts, a
+    slice of QtGraphs, and the axes, series, themes, formatters, proxies,
+    input handlers and items of the graphs of QtGraphs and
+    QtDataVisualization. RuntimeError now, which names what gives the part
+    back ('__stays_in__').
+    The box and the candlestick had no parent, or that of before: their
+    series is it now, and 'take' gives each back for good, a slice too.
+  - A layout whose parent is a plain QObject: ValueError. Qt reads that as a
+    layout. Until today it was taken, and 'spacing()' ended the program.
+  - What is in a QGraphicsLayout of the program hears that this one has gone
+    ('cute_layout_parents.cpp').
+  - A QGraphicsLayoutItem hears that the item it draws by has gone; and a
+    QGraphicsWidget that its style has: it has that of its scene then.
+  - A QChart that goes with a parent of its own, or with the item it is in,
+    and a delegate with one: the view gets an empty chart, or a plain
+    delegate.
+  - A QRhiWidget and a QCanvasPainterWidget that move to another window,
+    whose old window goes: they went on with the QRhi of that one.
+  - A QMimeData with a parent, given to a QDrag or the clipboard: ValueError.
+    The model of a popup a QCompleter made, given to another view, and
+    'QMenu.setActiveAction' with an action of another menu: ValueError.
+  - A QTextObject (a frame, a list, a table) given another parent than its
+    document: RuntimeError.
+  - A QVulkanWindow with no QVulkanInstance: RuntimeError as it is shown.
+  - A model mapper of QtCharts removes a set as it is added to the series,
+    and our own ritual touched it after.
+  - A QQmlNetworkAccessManagerFactory whose 'create' gives nothing or raises:
+    QML gets a plain QNetworkAccessManager.
+  - 'QAbstractFormBuilder.saveDom' deletes the parts of a form it writes
+    anew: their cute objects are empty then.
+  - 'setActiveTheme' of a graph in a widget with a theme that has another
+    parent: the graph has it from then on, as Qt says and does not do.
+  - A QWaylandOutput whose window goes before it is initialized, one given to
+    a second compositor (RuntimeError), and the container of an extension.
+  - 'QObject.setParent' of a node of Qt 3D, past its own: RuntimeError.
+  - A part a node of Qt 3D names, where that part is outside of the scene, or
+    leaves it: a parameter, a technique, a render pass or a filter key, a
+    geometry, its attributes and their buffers, an action, an axis or an
+    input; and an attribute with no buffer, or a view with no geometry. 27 of
+    87 ways ended the program, a plain material with a parameter among them.
+    Whoever names it has it in the scene now ('cute_held_parts.cpp'), so
+    'setParent' out of it gives it that one as its parent. Open: a part two
+    scenes have.
+- P279. Built 2026-12-24, by hand: 'Signal(dict)' takes a dict whatever its
+  keys are, as in PySide6: '{1: 'a'}' raised TypeException, since a map of Qt
+  has text alone as its keys. Such a dict crosses as itself, also where the
+  call is queued or comes from another thread ('CuteValue.carryInside'). One
+  whose keys are all text crosses as a QVariantMap as before, which QML and
+  D-Bus read; they are handed none with other keys that they could read.
 - P278. Mended 2026-12-24, by hand: the open ends of P262 and P264, what is
   lost by an exception, and by a call that is refused. In 11 of 15 ways tried
   something was lost, or raised in the wrong place.

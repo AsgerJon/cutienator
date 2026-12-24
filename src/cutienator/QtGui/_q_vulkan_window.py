@@ -14,7 +14,9 @@ QVulkanWindow binding of the Qt C++
 #  'setEnabledFeaturesModifier', 'setPreferredColorFormats',
 #  'setQueueCreateInfoModifier', 'supportedDeviceExtensions',
 #  'swapChainImage', 'swapChainImageView', written by hand on 2026-12-06, and
-#  'MAX_CONCURRENT_FRAME_COUNT', written by hand on 2026-12-17, and kept by
+#  'MAX_CONCURRENT_FRAME_COUNT', written by hand on 2026-12-17, and
+#  '_needInstance', 'supportedSampleCounts', 'availablePhysicalDevices',
+#  'supportedDeviceExtensions', written by hand on 2026-12-24, and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -756,6 +758,27 @@ class QVulkanWindow(QWindow):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _needInstance(self) -> None:
+    """
+    Refuses to ask Vulkan by a QVulkanInstance that was not created, or could
+    not be, as where a machine has no Vulkan and 'create()' gave False: Qt
+    calls a function that is not there. By hand on 2026-12-24 (the ledger's
+    P280).
+
+    Raises
+    ------
+
+    RuntimeError
+      It was not.
+    """
+    from . import QWindow
+    instance = QWindow.vulkanInstance(self)
+    if instance is None or instance.isValid():
+      return
+    infoSpec = """The QVulkanInstance of this %s was not created: 'create()'
+    gives True where Vulkan is there."""
+    raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+
   def supportedSampleCounts(self) -> QList[int]:
     """
     Calls Qt's 'QList<int> QVulkanWindow::supportedSampleCounts()'.
@@ -770,6 +793,7 @@ class QVulkanWindow(QWindow):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<int> QVulkanWindow::supportedSampleCounts()
+    self._needInstance()
     address = self.uglySide.call(
         'ritual_ZN13QVulkanWindow21supportedSampleCountsEv',
     )
@@ -946,6 +970,7 @@ class QVulkanWindow(QWindow):
     #      QVulkanWindow::availablePhysicalDevices()
     import ctypes
     size = QVulkanWindow._vulkanSizeOf('VkPhysicalDeviceProperties')
+    self._needInstance()
     address = self.uglySide.call(
         'ritual_ZN13QVulkanWindow24availablePhysicalDevicesEv',
     )
@@ -1487,6 +1512,7 @@ class QVulkanWindow(QWindow):
     #  QVulkanInfoVector<QVulkanExtension>
     #      QVulkanWindow::supportedDeviceExtensions()
     from . import QVulkanExtension
+    self._needInstance()
     address = self.uglySide.call(
         'ritual_ZN13QVulkanWindow25supportedDeviceExtensionsEv',
     )

@@ -5,7 +5,8 @@ QAbstract3DInputHandler binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/qabstract3dinputhandler.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save '__stays_in__', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -159,6 +160,12 @@ class QAbstract3DInputHandler(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstract3DInputHandler'
+  #  What goes on reading one, and takes it along; see
+  #  'QObject._refuseLeaving'.
+  __stays_in__ = {
+      'Abstract3DController': (
+          " 'releaseInputHandler' of that one gives it back."),
+  }
   #  The signals Qt declares in QAbstract3DInputHandler, by name; 'MetaCute'
   #  makes each a 'Signal'.
   __qt_signals__ = ('positionChanged', 'inputViewChanged', 'sceneChanged')

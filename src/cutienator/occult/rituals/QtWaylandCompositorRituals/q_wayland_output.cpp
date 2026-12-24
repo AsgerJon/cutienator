@@ -1,8 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositor/qwaylandoutput.h, Qt 6.12.0. Changes made here are
 //  lost, save the look at some properties ('cuteChecked'), written by hand
-//  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  on 2026-12-23, and 'setWindow', written by hand on 2026-12-24, and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWaylandCompositor/qwaylandoutput.h>
+#include <QtGui/qwindow.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qpoint.h>
 #include <QtWaylandCompositor/qwaylandoutputmode.h>
@@ -421,12 +423,21 @@ QWindow *ritual_ZNK14QWaylandOutput6windowEv(const QWaylandOutput *self) {
   return self->window();
 }
 
+//  By hand on 2026-12-24 (the ledger's P280): Qt hears that the window goes
+//  only once the output is initialized, and read it after.
+
 //  void QWaylandOutput::setWindow(QWindow *window)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN14QWaylandOutput9setWindowEP7QWindow(
     QWaylandOutput *self,
     QWindow *window) {
+  const bool isNew = self->window() != window;
   self->setWindow(window);
+  if (window && isNew && self->window() == window)
+    QObject::connect(window, &QObject::destroyed, self, [self, window] {
+      if (self->window() == window)
+        self->setWindow(nullptr);
+    });
 }
 
 //  QString QWaylandOutput::manufacturer() const

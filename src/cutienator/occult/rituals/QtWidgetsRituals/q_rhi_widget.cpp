@@ -9,9 +9,16 @@
 //  'render' take a QRhiCommandBuffer, eldritch classes. Edited by hand on
 //  2026-12-15: ritual_cute_rhi_widget_msaa_color_buffer and
 //  _depth_stencil_buffer added: QRhiWidget.msaaColorBuffer and
-//  depthStencilBuffer give a QRhiRenderBuffer, an eldritch class.
+//  depthStencilBuffer give a QRhiRenderBuffer, an eldritch class. Edited by
+//  hand on 2026-12-24 (the ledger's P280): 'watch', 'settle' and 'event' of
+//  the Cute++ class, and its destructor; 'cuteSettle', 'grabFramebuffer' and
+//  'ritual_cute_rhi_widget_rhi'.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qrhiwidget.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtCore/qscopeguard.h>
+#include <QtGui/qevent.h>
+#include <QtGui/rhi/qrhi.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
 #include <QtGui/qimage.h>
@@ -118,6 +125,64 @@ class CuteQRhiWidget : public QRhiWidget {
 public:
   using QRhiWidget::QRhiWidget;
   void *taken[50] = {};
+
+  //  Qt draws it by the QRhi of its window, and keeps the address of that
+  //  where it moves to another one. The old window goes, and its QRhi with
+  //  it; and the next one to ask the widget for it read there, be it the
+  //  destructor of QRhiWidget: the program ended, in C++ too. So Qt tells
+  //  here as that QRhi goes, and the widget is asked to paint, by which it
+  //  looks for the one of the window it is in now, and has none where that
+  //  was never shown.
+  ~CuteQRhiWidget() override {
+    isEnding = true;
+    if (left)
+      left->removeCleanupCallback(&left);
+    settle();
+  }
+
+  QRhi *left = nullptr;
+  bool isLeft = false;
+  bool isEnding = false;
+
+  void watch(QRhi *old) {
+    if (left)
+      left->removeCleanupCallback(&left);
+    left = old;
+    left->addCleanupCallback(&left, [this](QRhi *) {
+      left = nullptr;
+      isLeft = true;
+      //  Not at once: the window may be going around it just now.
+      QMetaObject::invokeMethod(this, [this] { settle(); },
+                                Qt::QueuedConnection);
+    });
+  }
+
+  void settle() {
+    if (!isLeft)
+      return;
+    isLeft = false;
+    //  That it has none is no failure to be told of.
+    const QSignalBlocker blocker(this);
+    QLoggingCategory *category = QLoggingCategory::defaultCategory();
+    const bool isWarning = category->isWarningEnabled();
+    category->setEnabled(QtWarningMsg, false);
+    const bool isStill = testAttribute(Qt::WA_UpdatesDisabled);
+    setAttribute(Qt::WA_UpdatesDisabled, false);
+    //  One of no size paints nothing, by a note 'resizeEvent' makes.
+    const bool isEmpty = size().isEmpty();
+    if (isEmpty) {
+      QResizeEvent some(QSize(1, 1), size());
+      QRhiWidget::resizeEvent(&some);
+    }
+    QPaintEvent paints(rect());
+    QRhiWidget::paintEvent(&paints);
+    if (isEmpty) {
+      QResizeEvent none(size(), QSize(1, 1));
+      QRhiWidget::resizeEvent(&none);
+    }
+    setAttribute(Qt::WA_UpdatesDisabled, isStill);
+    category->setEnabled(QtWarningMsg, isWarning);
+  }
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN10QRhiWidget10initializeEP17QRhiCommandBuffer")) {
@@ -355,6 +420,7 @@ public:
 
   //  void QRhiWidget::initialize(QRhiCommandBuffer *cb)
   void initialize(QRhiCommandBuffer *cb) override {
+    if (isEnding) return;
     if (taken[0]) {
       int cuteHandled = 0;
       CuteQRhiWidgetCall0 cuteCall = reinterpret_cast<CuteQRhiWidgetCall0>(taken[0]);
@@ -366,6 +432,7 @@ public:
 
   //  void QRhiWidget::render(QRhiCommandBuffer *cb)
   void render(QRhiCommandBuffer *cb) override {
+    if (isEnding) return;
     if (taken[1]) {
       int cuteHandled = 0;
       CuteQRhiWidgetCall1 cuteCall = reinterpret_cast<CuteQRhiWidgetCall1>(taken[1]);
@@ -411,6 +478,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QRhiWidget::event(QEvent *e)
   bool event(QEvent *e) override {
+    QRhi *old = e->type() == QEvent::WindowAboutToChangeInternal && !isLeft
+                    ? rhi() : nullptr;
+    const auto after = qScopeGuard([this, old] {
+      if (old) watch(old);
+    });
     if (taken[5]) {
       int cuteHandled = 0;
       CuteQRhiWidgetCall5 cuteCall = reinterpret_cast<CuteQRhiWidgetCall5>(taken[5]);
@@ -986,6 +1058,12 @@ public:
   }
 };
 
+//  Before a program asks for what is of its QRhi; see 'CuteQRhiWidget'.
+static void cuteSettle(const QRhiWidget *widget) {
+  if (auto *cute = dynamic_cast<const CuteQRhiWidget *>(widget))
+    const_cast<CuteQRhiWidget *>(cute)->settle();
+}
+
 //  const QMetaObject *QRhiWidget::metaObject() const
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_ZNK10QRhiWidget10metaObjectEv(
@@ -1131,6 +1209,7 @@ void ritual_ZN10QRhiWidget19setMirrorVerticallyEb(
 //  QImage QRhiWidget::grabFramebuffer() const
 extern "C" Q_DECL_EXPORT
 QImage *ritual_ZNK10QRhiWidget15grabFramebufferEv(const QRhiWidget *self) {
+  cuteSettle(self);
   return new QImage(self->grabFramebuffer());
 }
 
@@ -1284,6 +1363,7 @@ bool ritual_own_ZN10QRhiWidget5eventEP6QEvent(QRhiWidget *self, QEvent *e) {
 //  out here.
 extern "C" Q_DECL_EXPORT
 QRhi *ritual_cute_rhi_widget_rhi(const QRhiWidget *self) {
+  cuteSettle(self);
   return self->rhi();
 }
 

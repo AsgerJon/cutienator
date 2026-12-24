@@ -4,7 +4,9 @@ Qt3DInput::QLogicalDevice binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DInput/qlogicaldevice.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DInput/qlogicaldevice.h, Qt 6.12.0. Changes made here are lost, save
+#  'addAction', 'removeAction', 'addAxis', 'removeAxis', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -288,6 +290,7 @@ class QLogicalDevice(Qt3DCore.QComponent):
         'ritual_ZN9Qt3DInput14QLogicalDevice9addActionEPNS_7QActionE',
         self._addressOf(action),
     )
+    self._holdPart(action)
 
   @overload(WAIT['Qt3DInput.QAction'])
   @overload(NoneType)
@@ -311,6 +314,7 @@ class QLogicalDevice(Qt3DCore.QComponent):
         'ritual_ZN9Qt3DInput14QLogicalDevice12removeActionEPNS_7QActionE',
         self._addressOf(action),
     )
+    self._letPart(action)
 
   @overload(WAIT['Qt3DInput.QAxis'])
   def addAxis(self, axis: Qt3DInput.QAxis) -> None:
@@ -331,6 +335,7 @@ class QLogicalDevice(Qt3DCore.QComponent):
         'ritual_ZN9Qt3DInput14QLogicalDevice7addAxisEPNS_5QAxisE',
         self._addressOf(axis),
     )
+    self._holdPart(axis)
 
   @overload(WAIT['Qt3DInput.QAxis'])
   @overload(NoneType)
@@ -353,3 +358,4 @@ class QLogicalDevice(Qt3DCore.QComponent):
         'ritual_ZN9Qt3DInput14QLogicalDevice10removeAxisEPNS_5QAxisE',
         self._addressOf(axis),
     )
+    self._letPart(axis)

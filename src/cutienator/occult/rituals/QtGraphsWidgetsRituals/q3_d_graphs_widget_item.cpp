@@ -824,6 +824,10 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19Q3DGraphsWidgetItem14setActiveThemeEP12QGraphsTheme(
     Q3DGraphsWidgetItem *self,
     QGraphsTheme *activeTheme) {
+  //  By hand on 2026-12-24 (the ledger's P280): Qt says that it does this
+  //  itself, and does not. The theme went with the parent it had before.
+  if (activeTheme && !self->themes().contains(activeTheme))
+    self->addTheme(activeTheme);
   self->setActiveTheme(activeTheme);
   cuteOutFirst(self, activeTheme);
 }

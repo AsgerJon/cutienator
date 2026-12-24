@@ -28,10 +28,10 @@ QAbstractFormBuilder binding of the Qt C++
 #  '_handResources', '_handProperties', '_handProperty',
 #  'setResourceBuilder', 'resourceBuilder', 'setTextBuilder', 'textBuilder',
 #  '_setBuilder', '__resource_builder_held__', '__text_builder_held__',
-#  written by hand on 2026-12-21, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-21:
-#  '__virtual_left_out__', whose functions, each giving or taking a Dom
-#  class, are now among the virtual functions.
+#  written by hand on 2026-12-21, and 'saveDom', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt. Taken out
+#  by hand on 2026-12-21: '__virtual_left_out__', whose functions, each
+#  giving or taking a Dom class, are now among the virtual functions.
 from __future__ import annotations
 
 import ctypes
@@ -1794,13 +1794,27 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
 
     widget : QWidget
       The window, which stays the program's own.
+
+    Qt deletes each part of the form it writes anew, and leaves those it
+    has nothing for: the cute objects of the deleted ones are emptied
+    (2026-12-24, the ledger's P280).
     """
     domCheckWhole(ui, 'saveDom')
-    #  void QAbstractFormBuilder::saveDom(DomUI *ui, QWidget *widget)
-    self.uglySide.call(
-        'ritual_own_ZN20QAbstractFormBuilder7saveDomEP5DomUIP7QWidget',
-        self._lentAddressOf(ui), self._lentAddressOf(widget),
-    )
+    parts = (
+        'Connections', 'CustomWidgets', 'TabStops', 'Resources',
+        'ButtonGroups')
+    asked = 'ritual_cute_dom_u_i_element%s'
+    before = [ui.uglySide.call(asked % part) for part in parts]
+    try:
+      #  void QAbstractFormBuilder::saveDom(DomUI *ui, QWidget *widget)
+      self.uglySide.call(
+          'ritual_own_ZN20QAbstractFormBuilder7saveDomEP5DomUIP7QWidget',
+          self._lentAddressOf(ui), self._lentAddressOf(widget),
+      )
+    finally:
+      for part, address in zip(parts, before):
+        if ui.uglySide.call(asked % part) != address:
+          domEmpty(ui, (part,), 'replaced by \'saveDom\'')
 
   @overload(QAction)
   def createActionRefDom(self, action: QAction) -> DomActionRef:

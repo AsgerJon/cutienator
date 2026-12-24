@@ -7,8 +7,8 @@ QValue3DAxisFormatter binding of the Qt C++
 #  QtDataVisualization/qvalue3daxisformatter.h, Qt 6.12.0. Changes made here
 #  are lost, save 'gridPositions', 'labelPositions', 'labelStrings',
 #  'subGridPositions', written by hand on 2026-12-07, and 'recalculate',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and '__stays_in__', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -145,6 +145,11 @@ class QValue3DAxisFormatter(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QValue3DAxisFormatter'
+  #  What goes on reading one, and takes it along; see
+  #  'QObject._refuseLeaving'.
+  __stays_in__ = {
+      'QValue3DAxis': '',
+  }
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
 

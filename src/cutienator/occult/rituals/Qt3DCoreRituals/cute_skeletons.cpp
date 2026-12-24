@@ -24,6 +24,8 @@
 #include <utility>
 
 void cuteKeepJoints();
+//  See cute_held_parts.cpp.
+void cuteLookAtHeldParts();
 
 namespace {
 
@@ -229,6 +231,7 @@ bool ritual_cute_joint_was_read(QJoint *joint) {
 //  Called as an engine has got its scene, of which no node tells.
 extern "C" Q_DECL_EXPORT
 void ritual_cute_scene_given() {
+  cuteLookAtHeldParts();
   for (QArmature *armature : known().armatures.keys())
     if (auto *one = known().armatures.value(armature)) one->look();
 }

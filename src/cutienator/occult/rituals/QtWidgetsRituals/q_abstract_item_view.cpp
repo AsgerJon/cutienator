@@ -2,7 +2,8 @@
 //  QtWidgets/qabstractitemview.h, Qt 6.12.0. Changes made here are lost,
 //  save 'CuteCellWidget', 'cuteSetCellWidget', 'setIndexWidget',
 //  'setItemDelegateForRow', 'setItemDelegateForColumn', written by hand on
-//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-24, and 'setItemDelegate', written by hand on 2026-12-24, and
+//  kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(itemviews)
@@ -19,6 +20,7 @@
 #include <QtGui/qregion.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
+#include <QtWidgets/qstyleditemdelegate.h>
 #include <cstring>
 
 //  Only a class built on QAbstractItemView may call these functions of it.
@@ -2202,12 +2204,25 @@ QItemSelectionModel *ritual_ZNK17QAbstractItemView14selectionModelEv(
   return self->selectionModel();
 }
 
+//  By hand on 2026-12-24 (the ledger's P280): a view with none reads through
+//  nothing as it asks for the width of a column. As the delegate goes, by
+//  'deleteLater' or with its parent, the view gets one as it had at first;
+//  not where the view is going itself, and is a plain QWidget by then.
+
 //  void QAbstractItemView::setItemDelegate(QAbstractItemDelegate *delegate)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN17QAbstractItemView15setItemDelegateEP21QAbstractItemDelegate(
     QAbstractItemView *self,
     QAbstractItemDelegate *delegate) {
   self->setItemDelegate(delegate);
+  if (!delegate)
+    return;
+  QObject *object = self;
+  QObject::connect(delegate, &QObject::destroyed, object, [object] {
+    auto *view = qobject_cast<QAbstractItemView *>(object);
+    if (view && !view->itemDelegate())
+      view->setItemDelegate(new QStyledItemDelegate(view));
+  });
 }
 
 //  QAbstractItemDelegate *QAbstractItemView::itemDelegate() const

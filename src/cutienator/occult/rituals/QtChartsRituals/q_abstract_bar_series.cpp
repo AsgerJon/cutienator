@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qabstractbarseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qabstractbarseries.h, Qt 6.12.0. Changes made here are lost,
+//  save 'cuteSetHears', 'cuteSetIsOut', 'append', 'take', 'insert', written
+//  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCharts/qchartglobal.h>
 #if QT_CONFIG(charts_bar_chart)
 #include <QtCharts/qabstractbarseries.h>
@@ -10,6 +12,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <utility>
 
 //  A QAbstractBarSeries that Python can take functions over in. Every QAbstractBarSeries
 //  Python makes is one. Each function below asks the Python
@@ -321,14 +324,38 @@ private:
 };
 }  // namespace
 
+//  By hand on 2026-12-24 (the ledger's P280): a set is in its series from
+//  here on and goes with it. Qt gives some of them no parent, or leaves them
+//  that of before, which removed them under the feet of the series. One that
+//  a model mapper removed as it came is there no more.
+static void cuteSetHears(
+    QAbstractBarSeries *series,
+    const QPointer<QBarSet> &set) {
+  if (!set)
+    return;
+  if (set->parent() != series)
+    set->setParent(series);
+  new CuteSetGoing(set, series);
+}
+
+//  One that is taken out of it belongs to nobody.
+static bool cuteSetIsOut(
+    const QAbstractBarSeries *series,
+    bool isOut, QObject *set) {
+  if (isOut && set && set->parent() == series)
+    set->setParent(nullptr);
+  return isOut;
+}
+
 //  bool QAbstractBarSeries::append(QBarSet *set)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QAbstractBarSeries6appendEP7QBarSet(
     QAbstractBarSeries *self,
     QBarSet *set) {
+  const QPointer<QBarSet> held(set);
   const bool isIn = self->append(set);
   if (isIn)
-    new CuteSetGoing(set, self);
+    cuteSetHears(self, held);
   return isIn;
 }
 
@@ -345,7 +372,7 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QAbstractBarSeries4takeEP7QBarSet(
     QAbstractBarSeries *self,
     QBarSet *set) {
-  return self->take(set);
+  return cuteSetIsOut(self, self->take(set), set);
 }
 
 //  bool QAbstractBarSeries::append(const QList<QBarSet *> &sets)
@@ -353,10 +380,13 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QAbstractBarSeries6appendERK5QListIP7QBarSetE(
     QAbstractBarSeries *self,
     const QList<QBarSet *> *sets) {
+  QList<QPointer<QBarSet>> held;
+  for (QBarSet *each : *sets)
+    held.append(each);
   const bool isIn = self->append(*sets);
   if (isIn)
-    for (QBarSet *each : *sets)
-      new CuteSetGoing(each, self);
+    for (const auto &each : std::as_const(held))
+      cuteSetHears(self, each);
   return isIn;
 }
 
@@ -366,9 +396,10 @@ bool ritual_ZN18QAbstractBarSeries6insertEiP7QBarSet(
     QAbstractBarSeries *self,
     int index,
     QBarSet *set) {
+  const QPointer<QBarSet> held(set);
   const bool isIn = self->insert(index, set);
   if (isIn)
-    new CuteSetGoing(set, self);
+    cuteSetHears(self, held);
   return isIn;
 }
 

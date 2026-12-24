@@ -5,7 +5,9 @@ Qt3DRender::QTechnique binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/qtechnique.h, Qt 6.12.0. Changes made here are lost, save
-#  'graphicsApiFilter', written by hand on 2026-12-24, and kept by hand; see
+#  'graphicsApiFilter', written by hand on 2026-12-24, and 'addParameter',
+#  'removeParameter', 'addFilterKey', 'removeFilterKey', 'addRenderPass',
+#  'removeRenderPass', written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -318,6 +320,7 @@ class QTechnique(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender10QTechnique12addFilterKeyEPNS_10QFilterKeyE',
         self._addressOf(filterKey),
     )
+    self._holdPart(filterKey)
 
   @overload(WAIT['Qt3DRender.QFilterKey'])
   @overload(NoneType)
@@ -345,6 +348,7 @@ class QTechnique(Qt3DCore.QNode):
         'yE',
         self._addressOf(filterKey),
     )
+    self._letPart(filterKey)
 
   @overload(WAIT['Qt3DRender.QParameter'])
   def addParameter(self, p: Qt3DRender.QParameter) -> None:
@@ -365,6 +369,7 @@ class QTechnique(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender10QTechnique12addParameterEPNS_10QParameterE',
         self._addressOf(p),
     )
+    self._holdPart(p)
 
   @overload(WAIT['Qt3DRender.QParameter'])
   @overload(NoneType)
@@ -388,6 +393,7 @@ class QTechnique(Qt3DCore.QNode):
         'rE',
         self._addressOf(p),
     )
+    self._letPart(p)
 
   @overload(WAIT['Qt3DRender.QRenderPass'])
   def addRenderPass(self, pass_: Qt3DRender.QRenderPass) -> None:
@@ -410,6 +416,7 @@ class QTechnique(Qt3DCore.QNode):
         'E',
         self._addressOf(pass_),
     )
+    self._holdPart(pass_)
 
   @overload(WAIT['Qt3DRender.QRenderPass'])
   @overload(NoneType)
@@ -437,6 +444,7 @@ class QTechnique(Qt3DCore.QNode):
         'assE',
         self._addressOf(pass_),
     )
+    self._letPart(pass_)
 
   def graphicsApiFilter(self) -> Optional[Qt3DRender.QGraphicsApiFilter]:
     """

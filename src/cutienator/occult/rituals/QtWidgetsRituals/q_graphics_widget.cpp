@@ -1,9 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qgraphicswidget.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qgraphicswidget.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteBounds', 'cuteSceneChanged', 'CuteQGraphicsWidget', 'setStyle',
+//  written by hand on 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 #include <QtWidgets/qgraphicswidget.h>
+#include <QtWidgets/qstyle.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qfont.h>
 #include <QtGui/qpalette.h>
@@ -249,6 +253,12 @@ typedef void (*CuteQGraphicsWidgetCall62)(const void *, int, const QVariant *, i
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef const QVariant * (*CuteQGraphicsWidgetCall63)(const void *, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+//  By hand on 2026-12-24 (the ledger's P281); see cute_scene_index.cpp.
+QRectF cuteBounds(const QGraphicsItem *item, const QRectF &now,
+                  const QRectF &base);
+void cuteSceneChanged(const QGraphicsItem *item);
 #endif  // QT_CONFIG(graphicsview)
 class CuteQGraphicsWidget : public QGraphicsWidget {
 public:
@@ -730,7 +740,8 @@ public:
       int cuteHandled = 0;
       CuteQGraphicsWidgetCall5 cuteCall = reinterpret_cast<CuteQGraphicsWidgetCall5>(taken[5]);
       const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
+      if (cuteHandled && cuteGiven)
+        return cuteBounds(this, *cuteGiven, QGraphicsWidget::boundingRect());
     }
     return QGraphicsWidget::boundingRect();
   }
@@ -797,6 +808,7 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    if (change == ItemSceneHasChanged) cuteSceneChanged(this);
     if (taken[10]) {
       int cuteHandled = 0;
       CuteQGraphicsWidgetCall10 cuteCall = reinterpret_cast<CuteQGraphicsWidgetCall10>(taken[10]);
@@ -1669,12 +1681,22 @@ QStyle *ritual_ZNK15QGraphicsWidget5styleEv(const QGraphicsWidget *self) {
   return self->style();
 }
 
+//  By hand on 2026-12-24 (the ledger's P280): Qt keeps the bare address of
+//  the style, and a layout went on reading it once it was gone. As the style
+//  goes, the widget has that of its scene again.
+
 //  void QGraphicsWidget::setStyle(QStyle *style)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN15QGraphicsWidget8setStyleEP6QStyle(
     QGraphicsWidget *self,
     QStyle *style) {
+  const bool isNew = self->style() != style;
   self->setStyle(style);
+  if (style && isNew)
+    QObject::connect(style, &QObject::destroyed, self, [self, style] {
+      if (self->style() == style)
+        self->setStyle(nullptr);
+    });
 }
 
 //  QFont QGraphicsWidget::font() const

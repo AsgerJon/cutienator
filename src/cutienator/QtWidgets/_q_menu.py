@@ -9,7 +9,8 @@ QMenu binding of the Qt C++
 #  2026-12-15, and 'menuInAction', 'exec', written by hand on 2026-12-16, and
 #  'addAction', written by hand on 2026-12-17, and 'exec', '_runLoop',
 #  written by hand on 2026-12-23, and '_beWindow', 'popup', 'exec', written
-#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-24, and 'setActiveAction', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -542,7 +543,20 @@ class QMenu(QWidget):
     act : Optional[QAction]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      It is none of the menu: Qt would note its address, and hear nothing of
+      its end, so that the next key ended the program. By hand on 2026-12-24
+      (the ledger's P280).
     """
+    if act is not None and not any(
+        each is act for each in QMenu.actions(self)):
+      infoSpec = """The action '%s' is not in this menu: 'addAction' puts it
+      there."""
+      raise ValueError(' '.join((infoSpec % act.text()).split()))
     #  void QMenu::setActiveAction(QAction *act)
     self.uglySide.call(
         'ritual_ZN5QMenu15setActiveActionEP7QAction', self._addressOf(act),

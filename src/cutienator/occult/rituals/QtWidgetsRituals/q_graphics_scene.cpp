@@ -1,7 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qgraphicsscene.h, Qt 6.12.0. Changes made here are lost, save
 //  the look at some properties ('cuteChecked'), written by hand on
-//  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  2026-12-23, and 'cuteTakesEffect', 'cuteTakeOut', 'cuteSetTree',
+//  'cuteTreeOf', 'cuteSetDepth', 'itemIndexMethod', 'setItemIndexMethod',
+//  'setBspTreeDepth', 'addItem', 'removeItem', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
@@ -781,6 +784,15 @@ public:
   }
 };
 
+#if QT_CONFIG(graphicsview)
+//  By hand on 2026-12-24 (the ledger's P281); see cute_scene_index.cpp.
+void cuteTakesEffect(const QGraphicsItem *item);
+void cuteTakeOut(QGraphicsScene *scene, QGraphicsItem *item);
+void cuteSetTree(QGraphicsScene *scene, QGraphicsScene::ItemIndexMethod how);
+QGraphicsScene::ItemIndexMethod cuteTreeOf(const QGraphicsScene *scene);
+void cuteSetDepth(QGraphicsScene *scene, int depth);
+#endif  // QT_CONFIG(graphicsview)
+
 //  const QMetaObject *QGraphicsScene::metaObject() const
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_ZNK14QGraphicsScene10metaObjectEv(
@@ -900,7 +912,7 @@ void ritual_ZN14QGraphicsScene6renderEP8QPainterRK6QRectFS4_N2Qt15AspectRatioMod
 extern "C" Q_DECL_EXPORT
 QGraphicsScene::ItemIndexMethod ritual_ZNK14QGraphicsScene15itemIndexMethodEv(
     const QGraphicsScene *self) {
-  return self->itemIndexMethod();
+  return cuteTreeOf(self);
 }
 
 //  void QGraphicsScene::setItemIndexMethod(ItemIndexMethod method)
@@ -908,7 +920,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QGraphicsScene18setItemIndexMethodENS_15ItemIndexMethodE(
     QGraphicsScene *self,
     QGraphicsScene::ItemIndexMethod method) {
-  self->setItemIndexMethod(method);
+  cuteSetTree(self, method);
 }
 
 //  int QGraphicsScene::bspTreeDepth() const
@@ -922,7 +934,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QGraphicsScene15setBspTreeDepthEi(
     QGraphicsScene *self,
     int depth) {
-  self->setBspTreeDepth(depth);
+  cuteSetDepth(self, depth);
 }
 
 //  QRectF QGraphicsScene::itemsBoundingRect() const
@@ -1127,6 +1139,7 @@ void ritual_ZN14QGraphicsScene7addItemEP13QGraphicsItem(
     QGraphicsScene *self,
     QGraphicsItem *item) {
   self->addItem(item);
+  cuteTakesEffect(item);
 }
 
 //  QGraphicsEllipseItem *QGraphicsScene::addEllipse(const QRectF &rect,
@@ -1267,7 +1280,7 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QGraphicsScene10removeItemEP13QGraphicsItem(
     QGraphicsScene *self,
     QGraphicsItem *item) {
-  self->removeItem(item);
+  cuteTakeOut(self, item);
 }
 
 //  QGraphicsItem *QGraphicsScene::focusItem() const

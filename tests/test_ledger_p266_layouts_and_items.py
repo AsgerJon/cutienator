@@ -58,15 +58,19 @@ class TestLayoutsAndItems(BaseTest):
     self.assertIs(other.layout(), new)
 
   def test_a_layout_of_no_widget(self) -> None:
-    """One inside of another, or on its own, takes any parent, as in Qt."""
+    """One inside of another, or on its own, takes another layout as its
+    parent, or none. A plain QObject it took until 2026-12-24 (the ledger's
+    P280): Qt reads that as a layout, and 'spacing()' ended the program."""
     outer, inner, alone = QVBoxLayout(), QHBoxLayout(), QHBoxLayout()
     outer.addLayout(inner)
     outer.removeItem(inner)
     inner.setParent(None)
     self.assertIsNone(inner.parent())
-    holder = QObject()
-    alone.setParent(holder)
-    self.assertIs(alone.parent(), holder)
+    with self.assertRaises(ValueError):
+      alone.setParent(QObject())
+    alone.setParent(outer)
+    self.assertIs(alone.parent(), outer)
+    self.assertIsInstance(alone.spacing(), int)
     alone.setParent(None)
     self.assertIsNone(alone.parent())
 

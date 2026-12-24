@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qboxplotseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qboxplotseries.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteSetHears', 'cuteSetIsOut', 'append', 'take', 'insert', written by
+//  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCharts/qchartglobal.h>
 #if QT_CONFIG(charts_boxplot_chart)
 #include <QtCharts/qboxplotseries.h>
@@ -12,6 +14,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <utility>
 
 //  A QBoxPlotSeries that Python can take functions over in. Every QBoxPlotSeries
 //  Python makes is one. Each function below asks the Python
@@ -313,14 +316,38 @@ private:
 };
 }  // namespace
 
+//  By hand on 2026-12-24 (the ledger's P280): a set is in its series from
+//  here on and goes with it. Qt gives some of them no parent, or leaves them
+//  that of before, which removed them under the feet of the series. One that
+//  a model mapper removed as it came is there no more.
+static void cuteSetHears(
+    QBoxPlotSeries *series,
+    const QPointer<QBoxSet> &set) {
+  if (!set)
+    return;
+  if (set->parent() != series)
+    set->setParent(series);
+  new CuteSetGoing(set, series);
+}
+
+//  One that is taken out of it belongs to nobody.
+static bool cuteSetIsOut(
+    const QBoxPlotSeries *series,
+    bool isOut, QObject *set) {
+  if (isOut && set && set->parent() == series)
+    set->setParent(nullptr);
+  return isOut;
+}
+
 //  bool QBoxPlotSeries::append(QBoxSet *box)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN14QBoxPlotSeries6appendEP7QBoxSet(
     QBoxPlotSeries *self,
     QBoxSet *box) {
+  const QPointer<QBoxSet> held(box);
   const bool isIn = self->append(box);
   if (isIn)
-    new CuteSetGoing(box, self);
+    cuteSetHears(self, held);
   return isIn;
 }
 
@@ -337,7 +364,7 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN14QBoxPlotSeries4takeEP7QBoxSet(
     QBoxPlotSeries *self,
     QBoxSet *box) {
-  return self->take(box);
+  return cuteSetIsOut(self, self->take(box), box);
 }
 
 //  bool QBoxPlotSeries::append(const QList<QBoxSet *> &boxes)
@@ -345,10 +372,13 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN14QBoxPlotSeries6appendERK5QListIP7QBoxSetE(
     QBoxPlotSeries *self,
     const QList<QBoxSet *> *boxes) {
+  QList<QPointer<QBoxSet>> held;
+  for (QBoxSet *each : *boxes)
+    held.append(each);
   const bool isIn = self->append(*boxes);
   if (isIn)
-    for (QBoxSet *each : *boxes)
-      new CuteSetGoing(each, self);
+    for (const auto &each : std::as_const(held))
+      cuteSetHears(self, each);
   return isIn;
 }
 
@@ -358,9 +388,10 @@ bool ritual_ZN14QBoxPlotSeries6insertEiP7QBoxSet(
     QBoxPlotSeries *self,
     int index,
     QBoxSet *box) {
+  const QPointer<QBoxSet> held(box);
   const bool isIn = self->insert(index, box);
   if (isIn)
-    new CuteSetGoing(box, self);
+    cuteSetHears(self, held);
   return isIn;
 }
 

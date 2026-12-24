@@ -4,7 +4,9 @@ Qt3DRender::QTechniqueFilter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qtechniquefilter.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qtechniquefilter.h, Qt 6.12.0. Changes made here are lost, save
+#  'addParameter', 'removeParameter', 'addMatch', 'removeMatch', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -296,6 +298,7 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
         'ritual_ZN10Qt3DRender16QTechniqueFilter8addMatchEPNS_10QFilterKeyE',
         self._addressOf(filterKey),
     )
+    self._holdPart(filterKey)
 
   @overload(WAIT['Qt3DRender.QFilterKey'])
   @overload(NoneType)
@@ -320,6 +323,7 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
         'KeyE',
         self._addressOf(filterKey),
     )
+    self._letPart(filterKey)
 
   @overload(WAIT['Qt3DRender.QParameter'])
   def addParameter(self, p: Qt3DRender.QParameter) -> None:
@@ -342,6 +346,7 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
         'eterE',
         self._addressOf(p),
     )
+    self._holdPart(p)
 
   @overload(WAIT['Qt3DRender.QParameter'])
   @overload(NoneType)
@@ -366,3 +371,4 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
         'rameterE',
         self._addressOf(p),
     )
+    self._letPart(p)

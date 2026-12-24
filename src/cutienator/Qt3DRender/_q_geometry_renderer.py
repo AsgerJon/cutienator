@@ -4,7 +4,9 @@ Qt3DRender::QGeometryRenderer binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qgeometryrenderer.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qgeometryrenderer.h, Qt 6.12.0. Changes made here are lost,
+#  save 'setGeometry', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -598,6 +600,7 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    had = QGeometryRenderer.geometry(self)
     #  void Qt3DRender::QGeometryRenderer::setGeometry(Qt3DCore::QGeometry
     #      *geometry)
     self.uglySide.call(
@@ -605,6 +608,7 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
         'QGeometryE',
         self._addressOf(geometry),
     )
+    self._holdOther(had, geometry)
 
   @overload(PrimitiveType)
   def setPrimitiveType(self, primitiveType: PrimitiveType) -> None:

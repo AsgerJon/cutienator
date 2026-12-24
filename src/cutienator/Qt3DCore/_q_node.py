@@ -7,8 +7,9 @@ Qt3DCore::QNode binding of the Qt C++
 #  Qt3DCore/qnode.h, Qt 6.12.0. Changes made here are lost, save 'setParent',
 #  written by hand on 2026-12-23, and '__checked_writes__', written by hand
 #  on 2026-12-23, and 'setParent', written by hand on 2026-12-24, and
-#  'setParent', '_startStanding', written by hand on 2026-12-24, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setParent', '_startStanding', '_refuseLeaving', '_holdPart', '_letPart',
+#  '_holdOther', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -284,6 +285,29 @@ class QNode(QObject):
         'ritual_ZN8Qt3DCore5QNode9setParentEPS0_', self._addressOf(parent),
     )
 
+  def _refuseLeaving(self, parent: Optional[QObject]) -> None:
+    """
+    Refuses 'QObject.setParent' of a node, which goes past what
+    'QNode.setParent' does: the scene went on drawing a node that was gone.
+    By hand on 2026-12-24 (the ledger's P280).
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      The parent it is to have.
+
+    Raises
+    ------
+
+    RuntimeError
+      Always: 'QNode.setParent' does not ask this.
+    """
+    infoSpec = """A node of Qt 3D gets its parent by its own 'setParent', not
+    by that of QObject: this %s stays where it is."""
+    info = infoSpec % type(self).__name__
+    raise RuntimeError(' '.join(info.split()))
+
   @overload(bool)
   def setEnabled(self, isEnabled: bool) -> None:
     """
@@ -338,6 +362,57 @@ class QNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _holdPart(self, part: Optional[QNode]) -> None:
+    """
+    This node names a part from here on, as a material its parameters: in a
+    scene it has it there. Written by hand on 2026-12-24 (the ledger's
+    P280); see 'cute_held_parts.cpp'.
+
+    Parameters
+    ----------
+
+    part : Optional[QNode]
+      The part, or None for none.
+    """
+    if part is not None:
+      Rituals.callFrom(
+          'Qt3DCore', 'ritual_cute_hold_part', self._addressAs('QNode'),
+          part._addressAs('QNode'))
+
+  def _letPart(self, part: Optional[QNode]) -> None:
+    """
+    This node names a part no more; see '_holdPart'. Written by hand on
+    2026-12-24 (the ledger's P280).
+
+    Parameters
+    ----------
+
+    part : Optional[QNode]
+      The part, or None for none.
+    """
+    if part is not None:
+      Rituals.callFrom(
+          'Qt3DCore', 'ritual_cute_let_part', self._addressAs('QNode'),
+          part._addressAs('QNode'))
+
+  def _holdOther(self, had: Optional[QNode], part: Optional[QNode]) -> None:
+    """
+    This node names one part in the place of another one; see '_holdPart'.
+    Written by hand on 2026-12-24 (the ledger's P280).
+
+    Parameters
+    ----------
+
+    had : Optional[QNode]
+      The part it named, or None for none.
+
+    part : Optional[QNode]
+      The part it names now, or None for none.
+    """
+    if had is not part:
+      self._letPart(had)
+    self._holdPart(part)
 
   def _startStanding(self) -> None:
     """

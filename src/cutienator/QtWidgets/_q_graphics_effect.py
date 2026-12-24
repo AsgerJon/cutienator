@@ -6,7 +6,8 @@ QGraphicsEffect binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qgraphicseffect.h, Qt 6.12.0. Changes made here are lost, save
 #  'source', 'sourcePixmap', '_checkDrawing', written by hand on 2026-12-15,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and '_refuseCircle', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -487,6 +488,25 @@ class QGraphicsEffect(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _refuseCircle(self, parent: Optional[QObject]) -> None:
+    """
+    Looks at 'QObject._refuseCircle', and that the parent is not the source
+    of this very effect, which goes with it. By hand on 2026-12-24 (the
+    ledger's P280).
+
+    Raises
+    ------
+
+    ValueError
+      It is.
+    """
+    super()._refuseCircle(parent)
+    if parent is not None and parent is QGraphicsEffect.source(self):
+      infoSpec = """The source of this %s goes with it, and is no parent for
+      it."""
+      info = infoSpec % type(self).__name__
+      raise ValueError(' '.join(info.split()))
 
   @staticmethod
   def _checkDrawing(source: Optional[int], system: CuteNum) -> None:

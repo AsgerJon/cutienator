@@ -2,7 +2,8 @@
 //  QtSvgWidgets/qgraphicssvgitem.h, Qt 6.12.0. Changes made here are lost,
 //  save what 'setSharedRenderer' does after Qt's own, written by hand on
 //  2026-12-23, and 'setSharedRenderer', written by hand on 2026-12-24, and
-//  kept by hand; see bin/dev_tooling/by_hand.txt.
+//  'itemChange' of the Cute++ class, written by hand on 2026-12-24, and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtSvgWidgets/qtsvgwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
@@ -15,6 +16,7 @@
 #include <QtGui/qpainterpath.h>
 #include <QtCore/qpoint.h>
 #include <QtCore/qvariant.h>
+#include <QtWidgets/qgraphicsscene.h>
 #include <cstring>
 #include <QtSvg/qsvgrenderer.h>
 
@@ -949,6 +951,11 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    //  By hand on 2026-12-24 (the ledger's P281): with a rectangle the
+    //  program wrote the scene does without its tree; see
+    //  cute_scene_index.cpp of QtWidgets.
+    if (change == ItemSceneHasChanged && scene() && taken[0])
+      scene()->setItemIndexMethod(QGraphicsScene::NoIndex);
     if (taken[38]) {
       int cuteHandled = 0;
       CuteQGraphicsSvgItemCall38 cuteCall = reinterpret_cast<CuteQGraphicsSvgItemCall38>(taken[38]);

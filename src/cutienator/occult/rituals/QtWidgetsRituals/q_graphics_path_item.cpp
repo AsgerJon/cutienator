@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteBounds', 'cuteSceneChanged', 'CuteQGraphicsPathItem', written by
+//  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
@@ -129,6 +131,12 @@ typedef const QVariant * (*CuteQGraphicsPathItemCall34)(const void *, int, const
 #endif  // QT_CONFIG(graphicsview)
 //  By hand on 2026-12-23 (the ledger's P223); see cute_ends.cpp.
 void cuteEndOfQtWidgets(const void *object);
+#if QT_CONFIG(graphicsview)
+//  By hand on 2026-12-24 (the ledger's P281); see cute_scene_index.cpp.
+QRectF cuteBounds(const QGraphicsItem *item, const QRectF &now,
+                  const QRectF &base);
+void cuteSceneChanged(const QGraphicsItem *item);
+#endif  // QT_CONFIG(graphicsview)
 class CuteQGraphicsPathItem : public QGraphicsPathItem {
 public:
   using QGraphicsPathItem::QGraphicsPathItem;
@@ -357,7 +365,9 @@ public:
       int cuteHandled = 0;
       CuteQGraphicsPathItemCall0 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall0>(taken[0]);
       const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
+      if (cuteHandled && cuteGiven)
+        return cuteBounds(
+            this, *cuteGiven, QGraphicsPathItem::boundingRect());
     }
     return QGraphicsPathItem::boundingRect();
   }
@@ -818,6 +828,7 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    if (change == ItemSceneHasChanged) cuteSceneChanged(this);
     if (taken[34]) {
       int cuteHandled = 0;
       CuteQGraphicsPathItemCall34 cuteCall = reinterpret_cast<CuteQGraphicsPathItemCall34>(taken[34]);

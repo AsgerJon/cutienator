@@ -12,7 +12,8 @@ QLayout binding of the Qt C++
 #  hand on 2026-12-23, and 'setParent', written by hand on 2026-12-24, and
 #  'setMenuBar', '_refuseRoom', 'addWidget', 'replaceWidget',
 #  'addChildWidget', written by hand on 2026-12-24, and '_neededBy', written
-#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-24, and 'setParent', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -471,6 +472,11 @@ class QLayout(QObject, QLayoutItem):
     RuntimeError
       The layout is that of a widget. Qt takes it off by no public function:
       the widget went on asking it, and ended the program as it was resized.
+
+    ValueError
+      The parent is neither a widget nor a layout. Qt takes whatever a layout
+      has for one of these, and 'spacing()' of one with another ended the
+      program (2026-12-24, the ledger's P280).
     """
     from . import QWidget
     holder = QObject.parent(self)
@@ -481,6 +487,12 @@ class QLayout(QObject, QLayoutItem):
       'deleteLater', and the widget can have a new one."""
       info = infoSpec % (type(self).__name__, type(holder).__name__)
       raise RuntimeError(' '.join(info.split()))
+    if parent is not None and not isinstance(parent, (QWidget, QLayout)):
+      infoSpec = """A %s has a widget or a layout as its parent, not a %s: Qt
+      reads any other one as if it were a layout. To keep a layout, keep a
+      reference to it."""
+      info = infoSpec % (type(self).__name__, type(parent).__name__)
+      raise ValueError(' '.join(info.split()))
     QObject.setParent(self, parent)
 
   def parentWidget(self) -> Optional[QWidget]:

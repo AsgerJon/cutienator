@@ -4,7 +4,9 @@ Qt3DCore::QAttribute binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qattribute.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qattribute.h, Qt 6.12.0. Changes made here are lost, save
+#  'buffer', 'setBuffer', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -419,6 +421,10 @@ class QAttribute(Qt3DCore.QNode):
     """
     #  QBuffer *Qt3DCore::QAttribute::buffer() const
     address = self.uglySide.call('ritual_ZNK8Qt3DCore10QAttribute6bufferEv')
+    #  By hand on 2026-12-24 (the ledger's P280): one with none has one that
+    #  nobody is told of; see 'cute_held_parts.cpp'.
+    address = Rituals.callFrom(
+        'Qt3DCore', 'ritual_cute_buffer_told', address)
     return Qt3DCore.QBuffer._cuteAt(address)
 
   def name(self) -> str:
@@ -549,6 +555,9 @@ class QAttribute(Qt3DCore.QNode):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+    #  By hand on 2026-12-24 (the ledger's P280): it holds its buffer from
+    #  here on, as in a scene Qt reads it without a look.
+    self.uglySide.call('ritual_cute_attribute_always')
     #  void Qt3DCore::QAttribute::setBuffer(QBuffer *buffer)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore10QAttribute9setBufferEPNS_7QBufferE',

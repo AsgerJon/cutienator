@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qlegend.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qlegend.h, Qt 6.12.0. Changes made here are lost, save
+//  'itemChange' of the Cute++ class, written by hand on 2026-12-24, and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtCharts/qlegend.h>
 #include <QtCore/qstring.h>
@@ -15,6 +17,7 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
+#include <QtWidgets/qgraphicsscene.h>
 #include <cstring>
 
 //  Only a class built on QLegend may call these functions of it.
@@ -794,6 +797,11 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    //  By hand on 2026-12-24 (the ledger's P281): with a rectangle the
+    //  program wrote the scene does without its tree; see
+    //  cute_scene_index.cpp of QtWidgets.
+    if (change == ItemSceneHasChanged && scene() && taken[7])
+      scene()->setItemIndexMethod(QGraphicsScene::NoIndex);
     if (taken[12]) {
       int cuteHandled = 0;
       CuteQLegendCall12 cuteCall = reinterpret_cast<CuteQLegendCall12>(taken[12]);

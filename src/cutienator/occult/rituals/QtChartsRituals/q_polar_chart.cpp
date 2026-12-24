@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCharts/qpolarchart.h, Qt 6.12.0. Edited by hand on 2026-12-23 (the
 //  ledger's P247): ritual_cute_polar_labels, at the end. Kept as it is when
-//  the generator runs again.
+//  the generator runs again. Edited by hand on 2026-12-24 (the ledger's
+//  P280): 'cuteChartGoes', 'CuteQPolarChart'.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtCharts/qpolarchart.h>
 #include <QtCore/qstring.h>
@@ -18,6 +19,7 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
+#include <QtWidgets/qgraphicsscene.h>
 #include <cstring>
 #include <memory>
 
@@ -218,9 +220,13 @@ typedef void (*CuteQPolarChartCall62)(const void *, int, const QVariant *, int *
 #if QT_CONFIG(graphicsview)
 typedef const QVariant * (*CuteQPolarChartCall63)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
+//  By hand on 2026-12-24 (the ledger's P280); see q_chart_view.cpp.
+void cuteChartGoes(QChart *chart);
+void cuteUnindex(const QChart *chart);
 class CuteQPolarChart : public QPolarChart {
 public:
   using QPolarChart::QPolarChart;
+  ~CuteQPolarChart() override { cuteChartGoes(this); }
   void *taken[64] = {};
 
   bool take(const char *key, void *call) {
@@ -765,6 +771,12 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    if (change == ItemSceneHasChanged) cuteUnindex(this);
+    //  By hand on 2026-12-24 (the ledger's P281): with a rectangle the
+    //  program wrote the scene does without its tree; see
+    //  cute_scene_index.cpp of QtWidgets.
+    if (change == ItemSceneHasChanged && scene() && taken[5])
+      scene()->setItemIndexMethod(QGraphicsScene::NoIndex);
     if (taken[10]) {
       int cuteHandled = 0;
       CuteQPolarChartCall10 cuteCall = reinterpret_cast<CuteQPolarChartCall10>(taken[10]);

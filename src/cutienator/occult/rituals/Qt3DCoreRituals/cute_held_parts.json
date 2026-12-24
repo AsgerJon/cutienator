@@ -1,0 +1,14 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: whoever names a part in a scene of Qt 3D",
+    "has it in that scene. See cute_held_parts.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_hold_part": ["nothing", "address", "address"],
+    "ritual_cute_let_part": ["nothing", "address", "address"],
+    "ritual_cute_attribute_always": ["nothing", "address"],
+    "ritual_cute_buffer_told": ["address", "address"],
+    "ritual_cute_view_always": ["nothing", "address"],
+    "ritual_cute_geometry_told": ["address", "address"]
+  }
+}

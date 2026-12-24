@@ -1,10 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/qqmlnetworkaccessmanagerfactory.h, Qt 6.12.0. Changes made here are
-//  lost.
+//  lost, save 'CuteQQmlNetworkAccessManagerFactory', written by hand on
+//  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtQml/qtqmlglobal.h>
 #if QT_CONFIG(qml_network)
 #include <QtQml/QtQml>
 #include <QtQml/qqmlnetworkaccessmanagerfactory.h>
+#include <QtNetwork/qnetworkaccessmanager.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
 
@@ -37,9 +39,12 @@ public:
       int cuteHandled = 0;
       CuteQQmlNetworkAccessManagerFactoryCall0 cuteCall = reinterpret_cast<CuteQQmlNetworkAccessManagerFactoryCall0>(taken[0]);
       void * cuteGiven = cuteCall(this, parent, &cuteHandled);
-      if (cuteHandled) return static_cast<QNetworkAccessManager *>(cuteGiven);
+      if (cuteHandled && cuteGiven)
+        return static_cast<QNetworkAccessManager *>(cuteGiven);
     }
-    return nullptr;
+    //  By hand on 2026-12-24 (the ledger's P280): Qt calls what it is given
+    //  without a look, also where the function of the program raised.
+    return new QNetworkAccessManager(parent);
   }
 #endif  // QT_CONFIG(qml_network)
 };

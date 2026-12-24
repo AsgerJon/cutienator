@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qpieseries.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qpieseries.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteSliceHears', 'append', 'QPieSeries', 'insert', 'take', written by
+//  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtCharts/qchartglobal.h>
 #include <QtCore/qcoreevent.h>
 #include <QtCore/qpointer.h>
@@ -10,6 +12,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <utility>
 
 //  A QPieSeries that Python can take functions over in. Every QPieSeries
 //  Python makes is one. Each function below asks the Python
@@ -318,7 +321,8 @@ private:
 };
 }  // namespace
 
-static void cuteSliceHears(QPieSeries *series, QPieSlice *slice) {
+static void cuteSliceHears(QPieSeries *series,
+                           const QPointer<QPieSlice> &slice) {
   if (slice && slice->series() == series)
     new CuteSliceGoing(slice, series);
 }
@@ -328,9 +332,10 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QPieSeries6appendEP9QPieSlice(
     QPieSeries *self,
     QPieSlice *slice) {
+  const QPointer<QPieSlice> held(slice);
   const bool isIn = self->append(slice);
   if (isIn)
-    cuteSliceHears(self, slice);
+    cuteSliceHears(self, held);
   return isIn;
 }
 
@@ -339,10 +344,13 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QPieSeries6appendERK5QListIP9QPieSliceE(
     QPieSeries *self,
     const QList<QPieSlice *> *slices) {
+  QList<QPointer<QPieSlice>> held;
+  for (QPieSlice *each : *slices)
+    held.append(each);
   const bool isIn = self->append(*slices);
   if (isIn)
-    for (QPieSlice *slice : *slices)
-      cuteSliceHears(self, slice);
+    for (const auto &each : std::as_const(held))
+      cuteSliceHears(self, each);
   return isIn;
 }
 
@@ -351,8 +359,9 @@ extern "C" Q_DECL_EXPORT
 QPieSeries *ritual_ZN10QPieSerieslsEP9QPieSlice(
     QPieSeries *self,
     QPieSlice *slice) {
+  const QPointer<QPieSlice> held(slice);
   self->operator<<(slice);
-  cuteSliceHears(self, slice);
+  cuteSliceHears(self, held);
   return self;
 }
 
@@ -373,9 +382,10 @@ bool ritual_ZN10QPieSeries6insertEiP9QPieSlice(
     QPieSeries *self,
     int index,
     QPieSlice *slice) {
+  const QPointer<QPieSlice> held(slice);
   const bool isIn = self->insert(index, slice);
   if (isIn)
-    cuteSliceHears(self, slice);
+    cuteSliceHears(self, held);
   return isIn;
 }
 
@@ -392,7 +402,12 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QPieSeries4takeEP9QPieSlice(
     QPieSeries *self,
     QPieSlice *slice) {
-  return self->take(slice);
+  //  By hand on 2026-12-24 (the ledger's P280): Qt leaves it the series as
+  //  its parent, with which it went.
+  const bool isOut = self->take(slice);
+  if (isOut && slice->parent() == self)
+    slice->setParent(nullptr);
+  return isOut;
 }
 
 //  void QPieSeries::clear()

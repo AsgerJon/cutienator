@@ -40,9 +40,20 @@ static void cuteEndInIndexes(const void *object) {
     reinterpret_cast<CuteEndCall>(call)(object);
 }
 
+#if QT_CONFIG(graphicsview)
+//  By hand on 2026-12-24 (the ledger's P281 and P280); see
+//  cute_scene_index.cpp and cute_layout_parents.cpp.
+void cuteForgetBounds(const void *item);
+void cuteLayoutItemGoes(const void *object);
+#endif  // QT_CONFIG(graphicsview)
+
 //  Tells Python that an object goes.
 void cuteEndOfQtWidgets(const void *object) {
   cuteEndInIndexes(object);
+#if QT_CONFIG(graphicsview)
+  cuteForgetBounds(object);
+  cuteLayoutItemGoes(object);
+#endif  // QT_CONFIG(graphicsview)
   if (void *call = cuteEndCall.load())
     reinterpret_cast<CuteEndCall>(call)(object);
 }

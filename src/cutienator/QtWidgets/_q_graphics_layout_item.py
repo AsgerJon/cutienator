@@ -10,7 +10,8 @@ QGraphicsLayoutItem binding of the Qt C++
 #  '_findHolderAt', written by hand on 2026-12-23, and 'setParentLayoutItem',
 #  '_checkParentItem', written by hand on 2026-12-23, and '_refuseCount',
 #  'effectiveSizeHint', '_cuteSizeHint', written by hand on 2026-12-23, and
-#  '_refuseCount', written by hand on 2026-12-23, and kept by hand; see
+#  '_refuseCount', written by hand on 2026-12-23, and 'setGraphicsItem',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -127,6 +128,8 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsLayoutItem'
+  #  The item of a scene it is drawn by; see 'setGraphicsItem'.
+  __drawn_by__ = None
 
   #  A C++ QGraphicsLayoutItem Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -1012,15 +1015,31 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     ----------
 
     item : Optional[QGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      Passed on as the address of its C++ object, which stays the program's
+      own, or that of its scene: this one holds the cute object. None is
+      passed on as no object.
+
+    Raises
+    ------
+
+    ValueError
+      This is a QGraphicsWidget, and the item is another one: Qt takes it
+      that a widget is drawn by itself. By hand on 2026-12-24 (the ledger's
+      P280).
     """
+    from . import QGraphicsWidget
+    if isinstance(self, QGraphicsWidget) and item is not self:
+      infoSpec = """A %s is its own item of the scene, and is drawn by no
+      other one."""
+      info = infoSpec % type(self).__name__
+      raise ValueError(' '.join(info.split()))
     #  void QGraphicsLayoutItem::setGraphicsItem(QGraphicsItem *item)
     self._callAs(
         'QGraphicsLayoutItem',
         'ritual_ZN19QGraphicsLayoutItem15setGraphicsItemEP13QGraphicsItem',
-        self._addressOf(item, 'QGraphicsItem'),
+        self._lentAddressOf(item, 'QGraphicsItem'),
     )
+    self.__drawn_by__ = None if item is self else item
 
   @overload(bool)
   def setOwnedByLayout(self, ownedByLayout: bool) -> None:

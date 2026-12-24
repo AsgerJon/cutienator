@@ -4,7 +4,9 @@ QAbstract3DSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGraphs/qabstract3dseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtGraphs/qabstract3dseries.h, Qt 6.12.0. Changes made here are lost, save
+#  '__stays_in__', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -197,6 +199,12 @@ class QAbstract3DSeries(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstract3DSeries'
+  #  What goes on reading one, and takes it along; see
+  #  'QObject._refuseLeaving'.
+  __stays_in__ = {
+      'QQuickGraphsItem': (
+          " 'removeSeries' of that one gives it back."),
+  }
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtGraphs'
   #  The signals Qt declares in QAbstract3DSeries, by name; 'MetaCute' makes
