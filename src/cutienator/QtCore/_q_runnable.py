@@ -6,7 +6,8 @@ QRunnable binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qrunnable.h, Qt 6.12.0. Changes made here are lost, save 'create',
 #  written by hand on 2026-12-06, and 'create', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'create', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -68,7 +69,8 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
     ritual written by hand: any callable of Python that can be called with
     nothing is taken, as 'QRunnable.create(function)'. Python holds the
     function as long as Qt keeps the runnable, and what it raises in the
-    thread running it is raised where Python next comes back from Qt.
+    thread running it is raised by 'waitForDone' of the pool, or else out of
+    'app.exec()'; see 'RaisedElsewhere'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,8 +228,9 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
     function exactly as long: it is let go when Qt removes the runnable,
     as a QThreadPool does after running it ('autoDelete' is True, as Qt
     makes it). The function is called in the thread that runs the
-    runnable. What it raises is kept by 'Rituals.keepException' and
-    raised where Python next comes back from Qt, as from 'waitForDone'.
+    runnable. What it raises is raised by whoever waits for the pool, as by
+    'waitForDone', and else in the thread of the application, out of
+    'app.exec()'; see 'RaisedElsewhere' (2026-12-24, the ledger's P278).
 
     Qt's own words: https://doc.qt.io/qt-6/qrunnable.html#create
 

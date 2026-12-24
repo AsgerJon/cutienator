@@ -19,6 +19,7 @@ from ._app_guard import AppGuard
 from ._ritual_places import RitualPlaces
 from ._half_address import HalfAddress
 from ._end_mark import EndMark
+from ._raised_elsewhere import RaisedElsewhere
 from ._rituals import Rituals
 from ._ugly import Ugly
 from ._gl_ugly import GlUgly
@@ -44,6 +45,7 @@ __all__ = (
     'RitualPlaces',
     'HalfAddress',
     'EndMark',
+    'RaisedElsewhere',
     'Rituals',
     'Ugly',
     'GlUgly',

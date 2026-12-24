@@ -7,7 +7,8 @@ QAudioSink binding of the Qt C++
 #  QtMultimedia/qaudiosink.h, Qt 6.12.0. Changes made here are lost, save
 #  '_dropStart', '_fillSamples', '_getStartHold', 'start', written by hand on
 #  2026-12-06 (the last again on 2026-12-15), and 'start', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and 'start', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -97,7 +98,7 @@ class QAudioSink(QObject):
     format of the sink names. Qt calls it on its audio thread with a
     'memoryview' of the samples to write, good for the call alone. Python
     holds the function as long as Qt holds its functor, and what it raises
-    is kept and raised where Python next comes back from Qt.
+    is raised in the thread of the application; see 'RaisedElsewhere'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,10 +586,10 @@ class QAudioSink(QObject):
     memory for the call alone: it is released when the function gives,
     and what the function builds on it must go with the call.
 
-    What the function raises is kept by 'Rituals.keepException' and
-    raised where Python next comes back from Qt; the samples it was to
-    write are silence then, and while it is still to be raised the
-    function is not called and silence is written. Python holds the
+    What the function raises is kept by 'Rituals.keepException' and raised
+    in the thread of the application, out of 'app.exec()', see
+    'RaisedElsewhere'; the samples it was to write are silence then, and
+    Qt calls it again for the next ones. Python holds the
     function as long as Qt holds its functor: until 'stop', 'reset', the
     next start, or the end of the sink; and no longer than this call
     where Qt does not start.

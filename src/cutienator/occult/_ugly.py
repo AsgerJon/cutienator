@@ -465,6 +465,8 @@ class Ugly:
   __cpp_address__ = None  # type: Optional[int]
   __cute_side__ = None  # type: Optional[weakref.ref]
   __delete_ritual__ = None  # type: Optional[str]
+  #  The one it had as 'handOver' ran; see 'giveBack'.
+  __handed_ritual__ = None  # type: Optional[str]
   #  The part of Qt of the cute side; see 'setPartName'.
   __part_name__ = None  # type: Optional[str]
   #  Lets go of the hold this Ugly has on the removal of its C++ object
@@ -1955,6 +1957,7 @@ class Ugly:
     self._refuseEmptied()
     free = not self.isKept() or self.__kept_for__ is not None
     if not self.isWatched():
+      self.__handed_ritual__ = self.__delete_ritual__
       self.disown()
       Ugly.__handed_loose__[address] = (
           threading.get_ident(), weakref.ref(self))
@@ -1986,6 +1989,31 @@ class Ugly:
           loose.pop(address, None)
       Ugly.__loose_room__ = max(256, 2 * len(loose))
     return out
+
+  @staticmethod
+  def giveBack(taken: List[Any]) -> None:
+    """
+    The call that handed these over was refused before Qt saw them, see
+    'Rituals.wasRefused': each is what it was before 'handOver'. Until
+    2026-12-24 one that is no QObject was owned by nobody from then on, and
+    a QObject was kept until Qt removed it. Written by hand on that day (the
+    ledger's P278).
+
+    Parameters
+    ----------
+
+    taken : List[Any]
+      The Uglies 'takeHanded' and 'takeLoose' gave for the call.
+    """
+    for ugly in taken:
+      if ugly.isGone() or ugly.isEmptied():
+        continue
+      if ugly.isWatched():
+        ugly.keepFor()
+        continue
+      ritual, ugly.__handed_ritual__ = ugly.__handed_ritual__, None
+      if ritual is not None:
+        ugly.takeBack(ritual)
 
   def _holdHanded(self, taken: List[Any]) -> None:
     """
@@ -2563,15 +2591,61 @@ class Ugly:
       Ugly.__placing_rituals__[ritualName] = isPlacing
     if isPlacing:
       self._refuseCircle(args, taken or [], ritualName)
-    out = Rituals.callFrom(
-        self.__part_name__, ritualName, self.getAddress(), *args)
+    try:
+      address = self.getAddress()
+    except RuntimeError:
+      Ugly.giveBack([*(taken or ()), *(loose or ())])
+      raise
+    try:
+      out = Rituals.callFrom(
+          self.__part_name__, ritualName, address, *args)
+    except BaseException as exception:
+      if taken or loose:
+        #  Else it ran, and a function of the program Qt called has raised.
+        if Rituals.wasRefused(exception):
+          Ugly.giveBack([*(taken or ()), *(loose or ())])
+        elif isinstance(exception, Exception):
+          self._settleCall(ritualName, args, isPlacing, taken, loose)
+      raise
+    self._settleCall(ritualName, args, isPlacing, taken, loose)
+    return out
+
+  def _settleCall(
+      self,
+      ritualName: str,
+      args: Tuple[Any, ...],
+      isPlacing: bool,
+      taken: Optional[List[Any]],
+      loose: Optional[List[Any]],
+  ) -> None:
+    """
+    Qt has run a ritual on the C++ object: settles who holds what it was
+    handed; see '_settleHanded', '_holdHanded' and '_hearInLayout'.
+
+    Parameters
+    ----------
+
+    ritualName : str
+      The ritual that ran.
+
+    args : Tuple[Any, ...]
+      What it was handed after the address of this one.
+
+    isPlacing : bool
+      Whether it puts one object into another.
+
+    taken : Optional[List[Any]]
+      The Uglies of the QObjects handed over; see 'takeHanded'.
+
+    loose : Optional[List[Any]]
+      Those of the objects that are none; see 'takeLoose'.
+    """
     if isPlacing and self.__part_name__ == 'QtWidgets':
       self._hearInLayout(args)
     if taken or ritualName in Ugly.__replacing_rituals__:
       self._settleHanded(ritualName, args, taken or [])
     if loose:
       self._holdHanded(loose)
-    return out
 
 
 #  A ritual called as Python's collector calls back leaves an exception

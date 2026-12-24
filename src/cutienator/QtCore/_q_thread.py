@@ -13,7 +13,8 @@ QThread binding of the Qt C++
 #  'exec' with '_refuseOtherThread', which refuses them outside the thread of
 #  the QThread, written by hand on 2026-12-13, and '__of_create__',
 #  '_neededBy', '_watchRunning', 'create', written by hand on 2026-12-24, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'create', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import atexit
@@ -110,7 +111,8 @@ class QThread(QObject):
     taken, and the arguments after it are Python's '*args', as
     'QThread.create(function, 1, "two")'. Python holds the function and the
     arguments as long as Qt keeps the thread, and what the function raises
-    in that thread is raised where Python next comes back from Qt.
+    in that thread is raised by 'wait', or else out of 'app.exec()'; see
+    'RaisedElsewhere'.
   """
 
   #  The enums Qt writes inside QThread, each a class in here as in C++, and
@@ -1067,10 +1069,11 @@ class QThread(QObject):
     and its arguments exactly as long: Qt lets go of the functor when the
     function has returned in the thread, and for a thread never started
     when it removes the thread, as after 'deleteLater'. The function is
-    called in the new thread, after 'start'. What it raises is kept by
-    'Rituals.keepException' and raised where Python next comes back from
-    Qt, as from 'wait'. The thread is not started here, and it is the
-    caller's, as in C++: Python never removes it.
+    called in the new thread, after 'start'. What it raises is raised by
+    whoever waits for the thread, as by 'wait', and else in the thread of the
+    application, out of 'app.exec()'; see 'RaisedElsewhere' (2026-12-24, the
+    ledger's P278). The thread is not started here, and it is the caller's,
+    as in C++: Python never removes it.
 
     A thread made here is started once. Started again after it has
     finished, Qt's thread finds no function left, and C++ ends the

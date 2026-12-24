@@ -1301,6 +1301,41 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P278. Mended 2026-12-24, by hand: the open ends of P262 and P264, what is
+  lost by an exception, and by a call that is refused. In 11 of 15 ways tried
+  something was lost, or raised in the wrong place.
+  - While an exception the program catches is on its way out of Qt, what else
+    a turn of the loop begins with waits now as timers and queued signals do
+    (P262): a key, a click, a shortcut, and the wish of the user to close a
+    window, which closed without 'closeEvent' being asked. They come one by
+    one and in their order. A window that is behind a modal dialog by then is
+    told nothing, as Qt has it.
+  - So does what a file or a socket has to say: the output and the end of a
+    QProcess, and 'readyRead' of a socket, were heard by nobody, and a program
+    waited for them for ever. A window that comes to the screen in that moment
+    stayed empty, and is painted once more.
+  - An exception raised in a thread Qt runs itself, as that of
+    'QThread.create', a task of a QThreadPool or a worker's slot, came out of
+    whichever thread came back from Qt first. Now the one that waits for that
+    very thread raises it, by 'wait', 'waitForDone' or 'waitForFinished', and
+    else the thread of the application, out of 'app.exec()'. Only for a thread
+    Qt made for itself does the call the application is in raise it, as
+    'window.grabWindow()' ('RaisedElsewhere', a new class).
+  - Until somebody had raised it no function of the program was called in any
+    thread: a worker that had nothing to do with it heard 5 of 50 signals. Now
+    none is passed over, and no slot is cut short in the midst of its work.
+  - Each of several threads that raise at once is told: before, all but the
+    first were lost.
+  - A call that is refused before Qt is reached, as 'insertTopLevelItem' with
+    a number that does not fit, gives back what it was handed: an item was
+    owned by nobody from then on, and a QObject kept for good. One whose slot
+    raised after Qt had run it settles who holds what, as any other does.
+  - Counted in three runs under load: all 5,161 exceptions that threads raised
+    came out, each once, and all 42,804 signals sent meanwhile were heard.
+  - Open: an object handed over in a call whose next argument is refused, as
+    one that Qt has removed, is owned by nobody still: nothing tells there
+    whether Qt was reached. It costs its memory. A click that waited comes in
+    'processEvents(ExcludeUserInputEvents)' too.
 - P277. Mended 2026-12-24, by hand: the open ends of P260, what a scene of Qt
   3D lacks and what draws takes for granted. 21 of 41 ways tried ended the
   program: 6 of 10 with a QArmature, 8 of 9 with joints, 7 of 22 with a
@@ -1620,9 +1655,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   removed the object and used its memory for something else, the next call to
   hand that over took the note for its own, and an unrelated cute object held
   the one it was called on. A note goes with the call it was made for now
-  ('Rituals.forgetLoose'). 46 of the 371 test files had left some, and 9 do
-  still: a call that is refused before it runs leaves its own until the next
-  one with that address.
+  ('Rituals.forgetLoose'). 46 of the 371 test files had left some, and 9 did
+  still, by a call that is refused before it runs: see P278.
 - P263. Found and mended 2026-12-24, by hand, by the walk of P261 over all 343
   classes of QtGui with a screen (22,218 calls, 16 of which ended the program
   or never came back): 'QActionGroup.addAction(None)' is refused;
@@ -1646,9 +1680,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     second function of the same 'signal.emit()' is not called.
   - One nobody catches comes out of 'app.exec()' as before; what waited is told
     by the next loop.
-  - Open: an exception raised in a thread of Qt's own, which whichever thread
-    comes back first raises: there it is as before. And a key or a click that
-    comes in that very moment is not told to a function of the program.
+  - An exception raised in a thread of Qt's own, and a key or a click that
+    comes in that very moment: see P278.
 - P261. Found and mended 2026-12-24, by hand: windows, items and functions of
   OpenGL on a screen that is there. Until that night all but the rendering
   classes had been tried where Qt cannot draw: gcheap has a screen in memory,

@@ -1,6 +1,6 @@
 //  Written by hand on 2026-12-23, whole, and kept by hand (the ledger's
-//  P239, P240 and P245), and on 2026-12-24 (P262): four things of QObjects
-//  and loops that Qt has no function for.
+//  P239, P240 and P245), and on 2026-12-24 (P262 and P278): four things of
+//  QObjects and loops that Qt has no function for.
 #include <QtCore/qabstracteventdispatcher.h>
 #include <QtCore/qcoreapplication.h>
 #include <QtCore/qeventloop.h>
@@ -11,6 +11,7 @@
 #include <QtCore/qpointer.h>
 #include <QtCore/qset.h>
 #include <QtCore/qthread.h>
+#include <QtCore/qthreadpool.h>
 #include <QtCore/private/qcoreapplication_p.h>
 #include <QtCore/private/qeventloop_p.h>
 #include <QtCore/private/qhooks_p.h>
@@ -101,6 +102,11 @@ bool cuteMayEnd(const QEventLoop *loop) {
 //  until it is out, and so do its timers; then they come, in their order.
 //  What belongs to the very event it was raised in is not among them: that is
 //  cut short, as any call in Python is.
+//
+//  P278. So does what else a turn begins with: a key, a click and the wish of
+//  the user to close a window, which come to a QWindow first; what a file or
+//  a socket has to say, as the end of a QProcess, which is told again where
+//  nobody read it; and a window that comes to the screen is painted again.
 struct CuteWaiting {
   struct Posted {
     QPointer<QObject> receiver;
@@ -111,6 +117,10 @@ struct CuteWaiting {
     QPointer<QObject> receiver;
     Qt::TimerId id;
   };
+  struct Input {
+    QPointer<QObject> receiver;
+    QEvent *event;
+  };
 
   //  The exception they wait for, and what looks at the loops meanwhile.
   const void *raised = nullptr;
@@ -119,6 +129,13 @@ struct CuteWaiting {
   int turns = 0;
   QList<Posted> posted;
   QList<Timer> timers;
+  //  What the user did, and whether the first of it is on its way.
+  QList<Input> inputs;
+  bool isTelling = false;
+  //  In how many loops one of them is being told, or -1.
+  qsizetype toldIn = -1;
+  //  The windows that came to the screen.
+  QList<QPointer<QObject>> shown;
 
   static QThreadData *here() {
     auto *thread = QObjectPrivate::get(QThread::currentThread());
@@ -169,6 +186,130 @@ struct CuteWaiting {
     timers.append({receiver, id});
   }
 
+  //  Whether an event is something the user did, as the window system tells a
+  //  window of it, or as Qt tells whom it means: by its shortcut, or by the
+  //  text an input method has made. Of what is dragged none: that is asked for
+  //  an answer, and what it carries is gone later.
+  static bool isInput(const QObject *receiver, const QEvent *event) {
+    switch (event->type()) {
+    case QEvent::Shortcut:
+    case QEvent::InputMethod:
+      return true;
+    case QEvent::MouseButtonPress:
+    case QEvent::MouseButtonRelease:
+    case QEvent::MouseButtonDblClick:
+    case QEvent::MouseMove:
+    case QEvent::Wheel:
+    case QEvent::KeyPress:
+    case QEvent::KeyRelease:
+    case QEvent::TouchBegin:
+    case QEvent::TouchUpdate:
+    case QEvent::TouchEnd:
+    case QEvent::TouchCancel:
+    case QEvent::TabletPress:
+    case QEvent::TabletMove:
+    case QEvent::TabletRelease:
+    case QEvent::NativeGesture:
+    case QEvent::ContextMenu:
+    case QEvent::Close:
+      return event->spontaneous() && receiver->isWindowType();
+    default:
+      return false;
+    }
+  }
+
+  //  Keeps something the user did, where it has to wait: for the exception, or
+  //  for what the user did before it. What Qt makes of the one that is told
+  //  just now, as a menu of a press, belongs to that one.
+  bool holds(QObject *receiver, QEvent *event) {
+    if ((!isOn && inputs.isEmpty()) || !isInput(receiver, event))
+      return false;
+    if (!isOn && toldIn == cuteLoopsHere().size())
+      return false;
+    QEvent *held = event->clone();
+    QCoreApplicationPrivate::setEventSpontaneous(held, event->spontaneous());
+    inputs.append({receiver, held});
+    //  The window stays until its own answer.
+    if (event->type() == QEvent::Close)
+      event->ignore();
+    if (!isOn)
+      tellNext();
+    return true;
+  }
+
+  //  Forgets what the user did to a window that another one, which is modal,
+  //  keeps waiting from now on: Qt would not have told it either.
+  void forget(const QObject *window) {
+    for (qsizetype index = inputs.size() - 1; index >= 0; --index) {
+      if (inputs.at(index).receiver == window)
+        delete inputs.takeAt(index).event;
+    }
+  }
+
+  //  Has the first thing the user did come as the events turn, and the next
+  //  one after it, even where the first opens a dialog and turns them there.
+  void tellNext() {
+    QCoreApplication *app = QCoreApplication::instance();
+    if (isTelling || inputs.isEmpty() || !app)
+      return;
+    isTelling = true;
+    QMetaObject::invokeMethod(
+        app,
+        [this] {
+          isTelling = false;
+          if (inputs.isEmpty())
+            return;
+          const Input one = inputs.takeFirst();
+          tellNext();
+          const auto before = std::exchange(toldIn, cuteLoopsHere().size());
+          if (one.receiver)
+            tell(one.receiver, one.event);
+          toldIn = before;
+          delete one.event;
+        },
+        Qt::QueuedConnection);
+  }
+
+  //  Tells an object of an event as 'QCoreApplication::sendEvent' does, which
+  //  would have it kept here again, and takes from it who it came from.
+  static bool tell(QObject *receiver, QEvent *event) {
+    const QScopedScopeLevelCounter counter(here());
+    return QCoreApplication::instance()->notify(receiver, event);
+  }
+
+  //  A window comes to the screen: Qt has to know at once, and what is in it is
+  //  painted without the functions of the program.
+  bool shows(QObject *window, QEvent *event) {
+    if (!shown.contains(window))
+      shown.append(window);
+    return tell(window, event);
+  }
+
+  //  Has it painted once more, as the events turn. Asked by the application: the
+  //  window of a widget hands a call that is queued for it on to the widget,
+  //  which runs it as one of its own, and the program ends.
+  void paintAgain() {
+    QCoreApplication *app = QCoreApplication::instance();
+    const auto windows = std::exchange(shown, {});
+    if (!app || windows.isEmpty())
+      return;
+    QMetaObject::invokeMethod(
+        app,
+        [windows] {
+          for (const QPointer<QObject> &each : windows) {
+            if (!each)
+              continue;
+            const QMetaObject *meta = each->metaObject();
+            QMetaObject::invokeMethod(
+                each,
+                meta->indexOfMethod("update()") < 0 ? "requestUpdate"
+                                                    : "update",
+                Qt::DirectConnection);
+          }
+        },
+        Qt::QueuedConnection);
+  }
+
   //  Has them come. What was posted since waits behind them.
   void release() {
     if (!isOn)
@@ -213,6 +354,8 @@ struct CuteWaiting {
         break;
       }
     }
+    paintAgain();
+    tellNext();
   }
 };
 
@@ -228,9 +371,7 @@ CuteWaiting &cuteWaits() {
 //  goes on while there is any.
 class CuteLoopEnder final : public QObject {
 public:
-  //  'isElsewhere' for a thread it was not raised in.
-  CuteLoopEnder(CuteRaised *raised, bool isElsewhere)
-      : m_raised(raised), m_isElsewhere(isElsewhere) {
+  explicit CuteLoopEnder(CuteRaised *raised) : m_raised(raised) {
     raised->users.fetch_add(1);
     auto *dispatcher = QAbstractEventDispatcher::instance();
     connect(dispatcher, &QAbstractEventDispatcher::awake, this,
@@ -244,8 +385,7 @@ private:
   void look(bool isBlocking) {
     CuteWaiting &waits = cuteWaits();
     const bool isWaiting = waits.isOn && waits.raised == m_raised;
-    const bool isOver = m_isElsewhere ? m_raised->isTaken : m_raised->isOut;
-    if (isOver || (cuteLoopsHere().isEmpty() && !isWaiting)) {
+    if (m_raised->isOut || (cuteLoopsHere().isEmpty() && !isWaiting)) {
       disconnect(QAbstractEventDispatcher::instance(), nullptr, this,
                  nullptr);
       deleteLater();
@@ -281,44 +421,120 @@ private:
   }
 
   CuteRaised *const m_raised;
-  const bool m_isElsewhere;
 };
+
+//  What Python hears by, in the thread of the application, of an exception that
+//  was raised in a thread of Qt's own; null as Python ends.
+std::atomic<void (*)(quint64)> cuteHearsCall{nullptr};
 
 }  // namespace
 
-//  Python keeps an exception that was raised in this thread, 'isAny' where
-//  whichever thread comes back from Qt first is to raise it: the loop of the
-//  application is told as well then, or it would run on and ask nothing of
-//  Python any more. Gives what 'ritual_cute_raise_goes' is told by.
+//  Python keeps an exception that was raised in this thread, and that this
+//  thread raises. Gives what 'ritual_cute_raise_goes' is told by.
 extern "C" Q_DECL_EXPORT
-void *ritual_cute_raise_kept(bool isAny) {
+void *ritual_cute_raise_kept() {
   auto *raised = new CuteRaised;
-  QObject *watcher = nullptr;
-  if (!cuteLoopsHere().isEmpty() ||
-      (!isAny && QAbstractEventDispatcher::instance()))
-    watcher = new CuteLoopEnder(raised, false);
-  if (!isAny && watcher) {
-    CuteWaiting &waits = cuteWaits();
-    waits.release();
-    waits.raised = raised;
-    waits.watcher = watcher;
-    waits.isOn = true;
-    waits.turns = 0;
-    waits.take();
-  }
+  if (cuteLoopsHere().isEmpty() && !QAbstractEventDispatcher::instance())
+    return raised;
+  auto *watcher = new CuteLoopEnder(raised);
+  CuteWaiting &waits = cuteWaits();
+  waits.release();
+  waits.raised = raised;
+  waits.watcher = watcher;
+  waits.isOn = true;
+  waits.turns = 0;
+  waits.take();
+  return raised;
+}
+
+//  P278. The same for one that was raised in this thread and that no call of
+//  Python here raises: Qt runs the thread itself. Its loop ends, where a program
+//  runs it. The thread of the application is told, as its events turn, by the
+//  number Python has for the exception, unless another one has raised it.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_raise_elsewhere(quint64 key) {
+  auto *raised = new CuteRaised;
+  const auto &loops = cuteLoopsHere();
+  if (!loops.isEmpty() && cuteMayEnd(loops.last()))
+    new CuteLoopEnder(raised);
   QCoreApplication *app = QCoreApplication::instance();
-  if (isAny && app && app->thread() != QThread::currentThread()) {
+  if (app && app->thread() != QThread::currentThread()) {
     raised->users.fetch_add(1);
     QMetaObject::invokeMethod(
         app,
-        [raised] {
-          if (!raised->isTaken && !cuteLoopsHere().isEmpty())
-            new CuteLoopEnder(raised, true);
+        [raised, key] {
+          const auto hears = cuteHearsCall.load(std::memory_order_acquire);
+          if (hears && !raised->isTaken)
+            hears(key);
           raised->drop();
         },
         Qt::QueuedConnection);
   }
   return raised;
+}
+
+//  Takes the function Python hears by, or null as Python ends.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_raise_heard_by(void *call) {
+  cuteHearsCall.store(reinterpret_cast<void (*)(quint64)>(call),
+                      std::memory_order_release);
+}
+
+//  Gives how many loops run in this thread, where it is that of the
+//  application; -1 where that is another one, and -2 where there is none.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_loops_here() {
+  const QCoreApplication *app = QCoreApplication::instance();
+  if (!app)
+    return -2;
+  if (app->thread() != QThread::currentThread())
+    return -1;
+  return int(cuteLoopsHere().size());
+}
+
+//  Gives the number the system has for the thread of the application, which is
+//  Python's too, or null where there is none.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_application_thread() {
+  const QCoreApplication *app = QCoreApplication::instance();
+  if (!app || !app->thread())
+    return nullptr;
+  auto *thread = QObjectPrivate::get(app->thread());
+  return static_cast<QThreadPrivate *>(thread)
+      ->data->threadId.loadRelaxed();
+}
+
+//  Gives a number that this thread alone has: the one of the system goes to the
+//  next thread as soon as this one has ended.
+extern "C" Q_DECL_EXPORT
+quint64 ritual_cute_thread_number() {
+  static std::atomic<quint64> last{0};
+  static thread_local const quint64 number = ++last;
+  return number;
+}
+
+//  Gives the QThread of this thread.
+extern "C" Q_DECL_EXPORT
+void *ritual_cute_thread_here() {
+  return QThread::currentThread();
+}
+
+//  Whether a program made this thread, or handed a pool what runs in it. Of one
+//  that Qt made for itself, as that a window of QML is drawn in, a program
+//  knows nothing, and cannot wait for it by name.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_thread_is_made() {
+  QThread *thread = QThread::currentThread();
+  auto *held = static_cast<QThreadPrivate *>(QObjectPrivate::get(thread));
+  return held->data->isAdopted || cuteIsMadeThread(thread) ||
+         thread->inherits("QThreadPoolThread");
+}
+
+//  Whether this thread is one of a pool, or of any pool where that is null.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_thread_is_pooled(const QThreadPool *pool) {
+  const QThread *thread = QThread::currentThread();
+  return pool ? pool->contains(thread) : thread->inherits("QThreadPoolThread");
 }
 
 //  Python raises it now, 'isHere' where this is the thread it was raised in:
@@ -423,21 +639,39 @@ bool ritual_cute_is_object(const void *address) {
 }
 
 //  Qt tells the parent of a new child before the hook tells of it: every
-//  event passes here first, and a timer that is to wait is kept here (P262).
+//  event passes here first, and what is to wait for an exception is kept here
+//  (P262, P278).
 static bool cuteEventComes(void **data) {
-  const auto *event = static_cast<const QEvent *>(data[1]);
+  auto *event = static_cast<QEvent *>(data[1]);
   if (!event)
     return false;
   if (event->type() == QEvent::ChildAdded)
     cuteLives(static_cast<const QChildEvent *>(event)->child(), true);
-  if (event->type() == QEvent::Timer) {
-    if (CuteWaiting &waits = cuteWaits(); waits.isOn) {
-      waits.note(static_cast<QObject *>(data[0]),
-                 static_cast<const QTimerEvent *>(event)->id());
-      return true;
-    }
+  CuteWaiting &waits = cuteWaits();
+  if (!waits.isOn && waits.inputs.isEmpty())
+    return false;
+  auto *receiver = static_cast<QObject *>(data[0]);
+  if (event->type() == QEvent::WindowBlocked)
+    waits.forget(receiver);
+  if (waits.holds(receiver, event))
+    return true;
+  if (!waits.isOn)
+    return false;
+  switch (event->type()) {
+  case QEvent::Timer:
+    waits.note(receiver, static_cast<const QTimerEvent *>(event)->id());
+    return true;
+  case QEvent::SockAct:
+    return true;
+  case QEvent::Expose:
+  case QEvent::Paint:
+    if (!receiver->isWindowType())
+      return false;
+    *static_cast<bool *>(data[2]) = waits.shows(receiver, event);
+    return true;
+  default:
+    return false;
   }
-  return false;
 }
 
 static void cuteObjectBegins(QObject *object) {

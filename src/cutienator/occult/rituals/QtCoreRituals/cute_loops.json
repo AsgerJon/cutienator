@@ -1,11 +1,20 @@
 {
   "about": [
-    "Written by hand on 2026-12-23: letting go of a QObject of another",
-    "thread, an exception on its way through a loop, and whether there is",
-    "an object at an address. See cute_loops.cpp."
+    "Written by hand on 2026-12-23 and 2026-12-24: letting go of a QObject",
+    "of another thread, an exception on its way through a loop or out of a",
+    "thread of Qt's own, and whether there is an object at an address. See",
+    "cute_loops.cpp."
   ],
   "sigils": {
-    "ritual_cute_raise_kept": ["address", "bool"],
+    "ritual_cute_raise_kept": ["address"],
+    "ritual_cute_raise_elsewhere": ["address", "unsigned long long"],
+    "ritual_cute_raise_heard_by": ["nothing", "address"],
+    "ritual_cute_loops_here": ["int"],
+    "ritual_cute_application_thread": ["address"],
+    "ritual_cute_thread_number": ["unsigned long long"],
+    "ritual_cute_thread_here": ["address"],
+    "ritual_cute_thread_is_made": ["bool"],
+    "ritual_cute_thread_is_pooled": ["bool", "address"],
     "ritual_cute_raise_goes": ["nothing", "address", "bool"],
     "ritual_cute_let_go_take": [
       "bool", "address", "address", "address", "chars"

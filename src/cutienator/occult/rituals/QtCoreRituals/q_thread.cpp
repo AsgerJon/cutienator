@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost.
-//  Edited by hand on 2026-12-06: ritual_cute_thread_create, for
-//  QThread.create.
+//  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost, save
+//  'ritual_cute_thread_create' and 'cuteIsMadeThread', written by hand on
+//  2026-12-06, 2026-12-23 and 2026-12-24, and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtCore/qthread.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qdeadlinetimer.h>
@@ -542,17 +543,23 @@ void ritual_own_ZN7QThread3runEv(QThread *self) {
 //  future lets go of it then, and for a thread never started when the
 //  thread is removed. The shared pointer counts the copies, as C++ copies
 //  and moves a functor on its way in.
+static thread_local bool cuteIsCreated = false;
+
 extern "C" Q_DECL_EXPORT
 QThread *ritual_cute_thread_create(
     void (*call)(void *),
     void (*drop)(void *),
     void *key) {
   std::shared_ptr<void> held(key, drop);
-  return QThread::create([call, held]() { call(held.get()); });
+  return QThread::create([call, held]() {
+    cuteIsCreated = true;
+    call(held.get());
+  });
 }
 
-//  Whether a program made this thread; cute_loops.cpp asks (by hand on
-//  2026-12-23, the ledger's P247).
+//  Whether a program made this thread, which is the one that asks;
+//  cute_loops.cpp does (by hand on 2026-12-23, the ledger's P247, and on
+//  2026-12-24, P278: one of 'QThread.create' too).
 bool cuteIsMadeThread(const QThread *thread) {
-  return dynamic_cast<const CuteQThread *>(thread) != nullptr;
+  return cuteIsCreated || dynamic_cast<const CuteQThread *>(thread);
 }

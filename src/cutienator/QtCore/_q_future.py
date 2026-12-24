@@ -137,8 +137,9 @@ class QFuture(CuteMixin, metaclass=MetaCute):
     'future.then(show).onFailed(tell)'; what the function gives back is
     not used. Qt calls the function in the thread that ends the work, at
     once where the work has ended already, or in the thread of a QObject
-    or of a QThreadPool handed first. What it raises is raised where
-    Python next comes back from Qt.
+    or of a QThreadPool handed first. What it raises in that of a pool is
+    raised by 'waitForFinished', or else out of 'app.exec()'; see
+    'RaisedElsewhere'.
   """
 
   class const_iterator(CuteMixin, metaclass=MetaCute):
@@ -1299,8 +1300,8 @@ class QFuture(CuteMixin, metaclass=MetaCute):
     ends the work. It is not called where the work was canceled or ended
     with an exception of C++: the QFuture given is then canceled, or holds
     that exception, and its 'onCanceled' or 'onFailed' is called. What the
-    function raises is kept by 'Rituals.keepException' and raised where
-    Python next comes back from Qt. What it gives back is not used: the
+    function raises is raised where Python called Qt in that thread, else
+    as 'RaisedElsewhere' says. What it gives back is not used: the
     QFuture given is a QFuture<void>, which ends as the function comes
     back and gives no results.
 

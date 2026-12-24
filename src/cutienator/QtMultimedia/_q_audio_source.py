@@ -7,7 +7,8 @@ QAudioSource binding of the Qt C++
 #  QtMultimedia/qaudiosource.h, Qt 6.12.0. Changes made here are lost, save
 #  '_dropStart', '_getStartHold', '_handSamples', 'start', written by hand on
 #  2026-12-06 (the last again on 2026-12-15), and 'start', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and 'start', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -98,7 +99,8 @@ class QAudioSource(QObject):
     format of the source names. Qt calls it on its audio thread with a
     'memoryview' of a copy of the samples, which cannot be written and may
     be kept. Python holds the function as long as Qt holds its functor, and
-    what it raises is kept and raised where Python next comes back from Qt.
+    what it raises is raised in the thread of the application; see
+    'RaisedElsewhere'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,10 +596,10 @@ class QAudioSource(QObject):
     cannot be written either, and stands on a copy that is Python's own,
     so it may be kept.
 
-    What the function raises is kept by 'Rituals.keepException' and
-    raised where Python next comes back from Qt; while it is still to be
-    raised the function is not called, and the sound Qt has then is not
-    handed over. Python holds the function as long as Qt holds its
+    What the function raises is kept by 'Rituals.keepException' and raised
+    in the thread of the application, out of 'app.exec()', see
+    'RaisedElsewhere'; Qt calls it again with the sound it has next. Python
+    holds the function as long as Qt holds its
     functor: until 'stop', 'reset', the next start, or the end of the
     source; and no longer than this call where Qt does not start.
 

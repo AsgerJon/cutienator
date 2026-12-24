@@ -25,7 +25,7 @@ from worktoy.waitaminute import TypeException
 from worktoy.work_test import BaseTest
 
 from cutienator.occult import (
-  Linux, MacOS, Rituals, Summon, System, Windows)
+  Linux, MacOS, RaisedElsewhere, Rituals, Summon, System, Windows)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Optional, Sequence
@@ -48,8 +48,15 @@ _TEXT = (
   'ritual_ZN7QStringC1EPK5QCharx', 'ritual_ZNK7QString4sizeEv',
   'ritual_ZNK7QString9constDataEv', 'ritual_ZN7QStringD1Ev',
 )
-#  The two 'keepException' and '_takeKept' tell the loops by.
-_LOOP = ('ritual_cute_raise_kept', 'ritual_cute_raise_goes')
+#  Those 'keepException' and '_takeKept' tell the loops by, and those of
+#  'RaisedElsewhere'.
+_LOOP = (
+  'ritual_cute_raise_kept', 'ritual_cute_raise_goes',
+  'ritual_cute_raise_elsewhere', 'ritual_cute_raise_heard_by',
+  'ritual_cute_loops_here', 'ritual_cute_application_thread',
+  'ritual_cute_thread_number', 'ritual_cute_thread_here',
+  'ritual_cute_thread_is_made', 'ritual_cute_thread_is_pooled',
+)
 #  A small library of rituals, compiled by the tests that open one. On
 #  Windows a library offers only what is marked to be exported.
 _LIBRARY = """
@@ -123,6 +130,8 @@ class TestOccultRituals(BaseTest):
         for name, value in _KEPT.items()),
       *(mock.patch.object(Rituals, name, dict()) for name in _FRESH),
       mock.patch.object(Rituals, '__start_texts__', []),
+      mock.patch.object(RaisedElsewhere, '__on_their_way__', dict()),
+      mock.patch.object(RaisedElsewhere, '__hears_call__', None),
     ]
     for patcher in patches:
       patcher.start()
@@ -1071,7 +1080,8 @@ class TestOccultRituals(BaseTest):
     """An exception kept while a ritual ran is raised once it is back."""
     self._opened()
     problem = KeyError('kept')
-    Rituals.__kept_exceptions__[None] = [problem, None, 0]
+    Rituals.__kept_exceptions__[threading.get_ident()] = [
+        problem, None]
     with self.assertRaises(KeyError) as caught:
       Rituals.callFrom('QtCute', 'ritual_cutie_plus', 1)
     self.assertIs(caught.exception, problem)
@@ -1090,7 +1100,8 @@ class TestOccultRituals(BaseTest):
     Rituals.__opened_targets__['QtCute'] = opened
     Rituals.__missing_rituals__['QtCute'] = frozenset()
     problem = KeyError('kept')
-    Rituals.__kept_exceptions__[None] = [problem, None, 0]
+    Rituals.__kept_exceptions__[threading.get_ident()] = [
+        problem, None]
 
     class Going:
       """A cute object that goes, its finalizer calling a ritual."""
@@ -1432,12 +1443,33 @@ class TestOccultRituals(BaseTest):
           Rituals.createCall('int', (), print)
         self.assertIn("'%s'" % missing, str(caught.exception))
 
-  def _qtOfLoops(self, raised: Optional[int]) -> Any:
-    """A target file of QtCore that gives an address for an exception kept
-    where a loop runs, or None where none does."""
-    opened = mock.Mock()
+  def _qtOfLoops(self, raised: Optional[int], loops: int = 0) -> Any:
+    """A target file of QtCore that gives an address for an exception kept,
+    and how many loops run in this thread, that of the application."""
+    opened, here = mock.Mock(), threading.get_ident()
     opened.ritual_cute_raise_kept.return_value = raised
+    opened.ritual_cute_raise_elsewhere.return_value = raised
+    opened.ritual_cute_application_thread.return_value = here
+    opened.ritual_cute_loops_here.side_effect = lambda: (
+        loops if threading.get_ident() == here else -1)
+    opened.ritual_cute_thread_number.side_effect = threading.get_ident
+    opened.ritual_cute_thread_here.side_effect = threading.get_ident
+    opened.ritual_cute_thread_is_pooled.return_value = False
+    opened.ritual_cute_thread_is_made.return_value = True
     return opened
+
+  @staticmethod
+  def _elsewhere(*exceptions: BaseException) -> None:
+    """Keeps some in a thread that is over a moment later."""
+
+    def keeps() -> None:
+      """Runs there."""
+      for exception in exceptions:
+        Rituals.keepException(exception)
+
+    thread = threading.Thread(target=keeps)
+    thread.start()
+    thread.join(10)
 
   def test_an_exception_raised_while_qt_called_python(self) -> None:
     """The first exception is kept and Qt's loops are told of it; a later
@@ -1449,7 +1481,7 @@ class TestOccultRituals(BaseTest):
       self.assertIs(Rituals.hasKeptException(), False)
       Rituals.keepException(first)
       Rituals.keepException(later)
-      opened.ritual_cute_raise_kept.assert_called_once_with(True)
+      opened.ritual_cute_raise_kept.assert_called_once_with()
       opened.ritual_cute_raise_goes.assert_not_called()
       self.assertIs(Rituals.hasKeptException(), True)
       with self.assertRaises(ValueError) as caught:
@@ -1461,36 +1493,73 @@ class TestOccultRituals(BaseTest):
       opened.ritual_cute_raise_goes.assert_called_once_with(5678, True)
 
   def test_an_exception_raised_in_another_thread_of_qt(self) -> None:
-    """Python raises it here, and the loops of the thread it came from are
-    told that it is not theirs any more: they end."""
+    """The thread of the application raises it, and no other, where no loop
+    of its own runs; the loops of the thread it came from are told that it is
+    not theirs any more: they end. No function is passed over for it. Of two
+    that thread raised it is the first."""
     opened = self._qtOfLoops(5678)
     with mock.patch.object(Rituals, 'getOpened', return_value=opened):
-      thread = threading.Thread(
-          target=Rituals.keepException, args=(KeyError('in a worker'),))
+      self._elsewhere(KeyError('in a worker'), KeyError('one more'))
+      self.assertIs(Rituals.hasKeptException(), False)
+      thread = threading.Thread(target=Rituals._raiseKept)
       thread.start()
       thread.join(10)
+      opened.ritual_cute_raise_goes.assert_not_called()
+      with self.assertRaises(KeyError) as caught:
+        Rituals._raiseKept()
+      self.assertEqual(caught.exception.args, ('in a worker',))
+      Rituals._raiseKept()
+    opened.ritual_cute_raise_goes.assert_called_once_with(5678, False)
+
+  def test_an_exception_the_loop_hears_of(self) -> None:
+    """Where a loop runs in that thread, a call of it that comes back raises
+    nothing: the loop hears of it, and it is kept there from then on."""
+    opened = self._qtOfLoops(5678, 1)
+    with mock.patch.object(Rituals, 'getOpened', return_value=opened):
+      self._elsewhere(KeyError('in a worker'))
+      Rituals._raiseKept()
+      key, = opened.ritual_cute_raise_elsewhere.call_args[0]
+      RaisedElsewhere._hear(key)
+      opened.ritual_cute_raise_goes.assert_called_once_with(5678, False)
+      self.assertIs(Rituals.hasKeptException(), True)
+      opened.ritual_cute_raise_kept.assert_called_once_with()
       with self.assertRaises(KeyError):
         Rituals._raiseKept()
-    opened.ritual_cute_raise_goes.assert_called_once_with(5678, False)
+      RaisedElsewhere._hear(key)
+      self.assertIs(Rituals.hasKeptException(), False)
+
+  def test_an_exception_heard_of_behind_another(self) -> None:
+    """The loop hears of it while one of its own is on its way: that one goes
+    first, and the next call that comes back raises it."""
+    opened = self._qtOfLoops(5678, 1)
+    with mock.patch.object(Rituals, 'getOpened', return_value=opened):
+      self._elsewhere(KeyError('in a worker'))
+      Rituals.keepException(ValueError('here'))
+      RaisedElsewhere._hear(
+          *opened.ritual_cute_raise_elsewhere.call_args[0])
+      for kind in (ValueError, KeyError):
+        with self.assertRaises(kind):
+          Rituals._raiseKept()
+      Rituals._raiseKept()
 
   def test_an_exception_raised_before_the_loops_are_told(self) -> None:
     """Another thread raises it while the one it came from is still telling
     Qt of it: nothing is left behind for the next one."""
-    opened = self._qtOfLoops(None)
+    opened, main = self._qtOfLoops(None), []
 
-    def raisedMeanwhile(_: bool) -> int:
-      """Another thread takes it."""
-      thread = threading.Thread(target=Rituals._takeKept)
-      thread.start()
-      thread.join(10)
+    def raisedMeanwhile(_: int) -> int:
+      """The thread of the application takes it."""
+      main.append(RaisedElsewhere.take(None))
       return 5678
 
-    opened.ritual_cute_raise_kept.side_effect = raisedMeanwhile
+    opened.ritual_cute_raise_elsewhere.side_effect = raisedMeanwhile
+    problem = ValueError('mine')
     with mock.patch.object(Rituals, 'getOpened', return_value=opened):
-      Rituals.keepException(ValueError('mine'))
+      self._elsewhere(problem)
+    self.assertEqual(main, [problem])
     opened.ritual_cute_raise_goes.assert_called_once_with(5678, False)
     self.assertIs(Rituals.hasKeptException(), False)
-    self.assertFalse(Rituals.__kept_exceptions__)
+    self.assertFalse(RaisedElsewhere.__on_their_way__)
 
   def test_an_exception_with_no_loop_running(self) -> None:
     """With no loop of Qt running, as when Python itself called into
@@ -1503,29 +1572,34 @@ class TestOccultRituals(BaseTest):
     opened.ritual_cute_raise_goes.assert_not_called()
 
   def test_two_threads_raising_at_once(self) -> None:
-    """Two threads keeping an exception at once: the one that found none
-    kept keeps its own and alone tells Qt's loop to stop; the other is
-    let go, also while the first is still telling Qt."""
-    first, second = ValueError('first'), ValueError('second')
-    inside, goOn = threading.Event(), threading.Event()
-    stopped = []
+    """Each of two threads of Qt's own raises one: both are kept, the call
+    that comes back raises the first, and the next one the second."""
+    opened = self._qtOfLoops(5678)
+    with mock.patch.object(Rituals, 'getOpened', return_value=opened):
+      first, second = ValueError('first'), ValueError('second')
+      both = threading.Barrier(2)
 
-    def stopping(_: bool) -> None:
-      stopped.append(threading.get_ident())
-      inside.set()
-      goOn.wait(10)
+      def keeps(problem: ValueError) -> None:
+        """Runs in either, and stays until both have kept theirs."""
+        if problem is second:
+          both.wait(10)
+        Rituals.keepException(problem)
+        if problem is first:
+          both.wait(10)
+        both.wait(10)
 
-    with mock.patch.object(Rituals, '_stopLoop', side_effect=stopping):
-      thread = threading.Thread(target=Rituals.keepException, args=(first,))
-      thread.start()
-      self.assertTrue(inside.wait(10))
-      Rituals.keepException(second)
-      goOn.set()
-      thread.join(10)
-    self.assertEqual(stopped, [thread.ident])
-    with self.assertRaises(ValueError) as caught:
+      threads = [threading.Thread(target=keeps, args=(problem,))
+                 for problem in (first, second)]
+      for thread in threads:
+        thread.start()
+      for thread in threads:
+        thread.join(10)
+      self.assertEqual(len(RaisedElsewhere.__on_their_way__), 2)
+      for problem in (first, second):
+        with self.assertRaises(ValueError) as caught:
+          Rituals._raiseKept()
+        self.assertIs(caught.exception, problem)
       Rituals._raiseKept()
-    self.assertIs(caught.exception, first)
 
   def test_what_a_python_function_gave(self) -> None:
     """What a function called by Qt gave is kept until the next one
