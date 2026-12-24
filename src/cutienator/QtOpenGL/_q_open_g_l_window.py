@@ -4,7 +4,9 @@ QOpenGLWindow binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglwindow.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpenGL/qopenglwindow.h, Qt 6.12.0. Changes made here are lost, save
+#  'context', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -271,7 +273,8 @@ class QOpenGLWindow(QPaintDeviceWindow):
     #  QOpenGLContext *QOpenGLWindow::context() const
     address = self.uglySide.call('ritual_ZNK13QOpenGLWindow7contextEv')
     from ..QtGui import QOpenGLContext
-    return QOpenGLContext._cuteAt(address)
+    return self._keptByQt(
+        QOpenGLContext._cuteAt(address), 'its QOpenGLWindow')
 
   def shareContext(self) -> Optional[QOpenGLContext]:
     """

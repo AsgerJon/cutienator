@@ -9,8 +9,9 @@ QQuickWindow binding of the Qt C++
 #  2026-12-14, the last two on 2026-12-15, and '_watchLater' and
 #  '__rhi_awaited__', written by hand on 2026-12-22, and
 #  'createRectangleNode', 'createImageNode', 'createNinePatchNode',
-#  'createTextNode', written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'createTextNode', written by hand on 2026-12-22, and 'swapChain', written
+#  by hand on 2026-12-24, and 'grabWindow', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1029,9 +1030,9 @@ class QQuickWindow(QWindow):
       QQuickRenderControl. Qt owns it, and begins and ends its frames.
     """
     #  QRhiSwapChain *QQuickWindow::swapChain() const
-    address = self.uglySide.call('ritual_cute_quick_window_swap_chain')
     from ..QtGui import QRhiSwapChain
-    return QRhiSwapChain._cuteAt(address)
+    return self._cuteOfOwn(
+        QRhiSwapChain, 'ritual_cute_quick_window_swap_chain')
 
   @overload(WAIT['QRhiTexture'])
   @overload(WAIT['QRhiTexture'], CreateTextureOptions)
@@ -1459,7 +1460,23 @@ class QQuickWindow(QWindow):
 
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The window was closed, by 'close' or 'destroy', after it had been on
+      the screen: Qt drew with what it had given back then, and ended the
+      program.
     """
+    if not Rituals.callFrom(
+        'QtQuick', 'ritual_cute_quick_window_can_grab',
+        self._addressOf(self)):
+      infoSpec = """This %s was closed, and there is nothing to draw a
+      picture with: show it again first, or use 'hide' in the place of
+      'close'."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
     #  QImage QQuickWindow::grabWindow()
     address = self.uglySide.call('ritual_ZN12QQuickWindow10grabWindowEv')
     from ..QtGui import QImage

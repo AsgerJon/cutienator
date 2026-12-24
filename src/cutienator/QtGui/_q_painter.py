@@ -12,7 +12,9 @@ QPainter binding of the Qt C++
 #  'begin', '__looks_first__', '_lookBeforeHanding', written by hand on
 #  2026-12-23, and '_noteDevice', 'end', '__exit__', written by hand on
 #  2026-12-23, and 'fillRect', 'setBrush', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'paintEngine', written by hand on 2026-12-24, and '__ugly_class__',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -24,7 +26,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly
 from ..QtCore import Qt, QList
 from . import QGradient
 
@@ -713,6 +715,10 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPainter'
+  #  One Qt made is on its stack, and an engine of the program is asked by it
+  #  ('QPaintEngine.painter'): it is looked for before each use (2026-12-24,
+  #  the ledger's P269).
+  __ugly_class__ = SoughtUgly
 
   #  A painter is asked before Qt is handed it; see '_lookBeforeHanding'. By
   #  hand on 2026-12-23 (the ledger's P247).
@@ -1259,9 +1265,9 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QPaintEngine *QPainter::paintEngine() const
-    address = self.uglySide.call('ritual_ZNK8QPainter11paintEngineEv')
     from . import QPaintEngine
-    return QPaintEngine._cuteAt(address)
+    return self._cuteOfOwn(
+        QPaintEngine, 'ritual_ZNK8QPainter11paintEngineEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

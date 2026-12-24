@@ -4,7 +4,9 @@ QWebSocket binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWebSockets/qwebsocket.h, Qt 6.12.0. Changes made here are lost.
+#  QtWebSockets/qwebsocket.h, Qt 6.12.0. Changes made here are lost, save
+#  'maskGenerator', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -428,7 +430,7 @@ class QWebSocket(QObject):
     #  const QMaskGenerator *QWebSocket::maskGenerator() const
     address = self.uglySide.call('ritual_ZNK10QWebSocket13maskGeneratorEv')
     from . import QMaskGenerator
-    return QMaskGenerator._cuteAt(address)
+    return self._keptByQt(QMaskGenerator._cuteAt(address), 'its QWebSocket')
 
   def readBufferSize(self) -> int:
     """

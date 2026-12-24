@@ -1708,9 +1708,10 @@ class CuteMixin(BaseObject):
 
     how : str
       'address' for an object handed by its address, of which an event
-      lives for the call, and an object of the scene graph nothing tells the
-      end of (see 'SceneUgly.isLoose') is known for it alone; anything else
-      for a value, a list or a map, which does.
+      lives for the call, as one of a class in '__call_classes__' does, and
+      an object of the scene graph nothing tells the end of (see
+      'SceneUgly.isLoose') is known for it alone; anything else for a value,
+      a list or a map, which does.
 
     wanted : type
       The cute class C++ says the object is of.
@@ -1737,8 +1738,8 @@ class CuteMixin(BaseObject):
       found = wanted._cuteAnew(handed)
     if lentSides is None or found is None or found is before:
       return found
-    lentAlone = CuteMixin._isEventClass(wanted) or found.uglySide.isLoose()
-    if how != 'address' or lentAlone:
+    if how != 'address' or CuteMixin._isEventClass(wanted) or (
+        wanted._isCallClass() or found.uglySide.isLoose()):
       object.__setattr__(found, '__members_read__', [])
       lentSides.append(weakref.ref(found))
     return found
@@ -1764,7 +1765,9 @@ class CuteMixin(BaseObject):
       see '_standAlone'. It is made where one is kept alone, as most are
       read and let go of.
     - an event is copied by nobody, and Qt removes it after it was
-      delivered: every use of it raises 'RuntimeError' from here on.
+      delivered: every use of it raises 'RuntimeError' from here on. So does
+      every use of a painter, which Qt copies for nobody either; see
+      '__call_classes__'.
 
     A cute object that stood for the C++ object before the call, as the
     index a program made and handed Qt, is left as it is.
@@ -2847,6 +2850,26 @@ class CuteMixin(BaseObject):
   __lasting_calls__: Dict[Tuple[Any, ...], Any] = dict()
   #  The same for '_valueOf', before Qt is handed the object as a value.
   __looks_at_value__: bool = False
+  #  The classes of Qt whose objects Qt makes for the length of one call, on
+  #  its stack most of the time, and hands a function of the program by their
+  #  address: the painter of 'paint', the option of 'initStyleOption', the
+  #  matrix of 'QGraphicsTransform.applyTo'. One the program keeps is its own
+  #  after the call, a copy, or cannot be used any more where Qt copies none,
+  #  as a QPainter. Until 2026-12-24 (the ledger's P268) that was so for an
+  #  event alone: a painter kept from 'paint' read and wrote the memory it
+  #  had been in. Not in here, as they live on: items, nodes, commands and
+  #  the handlers a program hands an XML reader. See '_cuteOfLent'.
+  __call_classes__ = (
+      'QPainter', 'QStyleOption', 'QStyleHintReturn', 'QDataStream',
+      'QTextStream', 'QMatrix4x4', 'QImage', 'QPalette', 'QPoint', 'QPointF',
+      'QSize', 'QLine', 'QLineF', 'QRect', 'QRectF', 'QChar', 'QString',
+      'QByteArray', 'QRegularExpressionMatch', 'QSslConfiguration',
+      'QNetworkRequest', 'QGeoPositionInfo', 'QModbusDataUnit',
+      'QAccessibleEvent', 'QWebEngineUrlRequestInfo',
+  )
+  #  Whether the class is one of those, as '_isCallClass' found at the first
+  #  object of it handed over. None until then.
+  __lives_for_call__: Optional[bool] = None
   #  The classes of which an object only views memory of others: a copy of
   #  one views the same memory, which C++ lets go of after the call it was
   #  lent for. See '_standAlone'.
@@ -5180,6 +5203,74 @@ class CuteMixin(BaseObject):
     self.__stands_on__ = own.__stands_on__
     self.__held_inside__ = None
 
+  def _cuteOfOwn(self, cuteClass: type, ritualName: str) -> Any:
+    """
+    Gives the cute object of what a function of this one gives by its address
+    and which goes with this one, with nobody told, as the 'settings' of a
+    QWebEnginePage. This one is held by it, and asked again before each use:
+    where it is gone, or gives another by then, the use of the cute object
+    ends. One the program has a cute object of already, as a painter it made,
+    goes as it did before.
+    The class says '__ugly_class__ = SoughtUgly'. Written by hand on
+    2026-12-24 (the ledger's P269).
+
+    Parameters
+    ----------
+
+    cuteClass : type
+      The class of what is given.
+
+    ritualName : str
+      The ritual of the function, which takes this object alone.
+    """
+    address = self.uglySide.call(ritualName)
+    before = None if address is None else Ugly.sideAt(address)
+    found = cuteClass._cuteAt(address)
+    if found is not None and found is not before:
+      found.uglySide.reachFrom(
+          self, (self.uglySide.getPartName(), ritualName))
+    return found
+
+  @staticmethod
+  def _keptByQt(
+      found: Any, owner: Optional[str], handed: bool = False) -> Any:
+    """
+    Notes of an object Qt made and hands out that Qt goes on using it without
+    a look, and removes it itself, as the renderer of a QSvgWidget: a program
+    that removed one ended with the next use of its owner. 'deleteLater' and
+    'setParent' of it raise RuntimeError from then on; see
+    '__removed_with__', which says the same of a whole class. Not of one the
+    program made. Written by hand on 2026-12-24 (the ledger's P271).
+
+    Parameters
+    ----------
+
+    found : Any
+      The cute object, or None.
+
+    owner : Optional[str]
+      What it goes with, for the message, as 'its QSvgWidget'. None for one
+      that was used until now, and is free again.
+
+    handed : bool
+      Whether the program handed it over, and it counts though the program
+      made it, as the popup of a QCompleter.
+
+    Returns
+    -------
+
+    Any
+      The cute object itself.
+    """
+    if found is None:
+      return None
+    if owner is None:
+      vars(found).pop('__removed_with__', None)
+    elif found.__removed_with__ is None and (
+        handed or not found.uglySide.isOurs()):
+      object.__setattr__(found, '__removed_with__', owner)
+    return found
+
   def _lookBeforeHanding(self) -> Optional[CuteMixin]:
     """
     Raises where Qt cannot be handed this object by its address, before
@@ -5202,6 +5293,20 @@ class CuteMixin(BaseObject):
     if known is None:
       known = cls._standsForOne(CuteMixin.__lent_classes__)
       type.__setattr__(cls, '__lent_by_address__', known)
+    return known
+
+  @classmethod
+  def _isCallClass(cls) -> bool:
+    """
+    Says whether Qt hands a function of the program an object of this class
+    for the length of the call alone: whether the class, or one it is built
+    on, stands for a class of Qt in '__call_classes__'. Looked up once for
+    each class. Written by hand on 2026-12-24 (the ledger's P268).
+    """
+    known = cls.__dict__.get('__lives_for_call__', None)
+    if known is None:
+      known = cls._standsForOne(CuteMixin.__call_classes__)
+      type.__setattr__(cls, '__lives_for_call__', known)
     return known
 
   def _equalInQt(self, other: Any) -> Optional[bool]:

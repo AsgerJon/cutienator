@@ -7,7 +7,8 @@ QQmlContext binding of the Qt C++
 #  QtQml/qqmlcontext.h, Qt 6.12.0. Changes made here are lost, save
 #  'contextProperty', 'objectForName', 'findObjectRecursively',
 #  'findObjectsRecursively' and 'importedScript', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'deleteLater', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -428,6 +429,27 @@ class QQmlContext(QObject):
     """
     #  bool QQmlContext::isValid() const
     return self.uglySide.call('ritual_ZNK11QQmlContext7isValidEv')
+
+  def deleteLater(self) -> None:
+    """
+    Calls Qt's 'void QObject::deleteLater()', as 'QObject.deleteLater' does,
+    for any but the first context of an engine. Written by hand on 2026-12-24
+    (the ledger's P271).
+
+    Raises
+    ------
+
+    RuntimeError
+      It is the 'rootContext' of its engine, or of a view with one, which
+      goes on using it and removes it itself.
+    """
+    from . import QQmlEngine
+    engine = QQmlContext.engine(self)
+    if engine is not None and QQmlEngine.rootContext(engine) is self:
+      infoSpec = """This %s is the first one of its engine, which goes on
+      using it and removes it itself: a program never does."""
+      raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+    QObject.deleteLater(self)
 
   def engine(self) -> Optional[QQmlEngine]:
     """

@@ -8,7 +8,8 @@
 //  ritual_cute_profile_set_notification_presenter and
 //  ritual_cute_profile_notification_take, for
 //  QWebEngineProfile.requestIconForPageURL, requestIconForIconURL,
-//  setCryptoModulePasswordFunction and setNotificationPresenter.
+//  setCryptoModulePasswordFunction and setNotificationPresenter; and on
+//  2026-12-24 (the ledger's P270) 'CuteProfilePages'.
 #include <QtWebEngineCore/qwebengineprofile.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qurl.h>
@@ -20,10 +21,90 @@
 #include <cstring>
 #include <functional>
 #include <memory>
+#include <utility>
 #include <QtWebEngineCore/QWebEngineNotification>
 #include <QtCore/QUrl>
 #include <QtGui/QIcon>
 #include <string>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qpointer.h>
+#include <QtWebEngineCore/qwebenginepage.h>
+
+//  P270. A page goes on using its profile without a look, and a profile that
+//  was removed first ended the program with the next use of the page: Qt
+//  says 'Expect troubles!' and goes on. So one asked to go by 'deleteLater'
+//  waits until no page has it, as that of Qt Quick does (P95), and one that is
+//  removed at once, as by its parent, takes its pages along first. The profile
+//  Qt keeps for pages made without one stays until the program ends. By hand
+//  on 2026-12-24.
+class CuteProfilePages final : public QObject {
+public:
+  QList<QPointer<QWebEnginePage>> pages;
+  QList<QPointer<QWebEngineProfile>> waiting;
+  QPointer<QWebEngineProfile> common;
+
+  //  Never removed: a profile may go as the program ends.
+  static CuteProfilePages *all() {
+    static auto *const one = new CuteProfilePages;
+    return one;
+  }
+
+  //  Notes a page, 'isCommon' where it was made with no profile named.
+  void note(QWebEnginePage *page, bool isCommon) {
+    const QPointer<QWebEnginePage> held(page);
+    if (pages.contains(held))
+      return;
+    pages.removeAll(QPointer<QWebEnginePage>());
+    pages.append(held);
+    QWebEngineProfile *profile = page->profile();
+    if (isCommon)
+      common = profile;
+    profile->installEventFilter(this);
+    connect(page, &QObject::destroyed, this, &CuteProfilePages::look,
+            Qt::QueuedConnection);
+  }
+
+  QWebEnginePage *pageOf(const QWebEngineProfile *profile) const {
+    for (const QPointer<QWebEnginePage> &page : pages)
+      if (page && page->profile() == profile)
+        return page;
+    return nullptr;
+  }
+
+  bool eventFilter(QObject *held, QEvent *event) override {
+    if (event->type() != QEvent::DeferredDelete)
+      return false;
+    auto *profile = static_cast<QWebEngineProfile *>(held);
+    if (profile == common)
+      return true;
+    if (!pageOf(profile))
+      return false;
+    waiting.append(QPointer<QWebEngineProfile>(profile));
+    return true;
+  }
+
+  //  Removes each profile that waits and that no page has any more.
+  void look() {
+    const auto asked = std::exchange(waiting, {});
+    for (const QPointer<QWebEngineProfile> &profile : asked) {
+      if (profile && pageOf(profile))
+        waiting.append(profile);
+      else
+        delete profile.data();
+    }
+  }
+
+  //  Removes the pages of a profile that is on its end.
+  void removeOf(const QWebEngineProfile *profile) {
+    while (QWebEnginePage *page = pageOf(profile))
+      delete page;
+  }
+};
+
+//  Called by q_web_engine_page.cpp for each page Python makes or meets.
+void cuteNoteWebPage(QWebEnginePage *page, bool isCommon) {
+  CuteProfilePages::all()->note(page, isCommon);
+}
 
 //  A QWebEngineProfile that Python can take functions over in. Every QWebEngineProfile
 //  Python makes is one. Each function below asks the Python
@@ -52,6 +133,7 @@ typedef void (*CuteQWebEngineProfileCall6)(const void *, const QMetaMethod *, in
 class CuteQWebEngineProfile : public QWebEngineProfile {
 public:
   using QWebEngineProfile::QWebEngineProfile;
+  ~CuteQWebEngineProfile() override { CuteProfilePages::all()->removeOf(this); }
   void *taken[7] = {};
 
   bool take(const char *key, void *call) {
@@ -859,7 +941,10 @@ QWebEngineNotification *ritual_cute_profile_notification_take(
 //  QWebEngineProfile *QWebEngineProfile::defaultProfile()
 extern "C" Q_DECL_EXPORT
 QWebEngineProfile *ritual_ZN17QWebEngineProfile14defaultProfileEv() {
-  return QWebEngineProfile::defaultProfile();
+  QWebEngineProfile *profile = QWebEngineProfile::defaultProfile();
+  CuteProfilePages::all()->common = profile;
+  profile->installEventFilter(CuteProfilePages::all());
+  return profile;
 }
 
 //  void QWebEngineProfile::downloadRequested(QWebEngineDownloadRequest

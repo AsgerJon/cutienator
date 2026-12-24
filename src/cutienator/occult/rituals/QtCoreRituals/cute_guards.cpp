@@ -12,19 +12,26 @@
 #include <QtCore/qpointer.h>
 #include <QtCore/private/qobject_p.h>
 
+//  Whether there is a QObject at an address; see cute_loops.cpp (P245).
+extern "C" bool ritual_cute_is_object(const void *address);
+
 struct CuteObjectGuard {
   QHash<const void *, QPointer<QObject>> held;
 };
 
 //  Guards the objects of a list, of whatever class built on QObject first:
-//  C++ lays every list of addresses out alike.
+//  C++ lays every list of addresses out alike. One that is gone already, as a
+//  marker the program removed and its legend still lists, is gone here too:
+//  it is not touched (2026-12-24, the ledger's P269).
 extern "C" Q_DECL_EXPORT
 CuteObjectGuard *ritual_cute_guard_objects(const QList<QObject *> *objects) {
   auto *guard = new CuteObjectGuard;
   guard->held.reserve(objects->size());
   for (QObject *object : *objects)
     if (object)
-      guard->held.insert(object, QPointer<QObject>(object));
+      guard->held.insert(object, ritual_cute_is_object(object)
+                                     ? QPointer<QObject>(object)
+                                     : QPointer<QObject>());
   return guard;
 }
 

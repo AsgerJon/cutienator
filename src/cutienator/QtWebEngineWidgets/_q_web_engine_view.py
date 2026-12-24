@@ -7,7 +7,9 @@ QWebEngineView binding of the Qt C++
 #  QtWebEngineWidgets/qwebengineview.h, Qt 6.12.0. Changes made here are
 #  lost, save 'findText', written by hand on 2026-12-06, and 'forPage',
 #  'printToPdf', 'pageAction', 'setPage' and 'print', written by hand on
-#  2026-12-16, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-16, and 'createStandardContextMenu', written by hand on
+#  2026-12-24, and 'settings', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -484,9 +486,9 @@ class QWebEngineView(QWidget):
       no object.
     """
     #  QWebEngineSettings *QWebEngineView::settings() const
-    address = self.uglySide.call('ritual_ZNK14QWebEngineView8settingsEv')
-    from ..QtWebEngineCore import QWebEngineSettings
-    return QWebEngineSettings._cuteAt(address)
+    #  As in Qt they are those of its page, and go with that.
+    from ..QtWebEngineCore import QWebEnginePage
+    return QWebEnginePage.settings(QWebEngineView.page(self))
 
   def lastContextMenuRequest(self) -> Optional[QWebEngineContextMenuRequest]:
     """
@@ -855,7 +857,19 @@ class QWebEngineView(QWidget):
     Optional[QMenu]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    RuntimeError
+      Nobody has asked for a menu yet, as by a right click: Qt reads what was
+      clicked on without a look, which ended the program.
     """
+    if QWebEngineView.lastContextMenuRequest(self) is None:
+      infoSpec = """The menu is made for what was clicked on, and nobody has
+      asked for one yet: 'lastContextMenuRequest()' is None. Call it in
+      'contextMenuEvent'."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     #  QMenu *QWebEngineView::createStandardContextMenu()
     address = self.uglySide.call(
         'ritual_ZN14QWebEngineView25createStandardContextMenuEv',

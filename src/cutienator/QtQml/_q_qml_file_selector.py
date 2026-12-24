@@ -5,8 +5,8 @@ QQmlFileSelector binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qqmlfileselector.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-22, and 'selector', written by hand
+#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -218,7 +218,8 @@ class QQmlFileSelector(QObject):
     #  QFileSelector *QQmlFileSelector::selector() const
     address = self.uglySide.call('ritual_ZNK16QQmlFileSelector8selectorEv')
     from ..QtCore import QFileSelector
-    return QFileSelector._cuteAt(address)
+    return self._keptByQt(
+        QFileSelector._cuteAt(address), 'its QQmlFileSelector')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

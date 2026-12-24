@@ -4,7 +4,9 @@ QVideoWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtMultimediaWidgets/qvideowidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtMultimediaWidgets/qvideowidget.h, Qt 6.12.0. Changes made here are lost,
+#  save 'videoSink', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -196,7 +198,7 @@ class QVideoWidget(QWidget):
     #  QVideoSink *QVideoWidget::videoSink() const
     address = self.uglySide.call('ritual_ZNK12QVideoWidget9videoSinkEv')
     from ..QtMultimedia import QVideoSink
-    return QVideoSink._cuteAt(address)
+    return self._keptByQt(QVideoSink._cuteAt(address), 'its QVideoWidget')
 
   def aspectRatioMode(self) -> Qt.AspectRatioMode:
     """

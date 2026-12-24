@@ -14,7 +14,8 @@ QQuickItem binding of the Qt C++
 #  'updatePaintNode', written by hand on 2026-12-22, and
 #  'UpdatePaintNodeData._cuteEndCall', written by hand on 2026-12-22, and
 #  'UpdatePaintNodeData.__init__', written by hand on 2026-12-22, and
-#  'grabTouchPoints', written by hand on 2026-12-23, and kept by hand; see
+#  'grabTouchPoints', written by hand on 2026-12-23, and 'deleteLater',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -1218,6 +1219,27 @@ class QQuickItem(QObject, QQmlParserStatus):
     address = self.uglySide.call('ritual_ZNK10QQuickItem10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def deleteLater(self) -> None:
+    """
+    Calls Qt's 'void QObject::deleteLater()', as 'QObject.deleteLater' does,
+    for any item but the one a window has all others in. Written by hand on
+    2026-12-24 (the ledger's P271).
+
+    Raises
+    ------
+
+    RuntimeError
+      It is the 'contentItem' of its window, which goes on using it and
+      removes it itself.
+    """
+    from . import QQuickWindow
+    window = QQuickItem.window(self)
+    if window is not None and QQuickWindow.contentItem(window) is self:
+      infoSpec = """This %s is the content item of its window, which goes on
+      using it and removes it itself: a program never does."""
+      raise RuntimeError(' '.join((infoSpec % type(self).__name__).split()))
+    QObject.deleteLater(self)
 
   def window(self) -> Optional[QQuickWindow]:
     """

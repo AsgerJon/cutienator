@@ -11,7 +11,9 @@
 //  ritual_cute_page_to_html and ritual_cute_page_to_plain_text, for
 //  QWebEnginePage.findText, toHtml and toPlainText; and on 2026-12-16
 //  ritual_cute_page_run_java_script and ritual_cute_page_print_to_pdf, at
-//  the end of the file, for runJavaScript and printToPdf with a function.
+//  the end of the file, for runJavaScript and printToPdf with a function; and
+//  on 2026-12-24 (the ledger's P270) 'cuteNoteWebPage' in the two rituals
+//  that make a page and in that of 'profile'.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebEngineCore/qwebenginepage.h>
 #include <QtCore/qstring.h>
@@ -48,6 +50,10 @@
 #include <QtWebEngineCore/QWebEngineFrame>
 #include <QtCore/QAnyStringView>
 #include <QtCore/qvariant.h>
+
+//  Has the profile of a page stay while the page is there; see
+//  q_web_engine_profile.cpp (the ledger's P270).
+void cuteNoteWebPage(QWebEnginePage *page, bool isCommon);
 
 //  Only a class built on QWebEnginePage may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -488,7 +494,9 @@ QString *ritual_ZN14QWebEnginePage2trEPKcS1_i(
 //  QWebEnginePage::QWebEnginePage(QObject *parent)
 extern "C" Q_DECL_EXPORT
 QWebEnginePage *ritual_ZN14QWebEnginePageC1EP7QObject(QObject *parent) {
-  return new CuteQWebEnginePage(parent);
+  auto *page = new CuteQWebEnginePage(parent);
+  cuteNoteWebPage(page, true);
+  return page;
 }
 
 //  QWebEnginePage::QWebEnginePage(QWebEngineProfile *profile, QObject
@@ -497,7 +505,9 @@ extern "C" Q_DECL_EXPORT
 QWebEnginePage *ritual_ZN14QWebEnginePageC1EP17QWebEngineProfileP7QObject(
     QWebEngineProfile *profile,
     QObject *parent) {
-  return new CuteQWebEnginePage(profile, parent);
+  auto *page = new CuteQWebEnginePage(profile, parent);
+  cuteNoteWebPage(page, false);
+  return page;
 }
 
 //  QWebEnginePage::~QWebEnginePage()
@@ -530,6 +540,8 @@ QString *ritual_ZNK14QWebEnginePage12selectedTextEv(
 extern "C" Q_DECL_EXPORT
 QWebEngineProfile *ritual_ZNK14QWebEnginePage7profileEv(
     const QWebEnginePage *self) {
+  //  One a program did not make is that of a view, with no profile named.
+  cuteNoteWebPage(const_cast<QWebEnginePage *>(self), true);
   return self->profile();
 }
 

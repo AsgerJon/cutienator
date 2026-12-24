@@ -7,8 +7,8 @@ QMetaProperty binding of the Qt C++
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost, save
 #  'readOnGadget', 'writeOnGadget', 'resetOnGadget', written by hand on
 #  2026-12-19, and '_checkTarget', 'read', 'write', 'reset', 'bindable',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and 'bindable', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -563,7 +563,9 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK13QMetaProperty8bindableEP7QObject',
         self._addressOf(object),
     )
-    return QUntypedBindable._cuteOwning(address)
+    given = QUntypedBindable._cuteOwning(address)
+    given.__bound_object__ = object
+    return given
 
   @overload(object)
   def readOnGadget(self, gadget: object) -> QVariant:

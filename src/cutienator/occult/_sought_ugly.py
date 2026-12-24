@@ -14,7 +14,9 @@ from typing import TYPE_CHECKING
 from . import Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
+  from typing import Any, Optional, Tuple, Union
+
+  Way = Union[str, Tuple[str, str]]
 
 
 class SoughtUgly(Ugly):
@@ -50,7 +52,7 @@ class SoughtUgly(Ugly):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def isThere(found: int, address: int, way: str) -> bool:
+  def isThere(found: int, address: int, way: Way) -> bool:
     """
     Says whether an object is where it was found.
 
@@ -63,9 +65,14 @@ class SoughtUgly(Ugly):
     address : int
       The address of the object looked for, which may be gone.
 
-    way : str
-      Where it is from there, a key of '__ways__'.
+    way : Union[str, Tuple[str, str]]
+      Where it is from there, a key of '__ways__'. Or the part and the ritual
+      of the function that gave it, which is asked again, as 'settings' of a
+      QWebEnginePage: it is there where that gives the same one (by hand on
+      2026-12-24, the ledger's P269).
     """
+    if isinstance(way, tuple):
+      return Rituals.callFrom(way[0], way[1], found) == address
     partName, ritualName, number = SoughtUgly.__ways__[way]
     return Rituals.callFrom(partName, ritualName, found, address, number)
 
@@ -100,7 +107,7 @@ class SoughtUgly(Ugly):
   #  The cute object this one was found by, and the way from there; see
   #  'reachThrough'. None for one that is not looked for.
   __reached_through__ = None  # type: Optional[Any]
-  __reached_way__ = None  # type: Optional[str]
+  __reached_way__ = None  # type: Optional[Way]
   #  The way one was looked for until it was handed to the caller; see
   #  'stopSeeking'.
   __reached_before__ = None  # type: Optional[str]
@@ -162,7 +169,7 @@ class SoughtUgly(Ugly):
       if not before.isEmptied():
         before._endSide('Qt has removed it, and another object is there now')
 
-  def reachThrough(self, through: Any, way: str) -> None:
+  def reachThrough(self, through: Any, way: Way) -> None:
     """
     Notes the cute object this one was found by, from which it is looked for
     before each use from here on. Does nothing where one was noted before.
@@ -173,8 +180,8 @@ class SoughtUgly(Ugly):
     through : Any
       The cute object, which is held.
 
-    way : str
-      Where this one is from there, a key of '__ways__'.
+    way : Union[str, Tuple[str, str]]
+      Where this one is from there; see 'isThere'.
     """
     if self.isSought():
       return
@@ -192,7 +199,7 @@ class SoughtUgly(Ugly):
         other.__reached_here__ = weakref.WeakValueDictionary()
       other.__reached_here__[self.__cpp_address__] = self._liveSide()
 
-  def reachFrom(self, through: Any, way: str) -> None:
+  def reachFrom(self, through: Any, way: Way) -> None:
     """Notes the cute object this one was found by, as 'reachThrough' does,
     where nothing else tells of its end: not for one Qt watches, nor for one
     whose destructor tells; see 'Ugly.noteEnd' and 'Ugly.haveTell'."""

@@ -11,7 +11,9 @@ QWebEngineProfile binding of the Qt C++
 #  '_keepForResult' and '_checkWorld', written by hand on 2026-12-16, and
 #  '__icon_side_ceiling__', '_refuseIconSize', written by hand on 2026-12-20,
 #  and '_keepForQt', '_keepForResult', written by hand on 2026-12-24, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'settings', 'scripts', 'setHttpAcceptLanguage', '_checkHeader', written by
+#  hand on 2026-12-24, and 'clientCertificateStore', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -494,9 +496,9 @@ class QWebEngineProfile(QObject):
       no object.
     """
     #  QWebEngineSettings *QWebEngineProfile::settings() const
-    address = self.uglySide.call('ritual_ZNK17QWebEngineProfile8settingsEv')
     from . import QWebEngineSettings
-    return QWebEngineSettings._cuteAt(address)
+    return self._cuteOfOwn(
+        QWebEngineSettings, 'ritual_ZNK17QWebEngineProfile8settingsEv')
 
   def scripts(self) -> Optional[QWebEngineScriptCollection]:
     """
@@ -513,9 +515,10 @@ class QWebEngineProfile(QObject):
       no object.
     """
     #  QWebEngineScriptCollection *QWebEngineProfile::scripts() const
-    address = self.uglySide.call('ritual_ZNK17QWebEngineProfile7scriptsEv')
     from . import QWebEngineScriptCollection
-    return QWebEngineScriptCollection._cuteAt(address)
+    return self._cuteOfOwn(
+        QWebEngineScriptCollection,
+        'ritual_ZNK17QWebEngineProfile7scriptsEv')
 
   def clientHints(self) -> Optional[QWebEngineClientHints]:
     """
@@ -911,7 +914,15 @@ class QWebEngineProfile(QObject):
 
     httpAcceptLanguage : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    ValueError
+      It holds the end of a line or a zero, which no header may: Chromium
+      ends the program with the next request.
     """
+    QWebEngineProfile._checkHeader(httpAcceptLanguage)
     #  void QWebEngineProfile::setHttpAcceptLanguage(const QString
     #      &httpAcceptLanguage)
     self.uglySide.call(
@@ -1167,6 +1178,39 @@ class QWebEngineProfile(QObject):
       %r cannot be called so: %s."""
       info = infoSpec % (qtName, count, function, typeError)
       raise TypeError(' '.join(info.split())) from typeError
+
+  @staticmethod
+  def _checkHeader(value: str, name: Optional[bytes] = None) -> None:
+    """
+    Refuses a header Chromium ends the program for ('CHECK' of its
+    'HttpRequestHeaders'). Written by hand on 2026-12-24 (the ledger's P267).
+
+    Parameters
+    ----------
+
+    value : str
+      What the header says.
+
+    name : Optional[bytes]
+      Its name. None for one Qt names.
+
+    Raises
+    ------
+
+    ValueError
+      The value holds the end of a line or a zero. Or the name is empty, or
+      holds anything but the letters, numbers and signs HTTP has for one.
+    """
+    import re
+    if name is not None and not re.match(
+        rb"[-!#$%&'*+.^_`|~0-9A-Za-z]+\Z", name):
+      infoSpec = """No header of HTTP has the name %r: it is made of letters,
+      numbers and a few signs, as 'X-My-Name'."""
+      raise ValueError(' '.join((infoSpec % (name,)).split()))
+    if any(one in value for one in '\0\r\n'):
+      infoSpec = """A header of HTTP is one line, and %r holds the end of
+      one, or a zero."""
+      raise ValueError(' '.join((infoSpec % (value,)).split()))
 
   @staticmethod
   def _keepForQt(
@@ -1676,11 +1720,10 @@ class QWebEngineProfile(QObject):
     """
     #  QWebEngineClientCertificateStore
     #      *QWebEngineProfile::clientCertificateStore()
-    address = self.uglySide.call(
-        'ritual_ZN17QWebEngineProfile22clientCertificateStoreEv',
-    )
     from . import QWebEngineClientCertificateStore
-    return QWebEngineClientCertificateStore._cuteAt(address)
+    return self._cuteOfOwn(
+        QWebEngineClientCertificateStore,
+        'ritual_ZN17QWebEngineProfile22clientCertificateStoreEv')
 
   @overload(QWebEngineDownloadRequest)
   @overload(NoneType)

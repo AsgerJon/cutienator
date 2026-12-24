@@ -27,6 +27,7 @@ from ._sought_ugly import SoughtUgly
 from ._layout_ugly import LayoutUgly
 from ._index_ugly import IndexUgly
 from ._scene_ugly import SceneUgly
+from ._accessible_ugly import AccessibleUgly
 from ._view_ugly import ViewUgly
 
 __all__ = (
@@ -51,5 +52,6 @@ __all__ = (
     'LayoutUgly',
     'IndexUgly',
     'SceneUgly',
+    'AccessibleUgly',
     'ViewUgly',
 )

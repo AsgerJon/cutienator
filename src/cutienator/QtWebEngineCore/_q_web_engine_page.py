@@ -10,8 +10,9 @@ QWebEnginePage binding of the Qt C++
 #  'save', 'setLifecycleState', '_refuseDiscarded', written by hand on
 #  2026-12-16, and 'setWebChannel', written by hand on 2026-12-20, and
 #  'findText', written by hand on 2026-12-23, and '__checked_writes__',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and 'chooseFiles', written by hand on
+#  2026-12-24, and 'settings', 'scripts', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -840,9 +841,9 @@ class QWebEnginePage(QObject):
       no object.
     """
     #  QWebEngineSettings *QWebEnginePage::settings() const
-    address = self.uglySide.call('ritual_ZNK14QWebEnginePage8settingsEv')
     from . import QWebEngineSettings
-    return QWebEngineSettings._cuteAt(address)
+    return self._cuteOfOwn(
+        QWebEngineSettings, 'ritual_ZNK14QWebEnginePage8settingsEv')
 
   def webChannel(self) -> Optional[QWebChannel]:
     """
@@ -1747,9 +1748,9 @@ class QWebEnginePage(QObject):
       None when Qt gave back no object.
     """
     #  QWebEngineScriptCollection &QWebEnginePage::scripts()
-    address = self.uglySide.call('ritual_ZN14QWebEnginePage7scriptsEv')
     from . import QWebEngineScriptCollection
-    return QWebEngineScriptCollection._cuteAt(address)
+    return self._cuteOfOwn(
+        QWebEngineScriptCollection, 'ritual_ZN14QWebEnginePage7scriptsEv')
 
   @overload(str)
   @overload(str, QWebEngineDownloadRequest.SavePageFormat)
@@ -3005,6 +3006,8 @@ class QWebEnginePage(QObject):
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
+      For an empty one a list of one empty name is passed on, as Chromium
+      does: Qt reads the first without a look, which ended the program.
 
     acceptedMimeTypes : QStringList
       Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
@@ -3016,7 +3019,22 @@ class QWebEnginePage(QObject):
 
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    ValueError
+      One of the types is neither a suffix, as '.png', nor a type of file, as
+      'image/png' or 'image/*': Qt ends the program for any other.
     """
+    for kind in acceptedMimeTypes:
+      if kind[:1] != '.' and not kind.endswith('/*') and (
+          '/' not in kind or kind.endswith('*')):
+        infoSpec = """'%s' is no type of file: it is a suffix, as '.png', or
+        a type, as 'image/png' or 'image/*'."""
+        raise ValueError(' '.join((infoSpec % kind).split()))
+    if not len(oldFiles):
+      oldFiles = QStringList([''])
     #  QStringList QWebEnginePage::chooseFiles(FileSelectionMode mode, const
     #      QStringList &oldFiles, const QStringList &acceptedMimeTypes)
     ritual = (

@@ -10,8 +10,8 @@ QFileSystemModel binding of the Qt C++
 #  'sibling', 'hasChildren', 'canFetchMore', 'fetchMore', 'rowCount',
 #  'flags', 'fileInfo', 'filePath', 'isDir', 'size', 'type', 'lastModified',
 #  'permissions', 'mkdir', 'rmdir', 'setData', 'dropMimeData', 'mimeData',
-#  'remove', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'remove', written by hand on 2026-12-23, and 'iconProvider', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -927,11 +927,10 @@ class QFileSystemModel(QAbstractItemModel):
       no object.
     """
     #  QAbstractFileIconProvider *QFileSystemModel::iconProvider() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QFileSystemModel12iconProviderEv',
-    )
     from . import QAbstractFileIconProvider
-    return QAbstractFileIconProvider._cuteAt(address)
+    return self._cuteOfOwn(
+        QAbstractFileIconProvider,
+        'ritual_ZNK16QFileSystemModel12iconProviderEv')
 
   def filter(self) -> QDir.Filters:
     """

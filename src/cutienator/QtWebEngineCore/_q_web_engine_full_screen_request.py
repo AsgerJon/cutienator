@@ -5,7 +5,9 @@ QWebEngineFullScreenRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginefullscreenrequest.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save '_needRequest', '__init__', 'reject', 'accept',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -174,6 +176,7 @@ class QWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
     Qt's own words:
     https://doc.qt.io/qt-6/qwebenginefullscreenrequest.html
     """
+    self.__asks_nothing__ = True
     #  QWebEngineFullScreenRequest::QWebEngineFullScreenRequest()
     self._noteCreation(QWebEngineFullScreenRequest, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN27QWebEngineFullScreenRequestC1Ev',
@@ -197,6 +200,7 @@ class QWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QWebEngineFullScreenRequest,
       which stays Python's own.
     """
+    self.__asks_nothing__ = other.__asks_nothing__
     #  QWebEngineFullScreenRequest::QWebEngineFullScreenRequest(const
     #      QWebEngineFullScreenRequest &other)
     self._noteCreation(QWebEngineFullScreenRequest, lambda: Rituals.callFrom(
@@ -225,13 +229,33 @@ class QWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Whether a program made it, or copied one it made: it asks for nothing.
+  __asks_nothing__ = False  # type: bool
+
+  def _needRequest(self) -> None:
+    """Refuses a function of a request no page has made, which ended the
+    program: Qt goes to the page without a look. Written by hand on
+    2026-12-24 (the ledger's P267)."""
+    if self.__asks_nothing__:
+      infoSpec = """This %s was made by the program and asks for nothing: a
+      page hands one over by its signal 'fullScreenRequested'."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
+
   def reject(self) -> None:
     """
     Calls Qt's 'void QWebEngineFullScreenRequest::reject()'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebenginefullscreenrequest.html#reject
+
+    Raises
+    ------
+
+    RuntimeError
+      The program made the request itself; see '_needRequest'.
     """
+    self._needRequest()
     #  void QWebEngineFullScreenRequest::reject()
     self.uglySide.call('ritual_ZN27QWebEngineFullScreenRequest6rejectEv')
 
@@ -241,6 +265,13 @@ class QWebEngineFullScreenRequest(CuteMixin, metaclass=MetaCute):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebenginefullscreenrequest.html#accept
+
+    Raises
+    ------
+
+    RuntimeError
+      The program made the request itself; see '_needRequest'.
     """
+    self._needRequest()
     #  void QWebEngineFullScreenRequest::accept()
     self.uglySide.call('ritual_ZN27QWebEngineFullScreenRequest6acceptEv')

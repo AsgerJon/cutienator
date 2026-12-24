@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteFlags, CuteNum, WAIT
+from ..occult import SoughtUgly
 from ..QtCore import QSize
 from . import QRhiResource, QRhiSwapChainHdrInfo, QRhiSwapChainProxyData
 from . import QRhiSwapChainRenderTarget
@@ -150,6 +151,9 @@ class QRhiSwapChain(QRhiResource):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiSwapChain'
+  #  That of a QQuickWindow goes with it, and nobody is told: it is looked
+  #  for before each use (2026-12-24, the ledger's P269).
+  __ugly_class__ = SoughtUgly
 
   #  A program may use a QRhiSwapChain and may not make one: Qt's QRhi
   #  alone makes them. So calling the class raises 'EldritchError'; see

@@ -4,7 +4,9 @@ QAbstractSeries binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCharts/qabstractseries.h, Qt 6.12.0. Changes made here are lost.
+#  QtCharts/qabstractseries.h, Qt 6.12.0. Changes made here are lost, save
+#  'attachAxis', written by hand on 2026-12-24, and 'detachAxis', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -413,8 +415,7 @@ class QAbstractSeries(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAbstractAxis)
-  @overload(NoneType)
-  def attachAxis(self, axis: Optional[QAbstractAxis]) -> bool:
+  def attachAxis(self, axis: QAbstractAxis) -> bool:
     """
     Calls Qt's 'bool QAbstractSeries::attachAxis(QAbstractAxis *axis)'.
 
@@ -423,9 +424,9 @@ class QAbstractSeries(QObject):
     Parameters
     ----------
 
-    axis : Optional[QAbstractAxis]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    axis : QAbstractAxis
+      Passed on as the address of its C++ object. Not None: Qt reads it
+      without a look, which ended the program.
     """
     #  bool QAbstractSeries::attachAxis(QAbstractAxis *axis)
     return self.uglySide.call(
@@ -434,8 +435,7 @@ class QAbstractSeries(QObject):
     )
 
   @overload(QAbstractAxis)
-  @overload(NoneType)
-  def detachAxis(self, axis: Optional[QAbstractAxis]) -> bool:
+  def detachAxis(self, axis: QAbstractAxis) -> bool:
     """
     Calls Qt's 'bool QAbstractSeries::detachAxis(QAbstractAxis *axis)'.
 
@@ -444,9 +444,9 @@ class QAbstractSeries(QObject):
     Parameters
     ----------
 
-    axis : Optional[QAbstractAxis]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    axis : QAbstractAxis
+      Passed on as the address of its C++ object. Not None: Qt reads it
+      without a look, which ended the program.
     """
     #  bool QAbstractSeries::detachAxis(QAbstractAxis *axis)
     return self.uglySide.call(

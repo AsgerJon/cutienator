@@ -13,7 +13,10 @@ QGraphicsItem binding of the Qt C++
 #  '_startStanding', '_handItemChange', written by hand on 2026-12-23, and
 #  '__ugly_class__', written by hand on 2026-12-23, and '_refuseCircle',
 #  'setParentItem', 'setGroup', written by hand on 2026-12-23, and
-#  '__holder_ritual__', written by hand on 2026-12-23, and kept by hand; see
+#  '__holder_ritual__', written by hand on 2026-12-23, and
+#  'installSceneEventFilter', written by hand on 2026-12-24, and
+#  'removeSceneEventFilter', written by hand on 2026-12-24, and
+#  'stackBefore', written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -5055,7 +5058,23 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     sibling : Optional[QGraphicsItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    ValueError
+      Neither has a parent, and they are not in the same scene: Qt takes the
+      place of the one in its scene for a place in the other scene.
     """
+    scene = QGraphicsItem.scene(self)
+    if sibling is not None and scene is not None and (
+        QGraphicsItem.parentItem(self) is None) and (
+        QGraphicsItem.parentItem(sibling) is None) and (
+        QGraphicsItem.scene(sibling) is not scene):
+      infoSpec = """An item is stacked before one of the same scene, and this
+      %s is in another one, or in none."""
+      info = infoSpec % type(sibling).__name__
+      raise ValueError(' '.join(info.split()))
     #  void QGraphicsItem::stackBefore(const QGraphicsItem *sibling)
     self._callAs(
         'QGraphicsItem', 'ritual_ZN13QGraphicsItem11stackBeforeEPKS_',
@@ -5242,10 +5261,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(THIS)
-  @overload(NoneType)
   def installSceneEventFilter(
       self,
-      filterItem: Optional[QGraphicsItem],
+      filterItem: QGraphicsItem,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsItem::installSceneEventFilter(QGraphicsItem
@@ -5257,9 +5275,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    filterItem : Optional[QGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    filterItem : QGraphicsItem
+      Passed on as the address of its C++ object. Not None: Qt reads it
+      without a look, which ended the program.
     """
     #  void QGraphicsItem::installSceneEventFilter(QGraphicsItem *filterItem)
     self._callAs(
@@ -5269,10 +5287,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(THIS)
-  @overload(NoneType)
   def removeSceneEventFilter(
       self,
-      filterItem: Optional[QGraphicsItem],
+      filterItem: QGraphicsItem,
   ) -> None:
     """
     Calls Qt's 'void QGraphicsItem::removeSceneEventFilter(QGraphicsItem
@@ -5284,9 +5301,9 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    filterItem : Optional[QGraphicsItem]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    filterItem : QGraphicsItem
+      Passed on as the address of its C++ object. Not None: Qt reads it
+      without a look, which ended the program.
     """
     #  void QGraphicsItem::removeSceneEventFilter(QGraphicsItem *filterItem)
     self._callAs(

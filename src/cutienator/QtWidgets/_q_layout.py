@@ -9,7 +9,8 @@ QLayout binding of the Qt C++
 #  'takeAt', 'replaceWidget', written by hand on 2026-12-23, and
 #  '_foundItem', '_takenItem', written by hand on 2026-12-23, and 'indexOf',
 #  'addItem', 'removeItem', '_holdsItem', '_lentItem', '_newItem', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and 'setParent', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -446,6 +447,39 @@ class QLayout(QObject, QLayoutItem):
     address = self.uglySide.call('ritual_ZNK7QLayout7menuBarEv')
     from . import QWidget
     return QWidget._cuteAt(address)
+
+  @overload(QObject)
+  @overload(NoneType)
+  def setParent(self, parent: Optional[QObject]) -> None:
+    """
+    Calls Qt's 'void QObject::setParent(QObject *parent)', as
+    'QObject.setParent' does, for a layout no widget is laid out by. Written
+    by hand on 2026-12-24 (the ledger's P266).
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Raises
+    ------
+
+    RuntimeError
+      The layout is that of a widget. Qt takes it off by no public function:
+      the widget went on asking it, and ended the program as it was resized.
+    """
+    from . import QWidget
+    holder = QObject.parent(self)
+    if holder is not parent and isinstance(holder, QWidget) and (
+        QWidget.layout(holder) is self):
+      infoSpec = """This %s is the layout of a %s, which goes on using it.
+      Hand it to another widget by 'setLayout', or remove it by
+      'deleteLater', and the widget can have a new one."""
+      info = infoSpec % (type(self).__name__, type(holder).__name__)
+      raise RuntimeError(' '.join(info.split()))
+    QObject.setParent(self, parent)
 
   def parentWidget(self) -> Optional[QWidget]:
     """

@@ -6,7 +6,8 @@ QPageSetupDialog binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPrintSupport/qpagesetupdialog.h, Qt 6.12.0. Changes made here are lost,
 #  save 'open', written by hand on 2026-12-17, and 'exec', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'printer', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -350,6 +351,5 @@ class QPageSetupDialog(QDialog):
       no object.
     """
     #  QPrinter *QPageSetupDialog::printer()
-    address = self.uglySide.call('ritual_ZN16QPageSetupDialog7printerEv')
     from . import QPrinter
-    return QPrinter._cuteAt(address)
+    return self._cuteOfOwn(QPrinter, 'ritual_ZN16QPageSetupDialog7printerEv')

@@ -6,7 +6,9 @@ Qt3DRender::QRenderSettings binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/qrendersettings.h, Qt 6.12.0. Changes made here are lost, save
 #  'activeFrameGraph', '_frameGraphAt', '__init__', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and 'pickingSettings', written by hand on 2026-12-24, and
+#  'renderCapabilities', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -380,7 +382,9 @@ class QRenderSettings(Qt3DCore.QComponent):
     address = self.uglySide.call(
         'ritual_ZN10Qt3DRender15QRenderSettings18renderCapabilitiesEv',
     )
-    return Qt3DRender.QRenderCapabilities._cuteAt(address)
+    return self._keptByQt(
+        Qt3DRender.QRenderCapabilities._cuteAt(address),
+        'its QRenderSettings')
 
   def pickingSettings(self) -> Optional[Qt3DRender.QPickingSettings]:
     """
@@ -401,7 +405,8 @@ class QRenderSettings(Qt3DCore.QComponent):
     address = self.uglySide.call(
         'ritual_ZN10Qt3DRender15QRenderSettings15pickingSettingsEv',
     )
-    return Qt3DRender.QPickingSettings._cuteAt(address)
+    return self._keptByQt(
+        Qt3DRender.QPickingSettings._cuteAt(address), 'its QRenderSettings')
 
   @overload(WAIT['Qt3DRender.QFrameGraphNode'])
   @overload(NoneType)

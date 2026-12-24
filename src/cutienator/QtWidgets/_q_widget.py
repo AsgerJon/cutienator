@@ -12,8 +12,8 @@ QWidget binding of the Qt C++
 #  '_createUglySide', written by hand on 2026-12-22, and 'setParent', written
 #  by hand on 2026-12-23, and 'setBackgroundRole', 'setForegroundRole',
 #  written by hand on 2026-12-23, and 'setAttribute', 'testAttribute',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and 'sharedPainter', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2792,9 +2792,8 @@ class QWidget(QObject, QPaintDevice):
     ritual = 'ritual_ZNK7QWidget13sharedPainterEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK7QWidget13sharedPainterEv'
-    address = self.uglySide.call(ritual)
     from ..QtGui import QPainter
-    return QPainter._cuteAt(address)
+    return self._cuteOfOwn(QPainter, ritual)
 
   @overload(Qt.InputMethodQuery)
   def inputMethodQuery(self, query: Qt.InputMethodQuery) -> QVariant:

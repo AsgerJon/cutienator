@@ -6,8 +6,8 @@ QPdfWriter binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpdfwriter.h, Qt 6.12.0. Changes made here are lost, save
 #  '__init__', written by hand on 2026-12-15, and '__lost_without_device__',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and 'paintEngine', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -370,9 +370,8 @@ class QPdfWriter(QObject, QPagedPaintDevice):
     ritual = 'ritual_ZNK10QPdfWriter11paintEngineEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK10QPdfWriter11paintEngineEv'
-    address = self.uglySide.call(ritual)
     from . import QPaintEngine
-    return QPaintEngine._cuteAt(address)
+    return self._cuteOfOwn(QPaintEngine, ritual)
 
   @overload(QPaintDevice.PaintDeviceMetric)
   def metric(self, id: QPaintDevice.PaintDeviceMetric) -> int:

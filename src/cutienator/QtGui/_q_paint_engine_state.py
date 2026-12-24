@@ -5,7 +5,8 @@ QPaintEngineState binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost, save
-#  '__eldritch_class__', written by hand on 2026-12-13 and kept by hand; see
+#  '__eldritch_class__', written by hand on 2026-12-13, and 'painter',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -397,8 +398,8 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QPainter *QPaintEngineState::painter() const
-    address = self.uglySide.call('ritual_ZNK17QPaintEngineState7painterEv')
-    return QPainter._cuteAt(address)
+    return self._cuteOfOwn(
+        QPainter, 'ritual_ZNK17QPaintEngineState7painterEv')
 
   def brushNeedsResolving(self) -> bool:
     """

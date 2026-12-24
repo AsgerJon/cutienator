@@ -6,11 +6,22 @@ QAccessibleInterface binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost, save
 #  'relations', written by hand on 2026-12-06 and again on 2026-12-12,
-#  '_handRelationsToQt', '__virtual_functions__', '__doc__', written by
-#  hand on 2026-12-12, and '__virtual_turns__', written by hand on
-#  2026-12-14, and kept by hand; see bin/dev_tooling/by_hand.txt. Taken
-#  out by hand on 2026-12-12: '__virtual_left_out__', which held the
-#  function relations alone, now among the virtual functions.
+#  '_handRelationsToQt', '__virtual_functions__', '__doc__', written by hand
+#  on 2026-12-12, and '__virtual_turns__', written by hand on 2026-12-14, and
+#  '__ugly_class__', written by hand on 2026-12-24, and '_cuteAt', written by
+#  hand on 2026-12-24, and 'textInterface', written by hand on 2026-12-24,
+#  and 'editableTextInterface', written by hand on 2026-12-24, and
+#  'valueInterface', written by hand on 2026-12-24, and 'actionInterface',
+#  written by hand on 2026-12-24, and 'imageInterface', written by hand on
+#  2026-12-24, and 'tableInterface', written by hand on 2026-12-24, and
+#  'tableCellInterface', written by hand on 2026-12-24, and
+#  'hyperlinkInterface', written by hand on 2026-12-24, and
+#  'selectionInterface', written by hand on 2026-12-24, and
+#  'attributesInterface', written by hand on 2026-12-24, and
+#  'viewportInterface', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
+#  '__virtual_left_out__', which held the function relations alone, now among
+#  the virtual functions.
 from __future__ import annotations
 
 import builtins
@@ -21,7 +32,7 @@ from worktoy.waitaminute import TypeException
 from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, MetaCute
-from ..occult import Rituals
+from ..occult import AccessibleUgly, Rituals
 from ..QtCore import QHash, QList
 from . import QAccessible
 
@@ -95,6 +106,16 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @classmethod
+  def _cuteAt(cls, address: Optional[int]) -> Optional[Any]:
+    """Gives the cute object standing for the one at an address, as
+    'CuteMixin._cuteAt', and notes the number Qt has it under; see
+    'AccessibleUgly'. Written by hand on 2026-12-24 (the ledger's P269)."""
+    found = super()._cuteAt(address)
+    if found is not None:
+      found.uglySide.noteNumber()
+    return found
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +123,9 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleInterface'
+  #  Qt has each under a number and removes it with nobody told; see
+  #  'AccessibleUgly' (2026-12-24, the ledger's P269).
+  __ugly_class__ = AccessibleUgly
 
   #  A C++ QAccessibleInterface Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
@@ -865,11 +889,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleTextInterface *QAccessibleInterface::textInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface13textInterfaceEv',
-    )
     from . import QAccessibleTextInterface
-    return QAccessibleTextInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleTextInterface,
+        'ritual_ZN20QAccessibleInterface13textInterfaceEv')
 
   def editableTextInterface(
       self,
@@ -890,11 +913,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleEditableTextInterface
     #      *QAccessibleInterface::editableTextInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface21editableTextInterfaceEv',
-    )
     from . import QAccessibleEditableTextInterface
-    return QAccessibleEditableTextInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleEditableTextInterface,
+        'ritual_ZN20QAccessibleInterface21editableTextInterfaceEv')
 
   def valueInterface(self) -> Optional[QAccessibleValueInterface]:
     """
@@ -912,11 +934,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleValueInterface *QAccessibleInterface::valueInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface14valueInterfaceEv',
-    )
     from . import QAccessibleValueInterface
-    return QAccessibleValueInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleValueInterface,
+        'ritual_ZN20QAccessibleInterface14valueInterfaceEv')
 
   def actionInterface(self) -> Optional[QAccessibleActionInterface]:
     """
@@ -934,11 +955,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleActionInterface *QAccessibleInterface::actionInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface15actionInterfaceEv',
-    )
     from . import QAccessibleActionInterface
-    return QAccessibleActionInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleActionInterface,
+        'ritual_ZN20QAccessibleInterface15actionInterfaceEv')
 
   def imageInterface(self) -> Optional[QAccessibleImageInterface]:
     """
@@ -956,11 +976,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleImageInterface *QAccessibleInterface::imageInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface14imageInterfaceEv',
-    )
     from . import QAccessibleImageInterface
-    return QAccessibleImageInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleImageInterface,
+        'ritual_ZN20QAccessibleInterface14imageInterfaceEv')
 
   def tableInterface(self) -> Optional[QAccessibleTableInterface]:
     """
@@ -978,11 +997,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QAccessibleTableInterface *QAccessibleInterface::tableInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface14tableInterfaceEv',
-    )
     from . import QAccessibleTableInterface
-    return QAccessibleTableInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleTableInterface,
+        'ritual_ZN20QAccessibleInterface14tableInterfaceEv')
 
   def tableCellInterface(self) -> Optional[QAccessibleTableCellInterface]:
     """
@@ -1001,11 +1019,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleTableCellInterface
     #      *QAccessibleInterface::tableCellInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface18tableCellInterfaceEv',
-    )
     from . import QAccessibleTableCellInterface
-    return QAccessibleTableCellInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleTableCellInterface,
+        'ritual_ZN20QAccessibleInterface18tableCellInterfaceEv')
 
   def hyperlinkInterface(self) -> Optional[QAccessibleHyperlinkInterface]:
     """
@@ -1024,11 +1041,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleHyperlinkInterface
     #      *QAccessibleInterface::hyperlinkInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface18hyperlinkInterfaceEv',
-    )
     from . import QAccessibleHyperlinkInterface
-    return QAccessibleHyperlinkInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleHyperlinkInterface,
+        'ritual_ZN20QAccessibleInterface18hyperlinkInterfaceEv')
 
   def selectionInterface(self) -> Optional[QAccessibleSelectionInterface]:
     """
@@ -1047,11 +1063,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleSelectionInterface
     #      *QAccessibleInterface::selectionInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface18selectionInterfaceEv',
-    )
     from . import QAccessibleSelectionInterface
-    return QAccessibleSelectionInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleSelectionInterface,
+        'ritual_ZN20QAccessibleInterface18selectionInterfaceEv')
 
   def attributesInterface(self) -> Optional[QAccessibleAttributesInterface]:
     """
@@ -1070,11 +1085,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleAttributesInterface
     #      *QAccessibleInterface::attributesInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface19attributesInterfaceEv',
-    )
     from . import QAccessibleAttributesInterface
-    return QAccessibleAttributesInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleAttributesInterface,
+        'ritual_ZN20QAccessibleInterface19attributesInterfaceEv')
 
   def viewportInterface(self) -> Optional[QAccessibleViewportInterface]:
     """
@@ -1093,11 +1107,10 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleViewportInterface
     #      *QAccessibleInterface::viewportInterface()
-    address = self.uglySide.call(
-        'ritual_ZN20QAccessibleInterface17viewportInterfaceEv',
-    )
     from . import QAccessibleViewportInterface
-    return QAccessibleViewportInterface._cuteAt(address)
+    return self._cuteOfOwn(
+        QAccessibleViewportInterface,
+        'ritual_ZN20QAccessibleInterface17viewportInterfaceEv')
 
   @overload(int, builtins.object)
   def virtual_hook(self, id: int, data: object) -> None:

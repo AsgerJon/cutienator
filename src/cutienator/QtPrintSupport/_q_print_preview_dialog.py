@@ -5,8 +5,8 @@ QPrintPreviewDialog binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPrintSupport/qprintpreviewdialog.h, Qt 6.12.0. Changes made here are
-#  lost, save 'open', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  lost, save 'open', written by hand on 2026-12-17, and 'printer', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -369,9 +369,9 @@ class QPrintPreviewDialog(QDialog):
       no object.
     """
     #  QPrinter *QPrintPreviewDialog::printer()
-    address = self.uglySide.call('ritual_ZN19QPrintPreviewDialog7printerEv')
     from . import QPrinter
-    return QPrinter._cuteAt(address)
+    return self._cuteOfOwn(
+        QPrinter, 'ritual_ZN19QPrintPreviewDialog7printerEv')
 
   @overload(int)
   def done(self, result: int) -> None:

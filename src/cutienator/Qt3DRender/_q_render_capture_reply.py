@@ -4,7 +4,9 @@ Qt3DRender::QRenderCaptureReply binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qrendercapture.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qrendercapture.h, Qt 6.12.0. Changes made here are lost, save
+#  'deleteLater', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -204,6 +206,22 @@ class QRenderCaptureReply(QObject):
     return self.uglySide.call(
         'ritual_ZNK10Qt3DRender19QRenderCaptureReply9captureIdEv',
     )
+
+  def deleteLater(self) -> None:
+    """
+    Calls Qt's 'void QObject::deleteLater()', as 'QObject.deleteLater' does,
+    once the picture has come: until then Qt writes into this, and one
+    removed before ended the program. Written by hand on 2026-12-24 (the
+    ledger's P271).
+    """
+    if QRenderCaptureReply.isComplete(self):
+      QObject.deleteLater(self)
+    elif not self.__goes_when_complete__:
+      self.__goes_when_complete__ = True
+      self.completed.connect(self.deleteLater)
+
+  #  Whether it was asked to go before the picture had come.
+  __goes_when_complete__ = False  # type: bool
 
   def isComplete(self) -> bool:
     """

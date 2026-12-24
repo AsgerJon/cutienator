@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: whether a QQuickWindow can be grabbed.",
+    "See cute_window_state.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_quick_window_can_grab": ["bool", "address"]
+  }
+}

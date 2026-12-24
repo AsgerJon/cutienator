@@ -4,7 +4,9 @@ QQuickWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQuickWidgets/qquickwidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtQuickWidgets/qquickwidget.h, Qt 6.12.0. Changes made here are lost, save
+#  'quickWindow', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -444,7 +446,7 @@ class QQuickWidget(QWidget):
     """
     #  QQuickWindow *QQuickWidget::quickWindow() const
     address = self.uglySide.call('ritual_ZNK12QQuickWidget11quickWindowEv')
-    return QQuickWindow._cuteAt(address)
+    return self._keptByQt(QQuickWindow._cuteAt(address), 'its QQuickWidget')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

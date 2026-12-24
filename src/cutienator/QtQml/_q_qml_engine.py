@@ -9,7 +9,8 @@ QQmlEngine binding of the Qt C++
 #  'contextForObject', written by hand on 2026-12-16, and 'addImportPath',
 #  'addPluginPath', written by hand on 2026-12-17, and 'importPlugin',
 #  written by hand on 2026-12-22, and 'urlInterceptor', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'networkAccessManager', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import os
@@ -363,7 +364,8 @@ class QQmlEngine(QJSEngine):
         'ritual_ZNK10QQmlEngine20networkAccessManagerEv',
     )
     from ..QtNetwork import QNetworkAccessManager
-    return QNetworkAccessManager._cuteAt(address)
+    return self._keptByQt(
+        QNetworkAccessManager._cuteAt(address), 'its QQmlEngine')
 
   def urlInterceptor(self) -> Optional[QQmlAbstractUrlInterceptor]:
     """

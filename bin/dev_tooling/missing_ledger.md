@@ -1301,6 +1301,91 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P271. Found and mended 2026-12-24, by hand: objects Qt made, hands out, and
+  goes on using without a look. A program that asked one to go, by
+  'deleteLater', ended with the next use of its owner. Found by a walk that
+  removes each QObject 1,888 classes hand out while their owner is on the
+  screen, and then goes on with the owner.
+  - 'deleteLater' and 'setParent' raise RuntimeError for them now, with the name
+    of the owner ('CuteMixin._keptByQt'): the 'popup' of a QCompleter, also one
+    it was handed; the 'renderer' of a QSvgWidget; what 'start' of a QAudioSink
+    and a QAudioSource gives; the 'videoSink' of a QVideoWidget; the 'context'
+    of a QOpenGLWidget and a QOpenGLWindow; the 'quickWindow' of a
+    QQuickWidget; the network manager of a QQmlEngine; the selector of a
+    QQmlFileSelector; the 'maskGenerator' of a QWebSocket; the 'scene' of a
+    graph, and the theme in use; four objects Qt 3D makes for its own; the
+    model of a QWebEngineHistory. One the program made goes as before.
+  - The 'rootContext' of an engine and the 'contentItem' of a window are known
+    by who has them, however the program came by them.
+  - A QRenderCaptureReply asked to go before its picture has come goes after.
+  - 'view.close()' and then 'view.grabWindow()' of a QQuickView that was on the
+    screen ended the program too: RuntimeError says to show it, or to use
+    'hide' ('cute_window_state.cpp').
+- P270. Found and mended 2026-12-24, by hand: a QWebEngineProfile a program
+  removes while a QWebEnginePage has it ended the program with the next use of
+  the page; Qt says 'Expect troubles!' and goes on. By 'deleteLater' it waits
+  now until no page has it, as that of Qt Quick does; removed at once, as with
+  its parent, it takes its pages along first; and the one Qt keeps for pages
+  made with none stays ('CuteProfilePages' in q_web_engine_profile.cpp).
+- P269. Found and mended 2026-12-24, by hand: what an object hands out and takes
+  along as it goes, with nobody told. A walk gets everything each of 1,888
+  classes hands out by a function that takes nothing, removes the object, and
+  asks what was handed out, with freed memory overwritten.
+  - The settings and the scripts of a QWebEnginePage or QWebEngineProfile, and
+    the store of certificates; the 'paintEngine' of a QPdfWriter, a QPrinter
+    and a QPainter; the 'painter' of a QPaintEngine, of its state and of a
+    QWidget, which is Qt's own where Qt paints a widget on a device of the
+    program; the printer of the three dialogs that print; the
+    'iconProvider' of a QFileDialog and a QFileSystemModel; the swap chain of a
+    QQuickWindow. Each is looked for before each use: the function that gave it
+    is asked again ('CuteMixin._cuteOfOwn', a new way of 'SoughtUgly'). Where
+    it is gone every use raises RuntimeError. One the program made and handed
+    over stays its own.
+  - A QAccessibleInterface, which speaks for a widget to a screen reader, and
+    the eleven sorts it hands out: Qt is asked by its number ('AccessibleUgly').
+  - 'binding' and its like of a QBindable whose object is gone.
+  - A QLegendMarker the program removed: the legend went on painting it. A
+    program removes none now. And the guard of a list looks whether each object
+    is there before it watches it ('cute_guards.cpp').
+  - Qt's own, and no fault here: a component taken out of a scene of Qt 3D that
+    is drawn and removed at once, by 'delete' in C++ or by
+    'sendPostedEvents(None, QEvent.Type.DeferredDelete)', ends the program in
+    C++ alone as well. 'deleteLater' and the loop do not.
+- P268. Found and mended 2026-12-24, by hand: what Qt hands a function of the
+  program by its address for the length of one call, and the program keeps. Of
+  an event every use after the call was refused, and of a value a copy made, but
+  not of a QPainter ('paint', 'drawControl'), a QStyleOption
+  ('initStyleOption'), a QMatrix4x4 ('QGraphicsTransform.applyTo'), a stream, a
+  QPalette ('polish'), a QWebEngineUrlRequestInfo and 19 more classes: their use
+  read, and wrote, the memory they had been in. A painter is over with the call
+  now, 'Qt lent it to 'paint' for that call alone', and what Qt can copy is a
+  copy of the program's own ('CuteMixin.__call_classes__').
+- P267. Found and mended 2026-12-24, by hand, by the walk of everything the web
+  engine hands out in a signal or a handler, asked inside of it, after it, and
+  once the page is gone (812 calls, 60 ended). 'info.setHttpHeader(name,
+  value)' with a name or a value HTTP does not allow, and
+  'setHttpAcceptLanguage' with the end of a line, raise ValueError: Chromium
+  ends the program for either. 'createStandardContextMenu()' where nobody asked
+  for a menu, and a QWebEngineFullScreenRequest or
+  QWebEngineRegisterProtocolHandlerRequest a program made itself, raise
+  RuntimeError. 'chooseFiles' with no name takes it for an empty one, and
+  raises ValueError for a type of file that is neither a suffix nor a type.
+- P266. Found and mended 2026-12-24, by hand, by the walk of every function of
+  QtWidgets on something being drawn (198 classes, 16,760 calls, 9 ended):
+  'layout.setParent(None)' of the layout of a widget, or any other parent,
+  ended the program as the widget was resized, in C++ alone too: RuntimeError
+  says to use 'setLayout' or 'deleteLater'. 'item.stackBefore(other)' of items
+  in two scenes read past the end of a list: ValueError. None is refused by
+  'QCompleter.setPopup' and by the two functions of a QGraphicsItem for event
+  filters.
+- P265. Found and mended 2026-12-24, by hand, by the same walk of QtCharts: a
+  chart with a QBoxPlotSeries or a QCandlestickSeries and axes that was drawn
+  once and leaves its view, or loses the series, ended the program a moment
+  later. Its items change their size without a word to the scene, whose index
+  goes on naming them where they were; so in C++ alone. A scene with such a chart
+  is searched without an index now ('QGraphicsScene.ItemIndexMethod.NoIndex',
+  'cuteUnindex' in q_chart.cpp). None is refused by 'attachAxis' and
+  'detachAxis' of a series.
 - P264. Found and mended 2026-12-24, by hand: a QAspectEngine lived on that
   nobody held any more, once in 40 runs of the tests of P215 on a machine with
   much to do. An object that is no QObject is noted by its address as it is

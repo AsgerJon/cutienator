@@ -4,7 +4,9 @@ Qt3DRender::QTechnique binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qtechnique.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qtechnique.h, Qt 6.12.0. Changes made here are lost, save
+#  'graphicsApiFilter', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -455,7 +457,8 @@ class QTechnique(Qt3DCore.QNode):
     address = self.uglySide.call(
         'ritual_ZN10Qt3DRender10QTechnique17graphicsApiFilterEv',
     )
-    return Qt3DRender.QGraphicsApiFilter._cuteAt(address)
+    return self._keptByQt(
+        Qt3DRender.QGraphicsApiFilter._cuteAt(address), 'its QTechnique')
 
 
 #  Qt's 'QList<Qt3DRender::QTechnique *>': the list of

@@ -6,8 +6,8 @@ QAudioSource binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qaudiosource.h, Qt 6.12.0. Changes made here are lost, save
 #  '_dropStart', '_getStartHold', '_handSamples', 'start', written by hand on
-#  2026-12-06 (the last again on 2026-12-15) and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  2026-12-06 (the last again on 2026-12-15), and 'start', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -563,7 +563,7 @@ class QAudioSource(QObject):
     #  QIODevice *QAudioSource::start()
     address = self.uglySide.call('ritual_ZN12QAudioSource5startEv')
     from ..QtCore import QIODevice
-    return QIODevice._cuteAt(address)
+    return self._keptByQt(QIODevice._cuteAt(address), 'its QAudioSource')
 
   @overload(object)
   def start(self, callback: Callable[[memoryview], Any]) -> None:

@@ -7,7 +7,8 @@ QAbstract3DGraph binding of the Qt C++
 #  QtDataVisualization/qabstract3dgraph.h, Qt 6.12.0. Changes made here are
 #  lost, save '__ugly_class__', written by hand on 2026-12-23, and
 #  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-23,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'scene', 'activeTheme', 'setActiveTheme', 'releaseTheme', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -381,7 +382,9 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
         'ritual_ZNK16QAbstract3DGraph11activeThemeEv',
     )
     from . import Q3DTheme
-    return Q3DTheme._cuteAt(address)
+    #  The one in use alone: Qt asks it with the next frame.
+    return self._keptByQt(
+        Q3DTheme._cuteAt(address), 'the graph that uses it', True)
 
   def themes(self) -> QList[Q3DTheme]:
     """
@@ -467,7 +470,7 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     #  Q3DScene *QAbstract3DGraph::scene() const
     address = self.uglySide.call('ritual_ZNK16QAbstract3DGraph5sceneEv')
     from . import Q3DScene
-    return Q3DScene._cuteAt(address)
+    return self._keptByQt(Q3DScene._cuteAt(address), 'its graph')
 
   @overload(QAbstract3DSeries)
   @overload(NoneType)
@@ -810,10 +813,13 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
       object.
     """
     #  void QAbstract3DGraph::setActiveTheme(Q3DTheme *theme)
+    before = QAbstract3DGraph.activeTheme(self)
     self.uglySide.call(
         'ritual_ZN16QAbstract3DGraph14setActiveThemeEP8Q3DTheme',
         self._addressOf(theme),
     )
+    self._keptByQt(before, None)
+    QAbstract3DGraph.activeTheme(self)
 
   @overload(SelectionFlags)
   def setSelectionMode(self, mode: SelectionFlags) -> None:
@@ -1193,6 +1199,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
         'ritual_ZN16QAbstract3DGraph12releaseThemeEP8Q3DTheme',
         self._addressOf(theme),
     )
+    self._keptByQt(theme, None)
+    QAbstract3DGraph.activeTheme(self)
 
   def clearSelection(self) -> None:
     """

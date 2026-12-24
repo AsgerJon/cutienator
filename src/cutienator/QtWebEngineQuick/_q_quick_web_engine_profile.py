@@ -6,7 +6,9 @@ QQuickWebEngineProfile binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineQuick/qquickwebengineprofile.h, Qt 6.12.0. Changes made here
 #  are lost, save 'userScripts' and 'deleteLater', written by hand on
-#  2026-12-16 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-16, and 'setHttpAcceptLanguage', written by hand on 2026-12-24,
+#  and 'clientCertificateStore', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -989,7 +991,16 @@ class QQuickWebEngineProfile(QObject):
 
     httpAcceptLanguage : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    ValueError
+      It holds the end of a line or a zero; see
+      'QWebEngineProfile._checkHeader'.
     """
+    from ..QtWebEngineCore import QWebEngineProfile
+    QWebEngineProfile._checkHeader(httpAcceptLanguage)
     #  void QQuickWebEngineProfile::setHttpAcceptLanguage(const QString
     #      &httpAcceptLanguage)
     self.uglySide.call(
@@ -1340,11 +1351,10 @@ class QQuickWebEngineProfile(QObject):
     """
     #  QWebEngineClientCertificateStore
     #      *QQuickWebEngineProfile::clientCertificateStore()
-    address = self.uglySide.call(
-        'ritual_ZN22QQuickWebEngineProfile22clientCertificateStoreEv',
-    )
     from ..QtWebEngineCore import QWebEngineClientCertificateStore
-    return QWebEngineClientCertificateStore._cuteAt(address)
+    return self._cuteOfOwn(
+        QWebEngineClientCertificateStore,
+        'ritual_ZN22QQuickWebEngineProfile22clientCertificateStoreEv')
 
   def extensionManager(self) -> Optional[QWebEngineExtensionManager]:
     """

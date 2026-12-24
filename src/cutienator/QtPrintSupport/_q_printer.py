@@ -4,7 +4,10 @@ QPrinter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtPrintSupport/qprinter.h, Qt 6.12.0. Changes made here are lost.
+#  QtPrintSupport/qprinter.h, Qt 6.12.0. Changes made here are lost, save
+#  '__ugly_class__', written by hand on 2026-12-24, and 'printEngine',
+#  written by hand on 2026-12-24, and 'paintEngine', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,7 +16,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly
 from ..QtCore import QList
 from ..QtGui import QPagedPaintDevice, QPaintDevice
 
@@ -222,6 +225,9 @@ class QPrinter(QPagedPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPrinter'
+  #  One Qt made goes with the dialog it is of, and nobody is told: it
+  #  is looked for before each use (2026-12-24, the ledger's P269).
+  __ugly_class__ = SoughtUgly
 
   #  A C++ QPrinter Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
@@ -629,9 +635,8 @@ class QPrinter(QPagedPaintDevice):
     ritual = 'ritual_ZNK8QPrinter11paintEngineEv'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK8QPrinter11paintEngineEv'
-    address = self.uglySide.call(ritual)
     from ..QtGui import QPaintEngine
-    return QPaintEngine._cuteAt(address)
+    return self._cuteOfOwn(QPaintEngine, ritual)
 
   def printEngine(self) -> Optional[QPrintEngine]:
     """
@@ -647,9 +652,9 @@ class QPrinter(QPagedPaintDevice):
       no object.
     """
     #  QPrintEngine *QPrinter::printEngine() const
-    address = self.uglySide.call('ritual_ZNK8QPrinter11printEngineEv')
     from . import QPrintEngine
-    return QPrintEngine._cuteAt(address)
+    return self._cuteOfOwn(
+        QPrintEngine, 'ritual_ZNK8QPrinter11printEngineEv')
 
   def fromPage(self) -> int:
     """

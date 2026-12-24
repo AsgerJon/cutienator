@@ -6,8 +6,9 @@ QUntypedBindable binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost, save
 #  'addNotifier', 'onValueChanged', 'subscribe', written by hand on
-#  2026-12-04, and 'observe', written by hand on 2026-12-12, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-04, and 'observe', written by hand on 2026-12-12, and
+#  '_needObject', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -22,7 +23,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Any, Never, Optional
 
   from . import QMetaType, QPropertyBindingSourceLocation, QPropertyObserver
   from . import QMetaProperty, QObject, QUntypedPropertyBinding
@@ -117,6 +118,17 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  The QObject whose property it is of, as 'QMetaProperty.bindable' was
+  #  handed it, or None where none is known.
+  __bound_object__ = None  # type: Any
+
+  def _needObject(self) -> None:
+    """Refuses a function that looks at the property of an object that is
+    gone, where Qt read freed memory. Written by hand on 2026-12-24 (the
+    ledger's P269)."""
+    if self.__bound_object__ is not None:
+      self.__bound_object__.uglySide.getAddress()
+
   def isValid(self) -> bool:
     """
     Calls Qt's 'bool QUntypedBindable::isValid() const'.
@@ -169,6 +181,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
       A new cute QUntypedPropertyBinding around the copy Qt gave back. Python
       owns it.
     """
+    self._needObject()
     #  QUntypedPropertyBinding QUntypedBindable::makeBinding(const
     #      QPropertyBindingSourceLocation &location) const
     address = self.uglySide.call(
@@ -192,6 +205,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
       A new cute QUntypedPropertyBinding around the copy Qt gave back. Python
       owns it.
     """
+    self._needObject()
     #  QUntypedPropertyBinding QUntypedBindable::binding() const
     address = self.uglySide.call('ritual_ZNK16QUntypedBindable7bindingEv')
     from . import QUntypedPropertyBinding
@@ -203,6 +217,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/quntypedbindable.html#hasBinding
     """
+    self._needObject()
     #  bool QUntypedBindable::hasBinding() const
     return self.uglySide.call('ritual_ZNK16QUntypedBindable10hasBindingEv')
 
@@ -242,6 +257,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUntypedPropertyBinding, which
       stays Python's own.
     """
+    self._needObject()
     #  bool QUntypedBindable::setBinding(const QUntypedPropertyBinding
     #      &binding)
     return self.uglySide.call(
@@ -304,6 +320,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QUntypedBindable, which stays
       Python's own.
     """
+    self.__bound_object__ = other.__bound_object__
     #  QUntypedBindable::QUntypedBindable(const QUntypedBindable &other)
     self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QUntypedBindableC1ERKS_', self._valueOf(other),
@@ -343,6 +360,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
       A new cute QUntypedPropertyBinding around the copy Qt gave back. Python
       owns it.
     """
+    self._needObject()
     #  QUntypedPropertyBinding QUntypedBindable::takeBinding()
     address = self.uglySide.call(
         'ritual_ZN16QUntypedBindable11takeBindingEv',
@@ -378,6 +396,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
       observer as one of its own bindings watching, or call the handler at
       address 0, as the property changes; nothing reaches C++.
     """
+    self._needObject()
     if observer is None:
       infoSpec = """No observer was given: Qt would call through no object,
       and so end the program. Make one as
@@ -411,6 +430,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     ValueError
       This is not valid: no property is behind it.
     """
+    self._needObject()
     from . import QPropertyChangeHandler
     return QPropertyChangeHandler(self, f)
 
@@ -428,6 +448,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     ValueError
       This is not valid: no property is behind it.
     """
+    self._needObject()
     from . import QPropertyChangeHandler
     return QPropertyChangeHandler(self, f)
 
@@ -445,6 +466,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     ValueError
       This is not valid: no property is behind it.
     """
+    self._needObject()
     handler = self.onValueChanged(f)
     f()
     return handler

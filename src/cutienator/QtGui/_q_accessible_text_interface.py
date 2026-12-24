@@ -4,7 +4,9 @@ QAccessibleTextInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qaccessible.h, Qt 6.12.0. Changes made here are lost, save
+#  '__ugly_class__', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -13,7 +15,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import AbstractCute, CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly
 from . import QAccessible
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -84,6 +86,9 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleTextInterface'
+  #  It goes with the QAccessibleInterface that gave it (2026-12-24, the
+  #  ledger's P269).
+  __ugly_class__ = SoughtUgly
 
   #  A C++ QAccessibleTextInterface Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see

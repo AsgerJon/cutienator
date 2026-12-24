@@ -5,7 +5,9 @@ QWebEngineRegisterProtocolHandlerRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebengineregisterprotocolhandlerrequest.h, Qt 6.12.0.
-#  Changes made here are lost.
+#  Changes made here are lost, save '_needRequest', '__init__', 'origin',
+#  'scheme', 'accept', 'reject', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -100,6 +102,19 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Whether a program made it, or copied one it made: it asks for nothing.
+  __asks_nothing__ = False  # type: bool
+
+  def _needRequest(self) -> None:
+    """Refuses a function of a request no page has made, which ended the
+    program: Qt goes to the page without a look. Written by hand on
+    2026-12-24 (the ledger's P267)."""
+    if self.__asks_nothing__:
+      infoSpec = """This %s was made by the program and asks for nothing: a
+      page hands one over by its signal 'registerProtocolHandlerRequested'."""
+      info = infoSpec % type(self).__name__
+      raise RuntimeError(' '.join(info.split()))
+
   def origin(self) -> QUrl:
     """
     Calls Qt's 'QUrl QWebEngineRegisterProtocolHandlerRequest::origin()
@@ -113,7 +128,14 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
 
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    RuntimeError
+      The program made the request itself; see '_needRequest'.
     """
+    self._needRequest()
     #  QUrl QWebEngineRegisterProtocolHandlerRequest::origin() const
     address = self.uglySide.call(
         'ritual_ZNK40QWebEngineRegisterProtocolHandlerRequest6originEv',
@@ -134,7 +156,14 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
 
     str
       The text Qt gave back.
+
+    Raises
+    ------
+
+    RuntimeError
+      The program made the request itself; see '_needRequest'.
     """
+    self._needRequest()
     #  QString QWebEngineRegisterProtocolHandlerRequest::scheme() const
     return self.uglySide.call(
         'ritual_ZNK40QWebEngineRegisterProtocolHandlerRequest6schemeEv',
@@ -245,6 +274,7 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineregisterprotocolhandlerrequest.html
     """
+    self.__asks_nothing__ = True
     #  QWebEngineRegisterProtocolHandlerRequest::
     #      QWebEngineRegisterProtocolHandlerRequest()
     self._noteCreation(
@@ -274,6 +304,7 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++
       QWebEngineRegisterProtocolHandlerRequest, which stays Python's own.
     """
+    self.__asks_nothing__ = other.__asks_nothing__
     #  QWebEngineRegisterProtocolHandlerRequest::
     #      QWebEngineRegisterProtocolHandlerRequest(const
     #      QWebEngineRegisterProtocolHandlerRequest &other)
@@ -311,7 +342,14 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineregisterprotocolhandlerrequest.html
+
+    Raises
+    ------
+
+    RuntimeError
+      The program made the request itself; see '_needRequest'.
     """
+    self._needRequest()
     #  void QWebEngineRegisterProtocolHandlerRequest::accept()
     self.uglySide.call(
         'ritual_ZN40QWebEngineRegisterProtocolHandlerRequest6acceptEv',
@@ -323,7 +361,14 @@ class QWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCute):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwebengineregisterprotocolhandlerrequest.html
+
+    Raises
+    ------
+
+    RuntimeError
+      The program made the request itself; see '_needRequest'.
     """
+    self._needRequest()
     #  void QWebEngineRegisterProtocolHandlerRequest::reject()
     self.uglySide.call(
         'ritual_ZN40QWebEngineRegisterProtocolHandlerRequest6rejectEv',

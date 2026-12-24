@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCharts/qchart.h, Qt 6.12.0. Changes made here are lost.
+//  QtCharts/qchart.h, Qt 6.12.0. Edited by hand on 2026-12-24 (the ledger's
+//  P265): 'cuteUnindex', called by 'itemChange' and 'addSeries'. Kept as it
+//  is when the generator runs again.
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtCharts/qchart.h>
 #include <QtCore/qstring.h>
@@ -18,7 +20,33 @@
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
+#include <QtWidgets/qgraphicsscene.h>
 #include <cstring>
+
+//  By hand on 2026-12-24 (the ledger's P265). The items of a box plot and of
+//  candlesticks change their size without a word to the scene, whose index
+//  goes on looking for them where they were ('BoxPlotChartItem::
+//  handleDomainUpdated' has no 'prepareGeometryChange'). Once one goes, with
+//  its chart or its series, the index still names it, and the next painting
+//  reads freed memory, in a program of C++ alone as well. So a scene with such
+//  a chart is searched without an index from then on.
+static void cuteUnindex(const QChart *chart) {
+#if QT_CONFIG(graphicsview)
+  QGraphicsScene *scene = chart->scene();
+  if (!scene || scene->itemIndexMethod() == QGraphicsScene::NoIndex)
+    return;
+  const auto held = chart->series();
+  for (const QAbstractSeries *each : held) {
+    if (each->type() == QAbstractSeries::SeriesTypeBoxPlot ||
+        each->type() == QAbstractSeries::SeriesTypeCandlestick) {
+      scene->setItemIndexMethod(QGraphicsScene::NoIndex);
+      return;
+    }
+  }
+#else
+  Q_UNUSED(chart);
+#endif  // QT_CONFIG(graphicsview)
+}
 
 //  A QChart that Python can take functions over in. Every QChart
 //  Python makes is one. Each function below asks the Python
@@ -764,6 +792,7 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
+    if (change == ItemSceneHasChanged) cuteUnindex(this);
     if (taken[10]) {
       int cuteHandled = 0;
       CuteQChartCall10 cuteCall = reinterpret_cast<CuteQChartCall10>(taken[10]);
@@ -1584,6 +1613,7 @@ void ritual_ZN6QChart9addSeriesEP15QAbstractSeries(
     QChart *self,
     QAbstractSeries *series) {
   self->addSeries(series);
+  cuteUnindex(self);
 }
 
 //  void QChart::removeSeries(QAbstractSeries *series)

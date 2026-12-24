@@ -5,7 +5,8 @@ QAbstractPrintDialog binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtPrintSupport/qabstractprintdialog.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save 'printer', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -276,11 +277,9 @@ class QAbstractPrintDialog(QDialog):
       no object.
     """
     #  QPrinter *QAbstractPrintDialog::printer() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAbstractPrintDialog7printerEv',
-    )
     from . import QPrinter
-    return QPrinter._cuteAt(address)
+    return self._cuteOfOwn(
+        QPrinter, 'ritual_ZNK20QAbstractPrintDialog7printerEv')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,8 +9,8 @@ QFileDialog binding of the Qt C++
 #  'getOpenFileName', 'getOpenFileUrl', 'getSaveFileName', 'getSaveFileUrl',
 #  'getExistingDirectory', 'getExistingDirectoryUrl', 'getOpenFileNames',
 #  'getOpenFileUrls', 'saveFileContent', written by hand on 2026-12-16, and
-#  'open', written by hand on 2026-12-17, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'open', written by hand on 2026-12-17, and 'iconProvider', written by hand
+#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1296,9 +1296,9 @@ class QFileDialog(QDialog):
       no object.
     """
     #  QAbstractFileIconProvider *QFileDialog::iconProvider() const
-    address = self.uglySide.call('ritual_ZNK11QFileDialog12iconProviderEv')
     from ..QtGui import QAbstractFileIconProvider
-    return QAbstractFileIconProvider._cuteAt(address)
+    return self._cuteOfOwn(
+        QAbstractFileIconProvider, 'ritual_ZNK11QFileDialog12iconProviderEv')
 
   @overload(DialogLabel)
   def labelText(self, label: DialogLabel) -> str:

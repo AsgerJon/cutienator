@@ -4,7 +4,9 @@ QSvgWidget binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtSvgWidgets/qsvgwidget.h, Qt 6.12.0. Changes made here are lost.
+#  QtSvgWidgets/qsvgwidget.h, Qt 6.12.0. Changes made here are lost, save
+#  'renderer', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -193,7 +195,7 @@ class QSvgWidget(QWidget):
     #  QSvgRenderer *QSvgWidget::renderer() const
     address = self.uglySide.call('ritual_ZNK10QSvgWidget8rendererEv')
     from ..QtSvg import QSvgRenderer
-    return QSvgRenderer._cuteAt(address)
+    return self._keptByQt(QSvgRenderer._cuteAt(address), 'its QSvgWidget')
 
   def sizeHint(self) -> QSize:
     """

@@ -5,8 +5,9 @@ QCompleter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qcompleter.h, Qt 6.12.0. Changes made here are lost, save
-#  'setCompletionRole', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'setCompletionRole', written by hand on 2026-12-07, and 'setPopup',
+#  written by hand on 2026-12-24, and 'popup', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -331,7 +332,8 @@ class QCompleter(QObject):
     #  QAbstractItemView *QCompleter::popup() const
     address = self.uglySide.call('ritual_ZNK10QCompleter5popupEv')
     from . import QAbstractItemView
-    return QAbstractItemView._cuteAt(address)
+    return self._keptByQt(
+        QAbstractItemView._cuteAt(address), 'its QCompleter')
 
   def caseSensitivity(self) -> Qt.CaseSensitivity:
     """
@@ -628,8 +630,7 @@ class QCompleter(QObject):
     )
 
   @overload(QAbstractItemView)
-  @overload(NoneType)
-  def setPopup(self, popup: Optional[QAbstractItemView]) -> None:
+  def setPopup(self, popup: QAbstractItemView) -> None:
     """
     Calls Qt's 'void QCompleter::setPopup(QAbstractItemView *popup)'.
 
@@ -638,15 +639,16 @@ class QCompleter(QObject):
     Parameters
     ----------
 
-    popup : Optional[QAbstractItemView]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    popup : QAbstractItemView
+      Passed on as the address of its C++ object. Not None: Qt reads it
+      without a look, which ended the program.
     """
     #  void QCompleter::setPopup(QAbstractItemView *popup)
     self.uglySide.call(
         'ritual_ZN10QCompleter8setPopupEP17QAbstractItemView',
         self._addressOf(popup),
     )
+    self._keptByQt(popup, 'its QCompleter', True)
 
   @overload(Qt.CaseSensitivity)
   def setCaseSensitivity(self, caseSensitivity: Qt.CaseSensitivity) -> None:

@@ -6,7 +6,8 @@ Qt3DRender::QAbstractTexture binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/qabstracttexture.h, Qt 6.12.0. Changes made here are lost, save
 #  'setFormat', '_lookAtFormat', '_lookAtFormats', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and 'wrapMode', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import weakref
@@ -1311,7 +1312,8 @@ class QAbstractTexture(Qt3DCore.QNode):
     address = self.uglySide.call(
         'ritual_ZN10Qt3DRender16QAbstractTexture8wrapModeEv',
     )
-    return Qt3DRender.QTextureWrapMode._cuteAt(address)
+    return self._keptByQt(
+        Qt3DRender.QTextureWrapMode._cuteAt(address), 'its texture')
 
   @overload(WAIT['Qt3DRender.QTextureDataUpdate'])
   def updateData(self, update: Qt3DRender.QTextureDataUpdate) -> None:

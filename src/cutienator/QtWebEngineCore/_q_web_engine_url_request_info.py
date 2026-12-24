@@ -5,7 +5,8 @@ QWebEngineUrlRequestInfo binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebengineurlrequestinfo.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save 'setHttpHeader', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -345,7 +346,17 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
     value : QByteArray
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
+
+    Raises
+    ------
+
+    ValueError
+      It is no header HTTP allows, for which Chromium ended the program; see
+      'QWebEngineProfile._checkHeader'.
     """
+    from . import QWebEngineProfile
+    QWebEngineProfile._checkHeader(
+        bytes(value).decode('latin-1'), bytes(name))
     #  void QWebEngineUrlRequestInfo::setHttpHeader(const QByteArray &name,
     #      const QByteArray &value)
     self.uglySide.call(

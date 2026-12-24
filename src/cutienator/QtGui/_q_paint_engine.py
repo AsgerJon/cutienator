@@ -7,8 +7,9 @@ QPaintEngine binding of the Qt C++
 #  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost, save
 #  '_cuteOf', written by hand on 2026-12-15, and 'drawLines', 'drawPoints',
 #  'drawPolygon', 'drawRects', written by hand on 2026-12-18, and
-#  '_needState', '_notBelowNone', written by hand on 2026-12-24, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '_needState', '_notBelowNone', written by hand on 2026-12-24, and
+#  '__ugly_class__', written by hand on 2026-12-24, and 'painter', written by
+#  hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -21,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import AbstractCute, CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..cute import WAIT
-from ..occult import Rituals
+from ..occult import Rituals, SoughtUgly
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -203,6 +204,9 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPaintEngine'
+  #  One Qt made goes with the device it is of, and nobody is told: it
+  #  is looked for before each use (2026-12-24, the ledger's P269).
+  __ugly_class__ = SoughtUgly
 
   #  A C++ QPaintEngine Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see
@@ -594,9 +598,8 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       no object.
     """
     #  QPainter *QPaintEngine::painter() const
-    address = self.uglySide.call('ritual_ZNK12QPaintEngine7painterEv')
     from . import QPainter
-    return QPainter._cuteAt(address)
+    return self._cuteOfOwn(QPainter, 'ritual_ZNK12QPaintEngine7painterEv')
 
   def isExtended(self) -> bool:
     """
