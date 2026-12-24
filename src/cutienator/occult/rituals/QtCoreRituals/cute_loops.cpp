@@ -1,6 +1,6 @@
 //  Written by hand on 2026-12-23, whole, and kept by hand (the ledger's
-//  P239, P240 and P245): three things of QObjects and loops that Qt has no
-//  function for.
+//  P239, P240 and P245), and on 2026-12-24 (P262): four things of QObjects
+//  and loops that Qt has no function for.
 #include <QtCore/qabstracteventdispatcher.h>
 #include <QtCore/qcoreapplication.h>
 #include <QtCore/qeventloop.h>
@@ -16,7 +16,9 @@
 #include <QtCore/private/qhooks_p.h>
 #include <QtCore/private/qglobal_p.h>
 #include <QtCore/private/qthread_p.h>
+#include <algorithm>
 #include <atomic>
+#include <utility>
 
 //  P240. A function of the program that Qt called has raised. The exception
 //  goes on where Python was: out of the call of Qt that led there. Where
@@ -91,6 +93,135 @@ bool cuteMayEnd(const QEventLoop *loop) {
          cuteIsMadeThread(thread) || cuteIsMadeLoop(loop);
 }
 
+//  P262. While an exception is on its way no function of the program is
+//  called, and Qt goes on with what else is due in the same turn: a QTimer
+//  that fires once had fired for nobody, a signal sent from another thread
+//  was told to nobody, and a program that caught the exception waited for
+//  them for ever. So the events posted to the objects of this thread wait
+//  until it is out, and so do its timers; then they come, in their order.
+//  What belongs to the very event it was raised in is not among them: that is
+//  cut short, as any call in Python is.
+struct CuteWaiting {
+  struct Posted {
+    QPointer<QObject> receiver;
+    QEvent *event;
+    int priority;
+  };
+  struct Timer {
+    QPointer<QObject> receiver;
+    Qt::TimerId id;
+  };
+
+  //  The exception they wait for, and what looks at the loops meanwhile.
+  const void *raised = nullptr;
+  QPointer<QObject> watcher;
+  bool isOn = false;
+  int turns = 0;
+  QList<Posted> posted;
+  QList<Timer> timers;
+
+  static QThreadData *here() {
+    auto *thread = QObjectPrivate::get(QThread::currentThread());
+    return static_cast<QThreadPrivate *>(thread)->data;
+  }
+
+  //  Puts one back where 'QPostEventList::addEvent', which Qt keeps to
+  //  itself, puts a new one. Not by 'postEvent': that asks 'compressEvent' of
+  //  the application, which was asked about it as it was posted.
+  static void putBack(QThreadData *data, const QPostEvent &one) {
+    QList<QPostEvent> &list = data->postEventList;
+    const qsizetype offset = data->postEventList.insertionOffset;
+    if (list.isEmpty() || list.constLast().priority >= one.priority ||
+        offset >= list.size())
+      list.append(one);
+    else
+      list.insert(std::upper_bound(list.begin() + offset, list.end(), one),
+                  one);
+    QObjectPrivate::get(one.receiver)->postedEvents.fetchAndAddRelaxed(1);
+    data->canWait = false;
+  }
+
+  //  Takes what was posted out of Qt's list, as 'QObject::moveToThread' does.
+  //  One that has an object removed calls no function of the program and stays,
+  //  as Qt counts the loops it was posted in; and so does what is for an
+  //  object that is on its end, which takes it away itself.
+  void take() {
+    QThreadData *data = here();
+    const QMutexLocker locker(&data->postEventList.mutex);
+    for (const QPostEvent &each : std::as_const(data->postEventList)) {
+      if (!each.event || each.event->type() == QEvent::DeferredDelete)
+        continue;
+      auto *receiver = QObjectPrivate::get(each.receiver);
+      if (receiver->wasDeleted)
+        continue;
+      posted.append({each.receiver, each.event, each.priority});
+      receiver->postedEvents.fetchAndSubRelease(1);
+      const_cast<QPostEvent &>(each).event = nullptr;
+    }
+  }
+
+  //  Notes a timer that is due, once.
+  void note(QObject *receiver, Qt::TimerId id) {
+    for (const Timer &each : std::as_const(timers)) {
+      if (each.receiver == receiver && each.id == id)
+        return;
+    }
+    timers.append({receiver, id});
+  }
+
+  //  Has them come. What was posted since waits behind them.
+  void release() {
+    if (!isOn)
+      return;
+    if (!posted.isEmpty())
+      take();
+    isOn = false;
+    const auto events = std::exchange(posted, {});
+    const auto due = std::exchange(timers, {});
+    auto *dispatcher = QAbstractEventDispatcher::instance();
+    if (!events.isEmpty()) {
+      QThreadData *data = here();
+      QMutexLocker locker(&data->postEventList.mutex);
+      const auto isHere = [data](const Posted &each) {
+        return QObjectPrivate::get(each.receiver.data())
+                   ->threadData.loadRelaxed() == data;
+      };
+      for (const Posted &each : events) {
+        if (each.receiver && isHere(each))
+          putBack(data, {each.receiver, each.event, each.priority});
+      }
+      locker.unlock();
+      for (const Posted &each : events) {
+        if (!each.receiver)
+          delete each.event;
+        else if (!isHere(each))
+          //  Something of Qt moved the object to another thread since.
+          QCoreApplication::postEvent(each.receiver, each.event,
+                                      each.priority);
+      }
+      if (dispatcher)
+        dispatcher->wakeUp();
+    }
+    for (const Timer &each : due) {
+      if (!each.receiver || !dispatcher)
+        continue;
+      const auto running = dispatcher->timersForObject(each.receiver);
+      for (const auto &one : running) {
+        if (one.timerId != each.id)
+          continue;
+        QCoreApplication::postEvent(each.receiver, new QTimerEvent(each.id));
+        break;
+      }
+    }
+  }
+};
+
+//  Never removed: its end would come after that of Python.
+CuteWaiting &cuteWaits() {
+  static thread_local CuteWaiting *const waits = new CuteWaiting;
+  return *waits;
+}
+
 //  Tells the innermost loop of a thread as its events turn, for as long as
 //  the exception is on its way there. By the signals of the dispatcher and
 //  not by a timer: that would be work, and 'processEvents' with a time given
@@ -103,25 +234,42 @@ public:
     raised->users.fetch_add(1);
     auto *dispatcher = QAbstractEventDispatcher::instance();
     connect(dispatcher, &QAbstractEventDispatcher::awake, this,
-            &CuteLoopEnder::look);
+            [this] { look(false); });
     connect(dispatcher, &QAbstractEventDispatcher::aboutToBlock, this,
-            &CuteLoopEnder::look);
+            [this] { look(true); });
   }
   ~CuteLoopEnder() override { m_raised->drop(); }
 
 private:
-  void look() {
-    const auto &loops = cuteLoopsHere();
-    if (loops.isEmpty() ||
-        (m_isElsewhere ? m_raised->isTaken : m_raised->isOut)) {
+  void look(bool isBlocking) {
+    CuteWaiting &waits = cuteWaits();
+    const bool isWaiting = waits.isOn && waits.raised == m_raised;
+    const bool isOver = m_isElsewhere ? m_raised->isTaken : m_raised->isOut;
+    if (isOver || (cuteLoopsHere().isEmpty() && !isWaiting)) {
       disconnect(QAbstractEventDispatcher::instance(), nullptr, this,
                  nullptr);
       deleteLater();
       return;
     }
+    const bool isTold = tell();
+    if (!isWaiting)
+      return;
+    //  A function of Qt may turn the events until one of them has come: it
+    //  gets them where no loop ends, and after a few turns in any case.
+    if (++waits.turns > 8 || (isBlocking && !isTold))
+      waits.release();
+    else
+      waits.take();
+  }
+
+  //  Tells the innermost loop, where there is one that may end.
+  bool tell() {
+    const auto &loops = cuteLoopsHere();
+    if (loops.isEmpty())
+      return false;
     QEventLoop *loop = loops.last();
     if (!loop->isRunning() || !cuteMayEnd(loop))
-      return;
+      return false;
     const auto *app = cuteAppHere();
     {
       const QMutexLocker locker(&m_raised->lock);
@@ -129,6 +277,7 @@ private:
                              loops.size() == 1 && app && app->in_exec});
     }
     loop->exit(1);
+    return true;
   }
 
   CuteRaised *const m_raised;
@@ -144,8 +293,19 @@ private:
 extern "C" Q_DECL_EXPORT
 void *ritual_cute_raise_kept(bool isAny) {
   auto *raised = new CuteRaised;
-  if (!cuteLoopsHere().isEmpty())
-    new CuteLoopEnder(raised, false);
+  QObject *watcher = nullptr;
+  if (!cuteLoopsHere().isEmpty() ||
+      (!isAny && QAbstractEventDispatcher::instance()))
+    watcher = new CuteLoopEnder(raised, false);
+  if (!isAny && watcher) {
+    CuteWaiting &waits = cuteWaits();
+    waits.release();
+    waits.raised = raised;
+    waits.watcher = watcher;
+    waits.isOn = true;
+    waits.turns = 0;
+    waits.take();
+  }
   QCoreApplication *app = QCoreApplication::instance();
   if (isAny && app && app->thread() != QThread::currentThread()) {
     raised->users.fetch_add(1);
@@ -175,6 +335,11 @@ void ritual_cute_raise_goes(void *kept, bool isHere) {
   {
     const QMutexLocker locker(&raised->lock);
     told = raised->told;
+  }
+  if (CuteWaiting &waits = cuteWaits(); waits.raised == raised) {
+    waits.raised = nullptr;
+    delete waits.watcher;
+    waits.release();
   }
   raised->drop();
   for (const CuteRaised::Told &each : std::as_const(told)) {
@@ -258,11 +423,20 @@ bool ritual_cute_is_object(const void *address) {
 }
 
 //  Qt tells the parent of a new child before the hook tells of it: every
-//  event passes here first.
+//  event passes here first, and a timer that is to wait is kept here (P262).
 static bool cuteEventComes(void **data) {
   const auto *event = static_cast<const QEvent *>(data[1]);
-  if (event && event->type() == QEvent::ChildAdded)
+  if (!event)
+    return false;
+  if (event->type() == QEvent::ChildAdded)
     cuteLives(static_cast<const QChildEvent *>(event)->child(), true);
+  if (event->type() == QEvent::Timer) {
+    if (CuteWaiting &waits = cuteWaits(); waits.isOn) {
+      waits.note(static_cast<QObject *>(data[0]),
+                 static_cast<const QTimerEvent *>(event)->id());
+      return true;
+    }
+  }
   return false;
 }
 

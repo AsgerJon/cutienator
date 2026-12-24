@@ -1830,7 +1830,11 @@ class Rituals:
        is raised where Python next comes back from Qt, whatever the thread,
        as from 'wait'; see '_findRaiser'.
     2. While it is kept, no further Python function is asked by Qt in the
-       thread that is to raise it: Qt runs its own in the place of each.
+       thread that is to raise it: Qt runs its own in the place of each. The
+       timers and the posted events of that thread, as queued signals, wait
+       until it is raised, and come then, so that a program that catches it
+       has lost none; see 'cute_loops.cpp' (by hand on 2026-12-24, the
+       ledger's P262).
     3. Where the call Python was in is the 'exec' of a loop of events, that
        loop is told to stop, with the number 1: the innermost one, and no
        other. For what is raised in a thread of Qt's own so is the innermost

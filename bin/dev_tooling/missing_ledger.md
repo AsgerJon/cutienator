@@ -1301,6 +1301,32 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P263. Found and mended 2026-12-24, by hand, by the walk of P261 over all 343
+  classes of QtGui with a screen (22,218 calls, 16 of which ended the program
+  or never came back): 'QActionGroup.addAction(None)' is refused;
+  'QBackingStore.endPaint()' before there is anything to paint on, and
+  'setDirty', 'testDirty', 'clearDirty' and 'syncState' of a QPaintEngine no
+  QPainter paints with, raise RuntimeError; 'drawLines', 'drawPoints' and
+  'drawRects' of a QPaintEngine with a number below 0, which Qt counts down
+  for ever, ValueError.
+- P262. Found and mended 2026-12-24, by hand: what was lost while an exception
+  the program catches was on its way out of Qt. No function of the program is
+  called meanwhile, and Qt went on with what else was due in the same turn: a
+  QTimer that fires once fired for nobody, and of five queued signals, the
+  second of which raised, the last three were never heard. 'app.exec()' waited
+  for such a timer for ever. Found by a test of P240 on a screen, on a machine
+  with much to do.
+  - The timers and the posted events of that thread wait now until the
+    exception is out, and then come in their order, what was posted since
+    behind them ('CuteWaiting' in 'cute_loops.cpp'). So do 'timerEvent' and
+    'customEvent' of a class of the program.
+  - What belongs to the very event it was raised in is cut short, as before: a
+    second function of the same 'signal.emit()' is not called.
+  - One nobody catches comes out of 'app.exec()' as before; what waited is told
+    by the next loop.
+  - Open: an exception raised in a thread of Qt's own, which whichever thread
+    comes back first raises: there it is as before. And a key or a click that
+    comes in that very moment is not told to a function of the program.
 - P261. Found and mended 2026-12-24, by hand: windows, items and functions of
   OpenGL on a screen that is there. Until that night all but the rendering
   classes had been tried where Qt cannot draw: gcheap has a screen in memory,

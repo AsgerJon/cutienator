@@ -603,3 +603,4 @@ ZN10Q3DSurface9addSeriesEP16QSurface3DSeries 0
 ZN10QAudioSink5startEP9QIODevice 0
 ZN12QAudioSource5startEP9QIODevice 0
 ZNK14QOpenGLContext14getProcAddressEPKc 0
+ZN12QActionGroup9addActionEP7QAction 0

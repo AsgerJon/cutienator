@@ -63,14 +63,24 @@ class TestCaughtExceptions(TestCase):
     return round((time.perf_counter() - before) * 1000)
 
   def _inApp(self, function: Callable) -> list:
-    """Calls a function under 'app.exec()', and gives what was noted."""
+    """Calls a function under 'app.exec()', and gives what was noted. The
+    application is ended a while after it is back, however long a real
+    dialog takes to open; and after 30 seconds where it is not."""
     noted, quits = [], []
     connection = self.app.aboutToQuit.connect(lambda: quits.append(1))
-    QTimer.singleShot(0, lambda: function(noted))
     ends = QTimer()
+
+    def starts() -> None:
+      """Calls it, and has the clock run from then on."""
+      try:
+        function(noted)
+      finally:
+        ends.start(80)
+
+    QTimer.singleShot(0, starts)
     ends.setSingleShot(True)
     ends.timeout.connect(lambda: (noted.append('went on'), self.app.quit()))
-    ends.start(80)
+    ends.start(30000)
     try:
       noted.append(self.app.exec())
     finally:
@@ -290,12 +300,15 @@ class TestCaughtExceptions(TestCase):
     menu.addAction('one')
 
     def pops(noted: list) -> None:
-      """Catches it."""
-      QTimer.singleShot(5, fails)
-      try:
-        menu.exec(QPoint(5, 5))
-      except Mine:
-        noted.append(menu.isVisible())
+      """Catches it. A real screen may still give the focus to a dialog
+      before, which closes the menu as any does: it is opened again then."""
+      for _ in range(50):
+        QTimer.singleShot(5, lambda: fails() if menu.isVisible() else None)
+        try:
+          menu.exec(QPoint(5, 5))
+        except Mine:
+          noted.append(menu.isVisible())
+          break
       noted.append(self.app.activePopupWidget())
 
     self.assertEqual(self._inApp(pops), [False, None, 'went on', 0])

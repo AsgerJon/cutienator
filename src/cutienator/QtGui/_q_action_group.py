@@ -4,7 +4,9 @@ QActionGroup binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGui/qactiongroup.h, Qt 6.12.0. Changes made here are lost.
+#  QtGui/qactiongroup.h, Qt 6.12.0. Changes made here are lost, save
+#  'addAction', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -414,8 +416,7 @@ class QActionGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QAction)
-  @overload(NoneType)
-  def addAction(self, a: Optional[QAction]) -> Optional[QAction]:
+  def addAction(self, a: QAction) -> Optional[QAction]:
     """
     Calls Qt's 'QAction *QActionGroup::addAction(QAction *a)'.
 
@@ -424,9 +425,9 @@ class QActionGroup(QObject):
     Parameters
     ----------
 
-    a : Optional[QAction]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    a : QAction
+      Passed on as the address of its C++ object. Not None: Qt reads it
+      without a look, which ended the program.
 
     Returns
     -------

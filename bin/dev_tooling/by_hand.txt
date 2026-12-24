@@ -5374,3 +5374,7 @@ QtWebEngineCore QWebEngineProfile _q_web_engine_profile EDITED _keepForQt and _k
 QtWebEngineCore QWebEnginePage _q_web_engine_page EDITED printToPdf hands its page over for that, by hand on 2026-12-24 (the ledger's P261)
 QtWebEngineWidgets QWebEngineView _q_web_engine_view EDITED printToPdf hands its page over for that, by hand on 2026-12-24 (the ledger's P261)
 QtTaskTree QtTaskTree::QBarrier _q_barrier EDITED the signal done, which was left out, by hand on 2026-12-24 (the ledger's P261)
+QtCore CuteLoops cute_loops EDITED 'CuteWaiting' has timers and posted events wait while an exception is on its way, by hand on 2026-12-24 (the ledger's P262)
+QtGui QActionGroup _q_action_group EDITED addAction refuses None, by hand on 2026-12-24 (the ledger's P263)
+QtGui QBackingStore _q_backing_store EDITED endPaint looks for what it paints on, by hand on 2026-12-24 (the ledger's P263)
+QtGui QPaintEngine _q_paint_engine EDITED _needState and _notBelowNone, and the functions that ask them, by hand on 2026-12-24 (the ledger's P263)

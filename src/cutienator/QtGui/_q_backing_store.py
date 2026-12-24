@@ -6,8 +6,9 @@ QBackingStore binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qbackingstore.h, Qt 6.12.0. Changes made here are lost, save
 #  'handle', '__init__', '_cuteAt', '_watchWindow', '_getUglySide',
-#  '__platform_side__' and '__window_watch__', written by hand on 2026-12-15
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__platform_side__' and '__window_watch__', written by hand on 2026-12-15,
+#  and 'endPaint', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -493,6 +494,17 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QBackingStore::endPaint()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qbackingstore.html#endPaint
+
+    Raises
+    ------
+
+    RuntimeError
+      There is nothing painted on, as before the first 'beginPaint': Qt
+      looks at it without asking, which ended the program.
     """
+    if not self.uglySide.call('ritual_ZN13QBackingStore11paintDeviceEv'):
+      infoSpec = """This QBackingStore has nothing to paint on yet. Call
+      'beginPaint' first."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     #  void QBackingStore::endPaint()
     self.uglySide.call('ritual_ZN13QBackingStore8endPaintEv')

@@ -6,7 +6,8 @@ QPaintEngine binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpaintengine.h, Qt 6.12.0. Changes made here are lost, save
 #  '_cuteOf', written by hand on 2026-12-15, and 'drawLines', 'drawPoints',
-#  'drawPolygon', 'drawRects', written by hand on 2026-12-18, and kept by
+#  'drawPolygon', 'drawRects', written by hand on 2026-12-18, and
+#  '_needState', '_notBelowNone', written by hand on 2026-12-24, and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -745,6 +746,23 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
         self._valueOf(rect),
     )
 
+  def _needState(self) -> None:
+    """Refuses a function that reads the state of the engine where it has
+    none, which ended the program. Written by hand on 2026-12-24 (the
+    ledger's P263)."""
+    if self.uglySide.call('ritual_get_12QPaintEngine5state'):
+      return
+    infoSpec = """This QPaintEngine has no state: it has one while a QPainter
+    paints with it, after 'painter.begin(...)'."""
+    raise RuntimeError(' '.join(infoSpec.split()))
+
+  @staticmethod
+  def _notBelowNone(count: int, name: str) -> None:
+    """Refuses a count below 0, which Qt counts down for ever. Written by
+    hand on 2026-12-24 (the ledger's P263)."""
+    if count < 0:
+      raise ValueError("'%s' is %d, and cannot be below 0." % (name, count))
+
   @overload(DirtyFlags)
   def setDirty(self, df: DirtyFlags) -> None:
     """
@@ -757,7 +775,14 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     df : DirtyFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      The engine has no state, as while no QPainter paints with it.
     """
+    self._needState()
     #  void QPaintEngine::setDirty(DirtyFlags df)
     self.uglySide.call(
         'ritual_ZN12QPaintEngine8setDirtyE6QFlagsINS_9DirtyFlagEE', df.value,
@@ -1025,9 +1050,11 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     ValueError
       'rectCount' is above 1 where 'rects' is one QRect a program made, or
-      above 0 where it is None: Qt reads so many from there on.
+      above 0 where it is None: Qt reads so many from there on. Or it is
+      below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawRects(const QRect *rects, int rectCount)
+    self._notBelowNone(rectCount, 'rectCount')
     self._oneThere(rects, rectCount, 'QPaintEngine::drawRects')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine9drawRectsEPK5QRecti',
@@ -1057,9 +1084,11 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     ValueError
       'rectCount' is above 1 where 'rects' is one QRectF a program made, or
-      above 0 where it is None: Qt reads so many from there on.
+      above 0 where it is None: Qt reads so many from there on. Or it is
+      below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawRects(const QRectF *rects, int rectCount)
+    self._notBelowNone(rectCount, 'rectCount')
     self._oneThere(rects, rectCount, 'QPaintEngine::drawRects')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine9drawRectsEPK6QRectFi',
@@ -1132,9 +1161,11 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     ValueError
       'lineCount' is above 1 where 'lines' is one QLine a program made, or
-      above 0 where it is None: Qt reads so many from there on.
+      above 0 where it is None: Qt reads so many from there on. Or it is
+      below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawLines(const QLine *lines, int lineCount)
+    self._notBelowNone(lineCount, 'lineCount')
     self._oneThere(lines, lineCount, 'QPaintEngine::drawLines')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine9drawLinesEPK5QLinei',
@@ -1164,9 +1195,11 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     ValueError
       'lineCount' is above 1 where 'lines' is one QLineF a program made, or
-      above 0 where it is None: Qt reads so many from there on.
+      above 0 where it is None: Qt reads so many from there on. Or it is
+      below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawLines(const QLineF *lines, int lineCount)
+    self._notBelowNone(lineCount, 'lineCount')
     self._oneThere(lines, lineCount, 'QPaintEngine::drawLines')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine9drawLinesEPK6QLineFi',
@@ -1301,6 +1334,7 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       or above 0 where it is None: Qt reads so many from there on.
     """
     #  void QPaintEngine::drawPoints(const QPointF *points, int pointCount)
+    self._notBelowNone(pointCount, 'pointCount')
     self._oneThere(points, pointCount, 'QPaintEngine::drawPoints')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine10drawPointsEPK7QPointFi',
@@ -1330,9 +1364,11 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     ValueError
       'pointCount' is above 1 where 'points' is one QPoint a program made, or
-      above 0 where it is None: Qt reads so many from there on.
+      above 0 where it is None: Qt reads so many from there on. Or it is
+      below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawPoints(const QPoint *points, int pointCount)
+    self._notBelowNone(pointCount, 'pointCount')
     self._oneThere(points, pointCount, 'QPaintEngine::drawPoints')
     self.uglySide.call(
         'ritual_own_ZN12QPaintEngine10drawPointsEPK6QPointi',
@@ -1475,7 +1511,8 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     ValueError
       'pointCount' is above 1 where 'points' is one QPoint a program made, or
-      above 0 where it is None: Qt reads so many from there on.
+      above 0 where it is None: Qt reads so many from there on. Or it is
+      below 0: Qt counts it down to 0 and never gets there.
     """
     #  void QPaintEngine::drawPolygon(const QPoint *points, int pointCount,
     #      PolygonDrawMode mode)
@@ -1682,7 +1719,14 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     df : DirtyFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      The engine has no state, as while no QPainter paints with it.
     """
+    self._needState()
     #  bool QPaintEngine::testDirty(DirtyFlags df)
     return self.uglySide.call(
         'ritual_ZN12QPaintEngine9testDirtyE6QFlagsINS_9DirtyFlagEE',
@@ -1701,7 +1745,14 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
 
     df : DirtyFlags
       Passed on as its number.
+
+    Raises
+    ------
+
+    RuntimeError
+      The engine has no state, as while no QPainter paints with it.
     """
+    self._needState()
     #  void QPaintEngine::clearDirty(DirtyFlags df)
     self.uglySide.call(
         'ritual_ZN12QPaintEngine10clearDirtyE6QFlagsINS_9DirtyFlagEE',
@@ -1713,7 +1764,14 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     Calls Qt's 'void QPaintEngine::syncState()'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#syncState
+
+    Raises
+    ------
+
+    RuntimeError
+      The engine has no state, as while no QPainter paints with it.
     """
+    self._needState()
     #  void QPaintEngine::syncState()
     self.uglySide.call('ritual_ZN12QPaintEngine9syncStateEv')
 
