@@ -23,12 +23,14 @@ from worktoy.work_test import BaseTest  # NOQA
 
 from cutienator.cute import Signal  # NOQA
 from cutienator.occult import RaisedElsewhere, Rituals, Ugly  # NOQA
-from cutienator.QtCore import QObject, QProcess, QSize, QString  # NOQA
+from cutienator.QtCore import QEventLoop, QObject, QPoint  # NOQA
+from cutienator.QtCore import QProcess, QSize, QString  # NOQA
 from cutienator.QtCore import QThread, QThreadPool, QTimer, Qt  # NOQA
 from cutienator.QtGui import QKeySequence, QRasterWindow  # NOQA
 from cutienator.QtGui import QShortcut  # NOQA
 from cutienator.QtGui import QStandardItem, QStandardItemModel  # NOQA
-from cutienator.QtWidgets import QApplication, QDialog  # NOQA
+from cutienator.QtGui import QWindow  # NOQA
+from cutienator.QtWidgets import QApplication, QDialog, QMenu  # NOQA
 from cutienator.QtWidgets import QTreeWidget, QTreeWidgetItem  # NOQA
 from cutienator.QtWidgets import QWidget  # NOQA
 
@@ -238,6 +240,91 @@ class TestNothingIsLost(BaseTest):
     self._runs(lambda: 'close' in self.seen)
     self.assertEqual(self.seen, ['A', 'caught', 'close'])
     self.assertTrue(widget.isVisible())
+
+  def _closes(self, window: Any) -> None:
+    """The user closes a window."""
+    closes = getattr(self.gui, _CLOSE)
+    closes.argtypes = (ctypes.c_void_p,)
+    closes(window.uglySide.getAddress())
+
+  def test_the_user_closes_behind_a_key(self) -> None:
+    """The keys come first, also where the exception is out already."""
+    window = self._shown(Typed(self.seen))
+    self._types(window, 'ABC')
+    with self.assertRaises(Mine):
+      self.app.exec()
+    self._closes(window)
+    self._runs(lambda: 'close' in self.seen)
+    self.assertEqual(self.seen, ['A', 'B', 'C', 'close'])
+
+  def test_what_the_program_closes(self) -> None:
+    """It closes at once, whatever of the user waits still: 'close()' gave
+    False, and the window stayed (P285)."""
+    asked, menu, plain = Typed(self.seen), QMenu(), QWidget()
+    drawn = QWindow()
+    menu.addAction('one')
+    for each in (plain, drawn):
+      each.show()
+      self.addCleanup(each.hide)
+    window = self._shown(asked)
+    self._types(window, 'ABC')
+    with self.assertRaises(Mine):
+      self.app.exec()
+    menu.popup(QPoint(5, 5))
+    self.addCleanup(menu.hide)
+    for each in (menu, plain, drawn):
+      with self.subTest(each=type(each).__name__):
+        self.assertTrue(each.close())
+        self.assertFalse(each.isVisible())
+    self.assertEqual(self.seen, ['A'])
+    self.assertFalse(asked.close())
+    self.assertEqual(self.seen, ['A', 'close'])
+    self._runs(lambda: 'C' in self.seen)
+    self.assertEqual(self.seen, ['A', 'close', 'B', 'C'])
+
+  def test_the_application_quits(self) -> None:
+    """Asked by whoever caught the exception: the window said no to it."""
+
+    class Leaving(Typed):
+      """One that lets itself be closed."""
+
+      def closeEvent(self, event: Any) -> None:
+        """Notes it."""
+        self.seen.append('close')
+        event.accept()
+
+    window = self._shown(Leaving(self.seen))
+    loop, late = QEventLoop(), QTimer()
+
+    def catches() -> None:
+      """Leaves, with a key waiting."""
+      self._types(window, 'AB')
+      try:
+        loop.exec()
+      except Mine:
+        self.app.quit()
+        self.seen.append('left')
+
+    QTimer.singleShot(0, catches)
+    late.timeout.connect(lambda: self.app.exit(7))
+    late.start(3000)
+    self.assertEqual(self.app.exec(), 0)
+    late.stop()
+    self.assertEqual(self.seen[:3], ['A', 'close', 'left'])
+
+  def test_all_windows_at_once(self) -> None:
+    """So they do by 'closeAllWindows'."""
+    window = self._shown(Typed(self.seen))
+    others = [QWidget(), QWidget()]
+    for each in others:
+      each.show()
+      self.addCleanup(each.hide)
+    self._types(window, 'AB')
+    with self.assertRaises(Mine):
+      self.app.exec()
+    window.hide()
+    self.app.closeAllWindows()
+    self.assertEqual([each.isVisible() for each in others], [False, False])
 
   def test_a_dialog_that_tells_of_it(self) -> None:
     """The window behind a dialog that is modal is told nothing, as where

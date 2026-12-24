@@ -5758,3 +5758,4 @@ Qt3DCore - cute_skeletons EDITED a QObject of their own hears what nodes say, by
 Qt3DCore - cute_scene_parts EDITED a QObject of their own hears what nodes say, by hand on 2026-12-24 (the ledger's P283)
 cute CuteValue _cute_value EDITED opened new: a value of a class of Qt is one of its cute class, by hand on 2026-12-24 (the ledger's P284)
 cute Signal _signal EDITED 'object' hands over what 'CuteValue.opened' gives, by hand on 2026-12-24 (the ledger's P284)
+QtCore - cute_loops EDITED isClosedByCall new: a close of the program does not wait, by hand on 2026-12-24 (the ledger's P285)

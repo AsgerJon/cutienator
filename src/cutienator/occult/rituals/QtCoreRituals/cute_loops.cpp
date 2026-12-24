@@ -1,6 +1,6 @@
 //  Written by hand on 2026-12-23, whole, and kept by hand (the ledger's
-//  P239, P240 and P245), and on 2026-12-24 (P262 and P278): four things of
-//  QObjects and loops that Qt has no function for.
+//  P239, P240 and P245), and on 2026-12-24 (P262, P278 and P285): four
+//  things of QObjects and loops that Qt has no function for.
 #include <QtCore/qabstracteventdispatcher.h>
 #include <QtCore/qcoreapplication.h>
 #include <QtCore/qeventloop.h>
@@ -19,6 +19,7 @@
 #include <QtCore/private/qthread_p.h>
 #include <algorithm>
 #include <atomic>
+#include <cstring>
 #include <utility>
 
 //  P240. A function of the program that Qt called has raised. The exception
@@ -136,6 +137,8 @@ struct CuteWaiting {
   qsizetype toldIn = -1;
   //  The windows that came to the screen.
   QList<QPointer<QObject>> shown;
+  //  The window 'isClosedByCall' asks just now.
+  const QObject *asked = nullptr;
 
   static QThreadData *here() {
     auto *thread = QObjectPrivate::get(QThread::currentThread());
@@ -218,6 +221,28 @@ struct CuteWaiting {
     }
   }
 
+  //  Whether a window is closed by a call of 'close()', of the program or of
+  //  Qt itself, and not by the user: such a call is told at once whether the
+  //  window has closed, and one that had to wait was told that it had not
+  //  (P285). A window that is inside of its own 'close()' answers another
+  //  one with true, and sends no event; any other sends one, which ends in
+  //  'cuteEventComes'. The 'close()' of QWindow itself, whatever a class of
+  //  the program calls by that name.
+  bool isClosedByCall(QObject *window) {
+    const QMetaObject *meta = window->metaObject();
+    while (meta && std::strcmp(meta->className(), "QWindow"))
+      meta = meta->superClass();
+    const int index = meta ? meta->indexOfMethod("close()") : -1;
+    if (index < 0)
+      return false;
+    bool isInside = false;
+    const QObject *before = std::exchange(asked, window);
+    meta->method(index).invoke(window, Qt::DirectConnection,
+                               Q_RETURN_ARG(bool, isInside));
+    asked = before;
+    return isInside;
+  }
+
   //  Keeps something the user did, where it has to wait: for the exception, or
   //  for what the user did before it. What Qt makes of the one that is told
   //  just now, as a menu of a press, belongs to that one.
@@ -225,6 +250,8 @@ struct CuteWaiting {
     if ((!isOn && inputs.isEmpty()) || !isInput(receiver, event))
       return false;
     if (!isOn && toldIn == cuteLoopsHere().size())
+      return false;
+    if (!isOn && event->type() == QEvent::Close && isClosedByCall(receiver))
       return false;
     QEvent *held = event->clone();
     QCoreApplicationPrivate::setEventSpontaneous(held, event->spontaneous());
@@ -651,6 +678,10 @@ static bool cuteEventComes(void **data) {
   if (!waits.isOn && waits.inputs.isEmpty())
     return false;
   auto *receiver = static_cast<QObject *>(data[0]);
+  if (event->type() == QEvent::Close && waits.asked == receiver) {
+    event->ignore();
+    return true;
+  }
   if (event->type() == QEvent::WindowBlocked)
     waits.forget(receiver);
   if (waits.holds(receiver, event))

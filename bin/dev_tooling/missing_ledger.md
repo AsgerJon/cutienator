@@ -1301,6 +1301,16 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P285. Found and mended 2026-12-24, by hand: a window the program closes
+  right after it caught an exception stayed, where a key, a click or a
+  movement of the mouse was waiting still: 'close()' gave False, as if the
+  window had said no, and so did the 'close' a menu is ended by as its 'exec'
+  raises, and that of 'app.quit()'. A fault of P278, which has the user's wish
+  to close a window wait behind the keys and clicks before it, and took any
+  'close()' for one. Told apart now: a window that is inside of its own
+  'close()' answers a second one at once ('isClosedByCall' in
+  'cute_loops.cpp'). Found by a test of P240 with a screen, on a machine with
+  much to do: 32 of 80 runs failed.
 - P284. Found and built 2026-12-24, by hand: a value of a class of Qt that a
   program sends by 'Signal(object)' reached the slot inside of a closed
   QVariant, so that 'point.x()' raised AttributeError; and so did each such
