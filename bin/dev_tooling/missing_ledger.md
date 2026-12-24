@@ -116,6 +116,7 @@ to fix' below, of each gap row in the tables after it.
 | 28  | gap       | Futures                                                     |      1 | hand work |
 | P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
 | P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
+| P301 | gap | QML can make no object of a class of a program built on one of these classes of Qt; it can of 83 others | 849 of 932 classes | a change to RitualGenerator's CuteClassExpert, then Summon: his word; see the entry |
 | P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
 | P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
 | P22 | unchecked | Signal: no connected function called while an exception is kept |   - | his word |
@@ -1301,6 +1302,33 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P301. OPEN, a large gap, noted 2026-12-24 on his word: QML can make no
+  object of a class of a program that is built on one of 849 classes of Qt.
+  cutienator has 932 classes of Qt built on QObject that a class of a program
+  can be built on (each has a Cute++ class); QML makes objects of classes
+  built on 83 of them: 18 before 2026-12-24 and the 65 of P288. PySide6 takes
+  all.
+  - What a program meets: 'class Choice(QComboBox)' with '@QmlElement', or
+    given to 'qmlRegisterType', raises NotImplementedError as the class is
+    registered, so before anything is shown.
+  - Where they are: QtWidgets 111 (QDialog, QCheckBox, QComboBox, the
+    layouts, all but four of its widgets), Qt3DRender 106, QtCharts 53 (all),
+    Qt3DExtras 44, QtGraphs 42, QtSensors 35, QtDataVisualization 32, QtGui
+    30, QtWaylandCompositor 28, QtCore 26 (QIODevice, QTimeLine,
+    QTemporaryFile, QAbstractProxyModel, ...), and 342 in 61 other packages.
+    Some are abstract or of little use to QML; nobody has sorted them.
+  - What works without it: the types QML has from Qt itself; an object Python
+    made and hands to QML, as a context property, by a Property or by
+    'qmlRegisterSingletonInstance'; a class registered as one QML makes no
+    object of; and a class built on QObject that holds the object of Qt.
+  - What it takes: RitualGenerator's CuteClassExpert, by the rule of a
+    hundred places. It has to write what P288 wrote by hand: the rituals
+    'ritual_cute_place_X' and 'ritual_cute_placed_size_X', the class
+    'CutePlacedX', and 'metaObject' and 'cuteMetaProperty' in the Cute++
+    class. Then the 849 ritual files are patched (RetakeExpert), and Summon
+    builds the target files of 71 packages.
+  - Apart from the rest: QQmlPropertyMap answers for its properties itself
+    and needs a way of its own; QMqttClient could not be compiled on gcheap.
 - P300. Found and mended 2026-12-24, by hand, on P299: the label format of an
   axis, which Qt hands to 'printf' of C with one number. '%s', '%n' and a
   second '%d' read what lies in memory, and '%n' writes there: the program
@@ -1434,9 +1462,7 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
     P210) is a class of Python built on the class it extends: 'class
     Edit(QLineEdit)' with a Property 'leftMargin' is PySide6's example
     'extended'.
-  - Open: about 850 more classes, a change of RitualGenerator's
-    CuteClassExpert by the rule of a hundred places; and QQmlPropertyMap,
-    which answers for its properties itself.
+  - Open: 849 more classes; see P301.
 - P287. Found and mended 2026-12-24, by hand, with P286: Qt 3D read points
   that are not there. With each frame it computes the bounds of the shapes
   that changed, and looks for the triangle under the mouse where that is
