@@ -4,7 +4,9 @@ QStyleOption binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qstyleoption.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qstyleoption.h, Qt 6.12.0. Changes made here are lost, save
+#  '_cuteAnew', '__option_classes__', '__second_versions__', written by hand
+#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,7 +23,7 @@ from ..QtCore import Qt
 from . import QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from . import QWidget
 else:
@@ -434,6 +436,53 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  The class of each number in 'OptionType', and of those that have a
+  #  second version.
+  __option_classes__ = {
+      1: 'QStyleOptionFocusRect', 2: 'QStyleOptionButton',
+      3: 'QStyleOptionTab', 4: 'QStyleOptionMenuItem',
+      5: 'QStyleOptionFrame', 6: 'QStyleOptionProgressBar',
+      7: 'QStyleOptionToolBox', 8: 'QStyleOptionHeader',
+      9: 'QStyleOptionDockWidget', 10: 'QStyleOptionViewItem',
+      11: 'QStyleOptionTabWidgetFrame', 12: 'QStyleOptionTabBarBase',
+      13: 'QStyleOptionRubberBand', 14: 'QStyleOptionToolBar',
+      15: 'QStyleOptionGraphicsItem', 983041: 'QStyleOptionSlider',
+      983042: 'QStyleOptionSpinBox', 983043: 'QStyleOptionToolButton',
+      983044: 'QStyleOptionComboBox', 983045: 'QStyleOptionTitleBar',
+      983046: 'QStyleOptionGroupBox', 983047: 'QStyleOptionSizeGrip'}
+  __second_versions__ = {
+      4: 'QStyleOptionMenuItemV2', 8: 'QStyleOptionHeaderV2'}
+
+  @classmethod
+  def _cuteAnew(cls, address: int) -> Any:
+    """
+    Gives a new cute object for an option Qt hands over, of the class its
+    type and its version say, as 'qstyleoption_cast' of C++ asks: Qt hands
+    each one to 'QStyle.drawControl' as a QStyleOption, and a style of the
+    program wants the 'text' of a QStyleOptionButton. Written by hand on
+    2026-12-24 (the ledger's P282).
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QStyleOption is.
+    """
+    number = Rituals.callFrom(
+        'QtWidgets', 'ritual_get_12QStyleOption4type', address)
+    name = cls.__option_classes__.get(number, None)
+    if number in cls.__second_versions__ and Rituals.callFrom(
+        'QtWidgets', 'ritual_get_12QStyleOption7version', address) > 1:
+      name = cls.__second_versions__[number]
+    if name is None and number >= 983040:
+      #  One of the program's own is a QStyleOptionComplex at least.
+      name = 'QStyleOptionComplex'
+    from .. import QtWidgets
+    found = cls if name is None else getattr(QtWidgets, name)
+    if found is cls or not issubclass(found, cls):
+      return super()._cuteAnew(address)
+    return found._cuteAnew(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

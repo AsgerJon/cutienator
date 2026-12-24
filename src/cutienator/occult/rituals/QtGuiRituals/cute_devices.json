@@ -1,0 +1,10 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: what a QPaintDevice or a QSurface is that",
+    "Qt hands out. See cute_devices.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_object_of_device": ["address", "address"],
+    "ritual_cute_object_of_surface": ["address", "address"]
+  }
+}

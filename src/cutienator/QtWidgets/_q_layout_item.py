@@ -7,7 +7,8 @@ QLayoutItem binding of the Qt C++
 #  QtWidgets/qlayoutitem.h, Qt 6.12.0. Changes made here are lost, save
 #  '__ugly_class__', '_startStanding', written by hand on 2026-12-23, and
 #  '_callAs', written by hand on 2026-12-23, and '_findHolderAt', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and '_cuteAnew', '__item_classes__', written by hand
+#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -634,6 +635,38 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  The classes 'ritual_cute_layout_item_kind' numbers.
+  __item_classes__ = (None, 'QWidgetItemV2', 'QWidgetItem', 'QSpacerItem')
+
+  @classmethod
+  def _cuteAnew(cls, address: int) -> Any:
+    """
+    Gives a new cute object for an item C++ made or the program let go of, of
+    the class the item is of: 'itemAt' of Qt gives each one as a QLayoutItem,
+    and a program asks 'isinstance(item, QSpacerItem)'. Written by hand on
+    2026-12-24 (the ledger's P282); see 'QGraphicsItem._cuteAnew'.
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QLayoutItem is.
+    """
+    if cls.__watched_by_qt__:
+      #  A QLayout, whose address is that of the QObject.
+      return super()._cuteAnew(address)
+    from .. import QtWidgets
+    layout = Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_layout_of_item', address)
+    if layout is not None:
+      return QtWidgets.QLayout._cuteAt(layout)
+    name = cls.__item_classes__[Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_layout_item_kind', address)]
+    found = cls if name is None else getattr(QtWidgets, name)
+    if found is cls or not issubclass(found, cls):
+      return super()._cuteAnew(address)
+    return found._cuteAnew(address)
 
   def _startStanding(self) -> None:
     """

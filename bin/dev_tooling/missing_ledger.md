@@ -1301,6 +1301,40 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P282. Found and mended 2026-12-24, by hand: what is asked for again is what
+  it was.
+  - 'widget.layout()' of a QGraphicsWidget, and 'itemAt' of a layout, gave a
+    plain QGraphicsLayout or QGraphicsLayoutItem once the program held no
+    reference to the one it had made: 'self.layout().addItem(...)' raised
+    AttributeError. It is the QGraphicsLinearLayout, the QGraphicsGridLayout,
+    the QGraphicsAnchorLayout or the QGraphicsWidget it is, as items of a
+    scene are found since P223 ('QGraphicsLayoutItem._cuteAnew').
+  - So is what 'layout.itemAt(0)' of a QLayout gives: a QWidgetItem or a
+    QSpacerItem. 'isinstance(item, QSpacerItem)' was False for each that the
+    program held no reference to. And 'painter.device()' in a delegate is the
+    widget it draws on, where it was a QPaintDevice and no more.
+  - What a style of the program is handed is what its type says, as
+    'qstyleoption_cast' of C++ asks: 'option.text' of a QStyleOptionButton in
+    'drawControl', the 'subControls' of a QStyleOptionSlider in
+    'drawComplexControl'. Each came as a QStyleOption, or a
+    QStyleOptionComplex, with nothing of its own; and what 'styleHint' writes
+    into as a QStyleHintReturn. So are 'brush.gradient()', a QLinearGradient
+    or another, and the surface of a QOpenGLContext. The gradient is a copy
+    now: 'QBrush(...).gradient()' read freed memory, as the brush was gone.
+  - 'list(QDirListing(path))' and 'sorted(QDirListing(path), key=...)' gave
+    as many entries as there are files, and all told of one and the same: an
+    entry of C++ reads whatever its listing stands at. One that is kept stays
+    the file it was, and so do a copy and the one a loop was left at. A walk
+    over 20,000 files takes four tenths longer for it.
+  - 'updateImplicitBounds()' of a shape of Qt 3D ended the program each time,
+    in C++ alone as well: Qt 6.12 reads through a provider it never set.
+    RuntimeError now, which says that the bounds are there once a frame was
+    drawn. To have it work takes two more private headers of Qt.
+  - Open: a graph of QtDataVisualization that QML makes, where there is no
+    OpenGL, ends the program, in C++ alone as well: Qt asks a context for its
+    functions that could not be made ('Utils::resolveStatics'). Python has no
+    part in it. PySide6's example 'qmlsurfacegallery' does so without a
+    screen.
 - P281. Mended 2026-12-24, by hand: a QGraphicsScene goes on naming no item
   that has left it. It finds its items by a tree of places, and takes one out
   by the rectangle the item has at that moment. Where that became smaller

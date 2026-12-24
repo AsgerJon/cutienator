@@ -8,6 +8,8 @@
     "ritual_cute_layout_item_has_widget": ["bool", "address"],
     "ritual_cute_layout_look_at_new": ["int", "address", "address"],
     "ritual_cute_layout_item_remove": ["nothing", "address"],
-    "ritual_cute_layout_hears": ["nothing", "address", "address"]
+    "ritual_cute_layout_hears": ["nothing", "address", "address"],
+    "ritual_cute_layout_item_kind": ["int", "address"],
+    "ritual_cute_layout_of_item": ["address", "address"]
   }
 }

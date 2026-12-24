@@ -7,7 +7,8 @@ QBrush binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save 'data_ptr', '__doc__', written
 #  by hand on 2026-12-12, and '__eq__', '__ne__', written by hand on
 #  2026-12-13, and '__init__', 'setStyle', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'gradient', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -244,13 +245,16 @@ class QBrush(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QGradient]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A copy that Python owns, as a QLinearGradient, a QRadialGradient or a
+      QConicalGradient. None when Qt gave back no object. Qt gives the
+      address of the one inside of the brush, which was read once the brush
+      was gone, or had another. By hand on 2026-12-24 (the ledger's P282).
     """
     #  const QGradient *QBrush::gradient() const
     address = self.uglySide.call('ritual_ZNK6QBrush8gradientEv')
     from . import QGradient
-    return QGradient._cuteAt(address)
+    inside = QGradient._cuteAt(address)
+    return None if inside is None else inside.__copy__()
 
   def isOpaque(self) -> bool:
     """

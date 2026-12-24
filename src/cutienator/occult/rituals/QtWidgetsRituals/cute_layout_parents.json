@@ -1,8 +1,11 @@
 {
   "about": [
     "Written by hand on 2026-12-24: what is in a layout of a scene hears that",
-    "its parent has gone. No ritual: other files call it. See",
+    "its parent has gone, and which class it is of. See",
     "cute_layout_parents.cpp."
   ],
-  "sigils": {}
+  "sigils": {
+    "ritual_cute_graphics_layout_class": ["int", "address"],
+    "ritual_cute_widget_of_layout_item": ["address", "address"]
+  }
 }

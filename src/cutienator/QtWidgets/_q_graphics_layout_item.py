@@ -11,8 +11,8 @@ QGraphicsLayoutItem binding of the Qt C++
 #  '_checkParentItem', written by hand on 2026-12-23, and '_refuseCount',
 #  'effectiveSizeHint', '_cuteSizeHint', written by hand on 2026-12-23, and
 #  '_refuseCount', written by hand on 2026-12-23, and 'setGraphicsItem',
-#  written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_cuteAnew', '__layout_classes__', written by hand on 2026-12-24, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -27,7 +27,7 @@ from ..QtCore import Qt
 from . import QSizePolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple
+  from typing import Any, Optional, Tuple
 
   from ..QtCore import QRectF, QSizeF
   from . import QGraphicsItem
@@ -1130,6 +1130,40 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  The classes 'ritual_cute_graphics_layout_class' numbers.
+  __layout_classes__ = (
+      None, 'QGraphicsLinearLayout', 'QGraphicsGridLayout',
+      'QGraphicsAnchorLayout', 'QGraphicsLayout')
+
+  @classmethod
+  def _cuteAnew(cls, address: int) -> Any:
+    """
+    Gives a new cute object for an item C++ made or the program let go of, of
+    the class the item is of: 'widget.layout()' of Qt gives every layout as a
+    QGraphicsLayout, and a program wants the 'addItem' of its own. Written by
+    hand on 2026-12-24 (the ledger's P282); see 'QGraphicsItem._cuteAnew'.
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QGraphicsLayoutItem is.
+    """
+    from .. import QtWidgets
+    if issubclass(cls, QtWidgets.QGraphicsItem):
+      #  The address is that of the QObject, not of its QGraphicsLayoutItem.
+      return super()._cuteAnew(address)
+    widget = Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_widget_of_layout_item', address)
+    if widget is not None:
+      return QtWidgets.QGraphicsWidget._cuteAt(widget)
+    name = cls.__layout_classes__[Rituals.callFrom(
+        'QtWidgets', 'ritual_cute_graphics_layout_class', address)]
+    found = cls if name is None else getattr(QtWidgets, name)
+    if found is cls or not issubclass(found, cls):
+      return super()._cuteAnew(address)
+    return found._cuteAnew(address)
 
   @classmethod
   def _findHolderAt(cls, address: int) -> Optional[int]:

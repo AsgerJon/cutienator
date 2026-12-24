@@ -9,7 +9,10 @@
 //  'addChildLayoutItem'. The layouts of Qt take theirs back themselves. So is
 //  the item of the scene a layout item draws by, which 'setGraphicsItem' says.
 #include <QtWidgets/qtwidgetsglobal.h>
+#include <QtWidgets/qgraphicsanchorlayout.h>
+#include <QtWidgets/qgraphicsgridlayout.h>
 #include <QtWidgets/qgraphicslayout.h>
+#include <QtWidgets/qgraphicslinearlayout.h>
 #include <QtWidgets/qgraphicslayoutitem.h>
 #include <QtWidgets/qgraphicswidget.h>
 #include <QtCore/qhash.h>
@@ -89,6 +92,24 @@ void cuteNoteLayoutParent(QGraphicsLayoutItem *item) {
   cuteHearLayoutItem(item);
   cuteHearLayoutItem(parent);
   cuteFamilies().parents.insert(item, parent);
+}
+
+//  Says which class of Qt a layout item is of, as Qt hands each one out as a
+//  QGraphicsLayoutItem or a QGraphicsLayout (the ledger's P282): 0 for none
+//  of these.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_graphics_layout_class(const QGraphicsLayoutItem *item) {
+  if (dynamic_cast<const QGraphicsLinearLayout *>(item)) return 1;
+  if (dynamic_cast<const QGraphicsGridLayout *>(item)) return 2;
+  if (dynamic_cast<const QGraphicsAnchorLayout *>(item)) return 3;
+  if (dynamic_cast<const QGraphicsLayout *>(item)) return 4;
+  return 0;
+}
+
+//  The QGraphicsWidget a layout item is, or null for none.
+extern "C" Q_DECL_EXPORT
+QObject *ritual_cute_widget_of_layout_item(QGraphicsLayoutItem *item) {
+  return dynamic_cast<QGraphicsWidget *>(item);
 }
 
 //  Notes the item of the scene a layout item was given just now.

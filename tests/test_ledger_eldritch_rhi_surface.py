@@ -85,7 +85,8 @@ class TestLedgerEldritchRhiSurface(BaseTest):
     folder = os.path.join(
         os.path.dirname(occult.__file__), 'rituals', 'QtGuiRituals')
     sigils, written = {}, ''
-    for _, __, *stems in (*_CLASSES, ('', '', 'q_surface')):
+    for _, __, *stems in (
+        *_CLASSES, ('', '', 'q_surface', 'cute_devices')):
       for stem in stems:
         with open(os.path.join(folder, '%s.json' % stem)) as file:
           sigils.update(json.load(file)['sigils'])

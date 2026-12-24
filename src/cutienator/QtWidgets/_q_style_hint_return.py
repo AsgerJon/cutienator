@@ -4,7 +4,9 @@ QStyleHintReturn binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qstyleoption.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qstyleoption.h, Qt 6.12.0. Changes made here are lost, save
+#  '_cuteAnew', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -17,6 +19,9 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
 
 
 class QStyleHintReturn(CuteMixin, metaclass=MetaCute):
@@ -245,6 +250,29 @@ class QStyleHintReturn(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteAnew(cls, address: int) -> Any:
+    """
+    Gives a new cute object for what Qt hands 'QStyle.styleHint' to write
+    into, of the class its type says: a QStyleHintReturnMask or a
+    QStyleHintReturnVariant. Written by hand on 2026-12-24 (the ledger's
+    P282); see 'QStyleOption._cuteAnew'.
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QStyleHintReturn is.
+    """
+    number = Rituals.callFrom(
+        'QtWidgets', 'ritual_get_16QStyleHintReturn4type', address)
+    name = {61441: 'QStyleHintReturnMask',
+            61442: 'QStyleHintReturnVariant'}.get(number, None)
+    if cls is QStyleHintReturn and name is not None:
+      from .. import QtWidgets
+      return getattr(QtWidgets, name)._cuteAnew(address)
+    return super()._cuteAnew(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

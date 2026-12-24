@@ -8,8 +8,8 @@ QSurface binding of the Qt C++
 #  written by hand on 2026-12-12, and 'surfaceHandle',
 #  '__virtual_functions__' and '__virtual_left_out__', written by hand on
 #  2026-12-14, and '__platform_side__', written by hand on 2026-12-15, and
-#  'supportsOpenGL', written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'supportsOpenGL', written by hand on 2026-12-22, and '_cuteAnew', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,7 +23,7 @@ from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QSize
   from . import QPlatformSurface, QSurfaceFormat
@@ -405,6 +405,27 @@ class QSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteAnew(cls, address: int) -> Any:
+    """
+    Gives a new cute object for a surface C++ made or the program let go of:
+    the QWindow or the QOffscreenSurface it is, which it tells as a QObject.
+    Written by hand on 2026-12-24 (the ledger's P282).
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QSurface is.
+    """
+    if cls is QSurface:
+      thing = Rituals.callFrom(
+          'QtGui', 'ritual_cute_object_of_surface', address)
+      if thing is not None:
+        from ..QtCore import QObject
+        return QObject._cuteAt(thing)
+    return super()._cuteAnew(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

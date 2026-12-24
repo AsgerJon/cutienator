@@ -7,7 +7,8 @@ QGradient binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save 'setStops' and 'stops',
 #  written by hand on 2026-12-07, and '_refuseCount', '__init__', written by
 #  hand on 2026-12-23, and '_refuseCount', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_cuteAnew', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -804,6 +805,28 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteAnew(cls, address: int) -> Any:
+    """
+    Gives a new cute object for a gradient Qt hands out, of the class its
+    type says: 'brush.gradient()' of a QLinearGradient has its 'start'.
+    Written by hand on 2026-12-24 (the ledger's P282).
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QGradient is.
+    """
+    #  QGradient::Type QGradient::type() const
+    number = Rituals.callFrom(
+        'QtGui', 'ritual_ZNK9QGradient4typeEv', address)
+    names = ('QLinearGradient', 'QRadialGradient', 'QConicalGradient')
+    if cls is QGradient and 0 <= number < len(names):
+      from .. import QtGui
+      return getattr(QtGui, names[number])._cuteAnew(address)
+    return super()._cuteAnew(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -85,6 +85,22 @@ bool ritual_cute_layout_item_has_widget(const QLayoutItem *item) {
   return !cuteLacksWidget(item);
 }
 
+//  By hand on 2026-12-24 (the ledger's P282): which class of Qt an item is
+//  of, as Qt hands each one out as a QLayoutItem; 0 for none of these.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_layout_item_kind(const QLayoutItem *item) {
+  if (dynamic_cast<const QWidgetItemV2 *>(item)) return 1;
+  if (dynamic_cast<const QWidgetItem *>(item)) return 2;
+  if (dynamic_cast<const QSpacerItem *>(item)) return 3;
+  return 0;
+}
+
+//  The QLayout an item is, or null for none.
+extern "C" Q_DECL_EXPORT
+QObject *ritual_cute_layout_of_item(QLayoutItem *item) {
+  return dynamic_cast<QLayout *>(item);
+}
+
 //  Takes a widget that goes out of a layout, or of one inside of it, as Qt
 //  does where the layout is in a window: by the window, which is told of it.
 static bool cuteTakeWidgetOut(QLayout *layout, const QObject *widget) {

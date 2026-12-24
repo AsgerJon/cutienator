@@ -15,15 +15,18 @@ QDirListing binding of the Qt C++
 #  removes the C++ QDirListing it made, and kept by hand, and
 #  'DirEntry.__doc__', which says since 2026-12-14 that an entry holds its
 #  listing, also by hand, and 'DirEntry._needListing', which each function of
-#  a DirEntry that reads asks since 2026-12-23, also by hand; see
-#  bin/dev_tooling/by_hand.txt. Taken out by
-#  hand on 2026-12-12:
+#  a DirEntry that reads asks since 2026-12-23, also by hand, and
+#  'DirEntry._passOn', 'DirEntry._hasListing', 'DirEntry.__own_info__',
+#  which each of these asks first, '_passCurrent' and '__current_entry__',
+#  written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
 #  'const_iterator.atEnd', 'DirEntry.dirListPtr' and
 #  'DirEntry._getDirListPtr', Qt's private members, on rituals no ritual
 #  file holds.
 from __future__ import annotations
 
 import ctypes
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -37,7 +40,7 @@ from . import QFileDevice, QStringList
 NoneType = type(None)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterator, Never, Optional
+  from typing import Any, Iterator, Never, Optional
 
   from . import QDateTime, QFileInfo, QTimeZone
 
@@ -172,6 +175,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     - A QDirListing::DirEntry that a walk of a QDirListing gives, and a
       copy made of one, holds that QDirListing: the C++ entry reads what
       the listing keeps, so the listing lives as long as the entry does.
+      Once the walk has gone on, the entry stays the file it was.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -200,6 +204,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  Fallback Variables
 
     #  Private Variables
+    #  The file this entry was, since its listing has gone on to the next
+    #  one; see '_passOn'.
+    __own_info__ = None  # type: Optional[QFileInfo]
 
     #  Public Variables
 
@@ -208,6 +215,23 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def _passOn(self) -> None:
+      """
+      The listing is about to go on: this entry stays the file it is. The one
+      in C++ reads whatever its listing stands at, so that each of
+      'list(QDirListing(path))' told of the same file. Written by hand on
+      2026-12-24 (the ledger's P282).
+      """
+      if self.__own_info__ is None:
+        self.__own_info__ = QDirListing.DirEntry.fileInfo(self)
+
+    def _hasListing(self) -> bool:
+      """Whether it is of a listing. Written by hand on 2026-12-24 (the
+      ledger's P282)."""
+      place = self.uglySide.getAddress()
+      #  The one thing in a DirEntry is the address of its listing.
+      return bool(ctypes.c_void_p.from_address(place).value)
 
     def _needListing(self) -> None:
       """
@@ -220,9 +244,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       RuntimeError
         A program made it, as 'QDirListing.DirEntry()'.
       """
-      place = self.uglySide.getAddress()
-      #  The one thing in a DirEntry is the address of its listing.
-      if not ctypes.c_void_p.from_address(place).value:
+      if not self._hasListing():
         info = """This QDirListing.DirEntry is of no listing: 'for entry in
         QDirListing(path)' gives those that are."""
         raise RuntimeError(' '.join(info.split()))
@@ -241,6 +263,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::fileName() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.fileName()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry8fileNameEv',
@@ -260,6 +284,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::baseName() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.baseName()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry8baseNameEv',
@@ -279,6 +305,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::completeBaseName() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.completeBaseName()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry16completeBaseNameEv',
@@ -297,6 +325,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::suffix() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.suffix()
       self._needListing()
       return self.uglySide.call('ritual_ZNK11QDirListing8DirEntry6suffixEv')
 
@@ -314,6 +344,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::bundleName() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.bundleName()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry10bundleNameEv',
@@ -333,6 +365,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::completeSuffix() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.completeSuffix()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry14completeSuffixEv',
@@ -352,6 +386,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::filePath() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.filePath()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry8filePathEv',
@@ -364,6 +400,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qdirlisting-direntry.html#isDir
       """
       #  bool QDirListing::DirEntry::isDir() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.isDir()
       self._needListing()
       return self.uglySide.call('ritual_ZNK11QDirListing8DirEntry5isDirEv')
 
@@ -374,6 +412,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qdirlisting-direntry.html#isFile
       """
       #  bool QDirListing::DirEntry::isFile() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.isFile()
       self._needListing()
       return self.uglySide.call('ritual_ZNK11QDirListing8DirEntry6isFileEv')
 
@@ -385,6 +425,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qdirlisting-direntry.html#isSymLink
       """
       #  bool QDirListing::DirEntry::isSymLink() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.isSymLink()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry9isSymLinkEv',
@@ -397,6 +439,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qdirlisting-direntry.html#exists
       """
       #  bool QDirListing::DirEntry::exists() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.exists()
       self._needListing()
       return self.uglySide.call('ritual_ZNK11QDirListing8DirEntry6existsEv')
 
@@ -408,6 +452,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qdirlisting-direntry.html#isHidden
       """
       #  bool QDirListing::DirEntry::isHidden() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.isHidden()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry8isHiddenEv',
@@ -421,6 +467,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qdirlisting-direntry.html#isReadable
       """
       #  bool QDirListing::DirEntry::isReadable() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.isReadable()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry10isReadableEv',
@@ -434,6 +482,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qdirlisting-direntry.html#isWritable
       """
       #  bool QDirListing::DirEntry::isWritable() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.isWritable()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry10isWritableEv',
@@ -447,6 +497,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       https://doc.qt.io/qt-6/qdirlisting-direntry.html#isExecutable
       """
       #  bool QDirListing::DirEntry::isExecutable() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.isExecutable()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry12isExecutableEv',
@@ -466,11 +518,13 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         A new cute QFileInfo around the copy Qt gave back. Python owns it.
       """
       #  QFileInfo QDirListing::DirEntry::fileInfo() const
+      from . import QFileInfo
+      if self.__own_info__ is not None:
+        return QFileInfo(self.__own_info__)
       self._needListing()
       address = self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry8fileInfoEv',
       )
-      from . import QFileInfo
       return QFileInfo._cuteOwning(address)
 
     def canonicalFilePath(self) -> str:
@@ -487,6 +541,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::canonicalFilePath() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.canonicalFilePath()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry17canonicalFilePathEv',
@@ -506,6 +562,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::absoluteFilePath() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.absoluteFilePath()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry16absoluteFilePathEv',
@@ -525,6 +583,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         The text Qt gave back.
       """
       #  QString QDirListing::DirEntry::absolutePath() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.absolutePath()
       self._needListing()
       return self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry12absolutePathEv',
@@ -537,6 +597,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       Qt's own words: https://doc.qt.io/qt-6/qdirlisting-direntry.html#size
       """
       #  qint64 QDirListing::DirEntry::size() const
+      if self.__own_info__ is not None:
+        return self.__own_info__.size()
       self._needListing()
       return self.uglySide.call('ritual_ZNK11QDirListing8DirEntry4sizeEv')
 
@@ -564,6 +626,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       """
       #  QDateTime QDirListing::DirEntry::birthTime(const QTimeZone &tz)
       #      const
+      if self.__own_info__ is not None:
+        return self.__own_info__.birthTime(tz)
       self._needListing()
       address = self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry9birthTimeERK9QTimeZone',
@@ -596,6 +660,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       """
       #  QDateTime QDirListing::DirEntry::metadataChangeTime(const QTimeZone
       #      &tz) const
+      if self.__own_info__ is not None:
+        return self.__own_info__.metadataChangeTime(tz)
       self._needListing()
       address = self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry18metadataChangeTimeERK9QTimeZon'
@@ -629,6 +695,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       """
       #  QDateTime QDirListing::DirEntry::lastModified(const QTimeZone &tz)
       #      const
+      if self.__own_info__ is not None:
+        return self.__own_info__.lastModified(tz)
       self._needListing()
       address = self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry12lastModifiedERK9QTimeZone',
@@ -660,6 +728,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         A new cute QDateTime around the copy Qt gave back. Python owns it.
       """
       #  QDateTime QDirListing::DirEntry::lastRead(const QTimeZone &tz) const
+      if self.__own_info__ is not None:
+        return self.__own_info__.lastRead(tz)
       self._needListing()
       address = self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry8lastReadERK9QTimeZone',
@@ -700,6 +770,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       """
       #  QDateTime QDirListing::DirEntry::fileTime(QFileDevice::FileTime
       #      type, const QTimeZone &tz) const
+      if self.__own_info__ is not None:
+        return self.__own_info__.fileTime(type, tz)
       self._needListing()
       address = self.uglySide.call(
           'ritual_ZNK11QDirListing8DirEntry8fileTimeEN11QFileDevice8FileTim'
@@ -775,6 +847,10 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       #  Written by hand on 2026-12-12: the copy reads the listing 'other'
       #  reads, as long as it lives; see 'CuteMixin._standOn'.
       self._standOn(*(other.__stands_on__ or ()))
+      #  And it stays the file 'other' is now, by hand on 2026-12-24 (the
+      #  ledger's P282).
+      if other.__own_info__ is not None or other._hasListing():
+        self.__own_info__ = QDirListing.DirEntry.fileInfo(other)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -898,12 +974,12 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       it, after the body of the loop ran with that entry, as in C++. A
       loop left with 'break' leaves the iterator at the entry it broke at.
 
-      As Qt's DirEntry, each entry reads the entry the listing stands at,
-      not one of its own: read it in the body of the loop, as C++ does,
-      for after the next step it reads the next entry. Each entry holds
-      the listing this iterator holds, which so lives at least as long,
-      so reading one later reads what the listing stands at then, and
-      ends no program.
+      In the body of the loop each entry reads what the listing stands at,
+      as in C++. An entry of C++ goes on reading that after the next step,
+      which is another file by then; here one that is kept, as in
+      'sorted(QDirListing(path), key=...)', stays the file it was (by hand
+      on 2026-12-24, the ledger's P282). Each entry holds the listing this
+      iterator holds, which so lives at least as long.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qdirlisting-const_iterator.html
@@ -916,6 +992,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         owns, holding the listing.
       """
       end = QDirListing.sentinel()
+      listing = (self.__stands_on__ or (None,))[0]
       while not Rituals.callFrom(
           'QtCore',
           'ritual_ZeqRKN11QDirListing14const_iteratorENS_8sentinelE',
@@ -933,7 +1010,10 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
         entry = QDirListing.DirEntry._cuteOwning(address)
         #  The entry reads the listing as long as it lives.
         entry._standOn(*(self.__stands_on__ or ()))
+        if listing is not None:
+          listing.__current_entry__ = weakref.ref(entry)
         yield entry
+        entry._passOn()
         #  const_iterator &QDirListing::const_iterator::operator++()
         self.uglySide.call('ritual_ZN11QDirListing14const_iteratorppEv')
 
@@ -1349,8 +1429,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     Gives each entry of the listing in turn, as C++'s 'for (const auto
     &entry : listing)' walks it from 'begin()' to 'end()': 'for entry in
     QDirListing(path)'. Written by hand: it walks the const_iterator
-    'begin()' gives; see 'const_iterator.__iter__', and read each entry in
-    the body of the loop. As with Qt's 'begin()', each walk starts the
+    'begin()' gives; see 'const_iterator.__iter__'. An entry that is kept
+    stays the file it was. As with Qt's 'begin()', each walk starts the
     listing anew.
 
     Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#begin
@@ -1495,6 +1575,18 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  removes neither; '_addressOf' let go of 'other' already.
     self.uglySide.disown()
 
+  #  The entry a walk stands at, by a weak reference; see '_passCurrent'.
+  __current_entry__ = None  # type: Any
+
+  def _passCurrent(self) -> None:
+    """
+    A walk starts anew: the entry the last one was left at stays the file it
+    is. Written by hand on 2026-12-24 (the ledger's P282).
+    """
+    entry = self.__current_entry__ and self.__current_entry__()
+    if entry is not None:
+      entry._passOn()
+
   def begin(self) -> const_iterator:
     """
     Calls Qt's 'const_iterator QDirListing::begin() const'.
@@ -1509,6 +1601,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       Python owns it, and it holds this QDirListing.
     """
     #  const_iterator QDirListing::begin() const
+    self._passCurrent()
     address = self.uglySide.call('ritual_ZNK11QDirListing5beginEv')
     iterator = QDirListing.const_iterator._cuteOwning(address)
     #  The iterator reads this QDirListing as long as it lives, by hand on
@@ -1530,6 +1623,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       Python owns it, and it holds this QDirListing.
     """
     #  const_iterator QDirListing::cbegin() const
+    self._passCurrent()
     address = self.uglySide.call('ritual_ZNK11QDirListing6cbeginEv')
     iterator = QDirListing.const_iterator._cuteOwning(address)
     #  The iterator reads this QDirListing as long as it lives, by hand on
@@ -1551,6 +1645,7 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       Python owns it, and it holds this QDirListing.
     """
     #  const_iterator QDirListing::constBegin() const
+    self._passCurrent()
     address = self.uglySide.call('ritual_ZNK11QDirListing10constBeginEv')
     iterator = QDirListing.const_iterator._cuteOwning(address)
     #  The iterator reads this QDirListing as long as it lives, by hand on

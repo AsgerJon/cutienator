@@ -5,8 +5,8 @@ QPaintDevice binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qpaintdevice.h, Qt 6.12.0. Changes made here are lost, save
-#  '_refusePainted', written by hand on 2026-12-17 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_refusePainted', written by hand on 2026-12-17, and '_cuteAnew', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +20,7 @@ from ..cute import AbstractCute, CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QPoint
   from . import QPaintEngine, QPainter
@@ -583,6 +583,28 @@ class QPaintDevice(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _cuteAnew(cls, address: int) -> Any:
+    """
+    Gives a new cute object for a device C++ made or the program let go of. A
+    widget, a window or a printer is given as what it is, which it tells as a
+    QObject: 'painter.device()' in a delegate is the widget it draws on.
+    Written by hand on 2026-12-24 (the ledger's P282).
+
+    Parameters
+    ----------
+
+    address : int
+      Where the QPaintDevice is.
+    """
+    if cls is QPaintDevice:
+      thing = Rituals.callFrom(
+          'QtGui', 'ritual_cute_object_of_device', address)
+      if thing is not None:
+        from ..QtCore import QObject
+        return QObject._cuteAt(thing)
+    return super()._cuteAnew(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
