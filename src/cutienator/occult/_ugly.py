@@ -406,7 +406,7 @@ class Ugly:
   #  The same for each Ugly of a C++ object that is no QObject, which Qt
   #  tells nothing of: its cute side holds that of the one it is handed
   #  to once the call has run; see '_holdHanded' (the ledger's P188).
-  __handed_loose__ = dict()  # type: Dict[int, Tuple[int, Any]]
+  __handed_loose__ = Rituals.__handed_loose__  # type: Dict[int, Tuple]
   #  At how many of those 'takeLoose' looks for the ones that are gone.
   __loose_room__ = 256  # type: int
   #  What each QObject is still used by, as the model by its view: under

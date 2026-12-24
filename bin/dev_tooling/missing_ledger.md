@@ -1301,6 +1301,17 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P264. Found and mended 2026-12-24, by hand: a QAspectEngine lived on that
+  nobody held any more, once in 40 runs of the tests of P215 on a machine with
+  much to do. An object that is no QObject is noted by its address as it is
+  handed to Qt, and 'Ugly.call' takes the note; one made for a constructor, a
+  function with no object or the elements of a list stayed. Once Qt had
+  removed the object and used its memory for something else, the next call to
+  hand that over took the note for its own, and an unrelated cute object held
+  the one it was called on. A note goes with the call it was made for now
+  ('Rituals.forgetLoose'). 46 of the 371 test files had left some, and 9 do
+  still: a call that is refused before it runs leaves its own until the next
+  one with that address.
 - P263. Found and mended 2026-12-24, by hand, by the walk of P261 over all 343
   classes of QtGui with a screen (22,218 calls, 16 of which ended the program
   or never came back): 'QActionGroup.addAction(None)' is refused;

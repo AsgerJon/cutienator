@@ -1120,6 +1120,8 @@ class QList(CuteContainer):
     for element, one in zip(elements, handed):
       address, cell = self._cellOf('element', one)
       out.append((address, (element, cell)))
+    #  Qt is handed where they were laid, and no address of theirs.
+    Rituals.forgetLoose(handed)
     return out
 
   def _layIn(self, place: int, given: List[Tuple[int, Any]]) -> None:

@@ -22,7 +22,7 @@ from . import AppGuard, HalfAddress, Linux, NoText, Summon, System
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, FrozenSet, List, Optional
-  from typing import Set, Tuple
+  from typing import Sequence, Set, Tuple
 
   Paths = Tuple[str, ...]
   Sigil = Tuple[str, ...]
@@ -288,6 +288,10 @@ class Rituals:
   #  rituals are handed meanwhile, so that they live as long as that
   #  object. A thread making none has no entry. See 'keepBytesIn'.
   __bytes_keepers__ = dict()  # type: Dict[int, List[Any]]
+  #  Every object that is no QObject and is handed to Qt by a call that has
+  #  not run yet, by its address; see 'Ugly.handOver', which notes them, and
+  #  'callFrom', which forgets them.
+  __handed_loose__ = dict()  # type: Dict[int, Tuple[int, Any]]
 
   #  The sigils of the sigil files of each part, under the name of each
   #  ritual, or None until they are read; the parts whose sigil files
@@ -2587,7 +2591,35 @@ class Rituals:
             arg for arg in args if isinstance(arg, (bytes, bytearray)))
     if HalfAddress.__in_use__ and HalfAddress in map(type, args):
       args = HalfAddress.settle(partName, name, args)
-    return cls._runIn(cls._findPart(name, partName), name, args)
+    if not Rituals.__handed_loose__:
+      return cls._runIn(cls._findPart(name, partName), name, args)
+    try:
+      return cls._runIn(cls._findPart(name, partName), name, args)
+    finally:
+      cls.forgetLoose(args)
+
+  @classmethod
+  def forgetLoose(cls, addresses: Sequence[Any]) -> None:
+    """
+    Forgets the note 'Ugly.handOver' made of an object that is no QObject,
+    for each of these addresses that has one. 'Ugly.call' takes the notes
+    of its own call before it runs; those of a constructor or of a function
+    with no object stayed, and once Qt had removed the object and used its
+    memory for something else, the next call to hand that over took the
+    note for its own: a QAspectEngine lived on for as long as a cute object
+    that has nothing to do with it. Written by hand on 2026-12-24 (the
+    ledger's P264).
+
+    Parameters
+    ----------
+
+    addresses : Sequence[Any]
+      What a ritual was called with; anything but an address is passed over.
+    """
+    loose = Rituals.__handed_loose__
+    for address in addresses:
+      if type(address) is int:
+        loose.pop(address, None)
 
   @classmethod
   def keepBytesIn(cls, keeper: Optional[List[Any]]) -> Optional[List[Any]]:
