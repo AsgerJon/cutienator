@@ -9,7 +9,8 @@ QRegion binding of the Qt C++
 #  2026-12-05 and again on 2026-12-12, and '__iter__', '__reversed__',
 #  '__contains__', '__doc__', written by hand on 2026-12-12, and 'setRects',
 #  written by hand on 2026-12-18, and '__init__', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'begin', 'cbegin', 'end', 'cend', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -196,13 +197,16 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRect]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A copy of the first rectangle, which Python owns, or None where there
+      is none: Qt gives an address inside of the region, which was read once
+      the region was gone. By hand on 2026-12-24 (the ledger's P283).
     """
     #  const_iterator QRegion::begin() const
+    if self.isEmpty():
+      return None
     address = self.uglySide.call('ritual_ZNK7QRegion5beginEv')
     from ..QtCore import QRect
-    return QRect._cuteAt(address)
+    return QRect(QRect._cuteAt(address))
 
   def cbegin(self) -> Optional[QRect]:
     """
@@ -214,13 +218,16 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRect]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      A copy of the first rectangle, which Python owns, or None where there
+      is none: Qt gives an address inside of the region, which was read once
+      the region was gone. By hand on 2026-12-24 (the ledger's P283).
     """
     #  const_iterator QRegion::cbegin() const
+    if self.isEmpty():
+      return None
     address = self.uglySide.call('ritual_ZNK7QRegion6cbeginEv')
     from ..QtCore import QRect
-    return QRect._cuteAt(address)
+    return QRect(QRect._cuteAt(address))
 
   def end(self) -> Optional[QRect]:
     """
@@ -232,13 +239,11 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRect]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      None: Qt gives the address behind the last rectangle, where there is
+      nothing to read. 'for rect in region' goes through them. By hand on
+      2026-12-24 (the ledger's P283).
     """
-    #  const_iterator QRegion::end() const
-    address = self.uglySide.call('ritual_ZNK7QRegion3endEv')
-    from ..QtCore import QRect
-    return QRect._cuteAt(address)
+    return None
 
   def cend(self) -> Optional[QRect]:
     """
@@ -250,13 +255,11 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QRect]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      None: Qt gives the address behind the last rectangle, where there is
+      nothing to read. 'for rect in region' goes through them. By hand on
+      2026-12-24 (the ledger's P283).
     """
-    #  const_iterator QRegion::cend() const
-    address = self.uglySide.call('ritual_ZNK7QRegion4cendEv')
-    from ..QtCore import QRect
-    return QRect._cuteAt(address)
+    return None
 
   @overload(QPoint)
   def contains(self, p: QPoint) -> bool:

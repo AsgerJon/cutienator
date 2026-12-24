@@ -6,7 +6,8 @@ QVideoFrame binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qvideoframe.h, Qt 6.12.0. Changes made here are lost, save
 #  'bits', '_placeOf', 'map', 'unmap', '__mapped_times__', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'videoBuffer', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -794,7 +795,13 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     #  QAbstractVideoBuffer *QVideoFrame::videoBuffer() const
     address = self.uglySide.call('ritual_ZNK11QVideoFrame11videoBufferEv')
     from . import QAbstractVideoBuffer
-    return QAbstractVideoBuffer._cuteAt(address)
+    given = QAbstractVideoBuffer._cuteAt(address)
+    #  The frame owns it, and each copy of the frame: it holds one. By hand
+    #  on 2026-12-24 (the ledger's P283).
+    if given is not None and given.__held_inside__ is None and (
+        not given.uglySide.isOurs()):
+      given.__held_inside__ = QVideoFrame(self)
+    return given
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

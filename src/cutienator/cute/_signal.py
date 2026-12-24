@@ -285,12 +285,13 @@ class Signal(Object):
   'int'), a QObject of any cute class (as 'QObject*', None for no
   object), an event of Qt (as 'const QKeyEvent*', lent for the call), a
   value class of Qt, as 'QPoint', and those of 'CuteValue'.
-  'object' takes any object: what a QVariant holds, None, which crosses
-  as an empty QVariant, and any other, as one of a class of Python, which
-  crosses as itself, also through a queued connection (the ledger's P58;
-  see 'CuteValue.carryOf'). A class of Python, 'Signal(Task)', takes its
-  objects, and None, and hands them over so too (the ledger's P230). A number
-  its type of C++ cannot hold raises OverflowError.
+  'object' takes any object: what a QVariant holds, as a QPointF or a
+  QColor, which reaches the slot as such (the ledger's P284), None, which
+  crosses as an empty QVariant, and any other, as one of a class of Python,
+  which crosses as itself, also through a queued connection (the ledger's
+  P58; see 'CuteValue.carryOf'). A class of Python, 'Signal(Task)', takes
+  its objects, and None, and hands them over so too (the ledger's P230). A
+  number its type of C++ cannot hold raises OverflowError.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2142,7 +2143,7 @@ class Signal(Object):
       return Signal._makeLocationReader(given)
     kind = CuteValue.findKind(given)
     if CuteValue.isOfPython(CuteValue.baseOf(given)) and (
-        kind[2] == CuteValue.fromVariant and typeId != QVARIANT):
+        kind[0] == 'QVariant' and typeId != QVARIANT):
       infoSpec = """A signal hands over a '%s', and no '%s' of Python."""
       raise TypeError(infoSpec % (named, given.__name__))
     if kind is not None and (

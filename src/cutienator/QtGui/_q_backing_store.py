@@ -7,8 +7,8 @@ QBackingStore binding of the Qt C++
 #  QtGui/qbackingstore.h, Qt 6.12.0. Changes made here are lost, save
 #  'handle', '__init__', '_cuteAt', '_watchWindow', '_getUglySide',
 #  '__platform_side__' and '__window_watch__', written by hand on 2026-12-15,
-#  and 'endPaint', written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  and 'endPaint', 'paintDevice', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -379,7 +379,12 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
     #  QPaintDevice *QBackingStore::paintDevice()
     address = self.uglySide.call('ritual_ZN13QBackingStore11paintDeviceEv')
     from . import QPaintDevice
-    return QPaintDevice._cuteAt(address)
+    given = QPaintDevice._cuteAt(address)
+    #  It lies inside of this one, which it holds. By hand on 2026-12-24 (the
+    #  ledger's P283).
+    if given is not None and not given.__watched_by_qt__:
+      given.__held_inside__ = self
+    return given
 
   @overload(QRegion)
   @overload(QRegion, QWindow)

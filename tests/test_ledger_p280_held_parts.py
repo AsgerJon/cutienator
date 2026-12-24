@@ -17,7 +17,7 @@ os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 from worktoy.work_test import BaseTest  # NOQA
 
 from cutienator.occult import Rituals  # NOQA
-from cutienator.QtCore import QCoreApplication, QEvent  # NOQA
+from cutienator.QtCore import QCoreApplication, QEvent, QObject  # NOQA
 from cutienator.QtWidgets import QApplication  # NOQA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -230,6 +230,31 @@ class TestHeldParts(BaseTest):
     volume.setView(None)
     self.assertIsNone(volume.view())
     engine.processFrame()
+
+  def test_connections_a_program_ends(self) -> None:
+    """Of a node to itself, and what is held is held on (P283)."""
+    from cutienator.Qt3DCore import QArmature, QAttribute, QEntity, QJoint
+    from cutienator.Qt3DCore import QGeometryView, QSkeleton
+    engine, root = self._scene()
+    for make in (QArmature, QAttribute, QGeometryView, QSkeleton, QJoint):
+      with self.subTest(make=make.__name__):
+        node, room = make(), QEntity(root)
+        if make is QArmature:
+          room.addComponent(node)
+        else:
+          node.setParent(room)
+        if make is QAttribute:
+          node.setBuffer(None)
+        if make is QGeometryView:
+          node.setGeometry(None)
+        QObject.disconnect(node, None, node, None)
+        engine.processFrame()
+        node.deleteLater()
+        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+        other = QArmature()
+        room.addComponent(other)
+        self.assertGreater(len(other.childNodes()), 0)
+        engine.processFrame()
 
   def test_one_that_goes(self) -> None:
     """Either of the two, and both with a node above them."""

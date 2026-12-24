@@ -51,6 +51,9 @@ class CuteValue:
     or None for no object; a value of another class stays a QVariant. A
     value QtDBus packed or wrapped, as a dict or a struct D-Bus carried,
     is made plain first.
+  - 'opened' gives a value of another class too, as the QPointF or the
+    QColor it is: what a slot or a property of 'object', and each item of a
+    list or a dict, is handed (the ledger's P284).
   - 'toVariant' makes a QVariant of a value of Python.
   - A member of an enumerating class goes in as its own type of Qt, as
     'Qt::Key', and comes out as the member. In a list or a dict it goes as
@@ -122,8 +125,7 @@ class CuteValue:
     import typing
     from ..QtCore import QByteArray, QList, QMap, QStringList, QVariant
     if hint is typing.Any or hint is object:
-      return ('QVariant', QVariant, CuteValue.fromVariant,
-              CuteValue.carryOf)
+      return ('QVariant', QVariant, CuteValue.opened, CuteValue.carryOf)
     origin, inside = CuteValue._readHint(hint)
     if origin is tuple:
       kind = QList[QVariant]
@@ -285,6 +287,25 @@ class CuteValue:
     return variant
 
   @staticmethod
+  def opened(variant: Any) -> Any:
+    """
+    Gives what a QVariant holds, as 'fromVariant', and a value of a class of
+    Qt as one of its cute class too: a slot of 'object' is handed the QPointF
+    that was sent, and a property of 'object' the QColor that QML writes, as
+    in PySide6. Each came as a closed QVariant before. One of a type Python
+    has no class for stays a QVariant. Written by hand on 2026-12-24 (the
+    ledger's P284).
+    """
+    from ..QtCore import QVariant
+    found = CuteValue.fromVariant(variant)
+    if not isinstance(found, QVariant) or not found.typeId():
+      return found
+    try:
+      return found.value()
+    except TypeError:
+      return found
+
+  @staticmethod
   def fromScript(variant: Any) -> Any:
     """
     Gives what a QVariant holding a QJSValue is to Python: a list for an
@@ -302,8 +323,8 @@ class CuteValue:
   @staticmethod
   def _itemOf(variant: Any) -> Any:
     """Gives what an item of a list or a map of QVariant holds, None where it
-    holds nothing; see 'fromVariant'."""
-    return CuteValue.fromVariant(variant) if variant.typeId() else None
+    holds nothing; see 'opened'."""
+    return CuteValue.opened(variant) if variant.typeId() else None
 
   @staticmethod
   def _dictOf(found: Any) -> dict:

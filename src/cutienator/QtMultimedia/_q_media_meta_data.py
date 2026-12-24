@@ -6,8 +6,8 @@ QMediaMetaData binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qmediametadata.h, Qt 6.12.0. Changes made here are lost, save
 #  'asKeyValueRange', written by hand on 2026-12-06, and 'NumMetaData',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and '__getitem__', '__setitem__', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -23,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import List, Never, Optional, Tuple
+  from typing import Any, List, Never, Optional, Tuple
 
   from ..QtCore import QDebug, QMetaType, QVariant
 else:
@@ -373,15 +373,29 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QVariant]
-      The cute object standing for Qt's own object, which Qt keeps owning.
-      None when Qt gave back no object.
+      A copy, as 'value' gives it. The operator of C++ gives a reference into
+      the meta data, which was read once that was gone or had grown, and is
+      there for 'data[key] = value'; see '__setitem__'. By hand on 2026-12-24
+      (the ledger's P283).
     """
-    #  QVariant &QMediaMetaData::operator[](Key k)
-    address = self.uglySide.call(
-        'ritual_ZN14QMediaMetaDataixENS_3KeyE', k.value,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteAt(address)
+    return QMediaMetaData.value(self, k)
+
+  def __setitem__(self, k: Key, value: Any) -> None:
+    """
+    What 'data[key] = value' of C++ does by 'QVariant
+    &QMediaMetaData::operator[](Key k)': 'insert'. Written by hand on
+    2026-12-24 (the ledger's P283).
+
+    Parameters
+    ----------
+
+    k : Key
+      What the value is of.
+
+    value : Any
+      What a QVariant can hold.
+    """
+    QMediaMetaData.insert(self, k, value)
 
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:

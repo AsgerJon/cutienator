@@ -18,6 +18,9 @@
 #include <Qt3DCore/private/qchangearbiter_p.h>
 #include <Qt3DCore/private/qnode_p.h>
 
+//  See cute_held_parts.cpp.
+QObject *cuteHearsNodes();
+
 //  The joint of a skeleton that has none, and the skeleton of an armature
 //  that has none: nothing hangs on them.
 class CuteNoJoint : public Qt3DCore::QJoint {
@@ -50,7 +53,8 @@ void ritual_cute_skeleton_always(Qt3DCore::QSkeleton *skeleton) {
     }
   };
   QObject::connect(
-      skeleton, &Qt3DCore::QSkeleton::rootJointChanged, skeleton, fill);
+      skeleton, &Qt3DCore::QSkeleton::rootJointChanged, cuteHearsNodes(),
+      fill);
   if (!skeleton->rootJoint()) emit skeleton->rootJointChanged(nullptr);
 }
 
@@ -67,7 +71,8 @@ void ritual_cute_armature_always(Qt3DCore::QArmature *armature) {
     }
   };
   QObject::connect(
-      armature, &Qt3DCore::QArmature::skeletonChanged, armature, fill);
+      armature, &Qt3DCore::QArmature::skeletonChanged, cuteHearsNodes(),
+      fill);
   if (!armature->skeleton()) emit armature->skeletonChanged(nullptr);
 }
 

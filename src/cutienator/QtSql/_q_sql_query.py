@@ -7,9 +7,12 @@ QSqlQuery binding of the Qt C++
 #  QtSql/qsqlquery.h, Qt 6.12.0. Changes made here are lost, save 'seek',
 #  'boundValueName', 'bindValue', written by hand on 2026-12-18 and kept by
 #  hand; see bin/dev_tooling/by_hand.txt. So is, for the ledger's P247:
-#  'execBatch', written by hand on 2026-12-23.
+#  'execBatch', written by hand on 2026-12-23; and for its P283: 'result',
+#  '__given_result__', '_endResult', 'swap', 'clear', written by hand on
+#  2026-12-24.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,7 +25,7 @@ from ..QtCore import QList, QStringList
 from . import QSql
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QVariant
   from . import QSqlDatabase, QSqlDriver, QSqlError, QSqlRecord, QSqlResult
@@ -288,7 +291,27 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     #  const QSqlResult *QSqlQuery::result() const
     address = self.uglySide.call('ritual_ZNK9QSqlQuery6resultEv')
     from . import QSqlResult
-    return QSqlResult._cuteAt(address)
+    given = QSqlResult._cuteAt(address)
+    #  It goes with its query, which it holds for that: read after the query
+    #  was gone it ended the program. One of the program is held by the query
+    #  itself. By hand on 2026-12-24 (the ledger's P283).
+    if given is None or given.uglySide.isOurs():
+      return given
+    if given.__held_inside__ is not self:
+      given.__held_inside__ = self
+      self.__given_result__ = weakref.ref(given)
+    return given
+
+  #  The result handed out, by a weak reference; see '_endResult'.
+  __given_result__ = None  # type: Any
+
+  def _endResult(self) -> None:
+    """The query is about to have another result: the one it handed out has
+    ended. Written by hand on 2026-12-24 (the ledger's P283)."""
+    given = self.__given_result__ and self.__given_result__()
+    self.__given_result__ = None
+    if given is not None:
+      given.uglySide.endByQt()
 
   def isForwardOnly(self) -> bool:
     """
@@ -772,6 +795,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object, which Qt reads and may
       change: the change is seen in the object.
     """
+    self._endResult()
+    other._endResult()
     #  void QSqlQuery::swap(QSqlQuery &other)
     self.uglySide.call('ritual_ZN9QSqlQuery4swapERS_', self._valueOf(other))
 
@@ -872,6 +897,7 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qsqlquery.html#clear
     """
+    self._endResult()
     #  void QSqlQuery::clear()
     self.uglySide.call('ritual_ZN9QSqlQuery5clearEv')
 

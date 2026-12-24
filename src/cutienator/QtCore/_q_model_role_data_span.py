@@ -6,8 +6,8 @@ QModelRoleDataSpan binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
 #  'dataForRole', written by hand on 2026-12-07, and '__getitem__',
-#  '__iter__', '__len__', written by hand on 2026-12-17, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__iter__', '__len__', written by hand on 2026-12-17, and 'end', written
+#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -182,13 +182,11 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[QModelRoleData]
-      The cute object standing for what Qt gave back. None when Qt gave back
-      no object.
+      None: Qt gives the address behind the last one, where there is nothing
+      to read. 'for role in span' goes through them. By hand on 2026-12-24
+      (the ledger's P283).
     """
-    #  QModelRoleData *QModelRoleDataSpan::end() const
-    address = self.uglySide.call('ritual_ZNK18QModelRoleDataSpan3endEv')
-    from . import QModelRoleData
-    return QModelRoleData._cuteAt(address)
+    return None
 
   @overload(CuteNum)
   def dataForRole(self, role: CuteNum) -> Optional[QVariant]:

@@ -26,6 +26,7 @@
 void cuteKeepJoints();
 //  See cute_held_parts.cpp.
 void cuteLookAtHeldParts();
+QObject *cuteHearsNodes();
 
 namespace {
 
@@ -187,7 +188,8 @@ void ritual_cute_node_used(QNode *node) {
   if (auto *armature = qobject_cast<QArmature *>(node)) {
     if (all.armatures.contains(armature)) return;
     all.armatures.insert(armature, nullptr);
-    QObject::connect(armature, &QNode::nodeDestroyed, [armature] {
+    QObject::connect(armature, &QNode::nodeDestroyed, cuteHearsNodes(),
+                     [armature] {
       delete known().armatures.take(armature);
       //  Those that hang on it go with it, and get another one.
       known().strays.removeIf([armature](const auto &one) {
@@ -199,16 +201,17 @@ void ritual_cute_node_used(QNode *node) {
   } else if (auto *skeleton = qobject_cast<QSkeleton *>(node)) {
     if (all.skeletons.contains(skeleton)) return;
     all.skeletons.insert(skeleton);
-    QObject::connect(skeleton, &QNode::nodeDestroyed, [skeleton] {
+    QObject::connect(skeleton, &QNode::nodeDestroyed, cuteHearsNodes(),
+                     [skeleton] {
       known().skeletons.remove(skeleton);
       cuteKeepJoints();
     });
-    QObject::connect(skeleton, &QSkeleton::rootJointChanged, skeleton,
-                     [] { cuteKeepJoints(); });
+    QObject::connect(skeleton, &QSkeleton::rootJointChanged,
+                     cuteHearsNodes(), [] { cuteKeepJoints(); });
   } else if (auto *joint = qobject_cast<QJoint *>(node)) {
     if (all.joints.contains(joint)) return;
     all.joints.insert(joint);
-    QObject::connect(joint, &QNode::nodeDestroyed,
+    QObject::connect(joint, &QNode::nodeDestroyed, cuteHearsNodes(),
                      [joint] { known().joints.remove(joint); });
   } else {
     return;

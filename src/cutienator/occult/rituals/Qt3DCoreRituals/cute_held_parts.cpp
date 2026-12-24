@@ -31,6 +31,15 @@
 #include <Qt3DCore/private/qnode_p.h>
 #include <utility>
 
+//  Hears for the tables of these files what a node says. It is no node
+//  itself: a program that ends each connection of one node to another, or to
+//  itself, ended these as well, and a table kept the address of a node that
+//  was gone (the ledger's P283). Never removed.
+QObject *cuteHearsNodes() {
+  static auto *const one = new QObject;
+  return one;
+}
+
 namespace {
 
 using Qt3DCore::QNode;
@@ -168,7 +177,7 @@ void ritual_cute_attribute_always(Qt3DCore::QAttribute *attribute) {
   static auto *const known = new QSet<const Qt3DCore::QAttribute *>;
   if (known->contains(attribute)) return;
   known->insert(attribute);
-  QObject::connect(attribute, &QNode::nodeDestroyed,
+  QObject::connect(attribute, &QNode::nodeDestroyed, cuteHearsNodes(),
                    [attribute] { known->remove(attribute); });
   QPointer<Qt3DCore::QBuffer> had;
   const auto look = [attribute, had](Qt3DCore::QBuffer *buffer) mutable {
@@ -182,7 +191,8 @@ void ritual_cute_attribute_always(Qt3DCore::QAttribute *attribute) {
       ritual_cute_hold_part(attribute, buffer);
   };
   QObject::connect(
-      attribute, &Qt3DCore::QAttribute::bufferChanged, attribute, look);
+      attribute, &Qt3DCore::QAttribute::bufferChanged, cuteHearsNodes(),
+      look);
   const bool isBlocked = attribute->blockNotifications(true);
   emit attribute->bufferChanged(attribute->buffer());
   attribute->blockNotifications(isBlocked);
@@ -199,7 +209,7 @@ void ritual_cute_view_always(Qt3DCore::QGeometryView *view) {
   static auto *const known = new QSet<const Qt3DCore::QGeometryView *>;
   if (known->contains(view)) return;
   known->insert(view);
-  QObject::connect(view, &QNode::nodeDestroyed,
+  QObject::connect(view, &QNode::nodeDestroyed, cuteHearsNodes(),
                    [view] { known->remove(view); });
   QPointer<Qt3DCore::QGeometry> none;
   const auto look = [view, none](Qt3DCore::QGeometry *geometry) mutable {
@@ -209,7 +219,8 @@ void ritual_cute_view_always(Qt3DCore::QGeometryView *view) {
     view->setGeometry(none);
   };
   QObject::connect(
-      view, &Qt3DCore::QGeometryView::geometryChanged, view, look);
+      view, &Qt3DCore::QGeometryView::geometryChanged, cuteHearsNodes(),
+      look);
   if (!view->geometry()) emit view->geometryChanged(nullptr);
 }
 

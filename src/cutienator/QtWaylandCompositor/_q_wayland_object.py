@@ -5,7 +5,8 @@ QWaylandObject binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandcompositorextension.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save 'addExtension', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -424,7 +425,26 @@ class QWaylandObject(QObject):
 
     extension : QWaylandCompositorExtension
       Passed on as the address of its C++ object.
+
+    Raises
+    ------
+
+    ValueError
+      It is this very one, or has this one inside of it: each lets go of the
+      other as it goes, and the program ended. By hand on 2026-12-24 (the
+      ledger's P283).
     """
+
+    def has(one: QWaylandObject) -> bool:
+      """Whether this one is the given one, or is inside of it."""
+      return one is self or any(
+          has(each) for each in QWaylandObject.extensions(one))
+
+    if has(extension):
+      infoSpec = """This %s is the %s it is to be an extension of, or has it
+      inside."""
+      info = infoSpec % (type(extension).__name__, type(self).__name__)
+      raise ValueError(' '.join(info.split()))
     #  void QWaylandObject::addExtension(QWaylandCompositorExtension
     #      *extension)
     self.uglySide.call(

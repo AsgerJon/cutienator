@@ -1301,6 +1301,36 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P284. Found and built 2026-12-24, by hand: a value of a class of Qt that a
+  program sends by 'Signal(object)' reached the slot inside of a closed
+  QVariant, so that 'point.x()' raised AttributeError; and so did each such
+  value in the list, the dict or the tuple of a signal, and what QML writes
+  into a property of 'object' or hands to a slot of it: a point, a color, a
+  font, a date. Each is itself now, as in PySide6 ('CuteValue.opened'). What
+  a function of Qt gives as a QVariant, as 'index.data()' or
+  'settings.value(key)', is a QVariant still. PySide6's example
+  'scenegraph_customgeometry' got no further than this, and stops at
+  'setVertexDataAsPoint2D' now, which C++ has not: PySide6 hands out a copy of
+  the points, and here a program writes into them.
+- P283. Found and mended 2026-12-24, by hand: what lies inside of an object
+  that Python removes. Qt hands out its address, and it was read once the
+  object was gone. All functions of such classes that give an address were
+  looked at, 12 of them tried.
+  - 'QSqlQuery.result()', 'QVideoFrame.videoBuffer()' and the value of a key
+    of a QMediaMetaData ended the program so; 'QRegion.begin()',
+    'QBackingStore.paintDevice()' and 'QModelRoleData.data()' gave whatever
+    was there by then. Each is a copy now, or holds the object it is of. A
+    result of a query ends as 'clear' or 'swap' gives the query another.
+  - 'QRegion.end()' and 'QModelRoleDataSpan.end()' gave a rectangle and a
+    role of whatever is behind the last one: None now, as there is nothing.
+  - 'data[key] = value' of a QMediaMetaData works, as in C++; and reading a
+    key that is not there makes none.
+  - 'addExtension' of a QWaylandObject refuses the object itself, and one
+    that has it inside (ValueError): the program ended as they went. Found by
+    the walk of what does not fit, with the functions a class inherits.
+  - 'QObject.disconnect(armature, None, armature, None)' of a node of Qt 3D
+    ended what the tables of P277 and P280 hear by, and the next use of one
+    ended the program: a QObject no program knows hears for them now.
 - P282. Found and mended 2026-12-24, by hand: what is asked for again is what
   it was.
   - 'widget.layout()' of a QGraphicsWidget, and 'itemAt' of a layout, gave a

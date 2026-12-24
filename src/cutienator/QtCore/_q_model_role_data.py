@@ -6,8 +6,8 @@ QModelRoleData binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost, save
 #  '_refuseWide', 'setData', written by hand on 2026-12-06, and '__init__',
-#  written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-07, and 'data', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -241,7 +241,12 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
     #  QVariant &QModelRoleData::data()
     address = self.uglySide.call('ritual_ZN14QModelRoleData4dataEv')
     from . import QVariant
-    return QVariant._cuteAt(address)
+    given = QVariant._cuteAt(address)
+    #  It lies inside of this one, which it holds. By hand on 2026-12-24 (the
+    #  ledger's P283).
+    if given is not None:
+      given.__held_inside__ = self
+    return given
 
   def clearData(self) -> None:
     """
