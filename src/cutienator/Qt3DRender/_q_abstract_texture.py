@@ -4,9 +4,12 @@ Qt3DRender::QAbstractTexture binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qabstracttexture.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qabstracttexture.h, Qt 6.12.0. Changes made here are lost, save
+#  'setFormat', '_lookAtFormat', '_lookAtFormats', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import weakref
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +22,7 @@ from .. import Qt3DCore
 from .. import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject, QVariant
 else:
@@ -775,13 +778,59 @@ class QAbstractTexture(Qt3DCore.QNode):
 
     format : TextureFormat
       Passed on as its number.
+
+    Raises
+    ------
+
+    ValueError
+      The renderer of a Qt3DWindow has no such format; see '_lookAtFormat'.
     """
+    self._lookAtFormat(format)
     #  void Qt3DRender::QAbstractTexture::setFormat(TextureFormat format)
     self.uglySide.call(
         'ritual_ZN10Qt3DRender16QAbstractTexture9setFormatENS0_13TextureFor'
         'matE',
         format.value,
     )
+
+  #  The textures with a format the renderer of a Qt3DWindow has not, weakly.
+  __odd_formats__ = weakref.WeakSet()  # type: Any
+
+  def _lookAtFormat(self, format: TextureFormat) -> None:
+    """
+    Looks whether what draws a Qt3DWindow has a format. Qt goes around in a
+    circle over one it has not, for ever, as soon as it draws the texture. An
+    engine that draws by OpenGL alone has them all, so before there is a
+    window it is only noted. Written by hand on 2026-12-24 (the ledger's
+    P260).
+
+    Raises
+    ------
+
+    ValueError
+      It has not.
+    """
+    QAbstractTexture.__odd_formats__.discard(self)
+    if Rituals.callFrom(
+        'Qt3DRender', 'ritual_cute_3d_format_fits', format.value, False):
+      return
+    if Rituals.callFrom(
+        'Qt3DRender', 'ritual_cute_3d_format_fits', format.value, True):
+      QAbstractTexture.__odd_formats__.add(self)
+      return
+    infoSpec = """What draws a Qt3DWindow has no texture format '%s', and Qt
+    would look for it for ever. 'RGBA8_UNorm' and 'RGBA32F' are two it
+    has."""
+    raise ValueError(' '.join((infoSpec % format.name).split()))
+
+  @staticmethod
+  def _lookAtFormats() -> None:
+    """The same for each texture given a format before there was a window;
+    asked as one is shown."""
+    for texture in [*QAbstractTexture.__odd_formats__]:
+      if not texture.uglySide.isGone():
+        QAbstractTexture._lookAtFormat(
+            texture, QAbstractTexture.format(texture))
 
   @overload(bool)
   def setGenerateMipMaps(self, gen: bool) -> None:

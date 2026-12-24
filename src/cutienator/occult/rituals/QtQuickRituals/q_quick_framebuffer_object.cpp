@@ -14,6 +14,8 @@
 //  'ritual_cute_place_QQuickFramebufferObject' added, for a class of Python
 //  that is a type of QML. Kept as it is when RitualGenerator writes the file
 //  again.
+//  Edited by hand on 2026-12-24 (the ledger's P261): 'CuteDrawsNothing' in
+//  the place of a renderer that was not given.
 #include <QtGui/qtguiglobal.h>
 #include <QtQml/qqml.h>
 #include <new>
@@ -113,6 +115,15 @@ typedef void (*CuteQQuickFramebufferObjectCall40)(const void *, const QMetaMetho
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickFramebufferObjectCall41)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+//  By hand on 2026-12-24 (the ledger's P261): in the place of the renderer a
+//  program did not give, as where its 'createRenderer' raised. Qt goes on with
+//  what it is given without a look, which ended the program. A QQuickRhiItem
+//  warns in these words, and draws nothing.
+class CuteDrawsNothing : public QQuickFramebufferObject::Renderer {
+protected:
+  void render() override {}
+};
+
 class CuteQQuickFramebufferObject : public QQuickFramebufferObject {
 public:
   using QQuickFramebufferObject::QQuickFramebufferObject;
@@ -348,9 +359,11 @@ public:
       int cuteHandled = 0;
       CuteQQuickFramebufferObjectCall2 cuteCall = reinterpret_cast<CuteQQuickFramebufferObjectCall2>(taken[2]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<QQuickFramebufferObject::Renderer *>(cuteGiven);
+      if (cuteHandled && cuteGiven)
+        return static_cast<QQuickFramebufferObject::Renderer *>(cuteGiven);
     }
-    return nullptr;
+    qWarning("No Renderer was created; the item will not render");
+    return new CuteDrawsNothing;
   }
 
   //  QSGNode *QQuickFramebufferObject::updatePaintNode(QSGNode *a0,

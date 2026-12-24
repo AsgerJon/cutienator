@@ -6,7 +6,12 @@ cute Python representations out of the ugly and occult cpp items.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+from ._making_guard import MakingGuard
+
+MakingGuard.begin()
+
 from ._door_number import DoorNumber
+from ._plain_value import PlainValue
 from ._bytes_like import BytesLike
 from ._char_like import CharLike, char
 from ._unsupported_meta import UnsupportedMeta
@@ -58,7 +63,9 @@ from ._cute_map import CuteMap
 from ._cute_multi_map import CuteMultiMap
 
 __all__ = (
+    'MakingGuard',
     'DoorNumber',
+    'PlainValue',
     'BytesLike',
     'CharLike',
     'char',

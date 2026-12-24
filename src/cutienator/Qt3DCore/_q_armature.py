@@ -4,7 +4,9 @@ Qt3DCore::QArmature binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qarmature.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qarmature.h, Qt 6.12.0. Changes made here are lost, save
+#  'skeleton', '__init__', written by hand on 2026-12-24, and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -182,6 +184,10 @@ class QArmature(Qt3DCore.QComponent):
     """
     #  QAbstractSkeleton *Qt3DCore::QArmature::skeleton() const
     address = self.uglySide.call('ritual_ZNK8Qt3DCore9QArmature8skeletonEv')
+    #  An armature with none holds one of no joints; see
+    #  'cute_scene_parts.cpp'.
+    address = Rituals.callFrom(
+        'Qt3DCore', 'ritual_cute_skeleton_told', address)
     return Qt3DCore.QAbstractSkeleton._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,6 +255,7 @@ class QArmature(Qt3DCore.QComponent):
         'Qt3DCore', 'ritual_ZN8Qt3DCore9QArmatureC1EPNS_5QNodeE',
         self._addressOf(parent),
     ))
+    self.uglySide.call('ritual_cute_armature_always')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

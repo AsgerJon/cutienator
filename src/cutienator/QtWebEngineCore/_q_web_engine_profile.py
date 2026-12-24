@@ -9,8 +9,9 @@ QWebEngineProfile binding of the Qt C++
 #  'requestIconForPageURL', 'setCryptoModulePasswordFunction',
 #  'setNotificationPresenter', written by hand on 2026-12-06, and
 #  '_keepForResult' and '_checkWorld', written by hand on 2026-12-16, and
-#  '__icon_side_ceiling__', '_refuseIconSize', written by hand on
-#  2026-12-20, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__icon_side_ceiling__', '_refuseIconSize', written by hand on 2026-12-20,
+#  and '_keepForQt', '_keepForResult', written by hand on 2026-12-24, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1173,6 +1174,7 @@ class QWebEngineProfile(QObject):
       failing: Any,
       shape: Tuple[Any, ...],
       run: Callable,
+      dropped: Optional[Callable] = None,
   ) -> Any:
     """
     Hands Qt a function of Python to keep, through a ritual written by
@@ -1210,6 +1212,9 @@ class QWebEngineProfile(QObject):
     run : Callable
       Calls the ritual with the three numbers.
 
+    dropped : Optional[Callable]
+      Called as 'function' is let go.
+
     Raises
     ------
 
@@ -1220,6 +1225,7 @@ class QWebEngineProfile(QObject):
     #  and not a line at the top of the file bringing in for it.
     import ctypes
     import itertools
+    import sys
     state = globals().get('__kept_for_qt__', None)
     if state is None:
       #  Made once and kept by the module, as C++ holds only addresses:
@@ -1231,7 +1237,7 @@ class QWebEngineProfile(QObject):
 
       def call(key: int, *handed: Any) -> Any:
         """Calls the function kept under a key, for Qt."""
-        kept, told = waiting[key]
+        kept, told = waiting[key][:2]
         if Rituals.hasKeptException():
           return told
         try:
@@ -1242,7 +1248,10 @@ class QWebEngineProfile(QObject):
 
       def drop(key: int) -> None:
         """Lets go of the function kept under a key, for Qt."""
-        waiting.pop(key, None)
+        held = waiting.pop(key, None)
+        if held is not None and held[2] is not None and (
+            not sys.is_finalizing()):
+          held[2]()
 
       state = (
           waiting, call, ctypes.CFUNCTYPE(None, ctypes.c_void_p)(drop),
@@ -1256,7 +1265,7 @@ class QWebEngineProfile(QObject):
       shapes.setdefault(shape, ctypes.CFUNCTYPE(
           shape[0], ctypes.c_void_p, *shape[1:])(call))
     key = next(keys)
-    waiting[key] = (function, failing)
+    waiting[key] = (function, failing, dropped)
     try:
       return run(
           ctypes.cast(shapes[shape], ctypes.c_void_p).value,
@@ -1275,6 +1284,7 @@ class QWebEngineProfile(QObject):
       qtName: str,
       cls: type,
       run: Callable,
+      page: Any = None,
   ) -> None:
     """
     Hands Qt a function of Python it calls once, with a QVariant or a
@@ -1297,6 +1307,12 @@ class QWebEngineProfile(QObject):
     run : Callable
       Calls the ritual with the three numbers '_keepForQt' gives it.
 
+    page : Any
+      The page, or the view that shows it, where Qt may let go of the
+      function and never call it, as with a page it cannot print: the
+      function is handed an empty result then, as long as that is there. By
+      hand on 2026-12-24 (the ledger's P261).
+
     Raises
     ------
 
@@ -1308,8 +1324,10 @@ class QWebEngineProfile(QObject):
       then.
     """
     import ctypes
-    from ..QtCore import QVariant
+    import weakref
+    from ..QtCore import QTimer, QVariant
     QWebEngineProfile._checkCallback(function, 'resultCallback', 1, qtName)
+    answered, seen = [], None if page is None else weakref.ref(page)
     if cls is QVariant:
       copying = 'ritual_ZN8QVariantC1ERKS_'
     else:
@@ -1317,10 +1335,18 @@ class QWebEngineProfile(QObject):
 
     def handed(result: int) -> None:
       """Hands the callback a copy of the result Qt hands the functor."""
+      answered.append(True)
       function(cls._cuteOwning(Rituals.callFrom('QtCore', copying, result)))
 
+    def dropped() -> None:
+      """Has the callback handed an empty result where Qt never called it,
+      by the next round of the loop, unless the page goes before."""
+      held = None if seen is None else seen()
+      if not answered and held is not None and not held.uglySide.isGone():
+        QTimer.singleShot(0, held, lambda: function(cls()))
+
     QWebEngineProfile._keepForQt(
-        handed, None, (None, ctypes.c_void_p), run)
+        handed, None, (None, ctypes.c_void_p), run, dropped)
 
   @staticmethod
   def _checkWorld(worldId: int) -> None:

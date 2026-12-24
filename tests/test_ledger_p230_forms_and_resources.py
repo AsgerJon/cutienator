@@ -319,7 +319,11 @@ for made in (Q3DBars, Q3DScatter, Q3DSurface):
     out = subprocess.run(
         [sys.executable, '-B', '-c', script], stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, timeout=120,
-        env={**os.environ, 'QT_QPA_PLATFORM': 'offscreen'})
+        #  With no display about: 'offscreen' has OpenGL by one, of a
+        #  version that is refused at once (the ledger's P260).
+        env={**{name: value for name, value in os.environ.items()
+                if name not in ('DISPLAY', 'WAYLAND_DISPLAY')},
+             'QT_QPA_PLATFORM': 'offscreen'})
     self.assertEqual(out.returncode, 0, out.stderr.decode()[-1500:])
     self.assertEqual(len(out.stdout.split()) >= 3, True)
 

@@ -356,6 +356,15 @@ class GlMemory(CuteMixin):
     address = self._addressAs(qtClass)
     return self.__ugly_side__.callAt(address, ritualName, *args)
 
+  @staticmethod
+  def _textAt(address: Optional[int]) -> Optional[str]:
+    """Gives the text OpenGL keeps at an address, as 'glGetString' gives one
+    of its version; None for no address. Written by hand on 2026-12-24 (the
+    ledger's P258): the function gave the address, a number."""
+    if not address:
+      return None
+    return ctypes.string_at(address).decode('utf-8', 'replace')
+
   @classmethod
   def _cuteOfContext(cls, address: Optional[int], context: Any) -> Any:
     """
@@ -501,12 +510,22 @@ class GlMemory(CuteMixin):
     ------
 
     ValueError
-      A buffer is bound, and memory of Python was handed over.
+      A buffer is bound, and memory of Python was handed over; or none is,
+      and an offset was.
     """
     address, made = given
-    if made is None and address is not None:
+    if made is None and address is not None and not 0 <= address < 4096:
       return False
-    return self._glFree(given, function, self._glInts(binding)[0], binding)
+    bound = self._glInts(binding)[0]
+    if made is None and address is not None:
+      if bound:
+        return False
+      infoSpec = """'%s' was handed %d, an offset into a buffer, and no
+      buffer is bound to 0x%X: GL would read there, where no program has
+      memory. Bind the buffer first, or hand over the memory itself."""
+      info = infoSpec % (function, address, binding)
+      raise ValueError(' '.join(info.split()))
+    return self._glFree(given, function, bound, binding)
 
   @staticmethod
   def _glFree(

@@ -50,17 +50,18 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUrl that has a ritual and that Python can call so
-  far, 52 names in all: 'swap', 'setUrl', 'fromEncoded', 'fromUserInput',
-  'isValid', 'errorString', 'isEmpty', 'clear', 'setScheme', 'scheme',
-  'setAuthority', 'authority', 'setUserInfo', 'userInfo', 'setUserName',
-  'userName', 'setPassword', 'password', 'setHost', 'host', 'setPort',
-  'port', 'setPath', 'path', 'fileName', 'hasQuery', 'setQuery', 'query',
-  'hasFragment', 'fragment', 'setFragment', 'resolved', 'isRelative',
-  'isParentOf', 'isLocalFile', 'fromLocalFile', 'toLocalFile', 'detach',
-  'isDetached', 'fromPercentEncoding', 'toPercentEncoding', 'fromAce',
-  'toAce', 'idnWhitelist', 'fromStringList', 'setIdnWhitelist', '__eq__',
-  '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  far, 59 names in all: 'url', 'toString', 'toDisplayString', 'toEncoded',
+  'adjusted', 'matches', 'toStringList', 'swap', 'setUrl', 'fromEncoded',
+  'fromUserInput', 'isValid', 'errorString', 'isEmpty', 'clear', 'setScheme',
+  'scheme', 'setAuthority', 'authority', 'setUserInfo', 'userInfo',
+  'setUserName', 'userName', 'setPassword', 'password', 'setHost', 'host',
+  'setPort', 'port', 'setPath', 'path', 'fileName', 'hasQuery', 'setQuery',
+  'query', 'hasFragment', 'fragment', 'setFragment', 'resolved',
+  'isRelative', 'isParentOf', 'isLocalFile', 'fromLocalFile', 'toLocalFile',
+  'detach', 'isDetached', 'fromPercentEncoding', 'toPercentEncoding',
+  'fromAce', 'toAce', 'idnWhitelist', 'fromStringList', 'setIdnWhitelist',
+  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,21 +76,6 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     name and has no operator for it.
   - Qt's 'QUrl::~QUrl()': the destructor: Python removes its C++ QUrl by it,
     and has no other use for it.
-  - Qt's 'QString QUrl::url(FormattingOptions options) const': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QString QUrl::toString(FormattingOptions options) const': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QString QUrl::toDisplayString(FormattingOptions options) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QUrl QUrl::adjusted(FormattingOptions options) const': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'QByteArray QUrl::toEncoded(FormattingOptions options) const': takes
-    a type Python has no way to hand over yet.
-  - Qt's 'bool QUrl::matches(const QUrl &url, FormattingOptions options)
-    const': takes a type Python has no way to hand over yet.
-  - Qt's 'QStringList QUrl::toStringList(const QList<QUrl> &uris,
-    FormattingOptions options)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'DataPtr &QUrl::data_ptr()': gives a reference to 'QUrlPrivate *',
     a class Qt declares inside 'qurl.cpp' alone: 'data_ptr' is written by
     hand and gives where the QUrlPrivate is, as a number.
@@ -105,10 +91,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QUrl back gives a copy the ritual made for Python, in
     a new cute QUrl.
-  - Each name of Qt's QUrl that has no cute function yet, 'adjusted',
-    'matches', 'toDisplayString', 'toEncoded', 'toString',
-    'toStringList', 'url', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - What Qt calls 'FormattingOptions' is a 'UrlFormattingOption', a value of
+    'ComponentFormattingOptions', or several joined by '|':
+    'url.toString(QUrl.UrlFormattingOption.RemoveQuery)'.
   """
 
   #  The enums Qt writes inside QUrl, each a class in here as in C++, and the

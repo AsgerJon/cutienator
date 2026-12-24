@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DCore/qentity.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
-//  hand, instances of templates of the class: 3. Kept as it is when the
-//  generator runs again.
+//  hand, instances of templates of the class: 3; and on 2026-12-24:
+//  'cuteForgetAsItGoes' behind 'addComponent' (the ledger's P260). Kept as it
+//  is when the generator runs again.
 #include <Qt3DCore/qentity.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
@@ -10,6 +11,10 @@
 #include <Qt3DCore/qcomponent.h>
 #include <Qt3DCore/qtransform.h>
 #include <QtCore/qlist.h>
+
+//  Of cute_scene_parts.cpp.
+void cuteForgetAsItGoes(
+    Qt3DCore::QEntity *entity, Qt3DCore::QComponent *component);
 
 //  A Qt3DCore::QEntity that Python can take functions over in. Every Qt3DCore::QEntity
 //  Python makes is one. Each function below asks the Python
@@ -287,6 +292,7 @@ void ritual_ZN8Qt3DCore7QEntity12addComponentEPNS_10QComponentE(
     Qt3DCore::QEntity *self,
     Qt3DCore::QComponent *comp) {
   self->addComponent(comp);
+  cuteForgetAsItGoes(self, comp);
 }
 
 //  void Qt3DCore::QEntity::removeComponent(QComponent *comp)

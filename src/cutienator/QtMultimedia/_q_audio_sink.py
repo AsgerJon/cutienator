@@ -516,8 +516,7 @@ class QAudioSink(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QIODevice)
-  @overload(NoneType)
-  def start(self, device: Optional[QIODevice]) -> None:
+  def start(self, device: QIODevice) -> None:
     """
     Calls Qt's 'void QAudioSink::start(QIODevice *device)'.
 
@@ -526,11 +525,10 @@ class QAudioSink(QObject):
     Parameters
     ----------
 
-    device : Optional[QIODevice]
+    device : QIODevice
       Passed on as the address of its C++ object, which Qt goes on using
       until 'stop': it stays Python's own, and the QAudioSink holds it until
-      it is started with another one, or goes. None is passed on as no
-      object.
+      it is started with another one, or goes.
     """
     #  void QAudioSink::start(QIODevice *device)
     self.uglySide.call(

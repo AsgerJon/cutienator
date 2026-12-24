@@ -6,7 +6,9 @@ Q3DScatter binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/q3dscatter.h, Qt 6.12.0. Changes made here are lost,
 #  save '__checked_reads__', '__checked_writes__', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and '__init__', written by hand on 2026-12-24, and
+#  'addSeries', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,7 +16,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
-from ..occult import Rituals
+from ..occult import GraphUgly, Rituals
 from ..QtCore import QList
 from ..QtGui import QWindow
 from . import QAbstract3DGraph
@@ -402,6 +404,7 @@ class Q3DScatter(QAbstract3DGraph):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DScatter::Q3DScatter(const QSurfaceFormat *format, QWindow *parent)
+    GraphUgly.lookAtFormat(format)
     self._noteCreation(Q3DScatter, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN10Q3DScatterC1EPK14QSurfaceFormatP7QWindow',
@@ -429,8 +432,7 @@ class Q3DScatter(QAbstract3DGraph):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QScatter3DSeries)
-  @overload(NoneType)
-  def addSeries(self, series: Optional[QScatter3DSeries]) -> None:
+  def addSeries(self, series: QScatter3DSeries) -> None:
     """
     Calls Qt's 'void Q3DScatter::addSeries(QScatter3DSeries *series)'.
 
@@ -439,9 +441,8 @@ class Q3DScatter(QAbstract3DGraph):
     Parameters
     ----------
 
-    series : Optional[QScatter3DSeries]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    series : QScatter3DSeries
+      Passed on as the address of its C++ object.
     """
     #  void Q3DScatter::addSeries(QScatter3DSeries *series)
     self.uglySide.call(

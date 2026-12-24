@@ -10,19 +10,20 @@ import importlib
 import threading
 from typing import TYPE_CHECKING
 
-from worktoy.core.sentinels import THIS
-from worktoy.dispatch import TypeSig, abstract
+from worktoy.core.sentinels import ARGS, THIS
+from worktoy.dispatch import Dispatcher, TypeSig, abstract
 from worktoy.mcls import ABCSpace, BaseSpace
 from worktoy.waitaminute.dispatch import DispatchException
 
 from ..occult import Rituals
 
 from . import BytesLike, DoorNumber, CuteFlags, CuteJoin, CuteNum
-from . import CuteLoadHook, ReadSpace
+from . import CuteLoadHook, PlainValue, ReadSpace
 from ._program_tr import ProgramTr
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Dict, List, Optional, Sequence
+  from typing import Any, Callable, Dict, Iterator, List, Optional
+  from typing import Sequence
   from typing import Tuple
 
 #  The tries the doors have under way, for each thread apart, the one
@@ -339,6 +340,8 @@ class CuteSpace(ReadSpace, ABCSpace):
           door, function, receiver, given, kwargs)
       if bounce is not None:
         raise bounce
+      written = given
+      given = (*(PlainValue.ofNumber(arg) for arg in given),)
       swapped = []
       for arg in given:
         if isinstance(arg, (CuteNum, CuteFlags, CuteJoin)):
@@ -364,8 +367,14 @@ class CuteSpace(ReadSpace, ABCSpace):
             door, dispatcher, function, receiver, (*converted,), kwargs)
         if taken:
           return result
+      #  What is a list in all but its class, where a list is taken.
+      for lists in CuteSpace._findLists(dispatcher, given):
+        taken, result = CuteSpace._tryOnce(
+            door, dispatcher, function, receiver, (*lists,), kwargs)
+        if taken:
+          return result
       #  The refusal names the call as it was written, members and all.
-      raise DispatchException(dispatcher, given, kwargs)
+      raise DispatchException(dispatcher, written, kwargs)
 
     return door
 
@@ -582,7 +591,50 @@ class CuteSpace(ReadSpace, ABCSpace):
     made = False
     for lateName in owner.getWaitingAt(methodName):
       made = CuteSpace._bringLateClass(lateName) or made
+    if made and owner.getWaitingAt(methodName):
+      CuteSpace._catchUp(owner, methodName)
     return made
+
+  @staticmethod
+  def _catchUp(owner: type, methodName: str) -> None:
+    """
+    Puts a late class in the place of its placeholder where the class was
+    made while the body of the class naming it still ran: worktoy tells the
+    classes that wait, and that one was no class yet. So
+    'QRenderTargetOutput.setTexture' refused every texture, as a line further
+    down in its body asks for 'QAbstractTexture'. Written by hand on
+    2026-12-24 (the ledger's P256).
+
+    Parameters
+    ----------
+
+    owner : type
+      The class the name is called on.
+
+    methodName : str
+      The name called.
+    """
+    for holder in owner.__mro__:
+      space = vars(holder).get('__namespace__', None)
+      if not isinstance(space, CuteSpace):
+        continue
+      settled = {}
+      for registry in (
+          space.getOverloads(), space.getFlexes(), space.getVariadics()):
+        for signature, _ in registry.get(methodName, ()):
+          for one in signature.getRawTypes():
+            one = one.__inner_type__ if isinstance(one, ARGS) else one
+            late = vars(one).get('__late_class__', None)
+            if late is not None:
+              settled[one] = late
+      for one, late in settled.items():
+        space.swapType(one, late)
+        for member in owner.__mro__:
+          for value in [*vars(member).values()]:
+            value = getattr(
+                value, 'getEmitFunction', lambda: None)() or value
+            if isinstance(value, Dispatcher):
+              value.swapType(one, late)
 
   @staticmethod
   def findInPart(partName: str, dotted: str) -> Any:
@@ -713,6 +765,38 @@ class CuteSpace(ReadSpace, ABCSpace):
       return result
 
     return taking
+
+  @staticmethod
+  def _findLists(dispatcher: Any, given: Tuple) -> Iterator[Sequence]:
+    """
+    Gives the calls to try with the lists of Python that arrays, the keys of
+    a dict and their like stand for; see 'PlainValue.ofList'. One is made
+    only where a signature takes a list at its position, so that a long
+    'range' handed to a function by mistake is refused at once.
+
+    Parameters
+    ----------
+
+    dispatcher : Any
+      The dispatcher of the name called.
+
+    given : Tuple
+      The arguments of the call.
+    """
+    taking = set()
+    for signature in dispatcher._getDeclaredSigs():
+      types = tuple(signature)
+      if len(types) == len(given):
+        taking.update(place for place, wanted in enumerate(types) if (
+            wanted in (list, tuple) or hasattr(wanted, '__convert_as__')))
+    made = [PlainValue.ofList(arg) if place in taking else arg
+            for place, arg in enumerate(given)]
+    if all(one is other for one, other in zip(made, given)):
+      return
+    yield made
+    converted = CuteSpace.findImplicit(dispatcher, (*made,))
+    if converted is not None and not CuteSpace._isEqualCall(converted, made):
+      yield converted
 
   @staticmethod
   def findImplicit(dispatcher: Any, given: Tuple) -> Optional[List]:

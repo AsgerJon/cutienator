@@ -17,6 +17,9 @@
 //  adds to one object, and 'ritual_cute_placed_size_QQuickWindow' and
 //  'ritual_cute_place_QQuickWindow' added, for a class of Python that is a
 //  type of QML. Kept as it is when RitualGenerator writes the file again.
+//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
+//  destructor, which lets no window be made while one goes.
+#include <QtCore/qobject.h>
 #include <QtCore/qset.h>
 #include <new>
 #include <iterator>
@@ -114,6 +117,16 @@ typedef void (*CuteQQuickWindowCall31)(const void *, const QMetaMethod *, int *)
 class CuteQQuickWindow : public QQuickWindow {
 public:
   using QQuickWindow::QQuickWindow;
+
+  //  By hand on 2026-12-24 (the ledger's P261): a window shown inside of one
+  //  that is not there yet is made as that one is. Qt's destructor takes it
+  //  out of that one, and made it then, for an object half gone.
+  ~CuteQQuickWindow() override {
+    if (handle() || !isVisible()) return;
+    const QSignalBlocker quiet(this);
+    setVisible(false);
+  }
+
   void *taken[32] = {};
 
   bool take(const char *key, void *call) {

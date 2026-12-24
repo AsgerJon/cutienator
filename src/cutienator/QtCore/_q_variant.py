@@ -4030,9 +4030,10 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     left to the form taking a number, as C++ has it: a QSettings written by
     one program is then read by any other.
     """
-    from ..cute import CuteFlags
+    from ..cute import CuteFlags, PlainValue
     if isinstance(value, (CuteNum, CuteFlags, type(None))):
       return NotImplemented
+    value = PlainValue.ofNumber(value)
     try:
       return cls._ofQt(value)
     except TypeError:

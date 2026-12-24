@@ -4,7 +4,9 @@ Qt3DRender::QRenderSettings binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qrendersettings.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qrendersettings.h, Qt 6.12.0. Changes made here are lost, save
+#  'activeFrameGraph', '_frameGraphAt', '__init__', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -208,6 +210,20 @@ class QRenderSettings(Qt3DCore.QComponent):
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DRender15QRenderSettings16activeFrameGraphEv',
     )
+    return QRenderSettings._frameGraphAt(address)
+
+  @staticmethod
+  def _frameGraphAt(
+      address: Optional[int]) -> Optional[Qt3DRender.QFrameGraphNode]:
+    """
+    Gives the frame graph at an address, and None for the one that draws
+    nothing, which settings with none hold: Qt walks the frame graph in every
+    frame without a look whether there is one, which ended the program.
+    Written by hand on 2026-12-24 (the ledger's P260); see
+    'cute_drawing.cpp'.
+    """
+    address = Rituals.callFrom(
+        'Qt3DRender', 'ritual_cute_frame_graph_told', address)
     return Qt3DRender.QFrameGraphNode._cuteAt(address)
 
   def renderPolicy(self) -> RenderPolicy:
@@ -323,6 +339,7 @@ class QRenderSettings(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender15QRenderSettingsC1EPN8Qt3DCore5QNodeE',
         self._addressOf(parent),
     ))
+    self.uglySide.call('ritual_cute_frame_graph_always', None)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

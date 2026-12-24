@@ -53,8 +53,9 @@ QOpenGLExtraFunctions binding of the Qt C++
 #  'glSamplerParameterIiv', 'glSamplerParameterIuiv',
 #  'glGetSamplerParameterIiv', 'glGetSamplerParameterIuiv', written by hand
 #  on 2026-12-18, and '__init__', written by hand on 2026-12-19, and
-#  'glDebugMessageCallback', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'glDebugMessageCallback', written by hand on 2026-12-23, and
+#  'glGetStringi', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2977,7 +2978,7 @@ class QOpenGLExtraFunctions(QOpenGLFunctions):
     )
 
   @overload(int, int)
-  def glGetStringi(self, name: int, index: int) -> Optional[int]:
+  def glGetStringi(self, name: int, index: int) -> Optional[str]:
     """
     Calls Qt's 'const GLubyte *QOpenGLExtraFunctions::glGetStringi(GLenum
     name, GLuint index)'.
@@ -2997,15 +2998,15 @@ class QOpenGLExtraFunctions(QOpenGLFunctions):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const GLubyte *', as a number; None when
-      Qt gave back no address.
+    Optional[str]
+      The text of OpenGL, or None where it has none to give.
     """
     #  const GLubyte *QOpenGLExtraFunctions::glGetStringi(GLenum name, GLuint
     #      index)
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_ZN21QOpenGLExtraFunctions12glGetStringiEjj', name, index,
     )
+    return self._textAt(address)
 
   @overload(int, int, int, int, int)
   def glCopyBufferSubData(

@@ -14,6 +14,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -258,7 +259,19 @@ class QCanvasPainterItemRenderer(QQuickRhiItemRenderer):
 
     enable : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      The renderer has its painter already, as for a QCanvasPainterWidget. By
+      hand on 2026-12-24 (the ledger's P261).
     """
+    if QCanvasPainterItemRenderer.rhi(self) is not None and enable != (
+        QCanvasPainterItemRenderer.hasSharedPainter(self)):
+      infoSpec = """The renderer has its painter already, as it has drawn:
+      'setSharedPainter' is for before that, as in its '__init__'."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     #  void QCanvasPainterItemRenderer::setSharedPainter(bool enable)
     self.uglySide.call(
         'ritual_ZN26QCanvasPainterItemRenderer16setSharedPainterEb', enable,
@@ -500,7 +513,28 @@ class QCanvasPainterItemRenderer(QQuickRhiItemRenderer):
     item : Optional[QQuickRhiItem]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    TypeError
+      The item is no QCanvasPainterItem, for which Qt takes it.
+
+    RuntimeError
+      It is in no window, or Qt has not given the renderer anything to draw
+      by: Qt calls this itself in every frame. By hand on 2026-12-24 (the
+      ledger's P261).
     """
+    if item is not None:
+      from . import QCanvasPainterItem
+      if not isinstance(item, QCanvasPainterItem):
+        raise TypeException('item', item, QCanvasPainterItem)
+      if QCanvasPainterItemRenderer.rhi(self) is None or (
+          QCanvasPainterItem.window(item) is None):
+        infoSpec = """Qt calls 'synchronize' while it draws a frame of the
+        window the item is in: outside of one there is nothing to draw
+        by."""
+        raise RuntimeError(' '.join(infoSpec.split()))
     #  void QCanvasPainterItemRenderer::synchronize(QQuickRhiItem *item)
     ritual = (
         'ritual_ZN26QCanvasPainterItemRenderer11synchronizeEP13QQuickRhiIte'

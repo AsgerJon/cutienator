@@ -2,6 +2,9 @@
 //  QtDataVisualization/q3dsurface.h, Qt 6.12.0. Changes made here are lost,
 //  save the look at some properties ('cuteChecked'), written by hand on
 //  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
+//  destructor, which lets no window be made while one goes.
+#include <QtCore/qobject.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtDataVisualization/q3dsurface.h>
 #include <QtCore/qstring.h>
@@ -70,6 +73,16 @@ typedef void (*CuteQ3DSurfaceCall31)(const void *, const QMetaMethod *, int *);
 class CuteQ3DSurface : public Q3DSurface {
 public:
   using Q3DSurface::Q3DSurface;
+
+  //  By hand on 2026-12-24 (the ledger's P261): a window shown inside of one
+  //  that is not there yet is made as that one is. Qt's destructor takes it
+  //  out of that one, and made it then, for an object half gone.
+  ~CuteQ3DSurface() override {
+    if (handle() || !isVisible()) return;
+    const QSignalBlocker quiet(this);
+    setVisible(false);
+  }
+
   void *taken[32] = {};
 
   bool take(const char *key, void *call) {

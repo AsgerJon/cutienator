@@ -1910,7 +1910,7 @@ class QWebEnginePage(QObject):
         resultCallback, 'QWebEnginePage::printToPdf', QByteArray,
         lambda call, drop, key: Rituals.callFrom(
             'QtWebEngineCore', 'ritual_cute_page_print_to_pdf',
-            address, call, drop, key, paper, pages))
+            address, call, drop, key, paper, pages), self)
 
   @overload(QPageLayout)
   @overload(QPageLayout, QPageRanges)

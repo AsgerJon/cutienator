@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import Ugly
+from . import Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any
@@ -46,6 +46,39 @@ class GraphUgly(Ugly):
   #  Private Variables
   #  Whether the graph has its OpenGL, which it never loses.
   __has_context__ = False  # type: bool
+
+  @staticmethod
+  def lookAtFormat(format: Any) -> None:
+    """
+    Looks whether a graph can be made with a format, or None: Qt draws the
+    graphs with functions of OpenGL 2.1, which a context of the core profile
+    does not have, and its constructor ended the program there. Written by
+    hand on 2026-12-24 (the ledger's P260).
+
+    Raises
+    ------
+
+    RuntimeError
+      It cannot.
+    """
+    address = None if format is None else format.uglySide.getAddress()
+    if Rituals.callFrom(
+        'QtDataVisualization', 'ritual_cute_graph_can_draw', address):
+      return
+    if format is None:
+      infoSpec = """Qt draws this graph with functions of OpenGL 2.1, and
+      Qt's platform '%s' gives a context without them where no format is
+      asked for: Qt would end the program here. Hand over a QSurfaceFormat
+      with the version 2.1, or run on another platform."""
+      from ..QtGui import QGuiApplication
+      infoSpec = infoSpec % QGuiApplication.platformName()
+    else:
+      infoSpec = """Qt draws this graph with functions of OpenGL 2.1, and
+      the format gives a context without them, as one of the core profile,
+      where Qt would end the program. Ask for the
+      'QSurfaceFormat.OpenGLContextProfile.CompatibilityProfile', or for no
+      version and no profile."""
+    raise RuntimeError(' '.join(infoSpec.split()))
 
   def call(self, ritualName: str, *args: Any) -> Any:
     """

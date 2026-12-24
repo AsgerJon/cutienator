@@ -172,19 +172,27 @@ class TestLedgerP159SignalsBack(BaseTest):
   def test_emitted_by_a_program(self) -> None:
     """A program sends each as any signal, and a wrong argument is
     refused."""
-    model = QStringListModel(['a', 'b'])
+    model = QStringListModel([*'abcdefgh'])
     index = model.index(1, 0)
     self._note(model)
+    places = {name: (0, 0) if 'column' in name else (3, 4)
+              for name in (*CHANGES, *MOVES)}
+    top = QModelIndex()
     for name in CHANGES:
-      getattr(model, name).emit(index, 3, 4)
+      getattr(model, name).emit(top, *places[name])
     for name in MOVES:
-      getattr(model, name).emit(index, 3, 4, QModelIndex(), 5)
+      getattr(model, name).emit(
+          top, *places[name], top, 1 if 'column' in name else 7)
     for name in RESETS:
       getattr(model, name).emit()
     self.assertEqual(self.seen, [
-        *((name, 1, 3, 4) for name in CHANGES),
-        *((name, 1, 3, 4, None, 5) for name in MOVES),
+        *((name, None, *places[name]) for name in CHANGES),
+        *((name, None, *places[name], None, 1 if 'column' in name else 7)
+          for name in MOVES),
         *((name,) for name in RESETS)])
+    #  Rows the model has not end a view of Qt (the ledger's P248).
+    with self.assertRaises(ValueError):
+      model.rowsAboutToBeMoved.emit(index, 3, 4, top, 5)
     for wrong in ((), (1, 2, 3), (index, 'a', 1)):
       with self.assertRaises(DispatchException):
         model.rowsInserted.emit(*wrong)
@@ -256,6 +264,25 @@ class TestLedgerP159SignalsBack(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  EVERY SIGNAL # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def test_a_barrier(self) -> None:
+    """It says when it is done, and how."""
+    if 'QtTaskTree' not in Rituals.getInstalledParts():
+      raise SkipTest('QtTaskTree is not installed here')
+    from cutienator.QtTaskTree import DoneResult, QBarrier
+    barrier = QBarrier()
+    barrier.done.connect(self.seen.append)
+    barrier.setLimit(2)
+    barrier.start()
+    barrier.advance()
+    self.assertEqual(self.seen, [])
+    barrier.advance()
+    self.assertEqual(self.seen, [DoneResult.Success])
+    barrier.start()
+    barrier.stopWithResult(DoneResult.Error)
+    barrier.done.emit(DoneResult.Success)
+    self.assertEqual(
+        self.seen[1:], [DoneResult.Error, DoneResult.Success])
 
   def test_every_signal(self) -> None:
     """Each signal the method list of a class of Qt has is a 'Signal' of its

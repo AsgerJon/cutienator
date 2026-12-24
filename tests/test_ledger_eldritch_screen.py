@@ -260,7 +260,10 @@ class TestLedgerEldritchScreen(BaseTest):
     self.assertEqual(handle.model(), screen.model())
     self.assertEqual(handle.serialNumber(), screen.serialNumber())
     self.assertEqual(handle.depth(), screen.depth())
-    self.assertEqual(handle.refreshRate(), screen.refreshRate())
+    #  A QScreen says 60 where the system names no rate, as a screen in
+    #  memory.
+    rate = handle.refreshRate()
+    self.assertEqual(rate if rate >= 1. else 60., screen.refreshRate())
     self.assertEqual(
         handle.physicalSize().width(), screen.physicalSize().width())
     self.assertEqual(

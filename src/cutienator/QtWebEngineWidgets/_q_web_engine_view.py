@@ -985,7 +985,7 @@ class QWebEngineView(QWidget):
         resultCallback, 'QWebEngineView::printToPdf', QByteArray,
         lambda call, drop, key: Rituals.callFrom(
             'QtWebEngineWidgets', 'ritual_cute_web_engine_view_print_to_pdf',
-            address, call, drop, key, paper, pages))
+            address, call, drop, key, paper, pages), self)
 
   @overload(QPrinter)
   def print(self, printer: QPrinter) -> None:

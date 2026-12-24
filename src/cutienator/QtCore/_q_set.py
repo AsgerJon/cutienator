@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import BytesLike, CuteContainer, CuteMixin, CuteNumber
-from ..cute import CuteSpace, MetaCute, ShortNameMeta
+from ..cute import CuteSpace, MetaCute, PlainValue, ShortNameMeta
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -314,6 +314,8 @@ class QSet(CuteContainer):
     '__cast_as__' and '__convert_as__'."""
     if cls.__element_name__ is None:
       return NotImplemented
+    if not asItIs:
+      value = PlainValue.ofList(value)
     if not isinstance(value, (set, frozenset, list, tuple)):
       return NotImplemented
     try:

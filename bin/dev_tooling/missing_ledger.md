@@ -1301,6 +1301,100 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P261. Found and mended 2026-12-24, by hand: windows, items and functions of
+  OpenGL on a screen that is there. Until that night all but the rendering
+  classes had been tried where Qt cannot draw: gcheap has a screen in memory,
+  OpenGL and Vulkan drawn by the processor and a sound server now
+  ('~/soft_gl.sh', '~/sound.sh'), and every function of 620 classes was called
+  on an object that was being drawn just then ('tmp/keep/with_opengl'). Each
+  of these ended the program:
+  - A window shown inside of one that was never shown, as either goes: Qt's
+    destructor made its window then, for an object half gone. In C++ alone too
+    ('w.cpp'). The Cute++ classes of the 12 kinds of windows have a
+    destructor.
+  - 'QQuickFramebufferObject.createRenderer' that raises, or gives None. The
+    exception comes out where Python was, and the item draws nothing, with the
+    words Qt has for a QQuickRhiItem.
+  - 'updatePaintNode(None, None)' of a QQuickPaintedItem or a
+    QQuickFramebufferObject, called outside of a frame: ValueError.
+  - 'glDrawArraysIndirect' and 'glDrawElementsIndirect' (16 places), given
+    None or an offset with no buffer bound. They take memory too now, as the
+    'glMultiDraw...' ones. An offset of less than 4096 with no buffer bound is
+    refused by each of the functions that take one.
+  - 'QOpenGLTexture.generateMipMaps' from a level the texture has not, and
+    'glInvalidateTexSubImage' of a texture that is not there, both in the
+    driver.
+  - 'setSharedPainter' of a QCanvasPainterWidget or its item's renderer after
+    it was drawn; 'QCanvasPainterItemRenderer.synchronize' by the program.
+  - 'QAudioSink.start(None)' and 'QAudioSource.start(None)', which needs a
+    sound card to be seen, and 'QOpenGLContext.getProcAddress(None)'.
+  And one that said nothing: 'page.printToPdf(function)' of a page Qt cannot
+  print, or prints already, never called the function, as Qt 6.12 does not. It
+  is handed an empty document. Found as Qt WebEngine runs on gcheap now: two of
+  the five tests that always failed there missed a font, and there was none.
+  The third was right: 'QBarrier.done' of QtTaskTree was left out, and is a
+  signal now. Behind it: 'textureTransformChanged' of a sprite sheet of Qt 3D
+  and of a QTextureMaterial could be connected only where the program had
+  asked for a QMatrix3x3 before.
+  Open: a renderer that 'createRenderer' gives and nobody holds is P189.
+- P260. Found and mended 2026-12-24, by hand, as P261: Qt 3D and the graphs of
+  QtDataVisualization, where Qt does not look for what it draws by. 47 of
+  4,602 calls ended the program, and none of 4,627 does now.
+  - A Qt3DWindow shown with no OpenGL, whoever shows it: RuntimeError
+    ('cuteMayDraw', 'cute_drawing.cpp'). An engine made by hand goes on there
+    and draws nothing, but for a scene with no QRenderSettings, for which Qt
+    waited for ever.
+  - 'setActiveFrameGraph(None)', and the frame graph in use removed: the
+    settings hold one that draws nothing then, and tell a program None.
+  - A branch of the frame graph that names no surface, as one that draws into
+    a texture: the window is the surface of what names none. And a frame graph
+    that hangs on a node outside of the scene.
+  - A QSkeleton without a root joint, a QArmature without a skeleton, a
+    component whose parent is outside of the scene and which goes
+    ('cute_scene_parts.cpp'). Another root joint for a skeleton that was
+    drawn: RuntimeError.
+  - 'QAspectEngine.processFrame' with no scene; a QRenderAspect taken out of
+    an engine; 'QRenderAspect.SubmissionType.Manual', for which Qt waited for
+    ever.
+  - A texture format the renderer of a Qt3DWindow has not, over which Qt goes
+    around for ever: ValueError, at once or as the window is shown.
+  - A Q3DBars, Q3DScatter or Q3DSurface with a format of the core profile:
+    RuntimeError ('cute_graph_format.cpp'); 'addSeries(None)' of the last two.
+  Open, all ends of Qt's own: a QArmature whose skeleton is outside of the
+  scene; a QJoint in a scene and in no skeleton, where there is an armature; a
+  render target nothing can be drawn into, after 64 frames.
+- P259. Found and mended 2026-12-24, by hand: a list or an object that QML
+  writes into a property of 'object' came as a closed 'QVariant(QJSValue)',
+  and into a slot as a list or a dict. It is a list or a dict in both
+  ('CuteValue.fromScript').
+- P258. Found and mended 2026-12-24, by hand: addresses where a program wants
+  what lies there. 'glGetString' and 'glGetStringi' give the text (46 places
+  in 28 classes); 'QMatrix4x4.data()' and 'constData()' the 16 numbers, as the
+  other matrices do, and 'matrix[row, column]' reads and writes one. On the
+  way: the docstring of QUrl said that 7 functions raise NotImplementedError,
+  which have worked since 2026-12-01. Left as addresses: 'QOpenGLBuffer.map'
+  and its like (P226).
+- P257. Found and mended 2026-12-24, by hand: the numbers of numpy. 'QPoint(x,
+  y)' of two numbers out of an array was refused, as was every function: 48 of
+  66 everyday ways, by an example of PySide6 that draws with OpenGL. What
+  gives a number by '__index__' or '__float__' is that number now, also
+  'Decimal', 'Fraction' and one element of an array of torch; and what holds
+  things in an order is the list a function takes: an array, 'dict.keys()', a
+  range, a deque ('PlainValue'). So in the items of a list, in 'emit' and in a
+  QVariant, where a view showed nothing for 'item.setData(numpy.int64(3),
+  role)'. A set, an iterator and an array for one number are refused, on
+  purpose. A QByteArray is taken where Qt reads or writes memory: 'read' gives
+  one, and 'normalizedSampleValue' refused it.
+- P256. Found and mended 2026-12-24, by hand: a class came out with parts of
+  another. Python's collector ran while 'QRect' was being made, and
+  cutienator's own callback made QStackedWidget in between, to hold a widget
+  by its parent; the hooks of worktoy that make a class know the one they were
+  given last. From then on 'QRect(QPoint(0, 0), QSize(1, 1))' was refused with
+  the signatures of QStackedWidget. The hooks are given back what they were at
+  ('MakingGuard'). By the same way of things 'QRenderTargetOutput.setTexture'
+  refused every texture: a late class made while the body naming it still runs
+  is caught up with now ('CuteSpace._catchUp'). It was the one such function
+  of 2,233 classes.
 - P255. Found and mended 2026-12-23, by hand, on the way to P254: a class of a
   program that is a type of QML had not all its class of Qt has. An item with
   'activeFocusOnTab: true' was an error ("not available in Mine 1.0"), and

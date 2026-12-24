@@ -9,7 +9,9 @@ QMatrix4x4 binding of the Qt C++
 #  'row', 'column', 'setRow', 'setColumn', '__call__', written by hand on
 #  2026-12-18, and '__init__', 'copyDataTo', written by hand on 2026-12-18,
 #  and '__init__', 'toGenericMatrix', '__doc__', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and 'data', 'constData', written by hand on 2026-12-24, and
+#  '__getitem__', '__setitem__', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -20,12 +22,12 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..cute import CuteMixin, CuteFlags, MetaCute, PlainValue, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional, Tuple
+  from typing import Any, List, Never, Optional, Tuple
 
   from ..QtCore import QDebug, QPoint, QPointF, QRect, QRectF
   from . import QMatrix3x3, QQuaternion, QTransform, QVector3D
@@ -51,6 +53,9 @@ else:
   QTransform = WAIT['QTransform']
   QVector3D = WAIT['QVector3D']
   QVector4D = WAIT['QVector4D']
+
+#  What lies where Qt keeps the elements of one.
+_SixteenFloats = ctypes.c_float * 16
 
 
 class QMatrix4x4(CuteMixin, metaclass=MetaCute):
@@ -530,7 +535,7 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
-  def data(self) -> Optional[int]:
+  def data(self) -> List[float]:
     """
     Calls Qt's 'const float *QMatrix4x4::data() const'.
 
@@ -539,14 +544,16 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const float *', as a number; None when Qt
-      gave back no address.
+    List[float]
+      The 16 numbers Qt keeps at the address it gave back, read at once,
+      column by column, as OpenGL and 'uniformMatrix' take them. A copy:
+      write an element by 'matrix[row, column] = value'.
     """
     #  const float *QMatrix4x4::data() const
-    return self.uglySide.call('ritual_ZNK10QMatrix4x44dataEv')
+    address = self.uglySide.call('ritual_ZNK10QMatrix4x44dataEv')
+    return [*_SixteenFloats.from_address(address)]
 
-  def constData(self) -> Optional[int]:
+  def constData(self) -> List[float]:
     """
     Calls Qt's 'const float *QMatrix4x4::constData() const'.
 
@@ -555,12 +562,14 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const float *', as a number; None when Qt
-      gave back no address.
+    List[float]
+      The 16 numbers Qt keeps at the address it gave back, read at once,
+      column by column, as OpenGL and 'uniformMatrix' take them. A copy:
+      write an element by 'matrix[row, column] = value'.
     """
     #  const float *QMatrix4x4::constData() const
-    return self.uglySide.call('ritual_ZNK10QMatrix4x49constDataEv')
+    address = self.uglySide.call('ritual_ZNK10QMatrix4x49constDataEv')
+    return [*_SixteenFloats.from_address(address)]
 
   def flags(self) -> Flags:
     """
@@ -699,6 +708,70 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
     row = self._placeAt(row, 4)
     column = self._placeAt(column, 4)
     return self.uglySide.call('ritual_ZNK10QMatrix4x4clEii', row, column)
+
+  def __getitem__(self, spot: Tuple[int, int]) -> float:
+    """
+    Reads an element, as 'matrix[row, column]'; the same as 'matrix(row,
+    column)'. Written by hand on 2026-12-24 (the ledger's P258), as the other
+    matrices have it.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#operator()
+
+    Parameters
+    ----------
+
+    spot : Tuple[int, int]
+      The row and the column, each 0 to 3.
+
+    Raises
+    ------
+
+    TypeException
+      'spot' is no tuple of two.
+
+    IndexError
+      There is no such place.
+    """
+    #  const float &QMatrix4x4::operator()(int row, int column) const
+    if not isinstance(spot, tuple) or len(spot) != 2:
+      raise TypeException('spot', spot, tuple)
+    return QMatrix4x4.__call__(self, *spot)
+
+  def __setitem__(self, spot: Tuple[int, int], value: float) -> None:
+    """
+    Writes an element, as 'matrix[row, column] = value', by Qt's 'float
+    &QMatrix4x4::operator()(int row, int column)', as C++ writes 'matrix(row,
+    column) = value'. Written by hand on 2026-12-24 (the ledger's P258).
+
+    Qt's own words: https://doc.qt.io/qt-6/qmatrix4x4.html#operator()
+
+    Parameters
+    ----------
+
+    spot : Tuple[int, int]
+      The row and the column, each 0 to 3.
+
+    value : float
+      Passed on as a float; an int is taken as its float.
+
+    Raises
+    ------
+
+    TypeException
+      'spot' is no tuple of two, or 'value' is no number.
+
+    IndexError
+      There is no such place.
+    """
+    #  float &QMatrix4x4::operator()(int row, int column)
+    if not isinstance(spot, tuple) or len(spot) != 2:
+      raise TypeException('spot', spot, tuple)
+    row, column = (self._placeAt(place, 4) for place in spot)
+    value = PlainValue.ofNumber(value)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+      raise TypeException('value', value, float)
+    address = self.uglySide.call('ritual_ZN10QMatrix4x4clEii', row, column)
+    ctypes.c_float.from_address(address).value = value
 
   @overload(THIS)
   def __iadd__(self, other: QMatrix4x4) -> QMatrix4x4:

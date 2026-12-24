@@ -80,8 +80,10 @@ QOpenGLFunctions_4_2_Core binding of the Qt C++
 #  'glGetShaderPrecisionFormat', 'glShaderBinary',
 #  'glGetActiveAtomicCounterBufferiv', 'glGetInternalformativ',
 #  'glDrawElementsInstancedBaseVertexBaseInstance',
-#  'glDrawElementsInstancedBaseInstance', written by hand on 2026-12-18 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'glDrawElementsInstancedBaseInstance', written by hand on 2026-12-18, and
+#  'glGetString', 'glGetStringi', written by hand on 2026-12-24, and
+#  'glDrawArraysIndirect', 'glDrawElementsIndirect', written by hand on
+#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -715,7 +717,7 @@ class QOpenGLFunctions_4_2_Core(QAbstractOpenGLFunctions):
     )
 
   @overload(int)
-  def glGetString(self, name: int) -> Optional[int]:
+  def glGetString(self, name: int) -> Optional[str]:
     """
     Calls Qt's 'const GLubyte *QOpenGLFunctions_4_2_Core::glGetString(GLenum
     name)'.
@@ -732,14 +734,14 @@ class QOpenGLFunctions_4_2_Core(QAbstractOpenGLFunctions):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const GLubyte *', as a number; None when
-      Qt gave back no address.
+    Optional[str]
+      The text of OpenGL, or None where it has none to give.
     """
     #  const GLubyte *QOpenGLFunctions_4_2_Core::glGetString(GLenum name)
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_2_Core11glGetStringEj', name,
     )
+    return self._textAt(address)
 
   @overload(int, object)
   def glGetIntegerv(self, pname: int, params: object) -> None:
@@ -7538,7 +7540,7 @@ class QOpenGLFunctions_4_2_Core(QAbstractOpenGLFunctions):
     )
 
   @overload(int, int)
-  def glGetStringi(self, name: int, index: int) -> Optional[int]:
+  def glGetStringi(self, name: int, index: int) -> Optional[str]:
     """
     Calls Qt's 'const GLubyte *QOpenGLFunctions_4_2_Core::glGetStringi(GLenum
     name, GLuint index)'.
@@ -7558,15 +7560,15 @@ class QOpenGLFunctions_4_2_Core(QAbstractOpenGLFunctions):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const GLubyte *', as a number; None when
-      Qt gave back no address.
+    Optional[str]
+      The text of OpenGL, or None where it has none to give.
     """
     #  const GLubyte *QOpenGLFunctions_4_2_Core::glGetStringi(GLenum name,
     #      GLuint index)
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_2_Core12glGetStringiEjj', name, index,
     )
+    return self._textAt(address)
 
   @overload(int, int, float, int)
   def glClearBufferfi(
@@ -13236,13 +13238,12 @@ class QOpenGLFunctions_4_2_Core(QAbstractOpenGLFunctions):
         'ritual_ZN25QOpenGLFunctions_4_2_Core11glUniform1dEid', location, x,
     )
 
-  @overload(int, int, int)
-  @overload(int, int, NoneType)
+  @overload(int, int, object)
   def glDrawElementsIndirect(
       self,
       mode: int,
       type: int,
-      indirect: Optional[int],
+      indirect: object,
   ) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_2_Core::glDrawElementsIndirect(GLenum
@@ -13260,20 +13261,32 @@ class QOpenGLFunctions_4_2_Core(QAbstractOpenGLFunctions):
     type : int
       Passed on as it is.
 
-    indirect : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    indirect : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 20 bytes, one
+      command: GL reads so many there without a look, and a smaller one is
+      refused. Where a draw indirect buffer is bound, GL takes an offset into
+      it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None or an offset is
+      given where no buffer is bound, or memory where one is.
     """
     #  void QOpenGLFunctions_4_2_Core::glDrawElementsIndirect(GLenum mode,
     #      GLenum type, const GLvoid *indirect)
+    indirect = self._memoryOf(indirect, None, False)
+    if self._glUnbound(indirect, 'glDrawElementsIndirect', 0x8F43):
+      self._memoryHolds(indirect, 20, 1, 'glDrawElementsIndirect')
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_2_Core22glDrawElementsIndirectEjjPKv',
-        mode, type, indirect,
+        mode, type, indirect[0],
     )
 
-  @overload(int, int)
-  @overload(int, NoneType)
-  def glDrawArraysIndirect(self, mode: int, indirect: Optional[int]) -> None:
+  @overload(int, object)
+  def glDrawArraysIndirect(self, mode: int, indirect: object) -> None:
     """
     Calls Qt's 'void QOpenGLFunctions_4_2_Core::glDrawArraysIndirect(GLenum
     mode, const GLvoid *indirect)'.
@@ -13287,15 +13300,28 @@ class QOpenGLFunctions_4_2_Core(QAbstractOpenGLFunctions):
     mode : int
       Passed on as it is.
 
-    indirect : Optional[int]
-      The address of a 'GLvoid', which no cute class stands for, as a number:
-      an int, passed on as it is. None is passed on as no address.
+    indirect : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array, of at least 16 bytes, one
+      command: GL reads so many there without a look, and a smaller one is
+      refused. Where a draw indirect buffer is bound, GL takes an offset into
+      it instead: an int, or None for 0, and memory is refused.
+
+    Raises
+    ------
+
+    ValueError
+      The memory holds less than GL reads there, or None or an offset is
+      given where no buffer is bound, or memory where one is.
     """
     #  void QOpenGLFunctions_4_2_Core::glDrawArraysIndirect(GLenum mode,
     #      const GLvoid *indirect)
+    indirect = self._memoryOf(indirect, None, False)
+    if self._glUnbound(indirect, 'glDrawArraysIndirect', 0x8F43):
+      self._memoryHolds(indirect, 16, 1, 'glDrawArraysIndirect')
     self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_4_2_Core20glDrawArraysIndirectEjPKv',
-        mode, indirect,
+        mode, indirect[0],
     )
 
   @overload(int, int, int, int, int)

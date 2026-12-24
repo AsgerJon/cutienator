@@ -7,7 +7,8 @@ QQuickPaintedItem binding of the Qt C++
 #  QtQuick/qquickpainteditem.h, Qt 6.12.0. Changes made here are lost, save
 #  'itemChange', written by hand on 2026-12-22, and 'updatePaintNode',
 #  written by hand on 2026-12-22, and 'updatePaintNode', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and 'updatePaintNode', written by hand on 2026-12-24, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -853,6 +854,13 @@ class QQuickPaintedItem(QQuickItem):
     """
     #  QSGNode *QQuickPaintedItem::updatePaintNode(QSGNode *a0,
     #      UpdatePaintNodeData *a1)
+    if data is None and QQuickItem.window(self) is not None:
+      #  Qt hands one over in every frame, and draws by the OpenGL of the
+      #  frame: by hand on 2026-12-24 (the ledger's P261).
+      infoSpec = """Qt calls 'updatePaintNode' while it draws a frame, and
+      hands it an 'UpdatePaintNodeData': outside of one there is nothing to
+      draw by. 'update()' asks for a frame."""
+      raise ValueError(' '.join(infoSpec.split()))
     if oldNode is not None and not oldNode._isNamed('PainterNode'):
       #  Qt reads it as the node it made here before, whatever it is: by hand
       #  on 2026-12-23 (the ledger's P247).

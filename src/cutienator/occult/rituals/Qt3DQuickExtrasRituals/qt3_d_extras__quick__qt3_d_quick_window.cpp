@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DQuickExtras/qt3dquickwindow.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DQuickExtras/qt3dquickwindow.h, Qt 6.12.0. Changes made here are lost,
+//  save what is said here; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
+//  destructor, which lets no window be made while one goes.
+#include <QtCore/qobject.h>
 #include <QtGui/qtguiglobal.h>
 #include <Qt3DQuickExtras/Qt3DQuickExtras>
 #include <Qt3DQuickExtras/qt3dquickwindow.h>
@@ -72,6 +76,16 @@ typedef void (*CuteQt3DExtras_Quick_Qt3DQuickWindowCall30)(const void *, const Q
 class CuteQt3DExtras_Quick_Qt3DQuickWindow : public Qt3DExtras::Quick::Qt3DQuickWindow {
 public:
   using Qt3DExtras::Quick::Qt3DQuickWindow::Qt3DQuickWindow;
+
+  //  By hand on 2026-12-24 (the ledger's P261): a window shown inside of one
+  //  that is not there yet is made as that one is. Qt's destructor takes it
+  //  out of that one, and made it then, for an object half gone.
+  ~CuteQt3DExtras_Quick_Qt3DQuickWindow() override {
+    if (handle() || !isVisible()) return;
+    const QSignalBlocker quiet(this);
+    setVisible(false);
+  }
+
   void *taken[31] = {};
 
   bool take(const char *key, void *call) {

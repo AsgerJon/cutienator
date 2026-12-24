@@ -4,7 +4,9 @@ QtTaskTree::QBarrier binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtTaskTree/qbarriertask.h, Qt 6.12.0. Changes made here are lost.
+#  QtTaskTree/qbarriertask.h, Qt 6.12.0. Changes made here are lost, save
+#  'done', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -12,7 +14,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin, Signal, WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
 from .. import QtTaskTree
@@ -44,9 +46,10 @@ class QBarrier(QObject):
   -----------
 
   Every function of Qt's QtTaskTree::QBarrier that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'setLimit',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'setLimit',
   'limit', 'start', 'advance', 'stopWithResult', 'isRunning', 'current',
-  'result', 'event'. It can be made from Python, in 2 ways; see '__init__'.
+  'result', 'done', 'event'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -350,6 +353,26 @@ class QBarrier(QObject):
         'ritual_ZN10QtTaskTree8QBarrier14stopWithResultENS_10DoneResultE',
         result.value,
     )
+
+  @overload(QtTaskTree.DoneResult)
+  def done(self, success: QtTaskTree.DoneResult) -> None:
+    """
+    Qt's 'void QtTaskTree::QBarrier::done(QtTaskTree::DoneResult success,
+    QPrivateSignal a1)': an eldritch signal, sent as 'advance' was called as
+    often as 'limit' says, or by 'stopWithResult'. C++ lets the class alone
+    emit it, so no ritual does; emitting it from Python goes through Qt's
+    meta-object, see 'Signal.emitThroughMeta'. A program connects to it as to
+    any signal. Written by hand on 2026-12-24: it was left out.
+
+    Qt's own words: https://doc.qt.io/qt-6/qttasktree-qbarrier.html#done
+
+    Parameters
+    ----------
+
+    success : QtTaskTree.DoneResult
+      How it went.
+    """
+    Signal.emitThroughMeta(self, 'done', success)
 
   @overload(QEvent)
   def event(self, event: QEvent) -> bool:

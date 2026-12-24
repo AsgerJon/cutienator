@@ -9,7 +9,8 @@ QOpenGLContext binding of the Qt C++
 #  '_keepArray', written by hand on 2026-12-15, and 'areSharing', written by
 #  hand on 2026-12-16, and 'create', 'functions', '__doc__', written by hand
 #  on 2026-12-22, and 'supportsThreadedOpenGL', written by hand on
-#  2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-22, and 'getProcAddress', written by hand on 2026-12-24, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -446,8 +447,7 @@ class QOpenGLContext(QObject):
     )
 
   @overload(str)
-  @overload(NoneType)
-  def getProcAddress(self, procName: Optional[str]) -> Optional[int]:
+  def getProcAddress(self, procName: str) -> Optional[int]:
     """
     Calls Qt's 'QFunctionPointer QOpenGLContext::getProcAddress(const char
     *procName) const'.
@@ -457,8 +457,8 @@ class QOpenGLContext(QObject):
     Parameters
     ----------
 
-    procName : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    procName : str
+      Passed on as the bytes of the text.
 
     Returns
     -------

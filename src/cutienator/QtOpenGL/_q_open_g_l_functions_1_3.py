@@ -50,8 +50,9 @@ QOpenGLFunctions_1_3 binding of the Qt C++
 #  'glMultiTexCoord3iv', 'glMultiTexCoord3fv', 'glMultiTexCoord3dv',
 #  'glMultiTexCoord2sv', 'glMultiTexCoord2iv', 'glMultiTexCoord2fv',
 #  'glMultiTexCoord2dv', 'glMultiTexCoord1sv', 'glMultiTexCoord1iv',
-#  'glMultiTexCoord1fv', 'glMultiTexCoord1dv', written by hand on 2026-12-18
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'glMultiTexCoord1fv', 'glMultiTexCoord1dv', written by hand on 2026-12-18,
+#  and 'glGetString', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -639,7 +640,7 @@ class QOpenGLFunctions_1_3(QAbstractOpenGLFunctions):
     )
 
   @overload(int)
-  def glGetString(self, name: int) -> Optional[int]:
+  def glGetString(self, name: int) -> Optional[str]:
     """
     Calls Qt's 'const GLubyte *QOpenGLFunctions_1_3::glGetString(GLenum
     name)'.
@@ -656,14 +657,14 @@ class QOpenGLFunctions_1_3(QAbstractOpenGLFunctions):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const GLubyte *', as a number; None when
-      Qt gave back no address.
+    Optional[str]
+      The text of OpenGL, or None where it has none to give.
     """
     #  const GLubyte *QOpenGLFunctions_1_3::glGetString(GLenum name)
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_311glGetStringEj', name,
     )
+    return self._textAt(address)
 
   @overload(int, object)
   def glGetIntegerv(self, pname: int, params: object) -> None:

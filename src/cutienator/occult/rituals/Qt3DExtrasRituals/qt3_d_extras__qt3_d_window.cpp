@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DExtras/qt3dwindow.h, Qt 6.12.0. Changes made here are lost.
+//  Qt3DExtras/qt3dwindow.h, Qt 6.12.0. Changes made here are lost, save
+//  'cuteMayDraw', written by hand on 2026-12-24 (the ledger's P260), and kept
+//  by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
+//  destructor, which lets no window be made while one goes.
+#include <QtCore/qobject.h>
 #include <QtGui/qtguiglobal.h>
 #include <Qt3DExtras/qt3dwindow.h>
 #include <QtCore/qstring.h>
@@ -8,6 +13,19 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+
+//  Qt starts Qt 3D as the window is shown first, whoever shows it, without a
+//  look whether there is anything to draw by, and ended the program where
+//  there is not. Python is asked before, and raises what is missing.
+static bool (*cuteMayDraw)() = nullptr;
+//  And 'cuteBringIntoScene' of cute_drawing.cpp, called as it has started.
+static void (*cuteBring)(void *) = nullptr;
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_3d_window_ask(void *ask, void *bring) {
+  cuteMayDraw = reinterpret_cast<bool (*)()>(ask);
+  cuteBring = reinterpret_cast<void (*)(void *)>(bring);
+}
 
 //  Only a class built on Qt3DExtras::Qt3DWindow may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -72,6 +90,16 @@ typedef void (*CuteQt3DExtras_Qt3DWindowCall30)(const void *, const QMetaMethod 
 class CuteQt3DExtras_Qt3DWindow : public Qt3DExtras::Qt3DWindow {
 public:
   using Qt3DExtras::Qt3DWindow::Qt3DWindow;
+
+  //  By hand on 2026-12-24 (the ledger's P261): a window shown inside of one
+  //  that is not there yet is made as that one is. Qt's destructor takes it
+  //  out of that one, and made it then, for an object half gone.
+  ~CuteQt3DExtras_Qt3DWindow() override {
+    if (handle() || !isVisible()) return;
+    const QSignalBlocker quiet(this);
+    setVisible(false);
+  }
+
   void *taken[31] = {};
 
   bool take(const char *key, void *call) {
@@ -228,7 +256,9 @@ public:
       cuteCall(this, e, &cuteHandled);
       if (cuteHandled) return;
     }
+    if (cuteMayDraw && !cuteMayDraw()) return;
     Qt3DExtras::Qt3DWindow::showEvent(e);
+    if (cuteBring) cuteBring(renderSettings());
   }
 
   //  void Qt3DExtras::Qt3DWindow::resizeEvent(QResizeEvent *a0)
@@ -793,8 +823,10 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN10Qt3DExtras10Qt3DWindow9showEventEP10QShowEvent(
     Qt3DExtras::Qt3DWindow *self,
     QShowEvent *e) {
+  if (cuteMayDraw && !cuteMayDraw()) return;
   static_cast<OwnQt3DExtras_Qt3DWindow *>(self)->OwnQt3DExtras_Qt3DWindow::showEvent(
       e);
+  if (cuteBring) cuteBring(self->renderSettings());
 }
 
 //  void Qt3DExtras::Qt3DWindow::resizeEvent(QResizeEvent *a0)

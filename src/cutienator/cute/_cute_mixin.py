@@ -32,6 +32,7 @@ from ._cute_join import CuteJoin
 from ._cute_num import CuteNum
 from ._cute_space import CuteSpace
 from ._event_classes import EventClasses
+from ._plain_value import PlainValue
 from ._posted_events import PostedEvents
 from ._put_on_object import PutOnObject
 from ._signal import Signal
@@ -582,6 +583,11 @@ class CuteMixin(BaseObject):
       with the buffer protocol, as bytes, a bytearray or an
       array.array. Most functions take an address, as an int, as well."""
       raise TypeError(' '.join((infoSpec % type(memory).__name__).split()))
+    if BytesLike._isOf(type(memory), ('QByteArray',)):
+      #  What 'read' gives (2026-12-24, the ledger's P257).
+      if writable:
+        return CuteMixin._memoryIn(memory)
+      memory = bytes(memory)
     try:
       view = memoryview(memory)
     except TypeError:
@@ -606,6 +612,19 @@ class CuteMixin(BaseObject):
       return ctypes.addressof(made), made
     made = (ctypes.c_char * view.nbytes).from_buffer(view)
     return ctypes.addressof(made), made
+
+  @staticmethod
+  def _memoryIn(array: Any) -> Tuple[int, Any]:
+    """
+    Gives the memory of a QByteArray that Qt writes into, as '_memoryOf'
+    does: the bytes themselves, as C++ is handed 'array.data()'. What is
+    given holds the QByteArray. Written by hand on 2026-12-24 (the ledger's
+    P257).
+    """
+    address = array.uglySide.call('ritual_ZN10QByteArray4dataEv')
+    made = (ctypes.c_char * array.size()).from_address(address)
+    made.held = array
+    return address, made
 
   @staticmethod
   def _isOneText(memory: Any) -> bool:
@@ -2552,12 +2571,10 @@ class CuteMixin(BaseObject):
           ctypes.c_void_p, given, "'%s' gave the address" % name)
       return given
     if how == 'number':
-      if type(given).__module__ == 'numpy' and (
-          getattr(given, 'shape', None) == ()):
-        #  One number of numpy, as 'left.data() < right.data()' gives for the
-        #  numbers of an array: its 'bool' and 'int' are none of Python's
-        #  (2026-12-23, the ledger's P233).
-        given = given.item()
+      #  One number of numpy, as 'left.data() < right.data()' gives for the
+      #  numbers of an array: its 'bool' and 'int' are none of Python's
+      #  (2026-12-23, the ledger's P233).
+      given = PlainValue.ofNumber(given)
       if word == 'bool':
         wanted = bool
       elif word in ('float', 'double'):

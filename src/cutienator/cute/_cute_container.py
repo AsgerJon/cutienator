@@ -280,7 +280,10 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
     if crossing not in ('value', 'number', 'text') or isinstance(
         value, wanted) or getattr(_TRYING, 'asItIs', False):
       return value
-    from . import CuteSpace
+    from . import CuteSpace, PlainValue
+    value = PlainValue.ofNumber(value)
+    if isinstance(value, wanted):
+      return value
     #  An object Qt has no QVariant of is refused here: Qt reads the items of
     #  most lists and maps itself. 'QVariant(thing)' says that it is meant.
     fitting = CuteSpace._fitImplicit(wanted, value, asCarried=False)

@@ -7,7 +7,8 @@ QQuickFramebufferObject binding of the Qt C++
 #  QtQuick/qquickframebufferobject.h, Qt 6.12.0. Changes made here are lost,
 #  save '__doc__', '__take_ritual__', '__init__', written by hand on
 #  2026-12-12, and 'updatePaintNode', written by hand on 2026-12-22, and
-#  'updatePaintNode', written by hand on 2026-12-23, and kept by hand; see
+#  'updatePaintNode', written by hand on 2026-12-23, and 'updatePaintNode',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -802,6 +803,13 @@ class QQuickFramebufferObject(QQuickItem):
     """
     #  QSGNode *QQuickFramebufferObject::updatePaintNode(QSGNode *a0,
     #      UpdatePaintNodeData *a1)
+    if a1 is None and QQuickItem.window(self) is not None:
+      #  Qt hands one over in every frame, and draws by the OpenGL of the
+      #  frame: by hand on 2026-12-24 (the ledger's P261).
+      infoSpec = """Qt calls 'updatePaintNode' while it draws a frame, and
+      hands it an 'UpdatePaintNodeData': outside of one there is nothing to
+      draw by. 'update()' asks for a frame."""
+      raise ValueError(' '.join(infoSpec.split()))
     if node is not None and not node._isNamed('QSGFramebufferObjectNode'):
       #  Qt reads it as the node it made here before, whatever it is: by hand
       #  on 2026-12-23 (the ledger's P247).

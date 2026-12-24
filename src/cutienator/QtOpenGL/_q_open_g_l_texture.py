@@ -9,7 +9,8 @@ QOpenGLTexture binding of the Qt C++
 #  2026-12-06, and 'setData', 'setCompressedData', '_cuteDataFits', written
 #  by hand on 2026-12-18, and '__ugly_class__', '__doc__', written by hand on
 #  2026-12-22, and 'swizzleMask', written by hand on 2026-12-23, and
-#  'setSwizzleMask', written by hand on 2026-12-23, and kept by hand; see
+#  'setSwizzleMask', written by hand on 2026-12-23, and 'generateMipMaps',
+#  '_needLevel', written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -3296,9 +3297,34 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopengltexture.html#generateMipMaps
+
+    Raises
+    ------
+
+    ValueError
+      The base level is one the texture has not; see '_needLevel'.
     """
+    self._needLevel(QOpenGLTexture.mipBaseLevel(self))
     #  void QOpenGLTexture::generateMipMaps()
     self.uglySide.call('ritual_ZN14QOpenGLTexture15generateMipMapsEv')
+
+  def _needLevel(self, level: int) -> None:
+    """
+    Looks whether the texture has room for a mip map of a level, 0 being that
+    of its full size: a driver of OpenGL ends the program over one far beyond
+    the last. Written by hand on 2026-12-24 (the ledger's P260).
+
+    Raises
+    ------
+
+    ValueError
+      It has not.
+    """
+    count = QOpenGLTexture.maximumMipLevels(self)
+    if not 0 <= level < max(count, 1):
+      infoSpec = """A texture of this size has %d mip levels, counted from 0,
+      and mip maps were asked for from level %d on."""
+      raise ValueError(' '.join((infoSpec % (count, level)).split()))
 
   @overload(int)
   @overload(int, bool)
@@ -3322,7 +3348,14 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
     resetBaseLevel : bool
       Passed on as it is. May be left out, as in Qt: it is then True.
+
+    Raises
+    ------
+
+    ValueError
+      The texture has no such level; see '_needLevel'.
     """
+    self._needLevel(baseLevel)
     #  void QOpenGLTexture::generateMipMaps(int baseLevel, bool
     #      resetBaseLevel)
     self.uglySide.call(

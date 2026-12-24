@@ -1,0 +1,9 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: whether a graph of QtDataVisualization",
+    "can be made with a format. See cute_graph_format.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_graph_can_draw": ["bool", "address"]
+  }
+}

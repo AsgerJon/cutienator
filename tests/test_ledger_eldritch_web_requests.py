@@ -798,10 +798,20 @@ class TestLedgerEldritchWebRequests(BaseTest):
 
   def test_local_files(self) -> None:
     """One setting says what another is that was never set."""
+    from cutienator.QtWebEngineCore import (
+        QWebEngineProfile, QWebEngineSettings)
+    word = QWebEngineSettings.WebAttribute
     settings = self.view.settings()
     self.assertTrue(settings.localContentCanAccessFileUrls())
     settings.setLocalContentCanAccessRemoteUrls(True)
-    self.assertFalse(settings.localContentCanAccessFileUrls())
+    #  What Qt says of the other is not the same in every build of it: it is
+    #  what it says of the settings of a profile.
+    profile = QWebEngineProfile()
+    profile.settings().setAttribute(
+        word.LocalContentCanAccessRemoteUrls, True)
+    self.assertEqual(
+        settings.localContentCanAccessFileUrls(), profile.settings(
+        ).testAttribute(word.LocalContentCanAccessFileUrls))
     settings.setLocalContentCanAccessFileUrls(True)
     self.assertTrue(settings.localContentCanAccessRemoteUrls())
     self.assertTrue(settings.localContentCanAccessFileUrls())

@@ -7,7 +7,9 @@ Qt3DCore::QAspectEngine binding of the Qt C++
 #  Qt3DCore/qaspectengine.h, Qt 6.12.0. Changes made here are lost, save
 #  '__doc__', 'rootEntity', written by hand on 2026-12-22, and
 #  'setRootEntity', '_letRootsGo', written by hand on 2026-12-22, and
-#  '_shareAlone', written by hand on 2026-12-22, and kept by hand; see
+#  '_shareAlone', written by hand on 2026-12-22, and 'unregisterAspect',
+#  '_beforeLosing', written by hand on 2026-12-24, and 'processFrame',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -401,7 +403,19 @@ class QAspectEngine(QObject):
 
     TypeError
       Another engine or a parent has the entity.
+
+    RuntimeError
+      The engine draws, and cannot: see 'QRenderAspect._beforeScene'. Or a
+      QRenderAspect was taken out of it before; see 'unregisterAspect'.
     """
+    if root is not None:
+      mode = QAspectEngine.runMode(self)
+      self._lookAtScene(root, mode == QAspectEngine.RunMode.Automatic)
+      if self.__lost_drawing__:
+        infoSpec = """A QRenderAspect was taken out of this engine, which Qt
+        cannot give a scene any more: it goes on using what went with the
+        aspect. Make another QAspectEngine."""
+        raise RuntimeError(' '.join(infoSpec.split()))
     tag = 'Qt3DCore_QAspectEngine__qsp_Qt3DCore_QEntity'
     alone = root is not None and not self.uglySide.isOurs()
     if alone and QAspectEngine.rootEntity(self) is root:
@@ -591,7 +605,15 @@ class QAspectEngine(QObject):
     aspect : Optional[Qt3DCore.QAbstractAspect]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is a QRenderAspect, and the engine has a scene; see
+      '_beforeLosing'.
     """
+    self._beforeLosing(aspect)
     #  void Qt3DCore::QAspectEngine::unregisterAspect(QAbstractAspect
     #      *aspect)
     self.uglySide.call(
@@ -614,12 +636,56 @@ class QAspectEngine(QObject):
 
     name : str
       Passed on as it is: a QString is made of it for the call.
+
+    Raises
+    ------
+
+    RuntimeError
+      It is the name of a QRenderAspect, and the engine has a scene; see
+      '_beforeLosing'.
     """
+    self._beforeLosing(QAspectEngine.aspect(self, name))
     #  void Qt3DCore::QAspectEngine::unregisterAspect(const QString &name)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore13QAspectEngine16unregisterAspectERK7QString',
         name,
     )
+
+  def _lookAtScene(self, root: Qt3DCore.QEntity, inFrames: bool) -> None:
+    """Has each aspect that draws look whether it can draw a scene; see
+    'QRenderAspect._beforeScene'. Written by hand on 2026-12-24 (the ledger's
+    P260)."""
+    for aspect in QAspectEngine.aspects(self):
+      look = getattr(type(aspect), '_beforeScene', None)
+      if look is not None:
+        look(aspect, root, inFrames)
+
+  #  Whether a QRenderAspect was taken out of the engine.
+  __lost_drawing__ = False  # type: bool
+
+  def _beforeLosing(
+      self, aspect: Optional[Qt3DCore.QAbstractAspect]) -> None:
+    """
+    Looks whether an aspect can be taken out. The renderer goes with a
+    QRenderAspect, and Qt goes on asking it for the next frame, which ended
+    the program: at once where a scene is there, and with the next scene
+    where not. Written by hand on 2026-12-24 (the ledger's P260).
+
+    Raises
+    ------
+
+    RuntimeError
+      The aspect draws, and the engine has a scene.
+    """
+    if not hasattr(type(aspect), '_beforeScene') or not any(
+        one is aspect for one in QAspectEngine.aspects(self)):
+      return
+    if QAspectEngine.rootEntity(self) is not None:
+      infoSpec = """Qt goes on drawing the scene of this engine and would
+      end the program with the next frame: take the scene out first, by
+      'setRootEntity(None)', and then the QRenderAspect."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    self.__lost_drawing__ = True
 
   @overload(str)
   def executeCommand(self, command: str) -> QVariant:
@@ -657,6 +723,19 @@ class QAspectEngine(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qaspectengine.html#processFrame
+
+    Raises
+    ------
+
+    RuntimeError
+      The engine has no scene, whose frame Qt works on without a look; or it
+      draws, and cannot; see 'QRenderAspect._beforeScene'.
     """
+    root = QAspectEngine.rootEntity(self)
+    if root is None:
+      infoSpec = """There is no frame to process: the engine has no scene.
+      Give it one by 'setRootEntity' first."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    self._lookAtScene(root, True)
     #  void Qt3DCore::QAspectEngine::processFrame()
     self.uglySide.call('ritual_ZN8Qt3DCore13QAspectEngine12processFrameEv')

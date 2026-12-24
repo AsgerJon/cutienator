@@ -38,7 +38,8 @@ QOpenGLFunctions_1_1 binding of the Qt C++
 #  'glColor4bv', 'glColor3usv', 'glColor3uiv', 'glColor3ubv', 'glColor3sv',
 #  'glColor3iv', 'glColor3fv', 'glColor3dv', 'glColor3bv', 'glBitmap',
 #  'glPrioritizeTextures', 'glAreTexturesResident', written by hand on
-#  2026-12-18 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and 'glGetString', written by hand on 2026-12-24, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -595,7 +596,7 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     )
 
   @overload(int)
-  def glGetString(self, name: int) -> Optional[int]:
+  def glGetString(self, name: int) -> Optional[str]:
     """
     Calls Qt's 'const GLubyte *QOpenGLFunctions_1_1::glGetString(GLenum
     name)'.
@@ -612,14 +613,14 @@ class QOpenGLFunctions_1_1(QAbstractOpenGLFunctions):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const GLubyte *', as a number; None when
-      Qt gave back no address.
+    Optional[str]
+      The text of OpenGL, or None where it has none to give.
     """
     #  const GLubyte *QOpenGLFunctions_1_1::glGetString(GLenum name)
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_ZN20QOpenGLFunctions_1_111glGetStringEj', name,
     )
+    return self._textAt(address)
 
   @overload(int, object)
   def glGetIntegerv(self, pname: int, params: object) -> None:

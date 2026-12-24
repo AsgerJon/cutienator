@@ -18,6 +18,9 @@
 //  no longer overrides surfaceHandle, which the class overrides privately
 //  and which gives a type of Qt's platform plugins (QPlatformSurface); its
 //  key and typedef went with it, and its slot stays, unused.
+//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
+//  destructor, which lets no window be made while one goes.
+#include <QtCore/qobject.h>
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(vulkan)
 #if (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
@@ -114,6 +117,16 @@ typedef void (*CuteQVulkanWindowCall32)(const void *, const QMetaMethod *, int *
 class CuteQVulkanWindow : public QVulkanWindow {
 public:
   using QVulkanWindow::QVulkanWindow;
+
+  //  By hand on 2026-12-24 (the ledger's P261): a window shown inside of one
+  //  that is not there yet is made as that one is. Qt's destructor takes it
+  //  out of that one, and made it then, for an object half gone.
+  ~CuteQVulkanWindow() override {
+    if (handle() || !isVisible()) return;
+    const QSignalBlocker quiet(this);
+    setVisible(false);
+  }
+
   void *taken[33] = {};
 
   bool take(const char *key, void *call) {

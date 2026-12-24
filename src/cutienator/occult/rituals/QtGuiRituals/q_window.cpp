@@ -14,6 +14,9 @@
 //  QWindow in its public API.
 //  Edited by hand on 2026-12-15: ritual_cute_window_handle added at the end,
 //  for QWindow.handle, which gives a QPlatformWindow, an eldritch class.
+//  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
+//  destructor, which lets no window be made while one goes.
+#include <QtCore/qobject.h>
 #include <QtGui/qwindow.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qsurfaceformat.h>
@@ -109,6 +112,16 @@ typedef void (*CuteQWindowCall31)(const void *, const QMetaMethod *, int *);
 class CuteQWindow : public QWindow {
 public:
   using QWindow::QWindow;
+
+  //  By hand on 2026-12-24 (the ledger's P261): a window shown inside of one
+  //  that is not there yet is made as that one is. Qt's destructor takes it
+  //  out of that one, and made it then, for an object half gone.
+  ~CuteQWindow() override {
+    if (handle() || !isVisible()) return;
+    const QSignalBlocker quiet(this);
+    setVisible(false);
+  }
+
   void *taken[32] = {};
 
   bool take(const char *key, void *call) {

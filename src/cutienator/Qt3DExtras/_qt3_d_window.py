@@ -4,9 +4,12 @@ Qt3DExtras::Qt3DWindow binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DExtras/qt3dwindow.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DExtras/qt3dwindow.h, Qt 6.12.0. Changes made here are lost, save
+#  'activeFrameGraph', '__init__', '_mayDraw', '_askToDraw', written by hand
+#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -19,7 +22,7 @@ from .. import Qt3DRender
 from .. import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QEvent, QMetaObject
   from ..QtGui import QResizeEvent, QScreen, QShowEvent
@@ -208,7 +211,7 @@ class Qt3DWindow(QWindow):
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DExtras10Qt3DWindow16activeFrameGraphEv',
     )
-    return Qt3DRender.QFrameGraphNode._cuteAt(address)
+    return Qt3DRender.QRenderSettings._frameGraphAt(address)
 
   def defaultFrameGraph(self) -> Optional[Qt3DExtras.QForwardRenderer]:
     """
@@ -377,6 +380,40 @@ class Qt3DWindow(QWindow):
         'ritual_ZN10Qt3DExtras10Qt3DWindowC1EP7QScreenN10Qt3DRender3APIE',
         self._addressOf(screen), api.value,
     ))
+    self._askToDraw()
+    settings = self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras10Qt3DWindow14renderSettingsEv')
+    Rituals.callFrom(
+        'Qt3DRender', 'ritual_cute_frame_graph_always', settings,
+        self._addressAs('QWindow'))
+
+  #  What C++ calls before a window starts Qt 3D, handed over once.
+  __may_draw__ = None  # type: Any
+
+  @staticmethod
+  def _mayDraw() -> bool:
+    """Says to C++ whether Qt 3D has what it draws by, OpenGL and the
+    formats of the textures, and has the error raised where it has not.
+    Written by hand on 2026-12-24 (the ledger's P260)."""
+    try:
+      Qt3DRender.QRenderAspect._needDrawing()
+      Qt3DRender.QAbstractTexture._lookAtFormats()
+    except (RuntimeError, ValueError) as error:
+      Rituals.keepException(error)
+      return False
+    return True
+
+  @classmethod
+  def _askToDraw(cls) -> None:
+    """Hands '_mayDraw' to C++, which asks it as a window is shown, whoever
+    shows it."""
+    if Qt3DWindow.__may_draw__ is None:
+      function = ctypes.CFUNCTYPE(ctypes.c_bool)(Qt3DWindow._mayDraw)
+      type.__setattr__(Qt3DWindow, '__may_draw__', function)
+      Rituals.callFrom(
+          'Qt3DExtras', 'ritual_cute_3d_window_ask',
+          ctypes.cast(function, ctypes.c_void_p).value,
+          Rituals.callFrom('Qt3DRender', 'ritual_cute_frame_graph_bringer'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

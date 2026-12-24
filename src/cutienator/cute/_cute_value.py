@@ -284,6 +284,21 @@ class CuteValue:
     return variant
 
   @staticmethod
+  def fromScript(variant: Any) -> Any:
+    """
+    Gives what a QVariant holding a QJSValue is to Python: a list for an
+    array of JavaScript and a dict for an object of it, each a copy, as a
+    slot is handed one; and the QJSValue itself for a function, which 'call'
+    calls, an error or a regular expression. Written by hand on 2026-12-24
+    (the ledger's P259): a property of 'object' was given the closed
+    QVariant.
+    """
+    value = variant.value()
+    if value.isCallable() or value.isError() or value.isRegExp():
+      return value
+    return CuteValue.fromVariant(value.toVariant())
+
+  @staticmethod
   def _itemOf(variant: Any) -> Any:
     """Gives what an item of a list or a map of QVariant holds, None where it
     holds nothing; see 'fromVariant'."""

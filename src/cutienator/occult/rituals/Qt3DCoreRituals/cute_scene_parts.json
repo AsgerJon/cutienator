@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: parts of a scene of Qt 3D that Qt reads",
+    "without a look. See cute_scene_parts.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_skeleton_always": ["nothing", "address"],
+    "ritual_cute_armature_always": ["nothing", "address"],
+    "ritual_cute_node_was_read": ["bool", "address"],
+    "ritual_cute_joint_told": ["address", "address"],
+    "ritual_cute_skeleton_told": ["address", "address"]
+  }
+}

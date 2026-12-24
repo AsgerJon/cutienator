@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 from worktoy.waitaminute import TypeException
 
 from ..cute import BytesLike, CuteContainer, CuteMixin, CuteNumber
-from ..cute import CuteSpace, MetaCute, ShortNameMeta
+from ..cute import CuteSpace, MetaCute, PlainValue, ShortNameMeta
 from ..occult import EndMark, IndexUgly, Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -466,6 +466,8 @@ class QList(CuteContainer):
     '__cast_as__' and '__convert_as__'."""
     if cls.__element_name__ is None:
       return NotImplemented
+    if not asItIs:
+      value = PlainValue.ofList(value)
     if not isinstance(value, (list, tuple)):
       return NotImplemented
     try:

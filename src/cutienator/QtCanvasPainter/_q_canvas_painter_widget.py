@@ -301,7 +301,20 @@ class QCanvasPainterWidget(QRhiWidget):
 
     enable : bool
       Passed on as it is.
+
+    Raises
+    ------
+
+    RuntimeError
+      The widget has its painter already: Qt removed the one all widgets
+      share with it then, and once more with the window. By hand on
+      2026-12-24 (the ledger's P261).
     """
+    if QCanvasPainterWidget.rhi(self) is not None and enable != (
+        QCanvasPainterWidget.hasSharedPainter(self)):
+      infoSpec = """The widget has its painter already, as it was drawn:
+      'setSharedPainter' is for before it is shown first."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     #  void QCanvasPainterWidget::setSharedPainter(bool enable)
     self.uglySide.call(
         'ritual_ZN20QCanvasPainterWidget16setSharedPainterEb', enable,

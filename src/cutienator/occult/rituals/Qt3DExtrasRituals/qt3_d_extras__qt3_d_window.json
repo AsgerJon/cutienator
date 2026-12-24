@@ -55,6 +55,7 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_Qt3DExtras_Qt3DWindow": ["address"],
+    "ritual_cute_3d_window_ask": ["nothing", "address", "address"],
     "ritual_own_ZN10Qt3DExtras10Qt3DWindow9showEventEP10QShowEvent": [
       "nothing", "address", "address"
     ],

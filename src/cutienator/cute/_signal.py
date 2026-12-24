@@ -21,6 +21,7 @@ from worktoy.waitaminute import MissingVariable, TypeException
 
 from ..occult import EndMark, IndexUgly, Rituals, Ugly, ViewUgly
 from ._bytes_like import BytesLike
+from ._plain_value import PlainValue
 from ._property import Property
 from ._slot import Slot
 from ._cute_value import CuteValue
@@ -1887,9 +1888,10 @@ class Signal(Object):
     QTime has no QTime yet, and the form of 'timeChanged' holds the
     placeholder of its 'WAIT'. For that, the type the meta-type says
     is given, which asks the part for the class and so makes it; see
-    '_findPythonType'. Where the meta-type names no class Python has,
-    as in a form of another method of the same name, the placeholder
-    stays.
+    '_findPythonType'. Where the meta-type names no class Python has, the
+    parts are asked for the name the form has: C++ calls a 'QMatrix3x3' a
+    'QGenericMatrix<3,3,float>' (2026-12-24, the ledger's P256). The
+    placeholder stays where none has it.
 
     Parameters
     ----------
@@ -1914,7 +1916,9 @@ class Signal(Object):
     try:
       return Signal._findPythonType(typeId)
     except TypeError:
-      return each
+      from ._cute_space import CuteSpace
+      CuteSpace._bringLateClass(MetaCute.findPlaceholderName(each))
+      return MetaCute.findLateClass(each)
 
   def _findNumber(self, method: Any, sender: Any) -> Optional[int]:
     """Gives the number of the form of a signal of a program a method of
@@ -2160,8 +2164,14 @@ class Signal(Object):
         address = Rituals.callFrom(
             'QtCore', 'ritual_cute_slot_copy', args, i, typeId)
         value = cuteClass._cuteOwning(address)
-        if name == 'QVariant' and not value.isValid():
-          return None
+        if name == 'QVariant':
+          inner = value.typeId()
+          if not inner:
+            return None
+          if inner >= USER_TYPE and value.typeName() == 'QJSValue':
+            #  A list or an object JavaScript made, as QML writes one into a
+            #  property (2026-12-24, the ledger's P259).
+            return CuteValue.fromScript(value)
         return toPython(value)
 
       return readKind
@@ -2589,6 +2599,7 @@ class Signal(Object):
     sender = self._getTiedObject()
     if self.isDeclaredByQt():
       if self.__chosen_form__ is not None:
+        args = (*(PlainValue.ofNumber(arg) for arg in args),)
         self._checkChosenArguments(sender, args)
       emitting = self.__emit_function__.__get__(sender, type(sender))
       emitting(*args)
@@ -2640,8 +2651,10 @@ class Signal(Object):
       allowed = {method.methodIndex() for method in self._findFormMethods(
           self.__chosen_form__, self._findMethods(sender), sender)}
     number, form = None, ()
-    #  As they are, and then with Python's bytes for a QByteArray.
-    for fitting in (lambda given, arg: arg, BytesLike.fit):
+    #  As they are, then with Python's bytes for a QByteArray, and then with
+    #  the plain value of a number of numpy or of an array.
+    for fitting in (
+        lambda given, arg: arg, BytesLike.fit, Signal._fitPlainly):
       for number, form in enumerate(forms):
         if len(form) != len(args):
           continue
@@ -2773,6 +2786,15 @@ class Signal(Object):
             and issubclass(given, (CuteNum, CuteFlags))):
       return False
     return arg in {member.value for member in given}
+
+  @staticmethod
+  def _fitPlainly(given: Any, arg: Any) -> Any:
+    """Gives the plain value an argument of 'emit' stands for, a list where
+    a form of the signal names a list; see 'PlainValue'."""
+    plain = PlainValue.ofNumber(arg)
+    if plain is arg and CuteValue.baseOf(given) is list:
+      return PlainValue.ofList(arg)
+    return plain
 
   @staticmethod
   def _fitsArgument(arg: Any, given: Any) -> bool:

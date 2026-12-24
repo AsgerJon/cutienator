@@ -46,7 +46,8 @@ QOpenGLFunctions_3_3_Core binding of the Qt C++
 #  'glGetSamplerParameteriv', 'glSamplerParameterIuiv',
 #  'glSamplerParameterIiv', 'glSamplerParameterfv', 'glSamplerParameteriv',
 #  'glDeleteSamplers', 'glGenSamplers', 'glGetFragDataIndex',
-#  'glBindFragDataLocationIndexed', written by hand on 2026-12-18 and kept by
+#  'glBindFragDataLocationIndexed', written by hand on 2026-12-18, and
+#  'glGetString', 'glGetStringi', written by hand on 2026-12-24, and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -626,7 +627,7 @@ class QOpenGLFunctions_3_3_Core(QAbstractOpenGLFunctions):
     )
 
   @overload(int)
-  def glGetString(self, name: int) -> Optional[int]:
+  def glGetString(self, name: int) -> Optional[str]:
     """
     Calls Qt's 'const GLubyte *QOpenGLFunctions_3_3_Core::glGetString(GLenum
     name)'.
@@ -643,14 +644,14 @@ class QOpenGLFunctions_3_3_Core(QAbstractOpenGLFunctions):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const GLubyte *', as a number; None when
-      Qt gave back no address.
+    Optional[str]
+      The text of OpenGL, or None where it has none to give.
     """
     #  const GLubyte *QOpenGLFunctions_3_3_Core::glGetString(GLenum name)
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_3_3_Core11glGetStringEj', name,
     )
+    return self._textAt(address)
 
   @overload(int, object)
   def glGetIntegerv(self, pname: int, params: object) -> None:
@@ -7449,7 +7450,7 @@ class QOpenGLFunctions_3_3_Core(QAbstractOpenGLFunctions):
     )
 
   @overload(int, int)
-  def glGetStringi(self, name: int, index: int) -> Optional[int]:
+  def glGetStringi(self, name: int, index: int) -> Optional[str]:
     """
     Calls Qt's 'const GLubyte *QOpenGLFunctions_3_3_Core::glGetStringi(GLenum
     name, GLuint index)'.
@@ -7469,15 +7470,15 @@ class QOpenGLFunctions_3_3_Core(QAbstractOpenGLFunctions):
     Returns
     -------
 
-    Optional[int]
-      The address Qt gave back, a 'const GLubyte *', as a number; None when
-      Qt gave back no address.
+    Optional[str]
+      The text of OpenGL, or None where it has none to give.
     """
     #  const GLubyte *QOpenGLFunctions_3_3_Core::glGetStringi(GLenum name,
     #      GLuint index)
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_ZN25QOpenGLFunctions_3_3_Core12glGetStringiEjj', name, index,
     )
+    return self._textAt(address)
 
   @overload(int, int, float, int)
   def glClearBufferfi(

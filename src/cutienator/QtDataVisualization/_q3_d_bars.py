@@ -6,7 +6,8 @@ Q3DBars binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDataVisualization/q3dbars.h, Qt 6.12.0. Changes made here are lost, save
 #  'insertSeries', written by hand on 2026-12-23, and '__checked_reads__',
-#  '__checked_writes__', written by hand on 2026-12-23, and kept by hand; see
+#  '__checked_writes__', written by hand on 2026-12-23, and '__init__',
+#  written by hand on 2026-12-24, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -15,7 +16,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
-from ..occult import Rituals
+from ..occult import GraphUgly, Rituals
 from ..QtCore import QList
 from ..QtGui import QWindow
 from . import QAbstract3DGraph
@@ -632,6 +633,7 @@ class Q3DBars(QAbstract3DGraph):
       object. May be left out, as in Qt: it is then None.
     """
     #  Q3DBars::Q3DBars(const QSurfaceFormat *format, QWindow *parent)
+    GraphUgly.lookAtFormat(format)
     self._noteCreation(Q3DBars, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN7Q3DBarsC1EPK14QSurfaceFormatP7QWindow',

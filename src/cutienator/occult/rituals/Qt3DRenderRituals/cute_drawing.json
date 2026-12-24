@@ -1,0 +1,14 @@
+{
+  "about": [
+    "Written by hand on 2026-12-24: what Qt 3D needs to draw and does not",
+    "look for, OpenGL and a frame graph. See cute_drawing.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_3d_has_opengl": ["bool"],
+    "ritual_cute_3d_can_draw": ["bool"],
+    "ritual_cute_3d_format_fits": ["bool", "int", "bool"],
+    "ritual_cute_frame_graph_always": ["nothing", "address", "address"],
+    "ritual_cute_frame_graph_bringer": ["address"],
+    "ritual_cute_frame_graph_told": ["address", "address"]
+  }
+}

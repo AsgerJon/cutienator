@@ -454,6 +454,21 @@ class TestReady(unittest.TestCase):
     context.setFormat(wanted)
     return context if context.create() else None
 
+  def _whole(self) -> Any:
+    """The functions of the version of the current context; those of 4.5
+    where it is a later one, of which Qt has no class and gives none."""
+    factory = QtOpenGL.QOpenGLVersionFunctionsFactory
+    found = factory.get()
+    held = self.context.format()
+    if (held.majorVersion(), held.minorVersion()) <= (4, 5):
+      return found
+    self.assertIsNone(found)
+    profile = QtOpenGL.QOpenGLVersionProfile()
+    profile.setVersion(4, 5)
+    profile.setProfile(
+        QtGui.QSurfaceFormat.OpenGLContextProfile.CoreProfile)
+    return factory.get(profile)
+
   def _another(self) -> Any:
     """A further context that shares nothing, current from here on."""
     context = self._context(self.context.format())
@@ -529,7 +544,7 @@ class TestReady(unittest.TestCase):
     given.glGetIntegerv(0x0D33, sizes)
     self.assertGreater(sizes[0], 0)
     self.assertIs(factory.get(profile, self.context), given)
-    whole = factory.get()
+    whole = self._whole()
     self.assertIsInstance(whole, QtOpenGL.QAbstractOpenGLFunctions)
     self.assertIsNot(type(whole), QtOpenGL.QAbstractOpenGLFunctions)
     whole.glFlush()
@@ -556,7 +571,7 @@ class TestReady(unittest.TestCase):
     own.initializeOpenGLFunctions()
     version = QtOpenGL.QOpenGLFunctions_3_3_Core()
     self.assertTrue(version.initializeOpenGLFunctions())
-    given = QtOpenGL.QOpenGLVersionFunctionsFactory.get()
+    given = self._whole()
     first, extra = context.functions(), context.extraFunctions()
     for functions in (own, version, given, first, extra):
       functions.glFlush()

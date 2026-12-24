@@ -4,7 +4,10 @@ Qt3DCore::QSkeleton binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DCore/qskeleton.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DCore/qskeleton.h, Qt 6.12.0. Changes made here are lost, save
+#  'rootJoint', '__init__', written by hand on 2026-12-24, and
+#  'setRootJoint', written by hand on 2026-12-24, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -189,6 +192,9 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
     """
     #  Qt3DCore::QJoint *Qt3DCore::QSkeleton::rootJoint() const
     address = self.uglySide.call('ritual_ZNK8Qt3DCore9QSkeleton9rootJointEv')
+    #  A skeleton with none holds one nothing hangs on; see
+    #  'cute_scene_parts.cpp'.
+    address = Rituals.callFrom('Qt3DCore', 'ritual_cute_joint_told', address)
     return Qt3DCore.QJoint._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,7 +217,23 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
     rootJoint : Optional[Qt3DCore.QJoint]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    RuntimeError
+      The skeleton is in a scene that was drawn. Qt reads its root joint as
+      it comes there, once: another one belongs to no skeleton for it, which
+      ends the program where there is a QArmature. By hand on 2026-12-24 (the
+      ledger's P260).
     """
+    if rootJoint is not None and self.uglySide.call(
+        'ritual_cute_node_was_read') and (
+            QSkeleton.rootJoint(self) is not rootJoint):
+      infoSpec = """Qt reads the root joint of a QSkeleton once, as the
+      skeleton comes into a scene, and this one is in a scene that was drawn:
+      make another QSkeleton, and give it the joint first."""
+      raise RuntimeError(' '.join(infoSpec.split()))
     #  void Qt3DCore::QSkeleton::setRootJoint(Qt3DCore::QJoint *rootJoint)
     self.uglySide.call(
         'ritual_ZN8Qt3DCore9QSkeleton12setRootJointEPNS_6QJointE',
@@ -252,6 +274,7 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
         'Qt3DCore', 'ritual_ZN8Qt3DCore9QSkeletonC1EPNS_5QNodeE',
         self._addressOf(parent),
     ))
+    self.uglySide.call('ritual_cute_skeleton_always')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

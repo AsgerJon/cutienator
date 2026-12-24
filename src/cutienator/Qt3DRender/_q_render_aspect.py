@@ -4,7 +4,9 @@ Qt3DRender::QRenderAspect binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DRender/qrenderaspect.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DRender/qrenderaspect.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', '_needDrawing', '_beforeScene', written by hand on 2026-12-24,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,9 +18,10 @@ from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 from .. import Qt3DCore
+from .. import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QMetaObject
 
@@ -275,6 +278,71 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
         'ect',
         submissionType.value, self._addressOf(parent),
     ))
+    self.__drawn_by_hand__ = submissionType is type(submissionType).Manual
+
+  #  Whether the program is to have each frame drawn itself.
+  __drawn_by_hand__ = False  # type: bool
+
+  @staticmethod
+  def _needDrawing() -> None:
+    """
+    Looks whether Qt 3D has anything to draw by, before it starts: Qt does
+    not, and ended the program. Written by hand on 2026-12-24 (the ledger's
+    P260).
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no OpenGL.
+    """
+    if Rituals.callFrom('Qt3DRender', 'ritual_cute_3d_can_draw'):
+      return
+    infoSpec = """Qt 3D found no OpenGL to draw by, as on a machine reached
+    from afar, and would end the program here. 'QOpenGLContext().create()'
+    says whether there is any."""
+    raise RuntimeError(' '.join(infoSpec.split()))
+
+  def _beforeScene(self, root: Any, inFrames: bool) -> None:
+    """
+    Looks whether an engine with this aspect can be given a scene, or work on
+    a frame of it. Written by hand on 2026-12-24 (the ledger's P260).
+
+    Parameters
+    ----------
+
+    root : Any
+      The QEntity at the root of the scene.
+
+    inFrames : bool
+      Whether the engine works on frames of it from now on.
+
+    Raises
+    ------
+
+    RuntimeError
+      The renderer cannot do without OpenGL, and there is none; see
+      '_needDrawing'. Or the scene has no QRenderSettings beside, and Qt
+      waits in the second frame, for ever. Or the aspect was made with
+      'SubmissionType.Manual': Qt waits, for ever, for somebody else to
+      start its renderer, which only code inside of Qt can do.
+    """
+    if self.__drawn_by_hand__:
+      infoSpec = """This QRenderAspect was made with
+      'SubmissionType.Manual'. Qt waits here, for ever, until its renderer is
+      started by whoever draws the frames, and Qt has no public function for
+      that. Make it with 'SubmissionType.Automatic'."""
+      raise RuntimeError(' '.join(infoSpec.split()))
+    QRenderAspect._needDrawing()
+    if not inFrames or root.findChildren(Qt3DRender.QRenderSettings):
+      return
+    if Rituals.callFrom('Qt3DRender', 'ritual_cute_3d_has_opengl'):
+      return
+    infoSpec = """There is no OpenGL here, and the scene has no
+    'QRenderSettings': Qt would wait in its second frame, for ever. Put one
+    into the scene first, 'root.addComponent(QRenderSettings(root))', and it
+    goes on and draws nothing."""
+    raise RuntimeError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
