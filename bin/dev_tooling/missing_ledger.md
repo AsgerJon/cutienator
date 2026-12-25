@@ -90,54 +90,71 @@ first, then, for a reason that only names a type, by the kind of that
 type. The detail of
 every stub (which class, which function, its reason) is in the `.tsv`.
 
-## The ledger, 2026-12-13: everything yet to fix, in one table
+## The ledger, 2026-12-25: everything yet to fix, in one table
 
 Gaps (rows by their number) and problems (P numbers) together. A gap is
 something of Qt cutienator has not got; a problem is something it has
-that is wrong, unchecked or unfinished. Counts of gaps are public
-items, measured 2026-12-13; the detail of each P is under 'Problems yet
-to fix' below, of each gap row in the tables after it.
+that is wrong, unchecked or unfinished. The stubs were counted afresh on
+2026-12-24 in the class files: 67 names, which stand for 73 functions of
+Qt (64 to write nothing for, 9 deferred). 'count_stubs.py' had missed the
+one of a namespace since 2026-12-14, and does not any more. The detail of
+each P is under 'Problems yet to fix' below, of each gap row in the tables
+after it.
 
-| #   | Kind      | What                                                        | Count  | Needs |
-|-----|-----------|-------------------------------------------------------------|-------:|-------|
-| 12  | gap       | C++ iterators (reverse iterators, QJsonObject)              |     29 | mostly stubs that say Python's way; the 4 of QFuture done 2026-12-14 |
-| 4   | gap       | Smart pointers                                              |     18 | 8 are data_ptr(): none by ruling (b) |
-| 16  | gap       | Functions Qt calls that Python cannot take over             |     11 | 4 written 2026-12-14 with the eldritch classes they need ('QSurface.surfaceHandle', 3 of QSGTexture); left: 5 deferred with P89, 6 deferred as niche (4 of the Wayland surfaces, 2 of QWebViewSettings) |
-| 6   | gap       | Function Templates                                          |      5 | 4 deferred (QtProtobuf 1, QtRemoteObjects 3); 1 a change to RitualGenerator's MetaTypeExpert; the 2 of QTaskTree written 2026-12-14 |
-| 5   | gap       | Qt declares it and defines it nowhere                       |     11 | nothing to write |
-| 9   | gap       | Abstract classes with no constructor                        |      6 | hand work; QXmlEntityResolver (P46) and QQmlAbstractGrpcChannel (P48) written 2026-12-14; 4 deferred with P89 |
-| 24  | gap       | Values moved in (&&)                                        |      4 | all 4 deferred with P89 |
-| 3   | gap       | Lists, maps, sets of types not made yet                     |      2 | hand work |
-| 19  | gap       | Raw memory (void *, char *)                                 |      2 | hand work |
-| 15  | gap       | Standard-library types                                      |      1 | hand work |
-| 18  | gap       | Pairs and tuples                                            |      1 | hand work |
-| 23  | gap       | Pointers to pointers                                        |      1 | hand work |
-| 27  | gap       | Single odd cases                                            |      1 | hand work |
-| 28  | gap       | Futures                                                     |      1 | hand work |
-| P2  | fault     | Rituals class files name that no sigil file lists           |      1 | the 1 is HTTP, deferred; the 4 rituals written 2026-12-14 are compiled, and the test of every class on gcheap names none of them |
-| P172 | gap | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run; see the entry |
-| P301 | gap | QML can make no object of a class of a program built on one of these classes of Qt; it can of 83 others | 849 of 932 classes | a change to RitualGenerator's CuteClassExpert, then Summon: his word; see the entry |
-| P8  | untested  | Functions taking arguments that no test calls               | 25,348 | more tests |
-| P9  | untested  | The C++ check of the test of every class ran on Linux alone |      - | macOS, Windows |
-| P22 | unchecked | Signal: no connected function called while an exception is kept |   - | his word |
-| P24 | unchecked | RitualGenerator still writes the address of Qt's own map    | 11 by hand | generator or by hand each time |
-| P42 | fault     | The 82 calls of P2                                          |      - | see P2 |
-| P51 | fault     | by_hand.txt marks ritual files as hand work for work on their class file | 7 seen | looked at 2026-12-14: the lines the cleanup named are gone; clearing a mark has the finishing class run write the file anew, so with one on gcheap |
-| P60 | deferred  | QHttpServer.sendResponse: HTTP, deferred by his word 2026-12-13 |   - | later |
-| P95 | unfinished | Eldritch classes cutienator does not have: classes Qt hands out, declared in headers the dev tooling writes no class for | 154 classes written (17 of them structs inside QSSGFrameData, QRhiGraphicsPipeline, QShaderDescription, QShader, QRhiTexture, QRhiBuffer, QRhiRenderBuffer, QRhiShadingRateMap and QPlatformScreen), and 26 functions of 9 classes cutienator had that give or take the first 8 of them; none to write, and 3 deferred, see the entry | by hand, class by class (his order of 2026-12-14) |
-| P98 | fault     | A QHttpServerResponder Python removes after its server ends the program | - | HTTP, deferred by his word; see its entry |
-| P133 | deferred | The package QtTest; the 35 functions of Qt's namespaces counted with it are written | a package | deferred by his word 2026-12-17: worQt has testing of its own; see the entry |
-| P110 | note | Two places in worktoy where an exception keeps every object of the calling function until the collector runs | 2 | for WorkToy; see the entry |
-| P79 | fault     | Hand-kept abstract methods with no call to Qt written       |      4 | 7 written 2026-12-14, all run; the 4 of QWindowsMimeConverter left: Windows alone |
-| P82 | fault     | Class files the class run raises on (4 classes of QtTaskTree) |      4 | cause known: CopyExpert leaves a class of Qt's '.cpp' file behind; his word for a change to it |
-| P65 | decision  | Classes C++ cannot copy that Python never removes (80 done 2026-12-13; ClassGenerator leaves the rest to Python since 2026-12-20) | 278 | the class files: a sample run on gcheap, his word; see the entry |
-| P188 | fault | A child handed to a container in a list, the container let go of: the child stands for freed memory | - | in the core; see the entry |
-| P189 | fault | An object of a class of a program handed to Qt and named by nothing loses what the program wrote | - | CuteClassExpert, over 100 ritual files: his word; see the entry |
-| P78 | deferred  | QtBluetooth/_quint128.py: a class file no package lists     |      1 | deferred by his word 2026-12-13 |
-| P73 | note      | Two plugin ritual files read 'qtmochelpers.h'               |      2 | for his knowledge |
-| P89 | deferred  | A gRPC channel written in Python (a class built on QAbstractGrpcChannel) | 13 gaps | deferred by his word 2026-12-14; the road is in the class file |
+To build:
 
-In all: 90 gaps in 14 rows, and 21 problems (P224 found and struck, P199 struck by P222, on 2026-12-23;
+| #    | Kind      | What                                             | Count | Needs |
+|------|-----------|--------------------------------------------------|------:|-------|
+| P301 | gap       | QML can make no object of a class of a program built on one of these classes of Qt; it can of 83 others | 849 of 932 classes | RitualGenerator's CuteClassExpert, then Summon: his word |
+| P172 | gap       | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run |
+| P79  | gap       | The abstract methods of QWindowsMimeConverter with no call to Qt | 4 functions | Windows |
+| -    | open ends | Small ones the entries name: P254 (a property told by a signal of a class above it), P253 (QML's animations of an object Qt made), P278 (memory of a call that is refused), P280 (a part two scenes of Qt 3D have; hidden parts that 'children()' shows), P282 (a graph of QtDataVisualization in QML with no OpenGL), P287, P290 and P291 (shapes and pictures Python never meets), P299 (an axis Python never changes) | 9 | by hand, where there is a way |
+
+Untested:
+
+| #  | What                                                         | Count | Needs |
+|----|--------------------------------------------------------------|------:|-------|
+| P8 | Functions and constructors of Qt that no test calls; 8,228 more are called by the test of every class alone, which checks that they come back and not what they answer | 38,091 of 55,282 | tests of everything, prepared 2026-12-25 on his word |
+| P9 | The C++ check of the test of every class ran on Linux alone; nothing compiled on macOS or run on Windows since 2026-12-14 | - | the four horsemen |
+
+Deferred by him, or by me under his rule for outside systems:
+
+| #    | What                                                        | Count |
+|------|-------------------------------------------------------------|------:|
+| P89  | A gRPC channel written in Python: 4 constructors, 5 functions Qt calls, 4 values moved in (rows 9, 16, 24) | 13 |
+| 16   | Functions Qt calls that few programs write: 4 of Wayland surfaces, 2 of QWebViewSettings | 6 |
+| 6    | Function templates of QtProtobuf (1) and QtRemoteObjects (3) | 4 |
+| P2, P42, P60, P98 | HTTP: a ritual and its calls, 'QHttpServer.sendResponse', a responder that outlives its server | 3 entries |
+| P133 | The package QtTest; worQt has testing of its own             | 1 package |
+| P95  | QPlatformOpenGLContext; QtWaylandClient with QWaylandIntegration | 1 class, 1 package |
+| 3    | 'QCanDbcFileParser.messageValueDescriptions'                 | 1 function |
+| P78  | QtBluetooth/_quint128.py, a class file no package lists      | 1 |
+| P65  | Classes C++ cannot copy that Python never removes: the class files | 278 |
+| P188 | A child handed to a container in a list, the container let go of | - |
+| P189 | An object of a class of a program that Qt alone still holds loses what the program wrote; later, on the Python side | - |
+
+Nothing to write:
+
+| #  | What                                                          | Functions |
+|----|---------------------------------------------------------------|----------:|
+| 12 | C++ iterators, answered the Python way: 'reversed(...)', '.items()' | 29 |
+| 4  | 'data_ptr()', Qt's pointer to a class's own data (ruling (b)) | 15 |
+| 5  | Qt declares it and defines it nowhere                         | 11 |
+| 15, 27, 28 | Out of reach, or of no use: 'QQmlSA.PassManager.bindingsByLocation', which only Qt's private data give (taken out on 2026-12-08 on his word); 3 of QJSList, 'When.kickerForSignal', the constructor of QWebEngineNewWindowRequest, 'QWaylandQtShellSurface.setWindowState', 'QFuture.unwrap', 'QVariant.hasAlwaysBeenAbleToUseInternalSpace' | 9 |
+
+Notes: P24 (eleven rituals RitualGenerator would write wrongly again), P51
+(by_hand.txt marks seven ritual files for work on their class file), P73 (two
+plugin ritual files read 'qtmochelpers.h'), P110 (two places in worktoy, for
+WorkToy).
+
+Struck 2026-12-25 as this table was made anew: P22, settled by his word of
+2026-12-20 (when Python raises, everything stops); P82, the 4 class files of
+QtTaskTree stay kept by hand; P95, written but for the two above; rows 18,
+19 and 23, whose functions are written.
+
+### What was struck before, newest first
+
+(P224 found and struck, P199 struck by P222, on 2026-12-23;
 P199 new, its crash cured;
 P198, P200 and P201 found and struck by 10:00 on 2026-12-22; P197 found and struck by
 08:10 on 2026-12-22; P191 to P196 found and
@@ -552,9 +569,16 @@ calls). Neither has a name from him yet.
   'CuteMixin._cuteOfLent'). 'QueuedConnection' is refused there with
   ValueError: Qt warned and never called the function. Connecting an ordinary
   signal takes a twentieth longer, sending one the same.
-- P8. The test of every class calls no function that takes arguments:
-  25,348 functions are reached by no test but the 433 classes the
-  tests written by hand use. Not a fault, the edge of what is tested.
+- P8. What no test reaches. Measured 2026-12-25 on gcheap, each test program
+  noting every ritual it calls, with a screen and without one. Of the 55,282
+  functions and constructors of Qt that cutienator has, tests written by hand
+  call 7,171; the test of every class alone calls 8,228 more, and checks only
+  that they come back; no test calls 38,091, and 1,792 are not on gcheap
+  (QtOpcUa, QtMqtt, QtCoap, ActiveX). QtOpenGL has 15,533 of them, some 1,600
+  functions once for each version of OpenGL. Of the 16,883 functions Qt calls
+  in a class of a program, one for each Cute++ class, tests meet 425.
+  His word of 2026-12-25: "get ready to create tests for *everything*". The
+  number before, 25,348 of 2026-12-12, went by class and not by call.
 - P9. The C++ check ran on Linux alone. On macOS and Windows the list
   of calls Qt ends itself may differ; the four horsemen do not run it.
 

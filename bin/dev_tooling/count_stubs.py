@@ -73,8 +73,12 @@ def _count(out: str, detail: Optional[TextIO]) -> None:
     folder = os.path.join(out, part)
     if not part.startswith('Qt') or not os.path.isdir(folder):
       continue
-    for stem in sorted(os.listdir(folder)):
-      if not stem.endswith('.py') or stem.startswith('__'):
+    #  The classes of a namespace lie in a package of their own inside, as
+    #  'QtQmlCompiler/QQmlSA/_pass_manager.py' (2026-12-25).
+    stems = sorted(os.path.relpath(os.path.join(at, name), folder)
+                   for at, _, names in os.walk(folder) for name in names)
+    for stem in stems:
+      if not stem.endswith('.py') or os.path.basename(stem).startswith('__'):
         continue
       with open(os.path.join(folder, stem)) as file:
         text = file.read()
