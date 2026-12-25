@@ -26,6 +26,20 @@ class TestQNativeIpcKey(CharonTest):
     self.assertAnswer(
         QNativeIpcKey.legacyDefaultTypeForOs(), QNativeIpcKey.Type.SystemV)
 
+  def test_from_string(self) -> None:
+    """What 'fromString' answers."""
+    #  QNativeIpcKey QNativeIpcKey::fromString(const QString &string)
+    given = QNativeIpcKey.fromString('Hello World')
+    self.assertIs(type(given), QNativeIpcKey)
+    self.assertAnswer(given.isValid(), False)
+    self.assertAnswer(given.type(), QNativeIpcKey.Type(0))
+    self.assertAnswer(given.toString(), '')
+    given = QNativeIpcKey.fromString('abcdefgh')
+    self.assertIs(type(given), QNativeIpcKey)
+    self.assertAnswer(given.isValid(), False)
+    self.assertAnswer(given.type(), QNativeIpcKey.Type(0))
+    self.assertAnswer(given.toString(), '')
+
   def test_is_empty(self) -> None:
     """What 'isEmpty' answers."""
     one, other = self.one, self.other
@@ -66,27 +80,50 @@ class TestQNativeIpcKey(CharonTest):
     one, other = self.one, self.other
     #  void QNativeIpcKey::setType(Type type)
     one.setType(QNativeIpcKey.Type.SystemV)
+    self.assertAnswer(one.type(), QNativeIpcKey.Type.SystemV)
+    self.assertAnswer(one.toString(), 'systemv:')
     other.setType(QNativeIpcKey.Type.Windows)
+    self.assertAnswer(other.type(), QNativeIpcKey.Type.Windows)
+    self.assertAnswer(other.toString(), 'windows:')
 
   def test_set_native_key(self) -> None:
     """What 'setNativeKey' answers."""
     one, other = self.one, self.other
     #  void QNativeIpcKey::setNativeKey(const QString &newKey)
     one.setNativeKey('Hello World')
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.nativeKey(), 'Hello World')
+    self.assertAnswer(one.toString(), 'posix:Hello World')
     other.setNativeKey('abcdefgh')
+    self.assertAnswer(other.isEmpty(), False)
+    self.assertAnswer(other.nativeKey(), 'abcdefgh')
+    self.assertAnswer(other.toString(), 'posix:abcdefgh')
 
   def test_made(self) -> None:
     """What a new QNativeIpcKey answers."""
     one, other = self.one, self.other
-    #  QNativeIpcKey::QNativeIpcKey()
-    made = QNativeIpcKey()
     #  QNativeIpcKey::QNativeIpcKey(Type type)
     made = QNativeIpcKey(QNativeIpcKey.Type.SystemV)
+    self.assertAnswer(made.type(), QNativeIpcKey.Type.SystemV)
+    self.assertAnswer(made.toString(), 'systemv:')
     made = QNativeIpcKey(QNativeIpcKey.Type.Windows)
+    self.assertAnswer(made.type(), QNativeIpcKey.Type.Windows)
+    self.assertAnswer(made.toString(), 'windows:')
     #  QNativeIpcKey::QNativeIpcKey(const QString &k, Type type)
     made = QNativeIpcKey('Hello World', QNativeIpcKey.Type.SystemV)
+    self.assertAnswer(made.isEmpty(), False)
+    self.assertAnswer(made.type(), QNativeIpcKey.Type.SystemV)
+    self.assertAnswer(made.nativeKey(), 'Hello World')
+    self.assertAnswer(made.toString(), 'systemv:Hello World')
     made = QNativeIpcKey('abcdefgh', QNativeIpcKey.Type.Windows)
+    self.assertAnswer(made.isEmpty(), False)
+    self.assertAnswer(made.type(), QNativeIpcKey.Type.Windows)
+    self.assertAnswer(made.nativeKey(), 'abcdefgh')
+    self.assertAnswer(made.toString(), 'windows:abcdefgh')
     made = QNativeIpcKey('Hello World')
+    self.assertAnswer(made.isEmpty(), False)
+    self.assertAnswer(made.nativeKey(), 'Hello World')
+    self.assertAnswer(made.toString(), 'posix:Hello World')
     #  QNativeIpcKey::QNativeIpcKey(const QNativeIpcKey &other)
     made = QNativeIpcKey(other)
     made = QNativeIpcKey(one)

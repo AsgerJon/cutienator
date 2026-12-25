@@ -7,7 +7,8 @@ TestQMetaProperty asks each function of QMetaProperty what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QMetaProperty, QMetaType, QVariant
+from cutienator.QtCore import QMetaEnum, QMetaMethod, QMetaProperty
+from cutienator.QtCore import QMetaType, QObject, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -181,12 +182,30 @@ class TestQMetaProperty(CharonTest):
     self.assertAnswer(one.isEnumType(), False)
     self.assertAnswer(other.isEnumType(), False)
 
+  def test_enumerator(self) -> None:
+    """What 'enumerator' answers."""
+    one, other = self.one, self.other
+    #  QMetaEnum QMetaProperty::enumerator() const
+    given = one.enumerator()
+    self.assertIs(type(given), QMetaEnum)
+    given = other.enumerator()
+    self.assertIs(type(given), QMetaEnum)
+
   def test_has_notify_signal(self) -> None:
     """What 'hasNotifySignal' answers."""
     one, other = self.one, self.other
     #  bool QMetaProperty::hasNotifySignal() const
     self.assertAnswer(one.hasNotifySignal(), False)
     self.assertAnswer(other.hasNotifySignal(), False)
+
+  def test_notify_signal(self) -> None:
+    """What 'notifySignal' answers."""
+    one, other = self.one, self.other
+    #  QMetaMethod QMetaProperty::notifySignal() const
+    given = one.notifySignal()
+    self.assertIs(type(given), QMetaMethod)
+    given = other.notifySignal()
+    self.assertIs(type(given), QMetaMethod)
 
   def test_notify_signal_index(self) -> None:
     """What 'notifySignalIndex' answers."""
@@ -201,6 +220,41 @@ class TestQMetaProperty(CharonTest):
     #  int QMetaProperty::revision() const
     self.assertAnswer(one.revision(), 0)
     self.assertAnswer(other.revision(), 0)
+
+  def test_read(self) -> None:
+    """What 'read' answers."""
+    one, other = self.one, self.other
+    #  QVariant QMetaProperty::read(const QObject *obj) const
+    obj = QObject()
+    self.assertAnswer(one.read(obj), QVariant())
+    obj2 = QObject()
+    self.assertAnswer(other.read(obj2), QVariant())
+
+  def test_write(self) -> None:
+    """What 'write' answers."""
+    one, other = self.one, self.other
+    #  bool QMetaProperty::write(QObject *obj, const QVariant &value) const
+    obj = QObject()
+    self.assertAnswer(one.write(obj, QVariant(5)), False)
+    obj2 = QObject()
+    self.assertAnswer(other.write(obj2, QVariant('12')), False)
+    obj3 = QObject()
+    self.assertAnswer(one.write(obj3, QVariant(2.5)), False)
+    obj4 = QObject()
+    self.assertAnswer(other.write(obj4, QVariant(5)), False)
+
+  def test_reset(self) -> None:
+    """What 'reset' answers."""
+    one, other = self.one, self.other
+    #  bool QMetaProperty::reset(QObject *obj) const
+    obj = QObject()
+    self.assertAnswer(one.reset(obj), False)
+    obj2 = QObject()
+    self.assertAnswer(other.reset(obj2), False)
+    obj3 = QObject()
+    self.assertAnswer(one.reset(obj3), False)
+    obj4 = QObject()
+    self.assertAnswer(other.reset(obj4), False)
 
   def test_has_std_cpp_set(self) -> None:
     """What 'hasStdCppSet' answers."""
@@ -223,11 +277,16 @@ class TestQMetaProperty(CharonTest):
     self.assertAnswer(one.isValid(), False)
     self.assertAnswer(other.isValid(), False)
 
+  def test_enclosing_meta_object(self) -> None:
+    """What 'enclosingMetaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QMetaProperty::enclosingMetaObject() const
+    self.assertIsNone(one.enclosingMetaObject())
+    self.assertIsNone(other.enclosingMetaObject())
+
   def test_made(self) -> None:
     """What a new QMetaProperty answers."""
     one, other = self.one, self.other
-    #  QMetaProperty::QMetaProperty()
-    made = QMetaProperty()
     #  QMetaProperty::QMetaProperty(const QMetaProperty &other)
     made = QMetaProperty(other)
     made = QMetaProperty(one)

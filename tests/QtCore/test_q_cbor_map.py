@@ -7,14 +7,8 @@ TestQCborMap asks each function of QCborMap what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QCborMap
-from cutienator.QtCore import QCborValue
-from cutienator.QtCore import QHash
-from cutienator.QtCore import QJsonDocument
-from cutienator.QtCore import QLatin1String
-from cutienator.QtCore import QList
-from cutienator.QtCore import QMap
+from cutienator.QtCore import QByteArray, QCborMap, QCborValue, QHash
+from cutienator.QtCore import QJsonDocument, QLatin1String, QList, QMap
 from cutienator.QtCore import QVariant
 
 from tests.charon_test import CharonTest
@@ -197,6 +191,30 @@ class TestQCborMap(CharonTest):
     self.assertAnswer(
         empty.toJsonObject(), QJsonDocument.fromJson(b'{}').object())
 
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  const QCborValue QCborMap::operator[](qint64 key) const
+    self.assertAnswer(one[2], QCborValue.fromCbor(QByteArray(b'\xf7')))
+    self.assertAnswer(other[3], QCborValue.fromCbor(QByteArray(b'\xf7')))
+    #  const QCborValue QCborMap::operator[](QLatin1StringView key) const
+    self.assertAnswer(
+        one[QLatin1String('Hello World')],
+        QCborValue.fromCbor(QByteArray(b'\xf7')))
+    self.assertAnswer(
+        other[QLatin1String('abcdefgh')],
+        QCborValue.fromCbor(QByteArray(b'\xf7')))
+    #  const QCborValue QCborMap::operator[](const QString &key) const
+    self.assertAnswer(
+        one['Hello World'], QCborValue.fromCbor(QByteArray(b'\xf7')))
+    self.assertAnswer(
+        other['abcdefgh'], QCborValue.fromCbor(QByteArray(b'\xf7')))
+    #  const QCborValue QCborMap::operator[](const QCborValue &key) const
+    self.assertAnswer(
+        one[QCborValue('abc')], QCborValue.fromCbor(QByteArray(b'\xf7')))
+    self.assertAnswer(
+        other[QCborValue(2.5)], QCborValue.fromCbor(QByteArray(b'\xf7')))
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other
@@ -320,21 +338,21 @@ class TestQCborMap(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QCborMap::swap(QCborMap &other)
-    other = QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05\x61a\x07')).toMap()
-    one.swap(other)
+    given = QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05\x61a\x07')).toMap()
+    one.swap(given)
     self.assertAnswer(
         one, QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
     self.assertAnswer(
-        other,
+        given,
         QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
-    other = QCborValue.fromCbor(
+    given = QCborValue.fromCbor(
         QByteArray(b'\xa2\x02\x61b\x63abc\x01')).toMap()
-    other.swap(other)
+    other.swap(given)
     self.assertAnswer(
         other,
         QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
     self.assertAnswer(
-        other,
+        given,
         QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
 
   def test_clear(self) -> None:
@@ -432,3 +450,165 @@ class TestQCborMap(CharonTest):
     self.assertAnswer(
         other,
         QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
+
+  def test_begin(self) -> None:
+    """What 'begin' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  iterator QCborMap::begin()
+    one.begin()
+    self.assertAnswer(
+        one, QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
+    other.begin()
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
+    empty.begin()
+    self.assertAnswer(
+        empty, QCborValue.fromCbor(QByteArray(b'\xa0')).toMap())
+
+  def test_end(self) -> None:
+    """What 'end' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  iterator QCborMap::end()
+    one.end()
+    self.assertAnswer(
+        one, QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
+    other.end()
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
+    empty.end()
+    self.assertAnswer(
+        empty, QCborValue.fromCbor(QByteArray(b'\xa0')).toMap())
+
+  def test_find(self) -> None:
+    """What 'find' answers."""
+    one, other = self.one, self.other
+    #  iterator QCborMap::find(qint64 key)
+    one.find(2)
+    self.assertAnswer(
+        one, QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
+    other.find(3)
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
+    #  iterator QCborMap::find(QLatin1StringView key)
+    one.find(QLatin1String('Hello World'))
+    self.assertAnswer(
+        one, QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
+    other.find(QLatin1String('abcdefgh'))
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
+    #  iterator QCborMap::find(const QString &key)
+    one.find('Hello World')
+    self.assertAnswer(
+        one, QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
+    other.find('abcdefgh')
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
+    #  iterator QCborMap::find(const QCborValue &key)
+    one.find(QCborValue('abc'))
+    self.assertAnswer(
+        one, QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
+    other.find(QCborValue(2.5))
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
+
+  def test_insert(self) -> None:
+    """What 'insert' answers."""
+    one, other = self.one, self.other
+    #  iterator QCborMap::insert(qint64 key, const QCborValue &value_)
+    one.insert(2, QCborValue('abc'))
+    self.assertAnswer(
+        one,
+        QCborValue.fromCbor(
+            QByteArray(b'\xa3\x03\x05aa\x07\x02cabc')).toMap())
+    other.insert(3, QCborValue(2.5))
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\xa3\x02abcabc\x01\x03\xfb@\x04\x00\x00\x00\x00'
+                b'\x00\x00')).toMap())
+    #  iterator QCborMap::insert(QLatin1StringView key, const QCborValue
+    #      &value_)
+    one.insert(QLatin1String('Hello World'), QCborValue('abc'))
+    self.assertAnswer(
+        one,
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\xa4\x03\x05aa\x07\x02cabckHello Worldcabc')).toMap())
+    other.insert(QLatin1String('abcdefgh'), QCborValue(2.5))
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\xa4\x02abcabc\x01\x03\xfb@\x04\x00\x00\x00\x00'
+                b'\x00\x00habcdefgh\xfb@\x04\x00\x00\x00\x00\x00'
+                b'\x00')).toMap())
+    #  iterator QCborMap::insert(const QString &key, const QCborValue
+    #      &value_)
+    one.insert('Hello World', QCborValue('abc'))
+    self.assertAnswer(
+        one,
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\xa4\x03\x05aa\x07\x02cabckHello Worldcabc')).toMap())
+    other.insert('abcdefgh', QCborValue(2.5))
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\xa4\x02abcabc\x01\x03\xfb@\x04\x00\x00\x00\x00'
+                b'\x00\x00habcdefgh\xfb@\x04\x00\x00\x00\x00\x00'
+                b'\x00')).toMap())
+    #  iterator QCborMap::insert(const QCborValue &key, const QCborValue
+    #      &value_)
+    one.insert(QCborValue('abc'), QCborValue(2.5))
+    self.assertAnswer(
+        one,
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\xa5\x03\x05aa\x07\x02cabckHello Worldcabccabc'
+                b'\xfb@\x04\x00\x00\x00\x00\x00\x00')).toMap())
+    other.insert(QCborValue(2.5), QCborValue(True))
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\xa5\x02abcabc\x01\x03\xfb@\x04\x00\x00\x00\x00'
+                b'\x00\x00habcdefgh\xfb@\x04\x00\x00\x00\x00\x00'
+                b'\x00\xfb@\x04\x00\x00\x00\x00\x00\x00\xf5')).toMap())
+
+  def test_key_value_begin(self) -> None:
+    """What 'keyValueBegin' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  key_value_iterator QCborMap::keyValueBegin()
+    one.keyValueBegin()
+    self.assertAnswer(
+        one, QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
+    other.keyValueBegin()
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
+    empty.keyValueBegin()
+    self.assertAnswer(
+        empty, QCborValue.fromCbor(QByteArray(b'\xa0')).toMap())
+
+  def test_key_value_end(self) -> None:
+    """What 'keyValueEnd' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  key_value_iterator QCborMap::keyValueEnd()
+    one.keyValueEnd()
+    self.assertAnswer(
+        one, QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')).toMap())
+    other.keyValueEnd()
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')).toMap())
+    empty.keyValueEnd()
+    self.assertAnswer(
+        empty, QCborValue.fromCbor(QByteArray(b'\xa0')).toMap())

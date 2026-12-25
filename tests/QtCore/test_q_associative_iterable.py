@@ -43,11 +43,6 @@ class TestQAssociativeIterable(CharonTest):
     one.setValue(QVariant(5), QVariant('12'))
     other.setValue(QVariant('12'), QVariant(2.5))
 
-  def test_made(self) -> None:
-    """What a new QAssociativeIterable answers."""
-    #  QAssociativeIterable::QAssociativeIterable()
-    made = QAssociativeIterable()
-
   def test_contains_key(self) -> None:
     """What 'containsKey' answers."""
     one, other = self.one, self.other
@@ -70,3 +65,24 @@ class TestQAssociativeIterable(CharonTest):
     #  void QAssociativeIterable::removeKey(const QVariant &key)
     one.removeKey(QVariant(5))
     other.removeKey(QVariant('12'))
+
+  def test_mutable_begin(self) -> None:
+    """What 'mutableBegin' answers."""
+    one, other = self.one, self.other
+    #  iterator QAssociativeIterable::mutableBegin()
+    one.mutableBegin()
+    other.mutableBegin()
+
+  def test_mutable_end(self) -> None:
+    """What 'mutableEnd' answers."""
+    one, other = self.one, self.other
+    #  iterator QAssociativeIterable::mutableEnd()
+    one.mutableEnd()
+    other.mutableEnd()
+
+  def test_mutable_find(self) -> None:
+    """What 'mutableFind' answers."""
+    one, other = self.one, self.other
+    #  iterator QAssociativeIterable::mutableFind(const QVariant &key)
+    one.mutableFind(QVariant(5))
+    other.mutableFind(QVariant('12'))

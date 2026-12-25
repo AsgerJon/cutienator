@@ -387,6 +387,13 @@ class TestQByteArrayView(CharonTest):
     self.assertAnswer(other.length(), 8)
     self.assertAnswer(empty.length(), 0)
 
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  char QByteArrayView::operator[](qsizetype n) const
+    self.assertAnswer(one[2], 'l')
+    self.assertAnswer(other[3], 'd')
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other

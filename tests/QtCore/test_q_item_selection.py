@@ -8,8 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QItemSelection
-from cutienator.QtCore import QItemSelectionModel
+from cutienator.QtCore import QItemSelection, QItemSelectionModel
 from cutienator.QtCore import QModelIndex
 
 from tests.charon_test import CharonTest

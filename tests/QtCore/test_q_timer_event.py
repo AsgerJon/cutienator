@@ -17,34 +17,39 @@ class TestQTimerEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTimerEvent(2)
-    self.other = QTimerEvent(3)
+    self.one = QTimerEvent(3)
+    self.other = QTimerEvent(5)
+
+  def test_clone(self) -> None:
+    """What 'clone' answers."""
+    one, other = self.one, self.other
+    #  QTimerEvent *QTimerEvent::clone() const
+    self.assertIsNotNone(one.clone())
+    self.assertIsNotNone(other.clone())
 
   def test_timer_id(self) -> None:
     """What 'timerId' answers."""
     one, other = self.one, self.other
     #  int QTimerEvent::timerId() const
-    self.assertAnswer(one.timerId(), 2)
-    self.assertAnswer(other.timerId(), 3)
+    self.assertAnswer(one.timerId(), 3)
+    self.assertAnswer(other.timerId(), 5)
 
   def test_id(self) -> None:
     """What 'id' answers."""
     one, other = self.one, self.other
     #  Qt::TimerId QTimerEvent::id() const
-    self.assertAnswer(one.id(), Qt.TimerId(2))
-    self.assertAnswer(other.id(), Qt.TimerId(3))
+    self.assertAnswer(one.id(), Qt.TimerId(3))
+    self.assertAnswer(other.id(), Qt.TimerId(5))
 
   def test_made(self) -> None:
     """What a new QTimerEvent answers."""
     #  QTimerEvent::QTimerEvent(int timerId)
     made = QTimerEvent(2)
+    self.assertAnswer(made.timerId(), 2)
+    self.assertAnswer(made.id(), Qt.TimerId(2))
     made = QTimerEvent(3)
-    self.assertAnswer(made.timerId(), 3)
-    self.assertAnswer(made.id(), Qt.TimerId(3))
     #  QTimerEvent::QTimerEvent(Qt::TimerId timerId)
     made = QTimerEvent(Qt.TimerId(3))
-    self.assertAnswer(made.timerId(), 3)
-    self.assertAnswer(made.id(), Qt.TimerId(3))
     made = QTimerEvent(Qt.TimerId(5))
     self.assertAnswer(made.timerId(), 5)
     self.assertAnswer(made.id(), Qt.TimerId(5))

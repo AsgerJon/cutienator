@@ -7,13 +7,8 @@ TestQCborArray asks each function of QCborArray what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QCborArray
-from cutienator.QtCore import QCborValue
-from cutienator.QtCore import QJsonDocument
-from cutienator.QtCore import QList
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QByteArray, QCborArray, QCborValue
+from cutienator.QtCore import QJsonDocument, QList, QStringList, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -180,6 +175,13 @@ class TestQCborArray(CharonTest):
         QJsonDocument.fromJson(b'[8,7,6,5,4,3,2,1]').array())
     self.assertAnswer(
         empty.toJsonArray(), QJsonDocument.fromJson(b'[]').array())
+
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  const QCborValue QCborArray::operator[](qsizetype i) const
+    self.assertAnswer(one[2], QCborValue.fromCbor(QByteArray(b'\x03')))
+    self.assertAnswer(other[3], QCborValue.fromCbor(QByteArray(b'\x05')))
 
   def test_add(self) -> None:
     """What 'operator+' answers."""
@@ -369,26 +371,26 @@ class TestQCborArray(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QCborArray::swap(QCborArray &other)
-    other = QCborValue.fromCbor(
+    given = QCborValue.fromCbor(
         QByteArray(b'\x88\x01\x02\x03\x04\x05\x06\x07\x08')).toArray()
-    one.swap(other)
+    one.swap(given)
     self.assertAnswer(
         one,
         QCborValue.fromCbor(
             QByteArray(b'\x88\x01\x02\x03\x04\x05\x06\x07\x08')).toArray())
     self.assertAnswer(
-        other,
+        given,
         QCborValue.fromCbor(
             QByteArray(b'\x88\x01\x02\x03\x04\x05\x06\x07\x08')).toArray())
-    other = QCborValue.fromCbor(
+    given = QCborValue.fromCbor(
         QByteArray(b'\x88\x08\x07\x06\x05\x04\x03\x02\x01')).toArray()
-    other.swap(other)
+    other.swap(given)
     self.assertAnswer(
         other,
         QCborValue.fromCbor(
             QByteArray(b'\x88\x08\x07\x06\x05\x04\x03\x02\x01')).toArray())
     self.assertAnswer(
-        other,
+        given,
         QCborValue.fromCbor(
             QByteArray(b'\x88\x08\x07\x06\x05\x04\x03\x02\x01')).toArray())
 
@@ -555,6 +557,42 @@ class TestQCborArray(CharonTest):
         other,
         QCborValue.fromCbor(
             QByteArray(b'\x87\x08\x07\x06\x05\x04\x03\x02')).toArray())
+
+  def test_begin(self) -> None:
+    """What 'begin' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  iterator QCborArray::begin()
+    one.begin()
+    self.assertAnswer(
+        one,
+        QCborValue.fromCbor(
+            QByteArray(b'\x88\x01\x02\x03\x04\x05\x06\x07\x08')).toArray())
+    other.begin()
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(
+            QByteArray(b'\x88\x08\x07\x06\x05\x04\x03\x02\x01')).toArray())
+    empty.begin()
+    self.assertAnswer(
+        empty, QCborValue.fromCbor(QByteArray(b'\x80')).toArray())
+
+  def test_end(self) -> None:
+    """What 'end' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  iterator QCborArray::end()
+    one.end()
+    self.assertAnswer(
+        one,
+        QCborValue.fromCbor(
+            QByteArray(b'\x88\x01\x02\x03\x04\x05\x06\x07\x08')).toArray())
+    other.end()
+    self.assertAnswer(
+        other,
+        QCborValue.fromCbor(
+            QByteArray(b'\x88\x08\x07\x06\x05\x04\x03\x02\x01')).toArray())
+    empty.end()
+    self.assertAnswer(
+        empty, QCborValue.fromCbor(QByteArray(b'\x80')).toArray())
 
   def test_push_back(self) -> None:
     """What 'push_back' answers."""

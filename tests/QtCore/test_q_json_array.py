@@ -7,12 +7,8 @@ TestQJsonArray asks each function of QJsonArray what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QJsonArray
-from cutienator.QtCore import QJsonDocument
-from cutienator.QtCore import QJsonValue
-from cutienator.QtCore import QList
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QJsonArray, QJsonDocument, QJsonValue, QList
+from cutienator.QtCore import QStringList, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -135,6 +131,17 @@ class TestQJsonArray(CharonTest):
     self.assertAnswer(one.empty(), False)
     self.assertAnswer(other.empty(), False)
     self.assertAnswer(empty.empty(), True)
+
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  QJsonValueRef QJsonArray::operator[](qsizetype i)
+    one[2]
+    self.assertAnswer(
+        one, QJsonDocument.fromJson(b'[1,"b",true,4,5,6,7,8]').array())
+    other[3]
+    self.assertAnswer(
+        other, QJsonDocument.fromJson(b'[8,7,6,5,"d",3,2,1]').array())
 
   def test_add(self) -> None:
     """What 'operator+' answers."""
@@ -318,18 +325,44 @@ class TestQJsonArray(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QJsonArray::swap(QJsonArray &other)
-    other = QJsonDocument.fromJson(b'[1, "b", true, 4, 5, 6, 7, 8]').array()
-    one.swap(other)
+    given = QJsonDocument.fromJson(b'[1, "b", true, 4, 5, 6, 7, 8]').array()
+    one.swap(given)
     self.assertAnswer(
         one, QJsonDocument.fromJson(b'[1,"b",true,4,5,6,7,8]').array())
     self.assertAnswer(
-        other, QJsonDocument.fromJson(b'[1,"b",true,4,5,6,7,8]').array())
-    other = QJsonDocument.fromJson(b'[8, 7, 6, 5, "d", 3, 2, 1]').array()
-    other.swap(other)
+        given, QJsonDocument.fromJson(b'[1,"b",true,4,5,6,7,8]').array())
+    given = QJsonDocument.fromJson(b'[8, 7, 6, 5, "d", 3, 2, 1]').array()
+    other.swap(given)
     self.assertAnswer(
         other, QJsonDocument.fromJson(b'[8,7,6,5,"d",3,2,1]').array())
     self.assertAnswer(
+        given, QJsonDocument.fromJson(b'[8,7,6,5,"d",3,2,1]').array())
+
+  def test_begin(self) -> None:
+    """What 'begin' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  iterator QJsonArray::begin()
+    one.begin()
+    self.assertAnswer(
+        one, QJsonDocument.fromJson(b'[1,"b",true,4,5,6,7,8]').array())
+    other.begin()
+    self.assertAnswer(
         other, QJsonDocument.fromJson(b'[8,7,6,5,"d",3,2,1]').array())
+    empty.begin()
+    self.assertAnswer(empty, QJsonDocument.fromJson(b'[]').array())
+
+  def test_end(self) -> None:
+    """What 'end' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  iterator QJsonArray::end()
+    one.end()
+    self.assertAnswer(
+        one, QJsonDocument.fromJson(b'[1,"b",true,4,5,6,7,8]').array())
+    other.end()
+    self.assertAnswer(
+        other, QJsonDocument.fromJson(b'[8,7,6,5,"d",3,2,1]').array())
+    empty.end()
+    self.assertAnswer(empty, QJsonDocument.fromJson(b'[]').array())
 
   def test_push_back(self) -> None:
     """What 'push_back' answers."""

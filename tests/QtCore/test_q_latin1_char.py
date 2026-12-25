@@ -34,6 +34,20 @@ class TestQLatin1Char(CharonTest):
     self.assertAnswer(one.unicode(), 108)
     self.assertAnswer(other.unicode(), 98)
 
+  def test_int(self) -> None:
+    """What 'unicode' answers."""
+    one, other = self.one, self.other
+    #  char16_t QLatin1Char::unicode() const
+    self.assertAnswer(int(one), 108)
+    self.assertAnswer(int(other), 98)
+
+  def test_index(self) -> None:
+    """What 'unicode' answers."""
+    one, other = self.one, self.other
+    #  char16_t QLatin1Char::unicode() const
+    self.assertAnswer(one.__index__(), 108)
+    self.assertAnswer(other.__index__(), 98)
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other

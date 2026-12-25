@@ -8,7 +8,8 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QCborStreamReader
+from cutienator.QtCore import QBuffer, QByteArray, QCborError
+from cutienator.QtCore import QCborStreamReader
 
 from tests.charon_test import CharonTest
 
@@ -20,6 +21,26 @@ class TestQCborStreamReader(CharonTest):
     """The objects the calls are made on."""
     self.one = QCborStreamReader()
     self.other = QCborStreamReader()
+
+  def test_device(self) -> None:
+    """What 'device' answers."""
+    one, other = self.one, self.other
+    #  QIODevice *QCborStreamReader::device() const
+    self.assertIsNone(one.device())
+    self.assertIsNone(other.device())
+
+  def test_last_error(self) -> None:
+    """What 'lastError' answers."""
+    one, other = self.one, self.other
+    #  QCborError QCborStreamReader::lastError() const
+    given = one.lastError()
+    self.assertIs(type(given), QCborError)
+    self.assertAnswer(
+        given.toString(), 'Unexpected end of input data (more bytes needed)')
+    given = other.lastError()
+    self.assertIs(type(given), QCborError)
+    self.assertAnswer(
+        given.toString(), 'Unexpected end of input data (more bytes needed)')
 
   def test_current_offset(self) -> None:
     """What 'currentOffset' answers."""
@@ -212,20 +233,56 @@ class TestQCborStreamReader(CharonTest):
     self.assertAnswer(one.isContainer(), False)
     self.assertAnswer(other.isContainer(), False)
 
+  def test_set_device(self) -> None:
+    """What 'setDevice' answers."""
+    one, other = self.one, self.other
+    #  void QCborStreamReader::setDevice(QIODevice *device)
+    device = QBuffer()
+    one.setDevice(device)
+    device2 = QBuffer()
+    other.setDevice(device2)
+
   def test_made(self) -> None:
     """What a new QCborStreamReader answers."""
-    #  QCborStreamReader::QCborStreamReader()
-    made = QCborStreamReader()
     #  QCborStreamReader::QCborStreamReader(const QByteArray &data)
     made = QCborStreamReader(QByteArray(b'Hello World'))
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.hasNext(), True)
+    self.assertAnswer(made.type(), QCborStreamReader.Type.ByteString)
+    self.assertAnswer(made.isByteArray(), True)
+    self.assertAnswer(made.isInvalid(), False)
+    self.assertAnswer(made.length(), 8)
     made = QCborStreamReader(QByteArray(b'abcdefgh'))
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.hasNext(), True)
+    self.assertAnswer(made.type(), QCborStreamReader.Type.TextString)
+    self.assertAnswer(made.isString(), True)
+    self.assertAnswer(made.isInvalid(), False)
+    self.assertAnswer(made.length(), 1)
+    #  QCborStreamReader::QCborStreamReader(QIODevice *device)
+    device3 = QBuffer()
+    made = QCborStreamReader(device3)
+    device4 = QBuffer()
+    made = QCborStreamReader(device4)
 
   def test_add_data(self) -> None:
     """What 'addData' answers."""
     one, other = self.one, self.other
     #  void QCborStreamReader::addData(const QByteArray &data)
     one.addData(QByteArray(b'Hello World'))
+    self.assertAnswer(one.isValid(), True)
+    self.assertAnswer(one.hasNext(), True)
+    self.assertAnswer(one.type(), QCborStreamReader.Type.ByteString)
+    self.assertAnswer(one.isByteArray(), True)
+    self.assertAnswer(one.isInvalid(), False)
+    self.assertAnswer(one.length(), 8)
     other.addData(QByteArray(b'abcdefgh'))
+    self.assertAnswer(other.isValid(), True)
+    self.assertAnswer(other.hasNext(), True)
+    self.assertAnswer(other.type(), QCborStreamReader.Type.TextString)
+    self.assertAnswer(other.isString(), True)
+    self.assertAnswer(other.isInvalid(), False)
+    self.assertAnswer(other.length(), 1)
 
   def test_reparse(self) -> None:
     """What 'reparse' answers."""

@@ -153,6 +153,13 @@ class TestQMetaMethod(CharonTest):
     self.assertAnswer(one.isConst(), False)
     self.assertAnswer(other.isConst(), False)
 
+  def test_enclosing_meta_object(self) -> None:
+    """What 'enclosingMetaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QMetaMethod::enclosingMetaObject() const
+    self.assertIsNone(one.enclosingMetaObject())
+    self.assertIsNone(other.enclosingMetaObject())
+
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
     one, other = self.one, self.other
@@ -163,8 +170,6 @@ class TestQMetaMethod(CharonTest):
   def test_made(self) -> None:
     """What a new QMetaMethod answers."""
     one, other = self.one, self.other
-    #  QMetaMethod::QMetaMethod()
-    made = QMetaMethod()
     #  QMetaMethod::QMetaMethod(const QMetaMethod &other)
     made = QMetaMethod(other)
     made = QMetaMethod(one)

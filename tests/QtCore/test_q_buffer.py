@@ -7,7 +7,7 @@ TestQBuffer asks each function of QBuffer what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBuffer, QByteArray, QIODeviceBase
+from cutienator.QtCore import QBuffer, QByteArray, QIODeviceBase, QObject
 
 from tests.charon_test import CharonTest
 
@@ -28,6 +28,13 @@ class TestQBuffer(CharonTest):
     self.assertAnswer(QBuffer.tr('abcdefgh', 'x=1; y=2', 3), 'abcdefgh')
     self.assertAnswer(QBuffer.tr('Hello World'), 'Hello World')
     self.assertAnswer(QBuffer.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QBuffer::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
 
   def test_data(self) -> None:
     """What 'data' answers."""
@@ -93,6 +100,35 @@ class TestQBuffer(CharonTest):
     self.assertAnswer(other.data(), QByteArray(b'abcdefgh'))
     self.assertAnswer(other.size(), 8)
     self.assertAnswer(other.bytesAvailable(), 8)
+
+  def test_made(self) -> None:
+    """What a new QBuffer answers."""
+    #  QBuffer::QBuffer(QObject *parent)
+    parent = QObject()
+    made = QBuffer(parent)
+    parent2 = QObject()
+    made = QBuffer(parent2)
+    #  QBuffer::QBuffer(QByteArray *buf, QObject *parent)
+    buf = QByteArray(b'Hello World')
+    parent3 = QObject()
+    made = QBuffer(buf, parent3)
+    self.assertAnswer(buf, QByteArray(b'Hello World'))
+    self.assertAnswer(made.data(), QByteArray(b'Hello World'))
+    self.assertAnswer(made.size(), 11)
+    self.assertAnswer(made.bytesAvailable(), 11)
+    buf = QByteArray(b'abcdefgh')
+    parent4 = QObject()
+    made = QBuffer(buf, parent4)
+    self.assertAnswer(buf, QByteArray(b'abcdefgh'))
+    self.assertAnswer(made.data(), QByteArray(b'abcdefgh'))
+    self.assertAnswer(made.size(), 8)
+    self.assertAnswer(made.bytesAvailable(), 8)
+    buf = QByteArray(b'Hello World')
+    made = QBuffer(buf)
+    self.assertAnswer(buf, QByteArray(b'Hello World'))
+    self.assertAnswer(made.data(), QByteArray(b'Hello World'))
+    self.assertAnswer(made.size(), 11)
+    self.assertAnswer(made.bytesAvailable(), 11)
 
   def test_buffer(self) -> None:
     """What 'buffer' answers."""

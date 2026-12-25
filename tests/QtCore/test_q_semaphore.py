@@ -31,8 +31,9 @@ class TestQSemaphore(CharonTest):
     """What a new QSemaphore answers."""
     #  QSemaphore::QSemaphore(int n)
     made = QSemaphore(2)
+    self.assertAnswer(made.available(), 2)
     made = QSemaphore(3)
-    made = QSemaphore()
+    self.assertAnswer(made.available(), 3)
 
   def test_try_acquire(self) -> None:
     """What 'tryAcquire' answers."""
@@ -54,8 +55,11 @@ class TestQSemaphore(CharonTest):
     one, other = self.one, self.other
     #  void QSemaphore::release(int n)
     one.release(2)
+    self.assertAnswer(one.available(), 2)
     other.release(3)
+    self.assertAnswer(other.available(), 3)
     one.release()
+    self.assertAnswer(one.available(), 3)
 
   def test_try_acquire(self) -> None:
     """What 'try_acquire' answers."""

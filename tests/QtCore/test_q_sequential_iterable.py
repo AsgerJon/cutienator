@@ -42,11 +42,6 @@ class TestQSequentialIterable(CharonTest):
     self.assertAnswer(one.canRandomAccessIterate(), False)
     self.assertAnswer(other.canRandomAccessIterate(), False)
 
-  def test_made(self) -> None:
-    """What a new QSequentialIterable answers."""
-    #  QSequentialIterable::QSequentialIterable()
-    made = QSequentialIterable()
-
   def test_set(self) -> None:
     """What 'set' answers."""
     one, other = self.one, self.other
@@ -70,3 +65,17 @@ class TestQSequentialIterable(CharonTest):
     one.removeValue(QSequentialIterable.Position.AtBegin)
     other.removeValue(QSequentialIterable.Position.AtEnd)
     one.removeValue()
+
+  def test_mutable_begin(self) -> None:
+    """What 'mutableBegin' answers."""
+    one, other = self.one, self.other
+    #  iterator QSequentialIterable::mutableBegin()
+    one.mutableBegin()
+    other.mutableBegin()
+
+  def test_mutable_end(self) -> None:
+    """What 'mutableEnd' answers."""
+    one, other = self.one, self.other
+    #  iterator QSequentialIterable::mutableEnd()
+    one.mutableEnd()
+    other.mutableEnd()

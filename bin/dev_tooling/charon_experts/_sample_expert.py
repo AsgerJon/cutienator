@@ -72,7 +72,7 @@ class SampleExpert:
         out.append('QString("%s")' % value.replace(
             '\\', '\\\\').replace('"', '\\"'))
       else:
-        part = re.sub(r'(?<=[A-Za-z_])\.(?=[A-Za-z_])', '::', part)
+        part = re.sub(r'(?<=\w)\.(?=[A-Za-z_])', '::', part)
         for old, new in (('True', 'true'), ('False', 'false')):
           part = re.sub(r'\b%s\b' % old, new, part)
         out.append(part.replace('[', '{').replace(']', '}'))
@@ -218,6 +218,56 @@ class SampleExpert:
       'QBitArray': ("QBitArray.fromBits(b'\\x35\\x02', 10)",
                     "QBitArray.fromBits(b'\\xc6\\x01', 9)"),
       'qfloat16': ('qfloat16(1.5)', 'qfloat16(0.25)', 'qfloat16(3.0)'),
+      #  Those of QtGui.
+      'QColor': ('QColor(12, 34, 56)', 'QColor(200, 100, 50, 128)',
+                 'QColor(0, 255, 127)'),
+      'QBrush': ('QBrush(QColor(12, 34, 56))',
+                 'QBrush(QColor(200, 100, 50), '
+                 'Qt.BrushStyle.Dense4Pattern)'),
+      'QPen': ('QPen(QBrush(QColor(12, 34, 56)), 2.5)',
+               'QPen(QBrush(QColor(200, 100, 50)), 1.0, '
+               'Qt.PenStyle.DashLine)'),
+      'QVector2D': ('QVector2D(1.5, -2.0)', 'QVector2D(0.25, 3.0)',
+                    'QVector2D(4.0, 0.5)'),
+      'QVector3D': ('QVector3D(1.5, -2.0, 0.5)', 'QVector3D(0.25, 3.0, 1.0)',
+                    'QVector3D(4.0, 0.5, -1.5)'),
+      'QVector4D': ('QVector4D(1.5, -2.0, 0.5, 2.0)',
+                    'QVector4D(0.25, 3.0, 1.0, 0.75)',
+                    'QVector4D(4.0, 0.5, -1.5, 1.0)'),
+      'QQuaternion': ('QQuaternion(0.5, 0.5, -0.5, 0.5)',
+                      'QQuaternion(1.0, 0.25, 2.0, -0.75)'),
+      'QMatrix4x4': (
+          'QMatrix4x4(1.0, 0.5, 0.0, 2.0, 0.0, 2.0, 0.25, 1.0, '
+          '0.0, 0.0, 1.5, 3.0, 0.0, 0.0, 0.0, 1.0)',
+          'QMatrix4x4(0.5, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, -2.0, '
+          '-1.0, 0.0, 0.5, 4.0, 0.0, 0.0, 0.0, 1.0)'),
+      'QTransform': (
+          'QTransform(1.0, 0.5, 0.0, -0.25, 2.0, 0.0, 3.0, -1.5, 1.0)',
+          'QTransform(0.5, 0.0, 0.0, 0.0, 4.0, 0.0, 10.0, 20.0, 1.0)'),
+      'QPolygon': (
+          'QPolygon([QPoint(1, 2), QPoint(30, 4), QPoint(15, 26)])',
+          'QPolygon([QPoint(0, 0), QPoint(9, 1), QPoint(8, 7), '
+          'QPoint(-1, 5)])'),
+      'QPolygonF': (
+          'QPolygonF([QPointF(1.5, 2.0), QPointF(30.0, 4.5), '
+          'QPointF(15.0, 26.0)])',
+          'QPolygonF([QPointF(0.0, 0.0), QPointF(9.0, 1.0), '
+          'QPointF(8.5, 7.0)])'),
+      'QRegion': ('QRegion(QRect(2, 3, 40, 30))',
+                  'QRegion(QRect(-5, 10, 25, 15))'),
+      'QKeySequence': ("QKeySequence('Ctrl+A')", "QKeySequence('Alt+F4')"),
+      'QImage': (
+          "QImage.fromData(QByteArray(b'P3 3 2 255 255 0 0 0 255 0 0 0 255 "
+          "12 34 56 200 100 50 9 8 7 '))",
+          "QImage.fromData(QByteArray(b'P3 2 2 255 1 2 3 40 50 60 "
+          "255 255 255 0 0 0 '))"),
+      'QTextLength': ('QTextLength(QTextLength.Type.FixedLength, 2.5)',
+                      'QTextLength(QTextLength.Type.PercentageLength, '
+                      '40.0)'),
+      'QPageRanges': ("QPageRanges.fromString('1-3,5')",
+                      "QPageRanges.fromString('2,7-9')"),
+      'QRgba64': ('QRgba64.fromRgba64(1000, 20000, 300, 65535)',
+                  'QRgba64.fromRgba64(65535, 128, 4000, 30000)'),
   }
 
   #  The classes of Qt a function is handed an object of, and whose objects
@@ -241,6 +291,82 @@ class SampleExpert:
           "QRegularExpression('l+(o)').match('Hello World')",
           "QRegularExpression('(?<abcdefgh>[a-c]+)').match('xabc')"),
       'QMimeDatabase': ('QMimeDatabase()',),
+      'QEvent': ('QEvent(QEvent.Type.EnabledChange)',
+                 'QEvent(QEvent.Type.Leave)'),
+      'QTimerEvent': ('QTimerEvent(3)', 'QTimerEvent(5)'),
+      'QMouseEvent': (
+          'QMouseEvent(QEvent.Type.MouseButtonPress, QPointF(1.5, 2.0), '
+          'QPointF(11.5, 12.0), Qt.MouseButton.LeftButton, '
+          'Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)',
+          'QMouseEvent(QEvent.Type.MouseButtonRelease, QPointF(3.0, 4.5), '
+          'QPointF(13.0, 14.5), Qt.MouseButton.LeftButton, '
+          'Qt.MouseButton.NoButton, Qt.KeyboardModifier.ShiftModifier)'),
+      'QKeyEvent': (
+          'QKeyEvent(QEvent.Type.KeyPress, 32, '
+          "Qt.KeyboardModifier.NoModifier, ' ')",
+          'QKeyEvent(QEvent.Type.KeyRelease, 65, '
+          "Qt.KeyboardModifier.ShiftModifier, 'A')"),
+      'QFocusEvent': (
+          'QFocusEvent(QEvent.Type.FocusIn, '
+          'Qt.FocusReason.MouseFocusReason)',
+          'QFocusEvent(QEvent.Type.FocusOut, '
+          'Qt.FocusReason.TabFocusReason)'),
+      'QWheelEvent': (
+          'QWheelEvent(QPointF(1.5, 2.0), QPointF(11.5, 12.0), '
+          'QPoint(0, 0), QPoint(0, 120), Qt.MouseButton.NoButton, '
+          'Qt.KeyboardModifier.NoModifier, Qt.ScrollPhase.NoScrollPhase, '
+          'False)',
+          'QWheelEvent(QPointF(3.0, 4.5), QPointF(13.0, 14.5), '
+          'QPoint(0, 0), QPoint(0, -240), Qt.MouseButton.NoButton, '
+          'Qt.KeyboardModifier.NoModifier, Qt.ScrollPhase.NoScrollPhase, '
+          'False)'),
+      'QEnterEvent': (
+          'QEnterEvent(QPointF(1.5, 2.0), QPointF(1.5, 2.0), '
+          'QPointF(11.5, 12.0))',
+          'QEnterEvent(QPointF(3.0, 4.5), QPointF(3.0, 4.5), '
+          'QPointF(13.0, 14.5))'),
+      'QResizeEvent': ('QResizeEvent(QSize(40, 30), QSize(20, 10))',
+                       'QResizeEvent(QSize(25, 15), QSize(40, 30))'),
+      'QMoveEvent': ('QMoveEvent(QPoint(4, 3), QPoint(2, 1))',
+                     'QMoveEvent(QPoint(25, 15), QPoint(4, 3))'),
+      'QShowEvent': ('QShowEvent()',),
+      'QHideEvent': ('QHideEvent()',),
+      'QCloseEvent': ('QCloseEvent()',),
+      'QHelpEvent': (
+          'QHelpEvent(QEvent.Type.ToolTip, QPoint(4, 3), QPoint(14, 13))',
+          'QHelpEvent(QEvent.Type.WhatsThis, QPoint(2, 1), '
+          'QPoint(12, 11))'),
+      'QGraphicsSceneMouseEvent': (
+          'QGraphicsSceneMouseEvent(QEvent.Type.GraphicsSceneMousePress)',
+          'QGraphicsSceneMouseEvent('
+          'QEvent.Type.GraphicsSceneMouseRelease)'),
+      'QGraphicsSceneHoverEvent': (
+          'QGraphicsSceneHoverEvent('
+          'QEvent.Type.GraphicsSceneHoverEnter)',
+          'QGraphicsSceneHoverEvent('
+          'QEvent.Type.GraphicsSceneHoverLeave)'),
+      'QPixmap': (
+          "QPixmap.fromImage(QImage.fromData(QByteArray(b'P3 3 2 255 255 0 "
+          "0 0 255 0 0 0 255 12 34 56 200 100 50 9 8 7 ')))",
+          "QPixmap.fromImage(QImage.fromData(QByteArray(b'P3 2 2 255 1 2 3 "
+          "40 50 60 255 255 255 0 0 0 ')))"),
+      'QFont': ("QFont('Hello World', 12)", "QFont('abcdefgh', 9, 75)"),
+      'QIcon': ('QIcon()',),
+      'QTextFormat': ('QTextFormat(2)', 'QTextFormat(1)'),
+      'QTextCursor': ('QTextCursor()',),
+      'QTextOption': (
+          'QTextOption(Qt.AlignmentFlag.AlignRight)',
+          'QTextOption(Qt.AlignmentFlag.AlignHCenter)'),
+      'QPalette': ('QPalette(QColor(12, 34, 56))',
+                   'QPalette(QColor(200, 100, 50))'),
+      'QColorSpace': (
+          'QColorSpace(QColorSpace.NamedColorSpace.SRgb)',
+          'QColorSpace(QColorSpace.NamedColorSpace.DisplayP3)'),
+      'QPainterPath': ('QPainterPath(QPointF(1.5, -2.0))',
+                       'QPainterPath(QPointF(4.0, 0.5))'),
+      'QLinearGradient': (
+          'QLinearGradient(QPointF(1.5, -2.0), QPointF(40.0, 30.5))',
+          'QLinearGradient(QPointF(0.0, 0.0), QPointF(9.0, 1.0))'),
       'QOperatingSystemVersion': (
           'QOperatingSystemVersion('
           'QOperatingSystemVersion.OSType.MacOS, 14, 2, 1)',
@@ -269,7 +395,8 @@ class SampleExpert:
     """Says whether the address of one value of a type is what a function
     taking an address of it reads: not for letters and numbers, where Qt
     reads a row of them."""
-    return name in self.__value_texts__ or name == 'QByteArray'
+    return name in self.__value_texts__ or name == 'QByteArray' or (
+        name in self.__object_texts__ and name.endswith('Event'))
 
   def findObjects(self, qtClass: str) -> Samples:
     """Gives the objects of a class of Qt the calls are made on: its
@@ -324,7 +451,9 @@ class SampleExpert:
       return ()
     typeName = plain if '::' in plain or plain in self.__whole_numbers__ \
         else '%s::%s' % (self.__class_scope__, plain)
-    members = [each for each in kind if each.value]
+    #  One that says how many there are, as 'NImageFormats', is none of them.
+    members = [each for each in kind if each.value and not re.match(
+        r'N(um)?[A-Z][a-z]\w*s$|Last[A-Z]', each.name)]
     if not members:
       #  As Qt::TimerId, whose numbers Qt gives out as the program runs.
       return (*(('%s(%d)' % (text, number), '%s(%d)' % (typeName, number))

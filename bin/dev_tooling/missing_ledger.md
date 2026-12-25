@@ -1326,6 +1326,12 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P315. Found by Charon and mended 2026-12-25, by hand:
+  'QRegularExpression.matchView' and 'globalMatchView' gave a match that read
+  the text after Python had let go of it: 'captured' gave whatever lay there.
+  Both call Qt's 'match' and 'globalMatch' now, whose match holds the text.
+  26 other classes that hold a text were tried with freed memory overwritten
+  (tmp/keep/charon/holders.py): each reads its own.
 - P314. Found by Charon and mended 2026-12-25, by hand: a QReadWriteLock let
   go of while it was locked for writing, and after somebody had waited for it,
   ended the program: Qt's destructor frees what it did not take by 'new'. Such

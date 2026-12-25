@@ -8,13 +8,10 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QModelIndex
-from cutienator.QtCore import QRegularExpression
-from cutienator.QtCore import QSize
-from cutienator.QtCore import QSortFilterProxyModel
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QVariant
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QMimeData, QModelIndex, QObject
+from cutienator.QtCore import QRegularExpression, QSize
+from cutienator.QtCore import QSortFilterProxyModel, QStringList
+from cutienator.QtCore import QStringListModel, QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -38,6 +35,33 @@ class TestQSortFilterProxyModel(CharonTest):
     self.assertAnswer(QSortFilterProxyModel.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QSortFilterProxyModel.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QSortFilterProxyModel::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
+  def test_map_to_source(self) -> None:
+    """What 'mapToSource' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QSortFilterProxyModel::mapToSource(const QModelIndex
+    #      &proxyIndex) const
+    given = one.mapToSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.mapToSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
+  def test_map_from_source(self) -> None:
+    """What 'mapFromSource' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QSortFilterProxyModel::mapFromSource(const QModelIndex
+    #      &sourceIndex) const
+    given = one.mapFromSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.mapFromSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
 
   def test_filter_regular_expression(self) -> None:
     """What 'filterRegularExpression' answers."""
@@ -133,6 +157,68 @@ class TestQSortFilterProxyModel(CharonTest):
     self.assertAnswer(one.autoAcceptChildRows(), False)
     self.assertAnswer(other.autoAcceptChildRows(), False)
 
+  def test_filter_accepts_row(self) -> None:
+    """What 'filterAcceptsRow' answers."""
+    one, other = self.one, self.other
+    #  bool QSortFilterProxyModel::filterAcceptsRow(int source_row, const
+    #      QModelIndex &source_parent) const
+    self.assertAnswer(one.filterAcceptsRow(2, QModelIndex()), True)
+    self.assertAnswer(other.filterAcceptsRow(3, QModelIndex()), True)
+    self.assertAnswer(one.filterAcceptsRow(5, QModelIndex()), True)
+    self.assertAnswer(other.filterAcceptsRow(7, QModelIndex()), True)
+
+  def test_filter_accepts_column(self) -> None:
+    """What 'filterAcceptsColumn' answers."""
+    one, other = self.one, self.other
+    #  bool QSortFilterProxyModel::filterAcceptsColumn(int source_column,
+    #      const QModelIndex &source_parent) const
+    self.assertAnswer(one.filterAcceptsColumn(2, QModelIndex()), True)
+    self.assertAnswer(other.filterAcceptsColumn(3, QModelIndex()), True)
+    self.assertAnswer(one.filterAcceptsColumn(5, QModelIndex()), True)
+    self.assertAnswer(other.filterAcceptsColumn(7, QModelIndex()), True)
+
+  def test_less_than(self) -> None:
+    """What 'lessThan' answers."""
+    one, other = self.one, self.other
+    #  bool QSortFilterProxyModel::lessThan(const QModelIndex &source_left,
+    #      const QModelIndex &source_right) const
+    self.assertAnswer(one.lessThan(QModelIndex(), QModelIndex()), False)
+    self.assertAnswer(other.lessThan(QModelIndex(), QModelIndex()), False)
+    self.assertAnswer(one.lessThan(QModelIndex(), QModelIndex()), False)
+    self.assertAnswer(other.lessThan(QModelIndex(), QModelIndex()), False)
+
+  def test_index(self) -> None:
+    """What 'index' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QSortFilterProxyModel::index(int row, int column, const
+    #      QModelIndex &parent) const
+    given = one.index(2, 3, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.index(3, 5, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = one.index(2, 3)
+    self.assertIs(type(given), QModelIndex)
+
+  def test_parent(self) -> None:
+    """What 'parent' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QSortFilterProxyModel::parent(const QModelIndex &child)
+    #      const
+    given = one.parent(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.parent(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
+  def test_sibling(self) -> None:
+    """What 'sibling' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QSortFilterProxyModel::sibling(int row, int column, const
+    #      QModelIndex &idx) const
+    given = one.sibling(2, 3, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.sibling(3, 5, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
   def test_row_count(self) -> None:
     """What 'rowCount' answers."""
     one, other = self.one, self.other
@@ -200,6 +286,16 @@ class TestQSortFilterProxyModel(CharonTest):
     self.assertAnswer(one.flags(QModelIndex()), Qt.ItemFlags.NoItemFlags)
     self.assertAnswer(other.flags(QModelIndex()), Qt.ItemFlags.NoItemFlags)
 
+  def test_buddy(self) -> None:
+    """What 'buddy' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QSortFilterProxyModel::buddy(const QModelIndex &index)
+    #      const
+    given = one.buddy(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.buddy(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
   def test_span(self) -> None:
     """What 'span' answers."""
     one, other = self.one, self.other
@@ -225,6 +321,28 @@ class TestQSortFilterProxyModel(CharonTest):
     self.assertAnswer(one.supportedDropActions(), Qt.DropActions.CopyAction)
     self.assertAnswer(
         other.supportedDropActions(), Qt.DropActions.CopyAction)
+
+  def test_set_source_model(self) -> None:
+    """What 'setSourceModel' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::setSourceModel(QAbstractItemModel
+    #      *sourceModel)
+    sourceModel = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setSourceModel(sourceModel)
+    self.assertAnswer(
+        one.supportedDropActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+    self.assertAnswer(
+        one.supportedDragActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+    sourceModel2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setSourceModel(sourceModel2)
+    self.assertAnswer(
+        other.supportedDropActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+    self.assertAnswer(
+        other.supportedDragActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
 
   def test_set_filter_key_column(self) -> None:
     """What 'setFilterKeyColumn' answers."""
@@ -396,12 +514,83 @@ class TestQSortFilterProxyModel(CharonTest):
     self.assertAnswer(
         one.setHeaderData(2, Qt.Orientation.Horizontal, QVariant(5)), False)
 
+  def test_made(self) -> None:
+    """What a new QSortFilterProxyModel answers."""
+    #  QSortFilterProxyModel::QSortFilterProxyModel(QObject *parent)
+    parent = QObject()
+    made = QSortFilterProxyModel(parent)
+    parent2 = QObject()
+    made = QSortFilterProxyModel(parent2)
+
   def test_invalidate(self) -> None:
     """What 'invalidate' answers."""
     one, other = self.one, self.other
     #  void QSortFilterProxyModel::invalidate()
     one.invalidate()
     other.invalidate()
+
+  def test_begin_filter_change(self) -> None:
+    """What 'beginFilterChange' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::beginFilterChange()
+    one.beginFilterChange()
+    other.beginFilterChange()
+
+  def test_end_filter_change(self) -> None:
+    """What 'endFilterChange' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::endFilterChange(Directions directions)
+    one.endFilterChange(QSortFilterProxyModel.Directions.Rows)
+    other.endFilterChange(QSortFilterProxyModel.Directions.Both)
+    one.endFilterChange()
+
+  def test_invalidate_filter(self) -> None:
+    """What 'invalidateFilter' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::invalidateFilter()
+    one.invalidateFilter()
+    other.invalidateFilter()
+
+  def test_invalidate_rows_filter(self) -> None:
+    """What 'invalidateRowsFilter' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::invalidateRowsFilter()
+    one.invalidateRowsFilter()
+    other.invalidateRowsFilter()
+
+  def test_invalidate_columns_filter(self) -> None:
+    """What 'invalidateColumnsFilter' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::invalidateColumnsFilter()
+    one.invalidateColumnsFilter()
+    other.invalidateColumnsFilter()
+
+  def test_drop_mime_data(self) -> None:
+    """What 'dropMimeData' answers."""
+    one, other = self.one, self.other
+    #  bool QSortFilterProxyModel::dropMimeData(const QMimeData *data,
+    #      Qt::DropAction action, int row, int column, const QModelIndex
+    #      &parent)
+    data = QMimeData()
+    self.assertAnswer(
+        one.dropMimeData(
+            data, Qt.DropAction.CopyAction, 2, 3, QModelIndex()),
+        False)
+    data2 = QMimeData()
+    self.assertAnswer(
+        other.dropMimeData(
+            data2, Qt.DropAction.TargetMoveAction, 3, 5, QModelIndex()),
+        False)
+    data3 = QMimeData()
+    self.assertAnswer(
+        one.dropMimeData(
+            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+        False)
+    data4 = QMimeData()
+    self.assertAnswer(
+        other.dropMimeData(
+            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+        False)
 
   def test_insert_rows(self) -> None:
     """What 'insertRows' answers."""
@@ -466,3 +655,78 @@ class TestQSortFilterProxyModel(CharonTest):
     self.assertAnswer(other.sortOrder(), Qt.SortOrder.DescendingOrder)
     one.sort(2)
     self.assertAnswer(one.sortOrder(), Qt.SortOrder.AscendingOrder)
+
+  def test_dynamic_sort_filter_changed(self) -> None:
+    """What 'dynamicSortFilterChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::dynamicSortFilterChanged(bool
+    #      dynamicSortFilter)
+    self.assertEmits(one.dynamicSortFilterChanged, (True,), (True,))
+    self.assertEmits(other.dynamicSortFilterChanged, (False,), (False,))
+
+  def test_filter_case_sensitivity_changed(self) -> None:
+    """What 'filterCaseSensitivityChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::filterCaseSensitivityChanged(Qt::
+    #      CaseSensitivity filterCaseSensitivity)
+    self.assertEmits(
+        one.filterCaseSensitivityChanged,
+        (Qt.CaseSensitivity.CaseSensitive,),
+        (Qt.CaseSensitivity.CaseSensitive,))
+    self.assertEmits(
+        other.filterCaseSensitivityChanged,
+        (Qt.CaseSensitivity.CaseSensitive,),
+        (Qt.CaseSensitivity.CaseSensitive,))
+
+  def test_sort_case_sensitivity_changed(self) -> None:
+    """What 'sortCaseSensitivityChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::sortCaseSensitivityChanged(Qt::
+    #      CaseSensitivity sortCaseSensitivity)
+    self.assertEmits(
+        one.sortCaseSensitivityChanged,
+        (Qt.CaseSensitivity.CaseSensitive,),
+        (Qt.CaseSensitivity.CaseSensitive,))
+    self.assertEmits(
+        other.sortCaseSensitivityChanged,
+        (Qt.CaseSensitivity.CaseSensitive,),
+        (Qt.CaseSensitivity.CaseSensitive,))
+
+  def test_sort_locale_aware_changed(self) -> None:
+    """What 'sortLocaleAwareChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::sortLocaleAwareChanged(bool
+    #      sortLocaleAware)
+    self.assertEmits(one.sortLocaleAwareChanged, (True,), (True,))
+    self.assertEmits(other.sortLocaleAwareChanged, (False,), (False,))
+
+  def test_sort_role_changed(self) -> None:
+    """What 'sortRoleChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::sortRoleChanged(int sortRole)
+    self.assertEmits(one.sortRoleChanged, (2,), (2,))
+    self.assertEmits(other.sortRoleChanged, (3,), (3,))
+
+  def test_filter_role_changed(self) -> None:
+    """What 'filterRoleChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::filterRoleChanged(int filterRole)
+    self.assertEmits(one.filterRoleChanged, (2,), (2,))
+    self.assertEmits(other.filterRoleChanged, (3,), (3,))
+
+  def test_recursive_filtering_enabled_changed(self) -> None:
+    """What 'recursiveFilteringEnabledChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::recursiveFilteringEnabledChanged(bool
+    #      recursiveFilteringEnabled)
+    self.assertEmits(one.recursiveFilteringEnabledChanged, (True,), (True,))
+    self.assertEmits(
+        other.recursiveFilteringEnabledChanged, (False,), (False,))
+
+  def test_auto_accept_child_rows_changed(self) -> None:
+    """What 'autoAcceptChildRowsChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSortFilterProxyModel::autoAcceptChildRowsChanged(bool
+    #      autoAcceptChildRows)
+    self.assertEmits(one.autoAcceptChildRowsChanged, (True,), (True,))
+    self.assertEmits(other.autoAcceptChildRowsChanged, (False,), (False,))

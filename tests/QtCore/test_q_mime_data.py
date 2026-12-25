@@ -7,12 +7,8 @@ TestQMimeData asks each function of QMimeData what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QList
-from cutienator.QtCore import QMimeData
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QUrl
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QByteArray, QList, QMetaType, QMimeData
+from cutienator.QtCore import QStringList, QUrl, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -33,6 +29,13 @@ class TestQMimeData(CharonTest):
     self.assertAnswer(QMimeData.tr('abcdefgh', 'x=1; y=2', 3), 'abcdefgh')
     self.assertAnswer(QMimeData.tr('Hello World'), 'Hello World')
     self.assertAnswer(QMimeData.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QMimeData::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
 
   def test_urls(self) -> None:
     """What 'urls' answers."""
@@ -127,33 +130,70 @@ class TestQMimeData(CharonTest):
     self.assertAnswer(one.formats(), QStringList([]))
     self.assertAnswer(other.formats(), QStringList([]))
 
+  def test_retrieve_data(self) -> None:
+    """What 'retrieveData' answers."""
+    one, other = self.one, self.other
+    #  QVariant QMimeData::retrieveData(const QString &mimetype, QMetaType
+    #      preferredType) const
+    self.assertAnswer(
+        one.retrieveData('Hello World', QMetaType.fromName(b'QString')),
+        QVariant())
+    self.assertAnswer(
+        other.retrieveData('abcdefgh', QMetaType.fromName(b'int')),
+        QVariant())
+
   def test_set_text(self) -> None:
     """What 'setText' answers."""
     one, other = self.one, self.other
     #  void QMimeData::setText(const QString &text)
     one.setText('Hello World')
+    self.assertAnswer(one.text(), 'Hello World')
+    self.assertAnswer(one.hasText(), True)
+    self.assertAnswer(one.formats(), QStringList(['text/plain']))
     other.setText('abcdefgh')
+    self.assertAnswer(other.text(), 'abcdefgh')
+    self.assertAnswer(other.hasText(), True)
+    self.assertAnswer(other.formats(), QStringList(['text/plain']))
 
   def test_set_html(self) -> None:
     """What 'setHtml' answers."""
     one, other = self.one, self.other
     #  void QMimeData::setHtml(const QString &html)
     one.setHtml('Hello World')
+    self.assertAnswer(one.html(), 'Hello World')
+    self.assertAnswer(one.hasHtml(), True)
+    self.assertAnswer(one.formats(), QStringList(['text/html']))
     other.setHtml('abcdefgh')
+    self.assertAnswer(other.html(), 'abcdefgh')
+    self.assertAnswer(other.hasHtml(), True)
+    self.assertAnswer(other.formats(), QStringList(['text/html']))
 
   def test_set_image_data(self) -> None:
     """What 'setImageData' answers."""
     one, other = self.one, self.other
     #  void QMimeData::setImageData(const QVariant &image)
     one.setImageData(QVariant(5))
+    self.assertAnswer(one.imageData(), QVariant(5))
+    self.assertAnswer(one.hasImage(), True)
+    self.assertAnswer(one.formats(), QStringList(['application/x-qt-image']))
     other.setImageData(QVariant('12'))
+    self.assertAnswer(other.imageData(), QVariant('12'))
+    self.assertAnswer(other.hasImage(), True)
+    self.assertAnswer(
+        other.formats(), QStringList(['application/x-qt-image']))
 
   def test_set_color_data(self) -> None:
     """What 'setColorData' answers."""
     one, other = self.one, self.other
     #  void QMimeData::setColorData(const QVariant &color)
     one.setColorData(QVariant(5))
+    self.assertAnswer(one.colorData(), QVariant(5))
+    self.assertAnswer(one.hasColor(), True)
+    self.assertAnswer(one.formats(), QStringList(['application/x-color']))
     other.setColorData(QVariant('12'))
+    self.assertAnswer(other.colorData(), QVariant('12'))
+    self.assertAnswer(other.hasColor(), True)
+    self.assertAnswer(other.formats(), QStringList(['application/x-color']))
 
   def test_set_data(self) -> None:
     """What 'setData' answers."""
@@ -161,19 +201,9 @@ class TestQMimeData(CharonTest):
     #  void QMimeData::setData(const QString &mimetype, const QByteArray
     #      &data)
     one.setData('Hello World', QByteArray(b'Hello World'))
+    self.assertAnswer(one.formats(), QStringList(['Hello World']))
     other.setData('abcdefgh', QByteArray(b'abcdefgh'))
-
-  def test_made(self) -> None:
-    """What a new QMimeData answers."""
-    #  QMimeData::QMimeData()
-    made = QMimeData()
-
-  def test_remove_format(self) -> None:
-    """What 'removeFormat' answers."""
-    one, other = self.one, self.other
-    #  void QMimeData::removeFormat(const QString &mimetype)
-    one.removeFormat('Hello World')
-    other.removeFormat('abcdefgh')
+    self.assertAnswer(other.formats(), QStringList(['abcdefgh']))
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

@@ -45,8 +45,6 @@ class TestQXmlStreamNotationDeclaration(CharonTest):
   def test_made(self) -> None:
     """What a new QXmlStreamNotationDeclaration answers."""
     one, other = self.one, self.other
-    #  QXmlStreamNotationDeclaration::QXmlStreamNotationDeclaration()
-    made = QXmlStreamNotationDeclaration()
     #  QXmlStreamNotationDeclaration::QXmlStreamNotationDeclaration(const
     #      QXmlStreamNotationDeclaration &other)
     made = QXmlStreamNotationDeclaration(other)

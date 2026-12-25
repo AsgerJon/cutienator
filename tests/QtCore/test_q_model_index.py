@@ -41,6 +41,42 @@ class TestQModelIndex(CharonTest):
     self.assertAnswer(one.internalId(), 0)
     self.assertAnswer(other.internalId(), 0)
 
+  def test_parent(self) -> None:
+    """What 'parent' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QModelIndex::parent() const
+    given = one.parent()
+    self.assertIs(type(given), QModelIndex)
+    given = other.parent()
+    self.assertIs(type(given), QModelIndex)
+
+  def test_sibling(self) -> None:
+    """What 'sibling' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QModelIndex::sibling(int row, int column) const
+    given = one.sibling(2, 3)
+    self.assertIs(type(given), QModelIndex)
+    given = other.sibling(3, 5)
+    self.assertIs(type(given), QModelIndex)
+
+  def test_sibling_at_column(self) -> None:
+    """What 'siblingAtColumn' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QModelIndex::siblingAtColumn(int column) const
+    given = one.siblingAtColumn(2)
+    self.assertIs(type(given), QModelIndex)
+    given = other.siblingAtColumn(3)
+    self.assertIs(type(given), QModelIndex)
+
+  def test_sibling_at_row(self) -> None:
+    """What 'siblingAtRow' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QModelIndex::siblingAtRow(int row) const
+    given = one.siblingAtRow(2)
+    self.assertIs(type(given), QModelIndex)
+    given = other.siblingAtRow(3)
+    self.assertIs(type(given), QModelIndex)
+
   def test_data(self) -> None:
     """What 'data' answers."""
     one, other = self.one, self.other
@@ -56,6 +92,13 @@ class TestQModelIndex(CharonTest):
     #  Qt::ItemFlags QModelIndex::flags() const
     self.assertAnswer(one.flags(), Qt.ItemFlags.NoItemFlags)
     self.assertAnswer(other.flags(), Qt.ItemFlags.NoItemFlags)
+
+  def test_model(self) -> None:
+    """What 'model' answers."""
+    one, other = self.one, self.other
+    #  const QAbstractItemModel *QModelIndex::model() const
+    self.assertIsNone(one.model())
+    self.assertIsNone(other.model())
 
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
@@ -121,8 +164,6 @@ class TestQModelIndex(CharonTest):
   def test_made(self) -> None:
     """What a new QModelIndex answers."""
     one, other = self.one, self.other
-    #  QModelIndex::QModelIndex()
-    made = QModelIndex()
     #  QModelIndex::QModelIndex(const QModelIndex &other)
     made = QModelIndex(other)
     made = QModelIndex(one)

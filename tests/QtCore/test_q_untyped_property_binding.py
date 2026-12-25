@@ -8,7 +8,8 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QMetaType, QUntypedPropertyBinding
+from cutienator.QtCore import QMetaType, QPropertyBindingError
+from cutienator.QtCore import QUntypedPropertyBinding
 
 from tests.charon_test import CharonTest
 
@@ -28,6 +29,15 @@ class TestQUntypedPropertyBinding(CharonTest):
     self.assertAnswer(one.isNull(), True)
     self.assertAnswer(other.isNull(), True)
 
+  def test_error(self) -> None:
+    """What 'error' answers."""
+    one, other = self.one, self.other
+    #  QPropertyBindingError QUntypedPropertyBinding::error() const
+    given = one.error()
+    self.assertIs(type(given), QPropertyBindingError)
+    given = other.error()
+    self.assertIs(type(given), QPropertyBindingError)
+
   def test_value_meta_type(self) -> None:
     """What 'valueMetaType' answers."""
     one, other = self.one, self.other
@@ -38,8 +48,6 @@ class TestQUntypedPropertyBinding(CharonTest):
   def test_made(self) -> None:
     """What a new QUntypedPropertyBinding answers."""
     one, other = self.one, self.other
-    #  QUntypedPropertyBinding::QUntypedPropertyBinding()
-    made = QUntypedPropertyBinding()
     #  QUntypedPropertyBinding::QUntypedPropertyBinding(const
     #      QUntypedPropertyBinding &other)
     made = QUntypedPropertyBinding(other)

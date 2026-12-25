@@ -7,15 +7,8 @@ TestQLocale asks each function of QLocale what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QCalendar
-from cutienator.QtCore import QDate
-from cutienator.QtCore import QDateTime
-from cutienator.QtCore import QList
-from cutienator.QtCore import QLocale
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QTime
-from cutienator.QtCore import QTimeZone
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QCalendar, QDate, QDateTime, QList, QLocale
+from cutienator.QtCore import QStringList, QTime, QTimeZone
 
 from tests.charon_test import CharonTest
 
@@ -40,9 +33,9 @@ class TestQLocale(CharonTest):
         'C')
     self.assertAnswer(
         QLocale.languageToCode(
-            QLocale.Language.LastLanguage,
+            QLocale.Language.Walamo,
             QLocale.LanguageCodeTypes.AnyLanguageCode),
-        'shn')
+        'wal')
     self.assertAnswer(QLocale.languageToCode(QLocale.Language.C), 'C')
 
   def test_code_to_language(self) -> None:
@@ -66,7 +59,8 @@ class TestQLocale(CharonTest):
     self.assertAnswer(
         QLocale.territoryToCode(QLocale.Country.Afghanistan), 'AF')
     self.assertAnswer(
-        QLocale.territoryToCode(QLocale.Country.LastCountry), 'ZW')
+        QLocale.territoryToCode(QLocale.Country.WallisAndFutunaIslands),
+        'WF')
 
   def test_country_to_code(self) -> None:
     """What 'countryToCode' answers."""
@@ -74,7 +68,7 @@ class TestQLocale(CharonTest):
     self.assertAnswer(
         QLocale.countryToCode(QLocale.Country.Afghanistan), 'AF')
     self.assertAnswer(
-        QLocale.countryToCode(QLocale.Country.LastCountry), 'ZW')
+        QLocale.countryToCode(QLocale.Country.WallisAndFutunaIslands), 'WF')
 
   def test_code_to_country(self) -> None:
     """What 'codeToCountry' answers."""
@@ -90,7 +84,8 @@ class TestQLocale(CharonTest):
     self.assertAnswer(
         QLocale.scriptToCode(QLocale.Script.AdlamScript), 'Adlm')
     self.assertAnswer(
-        QLocale.scriptToCode(QLocale.Script.LastScript), 'Rohg')
+        QLocale.scriptToCode(QLocale.Script.TraditionalChineseScript),
+        'Hant')
 
   def test_code_to_script(self) -> None:
     """What 'codeToScript' answers."""
@@ -105,7 +100,7 @@ class TestQLocale(CharonTest):
     #  QString QLocale::languageToString(Language language)
     self.assertAnswer(QLocale.languageToString(QLocale.Language.C), 'C')
     self.assertAnswer(
-        QLocale.languageToString(QLocale.Language.LastLanguage), 'Shan')
+        QLocale.languageToString(QLocale.Language.Walamo), 'Wolaytta')
 
   def test_territory_to_string(self) -> None:
     """What 'territoryToString' answers."""
@@ -114,7 +109,8 @@ class TestQLocale(CharonTest):
         QLocale.territoryToString(QLocale.Country.Afghanistan),
         'Afghanistan')
     self.assertAnswer(
-        QLocale.territoryToString(QLocale.Country.LastCountry), 'Zimbabwe')
+        QLocale.territoryToString(QLocale.Country.WallisAndFutunaIslands),
+        'Wallis & Futuna')
 
   def test_country_to_string(self) -> None:
     """What 'countryToString' answers."""
@@ -122,7 +118,8 @@ class TestQLocale(CharonTest):
     self.assertAnswer(
         QLocale.countryToString(QLocale.Country.Afghanistan), 'Afghanistan')
     self.assertAnswer(
-        QLocale.countryToString(QLocale.Country.LastCountry), 'Zimbabwe')
+        QLocale.countryToString(QLocale.Country.WallisAndFutunaIslands),
+        'Wallis & Futuna')
 
   def test_script_to_string(self) -> None:
     """What 'scriptToString' answers."""
@@ -130,7 +127,8 @@ class TestQLocale(CharonTest):
     self.assertAnswer(
         QLocale.scriptToString(QLocale.Script.AdlamScript), 'Adlam')
     self.assertAnswer(
-        QLocale.scriptToString(QLocale.Script.LastScript), 'Hanifi Rohingya')
+        QLocale.scriptToString(QLocale.Script.TraditionalChineseScript),
+        'Traditional Han')
 
   def test_c(self) -> None:
     """What 'c' answers."""
@@ -149,31 +147,10 @@ class TestQLocale(CharonTest):
         QList[QLocale]([QLocale('C')]))
     self.assertAnswer(
         QLocale.matchingLocales(
-            QLocale.Language.LastLanguage,
-            QLocale.Script.LastScript,
-            QLocale.Country.LastCountry),
+            QLocale.Language.Walamo,
+            QLocale.Script.TraditionalChineseScript,
+            QLocale.Country.WallisAndFutunaIslands),
         QList[QLocale]([]))
-
-  def test_language(self) -> None:
-    """What 'language' answers."""
-    one, other = self.one, self.other
-    #  Language QLocale::language() const
-    self.assertAnswer(one.language(), QLocale.Language.German)
-    self.assertAnswer(other.language(), QLocale.Language.English)
-
-  def test_script(self) -> None:
-    """What 'script' answers."""
-    one, other = self.one, self.other
-    #  Script QLocale::script() const
-    self.assertAnswer(one.script(), QLocale.Script.LatinScript)
-    self.assertAnswer(other.script(), QLocale.Script.LatinScript)
-
-  def test_country(self) -> None:
-    """What 'country' answers."""
-    one, other = self.one, self.other
-    #  Country QLocale::country() const
-    self.assertAnswer(one.country(), QLocale.Country.Germany)
-    self.assertAnswer(other.country(), QLocale.Country.UnitedStates)
 
   def test_name(self) -> None:
     """What 'name' answers."""
@@ -190,27 +167,6 @@ class TestQLocale(CharonTest):
     self.assertAnswer(one.bcp47Name(QLocale.TagSeparator.Dash), 'de')
     self.assertAnswer(other.bcp47Name(QLocale.TagSeparator.Underscore), 'en')
     self.assertAnswer(one.bcp47Name(), 'de')
-
-  def test_native_language_name(self) -> None:
-    """What 'nativeLanguageName' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::nativeLanguageName() const
-    self.assertAnswer(one.nativeLanguageName(), 'Deutsch')
-    self.assertAnswer(other.nativeLanguageName(), 'American English')
-
-  def test_native_territory_name(self) -> None:
-    """What 'nativeTerritoryName' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::nativeTerritoryName() const
-    self.assertAnswer(one.nativeTerritoryName(), 'Deutschland')
-    self.assertAnswer(other.nativeTerritoryName(), 'United States')
-
-  def test_native_country_name(self) -> None:
-    """What 'nativeCountryName' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::nativeCountryName() const
-    self.assertAnswer(one.nativeCountryName(), 'Deutschland')
-    self.assertAnswer(other.nativeCountryName(), 'United States')
 
   def test_to_short(self) -> None:
     """What 'toShort' answers."""
@@ -606,55 +562,6 @@ class TestQLocale(CharonTest):
             QCalendar(QCalendar.System.Gregorian)),
         QDateTime())
 
-  def test_decimal_point(self) -> None:
-    """What 'decimalPoint' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::decimalPoint() const
-    self.assertAnswer(one.decimalPoint(), ',')
-    self.assertAnswer(other.decimalPoint(), '.')
-
-  def test_group_separator(self) -> None:
-    """What 'groupSeparator' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::groupSeparator() const
-    self.assertAnswer(one.groupSeparator(), '.')
-    self.assertAnswer(other.groupSeparator(), ',')
-
-  def test_percent(self) -> None:
-    """What 'percent' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::percent() const
-    self.assertAnswer(one.percent(), '%')
-    self.assertAnswer(other.percent(), '%')
-
-  def test_zero_digit(self) -> None:
-    """What 'zeroDigit' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::zeroDigit() const
-    self.assertAnswer(one.zeroDigit(), '0')
-    self.assertAnswer(other.zeroDigit(), '0')
-
-  def test_negative_sign(self) -> None:
-    """What 'negativeSign' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::negativeSign() const
-    self.assertAnswer(one.negativeSign(), '-')
-    self.assertAnswer(other.negativeSign(), '-')
-
-  def test_positive_sign(self) -> None:
-    """What 'positiveSign' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::positiveSign() const
-    self.assertAnswer(one.positiveSign(), '+')
-    self.assertAnswer(other.positiveSign(), '+')
-
-  def test_exponential(self) -> None:
-    """What 'exponential' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::exponential() const
-    self.assertAnswer(one.exponential(), 'E')
-    self.assertAnswer(other.exponential(), 'E')
-
   def test_month_name(self) -> None:
     """What 'monthName' answers."""
     one, other = self.one, self.other
@@ -693,27 +600,6 @@ class TestQLocale(CharonTest):
         other.standaloneDayName(3, QLocale.FormatType.NarrowFormat), 'W')
     self.assertAnswer(one.standaloneDayName(2), 'Dienstag')
 
-  def test_first_day_of_week(self) -> None:
-    """What 'firstDayOfWeek' answers."""
-    one, other = self.one, self.other
-    #  Qt::DayOfWeek QLocale::firstDayOfWeek() const
-    self.assertAnswer(one.firstDayOfWeek(), Qt.DayOfWeek.Monday)
-    self.assertAnswer(other.firstDayOfWeek(), Qt.DayOfWeek.Sunday)
-
-  def test_am_text(self) -> None:
-    """What 'amText' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::amText() const
-    self.assertAnswer(one.amText(), 'AM')
-    self.assertAnswer(other.amText(), 'AM')
-
-  def test_pm_text(self) -> None:
-    """What 'pmText' answers."""
-    one, other = self.one, self.other
-    #  QString QLocale::pmText() const
-    self.assertAnswer(one.pmText(), 'PM')
-    self.assertAnswer(other.pmText(), 'PM')
-
   def test_measurement_system(self) -> None:
     """What 'measurementSystem' answers."""
     one, other, empty = self.one, self.other, self.empty
@@ -725,20 +611,6 @@ class TestQLocale(CharonTest):
         QLocale.MeasurementSystem.ImperialUSSystem)
     self.assertAnswer(
         empty.measurementSystem(), QLocale.MeasurementSystem.MetricSystem)
-
-  def test_collation(self) -> None:
-    """What 'collation' answers."""
-    one, other = self.one, self.other
-    #  QLocale QLocale::collation() const
-    self.assertAnswer(one.collation(), QLocale('de_DE'))
-    self.assertAnswer(other.collation(), QLocale('en_US'))
-
-  def test_text_direction(self) -> None:
-    """What 'textDirection' answers."""
-    one, other = self.one, self.other
-    #  Qt::LayoutDirection QLocale::textDirection() const
-    self.assertAnswer(one.textDirection(), Qt.LayoutDirection.LeftToRight)
-    self.assertAnswer(other.textDirection(), Qt.LayoutDirection.LeftToRight)
 
   def test_to_upper(self) -> None:
     """What 'toUpper' answers."""
@@ -815,15 +687,6 @@ class TestQLocale(CharonTest):
         one.uiLanguages(),
         QStringList(['de-Latn-DE', 'de-DE', 'de-Latn', 'de']))
 
-  def test_number_options(self) -> None:
-    """What 'numberOptions' answers."""
-    one, other = self.one, self.other
-    #  NumberOptions QLocale::numberOptions() const
-    self.assertAnswer(
-        one.numberOptions(), QLocale.NumberOptions.DefaultNumberOptions)
-    self.assertAnswer(
-        other.numberOptions(), QLocale.NumberOptions.DefaultNumberOptions)
-
   def test_quote_string(self) -> None:
     """What 'quoteString' answers."""
     one, other = self.one, self.other
@@ -894,8 +757,9 @@ class TestQLocale(CharonTest):
         QLocale(QLocale.Language.C, QLocale.Country.Afghanistan),
         QLocale('C'))
     self.assertAnswer(
-        QLocale(QLocale.Language.LastLanguage, QLocale.Country.LastCountry),
-        QLocale('shn_MM'))
+        QLocale(
+            QLocale.Language.Walamo, QLocale.Country.WallisAndFutunaIslands),
+        QLocale('wal_ET'))
     #  QLocale::QLocale(Language language, Script script, Territory
     #      territory)
     self.assertAnswer(
@@ -906,10 +770,10 @@ class TestQLocale(CharonTest):
         QLocale('C'))
     self.assertAnswer(
         QLocale(
-            QLocale.Language.LastLanguage,
-            QLocale.Script.LastScript,
-            QLocale.Country.LastCountry),
-        QLocale('shn_MM'))
+            QLocale.Language.Walamo,
+            QLocale.Script.TraditionalChineseScript,
+            QLocale.Country.WallisAndFutunaIslands),
+        QLocale('wal_ET'))
     self.assertAnswer(QLocale(QLocale.Language.C), QLocale('C'))
     self.assertAnswer(
         QLocale(QLocale.Language.C, QLocale.Script.AdlamScript),
@@ -927,11 +791,11 @@ class TestQLocale(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QLocale::swap(QLocale &other)
-    other = QLocale(QLocale.Language.German, QLocale.Country.Germany)
-    one.swap(other)
+    given = QLocale(QLocale.Language.German, QLocale.Country.Germany)
+    one.swap(given)
     self.assertAnswer(one, QLocale('de_DE'))
-    self.assertAnswer(other, QLocale('de_DE'))
-    other = QLocale(QLocale.Language.English, QLocale.Country.UnitedStates)
-    other.swap(other)
+    self.assertAnswer(given, QLocale('de_DE'))
+    given = QLocale(QLocale.Language.English, QLocale.Country.UnitedStates)
+    other.swap(given)
     self.assertAnswer(other, QLocale('en_US'))
-    self.assertAnswer(other, QLocale('en_US'))
+    self.assertAnswer(given, QLocale('en_US'))

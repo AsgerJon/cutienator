@@ -1,0 +1,141 @@
+"""
+TestQGraphicsSimpleTextItem asks each function of QGraphicsSimpleTextItem
+what Qt answers in C++.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by dev_tooling.Charon: the answers are those of Qt 6.12.0, asked
+#  in C++. Changes made here are lost.
+from __future__ import annotations
+
+from cutienator.QtCore import QPointF, QRectF, QVariant
+from cutienator.QtGui import QFont, QPainterPath
+from cutienator.QtWidgets import QApplication, QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsSimpleTextItem
+
+from tests.charon_test import CharonTest
+
+
+class TestQGraphicsSimpleTextItem(CharonTest):
+  """The functions of QGraphicsSimpleTextItem."""
+
+  __needed_application__ = QApplication
+
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QGraphicsSimpleTextItem()
+    self.other = QGraphicsSimpleTextItem()
+
+  def test_text(self) -> None:
+    """What 'text' answers."""
+    one, other = self.one, self.other
+    #  QString QGraphicsSimpleTextItem::text() const
+    self.assertAnswer(one.text(), '')
+    self.assertAnswer(other.text(), '')
+
+  def test_font(self) -> None:
+    """What 'font' answers."""
+    one, other = self.one, self.other
+    #  QFont QGraphicsSimpleTextItem::font() const
+    given = one.font()
+    self.assertIs(type(given), QFont)
+    given = other.font()
+    self.assertIs(type(given), QFont)
+
+  def test_bounding_rect(self) -> None:
+    """What 'boundingRect' answers."""
+    one, other = self.one, self.other
+    #  QRectF QGraphicsSimpleTextItem::boundingRect() const
+    self.assertAnswer(one.boundingRect(), QRectF(0.0, 0.0, 0.0, 0.0))
+    self.assertAnswer(other.boundingRect(), QRectF(0.0, 0.0, 0.0, 0.0))
+
+  def test_shape(self) -> None:
+    """What 'shape' answers."""
+    one, other = self.one, self.other
+    #  QPainterPath QGraphicsSimpleTextItem::shape() const
+    given = one.shape()
+    self.assertIs(type(given), QPainterPath)
+    given = other.shape()
+    self.assertIs(type(given), QPainterPath)
+
+  def test_contains(self) -> None:
+    """What 'contains' answers."""
+    one, other = self.one, self.other
+    #  bool QGraphicsSimpleTextItem::contains(const QPointF &point) const
+    self.assertAnswer(one.contains(QPointF(1.5, -2.0)), False)
+    self.assertAnswer(other.contains(QPointF(-0.75, 3.25)), False)
+    self.assertAnswer(one.contains(QPointF(4.0, 0.5)), False)
+    self.assertAnswer(other.contains(QPointF(1.5, -2.0)), False)
+
+  def test_is_obscured_by(self) -> None:
+    """What 'isObscuredBy' answers."""
+    one, other = self.one, self.other
+    #  bool QGraphicsSimpleTextItem::isObscuredBy(const QGraphicsItem *item)
+    #      const
+    item = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
+    self.assertAnswer(one.isObscuredBy(item), False)
+    item2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    self.assertAnswer(other.isObscuredBy(item2), False)
+    item3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
+    self.assertAnswer(one.isObscuredBy(item3), False)
+    item4 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    self.assertAnswer(other.isObscuredBy(item4), False)
+
+  def test_opaque_area(self) -> None:
+    """What 'opaqueArea' answers."""
+    one, other = self.one, self.other
+    #  QPainterPath QGraphicsSimpleTextItem::opaqueArea() const
+    given = one.opaqueArea()
+    self.assertIs(type(given), QPainterPath)
+    given = other.opaqueArea()
+    self.assertIs(type(given), QPainterPath)
+
+  def test_type(self) -> None:
+    """What 'type' answers."""
+    one, other = self.one, self.other
+    #  int QGraphicsSimpleTextItem::type() const
+    self.assertAnswer(one.type(), 9)
+    self.assertAnswer(other.type(), 9)
+
+  def test_extension(self) -> None:
+    """What 'extension' answers."""
+    one, other = self.one, self.other
+    #  QVariant QGraphicsSimpleTextItem::extension(const QVariant &variant)
+    #      const
+    self.assertAnswer(one.extension(QVariant(5)), QVariant())
+    self.assertAnswer(other.extension(QVariant('12')), QVariant())
+
+  def test_set_text(self) -> None:
+    """What 'setText' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsSimpleTextItem::setText(const QString &text)
+    one.setText('Hello World')
+    self.assertAnswer(one.text(), 'Hello World')
+    other.setText('abcdefgh')
+    self.assertAnswer(other.text(), 'abcdefgh')
+
+  def test_set_font(self) -> None:
+    """What 'setFont' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsSimpleTextItem::setFont(const QFont &font)
+    one.setFont(QFont('Hello World', 12))
+    other.setFont(QFont('abcdefgh', 9, 75))
+
+  def test_made(self) -> None:
+    """What a new QGraphicsSimpleTextItem answers."""
+    #  QGraphicsSimpleTextItem::QGraphicsSimpleTextItem(QGraphicsItem
+    #      *parent)
+    parent = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
+    made = QGraphicsSimpleTextItem(parent)
+    parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    made = QGraphicsSimpleTextItem(parent2)
+    #  QGraphicsSimpleTextItem::QGraphicsSimpleTextItem(const QString &text,
+    #      QGraphicsItem *parent)
+    parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
+    made = QGraphicsSimpleTextItem('Hello World', parent3)
+    self.assertAnswer(made.text(), 'Hello World')
+    parent4 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    made = QGraphicsSimpleTextItem('abcdefgh', parent4)
+    self.assertAnswer(made.text(), 'abcdefgh')
+    made = QGraphicsSimpleTextItem('Hello World')
+    self.assertAnswer(made.text(), 'Hello World')

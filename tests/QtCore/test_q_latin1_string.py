@@ -7,12 +7,8 @@ TestQLatin1String asks each function of QLatin1String what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QByteArrayView
-from cutienator.QtCore import QChar
-from cutienator.QtCore import QLatin1Char
-from cutienator.QtCore import QLatin1String
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QByteArray, QByteArrayView, QChar, QLatin1Char
+from cutienator.QtCore import QLatin1String, Qt
 
 from tests.charon_test import CharonTest
 
@@ -640,6 +636,13 @@ class TestQLatin1String(CharonTest):
     self.assertAnswer(one.trimmed(), QLatin1String('Hello World'))
     self.assertAnswer(other.trimmed(), QLatin1String('abcdefgh'))
     self.assertAnswer(empty.trimmed(), QLatin1String(''))
+
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  QLatin1Char QLatin1String::operator[](qsizetype i) const
+    self.assertAnswer(one[2], QLatin1Char('l'))
+    self.assertAnswer(other[3], QLatin1Char('d'))
 
   def test_eq(self) -> None:
     """What 'operator==' answers."""

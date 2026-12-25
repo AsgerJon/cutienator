@@ -21,6 +21,20 @@ class TestQIncompatibleFlag(CharonTest):
     self.one = QIncompatibleFlag(2)
     self.other = QIncompatibleFlag(3)
 
+  def test_int(self) -> None:
+    """What 'operator int' answers."""
+    one, other = self.one, self.other
+    #  int QIncompatibleFlag::operator int() const
+    self.assertAnswer(int(one), 2)
+    self.assertAnswer(int(other), 3)
+
+  def test_index(self) -> None:
+    """What 'operator int' answers."""
+    one, other = self.one, self.other
+    #  int QIncompatibleFlag::operator int() const
+    self.assertAnswer(one.__index__(), 2)
+    self.assertAnswer(other.__index__(), 3)
+
   def test_made(self) -> None:
     """What a new QIncompatibleFlag answers."""
     one, other = self.one, self.other

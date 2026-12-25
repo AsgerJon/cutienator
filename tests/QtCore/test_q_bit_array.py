@@ -150,6 +150,15 @@ class TestQBitArray(CharonTest):
     self.assertAnswer(~other, QBitArray.fromBits(b'9\x00', 9))
     self.assertAnswer(~empty, QBitArray())
 
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  QBitRef QBitArray::operator[](qsizetype i)
+    one[2]
+    self.assertAnswer(one, QBitArray.fromBits(b'5\x02', 10))
+    other[3]
+    self.assertAnswer(other, QBitArray.fromBits(b'\xc6\x01', 9))
+
   def test_iand(self) -> None:
     """What 'operator&=' answers."""
     one, other = self.one, self.other
@@ -215,14 +224,14 @@ class TestQBitArray(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QBitArray::swap(QBitArray &other)
-    other = QBitArray.fromBits(b'\x35\x02', 10)
-    one.swap(other)
+    given = QBitArray.fromBits(b'\x35\x02', 10)
+    one.swap(given)
     self.assertAnswer(one, QBitArray.fromBits(b'5\x02', 10))
-    self.assertAnswer(other, QBitArray.fromBits(b'5\x02', 10))
-    other = QBitArray.fromBits(b'\xc6\x01', 9)
-    other.swap(other)
+    self.assertAnswer(given, QBitArray.fromBits(b'5\x02', 10))
+    given = QBitArray.fromBits(b'\xc6\x01', 9)
+    other.swap(given)
     self.assertAnswer(other, QBitArray.fromBits(b'\xc6\x01', 9))
-    self.assertAnswer(other, QBitArray.fromBits(b'\xc6\x01', 9))
+    self.assertAnswer(given, QBitArray.fromBits(b'\xc6\x01', 9))
 
   def test_resize(self) -> None:
     """What 'resize' answers."""

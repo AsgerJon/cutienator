@@ -8,9 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QModelIndex
-from cutienator.QtCore import QPersistentModelIndex
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QModelIndex, QPersistentModelIndex, QVariant
 from cutienator.QtCore import Qt
 
 from tests.charon_test import CharonTest
@@ -45,6 +43,24 @@ class TestQPersistentModelIndex(CharonTest):
     self.assertAnswer(one.internalId(), 0)
     self.assertAnswer(other.internalId(), 0)
 
+  def test_parent(self) -> None:
+    """What 'parent' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QPersistentModelIndex::parent() const
+    given = one.parent()
+    self.assertIs(type(given), QModelIndex)
+    given = other.parent()
+    self.assertIs(type(given), QModelIndex)
+
+  def test_sibling(self) -> None:
+    """What 'sibling' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QPersistentModelIndex::sibling(int row, int column) const
+    given = one.sibling(2, 3)
+    self.assertIs(type(given), QModelIndex)
+    given = other.sibling(3, 5)
+    self.assertIs(type(given), QModelIndex)
+
   def test_data(self) -> None:
     """What 'data' answers."""
     one, other = self.one, self.other
@@ -60,6 +76,13 @@ class TestQPersistentModelIndex(CharonTest):
     #  Qt::ItemFlags QPersistentModelIndex::flags() const
     self.assertAnswer(one.flags(), Qt.ItemFlags.NoItemFlags)
     self.assertAnswer(other.flags(), Qt.ItemFlags.NoItemFlags)
+
+  def test_model(self) -> None:
+    """What 'model' answers."""
+    one, other = self.one, self.other
+    #  const QAbstractItemModel *QPersistentModelIndex::model() const
+    self.assertIsNone(one.model())
+    self.assertIsNone(other.model())
 
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
@@ -167,8 +190,6 @@ class TestQPersistentModelIndex(CharonTest):
   def test_made(self) -> None:
     """What a new QPersistentModelIndex answers."""
     one, other = self.one, self.other
-    #  QPersistentModelIndex::QPersistentModelIndex()
-    made = QPersistentModelIndex()
     #  QPersistentModelIndex::QPersistentModelIndex(const QModelIndex &index)
     made = QPersistentModelIndex(QModelIndex())
     made = QPersistentModelIndex(QModelIndex())

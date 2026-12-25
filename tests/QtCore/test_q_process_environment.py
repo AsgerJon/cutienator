@@ -21,6 +21,13 @@ class TestQProcessEnvironment(CharonTest):
     self.one = QProcessEnvironment()
     self.other = QProcessEnvironment()
 
+  def test_system_environment(self) -> None:
+    """What 'systemEnvironment' answers."""
+    #  QProcessEnvironment QProcessEnvironment::systemEnvironment()
+    given = QProcessEnvironment.systemEnvironment()
+    self.assertIs(type(given), QProcessEnvironment)
+    self.assertAnswer(given.isEmpty(), False)
+
   def test_is_empty(self) -> None:
     """What 'isEmpty' answers."""
     one, other = self.one, self.other
@@ -70,11 +77,11 @@ class TestQProcessEnvironment(CharonTest):
   def test_made(self) -> None:
     """What a new QProcessEnvironment answers."""
     one, other = self.one, self.other
-    #  QProcessEnvironment::QProcessEnvironment()
-    made = QProcessEnvironment()
     #  QProcessEnvironment::QProcessEnvironment(Initialization a0)
     made = QProcessEnvironment(QProcessEnvironment.Initialization(3))
+    self.assertAnswer(made.inheritsFromParent(), True)
     made = QProcessEnvironment(QProcessEnvironment.Initialization(5))
+    self.assertAnswer(made.inheritsFromParent(), True)
     #  QProcessEnvironment::QProcessEnvironment(const QProcessEnvironment
     #      &other)
     made = QProcessEnvironment(other)
@@ -93,14 +100,23 @@ class TestQProcessEnvironment(CharonTest):
     #  void QProcessEnvironment::insert(const QString &name, const QString
     #      &value)
     one.insert('Hello World', 'abcdefgh')
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.toStringList(), QStringList(['Hello World=abcdefgh']))
+    self.assertAnswer(one.keys(), QStringList(['Hello World']))
     other.insert('abcdefgh', 'x=1; y=2')
+    self.assertAnswer(other.isEmpty(), False)
+    self.assertAnswer(
+        other.toStringList(), QStringList(['abcdefgh=x=1; y=2']))
+    self.assertAnswer(other.keys(), QStringList(['abcdefgh']))
     #  void QProcessEnvironment::insert(const QProcessEnvironment &e)
     one.insert(other)
+    self.assertAnswer(
+        one.toStringList(),
+        QStringList(['Hello World=abcdefgh', 'abcdefgh=x=1; y=2']))
+    self.assertAnswer(one.keys(), QStringList(['Hello World', 'abcdefgh']))
     other.insert(one)
-
-  def test_remove(self) -> None:
-    """What 'remove' answers."""
-    one, other = self.one, self.other
-    #  void QProcessEnvironment::remove(const QString &name)
-    one.remove('Hello World')
-    other.remove('abcdefgh')
+    self.assertAnswer(
+        other.toStringList(),
+        QStringList(['Hello World=abcdefgh', 'abcdefgh=x=1; y=2']))
+    self.assertAnswer(other.keys(), QStringList(['Hello World', 'abcdefgh']))

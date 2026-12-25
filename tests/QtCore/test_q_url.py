@@ -7,12 +7,8 @@ TestQUrl asks each function of QUrl what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QByteArrayView
-from cutienator.QtCore import QList
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QUrl
-from cutienator.QtCore import QUrlQuery
+from cutienator.QtCore import QByteArray, QByteArrayView, QList, QStringList
+from cutienator.QtCore import QUrl, QUrlQuery
 
 from tests.charon_test import CharonTest
 
@@ -621,16 +617,16 @@ class TestQUrl(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QUrl::swap(QUrl &other)
-    other = QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top')
-    one.swap(other)
+    given = QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top')
+    one.swap(given)
     self.assertAnswer(
         one, QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
     self.assertAnswer(
-        other, QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
-    other = QUrl('file:///home/me/notes.txt')
-    other.swap(other)
+        given, QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    given = QUrl('file:///home/me/notes.txt')
+    other.swap(given)
     self.assertAnswer(other, QUrl('file:///home/me/notes.txt'))
-    self.assertAnswer(other, QUrl('file:///home/me/notes.txt'))
+    self.assertAnswer(given, QUrl('file:///home/me/notes.txt'))
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

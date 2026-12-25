@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QPauseAnimation
+from cutienator.QtCore import QEvent, QObject, QPauseAnimation
 
 from tests.charon_test import CharonTest
 
@@ -32,6 +32,13 @@ class TestQPauseAnimation(CharonTest):
     self.assertAnswer(
         QPauseAnimation.tr('Hello World', 'abcdefgh'), 'Hello World')
 
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QPauseAnimation::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
   def test_duration(self) -> None:
     """What 'duration' answers."""
     one, other = self.one, self.other
@@ -49,3 +56,43 @@ class TestQPauseAnimation(CharonTest):
     other.setDuration(3)
     self.assertAnswer(other.duration(), 3)
     self.assertAnswer(other.totalDuration(), 3)
+
+  def test_made(self) -> None:
+    """What a new QPauseAnimation answers."""
+    #  QPauseAnimation::QPauseAnimation(QObject *parent)
+    parent = QObject()
+    made = QPauseAnimation(parent)
+    parent2 = QObject()
+    made = QPauseAnimation(parent2)
+    #  QPauseAnimation::QPauseAnimation(int msecs, QObject *parent)
+    parent3 = QObject()
+    made = QPauseAnimation(2, parent3)
+    self.assertAnswer(made.duration(), 2)
+    self.assertAnswer(made.totalDuration(), 2)
+    parent4 = QObject()
+    made = QPauseAnimation(3, parent4)
+    self.assertAnswer(made.duration(), 3)
+    self.assertAnswer(made.totalDuration(), 3)
+    made = QPauseAnimation(2)
+    self.assertAnswer(made.duration(), 2)
+    self.assertAnswer(made.totalDuration(), 2)
+
+  def test_event(self) -> None:
+    """What 'event' answers."""
+    one, other = self.one, self.other
+    #  bool QPauseAnimation::event(QEvent *e)
+    e = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(e), False)
+    e = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(e), False)
+    e = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(e), False)
+    e = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(e), False)
+
+  def test_update_current_time(self) -> None:
+    """What 'updateCurrentTime' answers."""
+    one, other = self.one, self.other
+    #  void QPauseAnimation::updateCurrentTime(int a0)
+    one.updateCurrentTime(2)
+    other.updateCurrentTime(3)

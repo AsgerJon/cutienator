@@ -8,9 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QStringConverter
-from cutienator.QtCore import QStringConverterBase
-from cutienator.QtCore import QStringDecoder
+from cutienator.QtCore import QByteArrayView, QStringConverter
+from cutienator.QtCore import QStringConverterBase, QStringDecoder
 
 from tests.charon_test import CharonTest
 
@@ -36,14 +35,28 @@ class TestQStringDecoder(CharonTest):
     made = QStringDecoder(
         QStringConverter.Encoding.Utf16,
         QStringConverterBase.Flags.Stateless)
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.name(), 'UTF-16')
     made = QStringDecoder(
-        QStringConverter.Encoding.LastEncoding,
-        QStringConverterBase.Flags.UsesIcu)
+        QStringConverter.Encoding.System, QStringConverterBase.Flags.UsesIcu)
+    self.assertAnswer(made.isValid(), True)
     made = QStringDecoder(QStringConverter.Encoding.Utf16)
-    #  QStringDecoder::QStringDecoder()
-    made = QStringDecoder()
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.name(), 'UTF-16')
     #  QStringDecoder::QStringDecoder(QAnyStringView name, Flags f)
     made = QStringDecoder(
         'Hello World', QStringConverterBase.Flags.Stateless)
     made = QStringDecoder('abcdefgh', QStringConverterBase.Flags.UsesIcu)
     made = QStringDecoder('Hello World')
+
+  def test_decoder_for_html(self) -> None:
+    """What 'decoderForHtml' answers."""
+    #  QStringDecoder QStringDecoder::decoderForHtml(QByteArrayView data)
+    given = QStringDecoder.decoderForHtml(QByteArrayView(b'Hello World'))
+    self.assertIs(type(given), QStringDecoder)
+    self.assertAnswer(given.isValid(), True)
+    self.assertAnswer(given.name(), 'UTF-8')
+    given = QStringDecoder.decoderForHtml(QByteArrayView(b'abcdefgh'))
+    self.assertIs(type(given), QStringDecoder)
+    self.assertAnswer(given.isValid(), True)
+    self.assertAnswer(given.name(), 'UTF-8')

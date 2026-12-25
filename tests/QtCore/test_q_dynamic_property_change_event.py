@@ -21,6 +21,14 @@ class TestQDynamicPropertyChangeEvent(CharonTest):
     self.one = QDynamicPropertyChangeEvent(QByteArray(b'Hello World'))
     self.other = QDynamicPropertyChangeEvent(QByteArray(b'abcdefgh'))
 
+  def test_clone(self) -> None:
+    """What 'clone' answers."""
+    one, other = self.one, self.other
+    #  QDynamicPropertyChangeEvent *QDynamicPropertyChangeEvent::clone()
+    #      const
+    self.assertIsNotNone(one.clone())
+    self.assertIsNotNone(other.clone())
+
   def test_property_name(self) -> None:
     """What 'propertyName' answers."""
     one, other = self.one, self.other

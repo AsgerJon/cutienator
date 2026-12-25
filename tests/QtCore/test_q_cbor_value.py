@@ -7,19 +7,10 @@ TestQCborValue asks each function of QCborValue what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QCborSimpleType
-from cutienator.QtCore import QCborValue
-from cutienator.QtCore import QDate
-from cutienator.QtCore import QDateTime
-from cutienator.QtCore import QJsonValue
-from cutienator.QtCore import QLatin1String
-from cutienator.QtCore import QRegularExpression
-from cutienator.QtCore import QTime
-from cutienator.QtCore import QTimeZone
-from cutienator.QtCore import QUrl
-from cutienator.QtCore import QUuid
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QByteArray, QCborSimpleType, QCborValue, QDate
+from cutienator.QtCore import QDateTime, QJsonValue, QLatin1String
+from cutienator.QtCore import QRegularExpression, QTime, QTimeZone, QUrl
+from cutienator.QtCore import QUuid, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -454,6 +445,25 @@ class TestQCborValue(CharonTest):
         '2.5')
     self.assertAnswer(one.toDiagnosticNotation(), '"abc"')
 
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  const QCborValue QCborValue::operator[](const QString &key) const
+    self.assertAnswer(
+        one['Hello World'], QCborValue.fromCbor(QByteArray(b'\xf7')))
+    self.assertAnswer(
+        other['abcdefgh'], QCborValue.fromCbor(QByteArray(b'\xf7')))
+    #  const QCborValue QCborValue::operator[](QLatin1StringView key) const
+    self.assertAnswer(
+        one[QLatin1String('Hello World')],
+        QCborValue.fromCbor(QByteArray(b'\xf7')))
+    self.assertAnswer(
+        other[QLatin1String('abcdefgh')],
+        QCborValue.fromCbor(QByteArray(b'\xf7')))
+    #  const QCborValue QCborValue::operator[](qint64 key) const
+    self.assertAnswer(one[2], QCborValue.fromCbor(QByteArray(b'\xf7')))
+    self.assertAnswer(other[3], QCborValue.fromCbor(QByteArray(b'\xf7')))
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other
@@ -620,17 +630,17 @@ class TestQCborValue(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QCborValue::swap(QCborValue &other)
-    other = QCborValue('abc')
-    one.swap(other)
+    given = QCborValue('abc')
+    one.swap(given)
     self.assertAnswer(one, QCborValue.fromCbor(QByteArray(b'cabc')))
-    self.assertAnswer(other, QCborValue.fromCbor(QByteArray(b'cabc')))
-    other = QCborValue(2.5)
-    other.swap(other)
+    self.assertAnswer(given, QCborValue.fromCbor(QByteArray(b'cabc')))
+    given = QCborValue(2.5)
+    other.swap(given)
     self.assertAnswer(
         other,
         QCborValue.fromCbor(
             QByteArray(b'\xfb@\x04\x00\x00\x00\x00\x00\x00')))
     self.assertAnswer(
-        other,
+        given,
         QCborValue.fromCbor(
             QByteArray(b'\xfb@\x04\x00\x00\x00\x00\x00\x00')))

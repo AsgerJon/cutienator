@@ -654,6 +654,13 @@ class TestQByteArray(CharonTest):
     self.assertAnswer(other.setRawData('abcdefgh', 3), QByteArray(b'abc'))
     self.assertAnswer(other, QByteArray(b'abc'))
 
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  char QByteArray::operator[](qsizetype i) const
+    self.assertAnswer(one[2], 'l')
+    self.assertAnswer(other[3], 'd')
+
   def test_iadd(self) -> None:
     """What 'operator+=' answers."""
     one, other = self.one, self.other
@@ -825,14 +832,14 @@ class TestQByteArray(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QByteArray::swap(QByteArray &other)
-    other = QByteArray(b'Hello World')
-    one.swap(other)
+    given = QByteArray(b'Hello World')
+    one.swap(given)
     self.assertAnswer(one, QByteArray(b'Hello World'))
-    self.assertAnswer(other, QByteArray(b'Hello World'))
-    other = QByteArray(b'abcdefgh')
-    other.swap(other)
+    self.assertAnswer(given, QByteArray(b'Hello World'))
+    given = QByteArray(b'abcdefgh')
+    other.swap(given)
     self.assertAnswer(other, QByteArray(b'abcdefgh'))
-    self.assertAnswer(other, QByteArray(b'abcdefgh'))
+    self.assertAnswer(given, QByteArray(b'abcdefgh'))
 
   def test_resize(self) -> None:
     """What 'resize' answers."""

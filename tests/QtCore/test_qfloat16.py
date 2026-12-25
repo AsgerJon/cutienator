@@ -110,6 +110,14 @@ class Testqfloat16(CharonTest):
     self.assertAnswer(other.isNormal(), True)
     self.assertAnswer(empty.isNormal(), False)
 
+  def test_float(self) -> None:
+    """What 'operator float' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  float qfloat16::operator float() const
+    self.assertAnswer(float(one), 1.5)
+    self.assertAnswer(float(other), 0.25)
+    self.assertAnswer(float(empty), 0.0)
+
   def test_pos(self) -> None:
     """What 'operator+' answers."""
     one, other, empty = self.one, self.other, self.empty

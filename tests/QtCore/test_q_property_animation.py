@@ -8,7 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QPropertyAnimation
+from cutienator.QtCore import QAbstractAnimation, QByteArray, QEvent, QObject
+from cutienator.QtCore import QPropertyAnimation, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -32,9 +33,74 @@ class TestQPropertyAnimation(CharonTest):
     self.assertAnswer(
         QPropertyAnimation.tr('Hello World', 'abcdefgh'), 'Hello World')
 
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QPropertyAnimation::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
+  def test_target_object(self) -> None:
+    """What 'targetObject' answers."""
+    one, other = self.one, self.other
+    #  QObject *QPropertyAnimation::targetObject() const
+    self.assertIsNone(one.targetObject())
+    self.assertIsNone(other.targetObject())
+
   def test_property_name(self) -> None:
     """What 'propertyName' answers."""
     one, other = self.one, self.other
     #  QByteArray QPropertyAnimation::propertyName() const
     self.assertAnswer(one.propertyName(), QByteArray(b''))
     self.assertAnswer(other.propertyName(), QByteArray(b''))
+
+  def test_made(self) -> None:
+    """What a new QPropertyAnimation answers."""
+    #  QPropertyAnimation::QPropertyAnimation(QObject *parent)
+    parent = QObject()
+    made = QPropertyAnimation(parent)
+    parent2 = QObject()
+    made = QPropertyAnimation(parent2)
+    #  QPropertyAnimation::QPropertyAnimation(QObject *target, const
+    #      QByteArray &propertyName, QObject *parent)
+    target3 = QObject()
+    parent3 = QObject()
+    made = QPropertyAnimation(target3, QByteArray(b'Hello World'), parent3)
+    self.assertAnswer(made.propertyName(), QByteArray(b'Hello World'))
+    target4 = QObject()
+    parent4 = QObject()
+    made = QPropertyAnimation(target4, QByteArray(b'abcdefgh'), parent4)
+    self.assertAnswer(made.propertyName(), QByteArray(b'abcdefgh'))
+    target5 = QObject()
+    made = QPropertyAnimation(target5, QByteArray(b'Hello World'))
+    self.assertAnswer(made.propertyName(), QByteArray(b'Hello World'))
+
+  def test_event(self) -> None:
+    """What 'event' answers."""
+    one, other = self.one, self.other
+    #  bool QPropertyAnimation::event(QEvent *event)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
+
+  def test_update_current_value(self) -> None:
+    """What 'updateCurrentValue' answers."""
+    one, other = self.one, self.other
+    #  void QPropertyAnimation::updateCurrentValue(const QVariant &value)
+    one.updateCurrentValue(QVariant(5))
+    other.updateCurrentValue(QVariant('12'))
+
+  def test_update_state(self) -> None:
+    """What 'updateState' answers."""
+    one, other = self.one, self.other
+    #  void QPropertyAnimation::updateState(QAbstractAnimation::State
+    #      newState, QAbstractAnimation::State oldState)
+    one.updateState(
+        QAbstractAnimation.State.Paused, QAbstractAnimation.State.Running)
+    other.updateState(
+        QAbstractAnimation.State.Running, QAbstractAnimation.State.Paused)

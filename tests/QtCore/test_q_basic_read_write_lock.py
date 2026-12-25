@@ -98,3 +98,25 @@ class TestQBasicReadWriteLock(CharonTest):
     #  bool QBasicReadWriteLock::try_lock_shared()
     self.assertAnswer(one.try_lock_shared(), True)
     self.assertAnswer(other.try_lock_shared(), True)
+
+  def test_try_lock_for_read_internal(self) -> None:
+    """What 'tryLockForReadInternal' answers."""
+    one, other = self.one, self.other
+    #  bool QBasicReadWriteLock::tryLockForReadInternal(QDeadlineTimer
+    #      timeout, unsigned int tsanFlags)
+    self.assertAnswer(
+        one.tryLockForReadInternal(
+            QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever), 2),
+        True)
+    self.assertAnswer(
+        other.tryLockForReadInternal(
+            QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever), 3),
+        True)
+    self.assertAnswer(
+        one.tryLockForReadInternal(
+            QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever), 5),
+        True)
+    self.assertAnswer(
+        other.tryLockForReadInternal(
+            QDeadlineTimer(QDeadlineTimer.ForeverConstant.Forever), 7),
+        True)

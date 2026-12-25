@@ -8,7 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QItemSelectionModel, QModelIndex
+from cutienator.QtCore import QItemSelection, QItemSelectionModel
+from cutienator.QtCore import QModelIndex, QObject, QStringList
+from cutienator.QtCore import QStringListModel
 
 from tests.charon_test import CharonTest
 
@@ -31,6 +33,22 @@ class TestQItemSelectionModel(CharonTest):
     self.assertAnswer(QItemSelectionModel.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QItemSelectionModel.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QItemSelectionModel::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
+  def test_current_index(self) -> None:
+    """What 'currentIndex' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QItemSelectionModel::currentIndex() const
+    given = one.currentIndex()
+    self.assertIs(type(given), QModelIndex)
+    given = other.currentIndex()
+    self.assertIs(type(given), QModelIndex)
 
   def test_is_selected(self) -> None:
     """What 'isSelected' answers."""
@@ -94,6 +112,31 @@ class TestQItemSelectionModel(CharonTest):
     self.assertAnswer(one.hasSelection(), False)
     self.assertAnswer(other.hasSelection(), False)
 
+  def test_selection(self) -> None:
+    """What 'selection' answers."""
+    one, other = self.one, self.other
+    #  const QItemSelection QItemSelectionModel::selection() const
+    given = one.selection()
+    self.assertIs(type(given), QItemSelection)
+    given = other.selection()
+    self.assertIs(type(given), QItemSelection)
+
+  def test_model(self) -> None:
+    """What 'model' answers."""
+    one, other = self.one, self.other
+    #  const QAbstractItemModel *QItemSelectionModel::model() const
+    self.assertIsNone(one.model())
+    self.assertIsNone(other.model())
+
+  def test_set_model(self) -> None:
+    """What 'setModel' answers."""
+    one, other = self.one, self.other
+    #  void QItemSelectionModel::setModel(QAbstractItemModel *model)
+    model = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setModel(model)
+    model2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setModel(model2)
+
   def test_set_current_index(self) -> None:
     """What 'setCurrentIndex' answers."""
     one, other = self.one, self.other
@@ -103,6 +146,22 @@ class TestQItemSelectionModel(CharonTest):
         QModelIndex(), QItemSelectionModel.SelectionFlags.Clear)
     other.setCurrentIndex(
         QModelIndex(), QItemSelectionModel.SelectionFlags.ClearAndSelect)
+
+  def test_made(self) -> None:
+    """What a new QItemSelectionModel answers."""
+    #  QItemSelectionModel::QItemSelectionModel(QAbstractItemModel *model)
+    model3 = QStringListModel(QStringList(['a', 'bc', 'def']))
+    made = QItemSelectionModel(model3)
+    model4 = QStringListModel(QStringList(['x', 'gh']))
+    made = QItemSelectionModel(model4)
+    #  QItemSelectionModel::QItemSelectionModel(QAbstractItemModel *model,
+    #      QObject *parent)
+    model5 = QStringListModel(QStringList(['a', 'bc', 'def']))
+    parent3 = QObject()
+    made = QItemSelectionModel(model5, parent3)
+    model6 = QStringListModel(QStringList(['x', 'gh']))
+    parent4 = QObject()
+    made = QItemSelectionModel(model6, parent4)
 
   def test_select(self) -> None:
     """What 'select' answers."""
@@ -140,3 +199,12 @@ class TestQItemSelectionModel(CharonTest):
     #  void QItemSelectionModel::clearCurrentIndex()
     one.clearCurrentIndex()
     other.clearCurrentIndex()
+
+  def test_model_changed(self) -> None:
+    """What 'modelChanged' answers."""
+    one, other = self.one, self.other
+    #  void QItemSelectionModel::modelChanged(QAbstractItemModel *model)
+    model = QStringListModel(QStringList(['a', 'bc', 'def']))
+    self.assertEmits(one.modelChanged, (model,), (model,))
+    model2 = QStringListModel(QStringList(['x', 'gh']))
+    self.assertEmits(other.modelChanged, (model2,), (model2,))

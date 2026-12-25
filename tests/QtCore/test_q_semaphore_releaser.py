@@ -21,7 +21,16 @@ class TestQSemaphoreReleaser(CharonTest):
     self.one = QSemaphoreReleaser()
     self.other = QSemaphoreReleaser()
 
-  def test_made(self) -> None:
-    """What a new QSemaphoreReleaser answers."""
-    #  QSemaphoreReleaser::QSemaphoreReleaser()
-    made = QSemaphoreReleaser()
+  def test_semaphore(self) -> None:
+    """What 'semaphore' answers."""
+    one, other = self.one, self.other
+    #  QSemaphore *QSemaphoreReleaser::semaphore() const
+    self.assertIsNone(one.semaphore())
+    self.assertIsNone(other.semaphore())
+
+  def test_cancel(self) -> None:
+    """What 'cancel' answers."""
+    one, other = self.one, self.other
+    #  QSemaphore *QSemaphoreReleaser::cancel()
+    self.assertIsNone(one.cancel())
+    self.assertIsNone(other.cancel())

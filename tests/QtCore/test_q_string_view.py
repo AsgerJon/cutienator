@@ -7,13 +7,8 @@ TestQStringView asks each function of QStringView what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QChar
-from cutienator.QtCore import QLatin1String
-from cutienator.QtCore import QList
-from cutienator.QtCore import QRegularExpression
-from cutienator.QtCore import QStringView
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QByteArray, QChar, QLatin1String, QList
+from cutienator.QtCore import QRegularExpression, QStringView, Qt
 
 from tests.charon_test import CharonTest
 
@@ -44,6 +39,20 @@ class TestQStringView(CharonTest):
     #  qsizetype QStringView::size() const
     self.assertAnswer(one.size(), 11)
     self.assertAnswer(other.size(), 8)
+
+  def test_data(self) -> None:
+    """What 'data' answers."""
+    one, other = self.one, self.other
+    #  const_pointer QStringView::data() const
+    self.assertIsNotNone(one.data())
+    self.assertIsNotNone(other.data())
+
+  def test_const_data(self) -> None:
+    """What 'constData' answers."""
+    one, other = self.one, self.other
+    #  const_pointer QStringView::constData() const
+    self.assertIsNotNone(one.constData())
+    self.assertIsNotNone(other.constData())
 
   def test_to_latin1(self) -> None:
     """What 'toLatin1' answers."""
@@ -611,6 +620,34 @@ class TestQStringView(CharonTest):
         one.split(QRegularExpression('l+(o)')),
         QList[QStringView](['He', ' World']))
 
+  def test_begin(self) -> None:
+    """What 'begin' answers."""
+    one, other = self.one, self.other
+    #  const_iterator QStringView::begin() const
+    self.assertIsNotNone(one.begin())
+    self.assertIsNotNone(other.begin())
+
+  def test_end(self) -> None:
+    """What 'end' answers."""
+    one, other = self.one, self.other
+    #  const_iterator QStringView::end() const
+    self.assertIsNotNone(one.end())
+    self.assertIsNotNone(other.end())
+
+  def test_cbegin(self) -> None:
+    """What 'cbegin' answers."""
+    one, other = self.one, self.other
+    #  const_iterator QStringView::cbegin() const
+    self.assertIsNotNone(one.cbegin())
+    self.assertIsNotNone(other.cbegin())
+
+  def test_cend(self) -> None:
+    """What 'cend' answers."""
+    one, other = self.one, self.other
+    #  const_iterator QStringView::cend() const
+    self.assertIsNotNone(one.cend())
+    self.assertIsNotNone(other.cend())
+
   def test_empty(self) -> None:
     """What 'empty' answers."""
     one, other = self.one, self.other
@@ -638,6 +675,20 @@ class TestQStringView(CharonTest):
     #  qsizetype QStringView::max_size() const
     self.assertAnswer(one.max_size(), 4611686018427387902)
     self.assertAnswer(other.max_size(), 4611686018427387902)
+
+  def test_const_begin(self) -> None:
+    """What 'constBegin' answers."""
+    one, other = self.one, self.other
+    #  const_iterator QStringView::constBegin() const
+    self.assertIsNotNone(one.constBegin())
+    self.assertIsNotNone(other.constBegin())
+
+  def test_const_end(self) -> None:
+    """What 'constEnd' answers."""
+    one, other = self.one, self.other
+    #  const_iterator QStringView::constEnd() const
+    self.assertIsNotNone(one.constEnd())
+    self.assertIsNotNone(other.constEnd())
 
   def test_is_null(self) -> None:
     """What 'isNull' answers."""
@@ -714,30 +765,102 @@ class TestQStringView(CharonTest):
     self.assertAnswer(one >= one, True)
     self.assertAnswer(other >= 'abcdefgh', True)
 
-  def test_made(self) -> None:
-    """What a new QStringView answers."""
-    #  QStringView::QStringView()
-    made = QStringView()
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  QChar QStringView::operator[](qsizetype n) const
+    self.assertAnswer(one[2], QChar('l'))
+    self.assertAnswer(other[3], QChar('d'))
 
   def test_truncate(self) -> None:
     """What 'truncate' answers."""
     one, other = self.one, self.other
     #  void QStringView::truncate(qsizetype n)
     one.truncate(2)
+    self.assertAnswer(one.toString(), 'He')
+    self.assertAnswer(one.size(), 2)
+    self.assertAnswer(one.toLatin1(), QByteArray(b'He'))
+    self.assertAnswer(one.toUtf8(), QByteArray(b'He'))
+    self.assertAnswer(one.toLocal8Bit(), QByteArray(b'He'))
+    self.assertAnswer(one.toUcs4(), QList['quint32']([72, 101]))
+    self.assertAnswer(one.trimmed(), 'He')
+    self.assertAnswer(one.back(), QChar('e'))
+    self.assertAnswer(one.length(), 2)
     other.truncate(3)
+    self.assertAnswer(other.toString(), 'abc')
+    self.assertAnswer(other.size(), 3)
+    self.assertAnswer(other.toLatin1(), QByteArray(b'abc'))
+    self.assertAnswer(other.toUtf8(), QByteArray(b'abc'))
+    self.assertAnswer(other.toLocal8Bit(), QByteArray(b'abc'))
+    self.assertAnswer(other.toUcs4(), QList['quint32']([97, 98, 99]))
+    self.assertAnswer(other.trimmed(), 'abc')
+    self.assertAnswer(other.back(), QChar('c'))
+    self.assertAnswer(other.length(), 3)
 
   def test_chop(self) -> None:
     """What 'chop' answers."""
     one, other = self.one, self.other
     #  void QStringView::chop(qsizetype n)
     one.chop(2)
+    self.assertAnswer(one.toString(), 'Hello Wor')
+    self.assertAnswer(one.size(), 9)
+    self.assertAnswer(one.toLatin1(), QByteArray(b'Hello Wor'))
+    self.assertAnswer(one.toUtf8(), QByteArray(b'Hello Wor'))
+    self.assertAnswer(one.toLocal8Bit(), QByteArray(b'Hello Wor'))
+    self.assertAnswer(
+        one.toUcs4(),
+        QList['quint32']([72, 101, 108, 108, 111, 32, 87, 111, 114]))
+    self.assertAnswer(one.trimmed(), 'Hello Wor')
+    self.assertAnswer(one.back(), QChar('r'))
+    self.assertAnswer(one.length(), 9)
     other.chop(3)
+    self.assertAnswer(other.toString(), 'abcde')
+    self.assertAnswer(other.size(), 5)
+    self.assertAnswer(other.toLatin1(), QByteArray(b'abcde'))
+    self.assertAnswer(other.toUtf8(), QByteArray(b'abcde'))
+    self.assertAnswer(other.toLocal8Bit(), QByteArray(b'abcde'))
+    self.assertAnswer(
+        other.toUcs4(), QList['quint32']([97, 98, 99, 100, 101]))
+    self.assertAnswer(other.trimmed(), 'abcde')
+    self.assertAnswer(other.back(), QChar('e'))
+    self.assertAnswer(other.length(), 5)
 
   def test_slice(self) -> None:
     """What 'slice' answers."""
     one, other = self.one, self.other
     #  QStringView &QStringView::slice(qsizetype pos)
     self.assertAnswer(one.slice(2), QStringView('llo World'))
+    self.assertAnswer(one.toString(), 'llo World')
+    self.assertAnswer(one.size(), 9)
+    self.assertAnswer(one.toLatin1(), QByteArray(b'llo World'))
+    self.assertAnswer(one.toUtf8(), QByteArray(b'llo World'))
+    self.assertAnswer(one.toLocal8Bit(), QByteArray(b'llo World'))
+    self.assertAnswer(
+        one.toUcs4(),
+        QList['quint32']([108, 108, 111, 32, 87, 111, 114, 108, 100]))
+    self.assertAnswer(one.trimmed(), 'llo World')
+    self.assertAnswer(one.front(), QChar('l'))
+    self.assertAnswer(one.length(), 9)
     self.assertAnswer(other.slice(3), QStringView('defgh'))
+    self.assertAnswer(other.toString(), 'defgh')
+    self.assertAnswer(other.size(), 5)
+    self.assertAnswer(other.toLatin1(), QByteArray(b'defgh'))
+    self.assertAnswer(other.toUtf8(), QByteArray(b'defgh'))
+    self.assertAnswer(other.toLocal8Bit(), QByteArray(b'defgh'))
+    self.assertAnswer(
+        other.toUcs4(), QList['quint32']([100, 101, 102, 103, 104]))
+    self.assertAnswer(other.trimmed(), 'defgh')
+    self.assertAnswer(other.front(), QChar('d'))
+    self.assertAnswer(other.length(), 5)
     #  QStringView &QStringView::slice(qsizetype pos, qsizetype n)
     self.assertAnswer(one.slice(2, 3), QStringView('o W'))
+    self.assertAnswer(one.toString(), 'o W')
+    self.assertAnswer(one.size(), 3)
+    self.assertAnswer(one.toLatin1(), QByteArray(b'o W'))
+    self.assertAnswer(one.toUtf8(), QByteArray(b'o W'))
+    self.assertAnswer(one.toLocal8Bit(), QByteArray(b'o W'))
+    self.assertAnswer(one.toUcs4(), QList['quint32']([111, 32, 87]))
+    self.assertAnswer(one.trimmed(), 'o W')
+    self.assertAnswer(one.front(), QChar('o'))
+    self.assertAnswer(one.back(), QChar('W'))
+    self.assertAnswer(one.length(), 3)

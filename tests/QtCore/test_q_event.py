@@ -17,22 +17,15 @@ class TestQEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QEvent(QEvent.Type.Timer)
-    self.other = QEvent(QEvent.Type.MaxUser)
-
-  def test_register_event_type(self) -> None:
-    """What 'registerEventType' answers."""
-    #  int QEvent::registerEventType(int hint)
-    self.assertAnswer(QEvent.registerEventType(2), 65535)
-    self.assertAnswer(QEvent.registerEventType(3), 65534)
-    self.assertAnswer(QEvent.registerEventType(), 65533)
+    self.one = QEvent(QEvent.Type.EnabledChange)
+    self.other = QEvent(QEvent.Type.Leave)
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  Type QEvent::type() const
-    self.assertAnswer(one.type(), QEvent.Type.Timer)
-    self.assertAnswer(other.type(), QEvent.Type.MaxUser)
+    self.assertAnswer(one.type(), QEvent.Type.EnabledChange)
+    self.assertAnswer(other.type(), QEvent.Type.Leave)
 
   def test_spontaneous(self) -> None:
     """What 'spontaneous' answers."""
@@ -69,6 +62,13 @@ class TestQEvent(CharonTest):
     self.assertAnswer(one.isSinglePointEvent(), False)
     self.assertAnswer(other.isSinglePointEvent(), False)
 
+  def test_clone(self) -> None:
+    """What 'clone' answers."""
+    one, other = self.one, self.other
+    #  QEvent *QEvent::clone() const
+    self.assertIsNotNone(one.clone())
+    self.assertIsNotNone(other.clone())
+
   def test_set_accepted(self) -> None:
     """What 'setAccepted' answers."""
     one, other = self.one, self.other
@@ -81,6 +81,7 @@ class TestQEvent(CharonTest):
     """What a new QEvent answers."""
     #  QEvent::QEvent(Type type)
     made = QEvent(QEvent.Type.Timer)
+    self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
 

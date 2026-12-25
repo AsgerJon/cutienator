@@ -128,6 +128,9 @@ class LineExpert:
       return ['%s%s' % (space, head), '%s.%s%s' % (space, last, tail)]
     start, end = max(groups, key=lambda pair: pair[1] - pair[0])
     parts = LineExpert.splitParts(text[start + 1:end])
+    if len(parts) == 1 and text[start + 1:end].rstrip().endswith(','):
+      #  A tuple of one.
+      parts[0] += ','
     if not parts:
       return ['%s%s%s' % (space, text, tail)]
     lines, close = ['%s%s' % (space, text[:start + 1])], text[end:] + tail

@@ -20,6 +20,26 @@ class TestQEasingCurve(CharonTest):
     self.one = QEasingCurve(QEasingCurve.Type.InQuad)
     self.other = QEasingCurve(QEasingCurve.Type.OutBounce)
 
+  def test_from_cubic_bezier(self) -> None:
+    """What 'fromCubicBezier' answers."""
+    #  QEasingCurve QEasingCurve::fromCubicBezier(QPointF c1, QPointF c2)
+    given = QEasingCurve.fromCubicBezier(
+        QPointF(1.5, -2.0), QPointF(-0.75, 3.25))
+    self.assertIs(type(given), QEasingCurve)
+    self.assertAnswer(
+        given.toCubicSpline(),
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(1.0, 1.0)]))
+    self.assertAnswer(given.type(), QEasingCurve.Type.BezierSpline)
+    given = QEasingCurve.fromCubicBezier(
+        QPointF(-0.75, 3.25), QPointF(4.0, 0.5))
+    self.assertIs(type(given), QEasingCurve)
+    self.assertAnswer(
+        given.toCubicSpline(),
+        QList[QPointF](
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.0, 1.0)]))
+    self.assertAnswer(given.type(), QEasingCurve.Type.BezierSpline)
+
   def test_amplitude(self) -> None:
     """What 'amplitude' answers."""
     one, other = self.one, self.other
@@ -67,28 +87,34 @@ class TestQEasingCurve(CharonTest):
     one, other = self.one, self.other
     #  void QEasingCurve::setAmplitude(qreal amplitude)
     one.setAmplitude(1.5)
+    self.assertAnswer(one.amplitude(), 1.5)
     other.setAmplitude(0.25)
+    self.assertAnswer(other.amplitude(), 0.25)
 
   def test_set_period(self) -> None:
     """What 'setPeriod' answers."""
     one, other = self.one, self.other
     #  void QEasingCurve::setPeriod(qreal period)
     one.setPeriod(1.5)
+    self.assertAnswer(one.period(), 1.5)
     other.setPeriod(0.25)
+    self.assertAnswer(other.period(), 0.25)
 
   def test_set_overshoot(self) -> None:
     """What 'setOvershoot' answers."""
     one, other = self.one, self.other
     #  void QEasingCurve::setOvershoot(qreal overshoot)
     one.setOvershoot(1.5)
+    self.assertAnswer(one.overshoot(), 1.5)
     other.setOvershoot(0.25)
+    self.assertAnswer(other.overshoot(), 0.25)
 
   def test_set_type(self) -> None:
     """What 'setType' answers."""
     one, other = self.one, self.other
     #  void QEasingCurve::setType(Type type)
     one.setType(QEasingCurve.Type.InQuad)
-    other.setType(QEasingCurve.Type.NCurveTypes)
+    other.setType(QEasingCurve.Type.Custom)
 
   def test_eq(self) -> None:
     """What 'operator==' answers."""
@@ -113,10 +139,11 @@ class TestQEasingCurve(CharonTest):
     one, other = self.one, self.other
     #  QEasingCurve::QEasingCurve(Type type)
     made = QEasingCurve(QEasingCurve.Type.InQuad)
-    made = QEasingCurve(QEasingCurve.Type.NCurveTypes)
-    made = QEasingCurve()
+    made = QEasingCurve(QEasingCurve.Type.Custom)
+    self.assertAnswer(made.type(), QEasingCurve.Type.Linear)
     #  QEasingCurve::QEasingCurve(const QEasingCurve &other)
     made = QEasingCurve(other)
+    self.assertAnswer(made.type(), QEasingCurve.Type.OutBounce)
     made = QEasingCurve(one)
 
   def test_add_cubic_bezier_segment(self) -> None:
@@ -126,8 +153,16 @@ class TestQEasingCurve(CharonTest):
     #      QPointF &c2, const QPointF &endPoint)
     one.addCubicBezierSegment(
         QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5))
+    self.assertAnswer(
+        one.toCubicSpline(),
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]))
     other.addCubicBezierSegment(
         QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0))
+    self.assertAnswer(
+        other.toCubicSpline(),
+        QList[QPointF](
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0)]))
 
   def test_add_tcbsegment(self) -> None:
     """What 'addTCBSegment' answers."""

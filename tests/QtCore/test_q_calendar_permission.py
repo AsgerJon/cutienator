@@ -35,13 +35,15 @@ class TestQCalendarPermission(CharonTest):
     one, other = self.one, self.other
     #  void QCalendarPermission::setAccessMode(AccessMode mode)
     one.setAccessMode(QCalendarPermission.AccessMode.ReadWrite)
+    self.assertAnswer(
+        one.accessMode(), QCalendarPermission.AccessMode.ReadWrite)
     other.setAccessMode(QCalendarPermission.AccessMode.WriteOnly)
+    self.assertAnswer(
+        other.accessMode(), QCalendarPermission.AccessMode.WriteOnly)
 
   def test_made(self) -> None:
     """What a new QCalendarPermission answers."""
     one, other = self.one, self.other
-    #  QCalendarPermission::QCalendarPermission()
-    made = QCalendarPermission()
     #  QCalendarPermission::QCalendarPermission(const QCalendarPermission
     #      &other)
     made = QCalendarPermission(other)

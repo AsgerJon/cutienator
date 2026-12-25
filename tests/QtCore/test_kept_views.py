@@ -8,6 +8,9 @@ what Charon found on 2026-12-25 (the ledger's P312).
 from __future__ import annotations
 
 import gc
+import os
+import subprocess
+import sys
 from typing import TYPE_CHECKING
 from unittest import SkipTest
 
@@ -117,6 +120,28 @@ class TestKeptViews(BaseTest):
     gc.collect()
     self.assertEqual(bytes(view), wanted)
     self.assertEqual(len(wanted), 32)
+
+  def test_match_of_a_text_that_goes(self) -> None:
+    """What 'matchView' and 'globalMatchView' give reads the text later on
+    (the ledger's P315). In a program of its own, which overwrites memory as
+    it is let go of: only there is the text gone for certain."""
+    lines = [
+        'from cutienator.QtCore import QRegularExpression',
+        "one, text = QRegularExpression('(needle) (in)'), 'abcdefgh' * 9",
+        "match = one.matchView(text + ' needle in it')",
+        "matches = one.globalMatchView(text + ' needle in it')",
+        "last = one.globalMatchView(text + ' needle in it').next()",
+        'for each in (match, matches.next(), last):',
+        '  print(*each.capturedTexts(), sep=",")']
+    done = subprocess.run(
+        [sys.executable, '-c', '\n'.join(lines)], timeout=60,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=dict(
+            os.environ, PYTHONPATH=os.pathsep.join(sys.path),
+            PYTHONMALLOC='malloc', MALLOC_PERTURB_='165',
+            PYTHONIOENCODING='utf-8'))
+    self.assertEqual(
+        done.stdout.decode('utf-8').split(),
+        ['needle', 'in,needle,in'] * 3, done.stderr.decode('utf-8'))
 
   def test_header_that_goes(self) -> None:
     """The value and the name of a header outlive the headers."""

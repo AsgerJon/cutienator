@@ -86,17 +86,32 @@ class TestQXmlStreamAttribute(CharonTest):
   def test_made(self) -> None:
     """What a new QXmlStreamAttribute answers."""
     one, other = self.one, self.other
-    #  QXmlStreamAttribute::QXmlStreamAttribute()
-    made = QXmlStreamAttribute()
     #  QXmlStreamAttribute::QXmlStreamAttribute(const QString &qualifiedName,
     #      const QString &value)
     made = QXmlStreamAttribute('Hello World', 'abcdefgh')
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(made.qualifiedName(), 'Hello World')
+    self.assertAnswer(made.value(), 'abcdefgh')
     made = QXmlStreamAttribute('abcdefgh', 'x=1; y=2')
+    self.assertAnswer(made.name(), 'abcdefgh')
+    self.assertAnswer(made.qualifiedName(), 'abcdefgh')
+    self.assertAnswer(made.value(), 'x=1; y=2')
     #  QXmlStreamAttribute::QXmlStreamAttribute(const QString &namespaceUri,
     #      const QString &name, const QString &value)
     made = QXmlStreamAttribute('Hello World', 'abcdefgh', 'x=1; y=2')
+    self.assertAnswer(made.namespaceUri(), 'Hello World')
+    self.assertAnswer(made.name(), 'abcdefgh')
+    self.assertAnswer(made.qualifiedName(), 'abcdefgh')
+    self.assertAnswer(made.value(), 'x=1; y=2')
     made = QXmlStreamAttribute('abcdefgh', 'x=1; y=2', 'Hello World')
+    self.assertAnswer(made.namespaceUri(), 'abcdefgh')
+    self.assertAnswer(made.name(), 'x=1; y=2')
+    self.assertAnswer(made.qualifiedName(), 'x=1; y=2')
+    self.assertAnswer(made.value(), 'Hello World')
     #  QXmlStreamAttribute::QXmlStreamAttribute(const QXmlStreamAttribute
     #      &other)
     made = QXmlStreamAttribute(other)
+    self.assertAnswer(made.name(), 'b')
+    self.assertAnswer(made.qualifiedName(), 'b')
+    self.assertAnswer(made.value(), 'two')
     made = QXmlStreamAttribute(one)

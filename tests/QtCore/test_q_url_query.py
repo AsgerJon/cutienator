@@ -134,7 +134,11 @@ class TestQUrlQuery(CharonTest):
     #  void QUrlQuery::setQueryDelimiters(QChar valueDelimiter, QChar
     #      pairDelimiter)
     one.setQueryDelimiters(QChar('l'), QChar('b'))
+    self.assertAnswer(one.queryValueDelimiter(), QChar('l'))
+    self.assertAnswer(one.queryPairDelimiter(), QChar('b'))
     other.setQueryDelimiters(QChar('b'), QChar('='))
+    self.assertAnswer(other.queryValueDelimiter(), QChar('b'))
+    self.assertAnswer(other.queryPairDelimiter(), QChar('='))
 
   def test_eq(self) -> None:
     """What 'operator==' answers."""
@@ -157,25 +161,29 @@ class TestQUrlQuery(CharonTest):
   def test_made(self) -> None:
     """What a new QUrlQuery answers."""
     one, other = self.one, self.other
-    #  QUrlQuery::QUrlQuery()
-    made = QUrlQuery()
     #  QUrlQuery::QUrlQuery(const QUrl &url)
     made = QUrlQuery(
         QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
     made = QUrlQuery(QUrl('file:///home/me/notes.txt'))
+    self.assertAnswer(made.isEmpty(), True)
+    self.assertAnswer(made.isDetached(), False)
     #  QUrlQuery::QUrlQuery(const QString &queryString)
     made = QUrlQuery('Hello World')
     made = QUrlQuery('abcdefgh')
     #  QUrlQuery::QUrlQuery(const QUrlQuery &other)
     made = QUrlQuery(other)
+    self.assertAnswer(made.isDetached(), False)
     made = QUrlQuery(one)
+    self.assertAnswer(made.isDetached(), False)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other
     #  void QUrlQuery::clear()
     one.clear()
+    self.assertAnswer(one.isEmpty(), True)
     other.clear()
+    self.assertAnswer(other.isEmpty(), True)
 
   def test_add_query_item(self) -> None:
     """What 'addQueryItem' answers."""
@@ -183,20 +191,6 @@ class TestQUrlQuery(CharonTest):
     #  void QUrlQuery::addQueryItem(const QString &key, const QString &value)
     one.addQueryItem('Hello World', 'abcdefgh')
     other.addQueryItem('abcdefgh', 'x=1; y=2')
-
-  def test_remove_query_item(self) -> None:
-    """What 'removeQueryItem' answers."""
-    one, other = self.one, self.other
-    #  void QUrlQuery::removeQueryItem(const QString &key)
-    one.removeQueryItem('Hello World')
-    other.removeQueryItem('abcdefgh')
-
-  def test_remove_all_query_items(self) -> None:
-    """What 'removeAllQueryItems' answers."""
-    one, other = self.one, self.other
-    #  void QUrlQuery::removeAllQueryItems(const QString &key)
-    one.removeAllQueryItems('Hello World')
-    other.removeAllQueryItems('abcdefgh')
 
   def test_query_items(self) -> None:
     """What 'queryItems' answers."""

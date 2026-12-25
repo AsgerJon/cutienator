@@ -7,7 +7,9 @@ TestQTextStream asks each function of QTextStream what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QChar, QLocale, QStringConverter, QTextStream
+from cutienator.QtCore import QBuffer, QByteArray, QChar, QIODeviceBase
+from cutienator.QtCore import QLatin1String, QLocale, QStringConverter
+from cutienator.QtCore import QTextStream, qfloat16
 
 from tests.charon_test import CharonTest
 
@@ -47,6 +49,20 @@ class TestQTextStream(CharonTest):
     #  QLocale QTextStream::locale() const
     self.assertAnswer(one.locale(), QLocale('C'))
     self.assertAnswer(other.locale(), QLocale('C'))
+
+  def test_device(self) -> None:
+    """What 'device' answers."""
+    one, other = self.one, self.other
+    #  QIODevice *QTextStream::device() const
+    self.assertIsNone(one.device())
+    self.assertIsNone(other.device())
+
+  def test_string(self) -> None:
+    """What 'string' answers."""
+    one, other = self.one, self.other
+    #  QString *QTextStream::string() const
+    self.assertIsNone(one.string())
+    self.assertIsNone(other.string())
 
   def test_status(self) -> None:
     """What 'status' answers."""
@@ -129,7 +145,9 @@ class TestQTextStream(CharonTest):
     one, other = self.one, self.other
     #  void QTextStream::setEncoding(QStringConverter::Encoding encoding)
     one.setEncoding(QStringConverter.Encoding.Utf16)
-    other.setEncoding(QStringConverter.Encoding.LastEncoding)
+    self.assertAnswer(one.encoding(), QStringConverter.Encoding.Utf16)
+    other.setEncoding(QStringConverter.Encoding.System)
+    self.assertAnswer(other.encoding(), QStringConverter.Encoding.System)
 
   def test_set_auto_detect_unicode(self) -> None:
     """What 'setAutoDetectUnicode' answers."""
@@ -137,12 +155,14 @@ class TestQTextStream(CharonTest):
     #  void QTextStream::setAutoDetectUnicode(bool enabled)
     one.setAutoDetectUnicode(True)
     other.setAutoDetectUnicode(False)
+    self.assertAnswer(other.autoDetectUnicode(), False)
 
   def test_set_generate_byte_order_mark(self) -> None:
     """What 'setGenerateByteOrderMark' answers."""
     one, other = self.one, self.other
     #  void QTextStream::setGenerateByteOrderMark(bool generate)
     one.setGenerateByteOrderMark(True)
+    self.assertAnswer(one.generateByteOrderMark(), True)
     other.setGenerateByteOrderMark(False)
 
   def test_set_locale(self) -> None:
@@ -150,15 +170,30 @@ class TestQTextStream(CharonTest):
     one, other = self.one, self.other
     #  void QTextStream::setLocale(const QLocale &locale)
     one.setLocale(QLocale(QLocale.Language.German, QLocale.Country.Germany))
+    self.assertAnswer(one.locale(), QLocale('de_DE'))
     other.setLocale(
         QLocale(QLocale.Language.English, QLocale.Country.UnitedStates))
+    self.assertAnswer(other.locale(), QLocale('en_US'))
+
+  def test_set_device(self) -> None:
+    """What 'setDevice' answers."""
+    one, other = self.one, self.other
+    #  void QTextStream::setDevice(QIODevice *device)
+    device = QBuffer()
+    one.setDevice(device)
+    self.assertAnswer(one.pos(), 0)
+    device2 = QBuffer()
+    other.setDevice(device2)
+    self.assertAnswer(other.pos(), 0)
 
   def test_set_status(self) -> None:
     """What 'setStatus' answers."""
     one, other = self.one, self.other
     #  void QTextStream::setStatus(Status status)
     one.setStatus(QTextStream.Status.ReadPastEnd)
+    self.assertAnswer(one.status(), QTextStream.Status.ReadPastEnd)
     other.setStatus(QTextStream.Status.WriteFailed)
+    self.assertAnswer(other.status(), QTextStream.Status.WriteFailed)
 
   def test_set_field_alignment(self) -> None:
     """What 'setFieldAlignment' answers."""
@@ -166,41 +201,59 @@ class TestQTextStream(CharonTest):
     #  void QTextStream::setFieldAlignment(FieldAlignment alignment)
     one.setFieldAlignment(QTextStream.FieldAlignment.AlignRight)
     other.setFieldAlignment(QTextStream.FieldAlignment.AlignAccountingStyle)
+    self.assertAnswer(
+        other.fieldAlignment(),
+        QTextStream.FieldAlignment.AlignAccountingStyle)
 
   def test_set_pad_char(self) -> None:
     """What 'setPadChar' answers."""
     one, other = self.one, self.other
     #  void QTextStream::setPadChar(QChar ch)
     one.setPadChar(QChar('l'))
+    self.assertAnswer(one.padChar(), QChar('l'))
     other.setPadChar(QChar('b'))
+    self.assertAnswer(other.padChar(), QChar('b'))
 
   def test_set_field_width(self) -> None:
     """What 'setFieldWidth' answers."""
     one, other = self.one, self.other
     #  void QTextStream::setFieldWidth(int width)
     one.setFieldWidth(2)
+    self.assertAnswer(one.fieldWidth(), 2)
     other.setFieldWidth(3)
+    self.assertAnswer(other.fieldWidth(), 3)
 
   def test_set_number_flags(self) -> None:
     """What 'setNumberFlags' answers."""
     one, other = self.one, self.other
     #  void QTextStream::setNumberFlags(NumberFlags flags)
     one.setNumberFlags(QTextStream.NumberFlags.ShowBase)
+    self.assertAnswer(one.numberFlags(), QTextStream.NumberFlags.ShowBase)
     other.setNumberFlags(QTextStream.NumberFlags.UppercaseDigits)
+    self.assertAnswer(
+        other.numberFlags(), QTextStream.NumberFlags.UppercaseDigits)
 
   def test_set_integer_base(self) -> None:
     """What 'setIntegerBase' answers."""
     one, other = self.one, self.other
     #  void QTextStream::setIntegerBase(int base)
     one.setIntegerBase(2)
+    self.assertAnswer(one.integerBase(), 2)
     other.setIntegerBase(3)
+    self.assertAnswer(other.integerBase(), 3)
 
   def test_set_real_number_notation(self) -> None:
     """What 'setRealNumberNotation' answers."""
     one, other = self.one, self.other
     #  void QTextStream::setRealNumberNotation(RealNumberNotation notation)
     one.setRealNumberNotation(QTextStream.RealNumberNotation.FixedNotation)
+    self.assertAnswer(
+        one.realNumberNotation(),
+        QTextStream.RealNumberNotation.FixedNotation)
     other.setRealNumberNotation(
+        QTextStream.RealNumberNotation.ScientificNotation)
+    self.assertAnswer(
+        other.realNumberNotation(),
         QTextStream.RealNumberNotation.ScientificNotation)
 
   def test_set_real_number_precision(self) -> None:
@@ -208,12 +261,102 @@ class TestQTextStream(CharonTest):
     one, other = self.one, self.other
     #  void QTextStream::setRealNumberPrecision(int precision)
     one.setRealNumberPrecision(2)
+    self.assertAnswer(one.realNumberPrecision(), 2)
     other.setRealNumberPrecision(3)
+    self.assertAnswer(other.realNumberPrecision(), 3)
+
+  def test_rshift(self) -> None:
+    """What 'operator>>' answers."""
+    one, other = self.one, self.other
+    #  QTextStream &operator>>(QTextStream &ts, qfloat16 &f)
+    f = qfloat16(1.5)
+    given = one >> f
+    self.assertIs(type(given), QTextStream)
+    self.assertAnswer(f, qfloat16(0.0))
+    f = qfloat16(0.25)
+    given = other >> f
+    self.assertIs(type(given), QTextStream)
+    self.assertAnswer(f, qfloat16(0.0))
+    #  QTextStream &QTextStream::operator>>(QByteArray &array)
+    array = QByteArray(b'Hello World')
+    given = one >> array
+    self.assertIs(type(given), QTextStream)
+    self.assertAnswer(array, QByteArray(b'Hello World'))
+    array = QByteArray(b'abcdefgh')
+    given = other >> array
+    self.assertIs(type(given), QTextStream)
+    self.assertAnswer(array, QByteArray(b'abcdefgh'))
+
+  def test_lshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QTextStream &QTextStream::operator<<(QChar ch)
+    given = one << QChar('l')
+    self.assertIs(type(given), QTextStream)
+    given = other << QChar('b')
+    self.assertIs(type(given), QTextStream)
+    #  QTextStream &QTextStream::operator<<(const QString &s)
+    given = one << 'Hello World'
+    self.assertIs(type(given), QTextStream)
+    given = other << 'abcdefgh'
+    self.assertIs(type(given), QTextStream)
+    #  QTextStream &QTextStream::operator<<(qlonglong i)
+    given = one << 2
+    self.assertIs(type(given), QTextStream)
+    given = other << 3
+    self.assertIs(type(given), QTextStream)
+    #  QTextStream &QTextStream::operator<<(double f)
+    given = one << 1.5
+    self.assertIs(type(given), QTextStream)
+    given = other << 0.25
+    self.assertIs(type(given), QTextStream)
+    #  QTextStream &QTextStream::operator<<(QLatin1StringView s)
+    given = one << QLatin1String('Hello World')
+    self.assertIs(type(given), QTextStream)
+    given = other << QLatin1String('abcdefgh')
+    self.assertIs(type(given), QTextStream)
+    #  QTextStream &QTextStream::operator<<(const QByteArray &array)
+    given = one << QByteArray(b'Hello World')
+    self.assertIs(type(given), QTextStream)
+    given = other << QByteArray(b'abcdefgh')
+    self.assertIs(type(given), QTextStream)
+    #  QTextStream &QTextStream::operator<<(const char *c)
+    given = one << 'Hello World'
+    self.assertIs(type(given), QTextStream)
+    given = other << 'abcdefgh'
+    self.assertIs(type(given), QTextStream)
+
+  def test_bool(self) -> None:
+    """What 'operator bool' answers."""
+    one, other = self.one, self.other
+    #  bool QTextStream::operator bool() const
+    self.assertAnswer(bool(one), True)
+    self.assertAnswer(bool(other), True)
 
   def test_made(self) -> None:
     """What a new QTextStream answers."""
-    #  QTextStream::QTextStream()
-    made = QTextStream()
+    #  QTextStream::QTextStream(QIODevice *device)
+    device3 = QBuffer()
+    made = QTextStream(device3)
+    self.assertAnswer(made.pos(), 0)
+    device4 = QBuffer()
+    made = QTextStream(device4)
+    self.assertAnswer(made.pos(), 0)
+    #  QTextStream::QTextStream(QByteArray *array, OpenMode openMode)
+    array = QByteArray(b'Hello World')
+    made = QTextStream(array, QIODeviceBase.OpenMode.ReadOnly)
+    self.assertAnswer(array, QByteArray(b'Hello World'))
+    self.assertAnswer(made.atEnd(), False)
+    self.assertAnswer(made.pos(), 0)
+    array = QByteArray(b'abcdefgh')
+    made = QTextStream(array, QIODeviceBase.OpenMode.ExistingOnly)
+    self.assertAnswer(array, QByteArray(b'abcdefgh'))
+    self.assertAnswer(made.pos(), 0)
+    array = QByteArray(b'Hello World')
+    made = QTextStream(array)
+    self.assertAnswer(array, QByteArray(b'Hello World'))
+    self.assertAnswer(made.atEnd(), False)
+    self.assertAnswer(made.pos(), 0)
 
   def test_reset_status(self) -> None:
     """What 'resetStatus' answers."""

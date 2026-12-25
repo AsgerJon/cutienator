@@ -31,6 +31,29 @@ class TestQRandomGenerator64(CharonTest):
     #  result_type QRandomGenerator64::max()
     self.assertAnswer(QRandomGenerator64.max(), 18446744073709551615)
 
+  def test_system(self) -> None:
+    """What 'system' answers."""
+    #  QRandomGenerator64 *QRandomGenerator64::system()
+    self.assertIsNotNone(QRandomGenerator64.system())
+
+  def test_global(self) -> None:
+    """What 'global_' answers."""
+    #  QRandomGenerator64 *QRandomGenerator64::global()
+    self.assertIsNotNone(QRandomGenerator64.global_())
+
+  def test_securely_seeded(self) -> None:
+    """What 'securelySeeded' answers."""
+    #  QRandomGenerator64 QRandomGenerator64::securelySeeded()
+    given = QRandomGenerator64.securelySeeded()
+    self.assertIs(type(given), QRandomGenerator64)
+
+  def test_call(self) -> None:
+    """What 'operator()' answers."""
+    one, other = self.one, self.other
+    #  result_type QRandomGenerator64::operator()()
+    self.assertAnswer(one(), 10292256597293707235)
+    self.assertAnswer(other(), 10292256597293707235)
+
   def test_made(self) -> None:
     """What a new QRandomGenerator64 answers."""
     one, other = self.one, self.other

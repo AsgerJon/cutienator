@@ -20,6 +20,12 @@ class TestQHashSeed(CharonTest):
     self.one = QHashSeed()
     self.other = QHashSeed()
 
+  def test_global_seed(self) -> None:
+    """What 'globalSeed' answers."""
+    #  QHashSeed QHashSeed::globalSeed()
+    given = QHashSeed.globalSeed()
+    self.assertIs(type(given), QHashSeed)
+
   def test_made(self) -> None:
     """What a new QHashSeed answers."""
     one, other = self.one, self.other

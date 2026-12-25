@@ -35,11 +35,23 @@ class TestQModelRoleDataSpan(CharonTest):
     self.assertAnswer(one.length(), 0)
     self.assertAnswer(other.length(), 0)
 
+  def test_data(self) -> None:
+    """What 'data' answers."""
+    one, other = self.one, self.other
+    #  QModelRoleData *QModelRoleDataSpan::data() const
+    self.assertIsNone(one.data())
+    self.assertIsNone(other.data())
+
+  def test_begin(self) -> None:
+    """What 'begin' answers."""
+    one, other = self.one, self.other
+    #  QModelRoleData *QModelRoleDataSpan::begin() const
+    self.assertIsNone(one.begin())
+    self.assertIsNone(other.begin())
+
   def test_made(self) -> None:
     """What a new QModelRoleDataSpan answers."""
     one, other = self.one, self.other
-    #  QModelRoleDataSpan::QModelRoleDataSpan()
-    made = QModelRoleDataSpan()
     #  QModelRoleDataSpan::QModelRoleDataSpan(const QModelRoleDataSpan
     #      &other)
     made = QModelRoleDataSpan(other)

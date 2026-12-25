@@ -21,6 +21,11 @@ class TestQLoggingCategory(CharonTest):
     self.one = QLoggingCategory('Hello World')
     self.other = QLoggingCategory('abcdefgh')
 
+  def test_default_category(self) -> None:
+    """What 'defaultCategory' answers."""
+    #  QLoggingCategory *QLoggingCategory::defaultCategory()
+    self.assertIsNotNone(QLoggingCategory.defaultCategory())
+
   def test_is_debug_enabled(self) -> None:
     """What 'isDebugEnabled' answers."""
     one, other = self.one, self.other
@@ -55,6 +60,13 @@ class TestQLoggingCategory(CharonTest):
     #  const char *QLoggingCategory::categoryName() const
     self.assertAnswer(one.categoryName(), 'Hello World')
     self.assertAnswer(other.categoryName(), 'abcdefgh')
+
+  def test_call(self) -> None:
+    """What 'operator()' answers."""
+    one, other = self.one, self.other
+    #  QLoggingCategory &QLoggingCategory::operator()()
+    one()
+    other()
 
   def test_made(self) -> None:
     """What a new QLoggingCategory answers."""

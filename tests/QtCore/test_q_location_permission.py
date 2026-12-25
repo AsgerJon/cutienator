@@ -44,20 +44,24 @@ class TestQLocationPermission(CharonTest):
     one, other = self.one, self.other
     #  void QLocationPermission::setAccuracy(Accuracy accuracy)
     one.setAccuracy(QLocationPermission.Accuracy.Precise)
+    self.assertAnswer(one.accuracy(), QLocationPermission.Accuracy.Precise)
     other.setAccuracy(QLocationPermission.Accuracy.Precise)
+    self.assertAnswer(other.accuracy(), QLocationPermission.Accuracy.Precise)
 
   def test_set_availability(self) -> None:
     """What 'setAvailability' answers."""
     one, other = self.one, self.other
     #  void QLocationPermission::setAvailability(Availability availability)
     one.setAvailability(QLocationPermission.Availability.Always)
+    self.assertAnswer(
+        one.availability(), QLocationPermission.Availability.Always)
     other.setAvailability(QLocationPermission.Availability.Always)
+    self.assertAnswer(
+        other.availability(), QLocationPermission.Availability.Always)
 
   def test_made(self) -> None:
     """What a new QLocationPermission answers."""
     one, other = self.one, self.other
-    #  QLocationPermission::QLocationPermission()
-    made = QLocationPermission()
     #  QLocationPermission::QLocationPermission(const QLocationPermission
     #      &other)
     made = QLocationPermission(other)

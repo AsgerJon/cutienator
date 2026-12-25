@@ -8,12 +8,8 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QMap
-from cutienator.QtCore import QModelIndex
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QStringListModel
-from cutienator.QtCore import QVariant
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QMap, QModelIndex, QObject, QStringList
+from cutienator.QtCore import QStringListModel, QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -37,6 +33,13 @@ class TestQStringListModel(CharonTest):
     self.assertAnswer(
         QStringListModel.tr('Hello World', 'abcdefgh'), 'Hello World')
 
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QStringListModel::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
   def test_row_count(self) -> None:
     """What 'rowCount' answers."""
     one, other = self.one, self.other
@@ -44,6 +47,16 @@ class TestQStringListModel(CharonTest):
     self.assertAnswer(one.rowCount(QModelIndex()), 0)
     self.assertAnswer(other.rowCount(QModelIndex()), 0)
     self.assertAnswer(one.rowCount(), 0)
+
+  def test_sibling(self) -> None:
+    """What 'sibling' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QStringListModel::sibling(int row, int column, const
+    #      QModelIndex &idx) const
+    given = one.sibling(2, 3, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.sibling(3, 5, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
 
   def test_data(self) -> None:
     """What 'data' answers."""
@@ -119,6 +132,34 @@ class TestQStringListModel(CharonTest):
     self.assertAnswer(
         other.stringList(),
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
+
+  def test_made(self) -> None:
+    """What a new QStringListModel answers."""
+    #  QStringListModel::QStringListModel(QObject *parent)
+    parent = QObject()
+    made = QStringListModel(parent)
+    parent2 = QObject()
+    made = QStringListModel(parent2)
+    #  QStringListModel::QStringListModel(const QStringList &strings, QObject
+    #      *parent)
+    parent3 = QObject()
+    made = QStringListModel(
+        QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']),
+        parent3)
+    self.assertAnswer(
+        made.stringList(),
+        QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
+    parent4 = QObject()
+    made = QStringListModel(
+        QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']), parent4)
+    self.assertAnswer(
+        made.stringList(),
+        QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
+    made = QStringListModel(
+        QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
+    self.assertAnswer(
+        made.stringList(),
+        QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
 
   def test_clear_item_data(self) -> None:
     """What 'clearItemData' answers."""

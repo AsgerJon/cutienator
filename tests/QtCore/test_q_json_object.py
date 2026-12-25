@@ -7,14 +7,8 @@ TestQJsonObject asks each function of QJsonObject what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QHash
-from cutienator.QtCore import QJsonDocument
-from cutienator.QtCore import QJsonObject
-from cutienator.QtCore import QJsonValue
-from cutienator.QtCore import QLatin1String
-from cutienator.QtCore import QMap
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QHash, QJsonDocument, QJsonObject, QJsonValue
+from cutienator.QtCore import QLatin1String, QMap, QStringList, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -125,6 +119,22 @@ class TestQJsonObject(CharonTest):
     self.assertAnswer(other.empty(), False)
     self.assertAnswer(empty.empty(), True)
 
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  QJsonValue QJsonObject::operator[](const QString &key) const
+    self.assertAnswer(
+        one['Hello World'], QJsonValue(QJsonValue.Type.Undefined))
+    self.assertAnswer(
+        other['abcdefgh'], QJsonValue(QJsonValue.Type.Undefined))
+    #  QJsonValue QJsonObject::operator[](QLatin1StringView key) const
+    self.assertAnswer(
+        one[QLatin1String('Hello World')],
+        QJsonValue(QJsonValue.Type.Undefined))
+    self.assertAnswer(
+        other[QLatin1String('abcdefgh')],
+        QJsonValue(QJsonValue.Type.Undefined))
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other
@@ -178,20 +188,20 @@ class TestQJsonObject(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QJsonObject::swap(QJsonObject &other)
-    other = QJsonDocument.fromJson(b'{"abcdefgh": 1, "b": "c"}').object()
-    one.swap(other)
+    given = QJsonDocument.fromJson(b'{"abcdefgh": 1, "b": "c"}').object()
+    one.swap(given)
     self.assertAnswer(
         one, QJsonDocument.fromJson(b'{"abcdefgh":1,"b":"c"}').object())
     self.assertAnswer(
-        other, QJsonDocument.fromJson(b'{"abcdefgh":1,"b":"c"}').object())
-    other = QJsonDocument.fromJson(
+        given, QJsonDocument.fromJson(b'{"abcdefgh":1,"b":"c"}').object())
+    given = QJsonDocument.fromJson(
         b'{"Hello World": [1], "d": 2.5}').object()
-    other.swap(other)
+    other.swap(given)
     self.assertAnswer(
         other,
         QJsonDocument.fromJson(b'{"Hello World":[1],"d":2.5}').object())
     self.assertAnswer(
-        other,
+        given,
         QJsonDocument.fromJson(b'{"Hello World":[1],"d":2.5}').object())
 
   def test_remove(self) -> None:
@@ -239,3 +249,79 @@ class TestQJsonObject(CharonTest):
     self.assertAnswer(
         other,
         QJsonDocument.fromJson(b'{"Hello World":[1],"d":2.5}').object())
+
+  def test_begin(self) -> None:
+    """What 'begin' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  iterator QJsonObject::begin()
+    one.begin()
+    self.assertAnswer(
+        one, QJsonDocument.fromJson(b'{"abcdefgh":1,"b":"c"}').object())
+    other.begin()
+    self.assertAnswer(
+        other,
+        QJsonDocument.fromJson(b'{"Hello World":[1],"d":2.5}').object())
+    empty.begin()
+    self.assertAnswer(empty, QJsonDocument.fromJson(b'{}').object())
+
+  def test_end(self) -> None:
+    """What 'end' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  iterator QJsonObject::end()
+    one.end()
+    self.assertAnswer(
+        one, QJsonDocument.fromJson(b'{"abcdefgh":1,"b":"c"}').object())
+    other.end()
+    self.assertAnswer(
+        other,
+        QJsonDocument.fromJson(b'{"Hello World":[1],"d":2.5}').object())
+    empty.end()
+    self.assertAnswer(empty, QJsonDocument.fromJson(b'{}').object())
+
+  def test_find(self) -> None:
+    """What 'find' answers."""
+    one, other = self.one, self.other
+    #  iterator QJsonObject::find(const QString &key)
+    one.find('Hello World')
+    self.assertAnswer(
+        one, QJsonDocument.fromJson(b'{"abcdefgh":1,"b":"c"}').object())
+    other.find('abcdefgh')
+    self.assertAnswer(
+        other,
+        QJsonDocument.fromJson(b'{"Hello World":[1],"d":2.5}').object())
+    #  iterator QJsonObject::find(QLatin1StringView key)
+    one.find(QLatin1String('Hello World'))
+    self.assertAnswer(
+        one, QJsonDocument.fromJson(b'{"abcdefgh":1,"b":"c"}').object())
+    other.find(QLatin1String('abcdefgh'))
+    self.assertAnswer(
+        other,
+        QJsonDocument.fromJson(b'{"Hello World":[1],"d":2.5}').object())
+
+  def test_insert(self) -> None:
+    """What 'insert' answers."""
+    one, other = self.one, self.other
+    #  iterator QJsonObject::insert(const QString &key, const QJsonValue
+    #      &value)
+    one.insert('Hello World', QJsonValue('abc'))
+    self.assertAnswer(
+        one,
+        QJsonDocument.fromJson(
+            b'{"Hello World":"abc","abcdefgh":1,"b":"c"}').object())
+    other.insert('abcdefgh', QJsonValue(2.5))
+    self.assertAnswer(
+        other,
+        QJsonDocument.fromJson(
+            b'{"Hello World":[1],"abcdefgh":2.5,"d":2.5}').object())
+    #  iterator QJsonObject::insert(QLatin1StringView key, const QJsonValue
+    #      &value)
+    one.insert(QLatin1String('Hello World'), QJsonValue('abc'))
+    self.assertAnswer(
+        one,
+        QJsonDocument.fromJson(
+            b'{"Hello World":"abc","abcdefgh":1,"b":"c"}').object())
+    other.insert(QLatin1String('abcdefgh'), QJsonValue(2.5))
+    self.assertAnswer(
+        other,
+        QJsonDocument.fromJson(
+            b'{"Hello World":[1],"abcdefgh":2.5,"d":2.5}').object())

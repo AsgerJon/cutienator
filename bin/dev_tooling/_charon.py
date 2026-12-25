@@ -5,6 +5,8 @@ the test file of a class file."""
 from __future__ import annotations
 
 import importlib
+import json
+import keyword
 import os
 import re
 import sys
@@ -12,7 +14,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from .charon_experts import ClassFileExpert, SampleExpert
+from .charon_experts import ClassFileExpert, ObjectExpert, SampleExpert
 from .charon_experts import TestFileExpert, TwinExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -71,6 +73,17 @@ class Charon:
       'ilshift': '<<=', 'irshift': '>>='}
   __one_sided__ = {'neg': '-', 'pos': '+', 'invert': '~'}
 
+  #  The names of functions that read, write or remove files, or that start
+  #  what does, whatever class has them: none of them is ever called.
+  __file_words__ = (
+      'save', 'load', 'remove', 'rmdir', 'mkdir', 'rename', 'open', 'write',
+      'print', 'exec', 'start', 'launch', 'install', 'download', 'delete',
+      'unlink', 'link', 'copyTo', 'moveTo')
+
+  #  What the path of a file is handed over as.
+  __text_types__ = ('QString', 'QStringView', 'QAnyStringView', 'QUrl',
+                    'QByteArray', 'const char *', 'char *')
+
   #  Private Variables
   __source_folder__ = None  # type: Optional[str]
   __class_file__ = None  # type: Optional[str]
@@ -81,6 +94,9 @@ class Charon:
   __found_answers__ = None  # type: Optional[Dict[int, Dict[str, str]]]
   __about_class__ = None  # type: Optional[Record]
   __sample_expert__ = None  # type: Optional[SampleExpert]
+  __object_expert__ = None  # type: Optional[ObjectExpert]
+  __used_names__ = None  # type: Optional[Dict[str, Dict[str, int]]]
+  __ending_steps__ = None  # type: Optional[Dict[int, str]]
   __step_count__ = 0
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +113,46 @@ class Charon:
     'QtCore/test_q_line_f.py'."""
     folder, name = os.path.split(self._need('__class_file__'))
     return os.path.join(folder, 'test%s' % name)
+
+  def getEnding(self) -> List[Record]:
+    """
+    Gives each call that ended the program in C++, or did not come back: in
+    Python none of them may do so.
+
+    A call that left an object such that one of the questions read of it
+    ended the program is among them, with that question.
+
+    Each is a dictionary of lines of Python: 'setup' makes the objects,
+    'before' are the calls made on them before it, 'call' is the call with
+    what it is handed, 'after' reads the objects; 'why' says what C++ did.
+    """
+    out = []
+    about = self.__about_class__ or {'objects': {}, 'readings': {}}
+    setup = ['%s = %s' % pair for pair in about['objects'].items()]
+    whys = self.__ending_steps__ or {}
+    for method in self.__found_methods__ or ():
+      before = []  # type: List[str]
+      for step in method['steps']:
+        why = whys.get(step['number'], '')
+        lines = [*('%s = %s' % pair for pair in step['pythonArguments']),
+                 step['python']]
+        if why.startswith(('it ends', 'it does not', 'the program')):
+          words = [*about['objects'], *(['made'] if step['made'] else [])]
+          out.append({
+              'setup': setup, 'before': [*before], 'call': lines,
+              'after': [*words, *('%s.%s' % (word, name) for word in words
+                                  for name in about['readings'])],
+              'why': why})
+        elif not why.startswith('C++ refuses'):
+          asked = [word for word, said in (self.__found_answers__ or {}).get(
+              step['number'], {}).items() if said == '!ended']
+          if asked:
+            out.append({
+                'setup': setup, 'before': [*before], 'call': lines,
+                'after': asked, 'why': "%s ends the program then" % (
+                    ', '.join(asked))})
+          before.extend(lines)
+    return out
 
   def getOneSided(self) -> List[str]:
     """Gives the declaration of each function that says yes or no, and said
@@ -167,17 +223,23 @@ class Charon:
     self.__sample_expert__ = samples = SampleExpert()
     qtClass = vars(cuteClass)['__qt_class__']
     samples.setClassScope(qtClass, kinds)
+    self.__object_expert__ = ObjectExpert()
+    self.__used_names__ = {}
     found = [*zip(('one', 'other'), samples.findObjects(qtClass))]
     from cutienator.QtCore import qVersion
     self.__about_class__ = about = {
         'class': name, 'qtClass': qtClass, 'package': package,
+        'objectClass': qtClass,
         'version': qVersion(), 'kinds': kinds,
         'objects': {word: text for word, (text, _) in found},
         'cppObjects': {word: text for word, (_, text) in found},
         'isValue': samples.isValueClass(qtClass), 'readings': {},
         'cppReadings': [],
         'signals': vars(cuteClass).get('__qt_signals__', ()),
-        'getters': self._findGetters(cuteClass),
+        'severalSignals': {
+            call['name'] for call in calls if sum(
+                each['name'] == call['name'] for each in calls) > 1},
+        'getters': self._findGetters(cuteClass), 'givenClasses': {},
     }
     if about['isValue'] and about['objects'] and any(
         call['name'] == '__init__' and not call['fewest']
@@ -187,8 +249,14 @@ class Charon:
     twin = TwinExpert()
     twin.setWorkFolder(self._need('__work_folder__'))
     twin.setQtFolder(self._need('__qt_folder__'))
-    twin.setPartNames(*dict.fromkeys(('QtCore', package.partition('.')[0])))
-    if not about['isValue']:
+    twin.setScreenCommand(os.environ.get('CHARON_SCREEN', ''))
+    parts = self._findParts(package.partition('.')[0])
+    twin.setPartNames(*parts)
+    about['application'] = next((
+        name for part, name in (('QtWidgets', 'QApplication'),
+                                ('QtGui', 'QGuiApplication'))
+        if part in parts), '')
+    if not about['isValue'] and not cuteClass.isEldritch():
       self._findObjects(calls, about)
     self.__found_methods__ = methods = self._createMethods(calls, about)
     stem = os.path.splitext(os.path.basename(path))[0].strip('_')
@@ -204,6 +272,7 @@ class Charon:
     self.__found_answers__ = answers
     steps = {step['number']: step for each in methods
              for step in each['steps']}
+    self.__ending_steps__ = twin.getRefused()
     for number, why in twin.getRefused().items():
       self.__left_out__.append((steps[number]['declaration'], why))
     for number in [*answers]:
@@ -243,15 +312,27 @@ class Charon:
 
   def _isWritable(self, step: Record, said: Dict[str, str]) -> bool:
     """Says whether an answer can be written in Python, and notes why where
-    it cannot."""
+    it cannot. A call that changes its object is made all the same: what
+    comes after it rests on it."""
     try:
-      TestFileExpert.writeAnswer(said['gives'], step['kind'], step['given'])
+      if step['emits'] and said['gives'] == 'emits':
+        TestFileExpert.writeEmits(step, said)
+      else:
+        TestFileExpert.writeAnswer(
+            said['gives'], step['kind'], step['given'])
       for word, _ in step['cppAfter']:
-        if said[word] != '?':
+        if said.get(word, '?') != '?':
           TestFileExpert.writeAnswer(said[word], None)
     except LookupError as lookupError:
+      if step['emits']:
+        self.__left_out__.append((step['declaration'], str(lookupError)))
+        return False
+      if step['isStatement']:
+        return True
       self.__left_out__.append((step['declaration'], str(lookupError)))
-      return False
+      if not (step['read'] or step['cppAfter']):
+        return False
+      step['isStatement'] = True
     return True
 
   @staticmethod
@@ -259,13 +340,14 @@ class Charon:
                  calls: List[Record]) -> Record:
     """Gives the enumerating classes the hints of a class file name, by the
     hint: how a program writes each, and the class."""
+    from cutienator import QtCore
     from cutienator.cute import CuteFlags, CuteNum
     out = dict()
     for hint in {each for call in calls
                  for each in (*call['hints'], call['given'])}:
       words = hint.split('.')
       for root, text in ((cuteClass, '%s.%s' % (cuteClass.__name__, hint)),
-                         (module, hint)):
+                         (module, hint), (QtCore, hint)):
         found = root
         for word in words:
           found = getattr(found, word, None) if word.isidentifier() else None
@@ -303,6 +385,39 @@ class Charon:
           out.setdefault(name, {})
     return {name: call for name, call in out.items() if call}
 
+  def _findGiven(self, call: Record, about: Record) -> str:
+    """Gives the class of Qt of the object a call gives, where it gives one
+    by value that is no value with words of its own, else ''; what is read of
+    such an object is noted in 'givenClasses'."""
+    plain, hint = SampleExpert.findPlain(call['gives']), call['given']
+    known = about['givenClasses']
+    if plain in known:
+      return plain if known[plain] else ''
+    known[plain] = {}
+    if re.match(r'Q[A-Z]\w*$', plain) is None or hint != plain or (
+        self.__sample_expert__.isValueClass(plain)):
+      return ''
+    for home in ('QtCore', 'QtGui', 'QtWidgets', about['package']):
+      cuteClass = getattr(
+          importlib.import_module('cutienator.%s' % home), plain, None)
+      if isinstance(cuteClass, type) and (
+          vars(cuteClass).get('__qt_class__', '') == plain):
+        break
+    else:
+      return ''
+    getters = self._findGetters(cuteClass)
+    number = 1 + max((row[0] for rows in (
+        about['cppReadings'], *(each.get('cppReadings', ())
+                                for each in known.values()))
+                      for row in rows), default=0)
+    known[plain] = {
+        'class': plain,
+        'readings': {'%s()' % name: (each['kind'], each['given'])
+                     for name, each in getters.items()},
+        'cppReadings': [(number + at, '%s()' % name, '%s()' % each['called'])
+                        for at, (name, each) in enumerate(getters.items())]}
+    return plain
+
   def _findObjects(self, calls: List[Record], about: Record) -> None:
     """Finds how to make two objects of a class that is no value: by the
     constructor that takes the fewest arguments Charon has values for."""
@@ -321,7 +436,13 @@ class Charon:
     if {'*', 'objects'} & {*self._readMeant()}:
       about.update({'objects': {}, 'cppObjects': {}})
       return
-    if not about['objects']:
+    texts = self.__object_expert__.findStandIns(about['qtClass'])
+    if texts:
+      for word, text in (('one', texts[0]), ('other', texts[-1])):
+        about['objects'][word] = text
+        about['cppObjects'][word] = SampleExpert.writeCpp(text)
+      about['objectClass'] = ObjectExpert.findClassName(texts[0])
+    elif not about['objects']:
       if not made:
         return
       _, steps = min(made, key=lambda pair: pair[0])
@@ -345,12 +466,13 @@ class Charon:
     """Gives the methods of the test: one for each name, in the order of the
     class file, with the steps it makes."""
     methods = dict()  # type: Dict[str, Record]
-    setup = ['%s %s = %s;' % (about['qtClass'], word, text)
+    setup = ['%s %s = %s;' % (about['objectClass'], word, text)
              for word, text in about['cppObjects'].items()]
     meant = self._readMeant()
     for call in calls:
       method = methods.setdefault(call['name'], {
           'name': call['name'], 'title': self._findTitle(call, about),
+          'qtClass': about['objectClass'],
           'cppSetup': setup, 'steps': [], 'cppReadings': (
               about['cppReadings'] if about['objects'] else [])})
       try:
@@ -368,6 +490,17 @@ class Charon:
         else:
           method['steps'].append(step)
     return [*methods.values()]
+
+  @staticmethod
+  def _findParts(partName: str) -> Tuple[str, ...]:
+    """Gives the parts of Qt a twin for a part is joined to: those it stands
+    on, 'QtCore' first, and itself."""
+    from cutienator.occult import Rituals
+    needed = {partName, *Rituals.getQtDependencies(partName)}
+    return (*(part for part in ('QtCore', 'QtGui', 'QtWidgets')
+              if part in needed or part == 'QtCore'),
+            *(part for part in sorted(needed)
+              if part not in ('QtCore', 'QtGui', 'QtWidgets')))
 
   def _readMeant(self) -> Dict[str, str]:
     """Gives the calls of the class file cutienator answers otherwise and is
@@ -412,9 +545,16 @@ class Charon:
       raise LookupError('it changes what the whole program shares')
     if call['starred']:
       raise LookupError('Python takes any arguments there')
-    if name in about['signals']:
-      raise LookupError('it is a signal')
+    if not about['isValue'] and any(
+        SampleExpert.findPlain(each[0]) in self.__text_types__
+        for each in call['parameters']) and any(
+        re.match(r'%s(?![a-z])' % each, name)
+        for each in self.__file_words__):
+      raise LookupError('its name says that it works on files')
     taken = [*call['parameters']]
+    if name in about['signals'] and taken and (
+        'QPrivateSignal' in taken[-1][0]):
+      taken.pop()
     if call['friend']:
       taken.pop(-1 if word[1:] in self.__two_sided__ and word[0] == 'r'
                 else 0)
@@ -450,8 +590,9 @@ class Charon:
         r'(bool|int|qsizetype|uint|double|qreal|float) \*$', written)
             else written, *rest) for written, *rest in taken]
     count = sum(written.endswith('*!') for written, *_ in out)
-    if not count or len(out) - count != len(call['hints']) or (
-        'Tuple[' not in call['given'] and call['gives'] != 'void'):
+    isOther = 'List[' in call['given'] or (
+        'Tuple[' not in call['given'] and call['gives'] != 'void')
+    if isOther or not count or len(out) - count != len(call['hints']):
       raise LookupError('Python takes other arguments than C++')
     return out
 
@@ -488,6 +629,19 @@ class Charon:
         python.append(second)
         cpp.append('&%s' % second if isPointer else second)
         continue
+      handed = self.__object_expert__.findHanded(
+          plain, turn) if isPointer else ''
+      if handed:
+        place = 'a%d' % len(cpp)
+        cppArguments.append((
+            place, '%s &' % ObjectExpert.findClassName(handed),
+            '*new %s' % SampleExpert.writeCpp(handed)))
+        cpp.append('&%s' % place)
+        word = self._findName(call['name'], name or 'handed')
+        pythonArguments.append((word, handed))
+        python.append(word)
+        after.append((word, place))
+        continue
       samples = self.__sample_expert__.findSamples(plain, hint)
       if not samples or (isWritten or isPointer) and not (
           self.__sample_expert__.isHandedByAddress(plain)):
@@ -509,6 +663,8 @@ class Charon:
       cpp.append('&%s' % place if isPointer else place)
       if isWritten:
         word = name or place
+        if word in ('one', 'other', 'empty', 'made', 'self'):
+          word = 'given'
         pythonArguments.append((word, text))
         python.append(word)
         after.append((word, place))
@@ -532,8 +688,19 @@ class Charon:
         after.insert(0, (target, target))
       else:
         read = target
+    emits, signal = '', ()
+    if call['name'] in about['signals'] and not call['static']:
+      emits, cppText = self._writeSignal(call, about, target, cpp)
+      signal = '%s.%s' % (target, call['name']), python, [
+          (about['kinds'].get(each, None), each) for each in call['hints']]
+      read, after, isStatement = target, [], False
     self.__step_count__ += 1
+    asked = '' if made or numbers or isStatement else self._findGiven(
+        call, about)
     return {
+        'emits': emits, 'signal': signal,
+        'asked': asked, 'cppAsked': about['givenClasses'].get(
+            asked, {}).get('cppReadings', []),
         'number': self.__step_count__, 'declaration': call['declaration'],
         'python': pythonText, 'cpp': cppText, 'isStatement': isStatement,
         'cppArguments': cppArguments, 'pythonArguments': pythonArguments,
@@ -541,6 +708,31 @@ class Charon:
         'given': about['class'] if call['name'] == '__init__' else (
             call['given']),
         'kind': about['kinds'].get(call['given'], None)}
+
+  @staticmethod
+  def _writeSignal(call: Record, about: Record, target: str,
+                   cpp: List[str]) -> Tuple[str, str]:
+    """Gives a signal of C++, as '&QDial::sliderMoved', and the line that
+    emits it. One only Qt's own class may emit is emitted by its name."""
+    name, types = call['called'], [each[0] for each in call['parameters']]
+    signal = '&%s::%s' % (about['qtClass'], name)
+    if call['name'] in about['severalSignals']:
+      signal = 'QOverload<%s>::of(%s)' % (', '.join(types), signal)
+    if types and 'QPrivateSignal' in types[-1]:
+      return signal, 'QMetaObject::invokeMethod(&%s, %s)' % (
+          target, ', '.join(
+              ['"%s"' % name, 'Qt::DirectConnection', *cpp]))
+    return signal, '%s.%s(%s)' % (target, name, ', '.join(cpp))
+
+  def _findName(self, method: str, name: str) -> str:
+    """Gives the name of an object that is handed over: another one each
+    time in a method, so that each object stays until the method ends."""
+    if name in ('one', 'other', 'empty', 'made', 'given', 'self') or (
+        keyword.iskeyword(name)):
+      name = 'handed'
+    used = self.__used_names__.setdefault(method, {})
+    used[name] = count = used.get(name, 0) + 1
+    return name if count < 2 else '%s%d' % (name, count)
 
   def _writeCall(self, call: Record, about: Record, target: str,
                  python: List[str], cpp: List[str]) -> Tuple[str, str, bool]:
@@ -581,6 +773,21 @@ class Charon:
     if word in self.__one_sided__ and not cpp:
       sign = self.__one_sided__[word]
       return '%s%s' % (sign, target), '(%s%s)' % (sign, target), False
+    called = '%s.%s()' % (target, call['called'])
+    isNamed = 'operator' not in call['called']
+    if name in ('__bool__', '__int__', '__float__') and not cpp:
+      return '%s(%s)' % (word, target), called if isNamed else (
+          '%s(%s)' % (word, target)), False
+    if name == '__index__' and not cpp:
+      return '%s.__index__()' % target, called if isNamed else (
+          'int(%s)' % target), False
+    if name == '__getitem__' and len(cpp) == 1:
+      return '%s[%s]' % (target, handed), '%s[%s]' % (
+          'std::as_const(%s)' % target if call['const'] else target,
+          inside), False
+    if name == '__call__':
+      return '%s(%s)' % (target, handed), '%s(%s)' % (
+          target, inside), False
     raise LookupError("Charon has no call for Python's '%s'" % name)
 
 
@@ -615,6 +822,8 @@ def main(*arguments: str) -> int:
       print('  %s\n    %s' % (declaration, why))
     for declaration in charon.getOneSided():
       print('  %s\n    it said the same each time' % declaration)
+    for ending in charon.getEnding():
+      print('ENDING\t%s\t%s' % (classFile, json.dumps(ending)))
   return 0
 
 

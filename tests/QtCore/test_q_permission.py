@@ -37,8 +37,6 @@ class TestQPermission(CharonTest):
   def test_made(self) -> None:
     """What a new QPermission answers."""
     one, other = self.one, self.other
-    #  QPermission::QPermission()
-    made = QPermission()
     #  QPermission::QPermission(const QPermission &other)
     made = QPermission(other)
     made = QPermission(one)

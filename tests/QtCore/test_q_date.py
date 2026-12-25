@@ -7,11 +7,7 @@ TestQDate asks each function of QDate what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QCalendar
-from cutienator.QtCore import QDate
-from cutienator.QtCore import QDateTime
-from cutienator.QtCore import QTime
-from cutienator.QtCore import QTimeZone
+from cutienator.QtCore import QCalendar, QDate, QDateTime, QTime, QTimeZone
 from cutienator.QtCore import Qt
 
 from tests.charon_test import CharonTest

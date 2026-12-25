@@ -38,12 +38,14 @@ class TestQXmlStreamNamespaceDeclaration(CharonTest):
   def test_made(self) -> None:
     """What a new QXmlStreamNamespaceDeclaration answers."""
     one, other = self.one, self.other
-    #  QXmlStreamNamespaceDeclaration::QXmlStreamNamespaceDeclaration()
-    made = QXmlStreamNamespaceDeclaration()
     #  QXmlStreamNamespaceDeclaration::QXmlStreamNamespaceDeclaration(const
     #      QString &prefix, const QString &namespaceUri)
     made = QXmlStreamNamespaceDeclaration('Hello World', 'abcdefgh')
+    self.assertAnswer(made.prefix(), 'Hello World')
+    self.assertAnswer(made.namespaceUri(), 'abcdefgh')
     made = QXmlStreamNamespaceDeclaration('abcdefgh', 'x=1; y=2')
+    self.assertAnswer(made.prefix(), 'abcdefgh')
+    self.assertAnswer(made.namespaceUri(), 'x=1; y=2')
     #  QXmlStreamNamespaceDeclaration::QXmlStreamNamespaceDeclaration(const
     #      QXmlStreamNamespaceDeclaration &other)
     made = QXmlStreamNamespaceDeclaration(other)

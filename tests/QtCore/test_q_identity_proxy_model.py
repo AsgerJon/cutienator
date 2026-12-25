@@ -8,7 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QIdentityProxyModel, QModelIndex, QVariant, Qt
+from cutienator.QtCore import QIdentityProxyModel, QMimeData, QModelIndex
+from cutienator.QtCore import QObject, QStringList, QStringListModel
+from cutienator.QtCore import QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -32,6 +34,13 @@ class TestQIdentityProxyModel(CharonTest):
     self.assertAnswer(
         QIdentityProxyModel.tr('Hello World', 'abcdefgh'), 'Hello World')
 
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QIdentityProxyModel::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
   def test_column_count(self) -> None:
     """What 'columnCount' answers."""
     one, other = self.one, self.other
@@ -39,6 +48,48 @@ class TestQIdentityProxyModel(CharonTest):
     self.assertAnswer(one.columnCount(QModelIndex()), 0)
     self.assertAnswer(other.columnCount(QModelIndex()), 0)
     self.assertAnswer(one.columnCount(), 0)
+
+  def test_index(self) -> None:
+    """What 'index' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QIdentityProxyModel::index(int row, int column, const
+    #      QModelIndex &parent) const
+    given = one.index(2, 3, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.index(3, 5, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = one.index(2, 3)
+    self.assertIs(type(given), QModelIndex)
+
+  def test_map_from_source(self) -> None:
+    """What 'mapFromSource' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QIdentityProxyModel::mapFromSource(const QModelIndex
+    #      &sourceIndex) const
+    given = one.mapFromSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.mapFromSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
+  def test_map_to_source(self) -> None:
+    """What 'mapToSource' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QIdentityProxyModel::mapToSource(const QModelIndex
+    #      &proxyIndex) const
+    given = one.mapToSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.mapToSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
+  def test_parent(self) -> None:
+    """What 'parent' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QIdentityProxyModel::parent(const QModelIndex &child)
+    #      const
+    given = one.parent(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.parent(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
 
   def test_row_count(self) -> None:
     """What 'rowCount' answers."""
@@ -60,6 +111,16 @@ class TestQIdentityProxyModel(CharonTest):
     self.assertAnswer(
         one.headerData(2, Qt.Orientation.Horizontal), QVariant(3))
 
+  def test_sibling(self) -> None:
+    """What 'sibling' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QIdentityProxyModel::sibling(int row, int column, const
+    #      QModelIndex &idx) const
+    given = one.sibling(2, 3, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.sibling(3, 5, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
   def test_handle_source_layout_changes(self) -> None:
     """What 'handleSourceLayoutChanges' answers."""
     one, other = self.one, self.other
@@ -73,6 +134,79 @@ class TestQIdentityProxyModel(CharonTest):
     #  bool QIdentityProxyModel::handleSourceDataChanges() const
     self.assertAnswer(one.handleSourceDataChanges(), True)
     self.assertAnswer(other.handleSourceDataChanges(), True)
+
+  def test_set_source_model(self) -> None:
+    """What 'setSourceModel' answers."""
+    one, other = self.one, self.other
+    #  void QIdentityProxyModel::setSourceModel(QAbstractItemModel
+    #      *sourceModel)
+    sourceModel = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setSourceModel(sourceModel)
+    self.assertAnswer(
+        one.supportedDragActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+    self.assertAnswer(
+        one.supportedDropActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+    sourceModel2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setSourceModel(sourceModel2)
+    self.assertAnswer(
+        other.supportedDragActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+    self.assertAnswer(
+        other.supportedDropActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+
+  def test_set_handle_source_layout_changes(self) -> None:
+    """What 'setHandleSourceLayoutChanges' answers."""
+    one, other = self.one, self.other
+    #  void QIdentityProxyModel::setHandleSourceLayoutChanges(bool a0)
+    one.setHandleSourceLayoutChanges(True)
+    other.setHandleSourceLayoutChanges(False)
+    self.assertAnswer(other.handleSourceLayoutChanges(), False)
+
+  def test_set_handle_source_data_changes(self) -> None:
+    """What 'setHandleSourceDataChanges' answers."""
+    one, other = self.one, self.other
+    #  void QIdentityProxyModel::setHandleSourceDataChanges(bool a0)
+    one.setHandleSourceDataChanges(True)
+    other.setHandleSourceDataChanges(False)
+    self.assertAnswer(other.handleSourceDataChanges(), False)
+
+  def test_made(self) -> None:
+    """What a new QIdentityProxyModel answers."""
+    #  QIdentityProxyModel::QIdentityProxyModel(QObject *parent)
+    parent = QObject()
+    made = QIdentityProxyModel(parent)
+    parent2 = QObject()
+    made = QIdentityProxyModel(parent2)
+
+  def test_drop_mime_data(self) -> None:
+    """What 'dropMimeData' answers."""
+    one, other = self.one, self.other
+    #  bool QIdentityProxyModel::dropMimeData(const QMimeData *data,
+    #      Qt::DropAction action, int row, int column, const QModelIndex
+    #      &parent)
+    data = QMimeData()
+    self.assertAnswer(
+        one.dropMimeData(
+            data, Qt.DropAction.CopyAction, 2, 3, QModelIndex()),
+        False)
+    data2 = QMimeData()
+    self.assertAnswer(
+        other.dropMimeData(
+            data2, Qt.DropAction.TargetMoveAction, 3, 5, QModelIndex()),
+        False)
+    data3 = QMimeData()
+    self.assertAnswer(
+        one.dropMimeData(
+            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+        False)
+    data4 = QMimeData()
+    self.assertAnswer(
+        other.dropMimeData(
+            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+        False)
 
   def test_insert_columns(self) -> None:
     """What 'insertColumns' answers."""

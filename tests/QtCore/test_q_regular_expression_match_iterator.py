@@ -8,7 +8,7 @@ QRegularExpressionMatchIterator what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QRegularExpression
+from cutienator.QtCore import QRegularExpression, QRegularExpressionMatch
 from cutienator.QtCore import QRegularExpressionMatchIterator
 
 from tests.charon_test import CharonTest
@@ -35,6 +35,16 @@ class TestQRegularExpressionMatchIterator(CharonTest):
     #  bool QRegularExpressionMatchIterator::hasNext() const
     self.assertAnswer(one.hasNext(), False)
     self.assertAnswer(other.hasNext(), False)
+
+  def test_peek_next(self) -> None:
+    """What 'peekNext' answers."""
+    one, other = self.one, self.other
+    #  QRegularExpressionMatch QRegularExpressionMatchIterator::peekNext()
+    #      const
+    given = one.peekNext()
+    self.assertIs(type(given), QRegularExpressionMatch)
+    given = other.peekNext()
+    self.assertIs(type(given), QRegularExpressionMatch)
 
   def test_regular_expression(self) -> None:
     """What 'regularExpression' answers."""
@@ -70,9 +80,16 @@ class TestQRegularExpressionMatchIterator(CharonTest):
   def test_made(self) -> None:
     """What a new QRegularExpressionMatchIterator answers."""
     one, other = self.one, self.other
-    #  QRegularExpressionMatchIterator::QRegularExpressionMatchIterator()
-    made = QRegularExpressionMatchIterator()
     #  QRegularExpressionMatchIterator::QRegularExpressionMatchIterator(const
     #      QRegularExpressionMatchIterator &iterator)
     made = QRegularExpressionMatchIterator(other)
     made = QRegularExpressionMatchIterator(one)
+
+  def test_next(self) -> None:
+    """What 'next' answers."""
+    one, other = self.one, self.other
+    #  QRegularExpressionMatch QRegularExpressionMatchIterator::next()
+    given = one.next()
+    self.assertIs(type(given), QRegularExpressionMatch)
+    given = other.next()
+    self.assertIs(type(given), QRegularExpressionMatch)

@@ -8,8 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QStringConverter
-from cutienator.QtCore import QStringConverterBase
+from cutienator.QtCore import QStringConverter, QStringConverterBase
 from cutienator.QtCore import QStringEncoder
 
 from tests.charon_test import CharonTest
@@ -32,16 +31,18 @@ class TestQStringEncoder(CharonTest):
 
   def test_made(self) -> None:
     """What a new QStringEncoder answers."""
-    #  QStringEncoder::QStringEncoder()
-    made = QStringEncoder()
     #  QStringEncoder::QStringEncoder(Encoding encoding, Flags flags)
     made = QStringEncoder(
         QStringConverter.Encoding.Utf16,
         QStringConverterBase.Flags.Stateless)
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.name(), 'UTF-16')
     made = QStringEncoder(
-        QStringConverter.Encoding.LastEncoding,
-        QStringConverterBase.Flags.UsesIcu)
+        QStringConverter.Encoding.System, QStringConverterBase.Flags.UsesIcu)
+    self.assertAnswer(made.isValid(), True)
     made = QStringEncoder(QStringConverter.Encoding.Utf16)
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.name(), 'UTF-16')
     #  QStringEncoder::QStringEncoder(QAnyStringView name, Flags flags)
     made = QStringEncoder(
         'Hello World', QStringConverterBase.Flags.Stateless)

@@ -8,10 +8,8 @@ QMessageAuthenticationCode what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QByteArrayView
-from cutienator.QtCore import QCryptographicHash
-from cutienator.QtCore import QMessageAuthenticationCode
+from cutienator.QtCore import QBuffer, QByteArray, QByteArrayView
+from cutienator.QtCore import QCryptographicHash, QMessageAuthenticationCode
 
 from tests.charon_test import CharonTest
 
@@ -23,7 +21,7 @@ class TestQMessageAuthenticationCode(CharonTest):
     """The objects the calls are made on."""
     self.one = QMessageAuthenticationCode(QCryptographicHash.Algorithm.Md5)
     self.other = QMessageAuthenticationCode(
-        QCryptographicHash.Algorithm.NumAlgorithms)
+        QCryptographicHash.Algorithm.Blake2s_256)
 
   def test_hash(self) -> None:
     """What 'hash' answers."""
@@ -39,8 +37,10 @@ class TestQMessageAuthenticationCode(CharonTest):
         QMessageAuthenticationCode.hash(
             QByteArrayView(b'abcdefgh'),
             QByteArrayView(b'x=1; y=2'),
-            QCryptographicHash.Algorithm.NumAlgorithms),
-        QByteArray(b''))
+            QCryptographicHash.Algorithm.Blake2s_256),
+        QByteArray(
+            b'\xe0\xc7\x94\x90\xf3\xdd\xde=\xcb\xae2G]\xc00Ae<\x17\xdd5'
+            b'\xc35\xa1e\xdb\x16\xfb\xe5\x0e\x87\x8c'))
 
   def test_result_view(self) -> None:
     """What 'resultView' answers."""
@@ -50,7 +50,11 @@ class TestQMessageAuthenticationCode(CharonTest):
         one.resultView(),
         QByteArrayView(
             b't\xe6\xf7)\x8a\x9c-\x16\x895\xf5\x8c\x00\x1b\xad\x88'))
-    self.assertAnswer(other.resultView(), QByteArrayView(b''))
+    self.assertAnswer(
+        other.resultView(),
+        QByteArrayView(
+            b'\xea\xf4\xbb%\x93\x8fM \xe7&V\xbb\xbcz\x9b\xf6<\x0c\x18Ss3'
+            b'\xc3[\xdbg\xdb\x14\x02f\x1a\xcd'))
 
   def test_result(self) -> None:
     """What 'result' answers."""
@@ -59,7 +63,11 @@ class TestQMessageAuthenticationCode(CharonTest):
     self.assertAnswer(
         one.result(),
         QByteArray(b't\xe6\xf7)\x8a\x9c-\x16\x895\xf5\x8c\x00\x1b\xad\x88'))
-    self.assertAnswer(other.result(), QByteArray(b''))
+    self.assertAnswer(
+        other.result(),
+        QByteArray(
+            b'\xea\xf4\xbb%\x93\x8fM \xe7&V\xbb\xbcz\x9b\xf6<\x0c\x18Ss3'
+            b'\xc3[\xdbg\xdb\x14\x02f\x1a\xcd'))
 
   def test_set_key(self) -> None:
     """What 'setKey' answers."""
@@ -75,7 +83,7 @@ class TestQMessageAuthenticationCode(CharonTest):
     made = QMessageAuthenticationCode(
         QCryptographicHash.Algorithm.Md5, QByteArrayView(b'Hello World'))
     made = QMessageAuthenticationCode(
-        QCryptographicHash.Algorithm.NumAlgorithms,
+        QCryptographicHash.Algorithm.Blake2s_256,
         QByteArrayView(b'abcdefgh'))
     made = QMessageAuthenticationCode(QCryptographicHash.Algorithm.Md5)
 
@@ -92,3 +100,12 @@ class TestQMessageAuthenticationCode(CharonTest):
     #  void QMessageAuthenticationCode::addData(QByteArrayView data)
     one.addData(QByteArrayView(b'Hello World'))
     other.addData(QByteArrayView(b'abcdefgh'))
+    #  bool QMessageAuthenticationCode::addData(QIODevice *device)
+    device = QBuffer()
+    self.assertAnswer(one.addData(device), False)
+    device2 = QBuffer()
+    self.assertAnswer(other.addData(device2), False)
+    device3 = QBuffer()
+    self.assertAnswer(one.addData(device3), False)
+    device4 = QBuffer()
+    self.assertAnswer(other.addData(device4), False)

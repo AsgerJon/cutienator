@@ -7,15 +7,8 @@ TestQTimeZone asks each function of QTimeZone what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QByteArrayView
-from cutienator.QtCore import QDate
-from cutienator.QtCore import QDateTime
-from cutienator.QtCore import QList
-from cutienator.QtCore import QLocale
-from cutienator.QtCore import QTime
-from cutienator.QtCore import QTimeZone
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QByteArray, QByteArrayView, QDate, QDateTime
+from cutienator.QtCore import QList, QLocale, QTime, QTimeZone, Qt
 
 from tests.charon_test import CharonTest
 
@@ -736,8 +729,9 @@ class TestQTimeZone(CharonTest):
         QTimeZone.availableTimeZoneIds(QLocale.Country.Afghanistan),
         QList[QByteArray]([QByteArray(b'Asia/Kabul')]))
     self.assertAnswer(
-        QTimeZone.availableTimeZoneIds(QLocale.Country.LastCountry),
-        QList[QByteArray]([QByteArray(b'Africa/Harare')]))
+        QTimeZone.availableTimeZoneIds(
+            QLocale.Country.WallisAndFutunaIslands),
+        QList[QByteArray]([QByteArray(b'Pacific/Wallis')]))
 
   def test_iana_id_to_windows_id(self) -> None:
     """What 'ianaIdToWindowsId' answers."""
@@ -767,7 +761,7 @@ class TestQTimeZone(CharonTest):
         QByteArray(b''))
     self.assertAnswer(
         QTimeZone.windowsIdToDefaultIanaId(
-            QByteArray(b'abcdefgh'), QLocale.Country.LastCountry),
+            QByteArray(b'abcdefgh'), QLocale.Country.WallisAndFutunaIslands),
         QByteArray(b''))
 
   def test_windows_id_to_iana_ids(self) -> None:
@@ -788,7 +782,7 @@ class TestQTimeZone(CharonTest):
         QList[QByteArray]([]))
     self.assertAnswer(
         QTimeZone.windowsIdToIanaIds(
-            QByteArray(b'abcdefgh'), QLocale.Country.LastCountry),
+            QByteArray(b'abcdefgh'), QLocale.Country.WallisAndFutunaIslands),
         QList[QByteArray]([]))
 
   def test_is_valid(self) -> None:
@@ -1076,11 +1070,11 @@ class TestQTimeZone(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QTimeZone::swap(QTimeZone &other)
-    other = QTimeZone(QTimeZone.Initialization.UTC)
-    one.swap(other)
+    given = QTimeZone(QTimeZone.Initialization.UTC)
+    one.swap(given)
     self.assertAnswer(one, QTimeZone(QTimeZone.Initialization.UTC))
-    self.assertAnswer(other, QTimeZone(QTimeZone.Initialization.UTC))
-    other = QTimeZone.fromSecondsAheadOfUtc(3600)
-    other.swap(other)
+    self.assertAnswer(given, QTimeZone(QTimeZone.Initialization.UTC))
+    given = QTimeZone.fromSecondsAheadOfUtc(3600)
+    other.swap(given)
     self.assertAnswer(other, QTimeZone.fromSecondsAheadOfUtc(3600))
-    self.assertAnswer(other, QTimeZone.fromSecondsAheadOfUtc(3600))
+    self.assertAnswer(given, QTimeZone.fromSecondsAheadOfUtc(3600))

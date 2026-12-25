@@ -71,8 +71,6 @@ class TestQElapsedTimer(CharonTest):
   def test_made(self) -> None:
     """What a new QElapsedTimer answers."""
     one, other = self.one, self.other
-    #  QElapsedTimer::QElapsedTimer()
-    made = QElapsedTimer()
     #  QElapsedTimer::QElapsedTimer(const QElapsedTimer &other)
     made = QElapsedTimer(other)
     made = QElapsedTimer(one)

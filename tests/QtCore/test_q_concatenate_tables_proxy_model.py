@@ -8,14 +8,9 @@ QConcatenateTablesProxyModel what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QConcatenateTablesProxyModel
-from cutienator.QtCore import QHash
-from cutienator.QtCore import QModelIndex
-from cutienator.QtCore import QSize
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QVariant
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QByteArray, QConcatenateTablesProxyModel, QHash
+from cutienator.QtCore import QMimeData, QModelIndex, QObject, QSize
+from cutienator.QtCore import QStringList, QStringListModel, QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -44,6 +39,33 @@ class TestQConcatenateTablesProxyModel(CharonTest):
         QConcatenateTablesProxyModel.tr('Hello World', 'abcdefgh'),
         'Hello World')
 
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QConcatenateTablesProxyModel::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
+  def test_map_from_source(self) -> None:
+    """What 'mapFromSource' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QConcatenateTablesProxyModel::mapFromSource(const
+    #      QModelIndex &sourceIndex) const
+    given = one.mapFromSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.mapFromSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
+  def test_map_to_source(self) -> None:
+    """What 'mapToSource' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QConcatenateTablesProxyModel::mapToSource(const
+    #      QModelIndex &proxyIndex) const
+    given = one.mapToSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.mapToSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
   def test_data(self) -> None:
     """What 'data' answers."""
     one, other = self.one, self.other
@@ -60,6 +82,28 @@ class TestQConcatenateTablesProxyModel(CharonTest):
     #      &index) const
     self.assertAnswer(one.flags(QModelIndex()), Qt.ItemFlags.NoItemFlags)
     self.assertAnswer(other.flags(QModelIndex()), Qt.ItemFlags.NoItemFlags)
+
+  def test_index(self) -> None:
+    """What 'index' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QConcatenateTablesProxyModel::index(int row, int column,
+    #      const QModelIndex &parent) const
+    given = one.index(2, 3, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.index(3, 5, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = one.index(2, 3)
+    self.assertIs(type(given), QModelIndex)
+
+  def test_parent(self) -> None:
+    """What 'parent' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QConcatenateTablesProxyModel::parent(const QModelIndex
+    #      &index) const
+    given = one.parent(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.parent(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
 
   def test_row_count(self) -> None:
     """What 'rowCount' answers."""
@@ -98,6 +142,33 @@ class TestQConcatenateTablesProxyModel(CharonTest):
     self.assertAnswer(one.mimeTypes(), QStringList([]))
     self.assertAnswer(other.mimeTypes(), QStringList([]))
 
+  def test_can_drop_mime_data(self) -> None:
+    """What 'canDropMimeData' answers."""
+    one, other = self.one, self.other
+    #  bool QConcatenateTablesProxyModel::canDropMimeData(const QMimeData
+    #      *data, Qt::DropAction action, int row, int column, const
+    #      QModelIndex &parent) const
+    data = QMimeData()
+    self.assertAnswer(
+        one.canDropMimeData(
+            data, Qt.DropAction.CopyAction, 2, 3, QModelIndex()),
+        False)
+    data2 = QMimeData()
+    self.assertAnswer(
+        other.canDropMimeData(
+            data2, Qt.DropAction.TargetMoveAction, 3, 5, QModelIndex()),
+        False)
+    data3 = QMimeData()
+    self.assertAnswer(
+        one.canDropMimeData(
+            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+        False)
+    data4 = QMimeData()
+    self.assertAnswer(
+        other.canDropMimeData(
+            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+        False)
+
   def test_span(self) -> None:
     """What 'span' answers."""
     one, other = self.one, self.other
@@ -130,3 +201,55 @@ class TestQConcatenateTablesProxyModel(CharonTest):
                 3: QByteArray(b'toolTip'),
                 4: QByteArray(b'statusTip'),
                 5: QByteArray(b'whatsThis')}))
+
+  def test_made(self) -> None:
+    """What a new QConcatenateTablesProxyModel answers."""
+    #  QConcatenateTablesProxyModel::QConcatenateTablesProxyModel(QObject
+    #      *parent)
+    parent = QObject()
+    made = QConcatenateTablesProxyModel(parent)
+    parent2 = QObject()
+    made = QConcatenateTablesProxyModel(parent2)
+
+  def test_add_source_model(self) -> None:
+    """What 'addSourceModel' answers."""
+    one, other = self.one, self.other
+    #  void QConcatenateTablesProxyModel::addSourceModel(QAbstractItemModel
+    #      *sourceModel)
+    sourceModel = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.addSourceModel(sourceModel)
+    self.assertAnswer(
+        one.mimeTypes(),
+        QStringList(['application/x-qabstractitemmodeldatalist']))
+    sourceModel2 = QStringListModel(QStringList(['x', 'gh']))
+    other.addSourceModel(sourceModel2)
+    self.assertAnswer(
+        other.mimeTypes(),
+        QStringList(['application/x-qabstractitemmodeldatalist']))
+
+  def test_drop_mime_data(self) -> None:
+    """What 'dropMimeData' answers."""
+    one, other = self.one, self.other
+    #  bool QConcatenateTablesProxyModel::dropMimeData(const QMimeData *data,
+    #      Qt::DropAction action, int row, int column, const QModelIndex
+    #      &parent)
+    data = QMimeData()
+    self.assertAnswer(
+        one.dropMimeData(
+            data, Qt.DropAction.CopyAction, 2, 3, QModelIndex()),
+        False)
+    data2 = QMimeData()
+    self.assertAnswer(
+        other.dropMimeData(
+            data2, Qt.DropAction.TargetMoveAction, 3, 5, QModelIndex()),
+        False)
+    data3 = QMimeData()
+    self.assertAnswer(
+        one.dropMimeData(
+            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+        False)
+    data4 = QMimeData()
+    self.assertAnswer(
+        other.dropMimeData(
+            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+        False)

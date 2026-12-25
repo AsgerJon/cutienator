@@ -8,8 +8,7 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QRegularExpression
-from cutienator.QtCore import QRegularExpressionMatch
+from cutienator.QtCore import QRegularExpression, QRegularExpressionMatch
 from cutienator.QtCore import QStringList
 
 from tests.charon_test import CharonTest
@@ -166,9 +165,12 @@ class TestQRegularExpressionMatch(CharonTest):
   def test_made(self) -> None:
     """What a new QRegularExpressionMatch answers."""
     one, other = self.one, self.other
-    #  QRegularExpressionMatch::QRegularExpressionMatch()
-    made = QRegularExpressionMatch()
     #  QRegularExpressionMatch::QRegularExpressionMatch(const
     #      QRegularExpressionMatch &match)
     made = QRegularExpressionMatch(other)
+    self.assertAnswer(
+        made.regularExpression(),
+        QRegularExpression(
+            '(?<abcdefgh>[a-c]+)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(made.capturedTexts(), QStringList(['abc', 'abc']))
     made = QRegularExpressionMatch(one)

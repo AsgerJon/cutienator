@@ -59,6 +59,22 @@ class TestQKeyCombination(CharonTest):
     self.assertAnswer(other.toCombined(), 50331700)
     self.assertAnswer(empty.toCombined(), 33554431)
 
+  def test_int(self) -> None:
+    """What 'operator int' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  int QKeyCombination::operator int() const
+    self.assertAnswer(int(one), 67108929)
+    self.assertAnswer(int(other), 50331700)
+    self.assertAnswer(int(empty), 33554431)
+
+  def test_index(self) -> None:
+    """What 'operator int' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  int QKeyCombination::operator int() const
+    self.assertAnswer(one.__index__(), 67108929)
+    self.assertAnswer(other.__index__(), 50331700)
+    self.assertAnswer(empty.__index__(), 33554431)
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other

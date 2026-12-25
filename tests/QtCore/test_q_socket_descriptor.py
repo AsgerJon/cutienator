@@ -28,6 +28,20 @@ class TestQSocketDescriptor(CharonTest):
     self.assertAnswer(one.isValid(), False)
     self.assertAnswer(other.isValid(), False)
 
+  def test_int(self) -> None:
+    """What 'operator int' answers."""
+    one, other = self.one, self.other
+    #  DescriptorType QSocketDescriptor::operator int() const
+    self.assertAnswer(int(one), -1)
+    self.assertAnswer(int(other), -1)
+
+  def test_index(self) -> None:
+    """What 'operator int' answers."""
+    one, other = self.one, self.other
+    #  DescriptorType QSocketDescriptor::operator int() const
+    self.assertAnswer(one.__index__(), -1)
+    self.assertAnswer(other.__index__(), -1)
+
   def test_made(self) -> None:
     """What a new QSocketDescriptor answers."""
     one, other = self.one, self.other

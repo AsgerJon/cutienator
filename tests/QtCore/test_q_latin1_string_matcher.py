@@ -56,7 +56,9 @@ class TestQLatin1StringMatcher(CharonTest):
     one, other = self.one, self.other
     #  void QLatin1StringMatcher::setPattern(QLatin1StringView pattern)
     one.setPattern(QLatin1String('Hello World'))
+    self.assertAnswer(one.pattern(), QLatin1String('Hello World'))
     other.setPattern(QLatin1String('abcdefgh'))
+    self.assertAnswer(other.pattern(), QLatin1String('abcdefgh'))
 
   def test_set_case_sensitivity(self) -> None:
     """What 'setCaseSensitivity' answers."""
@@ -68,15 +70,16 @@ class TestQLatin1StringMatcher(CharonTest):
   def test_made(self) -> None:
     """What a new QLatin1StringMatcher answers."""
     one, other = self.one, self.other
-    #  QLatin1StringMatcher::QLatin1StringMatcher()
-    made = QLatin1StringMatcher()
     #  QLatin1StringMatcher::QLatin1StringMatcher(QLatin1StringView pattern,
     #      Qt::CaseSensitivity cs)
     made = QLatin1StringMatcher(
         QLatin1String('Hello World'), Qt.CaseSensitivity.CaseSensitive)
+    self.assertAnswer(made.pattern(), QLatin1String('Hello World'))
     made = QLatin1StringMatcher(
         QLatin1String('abcdefgh'), Qt.CaseSensitivity.CaseSensitive)
+    self.assertAnswer(made.pattern(), QLatin1String('abcdefgh'))
     made = QLatin1StringMatcher(QLatin1String('Hello World'))
+    self.assertAnswer(made.pattern(), QLatin1String('Hello World'))
     #  QLatin1StringMatcher::QLatin1StringMatcher(const QLatin1StringMatcher
     #      &other)
     made = QLatin1StringMatcher(other)

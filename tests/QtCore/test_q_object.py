@@ -7,7 +7,8 @@ TestQObject asks each function of QObject what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QList, QObject, QVariant, Qt
+from cutienator.QtCore import QByteArray, QEvent, QList, QObject, QThread
+from cutienator.QtCore import QTimerEvent, QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -28,6 +29,13 @@ class TestQObject(CharonTest):
     self.assertAnswer(QObject.tr('abcdefgh', 'x=1; y=2', 3), 'abcdefgh')
     self.assertAnswer(QObject.tr('Hello World'), 'Hello World')
     self.assertAnswer(QObject.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QObject::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
 
   def test_object_name(self) -> None:
     """What 'objectName' answers."""
@@ -71,6 +79,13 @@ class TestQObject(CharonTest):
     self.assertAnswer(one.signalsBlocked(), False)
     self.assertAnswer(other.signalsBlocked(), False)
 
+  def test_thread(self) -> None:
+    """What 'thread' answers."""
+    one, other = self.one, self.other
+    #  QThread *QObject::thread() const
+    self.assertIs(type(one.thread()), QThread)
+    self.assertIs(type(other.thread()), QThread)
+
   def test_property(self) -> None:
     """What 'property' answers."""
     one, other = self.one, self.other
@@ -84,6 +99,34 @@ class TestQObject(CharonTest):
     #  QList<QByteArray> QObject::dynamicPropertyNames() const
     self.assertAnswer(one.dynamicPropertyNames(), QList[QByteArray]([]))
     self.assertAnswer(other.dynamicPropertyNames(), QList[QByteArray]([]))
+
+  def test_parent(self) -> None:
+    """What 'parent' answers."""
+    one, other = self.one, self.other
+    #  QObject *QObject::parent() const
+    self.assertIsNone(one.parent())
+    self.assertIsNone(other.parent())
+
+  def test_sender(self) -> None:
+    """What 'sender' answers."""
+    one, other = self.one, self.other
+    #  QObject *QObject::sender() const
+    self.assertIsNone(one.sender())
+    self.assertIsNone(other.sender())
+
+  def test_sender_signal_index(self) -> None:
+    """What 'senderSignalIndex' answers."""
+    one, other = self.one, self.other
+    #  int QObject::senderSignalIndex() const
+    self.assertAnswer(one.senderSignalIndex(), -1)
+    self.assertAnswer(other.senderSignalIndex(), -1)
+
+  def test_receivers(self) -> None:
+    """What 'receivers' answers."""
+    one, other = self.one, self.other
+    #  int QObject::receivers(const char *signal) const
+    self.assertAnswer(one.receivers('Hello World'), 0)
+    self.assertAnswer(other.receivers('abcdefgh'), 0)
 
   def test_set_object_name(self) -> None:
     """What 'setObjectName' answers."""
@@ -117,6 +160,44 @@ class TestQObject(CharonTest):
         QList[QByteArray](
             [QByteArray(b'abcdefgh'), QByteArray(b'Hello World')]))
 
+  def test_made(self) -> None:
+    """What a new QObject answers."""
+    #  QObject::QObject(QObject *parent)
+    parent = QObject()
+    made = QObject(parent)
+    parent2 = QObject()
+    made = QObject(parent2)
+
+  def test_event(self) -> None:
+    """What 'event' answers."""
+    one, other = self.one, self.other
+    #  bool QObject::event(QEvent *event)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
+
+  def test_event_filter(self) -> None:
+    """What 'eventFilter' answers."""
+    one, other = self.one, self.other
+    #  bool QObject::eventFilter(QObject *watched, QEvent *event)
+    watched = QObject()
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.eventFilter(watched, event), False)
+    watched2 = QObject()
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.eventFilter(watched2, event), False)
+    watched3 = QObject()
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.eventFilter(watched3, event), False)
+    watched4 = QObject()
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.eventFilter(watched4, event), False)
+
   def test_block_signals(self) -> None:
     """What 'blockSignals' answers."""
     one, other = self.one, self.other
@@ -145,6 +226,24 @@ class TestQObject(CharonTest):
     one.killTimer(Qt.TimerId(3))
     other.killTimer(Qt.TimerId(5))
 
+  def test_install_event_filter(self) -> None:
+    """What 'installEventFilter' answers."""
+    one, other = self.one, self.other
+    #  void QObject::installEventFilter(QObject *filterObj)
+    filterObj = QObject()
+    one.installEventFilter(filterObj)
+    filterObj2 = QObject()
+    other.installEventFilter(filterObj2)
+
+  def test_remove_event_filter(self) -> None:
+    """What 'removeEventFilter' answers."""
+    one, other = self.one, self.other
+    #  void QObject::removeEventFilter(QObject *obj)
+    obj = QObject()
+    one.removeEventFilter(obj)
+    obj2 = QObject()
+    other.removeEventFilter(obj2)
+
   def test_dump_object_tree(self) -> None:
     """What 'dumpObjectTree' answers."""
     one, other = self.one, self.other
@@ -158,3 +257,37 @@ class TestQObject(CharonTest):
     #  void QObject::dumpObjectInfo() const
     one.dumpObjectInfo()
     other.dumpObjectInfo()
+
+  def test_binding_storage(self) -> None:
+    """What 'bindingStorage' answers."""
+    one, other = self.one, self.other
+    #  QBindingStorage *QObject::bindingStorage()
+    self.assertIsNotNone(one.bindingStorage())
+    self.assertIsNotNone(other.bindingStorage())
+
+  def test_destroyed(self) -> None:
+    """What 'destroyed' answers."""
+    one, other = self.one, self.other
+    #  void QObject::destroyed(QObject *a0)
+    a0 = QObject()
+    self.assertEmits(one.destroyed, (a0,), (a0,))
+    a02 = QObject()
+    self.assertEmits(other.destroyed, (a02,), (a02,))
+
+  def test_timer_event(self) -> None:
+    """What 'timerEvent' answers."""
+    one, other = self.one, self.other
+    #  void QObject::timerEvent(QTimerEvent *event)
+    event = QTimerEvent(3)
+    one.timerEvent(event)
+    event = QTimerEvent(5)
+    other.timerEvent(event)
+
+  def test_custom_event(self) -> None:
+    """What 'customEvent' answers."""
+    one, other = self.one, self.other
+    #  void QObject::customEvent(QEvent *event)
+    event = QEvent(QEvent.Type.EnabledChange)
+    one.customEvent(event)
+    event = QEvent(QEvent.Type.Leave)
+    other.customEvent(event)

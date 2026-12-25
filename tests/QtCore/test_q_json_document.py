@@ -7,7 +7,8 @@ TestQJsonDocument asks each function of QJsonDocument what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QJsonDocument, QVariant
+from cutienator.QtCore import QByteArray, QJsonDocument, QJsonValue
+from cutienator.QtCore import QLatin1String, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -125,6 +126,26 @@ class TestQJsonDocument(CharonTest):
         QJsonDocument.fromJson(b'[8, 7, 6, 5, "d", 3, 2, 1]').array())
     self.assertAnswer(other, QJsonDocument.fromJson(b'[8,7,6,5,"d",3,2,1]'))
 
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  const QJsonValue QJsonDocument::operator[](const QString &key) const
+    self.assertAnswer(
+        one['Hello World'], QJsonValue(QJsonValue.Type.Undefined))
+    self.assertAnswer(
+        other['abcdefgh'], QJsonValue(QJsonValue.Type.Undefined))
+    #  const QJsonValue QJsonDocument::operator[](QLatin1StringView key)
+    #      const
+    self.assertAnswer(
+        one[QLatin1String('Hello World')],
+        QJsonValue(QJsonValue.Type.Undefined))
+    self.assertAnswer(
+        other[QLatin1String('abcdefgh')],
+        QJsonValue(QJsonValue.Type.Undefined))
+    #  const QJsonValue QJsonDocument::operator[](qsizetype i) const
+    self.assertAnswer(one[2], QJsonValue(QJsonValue.Type.Undefined))
+    self.assertAnswer(other[3], QJsonValue(4.0))
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other
@@ -181,11 +202,11 @@ class TestQJsonDocument(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QJsonDocument::swap(QJsonDocument &other)
-    other = QJsonDocument.fromJson(b'{"a": 1, "b": [2, 3]}')
-    one.swap(other)
+    given = QJsonDocument.fromJson(b'{"a": 1, "b": [2, 3]}')
+    one.swap(given)
     self.assertAnswer(one, QJsonDocument.fromJson(b'{"a":1,"b":[2,3]}'))
-    self.assertAnswer(other, QJsonDocument.fromJson(b'{"a":1,"b":[2,3]}'))
-    other = QJsonDocument.fromJson(b'[1, 2, 3, 4, 5, 6, 7, 8]')
-    other.swap(other)
+    self.assertAnswer(given, QJsonDocument.fromJson(b'{"a":1,"b":[2,3]}'))
+    given = QJsonDocument.fromJson(b'[1, 2, 3, 4, 5, 6, 7, 8]')
+    other.swap(given)
     self.assertAnswer(other, QJsonDocument.fromJson(b'[1,2,3,4,5,6,7,8]'))
-    self.assertAnswer(other, QJsonDocument.fromJson(b'[1,2,3,4,5,6,7,8]'))
+    self.assertAnswer(given, QJsonDocument.fromJson(b'[1,2,3,4,5,6,7,8]'))

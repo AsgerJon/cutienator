@@ -5,6 +5,7 @@ answers to them."""
 from __future__ import annotations
 
 import ast
+import importlib
 import re
 import textwrap
 from typing import TYPE_CHECKING
@@ -93,12 +94,18 @@ class TestFileExpert:
       raise LookupError('Python says no enumerating class for it')
     text, members = kind
     number = int(said[7:])
+    if 1 << 31 <= number < 1 << 32 and all(
+        each.value != number for each in members):
+      #  A number below none, as C++ has it of an enumeration with no sign.
+      number -= 1 << 32
     named = [each for each in members if each.value == number]
     if named:
       return '%s.%s' % (text, named[0].name)
     single = [each for each in members if each.value and not (
         each.value & (each.value - 1)) and each.value & number]
-    if single and sum(each.value for each in single) == number:
+    from cutienator.cute import CuteFlags
+    if issubclass(members, CuteFlags) and single and (
+        sum(each.value for each in single) == number):
       return ' | '.join('%s.%s' % (text, each.name) for each in single)
     return '%s(%d)' % (text, number)
 
@@ -139,11 +146,10 @@ class TestFileExpert:
     used = sorted({name, *re.findall(
         r'(?<![.\w])(Q[A-Z]\w*|Qt|qfloat16|quint\d+|qint\d+)\b',
         self._withoutTexts('\n'.join([*setup, code])))})
-    lines = ['from cutienator.%s import %s' % (
-        about['package'], ', '.join(used))]
-    if len(lines[0]) > 77:
-      lines = ['from cutienator.%s import %s' % (about['package'], each)
-               for each in used]
+    application = about['application']
+    if application:
+      used = sorted({*used, application})
+    lines = self._writeImports(used, about['package'])
     info = """Written by dev_tooling.Charon: the answers are those of Qt %s,
     asked in C++. Changes made here are lost.""" % about['version']
     return '\n'.join([
@@ -157,7 +163,33 @@ class TestFileExpert:
         'from __future__ import annotations', '', *lines, '',
         'from tests.charon_test import CharonTest', '', '',
         'class Test%s(CharonTest):' % name,
-        '  """The functions of %s."""' % name, '', *setup, code, ''])
+        '  """The functions of %s."""' % name, *(
+            ['', '  __needed_application__ = %s' % application]
+            if application else []), '', *setup, code, ''])
+
+  @staticmethod
+  def _writeImports(names: List[str], package: str) -> List[str]:
+    """Gives the lines that bring names in, each from the package it is of:
+    that of the class, or one Qt has under it."""
+    homes = dict()  # type: Dict[str, List[str]]
+    for name in names:
+      for home in (package, 'QtCore', 'QtGui', 'QtWidgets'):
+        module = importlib.import_module('cutienator.%s' % home)
+        if hasattr(module, name):
+          homes.setdefault(home, []).append(name)
+          break
+    lines = []
+    for home, found in sorted(homes.items()):
+      line = ''
+      for name in found:
+        longer = '%s, %s' % (line, name) if line else (
+            'from cutienator.%s import %s' % (home, name))
+        if len(longer) > 77:
+          lines.append(line)
+          longer = 'from cutienator.%s import %s' % (home, name)
+        line = longer
+      lines.append(line)
+    return lines
 
   @staticmethod
   def _withoutTexts(code: str) -> str:
@@ -165,6 +197,60 @@ class TestFileExpert:
     code = re.sub(r'""".*?"""', '', code, flags=re.S)
     code = re.sub(r"'(?:[^'\\\n]|\\.)*'", "''", code)
     return re.sub(r'#.*', '', code)
+
+  @staticmethod
+  def writeEmits(step: Record, said: Dict[str, str]) -> str:
+    """
+    Gives the line that emits a signal and compares what arrives.
+
+    Raises
+    ------
+
+    LookupError
+      What arrives has no words, and is no object that was handed over.
+    """
+    signal, handed, hints = step['signal']
+    wanted = []
+    for at in range(len(hints)):
+      words = said.get('emits%d' % at, '?')
+      if words == '?' and at < len(handed) and handed[at].isidentifier():
+        wanted.append(handed[at])
+      else:
+        kind, hint = hints[at]
+        wanted.append(TestFileExpert.writeAnswer(words, kind, hint))
+    texts = [('(%s,)' if len(each) == 1 else '(%s)') % ', '.join(each)
+             for each in (handed, wanted)]
+    return 'self.assertEmits(%s, %s, %s)' % (signal, *texts)
+
+  def _writeGiven(self, step: Record, said: Dict[str, str],
+                  about: Record) -> List[str]:
+    """Gives the lines for an object a call gives: its class, and what it
+    tells otherwise than a new one."""
+    readings = about['givenClasses'][step['asked']]
+    lines = [*LineExpert.breakLine('given = %s' % step['python'], 4),
+             *LineExpert.breakLine('self.assertIs(type(given), %s)' % (
+                 readings['class'],), 4)]
+    for name, (kind, given) in readings['readings'].items():
+      word = 'given.%s' % name
+      if said.get(word, '!ended') != '!ended':
+        lines.extend(LineExpert.breakLine('self.assertAnswer(%s, %s)' % (
+            word, self.writeAnswer(said[word], kind, given)), 4))
+    return lines
+
+  @staticmethod
+  def _writePointed(python: str, wanted: str, about: Record) -> List[str]:
+    """Gives the lines for the address of an object: None where there is
+    none; the class of the object, the first of those Qt names that
+    cutienator has."""
+    if wanted == 'nothing':
+      return LineExpert.breakLine('self.assertIsNone(%s)' % python, 4)
+    for name in wanted.split(' ')[1:]:
+      for home in (about['package'], 'QtCore', 'QtGui', 'QtWidgets'):
+        module = importlib.import_module('cutienator.%s' % home)
+        if isinstance(getattr(module, name, None), type):
+          return LineExpert.breakLine(
+              'self.assertIs(type(%s), %s)' % (python, name), 4)
+    return LineExpert.breakLine('self.assertIsNotNone(%s)' % python, 4)
 
   def _writeMethod(self, method: Record, answers: Answers,
                    about: Record) -> List[str]:
@@ -181,15 +267,24 @@ class TestFileExpert:
             declared, 70, subsequent_indent='    '))
       for word, text in step['pythonArguments']:
         lines.extend(LineExpert.breakLine('%s = %s' % (word, text), 4))
-      wanted = self.writeAnswer(
-          said['gives'], step['kind'], step['given'])
-      if step['isStatement'] or wanted in ('None', 'made'):
+      if step['emits']:
+        lines.extend(LineExpert.breakLine(
+            self.writeEmits(step, said), 4))
+      wanted = '' if step['isStatement'] or step['emits'] else (
+          self.writeAnswer(said['gives'], step['kind'], step['given']))
+      if step['emits']:
+        pass
+      elif step['isStatement'] or wanted in ('None', 'made'):
         lines.extend(LineExpert.breakLine(step['python'], 4))
+      elif wanted == 'given':
+        lines.extend(self._writeGiven(step, said, about))
+      elif re.match(r'(no|some)thing\b', wanted):
+        lines.extend(self._writePointed(step['python'], wanted, about))
       else:
         lines.extend(LineExpert.breakLine(
             'self.assertAnswer(%s, %s)' % (step['python'], wanted), 4))
       for word, _ in step['cppAfter']:
-        if said[word] == '?':
+        if said.get(word, '?') == '?':
           continue
         lines.extend(LineExpert.breakLine('self.assertAnswer(%s, %s)' % (
             word, self.writeAnswer(said[word], None, (
@@ -198,7 +293,7 @@ class TestFileExpert:
                          for name in about['readings']):
         kind, given = about['readings'][name]
         word = '%s.%s' % (word, name)
-        if word in said:
+        if said.get(word, '!ended') != '!ended':
           lines.extend(LineExpert.breakLine('self.assertAnswer(%s, %s)' % (
               word, self.writeAnswer(said[word], kind, given)), 4))
     if not lines:

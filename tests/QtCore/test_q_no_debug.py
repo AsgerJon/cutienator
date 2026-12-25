@@ -28,3 +28,53 @@ class TestQNoDebug(CharonTest):
     #  QNoDebug::QNoDebug(const QNoDebug &other)
     made = QNoDebug(other)
     made = QNoDebug(one)
+
+  def test_space(self) -> None:
+    """What 'space' answers."""
+    one, other = self.one, self.other
+    #  QNoDebug &QNoDebug::space()
+    one.space()
+    other.space()
+
+  def test_nospace(self) -> None:
+    """What 'nospace' answers."""
+    one, other = self.one, self.other
+    #  QNoDebug &QNoDebug::nospace()
+    one.nospace()
+    other.nospace()
+
+  def test_maybe_space(self) -> None:
+    """What 'maybeSpace' answers."""
+    one, other = self.one, self.other
+    #  QNoDebug &QNoDebug::maybeSpace()
+    one.maybeSpace()
+    other.maybeSpace()
+
+  def test_quote(self) -> None:
+    """What 'quote' answers."""
+    one, other = self.one, self.other
+    #  QNoDebug &QNoDebug::quote()
+    one.quote()
+    other.quote()
+
+  def test_noquote(self) -> None:
+    """What 'noquote' answers."""
+    one, other = self.one, self.other
+    #  QNoDebug &QNoDebug::noquote()
+    one.noquote()
+    other.noquote()
+
+  def test_maybe_quote(self) -> None:
+    """What 'maybeQuote' answers."""
+    one, other = self.one, self.other
+    #  QNoDebug &QNoDebug::maybeQuote(const char a0)
+    one.maybeQuote('l')
+    other.maybeQuote('b')
+    one.maybeQuote()
+
+  def test_verbosity(self) -> None:
+    """What 'verbosity' answers."""
+    one, other = self.one, self.other
+    #  QNoDebug &QNoDebug::verbosity(int a0)
+    one.verbosity(2)
+    other.verbosity(3)

@@ -21,6 +21,13 @@ class TestQFutureInterfaceBase(CharonTest):
     self.one = QFutureInterfaceBase()
     self.other = QFutureInterfaceBase()
 
+  def test_thread_pool(self) -> None:
+    """What 'threadPool' answers."""
+    one, other = self.one, self.other
+    #  QThreadPool *QFutureInterfaceBase::threadPool() const
+    self.assertIsNone(one.threadPool())
+    self.assertIsNone(other.threadPool())
+
   def test_progress_minimum(self) -> None:
     """What 'progressMinimum' answers."""
     one, other = self.one, self.other
@@ -176,6 +183,34 @@ class TestQFutureInterfaceBase(CharonTest):
     self.assertAnswer(one.isChainCanceled(), False)
     self.assertAnswer(other.isChainCanceled(), False)
 
+  def test_ref_t(self) -> None:
+    """What 'refT' answers."""
+    one, other = self.one, self.other
+    #  bool QFutureInterfaceBase::refT() const
+    self.assertAnswer(one.refT(), True)
+    self.assertAnswer(other.refT(), True)
+
+  def test_deref_t(self) -> None:
+    """What 'derefT' answers."""
+    one, other = self.one, self.other
+    #  bool QFutureInterfaceBase::derefT() const
+    self.assertAnswer(one.derefT(), True)
+    self.assertAnswer(other.derefT(), True)
+
+  def test_launch_async(self) -> None:
+    """What 'launchAsync' answers."""
+    one, other = self.one, self.other
+    #  bool QFutureInterfaceBase::launchAsync() const
+    self.assertAnswer(one.launchAsync(), False)
+    self.assertAnswer(other.launchAsync(), False)
+
+  def test_is_running_or_pending(self) -> None:
+    """What 'isRunningOrPending' answers."""
+    one, other = self.one, self.other
+    #  bool QFutureInterfaceBase::isRunningOrPending() const
+    self.assertAnswer(one.isRunningOrPending(), False)
+    self.assertAnswer(other.isRunningOrPending(), False)
+
   def test_set_filter_mode(self) -> None:
     """What 'setFilterMode' answers."""
     one, other = self.one, self.other
@@ -188,14 +223,24 @@ class TestQFutureInterfaceBase(CharonTest):
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::setProgressRange(int minimum, int maximum)
     one.setProgressRange(2, 3)
+    self.assertAnswer(one.progressMinimum(), 2)
+    self.assertAnswer(one.progressMaximum(), 3)
+    self.assertAnswer(one.progressValue(), 2)
     other.setProgressRange(3, 5)
+    self.assertAnswer(other.progressMinimum(), 3)
+    self.assertAnswer(other.progressMaximum(), 5)
+    self.assertAnswer(other.progressValue(), 3)
 
   def test_set_progress_value(self) -> None:
     """What 'setProgressValue' answers."""
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::setProgressValue(int progressValue)
     one.setProgressValue(2)
+    self.assertAnswer(one.isProgressUpdateNeeded(), False)
+    self.assertAnswer(one.progressValue(), 2)
     other.setProgressValue(3)
+    self.assertAnswer(other.isProgressUpdateNeeded(), False)
+    self.assertAnswer(other.progressValue(), 3)
 
   def test_set_progress_value_and_text(self) -> None:
     """What 'setProgressValueAndText' answers."""
@@ -203,7 +248,13 @@ class TestQFutureInterfaceBase(CharonTest):
     #  void QFutureInterfaceBase::setProgressValueAndText(int progressValue,
     #      const QString &progressText)
     one.setProgressValueAndText(2, 'Hello World')
+    self.assertAnswer(one.isProgressUpdateNeeded(), False)
+    self.assertAnswer(one.progressValue(), 2)
+    self.assertAnswer(one.progressText(), 'Hello World')
     other.setProgressValueAndText(3, 'abcdefgh')
+    self.assertAnswer(other.isProgressUpdateNeeded(), False)
+    self.assertAnswer(other.progressValue(), 3)
+    self.assertAnswer(other.progressText(), 'abcdefgh')
 
   def test_set_expected_result_count(self) -> None:
     """What 'setExpectedResultCount' answers."""
@@ -217,6 +268,9 @@ class TestQFutureInterfaceBase(CharonTest):
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::setPaused(bool paused)
     one.setPaused(True)
+    self.assertAnswer(one.isPaused(), True)
+    self.assertAnswer(one.isSuspending(), True)
+    self.assertAnswer(one.loadState(), 16)
     other.setPaused(False)
 
   def test_set_add_results_if_canceled_enabled(self) -> None:
@@ -224,6 +278,7 @@ class TestQFutureInterfaceBase(CharonTest):
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::setAddResultsIfCanceledEnabled(bool enable)
     one.setAddResultsIfCanceledEnabled(True)
+    self.assertAnswer(one.isAddResultsIfCanceledEnabled(), True)
     other.setAddResultsIfCanceledEnabled(False)
 
   def test_set_suspended(self) -> None:
@@ -231,6 +286,9 @@ class TestQFutureInterfaceBase(CharonTest):
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::setSuspended(bool suspend)
     one.setSuspended(True)
+    self.assertAnswer(one.isPaused(), True)
+    self.assertAnswer(one.isSuspending(), True)
+    self.assertAnswer(one.loadState(), 16)
     other.setSuspended(False)
 
   def test_set_throttled(self) -> None:
@@ -238,15 +296,26 @@ class TestQFutureInterfaceBase(CharonTest):
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::setThrottled(bool enable)
     one.setThrottled(True)
+    self.assertAnswer(one.isThrottled(), True)
+    self.assertAnswer(one.loadState(), 64)
     other.setThrottled(False)
+
+  def test_set_launch_async(self) -> None:
+    """What 'setLaunchAsync' answers."""
+    one, other = self.one, self.other
+    #  void QFutureInterfaceBase::setLaunchAsync(bool value)
+    one.setLaunchAsync(True)
+    other.setLaunchAsync(False)
 
   def test_made(self) -> None:
     """What a new QFutureInterfaceBase answers."""
     one, other = self.one, self.other
     #  QFutureInterfaceBase::QFutureInterfaceBase(State initialState)
     made = QFutureInterfaceBase(QFutureInterfaceBase.State.Running)
+    self.assertAnswer(made.isRunning(), True)
+    self.assertAnswer(made.loadState(), 1)
     made = QFutureInterfaceBase(QFutureInterfaceBase.State.Pending)
-    made = QFutureInterfaceBase()
+    self.assertAnswer(made.loadState(), 128)
     #  QFutureInterfaceBase::QFutureInterfaceBase(const QFutureInterfaceBase
     #      &other)
     made = QFutureInterfaceBase(other)
@@ -257,21 +326,39 @@ class TestQFutureInterfaceBase(CharonTest):
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::reportStarted()
     one.reportStarted()
+    self.assertAnswer(one.isRunning(), True)
+    self.assertAnswer(one.isStarted(), True)
+    self.assertAnswer(one.isValid(), True)
+    self.assertAnswer(one.loadState(), 3)
     other.reportStarted()
+    self.assertAnswer(other.isRunning(), True)
+    self.assertAnswer(other.isStarted(), True)
+    self.assertAnswer(other.isValid(), True)
+    self.assertAnswer(other.loadState(), 3)
 
   def test_report_finished(self) -> None:
     """What 'reportFinished' answers."""
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::reportFinished()
     one.reportFinished()
+    self.assertAnswer(one.isFinished(), True)
+    self.assertAnswer(one.loadState(), 4)
     other.reportFinished()
+    self.assertAnswer(other.isFinished(), True)
+    self.assertAnswer(other.loadState(), 4)
 
   def test_report_canceled(self) -> None:
     """What 'reportCanceled' answers."""
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::reportCanceled()
     one.reportCanceled()
+    self.assertAnswer(one.isCanceled(), True)
+    self.assertAnswer(one.loadState(), 8)
+    self.assertAnswer(one.isChainCanceled(), True)
     other.reportCanceled()
+    self.assertAnswer(other.isCanceled(), True)
+    self.assertAnswer(other.loadState(), 8)
+    self.assertAnswer(other.isChainCanceled(), True)
 
   def test_report_results_ready(self) -> None:
     """What 'reportResultsReady' answers."""
@@ -279,7 +366,11 @@ class TestQFutureInterfaceBase(CharonTest):
     #  void QFutureInterfaceBase::reportResultsReady(int beginIndex, int
     #      endIndex)
     one.reportResultsReady(2, 3)
+    self.assertAnswer(one.isProgressUpdateNeeded(), False)
+    self.assertAnswer(one.progressValue(), 1)
     other.reportResultsReady(3, 5)
+    self.assertAnswer(other.isProgressUpdateNeeded(), False)
+    self.assertAnswer(other.progressValue(), 2)
 
   def test_expected_result_count(self) -> None:
     """What 'expectedResultCount' answers."""
@@ -293,35 +384,67 @@ class TestQFutureInterfaceBase(CharonTest):
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::togglePaused()
     one.togglePaused()
+    self.assertAnswer(one.isPaused(), True)
+    self.assertAnswer(one.isSuspending(), True)
+    self.assertAnswer(one.loadState(), 16)
     other.togglePaused()
+    self.assertAnswer(other.isPaused(), True)
+    self.assertAnswer(other.isSuspending(), True)
+    self.assertAnswer(other.loadState(), 16)
 
   def test_cancel(self) -> None:
     """What 'cancel' answers."""
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::cancel()
     one.cancel()
+    self.assertAnswer(one.isCanceled(), True)
+    self.assertAnswer(one.loadState(), 8)
+    self.assertAnswer(one.isChainCanceled(), True)
     other.cancel()
+    self.assertAnswer(other.isCanceled(), True)
+    self.assertAnswer(other.loadState(), 8)
+    self.assertAnswer(other.isChainCanceled(), True)
 
   def test_cancel_and_finish(self) -> None:
     """What 'cancelAndFinish' answers."""
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::cancelAndFinish()
     one.cancelAndFinish()
+    self.assertAnswer(one.isCanceled(), True)
+    self.assertAnswer(one.isFinished(), True)
+    self.assertAnswer(one.loadState(), 12)
+    self.assertAnswer(one.isChainCanceled(), True)
     other.cancelAndFinish()
+    self.assertAnswer(other.isCanceled(), True)
+    self.assertAnswer(other.isFinished(), True)
+    self.assertAnswer(other.loadState(), 12)
+    self.assertAnswer(other.isChainCanceled(), True)
 
   def test_cancel_chain(self) -> None:
     """What 'cancelChain' answers."""
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::cancelChain()
     one.cancelChain()
+    self.assertAnswer(one.isCanceled(), True)
+    self.assertAnswer(one.loadState(), 8)
+    self.assertAnswer(one.isChainCanceled(), True)
     other.cancelChain()
+    self.assertAnswer(other.isCanceled(), True)
+    self.assertAnswer(other.loadState(), 8)
+    self.assertAnswer(other.isChainCanceled(), True)
 
   def test_toggle_suspended(self) -> None:
     """What 'toggleSuspended' answers."""
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::toggleSuspended()
     one.toggleSuspended()
+    self.assertAnswer(one.isPaused(), True)
+    self.assertAnswer(one.isSuspending(), True)
+    self.assertAnswer(one.loadState(), 16)
     other.toggleSuspended()
+    self.assertAnswer(other.isPaused(), True)
+    self.assertAnswer(other.isSuspending(), True)
+    self.assertAnswer(other.loadState(), 16)
 
   def test_report_suspended(self) -> None:
     """What 'reportSuspended' answers."""
@@ -357,3 +480,31 @@ class TestQFutureInterfaceBase(CharonTest):
     #  void QFutureInterfaceBase::suspendIfRequested()
     one.suspendIfRequested()
     other.suspendIfRequested()
+
+  def test_reset(self) -> None:
+    """What 'reset' answers."""
+    one, other = self.one, self.other
+    #  void QFutureInterfaceBase::reset()
+    one.reset()
+    other.reset()
+
+  def test_rethrow_possible_exception(self) -> None:
+    """What 'rethrowPossibleException' answers."""
+    one, other = self.one, self.other
+    #  void QFutureInterfaceBase::rethrowPossibleException()
+    one.rethrowPossibleException()
+    other.rethrowPossibleException()
+
+  def test_clean_continuation(self) -> None:
+    """What 'cleanContinuation' answers."""
+    one, other = self.one, self.other
+    #  void QFutureInterfaceBase::cleanContinuation()
+    one.cleanContinuation()
+    other.cleanContinuation()
+
+  def test_run_continuation(self) -> None:
+    """What 'runContinuation' answers."""
+    one, other = self.one, self.other
+    #  void QFutureInterfaceBase::runContinuation() const
+    one.runContinuation()
+    other.runContinuation()

@@ -20,11 +20,16 @@ class TestQException(CharonTest):
     self.one = QException()
     self.other = QException()
 
+  def test_clone(self) -> None:
+    """What 'clone' answers."""
+    one, other = self.one, self.other
+    #  QException *QException::clone() const
+    self.assertIsNotNone(one.clone())
+    self.assertIsNotNone(other.clone())
+
   def test_made(self) -> None:
     """What a new QException answers."""
     one, other = self.one, self.other
-    #  QException::QException()
-    made = QException()
     #  QException::QException(const QException &a0)
     made = QException(other)
     made = QException(one)

@@ -7,7 +7,7 @@ TestQTimeLine asks each function of QTimeLine what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEasingCurve, QTimeLine
+from cutienator.QtCore import QEasingCurve, QObject, QTimeLine, QTimerEvent
 
 from tests.charon_test import CharonTest
 
@@ -28,6 +28,13 @@ class TestQTimeLine(CharonTest):
     self.assertAnswer(QTimeLine.tr('abcdefgh', 'x=1; y=2', 3), 'abcdefgh')
     self.assertAnswer(QTimeLine.tr('Hello World'), 'Hello World')
     self.assertAnswer(QTimeLine.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QTimeLine::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
 
   def test_state(self) -> None:
     """What 'state' answers."""
@@ -77,6 +84,17 @@ class TestQTimeLine(CharonTest):
     #  int QTimeLine::updateInterval() const
     self.assertAnswer(one.updateInterval(), 40)
     self.assertAnswer(other.updateInterval(), 40)
+
+  def test_easing_curve(self) -> None:
+    """What 'easingCurve' answers."""
+    one, other = self.one, self.other
+    #  QEasingCurve QTimeLine::easingCurve() const
+    given = one.easingCurve()
+    self.assertIs(type(given), QEasingCurve)
+    self.assertAnswer(given.type(), QEasingCurve.Type.InOutSine)
+    given = other.easingCurve()
+    self.assertIs(type(given), QEasingCurve)
+    self.assertAnswer(given.type(), QEasingCurve.Type.InOutSine)
 
   def test_current_time(self) -> None:
     """What 'currentTime' answers."""
@@ -209,6 +227,18 @@ class TestQTimeLine(CharonTest):
     self.assertAnswer(other.currentTime(), 3)
     self.assertAnswer(other.currentValue(), 2.2206445525085883e-05)
 
+  def test_made(self) -> None:
+    """What a new QTimeLine answers."""
+    #  QTimeLine::QTimeLine(int duration, QObject *parent)
+    parent = QObject()
+    made = QTimeLine(2, parent)
+    self.assertAnswer(made.duration(), 2)
+    parent2 = QObject()
+    made = QTimeLine(3, parent2)
+    self.assertAnswer(made.duration(), 3)
+    made = QTimeLine(2)
+    self.assertAnswer(made.duration(), 2)
+
   def test_start(self) -> None:
     """What 'start' answers."""
     one, other = self.one, self.other
@@ -242,3 +272,12 @@ class TestQTimeLine(CharonTest):
     self.assertAnswer(one.direction(), QTimeLine.Direction.Backward)
     other.toggleDirection()
     self.assertAnswer(other.direction(), QTimeLine.Direction.Backward)
+
+  def test_timer_event(self) -> None:
+    """What 'timerEvent' answers."""
+    one, other = self.one, self.other
+    #  void QTimeLine::timerEvent(QTimerEvent *event)
+    event = QTimerEvent(3)
+    one.timerEvent(event)
+    event = QTimerEvent(5)
+    other.timerEvent(event)

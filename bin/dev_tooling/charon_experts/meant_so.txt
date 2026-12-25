@@ -37,3 +37,142 @@ QtCore/_q_translator.py | * | it works on files
 QtCore/_q_meta_object.py | bool QMetaObject::checkConnectArgs(const char *signal, const char *method) | Qt reads behind a text with no brackets, which is refused
 QtCore/_q_meta_object.py | objects | one a program makes holds no class, which each function says
 QtCore/_q_message_authentication_code.py | readings | to read the result ends the code
+QtGui/_q_polygon.py | other.putPoints(3, 5, one, 7) | Qt reads points the other polygon has not
+QtGui/_q_region.py | void QRegion::setRects(const QRect *rect, int num) | Qt reads a row of them, and one is one
+QtGui/_q_painter_path.py | void QPainterPath::setElementPositionAt(int i, qreal x, qreal y) | Qt writes to an element the path has not
+QtGui/_q_window.py | * | it works on a real screen
+QtGui/_q_screen.py | * | it works on a real screen
+QtGui/_q_raster_window.py | * | it works on a real screen
+QtGui/_q_paint_device_window.py | * | it works on a real screen
+QtGui/_q_offscreen_surface.py | * | it works on a real screen
+QtGui/_q_vulkan_window.py | * | it works on a real screen
+QtGui/_q_cursor.py | * | it works on a real screen
+QtGui/_q_drag.py | * | it works on a real screen
+QtGui/_q_clipboard.py | * | it works on a real screen
+QtGui/_q_input_method.py | * | it works on a real screen
+QtGui/_q_backing_store.py | * | it works on a real screen
+QtGui/_q_surface.py | * | it works on a real screen
+QtGui/_q_style_hints.py | * | it works on a real screen
+QtGui/_q_gui_application.py | * | it is the program itself
+QtGui/_q_session_manager.py | * | it is the program itself
+QtGui/_q_image_reader.py | * | it works on files
+QtGui/_q_image_writer.py | * | it works on files
+QtGui/_q_movie.py | * | it works on files
+QtGui/_q_pdf_writer.py | * | it works on files
+QtGui/_q_image_i_o_handler.py | * | it works on files
+QtGui/_q_image_i_o_plugin.py | * | it works on files
+QtGui/_q_desktop_services.py | * | it works on files
+QtGui/_q_font_database.py | * | it works on files
+QtGui/_q_raw_font.py | * | it works on files
+QtGui/_q_accessible.py | * | it asks other programs
+QtGui/_q_accessible_bridge.py | * | it asks other programs
+QtGui/_q_accessible_bridge_plugin.py | * | it asks other programs
+QtGui/_q_open_g_l_context.py | * | it works on the graphics card
+QtGui/_q_open_g_l_context_group.py | * | it works on the graphics card
+QtGui/_q_open_g_l_extra_functions.py | * | it works on the graphics card
+QtGui/_q_open_g_l_extra_functions_private.py | * | it works on the graphics card
+QtGui/_q_open_g_l_functions.py | * | it works on the graphics card
+QtGui/_q_open_g_l_functions_private.py | * | it works on the graphics card
+QtGui/_q_rhi.py | * | it works on the graphics card
+QtGui/_q_rhi_adapter.py | * | it works on the graphics card
+QtGui/_q_rhi_buffer.py | * | it works on the graphics card
+QtGui/_q_rhi_color_attachment.py | * | it works on the graphics card
+QtGui/_q_rhi_command_buffer.py | * | it works on the graphics card
+QtGui/_q_rhi_compute_pipeline.py | * | it works on the graphics card
+QtGui/_q_rhi_d3_d11_init_params.py | * | it works on the graphics card
+QtGui/_q_rhi_d3_d11_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_d3_d12_command_buffer_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_d3_d12_init_params.py | * | it works on the graphics card
+QtGui/_q_rhi_d3_d12_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_depth_stencil_clear_value.py | * | it works on the graphics card
+QtGui/_q_rhi_driver_info.py | * | it works on the graphics card
+QtGui/_q_rhi_gles2_init_params.py | * | it works on the graphics card
+QtGui/_q_rhi_gles2_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_graphics_pipeline.py | * | it works on the graphics card
+QtGui/_q_rhi_init_params.py | * | it works on the graphics card
+QtGui/_q_rhi_metal_command_buffer_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_metal_init_params.py | * | it works on the graphics card
+QtGui/_q_rhi_metal_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_null_init_params.py | * | it works on the graphics card
+QtGui/_q_rhi_null_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_readback_description.py | * | it works on the graphics card
+QtGui/_q_rhi_readback_result.py | * | it works on the graphics card
+QtGui/_q_rhi_render_buffer.py | * | it works on the graphics card
+QtGui/_q_rhi_render_pass_descriptor.py | * | it works on the graphics card
+QtGui/_q_rhi_render_target.py | * | it works on the graphics card
+QtGui/_q_rhi_resource.py | * | it works on the graphics card
+QtGui/_q_rhi_resource_update_batch.py | * | it works on the graphics card
+QtGui/_q_rhi_sampler.py | * | it works on the graphics card
+QtGui/_q_rhi_scissor.py | * | it works on the graphics card
+QtGui/_q_rhi_shader_resource_binding.py | * | it works on the graphics card
+QtGui/_q_rhi_shader_resource_bindings.py | * | it works on the graphics card
+QtGui/_q_rhi_shader_stage.py | * | it works on the graphics card
+QtGui/_q_rhi_shading_rate_map.py | * | it works on the graphics card
+QtGui/_q_rhi_stats.py | * | it works on the graphics card
+QtGui/_q_rhi_swap_chain.py | * | it works on the graphics card
+QtGui/_q_rhi_swap_chain_hdr_info.py | * | it works on the graphics card
+QtGui/_q_rhi_swap_chain_proxy_data.py | * | it works on the graphics card
+QtGui/_q_rhi_swap_chain_render_target.py | * | it works on the graphics card
+QtGui/_q_rhi_texture.py | * | it works on the graphics card
+QtGui/_q_rhi_texture_copy_description.py | * | it works on the graphics card
+QtGui/_q_rhi_texture_render_target.py | * | it works on the graphics card
+QtGui/_q_rhi_texture_render_target_description.py | * | it works on the graphics card
+QtGui/_q_rhi_texture_subresource_upload_description.py | * | it works on the graphics card
+QtGui/_q_rhi_texture_upload_description.py | * | it works on the graphics card
+QtGui/_q_rhi_texture_upload_entry.py | * | it works on the graphics card
+QtGui/_q_rhi_vertex_input_attribute.py | * | it works on the graphics card
+QtGui/_q_rhi_vertex_input_binding.py | * | it works on the graphics card
+QtGui/_q_rhi_vertex_input_layout.py | * | it works on the graphics card
+QtGui/_q_rhi_viewport.py | * | it works on the graphics card
+QtGui/_q_rhi_vulkan_command_buffer_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_vulkan_init_params.py | * | it works on the graphics card
+QtGui/_q_rhi_vulkan_native_handles.py | * | it works on the graphics card
+QtGui/_q_rhi_vulkan_queue_submit_params.py | * | it works on the graphics card
+QtGui/_q_rhi_vulkan_render_pass_native_handles.py | * | it works on the graphics card
+QtGui/_q_vulkan_device_functions.py | * | it works on the graphics card
+QtGui/_q_vulkan_extension.py | * | it works on the graphics card
+QtGui/_q_vulkan_functions.py | * | it works on the graphics card
+QtGui/_q_vulkan_instance.py | * | it works on the graphics card
+QtGui/_q_vulkan_layer.py | * | it works on the graphics card
+QtGui/_q_vulkan_window_renderer.py | * | it works on the graphics card
+QtGui/_q_file_system_model.py | * | it works on files
+QtGui/_q_accessible_application.py | * | it tells of the program
+QtGui/_q_picture.py | * | it works on files
+QtGui/_q_palette.py | other.brush(QPalette.ColorGroup.All, QPalette.ColorRole.NColorRoles) | Qt reads past the last one
+QtGui/_q_palette.py | other.color(QPalette.ColorGroup.All, QPalette.ColorRole.NColorRoles) | Qt reads past the last one
+QtGui/_q_palette.py | void QPalette::setCurrentColorGroup(ColorGroup cg) | Qt reads the brushes of a group that is not there
+QtGui/_q_image.py | QRgb QImage::color(int i) const | an empty picture has no colors to read
+QtGui/_q_palette.py | other.brush(QPalette.ColorRole.NColorRoles) | Qt reads past the last one
+QtGui/_q_palette.py | other.color(QPalette.ColorRole.NColorRoles) | Qt reads past the last one
+QtCore/_q_json_value_ref.py | QJsonValueRef::QJsonValueRef(QJsonObject *object, qsizetype idx) | an object has no such place
+QtWidgets/_q_file_dialog.py | * | it works on files
+QtWidgets/_q_file_icon_provider.py | * | it works on files
+QtWidgets/_q_application.py | * | it is the program itself
+QtWidgets/_q_rhi_widget.py | * | it works on the graphics card
+QtWidgets/_q_system_tray_icon.py | * | it works on a real screen
+QtWidgets/_q_splash_screen.py | * | it works on a real screen
+QtWidgets/_q_whats_this.py | * | it works on a real screen
+QtWidgets/_q_tool_tip.py | * | it works on a real screen
+QtWidgets/_q_style_plugin.py | * | it loads plugins
+QtWidgets/_q_style_factory.py | * | it loads plugins
+QtGui/_q_polygon.py | one.putPoints(2, 3, other, 5) | Qt reads points the other polygon has not
+QtGui/_q_key_sequence.py | one[2] | an IndexError in Python: it holds one key
+QtGui/_q_key_sequence.py | other[3] | an IndexError in Python: it holds one key
+QtWidgets/_q_grid_layout.py | int QGridLayout::columnMinimumWidth(int column) const | Qt reads a column that is not there
+QtWidgets/_q_grid_layout.py | int QGridLayout::columnStretch(int column) const | Qt reads a column that is not there
+QtWidgets/_q_grid_layout.py | int QGridLayout::rowMinimumHeight(int row) const | Qt reads a row that is not there
+QtWidgets/_q_grid_layout.py | int QGridLayout::rowStretch(int row) const | Qt reads a row that is not there
+QtWidgets/_q_table_view.py | one.setSpan(2, 3, 5, 7) | a span of rows the table has not
+QtWidgets/_q_dock_widget.py | other.setDockLocation(Qt.DockWidgetArea.DockWidgetArea_Mask) | it is in no main window
+QtWidgets/_q_table_view.py | one.setSpan(5, 7, 2, 3) | a span of rows the table has not
+QtWidgets/_q_table_view.py | other.setSpan(3, 5, 7, 2) | a span of rows the table has not
+QtWidgets/_q_widget.py | QWidget *QWidget::mouseGrabber() | what other tests did says who has it
+QtWidgets/_q_widget.py | QWidget *QWidget::keyboardGrabber() | what other tests did says who has it
+QtGui/_q_input_device.py | QStringList QInputDevice::seatNames() | what other tests made is in it
+QtGui/_q_abstract_file_icon_provider.py | QIcon QAbstractFileIconProvider::icon(IconType a0) const | Qt needs a QApplication for it
+QtCore/_q_abstract_item_model.py | void QAbstractItemModel::headerDataChanged(Qt::Orientation orientation, int first, int last) | a range past the end is cut to what there is
+QtWidgets/_q_graphics_layout_item.py | QSizeF QGraphicsLayoutItem::sizeHint(Qt::SizeHint which, const QSizeF &constraint) const | an abstract method: the class built on it writes it
+QtWidgets/_q_graphics_layout_item.py | void QGraphicsLayoutItem::setParentLayoutItem(QGraphicsLayoutItem *parent) | a layout says so itself, by 'addItem'
+QtCore/_q_abstract_item_model.py | bool QAbstractItemModel::beginMoveRows(const QModelIndex &sourceParent, int sourceFirst, int sourceLast, const QModelIndex &destinationParent, int destinationRow) | the model has not these rows
+QtCore/_q_abstract_item_model.py | bool QAbstractItemModel::beginMoveColumns(const QModelIndex &sourceParent, int sourceFirst, int sourceLast, const QModelIndex &destinationParent, int destinationColumn) | the model has not these columns

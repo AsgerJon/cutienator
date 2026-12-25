@@ -45,15 +45,21 @@ class TestQPropertyBindingError(CharonTest):
   def test_made(self) -> None:
     """What a new QPropertyBindingError answers."""
     one, other = self.one, self.other
-    #  QPropertyBindingError::QPropertyBindingError()
-    made = QPropertyBindingError()
     #  QPropertyBindingError::QPropertyBindingError(Type type, const QString
     #      &description)
     made = QPropertyBindingError(
         QPropertyBindingError.Type.BindingLoop, 'Hello World')
+    self.assertAnswer(made.hasError(), True)
+    self.assertAnswer(made.type(), QPropertyBindingError.Type.BindingLoop)
+    self.assertAnswer(made.description(), 'Hello World')
     made = QPropertyBindingError(
         QPropertyBindingError.Type.UnknownError, 'abcdefgh')
+    self.assertAnswer(made.hasError(), True)
+    self.assertAnswer(made.type(), QPropertyBindingError.Type.UnknownError)
+    self.assertAnswer(made.description(), 'abcdefgh')
     made = QPropertyBindingError(QPropertyBindingError.Type.BindingLoop)
+    self.assertAnswer(made.hasError(), True)
+    self.assertAnswer(made.type(), QPropertyBindingError.Type.BindingLoop)
     #  QPropertyBindingError::QPropertyBindingError(const
     #      QPropertyBindingError &other)
     made = QPropertyBindingError(other)

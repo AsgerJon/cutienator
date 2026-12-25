@@ -31,8 +31,6 @@ class TestQCborParserError(CharonTest):
   def test_made(self) -> None:
     """What a new QCborParserError answers."""
     one, other = self.one, self.other
-    #  QCborParserError::QCborParserError()
-    made = QCborParserError()
     #  QCborParserError::QCborParserError(const QCborParserError &other)
     made = QCborParserError(other)
     made = QCborParserError(one)

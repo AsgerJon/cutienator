@@ -20,6 +20,17 @@ class TestQTypeRevision(CharonTest):
     self.one = QTypeRevision()
     self.other = QTypeRevision()
 
+  def test_zero(self) -> None:
+    """What 'zero' answers."""
+    #  QTypeRevision QTypeRevision::zero()
+    given = QTypeRevision.zero()
+    self.assertIs(type(given), QTypeRevision)
+    self.assertAnswer(given.hasMajorVersion(), True)
+    self.assertAnswer(given.majorVersion(), 0)
+    self.assertAnswer(given.hasMinorVersion(), True)
+    self.assertAnswer(given.minorVersion(), 0)
+    self.assertAnswer(given.isValid(), True)
+
   def test_has_major_version(self) -> None:
     """What 'hasMajorVersion' answers."""
     one, other = self.one, self.other
@@ -58,8 +69,6 @@ class TestQTypeRevision(CharonTest):
   def test_made(self) -> None:
     """What a new QTypeRevision answers."""
     one, other = self.one, self.other
-    #  QTypeRevision::QTypeRevision()
-    made = QTypeRevision()
     #  QTypeRevision::QTypeRevision(const QTypeRevision &other)
     made = QTypeRevision(other)
     made = QTypeRevision(one)

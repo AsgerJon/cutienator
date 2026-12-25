@@ -52,6 +52,12 @@ class TestQMetaType(CharonTest):
     self.assertAnswer(
         QMetaType.typeFlags(3), QMetaType.TypeFlags.RelocatableType)
 
+  def test_meta_object_for_type(self) -> None:
+    """What 'metaObjectForType' answers."""
+    #  const QMetaObject *QMetaType::metaObjectForType(int type)
+    self.assertIsNone(QMetaType.metaObjectForType(2))
+    self.assertIsNone(QMetaType.metaObjectForType(3))
+
   def test_is_registered(self) -> None:
     """What 'isRegistered' answers."""
     #  bool QMetaType::isRegistered(int type)
@@ -187,6 +193,14 @@ class TestQMetaType(CharonTest):
         QMetaType.TypeFlags.NeedsMoveConstruction)
     self.assertAnswer(other.flags(), QMetaType.TypeFlags.RelocatableType)
     self.assertAnswer(empty.flags(), QMetaType.TypeFlags(0))
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  const QMetaObject *QMetaType::metaObject() const
+    self.assertIsNone(one.metaObject())
+    self.assertIsNone(other.metaObject())
+    self.assertIsNone(empty.metaObject())
 
   def test_name(self) -> None:
     """What 'name' answers."""

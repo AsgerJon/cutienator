@@ -35,13 +35,15 @@ class TestQContactsPermission(CharonTest):
     one, other = self.one, self.other
     #  void QContactsPermission::setAccessMode(AccessMode mode)
     one.setAccessMode(QContactsPermission.AccessMode.ReadWrite)
+    self.assertAnswer(
+        one.accessMode(), QContactsPermission.AccessMode.ReadWrite)
     other.setAccessMode(QContactsPermission.AccessMode.ReadWrite)
+    self.assertAnswer(
+        other.accessMode(), QContactsPermission.AccessMode.ReadWrite)
 
   def test_made(self) -> None:
     """What a new QContactsPermission answers."""
     one, other = self.one, self.other
-    #  QContactsPermission::QContactsPermission()
-    made = QContactsPermission()
     #  QContactsPermission::QContactsPermission(const QContactsPermission
     #      &other)
     made = QContactsPermission(other)

@@ -7,7 +7,7 @@ TestQFileSelector asks each function of QFileSelector what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QFileSelector, QStringList, QUrl
+from cutienator.QtCore import QFileSelector, QObject, QStringList, QUrl
 
 from tests.charon_test import CharonTest
 
@@ -30,6 +30,13 @@ class TestQFileSelector(CharonTest):
     self.assertAnswer(QFileSelector.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QFileSelector.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QFileSelector::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
 
   def test_select(self) -> None:
     """What 'select' answers."""
@@ -67,3 +74,11 @@ class TestQFileSelector(CharonTest):
     self.assertAnswer(
         other.extraSelectors(),
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
+
+  def test_made(self) -> None:
+    """What a new QFileSelector answers."""
+    #  QFileSelector::QFileSelector(QObject *parent)
+    parent = QObject()
+    made = QFileSelector(parent)
+    parent2 = QObject()
+    made = QFileSelector(parent2)

@@ -7,11 +7,8 @@ TestQMimeDatabase asks each function of QMimeDatabase what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QList
-from cutienator.QtCore import QMimeDatabase
-from cutienator.QtCore import QMimeType
-from cutienator.QtCore import QUrl
+from cutienator.QtCore import QBuffer, QByteArray, QList, QMimeDatabase
+from cutienator.QtCore import QMimeType, QUrl
 
 from tests.charon_test import CharonTest
 
@@ -69,6 +66,15 @@ class TestQMimeDatabase(CharonTest):
     self.assertAnswer(
         other.mimeTypeForData(QByteArray(b'abcdefgh')),
         QMimeDatabase().mimeTypeForName('text/plain'))
+    #  QMimeType QMimeDatabase::mimeTypeForData(QIODevice *device) const
+    device = QBuffer()
+    self.assertAnswer(
+        one.mimeTypeForData(device),
+        QMimeDatabase().mimeTypeForName('application/x-zerosize'))
+    device2 = QBuffer()
+    self.assertAnswer(
+        other.mimeTypeForData(device2),
+        QMimeDatabase().mimeTypeForName('application/x-zerosize'))
 
   def test_mime_type_for_url(self) -> None:
     """What 'mimeTypeForUrl' answers."""
@@ -85,6 +91,16 @@ class TestQMimeDatabase(CharonTest):
   def test_mime_type_for_file_name_and_data(self) -> None:
     """What 'mimeTypeForFileNameAndData' answers."""
     one, other = self.one, self.other
+    #  QMimeType QMimeDatabase::mimeTypeForFileNameAndData(const QString
+    #      &fileName, QIODevice *device) const
+    device = QBuffer()
+    self.assertAnswer(
+        one.mimeTypeForFileNameAndData('Hello World', device),
+        QMimeDatabase().mimeTypeForName('application/x-zerosize'))
+    device2 = QBuffer()
+    self.assertAnswer(
+        other.mimeTypeForFileNameAndData('abcdefgh', device2),
+        QMimeDatabase().mimeTypeForName('application/x-zerosize'))
     #  QMimeType QMimeDatabase::mimeTypeForFileNameAndData(const QString
     #      &fileName, const QByteArray &data) const
     self.assertAnswer(
@@ -103,8 +119,3 @@ class TestQMimeDatabase(CharonTest):
     #      const
     self.assertAnswer(one.suffixForFileName('Hello World'), '')
     self.assertAnswer(other.suffixForFileName('abcdefgh'), '')
-
-  def test_made(self) -> None:
-    """What a new QMimeDatabase answers."""
-    #  QMimeDatabase::QMimeDatabase()
-    made = QMimeDatabase()

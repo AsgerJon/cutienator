@@ -8,8 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QCommandLineOption
-from cutienator.QtCore import QCommandLineParser
+from cutienator.QtCore import QCommandLineOption, QCommandLineParser
 from cutienator.QtCore import QStringList
 
 from tests.charon_test import CharonTest
@@ -144,12 +143,9 @@ class TestQCommandLineParser(CharonTest):
     #  void QCommandLineParser::setApplicationDescription(const QString
     #      &description)
     one.setApplicationDescription('Hello World')
+    self.assertAnswer(one.applicationDescription(), 'Hello World')
     other.setApplicationDescription('abcdefgh')
-
-  def test_made(self) -> None:
-    """What a new QCommandLineParser answers."""
-    #  QCommandLineParser::QCommandLineParser()
-    made = QCommandLineParser()
+    self.assertAnswer(other.applicationDescription(), 'abcdefgh')
 
   def test_add_option(self) -> None:
     """What 'addOption' answers."""
@@ -162,6 +158,20 @@ class TestQCommandLineParser(CharonTest):
     self.assertAnswer(
         one.addOption(QCommandLineOption('a', 'one of them')), False)
     self.assertAnswer(other.addOption(QCommandLineOption('b')), False)
+
+  def test_add_version_option(self) -> None:
+    """What 'addVersionOption' answers."""
+    one, other = self.one, self.other
+    #  QCommandLineOption QCommandLineParser::addVersionOption()
+    one.addVersionOption()
+    other.addVersionOption()
+
+  def test_add_help_option(self) -> None:
+    """What 'addHelpOption' answers."""
+    one, other = self.one, self.other
+    #  QCommandLineOption QCommandLineParser::addHelpOption()
+    one.addHelpOption()
+    other.addHelpOption()
 
   def test_add_positional_argument(self) -> None:
     """What 'addPositionalArgument' answers."""
@@ -185,7 +195,13 @@ class TestQCommandLineParser(CharonTest):
     #  void QCommandLineParser::process(const QStringList &arguments)
     one.process(
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
+    self.assertAnswer(
+        one.positionalArguments(),
+        QStringList(['bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
     other.process(QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
+    self.assertAnswer(
+        other.positionalArguments(),
+        QStringList(['gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
 
   def test_parse(self) -> None:
     """What 'parse' answers."""
@@ -196,13 +212,25 @@ class TestQCommandLineParser(CharonTest):
             QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op'])),
         True)
     self.assertAnswer(
+        one.positionalArguments(),
+        QStringList(['bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
+    self.assertAnswer(
         other.parse(
             QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e'])),
         True)
     self.assertAnswer(
+        other.positionalArguments(),
+        QStringList(['gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
+    self.assertAnswer(
         one.parse(QStringList(['p', 'q', 'r', 's', 't', 'u', 'v', 'w'])),
         True)
+    self.assertAnswer(
+        one.positionalArguments(),
+        QStringList(['q', 'r', 's', 't', 'u', 'v', 'w']))
     self.assertAnswer(
         other.parse(
             QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op'])),
         True)
+    self.assertAnswer(
+        other.positionalArguments(),
+        QStringList(['bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))

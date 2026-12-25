@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObjectCleanupHandler
+from cutienator.QtCore import QObject, QObjectCleanupHandler
 
 from tests.charon_test import CharonTest
 
@@ -33,6 +33,13 @@ class TestQObjectCleanupHandler(CharonTest):
     self.assertAnswer(
         QObjectCleanupHandler.tr('Hello World', 'abcdefgh'), 'Hello World')
 
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QObjectCleanupHandler::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
   def test_is_empty(self) -> None:
     """What 'isEmpty' answers."""
     one, other = self.one, self.other
@@ -40,10 +47,25 @@ class TestQObjectCleanupHandler(CharonTest):
     self.assertAnswer(one.isEmpty(), True)
     self.assertAnswer(other.isEmpty(), True)
 
-  def test_made(self) -> None:
-    """What a new QObjectCleanupHandler answers."""
-    #  QObjectCleanupHandler::QObjectCleanupHandler()
-    made = QObjectCleanupHandler()
+  def test_add(self) -> None:
+    """What 'add' answers."""
+    one, other = self.one, self.other
+    #  QObject *QObjectCleanupHandler::add(QObject *object)
+    object = QObject()
+    self.assertIs(type(one.add(object)), QObject)
+    self.assertAnswer(one.isEmpty(), False)
+    object2 = QObject()
+    self.assertIs(type(other.add(object2)), QObject)
+    self.assertAnswer(other.isEmpty(), False)
+
+  def test_remove(self) -> None:
+    """What 'remove' answers."""
+    one, other = self.one, self.other
+    #  void QObjectCleanupHandler::remove(QObject *object)
+    object = QObject()
+    one.remove(object)
+    object2 = QObject()
+    other.remove(object2)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

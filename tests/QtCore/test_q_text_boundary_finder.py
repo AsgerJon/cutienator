@@ -78,8 +78,6 @@ class TestQTextBoundaryFinder(CharonTest):
   def test_made(self) -> None:
     """What a new QTextBoundaryFinder answers."""
     one, other = self.one, self.other
-    #  QTextBoundaryFinder::QTextBoundaryFinder()
-    made = QTextBoundaryFinder()
     #  QTextBoundaryFinder::QTextBoundaryFinder(const QTextBoundaryFinder
     #      &other)
     made = QTextBoundaryFinder(other)
@@ -88,8 +86,20 @@ class TestQTextBoundaryFinder(CharonTest):
     #      QString &string)
     made = QTextBoundaryFinder(
         QTextBoundaryFinder.BoundaryType.Word, 'Hello World')
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.type(), QTextBoundaryFinder.BoundaryType.Word)
+    self.assertAnswer(made.string(), 'Hello World')
+    self.assertAnswer(made.isAtBoundary(), True)
+    self.assertAnswer(
+        made.boundaryReasons(), QTextBoundaryFinder.BoundaryReasons(63))
     made = QTextBoundaryFinder(
         QTextBoundaryFinder.BoundaryType.Line, 'abcdefgh')
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.type(), QTextBoundaryFinder.BoundaryType.Line)
+    self.assertAnswer(made.string(), 'abcdefgh')
+    self.assertAnswer(made.isAtBoundary(), True)
+    self.assertAnswer(
+        made.boundaryReasons(), QTextBoundaryFinder.BoundaryReasons(191))
 
   def test_to_start(self) -> None:
     """What 'toStart' answers."""
@@ -110,11 +120,15 @@ class TestQTextBoundaryFinder(CharonTest):
     one, other = self.one, self.other
     #  qsizetype QTextBoundaryFinder::toNextBoundary()
     self.assertAnswer(one.toNextBoundary(), -1)
+    self.assertAnswer(one.position(), -1)
     self.assertAnswer(other.toNextBoundary(), -1)
+    self.assertAnswer(other.position(), -1)
 
   def test_to_previous_boundary(self) -> None:
     """What 'toPreviousBoundary' answers."""
     one, other = self.one, self.other
     #  qsizetype QTextBoundaryFinder::toPreviousBoundary()
     self.assertAnswer(one.toPreviousBoundary(), -1)
+    self.assertAnswer(one.position(), -1)
     self.assertAnswer(other.toPreviousBoundary(), -1)
+    self.assertAnswer(other.position(), -1)

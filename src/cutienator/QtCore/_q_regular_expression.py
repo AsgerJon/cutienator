@@ -4,7 +4,9 @@ QRegularExpression binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qregularexpression.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qregularexpression.h, Qt 6.12.0. Changes made here are lost, save
+#  'matchView', 'globalMatchView', written by hand on 2026-12-25, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -506,7 +508,9 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     ----------
 
     subjectView : str
-      Passed on as it is: a QString is made of it for the call.
+      The match reads this text for as long as it is there, and in C++ the
+      program keeps it: here Qt's 'match' is called, whose match holds the
+      text itself. By hand on 2026-12-25 (the ledger's P315).
 
     offset : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -530,8 +534,8 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     #      subjectView, qsizetype offset, MatchType matchType, MatchOptions
     #      matchOptions) const
     address = self.uglySide.call(
-        'ritual_ZNK18QRegularExpression9matchViewE11QStringViewxNS_9MatchTy'
-        'peE6QFlagsINS_11MatchOptionEE',
+        'ritual_ZNK18QRegularExpression5matchERK7QStringxNS_9MatchTypeE6QFl'
+        'agsINS_11MatchOptionEE',
         subjectView, offset, matchType.value, matchOptions.value,
     )
     from . import QRegularExpressionMatch
@@ -614,7 +618,9 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     ----------
 
     subjectView : str
-      Passed on as it is: a QString is made of it for the call.
+      Read for as long as the iterator is there: Qt's 'globalMatch' is
+      called, whose iterator holds the text itself; see 'matchView'. By hand
+      on 2026-12-25 (the ledger's P315).
 
     offset : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -639,8 +645,8 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     #      qsizetype offset, MatchType matchType, MatchOptions matchOptions)
     #      const
     address = self.uglySide.call(
-        'ritual_ZNK18QRegularExpression15globalMatchViewE11QStringViewxNS_9'
-        'MatchTypeE6QFlagsINS_11MatchOptionEE',
+        'ritual_ZNK18QRegularExpression11globalMatchERK7QStringxNS_9MatchTy'
+        'peE6QFlagsINS_11MatchOptionEE',
         subjectView, offset, matchType.value, matchOptions.value,
     )
     from . import QRegularExpressionMatchIterator

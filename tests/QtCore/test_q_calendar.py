@@ -7,13 +7,8 @@ TestQCalendar asks each function of QCalendar what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QCalendar
-from cutienator.QtCore import QDate
-from cutienator.QtCore import QDateTime
-from cutienator.QtCore import QLocale
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QTime
-from cutienator.QtCore import QTimeZone
+from cutienator.QtCore import QCalendar, QDate, QDateTime, QLocale
+from cutienator.QtCore import QStringList, QTime, QTimeZone
 
 from tests.charon_test import CharonTest
 
@@ -307,14 +302,40 @@ class TestQCalendar(CharonTest):
   def test_made(self) -> None:
     """What a new QCalendar answers."""
     one, other = self.one, self.other
-    #  QCalendar::QCalendar()
-    made = QCalendar()
     #  QCalendar::QCalendar(System system)
     made = QCalendar(QCalendar.System.Julian)
+    self.assertAnswer(made.isGregorian(), False)
+    self.assertAnswer(made.name(), 'Julian')
     made = QCalendar(QCalendar.System.User)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isGregorian(), False)
+    self.assertAnswer(made.isSolar(), False)
+    self.assertAnswer(made.isProleptic(), False)
+    self.assertAnswer(made.maximumDaysInMonth(), 0)
+    self.assertAnswer(made.minimumDaysInMonth(), 0)
+    self.assertAnswer(made.maximumMonthsInYear(), 0)
+    self.assertAnswer(made.name(), '')
     #  QCalendar::QCalendar(QAnyStringView name)
     made = QCalendar('Hello World')
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isGregorian(), False)
+    self.assertAnswer(made.isSolar(), False)
+    self.assertAnswer(made.isProleptic(), False)
+    self.assertAnswer(made.maximumDaysInMonth(), 0)
+    self.assertAnswer(made.minimumDaysInMonth(), 0)
+    self.assertAnswer(made.maximumMonthsInYear(), 0)
+    self.assertAnswer(made.name(), '')
     made = QCalendar('abcdefgh')
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isGregorian(), False)
+    self.assertAnswer(made.isSolar(), False)
+    self.assertAnswer(made.isProleptic(), False)
+    self.assertAnswer(made.maximumDaysInMonth(), 0)
+    self.assertAnswer(made.minimumDaysInMonth(), 0)
+    self.assertAnswer(made.maximumMonthsInYear(), 0)
+    self.assertAnswer(made.name(), '')
     #  QCalendar::QCalendar(const QCalendar &other)
     made = QCalendar(other)
+    self.assertAnswer(made.isGregorian(), False)
+    self.assertAnswer(made.name(), 'Julian')
     made = QCalendar(one)

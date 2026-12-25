@@ -7,7 +7,7 @@ TestQChronoTimer asks each function of QChronoTimer what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QChronoTimer, Qt
+from cutienator.QtCore import QChronoTimer, QObject, QTimerEvent, Qt
 
 from tests.charon_test import CharonTest
 
@@ -29,6 +29,13 @@ class TestQChronoTimer(CharonTest):
     self.assertAnswer(QChronoTimer.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QChronoTimer.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QChronoTimer::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
 
   def test_is_active(self) -> None:
     """What 'isActive' answers."""
@@ -74,6 +81,14 @@ class TestQChronoTimer(CharonTest):
     self.assertAnswer(one.isSingleShot(), True)
     other.setSingleShot(False)
 
+  def test_made(self) -> None:
+    """What a new QChronoTimer answers."""
+    #  QChronoTimer::QChronoTimer(QObject *parent)
+    parent = QObject()
+    made = QChronoTimer(parent)
+    parent2 = QObject()
+    made = QChronoTimer(parent2)
+
   def test_start(self) -> None:
     """What 'start' answers."""
     one, other = self.one, self.other
@@ -87,3 +102,12 @@ class TestQChronoTimer(CharonTest):
     #  void QChronoTimer::stop()
     one.stop()
     other.stop()
+
+  def test_timer_event(self) -> None:
+    """What 'timerEvent' answers."""
+    one, other = self.one, self.other
+    #  void QChronoTimer::timerEvent(QTimerEvent *a0)
+    a0 = QTimerEvent(3)
+    one.timerEvent(a0)
+    a0 = QTimerEvent(5)
+    other.timerEvent(a0)

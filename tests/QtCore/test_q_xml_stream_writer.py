@@ -8,7 +8,8 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QXmlStreamAttribute, QXmlStreamWriter
+from cutienator.QtCore import QBuffer, QByteArray, QXmlStreamAttribute
+from cutienator.QtCore import QXmlStreamWriter
 
 from tests.charon_test import CharonTest
 
@@ -20,6 +21,13 @@ class TestQXmlStreamWriter(CharonTest):
     """The objects the calls are made on."""
     self.one = QXmlStreamWriter()
     self.other = QXmlStreamWriter()
+
+  def test_device(self) -> None:
+    """What 'device' answers."""
+    one, other = self.one, self.other
+    #  QIODevice *QXmlStreamWriter::device() const
+    self.assertIsNone(one.device())
+    self.assertIsNone(other.device())
 
   def test_auto_formatting(self) -> None:
     """What 'autoFormatting' answers."""
@@ -63,11 +71,21 @@ class TestQXmlStreamWriter(CharonTest):
     self.assertAnswer(one.hasError(), False)
     self.assertAnswer(other.hasError(), False)
 
+  def test_set_device(self) -> None:
+    """What 'setDevice' answers."""
+    one, other = self.one, self.other
+    #  void QXmlStreamWriter::setDevice(QIODevice *device)
+    device = QBuffer()
+    one.setDevice(device)
+    device2 = QBuffer()
+    other.setDevice(device2)
+
   def test_set_auto_formatting(self) -> None:
     """What 'setAutoFormatting' answers."""
     one, other = self.one, self.other
     #  void QXmlStreamWriter::setAutoFormatting(bool a0)
     one.setAutoFormatting(True)
+    self.assertAnswer(one.autoFormatting(), True)
     other.setAutoFormatting(False)
 
   def test_set_auto_formatting_indent(self) -> None:
@@ -75,86 +93,40 @@ class TestQXmlStreamWriter(CharonTest):
     one, other = self.one, self.other
     #  void QXmlStreamWriter::setAutoFormattingIndent(int spacesOrTabs)
     one.setAutoFormattingIndent(2)
+    self.assertAnswer(one.autoFormattingIndent(), 2)
     other.setAutoFormattingIndent(3)
+    self.assertAnswer(other.autoFormattingIndent(), 3)
 
   def test_set_stop_writing_on_error(self) -> None:
     """What 'setStopWritingOnError' answers."""
     one, other = self.one, self.other
     #  void QXmlStreamWriter::setStopWritingOnError(bool stop)
     one.setStopWritingOnError(True)
+    self.assertAnswer(one.stopWritingOnError(), True)
     other.setStopWritingOnError(False)
 
   def test_made(self) -> None:
     """What a new QXmlStreamWriter answers."""
-    #  QXmlStreamWriter::QXmlStreamWriter()
-    made = QXmlStreamWriter()
+    #  QXmlStreamWriter::QXmlStreamWriter(QIODevice *device)
+    device3 = QBuffer()
+    made = QXmlStreamWriter(device3)
+    device4 = QBuffer()
+    made = QXmlStreamWriter(device4)
+    #  QXmlStreamWriter::QXmlStreamWriter(QByteArray *array)
+    array = QByteArray(b'Hello World')
+    made = QXmlStreamWriter(array)
+    self.assertAnswer(array, QByteArray(b'Hello World'))
+    array = QByteArray(b'abcdefgh')
+    made = QXmlStreamWriter(array)
+    self.assertAnswer(array, QByteArray(b'abcdefgh'))
 
   def test_write_attribute(self) -> None:
     """What 'writeAttribute' answers."""
     one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeAttribute(QAnyStringView qualifiedName,
-    #      QAnyStringView value)
-    one.writeAttribute('Hello World', 'abcdefgh')
-    other.writeAttribute('abcdefgh', 'x=1; y=2')
-    #  void QXmlStreamWriter::writeAttribute(QAnyStringView namespaceUri,
-    #      QAnyStringView name, QAnyStringView value)
-    one.writeAttribute('Hello World', 'abcdefgh', 'x=1; y=2')
-    other.writeAttribute('abcdefgh', 'x=1; y=2', 'Hello World')
     #  void QXmlStreamWriter::writeAttribute(const QXmlStreamAttribute
     #      &attribute)
     one.writeAttribute(QXmlStreamAttribute('a', 'one'))
     other.writeAttribute(QXmlStreamAttribute('b', 'two'))
-
-  def test_write_cdata(self) -> None:
-    """What 'writeCDATA' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeCDATA(QAnyStringView text)
-    one.writeCDATA('Hello World')
-    other.writeCDATA('abcdefgh')
-
-  def test_write_characters(self) -> None:
-    """What 'writeCharacters' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeCharacters(QAnyStringView text)
-    one.writeCharacters('Hello World')
-    other.writeCharacters('abcdefgh')
-
-  def test_write_comment(self) -> None:
-    """What 'writeComment' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeComment(QAnyStringView text)
-    one.writeComment('Hello World')
-    other.writeComment('abcdefgh')
-
-  def test_write_dtd(self) -> None:
-    """What 'writeDTD' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeDTD(QAnyStringView dtd)
-    one.writeDTD('Hello World')
-    other.writeDTD('abcdefgh')
-
-  def test_write_empty_element(self) -> None:
-    """What 'writeEmptyElement' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeEmptyElement(QAnyStringView qualifiedName)
-    one.writeEmptyElement('Hello World')
-    other.writeEmptyElement('abcdefgh')
-    #  void QXmlStreamWriter::writeEmptyElement(QAnyStringView namespaceUri,
-    #      QAnyStringView name)
-    one.writeEmptyElement('Hello World', 'abcdefgh')
-    other.writeEmptyElement('abcdefgh', 'x=1; y=2')
-
-  def test_write_text_element(self) -> None:
-    """What 'writeTextElement' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeTextElement(QAnyStringView qualifiedName,
-    #      QAnyStringView text)
-    one.writeTextElement('Hello World', 'abcdefgh')
-    other.writeTextElement('abcdefgh', 'x=1; y=2')
-    #  void QXmlStreamWriter::writeTextElement(QAnyStringView namespaceUri,
-    #      QAnyStringView name, QAnyStringView text)
-    one.writeTextElement('Hello World', 'abcdefgh', 'x=1; y=2')
-    other.writeTextElement('abcdefgh', 'x=1; y=2', 'Hello World')
 
   def test_write_end_document(self) -> None:
     """What 'writeEndDocument' answers."""
@@ -170,67 +142,22 @@ class TestQXmlStreamWriter(CharonTest):
     one.writeEndElement()
     other.writeEndElement()
 
-  def test_write_entity_reference(self) -> None:
-    """What 'writeEntityReference' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeEntityReference(QAnyStringView name)
-    one.writeEntityReference('Hello World')
-    other.writeEntityReference('abcdefgh')
-
-  def test_write_namespace(self) -> None:
-    """What 'writeNamespace' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeNamespace(QAnyStringView namespaceUri,
-    #      QAnyStringView prefix)
-    one.writeNamespace('Hello World', 'abcdefgh')
-    other.writeNamespace('abcdefgh', 'x=1; y=2')
-    one.writeNamespace('Hello World')
-
-  def test_write_default_namespace(self) -> None:
-    """What 'writeDefaultNamespace' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeDefaultNamespace(QAnyStringView
-    #      namespaceUri)
-    one.writeDefaultNamespace('Hello World')
-    other.writeDefaultNamespace('abcdefgh')
-
-  def test_write_processing_instruction(self) -> None:
-    """What 'writeProcessingInstruction' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeProcessingInstruction(QAnyStringView
-    #      target, QAnyStringView data)
-    one.writeProcessingInstruction('Hello World', 'abcdefgh')
-    other.writeProcessingInstruction('abcdefgh', 'x=1; y=2')
-    one.writeProcessingInstruction('Hello World')
-
   def test_write_start_document(self) -> None:
     """What 'writeStartDocument' answers."""
     one, other = self.one, self.other
     #  void QXmlStreamWriter::writeStartDocument()
     one.writeStartDocument()
     other.writeStartDocument()
-    #  void QXmlStreamWriter::writeStartDocument(QAnyStringView version)
-    one.writeStartDocument('Hello World')
-    other.writeStartDocument('abcdefgh')
-    #  void QXmlStreamWriter::writeStartDocument(QAnyStringView version, bool
-    #      standalone)
-    one.writeStartDocument('Hello World', True)
-    other.writeStartDocument('abcdefgh', False)
-
-  def test_write_start_element(self) -> None:
-    """What 'writeStartElement' answers."""
-    one, other = self.one, self.other
-    #  void QXmlStreamWriter::writeStartElement(QAnyStringView qualifiedName)
-    one.writeStartElement('Hello World')
-    other.writeStartElement('abcdefgh')
-    #  void QXmlStreamWriter::writeStartElement(QAnyStringView namespaceUri,
-    #      QAnyStringView name)
-    one.writeStartElement('Hello World', 'abcdefgh')
-    other.writeStartElement('abcdefgh', 'x=1; y=2')
 
   def test_raise_error(self) -> None:
     """What 'raiseError' answers."""
     one, other = self.one, self.other
     #  void QXmlStreamWriter::raiseError(QAnyStringView message)
     one.raiseError('Hello World')
+    self.assertAnswer(one.errorString(), 'Hello World')
+    self.assertAnswer(one.error(), QXmlStreamWriter.Error.Custom)
+    self.assertAnswer(one.hasError(), True)
     other.raiseError('abcdefgh')
+    self.assertAnswer(other.errorString(), 'abcdefgh')
+    self.assertAnswer(other.error(), QXmlStreamWriter.Error.Custom)
+    self.assertAnswer(other.hasError(), True)

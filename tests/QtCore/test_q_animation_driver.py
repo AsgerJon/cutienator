@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QAnimationDriver
+from cutienator.QtCore import QAnimationDriver, QObject
 
 from tests.charon_test import CharonTest
 
@@ -32,6 +32,13 @@ class TestQAnimationDriver(CharonTest):
     self.assertAnswer(
         QAnimationDriver.tr('Hello World', 'abcdefgh'), 'Hello World')
 
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QAnimationDriver::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
   def test_is_running(self) -> None:
     """What 'isRunning' answers."""
     one, other = self.one, self.other
@@ -45,6 +52,14 @@ class TestQAnimationDriver(CharonTest):
     #  qint64 QAnimationDriver::elapsed() const
     self.assertAnswer(one.elapsed(), 0)
     self.assertAnswer(other.elapsed(), 0)
+
+  def test_made(self) -> None:
+    """What a new QAnimationDriver answers."""
+    #  QAnimationDriver::QAnimationDriver(QObject *parent)
+    parent = QObject()
+    made = QAnimationDriver(parent)
+    parent2 = QObject()
+    made = QAnimationDriver(parent2)
 
   def test_advance(self) -> None:
     """What 'advance' answers."""
@@ -67,3 +82,40 @@ class TestQAnimationDriver(CharonTest):
     #  void QAnimationDriver::uninstall()
     one.uninstall()
     other.uninstall()
+
+  def test_started(self) -> None:
+    """What 'started' answers."""
+    one, other = self.one, self.other
+    #  void QAnimationDriver::started()
+    self.assertEmits(one.started, (), ())
+    self.assertEmits(other.started, (), ())
+
+  def test_stopped(self) -> None:
+    """What 'stopped' answers."""
+    one, other = self.one, self.other
+    #  void QAnimationDriver::stopped()
+    self.assertEmits(one.stopped, (), ())
+    self.assertEmits(other.stopped, (), ())
+
+  def test_advance_animation(self) -> None:
+    """What 'advanceAnimation' answers."""
+    one, other = self.one, self.other
+    #  void QAnimationDriver::advanceAnimation()
+    one.advanceAnimation()
+    other.advanceAnimation()
+
+  def test_start(self) -> None:
+    """What 'start' answers."""
+    one, other = self.one, self.other
+    #  void QAnimationDriver::start()
+    one.start()
+    self.assertAnswer(one.isRunning(), True)
+    other.start()
+    self.assertAnswer(other.isRunning(), True)
+
+  def test_stop(self) -> None:
+    """What 'stop' answers."""
+    one, other = self.one, self.other
+    #  void QAnimationDriver::stop()
+    one.stop()
+    other.stop()

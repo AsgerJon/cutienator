@@ -7,12 +7,7 @@ TestQDateTime asks each function of QDateTime what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QCalendar
-from cutienator.QtCore import QDate
-from cutienator.QtCore import QDateTime
-from cutienator.QtCore import QTime
-from cutienator.QtCore import QTimeZone
+from cutienator.QtCore import QCalendar, QDate, QDateTime, QTime, QTimeZone
 from cutienator.QtCore import Qt
 
 from tests.charon_test import CharonTest
@@ -204,13 +199,6 @@ class TestQDateTime(CharonTest):
         empty.timeRepresentation(),
         QTimeZone(QTimeZone.Initialization.LocalTime))
 
-  def test_time_zone(self) -> None:
-    """What 'timeZone' answers."""
-    one, other = self.one, self.other
-    #  QTimeZone QDateTime::timeZone() const
-    self.assertAnswer(one.timeZone(), QTimeZone(QByteArray(b'UTC')))
-    self.assertAnswer(other.timeZone(), QTimeZone(QByteArray(b'UTC+01:00')))
-
   def test_time_zone_abbreviation(self) -> None:
     """What 'timeZoneAbbreviation' answers."""
     one, other, empty = self.one, self.other, self.empty
@@ -360,12 +348,6 @@ class TestQDateTime(CharonTest):
             QDate(2024, 2, 29),
             QTime(13, 45, 30, 250),
             QTimeZone(QTimeZone.Initialization.UTC)))
-
-  def test_to_local_time(self) -> None:
-    """What 'toLocalTime' answers."""
-    empty = self.empty
-    #  QDateTime QDateTime::toLocalTime() const
-    self.assertAnswer(empty.toLocalTime(), QDateTime())
 
   def test_to_utc(self) -> None:
     """What 'toUTC' answers."""
@@ -798,11 +780,11 @@ class TestQDateTime(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QDateTime::swap(QDateTime &other)
-    other = QDateTime(
+    given = QDateTime(
         QDate(2024, 2, 29),
         QTime(13, 45, 30, 250),
         QTimeZone(QTimeZone.Initialization.UTC))
-    one.swap(other)
+    one.swap(given)
     self.assertAnswer(
         one,
         QDateTime(
@@ -810,16 +792,16 @@ class TestQDateTime(CharonTest):
             QTime(13, 45, 30, 250),
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(
-        other,
+        given,
         QDateTime(
             QDate(2024, 2, 29),
             QTime(13, 45, 30, 250),
             QTimeZone(QTimeZone.Initialization.UTC)))
-    other = QDateTime(
+    given = QDateTime(
         QDate(1999, 12, 31),
         QTime(6, 5, 4, 3),
         QTimeZone.fromSecondsAheadOfUtc(3600))
-    other.swap(other)
+    other.swap(given)
     self.assertAnswer(
         other,
         QDateTime(
@@ -827,7 +809,7 @@ class TestQDateTime(CharonTest):
             QTime(6, 5, 4, 3),
             QTimeZone.fromSecondsAheadOfUtc(3600)))
     self.assertAnswer(
-        other,
+        given,
         QDateTime(
             QDate(1999, 12, 31),
             QTime(6, 5, 4, 3),

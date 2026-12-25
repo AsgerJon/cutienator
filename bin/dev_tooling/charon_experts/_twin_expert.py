@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.waitaminute import MissingVariable, TypeException
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Tuple
+  from typing import Any, Dict, List, Optional, Set, Tuple
 
   Record = Dict[str, Any]
   Answers = Dict[int, Dict[str, str]]
@@ -35,7 +35,8 @@ class TwinExpert:
   - C++ does not compile it;
   - it ends the program, or does not come back in time;
   - the twin says something else a second later in another time zone,
-    language and home folder: that is an answer of the machine.
+    language, style and home folder, and with no fonts: that is an answer of
+    the machine.
 
   'getRefused' has each of these with the reason.
   """
@@ -57,19 +58,20 @@ class TwinExpert:
 
   @staticmethod
   def _writeReadings(
-      word: str, readings: List, refused: Dict[int, str]) -> List[str]:
-    """Gives the lines that name what is read of an object after a call."""
-    lines = ['  charon::Readings of_%s;' % word]
+      qtClass: str, readings: List, refused: Dict[int, str]) -> List[str]:
+    """Gives the function that names what is read of an object of the class:
+    written once, for a widget tells some hundred things."""
+    lines = ['static void readAll(charon::Readings &of, const %s &object) {'
+             % qtClass]
     for number, name, text in readings:
       if -number not in refused:
         lines.append('#line 1 "read_%d"' % number)
-        lines.append('  of_%s.add("%s.%s", [&] { return std::as_const(%s)'
-                     '.%s; });' % (word, word, name, word, text))
-    return lines
+        lines.append('  of.add("%s", [&object] { return object.%s; });' % (
+            name, text))
+    return [*lines, '}', '']
 
   @staticmethod
-  def _writeStep(
-      step: Record, readings: List, refused: Dict[int, str]) -> str:
+  def _writeStep(step: Record, readings: List) -> str:
     """Gives the C++ of one step: the arguments, the call, and what is said
     of the object and of the arguments it writes into."""
     lines = ['#line 1 "step_%d"' % step['number'], '  {']
@@ -79,14 +81,35 @@ class TwinExpert:
       lines.append('    %s made(%s);' % step['made'])
       lines.append('    charon::put(%d, "gives", "made");' % step['number'])
       if readings:
-        lines.extend(TwinExpert._writeReadings('made', readings, refused))
+        lines.append('    charon::Readings of_made("made");')
+        lines.append('    readAll(of_made, made);')
         lines.append('    of_made.beginAs(of_one);')
         lines.append('    of_made.changed(%d);' % step['number'])
-      return '\n'.join([*lines, '  }'])
-    lines.append('    charon::answer(%s);' % ', '.join([
-        str(step['number']),
-        '[&]() -> decltype(auto) { return %s; }' % step['cpp'],
-        *step['cppNumbers']]))
+    else:
+      answer = '    charon::emits(%d, %s, %s, [&] { %s; });' % (
+          step['number'], step['read'], step['emits'], step['cpp']) if step[
+              'emits'] else '    charon::answer(%s);' % ', '.join([
+          str(step['number']),
+          '[&]() -> decltype(auto) { return %s; }' % step['cpp'],
+          *step['cppNumbers']])
+      if step.get('asked', ''):
+        #  An object with no words of its own: what it tells otherwise than
+        #  a new one of its class.
+        lines.extend(line % {
+            'call': step['cpp'], 'class': step['asked'],
+            'number': step['number'], 'answer': answer.strip()} for line in (
+                '    if constexpr (charon::Sayable<std::decay_t<decltype('
+                '%(call)s)>>::value) {', '      %(answer)s', '    } else {',
+                '      auto &&given = %(call)s;', '      %(class)s plain{};',
+                '      charon::put(%(number)d, "gives", "given");',
+                '      charon::Readings of_given("given", "%(class)s");',
+                '      charon::Readings of_plain("given", "%(class)s");',
+                '      readAll(of_given, given);',
+                '      readAll(of_plain, plain);', '      of_plain.begin();',
+                '      of_given.beginAs(of_plain);',
+                '      of_given.changed(%(number)d);', '    }'))
+      else:
+        lines.append(answer)
     for word, text in step['cppAfter']:
       lines.append('    charon::put(%d, "%s", charon::say(%s));' % (
           step['number'], word, text))
@@ -98,16 +121,27 @@ class TwinExpert:
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  #  Two machines a twin runs on: an answer of Qt is the same on both.
-  __two_places__ = (
-      {'TZ': 'UTC', 'LANG': 'C', 'LC_ALL': 'C'},
-      {'TZ': 'Asia/Kolkata', 'LANG': 'ar_EG.UTF-8', 'LC_ALL': 'ar_EG.UTF-8'})
-  #  How many seconds a twin may take.
+  #  Three machines a twin runs on, the second with another time zone and
+  #  language, no fonts, letters of another size, another style, and fresh
+  #  memory filled with other numbers, for what Qt never sets, and the last
+  #  with a screen: an answer of Qt is the same on each.
+  __three_places__ = (
+      {'TZ': 'UTC', 'LANG': 'C', 'LC_ALL': 'C',
+       'QT_QPA_PLATFORM': 'offscreen'},
+      {'TZ': 'Asia/Kolkata', 'LANG': 'ar_EG.UTF-8', 'LC_ALL': 'ar_EG.UTF-8',
+       'FONTCONFIG_FILE': '/dev/null', 'QT_STYLE_OVERRIDE': 'windows',
+       'QT_FONT_DPI': '120', 'CHARON_LATER': '1',
+       'MALLOC_PERTURB_': '165', 'QT_QPA_PLATFORM': 'offscreen'},
+      {'TZ': 'UTC', 'LANG': 'C', 'LC_ALL': 'C', 'QT_QPA_PLATFORM': 'xcb'})
+  #  How many seconds a twin may take, and with a screen, which has to be
+  #  made first.
   __time_limit__ = 5
+  __screen_limit__ = 25
 
   #  Private Variables
   __work_folder__ = None  # type: Optional[str]
   __qt_folder__ = None  # type: Optional[str]
+  __screen_command__ = None  # type: Optional[str]
   __part_names__ = ('QtCore',)  # type: Tuple[str, ...]
   __refused_steps__ = None  # type: Optional[Dict[int, str]]
 
@@ -143,6 +177,12 @@ class TwinExpert:
       raise TypeException('folder', folder, str)
     self.__qt_folder__ = folder
 
+  def setScreenCommand(self, command: str) -> None:
+    """Takes a command that runs another one with a screen, as 'xvfb-run':
+    what needs an application is asked there too. Without it no twin sees a
+    screen."""
+    self.__screen_command__ = command
+
   def setPartNames(self, *partNames: str) -> None:
     """Takes the parts of Qt the twin is joined to, as 'QtCore'."""
     self.__part_names__ = partNames
@@ -171,17 +211,43 @@ class TwinExpert:
     program = self._compile(name, methods)
     first = self._run(program, methods, 0)
     time.sleep(1.1)
-    second = self._run(program, methods, 1)
+    later = [self._run(program, methods, 1)]
+    if self.__screen_command__ and self._writeApplication():
+      later.append(self._run(program, methods, 2))
     out = dict()  # type: Answers
+    unsure = set()  # type: Set[str]
+    steps = {step['number']: step for each in methods
+             for step in each['steps']}
+    changing = {number for number, step in steps.items()
+                if step['read'] or step['cppAfter']}
+    for number, answers in first.items():
+      step = steps[number]
+      if not step['cppArguments'] and not step['made'] and any(
+          each.get(number, {}).get('gives', '') != answers.get('gives', '')
+          for each in later):
+        #  What takes nothing says something else now and then: of no object
+        #  is its answer to be trusted.
+        unsure.add(step['declaration'])
     for number, answers in first.items():
       if number in refused:
         continue
-      others = second.get(number, {})
-      if others.get('gives', None) != answers.get('gives', ''):
+      if steps[number]['declaration'] in unsure:
         refused[number] = 'it answers otherwise on another machine'
-      else:
-        out[number] = {word: said for word, said in answers.items()
-                       if others.get(word, None) == said}
+        continue
+      if not {word for word, _ in steps[number]['cppAfter']} <= {*answers}:
+        refused[number] = 'the program ended while it was read'
+        continue
+      others = [each.get(number, {}) for each in later]
+      isSame = all(each.get('gives', None) == answers.get('gives', '')
+                   for each in others)
+      if not isSame and (number not in changing or not all(others)):
+        refused[number] = 'it answers otherwise on another machine'
+        continue
+      out[number] = {word: said for word, said in answers.items()
+                     if all(each.get(word, None) == said for each in others)}
+      #  What comes after a call that changes something rests on it: it is
+      #  made, whatever it gives.
+      out[number].setdefault('gives', '?')
     return out
 
   def _compile(self, name: str, methods: List[Record]) -> str:
@@ -191,6 +257,8 @@ class TwinExpert:
     source = os.path.join(folder, 'twin_%s.cpp' % name)
     program = os.path.join(folder, 'twin_%s' % name)
     refused = self.__refused_steps__
+    steps = {step['number']: step for each in methods
+             for step in each['steps']}
     while True:
       with open(source, 'w', encoding='utf-8') as file:
         file.write(self._writeTwin(methods))
@@ -200,12 +268,59 @@ class TwinExpert:
         return program
       found = self._readErrors(done.stderr)
       fresh = {n: why for n, why in found.items() if n not in refused}
-      if not fresh:
+      opened = [number for number, why in fresh.items()
+                if self._openStep(steps.get(number, {}), why)]
+      for number in opened:
+        fresh.pop(number)
+      if not fresh and not opened:
         infoSpec = """The twin of '%s' does not compile, and no step of it
         is to blame: %s"""
         info = infoSpec % (name, done.stderr[-1500:])
         raise RuntimeError(' '.join(info.split()))
       refused.update(fresh)
+
+  @staticmethod
+  def _openStep(step: Record, why: str) -> bool:
+    """Has a step call a protected function through the class 'Opened' of
+    the twin, which is built on the class and lets everybody call it: Python
+    may call it too. Says whether that was to be done."""
+    if step.get('asked', ''):
+      #  As of a class with no plain constructor: only whether it is made.
+      step['asked'] = ''
+      return True
+    found = re.search(r"'(\w+)' is a protected member", why)
+    if found is None or 'opened' in step or not step:
+      return False
+    name, before = found.group(1), step['cpp']
+    after = re.sub(r'std::as_const\((\w+)\)\.%s\(' % name,
+                   r'static_cast<const Opened &>(\1).%s(' % name, before)
+    after = re.sub(r'(?<![\w.)])(one|other|empty)\.%s\(' % name,
+                   r'static_cast<Opened &>(\1).%s(' % name, after)
+    after = re.sub(r'(?<![\w:])[\w:]+::%s\(' % name,
+                   'Opened::%s(' % name, after)
+    if after == before:
+      return False
+    step.update({'cpp': after, 'opened': name})
+    return True
+
+  @staticmethod
+  def _writeOpened(methods: List[Record], refused: Dict[int, str]
+                   ) -> List[str]:
+    """Gives the class that lets everybody call the protected functions the
+    steps need, or nothing."""
+    names = dict()  # type: Dict[str, int]
+    for method in methods:
+      for step in method['steps']:
+        if 'opened' in step and step['number'] not in refused:
+          names.setdefault(step['opened'], step['number'])
+    if not names:
+      return []
+    qtClass = methods[0]['qtClass']
+    lines = ['struct Opened : public %s {' % qtClass]
+    for name, number in names.items():
+      lines.append('#line 1 "step_%d"' % number)
+      lines.append('  using %s::%s;' % (qtClass, name))
+    return [*lines, '};', '']
 
   def _writeTwin(self, methods: List[Record]) -> str:
     """Gives the text of the twin, without the steps refused so far."""
@@ -213,27 +328,46 @@ class TwinExpert:
     lines = ['static int skipped[%d];' % (
         1 + max((s['number'] for m in methods for s in m['steps']),
                 default=0)), '']
+    lines.extend(self._writeOpened(methods, refused))
+    written = {method['qtClass']: method['cppReadings']
+               for method in methods if method['cppReadings']}
+    for method in methods:
+      for step in method['steps']:
+        if step.get('asked', ''):
+          written.setdefault(step['asked'], step['cppAsked'])
+    for qtClass, readings in written.items():
+      lines.extend(self._writeReadings(qtClass, readings, refused))
     for index, method in enumerate(methods):
       lines.extend(['static void method_%d() {' % index,
                     '#line 1 "setup_0"'])
       lines.extend('  %s' % line for line in method['cppSetup'])
       readings = method['cppReadings']
       for word in ('one', 'other') if readings else ():
-        lines.extend(self._writeReadings(word, readings, refused))
+        lines.append('  charon::Readings of_%s("%s");' % (word, word))
+        lines.append('  readAll(of_%s, %s);' % (word, word))
         lines.append('  of_%s.begin();' % word)
       for step in method['steps']:
         if step['number'] not in refused:
           lines.append('  if (!skipped[%d])' % step['number'])
-          lines.append(self._writeStep(step, readings, refused))
+          lines.append(self._writeStep(step, readings))
       lines.append('}')
     lines.extend([
         '', 'int main(int count, char **words) {',
+        *self._writeApplication(), '  charon::makeSome();',
         '  for (int at = 2; at < count; ++at)',
         '    skipped[atoi(words[at])] = 1;',
         '  const int from = atoi(words[1]);',
         *('  if (from <= %d) method_%d();' % (index, index)
           for index in range(len(methods))), '}', ''])
     return '\n'.join(lines)
+
+  def _writeApplication(self) -> List[str]:
+    """Gives the line that makes the application the parts of Qt need."""
+    for part, name in (('QtWidgets', 'QApplication'),
+                       ('QtGui', 'QGuiApplication')):
+      if part in self.__part_names__:
+        return ['  int none = 1;', '  %s application(none, words);' % name]
+    return []
 
   def _getCommand(self, source: str, program: str) -> List[str]:
     """Gives the command that compiles a twin and joins it to Qt."""
@@ -250,6 +384,7 @@ class TwinExpert:
     include = os.path.join(self._getFolder('__qt_folder__'), 'include')
     return [
         'clang++', '-std=gnu++17', '-O0', '-fPIC', '-w', '-ferror-limit=0',
+        *('-DCHARON_%s' % part.upper() for part in self.__part_names__),
         '-I', os.path.dirname(os.path.abspath(__file__)), '-I', include,
         *('-I%s' % os.path.join(include, part)
           for part in self.__part_names__)]
@@ -305,18 +440,25 @@ class TwinExpert:
     folder = os.path.join(
         self._getFolder('__work_folder__'), 'home_%d' % place)
     os.makedirs(folder, exist_ok=True)
-    env = dict(
-        os.environ, HOME=folder, TMPDIR=folder, XDG_RUNTIME_DIR=folder,
-        QT_QPA_PLATFORM='offscreen', **self.__two_places__[place])
+    own = {name: folder for name in ('HOME', 'TMPDIR', 'XDG_RUNTIME_DIR')}
+    env = dict(os.environ, **self.__three_places__[place])
+    screen = []  # type: List[str]
+    if place == 2:
+      #  The command that makes the screen has the home of the machine.
+      screen = [self.__screen_command__, 'env', *(
+          '%s=%s' % pair for pair in own.items())]
+    else:
+      env.update(own)
     out, start = dict(), 0  # type: Answers, int
     refused = self.__refused_steps__
     while start < len(methods):
-      words = [program, str(start), *(
+      words = [*screen, program, str(start), *(
           str(number) for number in refused if number > 0)]
       try:
         done = subprocess.run(
             words, capture_output=True, cwd=folder, env=env,
-            timeout=self.__time_limit__)
+            timeout=self.__screen_limit__ if screen else (
+                self.__time_limit__))
         said, code = done.stdout, done.returncode
         why = 'it ends the program (%d)' % code
       except subprocess.TimeoutExpired as expired:

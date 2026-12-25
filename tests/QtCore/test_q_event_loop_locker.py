@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEventLoopLocker
+from cutienator.QtCore import QEventLoop, QEventLoopLocker
 
 from tests.charon_test import CharonTest
 
@@ -25,3 +25,8 @@ class TestQEventLoopLocker(CharonTest):
     """What a new QEventLoopLocker answers."""
     #  QEventLoopLocker::QEventLoopLocker()
     made = QEventLoopLocker()
+    #  QEventLoopLocker::QEventLoopLocker(QEventLoop *loop)
+    loop3 = QEventLoop()
+    made = QEventLoopLocker(loop3)
+    loop4 = QEventLoop()
+    made = QEventLoopLocker(loop4)

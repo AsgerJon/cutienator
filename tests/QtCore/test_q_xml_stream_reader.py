@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QXmlStreamReader
+from cutienator.QtCore import QBuffer, QXmlStreamAttributes, QXmlStreamReader
 
 from tests.charon_test import CharonTest
 
@@ -20,6 +20,13 @@ class TestQXmlStreamReader(CharonTest):
     """The objects the calls are made on."""
     self.one = QXmlStreamReader()
     self.other = QXmlStreamReader()
+
+  def test_device(self) -> None:
+    """What 'device' answers."""
+    one, other = self.one, self.other
+    #  QIODevice *QXmlStreamReader::device() const
+    self.assertIsNone(one.device())
+    self.assertIsNone(other.device())
 
   def test_at_end(self) -> None:
     """What 'atEnd' answers."""
@@ -175,6 +182,15 @@ class TestQXmlStreamReader(CharonTest):
     self.assertAnswer(one.characterOffset(), 0)
     self.assertAnswer(other.characterOffset(), 0)
 
+  def test_attributes(self) -> None:
+    """What 'attributes' answers."""
+    one, other = self.one, self.other
+    #  QXmlStreamAttributes QXmlStreamReader::attributes() const
+    given = one.attributes()
+    self.assertIs(type(given), QXmlStreamAttributes)
+    given = other.attributes()
+    self.assertIs(type(given), QXmlStreamAttributes)
+
   def test_name(self) -> None:
     """What 'name' answers."""
     one, other = self.one, self.other
@@ -273,24 +289,46 @@ class TestQXmlStreamReader(CharonTest):
     self.assertAnswer(one.hasError(), False)
     self.assertAnswer(other.hasError(), False)
 
+  def test_entity_resolver(self) -> None:
+    """What 'entityResolver' answers."""
+    one, other = self.one, self.other
+    #  QXmlStreamEntityResolver *QXmlStreamReader::entityResolver() const
+    self.assertIsNone(one.entityResolver())
+    self.assertIsNone(other.entityResolver())
+
+  def test_set_device(self) -> None:
+    """What 'setDevice' answers."""
+    one, other = self.one, self.other
+    #  void QXmlStreamReader::setDevice(QIODevice *device)
+    device = QBuffer()
+    one.setDevice(device)
+    device2 = QBuffer()
+    other.setDevice(device2)
+
   def test_set_namespace_processing(self) -> None:
     """What 'setNamespaceProcessing' answers."""
     one, other = self.one, self.other
     #  void QXmlStreamReader::setNamespaceProcessing(bool a0)
     one.setNamespaceProcessing(True)
     other.setNamespaceProcessing(False)
+    self.assertAnswer(other.namespaceProcessing(), False)
 
   def test_set_entity_expansion_limit(self) -> None:
     """What 'setEntityExpansionLimit' answers."""
     one, other = self.one, self.other
     #  void QXmlStreamReader::setEntityExpansionLimit(int limit)
     one.setEntityExpansionLimit(2)
+    self.assertAnswer(one.entityExpansionLimit(), 2)
     other.setEntityExpansionLimit(3)
+    self.assertAnswer(other.entityExpansionLimit(), 3)
 
   def test_made(self) -> None:
     """What a new QXmlStreamReader answers."""
-    #  QXmlStreamReader::QXmlStreamReader()
-    made = QXmlStreamReader()
+    #  QXmlStreamReader::QXmlStreamReader(QIODevice *device)
+    device3 = QBuffer()
+    made = QXmlStreamReader(device3)
+    device4 = QBuffer()
+    made = QXmlStreamReader(device4)
     #  QXmlStreamReader::QXmlStreamReader(QAnyStringView data)
     made = QXmlStreamReader('Hello World')
     made = QXmlStreamReader('abcdefgh')
@@ -314,21 +352,63 @@ class TestQXmlStreamReader(CharonTest):
     one, other = self.one, self.other
     #  TokenType QXmlStreamReader::readNext()
     self.assertAnswer(one.readNext(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(one.atEnd(), True)
+    self.assertAnswer(one.tokenType(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(one.tokenString(), 'Invalid')
+    self.assertAnswer(one.errorString(), 'Premature end of document.')
+    self.assertAnswer(
+        one.error(), QXmlStreamReader.Error.PrematureEndOfDocumentError)
+    self.assertAnswer(one.hasError(), True)
     self.assertAnswer(other.readNext(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(other.atEnd(), True)
+    self.assertAnswer(other.tokenType(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(other.tokenString(), 'Invalid')
+    self.assertAnswer(other.errorString(), 'Premature end of document.')
+    self.assertAnswer(
+        other.error(), QXmlStreamReader.Error.PrematureEndOfDocumentError)
+    self.assertAnswer(other.hasError(), True)
 
   def test_read_next_start_element(self) -> None:
     """What 'readNextStartElement' answers."""
     one, other = self.one, self.other
     #  bool QXmlStreamReader::readNextStartElement()
     self.assertAnswer(one.readNextStartElement(), False)
+    self.assertAnswer(one.atEnd(), True)
+    self.assertAnswer(one.tokenType(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(one.tokenString(), 'Invalid')
+    self.assertAnswer(one.errorString(), 'Premature end of document.')
+    self.assertAnswer(
+        one.error(), QXmlStreamReader.Error.PrematureEndOfDocumentError)
+    self.assertAnswer(one.hasError(), True)
     self.assertAnswer(other.readNextStartElement(), False)
+    self.assertAnswer(other.atEnd(), True)
+    self.assertAnswer(other.tokenType(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(other.tokenString(), 'Invalid')
+    self.assertAnswer(other.errorString(), 'Premature end of document.')
+    self.assertAnswer(
+        other.error(), QXmlStreamReader.Error.PrematureEndOfDocumentError)
+    self.assertAnswer(other.hasError(), True)
 
   def test_skip_current_element(self) -> None:
     """What 'skipCurrentElement' answers."""
     one, other = self.one, self.other
     #  void QXmlStreamReader::skipCurrentElement()
     one.skipCurrentElement()
+    self.assertAnswer(one.atEnd(), True)
+    self.assertAnswer(one.tokenType(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(one.tokenString(), 'Invalid')
+    self.assertAnswer(one.errorString(), 'Premature end of document.')
+    self.assertAnswer(
+        one.error(), QXmlStreamReader.Error.PrematureEndOfDocumentError)
+    self.assertAnswer(one.hasError(), True)
     other.skipCurrentElement()
+    self.assertAnswer(other.atEnd(), True)
+    self.assertAnswer(other.tokenType(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(other.tokenString(), 'Invalid')
+    self.assertAnswer(other.errorString(), 'Premature end of document.')
+    self.assertAnswer(
+        other.error(), QXmlStreamReader.Error.PrematureEndOfDocumentError)
+    self.assertAnswer(other.hasError(), True)
 
   def test_read_raw_inner_data(self) -> None:
     """What 'readRawInnerData' answers."""
@@ -357,5 +437,18 @@ class TestQXmlStreamReader(CharonTest):
     one, other = self.one, self.other
     #  void QXmlStreamReader::raiseError(const QString &message)
     one.raiseError('Hello World')
+    self.assertAnswer(one.atEnd(), True)
+    self.assertAnswer(one.tokenType(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(one.tokenString(), 'Invalid')
+    self.assertAnswer(one.errorString(), 'Hello World')
+    self.assertAnswer(one.error(), QXmlStreamReader.Error.CustomError)
+    self.assertAnswer(one.hasError(), True)
     other.raiseError('abcdefgh')
+    self.assertAnswer(other.atEnd(), True)
+    self.assertAnswer(other.tokenType(), QXmlStreamReader.TokenType.Invalid)
+    self.assertAnswer(other.tokenString(), 'Invalid')
+    self.assertAnswer(other.errorString(), 'abcdefgh')
+    self.assertAnswer(other.error(), QXmlStreamReader.Error.CustomError)
+    self.assertAnswer(other.hasError(), True)
     one.raiseError()
+    self.assertAnswer(one.errorString(), 'Invalid document.')

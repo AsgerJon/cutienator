@@ -42,19 +42,23 @@ class TestQByteArrayMatcher(CharonTest):
     one, other = self.one, self.other
     #  void QByteArrayMatcher::setPattern(const QByteArray &pattern)
     one.setPattern(QByteArray(b'Hello World'))
+    self.assertAnswer(one.pattern(), QByteArray(b'Hello World'))
     other.setPattern(QByteArray(b'abcdefgh'))
+    self.assertAnswer(other.pattern(), QByteArray(b'abcdefgh'))
 
   def test_made(self) -> None:
     """What a new QByteArrayMatcher answers."""
     one, other = self.one, self.other
-    #  QByteArrayMatcher::QByteArrayMatcher()
-    made = QByteArrayMatcher()
     #  QByteArrayMatcher::QByteArrayMatcher(const QByteArray &pattern)
     made = QByteArrayMatcher(QByteArray(b'Hello World'))
+    self.assertAnswer(made.pattern(), QByteArray(b'Hello World'))
     made = QByteArrayMatcher(QByteArray(b'abcdefgh'))
+    self.assertAnswer(made.pattern(), QByteArray(b'abcdefgh'))
     #  QByteArrayMatcher::QByteArrayMatcher(QByteArrayView pattern)
     made = QByteArrayMatcher(QByteArrayView(b'Hello World'))
+    self.assertAnswer(made.pattern(), QByteArray(b'Hello World'))
     made = QByteArrayMatcher(QByteArrayView(b'abcdefgh'))
+    self.assertAnswer(made.pattern(), QByteArray(b'abcdefgh'))
     #  QByteArrayMatcher::QByteArrayMatcher(const QByteArrayMatcher &other)
     made = QByteArrayMatcher(other)
     made = QByteArrayMatcher(one)

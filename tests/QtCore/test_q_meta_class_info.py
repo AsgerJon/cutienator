@@ -35,11 +35,16 @@ class TestQMetaClassInfo(CharonTest):
     one.value()
     other.value()
 
+  def test_enclosing_meta_object(self) -> None:
+    """What 'enclosingMetaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QMetaClassInfo::enclosingMetaObject() const
+    self.assertIsNone(one.enclosingMetaObject())
+    self.assertIsNone(other.enclosingMetaObject())
+
   def test_made(self) -> None:
     """What a new QMetaClassInfo answers."""
     one, other = self.one, self.other
-    #  QMetaClassInfo::QMetaClassInfo()
-    made = QMetaClassInfo()
     #  QMetaClassInfo::QMetaClassInfo(const QMetaClassInfo &other)
     made = QMetaClassInfo(other)
     made = QMetaClassInfo(one)

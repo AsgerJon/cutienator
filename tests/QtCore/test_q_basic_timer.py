@@ -7,7 +7,7 @@ TestQBasicTimer asks each function of QBasicTimer what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBasicTimer, Qt
+from cutienator.QtCore import QBasicTimer, QObject, Qt
 
 from tests.charon_test import CharonTest
 
@@ -41,10 +41,20 @@ class TestQBasicTimer(CharonTest):
     self.assertAnswer(one.id(), Qt.TimerId.Invalid)
     self.assertAnswer(other.id(), Qt.TimerId.Invalid)
 
-  def test_made(self) -> None:
-    """What a new QBasicTimer answers."""
-    #  QBasicTimer::QBasicTimer()
-    made = QBasicTimer()
+  def test_start(self) -> None:
+    """What 'start' answers."""
+    one, other = self.one, self.other
+    #  void QBasicTimer::start(int msec, QObject *obj)
+    obj = QObject()
+    one.start(2, obj)
+    obj2 = QObject()
+    other.start(3, obj2)
+    #  void QBasicTimer::start(int msec, Qt::TimerType timerType, QObject
+    #      *obj)
+    obj3 = QObject()
+    one.start(2, Qt.TimerType.CoarseTimer, obj3)
+    obj4 = QObject()
+    other.start(3, Qt.TimerType.VeryCoarseTimer, obj4)
 
   def test_stop(self) -> None:
     """What 'stop' answers."""

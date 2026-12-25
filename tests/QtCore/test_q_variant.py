@@ -7,33 +7,13 @@ TestQVariant asks each function of QVariant what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBitArray
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QChar
-from cutienator.QtCore import QDate
-from cutienator.QtCore import QDateTime
-from cutienator.QtCore import QHash
-from cutienator.QtCore import QJsonDocument
-from cutienator.QtCore import QJsonValue
-from cutienator.QtCore import QLatin1String
-from cutienator.QtCore import QLine
-from cutienator.QtCore import QLineF
-from cutienator.QtCore import QList
-from cutienator.QtCore import QMap
-from cutienator.QtCore import QMetaType
-from cutienator.QtCore import QPoint
-from cutienator.QtCore import QPointF
-from cutienator.QtCore import QRect
-from cutienator.QtCore import QRectF
-from cutienator.QtCore import QRegularExpression
-from cutienator.QtCore import QSize
-from cutienator.QtCore import QSizeF
-from cutienator.QtCore import QStringList
-from cutienator.QtCore import QTime
-from cutienator.QtCore import QTimeZone
-from cutienator.QtCore import QUrl
-from cutienator.QtCore import QUuid
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QBitArray, QByteArray, QChar, QDate, QDateTime
+from cutienator.QtCore import QEasingCurve, QHash, QJsonDocument, QJsonValue
+from cutienator.QtCore import QLatin1String, QLine, QLineF, QList, QMap
+from cutienator.QtCore import QMetaType, QModelIndex, QPersistentModelIndex
+from cutienator.QtCore import QPoint, QPointF, QRect, QRectF
+from cutienator.QtCore import QRegularExpression, QSize, QSizeF, QStringList
+from cutienator.QtCore import QTime, QTimeZone, QUrl, QUuid, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -361,6 +341,17 @@ class TestQVariant(CharonTest):
         empty.toRegularExpression(),
         QRegularExpression('', QRegularExpression.PatternOption(0)))
 
+  def test_to_easing_curve(self) -> None:
+    """What 'toEasingCurve' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  QEasingCurve QVariant::toEasingCurve() const
+    given = one.toEasingCurve()
+    self.assertIs(type(given), QEasingCurve)
+    given = other.toEasingCurve()
+    self.assertIs(type(given), QEasingCurve)
+    given = empty.toEasingCurve()
+    self.assertIs(type(given), QEasingCurve)
+
   def test_to_uuid(self) -> None:
     """What 'toUuid' answers."""
     one, other, empty = self.one, self.other, self.empty
@@ -415,6 +406,28 @@ class TestQVariant(CharonTest):
     self.assertAnswer(other.toJsonDocument(), QJsonDocument.fromJson(b''))
     self.assertAnswer(empty.toJsonDocument(), QJsonDocument.fromJson(b''))
 
+  def test_to_model_index(self) -> None:
+    """What 'toModelIndex' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  QModelIndex QVariant::toModelIndex() const
+    given = one.toModelIndex()
+    self.assertIs(type(given), QModelIndex)
+    given = other.toModelIndex()
+    self.assertIs(type(given), QModelIndex)
+    given = empty.toModelIndex()
+    self.assertIs(type(given), QModelIndex)
+
+  def test_to_persistent_model_index(self) -> None:
+    """What 'toPersistentModelIndex' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  QPersistentModelIndex QVariant::toPersistentModelIndex() const
+    given = one.toPersistentModelIndex()
+    self.assertIs(type(given), QPersistentModelIndex)
+    given = other.toPersistentModelIndex()
+    self.assertIs(type(given), QPersistentModelIndex)
+    given = empty.toPersistentModelIndex()
+    self.assertIs(type(given), QPersistentModelIndex)
+
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other, empty = self.one, self.other, self.empty
@@ -422,6 +435,15 @@ class TestQVariant(CharonTest):
     self.assertAnswer(one.type(), QVariant.Type.Int)
     self.assertAnswer(other.type(), QVariant.Type.String)
     self.assertAnswer(empty.type(), QVariant.Type.Invalid)
+
+  def test_equals(self) -> None:
+    """What 'equals' answers."""
+    one, other = self.one, self.other
+    #  bool QVariant::equals(const QVariant &other) const
+    self.assertAnswer(one.equals(other), False)
+    self.assertAnswer(other.equals(one), False)
+    self.assertAnswer(one.equals(one), True)
+    self.assertAnswer(other.equals(QVariant('12')), True)
 
   def test_set_value(self) -> None:
     """What 'setValue' answers."""
@@ -561,20 +583,20 @@ class TestQVariant(CharonTest):
         QVariant(QLatin1String('abcdefgh')), QVariant('abcdefgh'))
     #  QVariant::QVariant(Type type)
     self.assertAnswer(QVariant(QVariant.Type.Bool), QVariant(False))
-    self.assertAnswer(QVariant(QVariant.Type.LastType), QVariant())
+    self.assertAnswer(QVariant(QVariant.Type.UserType), QVariant())
 
   def test_swap(self) -> None:
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QVariant::swap(QVariant &other)
-    other = QVariant(5)
-    one.swap(other)
+    given = QVariant(5)
+    one.swap(given)
     self.assertAnswer(one, QVariant(5))
-    self.assertAnswer(other, QVariant(5))
-    other = QVariant('12')
-    other.swap(other)
+    self.assertAnswer(given, QVariant(5))
+    given = QVariant('12')
+    other.swap(given)
     self.assertAnswer(other, QVariant('12'))
-    self.assertAnswer(other, QVariant('12'))
+    self.assertAnswer(given, QVariant('12'))
 
   def test_convert(self) -> None:
     """What 'convert' answers."""
@@ -617,4 +639,26 @@ class TestQVariant(CharonTest):
     other.detach()
     self.assertAnswer(other, QVariant('12'))
     empty.detach()
+    self.assertAnswer(empty, QVariant())
+
+  def test_data(self) -> None:
+    """What 'data' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  void *QVariant::data()
+    one.data()
+    self.assertAnswer(one, QVariant(5))
+    other.data()
+    self.assertAnswer(other, QVariant('12'))
+    empty.data()
+    self.assertAnswer(empty, QVariant())
+
+  def test_data_ptr(self) -> None:
+    """What 'data_ptr' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  DataPtr &QVariant::data_ptr()
+    one.data_ptr()
+    self.assertAnswer(one, QVariant(5))
+    other.data_ptr()
+    self.assertAnswer(other, QVariant('12'))
+    empty.data_ptr()
     self.assertAnswer(empty, QVariant())

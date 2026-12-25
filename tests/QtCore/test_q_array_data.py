@@ -41,11 +41,6 @@ class TestQArrayData(CharonTest):
     self.assertAnswer(one.detachCapacity(2), 2)
     self.assertAnswer(other.detachCapacity(3), 3)
 
-  def test_made(self) -> None:
-    """What a new QArrayData answers."""
-    #  QArrayData::QArrayData()
-    made = QArrayData()
-
   def test_allocated_capacity(self) -> None:
     """What 'allocatedCapacity' answers."""
     one, other = self.one, self.other
@@ -58,7 +53,9 @@ class TestQArrayData(CharonTest):
     one, other = self.one, self.other
     #  bool QArrayData::ref()
     self.assertAnswer(one.ref(), True)
+    self.assertAnswer(one.isShared(), False)
     self.assertAnswer(other.ref(), True)
+    self.assertAnswer(other.isShared(), False)
 
   def test_deref(self) -> None:
     """What 'deref' answers."""

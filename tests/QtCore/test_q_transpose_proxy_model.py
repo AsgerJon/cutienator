@@ -8,12 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QMap
-from cutienator.QtCore import QModelIndex
-from cutienator.QtCore import QSize
-from cutienator.QtCore import QTransposeProxyModel
-from cutienator.QtCore import QVariant
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QMap, QModelIndex, QObject, QSize, QStringList
+from cutienator.QtCore import QStringListModel, QTransposeProxyModel
+from cutienator.QtCore import QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -36,6 +33,13 @@ class TestQTransposeProxyModel(CharonTest):
     self.assertAnswer(QTransposeProxyModel.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QTransposeProxyModel.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QTransposeProxyModel::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
 
   def test_row_count(self) -> None:
     """What 'rowCount' answers."""
@@ -80,6 +84,70 @@ class TestQTransposeProxyModel(CharonTest):
     self.assertAnswer(one.itemData(QModelIndex()), QMap[int, QVariant]({}))
     self.assertAnswer(other.itemData(QModelIndex()), QMap[int, QVariant]({}))
 
+  def test_map_from_source(self) -> None:
+    """What 'mapFromSource' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QTransposeProxyModel::mapFromSource(const QModelIndex
+    #      &sourceIndex) const
+    given = one.mapFromSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.mapFromSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
+  def test_map_to_source(self) -> None:
+    """What 'mapToSource' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QTransposeProxyModel::mapToSource(const QModelIndex
+    #      &proxyIndex) const
+    given = one.mapToSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.mapToSource(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
+  def test_parent(self) -> None:
+    """What 'parent' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QTransposeProxyModel::parent(const QModelIndex &index)
+    #      const
+    given = one.parent(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.parent(QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+
+  def test_index(self) -> None:
+    """What 'index' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QTransposeProxyModel::index(int row, int column, const
+    #      QModelIndex &parent) const
+    given = one.index(2, 3, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = other.index(3, 5, QModelIndex())
+    self.assertIs(type(given), QModelIndex)
+    given = one.index(2, 3)
+    self.assertIs(type(given), QModelIndex)
+
+  def test_set_source_model(self) -> None:
+    """What 'setSourceModel' answers."""
+    one, other = self.one, self.other
+    #  void QTransposeProxyModel::setSourceModel(QAbstractItemModel
+    #      *newSourceModel)
+    newSourceModel = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setSourceModel(newSourceModel)
+    self.assertAnswer(
+        one.supportedDragActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+    self.assertAnswer(
+        one.supportedDropActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+    newSourceModel2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setSourceModel(newSourceModel2)
+    self.assertAnswer(
+        other.supportedDragActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+    self.assertAnswer(
+        other.supportedDropActions(),
+        Qt.DropActions.CopyAction | Qt.DropActions.MoveAction)
+
   def test_set_header_data(self) -> None:
     """What 'setHeaderData' answers."""
     one, other = self.one, self.other
@@ -99,6 +167,14 @@ class TestQTransposeProxyModel(CharonTest):
         False)
     self.assertAnswer(
         one.setHeaderData(2, Qt.Orientation.Horizontal, QVariant(5)), False)
+
+  def test_made(self) -> None:
+    """What a new QTransposeProxyModel answers."""
+    #  QTransposeProxyModel::QTransposeProxyModel(QObject *parent)
+    parent = QObject()
+    made = QTransposeProxyModel(parent)
+    parent2 = QObject()
+    made = QTransposeProxyModel(parent2)
 
   def test_insert_rows(self) -> None:
     """What 'insertRows' answers."""

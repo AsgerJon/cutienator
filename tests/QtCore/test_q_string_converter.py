@@ -31,8 +31,7 @@ class TestQStringConverter(CharonTest):
         QStringConverter.nameForEncoding(QStringConverter.Encoding.Utf16),
         'UTF-16')
     self.assertAnswer(
-        QStringConverter.nameForEncoding(
-            QStringConverter.Encoding.LastEncoding),
+        QStringConverter.nameForEncoding(QStringConverter.Encoding.System),
         'Locale')
 
   def test_encoding_for_data(self) -> None:

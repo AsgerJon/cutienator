@@ -227,31 +227,74 @@ class TestQAnyStringView(CharonTest):
 
   def test_made(self) -> None:
     """What a new QAnyStringView answers."""
-    #  QAnyStringView::QAnyStringView()
-    made = QAnyStringView()
     #  QAnyStringView::QAnyStringView(QLatin1StringView str)
     made = QAnyStringView(QLatin1String('Hello World'))
+    self.assertAnswer(made.size_bytes(), 11)
+    self.assertAnswer(made.max_size(), 9223372036854775806)
     made = QAnyStringView(QLatin1String('abcdefgh'))
+    self.assertAnswer(made.toString(), 'abcdefgh')
+    self.assertAnswer(made.size(), 8)
+    self.assertAnswer(made.front(), QChar('a'))
+    self.assertAnswer(made.back(), QChar('h'))
+    self.assertAnswer(made.size_bytes(), 8)
+    self.assertAnswer(made.max_size(), 9223372036854775806)
+    self.assertAnswer(made.length(), 8)
 
   def test_slice(self) -> None:
     """What 'slice' answers."""
     one, other = self.one, self.other
     #  QAnyStringView &QAnyStringView::slice(qsizetype pos)
     self.assertAnswer(one.slice(2), QAnyStringView('llo World'))
+    self.assertAnswer(one.toString(), 'llo World')
+    self.assertAnswer(one.size(), 9)
+    self.assertAnswer(one.front(), QChar('l'))
+    self.assertAnswer(one.size_bytes(), 18)
+    self.assertAnswer(one.length(), 9)
     self.assertAnswer(other.slice(3), QAnyStringView('defgh'))
+    self.assertAnswer(other.toString(), 'defgh')
+    self.assertAnswer(other.size(), 5)
+    self.assertAnswer(other.front(), QChar('d'))
+    self.assertAnswer(other.size_bytes(), 10)
+    self.assertAnswer(other.length(), 5)
     #  QAnyStringView &QAnyStringView::slice(qsizetype pos, qsizetype n)
     self.assertAnswer(one.slice(2, 3), QAnyStringView('o W'))
+    self.assertAnswer(one.toString(), 'o W')
+    self.assertAnswer(one.size(), 3)
+    self.assertAnswer(one.front(), QChar('o'))
+    self.assertAnswer(one.back(), QChar('W'))
+    self.assertAnswer(one.size_bytes(), 6)
+    self.assertAnswer(one.length(), 3)
 
   def test_truncate(self) -> None:
     """What 'truncate' answers."""
     one, other = self.one, self.other
     #  void QAnyStringView::truncate(qsizetype n)
     one.truncate(2)
+    self.assertAnswer(one.toString(), 'He')
+    self.assertAnswer(one.size(), 2)
+    self.assertAnswer(one.back(), QChar('e'))
+    self.assertAnswer(one.size_bytes(), 4)
+    self.assertAnswer(one.length(), 2)
     other.truncate(3)
+    self.assertAnswer(other.toString(), 'abc')
+    self.assertAnswer(other.size(), 3)
+    self.assertAnswer(other.back(), QChar('c'))
+    self.assertAnswer(other.size_bytes(), 6)
+    self.assertAnswer(other.length(), 3)
 
   def test_chop(self) -> None:
     """What 'chop' answers."""
     one, other = self.one, self.other
     #  void QAnyStringView::chop(qsizetype n)
     one.chop(2)
+    self.assertAnswer(one.toString(), 'Hello Wor')
+    self.assertAnswer(one.size(), 9)
+    self.assertAnswer(one.back(), QChar('r'))
+    self.assertAnswer(one.size_bytes(), 18)
+    self.assertAnswer(one.length(), 9)
     other.chop(3)
+    self.assertAnswer(other.toString(), 'abcde')
+    self.assertAnswer(other.size(), 5)
+    self.assertAnswer(other.back(), QChar('e'))
+    self.assertAnswer(other.size_bytes(), 10)
+    self.assertAnswer(other.length(), 5)

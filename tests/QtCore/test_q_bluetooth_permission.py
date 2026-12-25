@@ -38,14 +38,15 @@ class TestQBluetoothPermission(CharonTest):
     #  void QBluetoothPermission::setCommunicationModes(CommunicationModes
     #      modes)
     one.setCommunicationModes(QBluetoothPermission.CommunicationModes.Access)
+    self.assertAnswer(
+        one.communicationModes(),
+        QBluetoothPermission.CommunicationModes.Access)
     other.setCommunicationModes(
         QBluetoothPermission.CommunicationModes.Default)
 
   def test_made(self) -> None:
     """What a new QBluetoothPermission answers."""
     one, other = self.one, self.other
-    #  QBluetoothPermission::QBluetoothPermission()
-    made = QBluetoothPermission()
     #  QBluetoothPermission::QBluetoothPermission(const QBluetoothPermission
     #      &other)
     made = QBluetoothPermission(other)

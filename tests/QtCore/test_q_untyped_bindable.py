@@ -48,8 +48,3 @@ class TestQUntypedBindable(CharonTest):
     #  QMetaType QUntypedBindable::metaType() const
     self.assertAnswer(one.metaType(), QMetaType())
     self.assertAnswer(other.metaType(), QMetaType())
-
-  def test_made(self) -> None:
-    """What a new QUntypedBindable answers."""
-    #  QUntypedBindable::QUntypedBindable()
-    made = QUntypedBindable()

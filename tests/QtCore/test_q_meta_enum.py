@@ -140,6 +140,13 @@ class TestQMetaEnum(CharonTest):
     self.assertAnswer(one.valueToKeys(2), QByteArray(b''))
     self.assertAnswer(other.valueToKeys(3), QByteArray(b''))
 
+  def test_enclosing_meta_object(self) -> None:
+    """What 'enclosingMetaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QMetaEnum::enclosingMetaObject() const
+    self.assertIsNone(one.enclosingMetaObject())
+    self.assertIsNone(other.enclosingMetaObject())
+
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
     one, other = self.one, self.other
@@ -150,8 +157,6 @@ class TestQMetaEnum(CharonTest):
   def test_made(self) -> None:
     """What a new QMetaEnum answers."""
     one, other = self.one, self.other
-    #  QMetaEnum::QMetaEnum()
-    made = QMetaEnum()
     #  QMetaEnum::QMetaEnum(const QMetaEnum &other)
     made = QMetaEnum(other)
     made = QMetaEnum(one)

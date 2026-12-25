@@ -8,7 +8,8 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEasingCurve, QVariant, QVariantAnimation
+from cutienator.QtCore import QAbstractAnimation, QEasingCurve, QEvent
+from cutienator.QtCore import QObject, QVariant, QVariantAnimation
 
 from tests.charon_test import CharonTest
 
@@ -31,6 +32,13 @@ class TestQVariantAnimation(CharonTest):
     self.assertAnswer(QVariantAnimation.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QVariantAnimation.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QVariantAnimation::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
 
   def test_start_value(self) -> None:
     """What 'startValue' answers."""
@@ -66,6 +74,25 @@ class TestQVariantAnimation(CharonTest):
     #  int QVariantAnimation::duration() const
     self.assertAnswer(one.duration(), 250)
     self.assertAnswer(other.duration(), 250)
+
+  def test_easing_curve(self) -> None:
+    """What 'easingCurve' answers."""
+    one, other = self.one, self.other
+    #  QEasingCurve QVariantAnimation::easingCurve() const
+    given = one.easingCurve()
+    self.assertIs(type(given), QEasingCurve)
+    given = other.easingCurve()
+    self.assertIs(type(given), QEasingCurve)
+
+  def test_interpolated(self) -> None:
+    """What 'interpolated' answers."""
+    one, other = self.one, self.other
+    #  QVariant QVariantAnimation::interpolated(const QVariant &from, const
+    #      QVariant &to, qreal progress) const
+    self.assertAnswer(
+        one.interpolated(QVariant(5), QVariant('12'), 1.5), QVariant())
+    self.assertAnswer(
+        other.interpolated(QVariant('12'), QVariant(2.5), 0.25), QVariant())
 
   def test_set_start_value(self) -> None:
     """What 'setStartValue' answers."""
@@ -110,3 +137,56 @@ class TestQVariantAnimation(CharonTest):
     #  void QVariantAnimation::setEasingCurve(const QEasingCurve &easing)
     one.setEasingCurve(QEasingCurve(QEasingCurve.Type.InQuad))
     other.setEasingCurve(QEasingCurve(QEasingCurve.Type.OutBounce))
+
+  def test_made(self) -> None:
+    """What a new QVariantAnimation answers."""
+    #  QVariantAnimation::QVariantAnimation(QObject *parent)
+    parent = QObject()
+    made = QVariantAnimation(parent)
+    parent2 = QObject()
+    made = QVariantAnimation(parent2)
+
+  def test_value_changed(self) -> None:
+    """What 'valueChanged' answers."""
+    one, other = self.one, self.other
+    #  void QVariantAnimation::valueChanged(const QVariant &value)
+    self.assertEmits(one.valueChanged, (QVariant(5),), (QVariant(5),))
+    self.assertEmits(
+        other.valueChanged, (QVariant('12'),), (QVariant('12'),))
+
+  def test_event(self) -> None:
+    """What 'event' answers."""
+    one, other = self.one, self.other
+    #  bool QVariantAnimation::event(QEvent *event)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
+
+  def test_update_current_time(self) -> None:
+    """What 'updateCurrentTime' answers."""
+    one, other = self.one, self.other
+    #  void QVariantAnimation::updateCurrentTime(int a0)
+    one.updateCurrentTime(2)
+    other.updateCurrentTime(3)
+
+  def test_update_state(self) -> None:
+    """What 'updateState' answers."""
+    one, other = self.one, self.other
+    #  void QVariantAnimation::updateState(QAbstractAnimation::State
+    #      newState, QAbstractAnimation::State oldState)
+    one.updateState(
+        QAbstractAnimation.State.Paused, QAbstractAnimation.State.Running)
+    other.updateState(
+        QAbstractAnimation.State.Running, QAbstractAnimation.State.Paused)
+
+  def test_update_current_value(self) -> None:
+    """What 'updateCurrentValue' answers."""
+    one, other = self.one, self.other
+    #  void QVariantAnimation::updateCurrentValue(const QVariant &value)
+    one.updateCurrentValue(QVariant(5))
+    other.updateCurrentValue(QVariant('12'))

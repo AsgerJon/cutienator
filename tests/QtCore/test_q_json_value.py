@@ -7,11 +7,8 @@ TestQJsonValue asks each function of QJsonValue what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtCore import QJsonDocument
-from cutienator.QtCore import QJsonValue
-from cutienator.QtCore import QLatin1String
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QByteArray, QJsonDocument, QJsonValue
+from cutienator.QtCore import QLatin1String, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -206,6 +203,25 @@ class TestQJsonValue(CharonTest):
                 b'{"Hello World": [1], "d": 2.5}').object()),
         QJsonDocument.fromJson(b'{"Hello World":[1],"d":2.5}').object())
 
+  def test_getitem(self) -> None:
+    """What 'operator[]' answers."""
+    one, other = self.one, self.other
+    #  const QJsonValue QJsonValue::operator[](const QString &key) const
+    self.assertAnswer(
+        one['Hello World'], QJsonValue(QJsonValue.Type.Undefined))
+    self.assertAnswer(
+        other['abcdefgh'], QJsonValue(QJsonValue.Type.Undefined))
+    #  const QJsonValue QJsonValue::operator[](QLatin1StringView key) const
+    self.assertAnswer(
+        one[QLatin1String('Hello World')],
+        QJsonValue(QJsonValue.Type.Undefined))
+    self.assertAnswer(
+        other[QLatin1String('abcdefgh')],
+        QJsonValue(QJsonValue.Type.Undefined))
+    #  const QJsonValue QJsonValue::operator[](qsizetype i) const
+    self.assertAnswer(one[2], QJsonValue(QJsonValue.Type.Undefined))
+    self.assertAnswer(other[3], QJsonValue(QJsonValue.Type.Undefined))
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other
@@ -257,11 +273,11 @@ class TestQJsonValue(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QJsonValue::swap(QJsonValue &other)
-    other = QJsonValue('abc')
-    one.swap(other)
+    given = QJsonValue('abc')
+    one.swap(given)
     self.assertAnswer(one, QJsonValue('abc'))
-    self.assertAnswer(other, QJsonValue('abc'))
-    other = QJsonValue(2.5)
-    other.swap(other)
+    self.assertAnswer(given, QJsonValue('abc'))
+    given = QJsonValue(2.5)
+    other.swap(given)
     self.assertAnswer(other, QJsonValue(2.5))
-    self.assertAnswer(other, QJsonValue(2.5))
+    self.assertAnswer(given, QJsonValue(2.5))

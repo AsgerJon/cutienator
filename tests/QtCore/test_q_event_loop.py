@@ -7,7 +7,7 @@ TestQEventLoop asks each function of QEventLoop what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QDeadlineTimer, QEventLoop
+from cutienator.QtCore import QDeadlineTimer, QEvent, QEventLoop, QObject
 
 from tests.charon_test import CharonTest
 
@@ -30,12 +30,27 @@ class TestQEventLoop(CharonTest):
     self.assertAnswer(
         QEventLoop.tr('Hello World', 'abcdefgh'), 'Hello World')
 
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QEventLoop::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
   def test_is_running(self) -> None:
     """What 'isRunning' answers."""
     one, other = self.one, self.other
     #  bool QEventLoop::isRunning() const
     self.assertAnswer(one.isRunning(), False)
     self.assertAnswer(other.isRunning(), False)
+
+  def test_made(self) -> None:
+    """What a new QEventLoop answers."""
+    #  QEventLoop::QEventLoop(QObject *parent)
+    parent = QObject()
+    made = QEventLoop(parent)
+    parent2 = QObject()
+    made = QEventLoop(parent2)
 
   def test_process_events(self) -> None:
     """What 'processEvents' answers."""
@@ -76,6 +91,19 @@ class TestQEventLoop(CharonTest):
     #  void QEventLoop::wakeUp()
     one.wakeUp()
     other.wakeUp()
+
+  def test_event(self) -> None:
+    """What 'event' answers."""
+    one, other = self.one, self.other
+    #  bool QEventLoop::event(QEvent *event)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
 
   def test_exit(self) -> None:
     """What 'exit' answers."""

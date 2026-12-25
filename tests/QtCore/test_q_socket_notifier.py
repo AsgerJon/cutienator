@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QSocketNotifier
+from cutienator.QtCore import QEvent, QObject, QSocketNotifier
 
 from tests.charon_test import CharonTest
 
@@ -31,6 +31,13 @@ class TestQSocketNotifier(CharonTest):
     self.assertAnswer(QSocketNotifier.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QSocketNotifier.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QSocketNotifier::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
 
   def test_socket(self) -> None:
     """What 'socket' answers."""
@@ -66,3 +73,26 @@ class TestQSocketNotifier(CharonTest):
     #  void QSocketNotifier::setEnabled(bool a0)
     one.setEnabled(True)
     other.setEnabled(False)
+
+  def test_made(self) -> None:
+    """What a new QSocketNotifier answers."""
+    #  QSocketNotifier::QSocketNotifier(Type a0, QObject *parent)
+    parent = QObject()
+    made = QSocketNotifier(QSocketNotifier.Type.Write, parent)
+    parent2 = QObject()
+    made = QSocketNotifier(QSocketNotifier.Type.Exception, parent2)
+    self.assertAnswer(made.type(), QSocketNotifier.Type.Exception)
+    made = QSocketNotifier(QSocketNotifier.Type.Write)
+
+  def test_event(self) -> None:
+    """What 'event' answers."""
+    one, other = self.one, self.other
+    #  bool QSocketNotifier::event(QEvent *a0)
+    a0 = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(a0), False)
+    a0 = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(a0), False)
+    a0 = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(a0), False)
+    a0 = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(a0), False)

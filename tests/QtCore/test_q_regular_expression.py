@@ -8,7 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QRegularExpression, QStringList, Qt
+from cutienator.QtCore import QRegularExpression, QRegularExpressionMatch
+from cutienator.QtCore import QRegularExpressionMatchIterator, QStringList
+from cutienator.QtCore import Qt
 
 from tests.charon_test import CharonTest
 
@@ -153,6 +155,275 @@ class TestQRegularExpression(CharonTest):
     self.assertAnswer(other.namedCaptureGroups(), QStringList(['']))
     self.assertAnswer(empty.namedCaptureGroups(), QStringList(['']))
 
+  def test_match(self) -> None:
+    """What 'match' answers."""
+    one, other = self.one, self.other
+    #  QRegularExpressionMatch QRegularExpression::match(const QString
+    #      &subject, qsizetype offset, MatchType matchType, MatchOptions
+    #      matchOptions) const
+    given = one.match(
+        'Hello World',
+        2,
+        QRegularExpression.MatchType.PartialPreferCompleteMatch,
+        QRegularExpression.MatchOptions.AnchorAtOffsetMatchOption)
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(),
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertAnswer(
+        given.matchOptions(),
+        QRegularExpression.MatchOptions.AnchorAtOffsetMatchOption)
+    self.assertAnswer(given.hasMatch(), True)
+    self.assertAnswer(given.lastCapturedIndex(), 1)
+    self.assertAnswer(given.capturedTexts(), QStringList(['llo', 'o']))
+    given = other.match(
+        'abcdefgh',
+        3,
+        QRegularExpression.MatchType.NoMatch,
+        QRegularExpression.MatchOptions.DontCheckSubjectStringMatchOption)
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('[a-e]+', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchOptions(),
+        QRegularExpression.MatchOptions.DontCheckSubjectStringMatchOption)
+    given = one.match('Hello World')
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(), QRegularExpression.MatchType.NormalMatch)
+    self.assertAnswer(given.hasMatch(), True)
+    self.assertAnswer(given.lastCapturedIndex(), 1)
+    self.assertAnswer(given.capturedTexts(), QStringList(['llo', 'o']))
+    given = one.match('Hello World', 2)
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(), QRegularExpression.MatchType.NormalMatch)
+    self.assertAnswer(given.hasMatch(), True)
+    self.assertAnswer(given.lastCapturedIndex(), 1)
+    self.assertAnswer(given.capturedTexts(), QStringList(['llo', 'o']))
+    given = one.match(
+        'Hello World',
+        2,
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(),
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertAnswer(given.hasMatch(), True)
+    self.assertAnswer(given.lastCapturedIndex(), 1)
+    self.assertAnswer(given.capturedTexts(), QStringList(['llo', 'o']))
+
+  def test_match_view(self) -> None:
+    """What 'matchView' answers."""
+    one, other = self.one, self.other
+    #  QRegularExpressionMatch QRegularExpression::matchView(QStringView
+    #      subjectView, qsizetype offset, MatchType matchType, MatchOptions
+    #      matchOptions) const
+    given = one.matchView(
+        'Hello World',
+        2,
+        QRegularExpression.MatchType.PartialPreferCompleteMatch,
+        QRegularExpression.MatchOptions.AnchorAtOffsetMatchOption)
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(),
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertAnswer(
+        given.matchOptions(),
+        QRegularExpression.MatchOptions.AnchorAtOffsetMatchOption)
+    self.assertAnswer(given.hasMatch(), True)
+    self.assertAnswer(given.lastCapturedIndex(), 1)
+    self.assertAnswer(given.capturedTexts(), QStringList(['llo', 'o']))
+    given = other.matchView(
+        'abcdefgh',
+        3,
+        QRegularExpression.MatchType.NoMatch,
+        QRegularExpression.MatchOptions.DontCheckSubjectStringMatchOption)
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('[a-e]+', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchOptions(),
+        QRegularExpression.MatchOptions.DontCheckSubjectStringMatchOption)
+    given = one.matchView('Hello World')
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(), QRegularExpression.MatchType.NormalMatch)
+    self.assertAnswer(given.hasMatch(), True)
+    self.assertAnswer(given.lastCapturedIndex(), 1)
+    self.assertAnswer(given.capturedTexts(), QStringList(['llo', 'o']))
+    given = one.matchView('Hello World', 2)
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(), QRegularExpression.MatchType.NormalMatch)
+    self.assertAnswer(given.hasMatch(), True)
+    self.assertAnswer(given.lastCapturedIndex(), 1)
+    self.assertAnswer(given.capturedTexts(), QStringList(['llo', 'o']))
+    given = one.matchView(
+        'Hello World',
+        2,
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertIs(type(given), QRegularExpressionMatch)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(),
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertAnswer(given.hasMatch(), True)
+    self.assertAnswer(given.lastCapturedIndex(), 1)
+    self.assertAnswer(given.capturedTexts(), QStringList(['llo', 'o']))
+
+  def test_global_match(self) -> None:
+    """What 'globalMatch' answers."""
+    one, other = self.one, self.other
+    #  QRegularExpressionMatchIterator QRegularExpression::globalMatch(const
+    #      QString &subject, qsizetype offset, MatchType matchType,
+    #      MatchOptions matchOptions) const
+    given = one.globalMatch(
+        'Hello World',
+        2,
+        QRegularExpression.MatchType.PartialPreferCompleteMatch,
+        QRegularExpression.MatchOptions.AnchorAtOffsetMatchOption)
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(given.hasNext(), True)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(),
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertAnswer(
+        given.matchOptions(),
+        QRegularExpression.MatchOptions.AnchorAtOffsetMatchOption)
+    given = other.globalMatch(
+        'abcdefgh',
+        3,
+        QRegularExpression.MatchType.NoMatch,
+        QRegularExpression.MatchOptions.DontCheckSubjectStringMatchOption)
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('[a-e]+', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchOptions(),
+        QRegularExpression.MatchOptions.DontCheckSubjectStringMatchOption)
+    given = one.globalMatch('Hello World')
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(given.hasNext(), True)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(), QRegularExpression.MatchType.NormalMatch)
+    given = one.globalMatch('Hello World', 2)
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(given.hasNext(), True)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(), QRegularExpression.MatchType.NormalMatch)
+    given = one.globalMatch(
+        'Hello World',
+        2,
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(given.hasNext(), True)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(),
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+
+  def test_global_match_view(self) -> None:
+    """What 'globalMatchView' answers."""
+    one, other = self.one, self.other
+    #  QRegularExpressionMatchIterator
+    #      QRegularExpression::globalMatchView(QStringView subjectView,
+    #      qsizetype offset, MatchType matchType, MatchOptions matchOptions)
+    #      const
+    given = one.globalMatchView(
+        'Hello World',
+        2,
+        QRegularExpression.MatchType.PartialPreferCompleteMatch,
+        QRegularExpression.MatchOptions.AnchorAtOffsetMatchOption)
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(given.hasNext(), True)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(),
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertAnswer(
+        given.matchOptions(),
+        QRegularExpression.MatchOptions.AnchorAtOffsetMatchOption)
+    given = other.globalMatchView(
+        'abcdefgh',
+        3,
+        QRegularExpression.MatchType.NoMatch,
+        QRegularExpression.MatchOptions.DontCheckSubjectStringMatchOption)
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('[a-e]+', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchOptions(),
+        QRegularExpression.MatchOptions.DontCheckSubjectStringMatchOption)
+    given = one.globalMatchView('Hello World')
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(given.hasNext(), True)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(), QRegularExpression.MatchType.NormalMatch)
+    given = one.globalMatchView('Hello World', 2)
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(given.hasNext(), True)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(), QRegularExpression.MatchType.NormalMatch)
+    given = one.globalMatchView(
+        'Hello World',
+        2,
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+    self.assertIs(type(given), QRegularExpressionMatchIterator)
+    self.assertAnswer(given.hasNext(), True)
+    self.assertAnswer(
+        given.regularExpression(),
+        QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(
+        given.matchType(),
+        QRegularExpression.MatchType.PartialPreferCompleteMatch)
+
   def test_set_pattern_options(self) -> None:
     """What 'setPatternOptions' answers."""
     one, other = self.one, self.other
@@ -237,21 +508,21 @@ class TestQRegularExpression(CharonTest):
     """What 'swap' answers."""
     one, other = self.one, self.other
     #  void QRegularExpression::swap(QRegularExpression &other)
-    other = QRegularExpression('l+(o)')
-    one.swap(other)
+    given = QRegularExpression('l+(o)')
+    one.swap(given)
     self.assertAnswer(
         one,
         QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
     self.assertAnswer(
-        other,
+        given,
         QRegularExpression('l+(o)', QRegularExpression.PatternOption(0)))
-    other = QRegularExpression('[a-e]+')
-    other.swap(other)
+    given = QRegularExpression('[a-e]+')
+    other.swap(given)
     self.assertAnswer(
         other,
         QRegularExpression('[a-e]+', QRegularExpression.PatternOption(0)))
     self.assertAnswer(
-        other,
+        given,
         QRegularExpression('[a-e]+', QRegularExpression.PatternOption(0)))
 
   def test_optimize(self) -> None:
