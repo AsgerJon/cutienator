@@ -115,7 +115,7 @@ Untested:
 
 | #  | What                                                         | Count | Needs |
 |----|--------------------------------------------------------------|------:|-------|
-| P8 | Functions and constructors of Qt that no test calls; 8,228 more are called by the test of every class alone, which checks that they come back and not what they answer | 38,091 of 55,282 | tests of everything: every line and branch of the core (cute, occult, native, trial) is reached since 2026-12-25; the class files are next |
+| P8 | Functions and constructors of Qt that no test calls; 1,423 more are called by the test of every class alone, which checks that they come back and not what they answer. Of both, 15,359 are QtOpenGL's, 2,715 are C++ forms no class file uses, 11,368 are the rest | 28,019 of 55,282 | tests of everything: every line and branch of the core (cute, occult, native, trial) is reached since 2026-12-25; the class files are next |
 | P9 | The C++ check of the test of every class ran on Linux alone; nothing compiled on macOS or run on Windows since 2026-12-14 | - | the four horsemen |
 
 Deferred by him, or by me under his rule for outside systems:
@@ -570,16 +570,18 @@ calls). Neither has a name from him yet.
   'CuteMixin._cuteOfLent'). 'QueuedConnection' is refused there with
   ValueError: Qt warned and never called the function. Connecting an ordinary
   signal takes a twentieth longer, sending one the same.
-- P8. What no test reaches. Measured 2026-12-25 on gcheap, each test program
-  noting every ritual it calls, with a screen and without one. Of the 55,282
-  functions and constructors of Qt that cutienator has, tests written by hand
-  call 7,171; the test of every class alone calls 8,228 more, and checks only
-  that they come back; no test calls 38,091, and 1,792 are not on gcheap
-  (QtOpcUa, QtMqtt, QtCoap, ActiveX). QtOpenGL has 15,533 of them, some 1,600
-  functions once for each version of OpenGL. Of the 16,883 functions Qt calls
-  in a class of a program, one for each Cute++ class, tests meet 425.
-  His word of 2026-12-25: "get ready to create tests for *everything*". The
-  number before, 25,348 of 2026-12-12, went by class and not by call.
+- P8. What no test reaches. Measured 2026-12-25, 22:29, on gcheap, each test
+  program noting every ritual it calls, with a screen and without one. Of the
+  55,282 functions and constructors of Qt that cutienator has, tests that
+  check the answer call 24,048 (7,171 on the morning of that day, before
+  Charon); the test of every class alone calls 1,423 more; no test calls
+  28,019, and 1,792 are not on gcheap (QtOpcUa, QtMqtt, QtCoap, ActiveX).
+  Of the 29,442 no answer is checked of, 15,359 are QtOpenGL's, some 1,600
+  functions once for each version of OpenGL; 2,715 are forms of C++ no class
+  file uses, as what moves a value or assigns it; 11,368 are the rest, in
+  1,500 ritual files. Of the 16,883 functions Qt calls in a class of a
+  program, one for each Cute++ class, tests meet 430.
+  His word of 2026-12-25: "get ready to create tests for *everything*".
 - P9. The C++ check ran on Linux alone. On macOS and Windows the list
   of calls Qt ends itself may differ; the four horsemen do not run it.
 

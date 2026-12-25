@@ -205,7 +205,8 @@ class TestGaps20261212Core1(BaseTest):
     self.assertNotIn('__virtual_left_out__', vars(QCoreApplication))
     self.assertIn('compressEvent', QCoreApplication.__virtual_functions__)
     for cls in (QCoreApplication, QGuiApplication, QApplication):
-      self.assertIn('%d%s13compressEvent' % (len(cls.__name__), cls.__name__),
+      name = cls.__name__
+      self.assertIn('%d%s13compressEvent' % (len(name), name),
                     vars(cls)['__compress_ritual__'])
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,10 +493,13 @@ class TestGaps20261212Core1(BaseTest):
   def test_range_model_impl_made_by_python_refuses(self) -> None:
     """Each of the 31 functions is refused on a QRangeModelImplBase
     Python made, which no QRangeModelImpl filled in, before C++."""
-    from cutienator.QtCore import QRangeModelImplBase
+    from cutienator.QtCore import QRangeModel, QRangeModelImplBase
     calls = self._filledInCalls()
     self.assertEqual(len(calls), 31)
-    bare = QRangeModelImplBase(None)
+    with self.assertRaises(TypeError):
+      #  Qt reads the model it is handed without a look.
+      QRangeModelImplBase(None)
+    bare = QRangeModelImplBase(QRangeModel([1, 2, 3]))
     for name, call in calls.items():
       with self.assertRaises(TypeError, msg=name):
         call(bare)
