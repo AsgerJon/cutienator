@@ -169,6 +169,7 @@ class TestQGraphicsDropShadowEffect(CharonTest):
     made = QGraphicsDropShadowEffect(parent)
     parent2 = QObject()
     made = QGraphicsDropShadowEffect(parent2)
+    made = QGraphicsDropShadowEffect()
 
   def test_offset_changed(self) -> None:
     """What 'offsetChanged' answers."""

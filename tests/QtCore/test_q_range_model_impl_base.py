@@ -56,12 +56,14 @@ class TestQRangeModelImplBase(CharonTest):
         False)
     self.assertAnswer(
         QRangeModelImplBase.matchValue(
-            'x=1; y=2', QVariant(2.5), Qt.MatchFlags.MatchContains),
+            'x=1; y=2', QVariant(2.5), Qt.MatchFlags.MatchFixedString),
         False)
     self.assertAnswer(
         QRangeModelImplBase.matchValue(
-            'Hello World', QVariant(5), Qt.MatchFlags.MatchRecursive),
-        False)
+            'Hello World',
+            QVariant(5),
+            Qt.MatchFlags.MatchRegularExpression),
+        True)
     #  bool QRangeModelImplBase::matchValue(const QVariant &itemData, const
     #      QVariant &value, Qt::MatchFlags flags)
     self.assertAnswer(
@@ -74,9 +76,11 @@ class TestQRangeModelImplBase(CharonTest):
         False)
     self.assertAnswer(
         QRangeModelImplBase.matchValue(
-            QVariant(2.5), QVariant(5), Qt.MatchFlags.MatchContains),
-        True)
+            QVariant(2.5), QVariant(5), Qt.MatchFlags.MatchFixedString),
+        False)
     self.assertAnswer(
         QRangeModelImplBase.matchValue(
-            QVariant(5), QVariant('12'), Qt.MatchFlags.MatchRecursive),
-        False)
+            QVariant(5),
+            QVariant('12'),
+            Qt.MatchFlags.MatchRegularExpression),
+        True)

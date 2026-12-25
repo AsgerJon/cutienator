@@ -103,9 +103,9 @@ class TestQDockWidget(CharonTest):
     self.assertAnswer(
         other.isAreaAllowed(Qt.DockWidgetArea.DockWidgetArea_Mask), True)
     self.assertAnswer(
-        one.isAreaAllowed(Qt.DockWidgetArea.LeftDockWidgetArea), True)
+        one.isAreaAllowed(Qt.DockWidgetArea.TopDockWidgetArea), True)
     self.assertAnswer(
-        other.isAreaAllowed(Qt.DockWidgetArea.DockWidgetArea_Mask), True)
+        other.isAreaAllowed(Qt.DockWidgetArea.RightDockWidgetArea), True)
 
   def test_toggle_view_action(self) -> None:
     """What 'toggleViewAction' answers."""
@@ -226,6 +226,7 @@ class TestQDockWidget(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    made = QDockWidget()
     parent6 = QWidget()
     made = QDockWidget(parent6)
     self.assertAnswer(made.isFloating(), False)

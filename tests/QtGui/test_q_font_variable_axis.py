@@ -90,6 +90,8 @@ class TestQFontVariableAxis(CharonTest):
   def test_made(self) -> None:
     """What a new QFontVariableAxis answers."""
     one, other = self.one, self.other
+    #  QFontVariableAxis::QFontVariableAxis()
+    made = QFontVariableAxis()
     #  QFontVariableAxis::QFontVariableAxis(const QFontVariableAxis &axis)
     made = QFontVariableAxis(other)
     made = QFontVariableAxis(one)

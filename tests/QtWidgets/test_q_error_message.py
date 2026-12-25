@@ -71,6 +71,7 @@ class TestQErrorMessage(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    made = QErrorMessage()
 
   def test_show_message(self) -> None:
     """What 'showMessage' answers."""

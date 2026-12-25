@@ -1326,6 +1326,20 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P317. Found by Charon and mended 2026-12-25, by hand: a QRegExp whose
+  pattern, case or syntax was changed after a match ended the program at
+  'matchedLength()' and 'pos()'; and a copy, 'QRegExp(other)', read the places
+  of the match in the memory of the other one, also after that was gone. A
+  copy keeps the places in Python, and Qt is made to forget the address
+  ('QRegExp._settle').
+- P316. Found by Charon and mended 2026-12-25, by hand: a signal that a class
+  declares although one it is built on has it, as QScatterSeries does
+  'colorChanged' and 'markerSizeChanged' of QXYSeries: 'connect' took the one
+  of QXYSeries and 'emit' that of QScatterSeries, so a function never heard
+  of it, nor of 'setColor'. The one declared last counts, as in C++
+  ('Signal._findMethods'). Of 898 classes looked at four have such signals,
+  five in all (tmp/keep/charon/again.py): QCategory3DAxis, QLogValueAxis and
+  QValueAxis of QtGraphs too.
 - P315. Found by Charon and mended 2026-12-25, by hand:
   'QRegularExpression.matchView' and 'globalMatchView' gave a match that read
   the text after Python had let go of it: 'captured' gave whatever lay there.

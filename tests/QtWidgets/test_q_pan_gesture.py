@@ -106,3 +106,4 @@ class TestQPanGesture(CharonTest):
     made = QPanGesture(parent)
     parent2 = QObject()
     made = QPanGesture(parent2)
+    made = QPanGesture()

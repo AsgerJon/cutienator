@@ -165,6 +165,15 @@ class TestQRegularExpressionMatch(CharonTest):
   def test_made(self) -> None:
     """What a new QRegularExpressionMatch answers."""
     one, other = self.one, self.other
+    #  QRegularExpressionMatch::QRegularExpressionMatch()
+    made = QRegularExpressionMatch()
+    self.assertAnswer(
+        made.regularExpression(),
+        QRegularExpression('', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(made.matchType(), QRegularExpression.MatchType.NoMatch)
+    self.assertAnswer(made.hasMatch(), False)
+    self.assertAnswer(made.lastCapturedIndex(), -1)
+    self.assertAnswer(made.capturedTexts(), QStringList([]))
     #  QRegularExpressionMatch::QRegularExpressionMatch(const
     #      QRegularExpressionMatch &match)
     made = QRegularExpressionMatch(other)

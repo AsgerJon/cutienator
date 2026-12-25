@@ -801,6 +801,7 @@ class TestQTextEdit(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QTextEdit()
     #  QTextEdit::QTextEdit(const QString &text, QWidget *parent)
     parent3 = QWidget()
     made = QTextEdit('Hello World', parent3)

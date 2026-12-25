@@ -64,6 +64,7 @@ class TestQPauseAnimation(CharonTest):
     made = QPauseAnimation(parent)
     parent2 = QObject()
     made = QPauseAnimation(parent2)
+    made = QPauseAnimation()
     #  QPauseAnimation::QPauseAnimation(int msecs, QObject *parent)
     parent3 = QObject()
     made = QPauseAnimation(2, parent3)

@@ -311,6 +311,8 @@ class TestQTextCursor(CharonTest):
   def test_made(self) -> None:
     """What a new QTextCursor answers."""
     one, other = self.one, self.other
+    #  QTextCursor::QTextCursor()
+    made = QTextCursor()
     #  QTextCursor::QTextCursor(QTextDocument *document)
     document3 = QTextDocument()
     made = QTextCursor(document3)
@@ -365,13 +367,13 @@ class TestQTextCursor(CharonTest):
         False)
     self.assertAnswer(
         one.movePosition(
-            QTextCursor.MoveOperation.Start,
+            QTextCursor.MoveOperation.EndOfLine,
             QTextCursor.MoveMode.KeepAnchor,
             5),
         False)
     self.assertAnswer(
         other.movePosition(
-            QTextCursor.MoveOperation.PreviousRow,
+            QTextCursor.MoveOperation.Left,
             QTextCursor.MoveMode.KeepAnchor,
             7),
         False)

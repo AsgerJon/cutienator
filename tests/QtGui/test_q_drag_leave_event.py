@@ -29,3 +29,8 @@ class TestQDragLeaveEvent(CharonTest):
     #  QDragLeaveEvent *QDragLeaveEvent::clone() const
     self.assertIsNotNone(one.clone())
     self.assertIsNotNone(other.clone())
+
+  def test_made(self) -> None:
+    """What a new QDragLeaveEvent answers."""
+    #  QDragLeaveEvent::QDragLeaveEvent()
+    made = QDragLeaveEvent()

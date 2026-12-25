@@ -304,6 +304,7 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(given.blockNumber(), 0)
     self.assertAnswer(given.firstLineNumber(), 0)
     self.assertAnswer(given.lineCount(), 1)
+    self.assertAnswer(given.fragmentIndex(), 1)
     given = other.begin()
     self.assertIs(type(given), QTextBlock)
     self.assertAnswer(given.isValid(), True)
@@ -314,6 +315,7 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(given.blockNumber(), 0)
     self.assertAnswer(given.firstLineNumber(), 0)
     self.assertAnswer(given.lineCount(), 1)
+    self.assertAnswer(given.fragmentIndex(), 1)
 
   def test_end(self) -> None:
     """What 'end' answers."""
@@ -338,6 +340,7 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(given.blockNumber(), 0)
     self.assertAnswer(given.firstLineNumber(), 0)
     self.assertAnswer(given.lineCount(), 1)
+    self.assertAnswer(given.fragmentIndex(), 1)
     given = other.firstBlock()
     self.assertIs(type(given), QTextBlock)
     self.assertAnswer(given.isValid(), True)
@@ -348,6 +351,7 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(given.blockNumber(), 0)
     self.assertAnswer(given.firstLineNumber(), 0)
     self.assertAnswer(given.lineCount(), 1)
+    self.assertAnswer(given.fragmentIndex(), 1)
 
   def test_last_block(self) -> None:
     """What 'lastBlock' answers."""
@@ -363,6 +367,7 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(given.blockNumber(), 0)
     self.assertAnswer(given.firstLineNumber(), 0)
     self.assertAnswer(given.lineCount(), 1)
+    self.assertAnswer(given.fragmentIndex(), 1)
     given = other.lastBlock()
     self.assertIs(type(given), QTextBlock)
     self.assertAnswer(given.isValid(), True)
@@ -373,6 +378,7 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(given.blockNumber(), 0)
     self.assertAnswer(given.firstLineNumber(), 0)
     self.assertAnswer(given.lineCount(), 1)
+    self.assertAnswer(given.fragmentIndex(), 1)
 
   def test_page_size(self) -> None:
     """What 'pageSize' answers."""
@@ -894,6 +900,7 @@ class TestQTextDocument(CharonTest):
     made = QTextDocument(parent)
     parent2 = QObject()
     made = QTextDocument(parent2)
+    made = QTextDocument()
     #  QTextDocument::QTextDocument(const QString &text, QObject *parent)
     parent3 = QObject()
     made = QTextDocument('Hello World', parent3)

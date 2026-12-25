@@ -235,6 +235,7 @@ class TestQAbstractScrollArea(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QAbstractScrollArea()
 
   def test_add_scroll_bar_widget(self) -> None:
     """What 'addScrollBarWidget' answers."""

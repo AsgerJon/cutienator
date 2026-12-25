@@ -125,3 +125,8 @@ class TestQPainterPathStroker(CharonTest):
     #  void QPainterPathStroker::setDashPattern(Qt::PenStyle a0)
     one.setDashPattern(Qt.PenStyle.SolidLine)
     other.setDashPattern(Qt.PenStyle.MPenStyle)
+
+  def test_made(self) -> None:
+    """What a new QPainterPathStroker answers."""
+    #  QPainterPathStroker::QPainterPathStroker()
+    made = QPainterPathStroker()

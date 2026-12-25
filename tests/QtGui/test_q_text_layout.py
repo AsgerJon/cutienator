@@ -254,6 +254,8 @@ class TestQTextLayout(CharonTest):
 
   def test_made(self) -> None:
     """What a new QTextLayout answers."""
+    #  QTextLayout::QTextLayout()
+    made = QTextLayout()
     #  QTextLayout::QTextLayout(const QString &text)
     made = QTextLayout('Hello World')
     self.assertAnswer(made.text(), 'Hello World')

@@ -107,6 +107,8 @@ class TestQXmlStreamWriter(CharonTest):
 
   def test_made(self) -> None:
     """What a new QXmlStreamWriter answers."""
+    #  QXmlStreamWriter::QXmlStreamWriter()
+    made = QXmlStreamWriter()
     #  QXmlStreamWriter::QXmlStreamWriter(QIODevice *device)
     device3 = QBuffer()
     made = QXmlStreamWriter(device3)

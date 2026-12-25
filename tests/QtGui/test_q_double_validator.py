@@ -130,6 +130,7 @@ class TestQDoubleValidator(CharonTest):
     made = QDoubleValidator(parent)
     parent2 = QObject()
     made = QDoubleValidator(parent2)
+    made = QDoubleValidator()
     #  QDoubleValidator::QDoubleValidator(double bottom, double top, int
     #      decimals, QObject *parent)
     parent3 = QObject()

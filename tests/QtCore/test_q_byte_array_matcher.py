@@ -49,6 +49,8 @@ class TestQByteArrayMatcher(CharonTest):
   def test_made(self) -> None:
     """What a new QByteArrayMatcher answers."""
     one, other = self.one, self.other
+    #  QByteArrayMatcher::QByteArrayMatcher()
+    made = QByteArrayMatcher()
     #  QByteArrayMatcher::QByteArrayMatcher(const QByteArray &pattern)
     made = QByteArrayMatcher(QByteArray(b'Hello World'))
     self.assertAnswer(made.pattern(), QByteArray(b'Hello World'))

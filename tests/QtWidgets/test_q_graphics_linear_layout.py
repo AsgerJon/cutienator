@@ -172,6 +172,7 @@ class TestQGraphicsLinearLayout(CharonTest):
     self.assertAnswer(made.preferredWidth(), 18.0)
     self.assertAnswer(made.preferredHeight(), 18.0)
     self.assertAnswer(made.contentsRect(), QRectF(9.0, 9.0, -18.0, -18.0))
+    made = QGraphicsLinearLayout()
     #  QGraphicsLinearLayout::QGraphicsLinearLayout(Qt::Orientation
     #      orientation, QGraphicsLayoutItem *parent)
     parent3 = QGraphicsWidget()

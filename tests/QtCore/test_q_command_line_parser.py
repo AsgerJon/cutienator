@@ -144,8 +144,17 @@ class TestQCommandLineParser(CharonTest):
     #      &description)
     one.setApplicationDescription('Hello World')
     self.assertAnswer(one.applicationDescription(), 'Hello World')
+    self.assertAnswer(
+        one.helpText(), 'Usage: <executable_name>\nHello World\n\n')
     other.setApplicationDescription('abcdefgh')
     self.assertAnswer(other.applicationDescription(), 'abcdefgh')
+    self.assertAnswer(
+        other.helpText(), 'Usage: <executable_name>\nabcdefgh\n\n')
+
+  def test_made(self) -> None:
+    """What a new QCommandLineParser answers."""
+    #  QCommandLineParser::QCommandLineParser()
+    made = QCommandLineParser()
 
   def test_add_option(self) -> None:
     """What 'addOption' answers."""
@@ -154,7 +163,14 @@ class TestQCommandLineParser(CharonTest):
     #      &commandLineOption)
     self.assertAnswer(
         one.addOption(QCommandLineOption('a', 'one of them')), True)
+    self.assertAnswer(
+        one.helpText(),
+        'Usage: <executable_name> [options]\n\nOptions:\n  -a  one of them'
+        '\n')
     self.assertAnswer(other.addOption(QCommandLineOption('b')), True)
+    self.assertAnswer(
+        other.helpText(),
+        'Usage: <executable_name> [options]\n\nOptions:\n  -b\n')
     self.assertAnswer(
         one.addOption(QCommandLineOption('a', 'one of them')), False)
     self.assertAnswer(other.addOption(QCommandLineOption('b')), False)
@@ -164,14 +180,32 @@ class TestQCommandLineParser(CharonTest):
     one, other = self.one, self.other
     #  QCommandLineOption QCommandLineParser::addVersionOption()
     one.addVersionOption()
+    self.assertAnswer(
+        one.helpText(),
+        'Usage: <executable_name> [options]\n\nOptions:\n  -v, --version  D'
+        'isplays version information.\n')
     other.addVersionOption()
+    self.assertAnswer(
+        other.helpText(),
+        'Usage: <executable_name> [options]\n\nOptions:\n  -v, --version  D'
+        'isplays version information.\n')
 
   def test_add_help_option(self) -> None:
     """What 'addHelpOption' answers."""
     one, other = self.one, self.other
     #  QCommandLineOption QCommandLineParser::addHelpOption()
     one.addHelpOption()
+    self.assertAnswer(
+        one.helpText(),
+        'Usage: <executable_name> [options]\n\nOptions:\n  -h, --help  Disp'
+        'lays help on commandline options.\n  --help-all  Displays help, in'
+        'cluding generic Qt options.\n')
     other.addHelpOption()
+    self.assertAnswer(
+        other.helpText(),
+        'Usage: <executable_name> [options]\n\nOptions:\n  -h, --help  Disp'
+        'lays help on commandline options.\n  --help-all  Displays help, in'
+        'cluding generic Qt options.\n')
 
   def test_add_positional_argument(self) -> None:
     """What 'addPositionalArgument' answers."""
@@ -179,8 +213,20 @@ class TestQCommandLineParser(CharonTest):
     #  void QCommandLineParser::addPositionalArgument(const QString &name,
     #      const QString &description, const QString &syntax)
     one.addPositionalArgument('Hello World', 'abcdefgh', 'x=1; y=2')
+    self.assertAnswer(
+        one.helpText(),
+        'Usage: <executable_name> x=1; y=2\n\nArguments:\n  Hello World  ab'
+        'cdefgh\n')
     other.addPositionalArgument('abcdefgh', 'x=1; y=2', 'Hello World')
+    self.assertAnswer(
+        other.helpText(),
+        'Usage: <executable_name> Hello World\n\nArguments:\n  abcdefgh  x='
+        '1; y=2\n')
     one.addPositionalArgument('Hello World', 'abcdefgh')
+    self.assertAnswer(
+        one.helpText(),
+        'Usage: <executable_name> x=1; y=2 Hello World\n\nArguments:\n  Hel'
+        'lo World  abcdefgh\n  Hello World  abcdefgh\n')
 
   def test_clear_positional_arguments(self) -> None:
     """What 'clearPositionalArguments' answers."""

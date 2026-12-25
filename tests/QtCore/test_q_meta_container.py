@@ -80,6 +80,8 @@ class TestQMetaContainer(CharonTest):
   def test_made(self) -> None:
     """What a new QMetaContainer answers."""
     one, other = self.one, self.other
+    #  QMetaContainer::QMetaContainer()
+    made = QMetaContainer()
     #  QMetaContainer::QMetaContainer(const QMetaContainer &other)
     made = QMetaContainer(other)
     made = QMetaContainer(one)

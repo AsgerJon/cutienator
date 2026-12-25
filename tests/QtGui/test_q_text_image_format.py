@@ -166,6 +166,8 @@ class TestQTextImageFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QTextImageFormat answers."""
     one, other = self.one, self.other
+    #  QTextImageFormat::QTextImageFormat()
+    made = QTextImageFormat()
     #  QTextImageFormat::QTextImageFormat(const QTextImageFormat &other)
     made = QTextImageFormat(other)
     made = QTextImageFormat(one)

@@ -55,3 +55,8 @@ class TestQGraphicsSceneMoveEvent(CharonTest):
     self.assertAnswer(one.newPos(), QPointF(1.5, -2.0))
     other.setNewPos(QPointF(-0.75, 3.25))
     self.assertAnswer(other.newPos(), QPointF(-0.75, 3.25))
+
+  def test_made(self) -> None:
+    """What a new QGraphicsSceneMoveEvent answers."""
+    #  QGraphicsSceneMoveEvent::QGraphicsSceneMoveEvent()
+    made = QGraphicsSceneMoveEvent()

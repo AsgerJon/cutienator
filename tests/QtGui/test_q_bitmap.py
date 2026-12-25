@@ -153,6 +153,8 @@ class TestQBitmap(CharonTest):
   def test_made(self) -> None:
     """What a new QBitmap answers."""
     one, other = self.one, self.other
+    #  QBitmap::QBitmap()
+    made = QBitmap()
     #  QBitmap::QBitmap(const QBitmap &other)
     made = QBitmap(other)
     self.assertAnswer(made.isDetached(), False)

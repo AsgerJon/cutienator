@@ -47,6 +47,8 @@ class TestQBluetoothPermission(CharonTest):
   def test_made(self) -> None:
     """What a new QBluetoothPermission answers."""
     one, other = self.one, self.other
+    #  QBluetoothPermission::QBluetoothPermission()
+    made = QBluetoothPermission()
     #  QBluetoothPermission::QBluetoothPermission(const QBluetoothPermission
     #      &other)
     made = QBluetoothPermission(other)

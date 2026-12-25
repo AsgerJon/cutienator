@@ -500,6 +500,7 @@ class TestQTreeView(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QTreeView()
 
   def test_reset_indentation(self) -> None:
     """What 'resetIndentation' answers."""

@@ -49,6 +49,8 @@ class TestQColorTransform(CharonTest):
   def test_made(self) -> None:
     """What a new QColorTransform answers."""
     one, other = self.one, self.other
+    #  QColorTransform::QColorTransform()
+    made = QColorTransform()
     #  QColorTransform::QColorTransform(const QColorTransform
     #      &colorTransform)
     made = QColorTransform(other)

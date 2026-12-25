@@ -417,6 +417,7 @@ class TestQListView(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QListView()
 
   def test_clear_property_flags(self) -> None:
     """What 'clearPropertyFlags' answers."""

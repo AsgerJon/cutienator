@@ -227,6 +227,11 @@ class TestQTextBlock(CharonTest):
     one.setLineCount(2)
     other.setLineCount(3)
 
+  def test_made(self) -> None:
+    """What a new QTextBlock answers."""
+    #  QTextBlock::QTextBlock()
+    made = QTextBlock()
+
   def test_clear_layout(self) -> None:
     """What 'clearLayout' answers."""
     one, other = self.one, self.other

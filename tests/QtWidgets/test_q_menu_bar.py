@@ -206,6 +206,7 @@ class TestQMenuBar(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QMenuBar()
 
   def test_add_menu(self) -> None:
     """What 'addMenu' answers."""

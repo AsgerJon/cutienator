@@ -68,6 +68,8 @@ class TestQTableWidgetSelectionRange(CharonTest):
   def test_made(self) -> None:
     """What a new QTableWidgetSelectionRange answers."""
     one, other = self.one, self.other
+    #  QTableWidgetSelectionRange::QTableWidgetSelectionRange()
+    made = QTableWidgetSelectionRange()
     #  QTableWidgetSelectionRange::QTableWidgetSelectionRange(int top, int
     #      left, int bottom, int right)
     made = QTableWidgetSelectionRange(2, 3, 5, 7)

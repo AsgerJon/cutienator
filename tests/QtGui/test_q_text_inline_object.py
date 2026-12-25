@@ -33,6 +33,8 @@ class TestQTextInlineObject(CharonTest):
   def test_made(self) -> None:
     """What a new QTextInlineObject answers."""
     one, other = self.one, self.other
+    #  QTextInlineObject::QTextInlineObject()
+    made = QTextInlineObject()
     #  QTextInlineObject::QTextInlineObject(const QTextInlineObject &other)
     made = QTextInlineObject(other)
     made = QTextInlineObject(one)

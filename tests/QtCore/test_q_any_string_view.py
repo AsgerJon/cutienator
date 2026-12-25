@@ -227,6 +227,16 @@ class TestQAnyStringView(CharonTest):
 
   def test_made(self) -> None:
     """What a new QAnyStringView answers."""
+    #  QAnyStringView::QAnyStringView()
+    made = QAnyStringView()
+    self.assertAnswer(made.toString(), '')
+    self.assertAnswer(made.size(), 0)
+    self.assertAnswer(made.empty(), True)
+    self.assertAnswer(made.size_bytes(), 0)
+    self.assertAnswer(made.max_size(), 9223372036854775806)
+    self.assertAnswer(made.isNull(), True)
+    self.assertAnswer(made.isEmpty(), True)
+    self.assertAnswer(made.length(), 0)
     #  QAnyStringView::QAnyStringView(QLatin1StringView str)
     made = QAnyStringView(QLatin1String('Hello World'))
     self.assertAnswer(made.size_bytes(), 11)

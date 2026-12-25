@@ -62,6 +62,8 @@ class TestQLocationPermission(CharonTest):
   def test_made(self) -> None:
     """What a new QLocationPermission answers."""
     one, other = self.one, self.other
+    #  QLocationPermission::QLocationPermission()
+    made = QLocationPermission()
     #  QLocationPermission::QLocationPermission(const QLocationPermission
     #      &other)
     made = QLocationPermission(other)

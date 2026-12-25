@@ -48,8 +48,9 @@ class TestQKeyEvent(CharonTest):
         one.matches(QKeySequence.StandardKey.HelpContents), False)
     self.assertAnswer(other.matches(QKeySequence.StandardKey.Cancel), False)
     self.assertAnswer(
-        one.matches(QKeySequence.StandardKey.HelpContents), False)
-    self.assertAnswer(other.matches(QKeySequence.StandardKey.Cancel), False)
+        one.matches(QKeySequence.StandardKey.MoveToNextPage), False)
+    self.assertAnswer(
+        other.matches(QKeySequence.StandardKey.FindPrevious), False)
 
   def test_modifiers(self) -> None:
     """What 'modifiers' answers."""

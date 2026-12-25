@@ -235,6 +235,7 @@ class TestQMenu(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    made = QMenu()
     #  QMenu::QMenu(const QString &title, QWidget *parent)
     parent3 = QWidget()
     made = QMenu('Hello World', parent3)

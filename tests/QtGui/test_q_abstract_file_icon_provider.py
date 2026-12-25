@@ -44,3 +44,8 @@ class TestQAbstractFileIconProvider(CharonTest):
     self.assertAnswer(
         other.options(),
         QAbstractFileIconProvider.Options.DontUseCustomDirectoryIcons)
+
+  def test_made(self) -> None:
+    """What a new QAbstractFileIconProvider answers."""
+    #  QAbstractFileIconProvider::QAbstractFileIconProvider()
+    made = QAbstractFileIconProvider()

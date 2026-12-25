@@ -145,6 +145,7 @@ class TestQVariantAnimation(CharonTest):
     made = QVariantAnimation(parent)
     parent2 = QObject()
     made = QVariantAnimation(parent2)
+    made = QVariantAnimation()
 
   def test_value_changed(self) -> None:
     """What 'valueChanged' answers."""

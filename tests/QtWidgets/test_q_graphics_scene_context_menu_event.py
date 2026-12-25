@@ -115,3 +115,4 @@ class TestQGraphicsSceneContextMenuEvent(CharonTest):
     self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneContextMenuEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+    made = QGraphicsSceneContextMenuEvent()

@@ -138,6 +138,7 @@ class TestKeptViews(BaseTest):
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=dict(
             os.environ, PYTHONPATH=os.pathsep.join(sys.path),
             PYTHONMALLOC='malloc', MALLOC_PERTURB_='165',
+            GLIBC_TUNABLES='glibc.malloc.tcache_count=0',
             PYTHONIOENCODING='utf-8'))
     self.assertEqual(
         done.stdout.decode('utf-8').split(),

@@ -127,6 +127,11 @@ class TestQTextOption(CharonTest):
   def test_made(self) -> None:
     """What a new QTextOption answers."""
     one, other = self.one, self.other
+    #  QTextOption::QTextOption()
+    made = QTextOption()
+    self.assertAnswer(made.alignment(), Qt.Alignment.AlignLeft)
+    self.assertAnswer(
+        made.textDirection(), Qt.LayoutDirection.LayoutDirectionAuto)
     #  QTextOption::QTextOption(Qt::Alignment alignment)
     made = QTextOption(Qt.Alignment.AlignLeft)
     self.assertAnswer(made.alignment(), Qt.Alignment.AlignLeft)

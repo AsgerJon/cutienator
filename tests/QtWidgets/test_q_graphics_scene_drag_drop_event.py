@@ -178,6 +178,7 @@ class TestQGraphicsSceneDragDropEvent(CharonTest):
     self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneDragDropEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+    made = QGraphicsSceneDragDropEvent()
 
   def test_accept_proposed_action(self) -> None:
     """What 'acceptProposedAction' answers."""

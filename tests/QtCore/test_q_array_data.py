@@ -41,6 +41,11 @@ class TestQArrayData(CharonTest):
     self.assertAnswer(one.detachCapacity(2), 2)
     self.assertAnswer(other.detachCapacity(3), 3)
 
+  def test_made(self) -> None:
+    """What a new QArrayData answers."""
+    #  QArrayData::QArrayData()
+    made = QArrayData()
+
   def test_allocated_capacity(self) -> None:
     """What 'allocatedCapacity' answers."""
     one, other = self.one, self.other

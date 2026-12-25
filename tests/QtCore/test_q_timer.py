@@ -116,6 +116,7 @@ class TestQTimer(CharonTest):
     made = QTimer(parent)
     parent2 = QObject()
     made = QTimer(parent2)
+    made = QTimer()
 
   def test_start(self) -> None:
     """What 'start' answers."""

@@ -47,6 +47,11 @@ class TestQObjectCleanupHandler(CharonTest):
     self.assertAnswer(one.isEmpty(), True)
     self.assertAnswer(other.isEmpty(), True)
 
+  def test_made(self) -> None:
+    """What a new QObjectCleanupHandler answers."""
+    #  QObjectCleanupHandler::QObjectCleanupHandler()
+    made = QObjectCleanupHandler()
+
   def test_add(self) -> None:
     """What 'add' answers."""
     one, other = self.one, self.other

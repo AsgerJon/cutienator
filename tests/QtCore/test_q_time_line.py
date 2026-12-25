@@ -236,6 +236,7 @@ class TestQTimeLine(CharonTest):
     parent2 = QObject()
     made = QTimeLine(3, parent2)
     self.assertAnswer(made.duration(), 3)
+    made = QTimeLine()
     made = QTimeLine(2)
     self.assertAnswer(made.duration(), 2)
 

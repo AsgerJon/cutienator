@@ -269,6 +269,7 @@ class TestQEventPoint(CharonTest):
     one, other = self.one, self.other
     #  void QEventPoint::setAccepted(bool accepted)
     one.setAccepted(True)
+    self.assertAnswer(one.isAccepted(), True)
     other.setAccepted(False)
     one.setAccepted()
 
@@ -282,6 +283,7 @@ class TestQEventPoint(CharonTest):
     device2 = QPointingDevice()
     made = QEventPoint(3, device2)
     self.assertAnswer(made.id(), 3)
+    made = QEventPoint()
     made = QEventPoint(2)
     self.assertAnswer(made.id(), 2)
     #  QEventPoint::QEventPoint(int pointId, State state, const QPointF

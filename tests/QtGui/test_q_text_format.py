@@ -515,10 +515,15 @@ class TestQTextFormat(CharonTest):
     one.setForeground(QBrush(QColor(12, 34, 56)))
     self.assertAnswer(one.isEmpty(), False)
     self.assertAnswer(one.propertyCount(), 1)
+    self.assertAnswer(
+        one.foreground(), QBrush(QColor(12, 34, 56, 255), Qt.BrushStyle(1)))
     other.setForeground(
         QBrush(QColor(200, 100, 50), Qt.BrushStyle.Dense4Pattern))
     self.assertAnswer(other.isEmpty(), False)
     self.assertAnswer(other.propertyCount(), 1)
+    self.assertAnswer(
+        other.foreground(),
+        QBrush(QColor(200, 100, 50, 255), Qt.BrushStyle(5)))
 
   def test_eq(self) -> None:
     """What 'operator==' answers."""
@@ -541,6 +546,11 @@ class TestQTextFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QTextFormat answers."""
     one, other = self.one, self.other
+    #  QTextFormat::QTextFormat()
+    made = QTextFormat()
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.type(), -1)
+    self.assertAnswer(made.isCharFormat(), False)
     #  QTextFormat::QTextFormat(int type)
     made = QTextFormat(2)
     made = QTextFormat(3)

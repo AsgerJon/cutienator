@@ -387,6 +387,7 @@ class TestQTableView(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QTableView()
 
   def test_do_items_layout(self) -> None:
     """What 'doItemsLayout' answers."""

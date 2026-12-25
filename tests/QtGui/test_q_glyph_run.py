@@ -180,12 +180,16 @@ class TestQGlyphRun(CharonTest):
     #  void QGlyphRun::setSourceString(const QString &sourceString)
     one.setSourceString('Hello World')
     self.assertAnswer(one.sourceString(), 'Hello World')
+    self.assertAnswer(one.isEmpty(), False)
     other.setSourceString('abcdefgh')
     self.assertAnswer(other.sourceString(), 'abcdefgh')
+    self.assertAnswer(other.isEmpty(), False)
 
   def test_made(self) -> None:
     """What a new QGlyphRun answers."""
     one, other = self.one, self.other
+    #  QGlyphRun::QGlyphRun()
+    made = QGlyphRun()
     #  QGlyphRun::QGlyphRun(const QGlyphRun &other)
     made = QGlyphRun(other)
     made = QGlyphRun(one)

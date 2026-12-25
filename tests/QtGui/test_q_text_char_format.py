@@ -951,6 +951,8 @@ class TestQTextCharFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QTextCharFormat answers."""
     one, other = self.one, self.other
+    #  QTextCharFormat::QTextCharFormat()
+    made = QTextCharFormat()
     #  QTextCharFormat::QTextCharFormat(const QTextCharFormat &other)
     made = QTextCharFormat(other)
     made = QTextCharFormat(one)

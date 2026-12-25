@@ -39,6 +39,11 @@ class TestQCommonStyle(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_made(self) -> None:
+    """What a new QCommonStyle answers."""
+    #  QCommonStyle::QCommonStyle()
+    made = QCommonStyle()
+
   def test_polish(self) -> None:
     """What 'polish' answers."""
     one, other = self.one, self.other

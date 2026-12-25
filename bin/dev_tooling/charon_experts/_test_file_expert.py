@@ -6,14 +6,16 @@ from __future__ import annotations
 
 import ast
 import importlib
+import os
 import re
 import textwrap
 from typing import TYPE_CHECKING
 
+import cutienator
 from . import LineExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List
+  from typing import Any, Dict, List, Tuple
 
   Record = Dict[str, Any]
   Answers = Dict[int, Dict[str, str]]
@@ -144,12 +146,12 @@ class TestFileExpert:
     if not about['objects']:
       setup = []
     used = sorted({name, *re.findall(
-        r'(?<![.\w])(Q[A-Z]\w*|Qt|qfloat16|quint\d+|qint\d+)\b',
+        r'(?<![.\w])(Q[A-Z0-9]\w*|Qt\w*|qfloat16|quint\d+|qint\d+)\b',
         self._withoutTexts('\n'.join([*setup, code])))})
     application = about['application']
     if application:
       used = sorted({*used, application})
-    lines = self._writeImports(used, about['package'])
+    lines = self._writeImports(used, about['package'], about['homes'])
     info = """Written by dev_tooling.Charon: the answers are those of Qt %s,
     asked in C++. Changes made here are lost.""" % about['version']
     return '\n'.join([
@@ -168,12 +170,13 @@ class TestFileExpert:
             if application else []), '', *setup, code, ''])
 
   @staticmethod
-  def _writeImports(names: List[str], package: str) -> List[str]:
+  def _writeImports(names: List[str], package: str,
+                    parts: Tuple[str, ...]) -> List[str]:
     """Gives the lines that bring names in, each from the package it is of:
-    that of the class, or one Qt has under it."""
+    that of the class, or one of a part Qt has under it."""
     homes = dict()  # type: Dict[str, List[str]]
     for name in names:
-      for home in (package, 'QtCore', 'QtGui', 'QtWidgets'):
+      for home in (package, *parts):
         module = importlib.import_module('cutienator.%s' % home)
         if hasattr(module, name):
           homes.setdefault(home, []).append(name)
@@ -233,9 +236,19 @@ class TestFileExpert:
     for name, (kind, given) in readings['readings'].items():
       word = 'given.%s' % name
       if said.get(word, '!ended') != '!ended':
-        lines.extend(LineExpert.breakLine('self.assertAnswer(%s, %s)' % (
-            word, self.writeAnswer(said[word], kind, given)), 4))
+        lines.extend(self._writeRead(word, said[word], kind, given))
     return lines
+
+  def _writeRead(self, word: str, said: str, kind: Any,
+                 given: str) -> List[str]:
+    """Gives the line that compares what an object tells of itself, or none
+    where that has no words."""
+    try:
+      wanted = self.writeAnswer(said, kind, given)
+    except LookupError:
+      return []
+    return LineExpert.breakLine(
+        'self.assertAnswer(%s, %s)' % (word, wanted), 4)
 
   @staticmethod
   def _writePointed(python: str, wanted: str, about: Record) -> List[str]:
@@ -244,12 +257,22 @@ class TestFileExpert:
     cutienator has."""
     if wanted == 'nothing':
       return LineExpert.breakLine('self.assertIsNone(%s)' % python, 4)
-    for name in wanted.split(' ')[1:]:
-      for home in (about['package'], 'QtCore', 'QtGui', 'QtWidgets'):
-        module = importlib.import_module('cutienator.%s' % home)
-        if isinstance(getattr(module, name, None), type):
-          return LineExpert.breakLine(
-              'self.assertIs(type(%s), %s)' % (python, name), 4)
+    folder = os.path.dirname(cutienator.__file__)
+    homes = [importlib.import_module('cutienator.%s' % home)
+             for home in (about['package'], *about['homes'])]
+    for written in wanted.split(' ')[1:]:
+      #  Of one in a namespace, as 'Qt3DCore::QEntity', the part is told.
+      space, _, name = written.rpartition('::')
+      found = [getattr(home, name) for home in homes if hasattr(home, name)]
+      if space and os.path.isdir(os.path.join(folder, space)):
+        own = getattr(importlib.import_module(
+            'cutienator.%s' % space), name, None)
+        if own is not None and own not in found[:1]:
+          #  A name another part has too, as 'QTransform'.
+          break
+      if found and isinstance(found[0], type):
+        return LineExpert.breakLine(
+            'self.assertIs(type(%s), %s)' % (python, name), 4)
     return LineExpert.breakLine('self.assertIsNotNone(%s)' % python, 4)
 
   def _writeMethod(self, method: Record, answers: Answers,
@@ -294,8 +317,7 @@ class TestFileExpert:
         kind, given = about['readings'][name]
         word = '%s.%s' % (word, name)
         if said.get(word, '!ended') != '!ended':
-          lines.extend(LineExpert.breakLine('self.assertAnswer(%s, %s)' % (
-              word, self.writeAnswer(said[word], kind, given)), 4))
+          lines.extend(self._writeRead(word, said[word], kind, given))
     if not lines:
       return []
     text = '\n'.join(lines)

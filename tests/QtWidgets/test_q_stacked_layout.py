@@ -154,6 +154,8 @@ class TestQStackedLayout(CharonTest):
 
   def test_made(self) -> None:
     """What a new QStackedLayout answers."""
+    #  QStackedLayout::QStackedLayout()
+    made = QStackedLayout()
     #  QStackedLayout::QStackedLayout(QWidget *parent)
     parent3 = QWidget()
     made = QStackedLayout(parent3)

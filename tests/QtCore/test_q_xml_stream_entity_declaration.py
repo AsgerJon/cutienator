@@ -59,6 +59,8 @@ class TestQXmlStreamEntityDeclaration(CharonTest):
   def test_made(self) -> None:
     """What a new QXmlStreamEntityDeclaration answers."""
     one, other = self.one, self.other
+    #  QXmlStreamEntityDeclaration::QXmlStreamEntityDeclaration()
+    made = QXmlStreamEntityDeclaration()
     #  QXmlStreamEntityDeclaration::QXmlStreamEntityDeclaration(const
     #      QXmlStreamEntityDeclaration &other)
     made = QXmlStreamEntityDeclaration(other)

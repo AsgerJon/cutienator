@@ -664,6 +664,7 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QDateTimeEdit()
     #  QDateTimeEdit::QDateTimeEdit(const QDateTime &dt, QWidget *parent)
     parent3 = QWidget()
     made = QDateTimeEdit(

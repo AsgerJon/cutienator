@@ -150,6 +150,7 @@ class TestQGroupBox(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QGroupBox()
     #  QGroupBox::QGroupBox(const QString &title, QWidget *parent)
     parent3 = QWidget()
     made = QGroupBox('Hello World', parent3)

@@ -218,6 +218,7 @@ class TestQProgressDialog(CharonTest):
     made = QProgressDialog(parent, Qt.WindowFlags.Window)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204479))
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    made = QProgressDialog()
     parent3 = QWidget()
     made = QProgressDialog(parent3)
     #  QProgressDialog::QProgressDialog(const QString &labelText, const

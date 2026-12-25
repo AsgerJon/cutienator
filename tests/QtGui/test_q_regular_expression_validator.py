@@ -81,6 +81,7 @@ class TestQRegularExpressionValidator(CharonTest):
     made = QRegularExpressionValidator(parent)
     parent2 = QObject()
     made = QRegularExpressionValidator(parent2)
+    made = QRegularExpressionValidator()
     #  QRegularExpressionValidator::QRegularExpressionValidator(const
     #      QRegularExpression &re, QObject *parent)
     parent3 = QObject()

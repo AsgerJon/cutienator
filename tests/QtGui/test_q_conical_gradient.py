@@ -64,6 +64,8 @@ class TestQConicalGradient(CharonTest):
   def test_made(self) -> None:
     """What a new QConicalGradient answers."""
     one, other = self.one, self.other
+    #  QConicalGradient::QConicalGradient()
+    made = QConicalGradient()
     #  QConicalGradient::QConicalGradient(const QPointF &center, qreal
     #      startAngle)
     made = QConicalGradient(QPointF(1.5, -2.0), 1.5)

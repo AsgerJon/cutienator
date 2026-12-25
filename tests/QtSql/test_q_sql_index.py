@@ -1,0 +1,86 @@
+"""
+TestQSqlIndex asks each function of QSqlIndex what Qt answers in C++.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by dev_tooling.Charon: the answers are those of Qt 6.12.0, asked
+#  in C++. Changes made here are lost.
+from __future__ import annotations
+
+from cutienator.QtSql import QSqlIndex
+
+from tests.charon_test import CharonTest
+
+
+class TestQSqlIndex(CharonTest):
+  """The functions of QSqlIndex."""
+
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QSqlIndex()
+    self.other = QSqlIndex()
+
+  def test_cursor_name(self) -> None:
+    """What 'cursorName' answers."""
+    one, other = self.one, self.other
+    #  QString QSqlIndex::cursorName() const
+    self.assertAnswer(one.cursorName(), '')
+    self.assertAnswer(other.cursorName(), '')
+
+  def test_name(self) -> None:
+    """What 'name' answers."""
+    one, other = self.one, self.other
+    #  QString QSqlIndex::name() const
+    self.assertAnswer(one.name(), '')
+    self.assertAnswer(other.name(), '')
+
+  def test_is_descending(self) -> None:
+    """What 'isDescending' answers."""
+    one, other = self.one, self.other
+    #  bool QSqlIndex::isDescending(int i) const
+    self.assertAnswer(one.isDescending(2), False)
+    self.assertAnswer(other.isDescending(3), False)
+    self.assertAnswer(one.isDescending(5), False)
+    self.assertAnswer(other.isDescending(7), False)
+
+  def test_set_cursor_name(self) -> None:
+    """What 'setCursorName' answers."""
+    one, other = self.one, self.other
+    #  void QSqlIndex::setCursorName(const QString &cursorName)
+    one.setCursorName('Hello World')
+    self.assertAnswer(one.cursorName(), 'Hello World')
+    other.setCursorName('abcdefgh')
+    self.assertAnswer(other.cursorName(), 'abcdefgh')
+
+  def test_set_name(self) -> None:
+    """What 'setName' answers."""
+    one, other = self.one, self.other
+    #  void QSqlIndex::setName(const QString &name)
+    one.setName('Hello World')
+    self.assertAnswer(one.name(), 'Hello World')
+    other.setName('abcdefgh')
+    self.assertAnswer(other.name(), 'abcdefgh')
+
+  def test_set_descending(self) -> None:
+    """What 'setDescending' answers."""
+    one, other = self.one, self.other
+    #  void QSqlIndex::setDescending(int i, bool desc)
+    one.setDescending(2, True)
+    other.setDescending(3, False)
+
+  def test_made(self) -> None:
+    """What a new QSqlIndex answers."""
+    one, other = self.one, self.other
+    #  QSqlIndex::QSqlIndex(const QString &cursorName, const QString &name)
+    made = QSqlIndex('Hello World', 'abcdefgh')
+    self.assertAnswer(made.cursorName(), 'Hello World')
+    self.assertAnswer(made.name(), 'abcdefgh')
+    made = QSqlIndex('abcdefgh', 'x=1; y=2')
+    self.assertAnswer(made.cursorName(), 'abcdefgh')
+    self.assertAnswer(made.name(), 'x=1; y=2')
+    made = QSqlIndex()
+    made = QSqlIndex('Hello World')
+    self.assertAnswer(made.cursorName(), 'Hello World')
+    #  QSqlIndex::QSqlIndex(const QSqlIndex &other)
+    made = QSqlIndex(other)
+    made = QSqlIndex(one)

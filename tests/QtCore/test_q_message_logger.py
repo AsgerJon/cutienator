@@ -23,6 +23,8 @@ class TestQMessageLogger(CharonTest):
 
   def test_made(self) -> None:
     """What a new QMessageLogger answers."""
+    #  QMessageLogger::QMessageLogger()
+    made = QMessageLogger()
     #  QMessageLogger::QMessageLogger(const char *file, int line, const char
     #      *function)
     made = QMessageLogger('Hello World', 2, 'abcdefgh')

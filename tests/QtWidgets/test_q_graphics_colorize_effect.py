@@ -84,6 +84,7 @@ class TestQGraphicsColorizeEffect(CharonTest):
     made = QGraphicsColorizeEffect(parent)
     parent2 = QObject()
     made = QGraphicsColorizeEffect(parent2)
+    made = QGraphicsColorizeEffect()
 
   def test_color_changed(self) -> None:
     """What 'colorChanged' answers."""

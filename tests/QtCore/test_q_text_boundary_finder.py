@@ -78,6 +78,8 @@ class TestQTextBoundaryFinder(CharonTest):
   def test_made(self) -> None:
     """What a new QTextBoundaryFinder answers."""
     one, other = self.one, self.other
+    #  QTextBoundaryFinder::QTextBoundaryFinder()
+    made = QTextBoundaryFinder()
     #  QTextBoundaryFinder::QTextBoundaryFinder(const QTextBoundaryFinder
     #      &other)
     made = QTextBoundaryFinder(other)

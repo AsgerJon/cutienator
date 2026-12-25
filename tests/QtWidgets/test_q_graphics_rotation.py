@@ -103,6 +103,7 @@ class TestQGraphicsRotation(CharonTest):
     made = QGraphicsRotation(parent)
     parent2 = QObject()
     made = QGraphicsRotation(parent2)
+    made = QGraphicsRotation()
 
   def test_apply_to(self) -> None:
     """What 'applyTo' answers."""

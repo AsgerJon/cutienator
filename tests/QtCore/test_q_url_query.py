@@ -161,6 +161,10 @@ class TestQUrlQuery(CharonTest):
   def test_made(self) -> None:
     """What a new QUrlQuery answers."""
     one, other = self.one, self.other
+    #  QUrlQuery::QUrlQuery()
+    made = QUrlQuery()
+    self.assertAnswer(made.isEmpty(), True)
+    self.assertAnswer(made.isDetached(), False)
     #  QUrlQuery::QUrlQuery(const QUrl &url)
     made = QUrlQuery(
         QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))

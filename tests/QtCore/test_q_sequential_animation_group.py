@@ -66,6 +66,7 @@ class TestQSequentialAnimationGroup(CharonTest):
     made = QSequentialAnimationGroup(parent)
     parent2 = QObject()
     made = QSequentialAnimationGroup(parent2)
+    made = QSequentialAnimationGroup()
 
   def test_add_pause(self) -> None:
     """What 'addPause' answers."""

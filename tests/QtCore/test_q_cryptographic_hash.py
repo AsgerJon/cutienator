@@ -62,11 +62,11 @@ class TestQCryptographicHash(CharonTest):
         True)
     self.assertAnswer(
         QCryptographicHash.supportsAlgorithm(
-            QCryptographicHash.Algorithm.Md5),
+            QCryptographicHash.Algorithm.RealSha3_512),
         True)
     self.assertAnswer(
         QCryptographicHash.supportsAlgorithm(
-            QCryptographicHash.Algorithm.Blake2s_256),
+            QCryptographicHash.Algorithm.Keccak_384),
         True)
 
   def test_algorithm(self) -> None:

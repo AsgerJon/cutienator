@@ -271,3 +271,5 @@ class TestQGraphicsSceneMouseEvent(CharonTest):
     self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneMouseEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+    made = QGraphicsSceneMouseEvent()
+    self.assertAnswer(made.type(), QEvent.Type.NULL)

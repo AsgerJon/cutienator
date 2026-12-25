@@ -53,6 +53,8 @@ class TestQPointingDeviceUniqueId(CharonTest):
   def test_made(self) -> None:
     """What a new QPointingDeviceUniqueId answers."""
     one, other = self.one, self.other
+    #  QPointingDeviceUniqueId::QPointingDeviceUniqueId()
+    made = QPointingDeviceUniqueId()
     #  QPointingDeviceUniqueId::QPointingDeviceUniqueId(const
     #      QPointingDeviceUniqueId &other)
     made = QPointingDeviceUniqueId(other)

@@ -42,6 +42,8 @@ class TestQVBoxLayout(CharonTest):
 
   def test_made(self) -> None:
     """What a new QVBoxLayout answers."""
+    #  QVBoxLayout::QVBoxLayout()
+    made = QVBoxLayout()
     #  QVBoxLayout::QVBoxLayout(QWidget *parent)
     parent3 = QWidget()
     made = QVBoxLayout(parent3)

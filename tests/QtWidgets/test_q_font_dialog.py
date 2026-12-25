@@ -73,10 +73,9 @@ class TestQFontDialog(CharonTest):
         other.testOption(QFontDialog.FontDialogOption.ProportionalFonts),
         False)
     self.assertAnswer(
-        one.testOption(QFontDialog.FontDialogOption.NoButtons), False)
+        one.testOption(QFontDialog.FontDialogOption.NonScalableFonts), False)
     self.assertAnswer(
-        other.testOption(QFontDialog.FontDialogOption.ProportionalFonts),
-        False)
+        other.testOption(QFontDialog.FontDialogOption.ScalableFonts), False)
 
   def test_options(self) -> None:
     """What 'options' answers."""
@@ -132,6 +131,7 @@ class TestQFontDialog(CharonTest):
     made = QFontDialog(parent2)
     self.assertAnswer(made.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    made = QFontDialog()
     #  QFontDialog::QFontDialog(const QFont &initial, QWidget *parent)
     parent3 = QWidget()
     made = QFontDialog(QFont('Hello World', 12), parent3)

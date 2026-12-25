@@ -127,6 +127,8 @@ class TestQMimeType(CharonTest):
   def test_made(self) -> None:
     """What a new QMimeType answers."""
     one, other = self.one, self.other
+    #  QMimeType::QMimeType()
+    made = QMimeType()
     #  QMimeType::QMimeType(const QMimeType &other)
     made = QMimeType(other)
     made = QMimeType(one)

@@ -178,6 +178,7 @@ class TestQTextBrowser(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QTextBrowser()
 
   def test_clear_history(self) -> None:
     """What 'clearHistory' answers."""

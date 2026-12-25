@@ -453,6 +453,7 @@ class TestQLineEdit(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QLineEdit()
     #  QLineEdit::QLineEdit(const QString &a0, QWidget *parent)
     parent3 = QWidget()
     made = QLineEdit('Hello World', parent3)

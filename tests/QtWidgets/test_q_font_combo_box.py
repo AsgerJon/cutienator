@@ -120,6 +120,7 @@ class TestQFontComboBox(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QFontComboBox()
 
   def test_event(self) -> None:
     """What 'event' answers."""

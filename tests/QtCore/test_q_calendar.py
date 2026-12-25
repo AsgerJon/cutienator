@@ -302,6 +302,8 @@ class TestQCalendar(CharonTest):
   def test_made(self) -> None:
     """What a new QCalendar answers."""
     one, other = self.one, self.other
+    #  QCalendar::QCalendar()
+    made = QCalendar()
     #  QCalendar::QCalendar(System system)
     made = QCalendar(QCalendar.System.Julian)
     self.assertAnswer(made.isGregorian(), False)

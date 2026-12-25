@@ -293,6 +293,7 @@ class TestQListWidget(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QListWidget()
 
   def test_insert_item(self) -> None:
     """What 'insertItem' answers."""
@@ -536,7 +537,7 @@ class TestQListWidget(CharonTest):
         other.dropMimeData(3, data2, Qt.DropAction.TargetMoveAction), False)
     data3 = QMimeData()
     self.assertAnswer(
-        one.dropMimeData(5, data3, Qt.DropAction.CopyAction), False)
+        one.dropMimeData(5, data3, Qt.DropAction.LinkAction), False)
     data4 = QMimeData()
     self.assertAnswer(
-        other.dropMimeData(7, data4, Qt.DropAction.TargetMoveAction), False)
+        other.dropMimeData(7, data4, Qt.DropAction.MoveAction), False)

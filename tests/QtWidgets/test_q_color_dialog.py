@@ -85,11 +85,10 @@ class TestQColorDialog(CharonTest):
         other.testOption(QColorDialog.ColorDialogOption.NoEyeDropperButton),
         False)
     self.assertAnswer(
-        one.testOption(QColorDialog.ColorDialogOption.ShowAlphaChannel),
+        one.testOption(QColorDialog.ColorDialogOption.DontUseNativeDialog),
         False)
     self.assertAnswer(
-        other.testOption(QColorDialog.ColorDialogOption.NoEyeDropperButton),
-        False)
+        other.testOption(QColorDialog.ColorDialogOption.NoButtons), False)
 
   def test_options(self) -> None:
     """What 'options' answers."""
@@ -162,6 +161,7 @@ class TestQColorDialog(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    made = QColorDialog()
     #  QColorDialog::QColorDialog(const QColor &initial, QWidget *parent)
     parent3 = QWidget()
     made = QColorDialog(QColor(12, 34, 56), parent3)

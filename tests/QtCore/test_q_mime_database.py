@@ -119,3 +119,8 @@ class TestQMimeDatabase(CharonTest):
     #      const
     self.assertAnswer(one.suffixForFileName('Hello World'), '')
     self.assertAnswer(other.suffixForFileName('abcdefgh'), '')
+
+  def test_made(self) -> None:
+    """What a new QMimeDatabase answers."""
+    #  QMimeDatabase::QMimeDatabase()
+    made = QMimeDatabase()

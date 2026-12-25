@@ -63,10 +63,9 @@ class TestQToolBar(CharonTest):
         one.isAreaAllowed(Qt.ToolBarArea.LeftToolBarArea), True)
     self.assertAnswer(
         other.isAreaAllowed(Qt.ToolBarArea.ToolBarArea_Mask), True)
+    self.assertAnswer(one.isAreaAllowed(Qt.ToolBarArea.TopToolBarArea), True)
     self.assertAnswer(
-        one.isAreaAllowed(Qt.ToolBarArea.LeftToolBarArea), True)
-    self.assertAnswer(
-        other.isAreaAllowed(Qt.ToolBarArea.ToolBarArea_Mask), True)
+        other.isAreaAllowed(Qt.ToolBarArea.RightToolBarArea), True)
 
   def test_orientation(self) -> None:
     """What 'orientation' answers."""
@@ -268,6 +267,7 @@ class TestQToolBar(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QToolBar()
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

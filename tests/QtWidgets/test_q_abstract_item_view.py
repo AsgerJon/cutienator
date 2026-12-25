@@ -769,14 +769,14 @@ class TestQAbstractItemView(CharonTest):
     self.assertAnswer(
         one.edit(
             QModelIndex(),
-            QAbstractItemView.EditTrigger.CurrentChanged,
+            QAbstractItemView.EditTrigger.EditKeyPressed,
             event),
         False)
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(
         other.edit(
             QModelIndex(),
-            QAbstractItemView.EditTrigger.AllEditTriggers,
+            QAbstractItemView.EditTrigger.SelectedClicked,
             event),
         False)
 

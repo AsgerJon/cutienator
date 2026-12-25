@@ -70,3 +70,4 @@ class TestQTapAndHoldGesture(CharonTest):
     made = QTapAndHoldGesture(parent)
     parent2 = QObject()
     made = QTapAndHoldGesture(parent2)
+    made = QTapAndHoldGesture()

@@ -126,6 +126,7 @@ class TestQGraphicsAnchorLayout(CharonTest):
     self.assertAnswer(made.preferredWidth(), 18.0)
     self.assertAnswer(made.preferredHeight(), 18.0)
     self.assertAnswer(made.contentsRect(), QRectF(9.0, 9.0, -18.0, -18.0))
+    made = QGraphicsAnchorLayout()
 
   def test_anchor(self) -> None:
     """What 'anchor' answers."""
@@ -148,7 +149,7 @@ class TestQGraphicsAnchorLayout(CharonTest):
             firstItem2,
             Qt.AnchorPoint.AnchorBottom,
             secondItem2,
-            Qt.AnchorPoint.AnchorHorizontalCenter))
+            Qt.AnchorPoint.AnchorTop))
 
   def test_remove_at(self) -> None:
     """What 'removeAt' answers."""

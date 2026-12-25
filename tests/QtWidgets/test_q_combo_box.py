@@ -260,7 +260,7 @@ class TestQComboBox(CharonTest):
     self.assertAnswer(
         one.itemData(2, Qt.ItemDataRole.RemoteObjectsCacheRole), QVariant(8))
     self.assertAnswer(
-        other.itemData(3, Qt.ItemDataRole.DecorationRole), QVariant())
+        other.itemData(3, Qt.ItemDataRole.SizeHintRole), QVariant())
 
   def test_view(self) -> None:
     """What 'view' answers."""
@@ -546,6 +546,7 @@ class TestQComboBox(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QComboBox()
 
   def test_add_item(self) -> None:
     """What 'addItem' answers."""

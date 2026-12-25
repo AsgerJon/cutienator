@@ -322,6 +322,7 @@ class TestQGridLayout(CharonTest):
     self.assertAnswer(made.totalMinimumSize(), QSize(22, 22))
     self.assertAnswer(made.totalMaximumSize(), QSize(22, 22))
     self.assertAnswer(made.totalSizeHint(), QSize(22, 22))
+    made = QGridLayout()
 
   def test_invalidate(self) -> None:
     """What 'invalidate' answers."""

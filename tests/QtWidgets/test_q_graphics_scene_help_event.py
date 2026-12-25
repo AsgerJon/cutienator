@@ -63,3 +63,4 @@ class TestQGraphicsSceneHelpEvent(CharonTest):
     self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneHelpEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+    made = QGraphicsSceneHelpEvent()

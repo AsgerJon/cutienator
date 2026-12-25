@@ -196,6 +196,8 @@ class TestQPageSize(CharonTest):
   def test_made(self) -> None:
     """What a new QPageSize answers."""
     one, other = self.one, self.other
+    #  QPageSize::QPageSize()
+    made = QPageSize()
     #  QPageSize::QPageSize(PageSizeId pageSizeId)
     made = QPageSize(QPageSize.PageSizeId.Legal)
     self.assertAnswer(made.isValid(), True)

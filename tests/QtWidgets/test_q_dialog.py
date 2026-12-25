@@ -122,6 +122,7 @@ class TestQDialog(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204479))
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    made = QDialog()
     parent3 = QWidget()
     made = QDialog(parent3)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))

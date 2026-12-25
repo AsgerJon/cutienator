@@ -170,6 +170,8 @@ class TestQMetaMethod(CharonTest):
   def test_made(self) -> None:
     """What a new QMetaMethod answers."""
     one, other = self.one, self.other
+    #  QMetaMethod::QMetaMethod()
+    made = QMetaMethod()
     #  QMetaMethod::QMetaMethod(const QMetaMethod &other)
     made = QMetaMethod(other)
     made = QMetaMethod(one)

@@ -147,6 +147,8 @@ class TestQDataStream(CharonTest):
 
   def test_made(self) -> None:
     """What a new QDataStream answers."""
+    #  QDataStream::QDataStream()
+    made = QDataStream()
     #  QDataStream::QDataStream(QIODevice *a0)
     a03 = QBuffer()
     made = QDataStream(a03)

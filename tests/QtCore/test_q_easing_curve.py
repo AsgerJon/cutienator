@@ -141,6 +141,8 @@ class TestQEasingCurve(CharonTest):
     made = QEasingCurve(QEasingCurve.Type.InQuad)
     made = QEasingCurve(QEasingCurve.Type.Custom)
     self.assertAnswer(made.type(), QEasingCurve.Type.Linear)
+    made = QEasingCurve()
+    self.assertAnswer(made.type(), QEasingCurve.Type.Linear)
     #  QEasingCurve::QEasingCurve(const QEasingCurve &other)
     made = QEasingCurve(other)
     self.assertAnswer(made.type(), QEasingCurve.Type.OutBounce)

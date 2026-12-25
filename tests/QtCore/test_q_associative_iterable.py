@@ -43,6 +43,11 @@ class TestQAssociativeIterable(CharonTest):
     one.setValue(QVariant(5), QVariant('12'))
     other.setValue(QVariant('12'), QVariant(2.5))
 
+  def test_made(self) -> None:
+    """What a new QAssociativeIterable answers."""
+    #  QAssociativeIterable::QAssociativeIterable()
+    made = QAssociativeIterable()
+
   def test_contains_key(self) -> None:
     """What 'containsKey' answers."""
     one, other = self.one, self.other

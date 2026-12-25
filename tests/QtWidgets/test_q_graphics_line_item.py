@@ -217,6 +217,7 @@ class TestQGraphicsLineItem(CharonTest):
     made = QGraphicsLineItem(parent)
     parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     made = QGraphicsLineItem(parent2)
+    made = QGraphicsLineItem()
     #  QGraphicsLineItem::QGraphicsLineItem(const QLineF &line, QGraphicsItem
     #      *parent)
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))

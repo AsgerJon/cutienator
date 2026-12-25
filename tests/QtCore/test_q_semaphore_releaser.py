@@ -28,6 +28,11 @@ class TestQSemaphoreReleaser(CharonTest):
     self.assertIsNone(one.semaphore())
     self.assertIsNone(other.semaphore())
 
+  def test_made(self) -> None:
+    """What a new QSemaphoreReleaser answers."""
+    #  QSemaphoreReleaser::QSemaphoreReleaser()
+    made = QSemaphoreReleaser()
+
   def test_cancel(self) -> None:
     """What 'cancel' answers."""
     one, other = self.one, self.other

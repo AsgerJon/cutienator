@@ -187,6 +187,7 @@ class TestQGraphicsPixmapItem(CharonTest):
     made = QGraphicsPixmapItem(parent)
     parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     made = QGraphicsPixmapItem(parent2)
+    made = QGraphicsPixmapItem()
     #  QGraphicsPixmapItem::QGraphicsPixmapItem(const QPixmap &pixmap,
     #      QGraphicsItem *parent)
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))

@@ -77,6 +77,8 @@ class TestQProcessEnvironment(CharonTest):
   def test_made(self) -> None:
     """What a new QProcessEnvironment answers."""
     one, other = self.one, self.other
+    #  QProcessEnvironment::QProcessEnvironment()
+    made = QProcessEnvironment()
     #  QProcessEnvironment::QProcessEnvironment(Initialization a0)
     made = QProcessEnvironment(QProcessEnvironment.Initialization(3))
     self.assertAnswer(made.inheritsFromParent(), True)

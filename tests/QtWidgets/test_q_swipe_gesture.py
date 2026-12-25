@@ -86,3 +86,4 @@ class TestQSwipeGesture(CharonTest):
     made = QSwipeGesture(parent)
     parent2 = QObject()
     made = QSwipeGesture(parent2)
+    made = QSwipeGesture()

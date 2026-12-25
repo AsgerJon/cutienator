@@ -489,6 +489,13 @@ class TestQPainterPath(CharonTest):
   def test_made(self) -> None:
     """What a new QPainterPath answers."""
     one, other = self.one, self.other
+    #  QPainterPath::QPainterPath()
+    made = QPainterPath()
+    self.assertAnswer(made.capacity(), 0)
+    self.assertAnswer(made.currentPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.boundingRect(), QRectF(0.0, 0.0, 0.0, 0.0))
+    self.assertAnswer(made.controlPointRect(), QRectF(0.0, 0.0, 0.0, 0.0))
+    self.assertAnswer(made.elementCount(), 0)
     #  QPainterPath::QPainterPath(const QPointF &startPoint)
     made = QPainterPath(QPointF(1.5, -2.0))
     made = QPainterPath(QPointF(-0.75, 3.25))

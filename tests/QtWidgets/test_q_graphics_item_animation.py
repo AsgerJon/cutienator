@@ -203,6 +203,7 @@ class TestQGraphicsItemAnimation(CharonTest):
     made = QGraphicsItemAnimation(parent)
     parent2 = QObject()
     made = QGraphicsItemAnimation(parent2)
+    made = QGraphicsItemAnimation()
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

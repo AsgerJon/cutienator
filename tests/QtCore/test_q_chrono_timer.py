@@ -88,6 +88,7 @@ class TestQChronoTimer(CharonTest):
     made = QChronoTimer(parent)
     parent2 = QObject()
     made = QChronoTimer(parent2)
+    made = QChronoTimer()
 
   def test_start(self) -> None:
     """What 'start' answers."""

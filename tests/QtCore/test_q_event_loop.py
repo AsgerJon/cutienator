@@ -51,6 +51,7 @@ class TestQEventLoop(CharonTest):
     made = QEventLoop(parent)
     parent2 = QObject()
     made = QEventLoop(parent2)
+    made = QEventLoop()
 
   def test_process_events(self) -> None:
     """What 'processEvents' answers."""
@@ -64,11 +65,10 @@ class TestQEventLoop(CharonTest):
         other.processEvents(QEventLoop.ProcessEventsFlags.ApplicationExec),
         False)
     self.assertAnswer(
-        one.processEvents(
-            QEventLoop.ProcessEventsFlags.ExcludeUserInputEvents),
+        one.processEvents(QEventLoop.ProcessEventsFlags.X11ExcludeTimers),
         False)
     self.assertAnswer(
-        other.processEvents(QEventLoop.ProcessEventsFlags.ApplicationExec),
+        other.processEvents(QEventLoop.ProcessEventsFlags.WaitForMoreEvents),
         False)
     self.assertAnswer(one.processEvents(), False)
     #  void QEventLoop::processEvents(ProcessEventsFlags flags, int

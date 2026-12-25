@@ -69,6 +69,7 @@ class TestQGraphicsItemGroup(CharonTest):
     made = QGraphicsItemGroup(parent)
     parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     made = QGraphicsItemGroup(parent2)
+    made = QGraphicsItemGroup()
 
   def test_remove_from_group(self) -> None:
     """What 'removeFromGroup' answers."""

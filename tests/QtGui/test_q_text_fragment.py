@@ -74,3 +74,8 @@ class TestQTextFragment(CharonTest):
     #  QString QTextFragment::text() const
     self.assertAnswer(one.text(), '')
     self.assertAnswer(other.text(), '')
+
+  def test_made(self) -> None:
+    """What a new QTextFragment answers."""
+    #  QTextFragment::QTextFragment()
+    made = QTextFragment()

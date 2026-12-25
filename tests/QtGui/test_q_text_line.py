@@ -35,3 +35,8 @@ class TestQTextLine(CharonTest):
     #  int QTextLine::lineNumber() const
     self.assertAnswer(one.lineNumber(), 0)
     self.assertAnswer(other.lineNumber(), 0)
+
+  def test_made(self) -> None:
+    """What a new QTextLine answers."""
+    #  QTextLine::QTextLine()
+    made = QTextLine()

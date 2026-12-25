@@ -335,6 +335,8 @@ class TestQTextStream(CharonTest):
 
   def test_made(self) -> None:
     """What a new QTextStream answers."""
+    #  QTextStream::QTextStream()
+    made = QTextStream()
     #  QTextStream::QTextStream(QIODevice *device)
     device3 = QBuffer()
     made = QTextStream(device3)

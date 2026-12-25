@@ -28,3 +28,8 @@ class TestQHideEvent(CharonTest):
     #  QHideEvent *QHideEvent::clone() const
     self.assertIsNotNone(one.clone())
     self.assertIsNotNone(other.clone())
+
+  def test_made(self) -> None:
+    """What a new QHideEvent answers."""
+    #  QHideEvent::QHideEvent()
+    made = QHideEvent()

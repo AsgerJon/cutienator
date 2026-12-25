@@ -64,3 +64,8 @@ class TestQMatrix3x3(CharonTest):
     self.assertAnswer(one.isIdentity(), False)
     other /= 0.25
     self.assertAnswer(other.isIdentity(), False)
+
+  def test_made(self) -> None:
+    """What a new QMatrix3x3 answers."""
+    #  QGenericMatrix<3, 3, float>::QGenericMatrix()
+    made = QMatrix3x3()

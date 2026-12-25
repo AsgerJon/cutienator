@@ -256,9 +256,10 @@ class TestQPainter(CharonTest):
         other.testRenderHint(QPainter.RenderHint.NonCosmeticBrushPatterns),
         False)
     self.assertAnswer(
-        one.testRenderHint(QPainter.RenderHint.Antialiasing), False)
+        one.testRenderHint(QPainter.RenderHint.VerticalSubpixelPositioning),
+        False)
     self.assertAnswer(
-        other.testRenderHint(QPainter.RenderHint.NonCosmeticBrushPatterns),
+        other.testRenderHint(QPainter.RenderHint.SmoothPixmapTransform),
         False)
 
   def test_paint_engine(self) -> None:
@@ -479,6 +480,8 @@ class TestQPainter(CharonTest):
 
   def test_made(self) -> None:
     """What a new QPainter answers."""
+    #  QPainter::QPainter()
+    made = QPainter()
     #  QPainter::QPainter(QPaintDevice *a0)
     a03 = QPicture()
     made = QPainter(a03)

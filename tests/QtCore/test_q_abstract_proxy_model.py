@@ -171,12 +171,12 @@ class TestQAbstractProxyModel(CharonTest):
     data3 = QMimeData()
     self.assertAnswer(
         one.canDropMimeData(
-            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+            data3, Qt.DropAction.LinkAction, 5, 7, QModelIndex()),
         False)
     data4 = QMimeData()
     self.assertAnswer(
         other.canDropMimeData(
-            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+            data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)
 
   def test_mime_types(self) -> None:
@@ -341,10 +341,10 @@ class TestQAbstractProxyModel(CharonTest):
     data3 = QMimeData()
     self.assertAnswer(
         one.dropMimeData(
-            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+            data3, Qt.DropAction.LinkAction, 5, 7, QModelIndex()),
         False)
     data4 = QMimeData()
     self.assertAnswer(
         other.dropMimeData(
-            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+            data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)

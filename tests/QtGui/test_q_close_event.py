@@ -28,3 +28,8 @@ class TestQCloseEvent(CharonTest):
     #  QCloseEvent *QCloseEvent::clone() const
     self.assertIsNotNone(one.clone())
     self.assertIsNotNone(other.clone())
+
+  def test_made(self) -> None:
+    """What a new QCloseEvent answers."""
+    #  QCloseEvent::QCloseEvent()
+    made = QCloseEvent()

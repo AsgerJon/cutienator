@@ -229,3 +229,4 @@ class TestQPinchGesture(CharonTest):
     made = QPinchGesture(parent)
     parent2 = QObject()
     made = QPinchGesture(parent2)
+    made = QPinchGesture()

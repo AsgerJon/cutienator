@@ -312,6 +312,7 @@ class TestQCompleter(CharonTest):
     made = QCompleter(parent3)
     parent4 = QObject()
     made = QCompleter(parent4)
+    made = QCompleter()
     #  QCompleter::QCompleter(const QStringList &completions, QObject
     #      *parent)
     parent5 = QObject()

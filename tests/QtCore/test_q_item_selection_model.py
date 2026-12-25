@@ -154,6 +154,7 @@ class TestQItemSelectionModel(CharonTest):
     made = QItemSelectionModel(model3)
     model4 = QStringListModel(QStringList(['x', 'gh']))
     made = QItemSelectionModel(model4)
+    made = QItemSelectionModel()
     #  QItemSelectionModel::QItemSelectionModel(QAbstractItemModel *model,
     #      QObject *parent)
     model5 = QStringListModel(QStringList(['a', 'bc', 'def']))

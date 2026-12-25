@@ -130,6 +130,8 @@ class TestQItemSelectionRange(CharonTest):
   def test_made(self) -> None:
     """What a new QItemSelectionRange answers."""
     one, other = self.one, self.other
+    #  QItemSelectionRange::QItemSelectionRange()
+    made = QItemSelectionRange()
     #  QItemSelectionRange::QItemSelectionRange(const QModelIndex &topL,
     #      const QModelIndex &bottomR)
     made = QItemSelectionRange(QModelIndex(), QModelIndex())

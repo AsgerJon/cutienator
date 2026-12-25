@@ -345,6 +345,7 @@ class TestQTreeWidget(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QTreeWidget()
 
   def test_insert_top_level_item(self) -> None:
     """What 'insertTopLevelItem' answers."""
@@ -589,10 +590,9 @@ class TestQTreeWidget(CharonTest):
     parent3 = QTreeWidgetItem(QStringList(['a', 'bc']))
     data3 = QMimeData()
     self.assertAnswer(
-        one.dropMimeData(parent3, 5, data3, Qt.DropAction.CopyAction), False)
+        one.dropMimeData(parent3, 5, data3, Qt.DropAction.LinkAction), False)
     parent4 = QTreeWidgetItem(QStringList(['x', 'gh']))
     data4 = QMimeData()
     self.assertAnswer(
-        other.dropMimeData(
-            parent4, 7, data4, Qt.DropAction.TargetMoveAction),
+        other.dropMimeData(parent4, 7, data4, Qt.DropAction.MoveAction),
         False)

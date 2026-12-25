@@ -79,9 +79,9 @@ class TestQFutureInterfaceBase(CharonTest):
     self.assertAnswer(
         other.queryState(QFutureInterfaceBase.State.Pending), False)
     self.assertAnswer(
-        one.queryState(QFutureInterfaceBase.State.Running), False)
+        one.queryState(QFutureInterfaceBase.State.Suspending), False)
     self.assertAnswer(
-        other.queryState(QFutureInterfaceBase.State.Pending), False)
+        other.queryState(QFutureInterfaceBase.State.Finished), False)
 
   def test_is_running(self) -> None:
     """What 'isRunning' answers."""
@@ -316,6 +316,7 @@ class TestQFutureInterfaceBase(CharonTest):
     self.assertAnswer(made.loadState(), 1)
     made = QFutureInterfaceBase(QFutureInterfaceBase.State.Pending)
     self.assertAnswer(made.loadState(), 128)
+    made = QFutureInterfaceBase()
     #  QFutureInterfaceBase::QFutureInterfaceBase(const QFutureInterfaceBase
     #      &other)
     made = QFutureInterfaceBase(other)

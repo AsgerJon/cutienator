@@ -30,6 +30,8 @@ class TestQCborError(CharonTest):
   def test_made(self) -> None:
     """What a new QCborError answers."""
     one, other = self.one, self.other
+    #  QCborError::QCborError()
+    made = QCborError()
     #  QCborError::QCborError(const QCborError &other)
     made = QCborError(other)
     made = QCborError(one)

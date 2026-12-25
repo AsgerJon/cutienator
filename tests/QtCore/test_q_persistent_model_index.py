@@ -190,6 +190,8 @@ class TestQPersistentModelIndex(CharonTest):
   def test_made(self) -> None:
     """What a new QPersistentModelIndex answers."""
     one, other = self.one, self.other
+    #  QPersistentModelIndex::QPersistentModelIndex()
+    made = QPersistentModelIndex()
     #  QPersistentModelIndex::QPersistentModelIndex(const QModelIndex &index)
     made = QPersistentModelIndex(QModelIndex())
     made = QPersistentModelIndex(QModelIndex())

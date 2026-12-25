@@ -176,3 +176,91 @@ QtWidgets/_q_graphics_layout_item.py | QSizeF QGraphicsLayoutItem::sizeHint(Qt::
 QtWidgets/_q_graphics_layout_item.py | void QGraphicsLayoutItem::setParentLayoutItem(QGraphicsLayoutItem *parent) | a layout says so itself, by 'addItem'
 QtCore/_q_abstract_item_model.py | bool QAbstractItemModel::beginMoveRows(const QModelIndex &sourceParent, int sourceFirst, int sourceLast, const QModelIndex &destinationParent, int destinationRow) | the model has not these rows
 QtCore/_q_abstract_item_model.py | bool QAbstractItemModel::beginMoveColumns(const QModelIndex &sourceParent, int sourceFirst, int sourceLast, const QModelIndex &destinationParent, int destinationColumn) | the model has not these columns
+QtSvg/_q_svg_generator.py | * | it works on files
+QtPositioning/_q_geo_area_monitor_source.py | * | it works on devices and files
+QtPositioning/_q_geo_position_info_source.py | * | it works on devices and files
+QtPositioning/_q_geo_position_info_source_factory.py | * | it works on devices and files
+QtPositioning/_q_geo_satellite_info_source.py | * | it works on devices and files
+QtPositioning/_q_nmea_position_info_source.py | * | it works on devices and files
+QtPositioning/_q_nmea_satellite_info_source.py | * | it works on devices and files
+Qt3DCore/_q_aspect_engine.py | * | it starts threads
+Qt3DCore/_q_abstract_aspect.py | * | it starts threads
+Qt3DCore/_q_core_aspect.py | * | it starts threads
+Qt3DRender/_q_render_aspect.py | * | it starts threads
+Qt3DAnimation/_q_animation_aspect.py | * | it starts threads
+Qt3DInput/_q_input_aspect.py | * | it starts threads
+Qt3DLogic/_q_logic_aspect.py | * | it starts threads
+Qt3DExtras/_qt3_d_window.py | * | it works on the graphics card
+QtCharts/_q_bar_set.py | one[2] | an IndexError in Python: it holds nothing yet
+QtCharts/_q_bar_set.py | other[3] | an IndexError in Python: it holds nothing yet
+QtCharts/_q_bar_set.py | one.insert(2, 1.5) | it holds nothing yet
+QtCharts/_q_bar_set.py | other.insert(3, 0.25) | it holds nothing yet
+QtDataVisualization/_q3_d_bars.py | * | it works on the graphics card
+QtDataVisualization/_q3_d_scatter.py | * | it works on the graphics card
+QtDataVisualization/_q3_d_surface.py | * | it works on the graphics card
+QtDataVisualization/_q_abstract3_d_graph.py | * | it works on the graphics card
+QtDataVisualization/_q_custom3_d_label.py | * | it works on the graphics card
+QtCharts/_q_box_set.py | one[2] | an IndexError in Python: it holds nothing yet
+QtCharts/_q_box_set.py | other[3] | an IndexError in Python: it holds nothing yet
+QtDataVisualization/_q_scatter_data_proxy.py | one.itemAt(2) | it holds nothing yet
+QtDataVisualization/_q_scatter_data_proxy.py | other.itemAt(3) | it holds nothing yet
+QtDataVisualization/_q3_d_input_handler.py | void Q3DInputHandler::mouseMoveEvent(QMouseEvent *event, const QPoint &mousePos) | it has no scene yet
+QtGraphs/_q_bar_set.py | one[2] | an IndexError in Python: it holds nothing yet
+QtGraphs/_q_bar_set.py | other[3] | an IndexError in Python: it holds nothing yet
+QtGraphs/_q_bar_set.py | one.insert(2, 1.5) | it holds nothing yet
+QtGraphs/_q_bar_set.py | other.insert(3, 0.25) | it holds nothing yet
+QtQuick/_q_quick_framebuffer_object.py | * | it works on the graphics card
+QtQuick/_q_quick_graphics_configuration.py | * | it works on the graphics card
+QtQuick/_q_quick_graphics_device.py | * | it works on the graphics card
+QtQuick/_q_quick_render_control.py | * | it works on the graphics card
+QtQuick/_q_quick_render_target.py | * | it works on the graphics card
+QtQuick/_q_quick_rhi_item.py | * | it works on the graphics card
+QtQuick/_q_quick_rhi_item_renderer.py | * | it works on the graphics card
+QtQuick/_q_quick_view.py | * | it works on the graphics card
+QtQuick/_q_quick_window.py | * | it works on the graphics card
+QtQuick/_q_s_g_dynamic_texture.py | * | it works on the graphics card
+QtQuick/_q_s_g_renderer_interface.py | * | it works on the graphics card
+QtQuick/_q_s_g_render_node.py | * | it works on the graphics card
+QtQuick/_q_s_g_texture.py | * | it works on the graphics card
+QtQuick/_q_s_g_material_shader.py | * | it works on the graphics card
+QtQml/_q_qml_component.py | * | it reads from the network
+QtQml/_q_qml_application_engine.py | * | it reads from the network
+QtQml/_q_qml_network_access_manager_factory.py | * | it reads from the network
+QtQml/_q_qml_file.py | * | it reads from the network
+QtTaskTree/_q_network_reply_wrapper.py | * | it reads from the network
+QtTaskTree/_q_tcp_socket_wrapper.py | * | it reads from the network
+QtLocation/_q_geo_coding_manager_engine.py | * | it reads from the network
+QtLocation/_q_geo_coding_manager.py | * | it reads from the network
+QtLocation/_q_geo_mapping_manager.py | * | it reads from the network
+QtLocation/_q_geo_routing_manager_engine.py | * | it reads from the network
+QtLocation/_q_geo_routing_manager.py | * | it reads from the network
+QtLocation/_q_geo_service_provider_factory.py | * | it reads from the network
+QtLocation/_q_geo_service_provider.py | * | it reads from the network
+QtLocation/_q_place_manager_engine.py | * | it reads from the network
+QtLocation/_q_place_manager.py | * | it reads from the network
+QtTaskTree/_q_process_task_adapter.py | * | it starts programs
+QtTaskTree/_q_thread_function_base.py | * | it starts threads
+QtSql/_q_sql_database_default_connection_name.py | * | it works on databases
+QtSql/_q_sql_database.py | * | it works on databases
+QtSql/_q_sql_driver_creator_base.py | * | it works on databases
+QtSql/_q_sql_driver_plugin.py | * | it works on databases
+QtSql/_q_sql_driver.py | * | it works on databases
+QtSql/_q_sql_query_model.py | * | it works on databases
+QtSql/_q_sql_query.py | * | it works on databases
+QtSql/_q_sql_relational_table_model.py | * | it works on databases
+QtSql/_q_sql_result.py | * | it works on databases
+QtSql/_q_sql_table_model.py | * | it works on databases
+QtSensors/_q_sensor_manager.py | * | it works on devices
+QtSensors/_q_sensor_backend_factory.py | * | it works on devices
+QtSensors/_q_sensor_plugin_interface.py | * | it works on devices
+QtGraphs/_q_bar_category_axis.py | one.at(2) | an IndexError in Python: it holds nothing yet
+QtGraphs/_q_bar_category_axis.py | other.at(3) | an IndexError in Python: it holds nothing yet
+QtGraphs/_q_custom3_d_volume.py | void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int index, const QImage &image) | the volume has no texture yet
+QtDataVisualization/_q_custom3_d_volume.py | void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int index, const QImage &image) | the volume has no texture yet
+QtCore5Compat/_q_string_ref.py | one.chop(2) | an empty text has nothing to take away
+QtCore5Compat/_q_string_ref.py | other.chop(3) | an empty text has nothing to take away
+QtCore5Compat/_q_string_ref.py | one.truncate(2) | an empty text has nothing to take away
+QtCore5Compat/_q_string_ref.py | other.truncate(3) | an empty text has nothing to take away
+QtCore5Compat/_q_text_codec.py | QList<QByteArray> QTextCodec::availableCodecs() | another list on each machine
+QtCore5Compat/_q_text_codec.py | QList<int> QTextCodec::availableMibs() | another list on each machine
+QtGraphs/_q_custom3_d_item.py | bool QCustom3DItem::isRotationAbsolute() const | Qt never sets it in a new one

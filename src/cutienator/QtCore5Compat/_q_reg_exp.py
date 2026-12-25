@@ -4,10 +4,14 @@ QRegExp binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore5Compat/qregexp.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore5Compat/qregexp.h, Qt 6.12.0. Changes made here are lost, save
+#  'exactMatch', 'indexIn', 'lastIndexIn', 'matchedLength', 'capturedTexts',
+#  'cap', 'pos', 'setPattern', 'setCaseSensitivity', 'setPatternSyntax',
+#  '__init__', 'swap', '_noteMatch', '_settle', '_findPlaces', written by
+#  hand on 2026-12-25, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import Optional, TYPE_CHECKING, Tuple
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
@@ -135,6 +139,11 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRegExp'
 
+  #  The length of the match and the place of each part, of a copy; and
+  #  whether the places Qt has are the object's own. See '_settle'.
+  __kept_places__ = None  # type: Optional[Tuple[int, Tuple[int, ...]]]
+  __is_settled__ = False
+
   #  Qt's '~QRegExp()'. Naming it makes this a value class: Python owns every
   #  C++ QRegExp behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN7QRegExpD1Ev'
@@ -245,6 +254,7 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  bool QRegExp::exactMatch(const QString &str) const
+    self._noteMatch()
     return self.uglySide.call(
         'ritual_ZNK7QRegExp10exactMatchERK7QString', str,
     )
@@ -279,6 +289,7 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     """
     #  int QRegExp::indexIn(const QString &str, int offset, CaretMode
     #      caretMode) const
+    self._noteMatch()
     return self.uglySide.call(
         'ritual_ZNK7QRegExp7indexInERK7QStringiNS_9CaretModeE',
         str, offset, caretMode.value,
@@ -339,6 +350,7 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     """
     #  int QRegExp::lastIndexIn(const QString &str, int offset, CaretMode
     #      caretMode) const
+    self._noteMatch()
     return self.uglySide.call(
         'ritual_ZNK7QRegExp11lastIndexInERK7QStringiNS_9CaretModeE',
         str, offset, caretMode.value,
@@ -376,6 +388,9 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     Qt's own words: https://doc.qt.io/qt-6/qregexp.html#matchedLength
     """
     #  int QRegExp::matchedLength() const
+    places = self._findPlaces()
+    if places is not None:
+      return places[0]
     return self.uglySide.call('ritual_ZNK7QRegExp13matchedLengthEv')
 
   def captureCount(self) -> int:
@@ -400,6 +415,7 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QRegExp::capturedTexts() const
+    self._settle()
     address = self.uglySide.call('ritual_ZNK7QRegExp13capturedTextsEv')
     return QStringList._cuteOwning(address)
 
@@ -424,6 +440,7 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
     #  QString QRegExp::cap(int nth) const
+    self._settle()
     return self.uglySide.call('ritual_ZNK7QRegExp3capEi', nth)
 
   @overload()
@@ -441,6 +458,9 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       Passed on as it is. May be left out, as in Qt: it is then 0.
     """
     #  int QRegExp::pos(int nth) const
+    places = self._findPlaces()
+    if places is not None:
+      return places[1][nth] if 0 <= nth < len(places[1]) else -1
     return self.uglySide.call('ritual_ZNK7QRegExp3posEi', nth)
 
   def errorString(self) -> str:
@@ -661,6 +681,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
     #  void QRegExp::setPattern(const QString &pattern)
+    if QRegExp.pattern(self) != pattern:
+      self.__kept_places__ = None
     self.uglySide.call('ritual_ZN7QRegExp10setPatternERK7QString', pattern)
 
   @overload(Qt.CaseSensitivity)
@@ -677,6 +699,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QRegExp::setCaseSensitivity(Qt::CaseSensitivity cs)
+    if QRegExp.caseSensitivity(self) != cs:
+      self.__kept_places__ = None
     self.uglySide.call(
         'ritual_ZN7QRegExp18setCaseSensitivityEN2Qt15CaseSensitivityE',
         cs.value,
@@ -696,6 +720,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
     """
     #  void QRegExp::setPatternSyntax(PatternSyntax syntax)
+    if QRegExp.patternSyntax(self) != syntax:
+      self.__kept_places__ = None
     self.uglySide.call(
         'ritual_ZN7QRegExp16setPatternSyntaxENS_13PatternSyntaxE',
         syntax.value,
@@ -860,14 +886,56 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
       own.
     """
     #  QRegExp::QRegExp(const QRegExp &rx)
+    #  By hand on 2026-12-25 (the ledger's P317): Qt's copy reads the places
+    #  of the match in the memory of 'rx', which may go or change.
+    QRegExp.capturedTexts(rx)
+    count = QRegExp.captureCount(rx) + 1
+    places = QRegExp.matchedLength(rx), (*(
+        QRegExp.pos(rx, nth) for nth in range(count)),)
     self._noteCreation(QRegExp, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN7QRegExpC1ERKS_', self._valueOf(rx),
     ))
     self._getUglySide()
+    self._settle()
+    self.__kept_places__ = places
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _noteMatch(self) -> None:
+    """Notes that this object looks into a text itself: from then on the
+    places of the match are its own."""
+    self.__is_settled__ = True
+    self.__kept_places__ = None
+
+  def _settle(self) -> None:
+    """
+    Has Qt let go of places that are another object's: a copy of a QRegExp
+    has the address of those of the first one, and reads them after that one
+    is gone. A change of the case, and back, makes Qt forget the address. By
+    hand on 2026-12-25 (the ledger's P317).
+    """
+    if self.__is_settled__:
+      return
+    self.__is_settled__ = True
+    case = self.uglySide.call('ritual_ZNK7QRegExp15caseSensitivityEv')
+    for each in (1 - case, case):
+      self.uglySide.call(
+          'ritual_ZN7QRegExp18setCaseSensitivityEN2Qt15CaseSensitivityE',
+          each)
+
+  def _findPlaces(self) -> Optional[Tuple[int, Tuple[int, ...]]]:
+    """
+    Gives the length of the match and the place of each part of it, where
+    this object is a copy that has not looked into a text itself; None where
+    Qt may be asked, which has places of its own then: after the pattern was
+    changed it has none, and reads them all the same.
+    """
+    if self.__kept_places__ is None:
+      self._settle()
+      self.uglySide.call('ritual_ZNK7QRegExp12captureCountEv')
+    return self.__kept_places__
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -901,3 +969,7 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     """
     #  void QRegExp::swap(QRegExp &other)
     self.uglySide.call('ritual_ZN7QRegExp4swapERS_', self._valueOf(other))
+    self.__kept_places__, other.__kept_places__ = (
+        other.__kept_places__, self.__kept_places__)
+    self.__is_settled__, other.__is_settled__ = (
+        other.__is_settled__, self.__is_settled__)

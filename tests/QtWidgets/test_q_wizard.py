@@ -115,9 +115,10 @@ class TestQWizard(CharonTest):
     self.assertAnswer(
         other.testOption(QWizard.WizardOption.StretchBanner), False)
     self.assertAnswer(
-        one.testOption(QWizard.WizardOption.IndependentPages), False)
+        one.testOption(QWizard.WizardOption.NoCancelButton), False)
     self.assertAnswer(
-        other.testOption(QWizard.WizardOption.StretchBanner), False)
+        other.testOption(QWizard.WizardOption.DisabledBackButtonOnLastPage),
+        False)
 
   def test_button_text(self) -> None:
     """What 'buttonText' answers."""
@@ -334,6 +335,7 @@ class TestQWizard(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204479))
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    made = QWizard()
     parent3 = QWidget()
     made = QWizard(parent3)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))

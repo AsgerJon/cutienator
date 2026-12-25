@@ -77,11 +77,12 @@ class TestQPalette(CharonTest):
         False)
     self.assertAnswer(
         one.isBrushSet(
-            QPalette.ColorGroup.Disabled, QPalette.ColorRole.Button),
+            QPalette.ColorGroup.Current, QPalette.ColorRole.Shadow),
         True)
     self.assertAnswer(
-        other.isBrushSet(QPalette.ColorGroup.All, QPalette.ColorRole.Accent),
-        False)
+        other.isBrushSet(
+            QPalette.ColorGroup.Inactive, QPalette.ColorRole.ButtonText),
+        True)
 
   def test_is_equal(self) -> None:
     """What 'isEqual' answers."""
@@ -91,13 +92,15 @@ class TestQPalette(CharonTest):
         one.isEqual(QPalette.ColorGroup.Disabled, QPalette.ColorGroup.All),
         False)
     self.assertAnswer(
-        other.isEqual(QPalette.ColorGroup.All, QPalette.ColorGroup.Disabled),
-        False)
+        other.isEqual(QPalette.ColorGroup.All, QPalette.ColorGroup.Current),
+        True)
     self.assertAnswer(
-        one.isEqual(QPalette.ColorGroup.Disabled, QPalette.ColorGroup.All),
-        False)
+        one.isEqual(
+            QPalette.ColorGroup.Current, QPalette.ColorGroup.Inactive),
+        True)
     self.assertAnswer(
-        other.isEqual(QPalette.ColorGroup.All, QPalette.ColorGroup.Disabled),
+        other.isEqual(
+            QPalette.ColorGroup.Inactive, QPalette.ColorGroup.Disabled),
         False)
 
   def test_window_text(self) -> None:
@@ -519,6 +522,51 @@ class TestQPalette(CharonTest):
   def test_made(self) -> None:
     """What a new QPalette answers."""
     one, other = self.one, self.other
+    #  QPalette::QPalette()
+    made = QPalette()
+    self.assertAnswer(
+        made.windowText(), QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.button(), QBrush(QColor(239, 239, 239, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.light(), QBrush(QColor(255, 255, 255, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.dark(),
+        QBrush(
+            QColor.fromRgba64(40948, 40948, 40948, 65535), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.mid(),
+        QBrush(
+            QColor.fromRgba64(47248, 47248, 47248, 65535), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.text(), QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.base(), QBrush(QColor(255, 255, 255, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.alternateBase(),
+        QBrush(QColor(247, 247, 247, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.window(), QBrush(QColor(239, 239, 239, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.midlight(),
+        QBrush(
+            QColor.fromRgba64(51972, 51972, 51972, 65535), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.buttonText(), QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.shadow(),
+        QBrush(
+            QColor.fromRgba64(30331, 30331, 30331, 65535), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.highlight(),
+        QBrush(QColor(48, 140, 198, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.placeholderText(),
+        QBrush(QColor(0, 0, 0, 128), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.accent(), QBrush(QColor(48, 140, 198, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(made.cacheKey(), 4294967443)
+    self.assertAnswer(made.resolveMask(), 0)
     #  QPalette::QPalette(const QColor &button)
     made = QPalette(QColor(12, 34, 56))
     made = QPalette(QColor(200, 100, 50, 128))

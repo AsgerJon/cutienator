@@ -144,6 +144,8 @@ class TestQTextTableFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QTextTableFormat answers."""
     one, other = self.one, self.other
+    #  QTextTableFormat::QTextTableFormat()
+    made = QTextTableFormat()
     #  QTextTableFormat::QTextTableFormat(const QTextTableFormat &other)
     made = QTextTableFormat(other)
     made = QTextTableFormat(one)

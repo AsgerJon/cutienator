@@ -180,6 +180,7 @@ class TestQIdentityProxyModel(CharonTest):
     made = QIdentityProxyModel(parent)
     parent2 = QObject()
     made = QIdentityProxyModel(parent2)
+    made = QIdentityProxyModel()
 
   def test_drop_mime_data(self) -> None:
     """What 'dropMimeData' answers."""
@@ -200,12 +201,12 @@ class TestQIdentityProxyModel(CharonTest):
     data3 = QMimeData()
     self.assertAnswer(
         one.dropMimeData(
-            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+            data3, Qt.DropAction.LinkAction, 5, 7, QModelIndex()),
         False)
     data4 = QMimeData()
     self.assertAnswer(
         other.dropMimeData(
-            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+            data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)
 
   def test_insert_columns(self) -> None:

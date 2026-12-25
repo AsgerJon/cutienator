@@ -96,9 +96,13 @@ class TestQSpacerItem(CharonTest):
         2, 3, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
     self.assertAnswer(made.minimumSize(), QSize(2, 0))
     made = QSpacerItem(
-        3, 5, QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Minimum)
+        3,
+        5,
+        QSizePolicy.Policy.Ignored,
+        QSizePolicy.Policy.MinimumExpanding)
     self.assertAnswer(made.sizeHint(), QSize(3, 5))
     self.assertAnswer(made.minimumSize(), QSize(0, 5))
+    self.assertAnswer(made.expandingDirections(), Qt.Orientations.Vertical)
     made = QSpacerItem(2, 3)
     made = QSpacerItem(2, 3, QSizePolicy.Policy.Minimum)
     #  QSpacerItem::QSpacerItem(const QSpacerItem &other)
@@ -116,8 +120,12 @@ class TestQSpacerItem(CharonTest):
         2, 3, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
     self.assertAnswer(one.minimumSize(), QSize(2, 0))
     other.changeSize(
-        3, 5, QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Minimum)
+        3,
+        5,
+        QSizePolicy.Policy.Ignored,
+        QSizePolicy.Policy.MinimumExpanding)
     self.assertAnswer(other.minimumSize(), QSize(0, 5))
+    self.assertAnswer(other.expandingDirections(), Qt.Orientations.Vertical)
     one.changeSize(2, 3)
     self.assertAnswer(one.minimumSize(), QSize(2, 3))
     one.changeSize(2, 3, QSizePolicy.Policy.Minimum)

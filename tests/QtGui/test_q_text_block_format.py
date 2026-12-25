@@ -340,6 +340,8 @@ class TestQTextBlockFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QTextBlockFormat answers."""
     one, other = self.one, self.other
+    #  QTextBlockFormat::QTextBlockFormat()
+    made = QTextBlockFormat()
     #  QTextBlockFormat::QTextBlockFormat(const QTextBlockFormat &other)
     made = QTextBlockFormat(other)
     made = QTextBlockFormat(one)

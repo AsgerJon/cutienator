@@ -157,6 +157,8 @@ class TestQMetaEnum(CharonTest):
   def test_made(self) -> None:
     """What a new QMetaEnum answers."""
     one, other = self.one, self.other
+    #  QMetaEnum::QMetaEnum()
+    made = QMetaEnum()
     #  QMetaEnum::QMetaEnum(const QMetaEnum &other)
     made = QMetaEnum(other)
     made = QMetaEnum(one)

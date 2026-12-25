@@ -403,6 +403,7 @@ class TestQMainWindow(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    made = QMainWindow()
     parent3 = QWidget()
     made = QMainWindow(parent3)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))

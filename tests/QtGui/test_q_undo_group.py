@@ -113,6 +113,7 @@ class TestQUndoGroup(CharonTest):
     made = QUndoGroup(parent)
     parent2 = QObject()
     made = QUndoGroup(parent2)
+    made = QUndoGroup()
 
   def test_add_stack(self) -> None:
     """What 'addStack' answers."""

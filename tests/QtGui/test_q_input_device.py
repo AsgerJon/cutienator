@@ -80,9 +80,9 @@ class TestQInputDevice(CharonTest):
     self.assertAnswer(
         other.hasCapability(QInputDevice.Capability.All), False)
     self.assertAnswer(
-        one.hasCapability(QInputDevice.Capability.Position), False)
+        one.hasCapability(QInputDevice.Capability.Scroll), False)
     self.assertAnswer(
-        other.hasCapability(QInputDevice.Capability.All), False)
+        other.hasCapability(QInputDevice.Capability.MouseEmulation), False)
 
   def test_system_id(self) -> None:
     """What 'systemId' answers."""
@@ -112,6 +112,7 @@ class TestQInputDevice(CharonTest):
     made = QInputDevice(parent)
     parent2 = QObject()
     made = QInputDevice(parent2)
+    made = QInputDevice()
     #  QInputDevice::QInputDevice(const QString &name, qint64 systemId,
     #      DeviceType type, const QString &seatName, QObject *parent)
     parent3 = QObject()

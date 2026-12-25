@@ -81,6 +81,7 @@ class TestQSignalMapper(CharonTest):
     made = QSignalMapper(parent)
     parent2 = QObject()
     made = QSignalMapper(parent2)
+    made = QSignalMapper()
 
   def test_remove_mappings(self) -> None:
     """What 'removeMappings' answers."""

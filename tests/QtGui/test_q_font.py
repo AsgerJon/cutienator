@@ -732,6 +732,17 @@ class TestQFont(CharonTest):
   def test_made(self) -> None:
     """What a new QFont answers."""
     one, other = self.one, self.other
+    #  QFont::QFont()
+    made = QFont()
+    self.assertAnswer(made.family(), 'Sans Serif')
+    self.assertAnswer(made.families(), QStringList(['Sans Serif']))
+    self.assertAnswer(made.pointSize(), 9)
+    self.assertAnswer(made.pointSizeF(), 9.0)
+    self.assertAnswer(
+        made.key(), 'Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
+    self.assertAnswer(
+        made.toString(), 'Sans Serif,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
+    self.assertAnswer(made.resolveMask(), 0)
     #  QFont::QFont(const QString &family, int pointSize, int weight, bool
     #      italic)
     made = QFont('Hello World', 2, 3, True)

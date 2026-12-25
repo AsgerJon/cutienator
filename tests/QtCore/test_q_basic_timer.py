@@ -41,6 +41,11 @@ class TestQBasicTimer(CharonTest):
     self.assertAnswer(one.id(), Qt.TimerId.Invalid)
     self.assertAnswer(other.id(), Qt.TimerId.Invalid)
 
+  def test_made(self) -> None:
+    """What a new QBasicTimer answers."""
+    #  QBasicTimer::QBasicTimer()
+    made = QBasicTimer()
+
   def test_start(self) -> None:
     """What 'start' answers."""
     one, other = self.one, self.other

@@ -86,6 +86,11 @@ class TestQXmlStreamAttribute(CharonTest):
   def test_made(self) -> None:
     """What a new QXmlStreamAttribute answers."""
     one, other = self.one, self.other
+    #  QXmlStreamAttribute::QXmlStreamAttribute()
+    made = QXmlStreamAttribute()
+    self.assertAnswer(made.name(), '')
+    self.assertAnswer(made.qualifiedName(), '')
+    self.assertAnswer(made.value(), '')
     #  QXmlStreamAttribute::QXmlStreamAttribute(const QString &qualifiedName,
     #      const QString &value)
     made = QXmlStreamAttribute('Hello World', 'abcdefgh')

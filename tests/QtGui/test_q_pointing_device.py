@@ -109,3 +109,4 @@ class TestQPointingDevice(CharonTest):
     made = QPointingDevice(parent)
     parent2 = QObject()
     made = QPointingDevice(parent2)
+    made = QPointingDevice()

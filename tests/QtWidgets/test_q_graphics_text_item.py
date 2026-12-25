@@ -518,6 +518,7 @@ class TestQGraphicsTextItem(CharonTest):
     made = QGraphicsTextItem(parent)
     parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     made = QGraphicsTextItem(parent2)
+    made = QGraphicsTextItem()
     #  QGraphicsTextItem::QGraphicsTextItem(const QString &text,
     #      QGraphicsItem *parent)
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))

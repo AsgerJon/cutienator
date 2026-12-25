@@ -415,6 +415,7 @@ class TestQMessageBox(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    made = QMessageBox()
     #  QMessageBox::QMessageBox(Icon icon, const QString &title, const
     #      QString &text, StandardButtons buttons, QWidget *parent,
     #      Qt::WindowFlags flags)

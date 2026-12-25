@@ -33,6 +33,8 @@ class TestQStylePainter(CharonTest):
 
   def test_made(self) -> None:
     """What a new QStylePainter answers."""
+    #  QStylePainter::QStylePainter()
+    made = QStylePainter()
     #  QStylePainter::QStylePainter(QWidget *w)
     w5 = QWidget()
     made = QStylePainter(w5)

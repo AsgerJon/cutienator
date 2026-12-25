@@ -28,3 +28,8 @@ class TestQShowEvent(CharonTest):
     #  QShowEvent *QShowEvent::clone() const
     self.assertIsNotNone(one.clone())
     self.assertIsNotNone(other.clone())
+
+  def test_made(self) -> None:
+    """What a new QShowEvent answers."""
+    #  QShowEvent::QShowEvent()
+    made = QShowEvent()

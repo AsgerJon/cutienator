@@ -114,6 +114,7 @@ class TestQGraphicsPathItem(CharonTest):
     made = QGraphicsPathItem(parent)
     parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     made = QGraphicsPathItem(parent2)
+    made = QGraphicsPathItem()
     #  QGraphicsPathItem::QGraphicsPathItem(const QPainterPath &path,
     #      QGraphicsItem *parent)
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))

@@ -221,8 +221,25 @@ class TestQIODevice(CharonTest):
     self.assertAnswer(one.isReadable(), True)
     self.assertAnswer(one.readChannelCount(), 1)
     self.assertAnswer(other.open(QIODeviceBase.OpenMode.ExistingOnly), False)
-    self.assertAnswer(one.open(QIODeviceBase.OpenMode.ReadOnly), True)
-    self.assertAnswer(other.open(QIODeviceBase.OpenMode.ExistingOnly), False)
+    self.assertAnswer(one.open(QIODeviceBase.OpenMode.Truncate), True)
+    self.assertAnswer(
+        one.openMode(),
+        QIODeviceBase.OpenMode.WriteOnly |
+        QIODeviceBase.OpenMode.Truncate |
+        QIODeviceBase.OpenMode.Unbuffered)
+    self.assertAnswer(one.isReadable(), False)
+    self.assertAnswer(one.isWritable(), True)
+    self.assertAnswer(one.readChannelCount(), 0)
+    self.assertAnswer(one.writeChannelCount(), 1)
+    self.assertAnswer(other.open(QIODeviceBase.OpenMode.Append), True)
+    self.assertAnswer(
+        other.openMode(),
+        QIODeviceBase.OpenMode.WriteOnly |
+        QIODeviceBase.OpenMode.Append |
+        QIODeviceBase.OpenMode.Unbuffered)
+    self.assertAnswer(other.isOpen(), True)
+    self.assertAnswer(other.isWritable(), True)
+    self.assertAnswer(other.writeChannelCount(), 1)
 
   def test_close(self) -> None:
     """What 'close' answers."""

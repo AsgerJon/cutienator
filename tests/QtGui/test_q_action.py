@@ -409,6 +409,7 @@ class TestQAction(CharonTest):
     made = QAction(parent)
     parent2 = QObject()
     made = QAction(parent2)
+    made = QAction()
     #  QAction::QAction(const QString &text, QObject *parent)
     parent3 = QObject()
     made = QAction('Hello World', parent3)

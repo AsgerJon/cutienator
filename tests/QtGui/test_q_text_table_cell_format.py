@@ -627,6 +627,8 @@ class TestQTextTableCellFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QTextTableCellFormat answers."""
     one, other = self.one, self.other
+    #  QTextTableCellFormat::QTextTableCellFormat()
+    made = QTextTableCellFormat()
     #  QTextTableCellFormat::QTextTableCellFormat(const QTextTableCellFormat
     #      &other)
     made = QTextTableCellFormat(other)

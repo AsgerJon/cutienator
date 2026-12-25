@@ -70,6 +70,8 @@ class TestQLatin1StringMatcher(CharonTest):
   def test_made(self) -> None:
     """What a new QLatin1StringMatcher answers."""
     one, other = self.one, self.other
+    #  QLatin1StringMatcher::QLatin1StringMatcher()
+    made = QLatin1StringMatcher()
     #  QLatin1StringMatcher::QLatin1StringMatcher(QLatin1StringView pattern,
     #      Qt::CaseSensitivity cs)
     made = QLatin1StringMatcher(

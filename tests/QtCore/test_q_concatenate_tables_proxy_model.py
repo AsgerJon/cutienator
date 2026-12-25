@@ -161,12 +161,12 @@ class TestQConcatenateTablesProxyModel(CharonTest):
     data3 = QMimeData()
     self.assertAnswer(
         one.canDropMimeData(
-            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+            data3, Qt.DropAction.LinkAction, 5, 7, QModelIndex()),
         False)
     data4 = QMimeData()
     self.assertAnswer(
         other.canDropMimeData(
-            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+            data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)
 
   def test_span(self) -> None:
@@ -210,6 +210,7 @@ class TestQConcatenateTablesProxyModel(CharonTest):
     made = QConcatenateTablesProxyModel(parent)
     parent2 = QObject()
     made = QConcatenateTablesProxyModel(parent2)
+    made = QConcatenateTablesProxyModel()
 
   def test_add_source_model(self) -> None:
     """What 'addSourceModel' answers."""
@@ -246,10 +247,10 @@ class TestQConcatenateTablesProxyModel(CharonTest):
     data3 = QMimeData()
     self.assertAnswer(
         one.dropMimeData(
-            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+            data3, Qt.DropAction.LinkAction, 5, 7, QModelIndex()),
         False)
     data4 = QMimeData()
     self.assertAnswer(
         other.dropMimeData(
-            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+            data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)

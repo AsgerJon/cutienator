@@ -928,6 +928,25 @@ class TestQPixmap(CharonTest):
   def test_made(self) -> None:
     """What a new QPixmap answers."""
     one, other = self.one, self.other
+    #  QPixmap::QPixmap()
+    made = QPixmap()
+    self.assertAnswer(made.isNull(), True)
+    self.assertAnswer(made.width(), 0)
+    self.assertAnswer(made.height(), 0)
+    self.assertAnswer(made.size(), QSize(0, 0))
+    self.assertAnswer(made.rect(), QRect(0, 0, 0, 0))
+    self.assertAnswer(made.depth(), 0)
+    self.assertAnswer(made.deviceIndependentSize(), QSizeF(0.0, 0.0))
+    self.assertAnswer(made.toImage(), QImage())
+    self.assertAnswer(made.cacheKey(), 0)
+    self.assertAnswer(made.isDetached(), False)
+    self.assertAnswer(made.widthMM(), 0)
+    self.assertAnswer(made.heightMM(), 0)
+    self.assertAnswer(made.logicalDpiX(), 0)
+    self.assertAnswer(made.logicalDpiY(), 0)
+    self.assertAnswer(made.physicalDpiX(), 0)
+    self.assertAnswer(made.physicalDpiY(), 0)
+    self.assertAnswer(made.devicePixelRatioF(), 0.0)
     #  QPixmap::QPixmap(int w, int h)
     made = QPixmap(2, 3)
     self.assertAnswer(made.width(), 2)
@@ -1090,13 +1109,13 @@ class TestQPixmap(CharonTest):
                 QByteArray(
                     b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100'
                     b' 50 9 8 7 ')),
-            Qt.ImageConversionFlags.ColorMode_Mask),
+            Qt.ImageConversionFlags.OrderedDither),
         True)
     self.assertAnswer(
         other.convertFromImage(
             QImage.fromData(
                 QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')),
-            Qt.ImageConversionFlags.NoFormatConversion),
+            Qt.ImageConversionFlags.DiffuseAlphaDither),
         True)
     self.assertAnswer(
         one.convertFromImage(

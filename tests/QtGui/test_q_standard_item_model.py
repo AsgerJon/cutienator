@@ -354,6 +354,7 @@ class TestQStandardItemModel(CharonTest):
     made = QStandardItemModel(parent)
     parent2 = QObject()
     made = QStandardItemModel(parent2)
+    made = QStandardItemModel()
     #  QStandardItemModel::QStandardItemModel(int rows, int columns, QObject
     #      *parent)
     parent3 = QObject()
@@ -521,12 +522,12 @@ class TestQStandardItemModel(CharonTest):
     data3 = QMimeData()
     self.assertAnswer(
         one.dropMimeData(
-            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+            data3, Qt.DropAction.LinkAction, 5, 7, QModelIndex()),
         False)
     data4 = QMimeData()
     self.assertAnswer(
         other.dropMimeData(
-            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+            data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)
 
   def test_item_changed(self) -> None:

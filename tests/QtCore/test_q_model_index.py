@@ -164,6 +164,8 @@ class TestQModelIndex(CharonTest):
   def test_made(self) -> None:
     """What a new QModelIndex answers."""
     one, other = self.one, self.other
+    #  QModelIndex::QModelIndex()
+    made = QModelIndex()
     #  QModelIndex::QModelIndex(const QModelIndex &other)
     made = QModelIndex(other)
     made = QModelIndex(one)

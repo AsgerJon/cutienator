@@ -87,6 +87,8 @@ class TestQTextDocumentWriter(CharonTest):
 
   def test_made(self) -> None:
     """What a new QTextDocumentWriter answers."""
+    #  QTextDocumentWriter::QTextDocumentWriter()
+    made = QTextDocumentWriter()
     #  QTextDocumentWriter::QTextDocumentWriter(QIODevice *device, const
     #      QByteArray &format)
     device3 = QBuffer()

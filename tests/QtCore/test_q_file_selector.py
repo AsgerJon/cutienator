@@ -82,3 +82,4 @@ class TestQFileSelector(CharonTest):
     made = QFileSelector(parent)
     parent2 = QObject()
     made = QFileSelector(parent2)
+    made = QFileSelector()

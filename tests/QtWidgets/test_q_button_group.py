@@ -101,6 +101,7 @@ class TestQButtonGroup(CharonTest):
     made = QButtonGroup(parent)
     parent2 = QObject()
     made = QButtonGroup(parent2)
+    made = QButtonGroup()
 
   def test_add_button(self) -> None:
     """What 'addButton' answers."""

@@ -331,6 +331,7 @@ class TestQLabel(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    made = QLabel()
     parent3 = QWidget()
     made = QLabel(parent3)
     self.assertAnswer(made.frameRect(), QRect(0, 0, 100, 30))

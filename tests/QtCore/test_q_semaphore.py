@@ -34,6 +34,7 @@ class TestQSemaphore(CharonTest):
     self.assertAnswer(made.available(), 2)
     made = QSemaphore(3)
     self.assertAnswer(made.available(), 3)
+    made = QSemaphore()
 
   def test_try_acquire(self) -> None:
     """What 'tryAcquire' answers."""

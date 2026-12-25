@@ -287,6 +287,8 @@ class TestQMetaProperty(CharonTest):
   def test_made(self) -> None:
     """What a new QMetaProperty answers."""
     one, other = self.one, self.other
+    #  QMetaProperty::QMetaProperty()
+    made = QMetaProperty()
     #  QMetaProperty::QMetaProperty(const QMetaProperty &other)
     made = QMetaProperty(other)
     made = QMetaProperty(one)

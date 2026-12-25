@@ -44,6 +44,8 @@ class TestQContactsPermission(CharonTest):
   def test_made(self) -> None:
     """What a new QContactsPermission answers."""
     one, other = self.one, self.other
+    #  QContactsPermission::QContactsPermission()
+    made = QContactsPermission()
     #  QContactsPermission::QContactsPermission(const QContactsPermission
     #      &other)
     made = QContactsPermission(other)

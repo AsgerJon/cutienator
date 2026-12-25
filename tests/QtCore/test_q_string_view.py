@@ -772,6 +772,24 @@ class TestQStringView(CharonTest):
     self.assertAnswer(one[2], QChar('l'))
     self.assertAnswer(other[3], QChar('d'))
 
+  def test_made(self) -> None:
+    """What a new QStringView answers."""
+    #  QStringView::QStringView()
+    made = QStringView()
+    self.assertAnswer(made.toString(), '')
+    self.assertAnswer(made.size(), 0)
+    self.assertAnswer(made.toLatin1(), QByteArray(b''))
+    self.assertAnswer(made.toUtf8(), QByteArray(b''))
+    self.assertAnswer(made.toLocal8Bit(), QByteArray(b''))
+    self.assertAnswer(made.toUcs4(), QList['quint32']([]))
+    self.assertAnswer(made.trimmed(), '')
+    self.assertAnswer(made.isUpper(), True)
+    self.assertAnswer(made.isLower(), True)
+    self.assertAnswer(made.empty(), True)
+    self.assertAnswer(made.isNull(), True)
+    self.assertAnswer(made.isEmpty(), True)
+    self.assertAnswer(made.length(), 0)
+
   def test_truncate(self) -> None:
     """What 'truncate' answers."""
     one, other = self.one, self.other

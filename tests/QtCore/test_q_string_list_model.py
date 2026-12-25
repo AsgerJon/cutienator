@@ -140,6 +140,7 @@ class TestQStringListModel(CharonTest):
     made = QStringListModel(parent)
     parent2 = QObject()
     made = QStringListModel(parent2)
+    made = QStringListModel()
     #  QStringListModel::QStringListModel(const QStringList &strings, QObject
     #      *parent)
     parent3 = QObject()

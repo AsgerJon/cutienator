@@ -598,6 +598,8 @@ class TestQStandardItem(CharonTest):
 
   def test_made(self) -> None:
     """What a new QStandardItem answers."""
+    #  QStandardItem::QStandardItem()
+    made = QStandardItem()
     #  QStandardItem::QStandardItem(const QString &text)
     made = QStandardItem('Hello World')
     self.assertAnswer(made.text(), 'Hello World')

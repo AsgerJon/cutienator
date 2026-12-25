@@ -135,6 +135,8 @@ class TestQMetaSequence(CharonTest):
   def test_made(self) -> None:
     """What a new QMetaSequence answers."""
     one, other = self.one, self.other
+    #  QMetaSequence::QMetaSequence()
+    made = QMetaSequence()
     #  QMetaSequence::QMetaSequence(const QMetaSequence &other)
     made = QMetaSequence(other)
     made = QMetaSequence(one)

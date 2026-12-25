@@ -398,22 +398,29 @@ class TestQTreeWidgetItem(CharonTest):
     """What a new QTreeWidgetItem answers."""
     #  QTreeWidgetItem::QTreeWidgetItem(int type)
     made = QTreeWidgetItem(2)
+    self.assertAnswer(made.type(), 2)
     made = QTreeWidgetItem(3)
+    self.assertAnswer(made.type(), 3)
+    made = QTreeWidgetItem()
     #  QTreeWidgetItem::QTreeWidgetItem(const QStringList &strings, int type)
     made = QTreeWidgetItem(
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']), 2)
     self.assertAnswer(made.columnCount(), 8)
+    self.assertAnswer(made.type(), 2)
     made = QTreeWidgetItem(
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']), 3)
     self.assertAnswer(made.columnCount(), 8)
+    self.assertAnswer(made.type(), 3)
     made = QTreeWidgetItem(
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
     self.assertAnswer(made.columnCount(), 8)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, int type)
     treeview7 = QTreeWidget()
     made = QTreeWidgetItem(treeview7, 2)
+    self.assertAnswer(made.type(), 2)
     treeview8 = QTreeWidget()
     made = QTreeWidgetItem(treeview8, 3)
+    self.assertAnswer(made.type(), 3)
     treeview9 = QTreeWidget()
     made = QTreeWidgetItem(treeview9)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, const
@@ -424,12 +431,14 @@ class TestQTreeWidgetItem(CharonTest):
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']),
         2)
     self.assertAnswer(made.columnCount(), 8)
+    self.assertAnswer(made.type(), 2)
     treeview11 = QTreeWidget()
     made = QTreeWidgetItem(
         treeview11,
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),
         3)
     self.assertAnswer(made.columnCount(), 8)
+    self.assertAnswer(made.type(), 3)
     treeview12 = QTreeWidget()
     made = QTreeWidgetItem(
         treeview12,
@@ -440,17 +449,21 @@ class TestQTreeWidgetItem(CharonTest):
     treeview13 = QTreeWidget()
     after5 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(treeview13, after5, 2)
+    self.assertAnswer(made.type(), 2)
     treeview14 = QTreeWidget()
     after6 = QTreeWidgetItem(QStringList(['x', 'gh']))
     made = QTreeWidgetItem(treeview14, after6, 3)
+    self.assertAnswer(made.type(), 3)
     treeview15 = QTreeWidget()
     after7 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(treeview15, after7)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, int type)
     parent7 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(parent7, 2)
+    self.assertAnswer(made.type(), 2)
     parent8 = QTreeWidgetItem(QStringList(['x', 'gh']))
     made = QTreeWidgetItem(parent8, 3)
+    self.assertAnswer(made.type(), 3)
     parent9 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(parent9)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, const
@@ -461,12 +474,14 @@ class TestQTreeWidgetItem(CharonTest):
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']),
         2)
     self.assertAnswer(made.columnCount(), 8)
+    self.assertAnswer(made.type(), 2)
     parent11 = QTreeWidgetItem(QStringList(['x', 'gh']))
     made = QTreeWidgetItem(
         parent11,
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),
         3)
     self.assertAnswer(made.columnCount(), 8)
+    self.assertAnswer(made.type(), 3)
     parent12 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(
         parent12,
@@ -477,9 +492,11 @@ class TestQTreeWidgetItem(CharonTest):
     parent13 = QTreeWidgetItem(QStringList(['a', 'bc']))
     after8 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(parent13, after8, 2)
+    self.assertAnswer(made.type(), 2)
     parent14 = QTreeWidgetItem(QStringList(['x', 'gh']))
     after9 = QTreeWidgetItem(QStringList(['x', 'gh']))
     made = QTreeWidgetItem(parent14, after9, 3)
+    self.assertAnswer(made.type(), 3)
     parent15 = QTreeWidgetItem(QStringList(['a', 'bc']))
     after10 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(parent15, after10)

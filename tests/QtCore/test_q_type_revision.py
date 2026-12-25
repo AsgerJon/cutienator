@@ -69,6 +69,8 @@ class TestQTypeRevision(CharonTest):
   def test_made(self) -> None:
     """What a new QTypeRevision answers."""
     one, other = self.one, self.other
+    #  QTypeRevision::QTypeRevision()
+    made = QTypeRevision()
     #  QTypeRevision::QTypeRevision(const QTypeRevision &other)
     made = QTypeRevision(other)
     made = QTypeRevision(one)

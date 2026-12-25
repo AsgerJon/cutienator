@@ -351,6 +351,7 @@ class TestQFormLayout(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(11, 11, -22, -22))
     self.assertAnswer(made.totalMinimumSize(), QSize(22, 22))
     self.assertAnswer(made.totalSizeHint(), QSize(22, 22))
+    made = QFormLayout()
 
   def test_add_row(self) -> None:
     """What 'addRow' answers."""

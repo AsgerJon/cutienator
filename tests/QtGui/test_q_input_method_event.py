@@ -76,3 +76,8 @@ class TestQInputMethodEvent(CharonTest):
     self.assertAnswer(one.replacementLength(), 0)
     one.setCommitString('Hello World', 2)
     self.assertAnswer(one.replacementStart(), 2)
+
+  def test_made(self) -> None:
+    """What a new QInputMethodEvent answers."""
+    #  QInputMethodEvent::QInputMethodEvent()
+    made = QInputMethodEvent()

@@ -101,6 +101,8 @@ class TestQGradient(CharonTest):
   def test_made(self) -> None:
     """What a new QGradient answers."""
     one, other = self.one, self.other
+    #  QGradient::QGradient()
+    made = QGradient()
     #  QGradient::QGradient(Preset a0)
     made = QGradient(QGradient.Preset.WarmFlame)
     self.assertAnswer(made.type(), QGradient.Type.LinearGradient)

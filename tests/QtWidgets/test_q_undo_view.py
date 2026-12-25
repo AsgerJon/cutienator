@@ -139,6 +139,7 @@ class TestQUndoView(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QUndoView()
     #  QUndoView::QUndoView(QUndoStack *stack, QWidget *parent)
     stack3 = QUndoStack()
     parent3 = QWidget()

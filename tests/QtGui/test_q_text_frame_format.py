@@ -300,6 +300,8 @@ class TestQTextFrameFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QTextFrameFormat answers."""
     one, other = self.one, self.other
+    #  QTextFrameFormat::QTextFrameFormat()
+    made = QTextFrameFormat()
     #  QTextFrameFormat::QTextFrameFormat(const QTextFrameFormat &other)
     made = QTextFrameFormat(other)
     made = QTextFrameFormat(one)

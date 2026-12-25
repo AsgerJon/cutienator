@@ -182,6 +182,7 @@ class TestQFrame(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    made = QFrame()
     parent3 = QWidget()
     made = QFrame(parent3)
     self.assertAnswer(made.frameRect(), QRect(0, 0, 100, 30))

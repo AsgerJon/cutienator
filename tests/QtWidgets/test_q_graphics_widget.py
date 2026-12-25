@@ -169,9 +169,9 @@ class TestQGraphicsWidget(CharonTest):
     self.assertAnswer(
         other.testAttribute(Qt.WidgetAttribute.WA_AttributeCount), False)
     self.assertAnswer(
-        one.testAttribute(Qt.WidgetAttribute.WA_UnderMouse), False)
+        one.testAttribute(Qt.WidgetAttribute.WA_QuitOnClose), False)
     self.assertAnswer(
-        other.testAttribute(Qt.WidgetAttribute.WA_AttributeCount), False)
+        other.testAttribute(Qt.WidgetAttribute.WA_RightToLeft), False)
 
   def test_type(self) -> None:
     """What 'type' answers."""
@@ -481,6 +481,7 @@ class TestQGraphicsWidget(CharonTest):
         QGraphicsItem.GraphicsItemFlags.ItemUsesExtendedStyleOption |
         QGraphicsItem.GraphicsItemFlags.ItemSendsGeometryChanges |
         QGraphicsItem.GraphicsItemFlags.ItemIsPanel)
+    made = QGraphicsWidget()
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
     made = QGraphicsWidget(parent3)
 

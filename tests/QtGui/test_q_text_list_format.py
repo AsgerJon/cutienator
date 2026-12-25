@@ -169,6 +169,8 @@ class TestQTextListFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QTextListFormat answers."""
     one, other = self.one, self.other
+    #  QTextListFormat::QTextListFormat()
+    made = QTextListFormat()
     #  QTextListFormat::QTextListFormat(const QTextListFormat &other)
     made = QTextListFormat(other)
     made = QTextListFormat(one)

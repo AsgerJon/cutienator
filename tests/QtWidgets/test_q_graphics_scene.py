@@ -441,6 +441,7 @@ class TestQGraphicsScene(CharonTest):
     made = QGraphicsScene(parent)
     parent2 = QObject()
     made = QGraphicsScene(parent2)
+    made = QGraphicsScene()
     #  QGraphicsScene::QGraphicsScene(const QRectF &sceneRect, QObject
     #      *parent)
     parent3 = QObject()

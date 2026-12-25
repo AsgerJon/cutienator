@@ -1,0 +1,75 @@
+"""
+TestQStartedBarrier asks each function of QStartedBarrier what Qt answers in
+C++.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by dev_tooling.Charon: the answers are those of Qt 6.12.0, asked
+#  in C++. Changes made here are lost.
+from __future__ import annotations
+
+from cutienator.QtCore import QEvent, QObject
+from cutienator.QtTaskTree import QStartedBarrier
+
+from tests.charon_test import CharonTest
+
+
+class TestQStartedBarrier(CharonTest):
+  """The functions of QStartedBarrier."""
+
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QStartedBarrier()
+    self.other = QStartedBarrier()
+
+  def test_tr(self) -> None:
+    """What 'tr' answers."""
+    #  QString QtTaskTree::QStartedBarrier::tr(const char *s, const char *c,
+    #      int n)
+    self.assertAnswer(
+        QStartedBarrier.tr('Hello World', 'abcdefgh', 2), 'Hello World')
+    self.assertAnswer(
+        QStartedBarrier.tr('abcdefgh', 'x=1; y=2', 3), 'abcdefgh')
+    self.assertAnswer(QStartedBarrier.tr('Hello World'), 'Hello World')
+    self.assertAnswer(
+        QStartedBarrier.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_meta_object(self) -> None:
+    """What 'metaObject' answers."""
+    one, other = self.one, self.other
+    #  const QMetaObject *QtTaskTree::QStartedBarrier::metaObject() const
+    self.assertIsNotNone(one.metaObject())
+    self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QStartedBarrier answers."""
+    #  QtTaskTree::QStartedBarrier::QStartedBarrier()
+    made = QStartedBarrier()
+    #  QtTaskTree::QStartedBarrier::QStartedBarrier(QObject *parent)
+    parent3 = QObject()
+    made = QStartedBarrier(parent3)
+    parent4 = QObject()
+    made = QStartedBarrier(parent4)
+    #  QtTaskTree::QStartedBarrier::QStartedBarrier(qsizetype limit, QObject
+    #      *parent)
+    parent5 = QObject()
+    made = QStartedBarrier(2, parent5)
+    self.assertAnswer(made.limit(), 2)
+    parent6 = QObject()
+    made = QStartedBarrier(3, parent6)
+    self.assertAnswer(made.limit(), 3)
+    made = QStartedBarrier(2)
+    self.assertAnswer(made.limit(), 2)
+
+  def test_event(self) -> None:
+    """What 'event' answers."""
+    one, other = self.one, self.other
+    #  bool QtTaskTree::QStartedBarrier::event(QEvent *event)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)

@@ -122,6 +122,8 @@ class TestQMetaAssociation(CharonTest):
   def test_made(self) -> None:
     """What a new QMetaAssociation answers."""
     one, other = self.one, self.other
+    #  QMetaAssociation::QMetaAssociation()
+    made = QMetaAssociation()
     #  QMetaAssociation::QMetaAssociation(const QMetaAssociation &other)
     made = QMetaAssociation(other)
     made = QMetaAssociation(one)

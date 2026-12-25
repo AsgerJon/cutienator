@@ -42,6 +42,11 @@ class TestQSequentialIterable(CharonTest):
     self.assertAnswer(one.canRandomAccessIterate(), False)
     self.assertAnswer(other.canRandomAccessIterate(), False)
 
+  def test_made(self) -> None:
+    """What a new QSequentialIterable answers."""
+    #  QSequentialIterable::QSequentialIterable()
+    made = QSequentialIterable()
+
   def test_set(self) -> None:
     """What 'set' answers."""
     one, other = self.one, self.other

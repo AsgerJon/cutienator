@@ -146,10 +146,10 @@ class TestQSurfaceFormat(CharonTest):
         other.testOption(QSurfaceFormat.FormatOption.ProtectedContent),
         False)
     self.assertAnswer(
-        one.testOption(QSurfaceFormat.FormatOption.StereoBuffers), False)
-    self.assertAnswer(
-        other.testOption(QSurfaceFormat.FormatOption.ProtectedContent),
+        one.testOption(QSurfaceFormat.FormatOption.DeprecatedFunctions),
         False)
+    self.assertAnswer(
+        other.testOption(QSurfaceFormat.FormatOption.DebugContext), False)
 
   def test_options(self) -> None:
     """What 'options' answers."""
@@ -356,6 +356,8 @@ class TestQSurfaceFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QSurfaceFormat answers."""
     one, other = self.one, self.other
+    #  QSurfaceFormat::QSurfaceFormat()
+    made = QSurfaceFormat()
     #  QSurfaceFormat::QSurfaceFormat(FormatOptions options)
     made = QSurfaceFormat(QSurfaceFormat.FormatOptions.StereoBuffers)
     self.assertAnswer(made.stereo(), True)

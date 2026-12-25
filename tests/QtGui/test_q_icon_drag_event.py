@@ -29,3 +29,8 @@ class TestQIconDragEvent(CharonTest):
     #  QIconDragEvent *QIconDragEvent::clone() const
     self.assertIsNotNone(one.clone())
     self.assertIsNotNone(other.clone())
+
+  def test_made(self) -> None:
+    """What a new QIconDragEvent answers."""
+    #  QIconDragEvent::QIconDragEvent()
+    made = QIconDragEvent()

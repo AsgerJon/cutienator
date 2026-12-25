@@ -521,6 +521,7 @@ class TestQSortFilterProxyModel(CharonTest):
     made = QSortFilterProxyModel(parent)
     parent2 = QObject()
     made = QSortFilterProxyModel(parent2)
+    made = QSortFilterProxyModel()
 
   def test_invalidate(self) -> None:
     """What 'invalidate' answers."""
@@ -584,12 +585,12 @@ class TestQSortFilterProxyModel(CharonTest):
     data3 = QMimeData()
     self.assertAnswer(
         one.dropMimeData(
-            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+            data3, Qt.DropAction.LinkAction, 5, 7, QModelIndex()),
         False)
     data4 = QMimeData()
     self.assertAnswer(
         other.dropMimeData(
-            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+            data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)
 
   def test_insert_rows(self) -> None:

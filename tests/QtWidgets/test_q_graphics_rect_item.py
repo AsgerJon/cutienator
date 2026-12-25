@@ -124,6 +124,7 @@ class TestQGraphicsRectItem(CharonTest):
     made = QGraphicsRectItem(parent)
     parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     made = QGraphicsRectItem(parent2)
+    made = QGraphicsRectItem()
     #  QGraphicsRectItem::QGraphicsRectItem(const QRectF &rect, QGraphicsItem
     #      *parent)
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))

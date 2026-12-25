@@ -244,6 +244,8 @@ class TestQCborStreamReader(CharonTest):
 
   def test_made(self) -> None:
     """What a new QCborStreamReader answers."""
+    #  QCborStreamReader::QCborStreamReader()
+    made = QCborStreamReader()
     #  QCborStreamReader::QCborStreamReader(const QByteArray &data)
     made = QCborStreamReader(QByteArray(b'Hello World'))
     self.assertAnswer(made.isValid(), True)

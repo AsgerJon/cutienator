@@ -91,6 +91,7 @@ class TestQIntValidator(CharonTest):
     made = QIntValidator(parent)
     parent2 = QObject()
     made = QIntValidator(parent2)
+    made = QIntValidator()
     #  QIntValidator::QIntValidator(int bottom, int top, QObject *parent)
     parent3 = QObject()
     made = QIntValidator(2, 3, parent3)

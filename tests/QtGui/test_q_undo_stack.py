@@ -186,6 +186,7 @@ class TestQUndoStack(CharonTest):
     made = QUndoStack(parent)
     parent2 = QObject()
     made = QUndoStack(parent2)
+    made = QUndoStack()
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

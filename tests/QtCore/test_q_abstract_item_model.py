@@ -144,12 +144,12 @@ class TestQAbstractItemModel(CharonTest):
     data3 = QMimeData()
     self.assertAnswer(
         one.canDropMimeData(
-            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+            data3, Qt.DropAction.LinkAction, 5, 7, QModelIndex()),
         False)
     data4 = QMimeData()
     self.assertAnswer(
         other.canDropMimeData(
-            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+            data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)
 
   def test_supported_drop_actions(self) -> None:
@@ -252,13 +252,13 @@ class TestQAbstractItemModel(CharonTest):
     self.assertAnswer(
         one.checkIndex(
             QModelIndex(),
-            QAbstractItemModel.CheckIndexOptions.IndexIsValid),
-        False)
+            QAbstractItemModel.CheckIndexOptions.DoNotUseParent),
+        True)
     self.assertAnswer(
         other.checkIndex(
             QModelIndex(),
-            QAbstractItemModel.CheckIndexOptions.ParentIsInvalid),
-        True)
+            QAbstractItemModel.CheckIndexOptions.IndexIsValid),
+        False)
     self.assertAnswer(one.checkIndex(QModelIndex()), True)
 
   def test_set_data(self) -> None:
@@ -320,12 +320,12 @@ class TestQAbstractItemModel(CharonTest):
     data3 = QMimeData()
     self.assertAnswer(
         one.dropMimeData(
-            data3, Qt.DropAction.CopyAction, 5, 7, QModelIndex()),
+            data3, Qt.DropAction.LinkAction, 5, 7, QModelIndex()),
         False)
     data4 = QMimeData()
     self.assertAnswer(
         other.dropMimeData(
-            data4, Qt.DropAction.TargetMoveAction, 7, 2, QModelIndex()),
+            data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)
 
   def test_insert_rows(self) -> None:

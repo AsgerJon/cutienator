@@ -67,11 +67,11 @@ class TestQInputDialog(CharonTest):
             QInputDialog.InputDialogOption.UsePlainTextEditForTextInput),
         False)
     self.assertAnswer(
-        one.testOption(QInputDialog.InputDialogOption.NoButtons), False)
-    self.assertAnswer(
-        other.testOption(
-            QInputDialog.InputDialogOption.UsePlainTextEditForTextInput),
+        one.testOption(
+            QInputDialog.InputDialogOption.UseListViewForComboBoxItems),
         False)
+    self.assertAnswer(
+        other.testOption(QInputDialog.InputDialogOption.NoButtons), False)
 
   def test_options(self) -> None:
     """What 'options' answers."""
@@ -441,6 +441,7 @@ class TestQInputDialog(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204479))
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    made = QInputDialog()
     parent3 = QWidget()
     made = QInputDialog(parent3)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))

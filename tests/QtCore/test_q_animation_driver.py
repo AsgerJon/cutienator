@@ -60,6 +60,7 @@ class TestQAnimationDriver(CharonTest):
     made = QAnimationDriver(parent)
     parent2 = QObject()
     made = QAnimationDriver(parent2)
+    made = QAnimationDriver()
 
   def test_advance(self) -> None:
     """What 'advance' answers."""

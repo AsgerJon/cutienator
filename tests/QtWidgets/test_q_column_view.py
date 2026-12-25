@@ -203,6 +203,7 @@ class TestQColumnView(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QColumnView()
 
   def test_scroll_to(self) -> None:
     """What 'scrollTo' answers."""

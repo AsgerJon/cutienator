@@ -229,7 +229,7 @@ class Charon:
     from cutienator.QtCore import qVersion
     self.__about_class__ = about = {
         'class': name, 'qtClass': qtClass, 'package': package,
-        'objectClass': qtClass,
+        'objectClass': qtClass, 'cuteClass': cuteClass,
         'version': qVersion(), 'kinds': kinds,
         'objects': {word: text for word, (text, _) in found},
         'cppObjects': {word: text for word, (_, text) in found},
@@ -252,6 +252,9 @@ class Charon:
     twin.setScreenCommand(os.environ.get('CHARON_SCREEN', ''))
     parts = self._findParts(package.partition('.')[0])
     twin.setPartNames(*parts)
+    folder = os.path.dirname(importlib.import_module('cutienator').__file__)
+    about['homes'] = (*(part for part in parts if os.path.isdir(
+        os.path.join(folder, part))),)
     about['application'] = next((
         name for part, name in (('QtWidgets', 'QApplication'),
                                 ('QtGui', 'QGuiApplication'))
@@ -379,11 +382,26 @@ class Charon:
           continue
         if call['const'] and not call['parameters'] and not (
             call['static'] or call['gives'] == 'void'):
-          out[name] = dict(call, kind=kinds.get(call['given'], None))
+          out[name] = dict(
+              call, kind=kinds.get(call['given'], None),
+              given=self._findHint(call['given'], one))
         else:
           #  A name with several forms is none to be read.
           out.setdefault(name, {})
     return {name: call for name, call in out.items() if call}
+
+  @staticmethod
+  def _findHint(hint: str, cuteClass: type) -> str:
+    """Gives the hint of what a function gives, with a class written inside
+    of the class as a program writes it: 'QList[QSortPolicy.SortType]'."""
+    found = re.match(r'(.*\[)(\w+)\]$', hint)
+    if found is None:
+      return hint
+    before, name = found.groups()
+    for one in cuteClass.__mro__:
+      if isinstance(vars(one).get(name, None), type):
+        return '%s%s.%s]' % (before, one.__name__, name)
+    return hint
 
   def _findGiven(self, call: Record, about: Record) -> str:
     """Gives the class of Qt of the object a call gives, where it gives one
@@ -394,7 +412,7 @@ class Charon:
     if plain in known:
       return plain if known[plain] else ''
     known[plain] = {}
-    if re.match(r'Q[A-Z]\w*$', plain) is None or hint != plain or (
+    if re.match(r'Q[A-Z0-9]\w*$', plain) is None or hint != plain or (
         self.__sample_expert__.isValueClass(plain)):
       return ''
     for home in ('QtCore', 'QtGui', 'QtWidgets', about['package']):
@@ -499,7 +517,8 @@ class Charon:
     needed = {partName, *Rituals.getQtDependencies(partName)}
     return (*(part for part in ('QtCore', 'QtGui', 'QtWidgets')
               if part in needed or part == 'QtCore'),
-            *(part for part in sorted(needed)
+            *(part for part in sorted(needed, key=lambda each: (
+                each == partName, each))
               if part not in ('QtCore', 'QtGui', 'QtWidgets')))
 
   def _readMeant(self) -> Dict[str, str]:
@@ -706,7 +725,7 @@ class Charon:
         'cppArguments': cppArguments, 'pythonArguments': pythonArguments,
         'cppAfter': after, 'read': read, 'made': made, 'cppNumbers': numbers,
         'given': about['class'] if call['name'] == '__init__' else (
-            call['given']),
+            self._findHint(call['given'], about['cuteClass'])),
         'kind': about['kinds'].get(call['given'], None)}
 
   @staticmethod

@@ -96,6 +96,7 @@ class TestQGraphicsBlurEffect(CharonTest):
     made = QGraphicsBlurEffect(parent)
     parent2 = QObject()
     made = QGraphicsBlurEffect(parent2)
+    made = QGraphicsBlurEffect()
 
   def test_blur_radius_changed(self) -> None:
     """What 'blurRadiusChanged' answers."""

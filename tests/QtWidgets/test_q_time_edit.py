@@ -75,6 +75,7 @@ class TestQTimeEdit(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QTimeEdit()
     #  QTimeEdit::QTimeEdit(QTime time, QWidget *parent)
     parent3 = QWidget()
     made = QTimeEdit(QTime(13, 45, 30, 250), parent3)

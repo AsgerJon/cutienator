@@ -74,6 +74,8 @@ class TestQStringMatcher(CharonTest):
   def test_made(self) -> None:
     """What a new QStringMatcher answers."""
     one, other = self.one, self.other
+    #  QStringMatcher::QStringMatcher()
+    made = QStringMatcher()
     #  QStringMatcher::QStringMatcher(const QString &pattern,
     #      Qt::CaseSensitivity cs)
     made = QStringMatcher('Hello World', Qt.CaseSensitivity.CaseSensitive)

@@ -31,6 +31,8 @@ class TestQStringEncoder(CharonTest):
 
   def test_made(self) -> None:
     """What a new QStringEncoder answers."""
+    #  QStringEncoder::QStringEncoder()
+    made = QStringEncoder()
     #  QStringEncoder::QStringEncoder(Encoding encoding, Flags flags)
     made = QStringEncoder(
         QStringConverter.Encoding.Utf16,

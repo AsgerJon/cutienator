@@ -197,6 +197,7 @@ class TestQGraphicsProxyWidget(CharonTest):
         QGraphicsItem.GraphicsItemFlags.ItemUsesExtendedStyleOption |
         QGraphicsItem.GraphicsItemFlags.ItemSendsGeometryChanges |
         QGraphicsItem.GraphicsItemFlags.ItemIsPanel)
+    made = QGraphicsProxyWidget()
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
     made = QGraphicsProxyWidget(parent3)
 

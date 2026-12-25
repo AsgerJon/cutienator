@@ -68,6 +68,10 @@ class TestQLinearGradient(CharonTest):
   def test_made(self) -> None:
     """What a new QLinearGradient answers."""
     one, other = self.one, self.other
+    #  QLinearGradient::QLinearGradient()
+    made = QLinearGradient()
+    self.assertAnswer(made.start(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.finalStop(), QPointF(1.0, 1.0))
     #  QLinearGradient::QLinearGradient(const QPointF &start, const QPointF
     #      &finalStop)
     made = QLinearGradient(QPointF(1.5, -2.0), QPointF(-0.75, 3.25))

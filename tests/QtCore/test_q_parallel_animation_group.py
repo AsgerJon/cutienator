@@ -57,6 +57,7 @@ class TestQParallelAnimationGroup(CharonTest):
     made = QParallelAnimationGroup(parent)
     parent2 = QObject()
     made = QParallelAnimationGroup(parent2)
+    made = QParallelAnimationGroup()
 
   def test_event(self) -> None:
     """What 'event' answers."""

@@ -78,7 +78,9 @@ class TwinExpert:
     for name, typeName, text in step['cppArguments']:
       lines.append('    %s %s = %s;' % (typeName, name, text))
     if step['made']:
-      lines.append('    %s made(%s);' % step['made'])
+      #  Not 'QTimer made();', which declares a function.
+      lines.append('    %s made = %s(%s);' % (
+          step['made'][0], *step['made']))
       lines.append('    charon::put(%d, "gives", "made");' % step['number'])
       if readings:
         lines.append('    charon::Readings of_made("made");')
@@ -131,7 +133,9 @@ class TwinExpert:
       {'TZ': 'Asia/Kolkata', 'LANG': 'ar_EG.UTF-8', 'LC_ALL': 'ar_EG.UTF-8',
        'FONTCONFIG_FILE': '/dev/null', 'QT_STYLE_OVERRIDE': 'windows',
        'QT_FONT_DPI': '120', 'CHARON_LATER': '1',
-       'MALLOC_PERTURB_': '165', 'QT_QPA_PLATFORM': 'offscreen'},
+       'MALLOC_PERTURB_': '165', 'QT_QPA_PLATFORM': 'offscreen',
+       #  Else small pieces go through a store that overwrites nothing.
+       'GLIBC_TUNABLES': 'glibc.malloc.tcache_count=0'},
       {'TZ': 'UTC', 'LANG': 'C', 'LC_ALL': 'C', 'QT_QPA_PLATFORM': 'xcb'})
   #  How many seconds a twin may take, and with a screen, which has to be
   #  made first.
@@ -142,6 +146,7 @@ class TwinExpert:
   __work_folder__ = None  # type: Optional[str]
   __qt_folder__ = None  # type: Optional[str]
   __screen_command__ = None  # type: Optional[str]
+  __own_parts__ = ()  # type: Tuple[str, ...]
   __part_names__ = ('QtCore',)  # type: Tuple[str, ...]
   __refused_steps__ = None  # type: Optional[Dict[int, str]]
 
@@ -186,6 +191,8 @@ class TwinExpert:
   def setPartNames(self, *partNames: str) -> None:
     """Takes the parts of Qt the twin is joined to, as 'QtCore'."""
     self.__part_names__ = partNames
+    self.__own_parts__ = (*(part for part in partNames[-1:] if part not in (
+        'QtCore', 'QtGui', 'QtWidgets')),)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +384,10 @@ class TwinExpert:
         source, '-o', program, '-L', os.path.join(qtFolder, 'lib'),
         '-Wl,-rpath,%s' % os.path.join(qtFolder, 'lib'),
         '-Wl,--allow-shlib-undefined',
-        *('-lQt6%s' % part[2:] for part in self.__part_names__)]
+        #  A part may be headers alone, as QtQmlIntegration.
+        *('-lQt6%s' % part[2:] for part in self.__part_names__
+          if os.path.exists(os.path.join(
+              qtFolder, 'lib', 'libQt6%s.so' % part[2:])))]
 
   def _getCompiler(self) -> List[str]:
     """Gives the compiler with what it is told of every twin."""
@@ -385,6 +395,8 @@ class TwinExpert:
     return [
         'clang++', '-std=gnu++17', '-O0', '-fPIC', '-w', '-ferror-limit=0',
         *('-DCHARON_%s' % part.upper() for part in self.__part_names__),
+        *('-DCHARON_PART=<%s/%s>' % (part, part)
+          for part in self.__own_parts__),
         '-I', os.path.dirname(os.path.abspath(__file__)), '-I', include,
         *('-I%s' % os.path.join(include, part)
           for part in self.__part_names__)]

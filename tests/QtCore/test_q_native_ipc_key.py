@@ -102,6 +102,8 @@ class TestQNativeIpcKey(CharonTest):
   def test_made(self) -> None:
     """What a new QNativeIpcKey answers."""
     one, other = self.one, self.other
+    #  QNativeIpcKey::QNativeIpcKey()
+    made = QNativeIpcKey()
     #  QNativeIpcKey::QNativeIpcKey(Type type)
     made = QNativeIpcKey(QNativeIpcKey.Type.SystemV)
     self.assertAnswer(made.type(), QNativeIpcKey.Type.SystemV)

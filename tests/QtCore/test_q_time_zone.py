@@ -39,9 +39,9 @@ class TestQTimeZone(CharonTest):
     self.assertAnswer(QTimeZone.isUtcOrFixedOffset(Qt.TimeSpec.UTC), True)
     self.assertAnswer(
         QTimeZone.isUtcOrFixedOffset(Qt.TimeSpec.TimeZone), False)
-    self.assertAnswer(QTimeZone.isUtcOrFixedOffset(Qt.TimeSpec.UTC), True)
     self.assertAnswer(
-        QTimeZone.isUtcOrFixedOffset(Qt.TimeSpec.TimeZone), False)
+        QTimeZone.isUtcOrFixedOffset(Qt.TimeSpec.OffsetFromUTC), True)
+    self.assertAnswer(QTimeZone.isUtcOrFixedOffset(Qt.TimeSpec.UTC), True)
     #  bool QTimeZone::isUtcOrFixedOffset() const
     self.assertAnswer(one.isUtcOrFixedOffset(), True)
     self.assertAnswer(other.isUtcOrFixedOffset(), True)

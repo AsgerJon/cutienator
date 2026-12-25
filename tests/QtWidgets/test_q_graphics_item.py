@@ -499,12 +499,13 @@ class TestQGraphicsItem(CharonTest):
             one, Qt.ItemSelectionMode.IntersectsItemBoundingRect),
         True)
     self.assertAnswer(
-        one.collidesWithItem(one, Qt.ItemSelectionMode.IntersectsItemShape),
+        one.collidesWithItem(
+            one, Qt.ItemSelectionMode.ContainsItemBoundingRect),
         True)
     handed = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     self.assertAnswer(
         other.collidesWithItem(
-            handed, Qt.ItemSelectionMode.IntersectsItemBoundingRect),
+            handed, Qt.ItemSelectionMode.IntersectsItemShape),
         True)
     self.assertAnswer(one.collidesWithItem(other), True)
 
@@ -526,12 +527,12 @@ class TestQGraphicsItem(CharonTest):
     self.assertAnswer(
         one.collidesWithPath(
             QPainterPath(QPointF(1.5, -2.0)),
-            Qt.ItemSelectionMode.IntersectsItemShape),
+            Qt.ItemSelectionMode.ContainsItemBoundingRect),
         False)
     self.assertAnswer(
         other.collidesWithPath(
             QPainterPath(QPointF(4.0, 0.5)),
-            Qt.ItemSelectionMode.IntersectsItemBoundingRect),
+            Qt.ItemSelectionMode.IntersectsItemShape),
         False)
     self.assertAnswer(
         one.collidesWithPath(QPainterPath(QPointF(1.5, -2.0))), False)

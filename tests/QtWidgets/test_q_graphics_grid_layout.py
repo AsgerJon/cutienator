@@ -418,6 +418,7 @@ class TestQGraphicsGridLayout(CharonTest):
     self.assertAnswer(made.preferredWidth(), 18.0)
     self.assertAnswer(made.preferredHeight(), 18.0)
     self.assertAnswer(made.contentsRect(), QRectF(9.0, 9.0, -18.0, -18.0))
+    made = QGraphicsGridLayout()
 
   def test_remove_at(self) -> None:
     """What 'removeAt' answers."""

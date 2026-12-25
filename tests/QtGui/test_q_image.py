@@ -1021,15 +1021,9 @@ class TestQImage(CharonTest):
     self.assertAnswer(
         other.reinterpretAsFormat(QImage.Format.Format_CMYK8888), True)
     self.assertAnswer(
-        one.reinterpretAsFormat(QImage.Format.Format_Mono), False)
+        one.reinterpretAsFormat(QImage.Format.Format_BGR30), True)
     self.assertAnswer(
-        one,
-        QImage.fromData(
-            QByteArray(
-                b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
-                b'9 8 7 ')))
-    self.assertAnswer(
-        other.reinterpretAsFormat(QImage.Format.Format_CMYK8888), True)
+        other.reinterpretAsFormat(QImage.Format.Format_RGB888), False)
 
   def test_convert_to(self) -> None:
     """What 'convertTo' answers."""
@@ -1354,24 +1348,14 @@ class TestQImage(CharonTest):
             QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')))
     self.assertAnswer(
         one.convertToFormat_inplace(
-            QImage.Format.Format_Mono,
-            Qt.ImageConversionFlags.ColorMode_Mask),
-        False)
-    self.assertAnswer(
-        one,
-        QImage.fromData(
-            QByteArray(
-                b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
-                b'9 8 7 ')))
+            QImage.Format.Format_BGR30,
+            Qt.ImageConversionFlags.OrderedDither),
+        True)
     self.assertAnswer(
         other.convertToFormat_inplace(
-            QImage.Format.Format_CMYK8888,
-            Qt.ImageConversionFlags.NoFormatConversion),
-        False)
-    self.assertAnswer(
-        other,
-        QImage.fromData(
-            QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')))
+            QImage.Format.Format_RGB888,
+            Qt.ImageConversionFlags.DiffuseAlphaDither),
+        True)
 
   def test_detach_metadata(self) -> None:
     """What 'detachMetadata' answers."""

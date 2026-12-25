@@ -64,9 +64,8 @@ class TestQIcon(CharonTest):
     self.assertAnswer(
         QIcon.hasThemeIcon(QIcon.ThemeIcon.WeatherStorm), False)
     self.assertAnswer(
-        QIcon.hasThemeIcon(QIcon.ThemeIcon.ApplicationExit), False)
-    self.assertAnswer(
-        QIcon.hasThemeIcon(QIcon.ThemeIcon.WeatherStorm), False)
+        QIcon.hasThemeIcon(QIcon.ThemeIcon.SystemShutdown), False)
+    self.assertAnswer(QIcon.hasThemeIcon(QIcon.ThemeIcon.ListRemove), False)
 
   def test_pixmap(self) -> None:
     """What 'pixmap' answers."""
@@ -180,11 +179,14 @@ class TestQIcon(CharonTest):
     one, other = self.one, self.other
     #  void QIcon::setIsMask(bool isMask)
     one.setIsMask(True)
+    self.assertAnswer(one.isMask(), True)
     other.setIsMask(False)
 
   def test_made(self) -> None:
     """What a new QIcon answers."""
     one, other = self.one, self.other
+    #  QIcon::QIcon()
+    made = QIcon()
     #  QIcon::QIcon(const QPixmap &pixmap)
     made = QIcon(
         QPixmap.fromImage(

@@ -55,3 +55,8 @@ class TestQGraphicsSceneResizeEvent(CharonTest):
     self.assertAnswer(one.newSize(), QSizeF(2.5, 4.0))
     other.setNewSize(QSizeF(6.25, 1.5))
     self.assertAnswer(other.newSize(), QSizeF(6.25, 1.5))
+
+  def test_made(self) -> None:
+    """What a new QGraphicsSceneResizeEvent answers."""
+    #  QGraphicsSceneResizeEvent::QGraphicsSceneResizeEvent()
+    made = QGraphicsSceneResizeEvent()

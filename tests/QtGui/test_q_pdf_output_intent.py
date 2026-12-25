@@ -425,6 +425,8 @@ class TestQPdfOutputIntent(CharonTest):
   def test_made(self) -> None:
     """What a new QPdfOutputIntent answers."""
     one, other = self.one, self.other
+    #  QPdfOutputIntent::QPdfOutputIntent()
+    made = QPdfOutputIntent()
     #  QPdfOutputIntent::QPdfOutputIntent(const QPdfOutputIntent &other)
     made = QPdfOutputIntent(other)
     made = QPdfOutputIntent(one)

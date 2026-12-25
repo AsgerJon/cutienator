@@ -168,6 +168,8 @@ class TestQSizePolicy(CharonTest):
   def test_made(self) -> None:
     """What a new QSizePolicy answers."""
     one, other = self.one, self.other
+    #  QSizePolicy::QSizePolicy()
+    made = QSizePolicy()
     #  QSizePolicy::QSizePolicy(Policy horizontal, Policy vertical,
     #      ControlType type)
     made = QSizePolicy(
@@ -178,11 +180,13 @@ class TestQSizePolicy(CharonTest):
     self.assertAnswer(made.verticalPolicy(), QSizePolicy.Policy.Ignored)
     made = QSizePolicy(
         QSizePolicy.Policy.Ignored,
-        QSizePolicy.Policy.Minimum,
+        QSizePolicy.Policy.MinimumExpanding,
         QSizePolicy.ControlType.ToolButton)
     self.assertAnswer(made.horizontalPolicy(), QSizePolicy.Policy.Ignored)
-    self.assertAnswer(made.verticalPolicy(), QSizePolicy.Policy.Minimum)
+    self.assertAnswer(
+        made.verticalPolicy(), QSizePolicy.Policy.MinimumExpanding)
     self.assertAnswer(made.controlType(), QSizePolicy.ControlType.ToolButton)
+    self.assertAnswer(made.expandingDirections(), Qt.Orientations.Vertical)
     made = QSizePolicy(
         QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
     self.assertAnswer(made.horizontalPolicy(), QSizePolicy.Policy.Minimum)

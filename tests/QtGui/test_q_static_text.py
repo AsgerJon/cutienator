@@ -102,11 +102,18 @@ class TestQStaticText(CharonTest):
     one, other = self.one, self.other
     #  void QStaticText::setPerformanceHint(PerformanceHint performanceHint)
     one.setPerformanceHint(QStaticText.PerformanceHint.AggressiveCaching)
+    self.assertAnswer(
+        one.performanceHint(), QStaticText.PerformanceHint.AggressiveCaching)
     other.setPerformanceHint(QStaticText.PerformanceHint.AggressiveCaching)
+    self.assertAnswer(
+        other.performanceHint(),
+        QStaticText.PerformanceHint.AggressiveCaching)
 
   def test_made(self) -> None:
     """What a new QStaticText answers."""
     one, other = self.one, self.other
+    #  QStaticText::QStaticText()
+    made = QStaticText()
     #  QStaticText::QStaticText(const QString &text)
     made = QStaticText('Hello World')
     self.assertAnswer(made.text(), 'Hello World')

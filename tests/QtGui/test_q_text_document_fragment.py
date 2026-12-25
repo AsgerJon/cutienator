@@ -216,6 +216,8 @@ class TestQTextDocumentFragment(CharonTest):
   def test_made(self) -> None:
     """What a new QTextDocumentFragment answers."""
     one, other = self.one, self.other
+    #  QTextDocumentFragment::QTextDocumentFragment()
+    made = QTextDocumentFragment()
     #  QTextDocumentFragment::QTextDocumentFragment(const QTextDocument
     #      *document)
     document3 = QTextDocument()

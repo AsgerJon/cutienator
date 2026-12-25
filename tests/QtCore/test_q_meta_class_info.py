@@ -45,6 +45,8 @@ class TestQMetaClassInfo(CharonTest):
   def test_made(self) -> None:
     """What a new QMetaClassInfo answers."""
     one, other = self.one, self.other
+    #  QMetaClassInfo::QMetaClassInfo()
+    made = QMetaClassInfo()
     #  QMetaClassInfo::QMetaClassInfo(const QMetaClassInfo &other)
     made = QMetaClassInfo(other)
     made = QMetaClassInfo(one)

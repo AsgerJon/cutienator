@@ -91,6 +91,7 @@ class TestQGraphicsOpacityEffect(CharonTest):
     made = QGraphicsOpacityEffect(parent)
     parent2 = QObject()
     made = QGraphicsOpacityEffect(parent2)
+    made = QGraphicsOpacityEffect()
 
   def test_opacity_changed(self) -> None:
     """What 'opacityChanged' answers."""

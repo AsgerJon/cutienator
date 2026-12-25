@@ -458,7 +458,10 @@ class SampleExpert:
       #  As Qt::TimerId, whose numbers Qt gives out as the program runs.
       return (*(('%s(%d)' % (text, number), '%s(%d)' % (typeName, number))
                 for number in (3, 5)),)
-    chosen = (members[0], members[-1]) if len(members) > 1 else (*members,)
+    #  The first and the last, and two between them where there are more.
+    chosen = (*dict.fromkeys((
+        members[0], members[-1], members[len(members) // 2],
+        members[len(members) // 3])),)
     return (*(('%s.%s' % (text, each.name),
                '%s(%d)' % (typeName, each.value)) for each in chosen),)
 

@@ -52,6 +52,8 @@ class TestQModelRoleDataSpan(CharonTest):
   def test_made(self) -> None:
     """What a new QModelRoleDataSpan answers."""
     one, other = self.one, self.other
+    #  QModelRoleDataSpan::QModelRoleDataSpan()
+    made = QModelRoleDataSpan()
     #  QModelRoleDataSpan::QModelRoleDataSpan(const QModelRoleDataSpan
     #      &other)
     made = QModelRoleDataSpan(other)

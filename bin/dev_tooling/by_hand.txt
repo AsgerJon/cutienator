@@ -5903,3 +5903,4 @@ QtCore QStringView _q_string_view EDITED a view keeps the memory it reads, by ha
 QtCore QMetaObject _q_meta_object EDITED checkConnectArgs refuses a text with no '(', by hand on 2026-12-25 (the ledger's P313)
 QtCore QReadWriteLock _q_read_write_lock EDITED __init__ and _dropLock: one that is locked is not removed, by hand on 2026-12-25 (the ledger's P314)
 QtCore QRegularExpression _q_regular_expression EDITED the match holds the text itself, by hand on 2026-12-25 (the ledger's P315)
+QtCore5Compat QRegExp _q_reg_exp EDITED exactMatch, indexIn, lastIndexIn, matchedLength, capturedTexts, cap, pos, setPattern, setCaseSensitivity, setPatternSyntax, __init__ (a copy), swap; new: _noteMatch, _settle, _findPlaces: the places of a match are the object's own, by hand on 2026-12-25 (the ledger's P317)

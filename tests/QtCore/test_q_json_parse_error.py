@@ -31,6 +31,8 @@ class TestQJsonParseError(CharonTest):
   def test_made(self) -> None:
     """What a new QJsonParseError answers."""
     one, other = self.one, self.other
+    #  QJsonParseError::QJsonParseError()
+    made = QJsonParseError()
     #  QJsonParseError::QJsonParseError(const QJsonParseError &other)
     made = QJsonParseError(other)
     made = QJsonParseError(one)

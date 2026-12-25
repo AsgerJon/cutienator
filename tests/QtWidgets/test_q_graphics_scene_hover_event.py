@@ -143,3 +143,5 @@ class TestQGraphicsSceneHoverEvent(CharonTest):
     self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneHoverEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+    made = QGraphicsSceneHoverEvent()
+    self.assertAnswer(made.type(), QEvent.Type.NULL)

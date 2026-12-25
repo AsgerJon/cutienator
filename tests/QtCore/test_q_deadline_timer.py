@@ -336,6 +336,14 @@ class TestQDeadlineTimer(CharonTest):
   def test_made(self) -> None:
     """What a new QDeadlineTimer answers."""
     one, other = self.one, self.other
+    #  QDeadlineTimer::QDeadlineTimer()
+    made = QDeadlineTimer()
+    self.assertAnswer(made.isForever(), False)
+    self.assertAnswer(made.hasExpired(), True)
+    self.assertAnswer(made.remainingTime(), 0)
+    self.assertAnswer(made.remainingTimeNSecs(), 0)
+    self.assertAnswer(made.deadline(), 0)
+    self.assertAnswer(made.deadlineNSecs(), 0)
     #  QDeadlineTimer::QDeadlineTimer(Qt::TimerType type_)
     made = QDeadlineTimer(Qt.TimerType.CoarseTimer)
     self.assertAnswer(made.isForever(), False)

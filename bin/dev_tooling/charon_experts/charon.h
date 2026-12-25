@@ -12,6 +12,10 @@
 #ifdef CHARON_QTWIDGETS
 #include <QtWidgets/QtWidgets>
 #endif
+//  The header of the part the class is of, as <QtCharts/QtCharts>.
+#ifdef CHARON_PART
+#include CHARON_PART
+#endif
 
 #include <sys/prctl.h>
 #include <sys/wait.h>

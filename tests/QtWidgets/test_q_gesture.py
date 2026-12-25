@@ -109,6 +109,7 @@ class TestQGesture(CharonTest):
     made = QGesture(parent)
     parent2 = QObject()
     made = QGesture(parent2)
+    made = QGesture()
 
   def test_unset_hot_spot(self) -> None:
     """What 'unsetHotSpot' answers."""

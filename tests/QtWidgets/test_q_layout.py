@@ -301,10 +301,10 @@ class TestQLayout(CharonTest):
     self.assertAnswer(
         other.setAlignment(w2, Qt.Alignment.AlignCenter), False)
     w3 = QWidget()
-    self.assertAnswer(one.setAlignment(w3, Qt.Alignment.AlignLeft), False)
+    self.assertAnswer(one.setAlignment(w3, Qt.Alignment.AlignTop), False)
     w4 = QWidget()
     self.assertAnswer(
-        other.setAlignment(w4, Qt.Alignment.AlignCenter), False)
+        other.setAlignment(w4, Qt.Alignment.AlignAbsolute), False)
     #  bool QLayout::setAlignment(QLayout *l, Qt::Alignment alignment)
     l = QHBoxLayout()
     self.assertAnswer(one.setAlignment(l, Qt.Alignment.AlignLeft), False)
@@ -312,10 +312,10 @@ class TestQLayout(CharonTest):
     self.assertAnswer(
         other.setAlignment(l2, Qt.Alignment.AlignCenter), False)
     l3 = QHBoxLayout()
-    self.assertAnswer(one.setAlignment(l3, Qt.Alignment.AlignLeft), False)
+    self.assertAnswer(one.setAlignment(l3, Qt.Alignment.AlignTop), False)
     l4 = QHBoxLayout()
     self.assertAnswer(
-        other.setAlignment(l4, Qt.Alignment.AlignCenter), False)
+        other.setAlignment(l4, Qt.Alignment.AlignAbsolute), False)
 
   def test_set_size_constraint(self) -> None:
     """What 'setSizeConstraint' answers."""
@@ -357,15 +357,14 @@ class TestQLayout(CharonTest):
         QLayout.SizeConstraint.SetMinAndMaxSize)
     other.setSizeConstraints(
         QLayout.SizeConstraint.SetMinAndMaxSize,
-        QLayout.SizeConstraint.SetNoConstraint)
+        QLayout.SizeConstraint.SetFixedSize)
     self.assertAnswer(
         other.sizeConstraint(), QLayout.SizeConstraint.SetMinAndMaxSize)
     self.assertAnswer(
         other.horizontalSizeConstraint(),
         QLayout.SizeConstraint.SetMinAndMaxSize)
     self.assertAnswer(
-        other.verticalSizeConstraint(),
-        QLayout.SizeConstraint.SetNoConstraint)
+        other.verticalSizeConstraint(), QLayout.SizeConstraint.SetFixedSize)
 
   def test_set_horizontal_size_constraint(self) -> None:
     """What 'setHorizontalSizeConstraint' answers."""

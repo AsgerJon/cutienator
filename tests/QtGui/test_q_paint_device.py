@@ -177,16 +177,11 @@ class TestQPaintDevice(CharonTest):
 
   def test_get_decoded_metric_f(self) -> None:
     """What 'getDecodedMetricF' answers."""
-    one, other = self.one, self.other
+    one = self.one
     #  double QPaintDevice::getDecodedMetricF(PaintDeviceMetric metricA,
     #      PaintDeviceMetric metricB) const
     self.assertAnswer(
         one.getDecodedMetricF(
             QPaintDevice.PaintDeviceMetric.PdmWidth,
             QPaintDevice.PaintDeviceMetric.PdmDevicePixelRatioF_EncodedB),
-        0.0)
-    self.assertAnswer(
-        other.getDecodedMetricF(
-            QPaintDevice.PaintDeviceMetric.PdmDevicePixelRatioF_EncodedB,
-            QPaintDevice.PaintDeviceMetric.PdmWidth),
         0.0)

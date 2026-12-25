@@ -44,6 +44,8 @@ class TestQCalendarPermission(CharonTest):
   def test_made(self) -> None:
     """What a new QCalendarPermission answers."""
     one, other = self.one, self.other
+    #  QCalendarPermission::QCalendarPermission()
+    made = QCalendarPermission()
     #  QCalendarPermission::QCalendarPermission(const QCalendarPermission
     #      &other)
     made = QCalendarPermission(other)

@@ -1683,7 +1683,10 @@ class Signal(Object):
     Gives the methods of the sender's meta-object that are the forms of
     this signal, in the order Qt declares them, each a QMetaMethod. A
     form Qt makes of a default argument is left out: its connections
-    get the full form's arguments.
+    get the full form's arguments. A signal that a class declares although
+    one it is built on has it, as QScatterSeries does 'colorChanged', is
+    the one declared last, which is what C++ connects to and what 'emit'
+    emits (2026-12-25, the ledger's P316).
 
     Raises
     ------
@@ -1699,6 +1702,10 @@ class Signal(Object):
     else:
       name = self.getFieldName().encode()
       found = [meta.method(index) for index in self._askIndexes(meta, name)]
+      if len(found) > 1:
+        last = {bytes(method.methodSignature()): at
+                for at, method in enumerate(found)}
+        found = [found[at] for at in sorted(last.values())]
     if not found:
       infoSpec = """The meta-object of %r has no signal '%s'."""
       info = infoSpec % (sender, self.getFieldName())

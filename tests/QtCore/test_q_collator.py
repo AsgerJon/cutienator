@@ -85,6 +85,7 @@ class TestQCollator(CharonTest):
     one, other = self.one, self.other
     #  void QCollator::setIgnorePunctuation(bool on)
     one.setIgnorePunctuation(True)
+    self.assertAnswer(one.ignorePunctuation(), True)
     other.setIgnorePunctuation(False)
 
   def test_call(self) -> None:
@@ -97,6 +98,8 @@ class TestQCollator(CharonTest):
   def test_made(self) -> None:
     """What a new QCollator answers."""
     one, other = self.one, self.other
+    #  QCollator::QCollator()
+    made = QCollator()
     #  QCollator::QCollator(const QLocale &locale)
     made = QCollator(
         QLocale(QLocale.Language.German, QLocale.Country.Germany))

@@ -159,6 +159,7 @@ class TestQGraphicsEllipseItem(CharonTest):
     made = QGraphicsEllipseItem(parent)
     parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     made = QGraphicsEllipseItem(parent2)
+    made = QGraphicsEllipseItem()
     #  QGraphicsEllipseItem::QGraphicsEllipseItem(const QRectF &rect,
     #      QGraphicsItem *parent)
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))

@@ -787,9 +787,9 @@ class TestQWidget(CharonTest):
     self.assertAnswer(
         other.testAttribute(Qt.WidgetAttribute.WA_AttributeCount), False)
     self.assertAnswer(
-        one.testAttribute(Qt.WidgetAttribute.WA_UnderMouse), False)
+        one.testAttribute(Qt.WidgetAttribute.WA_QuitOnClose), True)
     self.assertAnswer(
-        other.testAttribute(Qt.WidgetAttribute.WA_AttributeCount), False)
+        other.testAttribute(Qt.WidgetAttribute.WA_RightToLeft), False)
 
   def test_paint_engine(self) -> None:
     """What 'paintEngine' answers."""
@@ -1595,7 +1595,7 @@ class TestQWidget(CharonTest):
     #      QSizePolicy::Policy vertical)
     one.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
     other.setSizePolicy(
-        QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Minimum)
+        QSizePolicy.Policy.Ignored, QSizePolicy.Policy.MinimumExpanding)
 
   def test_set_contents_margins(self) -> None:
     """What 'setContentsMargins' answers."""
@@ -1685,6 +1685,7 @@ class TestQWidget(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    made = QWidget()
     parent3 = QWidget()
     made = QWidget(parent3)
     self.assertAnswer(made.isTopLevel(), False)

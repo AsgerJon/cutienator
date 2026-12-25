@@ -99,11 +99,11 @@ class TestQMdiSubWindow(CharonTest):
         other.testOption(QMdiSubWindow.SubWindowOption.RubberBandMove),
         False)
     self.assertAnswer(
-        one.testOption(
-            QMdiSubWindow.SubWindowOption.AllowOutsideAreaHorizontally),
+        one.testOption(QMdiSubWindow.SubWindowOption.RubberBandResize),
         False)
     self.assertAnswer(
-        other.testOption(QMdiSubWindow.SubWindowOption.RubberBandMove),
+        other.testOption(
+            QMdiSubWindow.SubWindowOption.AllowOutsideAreaVertically),
         False)
 
   def test_keyboard_single_step(self) -> None:
@@ -192,6 +192,7 @@ class TestQMdiSubWindow(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(134279186))
     self.assertAnswer(made.windowType(), Qt.WindowType.SubWindow)
+    made = QMdiSubWindow()
     parent3 = QWidget()
     made = QMdiSubWindow(parent3)
     self.assertAnswer(made.isTopLevel(), False)
@@ -219,8 +220,8 @@ class TestQMdiSubWindow(CharonTest):
         (Qt.WindowStates.WindowMinimized, Qt.WindowStates.WindowActive))
     self.assertEmits(
         other.windowStateChanged,
-        (Qt.WindowStates.WindowActive, Qt.WindowStates.WindowMinimized),
-        (Qt.WindowStates.WindowActive, Qt.WindowStates.WindowMinimized))
+        (Qt.WindowStates.WindowActive, Qt.WindowStates.WindowFullScreen),
+        (Qt.WindowStates.WindowActive, Qt.WindowStates.WindowFullScreen))
 
   def test_about_to_activate(self) -> None:
     """What 'aboutToActivate' answers."""

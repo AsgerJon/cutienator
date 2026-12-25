@@ -284,6 +284,8 @@ class TestQPageLayout(CharonTest):
   def test_made(self) -> None:
     """What a new QPageLayout answers."""
     one, other = self.one, self.other
+    #  QPageLayout::QPageLayout()
+    made = QPageLayout()
     #  QPageLayout::QPageLayout(const QPageLayout &other)
     made = QPageLayout(other)
     made = QPageLayout(one)

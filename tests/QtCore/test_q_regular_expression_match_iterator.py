@@ -80,6 +80,8 @@ class TestQRegularExpressionMatchIterator(CharonTest):
   def test_made(self) -> None:
     """What a new QRegularExpressionMatchIterator answers."""
     one, other = self.one, self.other
+    #  QRegularExpressionMatchIterator::QRegularExpressionMatchIterator()
+    made = QRegularExpressionMatchIterator()
     #  QRegularExpressionMatchIterator::QRegularExpressionMatchIterator(const
     #      QRegularExpressionMatchIterator &iterator)
     made = QRegularExpressionMatchIterator(other)

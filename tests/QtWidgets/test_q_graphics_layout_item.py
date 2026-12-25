@@ -176,7 +176,7 @@ class TestQGraphicsLayoutItem(CharonTest):
         QSizePolicy.ControlType.DefaultType)
     other.setSizePolicy(
         QSizePolicy.Policy.Ignored,
-        QSizePolicy.Policy.Minimum,
+        QSizePolicy.Policy.MinimumExpanding,
         QSizePolicy.ControlType.ToolButton)
     one.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
 
@@ -362,6 +362,7 @@ class TestQGraphicsLayoutItem(CharonTest):
     one, other = self.one, self.other
     #  void QGraphicsLayoutItem::setOwnedByLayout(bool ownedByLayout)
     one.setOwnedByLayout(True)
+    self.assertAnswer(one.ownedByLayout(), True)
     other.setOwnedByLayout(False)
 
   def test_get_contents_margins(self) -> None:

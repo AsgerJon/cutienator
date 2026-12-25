@@ -167,6 +167,7 @@ class TestQObject(CharonTest):
     made = QObject(parent)
     parent2 = QObject()
     made = QObject(parent2)
+    made = QObject()
 
   def test_event(self) -> None:
     """What 'event' answers."""

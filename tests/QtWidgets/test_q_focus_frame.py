@@ -91,6 +91,7 @@ class TestQFocusFrame(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QFocusFrame()
 
   def test_event(self) -> None:
     """What 'event' answers."""

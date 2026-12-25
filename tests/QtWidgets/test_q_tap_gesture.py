@@ -63,3 +63,4 @@ class TestQTapGesture(CharonTest):
     made = QTapGesture(parent)
     parent2 = QObject()
     made = QTapGesture(parent2)
+    made = QTapGesture()

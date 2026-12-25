@@ -43,6 +43,8 @@ class TestQStringDecoder(CharonTest):
     made = QStringDecoder(QStringConverter.Encoding.Utf16)
     self.assertAnswer(made.isValid(), True)
     self.assertAnswer(made.name(), 'UTF-16')
+    #  QStringDecoder::QStringDecoder()
+    made = QStringDecoder()
     #  QStringDecoder::QStringDecoder(QAnyStringView name, Flags f)
     made = QStringDecoder(
         'Hello World', QStringConverterBase.Flags.Stateless)

@@ -48,6 +48,8 @@ class TestQUntypedPropertyBinding(CharonTest):
   def test_made(self) -> None:
     """What a new QUntypedPropertyBinding answers."""
     one, other = self.one, self.other
+    #  QUntypedPropertyBinding::QUntypedPropertyBinding()
+    made = QUntypedPropertyBinding()
     #  QUntypedPropertyBinding::QUntypedPropertyBinding(const
     #      QUntypedPropertyBinding &other)
     made = QUntypedPropertyBinding(other)

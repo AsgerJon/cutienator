@@ -114,6 +114,7 @@ class TestQGraphicsScale(CharonTest):
     made = QGraphicsScale(parent)
     parent2 = QObject()
     made = QGraphicsScale(parent2)
+    made = QGraphicsScale()
 
   def test_apply_to(self) -> None:
     """What 'applyTo' answers."""

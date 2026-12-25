@@ -93,6 +93,7 @@ class TestQItemDelegate(CharonTest):
     made = QItemDelegate(parent)
     parent2 = QObject()
     made = QItemDelegate(parent2)
+    made = QItemDelegate()
 
   def test_event_filter(self) -> None:
     """What 'eventFilter' answers."""

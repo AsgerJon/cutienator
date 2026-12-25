@@ -29,3 +29,8 @@ class TestQTextTableCell(CharonTest):
     #  bool QTextTableCell::isValid() const
     self.assertAnswer(one.isValid(), False)
     self.assertAnswer(other.isValid(), False)
+
+  def test_made(self) -> None:
+    """What a new QTextTableCell answers."""
+    #  QTextTableCell::QTextTableCell()
+    made = QTextTableCell()

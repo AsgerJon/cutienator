@@ -83,6 +83,7 @@ class TestQProxyStyle(CharonTest):
     made = QProxyStyle(style)
     style2 = QCommonStyle()
     made = QProxyStyle(style2)
+    made = QProxyStyle()
     #  QProxyStyle::QProxyStyle(const QString &key)
     made = QProxyStyle('Hello World')
     made = QProxyStyle('abcdefgh')

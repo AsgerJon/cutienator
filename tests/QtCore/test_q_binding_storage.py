@@ -31,6 +31,8 @@ class TestQBindingStorage(CharonTest):
   def test_made(self) -> None:
     """What a new QBindingStorage answers."""
     one, other = self.one, self.other
+    #  QBindingStorage::QBindingStorage()
+    made = QBindingStorage()
     #  QBindingStorage::QBindingStorage(const QBindingStorage &other)
     made = QBindingStorage(other)
     made = QBindingStorage(one)

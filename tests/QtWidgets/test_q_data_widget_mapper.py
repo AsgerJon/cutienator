@@ -182,6 +182,7 @@ class TestQDataWidgetMapper(CharonTest):
     made = QDataWidgetMapper(parent)
     parent2 = QObject()
     made = QDataWidgetMapper(parent2)
+    made = QDataWidgetMapper()
 
   def test_add_mapping(self) -> None:
     """What 'addMapping' answers."""

@@ -67,6 +67,7 @@ class TestQAccessibilityHints(CharonTest):
     made = QAccessibilityHints(parent)
     parent2 = QObject()
     made = QAccessibilityHints(parent2)
+    made = QAccessibilityHints()
 
   def test_contrast_preference_changed(self) -> None:
     """What 'contrastPreferenceChanged' answers."""

@@ -205,6 +205,11 @@ class TestQMimeData(CharonTest):
     other.setData('abcdefgh', QByteArray(b'abcdefgh'))
     self.assertAnswer(other.formats(), QStringList(['abcdefgh']))
 
+  def test_made(self) -> None:
+    """What a new QMimeData answers."""
+    #  QMimeData::QMimeData()
+    made = QMimeData()
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other

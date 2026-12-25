@@ -121,6 +121,8 @@ class TestQRadialGradient(CharonTest):
   def test_made(self) -> None:
     """What a new QRadialGradient answers."""
     one, other = self.one, self.other
+    #  QRadialGradient::QRadialGradient()
+    made = QRadialGradient()
     #  QRadialGradient::QRadialGradient(const QPointF &center, qreal radius,
     #      const QPointF &focalPoint)
     made = QRadialGradient(QPointF(1.5, -2.0), 1.5, QPointF(-0.75, 3.25))

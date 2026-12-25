@@ -175,6 +175,7 @@ class TestQTransposeProxyModel(CharonTest):
     made = QTransposeProxyModel(parent)
     parent2 = QObject()
     made = QTransposeProxyModel(parent2)
+    made = QTransposeProxyModel()
 
   def test_insert_rows(self) -> None:
     """What 'insertRows' answers."""

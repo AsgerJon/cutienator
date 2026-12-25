@@ -61,6 +61,7 @@ class TestQPropertyAnimation(CharonTest):
     made = QPropertyAnimation(parent)
     parent2 = QObject()
     made = QPropertyAnimation(parent2)
+    made = QPropertyAnimation()
     #  QPropertyAnimation::QPropertyAnimation(QObject *target, const
     #      QByteArray &propertyName, QObject *parent)
     target3 = QObject()

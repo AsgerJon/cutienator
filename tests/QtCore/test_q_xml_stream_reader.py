@@ -324,6 +324,8 @@ class TestQXmlStreamReader(CharonTest):
 
   def test_made(self) -> None:
     """What a new QXmlStreamReader answers."""
+    #  QXmlStreamReader::QXmlStreamReader()
+    made = QXmlStreamReader()
     #  QXmlStreamReader::QXmlStreamReader(QIODevice *device)
     device3 = QBuffer()
     made = QXmlStreamReader(device3)

@@ -189,6 +189,8 @@ class TestQPixelFormat(CharonTest):
   def test_made(self) -> None:
     """What a new QPixelFormat answers."""
     one, other = self.one, self.other
+    #  QPixelFormat::QPixelFormat()
+    made = QPixelFormat()
     #  QPixelFormat::QPixelFormat(ColorModel colorModel, uchar firstSize,
     #      uchar secondSize, uchar thirdSize, uchar fourthSize, uchar
     #      fifthSize, uchar alphaSize, AlphaUsage alphaUsage, AlphaPosition

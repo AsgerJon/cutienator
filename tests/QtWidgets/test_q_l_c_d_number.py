@@ -210,6 +210,7 @@ class TestQLCDNumber(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(2, 2, 96, 26))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QLCDNumber()
     #  QLCDNumber::QLCDNumber(uint numDigits, QWidget *parent)
     parent3 = QWidget()
     made = QLCDNumber(2, parent3)

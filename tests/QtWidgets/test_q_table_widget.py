@@ -410,6 +410,7 @@ class TestQTableWidget(CharonTest):
     self.assertAnswer(made.isHidden(), False)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QTableWidget()
     #  QTableWidget::QTableWidget(int rows, int columns, QWidget *parent)
     parent3 = QWidget()
     made = QTableWidget(2, 3, parent3)
@@ -722,8 +723,7 @@ class TestQTableWidget(CharonTest):
         False)
     data3 = QMimeData()
     self.assertAnswer(
-        one.dropMimeData(5, 7, data3, Qt.DropAction.CopyAction), False)
+        one.dropMimeData(5, 7, data3, Qt.DropAction.LinkAction), False)
     data4 = QMimeData()
     self.assertAnswer(
-        other.dropMimeData(7, 2, data4, Qt.DropAction.TargetMoveAction),
-        False)
+        other.dropMimeData(7, 2, data4, Qt.DropAction.MoveAction), False)
