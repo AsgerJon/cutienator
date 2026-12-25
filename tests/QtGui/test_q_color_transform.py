@@ -46,6 +46,26 @@ class TestQColorTransform(CharonTest):
     self.assertAnswer(
         other.map(QColor(200, 100, 50, 128)), QColor(200, 100, 50, 128))
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QColorTransform &ct1, const QColorTransform
+    #      &ct2)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QColorTransform(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QColorTransform &ct1, const QColorTransform
+    #      &ct2)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QColorTransform(), False)
+
   def test_made(self) -> None:
     """What a new QColorTransform answers."""
     one, other = self.one, self.other

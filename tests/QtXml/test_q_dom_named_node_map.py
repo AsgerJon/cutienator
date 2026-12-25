@@ -86,6 +86,42 @@ class TestQDomNamedNodeMap(CharonTest):
     self.assertAnswer(one.contains('x=1; y=2'), False)
     self.assertAnswer(other.contains('Hello World'), False)
 
+  def test_set_named_item(self) -> None:
+    """What 'setNamedItem' answers."""
+    one, other = self.one, self.other
+    #  QDomNode QDomNamedNodeMap::setNamedItem(const QDomNode &newNode)
+    given = one.setNamedItem(QDomNode())
+    self.assertIs(type(given), QDomNode)
+    given = other.setNamedItem(QDomNode())
+    self.assertIs(type(given), QDomNode)
+
+  def test_set_named_item_ns(self) -> None:
+    """What 'setNamedItemNS' answers."""
+    one, other = self.one, self.other
+    #  QDomNode QDomNamedNodeMap::setNamedItemNS(const QDomNode &newNode)
+    given = one.setNamedItemNS(QDomNode())
+    self.assertIs(type(given), QDomNode)
+    given = other.setNamedItemNS(QDomNode())
+    self.assertIs(type(given), QDomNode)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QDomNamedNodeMap::operator==(const QDomNamedNodeMap &other) const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QDomNamedNodeMap(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QDomNamedNodeMap::operator!=(const QDomNamedNodeMap &other) const
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QDomNamedNodeMap(), False)
+
   def test_made(self) -> None:
     """What a new QDomNamedNodeMap answers."""
     one, other = self.one, self.other

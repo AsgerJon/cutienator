@@ -116,6 +116,9 @@ class TestQKeyCombination(CharonTest):
         QKeyCombination(Qt.Modifiers.META, Qt.Key.Key_Space),
         QKeyCombination.fromCombined(268435488))
     self.assertAnswer(
+        QKeyCombination(Qt.Modifiers.MODIFIER_MASK, Qt.Key.Key_unknown),
+        QKeyCombination.fromCombined(-1))
+    self.assertAnswer(
         QKeyCombination(Qt.Modifiers.META),
         QKeyCombination.fromCombined(301989887))
     #  QKeyCombination::QKeyCombination(Qt::KeyboardModifiers modifiers,
@@ -124,6 +127,10 @@ class TestQKeyCombination(CharonTest):
         QKeyCombination(
             Qt.KeyboardModifiers.ShiftModifier, Qt.Key.Key_Space),
         QKeyCombination.fromCombined(33554464))
+    self.assertAnswer(
+        QKeyCombination(
+            Qt.KeyboardModifiers.KeyboardModifierMask, Qt.Key.Key_unknown),
+        QKeyCombination.fromCombined(-1))
     self.assertAnswer(
         QKeyCombination(Qt.KeyboardModifiers.ShiftModifier),
         QKeyCombination.fromCombined(67108863))

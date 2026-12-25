@@ -9,7 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject, QStringList, QStringListModel, Qt
-from cutienator.QtGraphs import QPieModelMapper
+from cutienator.QtGraphs import QPieModelMapper, QPieSeries
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -91,6 +91,15 @@ class TestQPieModelMapper(CharonTest):
     #  QAbstractItemModel *QPieModelMapper::model() const
     self.assertIsNone(one.model())
     self.assertIsNone(other.model())
+
+  def test_set_series(self) -> None:
+    """What 'setSeries' answers."""
+    one, other = self.one, self.other
+    #  void QPieModelMapper::setSeries(QPieSeries *series)
+    series = QPieSeries()
+    one.setSeries(series)
+    series2 = QPieSeries()
+    other.setSeries(series2)
 
   def test_set_first(self) -> None:
     """What 'setFirst' answers."""

@@ -8,7 +8,7 @@ TestQFrame asks each function of QFrame what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QMargins, QRect, QSize, Qt
-from cutienator.QtWidgets import QApplication, QFrame, QWidget
+from cutienator.QtWidgets import QApplication, QFrame, QSizePolicy, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -103,6 +103,12 @@ class TestQFrame(CharonTest):
     self.assertAnswer(one.frameWidth(), 1)
     self.assertAnswer(one.frameShape(), QFrame.Shape.Panel)
     self.assertAnswer(one.frameShadow(), QFrame.Shadow(0))
+    self.assertAnswer(
+        one.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(16)))
     self.assertAnswer(one.contentsMargins(), QMargins(1, 1, 1, 1))
     self.assertAnswer(one.contentsRect(), QRect(1, 1, 638, 478))
     other.setFrameStyle(3)
@@ -110,6 +116,12 @@ class TestQFrame(CharonTest):
     self.assertAnswer(other.frameWidth(), 2)
     self.assertAnswer(other.frameShape(), QFrame.Shape.WinPanel)
     self.assertAnswer(other.frameShadow(), QFrame.Shadow(0))
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(16)))
     self.assertAnswer(other.contentsMargins(), QMargins(2, 2, 2, 2))
     self.assertAnswer(other.contentsRect(), QRect(2, 2, 636, 476))
 
@@ -121,20 +133,44 @@ class TestQFrame(CharonTest):
     self.assertAnswer(one.frameStyle(), 17)
     self.assertAnswer(one.frameWidth(), 1)
     self.assertAnswer(one.frameShape(), QFrame.Shape.Box)
+    self.assertAnswer(
+        one.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(16)))
     self.assertAnswer(one.contentsMargins(), QMargins(1, 1, 1, 1))
     self.assertAnswer(one.contentsRect(), QRect(1, 1, 638, 478))
     other.setFrameShape(QFrame.Shape.StyledPanel)
     self.assertAnswer(other.frameStyle(), 22)
     self.assertAnswer(other.frameShape(), QFrame.Shape.StyledPanel)
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(16)))
 
   def test_set_frame_shadow(self) -> None:
     """What 'setFrameShadow' answers."""
     one, other = self.one, self.other
     #  void QFrame::setFrameShadow(Shadow a0)
     one.setFrameShadow(QFrame.Shadow.Plain)
+    self.assertAnswer(
+        one.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(16)))
     other.setFrameShadow(QFrame.Shadow.Sunken)
     self.assertAnswer(other.frameStyle(), 48)
     self.assertAnswer(other.frameShadow(), QFrame.Shadow.Sunken)
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(16)))
 
   def test_set_line_width(self) -> None:
     """What 'setLineWidth' answers."""
@@ -182,6 +218,23 @@ class TestQFrame(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    parent2 = QWidget()
+    made = QFrame(parent2, Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.frameRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isTopLevel(), False)
+    self.assertAnswer(made.isWindow(), False)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 0, 0))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
+    self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
     made = QFrame()
     parent3 = QWidget()
     made = QFrame(parent3)

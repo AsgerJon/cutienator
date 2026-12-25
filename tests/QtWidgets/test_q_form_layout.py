@@ -288,6 +288,19 @@ class TestQFormLayout(CharonTest):
     self.assertAnswer(other.totalMinimumSize(), QSize(25, 15))
     self.assertAnswer(other.totalSizeHint(), QSize(25, 15))
 
+  def test_set_widget(self) -> None:
+    """What 'setWidget' answers."""
+    one, other = self.one, self.other
+    #  void QFormLayout::setWidget(int row, ItemRole role, QWidget *widget)
+    widget = QWidget()
+    one.setWidget(2, QFormLayout.ItemRole.FieldRole, widget)
+    self.assertAnswer(one.count(), 1)
+    self.assertAnswer(one.rowCount(), 3)
+    widget2 = QWidget()
+    other.setWidget(3, QFormLayout.ItemRole.SpanningRole, widget2)
+    self.assertAnswer(other.count(), 1)
+    self.assertAnswer(other.rowCount(), 4)
+
   def test_set_layout(self) -> None:
     """What 'setLayout' answers."""
     one, other = self.one, self.other
@@ -296,10 +309,12 @@ class TestQFormLayout(CharonTest):
     one.setLayout(2, QFormLayout.ItemRole.FieldRole, layout)
     self.assertAnswer(one.count(), 1)
     self.assertAnswer(one.rowCount(), 3)
+    self.assertEqual(len(one.children()), 1)
     layout2 = QHBoxLayout()
     other.setLayout(3, QFormLayout.ItemRole.SpanningRole, layout2)
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.rowCount(), 4)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_row_visible(self) -> None:
     """What 'setRowVisible' answers."""
@@ -373,11 +388,13 @@ class TestQFormLayout(CharonTest):
     one.addRow(label3, field3)
     self.assertAnswer(one.count(), 4)
     self.assertAnswer(one.rowCount(), 2)
+    self.assertEqual(len(one.children()), 1)
     label4 = QWidget()
     field4 = QHBoxLayout()
     other.addRow(label4, field4)
     self.assertAnswer(other.count(), 4)
     self.assertAnswer(other.rowCount(), 2)
+    self.assertEqual(len(other.children()), 1)
     #  void QFormLayout::addRow(const QString &labelText, QWidget *field)
     field5 = QWidget()
     one.addRow('Hello World', field5)
@@ -400,10 +417,12 @@ class TestQFormLayout(CharonTest):
     one.addRow('Hello World', field7)
     self.assertAnswer(one.count(), 8)
     self.assertAnswer(one.rowCount(), 4)
+    self.assertEqual(len(one.children()), 2)
     field8 = QHBoxLayout()
     other.addRow('abcdefgh', field8)
     self.assertAnswer(other.count(), 8)
     self.assertAnswer(other.rowCount(), 4)
+    self.assertEqual(len(other.children()), 2)
     #  void QFormLayout::addRow(QWidget *widget)
     widget = QWidget()
     one.addRow(widget)
@@ -418,10 +437,12 @@ class TestQFormLayout(CharonTest):
     one.addRow(layout)
     self.assertAnswer(one.count(), 10)
     self.assertAnswer(one.rowCount(), 6)
+    self.assertEqual(len(one.children()), 3)
     layout2 = QHBoxLayout()
     other.addRow(layout2)
     self.assertAnswer(other.count(), 10)
     self.assertAnswer(other.rowCount(), 6)
+    self.assertEqual(len(other.children()), 3)
 
   def test_insert_row(self) -> None:
     """What 'insertRow' answers."""
@@ -443,11 +464,13 @@ class TestQFormLayout(CharonTest):
     one.insertRow(2, label3, field3)
     self.assertAnswer(one.count(), 4)
     self.assertAnswer(one.rowCount(), 2)
+    self.assertEqual(len(one.children()), 1)
     label4 = QWidget()
     field4 = QHBoxLayout()
     other.insertRow(3, label4, field4)
     self.assertAnswer(other.count(), 4)
     self.assertAnswer(other.rowCount(), 2)
+    self.assertEqual(len(other.children()), 1)
     #  void QFormLayout::insertRow(int row, const QString &labelText, QWidget
     #      *field)
     field5 = QWidget()
@@ -472,10 +495,12 @@ class TestQFormLayout(CharonTest):
     one.insertRow(2, 'Hello World', field7)
     self.assertAnswer(one.count(), 8)
     self.assertAnswer(one.rowCount(), 4)
+    self.assertEqual(len(one.children()), 2)
     field8 = QHBoxLayout()
     other.insertRow(3, 'abcdefgh', field8)
     self.assertAnswer(other.count(), 8)
     self.assertAnswer(other.rowCount(), 4)
+    self.assertEqual(len(other.children()), 2)
     #  void QFormLayout::insertRow(int row, QWidget *widget)
     widget = QWidget()
     one.insertRow(2, widget)
@@ -490,10 +515,12 @@ class TestQFormLayout(CharonTest):
     one.insertRow(2, layout)
     self.assertAnswer(one.count(), 10)
     self.assertAnswer(one.rowCount(), 6)
+    self.assertEqual(len(one.children()), 3)
     layout2 = QHBoxLayout()
     other.insertRow(3, layout2)
     self.assertAnswer(other.count(), 10)
     self.assertAnswer(other.rowCount(), 6)
+    self.assertEqual(len(other.children()), 3)
 
   def test_remove_row(self) -> None:
     """What 'removeRow' answers."""

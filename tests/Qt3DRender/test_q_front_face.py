@@ -7,6 +7,7 @@ TestQFrontFace asks each function of QFrontFace what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QFrontFace
 from cutienator.QtGui import QGuiApplication
 
@@ -57,6 +58,15 @@ class TestQFrontFace(CharonTest):
     other.setDirection(QFrontFace.WindingDirection.CounterClockWise)
     self.assertAnswer(
         other.direction(), QFrontFace.WindingDirection.CounterClockWise)
+
+  def test_made(self) -> None:
+    """What a new QFrontFace answers."""
+    #  Qt3DRender::QFrontFace::QFrontFace(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QFrontFace(parent)
+    parent2 = QNode()
+    made = QFrontFace(parent2)
+    made = QFrontFace()
 
   def test_direction_changed(self) -> None:
     """What 'directionChanged' answers."""

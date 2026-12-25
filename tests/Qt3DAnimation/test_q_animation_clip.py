@@ -8,7 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QAnimationClip
+from cutienator.Qt3DAnimation import QAnimationClip, QAnimationClipData
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -42,3 +43,30 @@ class TestQAnimationClip(CharonTest):
     #  const QMetaObject *Qt3DAnimation::QAnimationClip::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_clip_data(self) -> None:
+    """What 'clipData' answers."""
+    one, other = self.one, self.other
+    #  Qt3DAnimation::QAnimationClipData
+    #      Qt3DAnimation::QAnimationClip::clipData() const
+    given = one.clipData()
+    self.assertIs(type(given), QAnimationClipData)
+    given = other.clipData()
+    self.assertIs(type(given), QAnimationClipData)
+
+  def test_set_clip_data(self) -> None:
+    """What 'setClipData' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAnimationClip::setClipData(const
+    #      Qt3DAnimation::QAnimationClipData &clipData)
+    one.setClipData(QAnimationClipData())
+    other.setClipData(QAnimationClipData())
+
+  def test_made(self) -> None:
+    """What a new QAnimationClip answers."""
+    #  Qt3DAnimation::QAnimationClip::QAnimationClip(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAnimationClip(parent)
+    parent2 = QNode()
+    made = QAnimationClip(parent2)
+    made = QAnimationClip()

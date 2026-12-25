@@ -18,7 +18,7 @@ class TestQEventLoopLocker(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QEventLoopLocker()
+    self.one = QEventLoopLocker(QEventLoop())
     self.other = QEventLoopLocker()
 
   def test_made(self) -> None:

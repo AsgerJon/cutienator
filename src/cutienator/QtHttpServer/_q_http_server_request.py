@@ -4,9 +4,14 @@ QHttpServerRequest binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtHttpServer/qhttpserverrequest.h, Qt 6.12.0. Changes made here are lost.
+#  QtHttpServer/qhttpserverrequest.h, Qt 6.12.0. Changes made here are lost,
+#  save 'value', 'url', 'query', 'method', 'headers', 'body',
+#  'remoteAddress', 'remotePort', 'localAddress', 'localPort',
+#  'sslConfiguration', '__rlshift__', '_refuseEmpty', written by hand on
+#  2026-12-25, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -153,6 +158,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
+    self._refuseEmpty()
     #  QByteArray QHttpServerRequest::value(const QByteArray &key) const
     address = self.uglySide.call(
         'ritual_ZNK18QHttpServerRequest5valueERK10QByteArray',
@@ -173,6 +179,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     QUrl
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
+    self._refuseEmpty()
     #  QUrl QHttpServerRequest::url() const
     address = self.uglySide.call('ritual_ZNK18QHttpServerRequest3urlEv')
     from ..QtCore import QUrl
@@ -190,6 +197,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     QUrlQuery
       A new cute QUrlQuery around the copy Qt gave back. Python owns it.
     """
+    self._refuseEmpty()
     #  QUrlQuery QHttpServerRequest::query() const
     address = self.uglySide.call('ritual_ZNK18QHttpServerRequest5queryEv')
     from ..QtCore import QUrlQuery
@@ -208,6 +216,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Method(number)' gives.
     """
+    self._refuseEmpty()
     #  Method QHttpServerRequest::method() const
     return QHttpServerRequest.Method(self.uglySide.call(
         'ritual_ZNK18QHttpServerRequest6methodEv',
@@ -225,6 +234,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     QHttpHeaders
       A new cute QHttpHeaders around the copy Qt gave back. Python owns it.
     """
+    self._refuseEmpty()
     #  const QHttpHeaders &QHttpServerRequest::headers() const
     address = self.uglySide.call('ritual_ZNKR18QHttpServerRequest7headersEv')
     from ..QtNetwork import QHttpHeaders
@@ -242,6 +252,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
+    self._refuseEmpty()
     #  QByteArray QHttpServerRequest::body() const
     address = self.uglySide.call('ritual_ZNK18QHttpServerRequest4bodyEv')
     from ..QtCore import QByteArray
@@ -260,6 +271,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     QHostAddress
       A new cute QHostAddress around the copy Qt gave back. Python owns it.
     """
+    self._refuseEmpty()
     #  QHostAddress QHttpServerRequest::remoteAddress() const
     address = self.uglySide.call(
         'ritual_ZNK18QHttpServerRequest13remoteAddressEv',
@@ -273,6 +285,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpserverrequest.html#remotePort
     """
+    self._refuseEmpty()
     #  quint16 QHttpServerRequest::remotePort() const
     return self.uglySide.call('ritual_ZNK18QHttpServerRequest10remotePortEv')
 
@@ -289,6 +302,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     QHostAddress
       A new cute QHostAddress around the copy Qt gave back. Python owns it.
     """
+    self._refuseEmpty()
     #  QHostAddress QHttpServerRequest::localAddress() const
     address = self.uglySide.call(
         'ritual_ZNK18QHttpServerRequest12localAddressEv',
@@ -302,6 +316,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qhttpserverrequest.html#localPort
     """
+    self._refuseEmpty()
     #  quint16 QHttpServerRequest::localPort() const
     return self.uglySide.call('ritual_ZNK18QHttpServerRequest9localPortEv')
 
@@ -320,6 +335,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
       A new cute QSslConfiguration around the copy Qt gave back. Python owns
       it.
     """
+    self._refuseEmpty()
     #  QSslConfiguration QHttpServerRequest::sslConfiguration() const
     address = self.uglySide.call(
         'ritual_ZNK18QHttpServerRequest16sslConfigurationEv',
@@ -372,6 +388,7 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     QDebug
       A new cute QDebug around the copy Qt gave back. Python owns it.
     """
+    self._refuseEmpty()
     #  QDebug operator<<(QDebug debug, const QHttpServerRequest &request)
     address = Rituals.callFrom(
         'QtHttpServer', 'ritual_Zls6QDebugRK18QHttpServerRequest',
@@ -436,6 +453,26 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _refuseEmpty(self) -> None:
+    """
+    Refuses a question to a request that holds nothing, as one
+    'QHttpServerRequest()' makes: Qt follows the address inside of it without
+    a look, and ended the program. That address is all a C++
+    QHttpServerRequest has.
+    Written by hand on 2026-12-25 (the ledger's P318).
+
+    Raises
+    ------
+
+    ValueError
+      The request holds nothing.
+    """
+    inside = ctypes.c_void_p.from_address(self._getUglySide().getAddress())
+    if inside.value is None:
+      raise ValueError(
+          'This QHttpServerRequest holds nothing: a QHttpServer hands out '
+          'those that do.')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

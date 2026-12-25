@@ -17,7 +17,7 @@ class TestQHashSeed(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QHashSeed()
+    self.one = QHashSeed(2)
     self.other = QHashSeed()
 
   def test_global_seed(self) -> None:

@@ -118,6 +118,13 @@ class TestQSensor(CharonTest):
     self.assertAnswer(one.dataRate(), 0)
     self.assertAnswer(other.dataRate(), 0)
 
+  def test_output_ranges(self) -> None:
+    """What 'outputRanges' answers."""
+    one, other = self.one, self.other
+    #  qoutputrangelist QSensor::outputRanges() const
+    self.assertEqual(len(one.outputRanges()), 0)
+    self.assertEqual(len(other.outputRanges()), 0)
+
   def test_output_range(self) -> None:
     """What 'outputRange' answers."""
     one, other = self.one, self.other
@@ -138,6 +145,13 @@ class TestQSensor(CharonTest):
     #  int QSensor::error() const
     self.assertAnswer(one.error(), 0)
     self.assertAnswer(other.error(), 0)
+
+  def test_filters(self) -> None:
+    """What 'filters' answers."""
+    one, other = self.one, self.other
+    #  QList<QSensorFilter *> QSensor::filters() const
+    self.assertEqual(len(one.filters()), 0)
+    self.assertEqual(len(other.filters()), 0)
 
   def test_reading(self) -> None:
     """What 'reading' answers."""
@@ -464,3 +478,10 @@ class TestQSensor(CharonTest):
     #  void QSensor::identifierChanged()
     self.assertEmits(one.identifierChanged, (), ())
     self.assertEmits(other.identifierChanged, (), ())
+
+  def test_available_data_rates(self) -> None:
+    """What 'availableDataRates' answers."""
+    one, other = self.one, self.other
+    #  qrangelist QSensor::availableDataRates() const
+    self.assertAnswer(one.availableDataRates(), [])
+    self.assertAnswer(other.availableDataRates(), [])

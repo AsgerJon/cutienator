@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QEntity, QNode
 from cutienator.Qt3DRender import QCameraSelector
 from cutienator.QtGui import QGuiApplication
 
@@ -49,3 +50,35 @@ class TestQCameraSelector(CharonTest):
     #  Qt3DCore::QEntity *Qt3DRender::QCameraSelector::camera() const
     self.assertIsNone(one.camera())
     self.assertIsNone(other.camera())
+
+  def test_set_camera(self) -> None:
+    """What 'setCamera' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QCameraSelector::setCamera(Qt3DCore::QEntity *camera)
+    camera = QEntity()
+    one.setCamera(camera)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    camera2 = QEntity()
+    other.setCamera(camera2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_made(self) -> None:
+    """What a new QCameraSelector answers."""
+    #  Qt3DRender::QCameraSelector::QCameraSelector(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QCameraSelector(parent)
+    parent2 = QNode()
+    made = QCameraSelector(parent2)
+    made = QCameraSelector()
+
+  def test_camera_changed(self) -> None:
+    """What 'cameraChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QCameraSelector::cameraChanged(Qt3DCore::QEntity
+    #      *camera)
+    camera = QEntity()
+    self.assertEmits(one.cameraChanged, (camera,), (camera,))
+    camera2 = QEntity()
+    self.assertEmits(other.cameraChanged, (camera2,), (camera2,))

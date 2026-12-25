@@ -40,6 +40,13 @@ class TestQUndoGroup(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_stacks(self) -> None:
+    """What 'stacks' answers."""
+    one, other = self.one, self.other
+    #  QList<QUndoStack *> QUndoGroup::stacks() const
+    self.assertEqual(len(one.stacks()), 0)
+    self.assertEqual(len(other.stacks()), 0)
+
   def test_active_stack(self) -> None:
     """What 'activeStack' answers."""
     one, other = self.one, self.other
@@ -106,6 +113,15 @@ class TestQUndoGroup(CharonTest):
     self.assertAnswer(one.isClean(), True)
     self.assertAnswer(other.isClean(), True)
 
+  def test_set_active_stack(self) -> None:
+    """What 'setActiveStack' answers."""
+    one, other = self.one, self.other
+    #  void QUndoGroup::setActiveStack(QUndoStack *stack)
+    stack = QUndoStack()
+    one.setActiveStack(stack)
+    stack2 = QUndoStack()
+    other.setActiveStack(stack2)
+
   def test_made(self) -> None:
     """What a new QUndoGroup answers."""
     #  QUndoGroup::QUndoGroup(QObject *parent)
@@ -121,8 +137,10 @@ class TestQUndoGroup(CharonTest):
     #  void QUndoGroup::addStack(QUndoStack *stack)
     stack = QUndoStack()
     one.addStack(stack)
+    self.assertEqual(len(one.stacks()), 1)
     stack2 = QUndoStack()
     other.addStack(stack2)
+    self.assertEqual(len(other.stacks()), 1)
 
   def test_remove_stack(self) -> None:
     """What 'removeStack' answers."""

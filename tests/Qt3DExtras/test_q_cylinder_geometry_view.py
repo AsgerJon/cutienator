@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QCylinderGeometryView
 from cutienator.QtGui import QGuiApplication
 
@@ -108,6 +109,16 @@ class TestQCylinderGeometryView(CharonTest):
     self.assertAnswer(one.length(), 1.5)
     other.setLength(0.25)
     self.assertAnswer(other.length(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QCylinderGeometryView answers."""
+    #  Qt3DExtras::QCylinderGeometryView::QCylinderGeometryView(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QCylinderGeometryView(parent)
+    parent2 = QNode()
+    made = QCylinderGeometryView(parent2)
+    made = QCylinderGeometryView()
 
   def test_radius_changed(self) -> None:
     """What 'radiusChanged' answers."""

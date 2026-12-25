@@ -142,10 +142,12 @@ class TestQMenuBar(CharonTest):
     self.assertAnswer(one.minimumSizeHint(), QSize(-1, 0))
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     w2 = QWidget()
     other.setCornerWidget(w2, Qt.Corner.BottomRightCorner)
     w3 = QWidget()
     one.setCornerWidget(w3)
+    self.assertEqual(len(one.children()), 3)
 
   def test_set_native_menu_bar(self) -> None:
     """What 'setNativeMenuBar' answers."""
@@ -214,21 +216,35 @@ class TestQMenuBar(CharonTest):
     #  QAction *QMenuBar::addMenu(QMenu *menu)
     menu = QMenu()
     self.assertIs(type(one.addMenu(menu)), QAction)
+    self.assertEqual(len(one.actions()), 1)
     menu2 = QMenu()
     self.assertIs(type(other.addMenu(menu2)), QAction)
+    self.assertEqual(len(other.actions()), 1)
     #  QMenu *QMenuBar::addMenu(const QString &title)
     self.assertIs(type(one.addMenu('Hello World')), QMenu)
+    self.assertEqual(len(one.actions()), 2)
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(type(other.addMenu('abcdefgh')), QMenu)
+    self.assertEqual(len(other.actions()), 2)
+    self.assertEqual(len(other.children()), 2)
     #  QMenu *QMenuBar::addMenu(const QIcon &icon, const QString &title)
     self.assertIs(type(one.addMenu(QIcon(), 'Hello World')), QMenu)
+    self.assertEqual(len(one.actions()), 3)
+    self.assertEqual(len(one.children()), 3)
     self.assertIs(type(other.addMenu(QIcon(), 'abcdefgh')), QMenu)
+    self.assertEqual(len(other.actions()), 3)
+    self.assertEqual(len(other.children()), 3)
 
   def test_add_separator(self) -> None:
     """What 'addSeparator' answers."""
     one, other = self.one, self.other
     #  QAction *QMenuBar::addSeparator()
     self.assertIs(type(one.addSeparator()), QAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(type(other.addSeparator()), QAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 2)
 
   def test_insert_separator(self) -> None:
     """What 'insertSeparator' answers."""
@@ -236,8 +252,12 @@ class TestQMenuBar(CharonTest):
     #  QAction *QMenuBar::insertSeparator(QAction *before)
     before = QAction('Hello World')
     self.assertIs(type(one.insertSeparator(before)), QAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 2)
     before2 = QAction('abcdefgh')
     self.assertIs(type(other.insertSeparator(before2)), QAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 2)
 
   def test_insert_menu(self) -> None:
     """What 'insertMenu' answers."""
@@ -246,9 +266,11 @@ class TestQMenuBar(CharonTest):
     before = QAction('Hello World')
     menu = QMenu()
     self.assertIs(type(one.insertMenu(before, menu)), QAction)
+    self.assertEqual(len(one.actions()), 1)
     before2 = QAction('abcdefgh')
     menu2 = QMenu()
     self.assertIs(type(other.insertMenu(before2, menu2)), QAction)
+    self.assertEqual(len(other.actions()), 1)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

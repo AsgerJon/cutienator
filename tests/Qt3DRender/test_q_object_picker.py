@@ -7,7 +7,8 @@ TestQObjectPicker asks each function of QObjectPicker what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DRender import QObjectPicker
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DRender import QObjectPicker, QPickEvent
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -101,6 +102,51 @@ class TestQObjectPicker(CharonTest):
     self.assertAnswer(one.priority(), 2)
     other.setPriority(3)
     self.assertAnswer(other.priority(), 3)
+
+  def test_made(self) -> None:
+    """What a new QObjectPicker answers."""
+    #  Qt3DRender::QObjectPicker::QObjectPicker(QNode *parent)
+    parent = QNode()
+    made = QObjectPicker(parent)
+    parent2 = QNode()
+    made = QObjectPicker(parent2)
+    made = QObjectPicker()
+
+  def test_pressed(self) -> None:
+    """What 'pressed' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QObjectPicker::pressed(Qt3DRender::QPickEvent *pick)
+    pick = QPickEvent()
+    self.assertEmits(one.pressed, (pick,), (pick,))
+    pick2 = QPickEvent()
+    self.assertEmits(other.pressed, (pick2,), (pick2,))
+
+  def test_released(self) -> None:
+    """What 'released' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QObjectPicker::released(Qt3DRender::QPickEvent *pick)
+    pick = QPickEvent()
+    self.assertEmits(one.released, (pick,), (pick,))
+    pick2 = QPickEvent()
+    self.assertEmits(other.released, (pick2,), (pick2,))
+
+  def test_clicked(self) -> None:
+    """What 'clicked' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QObjectPicker::clicked(Qt3DRender::QPickEvent *pick)
+    pick = QPickEvent()
+    self.assertEmits(one.clicked, (pick,), (pick,))
+    pick2 = QPickEvent()
+    self.assertEmits(other.clicked, (pick2,), (pick2,))
+
+  def test_moved(self) -> None:
+    """What 'moved' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QObjectPicker::moved(Qt3DRender::QPickEvent *pick)
+    pick = QPickEvent()
+    self.assertEmits(one.moved, (pick,), (pick,))
+    pick2 = QPickEvent()
+    self.assertEmits(other.moved, (pick2,), (pick2,))
 
   def test_entered(self) -> None:
     """What 'entered' answers."""

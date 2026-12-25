@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QPhongMaterial
 from cutienator.QtGui import QColor, QGuiApplication
 
@@ -112,6 +113,15 @@ class TestQPhongMaterial(CharonTest):
     self.assertAnswer(one.shininess(), 1.5)
     other.setShininess(0.25)
     self.assertAnswer(other.shininess(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QPhongMaterial answers."""
+    #  Qt3DExtras::QPhongMaterial::QPhongMaterial(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QPhongMaterial(parent)
+    parent2 = QNode()
+    made = QPhongMaterial(parent2)
+    made = QPhongMaterial()
 
   def test_ambient_changed(self) -> None:
     """What 'ambientChanged' answers."""

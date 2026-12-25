@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtTaskTree import QTaskInterface, QTaskTree
 from cutienator.QtTaskTree import QTaskTreeTaskAdapter
 
 from tests.charon_test import CharonTest
@@ -20,6 +21,18 @@ class TestQTaskTreeTaskAdapter(CharonTest):
     """The objects the calls are made on."""
     self.one = QTaskTreeTaskAdapter()
     self.other = QTaskTreeTaskAdapter()
+
+  def test_call(self) -> None:
+    """What 'operator()' answers."""
+    one, other = self.one, self.other
+    #  void QtTaskTree::QTaskTreeTaskAdapter::operator()(QTaskTree *task,
+    #      QTaskInterface *iface) const
+    task = QTaskTree()
+    iface = QTaskInterface()
+    one(task, iface)
+    task2 = QTaskTree()
+    iface2 = QTaskInterface()
+    other(task2, iface2)
 
   def test_made(self) -> None:
     """What a new QTaskTreeTaskAdapter answers."""

@@ -8,8 +8,8 @@ TestQBrush asks each function of QBrush what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, Qt
-from cutienator.QtGui import QBrush, QColor, QGuiApplication, QImage, QPixmap
-from cutienator.QtGui import QTransform
+from cutienator.QtGui import QBrush, QColor, QGradient, QGuiApplication
+from cutienator.QtGui import QImage, QPixmap, QTransform
 
 from tests.charon_test import CharonTest
 
@@ -174,6 +174,16 @@ class TestQBrush(CharonTest):
     self.assertAnswer(other == QColor(200, 100, 50, 128), False)
     self.assertAnswer(one == QColor(0, 255, 127), False)
     self.assertAnswer(other == QColor(12, 34, 56), False)
+    #  bool operator==(const QBrush &lhs, const Qt::GlobalColor &rhs)
+    self.assertAnswer(one == Qt.GlobalColor.color1, False)
+    self.assertAnswer(other == Qt.GlobalColor.transparent, False)
+    self.assertAnswer(one == Qt.GlobalColor.cyan, False)
+    self.assertAnswer(other == Qt.GlobalColor.red, False)
+    #  bool operator==(const QBrush &lhs, const Qt::BrushStyle &rhs)
+    self.assertAnswer(one == Qt.BrushStyle.SolidPattern, False)
+    self.assertAnswer(other == Qt.BrushStyle.TexturePattern, False)
+    self.assertAnswer(one == Qt.BrushStyle.VerPattern, False)
+    self.assertAnswer(other == Qt.BrushStyle.Dense6Pattern, False)
 
   def test_ne(self) -> None:
     """What 'operator!=' answers."""
@@ -188,6 +198,16 @@ class TestQBrush(CharonTest):
     self.assertAnswer(other != QColor(200, 100, 50, 128), True)
     self.assertAnswer(one != QColor(0, 255, 127), True)
     self.assertAnswer(other != QColor(12, 34, 56), True)
+    #  bool operator!=(const QBrush &lhs, const Qt::GlobalColor &rhs)
+    self.assertAnswer(one != Qt.GlobalColor.color1, True)
+    self.assertAnswer(other != Qt.GlobalColor.transparent, True)
+    self.assertAnswer(one != Qt.GlobalColor.cyan, True)
+    self.assertAnswer(other != Qt.GlobalColor.red, True)
+    #  bool operator!=(const QBrush &lhs, const Qt::BrushStyle &rhs)
+    self.assertAnswer(one != Qt.BrushStyle.SolidPattern, True)
+    self.assertAnswer(other != Qt.BrushStyle.TexturePattern, True)
+    self.assertAnswer(one != Qt.BrushStyle.VerPattern, True)
+    self.assertAnswer(other != Qt.BrushStyle.Dense6Pattern, True)
 
   def test_made(self) -> None:
     """What a new QBrush answers."""
@@ -228,6 +248,9 @@ class TestQBrush(CharonTest):
     self.assertAnswer(
         QBrush(QBrush(QColor(12, 34, 56))),
         QBrush(QColor(12, 34, 56, 255), Qt.BrushStyle(1)))
+    #  QBrush::QBrush(const QGradient &gradient)
+    self.assertAnswer(
+        QBrush(QGradient()), QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle(0)))
 
   def test_swap(self) -> None:
     """What 'swap' answers."""

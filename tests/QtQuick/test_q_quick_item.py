@@ -7,10 +7,11 @@ TestQQuickItem asks each function of QQuickItem what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QPoint, QPointF, QRectF, QSize, QSizeF
-from cutienator.QtCore import QVariant, Qt
+from cutienator.QtCore import QEvent, QObject, QPoint, QPointF, QRectF, QSize
+from cutienator.QtCore import QSizeF, QVariant, Qt
 from cutienator.QtGui import QCursor, QFocusEvent, QGuiApplication, QKeyEvent
-from cutienator.QtGui import QMouseEvent, QWheelEvent
+from cutienator.QtGui import QMouseEvent, QTransform, QWheelEvent
+from cutienator.QtQml import QJSValue
 from cutienator.QtQuick import QQuickItem
 
 from tests.charon_test import CharonTest
@@ -56,6 +57,13 @@ class TestQQuickItem(CharonTest):
     #  QQuickItem *QQuickItem::parentItem() const
     self.assertIsNone(one.parentItem())
     self.assertIsNone(other.parentItem())
+
+  def test_child_items(self) -> None:
+    """What 'childItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QQuickItem *> QQuickItem::childItems() const
+    self.assertEqual(len(one.childItems()), 0)
+    self.assertEqual(len(other.childItems()), 0)
 
   def test_clip(self) -> None:
     """What 'clip' answers."""
@@ -276,6 +284,16 @@ class TestQQuickItem(CharonTest):
     self.assertAnswer(one.focusPolicy(), Qt.FocusPolicy.NoFocus)
     self.assertAnswer(other.focusPolicy(), Qt.FocusPolicy.NoFocus)
 
+  def test_is_ancestor_of(self) -> None:
+    """What 'isAncestorOf' answers."""
+    one, other = self.one, self.other
+    #  bool QQuickItem::isAncestorOf(const QQuickItem *child) const
+    self.assertAnswer(one.isAncestorOf(other), False)
+    self.assertAnswer(other.isAncestorOf(one), False)
+    self.assertAnswer(one.isAncestorOf(one), False)
+    child = QQuickItem()
+    self.assertAnswer(other.isAncestorOf(child), False)
+
   def test_accepted_mouse_buttons(self) -> None:
     """What 'acceptedMouseButtons' answers."""
     one, other = self.one, self.other
@@ -349,6 +367,19 @@ class TestQQuickItem(CharonTest):
     #  QObject *QQuickItem::containmentMask() const
     self.assertIsNone(one.containmentMask())
     self.assertIsNone(other.containmentMask())
+
+  def test_item_transform(self) -> None:
+    """What 'itemTransform' answers."""
+    one, other = self.one, self.other
+    #  QTransform QQuickItem::itemTransform(QQuickItem *a0, bool *a1) const
+    a0 = QQuickItem()
+    self.assertAnswer(
+        one.itemTransform(a0),
+        (QTransform(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0), True))
+    a02 = QQuickItem()
+    self.assertAnswer(
+        other.itemTransform(a02),
+        (QTransform(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0), True))
 
   def test_map_to_scene(self) -> None:
     """What 'mapToScene' answers."""
@@ -521,6 +552,13 @@ class TestQQuickItem(CharonTest):
     self.assertAnswer(one.isTextureProvider(), False)
     self.assertAnswer(other.isTextureProvider(), False)
 
+  def test_texture_provider(self) -> None:
+    """What 'textureProvider' answers."""
+    one, other = self.one, self.other
+    #  QSGTextureProvider *QQuickItem::textureProvider() const
+    self.assertIsNone(one.textureProvider())
+    self.assertIsNone(other.textureProvider())
+
   def test_mutability_group(self) -> None:
     """What 'mutabilityGroup' answers."""
     one, other = self.one, self.other
@@ -548,6 +586,15 @@ class TestQQuickItem(CharonTest):
     #  bool QQuickItem::heightValid() const
     self.assertAnswer(one.heightValid(), False)
     self.assertAnswer(other.heightValid(), False)
+
+  def test_set_parent_item(self) -> None:
+    """What 'setParentItem' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::setParentItem(QQuickItem *parent)
+    parent = QQuickItem()
+    one.setParentItem(parent)
+    parent2 = QQuickItem()
+    other.setParentItem(parent2)
 
   def test_set_clip(self) -> None:
     """What 'setClip' answers."""
@@ -844,10 +891,13 @@ class TestQQuickItem(CharonTest):
 
   def test_set_accepted_mouse_buttons(self) -> None:
     """What 'setAcceptedMouseButtons' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QQuickItem::setAcceptedMouseButtons(Qt::MouseButtons buttons)
     one.setAcceptedMouseButtons(Qt.MouseButtons.LeftButton)
     self.assertAnswer(one.acceptedMouseButtons(), Qt.MouseButtons.LeftButton)
+    other.setAcceptedMouseButtons(Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(
+        other.acceptedMouseButtons(), Qt.MouseButtons.MouseButtonMask)
 
   def test_set_accept_hover_events(self) -> None:
     """What 'setAcceptHoverEvents' answers."""
@@ -889,6 +939,15 @@ class TestQQuickItem(CharonTest):
     self.assertAnswer(one.keepTouchGrab(), True)
     other.setKeepTouchGrab(False)
 
+  def test_set_containment_mask(self) -> None:
+    """What 'setContainmentMask' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::setContainmentMask(QObject *mask)
+    mask = QObject()
+    one.setContainmentMask(mask)
+    mask2 = QObject()
+    other.setContainmentMask(mask2)
+
   def test_set_mutability_group(self) -> None:
     """What 'setMutabilityGroup' answers."""
     one, other = self.one, self.other
@@ -920,6 +979,15 @@ class TestQQuickItem(CharonTest):
     self.assertAnswer(other.transformOriginPoint(), QPointF(0.125, 1.5))
     self.assertAnswer(other.boundingRect(), QRectF(0.0, 0.0, 0.25, 3.0))
     self.assertAnswer(other.clipRect(), QRectF(0.0, 0.0, 0.25, 3.0))
+
+  def test_made(self) -> None:
+    """What a new QQuickItem answers."""
+    #  QQuickItem::QQuickItem(QQuickItem *parent)
+    parent = QQuickItem()
+    made = QQuickItem(parent)
+    parent2 = QQuickItem()
+    made = QQuickItem(parent2)
+    made = QQuickItem()
 
   def test_stack_before(self) -> None:
     """What 'stackBefore' answers."""
@@ -994,6 +1062,21 @@ class TestQQuickItem(CharonTest):
   def test_grab_to_image(self) -> None:
     """What 'grabToImage' answers."""
     one, other = self.one, self.other
+    #  bool QQuickItem::grabToImage(const QJSValue &callback, const QSize
+    #      &targetSize)
+    self.assertAnswer(
+        one.grabToImage(
+            QJSValue(QJSValue.SpecialValue.UndefinedValue), QSize(30, 20)),
+        False)
+    self.assertAnswer(other.grabToImage(QJSValue(), QSize(7, 45)), False)
+    self.assertAnswer(
+        one.grabToImage(
+            QJSValue(QJSValue.SpecialValue.UndefinedValue), QSize(16, 12)),
+        False)
+    self.assertAnswer(other.grabToImage(QJSValue(), QSize(30, 20)), False)
+    self.assertAnswer(
+        one.grabToImage(QJSValue(QJSValue.SpecialValue.UndefinedValue)),
+        False)
     #  QSharedPointer<QQuickItemGrabResult> QQuickItem::grabToImage(const
     #      QSize &targetSize)
     one.grabToImage(QSize(30, 20))
@@ -1108,6 +1191,15 @@ class TestQQuickItem(CharonTest):
     #  void QQuickItem::activeFocusOnTabChanged(bool a0)
     self.assertEmits(one.activeFocusOnTabChanged, (True,), (True,))
     self.assertEmits(other.activeFocusOnTabChanged, (False,), (False,))
+
+  def test_parent_changed(self) -> None:
+    """What 'parentChanged' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::parentChanged(QQuickItem *a0)
+    a0 = QQuickItem()
+    self.assertEmits(one.parentChanged, (a0,), (a0,))
+    a02 = QQuickItem()
+    self.assertEmits(other.parentChanged, (a02,), (a02,))
 
   def test_transform_origin_changed(self) -> None:
     """What 'transformOriginChanged' answers."""
@@ -1294,9 +1386,10 @@ class TestQQuickItem(CharonTest):
 
   def test_update_input_method(self) -> None:
     """What 'updateInputMethod' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QQuickItem::updateInputMethod(Qt::InputMethodQueries queries)
     one.updateInputMethod(Qt.InputMethodQueries.ImEnabled)
+    other.updateInputMethod(Qt.InputMethodQueries.ImQueryAll)
     one.updateInputMethod()
 
   def test_class_begin(self) -> None:
@@ -1476,6 +1569,23 @@ class TestQQuickItem(CharonTest):
         False)
     other.wheelEvent(event)
 
+  def test_child_mouse_event_filter(self) -> None:
+    """What 'childMouseEventFilter' answers."""
+    one, other = self.one, self.other
+    #  bool QQuickItem::childMouseEventFilter(QQuickItem *a0, QEvent *a1)
+    a0 = QQuickItem()
+    a1 = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.childMouseEventFilter(a0, a1), False)
+    a02 = QQuickItem()
+    a1 = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.childMouseEventFilter(a02, a1), False)
+    a03 = QQuickItem()
+    a1 = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.childMouseEventFilter(a03, a1), False)
+    a04 = QQuickItem()
+    a1 = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.childMouseEventFilter(a04, a1), False)
+
   def test_release_resources(self) -> None:
     """What 'releaseResources' answers."""
     one, other = self.one, self.other
@@ -1489,3 +1599,10 @@ class TestQQuickItem(CharonTest):
     #  void QQuickItem::updatePolish()
     one.updatePolish()
     other.updatePolish()
+
+  def test_transform(self) -> None:
+    """What 'transform' answers."""
+    one, other = self.one, self.other
+    #  QQmlListProperty<QQuickTransform> QQuickItem::transform()
+    one.transform()
+    other.transform()

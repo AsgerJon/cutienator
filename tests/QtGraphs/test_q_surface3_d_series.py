@@ -8,8 +8,9 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QObject, QPoint
-from cutienator.QtGraphs import QSurface3DSeries, QSurfaceDataProxy
+from cutienator.QtCore import QByteArray, QList, QObject, QPoint
+from cutienator.QtGraphs import QSurface3DSeries, QSurfaceDataItem
+from cutienator.QtGraphs import QSurfaceDataProxy, QValue3DAxis
 from cutienator.QtGui import QColor, QGuiApplication, QImage
 
 from tests.charon_test import CharonTest
@@ -114,6 +115,13 @@ class TestQSurface3DSeries(CharonTest):
     self.assertAnswer(one.rowsSanitized(), False)
     self.assertAnswer(other.rowsSanitized(), False)
 
+  def test_data_array(self) -> None:
+    """What 'dataArray' answers."""
+    one, other = self.one, self.other
+    #  const QSurfaceDataArray &QSurface3DSeries::dataArray() const
+    self.assertAnswer(one.dataArray(), QList[QList[QSurfaceDataItem]]([]))
+    self.assertAnswer(other.dataArray(), QList[QList[QSurfaceDataItem]]([]))
+
   def test_axis_x(self) -> None:
     """What 'axisX' answers."""
     one, other = self.one, self.other
@@ -134,6 +142,15 @@ class TestQSurface3DSeries(CharonTest):
     #  QValue3DAxis *QSurface3DSeries::axisZ() const
     self.assertIsNone(one.axisZ())
     self.assertIsNone(other.axisZ())
+
+  def test_set_data_proxy(self) -> None:
+    """What 'setDataProxy' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::setDataProxy(QSurfaceDataProxy *proxy)
+    proxy = QSurfaceDataProxy()
+    one.setDataProxy(proxy)
+    proxy2 = QSurfaceDataProxy()
+    other.setDataProxy(proxy2)
 
   def test_set_selected_point(self) -> None:
     """What 'setSelectedPoint' answers."""
@@ -204,13 +221,92 @@ class TestQSurface3DSeries(CharonTest):
     self.assertAnswer(one.rowsSanitized(), True)
     other.setRowsSanitized(False)
 
+  def test_set_data_array(self) -> None:
+    """What 'setDataArray' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::setDataArray(const QSurfaceDataArray
+    #      &newDataArray)
+    one.setDataArray(
+        QList[QList[QSurfaceDataItem]](
+            [
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0)]),
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem()]),
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0)])]))
+    other.setDataArray(
+        QList[QList[QSurfaceDataItem]](
+            [
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem()]),
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0)]),
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem()])]))
+
+  def test_set_axis_x(self) -> None:
+    """What 'setAxisX' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::setAxisX(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    one.setAxisX(axis)
+    axis2 = QValue3DAxis()
+    other.setAxisX(axis2)
+
+  def test_set_axis_y(self) -> None:
+    """What 'setAxisY' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::setAxisY(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    one.setAxisY(axis)
+    axis2 = QValue3DAxis()
+    other.setAxisY(axis2)
+
+  def test_set_axis_z(self) -> None:
+    """What 'setAxisZ' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::setAxisZ(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    one.setAxisZ(axis)
+    axis2 = QValue3DAxis()
+    other.setAxisZ(axis2)
+
   def test_made(self) -> None:
     """What a new QSurface3DSeries answers."""
-    #  QSurface3DSeries::QSurface3DSeries(QObject *parent)
+    #  QSurface3DSeries::QSurface3DSeries(QSurfaceDataProxy *dataProxy,
+    #      QObject *parent)
+    dataProxy3 = QSurfaceDataProxy()
     parent = QObject()
-    made = QSurface3DSeries(parent)
+    made = QSurface3DSeries(dataProxy3, parent)
+    dataProxy4 = QSurfaceDataProxy()
     parent2 = QObject()
-    made = QSurface3DSeries(parent2)
+    made = QSurface3DSeries(dataProxy4, parent2)
+    dataProxy5 = QSurfaceDataProxy()
+    made = QSurface3DSeries(dataProxy5)
+    #  QSurface3DSeries::QSurface3DSeries(QObject *parent)
+    parent3 = QObject()
+    made = QSurface3DSeries(parent3)
+    parent4 = QObject()
+    made = QSurface3DSeries(parent4)
     made = QSurface3DSeries()
 
   def test_clear_array(self) -> None:
@@ -240,6 +336,15 @@ class TestQSurface3DSeries(CharonTest):
     #  void QSurface3DSeries::resetAxisZ()
     one.resetAxisZ()
     other.resetAxisZ()
+
+  def test_data_proxy_changed(self) -> None:
+    """What 'dataProxyChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::dataProxyChanged(QSurfaceDataProxy *proxy)
+    proxy = QSurfaceDataProxy()
+    self.assertEmits(one.dataProxyChanged, (proxy,), (proxy,))
+    proxy2 = QSurfaceDataProxy()
+    self.assertEmits(other.dataProxyChanged, (proxy2,), (proxy2,))
 
   def test_selected_point_changed(self) -> None:
     """What 'selectedPointChanged' answers."""
@@ -325,3 +430,51 @@ class TestQSurface3DSeries(CharonTest):
     #  void QSurface3DSeries::rowsSanitizedChanged(bool newRowsSanitized)
     self.assertEmits(one.rowsSanitizedChanged, (True,), (True,))
     self.assertEmits(other.rowsSanitizedChanged, (False,), (False,))
+
+  def test_axis_xchanged(self) -> None:
+    """What 'axisXChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::axisXChanged(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    self.assertEmits(one.axisXChanged, (axis,), (axis,))
+    axis2 = QValue3DAxis()
+    self.assertEmits(other.axisXChanged, (axis2,), (axis2,))
+
+  def test_axis_ychanged(self) -> None:
+    """What 'axisYChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::axisYChanged(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    self.assertEmits(one.axisYChanged, (axis,), (axis,))
+    axis2 = QValue3DAxis()
+    self.assertEmits(other.axisYChanged, (axis2,), (axis2,))
+
+  def test_axis_zchanged(self) -> None:
+    """What 'axisZChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::axisZChanged(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    self.assertEmits(one.axisZChanged, (axis,), (axis,))
+    axis2 = QValue3DAxis()
+    self.assertEmits(other.axisZChanged, (axis2,), (axis2,))
+
+  def test_set_shading(self) -> None:
+    """What 'setShading' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::setShading(const QSurface3DSeries::Shading
+    #      shading)
+    one.setShading(QSurface3DSeries.Shading.Flat)
+    other.setShading(QSurface3DSeries.Shading.Flat)
+
+  def test_shading_changed(self) -> None:
+    """What 'shadingChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::shadingChanged(const Shading shading)
+    self.assertEmits(
+        one.shadingChanged,
+        (QSurface3DSeries.Shading.Flat,),
+        (QSurface3DSeries.Shading.Flat,))
+    self.assertEmits(
+        other.shadingChanged,
+        (QSurface3DSeries.Shading.Flat,),
+        (QSurface3DSeries.Shading.Flat,))

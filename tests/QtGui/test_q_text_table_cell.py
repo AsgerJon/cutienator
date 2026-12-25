@@ -32,5 +32,9 @@ class TestQTextTableCell(CharonTest):
 
   def test_made(self) -> None:
     """What a new QTextTableCell answers."""
+    one, other = self.one, self.other
     #  QTextTableCell::QTextTableCell()
     made = QTextTableCell()
+    #  QTextTableCell::QTextTableCell(const QTextTableCell &o)
+    made = QTextTableCell(other)
+    made = QTextTableCell(one)

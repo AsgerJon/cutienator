@@ -29,6 +29,14 @@ class TestQPageRanges(CharonTest):
     self.assertAnswer(QPageRanges.fromString('Hello World'), QPageRanges())
     self.assertAnswer(QPageRanges.fromString('abcdefgh'), QPageRanges())
 
+  def test_to_range_list(self) -> None:
+    """What 'toRangeList' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  QList<Range> QPageRanges::toRangeList() const
+    self.assertEqual(len(one.toRangeList()), 2)
+    self.assertEqual(len(other.toRangeList()), 2)
+    self.assertEqual(len(empty.toRangeList()), 0)
+
   def test_to_string(self) -> None:
     """What 'toString' answers."""
     one, other, empty = self.one, self.other, self.empty

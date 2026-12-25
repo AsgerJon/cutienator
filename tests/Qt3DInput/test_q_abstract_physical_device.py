@@ -8,7 +8,8 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DInput import QAbstractPhysicalDevice
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DInput import QAbstractPhysicalDevice, QAxisSetting
 from cutienator.QtCore import QStringList
 from cutienator.QtGui import QGuiApplication
 
@@ -90,3 +91,44 @@ class TestQAbstractPhysicalDevice(CharonTest):
     #      &name) const
     self.assertAnswer(one.buttonIdentifier('Hello World'), -1)
     self.assertAnswer(other.buttonIdentifier('abcdefgh'), -1)
+
+  def test_axis_settings(self) -> None:
+    """What 'axisSettings' answers."""
+    one, other = self.one, self.other
+    #  QList<QAxisSetting *>
+    #      Qt3DInput::QAbstractPhysicalDevice::axisSettings() const
+    self.assertEqual(len(one.axisSettings()), 0)
+    self.assertEqual(len(other.axisSettings()), 0)
+
+  def test_made(self) -> None:
+    """What a new QAbstractPhysicalDevice answers."""
+    #  Qt3DInput::QAbstractPhysicalDevice::QAbstractPhysicalDevice(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAbstractPhysicalDevice(parent)
+    parent2 = QNode()
+    made = QAbstractPhysicalDevice(parent2)
+    made = QAbstractPhysicalDevice()
+
+  def test_add_axis_setting(self) -> None:
+    """What 'addAxisSetting' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QAbstractPhysicalDevice::addAxisSetting(QAxisSetting
+    #      *axisSetting)
+    axisSetting = QAxisSetting()
+    one.addAxisSetting(axisSetting)
+    self.assertEqual(len(one.axisSettings()), 1)
+    axisSetting2 = QAxisSetting()
+    other.addAxisSetting(axisSetting2)
+    self.assertEqual(len(other.axisSettings()), 1)
+
+  def test_remove_axis_setting(self) -> None:
+    """What 'removeAxisSetting' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Qt3DInput::QAbstractPhysicalDevice::removeAxisSetting(QAxisSetting
+    #      *axisSetting)
+    axisSetting = QAxisSetting()
+    one.removeAxisSetting(axisSetting)
+    axisSetting2 = QAxisSetting()
+    other.removeAxisSetting(axisSetting2)

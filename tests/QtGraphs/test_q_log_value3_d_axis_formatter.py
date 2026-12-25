@@ -90,6 +90,13 @@ class TestQLogValue3DAxisFormatter(CharonTest):
     self.assertAnswer(one.valueAt(1.5), 1.0)
     self.assertAnswer(other.valueAt(0.25), 1.0)
 
+  def test_set_base(self) -> None:
+    """What 'setBase' answers."""
+    one = self.one
+    #  void QLogValue3DAxisFormatter::setBase(qreal base)
+    one.setBase(1.5)
+    self.assertAnswer(one.base(), 1.5)
+
   def test_set_auto_sub_grid(self) -> None:
     """What 'setAutoSubGrid' answers."""
     one, other = self.one, self.other

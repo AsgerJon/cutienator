@@ -911,6 +911,13 @@ class TestQPixmap(CharonTest):
             QPaintDevice.PaintDeviceMetric.PdmDevicePixelRatioF_EncodedB),
         0)
 
+  def test_set_mask(self) -> None:
+    """What 'setMask' answers."""
+    one, other = self.one, self.other
+    #  void QPixmap::setMask(const QBitmap &a0)
+    one.setMask(QBitmap(2, 3))
+    other.setMask(QBitmap())
+
   def test_set_device_pixel_ratio(self) -> None:
     """What 'setDevicePixelRatio' answers."""
     one, other = self.one, self.other

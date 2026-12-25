@@ -7,8 +7,8 @@ TestQBarDataProxy asks each function of QBarDataProxy what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
-from cutienator.QtGraphs import QBarDataProxy
+from cutienator.QtCore import QList, QObject, QStringList
+from cutienator.QtGraphs import QBar3DSeries, QBarDataItem, QBarDataProxy
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -71,6 +71,89 @@ class TestQBarDataProxy(CharonTest):
     parent2 = QObject()
     made = QBarDataProxy(parent2)
     made = QBarDataProxy()
+
+  def test_reset_array(self) -> None:
+    """What 'resetArray' answers."""
+    one, other = self.one, self.other
+    #  void QBarDataProxy::resetArray(QBarDataArray newArray)
+    one.resetArray(
+        QList[QList[QBarDataItem]](
+            [
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25)]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem()]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25)])]))
+    other.resetArray(
+        QList[QList[QBarDataItem]](
+            [
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem()]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25)]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem()])]))
+    #  void QBarDataProxy::resetArray(QBarDataArray newArray, QStringList
+    #      rowLabels, QStringList columnLabels)
+    one.resetArray(
+        QList[QList[QBarDataItem]](
+            [
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25)]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem()]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25)])]),
+        QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']),
+        QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
+    other.resetArray(
+        QList[QList[QBarDataItem]](
+            [
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem()]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25)]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem()])]),
+        QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),
+        QStringList(['p', 'q', 'r', 's', 't', 'u', 'v', 'w']))
 
   def test_remove_rows(self) -> None:
     """What 'removeRows' answers."""
@@ -138,3 +221,12 @@ class TestQBarDataProxy(CharonTest):
     #  void QBarDataProxy::colCountChanged(qsizetype count)
     self.assertEmits(one.colCountChanged, (2,), (2,))
     self.assertEmits(other.colCountChanged, (3,), (3,))
+
+  def test_series_changed(self) -> None:
+    """What 'seriesChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBarDataProxy::seriesChanged(QBar3DSeries *series)
+    series = QBar3DSeries()
+    self.assertEmits(one.seriesChanged, (series,), (series,))
+    series2 = QBar3DSeries()
+    self.assertEmits(other.seriesChanged, (series2,), (series2,))

@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QScreenRayCaster
 from cutienator.QtCore import QPoint
 from cutienator.QtGui import QGuiApplication
@@ -59,6 +60,15 @@ class TestQScreenRayCaster(CharonTest):
     self.assertAnswer(one.position(), QPoint(3, -4))
     other.setPosition(QPoint(-7, 5))
     self.assertAnswer(other.position(), QPoint(-7, 5))
+
+  def test_made(self) -> None:
+    """What a new QScreenRayCaster answers."""
+    #  Qt3DRender::QScreenRayCaster::QScreenRayCaster(QNode *parent)
+    parent = QNode()
+    made = QScreenRayCaster(parent)
+    parent2 = QNode()
+    made = QScreenRayCaster(parent2)
+    made = QScreenRayCaster()
 
   def test_trigger(self) -> None:
     """What 'trigger' answers."""

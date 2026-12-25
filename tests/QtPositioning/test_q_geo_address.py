@@ -226,6 +226,24 @@ class TestQGeoAddress(CharonTest):
     self.assertAnswer(other.streetNumber(), 'abcdefgh')
     self.assertAnswer(other.isEmpty(), False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QGeoAddress &lhs, const QGeoAddress &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGeoAddress(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QGeoAddress &lhs, const QGeoAddress &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGeoAddress(), False)
+
   def test_made(self) -> None:
     """What a new QGeoAddress answers."""
     one, other = self.one, self.other

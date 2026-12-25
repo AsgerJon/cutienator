@@ -8,7 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QAnyStringView, QChar, QLatin1String, Qt
+from cutienator.QtCore import QAnyStringView, QByteArray, QChar
+from cutienator.QtCore import QLatin1String, Qt
 
 from tests.charon_test import CharonTest
 
@@ -237,6 +238,18 @@ class TestQAnyStringView(CharonTest):
     self.assertAnswer(made.isNull(), True)
     self.assertAnswer(made.isEmpty(), True)
     self.assertAnswer(made.length(), 0)
+    #  QAnyStringView::QAnyStringView(const QByteArray &str)
+    made = QAnyStringView(QByteArray(b'Hello World'))
+    self.assertAnswer(made.size_bytes(), 11)
+    self.assertAnswer(made.max_size(), 9223372036854775806)
+    made = QAnyStringView(QByteArray(b'abcdefgh'))
+    self.assertAnswer(made.toString(), 'abcdefgh')
+    self.assertAnswer(made.size(), 8)
+    self.assertAnswer(made.front(), QChar('a'))
+    self.assertAnswer(made.back(), QChar('h'))
+    self.assertAnswer(made.size_bytes(), 8)
+    self.assertAnswer(made.max_size(), 9223372036854775806)
+    self.assertAnswer(made.length(), 8)
     #  QAnyStringView::QAnyStringView(QLatin1StringView str)
     made = QAnyStringView(QLatin1String('Hello World'))
     self.assertAnswer(made.size_bytes(), 11)

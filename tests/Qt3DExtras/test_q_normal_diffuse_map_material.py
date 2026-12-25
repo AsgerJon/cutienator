@@ -8,6 +8,7 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QNormalDiffuseMapMaterial
 from cutienator.Qt3DRender import QTexture2D
 from cutienator.QtGui import QColor, QGuiApplication
@@ -135,6 +136,16 @@ class TestQNormalDiffuseMapMaterial(CharonTest):
     self.assertAnswer(one.textureScale(), 1.5)
     other.setTextureScale(0.25)
     self.assertAnswer(other.textureScale(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QNormalDiffuseMapMaterial answers."""
+    #  Qt3DExtras::QNormalDiffuseMapMaterial::QNormalDiffuseMapMaterial(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QNormalDiffuseMapMaterial(parent)
+    parent2 = QNode()
+    made = QNormalDiffuseMapMaterial(parent2)
+    made = QNormalDiffuseMapMaterial()
 
   def test_ambient_changed(self) -> None:
     """What 'ambientChanged' answers."""

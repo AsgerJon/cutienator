@@ -72,8 +72,9 @@ class TestQAccessibilityHints(CharonTest):
   def test_contrast_preference_changed(self) -> None:
     """What 'contrastPreferenceChanged' answers."""
     one, other = self.one, self.other
-    #  void QAccessibilityHints::contrastPreferenceChanged(Qt::
-    #      ContrastPreference contrastPreference)
+    #  void
+    #      QAccessibilityHints::contrastPreferenceChanged(Qt::ContrastPrefere
+    #      nce contrastPreference)
     self.assertEmits(
         one.contrastPreferenceChanged,
         (Qt.ContrastPreference.HighContrast,),

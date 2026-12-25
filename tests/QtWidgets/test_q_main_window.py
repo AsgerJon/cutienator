@@ -7,7 +7,8 @@ TestQMainWindow asks each function of QMainWindow what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QEvent, QPoint, QRect, QSize, Qt
+from cutienator.QtCore import QByteArray, QEvent, QList, QPoint, QRect, QSize
+from cutienator.QtCore import Qt
 from cutienator.QtGui import QRegion
 from cutienator.QtWidgets import QApplication, QDockWidget, QMainWindow
 from cutienator.QtWidgets import QMenuBar, QStatusBar, QTabWidget, QToolBar
@@ -197,9 +198,9 @@ class TestQMainWindow(CharonTest):
     #  QList<QDockWidget *> QMainWindow::tabifiedDockWidgets(QDockWidget
     #      *dockwidget) const
     dockwidget = QDockWidget()
-    one.tabifiedDockWidgets(dockwidget)
+    self.assertEqual(len(one.tabifiedDockWidgets(dockwidget)), 0)
     dockwidget2 = QDockWidget()
-    other.tabifiedDockWidgets(dockwidget2)
+    self.assertEqual(len(other.tabifiedDockWidgets(dockwidget2)), 0)
 
   def test_dock_widget_area(self) -> None:
     """What 'dockWidgetArea' answers."""
@@ -305,10 +306,12 @@ class TestQMainWindow(CharonTest):
     one.setMenuBar(menubar)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     menubar2 = QMenuBar()
     other.setMenuBar(menubar2)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_menu_widget(self) -> None:
     """What 'setMenuWidget' answers."""
@@ -318,10 +321,12 @@ class TestQMainWindow(CharonTest):
     one.setMenuWidget(menubar)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     menubar2 = QWidget()
     other.setMenuWidget(menubar2)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_status_bar(self) -> None:
     """What 'setStatusBar' answers."""
@@ -331,10 +336,12 @@ class TestQMainWindow(CharonTest):
     one.setStatusBar(statusbar)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     statusbar2 = QStatusBar()
     other.setStatusBar(statusbar2)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_central_widget(self) -> None:
     """What 'setCentralWidget' answers."""
@@ -344,10 +351,12 @@ class TestQMainWindow(CharonTest):
     one.setCentralWidget(widget)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     widget2 = QWidget()
     other.setCentralWidget(widget2)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_corner(self) -> None:
     """What 'setCorner' answers."""
@@ -403,6 +412,17 @@ class TestQMainWindow(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    parent2 = QWidget()
+    made = QMainWindow(parent2, Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     made = QMainWindow()
     parent3 = QWidget()
     made = QMainWindow(parent3)
@@ -448,18 +468,23 @@ class TestQMainWindow(CharonTest):
     one.addToolBar(Qt.ToolBarArea.LeftToolBarArea, toolbar)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     toolbar2 = QToolBar()
     other.addToolBar(Qt.ToolBarArea.ToolBarArea_Mask, toolbar2)
     #  void QMainWindow::addToolBar(QToolBar *toolbar)
     toolbar3 = QToolBar()
     one.addToolBar(toolbar3)
+    self.assertEqual(len(one.children()), 3)
     toolbar4 = QToolBar()
     other.addToolBar(toolbar4)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
     #  QToolBar *QMainWindow::addToolBar(const QString &title)
     self.assertIs(type(one.addToolBar('Hello World')), QToolBar)
+    self.assertEqual(len(one.children()), 4)
     self.assertIs(type(other.addToolBar('abcdefgh')), QToolBar)
+    self.assertEqual(len(other.children()), 3)
 
   def test_insert_tool_bar(self) -> None:
     """What 'insertToolBar' answers."""
@@ -470,11 +495,13 @@ class TestQMainWindow(CharonTest):
     one.insertToolBar(before, toolbar)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     before2 = QToolBar()
     toolbar2 = QToolBar()
     other.insertToolBar(before2, toolbar2)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_remove_tool_bar(self) -> None:
     """What 'removeToolBar' answers."""
@@ -503,6 +530,7 @@ class TestQMainWindow(CharonTest):
     one.addDockWidget(Qt.DockWidgetArea.LeftDockWidgetArea, dockwidget)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     dockwidget2 = QDockWidget()
     other.addDockWidget(Qt.DockWidgetArea.DockWidgetArea_Mask, dockwidget2)
     #  void QMainWindow::addDockWidget(Qt::DockWidgetArea area, QDockWidget
@@ -512,6 +540,7 @@ class TestQMainWindow(CharonTest):
         Qt.DockWidgetArea.LeftDockWidgetArea,
         dockwidget3,
         Qt.Orientation.Horizontal)
+    self.assertEqual(len(one.children()), 3)
     dockwidget4 = QDockWidget()
     other.addDockWidget(
         Qt.DockWidgetArea.DockWidgetArea_Mask,
@@ -528,11 +557,13 @@ class TestQMainWindow(CharonTest):
     one.splitDockWidget(after, dockwidget, Qt.Orientation.Horizontal)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     after2 = QDockWidget()
     dockwidget2 = QDockWidget()
     other.splitDockWidget(after2, dockwidget2, Qt.Orientation.Vertical)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_tabify_dock_widget(self) -> None:
     """What 'tabifyDockWidget' answers."""
@@ -563,14 +594,32 @@ class TestQMainWindow(CharonTest):
     self.assertAnswer(one.restoreDockWidget(dockwidget), False)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     dockwidget2 = QDockWidget()
     self.assertAnswer(other.restoreDockWidget(dockwidget2), False)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
     dockwidget3 = QDockWidget()
     self.assertAnswer(one.restoreDockWidget(dockwidget3), False)
+    self.assertEqual(len(one.children()), 3)
     dockwidget4 = QDockWidget()
     self.assertAnswer(other.restoreDockWidget(dockwidget4), False)
+    self.assertEqual(len(other.children()), 3)
+
+  def test_resize_docks(self) -> None:
+    """What 'resizeDocks' answers."""
+    one, other = self.one, self.other
+    #  void QMainWindow::resizeDocks(const QList<QDockWidget *> &docks, const
+    #      QList<int> &sizes, Qt::Orientation orientation)
+    one.resizeDocks(
+        QList[QDockWidget]([QDockWidget(), QDockWidget()]),
+        QList[int]([2, 3, 5, 7, 2, 3, 5, 7]),
+        Qt.Orientation.Horizontal)
+    other.resizeDocks(
+        QList[QDockWidget]([QDockWidget(), QDockWidget()]),
+        QList[int]([3, 5, 7, 2, 3, 5, 7, 2]),
+        Qt.Orientation.Vertical)
 
   def test_restore_state(self) -> None:
     """What 'restoreState' answers."""

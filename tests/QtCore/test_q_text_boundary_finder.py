@@ -18,21 +18,22 @@ class TestQTextBoundaryFinder(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTextBoundaryFinder()
+    self.one = QTextBoundaryFinder(
+        QTextBoundaryFinder.BoundaryType.Word, 'Hello World')
     self.other = QTextBoundaryFinder()
 
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
     one, other = self.one, self.other
     #  bool QTextBoundaryFinder::isValid() const
-    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.isValid(), True)
     self.assertAnswer(other.isValid(), False)
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  BoundaryType QTextBoundaryFinder::type() const
-    self.assertAnswer(one.type(), QTextBoundaryFinder.BoundaryType.Grapheme)
+    self.assertAnswer(one.type(), QTextBoundaryFinder.BoundaryType.Word)
     self.assertAnswer(
         other.type(), QTextBoundaryFinder.BoundaryType.Grapheme)
 
@@ -40,7 +41,7 @@ class TestQTextBoundaryFinder(CharonTest):
     """What 'string' answers."""
     one, other = self.one, self.other
     #  QString QTextBoundaryFinder::string() const
-    self.assertAnswer(one.string(), '')
+    self.assertAnswer(one.string(), 'Hello World')
     self.assertAnswer(other.string(), '')
 
   def test_position(self) -> None:
@@ -54,7 +55,7 @@ class TestQTextBoundaryFinder(CharonTest):
     """What 'isAtBoundary' answers."""
     one, other = self.one, self.other
     #  bool QTextBoundaryFinder::isAtBoundary() const
-    self.assertAnswer(one.isAtBoundary(), False)
+    self.assertAnswer(one.isAtBoundary(), True)
     self.assertAnswer(other.isAtBoundary(), False)
 
   def test_boundary_reasons(self) -> None:
@@ -62,8 +63,7 @@ class TestQTextBoundaryFinder(CharonTest):
     one, other = self.one, self.other
     #  BoundaryReasons QTextBoundaryFinder::boundaryReasons() const
     self.assertAnswer(
-        one.boundaryReasons(),
-        QTextBoundaryFinder.BoundaryReasons.NotAtBoundary)
+        one.boundaryReasons(), QTextBoundaryFinder.BoundaryReasons(63))
     self.assertAnswer(
         other.boundaryReasons(),
         QTextBoundaryFinder.BoundaryReasons.NotAtBoundary)
@@ -73,6 +73,11 @@ class TestQTextBoundaryFinder(CharonTest):
     one, other = self.one, self.other
     #  void QTextBoundaryFinder::setPosition(qsizetype position)
     one.setPosition(2)
+    self.assertAnswer(one.position(), 2)
+    self.assertAnswer(one.isAtBoundary(), False)
+    self.assertAnswer(
+        one.boundaryReasons(),
+        QTextBoundaryFinder.BoundaryReasons.NotAtBoundary)
     other.setPosition(3)
 
   def test_made(self) -> None:
@@ -80,26 +85,32 @@ class TestQTextBoundaryFinder(CharonTest):
     one, other = self.one, self.other
     #  QTextBoundaryFinder::QTextBoundaryFinder()
     made = QTextBoundaryFinder()
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.type(), QTextBoundaryFinder.BoundaryType.Grapheme)
+    self.assertAnswer(made.string(), '')
+    self.assertAnswer(made.isAtBoundary(), False)
+    self.assertAnswer(
+        made.boundaryReasons(),
+        QTextBoundaryFinder.BoundaryReasons.NotAtBoundary)
     #  QTextBoundaryFinder::QTextBoundaryFinder(const QTextBoundaryFinder
     #      &other)
     made = QTextBoundaryFinder(other)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.type(), QTextBoundaryFinder.BoundaryType.Grapheme)
+    self.assertAnswer(made.string(), '')
+    self.assertAnswer(made.isAtBoundary(), False)
+    self.assertAnswer(
+        made.boundaryReasons(),
+        QTextBoundaryFinder.BoundaryReasons.NotAtBoundary)
     made = QTextBoundaryFinder(one)
     #  QTextBoundaryFinder::QTextBoundaryFinder(BoundaryType type, const
     #      QString &string)
     made = QTextBoundaryFinder(
         QTextBoundaryFinder.BoundaryType.Word, 'Hello World')
-    self.assertAnswer(made.isValid(), True)
-    self.assertAnswer(made.type(), QTextBoundaryFinder.BoundaryType.Word)
-    self.assertAnswer(made.string(), 'Hello World')
-    self.assertAnswer(made.isAtBoundary(), True)
-    self.assertAnswer(
-        made.boundaryReasons(), QTextBoundaryFinder.BoundaryReasons(63))
     made = QTextBoundaryFinder(
         QTextBoundaryFinder.BoundaryType.Line, 'abcdefgh')
-    self.assertAnswer(made.isValid(), True)
     self.assertAnswer(made.type(), QTextBoundaryFinder.BoundaryType.Line)
     self.assertAnswer(made.string(), 'abcdefgh')
-    self.assertAnswer(made.isAtBoundary(), True)
     self.assertAnswer(
         made.boundaryReasons(), QTextBoundaryFinder.BoundaryReasons(191))
 
@@ -115,14 +126,19 @@ class TestQTextBoundaryFinder(CharonTest):
     one, other = self.one, self.other
     #  void QTextBoundaryFinder::toEnd()
     one.toEnd()
+    self.assertAnswer(one.position(), 11)
+    self.assertAnswer(
+        one.boundaryReasons(), QTextBoundaryFinder.BoundaryReasons(95))
     other.toEnd()
 
   def test_to_next_boundary(self) -> None:
     """What 'toNextBoundary' answers."""
     one, other = self.one, self.other
     #  qsizetype QTextBoundaryFinder::toNextBoundary()
-    self.assertAnswer(one.toNextBoundary(), -1)
-    self.assertAnswer(one.position(), -1)
+    self.assertAnswer(one.toNextBoundary(), 5)
+    self.assertAnswer(one.position(), 5)
+    self.assertAnswer(
+        one.boundaryReasons(), QTextBoundaryFinder.BoundaryReasons(95))
     self.assertAnswer(other.toNextBoundary(), -1)
     self.assertAnswer(other.position(), -1)
 
@@ -132,5 +148,9 @@ class TestQTextBoundaryFinder(CharonTest):
     #  qsizetype QTextBoundaryFinder::toPreviousBoundary()
     self.assertAnswer(one.toPreviousBoundary(), -1)
     self.assertAnswer(one.position(), -1)
+    self.assertAnswer(one.isAtBoundary(), False)
+    self.assertAnswer(
+        one.boundaryReasons(),
+        QTextBoundaryFinder.BoundaryReasons.NotAtBoundary)
     self.assertAnswer(other.toPreviousBoundary(), -1)
     self.assertAnswer(other.position(), -1)

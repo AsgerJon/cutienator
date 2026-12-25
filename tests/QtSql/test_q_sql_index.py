@@ -7,7 +7,8 @@ TestQSqlIndex asks each function of QSqlIndex what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtSql import QSqlIndex
+from cutienator.QtCore import QMetaType
+from cutienator.QtSql import QSqlField, QSqlIndex
 
 from tests.charon_test import CharonTest
 
@@ -17,21 +18,21 @@ class TestQSqlIndex(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QSqlIndex()
+    self.one = QSqlIndex('Hello World', 'abcdefgh')
     self.other = QSqlIndex()
 
   def test_cursor_name(self) -> None:
     """What 'cursorName' answers."""
     one, other = self.one, self.other
     #  QString QSqlIndex::cursorName() const
-    self.assertAnswer(one.cursorName(), '')
+    self.assertAnswer(one.cursorName(), 'Hello World')
     self.assertAnswer(other.cursorName(), '')
 
   def test_name(self) -> None:
     """What 'name' answers."""
     one, other = self.one, self.other
     #  QString QSqlIndex::name() const
-    self.assertAnswer(one.name(), '')
+    self.assertAnswer(one.name(), 'abcdefgh')
     self.assertAnswer(other.name(), '')
 
   def test_is_descending(self) -> None:
@@ -48,7 +49,6 @@ class TestQSqlIndex(CharonTest):
     one, other = self.one, self.other
     #  void QSqlIndex::setCursorName(const QString &cursorName)
     one.setCursorName('Hello World')
-    self.assertAnswer(one.cursorName(), 'Hello World')
     other.setCursorName('abcdefgh')
     self.assertAnswer(other.cursorName(), 'abcdefgh')
 
@@ -73,14 +73,35 @@ class TestQSqlIndex(CharonTest):
     one, other = self.one, self.other
     #  QSqlIndex::QSqlIndex(const QString &cursorName, const QString &name)
     made = QSqlIndex('Hello World', 'abcdefgh')
-    self.assertAnswer(made.cursorName(), 'Hello World')
-    self.assertAnswer(made.name(), 'abcdefgh')
     made = QSqlIndex('abcdefgh', 'x=1; y=2')
     self.assertAnswer(made.cursorName(), 'abcdefgh')
     self.assertAnswer(made.name(), 'x=1; y=2')
     made = QSqlIndex()
+    self.assertAnswer(made.cursorName(), '')
+    self.assertAnswer(made.name(), '')
     made = QSqlIndex('Hello World')
-    self.assertAnswer(made.cursorName(), 'Hello World')
+    self.assertAnswer(made.name(), '')
     #  QSqlIndex::QSqlIndex(const QSqlIndex &other)
     made = QSqlIndex(other)
+    self.assertAnswer(made.cursorName(), '')
+    self.assertAnswer(made.name(), '')
     made = QSqlIndex(one)
+
+  def test_append(self) -> None:
+    """What 'append' answers."""
+    one, other = self.one, self.other
+    #  void QSqlIndex::append(const QSqlField &field)
+    one.append(
+        QSqlField('Hello World', QMetaType.fromName(b'QString'), 'abcdefgh'))
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.count(), 1)
+    other.append(QSqlField())
+    self.assertAnswer(other.isEmpty(), False)
+    self.assertAnswer(other.count(), 1)
+    #  void QSqlIndex::append(const QSqlField &field, bool desc)
+    one.append(
+        QSqlField('Hello World', QMetaType.fromName(b'QString'), 'abcdefgh'),
+        True)
+    self.assertAnswer(one.count(), 2)
+    other.append(QSqlField(), False)
+    self.assertAnswer(other.count(), 2)

@@ -8,6 +8,7 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QDiffuseSpecularMaterial
 from cutienator.QtCore import QVariant
 from cutienator.QtGui import QColor, QGuiApplication
@@ -155,6 +156,16 @@ class TestQDiffuseSpecularMaterial(CharonTest):
     one.setAlphaBlendingEnabled(True)
     self.assertAnswer(one.isAlphaBlendingEnabled(), True)
     other.setAlphaBlendingEnabled(False)
+
+  def test_made(self) -> None:
+    """What a new QDiffuseSpecularMaterial answers."""
+    #  Qt3DExtras::QDiffuseSpecularMaterial::QDiffuseSpecularMaterial(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QDiffuseSpecularMaterial(parent)
+    parent2 = QNode()
+    made = QDiffuseSpecularMaterial(parent2)
+    made = QDiffuseSpecularMaterial()
 
   def test_ambient_changed(self) -> None:
     """What 'ambientChanged' answers."""

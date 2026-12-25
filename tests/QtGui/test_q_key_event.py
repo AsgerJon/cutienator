@@ -129,6 +129,21 @@ class TestQKeyEvent(CharonTest):
     self.assertAnswer(made.count(), 2)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QKeyEvent(
+        QEvent.Type.MaxUser,
+        3,
+        Qt.KeyboardModifiers.KeyboardModifierMask,
+        'abcdefgh',
+        False,
+        3)
+    self.assertAnswer(made.key(), 3)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        made.keyCombination(), QKeyCombination.fromCombined(-33554429))
+    self.assertAnswer(made.text(), 'abcdefgh')
+    self.assertAnswer(made.count(), 3)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+    made = QKeyEvent(
         QEvent.Type.Timer, 2, Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.key(), 2)
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
@@ -188,6 +203,30 @@ class TestQKeyEvent(CharonTest):
     self.assertAnswer(made.nativeModifiers(), 5)
     self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+    device2 = QInputDevice()
+    made = QKeyEvent(
+        QEvent.Type.MaxUser,
+        3,
+        Qt.KeyboardModifiers.KeyboardModifierMask,
+        3,
+        5,
+        7,
+        'abcdefgh',
+        False,
+        3,
+        device2)
+    self.assertAnswer(made.key(), 3)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        made.keyCombination(), QKeyCombination.fromCombined(-33554429))
+    self.assertAnswer(made.text(), 'abcdefgh')
+    self.assertAnswer(made.count(), 3)
+    self.assertAnswer(made.nativeScanCode(), 3)
+    self.assertAnswer(made.nativeVirtualKey(), 5)
+    self.assertAnswer(made.nativeModifiers(), 7)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QKeyEvent(
         QEvent.Type.Timer, 2, Qt.KeyboardModifiers.ShiftModifier, 2, 3, 5)
     self.assertAnswer(made.key(), 2)

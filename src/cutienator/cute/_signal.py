@@ -8,6 +8,7 @@ import collections
 import ctypes
 import inspect
 import itertools
+import re
 import sys
 import threading
 import weakref
@@ -842,6 +843,9 @@ class Signal(Object):
   #  The function emitting a signal Qt declares; None for one of a
   #  program.
   __emit_function__ = None
+  #  Whether a function of the class has the name of the signal and is called
+  #  by it, as 'QWebSocket.error()'; see 'CalledSignal'.
+  __is_called__ = False
   #  The forms of a signal of a program, each as its types.
   __signal_forms__ = None
   #  The names of the arguments of the form a signal of a program declares
@@ -1556,8 +1560,9 @@ class Signal(Object):
   def _makeTied(self, instance: Any, chosen: Optional[Form]) -> Signal:
     """Gives a new 'Signal' tied to an object, of the declaration this
     is or was read from, in the form chosen, or None for all."""
+    from ._called_signal import CalledSignal
     from ._tied_signal import TiedSignal
-    tied = TiedSignal()
+    tied = CalledSignal() if self.__is_called__ else TiedSignal()
     tied.__emit_function__ = self.__emit_function__
     tied.__signal_forms__ = self.__signal_forms__
     tied.__field_name__ = self.getFieldName()
@@ -1990,18 +1995,26 @@ class Signal(Object):
     Tells whether a type of Python a form of a signal names may be the
     type of C++ of a meta-type, by what each says plainly: text is text
     alone, a number a number alone, no object ('None') a pointer alone,
-    and a class of Qt that class or one built on it. What cannot be
-    told apart, as a list or a type Python does not read yet, fits.
+    and a class of Qt that class or one built on it. A list of members is
+    none of numbers: 'QSortPolicy.sortTypesChanged' has a form for each (by
+    hand on 2026-12-25, the ledger's P320). What cannot be told apart, as
+    other lists or a type Python does not read yet, fits.
     """
     from ._cute_num import CuteNum
     from ._cute_flags import CuteFlags
-    flags = Signal._askMetaType(typeId)[0]
+    flags, name = Signal._askMetaType(typeId)
     pointer = bool(flags & (POINTER_TO_QOBJECT | IS_POINTER)) or (
         typeId in (QOBJECT_STAR, VOID_STAR))
     if given is type(None):
       return pointer
     if given is object or not isinstance(given, type):
       return True
+    item = getattr(given, '__element_class__', None)
+    inside = re.match(r'Q\w+<(.*)>$', name)
+    if inside is not None and isinstance(item, type) and issubclass(
+        item, (int, CuteNum, CuteFlags)) and issubclass(
+            item, (CuteNum, CuteFlags)) is not ('::' in inside.group(1)):
+      return False
     try:
       found = Signal._findPythonType(typeId)
     except TypeError:

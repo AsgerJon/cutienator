@@ -60,15 +60,6 @@ class TestQGraphicsTextItem(CharonTest):
     self.assertAnswer(one.toPlainText(), '')
     self.assertAnswer(other.toPlainText(), '')
 
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QGraphicsTextItem::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
-
   def test_default_text_color(self) -> None:
     """What 'defaultTextColor' answers."""
     one, other = self.one, self.other
@@ -214,6 +205,7 @@ class TestQGraphicsTextItem(CharonTest):
         ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
         'ld</p></body></html>')
     self.assertAnswer(one.toPlainText(), 'Hello World')
+    self.assertEqual(len(one.children()), 1)
     other.setHtml('abcdefgh')
     self.assertAnswer(
         other.toHtml(),
@@ -228,6 +220,7 @@ class TestQGraphicsTextItem(CharonTest):
         ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">abcdefgh<'
         '/p></body></html>')
     self.assertAnswer(other.toPlainText(), 'abcdefgh')
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_plain_text(self) -> None:
     """What 'setPlainText' answers."""
@@ -247,6 +240,7 @@ class TestQGraphicsTextItem(CharonTest):
         ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
         'ld</p></body></html>')
     self.assertAnswer(one.toPlainText(), 'Hello World')
+    self.assertEqual(len(one.children()), 1)
     other.setPlainText('abcdefgh')
     self.assertAnswer(
         other.toHtml(),
@@ -261,6 +255,7 @@ class TestQGraphicsTextItem(CharonTest):
         ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">abcdefgh<'
         '/p></body></html>')
     self.assertAnswer(other.toPlainText(), 'abcdefgh')
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_font(self) -> None:
     """What 'setFont' answers."""
@@ -279,6 +274,8 @@ class TestQGraphicsTextItem(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
+    self.assertEqual(len(one.children()), 1)
     other.setFont(QFont('abcdefgh', 9, 75))
     self.assertAnswer(
         other.toHtml(),
@@ -292,6 +289,8 @@ class TestQGraphicsTextItem(CharonTest):
         '\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-botto'
         'm:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text'
         '-indent:0px;"><br /></p></body></html>')
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_default_text_color(self) -> None:
     """What 'setDefaultTextColor' answers."""
@@ -310,6 +309,7 @@ class TestQGraphicsTextItem(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertEqual(len(one.children()), 1)
     other.setDefaultTextColor(QColor(200, 100, 50, 128))
     self.assertAnswer(
         other.toHtml(),
@@ -323,6 +323,7 @@ class TestQGraphicsTextItem(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_text_width(self) -> None:
     """What 'setTextWidth' answers."""
@@ -342,6 +343,7 @@ class TestQGraphicsTextItem(CharonTest):
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
     self.assertAnswer(one.textWidth(), 1.5)
+    self.assertEqual(len(one.children()), 1)
     other.setTextWidth(0.25)
     self.assertAnswer(
         other.toHtml(),
@@ -356,6 +358,7 @@ class TestQGraphicsTextItem(CharonTest):
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
     self.assertAnswer(other.textWidth(), 0.25)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_document(self) -> None:
     """What 'setDocument' answers."""
@@ -375,6 +378,7 @@ class TestQGraphicsTextItem(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertEqual(len(one.children()), 1)
     document2 = QTextDocument()
     other.setDocument(document2)
     self.assertAnswer(
@@ -389,12 +393,14 @@ class TestQGraphicsTextItem(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_text_interaction_flags(self) -> None:
     """What 'setTextInteractionFlags' answers."""
     one, other = self.one, self.other
-    #  void QGraphicsTextItem::setTextInteractionFlags(Qt::
-    #      TextInteractionFlags flags)
+    #  void
+    #      QGraphicsTextItem::setTextInteractionFlags(Qt::TextInteractionFlag
+    #      s flags)
     one.setTextInteractionFlags(
         Qt.TextInteractionFlags.TextSelectableByMouse)
     self.assertAnswer(
@@ -412,6 +418,7 @@ class TestQGraphicsTextItem(CharonTest):
     self.assertAnswer(
         one.textInteractionFlags(),
         Qt.TextInteractionFlags.TextSelectableByMouse)
+    self.assertEqual(len(one.children()), 1)
     self.assertAnswer(
         one.flags(),
         QGraphicsItem.GraphicsItemFlags.ItemIsFocusable |
@@ -434,6 +441,7 @@ class TestQGraphicsTextItem(CharonTest):
     self.assertAnswer(
         other.textInteractionFlags(),
         Qt.TextInteractionFlags.TextBrowserInteraction)
+    self.assertEqual(len(other.children()), 1)
     self.assertAnswer(
         other.flags(),
         QGraphicsItem.GraphicsItemFlags.ItemIsFocusable |
@@ -466,6 +474,7 @@ class TestQGraphicsTextItem(CharonTest):
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
     self.assertAnswer(one.openExternalLinks(), True)
+    self.assertEqual(len(one.children()), 1)
     other.setOpenExternalLinks(False)
     self.assertAnswer(
         other.toHtml(),
@@ -479,6 +488,7 @@ class TestQGraphicsTextItem(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_text_cursor(self) -> None:
     """What 'setTextCursor' answers."""
@@ -497,6 +507,7 @@ class TestQGraphicsTextItem(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertEqual(len(one.children()), 1)
     other.setTextCursor(QTextCursor())
     self.assertAnswer(
         other.toHtml(),
@@ -510,6 +521,7 @@ class TestQGraphicsTextItem(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertEqual(len(other.children()), 1)
 
   def test_made(self) -> None:
     """What a new QGraphicsTextItem answers."""
@@ -536,6 +548,7 @@ class TestQGraphicsTextItem(CharonTest):
         ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
         'ld</p></body></html>')
     self.assertAnswer(made.toPlainText(), 'Hello World')
+    self.assertEqual(len(made.children()), 1)
     parent4 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
     made = QGraphicsTextItem('abcdefgh', parent4)
     self.assertAnswer(
@@ -551,6 +564,7 @@ class TestQGraphicsTextItem(CharonTest):
         ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">abcdefgh<'
         '/p></body></html>')
     self.assertAnswer(made.toPlainText(), 'abcdefgh')
+    self.assertEqual(len(made.children()), 1)
     made = QGraphicsTextItem('Hello World')
     self.assertAnswer(
         made.toHtml(),
@@ -565,6 +579,7 @@ class TestQGraphicsTextItem(CharonTest):
         ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
         'ld</p></body></html>')
     self.assertAnswer(made.toPlainText(), 'Hello World')
+    self.assertEqual(len(made.children()), 1)
 
   def test_adjust_size(self) -> None:
     """What 'adjustSize' answers."""

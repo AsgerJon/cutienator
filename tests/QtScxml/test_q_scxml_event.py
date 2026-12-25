@@ -183,3 +183,12 @@ class TestQScxmlEvent(CharonTest):
     #  void QScxmlEvent::clear()
     one.clear()
     other.clear()
+
+  def test_set_event_type(self) -> None:
+    """What 'setEventType' answers."""
+    one, other = self.one, self.other
+    #  void QScxmlEvent::setEventType(const EventType &type)
+    one.setEventType(QScxmlEvent.EventType.InternalEvent)
+    self.assertAnswer(one.eventType(), QScxmlEvent.EventType.InternalEvent)
+    self.assertAnswer(one.scxmlType(), 'internal')
+    other.setEventType(QScxmlEvent.EventType.ExternalEvent)

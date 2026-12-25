@@ -84,14 +84,30 @@ class TestQTimer(CharonTest):
     self.assertAnswer(one.isSingleShot(), False)
     self.assertAnswer(other.isSingleShot(), False)
 
+  def test_interval_as_duration(self) -> None:
+    """What 'intervalAsDuration' answers."""
+    one, other = self.one, self.other
+    #  std::chrono::milliseconds QTimer::intervalAsDuration() const
+    self.assertAnswer(one.intervalAsDuration(), 0)
+    self.assertAnswer(other.intervalAsDuration(), 0)
+
+  def test_remaining_time_as_duration(self) -> None:
+    """What 'remainingTimeAsDuration' answers."""
+    one, other = self.one, self.other
+    #  std::chrono::milliseconds QTimer::remainingTimeAsDuration() const
+    self.assertAnswer(one.remainingTimeAsDuration(), -1)
+    self.assertAnswer(other.remainingTimeAsDuration(), -1)
+
   def test_set_interval(self) -> None:
     """What 'setInterval' answers."""
     one, other = self.one, self.other
     #  void QTimer::setInterval(int msec)
     one.setInterval(2)
     self.assertAnswer(one.interval(), 2)
+    self.assertAnswer(one.intervalAsDuration(), 2)
     other.setInterval(3)
     self.assertAnswer(other.interval(), 3)
+    self.assertAnswer(other.intervalAsDuration(), 3)
 
   def test_set_timer_type(self) -> None:
     """What 'setTimerType' answers."""
@@ -124,8 +140,10 @@ class TestQTimer(CharonTest):
     #  void QTimer::start(int msec)
     one.start(2)
     self.assertAnswer(one.interval(), 2)
+    self.assertAnswer(one.intervalAsDuration(), 2)
     other.start(3)
     self.assertAnswer(other.interval(), 3)
+    self.assertAnswer(other.intervalAsDuration(), 3)
     #  void QTimer::start()
     one.start()
     other.start()

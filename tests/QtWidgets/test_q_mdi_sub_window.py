@@ -142,10 +142,12 @@ class TestQMdiSubWindow(CharonTest):
     one.setWidget(widget)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 4)
     widget2 = QWidget()
     other.setWidget(widget2)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 4)
 
   def test_set_option(self) -> None:
     """What 'setOption' answers."""
@@ -179,6 +181,21 @@ class TestQMdiSubWindow(CharonTest):
     #  QMdiSubWindow::QMdiSubWindow(QWidget *parent, Qt::WindowFlags flags)
     parent = QWidget()
     made = QMdiSubWindow(parent, Qt.WindowFlags.Window)
+    self.assertAnswer(made.isTopLevel(), False)
+    self.assertAnswer(made.isWindow(), False)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 0, 0))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(134279186))
+    self.assertAnswer(made.windowType(), Qt.WindowType.SubWindow)
+    parent2 = QWidget()
+    made = QMdiSubWindow(parent2, Qt.WindowFlags.WindowFullscreenButtonHint)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -229,6 +246,13 @@ class TestQMdiSubWindow(CharonTest):
     #  void QMdiSubWindow::aboutToActivate()
     self.assertEmits(one.aboutToActivate, (), ())
     self.assertEmits(other.aboutToActivate, (), ())
+
+  def test_show_system_menu(self) -> None:
+    """What 'showSystemMenu' answers."""
+    one, other = self.one, self.other
+    #  void QMdiSubWindow::showSystemMenu()
+    one.showSystemMenu()
+    other.showSystemMenu()
 
   def test_show_shaded(self) -> None:
     """What 'showShaded' answers."""

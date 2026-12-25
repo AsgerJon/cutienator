@@ -3,12 +3,14 @@
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
-import importlib
-import os
 from typing import TYPE_CHECKING
 
+from . import MakingExpert, SampleExpert
+
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import FrozenSet, Optional, Tuple
+  from typing import Optional, Tuple
+
+  Pair = Tuple[str, str]
 
 
 class ObjectExpert:
@@ -17,8 +19,13 @@ class ObjectExpert:
   QPushButton for QAbstractButton, and which object is handed over where a
   function takes the address of one, as a QWidget for 'QWidget *'.
 
-    ObjectExpert().findStandIns('QAbstractButton')
-    ObjectExpert().findHanded('QAction', 0)
+    expert = ObjectExpert()
+    expert.setMakingExpert(makingExpert)
+    expert.findStandIns('QAbstractButton')
+    expert.findHanded('QAction', 0)
+
+  Those written here are what a program would take; for any other class
+  'MakingExpert' finds one. Each is given as Python writes it and as C++.
 
   In C++ an object that is handed over is never removed by the twin: Qt may
   take it over, and does so in Python too.
@@ -82,50 +89,49 @@ class ObjectExpert:
   }
 
   #  Private Variables
-  __left_classes__ = None  # type: Optional[FrozenSet[str]]
+  __making_expert__ = None  # type: Optional[MakingExpert]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def getLeftClasses(self) -> FrozenSet[str]:
-    """Gives the class files 'meant_so.txt' leaves to the hand as a whole:
-    no object of such a class is handed over."""
-    if self.__left_classes__ is None:
-      path = os.path.join(
-          os.path.dirname(os.path.abspath(__file__)), 'meant_so.txt')
-      with open(path, encoding='utf-8') as file:
-        self.__left_classes__ = frozenset(
-            line.split(' | ')[0].strip() for line in file
-            if line.split(' | ')[1:2] == ['*'])
-    return self.__left_classes__
+  def setMakingExpert(self, makingExpert: MakingExpert) -> None:
+    """Takes the one that finds how the objects of a class are made."""
+    self.__making_expert__ = makingExpert
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def findStandIns(self, qtClass: str) -> Tuple[str, ...]:
-    """Gives the texts of the objects that stand for a class, or none."""
-    return self.__stand_ins__.get(qtClass, ())
-
   @staticmethod
-  def findClassName(text: str) -> str:
-    """Gives the class of the object a text makes, as 'QBuffer()'. A maker
-    like 'QImage.fromData(...)' gives one of the class it is asked of."""
-    return text.partition('(')[0].partition('.')[0]
+  def findClassName(cpp: str) -> str:
+    """Gives the class of the object a text of C++ makes, as 'QBuffer' of
+    'QBuffer()'."""
+    return cpp.partition('(')[0]
 
-  def findHanded(self, qtClass: str, turn: int) -> str:
-    """Gives the text of the object handed over for the address of one of a
-    class, or '' where Charon has none. 'turn' says which of them."""
+  def findStandIns(self, qtClass: str) -> Tuple[Pair, ...]:
+    """Gives the objects that stand for a class, or none for one a program
+    can make objects of."""
+    texts = self.__stand_ins__.get(qtClass, ())
+    if texts:
+      return (*((each, SampleExpert.writeCpp(each)) for each in texts),)
+    cuteClass = self.__making_expert__.findCuteClass(qtClass)
+    if cuteClass is None or not MakingExpert.isAbstract(cuteClass):
+      return ()
+    return self.__making_expert__.findStandIns(cuteClass)
+
+  def findHanded(self, qtClass: str, turn: int) -> Optional[Pair]:
+    """Gives the object handed over for the address of one of a class, or
+    None where Charon has none. 'turn' says which of them."""
     texts = self.__handed_objects__.get(
         qtClass, ()) or self.__stand_ins__.get(qtClass, ())
     if texts:
-      return texts[turn % len(texts)]
-    from cutienator.QtCore import QObject
-    for home in ('QtCore', 'QtGui', 'QtWidgets'):
-      cuteClass = getattr(
-          importlib.import_module('cutienator.%s' % home), qtClass, None)
-      if isinstance(cuteClass, type) and issubclass(cuteClass, QObject):
-        path = '/'.join(cuteClass.__module__.split('.')[1:]) + '.py'
-        return '' if path in self.getLeftClasses() else '%s()' % qtClass
-    return ''
+      text = texts[turn % len(texts)]
+      return text, SampleExpert.writeCpp(text)
+    cuteClass = self.__making_expert__.findCuteClass(qtClass)
+    if cuteClass is None or not MakingExpert.isObjectClass(cuteClass):
+      return None
+    made = self.__making_expert__.findMakings(cuteClass)
+    if not made and MakingExpert.isAbstract(cuteClass):
+      made = self.__making_expert__.findStandIns(cuteClass)
+    return made[turn % len(made)] if made else None

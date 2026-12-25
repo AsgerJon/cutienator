@@ -7,8 +7,9 @@ TestQText2DEntity asks each function of QText2DEntity what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QText2DEntity
-from cutienator.QtCore import QStringList, Qt
+from cutienator.QtCore import Qt
 from cutienator.QtGui import QColor, QFont, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -42,33 +43,6 @@ class TestQText2DEntity(CharonTest):
     #  const QMetaObject *Qt3DExtras::QText2DEntity::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
-
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont Qt3DExtras::QText2DEntity::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'Times')
-    self.assertAnswer(given.families(), QStringList(['Times']))
-    self.assertAnswer(given.pointSize(), 10)
-    self.assertAnswer(given.pointSizeF(), 10.0)
-    self.assertAnswer(
-        given.key(), 'Times,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(), 'Times,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131074)
-    given = other.font()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'Times')
-    self.assertAnswer(given.families(), QStringList(['Times']))
-    self.assertAnswer(given.pointSize(), 10)
-    self.assertAnswer(given.pointSizeF(), 10.0)
-    self.assertAnswer(
-        given.key(), 'Times,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(), 'Times,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131074)
 
   def test_color(self) -> None:
     """What 'color' answers."""
@@ -112,7 +86,9 @@ class TestQText2DEntity(CharonTest):
     one, other = self.one, self.other
     #  void Qt3DExtras::QText2DEntity::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_color(self) -> None:
     """What 'setColor' answers."""
@@ -158,6 +134,28 @@ class TestQText2DEntity(CharonTest):
     self.assertAnswer(one.alignment(), Qt.Alignment.AlignLeft)
     other.setAlignment(Qt.Alignment.AlignCenter)
     self.assertAnswer(other.alignment(), Qt.Alignment.AlignCenter)
+
+  def test_made(self) -> None:
+    """What a new QText2DEntity answers."""
+    #  Qt3DExtras::QText2DEntity::QText2DEntity(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QText2DEntity(parent)
+    parent2 = QNode()
+    made = QText2DEntity(parent2)
+    made = QText2DEntity()
+
+  def test_font_changed(self) -> None:
+    """What 'fontChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QText2DEntity::fontChanged(const QFont &font)
+    self.assertEmits(
+        one.fontChanged,
+        (QFont('Hello World', 12),),
+        (QFont('Hello World', 12, 400, False),))
+    self.assertEmits(
+        other.fontChanged,
+        (QFont('abcdefgh', 9, 75),),
+        (QFont('abcdefgh', 9, 75, False),))
 
   def test_color_changed(self) -> None:
     """What 'colorChanged' answers."""

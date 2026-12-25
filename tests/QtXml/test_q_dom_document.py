@@ -23,7 +23,7 @@ class TestQDomDocument(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QDomDocument()
+    self.one = QDomDocument('Hello World')
     self.other = QDomDocument()
 
   def test_elements_by_tag_name(self) -> None:
@@ -42,6 +42,10 @@ class TestQDomDocument(CharonTest):
     #  QDomDocumentType QDomDocument::doctype() const
     given = one.doctype()
     self.assertIs(type(given), QDomDocumentType)
+    self.assertAnswer(given.name(), 'Hello World')
+    self.assertAnswer(given.nodeName(), 'Hello World')
+    self.assertAnswer(given.isDocumentType(), True)
+    self.assertAnswer(given.isNull(), False)
     given = other.doctype()
     self.assertIs(type(given), QDomDocumentType)
 
@@ -93,9 +97,6 @@ class TestQDomDocument(CharonTest):
     #      options)
     one.setContent(
         'Hello World', QDomDocument.ParseOptions.UseNamespaceProcessing)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     other.setContent(
         'abcdefgh', QDomDocument.ParseOptions.PreserveSpacingOnlyNodes)
     self.assertAnswer(other.nodeName(), '#document')
@@ -117,17 +118,20 @@ class TestQDomDocument(CharonTest):
     one, other = self.one, self.other
     #  QDomDocument::QDomDocument()
     made = QDomDocument()
+    self.assertAnswer(made.nodeName(), '')
+    self.assertAnswer(made.isDocument(), False)
+    self.assertAnswer(made.isNull(), True)
     #  QDomDocument::QDomDocument(const QString &name)
     made = QDomDocument('Hello World')
-    self.assertAnswer(made.nodeName(), '#document')
-    self.assertAnswer(made.isDocument(), True)
-    self.assertAnswer(made.isNull(), False)
     made = QDomDocument('abcdefgh')
-    self.assertAnswer(made.nodeName(), '#document')
-    self.assertAnswer(made.isDocument(), True)
-    self.assertAnswer(made.isNull(), False)
+    #  QDomDocument::QDomDocument(const QDomDocumentType &doctype)
+    made = QDomDocument(QDomDocumentType())
+    made = QDomDocument(QDomDocumentType())
     #  QDomDocument::QDomDocument(const QDomDocument &document)
     made = QDomDocument(other)
+    self.assertAnswer(made.nodeName(), '')
+    self.assertAnswer(made.isDocument(), False)
+    self.assertAnswer(made.isNull(), True)
     made = QDomDocument(one)
 
   def test_create_element(self) -> None:
@@ -136,9 +140,6 @@ class TestQDomDocument(CharonTest):
     #  QDomElement QDomDocument::createElement(const QString &tagName)
     given = one.createElement('Hello World')
     self.assertIs(type(given), QDomElement)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createElement('abcdefgh')
     self.assertIs(type(given), QDomElement)
     self.assertAnswer(given.tagName(), 'abcdefgh')
@@ -158,9 +159,6 @@ class TestQDomDocument(CharonTest):
     self.assertAnswer(given.nodeName(), '#document-fragment')
     self.assertAnswer(given.isDocumentFragment(), True)
     self.assertAnswer(given.isNull(), False)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createDocumentFragment()
     self.assertIs(type(given), QDomDocumentFragment)
     self.assertAnswer(given.nodeName(), '#document-fragment')
@@ -183,9 +181,6 @@ class TestQDomDocument(CharonTest):
     self.assertAnswer(given.isText(), True)
     self.assertAnswer(given.isCharacterData(), True)
     self.assertAnswer(given.isNull(), False)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createTextNode('abcdefgh')
     self.assertIs(type(given), QDomText)
     self.assertAnswer(given.length(), 8)
@@ -212,9 +207,6 @@ class TestQDomDocument(CharonTest):
     self.assertAnswer(given.isCharacterData(), True)
     self.assertAnswer(given.isComment(), True)
     self.assertAnswer(given.isNull(), False)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createComment('abcdefgh')
     self.assertIs(type(given), QDomComment)
     self.assertAnswer(given.length(), 8)
@@ -241,9 +233,6 @@ class TestQDomDocument(CharonTest):
     self.assertAnswer(given.isCDATASection(), True)
     self.assertAnswer(given.isText(), True)
     self.assertAnswer(given.isNull(), False)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createCDATASection('abcdefgh')
     self.assertIs(type(given), QDomCDATASection)
     self.assertAnswer(given.length(), 8)
@@ -265,9 +254,6 @@ class TestQDomDocument(CharonTest):
     #      const QString &data)
     given = one.createProcessingInstruction('Hello World', 'abcdefgh')
     self.assertIs(type(given), QDomProcessingInstruction)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createProcessingInstruction('abcdefgh', 'x=1; y=2')
     self.assertIs(type(given), QDomProcessingInstruction)
     self.assertAnswer(given.target(), 'abcdefgh')
@@ -286,9 +272,6 @@ class TestQDomDocument(CharonTest):
     #  QDomAttr QDomDocument::createAttribute(const QString &name)
     given = one.createAttribute('Hello World')
     self.assertIs(type(given), QDomAttr)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createAttribute('abcdefgh')
     self.assertIs(type(given), QDomAttr)
     self.assertAnswer(given.name(), 'abcdefgh')
@@ -306,9 +289,6 @@ class TestQDomDocument(CharonTest):
     #      &name)
     given = one.createEntityReference('Hello World')
     self.assertIs(type(given), QDomEntityReference)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createEntityReference('abcdefgh')
     self.assertIs(type(given), QDomEntityReference)
     self.assertAnswer(given.nodeName(), 'abcdefgh')
@@ -317,6 +297,16 @@ class TestQDomDocument(CharonTest):
     self.assertAnswer(other.nodeName(), '#document')
     self.assertAnswer(other.isDocument(), True)
     self.assertAnswer(other.isNull(), False)
+
+  def test_import_node(self) -> None:
+    """What 'importNode' answers."""
+    one, other = self.one, self.other
+    #  QDomNode QDomDocument::importNode(const QDomNode &importedNode, bool
+    #      deep)
+    given = one.importNode(QDomNode(), True)
+    self.assertIs(type(given), QDomNode)
+    given = other.importNode(QDomNode(), False)
+    self.assertIs(type(given), QDomNode)
 
   def test_create_element_ns(self) -> None:
     """What 'createElementNS' answers."""
@@ -331,9 +321,6 @@ class TestQDomDocument(CharonTest):
     self.assertAnswer(given.localName(), 'abcdefgh')
     self.assertAnswer(given.isElement(), True)
     self.assertAnswer(given.isNull(), False)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createElementNS('abcdefgh', 'x=1; y=2')
     self.assertIs(type(given), QDomElement)
     self.assertAnswer(other.nodeName(), '#document')
@@ -353,9 +340,6 @@ class TestQDomDocument(CharonTest):
     self.assertAnswer(given.localName(), 'abcdefgh')
     self.assertAnswer(given.isAttr(), True)
     self.assertAnswer(given.isNull(), False)
-    self.assertAnswer(one.nodeName(), '#document')
-    self.assertAnswer(one.isDocument(), True)
-    self.assertAnswer(one.isNull(), False)
     given = other.createAttributeNS('abcdefgh', 'x=1; y=2')
     self.assertIs(type(given), QDomAttr)
     self.assertAnswer(other.nodeName(), '#document')

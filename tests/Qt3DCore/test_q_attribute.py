@@ -7,7 +7,7 @@ TestQAttribute asks each function of QAttribute what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QAttribute
+from cutienator.Qt3DCore import QAttribute, QBuffer, QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -161,6 +161,15 @@ class TestQAttribute(CharonTest):
     self.assertAnswer(
         other.attributeType(), QAttribute.AttributeType.VertexAttribute)
 
+  def test_set_buffer(self) -> None:
+    """What 'setBuffer' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QAttribute::setBuffer(QBuffer *buffer)
+    buffer = QBuffer()
+    one.setBuffer(buffer)
+    buffer2 = QBuffer()
+    other.setBuffer(buffer2)
+
   def test_set_name(self) -> None:
     """What 'setName' answers."""
     one, other = self.one, self.other
@@ -238,6 +247,146 @@ class TestQAttribute(CharonTest):
     self.assertAnswer(
         other.attributeType(),
         QAttribute.AttributeType.DrawIndirectAttribute)
+
+  def test_made(self) -> None:
+    """What a new QAttribute answers."""
+    #  Qt3DCore::QAttribute::QAttribute(QNode *parent)
+    parent = QNode()
+    made = QAttribute(parent)
+    parent2 = QNode()
+    made = QAttribute(parent2)
+    made = QAttribute()
+    #  Qt3DCore::QAttribute::QAttribute(QBuffer *buf, VertexBaseType
+    #      vertexBaseType, uint vertexSize, uint count, uint offset, uint
+    #      stride, QNode *parent)
+    buf5 = QBuffer()
+    parent3 = QNode()
+    made = QAttribute(
+        buf5, QAttribute.VertexBaseType.UnsignedByte, 2, 3, 5, 7, parent3)
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.UnsignedByte)
+    self.assertAnswer(made.vertexSize(), 2)
+    self.assertAnswer(made.count(), 3)
+    self.assertAnswer(made.byteStride(), 7)
+    self.assertAnswer(made.byteOffset(), 5)
+    buf6 = QBuffer()
+    parent4 = QNode()
+    made = QAttribute(
+        buf6, QAttribute.VertexBaseType.Double, 3, 5, 7, 2, parent4)
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.Double)
+    self.assertAnswer(made.vertexSize(), 3)
+    self.assertAnswer(made.count(), 5)
+    self.assertAnswer(made.byteStride(), 2)
+    self.assertAnswer(made.byteOffset(), 7)
+    buf7 = QBuffer()
+    made = QAttribute(buf7, QAttribute.VertexBaseType.UnsignedByte, 2, 3)
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.UnsignedByte)
+    self.assertAnswer(made.vertexSize(), 2)
+    self.assertAnswer(made.count(), 3)
+    buf8 = QBuffer()
+    made = QAttribute(buf8, QAttribute.VertexBaseType.UnsignedByte, 2, 3, 5)
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.UnsignedByte)
+    self.assertAnswer(made.vertexSize(), 2)
+    self.assertAnswer(made.count(), 3)
+    self.assertAnswer(made.byteOffset(), 5)
+    buf9 = QBuffer()
+    made = QAttribute(
+        buf9, QAttribute.VertexBaseType.UnsignedByte, 2, 3, 5, 7)
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.UnsignedByte)
+    self.assertAnswer(made.vertexSize(), 2)
+    self.assertAnswer(made.count(), 3)
+    self.assertAnswer(made.byteStride(), 7)
+    self.assertAnswer(made.byteOffset(), 5)
+    #  Qt3DCore::QAttribute::QAttribute(QBuffer *buf, const QString &name,
+    #      VertexBaseType vertexBaseType, uint vertexSize, uint count, uint
+    #      offset, uint stride, QNode *parent)
+    buf10 = QBuffer()
+    parent5 = QNode()
+    made = QAttribute(
+        buf10,
+        'Hello World',
+        QAttribute.VertexBaseType.UnsignedByte,
+        2,
+        3,
+        5,
+        7,
+        parent5)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.UnsignedByte)
+    self.assertAnswer(made.vertexSize(), 2)
+    self.assertAnswer(made.count(), 3)
+    self.assertAnswer(made.byteStride(), 7)
+    self.assertAnswer(made.byteOffset(), 5)
+    buf11 = QBuffer()
+    parent6 = QNode()
+    made = QAttribute(
+        buf11,
+        'abcdefgh',
+        QAttribute.VertexBaseType.Double,
+        3,
+        5,
+        7,
+        2,
+        parent6)
+    self.assertAnswer(made.name(), 'abcdefgh')
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.Double)
+    self.assertAnswer(made.vertexSize(), 3)
+    self.assertAnswer(made.count(), 5)
+    self.assertAnswer(made.byteStride(), 2)
+    self.assertAnswer(made.byteOffset(), 7)
+    buf12 = QBuffer()
+    made = QAttribute(
+        buf12, 'Hello World', QAttribute.VertexBaseType.UnsignedByte, 2, 3)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.UnsignedByte)
+    self.assertAnswer(made.vertexSize(), 2)
+    self.assertAnswer(made.count(), 3)
+    buf13 = QBuffer()
+    made = QAttribute(
+        buf13,
+        'Hello World',
+        QAttribute.VertexBaseType.UnsignedByte,
+        2,
+        3,
+        5)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.UnsignedByte)
+    self.assertAnswer(made.vertexSize(), 2)
+    self.assertAnswer(made.count(), 3)
+    self.assertAnswer(made.byteOffset(), 5)
+    buf14 = QBuffer()
+    made = QAttribute(
+        buf14,
+        'Hello World',
+        QAttribute.VertexBaseType.UnsignedByte,
+        2,
+        3,
+        5,
+        7)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(
+        made.vertexBaseType(), QAttribute.VertexBaseType.UnsignedByte)
+    self.assertAnswer(made.vertexSize(), 2)
+    self.assertAnswer(made.count(), 3)
+    self.assertAnswer(made.byteStride(), 7)
+    self.assertAnswer(made.byteOffset(), 5)
+
+  def test_buffer_changed(self) -> None:
+    """What 'bufferChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QAttribute::bufferChanged(QBuffer *buffer)
+    buffer = QBuffer()
+    self.assertEmits(one.bufferChanged, (buffer,), (buffer,))
+    buffer2 = QBuffer()
+    self.assertEmits(other.bufferChanged, (buffer2,), (buffer2,))
 
   def test_name_changed(self) -> None:
     """What 'nameChanged' answers."""

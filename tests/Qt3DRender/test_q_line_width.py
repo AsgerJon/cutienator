@@ -7,6 +7,7 @@ TestQLineWidth asks each function of QLineWidth what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QLineWidth
 from cutienator.QtGui import QGuiApplication
 
@@ -71,6 +72,15 @@ class TestQLineWidth(CharonTest):
     one.setSmooth(True)
     self.assertAnswer(one.smooth(), True)
     other.setSmooth(False)
+
+  def test_made(self) -> None:
+    """What a new QLineWidth answers."""
+    #  Qt3DRender::QLineWidth::QLineWidth(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QLineWidth(parent)
+    parent2 = QNode()
+    made = QLineWidth(parent2)
+    made = QLineWidth()
 
   def test_value_changed(self) -> None:
     """What 'valueChanged' answers."""

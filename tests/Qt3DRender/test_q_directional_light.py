@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QDirectionalLight
 from cutienator.QtGui import QGuiApplication, QVector3D
 
@@ -59,6 +60,16 @@ class TestQDirectionalLight(CharonTest):
     self.assertAnswer(one.worldDirection(), QVector3D(1.5, -2.0, 0.5))
     other.setWorldDirection(QVector3D(0.25, 3.0, 1.0))
     self.assertAnswer(other.worldDirection(), QVector3D(0.25, 3.0, 1.0))
+
+  def test_made(self) -> None:
+    """What a new QDirectionalLight answers."""
+    #  Qt3DRender::QDirectionalLight::QDirectionalLight(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QDirectionalLight(parent)
+    parent2 = QNode()
+    made = QDirectionalLight(parent2)
+    made = QDirectionalLight()
 
   def test_world_direction_changed(self) -> None:
     """What 'worldDirectionChanged' answers."""

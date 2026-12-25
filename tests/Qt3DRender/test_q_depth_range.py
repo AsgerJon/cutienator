@@ -7,6 +7,7 @@ TestQDepthRange asks each function of QDepthRange what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QDepthRange
 from cutienator.QtGui import QGuiApplication
 
@@ -72,6 +73,15 @@ class TestQDepthRange(CharonTest):
     self.assertAnswer(one.farValue(), 1.5)
     other.setFarValue(0.25)
     self.assertAnswer(other.farValue(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QDepthRange answers."""
+    #  Qt3DRender::QDepthRange::QDepthRange(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QDepthRange(parent)
+    parent2 = QNode()
+    made = QDepthRange(parent2)
+    made = QDepthRange()
 
   def test_near_value_changed(self) -> None:
     """What 'nearValueChanged' answers."""

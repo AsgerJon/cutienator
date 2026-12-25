@@ -9,6 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QChannelMapper
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -42,3 +43,20 @@ class TestQChannelMapper(CharonTest):
     #  const QMetaObject *Qt3DAnimation::QChannelMapper::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_mappings(self) -> None:
+    """What 'mappings' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractChannelMapping *>
+    #      Qt3DAnimation::QChannelMapper::mappings() const
+    self.assertEqual(len(one.mappings()), 0)
+    self.assertEqual(len(other.mappings()), 0)
+
+  def test_made(self) -> None:
+    """What a new QChannelMapper answers."""
+    #  Qt3DAnimation::QChannelMapper::QChannelMapper(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QChannelMapper(parent)
+    parent2 = QNode()
+    made = QChannelMapper(parent2)
+    made = QChannelMapper()

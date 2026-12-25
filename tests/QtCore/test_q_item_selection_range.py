@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QItemSelectionRange, QModelIndex
+from cutienator.QtCore import QItemSelectionRange, QList, QModelIndex
 from cutienator.QtCore import QPersistentModelIndex
 
 from tests.charon_test import CharonTest
@@ -19,7 +19,7 @@ class TestQItemSelectionRange(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QItemSelectionRange()
+    self.one = QItemSelectionRange(QModelIndex(), QModelIndex())
     self.other = QItemSelectionRange()
 
   def test_top(self) -> None:
@@ -86,10 +86,8 @@ class TestQItemSelectionRange(CharonTest):
     """What 'parent' answers."""
     one, other = self.one, self.other
     #  QModelIndex QItemSelectionRange::parent() const
-    given = one.parent()
-    self.assertIs(type(given), QModelIndex)
-    given = other.parent()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.parent(), QModelIndex())
+    self.assertAnswer(other.parent(), QModelIndex())
 
   def test_model(self) -> None:
     """What 'model' answers."""
@@ -113,6 +111,18 @@ class TestQItemSelectionRange(CharonTest):
     self.assertAnswer(one.contains(5, 7, QModelIndex()), False)
     self.assertAnswer(other.contains(7, 2, QModelIndex()), False)
 
+  def test_intersects(self) -> None:
+    """What 'intersects' answers."""
+    one, other = self.one, self.other
+    #  bool QItemSelectionRange::intersects(const QItemSelectionRange &other)
+    #      const
+    self.assertAnswer(one.intersects(other), False)
+    self.assertAnswer(other.intersects(one), False)
+    self.assertAnswer(one.intersects(one), False)
+    self.assertAnswer(
+        other.intersects(QItemSelectionRange(QModelIndex(), QModelIndex())),
+        False)
+
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
     one, other = self.one, self.other
@@ -126,6 +136,35 @@ class TestQItemSelectionRange(CharonTest):
     #  bool QItemSelectionRange::isEmpty() const
     self.assertAnswer(one.isEmpty(), True)
     self.assertAnswer(other.isEmpty(), True)
+
+  def test_indexes(self) -> None:
+    """What 'indexes' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QItemSelectionRange::indexes() const
+    self.assertAnswer(one.indexes(), QList[QModelIndex]([]))
+    self.assertAnswer(other.indexes(), QList[QModelIndex]([]))
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QItemSelectionRange &lhs, const
+    #      QItemSelectionRange &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QItemSelectionRange(QModelIndex(), QModelIndex()), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QItemSelectionRange &lhs, const
+    #      QItemSelectionRange &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QItemSelectionRange(QModelIndex(), QModelIndex()), False)
 
   def test_made(self) -> None:
     """What a new QItemSelectionRange answers."""

@@ -9,7 +9,8 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCharts import QAbstractSeries, QCandlestickSeries
-from cutienator.QtCore import QObject, Qt
+from cutienator.QtCharts import QCandlestickSet
+from cutienator.QtCore import QList, QObject, Qt
 from cutienator.QtGui import QBrush, QColor, QPen
 from cutienator.QtWidgets import QApplication
 
@@ -43,6 +44,13 @@ class TestQCandlestickSeries(CharonTest):
     #  const QMetaObject *QCandlestickSeries::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_sets(self) -> None:
+    """What 'sets' answers."""
+    one, other = self.one, self.other
+    #  QList<QCandlestickSet *> QCandlestickSeries::sets() const
+    self.assertEqual(len(one.sets()), 0)
+    self.assertEqual(len(other.sets()), 0)
 
   def test_count(self) -> None:
     """What 'count' answers."""
@@ -269,12 +277,146 @@ class TestQCandlestickSeries(CharonTest):
     made = QCandlestickSeries(parent2)
     made = QCandlestickSeries()
 
+  def test_append(self) -> None:
+    """What 'append' answers."""
+    one, other = self.one, self.other
+    #  bool QCandlestickSeries::append(QCandlestickSet *set)
+    set = QCandlestickSet()
+    self.assertAnswer(one.append(set), True)
+    self.assertEqual(len(one.sets()), 1)
+    self.assertAnswer(one.count(), 1)
+    set2 = QCandlestickSet()
+    self.assertAnswer(other.append(set2), True)
+    self.assertEqual(len(other.sets()), 1)
+    self.assertAnswer(other.count(), 1)
+    set3 = QCandlestickSet()
+    self.assertAnswer(one.append(set3), True)
+    self.assertEqual(len(one.sets()), 2)
+    self.assertAnswer(one.count(), 2)
+    set4 = QCandlestickSet()
+    self.assertAnswer(other.append(set4), True)
+    self.assertEqual(len(other.sets()), 2)
+    self.assertAnswer(other.count(), 2)
+    #  bool QCandlestickSeries::append(const QList<QCandlestickSet *> &sets)
+    self.assertAnswer(
+        one.append(
+            QList[QCandlestickSet]([QCandlestickSet(), QCandlestickSet()])),
+        True)
+    self.assertEqual(len(one.sets()), 4)
+    self.assertAnswer(one.count(), 4)
+    self.assertAnswer(
+        other.append(
+            QList[QCandlestickSet]([QCandlestickSet(), QCandlestickSet()])),
+        True)
+    self.assertEqual(len(other.sets()), 4)
+    self.assertAnswer(other.count(), 4)
+    self.assertAnswer(
+        one.append(
+            QList[QCandlestickSet]([QCandlestickSet(), QCandlestickSet()])),
+        True)
+    self.assertEqual(len(one.sets()), 6)
+    self.assertAnswer(one.count(), 6)
+    self.assertAnswer(
+        other.append(
+            QList[QCandlestickSet]([QCandlestickSet(), QCandlestickSet()])),
+        True)
+    self.assertEqual(len(other.sets()), 6)
+    self.assertAnswer(other.count(), 6)
+
+  def test_remove(self) -> None:
+    """What 'remove' answers."""
+    one, other = self.one, self.other
+    #  bool QCandlestickSeries::remove(QCandlestickSet *set)
+    set = QCandlestickSet()
+    self.assertAnswer(one.remove(set), False)
+    set2 = QCandlestickSet()
+    self.assertAnswer(other.remove(set2), False)
+    set3 = QCandlestickSet()
+    self.assertAnswer(one.remove(set3), False)
+    set4 = QCandlestickSet()
+    self.assertAnswer(other.remove(set4), False)
+    #  bool QCandlestickSeries::remove(const QList<QCandlestickSet *> &sets)
+    self.assertAnswer(
+        one.remove(
+            QList[QCandlestickSet]([QCandlestickSet(), QCandlestickSet()])),
+        False)
+    self.assertAnswer(
+        other.remove(
+            QList[QCandlestickSet]([QCandlestickSet(), QCandlestickSet()])),
+        False)
+    self.assertAnswer(
+        one.remove(
+            QList[QCandlestickSet]([QCandlestickSet(), QCandlestickSet()])),
+        False)
+    self.assertAnswer(
+        other.remove(
+            QList[QCandlestickSet]([QCandlestickSet(), QCandlestickSet()])),
+        False)
+
+  def test_take(self) -> None:
+    """What 'take' answers."""
+    one, other = self.one, self.other
+    #  bool QCandlestickSeries::take(QCandlestickSet *set)
+    set = QCandlestickSet()
+    self.assertAnswer(one.take(set), False)
+    set2 = QCandlestickSet()
+    self.assertAnswer(other.take(set2), False)
+    set3 = QCandlestickSet()
+    self.assertAnswer(one.take(set3), False)
+    set4 = QCandlestickSet()
+    self.assertAnswer(other.take(set4), False)
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other
     #  void QCandlestickSeries::clear()
     one.clear()
     other.clear()
+
+  def test_clicked(self) -> None:
+    """What 'clicked' answers."""
+    one, other = self.one, self.other
+    #  void QCandlestickSeries::clicked(QCandlestickSet *set)
+    set = QCandlestickSet()
+    self.assertEmits(one.clicked, (set,), (set,))
+    set2 = QCandlestickSet()
+    self.assertEmits(other.clicked, (set2,), (set2,))
+
+  def test_hovered(self) -> None:
+    """What 'hovered' answers."""
+    one, other = self.one, self.other
+    #  void QCandlestickSeries::hovered(bool status, QCandlestickSet *set)
+    set = QCandlestickSet()
+    self.assertEmits(one.hovered, (True, set), (True, set))
+    set2 = QCandlestickSet()
+    self.assertEmits(other.hovered, (False, set2), (False, set2))
+
+  def test_pressed(self) -> None:
+    """What 'pressed' answers."""
+    one, other = self.one, self.other
+    #  void QCandlestickSeries::pressed(QCandlestickSet *set)
+    set = QCandlestickSet()
+    self.assertEmits(one.pressed, (set,), (set,))
+    set2 = QCandlestickSet()
+    self.assertEmits(other.pressed, (set2,), (set2,))
+
+  def test_released(self) -> None:
+    """What 'released' answers."""
+    one, other = self.one, self.other
+    #  void QCandlestickSeries::released(QCandlestickSet *set)
+    set = QCandlestickSet()
+    self.assertEmits(one.released, (set,), (set,))
+    set2 = QCandlestickSet()
+    self.assertEmits(other.released, (set2,), (set2,))
+
+  def test_double_clicked(self) -> None:
+    """What 'doubleClicked' answers."""
+    one, other = self.one, self.other
+    #  void QCandlestickSeries::doubleClicked(QCandlestickSet *set)
+    set = QCandlestickSet()
+    self.assertEmits(one.doubleClicked, (set,), (set,))
+    set2 = QCandlestickSet()
+    self.assertEmits(other.doubleClicked, (set2,), (set2,))
 
   def test_count_changed(self) -> None:
     """What 'countChanged' answers."""

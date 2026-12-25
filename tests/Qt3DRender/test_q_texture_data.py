@@ -124,3 +124,11 @@ class TestQTextureData(CharonTest):
     """What a new QTextureData answers."""
     #  Qt3DRender::QTextureData::QTextureData()
     made = QTextureData()
+
+  def test_image_data(self) -> None:
+    """What 'imageData' answers."""
+    one, other = self.one, self.other
+    #  QList<QTextureImageDataPtr> Qt3DRender::QTextureData::imageData()
+    #      const
+    self.assertEqual(len(one.imageData()), 0)
+    self.assertEqual(len(other.imageData()), 0)

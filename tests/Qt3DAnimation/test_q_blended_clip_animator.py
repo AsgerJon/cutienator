@@ -9,6 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QBlendedClipAnimator
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -51,3 +52,13 @@ class TestQBlendedClipAnimator(CharonTest):
     #      *Qt3DAnimation::QBlendedClipAnimator::blendTree() const
     self.assertIsNone(one.blendTree())
     self.assertIsNone(other.blendTree())
+
+  def test_made(self) -> None:
+    """What a new QBlendedClipAnimator answers."""
+    #  Qt3DAnimation::QBlendedClipAnimator::QBlendedClipAnimator(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QBlendedClipAnimator(parent)
+    parent2 = QNode()
+    made = QBlendedClipAnimator(parent2)
+    made = QBlendedClipAnimator()

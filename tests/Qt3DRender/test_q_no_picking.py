@@ -7,6 +7,7 @@ TestQNoPicking asks each function of QNoPicking what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QNoPicking
 from cutienator.QtGui import QGuiApplication
 
@@ -40,3 +41,12 @@ class TestQNoPicking(CharonTest):
     #  const QMetaObject *Qt3DRender::QNoPicking::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QNoPicking answers."""
+    #  Qt3DRender::QNoPicking::QNoPicking(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QNoPicking(parent)
+    parent2 = QNode()
+    made = QNoPicking(parent2)
+    made = QNoPicking()

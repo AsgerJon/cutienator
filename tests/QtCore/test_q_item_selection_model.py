@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QItemSelection, QItemSelectionModel
+from cutienator.QtCore import QItemSelection, QItemSelectionModel, QList
 from cutienator.QtCore import QModelIndex, QObject, QStringList
 from cutienator.QtCore import QStringListModel
 
@@ -45,10 +45,8 @@ class TestQItemSelectionModel(CharonTest):
     """What 'currentIndex' answers."""
     one, other = self.one, self.other
     #  QModelIndex QItemSelectionModel::currentIndex() const
-    given = one.currentIndex()
-    self.assertIs(type(given), QModelIndex)
-    given = other.currentIndex()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.currentIndex(), QModelIndex())
+    self.assertAnswer(other.currentIndex(), QModelIndex())
 
   def test_is_selected(self) -> None:
     """What 'isSelected' answers."""
@@ -112,6 +110,29 @@ class TestQItemSelectionModel(CharonTest):
     self.assertAnswer(one.hasSelection(), False)
     self.assertAnswer(other.hasSelection(), False)
 
+  def test_selected_indexes(self) -> None:
+    """What 'selectedIndexes' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QItemSelectionModel::selectedIndexes() const
+    self.assertAnswer(one.selectedIndexes(), QList[QModelIndex]([]))
+    self.assertAnswer(other.selectedIndexes(), QList[QModelIndex]([]))
+
+  def test_selected_rows(self) -> None:
+    """What 'selectedRows' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QItemSelectionModel::selectedRows(int column) const
+    self.assertAnswer(one.selectedRows(2), QList[QModelIndex]([]))
+    self.assertAnswer(other.selectedRows(3), QList[QModelIndex]([]))
+    self.assertAnswer(one.selectedRows(), QList[QModelIndex]([]))
+
+  def test_selected_columns(self) -> None:
+    """What 'selectedColumns' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QItemSelectionModel::selectedColumns(int row) const
+    self.assertAnswer(one.selectedColumns(2), QList[QModelIndex]([]))
+    self.assertAnswer(other.selectedColumns(3), QList[QModelIndex]([]))
+    self.assertAnswer(one.selectedColumns(), QList[QModelIndex]([]))
+
   def test_selection(self) -> None:
     """What 'selection' answers."""
     one, other = self.one, self.other
@@ -172,6 +193,14 @@ class TestQItemSelectionModel(CharonTest):
     one.select(QModelIndex(), QItemSelectionModel.SelectionFlags.Clear)
     other.select(
         QModelIndex(), QItemSelectionModel.SelectionFlags.ClearAndSelect)
+    #  void QItemSelectionModel::select(const QItemSelection &selection,
+    #      QItemSelectionModel::SelectionFlags command)
+    one.select(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelectionModel.SelectionFlags.Clear)
+    other.select(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelectionModel.SelectionFlags.ClearAndSelect)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""
@@ -201,6 +230,48 @@ class TestQItemSelectionModel(CharonTest):
     one.clearCurrentIndex()
     other.clearCurrentIndex()
 
+  def test_current_changed(self) -> None:
+    """What 'currentChanged' answers."""
+    one, other = self.one, self.other
+    #  void QItemSelectionModel::currentChanged(const QModelIndex &current,
+    #      const QModelIndex &previous)
+    self.assertEmits(
+        one.currentChanged,
+        (QModelIndex(), QModelIndex()),
+        (QModelIndex(), QModelIndex()))
+    self.assertEmits(
+        other.currentChanged,
+        (QModelIndex(), QModelIndex()),
+        (QModelIndex(), QModelIndex()))
+
+  def test_current_row_changed(self) -> None:
+    """What 'currentRowChanged' answers."""
+    one, other = self.one, self.other
+    #  void QItemSelectionModel::currentRowChanged(const QModelIndex
+    #      &current, const QModelIndex &previous)
+    self.assertEmits(
+        one.currentRowChanged,
+        (QModelIndex(), QModelIndex()),
+        (QModelIndex(), QModelIndex()))
+    self.assertEmits(
+        other.currentRowChanged,
+        (QModelIndex(), QModelIndex()),
+        (QModelIndex(), QModelIndex()))
+
+  def test_current_column_changed(self) -> None:
+    """What 'currentColumnChanged' answers."""
+    one, other = self.one, self.other
+    #  void QItemSelectionModel::currentColumnChanged(const QModelIndex
+    #      &current, const QModelIndex &previous)
+    self.assertEmits(
+        one.currentColumnChanged,
+        (QModelIndex(), QModelIndex()),
+        (QModelIndex(), QModelIndex()))
+    self.assertEmits(
+        other.currentColumnChanged,
+        (QModelIndex(), QModelIndex()),
+        (QModelIndex(), QModelIndex()))
+
   def test_model_changed(self) -> None:
     """What 'modelChanged' answers."""
     one, other = self.one, self.other
@@ -209,3 +280,15 @@ class TestQItemSelectionModel(CharonTest):
     self.assertEmits(one.modelChanged, (model,), (model,))
     model2 = QStringListModel(QStringList(['x', 'gh']))
     self.assertEmits(other.modelChanged, (model2,), (model2,))
+
+  def test_emit_selection_changed(self) -> None:
+    """What 'emitSelectionChanged' answers."""
+    one, other = self.one, self.other
+    #  void QItemSelectionModel::emitSelectionChanged(const QItemSelection
+    #      &newSelection, const QItemSelection &oldSelection)
+    one.emitSelectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))
+    other.emitSelectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))

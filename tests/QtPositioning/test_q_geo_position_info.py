@@ -40,10 +40,8 @@ class TestQGeoPositionInfo(CharonTest):
     """What 'coordinate' answers."""
     one, other = self.one, self.other
     #  QGeoCoordinate QGeoPositionInfo::coordinate() const
-    given = one.coordinate()
-    self.assertIs(type(given), QGeoCoordinate)
-    given = other.coordinate()
-    self.assertIs(type(given), QGeoCoordinate)
+    self.assertAnswer(one.coordinate(), QGeoCoordinate())
+    self.assertAnswer(other.coordinate(), QGeoCoordinate())
 
   def test_attribute(self) -> None:
     """What 'attribute' answers."""
@@ -98,6 +96,14 @@ class TestQGeoPositionInfo(CharonTest):
             QTime(6, 5, 4, 3),
             QTimeZone.fromSecondsAheadOfUtc(3600)))
 
+  def test_set_coordinate(self) -> None:
+    """What 'setCoordinate' answers."""
+    one, other = self.one, self.other
+    #  void QGeoPositionInfo::setCoordinate(const QGeoCoordinate &coordinate)
+    one.setCoordinate(QGeoCoordinate(1.5, 0.25, 3.0))
+    self.assertAnswer(one.coordinate(), QGeoCoordinate(1.5, 0.25, 3.0))
+    other.setCoordinate(QGeoCoordinate())
+
   def test_set_attribute(self) -> None:
     """What 'setAttribute' answers."""
     one, other = self.one, self.other
@@ -105,11 +111,59 @@ class TestQGeoPositionInfo(CharonTest):
     one.setAttribute(QGeoPositionInfo.Attribute.GroundSpeed, 1.5)
     other.setAttribute(QGeoPositionInfo.Attribute.DirectionAccuracy, 0.25)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QGeoPositionInfo &lhs, const QGeoPositionInfo
+    #      &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGeoPositionInfo(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QGeoPositionInfo &lhs, const QGeoPositionInfo
+    #      &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGeoPositionInfo(), False)
+
   def test_made(self) -> None:
     """What a new QGeoPositionInfo answers."""
     one, other = self.one, self.other
     #  QGeoPositionInfo::QGeoPositionInfo()
     made = QGeoPositionInfo()
+    #  QGeoPositionInfo::QGeoPositionInfo(const QGeoCoordinate &coordinate,
+    #      const QDateTime &updateTime)
+    made = QGeoPositionInfo(
+        QGeoCoordinate(1.5, 0.25, 3.0),
+        QDateTime(
+            QDate(2024, 2, 29),
+            QTime(13, 45, 30, 250),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(
+        made.timestamp(),
+        QDateTime(
+            QDate(2024, 2, 29),
+            QTime(13, 45, 30, 250),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(made.coordinate(), QGeoCoordinate(1.5, 0.25, 3.0))
+    made = QGeoPositionInfo(
+        QGeoCoordinate(),
+        QDateTime(
+            QDate(1999, 12, 31),
+            QTime(6, 5, 4, 3),
+            QTimeZone.fromSecondsAheadOfUtc(3600)))
+    self.assertAnswer(
+        made.timestamp(),
+        QDateTime(
+            QDate(1999, 12, 31),
+            QTime(6, 5, 4, 3),
+            QTimeZone.fromSecondsAheadOfUtc(3600)))
     #  QGeoPositionInfo::QGeoPositionInfo(const QGeoPositionInfo &other)
     made = QGeoPositionInfo(other)
     made = QGeoPositionInfo(one)

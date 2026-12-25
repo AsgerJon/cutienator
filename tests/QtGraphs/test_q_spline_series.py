@@ -7,7 +7,7 @@ TestQSplineSeries asks each function of QSplineSeries what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject, Qt
+from cutienator.QtCore import QList, QObject, QPointF, Qt
 from cutienator.QtGraphs import QAbstractSeries, QSplineSeries
 from cutienator.QtGui import QGuiApplication
 
@@ -133,3 +133,10 @@ class TestQSplineSeries(CharonTest):
     self.assertAnswer(one.hasLoaded(), True)
     other.componentComplete()
     self.assertAnswer(other.hasLoaded(), True)
+
+  def test_get_control_points(self) -> None:
+    """What 'getControlPoints' answers."""
+    one, other = self.one, self.other
+    #  QList<QPointF> &QSplineSeries::getControlPoints()
+    self.assertAnswer(one.getControlPoints(), QList[QPointF]([]))
+    self.assertAnswer(other.getControlPoints(), QList[QPointF]([]))

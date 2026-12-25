@@ -132,8 +132,9 @@ class TestQAbstractScrollArea(CharonTest):
   def test_set_vertical_scroll_bar_policy(self) -> None:
     """What 'setVerticalScrollBarPolicy' answers."""
     one, other = self.one, self.other
-    #  void QAbstractScrollArea::setVerticalScrollBarPolicy(Qt::
-    #      ScrollBarPolicy a0)
+    #  void
+    #      QAbstractScrollArea::setVerticalScrollBarPolicy(Qt::ScrollBarPolic
+    #      y a0)
     one.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
     self.assertAnswer(
         one.verticalScrollBarPolicy(), Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -142,11 +143,21 @@ class TestQAbstractScrollArea(CharonTest):
         other.verticalScrollBarPolicy(),
         Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
 
+  def test_set_vertical_scroll_bar(self) -> None:
+    """What 'setVerticalScrollBar' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractScrollArea::setVerticalScrollBar(QScrollBar *scrollbar)
+    scrollbar = QScrollBar()
+    one.setVerticalScrollBar(scrollbar)
+    scrollbar2 = QScrollBar()
+    other.setVerticalScrollBar(scrollbar2)
+
   def test_set_horizontal_scroll_bar_policy(self) -> None:
     """What 'setHorizontalScrollBarPolicy' answers."""
     one, other = self.one, self.other
-    #  void QAbstractScrollArea::setHorizontalScrollBarPolicy(Qt::
-    #      ScrollBarPolicy a0)
+    #  void
+    #      QAbstractScrollArea::setHorizontalScrollBarPolicy(Qt::ScrollBarPol
+    #      icy a0)
     one.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
     self.assertAnswer(
         one.horizontalScrollBarPolicy(),
@@ -156,14 +167,26 @@ class TestQAbstractScrollArea(CharonTest):
         other.horizontalScrollBarPolicy(),
         Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
 
+  def test_set_horizontal_scroll_bar(self) -> None:
+    """What 'setHorizontalScrollBar' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractScrollArea::setHorizontalScrollBar(QScrollBar
+    #      *scrollbar)
+    scrollbar = QScrollBar()
+    one.setHorizontalScrollBar(scrollbar)
+    scrollbar2 = QScrollBar()
+    other.setHorizontalScrollBar(scrollbar2)
+
   def test_set_corner_widget(self) -> None:
     """What 'setCornerWidget' answers."""
     one, other = self.one, self.other
     #  void QAbstractScrollArea::setCornerWidget(QWidget *widget)
     widget = QWidget()
     one.setCornerWidget(widget)
+    self.assertEqual(len(one.children()), 4)
     widget2 = QWidget()
     other.setCornerWidget(widget2)
+    self.assertEqual(len(other.children()), 4)
 
   def test_set_viewport(self) -> None:
     """What 'setViewport' answers."""
@@ -252,8 +275,9 @@ class TestQAbstractScrollArea(CharonTest):
     one, other = self.one, self.other
     #  QWidgetList QAbstractScrollArea::scrollBarWidgets(Qt::Alignment
     #      alignment)
-    one.scrollBarWidgets(Qt.Alignment.AlignLeft)
-    other.scrollBarWidgets(Qt.Alignment.AlignCenter)
+    self.assertEqual(len(one.scrollBarWidgets(Qt.Alignment.AlignLeft)), 0)
+    self.assertEqual(
+        len(other.scrollBarWidgets(Qt.Alignment.AlignCenter)), 0)
 
   def test_setup_viewport(self) -> None:
     """What 'setupViewport' answers."""

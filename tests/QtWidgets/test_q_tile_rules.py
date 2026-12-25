@@ -20,7 +20,7 @@ class TestQTileRules(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTileRules()
+    self.one = QTileRules(Qt.TileRule.RepeatTile, Qt.TileRule.RoundTile)
     self.other = QTileRules()
 
   def test_made(self) -> None:

@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QLevelOfDetailSwitch
 from cutienator.QtGui import QGuiApplication
 
@@ -43,3 +44,13 @@ class TestQLevelOfDetailSwitch(CharonTest):
     #      const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QLevelOfDetailSwitch answers."""
+    #  Qt3DRender::QLevelOfDetailSwitch::QLevelOfDetailSwitch(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QLevelOfDetailSwitch(parent)
+    parent2 = QNode()
+    made = QLevelOfDetailSwitch(parent2)
+    made = QLevelOfDetailSwitch()

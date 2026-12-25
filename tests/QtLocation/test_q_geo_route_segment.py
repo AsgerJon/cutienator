@@ -8,8 +8,10 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QList
 from cutienator.QtGui import QGuiApplication
 from cutienator.QtLocation import QGeoManeuver, QGeoRouteSegment
+from cutienator.QtPositioning import QGeoCoordinate
 
 from tests.charon_test import CharonTest
 
@@ -61,6 +63,13 @@ class TestQGeoRouteSegment(CharonTest):
     self.assertAnswer(one.distance(), 0.0)
     self.assertAnswer(other.distance(), 0.0)
 
+  def test_path(self) -> None:
+    """What 'path' answers."""
+    one, other = self.one, self.other
+    #  QList<QGeoCoordinate> QGeoRouteSegment::path() const
+    self.assertAnswer(one.path(), QList[QGeoCoordinate]([]))
+    self.assertAnswer(other.path(), QList[QGeoCoordinate]([]))
+
   def test_maneuver(self) -> None:
     """What 'maneuver' answers."""
     one, other = self.one, self.other
@@ -105,6 +114,72 @@ class TestQGeoRouteSegment(CharonTest):
     self.assertAnswer(other.isValid(), True)
     self.assertAnswer(other.isLegLastSegment(), True)
     self.assertAnswer(other.distance(), 0.25)
+
+  def test_set_path(self) -> None:
+    """What 'setPath' answers."""
+    one, other = self.one, self.other
+    #  void QGeoRouteSegment::setPath(const QList<QGeoCoordinate> &path)
+    one.setPath(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0)]))
+    self.assertAnswer(one.isValid(), True)
+    self.assertAnswer(one.isLegLastSegment(), True)
+    self.assertAnswer(
+        one.path(),
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0)]))
+    other.setPath(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate()]))
+    self.assertAnswer(other.isValid(), True)
+    self.assertAnswer(other.isLegLastSegment(), True)
+    self.assertAnswer(
+        other.path(),
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate()]))
+
+  def test_set_maneuver(self) -> None:
+    """What 'setManeuver' answers."""
+    one, other = self.one, self.other
+    #  void QGeoRouteSegment::setManeuver(const QGeoManeuver &maneuver)
+    one.setManeuver(QGeoManeuver())
+    self.assertAnswer(one.isValid(), True)
+    self.assertAnswer(one.isLegLastSegment(), True)
+    other.setManeuver(QGeoManeuver())
+    self.assertAnswer(other.isValid(), True)
+    self.assertAnswer(other.isLegLastSegment(), True)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QGeoRouteSegment &lhs, const QGeoRouteSegment
+    #      &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGeoRouteSegment(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QGeoRouteSegment &lhs, const QGeoRouteSegment
+    #      &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGeoRouteSegment(), False)
 
   def test_made(self) -> None:
     """What a new QGeoRouteSegment answers."""

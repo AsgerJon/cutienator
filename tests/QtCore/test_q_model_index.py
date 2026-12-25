@@ -7,7 +7,7 @@ TestQModelIndex asks each function of QModelIndex what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QModelIndex, QVariant, Qt
+from cutienator.QtCore import QModelIndex, QModelRoleDataSpan, QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -45,37 +45,29 @@ class TestQModelIndex(CharonTest):
     """What 'parent' answers."""
     one, other = self.one, self.other
     #  QModelIndex QModelIndex::parent() const
-    given = one.parent()
-    self.assertIs(type(given), QModelIndex)
-    given = other.parent()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.parent(), QModelIndex())
+    self.assertAnswer(other.parent(), QModelIndex())
 
   def test_sibling(self) -> None:
     """What 'sibling' answers."""
     one, other = self.one, self.other
     #  QModelIndex QModelIndex::sibling(int row, int column) const
-    given = one.sibling(2, 3)
-    self.assertIs(type(given), QModelIndex)
-    given = other.sibling(3, 5)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.sibling(2, 3), QModelIndex())
+    self.assertAnswer(other.sibling(3, 5), QModelIndex())
 
   def test_sibling_at_column(self) -> None:
     """What 'siblingAtColumn' answers."""
     one, other = self.one, self.other
     #  QModelIndex QModelIndex::siblingAtColumn(int column) const
-    given = one.siblingAtColumn(2)
-    self.assertIs(type(given), QModelIndex)
-    given = other.siblingAtColumn(3)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.siblingAtColumn(2), QModelIndex())
+    self.assertAnswer(other.siblingAtColumn(3), QModelIndex())
 
   def test_sibling_at_row(self) -> None:
     """What 'siblingAtRow' answers."""
     one, other = self.one, self.other
     #  QModelIndex QModelIndex::siblingAtRow(int row) const
-    given = one.siblingAtRow(2)
-    self.assertIs(type(given), QModelIndex)
-    given = other.siblingAtRow(3)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.siblingAtRow(2), QModelIndex())
+    self.assertAnswer(other.siblingAtRow(3), QModelIndex())
 
   def test_data(self) -> None:
     """What 'data' answers."""
@@ -85,6 +77,8 @@ class TestQModelIndex(CharonTest):
     self.assertAnswer(
         other.data(Qt.ItemDataRole.RemoteObjectsCacheRole), QVariant())
     self.assertAnswer(one.data(), QVariant())
+    self.assertAnswer(one.data(2), QVariant())
+    self.assertAnswer(other.data(3), QVariant())
 
   def test_flags(self) -> None:
     """What 'flags' answers."""
@@ -169,3 +163,10 @@ class TestQModelIndex(CharonTest):
     #  QModelIndex::QModelIndex(const QModelIndex &other)
     made = QModelIndex(other)
     made = QModelIndex(one)
+
+  def test_multi_data(self) -> None:
+    """What 'multiData' answers."""
+    one, other = self.one, self.other
+    #  void QModelIndex::multiData(QModelRoleDataSpan roleDataSpan) const
+    one.multiData(QModelRoleDataSpan())
+    other.multiData(QModelRoleDataSpan())

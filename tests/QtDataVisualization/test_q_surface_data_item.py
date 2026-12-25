@@ -21,35 +21,35 @@ class TestQSurfaceDataItem(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QSurfaceDataItem()
+    self.one = QSurfaceDataItem(QVector3D(1.5, -2.0, 0.5))
     self.other = QSurfaceDataItem()
 
   def test_position(self) -> None:
     """What 'position' answers."""
     one, other = self.one, self.other
     #  QVector3D QSurfaceDataItem::position() const
-    self.assertAnswer(one.position(), QVector3D(0.0, 0.0, 0.0))
+    self.assertAnswer(one.position(), QVector3D(1.5, -2.0, 0.5))
     self.assertAnswer(other.position(), QVector3D(0.0, 0.0, 0.0))
 
   def test_x(self) -> None:
     """What 'x' answers."""
     one, other = self.one, self.other
     #  float QSurfaceDataItem::x() const
-    self.assertAnswer(one.x(), 0.0)
+    self.assertAnswer(one.x(), 1.5)
     self.assertAnswer(other.x(), 0.0)
 
   def test_y(self) -> None:
     """What 'y' answers."""
     one, other = self.one, self.other
     #  float QSurfaceDataItem::y() const
-    self.assertAnswer(one.y(), 0.0)
+    self.assertAnswer(one.y(), -2.0)
     self.assertAnswer(other.y(), 0.0)
 
   def test_z(self) -> None:
     """What 'z' answers."""
     one, other = self.one, self.other
     #  float QSurfaceDataItem::z() const
-    self.assertAnswer(one.z(), 0.0)
+    self.assertAnswer(one.z(), 0.5)
     self.assertAnswer(other.z(), 0.0)
 
   def test_set_position(self) -> None:
@@ -57,10 +57,6 @@ class TestQSurfaceDataItem(CharonTest):
     one, other = self.one, self.other
     #  void QSurfaceDataItem::setPosition(const QVector3D &pos)
     one.setPosition(QVector3D(1.5, -2.0, 0.5))
-    self.assertAnswer(one.position(), QVector3D(1.5, -2.0, 0.5))
-    self.assertAnswer(one.x(), 1.5)
-    self.assertAnswer(one.y(), -2.0)
-    self.assertAnswer(one.z(), 0.5)
     other.setPosition(QVector3D(0.25, 3.0, 1.0))
     self.assertAnswer(other.position(), QVector3D(0.25, 3.0, 1.0))
     self.assertAnswer(other.x(), 0.25)
@@ -72,8 +68,6 @@ class TestQSurfaceDataItem(CharonTest):
     one, other = self.one, self.other
     #  void QSurfaceDataItem::setX(float value)
     one.setX(1.5)
-    self.assertAnswer(one.position(), QVector3D(1.5, 0.0, 0.0))
-    self.assertAnswer(one.x(), 1.5)
     other.setX(0.25)
     self.assertAnswer(other.position(), QVector3D(0.25, 0.0, 0.0))
     self.assertAnswer(other.x(), 0.25)
@@ -83,7 +77,7 @@ class TestQSurfaceDataItem(CharonTest):
     one, other = self.one, self.other
     #  void QSurfaceDataItem::setY(float value)
     one.setY(1.5)
-    self.assertAnswer(one.position(), QVector3D(0.0, 1.5, 0.0))
+    self.assertAnswer(one.position(), QVector3D(1.5, 1.5, 0.5))
     self.assertAnswer(one.y(), 1.5)
     other.setY(0.25)
     self.assertAnswer(other.position(), QVector3D(0.0, 0.25, 0.0))
@@ -94,7 +88,7 @@ class TestQSurfaceDataItem(CharonTest):
     one, other = self.one, self.other
     #  void QSurfaceDataItem::setZ(float value)
     one.setZ(1.5)
-    self.assertAnswer(one.position(), QVector3D(0.0, 0.0, 1.5))
+    self.assertAnswer(one.position(), QVector3D(1.5, -2.0, 1.5))
     self.assertAnswer(one.z(), 1.5)
     other.setZ(0.25)
     self.assertAnswer(other.position(), QVector3D(0.0, 0.0, 0.25))
@@ -105,12 +99,12 @@ class TestQSurfaceDataItem(CharonTest):
     one, other = self.one, self.other
     #  QSurfaceDataItem::QSurfaceDataItem()
     made = QSurfaceDataItem()
+    self.assertAnswer(made.position(), QVector3D(0.0, 0.0, 0.0))
+    self.assertAnswer(made.x(), 0.0)
+    self.assertAnswer(made.y(), 0.0)
+    self.assertAnswer(made.z(), 0.0)
     #  QSurfaceDataItem::QSurfaceDataItem(const QVector3D &position)
     made = QSurfaceDataItem(QVector3D(1.5, -2.0, 0.5))
-    self.assertAnswer(made.position(), QVector3D(1.5, -2.0, 0.5))
-    self.assertAnswer(made.x(), 1.5)
-    self.assertAnswer(made.y(), -2.0)
-    self.assertAnswer(made.z(), 0.5)
     made = QSurfaceDataItem(QVector3D(0.25, 3.0, 1.0))
     self.assertAnswer(made.position(), QVector3D(0.25, 3.0, 1.0))
     self.assertAnswer(made.x(), 0.25)
@@ -118,6 +112,10 @@ class TestQSurfaceDataItem(CharonTest):
     self.assertAnswer(made.z(), 1.0)
     #  QSurfaceDataItem::QSurfaceDataItem(const QSurfaceDataItem &other)
     made = QSurfaceDataItem(other)
+    self.assertAnswer(made.position(), QVector3D(0.0, 0.0, 0.0))
+    self.assertAnswer(made.x(), 0.0)
+    self.assertAnswer(made.y(), 0.0)
+    self.assertAnswer(made.z(), 0.0)
     made = QSurfaceDataItem(one)
 
   def test_create_extra_data(self) -> None:

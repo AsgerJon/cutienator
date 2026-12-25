@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QObject, QPauseAnimation
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtStateMachine import QState, QStateMachine
+from cutienator.QtStateMachine import QFinalState, QState, QStateMachine
 
 from tests.charon_test import CharonTest
 
@@ -70,6 +70,13 @@ class TestQStateMachine(CharonTest):
     self.assertAnswer(one.isAnimated(), True)
     self.assertAnswer(other.isAnimated(), True)
 
+  def test_default_animations(self) -> None:
+    """What 'defaultAnimations' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractAnimation *> QStateMachine::defaultAnimations() const
+    self.assertEqual(len(one.defaultAnimations()), 0)
+    self.assertEqual(len(other.defaultAnimations()), 0)
+
   def test_global_restore_policy(self) -> None:
     """What 'globalRestorePolicy' answers."""
     one, other = self.one, self.other
@@ -127,6 +134,26 @@ class TestQStateMachine(CharonTest):
     made = QStateMachine(QState.ChildMode.ParallelStates)
     self.assertAnswer(made.childMode(), QState.ChildMode.ParallelStates)
 
+  def test_add_state(self) -> None:
+    """What 'addState' answers."""
+    one, other = self.one, self.other
+    #  void QStateMachine::addState(QAbstractState *state)
+    state = QFinalState()
+    one.addState(state)
+    self.assertEqual(len(one.children()), 1)
+    state2 = QFinalState()
+    other.addState(state2)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_state(self) -> None:
+    """What 'removeState' answers."""
+    one, other = self.one, self.other
+    #  void QStateMachine::removeState(QAbstractState *state)
+    state = QFinalState()
+    one.removeState(state)
+    state2 = QFinalState()
+    other.removeState(state2)
+
   def test_clear_error(self) -> None:
     """What 'clearError' answers."""
     one, other = self.one, self.other
@@ -140,8 +167,10 @@ class TestQStateMachine(CharonTest):
     #  void QStateMachine::addDefaultAnimation(QAbstractAnimation *animation)
     animation = QPauseAnimation(100)
     one.addDefaultAnimation(animation)
+    self.assertEqual(len(one.defaultAnimations()), 1)
     animation2 = QPauseAnimation(250)
     other.addDefaultAnimation(animation2)
+    self.assertEqual(len(other.defaultAnimations()), 1)
 
   def test_remove_default_animation(self) -> None:
     """What 'removeDefaultAnimation' answers."""

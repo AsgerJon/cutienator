@@ -7,7 +7,7 @@ TestQGeoCircle asks each function of QGeoCircle what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtPositioning import QGeoCircle, QGeoCoordinate
+from cutienator.QtPositioning import QGeoCircle, QGeoCoordinate, QGeoShape
 
 from tests.charon_test import CharonTest
 
@@ -24,10 +24,8 @@ class TestQGeoCircle(CharonTest):
     """What 'center' answers."""
     one, other = self.one, self.other
     #  QGeoCoordinate QGeoCircle::center() const
-    given = one.center()
-    self.assertIs(type(given), QGeoCoordinate)
-    given = other.center()
-    self.assertIs(type(given), QGeoCoordinate)
+    self.assertAnswer(one.center(), QGeoCoordinate())
+    self.assertAnswer(other.center(), QGeoCoordinate())
 
   def test_radius(self) -> None:
     """What 'radius' answers."""
@@ -53,6 +51,15 @@ class TestQGeoCircle(CharonTest):
     self.assertAnswer(one.toString(), 'QGeoCircle({nan, nan}, -1)')
     self.assertAnswer(other.toString(), 'QGeoCircle({nan, nan}, -1)')
 
+  def test_set_center(self) -> None:
+    """What 'setCenter' answers."""
+    one, other = self.one, self.other
+    #  void QGeoCircle::setCenter(const QGeoCoordinate &center)
+    one.setCenter(QGeoCoordinate(1.5, 0.25, 3.0))
+    self.assertAnswer(one.center(), QGeoCoordinate(1.5, 0.25, 3.0))
+    self.assertAnswer(one.toString(), 'QGeoCircle({1.5, 0.25}, -1)')
+    other.setCenter(QGeoCoordinate())
+
   def test_set_radius(self) -> None:
     """What 'setRadius' answers."""
     one, other = self.one, self.other
@@ -69,9 +76,25 @@ class TestQGeoCircle(CharonTest):
     one, other = self.one, self.other
     #  QGeoCircle::QGeoCircle()
     made = QGeoCircle()
+    #  QGeoCircle::QGeoCircle(const QGeoCoordinate &center, qreal radius)
+    made = QGeoCircle(QGeoCoordinate(1.5, 0.25, 3.0), 1.5)
+    self.assertAnswer(made.center(), QGeoCoordinate(1.5, 0.25, 3.0))
+    self.assertAnswer(made.radius(), 1.5)
+    self.assertAnswer(made.toString(), 'QGeoCircle({1.5, 0.25}, 1.5)')
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.isEmpty(), False)
+    made = QGeoCircle(QGeoCoordinate(), 0.25)
+    self.assertAnswer(made.radius(), 0.25)
+    self.assertAnswer(made.toString(), 'QGeoCircle({nan, nan}, 0.25)')
+    made = QGeoCircle(QGeoCoordinate(1.5, 0.25, 3.0))
+    self.assertAnswer(made.center(), QGeoCoordinate(1.5, 0.25, 3.0))
+    self.assertAnswer(made.toString(), 'QGeoCircle({1.5, 0.25}, -1)')
     #  QGeoCircle::QGeoCircle(const QGeoCircle &other)
     made = QGeoCircle(other)
     made = QGeoCircle(one)
+    #  QGeoCircle::QGeoCircle(const QGeoShape &other)
+    made = QGeoCircle(QGeoShape())
+    made = QGeoCircle(QGeoShape())
 
   def test_translate(self) -> None:
     """What 'translate' answers."""
@@ -80,3 +103,10 @@ class TestQGeoCircle(CharonTest):
     #      degreesLongitude)
     one.translate(1.5, 0.25)
     other.translate(0.25, 3.0)
+
+  def test_extend_circle(self) -> None:
+    """What 'extendCircle' answers."""
+    one, other = self.one, self.other
+    #  void QGeoCircle::extendCircle(const QGeoCoordinate &coordinate)
+    one.extendCircle(QGeoCoordinate(1.5, 0.25, 3.0))
+    other.extendCircle(QGeoCoordinate())

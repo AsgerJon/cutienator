@@ -8,14 +8,17 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QVariant
-from cutienator.QtQml import QQmlError, QQmlExpression
+from cutienator.QtCore import QCoreApplication, QObject, QVariant
+from cutienator.QtQml import QQmlContext, QQmlEngine, QQmlError
+from cutienator.QtQml import QQmlExpression, QQmlScriptString
 
 from tests.charon_test import CharonTest
 
 
 class TestQQmlExpression(CharonTest):
   """The functions of QQmlExpression."""
+
+  __needed_application__ = QCoreApplication
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
@@ -149,6 +152,38 @@ class TestQQmlExpression(CharonTest):
     """What a new QQmlExpression answers."""
     #  QQmlExpression::QQmlExpression()
     made = QQmlExpression()
+    #  QQmlExpression::QQmlExpression(QQmlContext *a0, QObject *a1, const
+    #      QString &a2, QObject *a3)
+    a03 = QQmlContext(QQmlEngine())
+    a13 = QObject()
+    a3 = QObject()
+    made = QQmlExpression(a03, a13, 'Hello World', a3)
+    self.assertAnswer(made.expression(), 'Hello World')
+    a04 = QQmlContext(QQmlEngine())
+    a14 = QObject()
+    a32 = QObject()
+    made = QQmlExpression(a04, a14, 'abcdefgh', a32)
+    self.assertAnswer(made.expression(), 'abcdefgh')
+    a05 = QQmlContext(QQmlEngine())
+    a15 = QObject()
+    made = QQmlExpression(a05, a15, 'Hello World')
+    self.assertAnswer(made.expression(), 'Hello World')
+    #  QQmlExpression::QQmlExpression(const QQmlScriptString &a0, QQmlContext
+    #      *a1, QObject *a2, QObject *a3)
+    a16 = QQmlContext(QQmlEngine())
+    a2 = QObject()
+    a33 = QObject()
+    made = QQmlExpression(QQmlScriptString(), a16, a2, a33)
+    a17 = QQmlContext(QQmlEngine())
+    a22 = QObject()
+    a34 = QObject()
+    made = QQmlExpression(QQmlScriptString(), a17, a22, a34)
+    made = QQmlExpression(QQmlScriptString())
+    a18 = QQmlContext(QQmlEngine())
+    made = QQmlExpression(QQmlScriptString(), a18)
+    a19 = QQmlContext(QQmlEngine())
+    a23 = QObject()
+    made = QQmlExpression(QQmlScriptString(), a19, a23)
 
   def test_clear_error(self) -> None:
     """What 'clearError' answers."""

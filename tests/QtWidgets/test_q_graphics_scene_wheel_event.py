@@ -21,7 +21,7 @@ class TestQGraphicsSceneWheelEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QGraphicsSceneWheelEvent()
+    self.one = QGraphicsSceneWheelEvent(QEvent.Type.Timer)
     self.other = QGraphicsSceneWheelEvent()
 
   def test_pos(self) -> None:
@@ -123,18 +123,23 @@ class TestQGraphicsSceneWheelEvent(CharonTest):
 
   def test_set_buttons(self) -> None:
     """What 'setButtons' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QGraphicsSceneWheelEvent::setButtons(Qt::MouseButtons buttons)
     one.setButtons(Qt.MouseButtons.LeftButton)
     self.assertAnswer(one.buttons(), Qt.MouseButtons.LeftButton)
+    other.setButtons(Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(other.buttons(), Qt.MouseButtons.MouseButtonMask)
 
   def test_set_modifiers(self) -> None:
     """What 'setModifiers' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QGraphicsSceneWheelEvent::setModifiers(Qt::KeyboardModifiers
     #      modifiers)
     one.setModifiers(Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(one.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    other.setModifiers(Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        other.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
 
   def test_set_delta(self) -> None:
     """What 'setDelta' answers."""
@@ -184,7 +189,7 @@ class TestQGraphicsSceneWheelEvent(CharonTest):
     """What a new QGraphicsSceneWheelEvent answers."""
     #  QGraphicsSceneWheelEvent::QGraphicsSceneWheelEvent(Type type)
     made = QGraphicsSceneWheelEvent(QEvent.Type.Timer)
-    self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneWheelEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QGraphicsSceneWheelEvent()
+    self.assertAnswer(made.type(), QEvent.Type.NULL)

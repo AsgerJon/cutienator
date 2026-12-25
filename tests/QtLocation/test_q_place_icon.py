@@ -53,6 +53,45 @@ class TestQPlaceIcon(CharonTest):
     self.assertAnswer(one.isEmpty(), True)
     self.assertAnswer(other.isEmpty(), True)
 
+  def test_set_parameters(self) -> None:
+    """What 'setParameters' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceIcon::setParameters(const QVariantMap &parameters)
+    one.setParameters(
+        QMap[str, QVariant](
+            {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')}))
+    self.assertAnswer(
+        one.parameters(),
+        QMap[str, QVariant](
+            {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')}))
+    self.assertAnswer(one.isEmpty(), False)
+    other.setParameters(
+        QMap[str, QVariant](
+            {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)}))
+    self.assertAnswer(
+        other.parameters(),
+        QMap[str, QVariant](
+            {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)}))
+    self.assertAnswer(other.isEmpty(), False)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QPlaceIcon &lhs, const QPlaceIcon &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QPlaceIcon(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QPlaceIcon &lhs, const QPlaceIcon &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QPlaceIcon(), False)
+
   def test_made(self) -> None:
     """What a new QPlaceIcon answers."""
     one, other = self.one, self.other

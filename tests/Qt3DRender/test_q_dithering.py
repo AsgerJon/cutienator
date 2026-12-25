@@ -7,6 +7,7 @@ TestQDithering asks each function of QDithering what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QDithering
 from cutienator.QtGui import QGuiApplication
 
@@ -40,3 +41,12 @@ class TestQDithering(CharonTest):
     #  const QMetaObject *Qt3DRender::QDithering::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QDithering answers."""
+    #  Qt3DRender::QDithering::QDithering(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QDithering(parent)
+    parent2 = QNode()
+    made = QDithering(parent2)
+    made = QDithering()

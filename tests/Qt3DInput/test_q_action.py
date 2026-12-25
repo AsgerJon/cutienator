@@ -7,6 +7,7 @@ TestQAction asks each function of QAction what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DInput import QAction
 from cutienator.QtGui import QGuiApplication
 
@@ -45,6 +46,22 @@ class TestQAction(CharonTest):
     #  bool Qt3DInput::QAction::isActive() const
     self.assertAnswer(one.isActive(), False)
     self.assertAnswer(other.isActive(), False)
+
+  def test_inputs(self) -> None:
+    """What 'inputs' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractActionInput *> Qt3DInput::QAction::inputs() const
+    self.assertEqual(len(one.inputs()), 0)
+    self.assertEqual(len(other.inputs()), 0)
+
+  def test_made(self) -> None:
+    """What a new QAction answers."""
+    #  Qt3DInput::QAction::QAction(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAction(parent)
+    parent2 = QNode()
+    made = QAction(parent2)
+    made = QAction()
 
   def test_active_changed(self) -> None:
     """What 'activeChanged' answers."""

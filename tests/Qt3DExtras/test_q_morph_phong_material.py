@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QMorphPhongMaterial
 from cutienator.QtGui import QColor, QGuiApplication
 
@@ -132,6 +133,16 @@ class TestQMorphPhongMaterial(CharonTest):
     self.assertAnswer(one.interpolator(), 1.5)
     other.setInterpolator(0.25)
     self.assertAnswer(other.interpolator(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QMorphPhongMaterial answers."""
+    #  Qt3DExtras::QMorphPhongMaterial::QMorphPhongMaterial(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QMorphPhongMaterial(parent)
+    parent2 = QNode()
+    made = QMorphPhongMaterial(parent2)
+    made = QMorphPhongMaterial()
 
   def test_ambient_changed(self) -> None:
     """What 'ambientChanged' answers."""

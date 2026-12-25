@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QSeamlessCubemap
 from cutienator.QtGui import QGuiApplication
 
@@ -42,3 +43,13 @@ class TestQSeamlessCubemap(CharonTest):
     #  const QMetaObject *Qt3DRender::QSeamlessCubemap::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QSeamlessCubemap answers."""
+    #  Qt3DRender::QSeamlessCubemap::QSeamlessCubemap(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QSeamlessCubemap(parent)
+    parent2 = QNode()
+    made = QSeamlessCubemap(parent2)
+    made = QSeamlessCubemap()

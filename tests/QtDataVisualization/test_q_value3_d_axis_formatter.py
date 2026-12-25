@@ -66,6 +66,14 @@ class TestQValue3DAxisFormatter(CharonTest):
     self.assertIs(type(one.createNewInstance()), QValue3DAxisFormatter)
     self.assertIs(type(other.createNewInstance()), QValue3DAxisFormatter)
 
+  def test_string_for_value(self) -> None:
+    """What 'stringForValue' answers."""
+    one, other = self.one, self.other
+    #  QString QValue3DAxisFormatter::stringForValue(qreal value, const
+    #      QString &format) const
+    self.assertAnswer(one.stringForValue(1.5, 'Hello World'), 'Hello World')
+    self.assertAnswer(other.stringForValue(0.25, 'abcdefgh'), 'abcdefgh')
+
   def test_position_at(self) -> None:
     """What 'positionAt' answers."""
     one, other = self.one, self.other

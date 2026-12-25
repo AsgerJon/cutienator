@@ -67,6 +67,26 @@ class TestQPlaceAttribute(CharonTest):
     self.assertAnswer(other.text(), 'abcdefgh')
     self.assertAnswer(other.isEmpty(), False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QPlaceAttribute &lhs, const QPlaceAttribute
+    #      &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QPlaceAttribute(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QPlaceAttribute &lhs, const QPlaceAttribute
+    #      &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QPlaceAttribute(), False)
+
   def test_made(self) -> None:
     """What a new QPlaceAttribute answers."""
     one, other = self.one, self.other

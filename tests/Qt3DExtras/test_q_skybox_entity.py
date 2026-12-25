@@ -7,6 +7,7 @@ TestQSkyboxEntity asks each function of QSkyboxEntity what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QSkyboxEntity
 from cutienator.QtGui import QGuiApplication
 
@@ -88,6 +89,15 @@ class TestQSkyboxEntity(CharonTest):
     one.setGammaCorrectEnabled(True)
     self.assertAnswer(one.isGammaCorrectEnabled(), True)
     other.setGammaCorrectEnabled(False)
+
+  def test_made(self) -> None:
+    """What a new QSkyboxEntity answers."""
+    #  Qt3DExtras::QSkyboxEntity::QSkyboxEntity(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QSkyboxEntity(parent)
+    parent2 = QNode()
+    made = QSkyboxEntity(parent2)
+    made = QSkyboxEntity()
 
   def test_base_name_changed(self) -> None:
     """What 'baseNameChanged' answers."""

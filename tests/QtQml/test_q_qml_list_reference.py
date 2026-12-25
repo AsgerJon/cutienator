@@ -8,8 +8,8 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject, QVariant
-from cutienator.QtQml import QQmlListReference
+from cutienator.QtCore import QCoreApplication, QObject, QVariant
+from cutienator.QtQml import QQmlEngine, QQmlListReference
 
 from tests.charon_test import CharonTest
 
@@ -17,9 +17,11 @@ from tests.charon_test import CharonTest
 class TestQQmlListReference(CharonTest):
   """The functions of QQmlListReference."""
 
+  __needed_application__ = QCoreApplication
+
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QQmlListReference()
+    self.one = QQmlListReference(QObject(), 'Hello World', QQmlEngine())
     self.other = QQmlListReference()
 
   def test_is_valid(self) -> None:
@@ -160,19 +162,45 @@ class TestQQmlListReference(CharonTest):
     self.assertAnswer(one.removeLast(), False)
     self.assertAnswer(other.removeLast(), False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QQmlListReference::operator==(const QQmlListReference &other)
+    #      const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QQmlListReference(QObject(), 'Hello World', QQmlEngine()),
+        True)
+
   def test_made(self) -> None:
     """What a new QQmlListReference answers."""
     one, other = self.one, self.other
     #  QQmlListReference::QQmlListReference()
     made = QQmlListReference()
+    #  QQmlListReference::QQmlListReference(const QVariant &variant,
+    #      QQmlEngine *engine)
+    engine5 = QQmlEngine()
+    made = QQmlListReference(QVariant(5), engine5)
+    engine6 = QQmlEngine()
+    made = QQmlListReference(QVariant('12'), engine6)
+    #  QQmlListReference::QQmlListReference(QObject *o, const char *property,
+    #      QQmlEngine *engine)
+    o5 = QObject()
+    engine7 = QQmlEngine()
+    made = QQmlListReference(o5, 'Hello World', engine7)
+    o6 = QObject()
+    engine8 = QQmlEngine()
+    made = QQmlListReference(o6, 'abcdefgh', engine8)
     #  QQmlListReference::QQmlListReference(const QVariant &variant)
     made = QQmlListReference(QVariant(5))
     made = QQmlListReference(QVariant('12'))
     #  QQmlListReference::QQmlListReference(QObject *o, const char *property)
-    o5 = QObject()
-    made = QQmlListReference(o5, 'Hello World')
-    o6 = QObject()
-    made = QQmlListReference(o6, 'abcdefgh')
+    o7 = QObject()
+    made = QQmlListReference(o7, 'Hello World')
+    o8 = QObject()
+    made = QQmlListReference(o8, 'abcdefgh')
     #  QQmlListReference::QQmlListReference(const QQmlListReference &a0)
     made = QQmlListReference(other)
     made = QQmlListReference(one)

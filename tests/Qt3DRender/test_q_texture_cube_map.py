@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QTextureCubeMap
 from cutienator.QtGui import QGuiApplication
 
@@ -42,3 +43,12 @@ class TestQTextureCubeMap(CharonTest):
     #  const QMetaObject *Qt3DRender::QTextureCubeMap::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QTextureCubeMap answers."""
+    #  Qt3DRender::QTextureCubeMap::QTextureCubeMap(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QTextureCubeMap(parent)
+    parent2 = QNode()
+    made = QTextureCubeMap(parent2)
+    made = QTextureCubeMap()

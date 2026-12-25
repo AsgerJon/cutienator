@@ -7,7 +7,7 @@ TestQWebChannel asks each function of QWebChannel what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
+from cutienator.QtCore import QCoreApplication, QObject
 from cutienator.QtWebChannel import QWebChannel
 
 from tests.charon_test import CharonTest
@@ -15,6 +15,8 @@ from tests.charon_test import CharonTest
 
 class TestQWebChannel(CharonTest):
   """The functions of QWebChannel."""
+
+  __needed_application__ = QCoreApplication
 
   def setUp(self) -> None:
     """The objects the calls are made on."""

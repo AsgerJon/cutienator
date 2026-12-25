@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DInput import QInputSettings
 from cutienator.QtCore import QObject
 from cutienator.QtGui import QGuiApplication
@@ -59,6 +60,15 @@ class TestQInputSettings(CharonTest):
     one.setEventSource(eventSource)
     eventSource2 = QObject()
     other.setEventSource(eventSource2)
+
+  def test_made(self) -> None:
+    """What a new QInputSettings answers."""
+    #  Qt3DInput::QInputSettings::QInputSettings(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QInputSettings(parent)
+    parent2 = QNode()
+    made = QInputSettings(parent2)
+    made = QInputSettings()
 
   def test_event_source_changed(self) -> None:
     """What 'eventSourceChanged' answers."""

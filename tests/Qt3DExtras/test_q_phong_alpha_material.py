@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QPhongAlphaMaterial
 from cutienator.QtGui import QColor, QGuiApplication
 
@@ -137,6 +138,16 @@ class TestQPhongAlphaMaterial(CharonTest):
     self.assertAnswer(
         other.diffuse(), QColor.fromRgba64(45875, 45875, 45875, 16384))
     self.assertAnswer(other.alpha(), 0.2500038146972656)
+
+  def test_made(self) -> None:
+    """What a new QPhongAlphaMaterial answers."""
+    #  Qt3DExtras::QPhongAlphaMaterial::QPhongAlphaMaterial(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QPhongAlphaMaterial(parent)
+    parent2 = QNode()
+    made = QPhongAlphaMaterial(parent2)
+    made = QPhongAlphaMaterial()
 
   def test_ambient_changed(self) -> None:
     """What 'ambientChanged' answers."""

@@ -7,6 +7,7 @@ TestQInputChord asks each function of QInputChord what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DInput import QInputChord
 from cutienator.QtGui import QGuiApplication
 
@@ -48,6 +49,13 @@ class TestQInputChord(CharonTest):
     self.assertAnswer(one.timeout(), 0)
     self.assertAnswer(other.timeout(), 0)
 
+  def test_chords(self) -> None:
+    """What 'chords' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractActionInput *> Qt3DInput::QInputChord::chords() const
+    self.assertEqual(len(one.chords()), 0)
+    self.assertEqual(len(other.chords()), 0)
+
   def test_set_timeout(self) -> None:
     """What 'setTimeout' answers."""
     one, other = self.one, self.other
@@ -56,6 +64,15 @@ class TestQInputChord(CharonTest):
     self.assertAnswer(one.timeout(), 2)
     other.setTimeout(3)
     self.assertAnswer(other.timeout(), 3)
+
+  def test_made(self) -> None:
+    """What a new QInputChord answers."""
+    #  Qt3DInput::QInputChord::QInputChord(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QInputChord(parent)
+    parent2 = QNode()
+    made = QInputChord(parent2)
+    made = QInputChord()
 
   def test_timeout_changed(self) -> None:
     """What 'timeoutChanged' answers."""

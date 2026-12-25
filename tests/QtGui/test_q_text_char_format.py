@@ -32,15 +32,6 @@ class TestQTextCharFormat(CharonTest):
     self.assertAnswer(one.isValid(), True)
     self.assertAnswer(other.isValid(), True)
 
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QTextCharFormat::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
-
   def test_font_families(self) -> None:
     """What 'fontFamilies' answers."""
     one, other = self.one, self.other
@@ -295,6 +286,7 @@ class TestQTextCharFormat(CharonTest):
     one.setFont(
         QFont('Hello World', 12),
         QTextCharFormat.FontPropertiesInheritanceBehavior.FontPropertiesAll)
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     self.assertAnswer(
         one.fontFamilies(), QVariant(QStringList(['Hello World'])))
     self.assertAnswer(one.fontStyleName(), QVariant(''))
@@ -308,6 +300,7 @@ class TestQTextCharFormat(CharonTest):
     other.setFont(
         QFont('abcdefgh', 9, 75),
         QTextCharFormat.FontPropertiesInheritanceBehavior.FontPropertiesAll)
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
     self.assertAnswer(
         other.fontFamilies(), QVariant(QStringList(['abcdefgh'])))
     self.assertAnswer(other.fontStyleName(), QVariant(''))
@@ -326,6 +319,7 @@ class TestQTextCharFormat(CharonTest):
     one, other = self.one, self.other
     #  void QTextCharFormat::setFontFamily(const QString &family)
     one.setFontFamily('Hello World')
+    self.assertAnswer(one.font(), QFont('Hello World', 9, 400, False))
     self.assertAnswer(
         one.fontFamilies(), QVariant(QStringList(['Hello World'])))
     self.assertAnswer(one.isEmpty(), False)
@@ -334,6 +328,7 @@ class TestQTextCharFormat(CharonTest):
         QMap[int, QVariant]({8167: QVariant(QStringList(['Hello World']))}))
     self.assertAnswer(one.propertyCount(), 1)
     other.setFontFamily('abcdefgh')
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 400, False))
     self.assertAnswer(
         other.fontFamilies(), QVariant(QStringList(['abcdefgh'])))
     self.assertAnswer(other.isEmpty(), False)

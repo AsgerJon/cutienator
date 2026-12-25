@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QCommandLineOption, QCommandLineParser
+from cutienator.QtCore import QCommandLineOption, QCommandLineParser, QList
 from cutienator.QtCore import QStringList
 
 from tests.charon_test import CharonTest
@@ -175,16 +175,74 @@ class TestQCommandLineParser(CharonTest):
         one.addOption(QCommandLineOption('a', 'one of them')), False)
     self.assertAnswer(other.addOption(QCommandLineOption('b')), False)
 
+  def test_add_options(self) -> None:
+    """What 'addOptions' answers."""
+    one, other = self.one, self.other
+    #  bool QCommandLineParser::addOptions(const QList<QCommandLineOption>
+    #      &options)
+    self.assertAnswer(
+        one.addOptions(
+            QList[QCommandLineOption](
+                [
+                    QCommandLineOption('a', 'one of them'),
+                    QCommandLineOption('b'),
+                    QCommandLineOption('a', 'one of them')])),
+        False)
+    self.assertAnswer(
+        one.helpText(),
+        'Usage: <executable_name> [options]\n\nOptions:\n  -a  one of them'
+        '\n  -b\n')
+    self.assertAnswer(
+        other.addOptions(
+            QList[QCommandLineOption](
+                [
+                    QCommandLineOption('b'),
+                    QCommandLineOption('a', 'one of them'),
+                    QCommandLineOption('b')])),
+        False)
+    self.assertAnswer(
+        other.helpText(),
+        'Usage: <executable_name> [options]\n\nOptions:\n  -b\n  -a  one of'
+        ' them\n')
+    self.assertAnswer(
+        one.addOptions(
+            QList[QCommandLineOption](
+                [
+                    QCommandLineOption('a', 'one of them'),
+                    QCommandLineOption('b'),
+                    QCommandLineOption('a', 'one of them')])),
+        False)
+    self.assertAnswer(
+        other.addOptions(
+            QList[QCommandLineOption](
+                [
+                    QCommandLineOption('b'),
+                    QCommandLineOption('a', 'one of them'),
+                    QCommandLineOption('b')])),
+        False)
+
   def test_add_version_option(self) -> None:
     """What 'addVersionOption' answers."""
     one, other = self.one, self.other
     #  QCommandLineOption QCommandLineParser::addVersionOption()
-    one.addVersionOption()
+    given = one.addVersionOption()
+    self.assertIs(type(given), QCommandLineOption)
+    self.assertAnswer(given.names(), QStringList(['v', 'version']))
+    self.assertAnswer(given.valueName(), '')
+    self.assertAnswer(given.description(), 'Displays version information.')
+    self.assertAnswer(given.defaultValues(), QStringList([]))
+    self.assertAnswer(given.flags(), QCommandLineOption.Flags(0))
     self.assertAnswer(
         one.helpText(),
         'Usage: <executable_name> [options]\n\nOptions:\n  -v, --version  D'
         'isplays version information.\n')
-    other.addVersionOption()
+    given = other.addVersionOption()
+    self.assertIs(type(given), QCommandLineOption)
+    self.assertAnswer(given.names(), QStringList(['v', 'version']))
+    self.assertAnswer(given.valueName(), '')
+    self.assertAnswer(given.description(), 'Displays version information.')
+    self.assertAnswer(given.defaultValues(), QStringList([]))
+    self.assertAnswer(given.flags(), QCommandLineOption.Flags(0))
     self.assertAnswer(
         other.helpText(),
         'Usage: <executable_name> [options]\n\nOptions:\n  -v, --version  D'
@@ -194,13 +252,27 @@ class TestQCommandLineParser(CharonTest):
     """What 'addHelpOption' answers."""
     one, other = self.one, self.other
     #  QCommandLineOption QCommandLineParser::addHelpOption()
-    one.addHelpOption()
+    given = one.addHelpOption()
+    self.assertIs(type(given), QCommandLineOption)
+    self.assertAnswer(given.names(), QStringList(['h', 'help']))
+    self.assertAnswer(given.valueName(), '')
+    self.assertAnswer(
+        given.description(), 'Displays help on commandline options.')
+    self.assertAnswer(given.defaultValues(), QStringList([]))
+    self.assertAnswer(given.flags(), QCommandLineOption.Flags(0))
     self.assertAnswer(
         one.helpText(),
         'Usage: <executable_name> [options]\n\nOptions:\n  -h, --help  Disp'
         'lays help on commandline options.\n  --help-all  Displays help, in'
         'cluding generic Qt options.\n')
-    other.addHelpOption()
+    given = other.addHelpOption()
+    self.assertIs(type(given), QCommandLineOption)
+    self.assertAnswer(given.names(), QStringList(['h', 'help']))
+    self.assertAnswer(given.valueName(), '')
+    self.assertAnswer(
+        given.description(), 'Displays help on commandline options.')
+    self.assertAnswer(given.defaultValues(), QStringList([]))
+    self.assertAnswer(given.flags(), QCommandLineOption.Flags(0))
     self.assertAnswer(
         other.helpText(),
         'Usage: <executable_name> [options]\n\nOptions:\n  -h, --help  Disp'

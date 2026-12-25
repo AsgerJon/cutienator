@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QTextureRectangle
 from cutienator.QtGui import QGuiApplication
 
@@ -42,3 +43,13 @@ class TestQTextureRectangle(CharonTest):
     #  const QMetaObject *Qt3DRender::QTextureRectangle::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QTextureRectangle answers."""
+    #  Qt3DRender::QTextureRectangle::QTextureRectangle(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QTextureRectangle(parent)
+    parent2 = QNode()
+    made = QTextureRectangle(parent2)
+    made = QTextureRectangle()

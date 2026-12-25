@@ -11,7 +11,7 @@ from __future__ import annotations
 from cutienator.QtCore import QEvent, QRect, QSize, Qt
 from cutienator.QtGui import QKeySequence, QRegion
 from cutienator.QtWidgets import QApplication, QDialogButtonBox, QPushButton
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QSizePolicy, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -76,6 +76,13 @@ class TestQDialogButtonBox(CharonTest):
     self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
     self.assertAnswer(other.orientation(), Qt.Orientation.Horizontal)
 
+  def test_buttons(self) -> None:
+    """What 'buttons' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractButton *> QDialogButtonBox::buttons() const
+    self.assertEqual(len(one.buttons()), 0)
+    self.assertEqual(len(other.buttons()), 0)
+
   def test_button_role(self) -> None:
     """What 'buttonRole' answers."""
     one, other = self.one, self.other
@@ -131,23 +138,33 @@ class TestQDialogButtonBox(CharonTest):
     one.setOrientation(Qt.Orientation.Horizontal)
     other.setOrientation(Qt.Orientation.Vertical)
     self.assertAnswer(other.orientation(), Qt.Orientation.Vertical)
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(7),
+            QSizePolicy.ControlType(2)))
 
   def test_set_standard_buttons(self) -> None:
     """What 'setStandardButtons' answers."""
     one, other = self.one, self.other
     #  void QDialogButtonBox::setStandardButtons(StandardButtons buttons)
     one.setStandardButtons(QDialogButtonBox.StandardButtons.Ok)
+    self.assertEqual(len(one.buttons()), 1)
     self.assertAnswer(
         one.standardButtons(), QDialogButtonBox.StandardButtons.Ok)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(one.children()), 2)
     other.setStandardButtons(
         QDialogButtonBox.StandardButtons.RestoreDefaults)
+    self.assertEqual(len(other.buttons()), 1)
     self.assertAnswer(
         other.standardButtons(),
         QDialogButtonBox.StandardButtons.RestoreDefaults)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_center_buttons(self) -> None:
     """What 'setCenterButtons' answers."""
@@ -225,6 +242,12 @@ class TestQDialogButtonBox(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(7),
+            QSizePolicy.ControlType(2)))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
@@ -233,6 +256,7 @@ class TestQDialogButtonBox(CharonTest):
     #      *parent)
     parent5 = QWidget()
     made = QDialogButtonBox(QDialogButtonBox.StandardButtons.Ok, parent5)
+    self.assertEqual(len(made.buttons()), 1)
     self.assertAnswer(
         made.standardButtons(), QDialogButtonBox.StandardButtons.Ok)
     self.assertAnswer(made.isTopLevel(), False)
@@ -251,9 +275,11 @@ class TestQDialogButtonBox(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    self.assertEqual(len(made.children()), 2)
     parent6 = QWidget()
     made = QDialogButtonBox(
         QDialogButtonBox.StandardButtons.RestoreDefaults, parent6)
+    self.assertEqual(len(made.buttons()), 1)
     self.assertAnswer(
         made.standardButtons(),
         QDialogButtonBox.StandardButtons.RestoreDefaults)
@@ -273,11 +299,14 @@ class TestQDialogButtonBox(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    self.assertEqual(len(made.children()), 2)
     made = QDialogButtonBox(QDialogButtonBox.StandardButtons.Ok)
+    self.assertEqual(len(made.buttons()), 1)
     self.assertAnswer(
         made.standardButtons(), QDialogButtonBox.StandardButtons.Ok)
     self.assertAnswer(made.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(made.children()), 2)
     #  QDialogButtonBox::QDialogButtonBox(StandardButtons buttons,
     #      Qt::Orientation orientation, QWidget *parent)
     parent7 = QWidget()
@@ -285,6 +314,7 @@ class TestQDialogButtonBox(CharonTest):
         QDialogButtonBox.StandardButtons.Ok,
         Qt.Orientation.Horizontal,
         parent7)
+    self.assertEqual(len(made.buttons()), 1)
     self.assertAnswer(
         made.standardButtons(), QDialogButtonBox.StandardButtons.Ok)
     self.assertAnswer(made.isTopLevel(), False)
@@ -303,12 +333,14 @@ class TestQDialogButtonBox(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    self.assertEqual(len(made.children()), 2)
     parent8 = QWidget()
     made = QDialogButtonBox(
         QDialogButtonBox.StandardButtons.RestoreDefaults,
         Qt.Orientation.Vertical,
         parent8)
     self.assertAnswer(made.orientation(), Qt.Orientation.Vertical)
+    self.assertEqual(len(made.buttons()), 1)
     self.assertAnswer(
         made.standardButtons(),
         QDialogButtonBox.StandardButtons.RestoreDefaults)
@@ -325,15 +357,24 @@ class TestQDialogButtonBox(CharonTest):
     self.assertAnswer(made.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
     self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(7),
+            QSizePolicy.ControlType(2)))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    self.assertEqual(len(made.children()), 2)
     made = QDialogButtonBox(
         QDialogButtonBox.StandardButtons.Ok, Qt.Orientation.Horizontal)
+    self.assertEqual(len(made.buttons()), 1)
     self.assertAnswer(
         made.standardButtons(), QDialogButtonBox.StandardButtons.Ok)
     self.assertAnswer(made.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(made.children()), 2)
 
   def test_add_button(self) -> None:
     """What 'addButton' answers."""
@@ -344,8 +385,10 @@ class TestQDialogButtonBox(CharonTest):
     one.addButton(button, QDialogButtonBox.ButtonRole.InvalidRole)
     button2 = QPushButton('a')
     other.addButton(button2, QDialogButtonBox.ButtonRole.ApplyRole)
+    self.assertEqual(len(other.buttons()), 1)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
     #  QPushButton *QDialogButtonBox::addButton(const QString &text,
     #      ButtonRole role)
     self.assertIsNone(
@@ -356,21 +399,27 @@ class TestQDialogButtonBox(CharonTest):
             other.addButton(
                 'abcdefgh', QDialogButtonBox.ButtonRole.ApplyRole)),
         QPushButton)
+    self.assertEqual(len(other.buttons()), 2)
+    self.assertEqual(len(other.children()), 3)
     #  QPushButton *QDialogButtonBox::addButton(StandardButton button)
     self.assertIs(
         type(one.addButton(QDialogButtonBox.StandardButton.Ok)), QPushButton)
+    self.assertEqual(len(one.buttons()), 1)
     self.assertAnswer(
         one.standardButtons(), QDialogButtonBox.StandardButtons.Ok)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(
         type(
             other.addButton(
                 QDialogButtonBox.StandardButton.RestoreDefaults)),
         QPushButton)
+    self.assertEqual(len(other.buttons()), 3)
     self.assertAnswer(
         other.standardButtons(),
         QDialogButtonBox.StandardButtons.RestoreDefaults)
+    self.assertEqual(len(other.children()), 4)
 
   def test_remove_button(self) -> None:
     """What 'removeButton' answers."""

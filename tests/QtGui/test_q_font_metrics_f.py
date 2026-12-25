@@ -8,7 +8,8 @@ TestQFontMetricsF asks each function of QFontMetricsF what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QChar, Qt
-from cutienator.QtGui import QFont, QFontMetricsF, QGuiApplication, QPicture
+from cutienator.QtGui import QFont, QFontMetrics, QFontMetricsF
+from cutienator.QtGui import QGuiApplication, QPicture
 
 from tests.charon_test import CharonTest
 
@@ -72,6 +73,25 @@ class TestQFontMetricsF(CharonTest):
     self.assertAnswer(one.fontDpi(), 96.0)
     self.assertAnswer(other.fontDpi(), 96.0)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QFontMetricsF::operator==(const QFontMetricsF &other) const
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QFontMetricsF(QFont('Hello World', 12)), False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QFontMetricsF::operator!=(const QFontMetricsF &other) const
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QFontMetricsF(QFont('Hello World', 12)), True)
+
   def test_made(self) -> None:
     """What a new QFontMetricsF answers."""
     one, other = self.one, self.other
@@ -85,6 +105,10 @@ class TestQFontMetricsF(CharonTest):
     made = QFontMetricsF(QFont('Hello World', 12), pd3)
     pd4 = QPicture()
     made = QFontMetricsF(QFont('abcdefgh', 9, 75), pd4)
+    self.assertAnswer(made.height(), 12.0)
+    #  QFontMetricsF::QFontMetricsF(const QFontMetrics &a0)
+    made = QFontMetricsF(QFontMetrics(QFont('Hello World', 12)))
+    made = QFontMetricsF(QFontMetrics(QFont('abcdefgh', 9, 75)))
     self.assertAnswer(made.height(), 12.0)
     #  QFontMetricsF::QFontMetricsF(const QFontMetricsF &a0)
     made = QFontMetricsF(other)

@@ -22,7 +22,10 @@ class TestQContextMenuEvent(CharonTest):
   def setUp(self) -> None:
     """The objects the calls are made on."""
     self.one = QContextMenuEvent(
-        QContextMenuEvent.Reason.Keyboard, QPoint(3, -4))
+        QContextMenuEvent.Reason.Keyboard,
+        QPoint(3, -4),
+        QPoint(-7, 5),
+        Qt.KeyboardModifiers.ShiftModifier)
     self.other = QContextMenuEvent(
         QContextMenuEvent.Reason.Other, QPoint(-7, 5))
 
@@ -70,22 +73,32 @@ class TestQContextMenuEvent(CharonTest):
         QPoint(3, -4),
         QPoint(-7, 5),
         Qt.KeyboardModifiers.ShiftModifier)
-    self.assertAnswer(made.globalX(), -7)
-    self.assertAnswer(made.globalY(), 5)
-    self.assertAnswer(made.globalPos(), QPoint(-7, 5))
-    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Mouse)
-    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    made = QContextMenuEvent(
+        QContextMenuEvent.Reason.Other,
+        QPoint(-7, 5),
+        QPoint(12, 9),
+        Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.x(), -7)
+    self.assertAnswer(made.y(), 5)
+    self.assertAnswer(made.globalX(), 12)
+    self.assertAnswer(made.globalY(), 9)
+    self.assertAnswer(made.pos(), QPoint(-7, 5))
+    self.assertAnswer(made.globalPos(), QPoint(12, 9))
+    self.assertAnswer(made.reason(), QContextMenuEvent.Reason.Other)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
     made = QContextMenuEvent(
         QContextMenuEvent.Reason.Keyboard, QPoint(3, -4), QPoint(-7, 5))
-    self.assertAnswer(made.globalX(), -7)
-    self.assertAnswer(made.globalY(), 5)
-    self.assertAnswer(made.globalPos(), QPoint(-7, 5))
-    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Mouse)
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.NoModifier)
     #  QContextMenuEvent::QContextMenuEvent(Reason reason, const QPoint &pos)
     made = QContextMenuEvent(
         QContextMenuEvent.Reason.Keyboard, QPoint(3, -4))
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Keyboard)
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.NoModifier)
     made = QContextMenuEvent(QContextMenuEvent.Reason.Other, QPoint(-7, 5))
     self.assertAnswer(made.x(), -7)
     self.assertAnswer(made.y(), 5)
     self.assertAnswer(made.pos(), QPoint(-7, 5))
     self.assertAnswer(made.reason(), QContextMenuEvent.Reason.Other)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Keyboard)
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.NoModifier)

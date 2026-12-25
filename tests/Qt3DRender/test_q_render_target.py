@@ -7,7 +7,8 @@ TestQRenderTarget asks each function of QRenderTarget what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DRender import QRenderTarget
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DRender import QRenderTarget, QRenderTargetOutput
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -41,3 +42,45 @@ class TestQRenderTarget(CharonTest):
     #  const QMetaObject *Qt3DRender::QRenderTarget::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_outputs(self) -> None:
+    """What 'outputs' answers."""
+    one, other = self.one, self.other
+    #  QList<QRenderTargetOutput *> Qt3DRender::QRenderTarget::outputs()
+    #      const
+    self.assertEqual(len(one.outputs()), 0)
+    self.assertEqual(len(other.outputs()), 0)
+
+  def test_made(self) -> None:
+    """What a new QRenderTarget answers."""
+    #  Qt3DRender::QRenderTarget::QRenderTarget(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QRenderTarget(parent)
+    parent2 = QNode()
+    made = QRenderTarget(parent2)
+    made = QRenderTarget()
+
+  def test_add_output(self) -> None:
+    """What 'addOutput' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QRenderTarget::addOutput(QRenderTargetOutput *output)
+    output = QRenderTargetOutput()
+    one.addOutput(output)
+    self.assertEqual(len(one.outputs()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    output2 = QRenderTargetOutput()
+    other.addOutput(output2)
+    self.assertEqual(len(other.outputs()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_output(self) -> None:
+    """What 'removeOutput' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QRenderTarget::removeOutput(QRenderTargetOutput
+    #      *output)
+    output = QRenderTargetOutput()
+    one.removeOutput(output)
+    output2 = QRenderTargetOutput()
+    other.removeOutput(output2)

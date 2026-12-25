@@ -107,6 +107,7 @@ To build:
 |------|-----------|--------------------------------------------------|------:|-------|
 | P301 | gap       | QML can make no object of a class of a program built on one of these classes of Qt; it can of 83 others | 849 of 932 classes | RitualGenerator's CuteClassExpert, then Summon: his word |
 | P172 | gap       | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run |
+| P325 | gap       | Operators C++ has through a number or a class template, and Python has not: 'QAtomicInt(3) == QAtomicInt(3)' is False | 3 classes, 8 iterators, 2 sums | by hand; an int does the same as a QAtomicInt |
 | P79  | gap       | The abstract methods of QWindowsMimeConverter with no call to Qt | 4 functions | Windows |
 | -    | open ends | Small ones the entries name: P254 (a property told by a signal of a class above it), P253 (QML's animations of an object Qt made), P278 (memory of a call that is refused), P280 (a part two scenes of Qt 3D have; hidden parts that 'children()' shows), P282 (a graph of QtDataVisualization in QML with no OpenGL), P287, P290 and P291 (shapes and pictures Python never meets), P299 (an axis Python never changes), P306 (some lists of QML; '@Slot(result=...)'; None for the pointers of slots called by name) | 12 | by hand, where there is a way |
 
@@ -1326,6 +1327,67 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P327. Found by a test of web sockets, and mended 2026-12-25, by hand:
+  'QWebSocket.error()' and 'QAudioDecoder.error()' could not be called: Qt has
+  a signal of the same name beside the function, and the signal stood there
+  alone. Such a signal is called too now, as in PySide6 ('CalledSignal'); the
+  class files name them in '__called_signals__'. No other class of Qt has a
+  function that gives something under the name of a signal.
+- P326. Found by Charon's tests with freed memory overwritten, and mended
+  2026-12-25, by hand: 'QQmlSA.LoggerWarningId(name)' is a view of the text and
+  read it after Python had let go of it, so that 200 of them all told one wrong
+  name. It is made of a view that Python keeps, with the text. It is the only
+  class of a public header of Qt, beside QLatin1StringMatcher, that holds such
+  a view.
+- P325. OPEN, small. C++ was asked on 2026-12-25 which operators it has for two
+  objects of each of 2,067 classes (tmp/keep/charon/ops.py): 346 have some, and
+  Python lacks one that matters for 13. A QAtomicInt, a QHashSeed and a
+  QIncompatibleFlag turn into a number unasked, so that C++ compares the
+  numbers, and '==' is False in Python; a QAtomicInt has no function in Python
+  yet at all. The iterators of QMetaSequence and QMetaAssociation (8 classes)
+  have '==' and '-' from a class template; Python uses them in its own loops
+  and asks C++ there. And the sum of two QLatin1String or of two QStringRef,
+  which is a QString, is refused.
+- P324. Found by Charon and mended 2026-12-25, by hand: 'destroy()' of an
+  'ExternalRefCountData' of QtSharedPointer that names no destroyer called the
+  address 0. It raises a ValueError. One that names an address of the program
+  calls that, as in C++.
+- P323. Found by Charon and mended 2026-12-25, by hand: 'QQmlSA.Element()'
+  stands for nothing, and 15 questions to it, as 'baseType()' and
+  'filePath()', ended the program. They raise a ValueError
+  ('Element._refuseNull').
+- P322. Found by Charon and mended 2026-12-25, by hand: 'ref == other' of two
+  QStringRef was False whatever they hold, and 'ref < other' was refused: the
+  operators of C++ for it stand outside of the class. The six go by Qt's
+  'compare'.
+- P321. Found by Charon's tests and mended 2026-12-25, by hand: 'QChart()'
+  before there is a QApplication ended Python, as did 37 more functions of
+  Qt3D, QtGraphs, QtQuick, QtUiTools, QtDesigner, QtLabsStyleKit, the virtual
+  keyboard, the events of a drag, QScroller and the layouts of a
+  QGraphicsWidget. P219 had tried the packages of windows, widgets, printing,
+  SVG and QML with plain calls; now each call of every test file of Charon was
+  made with no application (tmp/keep/charon/noapp.sh). They raise the
+  RuntimeError of 'AppGuard', which looks at the part and at the arguments
+  where the name of a ritual does not say it alone ('AppGuard.isFree').
+- P320. Found by Charon and mended 2026-12-25, by hand: 'QSortPolicy.
+  sortTypesChanged' of Qt3DRender has a form for a list of members and one for
+  a list of numbers, and 'signal[QList[int]]' connected and emitted the one of
+  members. A list of members is none of numbers now
+  ('Signal._typeFitsMeta'). It is the only signal of Qt with two such forms.
+- P319. Found by Charon and mended 2026-12-25, by hand. A fault of the mend of
+  P311, of the same day (7fc627713): a QString beside a member went to the form
+  that takes a number there, so that 'text.lastIndexOf(QString('b'),
+  Qt.CaseSensitivity.CaseSensitive)' looked from place 1 on. The text alone is
+  tried first, and what C++ would make of a call takes a member as a member
+  before it takes its number, whatever form is written first ('CuteSpace.
+  _createDoor', 'findImplicit').
+- P318. Found by Charon and mended 2026-12-25, by hand: 'QHttpServerRequest()'
+  makes a request that holds nothing, and each question to it, 'url()' and ten
+  more, and also 'print(request)', ended the program: Qt follows the address
+  inside of it without a look. The questions raise a ValueError
+  ('QHttpServerRequest._refuseEmpty'), and QDebug asks the same before it
+  writes a value ('QDebug._needModels'), 'debug << index' for a QModelIndex
+  whose model is gone too.
 - P317. Found by Charon and mended 2026-12-25, by hand: a QRegExp whose
   pattern, case or syntax was changed after a match ended the program at
   'matchedLength()' and 'pos()'; and a copy, 'QRegExp(other)', read the places

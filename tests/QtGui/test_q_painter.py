@@ -7,12 +7,13 @@ TestQPainter asks each function of QPainter what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QLine, QLineF, QPoint, QPointF
-from cutienator.QtCore import QRect, QRectF, Qt
-from cutienator.QtGui import QBrush, QColor, QFont, QGradient
-from cutienator.QtGui import QGuiApplication, QImage, QPainter, QPainterPath
-from cutienator.QtGui import QPen, QPicture, QPixmap, QPolygon, QPolygonF
-from cutienator.QtGui import QRegion, QTextOption, QTransform
+from cutienator.QtCore import QByteArray, QLine, QLineF, QList, QPoint
+from cutienator.QtCore import QPointF, QRect, QRectF, Qt
+from cutienator.QtGui import QBrush, QColor, QFont, QFontInfo, QFontMetrics
+from cutienator.QtGui import QGlyphRun, QGradient, QGuiApplication, QImage
+from cutienator.QtGui import QPainter, QPainterPath, QPen, QPicture, QPixmap
+from cutienator.QtGui import QPolygon, QPolygonF, QRegion, QStaticText
+from cutienator.QtGui import QTextOption, QTransform
 
 from tests.charon_test import CharonTest
 
@@ -52,14 +53,51 @@ class TestQPainter(CharonTest):
         other.compositionMode(),
         QPainter.CompositionMode.CompositionMode_SourceOver)
 
-  def test_font(self) -> None:
-    """What 'font' answers."""
+  def test_font_metrics(self) -> None:
+    """What 'fontMetrics' answers."""
     one, other = self.one, self.other
-    #  const QFont &QPainter::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
+    #  QFontMetrics QPainter::fontMetrics() const
+    given = one.fontMetrics()
+    self.assertIs(type(given), QFontMetrics)
+    self.assertAnswer(given.height(), 12)
+    self.assertAnswer(given.lineWidth(), 1)
+    self.assertAnswer(given.fontDpi(), 96.0)
+    given = other.fontMetrics()
+    self.assertIs(type(given), QFontMetrics)
+    self.assertAnswer(given.height(), 12)
+    self.assertAnswer(given.lineWidth(), 1)
+    self.assertAnswer(given.fontDpi(), 96.0)
+
+  def test_font_info(self) -> None:
+    """What 'fontInfo' answers."""
+    one, other = self.one, self.other
+    #  QFontInfo QPainter::fontInfo() const
+    given = one.fontInfo()
+    self.assertIs(type(given), QFontInfo)
+    self.assertAnswer(given.italic(), False)
+    self.assertAnswer(given.style(), QFont.Style.StyleNormal)
+    self.assertAnswer(given.weight(), 400)
+    self.assertAnswer(given.bold(), False)
+    self.assertAnswer(given.underline(), False)
+    self.assertAnswer(given.overline(), False)
+    self.assertAnswer(given.strikeOut(), False)
+    self.assertAnswer(given.styleHint(), QFont.StyleHint.AnyStyle)
+    self.assertEqual(len(given.variableAxes()), 0)
+    self.assertAnswer(given.legacyWeight(), 50)
+    self.assertAnswer(given.exactMatch(), False)
+    given = other.fontInfo()
+    self.assertIs(type(given), QFontInfo)
+    self.assertAnswer(given.italic(), False)
+    self.assertAnswer(given.style(), QFont.Style.StyleNormal)
+    self.assertAnswer(given.weight(), 400)
+    self.assertAnswer(given.bold(), False)
+    self.assertAnswer(given.underline(), False)
+    self.assertAnswer(given.overline(), False)
+    self.assertAnswer(given.strikeOut(), False)
+    self.assertAnswer(given.styleHint(), QFont.StyleHint.AnyStyle)
+    self.assertEqual(len(given.variableAxes()), 0)
+    self.assertAnswer(given.legacyWeight(), 50)
+    self.assertAnswer(given.exactMatch(), False)
 
   def test_pen(self) -> None:
     """What 'pen' answers."""
@@ -631,12 +669,42 @@ class TestQPainter(CharonTest):
   def test_draw_points(self) -> None:
     """What 'drawPoints' answers."""
     one, other = self.one, self.other
+    #  void QPainter::drawPoints(const QList<QPointF> &points)
+    one.drawPoints(
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]))
+    other.drawPoints(
+        QList[QPointF](
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0)]))
     #  void QPainter::drawPoints(const QPolygonF &points)
     one.drawPoints(
         QPolygonF(
             [QPointF(1.5, 2.0), QPointF(30.0, 4.5), QPointF(15.0, 26.0)]))
     other.drawPoints(
         QPolygonF([QPointF(0.0, 0.0), QPointF(9.0, 1.0), QPointF(8.5, 7.0)]))
+    #  void QPainter::drawPoints(const QList<QPoint> &points)
+    one.drawPoints(
+        QList[QPoint](
+            [
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5)]))
+    other.drawPoints(
+        QList[QPoint](
+            [
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9)]))
     #  void QPainter::drawPoints(const QPolygon &points)
     one.drawPoints(QPolygon([QPoint(1, 2), QPoint(30, 4), QPoint(15, 26)]))
     other.drawPoints(
@@ -661,6 +729,60 @@ class TestQPainter(CharonTest):
     one.drawLine(QPointF(1.5, -2.0), QPointF(-0.75, 3.25))
     other.drawLine(QPointF(-0.75, 3.25), QPointF(4.0, 0.5))
 
+  def test_draw_lines(self) -> None:
+    """What 'drawLines' answers."""
+    one, other = self.one, self.other
+    #  void QPainter::drawLines(const QList<QLineF> &lines)
+    one.drawLines(
+        QList[QLineF](
+            [
+                QLineF(1.5, -2.0, 4.5, 2.0),
+                QLineF(0.25, 3.0, -1.0, 0.5),
+                QLineF(-2.0, 1.0, 6.0, 7.5)]))
+    other.drawLines(
+        QList[QLineF](
+            [
+                QLineF(0.25, 3.0, -1.0, 0.5),
+                QLineF(-2.0, 1.0, 6.0, 7.5),
+                QLineF(1.5, -2.0, 4.5, 2.0)]))
+    #  void QPainter::drawLines(const QList<QPointF> &pointPairs)
+    one.drawLines(
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]))
+    other.drawLines(
+        QList[QPointF](
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0)]))
+    #  void QPainter::drawLines(const QList<QLine> &lines)
+    one.drawLines(
+        QList[QLine](
+            [QLine(1, -2, 4, 2), QLine(0, 3, -6, 5), QLine(7, 1, 2, 8)]))
+    other.drawLines(
+        QList[QLine](
+            [QLine(0, 3, -6, 5), QLine(7, 1, 2, 8), QLine(1, -2, 4, 2)]))
+    #  void QPainter::drawLines(const QList<QPoint> &pointPairs)
+    one.drawLines(
+        QList[QPoint](
+            [
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5)]))
+    other.drawLines(
+        QList[QPoint](
+            [
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9)]))
+
   def test_draw_rect(self) -> None:
     """What 'drawRect' answers."""
     one, other = self.one, self.other
@@ -673,6 +795,36 @@ class TestQPainter(CharonTest):
     #  void QPainter::drawRect(const QRect &rect)
     one.drawRect(QRect(2, 3, 40, 30))
     other.drawRect(QRect(-5, 10, 25, 15))
+
+  def test_draw_rects(self) -> None:
+    """What 'drawRects' answers."""
+    one, other = self.one, self.other
+    #  void QPainter::drawRects(const QList<QRectF> &rects)
+    one.drawRects(
+        QList[QRectF](
+            [
+                QRectF(1.5, 2.0, 40.0, 30.5),
+                QRectF(-5.25, 10.0, 25.0, 15.0),
+                QRectF(20.0, 8.5, 12.25, 60.0)]))
+    other.drawRects(
+        QList[QRectF](
+            [
+                QRectF(-5.25, 10.0, 25.0, 15.0),
+                QRectF(20.0, 8.5, 12.25, 60.0),
+                QRectF(1.5, 2.0, 40.0, 30.5)]))
+    #  void QPainter::drawRects(const QList<QRect> &rects)
+    one.drawRects(
+        QList[QRect](
+            [
+                QRect(2, 3, 40, 30),
+                QRect(-5, 10, 25, 15),
+                QRect(20, 8, 12, 60)]))
+    other.drawRects(
+        QList[QRect](
+            [
+                QRect(-5, 10, 25, 15),
+                QRect(20, 8, 12, 60),
+                QRect(2, 3, 40, 30)]))
 
   def test_draw_ellipse(self) -> None:
     """What 'drawEllipse' answers."""
@@ -696,12 +848,42 @@ class TestQPainter(CharonTest):
   def test_draw_polyline(self) -> None:
     """What 'drawPolyline' answers."""
     one, other = self.one, self.other
+    #  void QPainter::drawPolyline(const QList<QPointF> &points)
+    one.drawPolyline(
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]))
+    other.drawPolyline(
+        QList[QPointF](
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0)]))
     #  void QPainter::drawPolyline(const QPolygonF &polyline)
     one.drawPolyline(
         QPolygonF(
             [QPointF(1.5, 2.0), QPointF(30.0, 4.5), QPointF(15.0, 26.0)]))
     other.drawPolyline(
         QPolygonF([QPointF(0.0, 0.0), QPointF(9.0, 1.0), QPointF(8.5, 7.0)]))
+    #  void QPainter::drawPolyline(const QList<QPoint> &points)
+    one.drawPolyline(
+        QList[QPoint](
+            [
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5)]))
+    other.drawPolyline(
+        QList[QPoint](
+            [
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9)]))
     #  void QPainter::drawPolyline(const QPolygon &polygon)
     one.drawPolyline(QPolygon([QPoint(1, 2), QPoint(30, 4), QPoint(15, 26)]))
     other.drawPolyline(
@@ -710,6 +892,19 @@ class TestQPainter(CharonTest):
   def test_draw_polygon(self) -> None:
     """What 'drawPolygon' answers."""
     one, other = self.one, self.other
+    #  void QPainter::drawPolygon(const QList<QPointF> &points, Qt::FillRule
+    #      fillRule)
+    one.drawPolygon(
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]),
+        Qt.FillRule.WindingFill)
+    other.drawPolygon(
+        QList[QPointF](
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0)]),
+        Qt.FillRule.WindingFill)
+    one.drawPolygon(
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]))
     #  void QPainter::drawPolygon(const QPolygonF &polygon, Qt::FillRule
     #      fillRule)
     one.drawPolygon(
@@ -722,6 +917,43 @@ class TestQPainter(CharonTest):
     one.drawPolygon(
         QPolygonF(
             [QPointF(1.5, 2.0), QPointF(30.0, 4.5), QPointF(15.0, 26.0)]))
+    #  void QPainter::drawPolygon(const QList<QPoint> &points, Qt::FillRule
+    #      fillRule)
+    one.drawPolygon(
+        QList[QPoint](
+            [
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5)]),
+        Qt.FillRule.WindingFill)
+    other.drawPolygon(
+        QList[QPoint](
+            [
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9)]),
+        Qt.FillRule.WindingFill)
+    one.drawPolygon(
+        QList[QPoint](
+            [
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5)]))
     #  void QPainter::drawPolygon(const QPolygon &polygon, Qt::FillRule
     #      fillRule)
     one.drawPolygon(
@@ -735,12 +967,42 @@ class TestQPainter(CharonTest):
   def test_draw_convex_polygon(self) -> None:
     """What 'drawConvexPolygon' answers."""
     one, other = self.one, self.other
+    #  void QPainter::drawConvexPolygon(const QList<QPointF> &points)
+    one.drawConvexPolygon(
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]))
+    other.drawConvexPolygon(
+        QList[QPointF](
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0)]))
     #  void QPainter::drawConvexPolygon(const QPolygonF &polygon)
     one.drawConvexPolygon(
         QPolygonF(
             [QPointF(1.5, 2.0), QPointF(30.0, 4.5), QPointF(15.0, 26.0)]))
     other.drawConvexPolygon(
         QPolygonF([QPointF(0.0, 0.0), QPointF(9.0, 1.0), QPointF(8.5, 7.0)]))
+    #  void QPainter::drawConvexPolygon(const QList<QPoint> &points)
+    one.drawConvexPolygon(
+        QList[QPoint](
+            [
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5)]))
+    other.drawConvexPolygon(
+        QList[QPoint](
+            [
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9)]))
     #  void QPainter::drawConvexPolygon(const QPolygon &polygon)
     one.drawConvexPolygon(
         QPolygon([QPoint(1, 2), QPoint(30, 4), QPoint(15, 26)]))
@@ -1320,6 +1582,30 @@ class TestQPainter(CharonTest):
         7,
         2,
         3)
+
+  def test_draw_glyph_run(self) -> None:
+    """What 'drawGlyphRun' answers."""
+    one, other = self.one, self.other
+    #  void QPainter::drawGlyphRun(const QPointF &position, const QGlyphRun
+    #      &glyphRun)
+    one.drawGlyphRun(QPointF(1.5, -2.0), QGlyphRun())
+    other.drawGlyphRun(QPointF(-0.75, 3.25), QGlyphRun())
+
+  def test_draw_static_text(self) -> None:
+    """What 'drawStaticText' answers."""
+    one, other = self.one, self.other
+    #  void QPainter::drawStaticText(const QPointF &topLeftPosition, const
+    #      QStaticText &staticText)
+    one.drawStaticText(QPointF(1.5, -2.0), QStaticText('Hello World'))
+    other.drawStaticText(QPointF(-0.75, 3.25), QStaticText())
+    #  void QPainter::drawStaticText(const QPoint &topLeftPosition, const
+    #      QStaticText &staticText)
+    one.drawStaticText(QPoint(3, -4), QStaticText('Hello World'))
+    other.drawStaticText(QPoint(-7, 5), QStaticText())
+    #  void QPainter::drawStaticText(int left, int top, const QStaticText
+    #      &staticText)
+    one.drawStaticText(2, 3, QStaticText('Hello World'))
+    other.drawStaticText(3, 5, QStaticText())
 
   def test_draw_text(self) -> None:
     """What 'drawText' answers."""

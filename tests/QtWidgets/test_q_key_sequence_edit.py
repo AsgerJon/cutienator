@@ -91,6 +91,44 @@ class TestQKeySequenceEdit(CharonTest):
     self.assertAnswer(one.isClearButtonEnabled(), True)
     other.setClearButtonEnabled(False)
 
+  def test_set_finishing_key_combinations(self) -> None:
+    """What 'setFinishingKeyCombinations' answers."""
+    one, other = self.one, self.other
+    #  void QKeySequenceEdit::setFinishingKeyCombinations(const
+    #      QList<QKeyCombination> &finishingKeyCombinations)
+    one.setFinishingKeyCombinations(
+        QList[QKeyCombination](
+            [
+                QKeyCombination(
+                    Qt.KeyboardModifier.ControlModifier, Qt.Key.Key_A),
+                QKeyCombination(
+                    Qt.KeyboardModifier.ShiftModifier, Qt.Key.Key_F5),
+                QKeyCombination(
+                    Qt.KeyboardModifier.ControlModifier, Qt.Key.Key_A)]))
+    self.assertAnswer(
+        one.finishingKeyCombinations(),
+        QList[QKeyCombination](
+            [
+                QKeyCombination.fromCombined(67108929),
+                QKeyCombination.fromCombined(50331700),
+                QKeyCombination.fromCombined(67108929)]))
+    other.setFinishingKeyCombinations(
+        QList[QKeyCombination](
+            [
+                QKeyCombination(
+                    Qt.KeyboardModifier.ShiftModifier, Qt.Key.Key_F5),
+                QKeyCombination(
+                    Qt.KeyboardModifier.ControlModifier, Qt.Key.Key_A),
+                QKeyCombination(
+                    Qt.KeyboardModifier.ShiftModifier, Qt.Key.Key_F5)]))
+    self.assertAnswer(
+        other.finishingKeyCombinations(),
+        QList[QKeyCombination](
+            [
+                QKeyCombination.fromCombined(50331700),
+                QKeyCombination.fromCombined(67108929),
+                QKeyCombination.fromCombined(50331700)]))
+
   def test_set_key_sequence(self) -> None:
     """What 'setKeySequence' answers."""
     one, other = self.one, self.other

@@ -463,7 +463,9 @@ class SampleExpert:
         members[0], members[-1], members[len(members) // 2],
         members[len(members) // 3])),)
     return (*(('%s.%s' % (text, each.name),
-               '%s(%d)' % (typeName, each.value)) for each in chosen),)
+               #  One past the largest 'int' is none of C++'s own numbers.
+               ('%s(%d)' if each.value < 1 << 31 else '%s(int(%du))') % (
+                   typeName, each.value)) for each in chosen),)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

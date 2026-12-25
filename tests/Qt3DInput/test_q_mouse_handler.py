@@ -7,7 +7,8 @@ TestQMouseHandler asks each function of QMouseHandler what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DInput import QMouseHandler
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DInput import QMouseDevice, QMouseHandler
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -56,6 +57,20 @@ class TestQMouseHandler(CharonTest):
     self.assertAnswer(one.containsMouse(), False)
     self.assertAnswer(other.containsMouse(), False)
 
+  def test_set_source_device(self) -> None:
+    """What 'setSourceDevice' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QMouseHandler::setSourceDevice(QMouseDevice
+    #      *mouseDevice)
+    mouseDevice = QMouseDevice()
+    one.setSourceDevice(mouseDevice)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 2)
+    mouseDevice2 = QMouseDevice()
+    other.setSourceDevice(mouseDevice2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 2)
+
   def test_set_contains_mouse(self) -> None:
     """What 'setContainsMouse' answers."""
     one, other = self.one, self.other
@@ -63,6 +78,26 @@ class TestQMouseHandler(CharonTest):
     one.setContainsMouse(True)
     self.assertAnswer(one.containsMouse(), True)
     other.setContainsMouse(False)
+
+  def test_made(self) -> None:
+    """What a new QMouseHandler answers."""
+    #  Qt3DInput::QMouseHandler::QMouseHandler(QNode *parent)
+    parent = QNode()
+    made = QMouseHandler(parent)
+    parent2 = QNode()
+    made = QMouseHandler(parent2)
+    made = QMouseHandler()
+
+  def test_source_device_changed(self) -> None:
+    """What 'sourceDeviceChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QMouseHandler::sourceDeviceChanged(QMouseDevice
+    #      *mouseDevice)
+    mouseDevice = QMouseDevice()
+    self.assertEmits(one.sourceDeviceChanged, (mouseDevice,), (mouseDevice,))
+    mouseDevice2 = QMouseDevice()
+    self.assertEmits(
+        other.sourceDeviceChanged, (mouseDevice2,), (mouseDevice2,))
 
   def test_contains_mouse_changed(self) -> None:
     """What 'containsMouseChanged' answers."""

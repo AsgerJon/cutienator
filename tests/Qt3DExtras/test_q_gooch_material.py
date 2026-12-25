@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QGoochMaterial
 from cutienator.QtGui import QColor, QGuiApplication
 
@@ -153,6 +154,15 @@ class TestQGoochMaterial(CharonTest):
     self.assertAnswer(one.shininess(), 1.5)
     other.setShininess(0.25)
     self.assertAnswer(other.shininess(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QGoochMaterial answers."""
+    #  Qt3DExtras::QGoochMaterial::QGoochMaterial(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QGoochMaterial(parent)
+    parent2 = QNode()
+    made = QGoochMaterial(parent2)
+    made = QGoochMaterial()
 
   def test_diffuse_changed(self) -> None:
     """What 'diffuseChanged' answers."""

@@ -57,6 +57,29 @@ class TestQChartView(CharonTest):
     self.assertIs(type(one.chart()), QChart)
     self.assertIs(type(other.chart()), QChart)
 
+  def test_set_chart(self) -> None:
+    """What 'setChart' answers."""
+    one, other = self.one, self.other
+    #  void QChartView::setChart(QChart *chart)
+    chart = QChart()
+    one.setChart(chart)
+    self.assertAnswer(
+        one.viewportTransform(),
+        QTransform(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0))
+    self.assertAnswer(one.isTransformed(), False)
+    self.assertAnswer(one.minimumSize(), QSize(73, 73))
+    self.assertAnswer(one.minimumWidth(), 73)
+    self.assertAnswer(one.minimumHeight(), 73)
+    chart2 = QChart()
+    other.setChart(chart2)
+    self.assertAnswer(
+        other.viewportTransform(),
+        QTransform(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0))
+    self.assertAnswer(other.isTransformed(), False)
+    self.assertAnswer(other.minimumSize(), QSize(73, 73))
+    self.assertAnswer(other.minimumWidth(), 73)
+    self.assertAnswer(other.minimumHeight(), 73)
+
   def test_made(self) -> None:
     """What a new QChartView answers."""
     #  QChartView::QChartView(QWidget *parent)
@@ -103,6 +126,53 @@ class TestQChartView(CharonTest):
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
     made = QChartView()
+    #  QChartView::QChartView(QChart *chart, QWidget *parent)
+    chart3 = QChart()
+    parent3 = QWidget()
+    made = QChartView(chart3, parent3)
+    self.assertAnswer(
+        made.viewportTransform(),
+        QTransform(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 50.0, 15.0, 1.0))
+    self.assertAnswer(made.maximumViewportSize(), QSize(100, 30))
+    self.assertAnswer(made.frameRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isTopLevel(), False)
+    self.assertAnswer(made.isWindow(), False)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 0, 0))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
+    self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    chart4 = QChart()
+    parent4 = QWidget()
+    made = QChartView(chart4, parent4)
+    self.assertAnswer(
+        made.viewportTransform(),
+        QTransform(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 50.0, 15.0, 1.0))
+    self.assertAnswer(made.maximumViewportSize(), QSize(100, 30))
+    self.assertAnswer(made.frameRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isTopLevel(), False)
+    self.assertAnswer(made.isWindow(), False)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 0, 0))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
+    self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    chart5 = QChart()
+    made = QChartView(chart5)
 
   def test_resize_event(self) -> None:
     """What 'resizeEvent' answers."""
@@ -189,3 +259,15 @@ class TestQChartView(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseReleaseEvent(event)
+
+  def test_set_rubber_band(self) -> None:
+    """What 'setRubberBand' answers."""
+    one, other = self.one, self.other
+    #  void QChartView::setRubberBand(const RubberBands &rubberBands)
+    one.setRubberBand(QChartView.RubberBands.VerticalRubberBand)
+    self.assertAnswer(
+        one.rubberBand(), QChartView.RubberBands.VerticalRubberBand)
+    self.assertEqual(len(one.children()), 5)
+    other.setRubberBand(QChartView.RubberBands.ClickThroughRubberBand)
+    self.assertAnswer(
+        other.rubberBand(), QChartView.RubberBands.ClickThroughRubberBand)

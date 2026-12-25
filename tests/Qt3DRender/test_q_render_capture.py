@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QRenderCapture, QRenderCaptureReply
 from cutienator.QtCore import QRect
 from cutienator.QtGui import QGuiApplication
@@ -44,21 +45,36 @@ class TestQRenderCapture(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_made(self) -> None:
+    """What a new QRenderCapture answers."""
+    #  Qt3DRender::QRenderCapture::QRenderCapture(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QRenderCapture(parent)
+    parent2 = QNode()
+    made = QRenderCapture(parent2)
+    made = QRenderCapture()
+
   def test_request_capture(self) -> None:
     """What 'requestCapture' answers."""
     one, other = self.one, self.other
     #  Qt3DRender::QRenderCaptureReply
     #      *Qt3DRender::QRenderCapture::requestCapture(int captureId)
     self.assertIs(type(one.requestCapture(2)), QRenderCaptureReply)
+    self.assertEqual(len(one.children()), 1)
     self.assertIs(type(other.requestCapture(3)), QRenderCaptureReply)
+    self.assertEqual(len(other.children()), 1)
     #  Qt3DRender::QRenderCaptureReply
     #      *Qt3DRender::QRenderCapture::requestCapture()
     self.assertIs(type(one.requestCapture()), QRenderCaptureReply)
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(type(other.requestCapture()), QRenderCaptureReply)
+    self.assertEqual(len(other.children()), 2)
     #  Qt3DRender::QRenderCaptureReply
     #      *Qt3DRender::QRenderCapture::requestCapture(const QRect &rect)
     self.assertIs(
         type(one.requestCapture(QRect(2, 3, 40, 30))), QRenderCaptureReply)
+    self.assertEqual(len(one.children()), 3)
     self.assertIs(
         type(other.requestCapture(QRect(-5, 10, 25, 15))),
         QRenderCaptureReply)
+    self.assertEqual(len(other.children()), 3)

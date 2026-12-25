@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPointF, QRect, QSize, Qt
 from cutienator.QtGui import QMouseEvent
-from cutienator.QtWidgets import QApplication, QSlider, QWidget
+from cutienator.QtWidgets import QApplication, QSizePolicy, QSlider, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -124,6 +124,12 @@ class TestQSlider(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(7),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(2048)))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
@@ -145,6 +151,12 @@ class TestQSlider(CharonTest):
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
     made = QSlider(Qt.Orientation.Horizontal)
     self.assertAnswer(made.orientation(), Qt.Orientation.Horizontal)
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(7),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(2048)))
 
   def test_event(self) -> None:
     """What 'event' answers."""

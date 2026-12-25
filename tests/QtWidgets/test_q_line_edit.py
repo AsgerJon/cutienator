@@ -273,6 +273,7 @@ class TestQLineEdit(CharonTest):
     #  void QLineEdit::setClearButtonEnabled(bool enable)
     one.setClearButtonEnabled(True)
     self.assertAnswer(one.isClearButtonEnabled(), True)
+    self.assertEqual(len(one.children()), 3)
     other.setClearButtonEnabled(False)
 
   def test_set_echo_mode(self) -> None:
@@ -571,11 +572,15 @@ class TestQLineEdit(CharonTest):
     one.addAction(action, QLineEdit.ActionPosition.TrailingPosition)
     self.assertAnswer(one.childrenRect(), QRect(614, 231, 22, 18))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(614, 231, 22, 18)))
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 2)
     action2 = QAction('abcdefgh')
     other.addAction(action2, QLineEdit.ActionPosition.TrailingPosition)
     self.assertAnswer(other.childrenRect(), QRect(614, 231, 22, 18))
     self.assertAnswer(
         other.childrenRegion(), QRegion(QRect(614, 231, 22, 18)))
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 2)
     #  QAction *QLineEdit::addAction(const QIcon &icon, ActionPosition
     #      position)
     self.assertIs(
@@ -584,12 +589,16 @@ class TestQLineEdit(CharonTest):
                 QIcon(), QLineEdit.ActionPosition.TrailingPosition)),
         QAction)
     self.assertAnswer(one.childrenRect(), QRect(588, 231, 48, 18))
+    self.assertEqual(len(one.actions()), 2)
+    self.assertEqual(len(one.children()), 4)
     self.assertIs(
         type(
             other.addAction(
                 QIcon(), QLineEdit.ActionPosition.TrailingPosition)),
         QAction)
     self.assertAnswer(other.childrenRect(), QRect(588, 231, 48, 18))
+    self.assertEqual(len(other.actions()), 2)
+    self.assertEqual(len(other.children()), 4)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""
@@ -669,7 +678,9 @@ class TestQLineEdit(CharonTest):
     one, other = self.one, self.other
     #  QMenu *QLineEdit::createStandardContextMenu()
     self.assertIs(type(one.createStandardContextMenu()), QMenu)
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(type(other.createStandardContextMenu()), QMenu)
+    self.assertEqual(len(other.children()), 2)
 
   def test_text_changed(self) -> None:
     """What 'textChanged' answers."""

@@ -8,6 +8,7 @@ QNormalDiffuseMapAlphaMaterial what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QNormalDiffuseMapAlphaMaterial
 from cutienator.QtGui import QGuiApplication
 
@@ -47,3 +48,13 @@ class TestQNormalDiffuseMapAlphaMaterial(CharonTest):
     #      *Qt3DExtras::QNormalDiffuseMapAlphaMaterial::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QNormalDiffuseMapAlphaMaterial answers."""
+    #  Qt3DExtras::QNormalDiffuseMapAlphaMaterial::QNormalDiffuseMapAlphaMate
+    #      rial(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QNormalDiffuseMapAlphaMaterial(parent)
+    parent2 = QNode()
+    made = QNormalDiffuseMapAlphaMaterial(parent2)
+    made = QNormalDiffuseMapAlphaMaterial()

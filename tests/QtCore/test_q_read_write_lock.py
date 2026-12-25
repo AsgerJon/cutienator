@@ -18,7 +18,7 @@ class TestQReadWriteLock(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QReadWriteLock()
+    self.one = QReadWriteLock(QReadWriteLock.RecursionMode.Recursive)
     self.other = QReadWriteLock()
 
   def test_made(self) -> None:
@@ -43,5 +43,5 @@ class TestQReadWriteLock(CharonTest):
     #  bool QReadWriteLock::tryLockForWrite(int timeout)
     self.assertAnswer(one.tryLockForWrite(2), True)
     self.assertAnswer(other.tryLockForWrite(3), True)
-    self.assertAnswer(one.tryLockForWrite(5), False)
+    self.assertAnswer(one.tryLockForWrite(5), True)
     self.assertAnswer(other.tryLockForWrite(7), False)

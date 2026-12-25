@@ -21,6 +21,24 @@ class TestQHashDummyValue(CharonTest):
     self.one = QHashDummyValue()
     self.other = QHashDummyValue()
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(QHashDummyValue a0, QHashDummyValue a1)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QHashDummyValue(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(QHashDummyValue a0, QHashDummyValue a1)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QHashDummyValue(), False)
+
   def test_made(self) -> None:
     """What a new QHashDummyValue answers."""
     one, other = self.one, self.other

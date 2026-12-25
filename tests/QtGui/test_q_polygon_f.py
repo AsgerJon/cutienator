@@ -7,7 +7,7 @@ TestQPolygonF asks each function of QPolygonF what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QPoint, QPointF, QRectF, Qt
+from cutienator.QtCore import QList, QPoint, QPointF, QRectF, Qt
 from cutienator.QtGui import QGuiApplication, QPolygon, QPolygonF
 
 from tests.charon_test import CharonTest
@@ -191,6 +191,25 @@ class TestQPolygonF(CharonTest):
     """What a new QPolygonF answers."""
     #  QPolygonF::QPolygonF()
     self.assertAnswer(QPolygonF(), QPolygonF([]))
+    #  QPolygonF::QPolygonF(const QList<QPointF> &v)
+    self.assertAnswer(
+        QPolygonF(
+            QList[QPointF](
+                [
+                    QPointF(1.5, -2.0),
+                    QPointF(-0.75, 3.25),
+                    QPointF(4.0, 0.5)])),
+        QPolygonF(
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]))
+    self.assertAnswer(
+        QPolygonF(
+            QList[QPointF](
+                [
+                    QPointF(-0.75, 3.25),
+                    QPointF(4.0, 0.5),
+                    QPointF(1.5, -2.0)])),
+        QPolygonF(
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0)]))
     #  QPolygonF::QPolygonF(const QRectF &r)
     self.assertAnswer(
         QPolygonF(QRectF(1.5, 2.0, 40.0, 30.5)),

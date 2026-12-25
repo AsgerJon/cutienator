@@ -111,19 +111,33 @@ class ClassFileExpert:
     }
 
   @staticmethod
-  def _findComment(lines: List[str], function: ast.FunctionDef) -> str:
-    """Gives the first comment under the docstring of a function as one
-    line, or ''. A line that goes on is indented further."""
+  def _findDeclaration(lines: List[str], function: ast.FunctionDef
+                       ) -> Optional[Record]:
+    """Gives what the first comment of a function that is a declaration of
+    C++ says, or None: it stands under the docstring, or below lines that
+    refuse what Qt can do nothing with. A line that goes on is indented
+    further."""
     body = function.body
     start = body[0].end_lineno if ast.get_docstring(function) else (
         function.lineno)
-    out = []
+    blocks = [[]]  # type: List[List[str]]
     for line in lines[start:function.end_lineno]:
       found = re.match(r'\s*#  (\s*)(.*)$', line)
-      if found is None or (out and not found.group(1)):
-        break
-      out.append(found.group(2))
-    return ' '.join(out)
+      if found is None or not found.group(1):
+        blocks.append([])
+      if found is not None:
+        blocks[-1].append(found.group(2))
+    #  One right under the docstring may be of a function of no class.
+    isFirst = lines[start].lstrip().startswith('#')
+    for block in filter(None, blocks):
+      #  A long name of C++ may go on in the next line behind its '::'.
+      text = re.sub(r'::\s+(?=\w)', '::', ' '.join(block))
+      record = ClassFileExpert.readDeclaration(text)
+      if record is not None and (isFirst or not text.endswith('.') and (
+          record['scope'] or record['called'].startswith('operator'))):
+        return record
+      isFirst = False
+    return None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,9 +176,11 @@ class ClassFileExpert:
     body = self._getClassNode().body
     lines, out = self.__file_text__.split('\n'), []
     for node in body:
-      if not isinstance(node, ast.FunctionDef):
+      if not isinstance(node, ast.FunctionDef) or re.match(
+          r'_(?!_)', node.name):
+        #  A helper is none a program calls.
         continue
-      record = self.readDeclaration(self._findComment(lines, node))
+      record = self._findDeclaration(lines, node)
       if record is None or record['called'].startswith('~'):
         continue
       isStatic = any(

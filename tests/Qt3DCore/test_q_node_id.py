@@ -23,6 +23,14 @@ class TestQNodeId(CharonTest):
     self.one = QNodeId()
     self.other = QNodeId()
 
+  def test_create_id(self) -> None:
+    """What 'createId' answers."""
+    #  QNodeId Qt3DCore::QNodeId::createId()
+    given = QNodeId.createId()
+    self.assertIs(type(given), QNodeId)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.id(), 1)
+
   def test_is_null(self) -> None:
     """What 'isNull' answers."""
     one, other = self.one, self.other
@@ -36,6 +44,42 @@ class TestQNodeId(CharonTest):
     #  quint64 Qt3DCore::QNodeId::id() const
     self.assertAnswer(one.id(), 0)
     self.assertAnswer(other.id(), 0)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool Qt3DCore::QNodeId::operator==(QNodeId other) const
+    self.assertAnswer(one == QNodeId(), True)
+    self.assertAnswer(other == QNodeId(), True)
+    self.assertAnswer(one == QNodeId(), True)
+    self.assertAnswer(other == QNodeId(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool Qt3DCore::QNodeId::operator!=(QNodeId other) const
+    self.assertAnswer(one != QNodeId(), False)
+    self.assertAnswer(other != QNodeId(), False)
+    self.assertAnswer(one != QNodeId(), False)
+    self.assertAnswer(other != QNodeId(), False)
+
+  def test_lt(self) -> None:
+    """What 'operator<' answers."""
+    one, other = self.one, self.other
+    #  bool Qt3DCore::QNodeId::operator<(QNodeId other) const
+    self.assertAnswer(one < QNodeId(), False)
+    self.assertAnswer(other < QNodeId(), False)
+    self.assertAnswer(one < QNodeId(), False)
+    self.assertAnswer(other < QNodeId(), False)
+
+  def test_gt(self) -> None:
+    """What 'operator>' answers."""
+    one, other = self.one, self.other
+    #  bool Qt3DCore::QNodeId::operator>(QNodeId other) const
+    self.assertAnswer(one > QNodeId(), False)
+    self.assertAnswer(other > QNodeId(), False)
+    self.assertAnswer(one > QNodeId(), False)
+    self.assertAnswer(other > QNodeId(), False)
 
   def test_bool(self) -> None:
     """What 'operator bool' answers."""

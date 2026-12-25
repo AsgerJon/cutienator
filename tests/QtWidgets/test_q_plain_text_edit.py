@@ -9,10 +9,11 @@ C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QMimeData, QPoint, QPointF, QRect
-from cutienator.QtCore import QSize, QTimerEvent, QVariant, Qt
+from cutienator.QtCore import QRectF, QSize, QTimerEvent, QVariant, Qt
 from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent
-from cutienator.QtGui import QResizeEvent, QShowEvent, QTextCharFormat
-from cutienator.QtGui import QTextCursor, QTextDocument, QWheelEvent
+from cutienator.QtGui import QResizeEvent, QShowEvent, QTextBlock
+from cutienator.QtGui import QTextCharFormat, QTextCursor, QTextDocument
+from cutienator.QtGui import QWheelEvent
 from cutienator.QtWidgets import QApplication, QMenu, QPlainTextEdit, QWidget
 
 from tests.charon_test import CharonTest
@@ -238,6 +239,14 @@ class TestQPlainTextEdit(CharonTest):
     self.assertAnswer(one.cursorWidth(), 1)
     self.assertAnswer(other.cursorWidth(), 1)
 
+  def test_extra_selections(self) -> None:
+    """What 'extraSelections' answers."""
+    one, other = self.one, self.other
+    #  QList<QTextEdit::ExtraSelection> QPlainTextEdit::extraSelections()
+    #      const
+    self.assertEqual(len(one.extraSelections()), 0)
+    self.assertEqual(len(other.extraSelections()), 0)
+
   def test_can_paste(self) -> None:
     """What 'canPaste' answers."""
     one, other = self.one, self.other
@@ -299,6 +308,27 @@ class TestQPlainTextEdit(CharonTest):
     self.assertAnswer(one.contentOffset(), QPointF(0.0, 4.0))
     self.assertAnswer(other.contentOffset(), QPointF(0.0, 4.0))
 
+  def test_block_bounding_rect(self) -> None:
+    """What 'blockBoundingRect' answers."""
+    one, other = self.one, self.other
+    #  QRectF QPlainTextEdit::blockBoundingRect(const QTextBlock &block)
+    #      const
+    self.assertAnswer(
+        one.blockBoundingRect(QTextBlock()), QRectF(0.0, 0.0, 0.0, 0.0))
+    self.assertAnswer(
+        other.blockBoundingRect(QTextBlock()), QRectF(0.0, 0.0, 0.0, 0.0))
+
+  def test_block_bounding_geometry(self) -> None:
+    """What 'blockBoundingGeometry' answers."""
+    one, other = self.one, self.other
+    #  QRectF QPlainTextEdit::blockBoundingGeometry(const QTextBlock &block)
+    #      const
+    self.assertAnswer(
+        one.blockBoundingGeometry(QTextBlock()), QRectF(0.0, 0.0, 0.0, 0.0))
+    self.assertAnswer(
+        other.blockBoundingGeometry(QTextBlock()),
+        QRectF(0.0, 0.0, 0.0, 0.0))
+
   def test_set_document(self) -> None:
     """What 'setDocument' answers."""
     one, other = self.one, self.other
@@ -353,6 +383,13 @@ class TestQPlainTextEdit(CharonTest):
     self.assertAnswer(
         other.textInteractionFlags(),
         Qt.TextInteractionFlags.TextBrowserInteraction)
+
+  def test_set_current_char_format(self) -> None:
+    """What 'setCurrentCharFormat' answers."""
+    other = self.other
+    #  void QPlainTextEdit::setCurrentCharFormat(const QTextCharFormat
+    #      &format)
+    other.setCurrentCharFormat(QTextCharFormat())
 
   def test_set_tab_changes_focus(self) -> None:
     """What 'setTabChangesFocus' answers."""
@@ -522,6 +559,13 @@ class TestQPlainTextEdit(CharonTest):
     made = QPlainTextEdit('Hello World')
     self.assertAnswer(made.toPlainText(), 'Hello World')
 
+  def test_merge_current_char_format(self) -> None:
+    """What 'mergeCurrentCharFormat' answers."""
+    other = self.other
+    #  void QPlainTextEdit::mergeCurrentCharFormat(const QTextCharFormat
+    #      &modifier)
+    other.mergeCurrentCharFormat(QTextCharFormat())
+
   def test_ensure_cursor_visible(self) -> None:
     """What 'ensureCursorVisible' answers."""
     one, other = self.one, self.other
@@ -534,12 +578,16 @@ class TestQPlainTextEdit(CharonTest):
     one, other = self.one, self.other
     #  QMenu *QPlainTextEdit::createStandardContextMenu()
     self.assertIs(type(one.createStandardContextMenu()), QMenu)
+    self.assertEqual(len(one.children()), 5)
     self.assertIs(type(other.createStandardContextMenu()), QMenu)
+    self.assertEqual(len(other.children()), 5)
     #  QMenu *QPlainTextEdit::createStandardContextMenu(const QPoint
     #      &position)
     self.assertIs(type(one.createStandardContextMenu(QPoint(3, -4))), QMenu)
+    self.assertEqual(len(one.children()), 6)
     self.assertIs(
         type(other.createStandardContextMenu(QPoint(-7, 5))), QMenu)
+    self.assertEqual(len(other.children()), 6)
 
   def test_cut(self) -> None:
     """What 'cut' answers."""

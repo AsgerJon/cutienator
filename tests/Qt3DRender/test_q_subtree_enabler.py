@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QSubtreeEnabler
 from cutienator.QtGui import QGuiApplication
 
@@ -63,6 +64,15 @@ class TestQSubtreeEnabler(CharonTest):
     self.assertAnswer(
         other.enablement(), QSubtreeEnabler.Enablement.SingleShot)
 
+  def test_made(self) -> None:
+    """What a new QSubtreeEnabler answers."""
+    #  Qt3DRender::QSubtreeEnabler::QSubtreeEnabler(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QSubtreeEnabler(parent)
+    parent2 = QNode()
+    made = QSubtreeEnabler(parent2)
+    made = QSubtreeEnabler()
+
   def test_request_update(self) -> None:
     """What 'requestUpdate' answers."""
     one, other = self.one, self.other
@@ -73,8 +83,8 @@ class TestQSubtreeEnabler(CharonTest):
   def test_enablement_changed(self) -> None:
     """What 'enablementChanged' answers."""
     one, other = self.one, self.other
-    #  void Qt3DRender::QSubtreeEnabler::enablementChanged(Qt3DRender::
-    #      QSubtreeEnabler::Enablement enablement)
+    #  void Qt3DRender::QSubtreeEnabler::enablementChanged(Qt3DRender::QSubtr
+    #      eeEnabler::Enablement enablement)
     self.assertEmits(
         one.enablementChanged,
         (QSubtreeEnabler.Enablement.SingleShot,),

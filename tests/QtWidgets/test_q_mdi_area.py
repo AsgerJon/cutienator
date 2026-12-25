@@ -56,6 +56,20 @@ class TestQMdiArea(CharonTest):
     self.assertIsNone(one.activeSubWindow())
     self.assertIsNone(other.activeSubWindow())
 
+  def test_sub_window_list(self) -> None:
+    """What 'subWindowList' answers."""
+    one, other = self.one, self.other
+    #  QList<QMdiSubWindow *> QMdiArea::subWindowList(WindowOrder order)
+    #      const
+    self.assertEqual(
+        len(one.subWindowList(QMdiArea.WindowOrder.StackingOrder)), 0)
+    self.assertEqual(
+        len(
+            other.subWindowList(
+                QMdiArea.WindowOrder.ActivationHistoryOrder)),
+        0)
+    self.assertEqual(len(one.subWindowList()), 0)
+
   def test_background(self) -> None:
     """What 'background' answers."""
     one, other = self.one, self.other
@@ -181,8 +195,10 @@ class TestQMdiArea(CharonTest):
     #  void QMdiArea::setViewMode(ViewMode mode)
     one.setViewMode(QMdiArea.ViewMode.TabbedView)
     self.assertAnswer(one.viewMode(), QMdiArea.ViewMode.TabbedView)
+    self.assertEqual(len(one.children()), 4)
     other.setViewMode(QMdiArea.ViewMode.TabbedView)
     self.assertAnswer(other.viewMode(), QMdiArea.ViewMode.TabbedView)
+    self.assertEqual(len(other.children()), 4)
 
   def test_set_document_mode(self) -> None:
     """What 'setDocumentMode' answers."""
@@ -282,12 +298,18 @@ class TestQMdiArea(CharonTest):
 
   def test_add_sub_window(self) -> None:
     """What 'addSubWindow' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  QMdiSubWindow *QMdiArea::addSubWindow(QWidget *widget, Qt::WindowFlags
     #      flags)
     widget = QWidget()
     self.assertIs(
         type(one.addSubWindow(widget, Qt.WindowFlags.Window)), QMdiSubWindow)
+    widget2 = QWidget()
+    self.assertIs(
+        type(
+            other.addSubWindow(
+                widget2, Qt.WindowFlags.WindowFullscreenButtonHint)),
+        QMdiSubWindow)
     widget3 = QWidget()
     self.assertIs(type(one.addSubWindow(widget3)), QMdiSubWindow)
 

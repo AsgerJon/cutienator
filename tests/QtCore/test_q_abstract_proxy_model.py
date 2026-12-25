@@ -9,9 +9,9 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QAbstractProxyModel, QByteArray, QHash
-from cutienator.QtCore import QIdentityProxyModel, QMap, QMimeData
-from cutienator.QtCore import QModelIndex, QSize, QStringList
-from cutienator.QtCore import QStringListModel, QVariant, Qt
+from cutienator.QtCore import QIdentityProxyModel, QItemSelection, QList
+from cutienator.QtCore import QMap, QMimeData, QModelIndex, QSize
+from cutienator.QtCore import QStringList, QStringListModel, QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -54,20 +54,40 @@ class TestQAbstractProxyModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QAbstractProxyModel::mapToSource(const QModelIndex
     #      &proxyIndex) const
-    given = one.mapToSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.mapToSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.mapToSource(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.mapToSource(QModelIndex()), QModelIndex())
 
   def test_map_from_source(self) -> None:
     """What 'mapFromSource' answers."""
     one, other = self.one, self.other
     #  QModelIndex QAbstractProxyModel::mapFromSource(const QModelIndex
     #      &sourceIndex) const
-    given = one.mapFromSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.mapFromSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.mapFromSource(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.mapFromSource(QModelIndex()), QModelIndex())
+
+  def test_map_selection_to_source(self) -> None:
+    """What 'mapSelectionToSource' answers."""
+    one, other = self.one, self.other
+    #  QItemSelection QAbstractProxyModel::mapSelectionToSource(const
+    #      QItemSelection &selection) const
+    given = one.mapSelectionToSource(
+        QItemSelection(QModelIndex(), QModelIndex()))
+    self.assertIs(type(given), QItemSelection)
+    given = other.mapSelectionToSource(
+        QItemSelection(QModelIndex(), QModelIndex()))
+    self.assertIs(type(given), QItemSelection)
+
+  def test_map_selection_from_source(self) -> None:
+    """What 'mapSelectionFromSource' answers."""
+    one, other = self.one, self.other
+    #  QItemSelection QAbstractProxyModel::mapSelectionFromSource(const
+    #      QItemSelection &selection) const
+    given = one.mapSelectionFromSource(
+        QItemSelection(QModelIndex(), QModelIndex()))
+    self.assertIs(type(given), QItemSelection)
+    given = other.mapSelectionFromSource(
+        QItemSelection(QModelIndex(), QModelIndex()))
+    self.assertIs(type(given), QItemSelection)
 
   def test_data(self) -> None:
     """What 'data' answers."""
@@ -110,10 +130,8 @@ class TestQAbstractProxyModel(CharonTest):
     """What 'buddy' answers."""
     one, other = self.one, self.other
     #  QModelIndex QAbstractProxyModel::buddy(const QModelIndex &index) const
-    given = one.buddy(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.buddy(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.buddy(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.buddy(QModelIndex()), QModelIndex())
 
   def test_can_fetch_more(self) -> None:
     """What 'canFetchMore' answers."""
@@ -147,10 +165,42 @@ class TestQAbstractProxyModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QAbstractProxyModel::sibling(int row, int column, const
     #      QModelIndex &idx) const
-    given = one.sibling(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.sibling(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.sibling(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.sibling(3, 5, QModelIndex()), QModelIndex())
+
+  def test_mime_data(self) -> None:
+    """What 'mimeData' answers."""
+    one, other = self.one, self.other
+    #  QMimeData *QAbstractProxyModel::mimeData(const QModelIndexList
+    #      &indexes) const
+    self.assertIs(
+        type(
+            one.mimeData(
+                QList[QModelIndex](
+                    [
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex()]))),
+        QMimeData)
+    self.assertIs(
+        type(
+            other.mimeData(
+                QList[QModelIndex](
+                    [
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex()]))),
+        QMimeData)
 
   def test_can_drop_mime_data(self) -> None:
     """What 'canDropMimeData' answers."""
@@ -263,6 +313,32 @@ class TestQAbstractProxyModel(CharonTest):
     self.assertAnswer(one.setData(QModelIndex(), QVariant(2.5), 5), False)
     self.assertAnswer(other.setData(QModelIndex(), QVariant(5), 7), False)
     self.assertAnswer(one.setData(QModelIndex(), QVariant(5)), False)
+
+  def test_set_item_data(self) -> None:
+    """What 'setItemData' answers."""
+    one, other = self.one, self.other
+    #  bool QAbstractProxyModel::setItemData(const QModelIndex &index, const
+    #      QMap<int, QVariant> &roles)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
 
   def test_set_header_data(self) -> None:
     """What 'setHeaderData' answers."""

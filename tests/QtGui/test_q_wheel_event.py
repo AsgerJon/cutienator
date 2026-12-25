@@ -155,6 +155,35 @@ class TestQWheelEvent(CharonTest):
         made.pointerType(), QPointingDevice.PointerType.Unknown)
     self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    device2 = QPointingDevice()
+    made = QWheelEvent(
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        QPoint(-7, 5),
+        QPoint(12, 9),
+        Qt.MouseButtons.MouseButtonMask,
+        Qt.KeyboardModifiers.KeyboardModifierMask,
+        Qt.ScrollPhase.ScrollMomentum,
+        False,
+        Qt.MouseEventSource.MouseEventSynthesizedByApplication,
+        device2)
+    self.assertAnswer(made.pixelDelta(), QPoint(-7, 5))
+    self.assertAnswer(made.angleDelta(), QPoint(12, 9))
+    self.assertAnswer(made.phase(), Qt.ScrollPhase.ScrollMomentum)
+    self.assertAnswer(made.hasPixelDelta(), True)
+    self.assertAnswer(made.isUpdateEvent(), True)
+    self.assertAnswer(
+        made.source(),
+        Qt.MouseEventSource.MouseEventSynthesizedByApplication)
+    self.assertAnswer(made.buttons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.scenePosition(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.globalPosition(), QPointF(4.0, 0.5))
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Unknown)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
     made = QWheelEvent(
         QPointF(1.5, -2.0),
         QPointF(-0.75, 3.25),

@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QSphereGeometryView
 from cutienator.QtGui import QGuiApplication
 
@@ -105,6 +106,16 @@ class TestQSphereGeometryView(CharonTest):
     one.setGenerateTangents(True)
     self.assertAnswer(one.generateTangents(), True)
     other.setGenerateTangents(False)
+
+  def test_made(self) -> None:
+    """What a new QSphereGeometryView answers."""
+    #  Qt3DExtras::QSphereGeometryView::QSphereGeometryView(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QSphereGeometryView(parent)
+    parent2 = QNode()
+    made = QSphereGeometryView(parent2)
+    made = QSphereGeometryView()
 
   def test_radius_changed(self) -> None:
     """What 'radiusChanged' answers."""

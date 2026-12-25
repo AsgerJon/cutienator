@@ -7,6 +7,7 @@ TestQMesh asks each function of QMesh what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QMesh
 from cutienator.QtCore import QUrl
 from cutienator.QtGui import QGuiApplication
@@ -79,6 +80,15 @@ class TestQMesh(CharonTest):
     self.assertAnswer(one.meshName(), 'Hello World')
     other.setMeshName('abcdefgh')
     self.assertAnswer(other.meshName(), 'abcdefgh')
+
+  def test_made(self) -> None:
+    """What a new QMesh answers."""
+    #  Qt3DRender::QMesh::QMesh(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QMesh(parent)
+    parent2 = QNode()
+    made = QMesh(parent2)
+    made = QMesh()
 
   def test_source_changed(self) -> None:
     """What 'sourceChanged' answers."""

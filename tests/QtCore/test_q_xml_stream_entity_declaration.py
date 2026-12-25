@@ -56,6 +56,26 @@ class TestQXmlStreamEntityDeclaration(CharonTest):
     self.assertAnswer(one.value(), '')
     self.assertAnswer(other.value(), '')
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QXmlStreamEntityDeclaration &lhs, const
+    #      QXmlStreamEntityDeclaration &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QXmlStreamEntityDeclaration(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QXmlStreamEntityDeclaration &lhs, const
+    #      QXmlStreamEntityDeclaration &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QXmlStreamEntityDeclaration(), False)
+
   def test_made(self) -> None:
     """What a new QXmlStreamEntityDeclaration answers."""
     one, other = self.one, self.other

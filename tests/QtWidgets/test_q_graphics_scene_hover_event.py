@@ -130,11 +130,14 @@ class TestQGraphicsSceneHoverEvent(CharonTest):
 
   def test_set_modifiers(self) -> None:
     """What 'setModifiers' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QGraphicsSceneHoverEvent::setModifiers(Qt::KeyboardModifiers
     #      modifiers)
     one.setModifiers(Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(one.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    other.setModifiers(Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        other.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
 
   def test_made(self) -> None:
     """What a new QGraphicsSceneHoverEvent answers."""

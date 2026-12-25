@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QAttribute
+from cutienator.Qt3DCore import QAttribute, QNode
 from cutienator.Qt3DExtras import QCuboidGeometry
 from cutienator.QtCore import QSize
 from cutienator.QtGui import QGuiApplication
@@ -183,6 +183,15 @@ class TestQCuboidGeometry(CharonTest):
     self.assertAnswer(one.xyMeshResolution(), QSize(30, 20))
     other.setXYMeshResolution(QSize(7, 45))
     self.assertAnswer(other.xyMeshResolution(), QSize(7, 45))
+
+  def test_made(self) -> None:
+    """What a new QCuboidGeometry answers."""
+    #  Qt3DExtras::QCuboidGeometry::QCuboidGeometry(QNode *parent)
+    parent = QNode()
+    made = QCuboidGeometry(parent)
+    parent2 = QNode()
+    made = QCuboidGeometry(parent2)
+    made = QCuboidGeometry()
 
   def test_update_indices(self) -> None:
     """What 'updateIndices' answers."""

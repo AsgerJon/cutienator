@@ -67,6 +67,7 @@ class TestQStatusBar(CharonTest):
     self.assertAnswer(other.minimumHeight(), 17)
     self.assertAnswer(other.sizeHint(), QSize(2, 17))
     self.assertAnswer(other.minimumSizeHint(), QSize(2, 17))
+    self.assertEqual(len(other.children()), 1)
 
   def test_made(self) -> None:
     """What a new QStatusBar answers."""
@@ -119,14 +120,17 @@ class TestQStatusBar(CharonTest):
     one.addWidget(widget, 2)
     self.assertAnswer(one.childrenRect(), QRect(2, 3, 637, 475))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(2, 3, 637, 475)))
+    self.assertEqual(len(one.children()), 3)
     widget2 = QWidget()
     other.addWidget(widget2, 3)
     self.assertAnswer(other.childrenRect(), QRect(2, 3, 637, 475))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(2, 3, 637, 475)))
+    self.assertEqual(len(other.children()), 3)
     widget3 = QWidget()
     one.addWidget(widget3)
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(2, 3, 631, 475)))
     self.assertAnswer(one.minimumWidth(), 9)
+    self.assertEqual(len(one.children()), 4)
 
   def test_insert_widget(self) -> None:
     """What 'insertWidget' answers."""
@@ -136,14 +140,17 @@ class TestQStatusBar(CharonTest):
     self.assertAnswer(one.insertWidget(2, widget, 3), 0)
     self.assertAnswer(one.childrenRect(), QRect(2, 3, 637, 475))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(2, 3, 637, 475)))
+    self.assertEqual(len(one.children()), 3)
     widget2 = QWidget()
     self.assertAnswer(other.insertWidget(3, widget2, 5), 0)
     self.assertAnswer(other.childrenRect(), QRect(2, 3, 637, 475))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(2, 3, 637, 475)))
+    self.assertEqual(len(other.children()), 3)
     widget3 = QWidget()
     self.assertAnswer(one.insertWidget(2, widget3), 1)
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(2, 3, 631, 475)))
     self.assertAnswer(one.minimumWidth(), 9)
+    self.assertEqual(len(one.children()), 4)
 
   def test_add_permanent_widget(self) -> None:
     """What 'addPermanentWidget' answers."""
@@ -153,14 +160,17 @@ class TestQStatusBar(CharonTest):
     one.addPermanentWidget(widget, 2)
     self.assertAnswer(one.childrenRect(), QRect(2, 3, 637, 475))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(2, 3, 637, 475)))
+    self.assertEqual(len(one.children()), 3)
     widget2 = QWidget()
     other.addPermanentWidget(widget2, 3)
     self.assertAnswer(other.childrenRect(), QRect(2, 3, 637, 475))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(2, 3, 637, 475)))
+    self.assertEqual(len(other.children()), 3)
     widget3 = QWidget()
     one.addPermanentWidget(widget3)
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(2, 3, 631, 475)))
     self.assertAnswer(one.minimumWidth(), 9)
+    self.assertEqual(len(one.children()), 4)
 
   def test_insert_permanent_widget(self) -> None:
     """What 'insertPermanentWidget' answers."""
@@ -171,14 +181,17 @@ class TestQStatusBar(CharonTest):
     self.assertAnswer(one.insertPermanentWidget(2, widget, 3), 0)
     self.assertAnswer(one.childrenRect(), QRect(2, 3, 637, 475))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(2, 3, 637, 475)))
+    self.assertEqual(len(one.children()), 3)
     widget2 = QWidget()
     self.assertAnswer(other.insertPermanentWidget(3, widget2, 5), 0)
     self.assertAnswer(other.childrenRect(), QRect(2, 3, 637, 475))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(2, 3, 637, 475)))
+    self.assertEqual(len(other.children()), 3)
     widget3 = QWidget()
     self.assertAnswer(one.insertPermanentWidget(2, widget3), 1)
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(2, 3, 631, 475)))
     self.assertAnswer(one.minimumWidth(), 9)
+    self.assertEqual(len(one.children()), 4)
 
   def test_remove_widget(self) -> None:
     """What 'removeWidget' answers."""
@@ -195,9 +208,12 @@ class TestQStatusBar(CharonTest):
     #  void QStatusBar::showMessage(const QString &text, int timeout)
     one.showMessage('Hello World', 2)
     self.assertAnswer(one.currentMessage(), 'Hello World')
+    self.assertEqual(len(one.children()), 3)
     other.showMessage('abcdefgh', 3)
     self.assertAnswer(other.currentMessage(), 'abcdefgh')
+    self.assertEqual(len(other.children()), 3)
     one.showMessage('Hello World')
+    self.assertEqual(len(one.children()), 2)
 
   def test_clear_message(self) -> None:
     """What 'clearMessage' answers."""

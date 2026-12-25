@@ -7,6 +7,7 @@ TestQPointLight asks each function of QPointLight what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QPointLight
 from cutienator.QtGui import QGuiApplication
 
@@ -88,6 +89,15 @@ class TestQPointLight(CharonTest):
     self.assertAnswer(one.quadraticAttenuation(), 1.5)
     other.setQuadraticAttenuation(0.25)
     self.assertAnswer(other.quadraticAttenuation(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QPointLight answers."""
+    #  Qt3DRender::QPointLight::QPointLight(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QPointLight(parent)
+    parent2 = QNode()
+    made = QPointLight(parent2)
+    made = QPointLight()
 
   def test_constant_attenuation_changed(self) -> None:
     """What 'constantAttenuationChanged' answers."""

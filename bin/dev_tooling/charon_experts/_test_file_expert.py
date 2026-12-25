@@ -80,6 +80,10 @@ class TestFileExpert:
       return '%r' % (value if 'bytes' in given else value.decode(
           'utf-8', 'replace'),)
     given = re.sub(r'^Optional\[(.*)\]$', r'\1', given)
+    if said.startswith('time:') and given == 'int':
+      return said[5:]
+    if 'time:' in said or 'counted:' in said:
+      raise LookupError('Charon has no words for the value it gives')
     said = re.sub(
         r'(?<![\w])b?"(?:[^"\\]|\\.)*"',
         lambda found: '%r' % (ast.literal_eval(found.group()),), said)
@@ -146,7 +150,7 @@ class TestFileExpert:
     if not about['objects']:
       setup = []
     used = sorted({name, *re.findall(
-        r'(?<![.\w])(Q[A-Z0-9]\w*|Qt\w*|qfloat16|quint\d+|qint\d+)\b',
+        r'(?<![.\w])([A-Z]\w*|qfloat16|quint\d+|qint\d+)\b',
         self._withoutTexts('\n'.join([*setup, code])))})
     application = about['application']
     if application:
@@ -192,7 +196,11 @@ class TestFileExpert:
           longer = 'from cutienator.%s import %s' % (home, name)
         line = longer
       lines.append(line)
-    return lines
+    #  One name may be too long for the line of its package.
+    return [part for line in lines for part in (
+        [line] if len(line) < 78 else [
+            '%s import (' % line.partition(' import ')[0],
+            '    %s,' % line.partition(' import ')[2], ')'])]
 
   @staticmethod
   def _withoutTexts(code: str) -> str:
@@ -239,10 +247,23 @@ class TestFileExpert:
         lines.extend(self._writeRead(word, said[word], kind, given))
     return lines
 
+  @staticmethod
+  def _writeCounted(python: str, said: str) -> List[str]:
+    """Gives the line that compares how many items a list has, where what
+    they are has no words, or none for anything else."""
+    found = re.match(r'counted:(\d+)$', said)
+    if found is None:
+      return []
+    return LineExpert.breakLine(
+        'self.assertEqual(len(%s), %s)' % (python, found.group(1)), 4)
+
   def _writeRead(self, word: str, said: str, kind: Any,
                  given: str) -> List[str]:
     """Gives the line that compares what an object tells of itself, or none
     where that has no words."""
+    counted = self._writeCounted(word, said)
+    if counted:
+      return counted
     try:
       wanted = self.writeAnswer(said, kind, given)
     except LookupError:
@@ -264,12 +285,17 @@ class TestFileExpert:
       #  Of one in a namespace, as 'Qt3DCore::QEntity', the part is told.
       space, _, name = written.rpartition('::')
       found = [getattr(home, name) for home in homes if hasattr(home, name)]
-      if space and os.path.isdir(os.path.join(folder, space)):
+      if space and os.path.isdir(os.path.join(
+          folder, *space.split('::'))):
         own = getattr(importlib.import_module(
-            'cutienator.%s' % space), name, None)
+            'cutienator.%s' % space.replace('::', '.')), name, None)
         if own is not None and own not in found[:1]:
           #  A name another part has too, as 'QTransform'.
           break
+      if '::' in space and not found:
+        #  As 'Qt3DCore::Quick::QQmlAspectEngine', which lies in the package
+        #  of another part: it is no class these homes have.
+        break
       if found and isinstance(found[0], type):
         return LineExpert.breakLine(
             'self.assertIs(type(%s), %s)' % (python, name), 4)
@@ -293,10 +319,18 @@ class TestFileExpert:
       if step['emits']:
         lines.extend(LineExpert.breakLine(
             self.writeEmits(step, said), 4))
-      wanted = '' if step['isStatement'] or step['emits'] else (
+      counted = [] if step['isStatement'] or step['emits'] else (
+          self._writeCounted(step['python'], said['gives']))
+      wanted = '' if step['isStatement'] or step['emits'] or counted else (
           self.writeAnswer(said['gives'], step['kind'], step['given']))
+      python = step['python']
+      if re.match(r'(int|qreal|double|float) &', step['declaration']):
+        #  A number in place, as 'int &QPoint::rx()': what lies there.
+        python = '%s.value' % python
       if step['emits']:
         pass
+      elif counted:
+        lines.extend(counted)
       elif step['isStatement'] or wanted in ('None', 'made'):
         lines.extend(LineExpert.breakLine(step['python'], 4))
       elif wanted == 'given':
@@ -305,9 +339,9 @@ class TestFileExpert:
         lines.extend(self._writePointed(step['python'], wanted, about))
       else:
         lines.extend(LineExpert.breakLine(
-            'self.assertAnswer(%s, %s)' % (step['python'], wanted), 4))
+            'self.assertAnswer(%s, %s)' % (python, wanted), 4))
       for word, _ in step['cppAfter']:
-        if said.get(word, '?') == '?':
+        if said.get(word, '?') == '?' or 'counted:' in said[word]:
           continue
         lines.extend(LineExpert.breakLine('self.assertAnswer(%s, %s)' % (
             word, self.writeAnswer(said[word], None, (
@@ -323,8 +357,13 @@ class TestFileExpert:
     text = '\n'.join(lines)
     names = [word for word in about['objects']
              if re.search(r'\b%s\b' % word, self._withoutTexts(text))]
-    head = ['', '  def test_%s(self) -> None:' % self.findSnake(
-        method['name']), '    """What %s answers."""' % method['title']]
+    defined = '  def test_%s(self) -> None:' % self.findSnake(
+        method['name'])
+    head = ['', *([defined] if len(defined) < 78 else [
+        defined.partition('self')[0], '      self) -> None:'])]
+    title = '    """What %s answers."""' % method['title']
+    head.extend([title] if len(title) < 78 else [
+        '    """What %s' % method['title'], '    answers."""'])
     if names:
       head.append('    %s = %s' % (
           ', '.join(names), ', '.join('self.%s' % word for word in names)))

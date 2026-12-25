@@ -12,6 +12,17 @@
 #ifdef CHARON_QTWIDGETS
 #include <QtWidgets/QtWidgets>
 #endif
+//  Two parts whose values others give too.
+#ifdef CHARON_QTNETWORK
+#include <QtNetwork/qhostaddress.h>
+#endif
+#ifdef CHARON_QTPOSITIONING
+#include <QtPositioning/qgeocoordinate.h>
+#endif
+#ifdef CHARON_QTBLUETOOTH
+#include <QtBluetooth/qbluetoothaddress.h>
+#include <QtBluetooth/qbluetoothuuid.h>
+#endif
 //  The header of the part the class is of, as <QtCharts/QtCharts>.
 #ifdef CHARON_PART
 #include CHARON_PART
@@ -23,6 +34,7 @@
 
 #include <algorithm>
 #include <charconv>
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -48,7 +60,8 @@ inline const char *const unknown = "?";
 template <typename T, typename = void> struct HasWords : std::false_type {};
 template <typename T> struct HasWords<T, std::void_t<decltype(sizeof(Say<T>))>> : std::true_type {};
 template <typename T> struct Sayable : HasWords<T> {};
-template <typename T> struct Sayable<QList<T>> : Sayable<T> {};
+//  Of a list with items there are no words for the number of them is said.
+template <typename T> struct Sayable<QList<T>> : std::true_type {};
 template <typename T> struct Sayable<std::optional<T>> : Sayable<T> {};
 template <typename K, typename T> struct Sayable<QMap<K, T>> : std::conjunction<Sayable<K>, Sayable<T>> {};
 template <typename K, typename T> struct Sayable<QHash<K, T>> : std::conjunction<Sayable<K>, Sayable<T>> {};
@@ -122,7 +135,11 @@ template <typename Map> std::string mapped(const Map &map) {
     const std::string value = say(at.value());
     if (value == unknown)
       return unknown;
-    parts.push_back(say(at.key()) + ": " + value);
+    //  Bytes are the key of a dictionary in Python, a QByteArray is none.
+    if constexpr (std::is_same_v<std::decay_t<decltype(at.key())>, QByteArray>)
+      parts.push_back(bytes(at.key()) + ": " + value);
+    else
+      parts.push_back(say(at.key()) + ": " + value);
   }
   std::sort(parts.begin(), parts.end());
   std::string out = "{";
@@ -134,12 +151,37 @@ template <typename Map> std::string mapped(const Map &map) {
 template <> struct Say<bool> { static std::string text(bool v) { return v ? "True" : "False"; } };
 template <> struct Say<char> { static std::string text(char v) { return letters(QString(QLatin1Char(v))); } };
 template <typename T> struct Say<T, std::enable_if_t<std::is_integral_v<T> && !std::is_same_v<T, bool> && !std::is_same_v<T, char>>> {
-  static std::string text(T v) { return std::is_signed_v<T> ? std::to_string(qlonglong(v)) : std::to_string(qulonglong(v)); }
+  static std::string text(T v) {
+    if constexpr (sizeof(T) > 8)
+      return whole(v);
+    return std::is_signed_v<T> ? std::to_string(qlonglong(v)) : std::to_string(qulonglong(v));
+  }
+  //  A number of 128 bits, which 'to_string' has no form for.
+  static std::string whole(T v) {
+    std::string out;
+    const bool below = v < 0;
+    do {
+      const int digit = int(v % 10);
+      out.insert(out.begin(), char('0' + (below ? -digit : digit)));
+      v /= 10;
+    } while (v);
+    return below ? "-" + out : out;
+  }
 };
 template <typename T> struct Say<T, std::enable_if_t<std::is_floating_point_v<T>>> { static std::string text(T v) { return fraction(double(v)); } };
 template <typename T> struct Say<T, std::enable_if_t<std::is_enum_v<T>>> { static std::string text(T v) { return "member:" + std::to_string(qlonglong(v)); } };
 template <typename T> struct Say<QFlags<T>> { static std::string text(const QFlags<T> &v) { return "member:" + std::to_string(qlonglong(v.toInt())); } };
-template <typename T> struct Say<QList<T>> { static std::string text(const QList<T> &v) { return listed(v); } };
+template <typename T> struct Say<QList<T>> {
+  static std::string text(const QList<T> &v) {
+    if constexpr (Sayable<T>::value)
+      return listed(v);
+    else
+      return "counted:" + std::to_string(v.size());
+  }
+};
+template <typename R, typename P> struct Say<std::chrono::duration<R, P>> {
+  static std::string text(const std::chrono::duration<R, P> &v) { return "time:" + say(v.count()); }
+};
 template <typename K, typename T> struct Say<QMap<K, T>> { static std::string text(const QMap<K, T> &v) { return mapped(v); } };
 template <typename K, typename T> struct Say<QHash<K, T>> { static std::string text(const QHash<K, T> &v) { return mapped(v); } };
 template <typename A, typename B> struct Say<std::pair<A, B>> { static std::string text(const std::pair<A, B> &v) { return joined("", {say(v.first), say(v.second)}); } };
@@ -186,7 +228,8 @@ inline std::string zone(const QTimeZone &v) {
 CHARON_SAY(QTimeZone, zone(v))
 CHARON_SAY(QDateTime, v.isValid() ? joined("QDateTime", {say(v.date()), say(v.time()), zone(v.timeRepresentation())}) : "QDateTime()")
 
-CHARON_SAY(QUrl, v.isEmpty() ? "QUrl()" : !v.isValid() ? unknown : joined("QUrl", {letters(v.toString(QUrl::FullyEncoded))}))
+//  One put together of parts may have no text that reads back as it.
+CHARON_SAY(QUrl, v.isEmpty() ? "QUrl()" : !v.isValid() || QUrl(v.toString(QUrl::FullyEncoded)) != v ? unknown : joined("QUrl", {letters(v.toString(QUrl::FullyEncoded))}))
 CHARON_SAY(QUuid, v.isNull() ? "QUuid()" : joined("QUuid", {letters(v.toString())}))
 inline std::string version(const QVersionNumber &v) { return joined("QVersionNumber", {listed(v.segments())}); }
 CHARON_SAY(QVersionNumber, v.isNull() ? "QVersionNumber()" : version(v))
@@ -195,6 +238,22 @@ CHARON_SAY(QMetaType, v.isValid() ? joined("QMetaType.fromName", {bytes(v.name()
 CHARON_SAY(QRegularExpression, joined("QRegularExpression", {letters(v.pattern()), "QRegularExpression.PatternOption(" + std::to_string(v.patternOptions().toInt()) + ")"}))
 CHARON_SAY(QMimeType, v.isValid() ? joined("QMimeDatabase().mimeTypeForName", {letters(v.name())}) : "QMimeType()")
 CHARON_SAY(QBitArray, v.isEmpty() ? "QBitArray()" : joined("QBitArray.fromBits", {bytes(QByteArray(v.bits(), (v.size() + 7) / 8)), say(v.size())}))
+//  A place in a model has words only where it is the empty one: an invalid
+//  one may hold a column still.
+CHARON_SAY(QModelIndex, v == QModelIndex() ? "QModelIndex()" : unknown)
+CHARON_SAY(QEasingCurve, !(QEasingCurve(v.type()) == v) || v.type() >= QEasingCurve::BezierSpline ? unknown : joined("QEasingCurve", {"QEasingCurve.Type(" + std::to_string(int(v.type())) + ")"}))
+CHARON_SAY(QUrlQuery, v.isEmpty() ? "QUrlQuery()" : !(QUrlQuery(v.toString(QUrl::FullyEncoded)) == v) ? unknown : joined("QUrlQuery", {letters(v.toString(QUrl::FullyEncoded))}))
+#ifdef CHARON_QTNETWORK
+CHARON_SAY(QHostAddress, v.isNull() ? "QHostAddress()" : !(QHostAddress(v.toString()) == v) ? unknown : joined("QHostAddress", {letters(v.toString())}))
+#endif
+#ifdef CHARON_QTPOSITIONING
+CHARON_SAY(QGeoCoordinate, !v.isValid() ? "QGeoCoordinate()" : std::isnan(v.altitude()) ? joined("QGeoCoordinate", {fraction(v.latitude()), fraction(v.longitude())})
+                                                                : joined("QGeoCoordinate", {fraction(v.latitude()), fraction(v.longitude()), fraction(v.altitude())}))
+#endif
+#ifdef CHARON_QTBLUETOOTH
+CHARON_SAY(QBluetoothAddress, v.isNull() ? "QBluetoothAddress()" : joined("QBluetoothAddress", {letters(v.toString())}))
+CHARON_SAY(QBluetoothUuid, v.isNull() ? "QBluetoothUuid()" : joined("QBluetoothUuid", {joined("QUuid", {letters(v.toString())})}))
+#endif
 CHARON_SAY(QKeyCombination, joined("QKeyCombination.fromCombined", {std::to_string(v.toCombined())}))
 
 inline std::string json(const QJsonValue &v) {
@@ -290,6 +349,16 @@ inline std::string pen(const QPen &v) {
                          "Qt.PenJoinStyle(" + std::to_string(int(v.joinStyle())) + ")"});
 }
 CHARON_SAY(QPen, pen(v))
+//  A font Charon handed over: that of the machine is another one on each.
+inline std::string font(const QFont &v) {
+  if (v.family() != "Hello World" && v.family() != "abcdefgh")
+    return unknown;
+  if (!(QFont(v.family(), v.pointSize(), v.weight(), v.italic()) == v))
+    return unknown;
+  return joined("QFont", {letters(v.family()), say(v.pointSize()), std::to_string(int(v.weight())), say(v.italic())});
+}
+CHARON_SAY(QFont, font(v))
+CHARON_SAY(QPageSize, !v.isValid() ? "QPageSize()" : v.id() == QPageSize::Custom || !(QPageSize(v.id()) == v) ? unknown : joined("QPageSize", {"QPageSize.PageSizeId(" + std::to_string(int(v.id())) + ")"}))
 CHARON_SAY(QVector2D, joined("QVector2D", {small(v.x()), small(v.y())}))
 CHARON_SAY(QVector3D, joined("QVector3D", {small(v.x()), small(v.y()), small(v.z())}))
 CHARON_SAY(QVector4D, joined("QVector4D", {small(v.x()), small(v.y()), small(v.z()), small(v.w())}))
@@ -324,6 +393,16 @@ CHARON_SAY(QImage, picture(v))
 CHARON_SAY(QTextLength, joined("QTextLength", {"QTextLength.Type(" + std::to_string(int(v.type())) + ")", fraction(v.rawValue())}))
 CHARON_SAY(QPageRanges, v == QPageRanges() ? "QPageRanges()" : v.isEmpty() ? unknown : joined("QPageRanges.fromString", {letters(v.toString())}))
 CHARON_SAY(QRgba64, joined("QRgba64.fromRgba64", {say(v.red()), say(v.green()), say(v.blue()), say(v.alpha())}))
+#endif
+
+#ifdef CHARON_QTWIDGETS
+inline std::string policy(const QSizePolicy &v) {
+  if (!(QSizePolicy(v.horizontalPolicy(), v.verticalPolicy(), v.controlType()) == v))
+    return unknown;
+  return joined("QSizePolicy", {"QSizePolicy.Policy(" + std::to_string(int(v.horizontalPolicy())) + ")", "QSizePolicy.Policy(" + std::to_string(int(v.verticalPolicy())) + ")",
+                                "QSizePolicy.ControlType(" + std::to_string(int(v.controlType())) + ")"});
+}
+CHARON_SAY(QSizePolicy, policy(v))
 #endif
 
 //  All that the answer of a comparison means: its size is another on each
@@ -464,6 +543,14 @@ public:
       }
     }
     all = std::move(good);
+  }
+  //  For an object there is none to compare with: all that it tells.
+  void tell(int step) {
+    begin();
+    for (const One &one : all) {
+      if (one.last != unknown && one.last != ended)
+        put(step, (word + "." + one.name).c_str(), one.last);
+    }
   }
   void changed(int step) {
     const std::vector<std::string> now = readAll();

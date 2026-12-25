@@ -7,11 +7,13 @@ TestQPlace asks each function of QPlace what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QStringList, QUrl
+from cutienator.QtCore import QList, QStringList, QUrl
 from cutienator.QtGui import QGuiApplication
 from cutienator.QtLocation import QLocation, QPlace, QPlaceAttribute
+from cutienator.QtLocation import QPlaceCategory, QPlaceContactDetail
 from cutienator.QtLocation import QPlaceContent, QPlaceIcon, QPlaceRatings
 from cutienator.QtLocation import QPlaceSupplier
+from cutienator.QtPositioning import QGeoLocation
 
 from tests.charon_test import CharonTest
 
@@ -25,6 +27,22 @@ class TestQPlace(CharonTest):
     """The objects the calls are made on."""
     self.one = QPlace()
     self.other = QPlace()
+
+  def test_categories(self) -> None:
+    """What 'categories' answers."""
+    one, other = self.one, self.other
+    #  QList<QPlaceCategory> QPlace::categories() const
+    self.assertEqual(len(one.categories()), 0)
+    self.assertEqual(len(other.categories()), 0)
+
+  def test_location(self) -> None:
+    """What 'location' answers."""
+    one, other = self.one, self.other
+    #  QGeoLocation QPlace::location() const
+    given = one.location()
+    self.assertIs(type(given), QGeoLocation)
+    given = other.location()
+    self.assertIs(type(given), QGeoLocation)
 
   def test_ratings(self) -> None:
     """What 'ratings' answers."""
@@ -141,6 +159,14 @@ class TestQPlace(CharonTest):
     self.assertAnswer(one.contactTypes(), QStringList([]))
     self.assertAnswer(other.contactTypes(), QStringList([]))
 
+  def test_contact_details(self) -> None:
+    """What 'contactDetails' answers."""
+    one, other = self.one, self.other
+    #  QList<QPlaceContactDetail> QPlace::contactDetails(const QString
+    #      &contactType) const
+    self.assertEqual(len(one.contactDetails('Hello World')), 0)
+    self.assertEqual(len(other.contactDetails('abcdefgh')), 0)
+
   def test_visibility(self) -> None:
     """What 'visibility' answers."""
     one, other = self.one, self.other
@@ -157,6 +183,53 @@ class TestQPlace(CharonTest):
     self.assertAnswer(one.isEmpty(), True)
     self.assertAnswer(other.isEmpty(), True)
 
+  def test_set_category(self) -> None:
+    """What 'setCategory' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::setCategory(const QPlaceCategory &category)
+    one.setCategory(QPlaceCategory())
+    self.assertEqual(len(one.categories()), 1)
+    self.assertAnswer(one.isEmpty(), False)
+    other.setCategory(QPlaceCategory())
+    self.assertEqual(len(other.categories()), 1)
+    self.assertAnswer(other.isEmpty(), False)
+
+  def test_set_categories(self) -> None:
+    """What 'setCategories' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::setCategories(const QList<QPlaceCategory> &categories)
+    one.setCategories(
+        QList[QPlaceCategory](
+            [QPlaceCategory(), QPlaceCategory(), QPlaceCategory()]))
+    self.assertEqual(len(one.categories()), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    other.setCategories(
+        QList[QPlaceCategory](
+            [QPlaceCategory(), QPlaceCategory(), QPlaceCategory()]))
+    self.assertEqual(len(other.categories()), 3)
+    self.assertAnswer(other.isEmpty(), False)
+
+  def test_set_location(self) -> None:
+    """What 'setLocation' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::setLocation(const QGeoLocation &location)
+    one.setLocation(QGeoLocation())
+    other.setLocation(QGeoLocation())
+
+  def test_set_ratings(self) -> None:
+    """What 'setRatings' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::setRatings(const QPlaceRatings &ratings)
+    one.setRatings(QPlaceRatings())
+    other.setRatings(QPlaceRatings())
+
+  def test_set_supplier(self) -> None:
+    """What 'setSupplier' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::setSupplier(const QPlaceSupplier &supplier)
+    one.setSupplier(QPlaceSupplier())
+    other.setSupplier(QPlaceSupplier())
+
   def test_set_attribution(self) -> None:
     """What 'setAttribution' answers."""
     one, other = self.one, self.other
@@ -167,6 +240,13 @@ class TestQPlace(CharonTest):
     other.setAttribution('abcdefgh')
     self.assertAnswer(other.attribution(), 'abcdefgh')
     self.assertAnswer(other.isEmpty(), False)
+
+  def test_set_icon(self) -> None:
+    """What 'setIcon' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::setIcon(const QPlaceIcon &icon)
+    one.setIcon(QPlaceIcon())
+    other.setIcon(QPlaceIcon())
 
   def test_set_total_content_count(self) -> None:
     """What 'setTotalContentCount' answers."""
@@ -207,6 +287,38 @@ class TestQPlace(CharonTest):
     self.assertAnswer(one.detailsFetched(), True)
     other.setDetailsFetched(False)
 
+  def test_set_extended_attribute(self) -> None:
+    """What 'setExtendedAttribute' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::setExtendedAttribute(const QString &attributeType, const
+    #      QPlaceAttribute &attribute)
+    one.setExtendedAttribute('Hello World', QPlaceAttribute())
+    other.setExtendedAttribute('abcdefgh', QPlaceAttribute())
+
+  def test_set_contact_details(self) -> None:
+    """What 'setContactDetails' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::setContactDetails(const QString &contactType,
+    #      QList<QPlaceContactDetail> details)
+    one.setContactDetails(
+        'Hello World',
+        QList[QPlaceContactDetail](
+            [
+                QPlaceContactDetail(),
+                QPlaceContactDetail(),
+                QPlaceContactDetail()]))
+    self.assertAnswer(one.contactTypes(), QStringList(['Hello World']))
+    self.assertAnswer(one.isEmpty(), False)
+    other.setContactDetails(
+        'abcdefgh',
+        QList[QPlaceContactDetail](
+            [
+                QPlaceContactDetail(),
+                QPlaceContactDetail(),
+                QPlaceContactDetail()]))
+    self.assertAnswer(other.contactTypes(), QStringList(['abcdefgh']))
+    self.assertAnswer(other.isEmpty(), False)
+
   def test_set_visibility(self) -> None:
     """What 'setVisibility' answers."""
     one, other = self.one, self.other
@@ -220,6 +332,24 @@ class TestQPlace(CharonTest):
         other.visibility(), QLocation.Visibility.PublicVisibility)
     self.assertAnswer(other.isEmpty(), False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QPlace &lhs, const QPlace &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QPlace(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QPlace &lhs, const QPlace &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QPlace(), False)
+
   def test_made(self) -> None:
     """What a new QPlace answers."""
     one, other = self.one, self.other
@@ -228,3 +358,15 @@ class TestQPlace(CharonTest):
     #  QPlace::QPlace(const QPlace &other)
     made = QPlace(other)
     made = QPlace(one)
+
+  def test_append_contact_detail(self) -> None:
+    """What 'appendContactDetail' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::appendContactDetail(const QString &contactType, const
+    #      QPlaceContactDetail &detail)
+    one.appendContactDetail('Hello World', QPlaceContactDetail())
+    self.assertAnswer(one.contactTypes(), QStringList(['Hello World']))
+    self.assertAnswer(one.isEmpty(), False)
+    other.appendContactDetail('abcdefgh', QPlaceContactDetail())
+    self.assertAnswer(other.contactTypes(), QStringList(['abcdefgh']))
+    self.assertAnswer(other.isEmpty(), False)

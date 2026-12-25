@@ -7,6 +7,7 @@ TestQClipPlane asks each function of QClipPlane what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QClipPlane
 from cutienator.QtGui import QGuiApplication, QVector3D
 
@@ -88,6 +89,15 @@ class TestQClipPlane(CharonTest):
     self.assertAnswer(one.distance(), 1.5)
     other.setDistance(0.25)
     self.assertAnswer(other.distance(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QClipPlane answers."""
+    #  Qt3DRender::QClipPlane::QClipPlane(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QClipPlane(parent)
+    parent2 = QNode()
+    made = QClipPlane(parent2)
+    made = QClipPlane()
 
   def test_plane_index_changed(self) -> None:
     """What 'planeIndexChanged' answers."""

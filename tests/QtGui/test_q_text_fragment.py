@@ -75,7 +75,47 @@ class TestQTextFragment(CharonTest):
     self.assertAnswer(one.text(), '')
     self.assertAnswer(other.text(), '')
 
+  def test_glyph_runs(self) -> None:
+    """What 'glyphRuns' answers."""
+    one, other = self.one, self.other
+    #  QList<QGlyphRun> QTextFragment::glyphRuns(int from, int length) const
+    self.assertEqual(len(one.glyphRuns(2, 3)), 0)
+    self.assertEqual(len(other.glyphRuns(3, 5)), 0)
+    self.assertEqual(len(one.glyphRuns()), 0)
+    self.assertEqual(len(one.glyphRuns(2)), 0)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QTextFragment::operator==(const QTextFragment &o) const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QTextFragment(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QTextFragment::operator!=(const QTextFragment &o) const
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QTextFragment(), False)
+
+  def test_lt(self) -> None:
+    """What 'operator<' answers."""
+    one, other = self.one, self.other
+    #  bool QTextFragment::operator<(const QTextFragment &o) const
+    self.assertAnswer(one < other, False)
+    self.assertAnswer(other < one, False)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(other < QTextFragment(), False)
+
   def test_made(self) -> None:
     """What a new QTextFragment answers."""
+    one, other = self.one, self.other
     #  QTextFragment::QTextFragment()
     made = QTextFragment()
+    #  QTextFragment::QTextFragment(const QTextFragment &o)
+    made = QTextFragment(other)
+    made = QTextFragment(one)

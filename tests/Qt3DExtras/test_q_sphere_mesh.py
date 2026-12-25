@@ -7,6 +7,7 @@ TestQSphereMesh asks each function of QSphereMesh what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QSphereMesh
 from cutienator.QtGui import QGuiApplication
 
@@ -103,6 +104,15 @@ class TestQSphereMesh(CharonTest):
     one.setGenerateTangents(True)
     self.assertAnswer(one.generateTangents(), True)
     other.setGenerateTangents(False)
+
+  def test_made(self) -> None:
+    """What a new QSphereMesh answers."""
+    #  Qt3DExtras::QSphereMesh::QSphereMesh(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QSphereMesh(parent)
+    parent2 = QNode()
+    made = QSphereMesh(parent2)
+    made = QSphereMesh()
 
   def test_radius_changed(self) -> None:
     """What 'radiusChanged' answers."""

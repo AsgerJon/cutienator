@@ -8,8 +8,8 @@ TestQTextLayout asks each function of QTextLayout what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QPointF, QRectF, Qt
-from cutienator.QtGui import QFont, QGuiApplication, QPicture, QTextLayout
-from cutienator.QtGui import QTextLine, QTextOption
+from cutienator.QtGui import QFont, QGuiApplication, QPicture, QTextBlock
+from cutienator.QtGui import QTextLayout, QTextLine, QTextOption
 
 from tests.charon_test import CharonTest
 
@@ -21,17 +21,8 @@ class TestQTextLayout(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTextLayout()
+    self.one = QTextLayout('Hello World')
     self.other = QTextLayout()
-
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QTextLayout::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
 
   def test_engine(self) -> None:
     """What 'engine' answers."""
@@ -44,7 +35,7 @@ class TestQTextLayout(CharonTest):
     """What 'text' answers."""
     one, other = self.one, self.other
     #  QString QTextLayout::text() const
-    self.assertAnswer(one.text(), '')
+    self.assertAnswer(one.text(), 'Hello World')
     self.assertAnswer(other.text(), '')
 
   def test_text_option(self) -> None:
@@ -69,6 +60,13 @@ class TestQTextLayout(CharonTest):
     #  QString QTextLayout::preeditAreaText() const
     self.assertAnswer(one.preeditAreaText(), '')
     self.assertAnswer(other.preeditAreaText(), '')
+
+  def test_formats(self) -> None:
+    """What 'formats' answers."""
+    one, other = self.one, self.other
+    #  QList<FormatRange> QTextLayout::formats() const
+    self.assertEqual(len(one.formats()), 0)
+    self.assertEqual(len(other.formats()), 0)
 
   def test_cache_enabled(self) -> None:
     """What 'cacheEnabled' answers."""
@@ -115,9 +113,9 @@ class TestQTextLayout(CharonTest):
     """What 'isValidCursorPosition' answers."""
     one, other = self.one, self.other
     #  bool QTextLayout::isValidCursorPosition(int pos) const
-    self.assertAnswer(one.isValidCursorPosition(2), False)
+    self.assertAnswer(one.isValidCursorPosition(2), True)
     self.assertAnswer(other.isValidCursorPosition(3), False)
-    self.assertAnswer(one.isValidCursorPosition(5), False)
+    self.assertAnswer(one.isValidCursorPosition(5), True)
     self.assertAnswer(other.isValidCursorPosition(7), False)
 
   def test_next_cursor_position(self) -> None:
@@ -125,10 +123,10 @@ class TestQTextLayout(CharonTest):
     one, other = self.one, self.other
     #  int QTextLayout::nextCursorPosition(int oldPos, CursorMode mode) const
     self.assertAnswer(
-        one.nextCursorPosition(2, QTextLayout.CursorMode.SkipWords), 2)
+        one.nextCursorPosition(2, QTextLayout.CursorMode.SkipWords), 6)
     self.assertAnswer(
         other.nextCursorPosition(3, QTextLayout.CursorMode.SkipWords), 3)
-    self.assertAnswer(one.nextCursorPosition(2), 2)
+    self.assertAnswer(one.nextCursorPosition(2), 3)
 
   def test_previous_cursor_position(self) -> None:
     """What 'previousCursorPosition' answers."""
@@ -136,23 +134,23 @@ class TestQTextLayout(CharonTest):
     #  int QTextLayout::previousCursorPosition(int oldPos, CursorMode mode)
     #      const
     self.assertAnswer(
-        one.previousCursorPosition(2, QTextLayout.CursorMode.SkipWords), 2)
+        one.previousCursorPosition(2, QTextLayout.CursorMode.SkipWords), 0)
     self.assertAnswer(
         other.previousCursorPosition(3, QTextLayout.CursorMode.SkipWords), 3)
-    self.assertAnswer(one.previousCursorPosition(2), 2)
+    self.assertAnswer(one.previousCursorPosition(2), 1)
 
   def test_left_cursor_position(self) -> None:
     """What 'leftCursorPosition' answers."""
     one, other = self.one, self.other
     #  int QTextLayout::leftCursorPosition(int oldPos) const
-    self.assertAnswer(one.leftCursorPosition(2), 2)
+    self.assertAnswer(one.leftCursorPosition(2), 1)
     self.assertAnswer(other.leftCursorPosition(3), 3)
 
   def test_right_cursor_position(self) -> None:
     """What 'rightCursorPosition' answers."""
     one, other = self.one, self.other
     #  int QTextLayout::rightCursorPosition(int oldPos) const
-    self.assertAnswer(one.rightCursorPosition(2), 2)
+    self.assertAnswer(one.rightCursorPosition(2), 3)
     self.assertAnswer(other.rightCursorPosition(3), 3)
 
   def test_position(self) -> None:
@@ -183,19 +181,43 @@ class TestQTextLayout(CharonTest):
     self.assertAnswer(one.maximumWidth(), 0.0)
     self.assertAnswer(other.maximumWidth(), 0.0)
 
+  def test_glyph_runs(self) -> None:
+    """What 'glyphRuns' answers."""
+    one, other = self.one, self.other
+    #  QList<QGlyphRun> QTextLayout::glyphRuns(int from, int length,
+    #      GlyphRunRetrievalFlags flags) const
+    self.assertEqual(
+        len(
+            one.glyphRuns(
+                2,
+                3,
+                QTextLayout.GlyphRunRetrievalFlags.RetrieveGlyphIndexes)),
+        0)
+    self.assertEqual(
+        len(
+            other.glyphRuns(
+                3, 5, QTextLayout.GlyphRunRetrievalFlags.RetrieveAll)),
+        0)
+    #  QList<QGlyphRun> QTextLayout::glyphRuns(int from, int length) const
+    self.assertEqual(len(one.glyphRuns(2, 3)), 0)
+    self.assertEqual(len(other.glyphRuns(3, 5)), 0)
+    self.assertEqual(len(one.glyphRuns()), 0)
+    self.assertEqual(len(one.glyphRuns(2)), 0)
+
   def test_set_font(self) -> None:
     """What 'setFont' answers."""
     one, other = self.one, self.other
     #  void QTextLayout::setFont(const QFont &f)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_text(self) -> None:
     """What 'setText' answers."""
     one, other = self.one, self.other
     #  void QTextLayout::setText(const QString &string)
     one.setText('Hello World')
-    self.assertAnswer(one.text(), 'Hello World')
     other.setText('abcdefgh')
     self.assertAnswer(other.text(), 'abcdefgh')
 
@@ -256,21 +278,27 @@ class TestQTextLayout(CharonTest):
     """What a new QTextLayout answers."""
     #  QTextLayout::QTextLayout()
     made = QTextLayout()
+    self.assertAnswer(made.text(), '')
     #  QTextLayout::QTextLayout(const QString &text)
     made = QTextLayout('Hello World')
-    self.assertAnswer(made.text(), 'Hello World')
     made = QTextLayout('abcdefgh')
     self.assertAnswer(made.text(), 'abcdefgh')
     #  QTextLayout::QTextLayout(const QString &text, const QFont &font, const
     #      QPaintDevice *paintdevice)
     paintdevice = QPicture()
     made = QTextLayout('Hello World', QFont('Hello World', 12), paintdevice)
-    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.font(), QFont('Hello World', 12, 400, False))
     paintdevice2 = QPicture()
     made = QTextLayout('abcdefgh', QFont('abcdefgh', 9, 75), paintdevice2)
+    self.assertAnswer(made.font(), QFont('abcdefgh', 9, 75, False))
     self.assertAnswer(made.text(), 'abcdefgh')
     made = QTextLayout('Hello World', QFont('Hello World', 12))
-    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.font(), QFont('Hello World', 12, 400, False))
+    #  QTextLayout::QTextLayout(const QTextBlock &b)
+    made = QTextLayout(QTextBlock())
+    self.assertAnswer(made.text(), '')
+    made = QTextLayout(QTextBlock())
+    self.assertAnswer(made.text(), '')
 
   def test_clear_formats(self) -> None:
     """What 'clearFormats' answers."""

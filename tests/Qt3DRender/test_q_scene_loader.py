@@ -7,6 +7,7 @@ TestQSceneLoader asks each function of QSceneLoader what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QSceneLoader
 from cutienator.QtCore import QStringList, QUrl
 from cutienator.QtGui import QGuiApplication
@@ -94,6 +95,15 @@ class TestQSceneLoader(CharonTest):
         QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
     other.setSource(QUrl('file:///home/me/notes.txt'))
     self.assertAnswer(other.source(), QUrl('file:///home/me/notes.txt'))
+
+  def test_made(self) -> None:
+    """What a new QSceneLoader answers."""
+    #  Qt3DRender::QSceneLoader::QSceneLoader(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QSceneLoader(parent)
+    parent2 = QNode()
+    made = QSceneLoader(parent2)
+    made = QSceneLoader()
 
   def test_source_changed(self) -> None:
     """What 'sourceChanged' answers."""

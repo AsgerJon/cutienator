@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QAttribute
+from cutienator.Qt3DCore import QAttribute, QNode
 from cutienator.Qt3DExtras import QCylinderGeometry
 from cutienator.QtGui import QGuiApplication
 
@@ -139,6 +139,15 @@ class TestQCylinderGeometry(CharonTest):
     self.assertAnswer(one.length(), 1.5)
     other.setLength(0.25)
     self.assertAnswer(other.length(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QCylinderGeometry answers."""
+    #  Qt3DExtras::QCylinderGeometry::QCylinderGeometry(QNode *parent)
+    parent = QNode()
+    made = QCylinderGeometry(parent)
+    parent2 = QNode()
+    made = QCylinderGeometry(parent2)
+    made = QCylinderGeometry()
 
   def test_update_vertices(self) -> None:
     """What 'updateVertices' answers."""

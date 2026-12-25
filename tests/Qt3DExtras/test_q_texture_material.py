@@ -8,8 +8,10 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QTextureMaterial
 from cutienator.Qt3DRender import QTexture2D
+from cutienator.QtCore import Qt
 from cutienator.QtGui import QGuiApplication, QMatrix3x3, QVector2D
 
 from tests.charon_test import CharonTest
@@ -85,6 +87,16 @@ class TestQTextureMaterial(CharonTest):
     self.assertAnswer(one.isAlphaBlendingEnabled(), True)
     other.setAlphaBlendingEnabled(False)
 
+  def test_made(self) -> None:
+    """What a new QTextureMaterial answers."""
+    #  Qt3DExtras::QTextureMaterial::QTextureMaterial(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QTextureMaterial(parent)
+    parent2 = QNode()
+    made = QTextureMaterial(parent2)
+    made = QTextureMaterial()
+
   def test_texture_offset_changed(self) -> None:
     """What 'textureOffsetChanged' answers."""
     one, other = self.one, self.other
@@ -106,6 +118,14 @@ class TestQTextureMaterial(CharonTest):
     #      enabled)
     self.assertEmits(one.alphaBlendingEnabledChanged, (True,), (True,))
     self.assertEmits(other.alphaBlendingEnabledChanged, (False,), (False,))
+
+  def test_set_texture_transform(self) -> None:
+    """What 'setTextureTransform' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QTextureMaterial::setTextureTransform(const
+    #      QMatrix3x3 &matrix)
+    one.setTextureTransform(QMatrix3x3(Qt.Initialization(3)))
+    other.setTextureTransform(QMatrix3x3())
 
   def test_texture_transform(self) -> None:
     """What 'textureTransform' answers."""

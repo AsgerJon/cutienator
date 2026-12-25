@@ -7,8 +7,8 @@ TestQJsonArray asks each function of QJsonArray what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QJsonArray, QJsonDocument, QJsonValue, QList
-from cutienator.QtCore import QStringList, QVariant
+from cutienator.QtCore import QJsonArray, QJsonDocument, QJsonValue
+from cutienator.QtCore import QJsonValueRef, QList, QStringList, QVariant
 
 from tests.charon_test import CharonTest
 
@@ -37,6 +37,36 @@ class TestQJsonArray(CharonTest):
             QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e'])),
         QJsonDocument.fromJson(
             b'["x","gh","yz","a","bb","ccc","d","e"]').array())
+
+  def test_from_variant_list(self) -> None:
+    """What 'fromVariantList' answers."""
+    #  QJsonArray QJsonArray::fromVariantList(const QVariantList &list)
+    self.assertAnswer(
+        QJsonArray.fromVariantList(
+            QList[QVariant](
+                [
+                    QVariant(5),
+                    QVariant('12'),
+                    QVariant(2.5),
+                    QVariant(5),
+                    QVariant('12'),
+                    QVariant(2.5),
+                    QVariant(5),
+                    QVariant('12')])),
+        QJsonDocument.fromJson(b'[5,"12",2.5,5,"12",2.5,5,"12"]').array())
+    self.assertAnswer(
+        QJsonArray.fromVariantList(
+            QList[QVariant](
+                [
+                    QVariant('12'),
+                    QVariant(2.5),
+                    QVariant(5),
+                    QVariant('12'),
+                    QVariant(2.5),
+                    QVariant(5),
+                    QVariant('12'),
+                    QVariant(2.5)])),
+        QJsonDocument.fromJson(b'["12",2.5,5,"12",2.5,5,"12",2.5]').array())
 
   def test_to_variant_list(self) -> None:
     """What 'toVariantList' answers."""
@@ -136,10 +166,36 @@ class TestQJsonArray(CharonTest):
     """What 'operator[]' answers."""
     one, other = self.one, self.other
     #  QJsonValueRef QJsonArray::operator[](qsizetype i)
-    one[2]
+    given = one[2]
+    self.assertIs(type(given), QJsonValueRef)
+    self.assertAnswer(given.toVariant(), QVariant(True))
+    self.assertAnswer(given.type(), QJsonValue.Type.Bool)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.isBool(), True)
+    self.assertAnswer(given.isDouble(), False)
+    self.assertAnswer(given.isString(), False)
+    self.assertAnswer(given.isArray(), False)
+    self.assertAnswer(given.isObject(), False)
+    self.assertAnswer(given.isUndefined(), False)
+    self.assertAnswer(given.toArray(), QJsonDocument.fromJson(b'[]').array())
+    self.assertAnswer(
+        given.toObject(), QJsonDocument.fromJson(b'{}').object())
     self.assertAnswer(
         one, QJsonDocument.fromJson(b'[1,"b",true,4,5,6,7,8]').array())
-    other[3]
+    given = other[3]
+    self.assertIs(type(given), QJsonValueRef)
+    self.assertAnswer(given.toVariant(), QVariant(5))
+    self.assertAnswer(given.type(), QJsonValue.Type.Double)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.isBool(), False)
+    self.assertAnswer(given.isDouble(), True)
+    self.assertAnswer(given.isString(), False)
+    self.assertAnswer(given.isArray(), False)
+    self.assertAnswer(given.isObject(), False)
+    self.assertAnswer(given.isUndefined(), False)
+    self.assertAnswer(given.toArray(), QJsonDocument.fromJson(b'[]').array())
+    self.assertAnswer(
+        given.toObject(), QJsonDocument.fromJson(b'{}').object())
     self.assertAnswer(
         other, QJsonDocument.fromJson(b'[8,7,6,5,"d",3,2,1]').array())
 

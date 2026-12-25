@@ -71,6 +71,13 @@ class TestQFontInfo(CharonTest):
     self.assertAnswer(one.styleHint(), QFont.StyleHint.AnyStyle)
     self.assertAnswer(other.styleHint(), QFont.StyleHint.AnyStyle)
 
+  def test_variable_axes(self) -> None:
+    """What 'variableAxes' answers."""
+    one, other = self.one, self.other
+    #  QList<QFontVariableAxis> QFontInfo::variableAxes() const
+    self.assertEqual(len(one.variableAxes()), 0)
+    self.assertEqual(len(other.variableAxes()), 0)
+
   def test_exact_match(self) -> None:
     """What 'exactMatch' answers."""
     one, other = self.one, self.other

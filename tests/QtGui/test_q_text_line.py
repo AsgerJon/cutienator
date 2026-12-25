@@ -38,5 +38,9 @@ class TestQTextLine(CharonTest):
 
   def test_made(self) -> None:
     """What a new QTextLine answers."""
+    one, other = self.one, self.other
     #  QTextLine::QTextLine()
     made = QTextLine()
+    #  QTextLine::QTextLine(const QTextLine &other)
+    made = QTextLine(other)
+    made = QTextLine(one)

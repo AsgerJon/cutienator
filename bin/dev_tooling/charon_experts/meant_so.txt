@@ -3,6 +3,7 @@
 #  test would write it or the declaration of C++, and why, between bars. A
 #  star in the place of the call is for a whole class file, which is tested by
 #  hand: it works on files, on programs, or on what the whole program shares.
+#  A function that tells of the machine is not read after other calls either.
 #  The word 'objects' is for one whose objects are made by Qt alone, the word
 #  'readings' for one that is changed as it is read.
 QtCore/_q_string.py | bool QString::isSharedWith(const QString &other) const | text crosses as a copy, which shares nothing
@@ -25,7 +26,6 @@ QtCore/_q_library.py | * | it opens libraries
 QtCore/_q_library_info.py | * | it tells of the machine
 QtCore/_q_plugin_loader.py | * | it opens libraries
 QtCore/_q_plugin_meta_data.py | * | it reads memory a plugin has
-QtCore/_q_factory_loader.py | * | it opens libraries
 QtCore/_q_standard_paths.py | * | it tells of the machine
 QtCore/_q_sys_info.py | * | it tells of the machine
 QtCore/_q_core_application.py | * | it is the program itself
@@ -264,3 +264,226 @@ QtCore5Compat/_q_string_ref.py | other.truncate(3) | an empty text has nothing t
 QtCore5Compat/_q_text_codec.py | QList<QByteArray> QTextCodec::availableCodecs() | another list on each machine
 QtCore5Compat/_q_text_codec.py | QList<int> QTextCodec::availableMibs() | another list on each machine
 QtGraphs/_q_custom3_d_item.py | bool QCustom3DItem::isRotationAbsolute() const | Qt never sets it in a new one
+QtHelp/_q_help_engine.py | * | it works on databases
+QtHelp/_q_help_engine_core.py | * | it works on databases
+QtHelp/_q_help_search_engine.py | * | it works on databases
+QtHelp/_q_help_search_engine_core.py | * | it works on databases
+QtHelp/_q_help_filter_engine.py | * | it works on databases
+QtHelp/_q_compressed_help_info.py | * | it works on databases
+QtQuick3D/_q_quick3_d.py | * | it works on the graphics card
+QtQuick3DRuntimeRender/_q_s_s_g_rhi_context.py | * | it works on the graphics card
+QtQuick3DRuntimeRender/_q_s_s_g_render_context_interface.py | * | it works on the graphics card
+QtQuick3DRuntimeRender/_q_s_s_g_debug_draw_system.py | * | it works on the graphics card
+QtQuickWidgets/_q_quick_widget.py | * | it works on the graphics card
+QtOpenGLWidgets/_q_open_g_l_widget.py | * | it works on the graphics card
+QtCanvasPainter/_q_canvas_painter.py | * | it works on the graphics card
+QtCanvasPainter/_q_canvas_rhi_paint_driver.py | * | it works on the graphics card
+QtCanvasPainter/_q_canvas_painter_factory.py | * | it works on the graphics card
+QtCanvasPainter/_q_canvas_painter_widget.py | * | it works on the graphics card
+QtCanvasPainter/_q_canvas_painter_item.py | * | it works on the graphics card
+QtCanvasPainter/_q_canvas_painter_item_renderer.py | * | it works on the graphics card
+QtMultimediaWidgets/_q_video_widget.py | * | it works on the graphics card
+QtPrintSupport/_q_printer.py | * | it works on the printers of the machine
+QtPrintSupport/_q_printer_info.py | * | it works on the printers of the machine
+QtPrintSupport/_q_print_dialog.py | * | it works on the printers of the machine
+QtPrintSupport/_q_abstract_print_dialog.py | * | it works on the printers of the machine
+QtPrintSupport/_q_page_setup_dialog.py | * | it works on the printers of the machine
+QtPrintSupport/_q_print_preview_dialog.py | * | it works on the printers of the machine
+QtPrintSupport/_q_print_preview_widget.py | * | it works on the printers of the machine
+QtPrintSupport/_q_print_engine.py | * | it works on the printers of the machine
+QtNetwork/_q_abstract_socket.py | * | it works on the network
+QtNetwork/_q_tcp_socket.py | * | it works on the network
+QtNetwork/_q_udp_socket.py | * | it works on the network
+QtNetwork/_q_sctp_socket.py | * | it works on the network
+QtNetwork/_q_ssl_socket.py | * | it works on the network
+QtNetwork/_q_tcp_server.py | * | it works on the network
+QtNetwork/_q_ssl_server.py | * | it works on the network
+QtNetwork/_q_sctp_server.py | * | it works on the network
+QtNetwork/_q_local_socket.py | * | it works on the network
+QtNetwork/_q_local_server.py | * | it works on the network
+QtNetwork/_q_network_access_manager.py | * | it works on the network
+QtNetwork/_q_rest_access_manager.py | * | it works on the network
+QtNetwork/_q_rest_reply.py | * | it works on the network
+QtNetwork/_q_network_reply.py | * | it works on the network
+QtNetwork/_q_network_information.py | * | it works on the network
+QtNetwork/_q_network_interface.py | * | it works on the network
+QtNetwork/_q_network_proxy_factory.py | * | it works on the network
+QtNetwork/_q_dns_lookup.py | * | it works on the network
+QtNetwork/_q_dtls.py | * | it works on the network
+QtNetworkAuth/_q_abstract_o_auth.py | * | it works on the network
+QtNetworkAuth/_q_abstract_o_auth2.py | * | it works on the network
+QtNetworkAuth/_q_o_auth1.py | * | it works on the network
+QtNetworkAuth/_q_o_auth2_authorization_code_flow.py | * | it works on the network
+QtNetworkAuth/_q_o_auth2_device_authorization_flow.py | * | it works on the network
+QtNetworkAuth/_q_o_auth_http_server_reply_handler.py | * | it works on the network
+QtNetworkAuth/_q_o_auth_uri_scheme_reply_handler.py | * | it works on the network
+QtWebSockets/_q_web_socket.py | * | it works on the network
+QtWebSockets/_q_web_socket_server.py | * | it works on the network
+QtHttpServer/_q_abstract_http_server.py | * | it works on the network
+QtHttpServer/_q_http_server.py | * | it works on the network
+QtGrpc/_q_grpc_http2_channel.py | * | it works on the network
+QtRemoteObjects/_q_remote_object_node.py | * | it works on the network
+QtRemoteObjects/_q_remote_object_host.py | * | it works on the network
+QtRemoteObjects/_q_remote_object_host_base.py | * | it works on the network
+QtRemoteObjects/_q_remote_object_registry_host.py | * | it works on the network
+QtRemoteObjects/_qt_r_o_client_factory.py | * | it works on the network
+QtRemoteObjects/_qt_r_o_server_factory.py | * | it works on the network
+QtRemoteObjects/_qt_r_o_client_io_device.py | * | it works on the network
+QtRemoteObjects/_qt_r_o_server_io_device.py | * | it works on the network
+QtRemoteObjects/_qt_r_o_io_device_base.py | * | it works on the network
+QtRemoteObjects/_q_connection_abstract_server.py | * | it works on the network
+QtRemoteObjects/_q_i_o_qnx_source.py | * | it works on the network
+QtRemoteObjects/_q_qnx_native_io.py | * | it works on the network
+QtRemoteObjects/_q_qnx_native_server.py | * | it works on the network
+QtDBus/_q_d_bus_connection.py | * | it works on a bus of the machine
+QtDBus/_q_d_bus_connection_interface.py | * | it works on a bus of the machine
+QtDBus/_q_d_bus_interface.py | * | it works on a bus of the machine
+QtDBus/_q_d_bus_abstract_interface.py | * | it works on a bus of the machine
+QtDBus/_q_d_bus_abstract_interface_base.py | * | it works on a bus of the machine
+QtDBus/_q_d_bus_server.py | * | it works on a bus of the machine
+QtRemoteObjects/_q_remote_object_settings_store.py | * | it writes the settings of the machine
+QtNetwork/_q_network_disk_cache.py | * | it works on files
+QtSerialPort/_q_serial_port_info.py | * | it works on devices
+QtSerialBus/_q_can_bus.py | * | it works on devices
+QtSerialBus/_q_can_bus_device.py | * | it works on devices
+QtSerialBus/_q_can_bus_factory.py | * | it works on devices
+QtSerialBus/_q_modbus_client.py | * | it works on devices
+QtSerialBus/_q_modbus_server.py | * | it works on devices
+QtSerialBus/_q_modbus_device.py | * | it works on devices
+QtSerialBus/_q_modbus_rtu_serial_client.py | * | it works on devices
+QtSerialBus/_q_modbus_rtu_serial_server.py | * | it works on devices
+QtSerialBus/_q_modbus_tcp_client.py | * | it works on devices
+QtSerialBus/_q_modbus_tcp_server.py | * | it works on devices
+QtBluetooth/_q_bluetooth_device_discovery_agent.py | * | it works on devices
+QtBluetooth/_q_bluetooth_service_discovery_agent.py | * | it works on devices
+QtBluetooth/_q_bluetooth_local_device.py | * | it works on devices
+QtBluetooth/_q_bluetooth_server.py | * | it works on devices
+QtBluetooth/_q_bluetooth_socket.py | * | it works on devices
+QtBluetooth/_q_low_energy_controller.py | * | it works on devices
+QtBluetooth/_q_low_energy_service.py | * | it works on devices
+QtNfc/_q_near_field_manager.py | * | it works on devices
+QtNfc/_q_near_field_target.py | * | it works on devices
+QtMultimedia/_q_media_player.py | * | it works on devices
+QtMultimedia/_q_audio_decoder.py | * | it works on devices
+QtMultimedia/_q_audio_sink.py | * | it works on devices
+QtMultimedia/_q_audio_source.py | * | it works on devices
+QtMultimedia/_q_audio_input.py | * | it works on devices
+QtMultimedia/_q_audio_output.py | * | it works on devices
+QtMultimedia/_q_audio_device.py | * | it works on devices
+QtMultimedia/_q_camera.py | * | it works on devices
+QtMultimedia/_q_camera_device.py | * | it works on devices
+QtMultimedia/_q_capturable_window.py | * | it works on devices
+QtMultimedia/_q_image_capture.py | * | it works on devices
+QtMultimedia/_q_media_capture_session.py | * | it works on devices
+QtMultimedia/_q_media_devices.py | * | it works on devices
+QtMultimedia/_q_media_recorder.py | * | it works on devices
+QtMultimedia/_q_screen_capture.py | * | it works on devices
+QtMultimedia/_q_sound_effect.py | * | it works on devices
+QtMultimedia/_q_window_capture.py | * | it works on devices
+QtMultimedia/_q_platform_camera.py | * | it works on devices
+QtMultimedia/_q_platform_image_capture.py | * | it works on devices
+QtMultimedia/_q_platform_media_capture_session.py | * | it works on devices
+QtMultimedia/_q_platform_media_recorder.py | * | it works on devices
+QtMultimedia/_q_platform_surface_capture.py | * | it works on devices
+QtTextToSpeech/_q_text_to_speech.py | * | it works on devices
+QtTextToSpeech/_q_text_to_speech_engine.py | * | it works on devices
+QtTextToSpeech/_q_text_to_speech_plugin.py | * | it works on devices
+QtWebEngineCore/_q_web_engine_page.py | * | it starts programs
+QtWebEngineCore/_q_web_engine_profile.py | * | it starts programs
+QtWebEngineCore/_q_web_engine_profile_builder.py | * | it starts programs
+QtWebEngineCore/_q_web_engine_cookie_store.py | * | it starts programs
+QtWebEngineCore/_q_web_engine_client_certificate_store.py | * | it starts programs
+QtWebEngineCore/_q_web_engine_extension_manager.py | * | it starts programs
+QtWebEngineQuick/_q_quick_web_engine_profile.py | * | it starts programs
+QtWebEngineQuick/_q_quick_web_engine_view.py | * | it starts programs
+QtWebEngineWidgets/_q_web_engine_view.py | * | it starts programs
+QtWebView/_q_web_view.py | * | it starts programs
+QtWebView/_q_web_view_settings.py | * | it starts programs
+QtWaylandCompositor/_q_wayland_compositor.py | * | it opens a socket of a server
+QtWaylandCompositor/_q_wayland_quick_compositor.py | * | it opens a socket of a server
+QtSpatialAudio/_q_audio_engine.py | void QAudioEngine::start() | it plays sound
+QtSpatialAudio/_q_audio_engine.py | void QAudioEngine::resume() | it plays sound
+QtSpatialAudio/_q_spatial_sound.py | void QSpatialSound::setSource(const QUrl &url) | it reads from the network
+QtSpatialAudio/_q_spatial_sound.py | void QSpatialSound::play() | it plays sound
+QtSpatialAudio/_q_ambient_sound.py | void QAmbientSound::setSource(const QUrl &url) | it reads from the network
+QtSpatialAudio/_q_ambient_sound.py | void QAmbientSound::play() | it plays sound
+QtNetwork/_q_host_info.py | QHostInfo QHostInfo::fromName(const QString &name) | it asks the network, or tells of the machine
+QtNetwork/_q_host_info.py | QString QHostInfo::localHostName() | it asks the network, or tells of the machine
+QtNetwork/_q_host_info.py | QString QHostInfo::localDomainName() | it asks the network, or tells of the machine
+QtNetwork/_q_host_info.py | void QHostInfo::abortHostLookup(int lookupId) | it asks the network, or tells of the machine
+QtBluetooth/_q_bluetooth_service_info.py | bool QBluetoothServiceInfo::unregisterService() | it works on devices
+QtNetwork/_q_ssl_configuration.py | QList<QSslCertificate> QSslConfiguration::systemCaCertificates() | it tells of the machine
+QtNetwork/_q_ssl_configuration.py | QSslConfiguration QSslConfiguration::defaultConfiguration() | it tells of the machine
+QtNetwork/_q_ssl_configuration.py | QSslConfiguration QSslConfiguration::defaultDtlsConfiguration() | it tells of the machine
+QtPdf/_q_pdf_document.py | QSizeF QPdfDocument::pagePointSize(int page) const | an IndexError in Python: it has no page yet
+QtPdf/_q_pdf_document.py | QString QPdfDocument::pageLabel(int page) | an IndexError in Python: it has no page yet
+QtPdf/_q_pdf_document.py | QPdfSelection QPdfDocument::getAllText(int page) | an IndexError in Python: it has no page yet
+QtPdf/_q_pdf_document.py | QPdfSelection QPdfDocument::getSelection(int page, QPointF start, QPointF end) | an IndexError in Python: it has no page yet
+QtPdf/_q_pdf_document.py | QPdfSelection QPdfDocument::getSelectionAtIndex(int page, int startIndex, int maxLength) | an IndexError in Python: it has no page yet
+QtUiTools/_q_ui_loader.py | QStringList QUiLoader::pluginPaths() const | it tells of the machine
+QtCanvasPainter/_q_canvas_image_pattern.py | uint QCanvasImagePattern::serialNumber() const | Qt counts it up as the program runs
+QtNetwork/_q_http_headers.py | bool QHttpHeaders::insert(qsizetype i, QAnyStringView name, QAnyStringView value) | an IndexError in Python: it has no such place yet
+QtNetwork/_q_http_headers.py | bool QHttpHeaders::insert(qsizetype i, WellKnownHeader name, QAnyStringView value) | an IndexError in Python: it has no such place yet
+QtNetwork/_q_http_headers.py | bool QHttpHeaders::replace(qsizetype i, QAnyStringView name, QAnyStringView newValue) | an IndexError in Python: it has no such place yet
+QtNetwork/_q_http_headers.py | bool QHttpHeaders::replace(qsizetype i, WellKnownHeader name, QAnyStringView newValue) | an IndexError in Python: it has no such place yet
+QtBluetooth/_q_bluetooth_device_info.py | QList<quint16> QBluetoothDeviceInfo::manufacturerIds() const | their order is another one each time the program runs
+QtDBus/_q_d_bus_unix_file_descriptor.py | * | it closes files the program has open
+QtWebEngineCore/_q_web_engine_desktop_media_request.py | void QWebEngineDesktopMediaRequest::selectScreen(const QModelIndex &index) const | a RuntimeError in Python: no page asks for a screen here
+QtWebEngineCore/_q_web_engine_desktop_media_request.py | void QWebEngineDesktopMediaRequest::selectWindow(const QModelIndex &index) const | a RuntimeError in Python: no page asks for a window here
+QtWebEngineCore/_q_web_engine_frame.py | void QWebEngineFrame::printToPdf(const QString &filePath) | it works on files
+QtWebEngineCore/_q_web_engine_frame.py | void QWebEngineFrame::printToPdf(std::nullptr_t a0) | Python refuses what is no function
+QtWebEngineCore/_q_web_engine_frame.py | void QWebEngineFrame::printToPdf(const QJSValue &callback) | Python refuses what is no function
+QtCore/_q_animation_driver.py | qint64 QAnimationDriver::elapsed() const | the time goes on
+QtGui/_q_image.py | uchar *QImage::scanLine(int a0) | an IndexError in Python: it has no such line
+QtGui/_q_shortcut.py | int QShortcut::id() const | Qt counts it as the program runs
+QtGui/_q_text_table.py | void QTextTable::mergeCells(int row, int col, int numRows, int numCols) | a RuntimeError in Python: it is in no document
+QtGui/_q_text_table.py | void QTextTable::mergeCells(const QTextCursor &cursor) | a RuntimeError in Python: it is in no document
+QtGui/_q_text_table.py | void QTextTable::removeColumns(int pos, int num) | a RuntimeError in Python: it is in no document
+QtGui/_q_text_table.py | void QTextTable::removeRows(int pos, int num) | a RuntimeError in Python: it is in no document
+QtGui/_q_text_table.py | void QTextTable::splitCell(int row, int col, int numRows, int numCols) | a RuntimeError in Python: it is in no document
+QtGui/_q_text_table_cell.py | bool QTextTableCell::operator==(const QTextTableCell &other) const | Qt never sets the place of a new one
+QtGui/_q_text_table_cell.py | bool QTextTableCell::operator!=(const QTextTableCell &other) const | Qt never sets the place of a new one
+QtWidgets/_q_widget.py | void QWidget::overrideWindowFlags(Qt::WindowFlags type) | a widget with no parent stays a window (P246)
+QtWidgets/_q_mdi_sub_window.py | void QMdiSubWindow::setSystemMenu(QMenu *systemMenu) | the menu stays a window of its own
+QtWidgets/_q_completer.py | void QCompleter::complete(const QRect &rect) | a RuntimeError in Python: it has no widget yet
+QtWidgets/_q_graphics_layout_item.py | void QGraphicsLayoutItem::setGraphicsItem(QGraphicsItem *item) | a ValueError in Python: a QGraphicsWidget is its own item
+QtWidgets/_q_menu.py | void QMenu::setActiveAction(QAction *act) | a ValueError in Python: the action is not in the menu
+QtWidgets/_q_tree_widget.py | void QTreeWidget::setSelectionModel(QItemSelectionModel *selectionModel) | a ValueError in Python: it selects in another model
+Qt3DRender/_q_render_settings.py | QNodeVector Qt3DCore::QNode::childNodes() const | cutienator puts a node there, so that one with no frame graph draws nothing
+Qt3DRender/_q_render_settings.py | const QObjectList &QObject::children() const | cutienator puts a node there, so that one with no frame graph draws nothing
+QtCore/_q_message_logger.py | QDebug QMessageLogger::fatal() const | it ends the program, as it says
+QtCore/_q_message_logger.py | QDebug QMessageLogger::fatal(const QLoggingCategory &cat) const | it ends the program, as it says
+QtCore/_q_message_logger.py | QDebug QMessageLogger::fatal(CategoryFunction catFunc) const | it ends the program, as it says
+QtCharts/_q_abstract_bar_series.py | bool QAbstractBarSeries::insert(int index, QBarSet *set) | an IndexError in Python: it has no such place yet
+QtCharts/_q_box_plot_series.py | bool QBoxPlotSeries::insert(int index, QBoxSet *box) | an IndexError in Python: it has no such place yet
+QtCharts/_q_candlestick_series.py | bool QCandlestickSeries::insert(int index, QCandlestickSet *set) | an IndexError in Python: it has no such place yet
+QtGraphs/_q_bar_series.py | bool QBarSeries::insert(qsizetype index, QBarSet *set) | an IndexError in Python: it has no such place yet
+QtGraphs/_q_log_value3_d_axis_formatter.py | other.setBase(0.25) | a ValueError in Python: Qt cannot draw its ticks
+QtGraphs/_q_scatter_data_proxy.py | qsizetype QScatterDataProxy::addItems(QScatterDataArray items) | a ValueError in Python: it is in no series yet
+Qt3DCore/_q_attribute.py | QNodeVector Qt3DCore::QNode::childNodes() const | cutienator puts a buffer there, for one with none ended the program (P280)
+Qt3DCore/_q_attribute.py | const QObjectList &QObject::children() const | cutienator puts a buffer there, for one with none ended the program (P280)
+Qt3DCore/_q_geometry_view.py | QNodeVector Qt3DCore::QNode::childNodes() const | cutienator puts a geometry there, for one with none ended the program (P280)
+Qt3DCore/_q_geometry_view.py | const QObjectList &QObject::children() const | cutienator puts a geometry there, for one with none ended the program (P280)
+Qt3DCore/_q_skeleton.py | void Qt3DCore::QSkeleton::rootJointChanged(Qt3DCore::QJoint *rootJoint) | cutienator hears it too (P280)
+Qt3DCore/_q_node.py | QNodeId Qt3DCore::QNode::id() const | Qt counts it as the program runs
+Qt3DCore/_q_buffer.py | void Qt3DCore::QBuffer::updateData(int offset, const QByteArray &bytes) | a ValueError in Python: it holds no such bytes
+Qt3DAnimation/_q_animation_clip_data.py | void Qt3DAnimation::QAnimationClipData::insertChannel(int index, const QChannel &c) | an IndexError in Python: it has no such place yet
+Qt3DAnimation/_q_channel.py | void Qt3DAnimation::QChannel::insertChannelComponent(int index, const QChannelComponent &component) | an IndexError in Python: it has no such place yet
+Qt3DAnimation/_q_channel_component.py | void Qt3DAnimation::QChannelComponent::insertKeyFrame(int index, const QKeyFrame &kf) | an IndexError in Python: it has no such place yet
+Qt3DAnimation/_q_morphing_animation.py | void Qt3DAnimation::QMorphingAnimation::setWeights(int positionIndex, const QVector<float> &weights) | an IndexError in Python: it has no such place yet
+QtDataVisualization/_q_log_value3_d_axis_formatter.py | other.setBase(0.25) | a ValueError in Python: Qt cannot draw its ticks
+QtDataVisualization/_q_scatter_data_proxy.py | void QScatterDataProxy::insertItem(int index, const QScatterDataItem &item) | an IndexError in Python: it has no such place yet
+QtDataVisualization/_q_scatter_data_proxy.py | void QScatterDataProxy::insertItems(int index, const QScatterDataArray &items) | an IndexError in Python: it has no such place yet
+QtHttpServer/_q_http_server_request.py | const QHttpHeaders &QHttpServerRequest::headers() const | a ValueError in Python: it holds nothing (P318)
+QtPdf/_q_pdf_link_model.py | QVariant QPdfLinkModel::data(const QModelIndex &index, int role) const | an IndexError in Python: it has no such row
+QtPdf/_q_pdf_search_model.py | QVariant QPdfSearchModel::data(const QModelIndex &index, int role) const | an IndexError in Python: it has no such row
+QtPdf/_q_pdf_search_model.py | QList<QPdfLink> QPdfSearchModel::resultsOnPage(int page) const | an IndexError in Python: it has no page yet
+QtCore/_q_deadline_timer.py | bool QDeadlineTimer::hasExpired() const | the time goes on
+QtCore/QtSharedPointer/_external_ref_count_data.py | void QtSharedPointer::ExternalRefCountData::destroy() | it calls the address it is handed
+QtCore/_q_deadline_timer.py | qint64 QDeadlineTimer::remainingTime() const | the time goes on
+QtCore/_q_deadline_timer.py | qint64 QDeadlineTimer::remainingTimeNSecs() const | the time goes on
+QtCore/_q_deadline_timer.py | qint64 QDeadlineTimer::deadline() const | the time goes on
+QtCore/_q_deadline_timer.py | qint64 QDeadlineTimer::deadlineNSecs() const | the time goes on
+QtCore/_q_deadline_timer.py | std::chrono::nanoseconds QDeadlineTimer::remainingTimeAsDuration() const | the time goes on
+QtCore/_q_cbor_map.py | QCborMap QCborMap::fromVariantHash(const QVariantHash &hash) | its order is one of chance
+QtQml/_q_qml_engine.py | QStringList QQmlEngine::importPathList() const | it tells of the machine

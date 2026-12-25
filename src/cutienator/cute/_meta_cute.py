@@ -632,6 +632,8 @@ class MetaCute(ABCMeta):
         continue
       signal = Signal()
       signal.setEmitFunction(emitting)
+      signal.__is_called__ = name in vars(holder).get(
+          '__called_signals__', ())
       type.__setattr__(cls, name, signal)
       signal.__set_name__(cls, name)
 

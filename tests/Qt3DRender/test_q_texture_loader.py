@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QAbstractTexture, QTextureLoader
 from cutienator.QtCore import QUrl
 from cutienator.QtGui import QGuiApplication
@@ -79,6 +80,15 @@ class TestQTextureLoader(CharonTest):
     one.setMirrored(True)
     other.setMirrored(False)
     self.assertAnswer(other.isMirrored(), False)
+
+  def test_made(self) -> None:
+    """What a new QTextureLoader answers."""
+    #  Qt3DRender::QTextureLoader::QTextureLoader(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QTextureLoader(parent)
+    parent2 = QNode()
+    made = QTextureLoader(parent2)
+    made = QTextureLoader()
 
   def test_source_changed(self) -> None:
     """What 'sourceChanged' answers."""

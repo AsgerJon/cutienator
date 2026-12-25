@@ -143,8 +143,9 @@ class TestQCategoryAxis(CharonTest):
   def test_labels_position_changed(self) -> None:
     """What 'labelsPositionChanged' answers."""
     one, other = self.one, self.other
-    #  void QCategoryAxis::labelsPositionChanged(QCategoryAxis::
-    #      AxisLabelsPosition position)
+    #  void
+    #      QCategoryAxis::labelsPositionChanged(QCategoryAxis::AxisLabelsPosi
+    #      tion position)
     self.assertEmits(
         one.labelsPositionChanged,
         (QCategoryAxis.AxisLabelsPosition.AxisLabelsPositionOnValue,),

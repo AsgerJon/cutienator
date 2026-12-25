@@ -46,13 +46,6 @@ class TestQAnimationDriver(CharonTest):
     self.assertAnswer(one.isRunning(), False)
     self.assertAnswer(other.isRunning(), False)
 
-  def test_elapsed(self) -> None:
-    """What 'elapsed' answers."""
-    one, other = self.one, self.other
-    #  qint64 QAnimationDriver::elapsed() const
-    self.assertAnswer(one.elapsed(), 0)
-    self.assertAnswer(other.elapsed(), 0)
-
   def test_made(self) -> None:
     """What a new QAnimationDriver answers."""
     #  QAnimationDriver::QAnimationDriver(QObject *parent)

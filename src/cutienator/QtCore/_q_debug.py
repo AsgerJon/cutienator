@@ -14,8 +14,9 @@ QDebug binding of the Qt C++
 #  '__lshift__', 'toString', written by hand on 2026-12-17, and 'maybeQuote',
 #  written by hand on 2026-12-22, and '_needModels', '_streamBy', written by
 #  hand on 2026-12-23, and '__stream_writers__', '_getStream', '_noteWriter',
-#  '_cuteOwning', '__init__', 'swap', written by hand on 2026-12-23, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  '_cuteOwning', '__init__', 'swap', written by hand on 2026-12-23, and
+#  '_findErased', '_needModels', written by hand on 2026-12-25, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1103,9 +1104,13 @@ class QDebug(QIODeviceBase):
       writing it to a QDebug.
 
     OverflowError
-      An int in the value is one that no 'qlonglong' holds."""
+      An int in the value is one that no 'qlonglong' holds.
+
+    RuntimeError, ValueError
+      See '_needModels'."""
     from . import QMetaType, QObject, QVariant
     QDebug._refuseWide(value)
+    QDebug._needModels(value)
     qtClass = getattr(type(value), '__qt_class__', None)
     if isinstance(qtClass, str) and not isinstance(value, QObject):
       held = value
@@ -1261,20 +1266,27 @@ class QDebug(QIODeviceBase):
     """Looks at each QModelIndex in a value, itself or in a list, a dict or a
     QVariant: Qt writes the class of its model, and would read through
     nothing where that is gone. Written by hand on 2026-12-23 (the ledger's
-    P225).
+    P225). A value whose class has a '_refuseEmpty' is asked by it whether
+    there is anything to write (2026-12-25, P318).
 
     Raises
     ------
 
     RuntimeError
-      There is one whose model is gone."""
+      There is one whose model is gone.
+
+    ValueError
+      There is one that holds nothing."""
     from . import QList, QModelIndex, QVariant
     if isinstance(value, QModelIndex):
       value._halfOn(QModelIndex).uglySide.needModel()
+    elif isinstance(value, CuteMixin) and hasattr(value, '_refuseEmpty'):
+      value._refuseEmpty()
     elif isinstance(value, QVariant):
       name = value.typeName() or ''
       if 'QModelIndex' in name or name in (
-          'QVariantList', 'QVariantMap', 'QVariantHash'):
+          'QVariantList', 'QVariantMap', 'QVariantHash',
+          'QHttpServerRequest'):
         QDebug._needModels(value.value())
     elif isinstance(value, dict):
       QDebug._needModels([*value.values()])

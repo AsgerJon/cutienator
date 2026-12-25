@@ -18,7 +18,7 @@ class TestQMessageLogContext(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QMessageLogContext()
+    self.one = QMessageLogContext('Hello World', 2, 'abcdefgh', 'x=1; y=2')
     self.other = QMessageLogContext()
 
   def test_made(self) -> None:

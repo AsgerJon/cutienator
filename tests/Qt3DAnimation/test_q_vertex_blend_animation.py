@@ -8,7 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QVertexBlendAnimation
+from cutienator.Qt3DAnimation import QMorphTarget, QVertexBlendAnimation
+from cutienator.Qt3DRender import QGeometryRenderer
 from cutienator.QtCore import QList, QObject
 from cutienator.QtGui import QGuiApplication
 
@@ -76,6 +77,44 @@ class TestQVertexBlendAnimation(CharonTest):
     self.assertAnswer(one.targetName(), '')
     self.assertAnswer(other.targetName(), '')
 
+  def test_set_morph_targets(self) -> None:
+    """What 'setMorphTargets' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QVertexBlendAnimation::setMorphTargets(const
+    #      QList<Qt3DAnimation::QMorphTarget *> &targets)
+    one.setMorphTargets(
+        QList[QMorphTarget]([QMorphTarget(), QMorphTarget()]))
+    other.setMorphTargets(
+        QList[QMorphTarget]([QMorphTarget(), QMorphTarget()]))
+
+  def test_set_target_positions(self) -> None:
+    """What 'setTargetPositions' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QVertexBlendAnimation::setTargetPositions(const
+    #      QList<float> &targetPositions)
+    one.setTargetPositions(
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(
+        one.targetPositions(),
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(one.duration(), -2.5)
+    other.setTargetPositions(
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(
+        other.targetPositions(),
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(other.duration(), 1.5)
+
+  def test_set_target(self) -> None:
+    """What 'setTarget' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QVertexBlendAnimation::setTarget(Qt3DRender::QGeom
+    #      etryRenderer *target)
+    target = QGeometryRenderer()
+    one.setTarget(target)
+    target2 = QGeometryRenderer()
+    other.setTarget(target2)
+
   def test_set_target_name(self) -> None:
     """What 'setTargetName' answers."""
     one, other = self.one, self.other
@@ -96,13 +135,48 @@ class TestQVertexBlendAnimation(CharonTest):
     made = QVertexBlendAnimation(parent2)
     made = QVertexBlendAnimation()
 
+  def test_add_morph_target(self) -> None:
+    """What 'addMorphTarget' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QVertexBlendAnimation::addMorphTarget(
+    #      Qt3DAnimation::QMorphTarget *target)
+    target = QMorphTarget()
+    one.addMorphTarget(target)
+    target2 = QMorphTarget()
+    other.addMorphTarget(target2)
+
+  def test_remove_morph_target(self) -> None:
+    """What 'removeMorphTarget' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QVertexBlendAnimation::removeMorphTarget(
+    #      Qt3DAnimation::QMorphTarget *target)
+    target = QMorphTarget()
+    one.removeMorphTarget(target)
+    target2 = QMorphTarget()
+    other.removeMorphTarget(target2)
+
   def test_morph_target_list(self) -> None:
     """What 'morphTargetList' answers."""
     one, other = self.one, self.other
     #  QList<Qt3DAnimation::QMorphTarget *>
     #      Qt3DAnimation::QVertexBlendAnimation::morphTargetList()
-    one.morphTargetList()
-    other.morphTargetList()
+    self.assertEqual(len(one.morphTargetList()), 0)
+    self.assertEqual(len(other.morphTargetList()), 0)
+
+  def test_target_positions_changed(self) -> None:
+    """What 'targetPositionsChanged' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Qt3DAnimation::QVertexBlendAnimation::targetPositionsChanged(const
+    #      QList<float> &targetPositions)
+    self.assertEmits(
+        one.targetPositionsChanged,
+        (QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),),
+        (QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),))
+    self.assertEmits(
+        other.targetPositionsChanged,
+        (QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),),
+        (QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),))
 
   def test_interpolator_changed(self) -> None:
     """What 'interpolatorChanged' answers."""
@@ -111,6 +185,16 @@ class TestQVertexBlendAnimation(CharonTest):
     #      interpolator)
     self.assertEmits(one.interpolatorChanged, (1.5,), (1.5,))
     self.assertEmits(other.interpolatorChanged, (0.25,), (0.25,))
+
+  def test_target_changed(self) -> None:
+    """What 'targetChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QVertexBlendAnimation::targetChanged(Qt3DRender::Q
+    #      GeometryRenderer *target)
+    target = QGeometryRenderer()
+    self.assertEmits(one.targetChanged, (target,), (target,))
+    target2 = QGeometryRenderer()
+    self.assertEmits(other.targetChanged, (target2,), (target2,))
 
   def test_target_name_changed(self) -> None:
     """What 'targetNameChanged' answers."""

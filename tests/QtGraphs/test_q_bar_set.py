@@ -171,6 +171,61 @@ class TestQBarSet(CharonTest):
     other.setSelectedColor(QColor(200, 100, 50, 128))
     self.assertAnswer(other.selectedColor(), QColor(200, 100, 50, 128))
 
+  def test_set_values(self) -> None:
+    """What 'setValues' answers."""
+    one, other = self.one, self.other
+    #  void QBarSet::setValues(const QVariantList &values)
+    one.setValues(
+        QList[QVariant](
+            [
+                QVariant(5),
+                QVariant('12'),
+                QVariant(2.5),
+                QVariant(5),
+                QVariant('12'),
+                QVariant(2.5),
+                QVariant(5),
+                QVariant('12')]))
+    self.assertAnswer(one.count(), 8)
+    self.assertAnswer(one.sum(), 56.0)
+    self.assertAnswer(
+        one.values(),
+        QList[QVariant](
+            [
+                QVariant(5.0),
+                QVariant(12.0),
+                QVariant(2.5),
+                QVariant(5.0),
+                QVariant(12.0),
+                QVariant(2.5),
+                QVariant(5.0),
+                QVariant(12.0)]))
+    other.setValues(
+        QList[QVariant](
+            [
+                QVariant('12'),
+                QVariant(2.5),
+                QVariant(5),
+                QVariant('12'),
+                QVariant(2.5),
+                QVariant(5),
+                QVariant('12'),
+                QVariant(2.5)]))
+    self.assertAnswer(other.count(), 8)
+    self.assertAnswer(other.sum(), 53.5)
+    self.assertAnswer(
+        other.values(),
+        QList[QVariant](
+            [
+                QVariant(12.0),
+                QVariant(2.5),
+                QVariant(5.0),
+                QVariant(12.0),
+                QVariant(2.5),
+                QVariant(5.0),
+                QVariant(12.0),
+                QVariant(2.5)]))
+
   def test_set_border_width(self) -> None:
     """What 'setBorderWidth' answers."""
     one, other = self.one, self.other
@@ -230,6 +285,39 @@ class TestQBarSet(CharonTest):
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.sum(), 0.25)
     self.assertAnswer(other.values(), QList[QVariant]([QVariant(0.25)]))
+    #  void QBarSet::append(const QList<qreal> &values)
+    one.append(QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(one.count(), 9)
+    self.assertAnswer(one.sum(), 6.0)
+    self.assertAnswer(
+        one.values(),
+        QList[QVariant](
+            [
+                QVariant(1.5),
+                QVariant(1.5),
+                QVariant(0.25),
+                QVariant(3.0),
+                QVariant(-2.5),
+                QVariant(1.5),
+                QVariant(0.25),
+                QVariant(3.0),
+                QVariant(-2.5)]))
+    other.append(QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(other.count(), 9)
+    self.assertAnswer(other.sum(), 4.75)
+    self.assertAnswer(
+        other.values(),
+        QList[QVariant](
+            [
+                QVariant(0.25),
+                QVariant(0.25),
+                QVariant(3.0),
+                QVariant(-2.5),
+                QVariant(1.5),
+                QVariant(0.25),
+                QVariant(3.0),
+                QVariant(-2.5),
+                QVariant(1.5)]))
 
   def test_remove(self) -> None:
     """What 'remove' answers."""
@@ -280,6 +368,27 @@ class TestQBarSet(CharonTest):
     #  void QBarSet::deselectAllBars()
     one.deselectAllBars()
     other.deselectAllBars()
+
+  def test_select_bars(self) -> None:
+    """What 'selectBars' answers."""
+    one, other = self.one, self.other
+    #  void QBarSet::selectBars(const QList<qsizetype> &indexes)
+    one.selectBars(QList['qsizetype']([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.selectBars(QList['qsizetype']([3, 5, 7, 2, 3, 5, 7, 2]))
+
+  def test_deselect_bars(self) -> None:
+    """What 'deselectBars' answers."""
+    one, other = self.one, self.other
+    #  void QBarSet::deselectBars(const QList<qsizetype> &indexes)
+    one.deselectBars(QList['qsizetype']([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.deselectBars(QList['qsizetype']([3, 5, 7, 2, 3, 5, 7, 2]))
+
+  def test_toggle_selection(self) -> None:
+    """What 'toggleSelection' answers."""
+    one, other = self.one, self.other
+    #  void QBarSet::toggleSelection(const QList<qsizetype> &indexes)
+    one.toggleSelection(QList['qsizetype']([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.toggleSelection(QList['qsizetype']([3, 5, 7, 2, 3, 5, 7, 2]))
 
   def test_update(self) -> None:
     """What 'update' answers."""
@@ -407,3 +516,16 @@ class TestQBarSet(CharonTest):
     #  void QBarSet::valueRemoved(qsizetype index, qsizetype count)
     self.assertEmits(one.valueRemoved, (2, 3), (2, 3))
     self.assertEmits(other.valueRemoved, (3, 5), (3, 5))
+
+  def test_selected_bars_changed(self) -> None:
+    """What 'selectedBarsChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBarSet::selectedBarsChanged(const QList<qsizetype> &indexes)
+    self.assertEmits(
+        one.selectedBarsChanged,
+        (QList['qsizetype']([2, 3, 5, 7, 2, 3, 5, 7]),),
+        (QList['qsizetype']([2, 3, 5, 7, 2, 3, 5, 7]),))
+    self.assertEmits(
+        other.selectedBarsChanged,
+        (QList['qsizetype']([3, 5, 7, 2, 3, 5, 7, 2]),),
+        (QList['qsizetype']([3, 5, 7, 2, 3, 5, 7, 2]),))

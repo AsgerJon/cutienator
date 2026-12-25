@@ -8,6 +8,7 @@ Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QOrbitCameraController
 from cutienator.QtGui import QGuiApplication, QVector3D
 
@@ -160,6 +161,16 @@ class TestQOrbitCameraController(CharonTest):
     other.setZoomTranslateViewCenter(False)
     self.assertAnswer(other.zoomTranslateViewCenter(), False)
 
+  def test_made(self) -> None:
+    """What a new QOrbitCameraController answers."""
+    #  Qt3DExtras::QOrbitCameraController::QOrbitCameraController(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QOrbitCameraController(parent)
+    parent2 = QNode()
+    made = QOrbitCameraController(parent2)
+    made = QOrbitCameraController()
+
   def test_zoom_in_limit_changed(self) -> None:
     """What 'zoomInLimitChanged' answers."""
     one, other = self.one, self.other
@@ -212,3 +223,12 @@ class TestQOrbitCameraController(CharonTest):
     #      isInverse)
     self.assertEmits(one.inverseTiltChanged, (True,), (True,))
     self.assertEmits(other.inverseTiltChanged, (False,), (False,))
+
+  def test_zoom_translate_view_center_changed(self) -> None:
+    """What 'zoomTranslateViewCenterChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QOrbitCameraController::zoomTranslateViewCenterChange
+    #      d(bool isTranslate)
+    self.assertEmits(one.zoomTranslateViewCenterChanged, (True,), (True,))
+    self.assertEmits(
+        other.zoomTranslateViewCenterChanged, (False,), (False,))

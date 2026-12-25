@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QEntity, QNode
 from cutienator.Qt3DExtras import QForwardRenderer
 from cutienator.QtCore import QObject, QRectF, QSize
 from cutienator.QtGui import QColor, QGuiApplication
@@ -120,6 +121,16 @@ class TestQForwardRenderer(CharonTest):
     other.setClearColor(QColor(200, 100, 50, 128))
     self.assertAnswer(other.clearColor(), QColor(200, 100, 50, 128))
 
+  def test_set_camera(self) -> None:
+    """What 'setCamera' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QForwardRenderer::setCamera(Qt3DCore::QEntity
+    #      *camera)
+    camera = QEntity()
+    one.setCamera(camera)
+    camera2 = QEntity()
+    other.setCamera(camera2)
+
   def test_set_surface(self) -> None:
     """What 'setSurface' answers."""
     one, other = self.one, self.other
@@ -166,6 +177,16 @@ class TestQForwardRenderer(CharonTest):
     self.assertAnswer(one.showDebugOverlay(), True)
     other.setShowDebugOverlay(False)
 
+  def test_made(self) -> None:
+    """What a new QForwardRenderer answers."""
+    #  Qt3DExtras::QForwardRenderer::QForwardRenderer(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QForwardRenderer(parent)
+    parent2 = QNode()
+    made = QForwardRenderer(parent2)
+    made = QForwardRenderer()
+
   def test_viewport_rect_changed(self) -> None:
     """What 'viewportRectChanged' answers."""
     one, other = self.one, self.other
@@ -193,6 +214,16 @@ class TestQForwardRenderer(CharonTest):
         other.clearColorChanged,
         (QColor(200, 100, 50, 128),),
         (QColor(200, 100, 50, 128),))
+
+  def test_camera_changed(self) -> None:
+    """What 'cameraChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QForwardRenderer::cameraChanged(Qt3DCore::QEntity
+    #      *camera)
+    camera = QEntity()
+    self.assertEmits(one.cameraChanged, (camera,), (camera,))
+    camera2 = QEntity()
+    self.assertEmits(other.cameraChanged, (camera2,), (camera2,))
 
   def test_surface_changed(self) -> None:
     """What 'surfaceChanged' answers."""

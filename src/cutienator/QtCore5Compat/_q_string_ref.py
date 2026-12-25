@@ -12,7 +12,9 @@ QStringRef binding of the Qt C++
 #  2026-12-17, and 'front', 'back', 'chopped', 'chop', 'truncate', written by
 #  hand on 2026-12-17, and 'toShort', 'toUShort', 'toInt', 'toUInt',
 #  'toLong', 'toULong', 'toLongLong', 'toULongLong', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and '__eq__', '__ne__', '__lt__', '__le__', '__gt__',
+#  '__ge__', written by hand on 2026-12-25, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2388,6 +2390,24 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
     )
 
+  @overload(THIS)
+  def __eq__(self, other: QStringRef) -> bool:
+    """
+    Compares the texts as Qt's 'bool operator==(const QStringRef &s1, const
+    QStringRef &s2)' does, which stands outside of the class: by 'compare'.
+    Written by hand on 2026-12-25 (the ledger's P322).
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#operator==
+
+    Parameters
+    ----------
+
+    other : QStringRef
+      The one it is compared with.
+    """
+    #  bool operator==(const QStringRef &s1, const QStringRef &s2)
+    return QStringRef.compare(self, other) == 0
+
   @overload.fallback
   def __eq__(self, *args: object) -> object:
     """
@@ -2415,6 +2435,24 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK10QStringRefneEPKc', self._bytesOf(s),
     )
+
+  @overload(THIS)
+  def __ne__(self, other: QStringRef) -> bool:
+    """
+    Compares the texts as Qt's 'bool operator!=(const QStringRef &s1, const
+    QStringRef &s2)' does, which stands outside of the class: by 'compare'.
+    Written by hand on 2026-12-25 (the ledger's P322).
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#operator!=
+
+    Parameters
+    ----------
+
+    other : QStringRef
+      The one it is compared with.
+    """
+    #  bool operator!=(const QStringRef &s1, const QStringRef &s2)
+    return QStringRef.compare(self, other) != 0
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2463,6 +2501,24 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
     )
 
+  @overload(THIS)
+  def __lt__(self, other: QStringRef) -> bool:
+    """
+    Compares the texts as Qt's 'bool operator<(const QStringRef &s1, const
+    QStringRef &s2)' does, which stands outside of the class: by 'compare'.
+    Written by hand on 2026-12-25 (the ledger's P322).
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#operator<
+
+    Parameters
+    ----------
+
+    other : QStringRef
+      The one it is compared with.
+    """
+    #  bool operator<(const QStringRef &s1, const QStringRef &s2)
+    return QStringRef.compare(self, other) < 0
+
   @overload.fallback
   def __lt__(self, *args: object) -> object:
     """
@@ -2490,6 +2546,24 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK10QStringRefleEPKc', self._bytesOf(s),
     )
+
+  @overload(THIS)
+  def __le__(self, other: QStringRef) -> bool:
+    """
+    Compares the texts as Qt's 'bool operator<=(const QStringRef &s1, const
+    QStringRef &s2)' does, which stands outside of the class: by 'compare'.
+    Written by hand on 2026-12-25 (the ledger's P322).
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#operator<=
+
+    Parameters
+    ----------
+
+    other : QStringRef
+      The one it is compared with.
+    """
+    #  bool operator<=(const QStringRef &s1, const QStringRef &s2)
+    return QStringRef.compare(self, other) <= 0
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -2538,6 +2612,24 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
     )
 
+  @overload(THIS)
+  def __gt__(self, other: QStringRef) -> bool:
+    """
+    Compares the texts as Qt's 'bool operator>(const QStringRef &s1, const
+    QStringRef &s2)' does, which stands outside of the class: by 'compare'.
+    Written by hand on 2026-12-25 (the ledger's P322).
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#operator>
+
+    Parameters
+    ----------
+
+    other : QStringRef
+      The one it is compared with.
+    """
+    #  bool operator>(const QStringRef &s1, const QStringRef &s2)
+    return QStringRef.compare(self, other) > 0
+
   @overload.fallback
   def __gt__(self, *args: object) -> object:
     """
@@ -2565,6 +2657,24 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK10QStringRefgeEPKc', self._bytesOf(s),
     )
+
+  @overload(THIS)
+  def __ge__(self, other: QStringRef) -> bool:
+    """
+    Compares the texts as Qt's 'bool operator>=(const QStringRef &s1, const
+    QStringRef &s2)' does, which stands outside of the class: by 'compare'.
+    Written by hand on 2026-12-25 (the ledger's P322).
+
+    Qt's own words: https://doc.qt.io/qt-6/qstringref.html#operator>=
+
+    Parameters
+    ----------
+
+    other : QStringRef
+      The one it is compared with.
+    """
+    #  bool operator>=(const QStringRef &s1, const QStringRef &s2)
+    return QStringRef.compare(self, other) >= 0
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:

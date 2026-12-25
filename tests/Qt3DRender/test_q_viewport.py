@@ -7,6 +7,7 @@ TestQViewport asks each function of QViewport what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QViewport
 from cutienator.QtCore import QRectF
 from cutienator.QtGui import QGuiApplication
@@ -73,6 +74,15 @@ class TestQViewport(CharonTest):
     self.assertAnswer(one.gamma(), 1.5)
     other.setGamma(0.25)
     self.assertAnswer(other.gamma(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QViewport answers."""
+    #  Qt3DRender::QViewport::QViewport(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QViewport(parent)
+    parent2 = QNode()
+    made = QViewport(parent2)
+    made = QViewport()
 
   def test_normalized_rect_changed(self) -> None:
     """What 'normalizedRectChanged' answers."""

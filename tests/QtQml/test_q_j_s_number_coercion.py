@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QCoreApplication
 from cutienator.QtQml import QJSNumberCoercion
 
 from tests.charon_test import CharonTest
@@ -15,6 +16,8 @@ from tests.charon_test import CharonTest
 
 class TestQJSNumberCoercion(CharonTest):
   """The functions of QJSNumberCoercion."""
+
+  __needed_application__ = QCoreApplication
 
 
   def test_is_integer(self) -> None:

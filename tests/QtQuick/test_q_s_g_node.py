@@ -100,10 +100,33 @@ class TestQSGNode(CharonTest):
     self.assertAnswer(one.flags(), QSGNode.Flags.OwnedByParent)
     self.assertAnswer(other.flags(), QSGNode.Flags.OwnedByParent)
 
+  def test_set_flag(self) -> None:
+    """What 'setFlag' answers."""
+    one, other = self.one, self.other
+    #  void QSGNode::setFlag(Flag a0, bool a1)
+    one.setFlag(QSGNode.Flag.OwnedByParent, True)
+    other.setFlag(QSGNode.Flag.IsVisitableNode, False)
+    one.setFlag(QSGNode.Flag.OwnedByParent)
+
+  def test_set_flags(self) -> None:
+    """What 'setFlags' answers."""
+    one, other = self.one, self.other
+    #  void QSGNode::setFlags(Flags a0, bool a1)
+    one.setFlags(QSGNode.Flags.OwnedByParent, True)
+    other.setFlags(QSGNode.Flags.IsVisitableNode, False)
+    one.setFlags(QSGNode.Flags.OwnedByParent)
+
   def test_made(self) -> None:
     """What a new QSGNode answers."""
     #  QSGNode::QSGNode()
     made = QSGNode()
+
+  def test_remove_all_child_nodes(self) -> None:
+    """What 'removeAllChildNodes' answers."""
+    one, other = self.one, self.other
+    #  void QSGNode::removeAllChildNodes()
+    one.removeAllChildNodes()
+    other.removeAllChildNodes()
 
   def test_clear_dirty(self) -> None:
     """What 'clearDirty' answers."""

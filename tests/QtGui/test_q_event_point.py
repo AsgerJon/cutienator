@@ -21,7 +21,11 @@ class TestQEventPoint(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QEventPoint()
+    self.one = QEventPoint(
+        2,
+        QEventPoint.State.Stationary,
+        QPointF(1.5, -2.0),
+        QPointF(-0.75, 3.25))
     self.other = QEventPoint()
 
   def test_position(self) -> None:
@@ -35,56 +39,56 @@ class TestQEventPoint(CharonTest):
     """What 'pressPosition' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::pressPosition() const
-    self.assertAnswer(one.pressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.pressPosition(), QPointF(0.75, -3.25))
     self.assertAnswer(other.pressPosition(), QPointF(0.0, 0.0))
 
   def test_grab_position(self) -> None:
     """What 'grabPosition' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::grabPosition() const
-    self.assertAnswer(one.grabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.grabPosition(), QPointF(0.75, -3.25))
     self.assertAnswer(other.grabPosition(), QPointF(0.0, 0.0))
 
   def test_last_position(self) -> None:
     """What 'lastPosition' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::lastPosition() const
-    self.assertAnswer(one.lastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.lastPosition(), QPointF(0.75, -3.25))
     self.assertAnswer(other.lastPosition(), QPointF(0.0, 0.0))
 
   def test_scene_position(self) -> None:
     """What 'scenePosition' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::scenePosition() const
-    self.assertAnswer(one.scenePosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.scenePosition(), QPointF(1.5, -2.0))
     self.assertAnswer(other.scenePosition(), QPointF(0.0, 0.0))
 
   def test_scene_press_position(self) -> None:
     """What 'scenePressPosition' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::scenePressPosition() const
-    self.assertAnswer(one.scenePressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.scenePressPosition(), QPointF(2.25, -5.25))
     self.assertAnswer(other.scenePressPosition(), QPointF(0.0, 0.0))
 
   def test_scene_grab_position(self) -> None:
     """What 'sceneGrabPosition' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::sceneGrabPosition() const
-    self.assertAnswer(one.sceneGrabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.sceneGrabPosition(), QPointF(2.25, -5.25))
     self.assertAnswer(other.sceneGrabPosition(), QPointF(0.0, 0.0))
 
   def test_scene_last_position(self) -> None:
     """What 'sceneLastPosition' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::sceneLastPosition() const
-    self.assertAnswer(one.sceneLastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.sceneLastPosition(), QPointF(2.25, -5.25))
     self.assertAnswer(other.sceneLastPosition(), QPointF(0.0, 0.0))
 
   def test_global_position(self) -> None:
     """What 'globalPosition' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::globalPosition() const
-    self.assertAnswer(one.globalPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.globalPosition(), QPointF(-0.75, 3.25))
     self.assertAnswer(other.globalPosition(), QPointF(0.0, 0.0))
 
   def test_global_press_position(self) -> None:
@@ -119,28 +123,28 @@ class TestQEventPoint(CharonTest):
     """What 'startPos' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::startPos() const
-    self.assertAnswer(one.startPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.startPos(), QPointF(0.75, -3.25))
     self.assertAnswer(other.startPos(), QPointF(0.0, 0.0))
 
   def test_scene_pos(self) -> None:
     """What 'scenePos' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::scenePos() const
-    self.assertAnswer(one.scenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.scenePos(), QPointF(1.5, -2.0))
     self.assertAnswer(other.scenePos(), QPointF(0.0, 0.0))
 
   def test_start_scene_pos(self) -> None:
     """What 'startScenePos' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::startScenePos() const
-    self.assertAnswer(one.startScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.startScenePos(), QPointF(2.25, -5.25))
     self.assertAnswer(other.startScenePos(), QPointF(0.0, 0.0))
 
   def test_screen_pos(self) -> None:
     """What 'screenPos' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::screenPos() const
-    self.assertAnswer(one.screenPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.screenPos(), QPointF(-0.75, 3.25))
     self.assertAnswer(other.screenPos(), QPointF(0.0, 0.0))
 
   def test_start_screen_pos(self) -> None:
@@ -154,14 +158,14 @@ class TestQEventPoint(CharonTest):
     """What 'lastPos' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::lastPos() const
-    self.assertAnswer(one.lastPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.lastPos(), QPointF(0.75, -3.25))
     self.assertAnswer(other.lastPos(), QPointF(0.0, 0.0))
 
   def test_last_scene_pos(self) -> None:
     """What 'lastScenePos' answers."""
     one, other = self.one, self.other
     #  QPointF QEventPoint::lastScenePos() const
-    self.assertAnswer(one.lastScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.lastScenePos(), QPointF(2.25, -5.25))
     self.assertAnswer(other.lastScenePos(), QPointF(0.0, 0.0))
 
   def test_last_screen_pos(self) -> None:
@@ -182,7 +186,7 @@ class TestQEventPoint(CharonTest):
     """What 'state' answers."""
     one, other = self.one, self.other
     #  State QEventPoint::state() const
-    self.assertAnswer(one.state(), QEventPoint.State.Unknown)
+    self.assertAnswer(one.state(), QEventPoint.State.Stationary)
     self.assertAnswer(other.state(), QEventPoint.State.Unknown)
 
   def test_device(self) -> None:
@@ -196,7 +200,7 @@ class TestQEventPoint(CharonTest):
     """What 'id' answers."""
     one, other = self.one, self.other
     #  int QEventPoint::id() const
-    self.assertAnswer(one.id(), -1)
+    self.assertAnswer(one.id(), 2)
     self.assertAnswer(other.id(), -1)
 
   def test_unique_id(self) -> None:
@@ -273,19 +277,108 @@ class TestQEventPoint(CharonTest):
     other.setAccepted(False)
     one.setAccepted()
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QEventPoint::operator==(const QEventPoint &other) const
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QEventPoint(
+            2,
+            QEventPoint.State.Stationary,
+            QPointF(1.5, -2.0),
+            QPointF(-0.75, 3.25)),
+        False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QEventPoint::operator!=(const QEventPoint &other) const
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QEventPoint(
+            2,
+            QEventPoint.State.Stationary,
+            QPointF(1.5, -2.0),
+            QPointF(-0.75, 3.25)),
+        True)
+
   def test_made(self) -> None:
     """What a new QEventPoint answers."""
     one, other = self.one, self.other
     #  QEventPoint::QEventPoint(int id, const QPointingDevice *device)
     device = QPointingDevice()
     made = QEventPoint(2, device)
-    self.assertAnswer(made.id(), 2)
+    self.assertAnswer(made.pressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.grabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneGrabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneLastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.globalPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.screenPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.state(), QEventPoint.State.Unknown)
     device2 = QPointingDevice()
     made = QEventPoint(3, device2)
+    self.assertAnswer(made.pressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.grabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneGrabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneLastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.globalPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.screenPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.state(), QEventPoint.State.Unknown)
     self.assertAnswer(made.id(), 3)
     made = QEventPoint()
+    self.assertAnswer(made.pressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.grabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneGrabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneLastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.globalPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.screenPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.state(), QEventPoint.State.Unknown)
+    self.assertAnswer(made.id(), -1)
     made = QEventPoint(2)
-    self.assertAnswer(made.id(), 2)
+    self.assertAnswer(made.pressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.grabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneGrabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneLastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.globalPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.screenPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.state(), QEventPoint.State.Unknown)
     #  QEventPoint::QEventPoint(int pointId, State state, const QPointF
     #      &scenePosition, const QPointF &globalPosition)
     made = QEventPoint(
@@ -293,22 +386,6 @@ class TestQEventPoint(CharonTest):
         QEventPoint.State.Stationary,
         QPointF(1.5, -2.0),
         QPointF(-0.75, 3.25))
-    self.assertAnswer(made.pressPosition(), QPointF(0.75, -3.25))
-    self.assertAnswer(made.grabPosition(), QPointF(0.75, -3.25))
-    self.assertAnswer(made.lastPosition(), QPointF(0.75, -3.25))
-    self.assertAnswer(made.scenePosition(), QPointF(1.5, -2.0))
-    self.assertAnswer(made.scenePressPosition(), QPointF(2.25, -5.25))
-    self.assertAnswer(made.sceneGrabPosition(), QPointF(2.25, -5.25))
-    self.assertAnswer(made.sceneLastPosition(), QPointF(2.25, -5.25))
-    self.assertAnswer(made.globalPosition(), QPointF(-0.75, 3.25))
-    self.assertAnswer(made.startPos(), QPointF(0.75, -3.25))
-    self.assertAnswer(made.scenePos(), QPointF(1.5, -2.0))
-    self.assertAnswer(made.startScenePos(), QPointF(2.25, -5.25))
-    self.assertAnswer(made.screenPos(), QPointF(-0.75, 3.25))
-    self.assertAnswer(made.lastPos(), QPointF(0.75, -3.25))
-    self.assertAnswer(made.lastScenePos(), QPointF(2.25, -5.25))
-    self.assertAnswer(made.state(), QEventPoint.State.Stationary)
-    self.assertAnswer(made.id(), 2)
     made = QEventPoint(
         3,
         QEventPoint.State.Released,
@@ -333,4 +410,20 @@ class TestQEventPoint(CharonTest):
     self.assertAnswer(made.pressure(), 0.0)
     #  QEventPoint::QEventPoint(const QEventPoint &other)
     made = QEventPoint(other)
+    self.assertAnswer(made.pressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.grabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneGrabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.sceneLastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.globalPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.scenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.startScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.screenPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.lastScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.state(), QEventPoint.State.Unknown)
+    self.assertAnswer(made.id(), -1)
     made = QEventPoint(one)

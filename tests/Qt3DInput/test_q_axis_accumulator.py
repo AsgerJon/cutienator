@@ -8,7 +8,8 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DInput import QAxisAccumulator
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DInput import QAxis, QAxisAccumulator
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -80,6 +81,20 @@ class TestQAxisAccumulator(CharonTest):
     self.assertAnswer(one.scale(), 1.0)
     self.assertAnswer(other.scale(), 1.0)
 
+  def test_set_source_axis(self) -> None:
+    """What 'setSourceAxis' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QAxisAccumulator::setSourceAxis(Qt3DInput::QAxis
+    #      *sourceAxis)
+    sourceAxis = QAxis()
+    one.setSourceAxis(sourceAxis)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    sourceAxis2 = QAxis()
+    other.setSourceAxis(sourceAxis2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_set_scale(self) -> None:
     """What 'setScale' answers."""
     one, other = self.one, self.other
@@ -88,6 +103,25 @@ class TestQAxisAccumulator(CharonTest):
     self.assertAnswer(one.scale(), 1.5)
     other.setScale(0.25)
     self.assertAnswer(other.scale(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QAxisAccumulator answers."""
+    #  Qt3DInput::QAxisAccumulator::QAxisAccumulator(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAxisAccumulator(parent)
+    parent2 = QNode()
+    made = QAxisAccumulator(parent2)
+    made = QAxisAccumulator()
+
+  def test_source_axis_changed(self) -> None:
+    """What 'sourceAxisChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QAxisAccumulator::sourceAxisChanged(Qt3DInput::QAxis
+    #      *sourceAxis)
+    sourceAxis = QAxis()
+    self.assertEmits(one.sourceAxisChanged, (sourceAxis,), (sourceAxis,))
+    sourceAxis2 = QAxis()
+    self.assertEmits(other.sourceAxisChanged, (sourceAxis2,), (sourceAxis2,))
 
   def test_value_changed(self) -> None:
     """What 'valueChanged' answers."""

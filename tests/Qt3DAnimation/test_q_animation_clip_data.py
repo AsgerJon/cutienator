@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QAnimationClipData
+from cutienator.Qt3DAnimation import QAnimationClipData, QChannel
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -82,10 +82,46 @@ class TestQAnimationClipData(CharonTest):
     other.setName('abcdefgh')
     self.assertAnswer(other.name(), 'abcdefgh')
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QAnimationClipData &a0, const QAnimationClipData
+    #      &a1)
+    self.assertAnswer(one == QAnimationClipData(), True)
+    self.assertAnswer(other == QAnimationClipData(), True)
+    self.assertAnswer(one == QAnimationClipData(), True)
+    self.assertAnswer(other == QAnimationClipData(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QAnimationClipData &a0, const QAnimationClipData
+    #      &a1)
+    self.assertAnswer(one != QAnimationClipData(), False)
+    self.assertAnswer(other != QAnimationClipData(), False)
+    self.assertAnswer(one != QAnimationClipData(), False)
+    self.assertAnswer(other != QAnimationClipData(), False)
+
   def test_made(self) -> None:
     """What a new QAnimationClipData answers."""
     #  Qt3DAnimation::QAnimationClipData::QAnimationClipData()
     made = QAnimationClipData()
+    #  Qt3DAnimation::QAnimationClipData::QAnimationClipData(const
+    #      QAnimationClipData &a0)
+    made = QAnimationClipData(QAnimationClipData())
+    made = QAnimationClipData(QAnimationClipData())
+
+  def test_append_channel(self) -> None:
+    """What 'appendChannel' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAnimationClipData::appendChannel(const QChannel
+    #      &c)
+    one.appendChannel(QChannel('Hello World'))
+    self.assertAnswer(one.channelCount(), 1)
+    self.assertAnswer(one.isValid(), True)
+    other.appendChannel(QChannel())
+    self.assertAnswer(other.channelCount(), 1)
+    self.assertAnswer(other.isValid(), True)
 
   def test_clear_channels(self) -> None:
     """What 'clearChannels' answers."""

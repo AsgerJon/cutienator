@@ -9,6 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QChannelMapping
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -74,6 +75,20 @@ class TestQChannelMapping(CharonTest):
     other.setChannelName('abcdefgh')
     self.assertAnswer(other.channelName(), 'abcdefgh')
 
+  def test_set_target(self) -> None:
+    """What 'setTarget' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QChannelMapping::setTarget(Qt3DCore::QNode
+    #      *target)
+    target = QNode()
+    one.setTarget(target)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    target2 = QNode()
+    other.setTarget(target2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_set_property(self) -> None:
     """What 'setProperty' answers."""
     one, other = self.one, self.other
@@ -84,6 +99,16 @@ class TestQChannelMapping(CharonTest):
     other.setProperty('abcdefgh')
     self.assertAnswer(other.property(), 'abcdefgh')
 
+  def test_made(self) -> None:
+    """What a new QChannelMapping answers."""
+    #  Qt3DAnimation::QChannelMapping::QChannelMapping(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QChannelMapping(parent)
+    parent2 = QNode()
+    made = QChannelMapping(parent2)
+    made = QChannelMapping()
+
   def test_channel_name_changed(self) -> None:
     """What 'channelNameChanged' answers."""
     one, other = self.one, self.other
@@ -92,6 +117,16 @@ class TestQChannelMapping(CharonTest):
     self.assertEmits(
         one.channelNameChanged, ('Hello World',), ('Hello World',))
     self.assertEmits(other.channelNameChanged, ('abcdefgh',), ('abcdefgh',))
+
+  def test_target_changed(self) -> None:
+    """What 'targetChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QChannelMapping::targetChanged(Qt3DCore::QNode
+    #      *target)
+    target = QNode()
+    self.assertEmits(one.targetChanged, (target,), (target,))
+    target2 = QNode()
+    self.assertEmits(other.targetChanged, (target2,), (target2,))
 
   def test_property_changed(self) -> None:
     """What 'propertyChanged' answers."""

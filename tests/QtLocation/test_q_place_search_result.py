@@ -59,6 +59,33 @@ class TestQPlaceSearchResult(CharonTest):
     other.setTitle('abcdefgh')
     self.assertAnswer(other.title(), 'abcdefgh')
 
+  def test_set_icon(self) -> None:
+    """What 'setIcon' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceSearchResult::setIcon(const QPlaceIcon &icon)
+    one.setIcon(QPlaceIcon())
+    other.setIcon(QPlaceIcon())
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QPlaceSearchResult::operator==(const QPlaceSearchResult &other)
+    #      const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QPlaceSearchResult(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QPlaceSearchResult::operator!=(const QPlaceSearchResult &other)
+    #      const
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QPlaceSearchResult(), False)
+
   def test_made(self) -> None:
     """What a new QPlaceSearchResult answers."""
     one, other = self.one, self.other

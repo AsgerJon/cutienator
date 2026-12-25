@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QTextureCubeMapArray
 from cutienator.QtGui import QGuiApplication
 
@@ -43,3 +44,13 @@ class TestQTextureCubeMapArray(CharonTest):
     #      const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QTextureCubeMapArray answers."""
+    #  Qt3DRender::QTextureCubeMapArray::QTextureCubeMapArray(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QTextureCubeMapArray(parent)
+    parent2 = QNode()
+    made = QTextureCubeMapArray(parent2)
+    made = QTextureCubeMapArray()

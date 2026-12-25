@@ -111,6 +111,12 @@ class TestQComboBox(CharonTest):
         -1)
     self.assertAnswer(
         one.findData(QVariant(5), Qt.ItemDataRole.DecorationRole), -1)
+    self.assertAnswer(
+        one.findData(QVariant(5), 2, Qt.MatchFlags.MatchContains), -1)
+    self.assertAnswer(
+        other.findData(QVariant('12'), 3, Qt.MatchFlags.MatchRecursive), -1)
+    self.assertAnswer(one.findData(QVariant(5)), -1)
+    self.assertAnswer(one.findData(QVariant(5), 2), -1)
 
   def test_insert_policy(self) -> None:
     """What 'insertPolicy' answers."""
@@ -192,10 +198,8 @@ class TestQComboBox(CharonTest):
     """What 'rootModelIndex' answers."""
     one, other = self.one, self.other
     #  QModelIndex QComboBox::rootModelIndex() const
-    given = one.rootModelIndex()
-    self.assertIs(type(given), QModelIndex)
-    given = other.rootModelIndex()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.rootModelIndex(), QModelIndex())
+    self.assertAnswer(other.rootModelIndex(), QModelIndex())
 
   def test_model_column(self) -> None:
     """What 'modelColumn' answers."""
@@ -236,6 +240,9 @@ class TestQComboBox(CharonTest):
     self.assertAnswer(
         other.currentData(Qt.ItemDataRole.RemoteObjectsCacheRole),
         QVariant())
+    self.assertAnswer(one.currentData(2), QVariant())
+    self.assertAnswer(other.currentData(3), QVariant())
+    self.assertAnswer(one.currentData(), QVariant())
 
   def test_item_text(self) -> None:
     """What 'itemText' answers."""
@@ -261,6 +268,9 @@ class TestQComboBox(CharonTest):
         one.itemData(2, Qt.ItemDataRole.RemoteObjectsCacheRole), QVariant(8))
     self.assertAnswer(
         other.itemData(3, Qt.ItemDataRole.SizeHintRole), QVariant())
+    self.assertAnswer(one.itemData(2, 3), QVariant())
+    self.assertAnswer(other.itemData(3, 5), QVariant())
+    self.assertAnswer(one.itemData(2), QVariant())
 
   def test_view(self) -> None:
     """What 'view' answers."""
@@ -342,6 +352,7 @@ class TestQComboBox(CharonTest):
     self.assertAnswer(
         other.sizeAdjustPolicy(),
         QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_minimum_contents_length(self) -> None:
     """What 'setMinimumContentsLength' answers."""
@@ -358,8 +369,10 @@ class TestQComboBox(CharonTest):
     #  void QComboBox::setIconSize(const QSize &size)
     one.setIconSize(QSize(30, 20))
     self.assertAnswer(one.iconSize(), QSize(30, 20))
+    self.assertEqual(len(one.children()), 2)
     other.setIconSize(QSize(7, 45))
     self.assertAnswer(other.iconSize(), QSize(7, 45))
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_placeholder_text(self) -> None:
     """What 'setPlaceholderText' answers."""
@@ -376,6 +389,7 @@ class TestQComboBox(CharonTest):
     #  void QComboBox::setEditable(bool editable)
     one.setEditable(True)
     self.assertAnswer(one.isEditable(), True)
+    self.assertEqual(len(one.children()), 3)
     other.setEditable(False)
 
   def test_set_line_edit(self) -> None:
@@ -385,9 +399,11 @@ class TestQComboBox(CharonTest):
     edit = QLineEdit()
     one.setLineEdit(edit)
     self.assertAnswer(one.isEditable(), True)
+    self.assertEqual(len(one.children()), 2)
     edit2 = QLineEdit()
     other.setLineEdit(edit2)
     self.assertAnswer(other.isEditable(), True)
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_validator(self) -> None:
     """What 'setValidator' answers."""
@@ -413,8 +429,10 @@ class TestQComboBox(CharonTest):
     #  void QComboBox::setItemDelegate(QAbstractItemDelegate *delegate)
     delegate = QStyledItemDelegate()
     one.setItemDelegate(delegate)
+    self.assertEqual(len(one.children()), 2)
     delegate2 = QStyledItemDelegate()
     other.setItemDelegate(delegate2)
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_model(self) -> None:
     """What 'setModel' answers."""
@@ -444,8 +462,10 @@ class TestQComboBox(CharonTest):
     #  void QComboBox::setModelColumn(int visibleColumn)
     one.setModelColumn(2)
     self.assertAnswer(one.modelColumn(), 2)
+    self.assertEqual(len(one.children()), 2)
     other.setModelColumn(3)
     self.assertAnswer(other.modelColumn(), 3)
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_label_drawing_mode(self) -> None:
     """What 'setLabelDrawingMode' answers."""
@@ -487,8 +507,10 @@ class TestQComboBox(CharonTest):
     #  void QComboBox::setView(QAbstractItemView *itemView)
     itemView = QListView()
     one.setView(itemView)
+    self.assertEqual(len(one.children()), 2)
     itemView2 = QListView()
     other.setView(itemView2)
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_edit_text(self) -> None:
     """What 'setEditText' answers."""
@@ -556,10 +578,12 @@ class TestQComboBox(CharonTest):
     self.assertAnswer(one.count(), 1)
     self.assertAnswer(one.currentIndex(), 0)
     self.assertAnswer(one.currentText(), 'Hello World')
+    self.assertEqual(len(one.children()), 2)
     other.addItem('abcdefgh', QVariant('12'))
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.currentIndex(), 0)
     self.assertAnswer(other.currentText(), 'abcdefgh')
+    self.assertEqual(len(other.children()), 2)
     one.addItem('Hello World')
     self.assertAnswer(one.count(), 2)
     #  void QComboBox::addItem(const QIcon &icon, const QString &text, const
@@ -580,11 +604,13 @@ class TestQComboBox(CharonTest):
     self.assertAnswer(one.count(), 8)
     self.assertAnswer(one.currentIndex(), 0)
     self.assertAnswer(one.currentText(), 'a')
+    self.assertEqual(len(one.children()), 2)
     other.addItems(
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
     self.assertAnswer(other.count(), 8)
     self.assertAnswer(other.currentIndex(), 0)
     self.assertAnswer(other.currentText(), 'x')
+    self.assertEqual(len(other.children()), 2)
 
   def test_insert_item(self) -> None:
     """What 'insertItem' answers."""
@@ -595,10 +621,12 @@ class TestQComboBox(CharonTest):
     self.assertAnswer(one.count(), 1)
     self.assertAnswer(one.currentIndex(), 0)
     self.assertAnswer(one.currentText(), 'Hello World')
+    self.assertEqual(len(one.children()), 2)
     other.insertItem(3, 'abcdefgh', QVariant('12'))
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.currentIndex(), 0)
     self.assertAnswer(other.currentText(), 'abcdefgh')
+    self.assertEqual(len(other.children()), 2)
     one.insertItem(2, 'Hello World')
     self.assertAnswer(one.count(), 2)
     #  void QComboBox::insertItem(int index, const QIcon &icon, const QString
@@ -619,11 +647,13 @@ class TestQComboBox(CharonTest):
     self.assertAnswer(one.count(), 8)
     self.assertAnswer(one.currentIndex(), 0)
     self.assertAnswer(one.currentText(), 'a')
+    self.assertEqual(len(one.children()), 2)
     other.insertItems(
         3, QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
     self.assertAnswer(other.count(), 8)
     self.assertAnswer(other.currentIndex(), 0)
     self.assertAnswer(other.currentText(), 'x')
+    self.assertEqual(len(other.children()), 2)
 
   def test_insert_separator(self) -> None:
     """What 'insertSeparator' answers."""
@@ -632,9 +662,11 @@ class TestQComboBox(CharonTest):
     one.insertSeparator(2)
     self.assertAnswer(one.count(), 1)
     self.assertAnswer(one.currentIndex(), 0)
+    self.assertEqual(len(one.children()), 2)
     other.insertSeparator(3)
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.currentIndex(), 0)
+    self.assertEqual(len(other.children()), 2)
 
   def test_remove_item(self) -> None:
     """What 'removeItem' answers."""
@@ -800,6 +832,7 @@ class TestQComboBox(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.mousePressEvent(e)
+    self.assertEqual(len(one.children()), 2)
     e = QMouseEvent(
         QEvent.Type.MouseButtonRelease,
         QPointF(3.0, 4.5),
@@ -808,6 +841,7 @@ class TestQComboBox(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mousePressEvent(e)
+    self.assertEqual(len(other.children()), 2)
 
   def test_mouse_release_event(self) -> None:
     """What 'mouseReleaseEvent' answers."""
@@ -840,6 +874,7 @@ class TestQComboBox(CharonTest):
     e = QKeyEvent(
         QEvent.Type.KeyRelease, 65, Qt.KeyboardModifier.ShiftModifier, 'A')
     other.keyPressEvent(e)
+    self.assertEqual(len(other.children()), 2)
 
   def test_key_release_event(self) -> None:
     """What 'keyReleaseEvent' answers."""
@@ -866,6 +901,7 @@ class TestQComboBox(CharonTest):
         Qt.ScrollPhase.NoScrollPhase,
         False)
     one.wheelEvent(e)
+    self.assertEqual(len(one.children()), 2)
     e = QWheelEvent(
         QPointF(3.0, 4.5),
         QPointF(13.0, 14.5),
@@ -876,3 +912,4 @@ class TestQComboBox(CharonTest):
         Qt.ScrollPhase.NoScrollPhase,
         False)
     other.wheelEvent(e)
+    self.assertEqual(len(other.children()), 2)

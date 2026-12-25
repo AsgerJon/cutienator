@@ -62,10 +62,8 @@ class TestQDataWidgetMapper(CharonTest):
     """What 'rootIndex' answers."""
     one, other = self.one, self.other
     #  QModelIndex QDataWidgetMapper::rootIndex() const
-    given = one.rootIndex()
-    self.assertIs(type(given), QModelIndex)
-    given = other.rootIndex()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.rootIndex(), QModelIndex())
+    self.assertAnswer(other.rootIndex(), QModelIndex())
 
   def test_orientation(self) -> None:
     """What 'orientation' answers."""

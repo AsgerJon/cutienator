@@ -7,14 +7,14 @@ TestQGraphicsItem asks each function of QGraphicsItem what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QPointF, QRect, QRectF, QSize, QVariant
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QEvent, QList, QPointF, QRect, QRectF, QSize
+from cutienator.QtCore import QVariant, Qt
 from cutienator.QtGui import QCursor, QFocusEvent, QKeyEvent, QPainterPath
 from cutienator.QtGui import QPolygonF, QRegion, QTransform
 from cutienator.QtWidgets import QApplication, QGraphicsBlurEffect
 from cutienator.QtWidgets import QGraphicsItem, QGraphicsRectItem
-from cutienator.QtWidgets import QGraphicsSceneHoverEvent
-from cutienator.QtWidgets import QGraphicsSceneMouseEvent
+from cutienator.QtWidgets import QGraphicsRotation, QGraphicsSceneHoverEvent
+from cutienator.QtWidgets import QGraphicsSceneMouseEvent, QGraphicsTransform
 
 from tests.charon_test import CharonTest
 
@@ -84,6 +84,13 @@ class TestQGraphicsItem(CharonTest):
     #  QGraphicsItem *QGraphicsItem::panel() const
     self.assertIsNone(one.panel())
     self.assertIsNone(other.panel())
+
+  def test_child_items(self) -> None:
+    """What 'childItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QGraphicsItem *> QGraphicsItem::childItems() const
+    self.assertEqual(len(one.childItems()), 0)
+    self.assertEqual(len(other.childItems()), 0)
 
   def test_is_widget(self) -> None:
     """What 'isWidget' answers."""
@@ -397,6 +404,13 @@ class TestQGraphicsItem(CharonTest):
     self.assertAnswer(one.scale(), 1.0)
     self.assertAnswer(other.scale(), 1.0)
 
+  def test_transformations(self) -> None:
+    """What 'transformations' answers."""
+    one, other = self.one, self.other
+    #  QList<QGraphicsTransform *> QGraphicsItem::transformations() const
+    self.assertEqual(len(one.transformations()), 0)
+    self.assertEqual(len(other.transformations()), 0)
+
   def test_transform_origin_point(self) -> None:
     """What 'transformOriginPoint' answers."""
     one, other = self.one, self.other
@@ -536,6 +550,20 @@ class TestQGraphicsItem(CharonTest):
         False)
     self.assertAnswer(
         one.collidesWithPath(QPainterPath(QPointF(1.5, -2.0))), False)
+
+  def test_colliding_items(self) -> None:
+    """What 'collidingItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QGraphicsItem *>
+    #      QGraphicsItem::collidingItems(Qt::ItemSelectionMode mode) const
+    self.assertEqual(
+        len(one.collidingItems(Qt.ItemSelectionMode.IntersectsItemShape)), 0)
+    self.assertEqual(
+        len(
+            other.collidingItems(
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect)),
+        0)
+    self.assertEqual(len(one.collidingItems()), 0)
 
   def test_is_obscured(self) -> None:
     """What 'isObscured' answers."""
@@ -1275,6 +1303,15 @@ class TestQGraphicsItem(CharonTest):
     self.assertAnswer(one.extension(QVariant(5)), QVariant())
     self.assertAnswer(other.extension(QVariant('12')), QVariant())
 
+  def test_set_parent_item(self) -> None:
+    """What 'setParentItem' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::setParentItem(QGraphicsItem *parent)
+    parent = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
+    one.setParentItem(parent)
+    parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    other.setParentItem(parent2)
+
   def test_set_flag(self) -> None:
     """What 'setFlag' answers."""
     one, other = self.one, self.other
@@ -1385,10 +1422,11 @@ class TestQGraphicsItem(CharonTest):
 
   def test_set_accepted_mouse_buttons(self) -> None:
     """What 'setAcceptedMouseButtons' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QGraphicsItem::setAcceptedMouseButtons(Qt::MouseButtons buttons)
     one.setAcceptedMouseButtons(Qt.MouseButtons.LeftButton)
     self.assertAnswer(one.acceptedMouseButtons(), Qt.MouseButtons.LeftButton)
+    other.setAcceptedMouseButtons(Qt.MouseButtons.MouseButtonMask)
 
   def test_set_accept_hover_events(self) -> None:
     """What 'setAcceptHoverEvents' answers."""
@@ -1630,6 +1668,20 @@ class TestQGraphicsItem(CharonTest):
     self.assertAnswer(
         other.sceneBoundingRect(), QRectF(-0.125, -0.125, 2.5, 0.5))
 
+  def test_set_transformations(self) -> None:
+    """What 'setTransformations' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::setTransformations(const QList<QGraphicsTransform
+    #      *> &transformations)
+    one.setTransformations(
+        QList[QGraphicsTransform](
+            [QGraphicsRotation(), QGraphicsRotation()]))
+    self.assertEqual(len(one.transformations()), 2)
+    other.setTransformations(
+        QList[QGraphicsTransform](
+            [QGraphicsRotation(), QGraphicsRotation()]))
+    self.assertEqual(len(other.transformations()), 2)
+
   def test_set_transform_origin_point(self) -> None:
     """What 'setTransformOriginPoint' answers."""
     one, other = self.one, self.other
@@ -1670,11 +1722,14 @@ class TestQGraphicsItem(CharonTest):
 
   def test_set_input_method_hints(self) -> None:
     """What 'setInputMethodHints' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QGraphicsItem::setInputMethodHints(Qt::InputMethodHints hints)
     one.setInputMethodHints(Qt.InputMethodHints.ImhHiddenText)
     self.assertAnswer(
         one.inputMethodHints(), Qt.InputMethodHints.ImhHiddenText)
+    other.setInputMethodHints(Qt.InputMethodHints.ImhExclusiveInputMask)
+    self.assertAnswer(
+        other.inputMethodHints(), Qt.InputMethodHints.ImhExclusiveInputMask)
 
   def test_to_graphics_object(self) -> None:
     """What 'toGraphicsObject' answers."""
@@ -1796,6 +1851,13 @@ class TestQGraphicsItem(CharonTest):
     #  void QGraphicsItem::advance(int phase)
     one.advance(2)
     other.advance(3)
+
+  def test_stack_before(self) -> None:
+    """What 'stackBefore' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::stackBefore(const QGraphicsItem *sibling)
+    one.stackBefore(other)
+    other.stackBefore(one)
 
   def test_update(self) -> None:
     """What 'update' answers."""

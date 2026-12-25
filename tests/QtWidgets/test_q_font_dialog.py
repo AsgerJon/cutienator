@@ -41,28 +41,6 @@ class TestQFontDialog(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
-  def test_current_font(self) -> None:
-    """What 'currentFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QFontDialog::currentFont() const
-    given = one.currentFont()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.pointSize(), 6)
-    self.assertAnswer(given.pointSizeF(), 6.0)
-    given = other.currentFont()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.pointSize(), 6)
-    self.assertAnswer(given.pointSizeF(), 6.0)
-
-  def test_selected_font(self) -> None:
-    """What 'selectedFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QFontDialog::selectedFont() const
-    given = one.selectedFont()
-    self.assertIs(type(given), QFont)
-    given = other.selectedFont()
-    self.assertIs(type(given), QFont)
-
   def test_test_option(self) -> None:
     """What 'testOption' answers."""
     one, other = self.one, self.other
@@ -137,11 +115,14 @@ class TestQFontDialog(CharonTest):
     made = QFontDialog(QFont('Hello World', 12), parent3)
     self.assertAnswer(made.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(made.children()), 22)
     parent4 = QWidget()
     made = QFontDialog(QFont('abcdefgh', 9, 75), parent4)
     self.assertAnswer(made.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(made.children()), 22)
     made = QFontDialog(QFont('Hello World', 12))
+    self.assertEqual(len(made.children()), 22)
 
   def test_open(self) -> None:
     """What 'open' answers."""
@@ -159,6 +140,32 @@ class TestQFontDialog(CharonTest):
     self.assertAnswer(other.childrenRect(), QRect(11, 11, 489, 349))
     self.assertAnswer(other.isVisible(), True)
     self.assertAnswer(other.isHidden(), False)
+
+  def test_current_font_changed(self) -> None:
+    """What 'currentFontChanged' answers."""
+    one, other = self.one, self.other
+    #  void QFontDialog::currentFontChanged(const QFont &font)
+    self.assertEmits(
+        one.currentFontChanged,
+        (QFont('Hello World', 12),),
+        (QFont('Hello World', 12, 400, False),))
+    self.assertEmits(
+        other.currentFontChanged,
+        (QFont('abcdefgh', 9, 75),),
+        (QFont('abcdefgh', 9, 75, False),))
+
+  def test_font_selected(self) -> None:
+    """What 'fontSelected' answers."""
+    one, other = self.one, self.other
+    #  void QFontDialog::fontSelected(const QFont &font)
+    self.assertEmits(
+        one.fontSelected,
+        (QFont('Hello World', 12),),
+        (QFont('Hello World', 12, 400, False),))
+    self.assertEmits(
+        other.fontSelected,
+        (QFont('abcdefgh', 9, 75),),
+        (QFont('abcdefgh', 9, 75, False),))
 
   def test_change_event(self) -> None:
     """What 'changeEvent' answers."""

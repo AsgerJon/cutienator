@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QTextureBuffer
 from cutienator.QtGui import QGuiApplication
 
@@ -42,3 +43,12 @@ class TestQTextureBuffer(CharonTest):
     #  const QMetaObject *Qt3DRender::QTextureBuffer::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QTextureBuffer answers."""
+    #  Qt3DRender::QTextureBuffer::QTextureBuffer(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QTextureBuffer(parent)
+    parent2 = QNode()
+    made = QTextureBuffer(parent2)
+    made = QTextureBuffer()

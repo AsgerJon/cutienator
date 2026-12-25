@@ -25,6 +25,24 @@ class TestQCborMap(CharonTest):
         QByteArray(b'\xa2\x02\x61b\x63abc\x01')).toMap()
     self.empty = QCborMap()
 
+  def test_from_variant_map(self) -> None:
+    """What 'fromVariantMap' answers."""
+    #  QCborMap QCborMap::fromVariantMap(const QVariantMap &map)
+    self.assertAnswer(
+        QCborMap.fromVariantMap(
+            QMap[str, QVariant](
+                {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')})),
+        QCborValue.fromCbor(
+            QByteArray(b'\xa2kHello World\x05habcdefghb12')).toMap())
+    self.assertAnswer(
+        QCborMap.fromVariantMap(
+            QMap[str, QVariant](
+                {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)})),
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\xa2kHello Worldb12habcdefgh\xfb@\x04\x00\x00'
+                b'\x00\x00\x00\x00')).toMap())
+
   def test_from_json_object(self) -> None:
     """What 'fromJsonObject' answers."""
     #  QCborMap QCborMap::fromJsonObject(const QJsonObject &o)

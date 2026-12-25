@@ -7,9 +7,10 @@ TestQListView asks each function of QListView what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QItemSelectionModel, QModelIndex
-from cutienator.QtCore import QPoint, QPointF, QRect, QSize, QTimerEvent, Qt
-from cutienator.QtGui import QMouseEvent, QResizeEvent, QWheelEvent
+from cutienator.QtCore import QEvent, QItemSelection, QItemSelectionModel
+from cutienator.QtCore import QList, QModelIndex, QPoint, QPointF, QRect
+from cutienator.QtCore import QSize, QTimerEvent, Qt
+from cutienator.QtGui import QMouseEvent, QRegion, QResizeEvent, QWheelEvent
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QListView
 from cutienator.QtWidgets import QWidget
 
@@ -160,10 +161,8 @@ class TestQListView(CharonTest):
     """What 'indexAt' answers."""
     one, other = self.one, self.other
     #  QModelIndex QListView::indexAt(const QPoint &p) const
-    given = one.indexAt(QPoint(3, -4))
-    self.assertIs(type(given), QModelIndex)
-    given = other.indexAt(QPoint(-7, 5))
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexAt(QPoint(3, -4)), QModelIndex())
+    self.assertAnswer(other.indexAt(QPoint(-7, 5)), QModelIndex())
 
   def test_contents_size(self) -> None:
     """What 'contentsSize' answers."""
@@ -192,6 +191,27 @@ class TestQListView(CharonTest):
     #  QRect QListView::rectForIndex(const QModelIndex &index) const
     self.assertAnswer(one.rectForIndex(QModelIndex()), QRect(0, 0, 0, 0))
     self.assertAnswer(other.rectForIndex(QModelIndex()), QRect(0, 0, 0, 0))
+
+  def test_visual_region_for_selection(self) -> None:
+    """What 'visualRegionForSelection' answers."""
+    one, other = self.one, self.other
+    #  QRegion QListView::visualRegionForSelection(const QItemSelection
+    #      &selection) const
+    self.assertAnswer(
+        one.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+    self.assertAnswer(
+        other.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+
+  def test_selected_indexes(self) -> None:
+    """What 'selectedIndexes' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QListView::selectedIndexes() const
+    self.assertAnswer(one.selectedIndexes(), QList[QModelIndex]([]))
+    self.assertAnswer(other.selectedIndexes(), QList[QModelIndex]([]))
 
   def test_is_index_hidden(self) -> None:
     """What 'isIndexHidden' answers."""
@@ -449,6 +469,59 @@ class TestQListView(CharonTest):
     one.reset()
     other.reset()
 
+  def test_indexes_moved(self) -> None:
+    """What 'indexesMoved' answers."""
+    one, other = self.one, self.other
+    #  void QListView::indexesMoved(const QModelIndexList &indexes)
+    self.assertEmits(
+        one.indexesMoved,
+        (
+            QList[QModelIndex](
+                [
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex()]),),
+        (
+            QList[QModelIndex](
+                [
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex()]),))
+    self.assertEmits(
+        other.indexesMoved,
+        (
+            QList[QModelIndex](
+                [
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex()]),),
+        (
+            QList[QModelIndex](
+                [
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex()]),))
+
   def test_event(self) -> None:
     """What 'event' answers."""
     one, other = self.one, self.other
@@ -475,6 +548,17 @@ class TestQListView(CharonTest):
     #  void QListView::resizeContents(int width, int height)
     one.resizeContents(2, 3)
     other.resizeContents(3, 5)
+
+  def test_data_changed(self) -> None:
+    """What 'dataChanged' answers."""
+    one, other = self.one, self.other
+    #  void QListView::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    one.dataChanged(
+        QModelIndex(), QModelIndex(), QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.dataChanged(
+        QModelIndex(), QModelIndex(), QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+    one.dataChanged(QModelIndex(), QModelIndex())
 
   def test_rows_inserted(self) -> None:
     """What 'rowsInserted' answers."""
@@ -590,6 +674,18 @@ class TestQListView(CharonTest):
     #  void QListView::updateGeometries()
     one.updateGeometries()
     other.updateGeometries()
+
+  def test_selection_changed(self) -> None:
+    """What 'selectionChanged' answers."""
+    one, other = self.one, self.other
+    #  void QListView::selectionChanged(const QItemSelection &selected, const
+    #      QItemSelection &deselected)
+    one.selectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))
+    other.selectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))
 
   def test_current_changed(self) -> None:
     """What 'currentChanged' answers."""

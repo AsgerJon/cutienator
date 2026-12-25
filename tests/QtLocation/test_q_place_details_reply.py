@@ -59,6 +59,13 @@ class TestQPlaceDetailsReply(CharonTest):
     given = other.place()
     self.assertIs(type(given), QPlace)
 
+  def test_set_place(self) -> None:
+    """What 'setPlace' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceDetailsReply::setPlace(const QPlace &place)
+    one.setPlace(QPlace())
+    other.setPlace(QPlace())
+
   def test_made(self) -> None:
     """What a new QPlaceDetailsReply answers."""
     #  QPlaceDetailsReply::QPlaceDetailsReply(QObject *parent)

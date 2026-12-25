@@ -108,15 +108,6 @@ class TestQBarSet(CharonTest):
     self.assertAnswer(
         other.labelBrush(), QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle(0)))
 
-  def test_label_font(self) -> None:
-    """What 'labelFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QBarSet::labelFont() const
-    given = one.labelFont()
-    self.assertIs(type(given), QFont)
-    given = other.labelFont()
-    self.assertIs(type(given), QFont)
-
   def test_selected_color(self) -> None:
     """What 'selectedColor' answers."""
     one, other = self.one, self.other
@@ -200,7 +191,9 @@ class TestQBarSet(CharonTest):
     one, other = self.one, self.other
     #  void QBarSet::setLabelFont(const QFont &font)
     one.setLabelFont(QFont('Hello World', 12))
+    self.assertAnswer(one.labelFont(), QFont('Hello World', 12, 400, False))
     other.setLabelFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.labelFont(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_color(self) -> None:
     """What 'setColor' answers."""
@@ -295,6 +288,13 @@ class TestQBarSet(CharonTest):
     other.append(0.25)
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.sum(), 0.25)
+    #  void QBarSet::append(const QList<qreal> &values)
+    one.append(QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(one.count(), 9)
+    self.assertAnswer(one.sum(), 6.0)
+    other.append(QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(other.count(), 9)
+    self.assertAnswer(other.sum(), 4.75)
 
   def test_remove(self) -> None:
     """What 'remove' answers."""
@@ -359,6 +359,27 @@ class TestQBarSet(CharonTest):
     #  void QBarSet::deselectAllBars()
     one.deselectAllBars()
     other.deselectAllBars()
+
+  def test_select_bars(self) -> None:
+    """What 'selectBars' answers."""
+    one, other = self.one, self.other
+    #  void QBarSet::selectBars(const QList<int> &indexes)
+    one.selectBars(QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.selectBars(QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+
+  def test_deselect_bars(self) -> None:
+    """What 'deselectBars' answers."""
+    one, other = self.one, self.other
+    #  void QBarSet::deselectBars(const QList<int> &indexes)
+    one.deselectBars(QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.deselectBars(QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+
+  def test_toggle_selection(self) -> None:
+    """What 'toggleSelection' answers."""
+    one, other = self.one, self.other
+    #  void QBarSet::toggleSelection(const QList<int> &indexes)
+    one.toggleSelection(QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.toggleSelection(QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
 
   def test_clicked(self) -> None:
     """What 'clicked' answers."""
@@ -500,3 +521,16 @@ class TestQBarSet(CharonTest):
     #  void QBarSet::valueChanged(int index)
     self.assertEmits(one.valueChanged, (2,), (2,))
     self.assertEmits(other.valueChanged, (3,), (3,))
+
+  def test_selected_bars_changed(self) -> None:
+    """What 'selectedBarsChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBarSet::selectedBarsChanged(const QList<int> &indexes)
+    self.assertEmits(
+        one.selectedBarsChanged,
+        (QList[int]([2, 3, 5, 7, 2, 3, 5, 7]),),
+        (QList[int]([2, 3, 5, 7, 2, 3, 5, 7]),))
+    self.assertEmits(
+        other.selectedBarsChanged,
+        (QList[int]([3, 5, 7, 2, 3, 5, 7, 2]),),
+        (QList[int]([3, 5, 7, 2, 3, 5, 7, 2]),))

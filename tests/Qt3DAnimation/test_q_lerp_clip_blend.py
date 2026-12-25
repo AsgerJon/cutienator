@@ -9,6 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QLerpClipBlend
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -74,6 +75,15 @@ class TestQLerpClipBlend(CharonTest):
     self.assertAnswer(one.blendFactor(), 1.5)
     other.setBlendFactor(0.25)
     self.assertAnswer(other.blendFactor(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QLerpClipBlend answers."""
+    #  Qt3DAnimation::QLerpClipBlend::QLerpClipBlend(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QLerpClipBlend(parent)
+    parent2 = QNode()
+    made = QLerpClipBlend(parent2)
+    made = QLerpClipBlend()
 
   def test_blend_factor_changed(self) -> None:
     """What 'blendFactorChanged' answers."""

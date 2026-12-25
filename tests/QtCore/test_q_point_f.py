@@ -223,3 +223,25 @@ class TestQPointF(CharonTest):
     #  QPointF::QPointF(const QPointF &other)
     self.assertAnswer(QPointF(QPointF(-0.75, 3.25)), QPointF(-0.75, 3.25))
     self.assertAnswer(QPointF(QPointF(4.0, 0.5)), QPointF(4.0, 0.5))
+
+  def test_rx(self) -> None:
+    """What 'rx' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  qreal &QPointF::rx()
+    self.assertAnswer(one.rx().value, 1.5)
+    self.assertAnswer(one, QPointF(1.5, -2.0))
+    self.assertAnswer(other.rx().value, -0.75)
+    self.assertAnswer(other, QPointF(-0.75, 3.25))
+    self.assertAnswer(empty.rx().value, 0.0)
+    self.assertAnswer(empty, QPointF(0.0, 0.0))
+
+  def test_ry(self) -> None:
+    """What 'ry' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  qreal &QPointF::ry()
+    self.assertAnswer(one.ry().value, -2.0)
+    self.assertAnswer(one, QPointF(1.5, -2.0))
+    self.assertAnswer(other.ry().value, 3.25)
+    self.assertAnswer(other, QPointF(-0.75, 3.25))
+    self.assertAnswer(empty.ry().value, 0.0)
+    self.assertAnswer(empty, QPointF(0.0, 0.0))

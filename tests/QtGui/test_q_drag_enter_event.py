@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QMimeData, QPoint, QPointF, Qt
+from cutienator.QtCore import QMimeData, QPoint, QPointF, QRect, Qt
 from cutienator.QtGui import QDragEnterEvent, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -19,6 +19,27 @@ class TestQDragEnterEvent(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QDragEnterEvent(
+        QPoint(3, -4),
+        Qt.DropActions.CopyAction,
+        QMimeData(),
+        Qt.MouseButtons.LeftButton,
+        Qt.KeyboardModifiers.ShiftModifier)
+    self.other = QDragEnterEvent(
+        QPoint(-7, 5),
+        Qt.DropActions.TargetMoveAction,
+        QMimeData(),
+        Qt.MouseButtons.MouseButtonMask,
+        Qt.KeyboardModifiers.KeyboardModifierMask)
+
+  def test_clone(self) -> None:
+    """What 'clone' answers."""
+    one, other = self.one, self.other
+    #  QDragEnterEvent *QDragEnterEvent::clone() const
+    self.assertIsNotNone(one.clone())
+    self.assertIsNotNone(other.clone())
 
   def test_made(self) -> None:
     """What a new QDragEnterEvent answers."""
@@ -26,19 +47,65 @@ class TestQDragEnterEvent(CharonTest):
     #      actions, const QMimeData *data, Qt::MouseButtons buttons,
     #      Qt::KeyboardModifiers modifiers)
     data5 = QMimeData()
-    QDragEnterEvent(
+    made = QDragEnterEvent(
         QPoint(3, -4),
         Qt.DropActions.CopyAction,
         data5,
         Qt.MouseButtons.LeftButton,
         Qt.KeyboardModifiers.ShiftModifier)
+    data6 = QMimeData()
+    made = QDragEnterEvent(
+        QPoint(-7, 5),
+        Qt.DropActions.TargetMoveAction,
+        data6,
+        Qt.MouseButtons.MouseButtonMask,
+        Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.answerRect(), QRect(-7, 5, 1, 1))
+    self.assertAnswer(made.pos(), QPoint(-7, 5))
+    self.assertAnswer(made.posF(), QPointF(-7.0, 5.0))
+    self.assertAnswer(made.mouseButtons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(
+        made.keyboardModifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.position(), QPointF(-7.0, 5.0))
+    self.assertAnswer(made.buttons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        made.possibleActions(), Qt.DropActions.TargetMoveAction)
+    self.assertAnswer(made.proposedAction(), Qt.DropAction.MoveAction)
+    self.assertAnswer(made.dropAction(), Qt.DropAction.MoveAction)
     #  QDragEnterEvent::QDragEnterEvent(QPointF pos, Qt::DropActions actions,
     #      const QMimeData *data, Qt::MouseButtons buttons,
     #      Qt::KeyboardModifiers modifiers)
     data7 = QMimeData()
-    QDragEnterEvent(
+    made = QDragEnterEvent(
         QPointF(1.5, -2.0),
         Qt.DropActions.CopyAction,
         data7,
         Qt.MouseButtons.LeftButton,
         Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(made.answerRect(), QRect(2, -2, 1, 1))
+    self.assertAnswer(made.pos(), QPoint(2, -2))
+    self.assertAnswer(made.posF(), QPointF(1.5, -2.0))
+    self.assertAnswer(made.position(), QPointF(1.5, -2.0))
+    data8 = QMimeData()
+    made = QDragEnterEvent(
+        QPointF(-0.75, 3.25),
+        Qt.DropActions.TargetMoveAction,
+        data8,
+        Qt.MouseButtons.MouseButtonMask,
+        Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.answerRect(), QRect(-1, 3, 1, 1))
+    self.assertAnswer(made.pos(), QPoint(-1, 3))
+    self.assertAnswer(made.posF(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.mouseButtons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(
+        made.keyboardModifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.buttons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        made.possibleActions(), Qt.DropActions.TargetMoveAction)
+    self.assertAnswer(made.proposedAction(), Qt.DropAction.MoveAction)
+    self.assertAnswer(made.dropAction(), Qt.DropAction.MoveAction)

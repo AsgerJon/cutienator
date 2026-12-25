@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QAttribute
+from cutienator.Qt3DCore import QAttribute, QNode
 from cutienator.Qt3DExtras import QPlaneGeometry
 from cutienator.QtCore import QSize
 from cutienator.QtGui import QGuiApplication
@@ -148,6 +148,15 @@ class TestQPlaneGeometry(CharonTest):
     one.setMirrored(True)
     self.assertAnswer(one.mirrored(), True)
     other.setMirrored(False)
+
+  def test_made(self) -> None:
+    """What a new QPlaneGeometry answers."""
+    #  Qt3DExtras::QPlaneGeometry::QPlaneGeometry(QNode *parent)
+    parent = QNode()
+    made = QPlaneGeometry(parent)
+    parent2 = QNode()
+    made = QPlaneGeometry(parent2)
+    made = QPlaneGeometry()
 
   def test_update_vertices(self) -> None:
     """What 'updateVertices' answers."""

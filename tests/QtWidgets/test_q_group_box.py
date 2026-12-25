@@ -91,6 +91,11 @@ class TestQGroupBox(CharonTest):
     one.setAlignment(Qt.AlignmentFlag.AlignLeft)
     other.setAlignment(Qt.AlignmentFlag.AlignCenter)
     self.assertAnswer(other.alignment(), Qt.Alignment.AlignCenter)
+    one.setAlignment(2)
+    self.assertAnswer(one.alignment(), Qt.Alignment.AlignRight)
+    other.setAlignment(3)
+    self.assertAnswer(
+        other.alignment(), Qt.Alignment.AlignLeft | Qt.Alignment.AlignRight)
 
   def test_set_flat(self) -> None:
     """What 'setFlat' answers."""

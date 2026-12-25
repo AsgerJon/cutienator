@@ -8,6 +8,7 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QPerVertexColorMaterial
 from cutienator.QtGui import QGuiApplication
 
@@ -45,3 +46,13 @@ class TestQPerVertexColorMaterial(CharonTest):
     #      const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QPerVertexColorMaterial answers."""
+    #  Qt3DExtras::QPerVertexColorMaterial::QPerVertexColorMaterial(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QPerVertexColorMaterial(parent)
+    parent2 = QNode()
+    made = QPerVertexColorMaterial(parent2)
+    made = QPerVertexColorMaterial()

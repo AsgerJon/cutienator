@@ -8,7 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject, QStringList, QVariant
+from cutienator.QtCore import QCoreApplication, QHash, QObject, QStringList
+from cutienator.QtCore import QVariant
 from cutienator.QtQml import QQmlPropertyMap
 
 from tests.charon_test import CharonTest
@@ -16,6 +17,8 @@ from tests.charon_test import CharonTest
 
 class TestQQmlPropertyMap(CharonTest):
   """The functions of QQmlPropertyMap."""
+
+  __needed_application__ = QCoreApplication
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
@@ -132,6 +135,19 @@ class TestQQmlPropertyMap(CharonTest):
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.size(), 1)
     self.assertAnswer(other.isEmpty(), False)
+    #  void QQmlPropertyMap::insert(const QVariantHash &values)
+    one.insert(
+        QHash[str, QVariant](
+            {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')}))
+    self.assertAnswer(one.keys(), QStringList(['Hello World', 'abcdefgh']))
+    self.assertAnswer(one.count(), 2)
+    self.assertAnswer(one.size(), 2)
+    other.insert(
+        QHash[str, QVariant](
+            {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)}))
+    self.assertAnswer(other.keys(), QStringList(['abcdefgh', 'Hello World']))
+    self.assertAnswer(other.count(), 2)
+    self.assertAnswer(other.size(), 2)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

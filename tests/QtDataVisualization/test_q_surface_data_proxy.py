@@ -9,6 +9,7 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject
+from cutienator.QtDataVisualization import QSurface3DSeries
 from cutienator.QtDataVisualization import QSurfaceDataProxy
 from cutienator.QtGui import QGuiApplication
 
@@ -70,13 +71,6 @@ class TestQSurfaceDataProxy(CharonTest):
     #  const QSurfaceDataArray *QSurfaceDataProxy::array() const
     self.assertIsNotNone(one.array())
     self.assertIsNotNone(other.array())
-
-  def test_surface_rows_held(self) -> None:
-    """What '_surfaceRowsHeld' answers."""
-    one, other = self.one, self.other
-    #  const QSurfaceDataArray *QSurfaceDataProxy::array() const
-    self.assertIsNotNone(one._surfaceRowsHeld())
-    self.assertIsNotNone(other._surfaceRowsHeld())
 
   def test_made(self) -> None:
     """What a new QSurfaceDataProxy answers."""
@@ -149,3 +143,12 @@ class TestQSurfaceDataProxy(CharonTest):
     #  void QSurfaceDataProxy::columnCountChanged(int count)
     self.assertEmits(one.columnCountChanged, (2,), (2,))
     self.assertEmits(other.columnCountChanged, (3,), (3,))
+
+  def test_series_changed(self) -> None:
+    """What 'seriesChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSurfaceDataProxy::seriesChanged(QSurface3DSeries *series)
+    series = QSurface3DSeries()
+    self.assertEmits(one.seriesChanged, (series,), (series,))
+    series2 = QSurface3DSeries()
+    self.assertEmits(other.seriesChanged, (series2,), (series2,))

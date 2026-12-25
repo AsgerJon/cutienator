@@ -99,6 +99,14 @@ class TestQVirtualKeyboardInputContext(CharonTest):
     self.assertAnswer(one.preeditText(), '')
     self.assertAnswer(other.preeditText(), '')
 
+  def test_preedit_text_attributes(self) -> None:
+    """What 'preeditTextAttributes' answers."""
+    one, other = self.one, self.other
+    #  QList<QInputMethodEvent::Attribute>
+    #      QVirtualKeyboardInputContext::preeditTextAttributes() const
+    self.assertEqual(len(one.preeditTextAttributes()), 0)
+    self.assertEqual(len(other.preeditTextAttributes()), 0)
+
   def test_surrounding_text(self) -> None:
     """What 'surroundingText' answers."""
     one, other = self.one, self.other

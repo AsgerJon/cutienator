@@ -92,7 +92,8 @@ class TestQParallelAnimationGroup(CharonTest):
   def test_update_direction(self) -> None:
     """What 'updateDirection' answers."""
     one, other = self.one, self.other
-    #  void QParallelAnimationGroup::updateDirection(QAbstractAnimation::
-    #      Direction direction)
+    #  void
+    #      QParallelAnimationGroup::updateDirection(QAbstractAnimation::Direc
+    #      tion direction)
     one.updateDirection(QAbstractAnimation.Direction.Backward)
     other.updateDirection(QAbstractAnimation.Direction.Backward)

@@ -7,6 +7,7 @@ TestQAlphaTest asks each function of QAlphaTest what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QAlphaTest
 from cutienator.QtGui import QGuiApplication
 
@@ -73,6 +74,15 @@ class TestQAlphaTest(CharonTest):
     self.assertAnswer(one.referenceValue(), 1.5)
     other.setReferenceValue(0.25)
     self.assertAnswer(other.referenceValue(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QAlphaTest answers."""
+    #  Qt3DRender::QAlphaTest::QAlphaTest(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAlphaTest(parent)
+    parent2 = QNode()
+    made = QAlphaTest(parent2)
+    made = QAlphaTest()
 
   def test_alpha_function_changed(self) -> None:
     """What 'alphaFunctionChanged' answers."""

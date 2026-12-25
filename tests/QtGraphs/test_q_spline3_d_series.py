@@ -9,7 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject
-from cutienator.QtGraphs import QSpline3DSeries
+from cutienator.QtGraphs import QScatterDataProxy, QSpline3DSeries
 from cutienator.QtGui import QColor, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -137,11 +137,21 @@ class TestQSpline3DSeries(CharonTest):
 
   def test_made(self) -> None:
     """What a new QSpline3DSeries answers."""
-    #  QSpline3DSeries::QSpline3DSeries(QObject *parent)
+    #  QSpline3DSeries::QSpline3DSeries(QScatterDataProxy *dataProxy, QObject
+    #      *parent)
+    dataProxy3 = QScatterDataProxy()
     parent = QObject()
-    made = QSpline3DSeries(parent)
+    made = QSpline3DSeries(dataProxy3, parent)
+    dataProxy4 = QScatterDataProxy()
     parent2 = QObject()
-    made = QSpline3DSeries(parent2)
+    made = QSpline3DSeries(dataProxy4, parent2)
+    dataProxy5 = QScatterDataProxy()
+    made = QSpline3DSeries(dataProxy5)
+    #  QSpline3DSeries::QSpline3DSeries(QObject *parent)
+    parent3 = QObject()
+    made = QSpline3DSeries(parent3)
+    parent4 = QObject()
+    made = QSpline3DSeries(parent4)
     made = QSpline3DSeries()
 
   def test_spline_visibility_changed(self) -> None:

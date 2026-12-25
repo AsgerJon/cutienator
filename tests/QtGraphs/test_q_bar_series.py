@@ -8,7 +8,7 @@ TestQBarSeries asks each function of QBarSeries what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QList, QObject
-from cutienator.QtGraphs import QAbstractSeries, QBarSeries
+from cutienator.QtGraphs import QAbstractSeries, QBarSeries, QBarSet
 from cutienator.QtGui import QColor, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -83,6 +83,22 @@ class TestQBarSeries(CharonTest):
     self.assertAnswer(one.count(), 0)
     self.assertAnswer(other.count(), 0)
 
+  def test_find(self) -> None:
+    """What 'find' answers."""
+    one, other = self.one, self.other
+    #  qsizetype QBarSeries::find(QBarSet *set) const
+    set = QBarSet()
+    self.assertAnswer(one.find(set), -1)
+    set2 = QBarSet()
+    self.assertAnswer(other.find(set2), -1)
+
+  def test_bar_sets(self) -> None:
+    """What 'barSets' answers."""
+    one, other = self.one, self.other
+    #  QList<QBarSet *> QBarSeries::barSets() const
+    self.assertEqual(len(one.barSets()), 0)
+    self.assertEqual(len(other.barSets()), 0)
+
   def test_labels_visible(self) -> None:
     """What 'labelsVisible' answers."""
     one, other = self.one, self.other
@@ -132,6 +148,68 @@ class TestQBarSeries(CharonTest):
     #  QQmlComponent *QBarSeries::barDelegate() const
     self.assertIsNone(one.barDelegate())
     self.assertIsNone(other.barDelegate())
+
+  def test_set_series_colors(self) -> None:
+    """What 'setSeriesColors' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::setSeriesColors(const QList<QColor> &newSeriesColors)
+    one.setSeriesColors(
+        QList[QColor](
+            [
+                QColor(12, 34, 56),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127)]))
+    self.assertAnswer(
+        one.seriesColors(),
+        QList[QColor](
+            [
+                QColor(12, 34, 56, 255),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255)]))
+    other.setSeriesColors(
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127),
+                QColor(12, 34, 56)]))
+    self.assertAnswer(
+        other.seriesColors(),
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255),
+                QColor(12, 34, 56, 255)]))
+
+  def test_set_border_colors(self) -> None:
+    """What 'setBorderColors' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::setBorderColors(const QList<QColor> &newBorderColors)
+    one.setBorderColors(
+        QList[QColor](
+            [
+                QColor(12, 34, 56),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127)]))
+    self.assertAnswer(
+        one.borderColors(),
+        QList[QColor](
+            [
+                QColor(12, 34, 56, 255),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255)]))
+    other.setBorderColors(
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127),
+                QColor(12, 34, 56)]))
+    self.assertAnswer(
+        other.borderColors(),
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255),
+                QColor(12, 34, 56, 255)]))
 
   def test_set_bars_type(self) -> None:
     """What 'setBarsType' answers."""
@@ -208,6 +286,35 @@ class TestQBarSeries(CharonTest):
     other.setLabelsPrecision(3)
     self.assertAnswer(other.labelsPrecision(), 3)
 
+  def test_set_value_changed(self) -> None:
+    """What 'setValueChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::setValueChanged(qsizetype index, QBarSet *barset)
+    barset = QBarSet()
+    self.assertEmits(one.setValueChanged, (2, barset), (2, barset))
+    barset2 = QBarSet()
+    self.assertEmits(other.setValueChanged, (3, barset2), (3, barset2))
+
+  def test_set_value_added(self) -> None:
+    """What 'setValueAdded' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::setValueAdded(qsizetype index, qsizetype count,
+    #      QBarSet *barset)
+    barset = QBarSet()
+    self.assertEmits(one.setValueAdded, (2, 3, barset), (2, 3, barset))
+    barset2 = QBarSet()
+    self.assertEmits(other.setValueAdded, (3, 5, barset2), (3, 5, barset2))
+
+  def test_set_value_removed(self) -> None:
+    """What 'setValueRemoved' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::setValueRemoved(qsizetype index, qsizetype count,
+    #      QBarSet *barset)
+    barset = QBarSet()
+    self.assertEmits(one.setValueRemoved, (2, 3, barset), (2, 3, barset))
+    barset2 = QBarSet()
+    self.assertEmits(other.setValueRemoved, (3, 5, barset2), (3, 5, barset2))
+
   def test_made(self) -> None:
     """What a new QBarSeries answers."""
     #  QBarSeries::QBarSeries(QObject *parent)
@@ -217,9 +324,77 @@ class TestQBarSeries(CharonTest):
     made = QBarSeries(parent2)
     made = QBarSeries()
 
+  def test_append(self) -> None:
+    """What 'append' answers."""
+    one, other = self.one, self.other
+    #  bool QBarSeries::append(QBarSet *set)
+    set = QBarSet()
+    self.assertAnswer(one.append(set), True)
+    self.assertAnswer(one.count(), 1)
+    self.assertEqual(len(one.barSets()), 1)
+    self.assertEqual(len(one.children()), 1)
+    set2 = QBarSet()
+    self.assertAnswer(other.append(set2), True)
+    self.assertAnswer(other.count(), 1)
+    self.assertEqual(len(other.barSets()), 1)
+    self.assertEqual(len(other.children()), 1)
+    set3 = QBarSet()
+    self.assertAnswer(one.append(set3), True)
+    self.assertAnswer(one.count(), 2)
+    self.assertEqual(len(one.barSets()), 2)
+    self.assertEqual(len(one.children()), 2)
+    set4 = QBarSet()
+    self.assertAnswer(other.append(set4), True)
+    self.assertAnswer(other.count(), 2)
+    self.assertEqual(len(other.barSets()), 2)
+    self.assertEqual(len(other.children()), 2)
+    #  bool QBarSeries::append(const QList<QBarSet *> &sets)
+    self.assertAnswer(
+        one.append(QList[QBarSet]([QBarSet(), QBarSet()])), True)
+    self.assertAnswer(one.count(), 4)
+    self.assertEqual(len(one.barSets()), 4)
+    self.assertEqual(len(one.children()), 4)
+    self.assertAnswer(
+        other.append(QList[QBarSet]([QBarSet(), QBarSet()])), True)
+    self.assertAnswer(other.count(), 4)
+    self.assertEqual(len(other.barSets()), 4)
+    self.assertEqual(len(other.children()), 4)
+    self.assertAnswer(
+        one.append(QList[QBarSet]([QBarSet(), QBarSet()])), True)
+    self.assertAnswer(one.count(), 6)
+    self.assertEqual(len(one.barSets()), 6)
+    self.assertEqual(len(one.children()), 6)
+    self.assertAnswer(
+        other.append(QList[QBarSet]([QBarSet(), QBarSet()])), True)
+    self.assertAnswer(other.count(), 6)
+    self.assertEqual(len(other.barSets()), 6)
+    self.assertEqual(len(other.children()), 6)
+
+  def test_take(self) -> None:
+    """What 'take' answers."""
+    one, other = self.one, self.other
+    #  bool QBarSeries::take(QBarSet *set)
+    set = QBarSet()
+    self.assertAnswer(one.take(set), False)
+    set2 = QBarSet()
+    self.assertAnswer(other.take(set2), False)
+    set3 = QBarSet()
+    self.assertAnswer(one.take(set3), False)
+    set4 = QBarSet()
+    self.assertAnswer(other.take(set4), False)
+
   def test_remove(self) -> None:
     """What 'remove' answers."""
     one, other = self.one, self.other
+    #  bool QBarSeries::remove(QBarSet *set)
+    set = QBarSet()
+    self.assertAnswer(one.remove(set), False)
+    set2 = QBarSet()
+    self.assertAnswer(other.remove(set2), False)
+    set3 = QBarSet()
+    self.assertAnswer(one.remove(set3), False)
+    set4 = QBarSet()
+    self.assertAnswer(other.remove(set4), False)
     #  bool QBarSeries::remove(qsizetype index)
     self.assertAnswer(one.remove(2), False)
     self.assertAnswer(other.remove(3), False)
@@ -232,6 +407,41 @@ class TestQBarSeries(CharonTest):
     #  void QBarSeries::clear()
     one.clear()
     other.clear()
+
+  def test_replace(self) -> None:
+    """What 'replace' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::replace(qsizetype index, QBarSet *set)
+    set = QBarSet()
+    one.replace(2, set)
+    set2 = QBarSet()
+    other.replace(3, set2)
+    #  bool QBarSeries::replace(QBarSet *oldValue, QBarSet *newValue)
+    oldValue = QBarSet()
+    newValue = QBarSet()
+    self.assertAnswer(one.replace(oldValue, newValue), False)
+    oldValue2 = QBarSet()
+    newValue2 = QBarSet()
+    self.assertAnswer(other.replace(oldValue2, newValue2), False)
+    oldValue3 = QBarSet()
+    newValue3 = QBarSet()
+    self.assertAnswer(one.replace(oldValue3, newValue3), False)
+    oldValue4 = QBarSet()
+    newValue4 = QBarSet()
+    self.assertAnswer(other.replace(oldValue4, newValue4), False)
+    #  bool QBarSeries::replace(const QList<QBarSet *> &sets)
+    self.assertAnswer(
+        one.replace(QList[QBarSet]([QBarSet(), QBarSet()])), True)
+    self.assertAnswer(one.count(), 2)
+    self.assertEqual(len(one.barSets()), 2)
+    self.assertAnswer(
+        other.replace(QList[QBarSet]([QBarSet(), QBarSet()])), True)
+    self.assertAnswer(other.count(), 2)
+    self.assertEqual(len(other.barSets()), 2)
+    self.assertAnswer(
+        one.replace(QList[QBarSet]([QBarSet(), QBarSet()])), True)
+    self.assertAnswer(
+        other.replace(QList[QBarSet]([QBarSet(), QBarSet()])), True)
 
   def test_at(self) -> None:
     """What 'at' answers."""
@@ -381,3 +591,39 @@ class TestQBarSeries(CharonTest):
     #  void QBarSeries::barSetsChanged()
     self.assertEmits(one.barSetsChanged, (), ())
     self.assertEmits(other.barSetsChanged, (), ())
+
+  def test_clicked(self) -> None:
+    """What 'clicked' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::clicked(qsizetype index, QBarSet *barset)
+    barset = QBarSet()
+    self.assertEmits(one.clicked, (2, barset), (2, barset))
+    barset2 = QBarSet()
+    self.assertEmits(other.clicked, (3, barset2), (3, barset2))
+
+  def test_double_clicked(self) -> None:
+    """What 'doubleClicked' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::doubleClicked(qsizetype index, QBarSet *barset)
+    barset = QBarSet()
+    self.assertEmits(one.doubleClicked, (2, barset), (2, barset))
+    barset2 = QBarSet()
+    self.assertEmits(other.doubleClicked, (3, barset2), (3, barset2))
+
+  def test_pressed(self) -> None:
+    """What 'pressed' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::pressed(qsizetype index, QBarSet *barset)
+    barset = QBarSet()
+    self.assertEmits(one.pressed, (2, barset), (2, barset))
+    barset2 = QBarSet()
+    self.assertEmits(other.pressed, (3, barset2), (3, barset2))
+
+  def test_released(self) -> None:
+    """What 'released' answers."""
+    one, other = self.one, self.other
+    #  void QBarSeries::released(qsizetype index, QBarSet *barset)
+    barset = QBarSet()
+    self.assertEmits(one.released, (2, barset), (2, barset))
+    barset2 = QBarSet()
+    self.assertEmits(other.released, (3, barset2), (3, barset2))

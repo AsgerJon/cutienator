@@ -50,6 +50,26 @@ class TestQPointingDeviceUniqueId(CharonTest):
     self.assertAnswer(one.numericId(), -1)
     self.assertAnswer(other.numericId(), -1)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(QPointingDeviceUniqueId lhs, QPointingDeviceUniqueId
+    #      rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QPointingDeviceUniqueId(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(QPointingDeviceUniqueId lhs, QPointingDeviceUniqueId
+    #      rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QPointingDeviceUniqueId(), False)
+
   def test_made(self) -> None:
     """What a new QPointingDeviceUniqueId answers."""
     one, other = self.one, self.other

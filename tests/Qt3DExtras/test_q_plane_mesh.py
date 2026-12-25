@@ -7,6 +7,7 @@ TestQPlaneMesh asks each function of QPlaneMesh what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QPlaneMesh
 from cutienator.QtCore import QSize
 from cutienator.QtGui import QGuiApplication
@@ -105,6 +106,15 @@ class TestQPlaneMesh(CharonTest):
     one.setMirrored(True)
     self.assertAnswer(one.mirrored(), True)
     other.setMirrored(False)
+
+  def test_made(self) -> None:
+    """What a new QPlaneMesh answers."""
+    #  Qt3DExtras::QPlaneMesh::QPlaneMesh(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QPlaneMesh(parent)
+    parent2 = QNode()
+    made = QPlaneMesh(parent2)
+    made = QPlaneMesh()
 
   def test_mesh_resolution_changed(self) -> None:
     """What 'meshResolutionChanged' answers."""

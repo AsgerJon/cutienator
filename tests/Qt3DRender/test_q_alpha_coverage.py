@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QAlphaCoverage
 from cutienator.QtGui import QGuiApplication
 
@@ -42,3 +43,12 @@ class TestQAlphaCoverage(CharonTest):
     #  const QMetaObject *Qt3DRender::QAlphaCoverage::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QAlphaCoverage answers."""
+    #  Qt3DRender::QAlphaCoverage::QAlphaCoverage(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAlphaCoverage(parent)
+    parent2 = QNode()
+    made = QAlphaCoverage(parent2)
+    made = QAlphaCoverage()

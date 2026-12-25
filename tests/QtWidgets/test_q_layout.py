@@ -396,6 +396,15 @@ class TestQLayout(CharonTest):
         other.verticalSizeConstraint(),
         QLayout.SizeConstraint.SetMinAndMaxSize)
 
+  def test_set_menu_bar(self) -> None:
+    """What 'setMenuBar' answers."""
+    one, other = self.one, self.other
+    #  void QLayout::setMenuBar(QWidget *w)
+    w = QWidget()
+    one.setMenuBar(w)
+    w2 = QWidget()
+    other.setMenuBar(w2)
+
   def test_set_geometry(self) -> None:
     """What 'setGeometry' answers."""
     one, other = self.one, self.other
@@ -451,6 +460,17 @@ class TestQLayout(CharonTest):
     one.update()
     other.update()
 
+  def test_add_widget(self) -> None:
+    """What 'addWidget' answers."""
+    one, other = self.one, self.other
+    #  void QLayout::addWidget(QWidget *w)
+    w = QWidget()
+    one.addWidget(w)
+    self.assertAnswer(one.count(), 1)
+    w2 = QWidget()
+    other.addWidget(w2)
+    self.assertAnswer(other.count(), 1)
+
   def test_add_item(self) -> None:
     """What 'addItem' answers."""
     one, other = self.one, self.other
@@ -499,6 +519,25 @@ class TestQLayout(CharonTest):
     self.assertIsNone(one.takeAt(2))
     self.assertIsNone(other.takeAt(3))
 
+  def test_replace_widget(self) -> None:
+    """What 'replaceWidget' answers."""
+    one, other = self.one, self.other
+    #  QLayoutItem *QLayout::replaceWidget(QWidget *from, QWidget *to,
+    #      Qt::FindChildOptions options)
+    handed = QWidget()
+    to = QWidget()
+    self.assertIsNone(
+        one.replaceWidget(
+            handed, to, Qt.FindChildOptions.FindChildrenRecursively))
+    handed2 = QWidget()
+    to2 = QWidget()
+    self.assertIsNone(
+        other.replaceWidget(
+            handed2, to2, Qt.FindChildOptions.FindChildrenRecursively))
+    handed3 = QWidget()
+    to3 = QWidget()
+    self.assertIsNone(one.replaceWidget(handed3, to3))
+
   def test_layout(self) -> None:
     """What 'layout' answers."""
     one, other = self.one, self.other
@@ -521,8 +560,19 @@ class TestQLayout(CharonTest):
     #  void QLayout::addChildLayout(QLayout *l)
     l = QHBoxLayout()
     one.addChildLayout(l)
+    self.assertEqual(len(one.children()), 1)
     l2 = QHBoxLayout()
     other.addChildLayout(l2)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_add_child_widget(self) -> None:
+    """What 'addChildWidget' answers."""
+    one, other = self.one, self.other
+    #  void QLayout::addChildWidget(QWidget *w)
+    w = QWidget()
+    one.addChildWidget(w)
+    w2 = QWidget()
+    other.addChildWidget(w2)
 
   def test_adopt_layout(self) -> None:
     """What 'adoptLayout' answers."""
@@ -530,9 +580,13 @@ class TestQLayout(CharonTest):
     #  bool QLayout::adoptLayout(QLayout *layout)
     layout = QHBoxLayout()
     self.assertAnswer(one.adoptLayout(layout), True)
+    self.assertEqual(len(one.children()), 1)
     layout2 = QHBoxLayout()
     self.assertAnswer(other.adoptLayout(layout2), True)
+    self.assertEqual(len(other.children()), 1)
     layout3 = QHBoxLayout()
     self.assertAnswer(one.adoptLayout(layout3), True)
+    self.assertEqual(len(one.children()), 2)
     layout4 = QHBoxLayout()
     self.assertAnswer(other.adoptLayout(layout4), True)
+    self.assertEqual(len(other.children()), 2)

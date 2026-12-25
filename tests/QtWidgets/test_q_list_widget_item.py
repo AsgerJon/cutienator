@@ -22,7 +22,7 @@ class TestQListWidgetItem(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QListWidgetItem()
+    self.one = QListWidgetItem(QIcon(), 'Hello World', QListWidget(), 2)
     self.other = QListWidgetItem()
 
   def test_clone(self) -> None:
@@ -36,7 +36,7 @@ class TestQListWidgetItem(CharonTest):
     """What 'listWidget' answers."""
     one, other = self.one, self.other
     #  QListWidget *QListWidgetItem::listWidget() const
-    self.assertIsNone(one.listWidget())
+    self.assertIs(type(one.listWidget()), QListWidget)
     self.assertIsNone(other.listWidget())
 
   def test_is_selected(self) -> None:
@@ -74,7 +74,7 @@ class TestQListWidgetItem(CharonTest):
     """What 'text' answers."""
     one, other = self.one, self.other
     #  QString QListWidgetItem::text() const
-    self.assertAnswer(one.text(), '')
+    self.assertAnswer(one.text(), 'Hello World')
     self.assertAnswer(other.text(), '')
 
   def test_icon(self) -> None:
@@ -106,15 +106,6 @@ class TestQListWidgetItem(CharonTest):
     #  QString QListWidgetItem::whatsThis() const
     self.assertAnswer(one.whatsThis(), '')
     self.assertAnswer(other.whatsThis(), '')
-
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QListWidgetItem::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
 
   def test_text_alignment(self) -> None:
     """What 'textAlignment' answers."""
@@ -159,15 +150,16 @@ class TestQListWidgetItem(CharonTest):
     """What 'data' answers."""
     one, other = self.one, self.other
     #  QVariant QListWidgetItem::data(int role) const
-    self.assertAnswer(one.data(Qt.ItemDataRole.DecorationRole), QVariant())
     self.assertAnswer(
         other.data(Qt.ItemDataRole.RemoteObjectsCacheRole), QVariant())
+    self.assertAnswer(one.data(2), QVariant('Hello World'))
+    self.assertAnswer(other.data(3), QVariant())
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  int QListWidgetItem::type() const
-    self.assertAnswer(one.type(), 0)
+    self.assertAnswer(one.type(), 2)
     self.assertAnswer(other.type(), 0)
 
   def test_set_selected(self) -> None:
@@ -175,6 +167,7 @@ class TestQListWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QListWidgetItem::setSelected(bool select)
     one.setSelected(True)
+    self.assertAnswer(one.isSelected(), True)
     other.setSelected(False)
 
   def test_set_hidden(self) -> None:
@@ -182,6 +175,7 @@ class TestQListWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QListWidgetItem::setHidden(bool hide)
     one.setHidden(True)
+    self.assertAnswer(one.isHidden(), True)
     other.setHidden(False)
 
   def test_set_flags(self) -> None:
@@ -198,7 +192,6 @@ class TestQListWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QListWidgetItem::setText(const QString &text)
     one.setText('Hello World')
-    self.assertAnswer(one.text(), 'Hello World')
     other.setText('abcdefgh')
     self.assertAnswer(other.text(), 'abcdefgh')
 
@@ -241,11 +234,18 @@ class TestQListWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QListWidgetItem::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_text_alignment(self) -> None:
     """What 'setTextAlignment' answers."""
     one, other = self.one, self.other
+    #  void QListWidgetItem::setTextAlignment(int alignment)
+    one.setTextAlignment(2)
+    self.assertAnswer(one.textAlignment(), 2)
+    other.setTextAlignment(3)
+    self.assertAnswer(other.textAlignment(), 3)
     #  void QListWidgetItem::setTextAlignment(Qt::AlignmentFlag alignment)
     one.setTextAlignment(Qt.AlignmentFlag.AlignLeft)
     self.assertAnswer(one.textAlignment(), 1)
@@ -302,6 +302,21 @@ class TestQListWidgetItem(CharonTest):
     #  void QListWidgetItem::setData(int role, const QVariant &value)
     one.setData(Qt.ItemDataRole.DecorationRole, QVariant(5))
     other.setData(Qt.ItemDataRole.RemoteObjectsCacheRole, QVariant('12'))
+    one.setData(2, QVariant(5))
+    self.assertAnswer(one.text(), '5')
+    other.setData(3, QVariant('12'))
+    self.assertAnswer(other.toolTip(), '12')
+
+  def test_lt(self) -> None:
+    """What 'operator<' answers."""
+    one, other = self.one, self.other
+    #  bool QListWidgetItem::operator<(const QListWidgetItem &other) const
+    self.assertAnswer(one < other, False)
+    self.assertAnswer(other < one, True)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(
+        other < QListWidgetItem(QIcon(), 'Hello World', QListWidget(), 2),
+        True)
 
   def test_made(self) -> None:
     """What a new QListWidgetItem answers."""
@@ -309,43 +324,47 @@ class TestQListWidgetItem(CharonTest):
     #  QListWidgetItem::QListWidgetItem(QListWidget *listview, int type)
     listview = QListWidget()
     made = QListWidgetItem(listview, 2)
-    self.assertAnswer(made.type(), 2)
+    self.assertAnswer(made.text(), '')
     listview2 = QListWidget()
     made = QListWidgetItem(listview2, 3)
+    self.assertAnswer(made.text(), '')
     self.assertAnswer(made.type(), 3)
     made = QListWidgetItem()
+    self.assertAnswer(made.text(), '')
+    self.assertAnswer(made.type(), 0)
     listview3 = QListWidget()
     made = QListWidgetItem(listview3)
+    self.assertAnswer(made.text(), '')
+    self.assertAnswer(made.type(), 0)
     #  QListWidgetItem::QListWidgetItem(const QString &text, QListWidget
     #      *listview, int type)
     listview4 = QListWidget()
     made = QListWidgetItem('Hello World', listview4, 2)
-    self.assertAnswer(made.text(), 'Hello World')
-    self.assertAnswer(made.type(), 2)
     listview5 = QListWidget()
     made = QListWidgetItem('abcdefgh', listview5, 3)
     self.assertAnswer(made.text(), 'abcdefgh')
     self.assertAnswer(made.type(), 3)
     made = QListWidgetItem('Hello World')
-    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.type(), 0)
     listview6 = QListWidget()
     made = QListWidgetItem('Hello World', listview6)
-    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.type(), 0)
     #  QListWidgetItem::QListWidgetItem(const QIcon &icon, const QString
     #      &text, QListWidget *listview, int type)
     listview7 = QListWidget()
     made = QListWidgetItem(QIcon(), 'Hello World', listview7, 2)
-    self.assertAnswer(made.text(), 'Hello World')
-    self.assertAnswer(made.type(), 2)
     listview8 = QListWidget()
     made = QListWidgetItem(QIcon(), 'abcdefgh', listview8, 3)
     self.assertAnswer(made.text(), 'abcdefgh')
     self.assertAnswer(made.type(), 3)
     made = QListWidgetItem(QIcon(), 'Hello World')
-    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.type(), 0)
     listview9 = QListWidget()
     made = QListWidgetItem(QIcon(), 'Hello World', listview9)
-    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.type(), 0)
     #  QListWidgetItem::QListWidgetItem(const QListWidgetItem &other)
     made = QListWidgetItem(other)
+    self.assertAnswer(made.text(), '')
+    self.assertAnswer(made.type(), 0)
     made = QListWidgetItem(one)
+    self.assertAnswer(made.type(), 0)

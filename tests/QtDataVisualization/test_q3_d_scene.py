@@ -175,6 +175,28 @@ class TestQ3DScene(CharonTest):
     other.setSecondarySubviewOnTop(False)
     self.assertAnswer(other.isSecondarySubviewOnTop(), False)
 
+  def test_set_active_camera(self) -> None:
+    """What 'setActiveCamera' answers."""
+    one, other = self.one, self.other
+    #  void Q3DScene::setActiveCamera(Q3DCamera *camera)
+    camera = Q3DCamera()
+    one.setActiveCamera(camera)
+    self.assertEqual(len(one.children()), 3)
+    camera2 = Q3DCamera()
+    other.setActiveCamera(camera2)
+    self.assertEqual(len(other.children()), 3)
+
+  def test_set_active_light(self) -> None:
+    """What 'setActiveLight' answers."""
+    one, other = self.one, self.other
+    #  void Q3DScene::setActiveLight(Q3DLight *light)
+    light = Q3DLight()
+    one.setActiveLight(light)
+    self.assertEqual(len(one.children()), 3)
+    light2 = Q3DLight()
+    other.setActiveLight(light2)
+    self.assertEqual(len(other.children()), 3)
+
   def test_set_device_pixel_ratio(self) -> None:
     """What 'setDevicePixelRatio' answers."""
     one, other = self.one, self.other
@@ -261,6 +283,24 @@ class TestQ3DScene(CharonTest):
     #  void Q3DScene::slicingActiveChanged(bool isSlicingActive)
     self.assertEmits(one.slicingActiveChanged, (True,), (True,))
     self.assertEmits(other.slicingActiveChanged, (False,), (False,))
+
+  def test_active_camera_changed(self) -> None:
+    """What 'activeCameraChanged' answers."""
+    one, other = self.one, self.other
+    #  void Q3DScene::activeCameraChanged(Q3DCamera *camera)
+    camera = Q3DCamera()
+    self.assertEmits(one.activeCameraChanged, (camera,), (camera,))
+    camera2 = Q3DCamera()
+    self.assertEmits(other.activeCameraChanged, (camera2,), (camera2,))
+
+  def test_active_light_changed(self) -> None:
+    """What 'activeLightChanged' answers."""
+    one, other = self.one, self.other
+    #  void Q3DScene::activeLightChanged(Q3DLight *light)
+    light = Q3DLight()
+    self.assertEmits(one.activeLightChanged, (light,), (light,))
+    light2 = Q3DLight()
+    self.assertEmits(other.activeLightChanged, (light2,), (light2,))
 
   def test_device_pixel_ratio_changed(self) -> None:
     """What 'devicePixelRatioChanged' answers."""

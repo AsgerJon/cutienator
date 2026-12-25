@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QObject
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtStateMachine import QEventTransition
+from cutienator.QtStateMachine import QEventTransition, QState
 
 from tests.charon_test import CharonTest
 
@@ -74,6 +74,28 @@ class TestQEventTransition(CharonTest):
     self.assertAnswer(one.eventType(), QEvent.Type.Timer)
     other.setEventType(QEvent.Type.MaxUser)
     self.assertAnswer(other.eventType(), QEvent.Type.MaxUser)
+
+  def test_made(self) -> None:
+    """What a new QEventTransition answers."""
+    #  QEventTransition::QEventTransition(QState *sourceState)
+    sourceState = QState()
+    made = QEventTransition(sourceState)
+    sourceState2 = QState()
+    made = QEventTransition(sourceState2)
+    made = QEventTransition()
+    #  QEventTransition::QEventTransition(QObject *object, QEvent::Type type,
+    #      QState *sourceState)
+    object3 = QObject()
+    sourceState3 = QState()
+    made = QEventTransition(object3, QEvent.Type.Timer, sourceState3)
+    self.assertAnswer(made.eventType(), QEvent.Type.Timer)
+    object4 = QObject()
+    sourceState4 = QState()
+    made = QEventTransition(object4, QEvent.Type.MaxUser, sourceState4)
+    self.assertAnswer(made.eventType(), QEvent.Type.MaxUser)
+    object5 = QObject()
+    made = QEventTransition(object5, QEvent.Type.Timer)
+    self.assertAnswer(made.eventType(), QEvent.Type.Timer)
 
   def test_event_test(self) -> None:
     """What 'eventTest' answers."""

@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QPlaneGeometryView
 from cutienator.QtCore import QSize
 from cutienator.QtGui import QGuiApplication
@@ -107,6 +108,16 @@ class TestQPlaneGeometryView(CharonTest):
     one.setMirrored(True)
     self.assertAnswer(one.mirrored(), True)
     other.setMirrored(False)
+
+  def test_made(self) -> None:
+    """What a new QPlaneGeometryView answers."""
+    #  Qt3DExtras::QPlaneGeometryView::QPlaneGeometryView(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QPlaneGeometryView(parent)
+    parent2 = QNode()
+    made = QPlaneGeometryView(parent2)
+    made = QPlaneGeometryView()
 
   def test_mesh_resolution_changed(self) -> None:
     """What 'meshResolutionChanged' answers."""

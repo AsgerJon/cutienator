@@ -8,14 +8,16 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
-from cutienator.QtQml import QQmlEngineExtensionPlugin
+from cutienator.QtCore import QCoreApplication, QObject
+from cutienator.QtQml import QQmlEngine, QQmlEngineExtensionPlugin
 
 from tests.charon_test import CharonTest
 
 
 class TestQQmlEngineExtensionPlugin(CharonTest):
   """The functions of QQmlEngineExtensionPlugin."""
+
+  __needed_application__ = QCoreApplication
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
@@ -52,3 +54,13 @@ class TestQQmlEngineExtensionPlugin(CharonTest):
     parent2 = QObject()
     made = QQmlEngineExtensionPlugin(parent2)
     made = QQmlEngineExtensionPlugin()
+
+  def test_initialize_engine(self) -> None:
+    """What 'initializeEngine' answers."""
+    one, other = self.one, self.other
+    #  void QQmlEngineExtensionPlugin::initializeEngine(QQmlEngine *engine,
+    #      const char *uri)
+    engine = QQmlEngine()
+    one.initializeEngine(engine, 'Hello World')
+    engine2 = QQmlEngine()
+    other.initializeEngine(engine2, 'abcdefgh')

@@ -7,6 +7,7 @@ TestQDepthTest asks each function of QDepthTest what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QDepthTest
 from cutienator.QtGui import QGuiApplication
 
@@ -57,6 +58,15 @@ class TestQDepthTest(CharonTest):
     other.setDepthFunction(QDepthTest.DepthFunction.NotEqual)
     self.assertAnswer(
         other.depthFunction(), QDepthTest.DepthFunction.NotEqual)
+
+  def test_made(self) -> None:
+    """What a new QDepthTest answers."""
+    #  Qt3DRender::QDepthTest::QDepthTest(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QDepthTest(parent)
+    parent2 = QNode()
+    made = QDepthTest(parent2)
+    made = QDepthTest()
 
   def test_depth_function_changed(self) -> None:
     """What 'depthFunctionChanged' answers."""

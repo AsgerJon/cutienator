@@ -66,6 +66,60 @@ class TestQTypeRevision(CharonTest):
     self.assertAnswer(one.isValid(), False)
     self.assertAnswer(other.isValid(), False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QTypeRevision &lhs, const QTypeRevision &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QTypeRevision(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QTypeRevision &lhs, const QTypeRevision &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QTypeRevision(), False)
+
+  def test_lt(self) -> None:
+    """What 'operator<' answers."""
+    one, other = self.one, self.other
+    #  bool operator<(const QTypeRevision &lhs, const QTypeRevision &rhs)
+    self.assertAnswer(one < other, False)
+    self.assertAnswer(other < one, False)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(other < QTypeRevision(), False)
+
+  def test_gt(self) -> None:
+    """What 'operator>' answers."""
+    one, other = self.one, self.other
+    #  bool operator>(const QTypeRevision &lhs, const QTypeRevision &rhs)
+    self.assertAnswer(one > other, False)
+    self.assertAnswer(other > one, False)
+    self.assertAnswer(one > one, False)
+    self.assertAnswer(other > QTypeRevision(), False)
+
+  def test_le(self) -> None:
+    """What 'operator<=' answers."""
+    one, other = self.one, self.other
+    #  bool operator<=(const QTypeRevision &lhs, const QTypeRevision &rhs)
+    self.assertAnswer(one <= other, True)
+    self.assertAnswer(other <= one, True)
+    self.assertAnswer(one <= one, True)
+    self.assertAnswer(other <= QTypeRevision(), True)
+
+  def test_ge(self) -> None:
+    """What 'operator>=' answers."""
+    one, other = self.one, self.other
+    #  bool operator>=(const QTypeRevision &lhs, const QTypeRevision &rhs)
+    self.assertAnswer(one >= other, True)
+    self.assertAnswer(other >= one, True)
+    self.assertAnswer(one >= one, True)
+    self.assertAnswer(other >= QTypeRevision(), True)
+
   def test_made(self) -> None:
     """What a new QTypeRevision answers."""
     one, other = self.one, self.other

@@ -7,7 +7,7 @@ TestQGraphsTheme asks each function of QGraphsTheme what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QList, QObject, QPointF, QStringList
+from cutienator.QtCore import QList, QObject, QPointF
 from cutienator.QtGraphs import QGraphsLine, QGraphsTheme
 from cutienator.QtGui import QColor, QFont, QGuiApplication, QLinearGradient
 
@@ -150,9 +150,15 @@ class TestQGraphsTheme(CharonTest):
     given = one.singleHighlightGradient()
     self.assertIs(type(given), QLinearGradient)
     self.assertAnswer(given.finalStop(), QPointF(0.0, 0.0))
+    self.assertAnswer(
+        given.stops(),
+        [(0.0, QColor(102, 110, 0, 255)), (1.0, QColor(204, 220, 0, 255))])
     given = other.singleHighlightGradient()
     self.assertIs(type(given), QLinearGradient)
     self.assertAnswer(given.finalStop(), QPointF(0.0, 0.0))
+    self.assertAnswer(
+        given.stops(),
+        [(0.0, QColor(102, 110, 0, 255)), (1.0, QColor(204, 220, 0, 255))])
 
   def test_multi_highlight_gradient(self) -> None:
     """What 'multiHighlightGradient' answers."""
@@ -161,36 +167,15 @@ class TestQGraphsTheme(CharonTest):
     given = one.multiHighlightGradient()
     self.assertIs(type(given), QLinearGradient)
     self.assertAnswer(given.finalStop(), QPointF(0.0, 0.0))
+    self.assertAnswer(
+        given.stops(),
+        [(0.0, QColor(17, 106, 61, 255)), (1.0, QColor(34, 212, 123, 255))])
     given = other.multiHighlightGradient()
     self.assertIs(type(given), QLinearGradient)
     self.assertAnswer(given.finalStop(), QPointF(0.0, 0.0))
-
-  def test_label_font(self) -> None:
-    """What 'labelFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QGraphsTheme::labelFont() const
-    given = one.labelFont()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'Arial')
-    self.assertAnswer(given.families(), QStringList(['Arial']))
-    self.assertAnswer(given.pointSize(), 12)
-    self.assertAnswer(given.pointSizeF(), 12.0)
     self.assertAnswer(
-        given.key(), 'Arial,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(), 'Arial,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131072)
-    given = other.labelFont()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'Arial')
-    self.assertAnswer(given.families(), QStringList(['Arial']))
-    self.assertAnswer(given.pointSize(), 12)
-    self.assertAnswer(given.pointSizeF(), 12.0)
-    self.assertAnswer(
-        given.key(), 'Arial,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(), 'Arial,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131072)
+        given.stops(),
+        [(0.0, QColor(17, 106, 61, 255)), (1.0, QColor(34, 212, 123, 255))])
 
   def test_series_colors(self) -> None:
     """What 'seriesColors' answers."""
@@ -238,6 +223,13 @@ class TestQGraphsTheme(CharonTest):
                 QColor(81, 224, 152, 255),
                 QColor(34, 212, 120, 255)]))
 
+  def test_series_gradients(self) -> None:
+    """What 'seriesGradients' answers."""
+    one, other = self.one, self.other
+    #  QList<QLinearGradient> QGraphsTheme::seriesGradients() const
+    self.assertEqual(len(one.seriesGradients()), 5)
+    self.assertEqual(len(other.seriesGradients()), 5)
+
   def test_is_label_background_visible(self) -> None:
     """What 'isLabelBackgroundVisible' answers."""
     one, other = self.one, self.other
@@ -258,33 +250,6 @@ class TestQGraphsTheme(CharonTest):
     #  qreal QGraphsTheme::borderWidth() const
     self.assertAnswer(one.borderWidth(), 1.0)
     self.assertAnswer(other.borderWidth(), 1.0)
-
-  def test_axis_xlabel_font(self) -> None:
-    """What 'axisXLabelFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QGraphsTheme::axisXLabelFont() const
-    given = one.axisXLabelFont()
-    self.assertIs(type(given), QFont)
-    given = other.axisXLabelFont()
-    self.assertIs(type(given), QFont)
-
-  def test_axis_ylabel_font(self) -> None:
-    """What 'axisYLabelFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QGraphsTheme::axisYLabelFont() const
-    given = one.axisYLabelFont()
-    self.assertIs(type(given), QFont)
-    given = other.axisYLabelFont()
-    self.assertIs(type(given), QFont)
-
-  def test_axis_zlabel_font(self) -> None:
-    """What 'axisZLabelFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QGraphsTheme::axisZLabelFont() const
-    given = one.axisZLabelFont()
-    self.assertIs(type(given), QFont)
-    given = other.axisZLabelFont()
-    self.assertIs(type(given), QFont)
 
   def test_grid(self) -> None:
     """What 'grid' answers."""
@@ -391,6 +356,7 @@ class TestQGraphsTheme(CharonTest):
         other.seriesColors(), QList[QColor]([QColor(0, 0, 0, 255)]))
     self.assertAnswer(
         other.borderColors(), QList[QColor]([QColor(0, 0, 0, 255)]))
+    self.assertEqual(len(other.seriesGradients()), 1)
     one.setTheme(QGraphsTheme.Theme.QtGreenNeon)
 
   def test_set_color_style(self) -> None:
@@ -523,7 +489,93 @@ class TestQGraphsTheme(CharonTest):
     one, other = self.one, self.other
     #  void QGraphsTheme::setLabelFont(const QFont &newFont)
     one.setLabelFont(QFont('Hello World', 12))
+    self.assertAnswer(one.labelFont(), QFont('Hello World', 12, 400, False))
     other.setLabelFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.labelFont(), QFont('abcdefgh', 9, 75, False))
+
+  def test_set_series_colors(self) -> None:
+    """What 'setSeriesColors' answers."""
+    one, other = self.one, self.other
+    #  void QGraphsTheme::setSeriesColors(const QList<QColor>
+    #      &newSeriesColors)
+    one.setSeriesColors(
+        QList[QColor](
+            [
+                QColor(12, 34, 56),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127)]))
+    self.assertAnswer(
+        one.seriesColors(),
+        QList[QColor](
+            [
+                QColor(12, 34, 56, 255),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255)]))
+    other.setSeriesColors(
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127),
+                QColor(12, 34, 56)]))
+    self.assertAnswer(
+        other.seriesColors(),
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255),
+                QColor(12, 34, 56, 255)]))
+
+  def test_set_border_colors(self) -> None:
+    """What 'setBorderColors' answers."""
+    one, other = self.one, self.other
+    #  void QGraphsTheme::setBorderColors(const QList<QColor>
+    #      &newBorderColors)
+    one.setBorderColors(
+        QList[QColor](
+            [
+                QColor(12, 34, 56),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127)]))
+    self.assertAnswer(
+        one.borderColors(),
+        QList[QColor](
+            [
+                QColor(12, 34, 56, 255),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255)]))
+    other.setBorderColors(
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127),
+                QColor(12, 34, 56)]))
+    self.assertAnswer(
+        other.borderColors(),
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255),
+                QColor(12, 34, 56, 255)]))
+
+  def test_set_series_gradients(self) -> None:
+    """What 'setSeriesGradients' answers."""
+    one, other = self.one, self.other
+    #  void QGraphsTheme::setSeriesGradients(const QList<QLinearGradient>
+    #      &newSeriesGradients)
+    one.setSeriesGradients(
+        QList[QLinearGradient](
+            [
+                QLinearGradient(QPointF(1.5, -2.0), QPointF(40.0, 30.5)),
+                QLinearGradient(QPointF(0.0, 0.0), QPointF(9.0, 1.0)),
+                QLinearGradient(QPointF(1.5, -2.0), QPointF(40.0, 30.5))]))
+    self.assertEqual(len(one.seriesGradients()), 3)
+    other.setSeriesGradients(
+        QList[QLinearGradient](
+            [
+                QLinearGradient(QPointF(0.0, 0.0), QPointF(9.0, 1.0)),
+                QLinearGradient(QPointF(1.5, -2.0), QPointF(40.0, 30.5)),
+                QLinearGradient(QPointF(0.0, 0.0), QPointF(9.0, 1.0))]))
+    self.assertEqual(len(other.seriesGradients()), 3)
 
   def test_set_label_background_visible(self) -> None:
     """What 'setLabelBackgroundVisible' answers."""
@@ -557,21 +609,61 @@ class TestQGraphsTheme(CharonTest):
     one, other = self.one, self.other
     #  void QGraphsTheme::setAxisXLabelFont(const QFont &newAxisXLabelFont)
     one.setAxisXLabelFont(QFont('Hello World', 12))
+    self.assertAnswer(
+        one.axisXLabelFont(), QFont('Hello World', 12, 400, False))
     other.setAxisXLabelFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(
+        other.axisXLabelFont(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_axis_ylabel_font(self) -> None:
     """What 'setAxisYLabelFont' answers."""
     one, other = self.one, self.other
     #  void QGraphsTheme::setAxisYLabelFont(const QFont &newAxisYLabelFont)
     one.setAxisYLabelFont(QFont('Hello World', 12))
+    self.assertAnswer(
+        one.axisYLabelFont(), QFont('Hello World', 12, 400, False))
     other.setAxisYLabelFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(
+        other.axisYLabelFont(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_axis_zlabel_font(self) -> None:
     """What 'setAxisZLabelFont' answers."""
     one, other = self.one, self.other
     #  void QGraphsTheme::setAxisZLabelFont(const QFont &newAxisZLabelFont)
     one.setAxisZLabelFont(QFont('Hello World', 12))
+    self.assertAnswer(
+        one.axisZLabelFont(), QFont('Hello World', 12, 400, False))
     other.setAxisZLabelFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(
+        other.axisZLabelFont(), QFont('abcdefgh', 9, 75, False))
+
+  def test_set_grid(self) -> None:
+    """What 'setGrid' answers."""
+    one, other = self.one, self.other
+    #  void QGraphsTheme::setGrid(const QGraphsLine &newGrid)
+    one.setGrid(QGraphsLine())
+    other.setGrid(QGraphsLine())
+
+  def test_set_axis_x(self) -> None:
+    """What 'setAxisX' answers."""
+    one, other = self.one, self.other
+    #  void QGraphsTheme::setAxisX(const QGraphsLine &newAxisX)
+    one.setAxisX(QGraphsLine())
+    other.setAxisX(QGraphsLine())
+
+  def test_set_axis_y(self) -> None:
+    """What 'setAxisY' answers."""
+    one, other = self.one, self.other
+    #  void QGraphsTheme::setAxisY(const QGraphsLine &newAxisY)
+    one.setAxisY(QGraphsLine())
+    other.setAxisY(QGraphsLine())
+
+  def test_set_axis_z(self) -> None:
+    """What 'setAxisZ' answers."""
+    one, other = self.one, self.other
+    #  void QGraphsTheme::setAxisZ(const QGraphsLine &newAxisZ)
+    one.setAxisZ(QGraphsLine())
+    other.setAxisZ(QGraphsLine())
 
   def test_made(self) -> None:
     """What a new QGraphsTheme answers."""
@@ -754,6 +846,39 @@ class TestQGraphsTheme(CharonTest):
     #  void QGraphsTheme::labelBorderVisibleChanged()
     self.assertEmits(one.labelBorderVisibleChanged, (), ())
     self.assertEmits(other.labelBorderVisibleChanged, (), ())
+
+  def test_series_colors_changed(self) -> None:
+    """What 'seriesColorsChanged' answers."""
+    one, other = self.one, self.other
+    #  void QGraphsTheme::seriesColorsChanged(const QList<QColor> &list)
+    self.assertEmits(
+        one.seriesColorsChanged,
+        (
+            QList[QColor](
+                [
+                    QColor(12, 34, 56),
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127)]),),
+        (
+            QList[QColor](
+                [
+                    QColor(12, 34, 56, 255),
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127, 255)]),))
+    self.assertEmits(
+        other.seriesColorsChanged,
+        (
+            QList[QColor](
+                [
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127),
+                    QColor(12, 34, 56)]),),
+        (
+            QList[QColor](
+                [
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127, 255),
+                    QColor(12, 34, 56, 255)]),))
 
   def test_border_colors_changed(self) -> None:
     """What 'borderColorsChanged' answers."""

@@ -18,7 +18,7 @@ class TestQProcessEnvironment(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QProcessEnvironment()
+    self.one = QProcessEnvironment(QProcessEnvironment.Initialization(3))
     self.other = QProcessEnvironment()
 
   def test_system_environment(self) -> None:
@@ -39,7 +39,7 @@ class TestQProcessEnvironment(CharonTest):
     """What 'inheritsFromParent' answers."""
     one, other = self.one, self.other
     #  bool QProcessEnvironment::inheritsFromParent() const
-    self.assertAnswer(one.inheritsFromParent(), False)
+    self.assertAnswer(one.inheritsFromParent(), True)
     self.assertAnswer(other.inheritsFromParent(), False)
 
   def test_contains(self) -> None:
@@ -74,19 +74,43 @@ class TestQProcessEnvironment(CharonTest):
     self.assertAnswer(one.keys(), QStringList([]))
     self.assertAnswer(other.keys(), QStringList([]))
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QProcessEnvironment &lhs, const
+    #      QProcessEnvironment &rhs)
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QProcessEnvironment(QProcessEnvironment.Initialization(3)),
+        False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QProcessEnvironment &lhs, const
+    #      QProcessEnvironment &rhs)
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QProcessEnvironment(QProcessEnvironment.Initialization(3)),
+        True)
+
   def test_made(self) -> None:
     """What a new QProcessEnvironment answers."""
     one, other = self.one, self.other
     #  QProcessEnvironment::QProcessEnvironment()
     made = QProcessEnvironment()
+    self.assertAnswer(made.inheritsFromParent(), False)
     #  QProcessEnvironment::QProcessEnvironment(Initialization a0)
     made = QProcessEnvironment(QProcessEnvironment.Initialization(3))
-    self.assertAnswer(made.inheritsFromParent(), True)
     made = QProcessEnvironment(QProcessEnvironment.Initialization(5))
-    self.assertAnswer(made.inheritsFromParent(), True)
     #  QProcessEnvironment::QProcessEnvironment(const QProcessEnvironment
     #      &other)
     made = QProcessEnvironment(other)
+    self.assertAnswer(made.inheritsFromParent(), False)
     made = QProcessEnvironment(one)
 
   def test_clear(self) -> None:
@@ -103,6 +127,7 @@ class TestQProcessEnvironment(CharonTest):
     #      &value)
     one.insert('Hello World', 'abcdefgh')
     self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.inheritsFromParent(), False)
     self.assertAnswer(
         one.toStringList(), QStringList(['Hello World=abcdefgh']))
     self.assertAnswer(one.keys(), QStringList(['Hello World']))

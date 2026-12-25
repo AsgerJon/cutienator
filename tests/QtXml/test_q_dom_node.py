@@ -482,6 +482,24 @@ class TestQDomNode(CharonTest):
     one.setPrefix('Hello World')
     other.setPrefix('abcdefgh')
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QDomNode::operator==(const QDomNode &other) const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QDomNode(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QDomNode::operator!=(const QDomNode &other) const
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QDomNode(), False)
+
   def test_made(self) -> None:
     """What a new QDomNode answers."""
     one, other = self.one, self.other

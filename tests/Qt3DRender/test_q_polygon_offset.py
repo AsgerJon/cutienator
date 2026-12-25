@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QPolygonOffset
 from cutienator.QtGui import QGuiApplication
 
@@ -74,6 +75,15 @@ class TestQPolygonOffset(CharonTest):
     self.assertAnswer(one.depthSteps(), 1.5)
     other.setDepthSteps(0.25)
     self.assertAnswer(other.depthSteps(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QPolygonOffset answers."""
+    #  Qt3DRender::QPolygonOffset::QPolygonOffset(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QPolygonOffset(parent)
+    parent2 = QNode()
+    made = QPolygonOffset(parent2)
+    made = QPolygonOffset()
 
   def test_scale_factor_changed(self) -> None:
     """What 'scaleFactorChanged' answers."""

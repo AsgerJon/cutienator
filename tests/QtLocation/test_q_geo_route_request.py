@@ -11,6 +11,7 @@ from __future__ import annotations
 from cutienator.QtCore import QDate, QDateTime, QList, QTime, QTimeZone
 from cutienator.QtGui import QGuiApplication
 from cutienator.QtLocation import QGeoRouteRequest
+from cutienator.QtPositioning import QGeoCoordinate, QGeoRectangle
 
 from tests.charon_test import CharonTest
 
@@ -24,6 +25,20 @@ class TestQGeoRouteRequest(CharonTest):
     """The objects the calls are made on."""
     self.one = QGeoRouteRequest()
     self.other = QGeoRouteRequest()
+
+  def test_waypoints(self) -> None:
+    """What 'waypoints' answers."""
+    one, other = self.one, self.other
+    #  QList<QGeoCoordinate> QGeoRouteRequest::waypoints() const
+    self.assertAnswer(one.waypoints(), QList[QGeoCoordinate]([]))
+    self.assertAnswer(other.waypoints(), QList[QGeoCoordinate]([]))
+
+  def test_exclude_areas(self) -> None:
+    """What 'excludeAreas' answers."""
+    one, other = self.one, self.other
+    #  QList<QGeoRectangle> QGeoRouteRequest::excludeAreas() const
+    self.assertEqual(len(one.excludeAreas()), 0)
+    self.assertEqual(len(other.excludeAreas()), 0)
 
   def test_number_alternative_routes(self) -> None:
     """What 'numberAlternativeRoutes' answers."""
@@ -99,6 +114,52 @@ class TestQGeoRouteRequest(CharonTest):
     #  QDateTime QGeoRouteRequest::departureTime() const
     self.assertAnswer(one.departureTime(), QDateTime())
     self.assertAnswer(other.departureTime(), QDateTime())
+
+  def test_set_waypoints(self) -> None:
+    """What 'setWaypoints' answers."""
+    one, other = self.one, self.other
+    #  void QGeoRouteRequest::setWaypoints(const QList<QGeoCoordinate>
+    #      &waypoints)
+    one.setWaypoints(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0)]))
+    self.assertAnswer(
+        one.waypoints(),
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0)]))
+    other.setWaypoints(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate()]))
+    self.assertAnswer(
+        other.waypoints(),
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate()]))
+
+  def test_set_exclude_areas(self) -> None:
+    """What 'setExcludeAreas' answers."""
+    one, other = self.one, self.other
+    #  void QGeoRouteRequest::setExcludeAreas(const QList<QGeoRectangle>
+    #      &areas)
+    one.setExcludeAreas(
+        QList[QGeoRectangle](
+            [QGeoRectangle(), QGeoRectangle(), QGeoRectangle()]))
+    self.assertEqual(len(one.excludeAreas()), 3)
+    other.setExcludeAreas(
+        QList[QGeoRectangle](
+            [QGeoRectangle(), QGeoRectangle(), QGeoRectangle()]))
+    self.assertEqual(len(other.excludeAreas()), 3)
 
   def test_set_number_alternative_routes(self) -> None:
     """What 'setNumberAlternativeRoutes' answers."""
@@ -189,9 +250,70 @@ class TestQGeoRouteRequest(CharonTest):
             QTime(6, 5, 4, 3),
             QTimeZone.fromSecondsAheadOfUtc(3600)))
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QGeoRouteRequest &lhs, const QGeoRouteRequest
+    #      &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGeoRouteRequest(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QGeoRouteRequest &lhs, const QGeoRouteRequest
+    #      &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGeoRouteRequest(), False)
+
   def test_made(self) -> None:
     """What a new QGeoRouteRequest answers."""
     one, other = self.one, self.other
+    #  QGeoRouteRequest::QGeoRouteRequest(const QList<QGeoCoordinate>
+    #      &waypoints)
+    made = QGeoRouteRequest(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0)]))
+    self.assertAnswer(
+        made.waypoints(),
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0)]))
+    made = QGeoRouteRequest(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate()]))
+    self.assertAnswer(
+        made.waypoints(),
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate()]))
+    made = QGeoRouteRequest()
+    #  QGeoRouteRequest::QGeoRouteRequest(const QGeoCoordinate &origin, const
+    #      QGeoCoordinate &destination)
+    made = QGeoRouteRequest(QGeoCoordinate(1.5, 0.25, 3.0), QGeoCoordinate())
+    self.assertAnswer(
+        made.waypoints(),
+        QList[QGeoCoordinate](
+            [QGeoCoordinate(1.5, 0.25, 3.0), QGeoCoordinate()]))
+    made = QGeoRouteRequest(QGeoCoordinate(), QGeoCoordinate(1.5, 0.25, 3.0))
+    self.assertAnswer(
+        made.waypoints(),
+        QList[QGeoCoordinate](
+            [QGeoCoordinate(), QGeoCoordinate(1.5, 0.25, 3.0)]))
     #  QGeoRouteRequest::QGeoRouteRequest(const QGeoRouteRequest &other)
     made = QGeoRouteRequest(other)
     made = QGeoRouteRequest(one)

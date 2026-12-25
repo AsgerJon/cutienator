@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QFrustumCulling
 from cutienator.QtGui import QGuiApplication
 
@@ -42,3 +43,12 @@ class TestQFrustumCulling(CharonTest):
     #  const QMetaObject *Qt3DRender::QFrustumCulling::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QFrustumCulling answers."""
+    #  Qt3DRender::QFrustumCulling::QFrustumCulling(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QFrustumCulling(parent)
+    parent2 = QNode()
+    made = QFrustumCulling(parent2)
+    made = QFrustumCulling()

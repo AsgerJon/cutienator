@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QBlendEquation
 from cutienator.QtGui import QGuiApplication
 
@@ -60,6 +61,15 @@ class TestQBlendEquation(CharonTest):
     other.setBlendFunction(QBlendEquation.BlendFunction.Max)
     self.assertAnswer(
         other.blendFunction(), QBlendEquation.BlendFunction.Max)
+
+  def test_made(self) -> None:
+    """What a new QBlendEquation answers."""
+    #  Qt3DRender::QBlendEquation::QBlendEquation(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QBlendEquation(parent)
+    parent2 = QNode()
+    made = QBlendEquation(parent2)
+    made = QBlendEquation()
 
   def test_blend_function_changed(self) -> None:
     """What 'blendFunctionChanged' answers."""

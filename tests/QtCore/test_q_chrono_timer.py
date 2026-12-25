@@ -51,6 +51,20 @@ class TestQChronoTimer(CharonTest):
     self.assertAnswer(one.id(), Qt.TimerId.Invalid)
     self.assertAnswer(other.id(), Qt.TimerId.Invalid)
 
+  def test_interval(self) -> None:
+    """What 'interval' answers."""
+    one, other = self.one, self.other
+    #  std::chrono::nanoseconds QChronoTimer::interval() const
+    self.assertAnswer(one.interval(), 0)
+    self.assertAnswer(other.interval(), 0)
+
+  def test_remaining_time(self) -> None:
+    """What 'remainingTime' answers."""
+    one, other = self.one, self.other
+    #  std::chrono::nanoseconds QChronoTimer::remainingTime() const
+    self.assertAnswer(one.remainingTime(), -9223372036854775808)
+    self.assertAnswer(other.remainingTime(), -9223372036854775808)
+
   def test_timer_type(self) -> None:
     """What 'timerType' answers."""
     one, other = self.one, self.other
@@ -64,6 +78,15 @@ class TestQChronoTimer(CharonTest):
     #  bool QChronoTimer::isSingleShot() const
     self.assertAnswer(one.isSingleShot(), False)
     self.assertAnswer(other.isSingleShot(), False)
+
+  def test_set_interval(self) -> None:
+    """What 'setInterval' answers."""
+    one, other = self.one, self.other
+    #  void QChronoTimer::setInterval(std::chrono::nanoseconds nsec)
+    one.setInterval(2)
+    self.assertAnswer(one.interval(), 2)
+    other.setInterval(3)
+    self.assertAnswer(other.interval(), 3)
 
   def test_set_timer_type(self) -> None:
     """What 'setTimerType' answers."""
@@ -83,11 +106,21 @@ class TestQChronoTimer(CharonTest):
 
   def test_made(self) -> None:
     """What a new QChronoTimer answers."""
-    #  QChronoTimer::QChronoTimer(QObject *parent)
+    #  QChronoTimer::QChronoTimer(std::chrono::nanoseconds nsec, QObject
+    #      *parent)
     parent = QObject()
-    made = QChronoTimer(parent)
+    made = QChronoTimer(2, parent)
+    self.assertAnswer(made.interval(), 2)
     parent2 = QObject()
-    made = QChronoTimer(parent2)
+    made = QChronoTimer(3, parent2)
+    self.assertAnswer(made.interval(), 3)
+    made = QChronoTimer(2)
+    self.assertAnswer(made.interval(), 2)
+    #  QChronoTimer::QChronoTimer(QObject *parent)
+    parent3 = QObject()
+    made = QChronoTimer(parent3)
+    parent4 = QObject()
+    made = QChronoTimer(parent4)
     made = QChronoTimer()
 
   def test_start(self) -> None:

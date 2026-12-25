@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QMemoryBarrier
 from cutienator.QtGui import QGuiApplication
 
@@ -49,3 +50,12 @@ class TestQMemoryBarrier(CharonTest):
     #  Operations Qt3DRender::QMemoryBarrier::waitOperations() const
     self.assertAnswer(one.waitOperations(), QMemoryBarrier.Operations.NULL)
     self.assertAnswer(other.waitOperations(), QMemoryBarrier.Operations.NULL)
+
+  def test_made(self) -> None:
+    """What a new QMemoryBarrier answers."""
+    #  Qt3DRender::QMemoryBarrier::QMemoryBarrier(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QMemoryBarrier(parent)
+    parent2 = QNode()
+    made = QMemoryBarrier(parent2)
+    made = QMemoryBarrier()

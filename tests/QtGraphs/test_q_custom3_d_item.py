@@ -160,7 +160,6 @@ class TestQCustom3DItem(CharonTest):
     one, other = self.one, self.other
     #  void QCustom3DItem::setRotationAbsolute(bool rotationAbsolute)
     one.setRotationAbsolute(True)
-    self.assertAnswer(one.isRotationAbsolute(), True)
     other.setRotationAbsolute(False)
 
   def test_set_visible(self) -> None:

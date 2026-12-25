@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtStateMachine import QFinalState
+from cutienator.QtStateMachine import QFinalState, QState
 
 from tests.charon_test import CharonTest
 
@@ -40,6 +40,15 @@ class TestQFinalState(CharonTest):
     #  const QMetaObject *QFinalState::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QFinalState answers."""
+    #  QFinalState::QFinalState(QState *parent)
+    parent = QState()
+    made = QFinalState(parent)
+    parent2 = QState()
+    made = QFinalState(parent2)
+    made = QFinalState()
 
   def test_on_entry(self) -> None:
     """What 'onEntry' answers."""

@@ -18,7 +18,8 @@ class TestQStringMatcher(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QStringMatcher()
+    self.one = QStringMatcher(
+        'Hello World', Qt.CaseSensitivity.CaseSensitive)
     self.other = QStringMatcher()
 
   def test_index_in(self) -> None:
@@ -26,7 +27,7 @@ class TestQStringMatcher(CharonTest):
     one, other = self.one, self.other
     #  qsizetype QStringMatcher::indexIn(const QString &str, qsizetype from)
     #      const
-    self.assertAnswer(one.indexIn('Hello World', 2), 2)
+    self.assertAnswer(one.indexIn('Hello World', 2), -1)
     self.assertAnswer(other.indexIn('abcdefgh', 3), 3)
     self.assertAnswer(one.indexIn('Hello World'), 0)
 
@@ -34,14 +35,14 @@ class TestQStringMatcher(CharonTest):
     """What 'pattern' answers."""
     one, other = self.one, self.other
     #  QString QStringMatcher::pattern() const
-    self.assertAnswer(one.pattern(), '')
+    self.assertAnswer(one.pattern(), 'Hello World')
     self.assertAnswer(other.pattern(), '')
 
   def test_pattern_view(self) -> None:
     """What 'patternView' answers."""
     one, other = self.one, self.other
     #  QStringView QStringMatcher::patternView() const
-    self.assertAnswer(one.patternView(), '')
+    self.assertAnswer(one.patternView(), 'Hello World')
     self.assertAnswer(other.patternView(), '')
 
   def test_case_sensitivity(self) -> None:
@@ -58,8 +59,6 @@ class TestQStringMatcher(CharonTest):
     one, other = self.one, self.other
     #  void QStringMatcher::setPattern(const QString &pattern)
     one.setPattern('Hello World')
-    self.assertAnswer(one.pattern(), 'Hello World')
-    self.assertAnswer(one.patternView(), 'Hello World')
     other.setPattern('abcdefgh')
     self.assertAnswer(other.pattern(), 'abcdefgh')
     self.assertAnswer(other.patternView(), 'abcdefgh')
@@ -76,17 +75,17 @@ class TestQStringMatcher(CharonTest):
     one, other = self.one, self.other
     #  QStringMatcher::QStringMatcher()
     made = QStringMatcher()
+    self.assertAnswer(made.pattern(), '')
+    self.assertAnswer(made.patternView(), '')
     #  QStringMatcher::QStringMatcher(const QString &pattern,
     #      Qt::CaseSensitivity cs)
     made = QStringMatcher('Hello World', Qt.CaseSensitivity.CaseSensitive)
-    self.assertAnswer(made.pattern(), 'Hello World')
-    self.assertAnswer(made.patternView(), 'Hello World')
     made = QStringMatcher('abcdefgh', Qt.CaseSensitivity.CaseSensitive)
     self.assertAnswer(made.pattern(), 'abcdefgh')
     self.assertAnswer(made.patternView(), 'abcdefgh')
     made = QStringMatcher('Hello World')
-    self.assertAnswer(made.pattern(), 'Hello World')
-    self.assertAnswer(made.patternView(), 'Hello World')
     #  QStringMatcher::QStringMatcher(const QStringMatcher &other)
     made = QStringMatcher(other)
+    self.assertAnswer(made.pattern(), '')
+    self.assertAnswer(made.patternView(), '')
     made = QStringMatcher(one)

@@ -5,8 +5,9 @@ QAudioDecoder binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qaudiodecoder.h, Qt 6.12.0. Changes made here are lost, save
-#  'setSourceDevice', 'setSource', written by hand on 2026-12-15 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'setSourceDevice', 'setSource', written by hand on 2026-12-15, and
+#  '__called_signals__', written by hand on 2026-12-25, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -162,6 +163,11 @@ class QAudioDecoder(QObject):
       'isDecodingChanged', 'formatChanged', 'error', 'sourceChanged',
       'positionChanged', 'durationChanged',
   )
+
+  #  The signals beside which Qt has a function of the same name that gives
+  #  something: they are called too; see 'CalledSignal'. By hand on
+  #  2026-12-25 (the ledger's P327).
+  __called_signals__ = ('error',)
 
   #  A C++ QAudioDecoder Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see

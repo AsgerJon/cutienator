@@ -8,6 +8,7 @@ TestQClipAnimator asks each function of QClipAnimator what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QClipAnimator
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -49,3 +50,12 @@ class TestQClipAnimator(CharonTest):
     #      *Qt3DAnimation::QClipAnimator::clip() const
     self.assertIsNone(one.clip())
     self.assertIsNone(other.clip())
+
+  def test_made(self) -> None:
+    """What a new QClipAnimator answers."""
+    #  Qt3DAnimation::QClipAnimator::QClipAnimator(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QClipAnimator(parent)
+    parent2 = QNode()
+    made = QClipAnimator(parent2)
+    made = QClipAnimator()

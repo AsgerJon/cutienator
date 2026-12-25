@@ -8,7 +8,7 @@ TestQBoxSet asks each function of QBoxSet what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCharts import QBoxSet
-from cutienator.QtCore import QObject, Qt
+from cutienator.QtCore import QList, QObject, Qt
 from cutienator.QtGui import QBrush, QColor, QPen
 from cutienator.QtWidgets import QApplication
 
@@ -181,6 +181,11 @@ class TestQBoxSet(CharonTest):
     self.assertAnswer(one.count(), 1)
     other.append(0.25)
     self.assertAnswer(other.count(), 1)
+    #  void QBoxSet::append(const QList<qreal> &values)
+    one.append(QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(one.count(), 5)
+    other.append(QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(other.count(), 5)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

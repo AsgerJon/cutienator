@@ -8,8 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QHash, QMap, QMimeData, QModelIndex
-from cutienator.QtCore import QObject, QStringList, QVariant, Qt
+from cutienator.QtCore import QByteArray, QHash, QList, QMap, QMimeData
+from cutienator.QtCore import QModelIndex, QModelRoleDataSpan, QObject
+from cutienator.QtCore import QStringList, QVariant, Qt
 from cutienator.QtGui import QGuiApplication, QStandardItem
 from cutienator.QtGui import QStandardItemModel
 
@@ -74,21 +75,16 @@ class TestQStandardItemModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QStandardItemModel::index(int row, int column, const
     #      QModelIndex &parent) const
-    given = one.index(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.index(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = one.index(2, 3)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.index(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.index(3, 5, QModelIndex()), QModelIndex())
+    self.assertAnswer(one.index(2, 3), QModelIndex())
 
   def test_parent(self) -> None:
     """What 'parent' answers."""
     one, other = self.one, self.other
     #  QModelIndex QStandardItemModel::parent(const QModelIndex &child) const
-    given = one.parent(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.parent(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.parent(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.parent(QModelIndex()), QModelIndex())
 
   def test_row_count(self) -> None:
     """What 'rowCount' answers."""
@@ -115,6 +111,20 @@ class TestQStandardItemModel(CharonTest):
     self.assertAnswer(one.hasChildren(QModelIndex()), False)
     self.assertAnswer(other.hasChildren(QModelIndex()), False)
     self.assertAnswer(one.hasChildren(), False)
+
+  def test_data(self) -> None:
+    """What 'data' answers."""
+    one, other = self.one, self.other
+    #  QVariant QStandardItemModel::data(const QModelIndex &index, int role)
+    #      const
+    self.assertAnswer(
+        one.data(QModelIndex(), Qt.ItemDataRole.DecorationRole), QVariant())
+    self.assertAnswer(
+        other.data(QModelIndex(), Qt.ItemDataRole.RemoteObjectsCacheRole),
+        QVariant(8))
+    self.assertAnswer(one.data(QModelIndex()), QVariant())
+    self.assertAnswer(one.data(QModelIndex(), 2), QVariant())
+    self.assertAnswer(other.data(QModelIndex(), 3), QVariant())
 
   def test_header_data(self) -> None:
     """What 'headerData' answers."""
@@ -171,11 +181,9 @@ class TestQStandardItemModel(CharonTest):
     #  QModelIndex QStandardItemModel::indexFromItem(const QStandardItem
     #      *item) const
     item = QStandardItem('Hello World')
-    given = one.indexFromItem(item)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexFromItem(item), QModelIndex())
     item2 = QStandardItem('abcdefgh')
-    given = other.indexFromItem(item2)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(other.indexFromItem(item2), QModelIndex())
 
   def test_item(self) -> None:
     """What 'item' answers."""
@@ -214,6 +222,19 @@ class TestQStandardItemModel(CharonTest):
     self.assertIsNone(one.itemPrototype())
     self.assertIsNone(other.itemPrototype())
 
+  def test_find_items(self) -> None:
+    """What 'findItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QStandardItem *> QStandardItemModel::findItems(const QString
+    #      &text, Qt::MatchFlags flags, int column) const
+    self.assertEqual(
+        len(one.findItems('Hello World', Qt.MatchFlags.MatchContains, 2)), 0)
+    self.assertEqual(
+        len(other.findItems('abcdefgh', Qt.MatchFlags.MatchRecursive, 3)), 0)
+    self.assertEqual(len(one.findItems('Hello World')), 0)
+    self.assertEqual(
+        len(one.findItems('Hello World', Qt.MatchFlags.MatchContains)), 0)
+
   def test_sort_role(self) -> None:
     """What 'sortRole' answers."""
     one, other = self.one, self.other
@@ -237,6 +258,56 @@ class TestQStandardItemModel(CharonTest):
             [
                 'application/x-qabstractitemmodeldatalist',
                 'application/x-qstandarditemmodeldatalist']))
+
+  def test_mime_data(self) -> None:
+    """What 'mimeData' answers."""
+    one, other = self.one, self.other
+    #  QMimeData *QStandardItemModel::mimeData(const QModelIndexList
+    #      &indexes) const
+    self.assertIsNone(
+        one.mimeData(
+            QList[QModelIndex](
+                [
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex()])))
+    self.assertIsNone(
+        other.mimeData(
+            QList[QModelIndex](
+                [
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex(),
+                    QModelIndex()])))
+
+  def test_set_item_role_names(self) -> None:
+    """What 'setItemRoleNames' answers."""
+    one, other = self.one, self.other
+    #  void QStandardItemModel::setItemRoleNames(const QHash<int, QByteArray>
+    #      &roleNames)
+    one.setItemRoleNames(
+        QHash[int, QByteArray](
+            {2: QByteArray(b'Hello World'), 3: QByteArray(b'abcdefgh')}))
+    self.assertAnswer(
+        one.roleNames(),
+        QHash[int, QByteArray](
+            {2: QByteArray(b'Hello World'), 3: QByteArray(b'abcdefgh')}))
+    other.setItemRoleNames(
+        QHash[int, QByteArray](
+            {2: QByteArray(b'abcdefgh'), 3: QByteArray(b'x=1; y=2')}))
+    self.assertAnswer(
+        other.roleNames(),
+        QHash[int, QByteArray](
+            {2: QByteArray(b'abcdefgh'), 3: QByteArray(b'x=1; y=2')}))
 
   def test_set_data(self) -> None:
     """What 'setData' answers."""
@@ -268,6 +339,32 @@ class TestQStandardItemModel(CharonTest):
         False)
     self.assertAnswer(
         one.setHeaderData(2, Qt.Orientation.Horizontal, QVariant(5)), False)
+
+  def test_set_item_data(self) -> None:
+    """What 'setItemData' answers."""
+    one, other = self.one, self.other
+    #  bool QStandardItemModel::setItemData(const QModelIndex &index, const
+    #      QMap<int, QVariant> &roles)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
 
   def test_set_item(self) -> None:
     """What 'setItem' answers."""
@@ -338,6 +435,15 @@ class TestQStandardItemModel(CharonTest):
     one.setColumnCount(2)
     other.setColumnCount(3)
 
+  def test_set_item_prototype(self) -> None:
+    """What 'setItemPrototype' answers."""
+    one, other = self.one, self.other
+    #  void QStandardItemModel::setItemPrototype(const QStandardItem *item)
+    item = QStandardItem('Hello World')
+    one.setItemPrototype(item)
+    item2 = QStandardItem('abcdefgh')
+    other.setItemPrototype(item2)
+
   def test_set_sort_role(self) -> None:
     """What 'setSortRole' answers."""
     one, other = self.one, self.other
@@ -346,6 +452,10 @@ class TestQStandardItemModel(CharonTest):
     self.assertAnswer(one.sortRole(), 1)
     other.setSortRole(Qt.ItemDataRole.RemoteObjectsCacheRole)
     self.assertAnswer(other.sortRole(), 255)
+    one.setSortRole(2)
+    self.assertAnswer(one.sortRole(), 2)
+    other.setSortRole(3)
+    self.assertAnswer(other.sortRole(), 3)
 
   def test_made(self) -> None:
     """What a new QStandardItemModel answers."""
@@ -362,6 +472,14 @@ class TestQStandardItemModel(CharonTest):
     parent4 = QObject()
     made = QStandardItemModel(3, 5, parent4)
     made = QStandardItemModel(2, 3)
+
+  def test_multi_data(self) -> None:
+    """What 'multiData' answers."""
+    one, other = self.one, self.other
+    #  void QStandardItemModel::multiData(const QModelIndex &index,
+    #      QModelRoleDataSpan roleDataSpan) const
+    one.multiData(QModelIndex(), QModelRoleDataSpan())
+    other.multiData(QModelIndex(), QModelRoleDataSpan())
 
   def test_clear_item_data(self) -> None:
     """What 'clearItemData' answers."""
@@ -434,15 +552,35 @@ class TestQStandardItemModel(CharonTest):
   def test_append_row(self) -> None:
     """What 'appendRow' answers."""
     one, other = self.one, self.other
+    #  void QStandardItemModel::appendRow(const QList<QStandardItem *>
+    #      &items)
+    one.appendRow(QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    other.appendRow(QList[QStandardItem]([QStandardItem(), QStandardItem()]))
     #  void QStandardItemModel::appendRow(QStandardItem *item)
     item = QStandardItem('Hello World')
     one.appendRow(item)
     item2 = QStandardItem('abcdefgh')
     other.appendRow(item2)
 
+  def test_append_column(self) -> None:
+    """What 'appendColumn' answers."""
+    one, other = self.one, self.other
+    #  void QStandardItemModel::appendColumn(const QList<QStandardItem *>
+    #      &items)
+    one.appendColumn(
+        QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    other.appendColumn(
+        QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+
   def test_insert_row(self) -> None:
     """What 'insertRow' answers."""
     one, other = self.one, self.other
+    #  void QStandardItemModel::insertRow(int row, const QList<QStandardItem
+    #      *> &items)
+    one.insertRow(
+        2, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    other.insertRow(
+        3, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
     #  void QStandardItemModel::insertRow(int row, QStandardItem *item)
     item = QStandardItem('Hello World')
     one.insertRow(2, item)
@@ -458,6 +596,12 @@ class TestQStandardItemModel(CharonTest):
   def test_insert_column(self) -> None:
     """What 'insertColumn' answers."""
     one, other = self.one, self.other
+    #  void QStandardItemModel::insertColumn(int column, const
+    #      QList<QStandardItem *> &items)
+    one.insertColumn(
+        2, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    other.insertColumn(
+        3, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
     #  bool QStandardItemModel::insertColumn(int column, const QModelIndex
     #      &parent)
     self.assertAnswer(one.insertColumn(2, QModelIndex()), False)
@@ -478,15 +622,15 @@ class TestQStandardItemModel(CharonTest):
     """What 'takeRow' answers."""
     one, other = self.one, self.other
     #  QList<QStandardItem *> QStandardItemModel::takeRow(int row)
-    one.takeRow(2)
-    other.takeRow(3)
+    self.assertEqual(len(one.takeRow(2)), 0)
+    self.assertEqual(len(other.takeRow(3)), 0)
 
   def test_take_column(self) -> None:
     """What 'takeColumn' answers."""
     one, other = self.one, self.other
     #  QList<QStandardItem *> QStandardItemModel::takeColumn(int column)
-    one.takeColumn(2)
-    other.takeColumn(3)
+    self.assertEqual(len(one.takeColumn(2)), 0)
+    self.assertEqual(len(other.takeColumn(3)), 0)
 
   def test_take_horizontal_header_item(self) -> None:
     """What 'takeHorizontalHeaderItem' answers."""

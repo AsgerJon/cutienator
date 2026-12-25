@@ -8,8 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QAbstractItemModel, QByteArray, QHash, QMap
-from cutienator.QtCore import QMimeData, QModelIndex, QSize, QStringList
+from cutienator.QtCore import QAbstractItemModel, QByteArray, QHash, QList
+from cutienator.QtCore import QMap, QMimeData, QModelIndex
+from cutienator.QtCore import QModelRoleDataSpan, QSize, QStringList
 from cutienator.QtCore import QStringListModel, QVariant, Qt
 
 from tests.charon_test import CharonTest
@@ -57,10 +58,8 @@ class TestQAbstractItemModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QAbstractItemModel::index(int row, int column, const
     #      QModelIndex &parent) const
-    given = one.index(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.index(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.index(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.index(3, 5, QModelIndex()), QModelIndex())
 
   def test_parent(self) -> None:
     """What 'parent' answers."""
@@ -74,10 +73,8 @@ class TestQAbstractItemModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QAbstractItemModel::sibling(int row, int column, const
     #      QModelIndex &idx) const
-    given = one.sibling(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.sibling(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.sibling(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.sibling(3, 5, QModelIndex()), QModelIndex())
 
   def test_row_count(self) -> None:
     """What 'rowCount' answers."""
@@ -124,6 +121,40 @@ class TestQAbstractItemModel(CharonTest):
     self.assertAnswer(
         other.mimeTypes(),
         QStringList(['application/x-qabstractitemmodeldatalist']))
+
+  def test_mime_data(self) -> None:
+    """What 'mimeData' answers."""
+    one, other = self.one, self.other
+    #  QMimeData *QAbstractItemModel::mimeData(const QModelIndexList
+    #      &indexes) const
+    self.assertIs(
+        type(
+            one.mimeData(
+                QList[QModelIndex](
+                    [
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex()]))),
+        QMimeData)
+    self.assertIs(
+        type(
+            other.mimeData(
+                QList[QModelIndex](
+                    [
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex(),
+                        QModelIndex()]))),
+        QMimeData)
 
   def test_can_drop_mime_data(self) -> None:
     """What 'canDropMimeData' answers."""
@@ -197,10 +228,31 @@ class TestQAbstractItemModel(CharonTest):
     """What 'buddy' answers."""
     one, other = self.one, self.other
     #  QModelIndex QAbstractItemModel::buddy(const QModelIndex &index) const
-    given = one.buddy(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.buddy(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.buddy(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.buddy(QModelIndex()), QModelIndex())
+
+  def test_match(self) -> None:
+    """What 'match' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QAbstractItemModel::match(const QModelIndex &start,
+    #      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
+    #      const
+    self.assertAnswer(
+        one.match(
+            QModelIndex(), 2, QVariant(5), 3, Qt.MatchFlags.MatchContains),
+        QList[QModelIndex]([]))
+    self.assertAnswer(
+        other.match(
+            QModelIndex(),
+            3,
+            QVariant('12'),
+            5,
+            Qt.MatchFlags.MatchRecursive),
+        QList[QModelIndex]([]))
+    self.assertAnswer(
+        one.match(QModelIndex(), 2, QVariant(5)), QList[QModelIndex]([]))
+    self.assertAnswer(
+        one.match(QModelIndex(), 2, QVariant(5), 3), QList[QModelIndex]([]))
 
   def test_span(self) -> None:
     """What 'span' answers."""
@@ -261,6 +313,13 @@ class TestQAbstractItemModel(CharonTest):
         False)
     self.assertAnswer(one.checkIndex(QModelIndex()), True)
 
+  def test_persistent_index_list(self) -> None:
+    """What 'persistentIndexList' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QAbstractItemModel::persistentIndexList() const
+    self.assertAnswer(one.persistentIndexList(), QList[QModelIndex]([]))
+    self.assertAnswer(other.persistentIndexList(), QList[QModelIndex]([]))
+
   def test_set_data(self) -> None:
     """What 'setData' answers."""
     one, other = self.one, self.other
@@ -291,6 +350,32 @@ class TestQAbstractItemModel(CharonTest):
         False)
     self.assertAnswer(
         one.setHeaderData(2, Qt.Orientation.Horizontal, QVariant(5)), False)
+
+  def test_set_item_data(self) -> None:
+    """What 'setItemData' answers."""
+    one, other = self.one, self.other
+    #  bool QAbstractItemModel::setItemData(const QModelIndex &index, const
+    #      QMap<int, QVariant> &roles)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
 
   def test_clear_item_data(self) -> None:
     """What 'clearItemData' answers."""
@@ -487,6 +572,32 @@ class TestQAbstractItemModel(CharonTest):
     other.sort(3, Qt.SortOrder.DescendingOrder)
     one.sort(2)
 
+  def test_multi_data(self) -> None:
+    """What 'multiData' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemModel::multiData(const QModelIndex &index,
+    #      QModelRoleDataSpan roleDataSpan) const
+    one.multiData(QModelIndex(), QModelRoleDataSpan())
+    other.multiData(QModelIndex(), QModelRoleDataSpan())
+
+  def test_data_changed(self) -> None:
+    """What 'dataChanged' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemModel::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    self.assertEmits(
+        one.dataChanged,
+        (QModelIndex(), QModelIndex(), QList[int]([2, 3, 5, 7, 2, 3, 5, 7])),
+        (QModelIndex(), QModelIndex(), QList[int]([2, 3, 5, 7, 2, 3, 5, 7])))
+    self.assertEmits(
+        other.dataChanged,
+        (QModelIndex(), QModelIndex(), QList[int]([3, 5, 7, 2, 3, 5, 7, 2])),
+        (QModelIndex(), QModelIndex(), QList[int]([3, 5, 7, 2, 3, 5, 7, 2])))
+    self.assertEmits(
+        one.dataChanged,
+        (QModelIndex(), QModelIndex()),
+        (QModelIndex(), QModelIndex(), QList[int]([])))
+
   def test_submit(self) -> None:
     """What 'submit' answers."""
     one, other = self.one, self.other
@@ -561,3 +672,51 @@ class TestQAbstractItemModel(CharonTest):
     #      &from, const QModelIndex &to)
     one.changePersistentIndex(QModelIndex(), QModelIndex())
     other.changePersistentIndex(QModelIndex(), QModelIndex())
+
+  def test_change_persistent_index_list(self) -> None:
+    """What 'changePersistentIndexList' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemModel::changePersistentIndexList(const
+    #      QModelIndexList &from, const QModelIndexList &to)
+    one.changePersistentIndexList(
+        QList[QModelIndex](
+            [
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex()]),
+        QList[QModelIndex](
+            [
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex()]))
+    other.changePersistentIndexList(
+        QList[QModelIndex](
+            [
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex()]),
+        QList[QModelIndex](
+            [
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex(),
+                QModelIndex()]))

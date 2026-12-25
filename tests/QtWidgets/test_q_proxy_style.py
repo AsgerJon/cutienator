@@ -76,13 +76,26 @@ class TestQProxyStyle(CharonTest):
     given = other.standardPalette()
     self.assertIs(type(given), QPalette)
 
+  def test_set_base_style(self) -> None:
+    """What 'setBaseStyle' answers."""
+    one, other = self.one, self.other
+    #  void QProxyStyle::setBaseStyle(QStyle *style)
+    style = QCommonStyle()
+    one.setBaseStyle(style)
+    self.assertEqual(len(one.children()), 1)
+    style2 = QCommonStyle()
+    other.setBaseStyle(style2)
+    self.assertEqual(len(other.children()), 1)
+
   def test_made(self) -> None:
     """What a new QProxyStyle answers."""
     #  QProxyStyle::QProxyStyle(QStyle *style)
     style = QCommonStyle()
     made = QProxyStyle(style)
+    self.assertEqual(len(made.children()), 1)
     style2 = QCommonStyle()
     made = QProxyStyle(style2)
+    self.assertEqual(len(made.children()), 1)
     made = QProxyStyle()
     #  QProxyStyle::QProxyStyle(const QString &key)
     made = QProxyStyle('Hello World')
@@ -94,8 +107,10 @@ class TestQProxyStyle(CharonTest):
     #  void QProxyStyle::polish(QWidget *widget)
     widget = QWidget()
     one.polish(widget)
+    self.assertEqual(len(one.children()), 1)
     widget2 = QWidget()
     other.polish(widget2)
+    self.assertEqual(len(other.children()), 1)
 
   def test_unpolish(self) -> None:
     """What 'unpolish' answers."""
@@ -103,8 +118,10 @@ class TestQProxyStyle(CharonTest):
     #  void QProxyStyle::unpolish(QWidget *widget)
     widget = QWidget()
     one.unpolish(widget)
+    self.assertEqual(len(one.children()), 1)
     widget2 = QWidget()
     other.unpolish(widget2)
+    self.assertEqual(len(other.children()), 1)
 
   def test_event(self) -> None:
     """What 'event' answers."""

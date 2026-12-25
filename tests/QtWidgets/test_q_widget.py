@@ -7,16 +7,18 @@ TestQWidget asks each function of QWidget what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QEvent, QLocale, QMargins, QObject
-from cutienator.QtCore import QPoint, QPointF, QRect, QSize, QSizeF, QVariant
-from cutienator.QtCore import Qt
-from cutienator.QtGui import QAction, QCloseEvent, QColor, QCursor
-from cutienator.QtGui import QEnterEvent, QFocusEvent, QFont, QHideEvent
-from cutienator.QtGui import QIcon, QKeyEvent, QKeySequence, QMouseEvent
-from cutienator.QtGui import QMoveEvent, QPalette, QPicture, QPixmap, QRegion
-from cutienator.QtGui import QResizeEvent, QScreen, QShowEvent, QWheelEvent
+from cutienator.QtCore import QByteArray, QEvent, QList, QLocale, QMargins
+from cutienator.QtCore import QObject, QPoint, QPointF, QRect, QSize, QSizeF
+from cutienator.QtCore import QVariant, Qt
+from cutienator.QtGui import QAction, QBitmap, QCloseEvent, QColor, QCursor
+from cutienator.QtGui import QEnterEvent, QFocusEvent, QFont, QFontInfo
+from cutienator.QtGui import QFontMetrics, QHideEvent, QIcon, QKeyEvent
+from cutienator.QtGui import QKeySequence, QMouseEvent, QMoveEvent, QPalette
+from cutienator.QtGui import QPicture, QPixmap, QRegion, QResizeEvent
+from cutienator.QtGui import QScreen, QShowEvent, QWheelEvent
 from cutienator.QtWidgets import QApplication, QCommonStyle
-from cutienator.QtWidgets import QGraphicsBlurEffect, QSizePolicy, QWidget
+from cutienator.QtWidgets import QGraphicsBlurEffect, QHBoxLayout
+from cutienator.QtWidgets import QSizePolicy, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -362,14 +364,51 @@ class TestQWidget(CharonTest):
     given = other.palette()
     self.assertIs(type(given), QPalette)
 
-  def test_font(self) -> None:
-    """What 'font' answers."""
+  def test_font_metrics(self) -> None:
+    """What 'fontMetrics' answers."""
     one, other = self.one, self.other
-    #  const QFont &QWidget::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
+    #  QFontMetrics QWidget::fontMetrics() const
+    given = one.fontMetrics()
+    self.assertIs(type(given), QFontMetrics)
+    self.assertAnswer(given.height(), 12)
+    self.assertAnswer(given.lineWidth(), 1)
+    self.assertAnswer(given.fontDpi(), 96.0)
+    given = other.fontMetrics()
+    self.assertIs(type(given), QFontMetrics)
+    self.assertAnswer(given.height(), 12)
+    self.assertAnswer(given.lineWidth(), 1)
+    self.assertAnswer(given.fontDpi(), 96.0)
+
+  def test_font_info(self) -> None:
+    """What 'fontInfo' answers."""
+    one, other = self.one, self.other
+    #  QFontInfo QWidget::fontInfo() const
+    given = one.fontInfo()
+    self.assertIs(type(given), QFontInfo)
+    self.assertAnswer(given.italic(), False)
+    self.assertAnswer(given.style(), QFont.Style.StyleNormal)
+    self.assertAnswer(given.weight(), 400)
+    self.assertAnswer(given.bold(), False)
+    self.assertAnswer(given.underline(), False)
+    self.assertAnswer(given.overline(), False)
+    self.assertAnswer(given.strikeOut(), False)
+    self.assertAnswer(given.styleHint(), QFont.StyleHint.AnyStyle)
+    self.assertEqual(len(given.variableAxes()), 0)
+    self.assertAnswer(given.legacyWeight(), 50)
+    self.assertAnswer(given.exactMatch(), False)
+    given = other.fontInfo()
+    self.assertIs(type(given), QFontInfo)
+    self.assertAnswer(given.italic(), False)
+    self.assertAnswer(given.style(), QFont.Style.StyleNormal)
+    self.assertAnswer(given.weight(), 400)
+    self.assertAnswer(given.bold(), False)
+    self.assertAnswer(given.underline(), False)
+    self.assertAnswer(given.overline(), False)
+    self.assertAnswer(given.strikeOut(), False)
+    self.assertAnswer(given.styleHint(), QFont.StyleHint.AnyStyle)
+    self.assertEqual(len(given.variableAxes()), 0)
+    self.assertAnswer(given.legacyWeight(), 50)
+    self.assertAnswer(given.exactMatch(), False)
 
   def test_cursor(self) -> None:
     """What 'cursor' answers."""
@@ -665,14 +704,18 @@ class TestQWidget(CharonTest):
     """What 'sizePolicy' answers."""
     one, other = self.one, self.other
     #  QSizePolicy QWidget::sizePolicy() const
-    given = one.sizePolicy()
-    self.assertIs(type(given), QSizePolicy)
-    self.assertAnswer(given.horizontalPolicy(), QSizePolicy.Policy.Preferred)
-    self.assertAnswer(given.verticalPolicy(), QSizePolicy.Policy.Preferred)
-    given = other.sizePolicy()
-    self.assertIs(type(given), QSizePolicy)
-    self.assertAnswer(given.horizontalPolicy(), QSizePolicy.Policy.Preferred)
-    self.assertAnswer(given.verticalPolicy(), QSizePolicy.Policy.Preferred)
+    self.assertAnswer(
+        one.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(1)))
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(1)))
 
   def test_height_for_width(self) -> None:
     """What 'heightForWidth' answers."""
@@ -743,6 +786,13 @@ class TestQWidget(CharonTest):
     #  bool QWidget::acceptDrops() const
     self.assertAnswer(one.acceptDrops(), False)
     self.assertAnswer(other.acceptDrops(), False)
+
+  def test_actions(self) -> None:
+    """What 'actions' answers."""
+    one, other = self.one, self.other
+    #  QList<QAction *> QWidget::actions() const
+    self.assertEqual(len(one.actions()), 0)
+    self.assertEqual(len(other.actions()), 0)
 
   def test_parent_widget(self) -> None:
     """What 'parentWidget' answers."""
@@ -1259,7 +1309,9 @@ class TestQWidget(CharonTest):
     one, other = self.one, self.other
     #  void QWidget::setFont(const QFont &a0)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_mouse_tracking(self) -> None:
     """What 'setMouseTracking' answers."""
@@ -1280,6 +1332,9 @@ class TestQWidget(CharonTest):
   def test_set_mask(self) -> None:
     """What 'setMask' answers."""
     one, other = self.one, self.other
+    #  void QWidget::setMask(const QBitmap &a0)
+    one.setMask(QBitmap(2, 3))
+    other.setMask(QBitmap())
     #  void QWidget::setMask(const QRegion &a0)
     one.setMask(QRegion(QRect(2, 3, 40, 30)))
     self.assertAnswer(one.mask(), QRegion(QRect(2, 3, 40, 30)))
@@ -1591,11 +1646,36 @@ class TestQWidget(CharonTest):
   def test_set_size_policy(self) -> None:
     """What 'setSizePolicy' answers."""
     one, other = self.one, self.other
+    #  void QWidget::setSizePolicy(QSizePolicy a0)
+    one.setSizePolicy(
+        QSizePolicy(
+            QSizePolicy.Policy.Minimum,
+            QSizePolicy.Policy.Ignored,
+            QSizePolicy.ControlType.DefaultType))
+    self.assertAnswer(
+        one.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(13),
+            QSizePolicy.ControlType(1)))
+    other.setSizePolicy(QSizePolicy())
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(1)))
     #  void QWidget::setSizePolicy(QSizePolicy::Policy horizontal,
     #      QSizePolicy::Policy vertical)
     one.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
     other.setSizePolicy(
         QSizePolicy.Policy.Ignored, QSizePolicy.Policy.MinimumExpanding)
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(13),
+            QSizePolicy.Policy(3),
+            QSizePolicy.ControlType(1)))
 
   def test_set_contents_margins(self) -> None:
     """What 'setContentsMargins' answers."""
@@ -1616,6 +1696,53 @@ class TestQWidget(CharonTest):
     self.assertAnswer(other.contentsMargins(), QMargins(9, 7, 5, 6))
     self.assertAnswer(other.contentsRect(), QRect(9, 7, 626, 467))
 
+  def test_set_layout(self) -> None:
+    """What 'setLayout' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::setLayout(QLayout *a0)
+    a0 = QHBoxLayout()
+    one.setLayout(a0)
+    self.assertAnswer(one.sizeHint(), QSize(22, 22))
+    self.assertAnswer(one.minimumSizeHint(), QSize(22, 22))
+    self.assertEqual(len(one.children()), 1)
+    a02 = QHBoxLayout()
+    other.setLayout(a02)
+    self.assertAnswer(other.sizeHint(), QSize(22, 22))
+    self.assertAnswer(other.minimumSizeHint(), QSize(22, 22))
+    self.assertEqual(len(other.children()), 1)
+
+  def test_set_parent(self) -> None:
+    """What 'setParent' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::setParent(QWidget *parent)
+    parent = QWidget()
+    one.setParent(parent)
+    self.assertAnswer(one.isTopLevel(), False)
+    self.assertAnswer(one.isWindow(), False)
+    self.assertAnswer(one.normalGeometry(), QRect(0, 0, 0, 0))
+    self.assertAnswer(one.isHidden(), False)
+    self.assertAnswer(one.windowFlags(), Qt.WindowFlags(-2013204480))
+    self.assertAnswer(one.windowType(), Qt.WindowType.Widget)
+    parent2 = QWidget()
+    other.setParent(parent2)
+    self.assertAnswer(other.isTopLevel(), False)
+    self.assertAnswer(other.isWindow(), False)
+    self.assertAnswer(other.normalGeometry(), QRect(0, 0, 0, 0))
+    self.assertAnswer(other.isHidden(), False)
+    self.assertAnswer(other.windowFlags(), Qt.WindowFlags(-2013204480))
+    self.assertAnswer(other.windowType(), Qt.WindowType.Widget)
+    #  void QWidget::setParent(QWidget *parent, Qt::WindowFlags f)
+    parent3 = QWidget()
+    one.setParent(parent3, Qt.WindowFlags.Window)
+    self.assertAnswer(one.isTopLevel(), True)
+    self.assertAnswer(one.isWindow(), True)
+    self.assertAnswer(one.normalGeometry(), QRect(0, 0, 640, 480))
+    self.assertAnswer(one.isHidden(), True)
+    self.assertAnswer(one.windowFlags(), Qt.WindowFlags(-2013204479))
+    self.assertAnswer(one.windowType(), Qt.WindowType.Window)
+    parent4 = QWidget()
+    other.setParent(parent4, Qt.WindowFlags.WindowFullscreenButtonHint)
+
   def test_set_accept_drops(self) -> None:
     """What 'setAcceptDrops' answers."""
     one, other = self.one, self.other
@@ -1626,9 +1753,10 @@ class TestQWidget(CharonTest):
 
   def test_set_window_flags(self) -> None:
     """What 'setWindowFlags' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QWidget::setWindowFlags(Qt::WindowFlags type)
     one.setWindowFlags(Qt.WindowFlags.Window)
+    other.setWindowFlags(Qt.WindowFlags.WindowFullscreenButtonHint)
 
   def test_set_window_flag(self) -> None:
     """What 'setWindowFlag' answers."""
@@ -1665,11 +1793,14 @@ class TestQWidget(CharonTest):
 
   def test_set_input_method_hints(self) -> None:
     """What 'setInputMethodHints' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QWidget::setInputMethodHints(Qt::InputMethodHints hints)
     one.setInputMethodHints(Qt.InputMethodHints.ImhHiddenText)
     self.assertAnswer(
         one.inputMethodHints(), Qt.InputMethodHints.ImhHiddenText)
+    other.setInputMethodHints(Qt.InputMethodHints.ImhExclusiveInputMask)
+    self.assertAnswer(
+        other.inputMethodHints(), Qt.InputMethodHints.ImhExclusiveInputMask)
 
   def test_made(self) -> None:
     """What a new QWidget answers."""
@@ -1685,6 +1816,22 @@ class TestQWidget(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    parent2 = QWidget()
+    made = QWidget(parent2, Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.isTopLevel(), False)
+    self.assertAnswer(made.isWindow(), False)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 0, 0))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
+    self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
     made = QWidget()
     parent3 = QWidget()
     made = QWidget(parent3)
@@ -2155,14 +2302,24 @@ class TestQWidget(CharonTest):
     #  void QWidget::addAction(QAction *action)
     action = QAction('Hello World')
     one.addAction(action)
+    self.assertEqual(len(one.actions()), 1)
     action2 = QAction('abcdefgh')
     other.addAction(action2)
+    self.assertEqual(len(other.actions()), 1)
     #  QAction *QWidget::addAction(const QString &text)
     self.assertIs(type(one.addAction('Hello World')), QAction)
+    self.assertEqual(len(one.actions()), 2)
+    self.assertEqual(len(one.children()), 1)
     self.assertIs(type(other.addAction('abcdefgh')), QAction)
+    self.assertEqual(len(other.actions()), 2)
+    self.assertEqual(len(other.children()), 1)
     #  QAction *QWidget::addAction(const QIcon &icon, const QString &text)
     self.assertIs(type(one.addAction(QIcon(), 'Hello World')), QAction)
+    self.assertEqual(len(one.actions()), 3)
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(type(other.addAction(QIcon(), 'abcdefgh')), QAction)
+    self.assertEqual(len(other.actions()), 3)
+    self.assertEqual(len(other.children()), 2)
     #  QAction *QWidget::addAction(const QString &text, const QObject
     #      *receiver, const char *member, Qt::ConnectionType type)
     receiver = QObject()
@@ -2174,6 +2331,8 @@ class TestQWidget(CharonTest):
                 'Hello World',
                 Qt.ConnectionType.DirectConnection)),
         QAction)
+    self.assertEqual(len(one.actions()), 4)
+    self.assertEqual(len(one.children()), 3)
     receiver2 = QObject()
     self.assertIs(
         type(
@@ -2183,10 +2342,14 @@ class TestQWidget(CharonTest):
                 'abcdefgh',
                 Qt.ConnectionType.SingleShotConnection)),
         QAction)
+    self.assertEqual(len(other.actions()), 4)
+    self.assertEqual(len(other.children()), 3)
     receiver3 = QObject()
     self.assertIs(
         type(one.addAction('Hello World', receiver3, 'Hello World')),
         QAction)
+    self.assertEqual(len(one.actions()), 5)
+    self.assertEqual(len(one.children()), 4)
     #  QAction *QWidget::addAction(const QIcon &icon, const QString &text,
     #      const QObject *receiver, const char *member, Qt::ConnectionType
     #      type)
@@ -2200,6 +2363,8 @@ class TestQWidget(CharonTest):
                 'Hello World',
                 Qt.ConnectionType.DirectConnection)),
         QAction)
+    self.assertEqual(len(one.actions()), 6)
+    self.assertEqual(len(one.children()), 5)
     receiver5 = QObject()
     self.assertIs(
         type(
@@ -2210,25 +2375,37 @@ class TestQWidget(CharonTest):
                 'abcdefgh',
                 Qt.ConnectionType.SingleShotConnection)),
         QAction)
+    self.assertEqual(len(other.actions()), 5)
+    self.assertEqual(len(other.children()), 4)
     receiver6 = QObject()
     self.assertIs(
         type(
             one.addAction(QIcon(), 'Hello World', receiver6, 'Hello World')),
         QAction)
+    self.assertEqual(len(one.actions()), 7)
+    self.assertEqual(len(one.children()), 6)
     #  QAction *QWidget::addAction(const QString &text, const QKeySequence
     #      &shortcut)
     self.assertIs(
         type(one.addAction('Hello World', QKeySequence('Ctrl+A'))), QAction)
+    self.assertEqual(len(one.actions()), 8)
+    self.assertEqual(len(one.children()), 7)
     self.assertIs(
         type(other.addAction('abcdefgh', QKeySequence('Alt+F4'))), QAction)
+    self.assertEqual(len(other.actions()), 6)
+    self.assertEqual(len(other.children()), 5)
     #  QAction *QWidget::addAction(const QIcon &icon, const QString &text,
     #      const QKeySequence &shortcut)
     self.assertIs(
         type(one.addAction(QIcon(), 'Hello World', QKeySequence('Ctrl+A'))),
         QAction)
+    self.assertEqual(len(one.actions()), 9)
+    self.assertEqual(len(one.children()), 8)
     self.assertIs(
         type(other.addAction(QIcon(), 'abcdefgh', QKeySequence('Alt+F4'))),
         QAction)
+    self.assertEqual(len(other.actions()), 7)
+    self.assertEqual(len(other.children()), 6)
     #  QAction *QWidget::addAction(const QString &text, const QKeySequence
     #      &shortcut, const QObject *receiver, const char *member,
     #      Qt::ConnectionType type)
@@ -2242,6 +2419,8 @@ class TestQWidget(CharonTest):
                 'Hello World',
                 Qt.ConnectionType.DirectConnection)),
         QAction)
+    self.assertEqual(len(one.actions()), 10)
+    self.assertEqual(len(one.children()), 9)
     receiver8 = QObject()
     self.assertIs(
         type(
@@ -2252,6 +2431,8 @@ class TestQWidget(CharonTest):
                 'abcdefgh',
                 Qt.ConnectionType.SingleShotConnection)),
         QAction)
+    self.assertEqual(len(other.actions()), 8)
+    self.assertEqual(len(other.children()), 7)
     receiver9 = QObject()
     self.assertIs(
         type(
@@ -2261,6 +2442,8 @@ class TestQWidget(CharonTest):
                 receiver9,
                 'Hello World')),
         QAction)
+    self.assertEqual(len(one.actions()), 11)
+    self.assertEqual(len(one.children()), 10)
     #  QAction *QWidget::addAction(const QIcon &icon, const QString &text,
     #      const QKeySequence &shortcut, const QObject *receiver, const char
     #      *member, Qt::ConnectionType type)
@@ -2275,6 +2458,8 @@ class TestQWidget(CharonTest):
                 'Hello World',
                 Qt.ConnectionType.DirectConnection)),
         QAction)
+    self.assertEqual(len(one.actions()), 12)
+    self.assertEqual(len(one.children()), 11)
     receiver11 = QObject()
     self.assertIs(
         type(
@@ -2286,6 +2471,8 @@ class TestQWidget(CharonTest):
                 'abcdefgh',
                 Qt.ConnectionType.SingleShotConnection)),
         QAction)
+    self.assertEqual(len(other.actions()), 9)
+    self.assertEqual(len(other.children()), 8)
     receiver12 = QObject()
     self.assertIs(
         type(
@@ -2296,6 +2483,29 @@ class TestQWidget(CharonTest):
                 receiver12,
                 'Hello World')),
         QAction)
+    self.assertEqual(len(one.actions()), 13)
+    self.assertEqual(len(one.children()), 12)
+
+  def test_add_actions(self) -> None:
+    """What 'addActions' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::addActions(const QList<QAction *> &actions)
+    one.addActions(QList[QAction]([QAction(), QAction()]))
+    self.assertEqual(len(one.actions()), 2)
+    other.addActions(QList[QAction]([QAction(), QAction()]))
+    self.assertEqual(len(other.actions()), 2)
+
+  def test_insert_actions(self) -> None:
+    """What 'insertActions' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::insertActions(QAction *before, const QList<QAction *>
+    #      &actions)
+    before = QAction('Hello World')
+    one.insertActions(before, QList[QAction]([QAction(), QAction()]))
+    self.assertEqual(len(one.actions()), 2)
+    before2 = QAction('abcdefgh')
+    other.insertActions(before2, QList[QAction]([QAction(), QAction()]))
+    self.assertEqual(len(other.actions()), 2)
 
   def test_insert_action(self) -> None:
     """What 'insertAction' answers."""
@@ -2304,9 +2514,11 @@ class TestQWidget(CharonTest):
     before = QAction('Hello World')
     action = QAction('Hello World')
     one.insertAction(before, action)
+    self.assertEqual(len(one.actions()), 1)
     before2 = QAction('abcdefgh')
     action2 = QAction('abcdefgh')
     other.insertAction(before2, action2)
+    self.assertEqual(len(other.actions()), 1)
 
   def test_remove_action(self) -> None:
     """What 'removeAction' answers."""
@@ -2316,13 +2528,6 @@ class TestQWidget(CharonTest):
     one.removeAction(action)
     action2 = QAction('abcdefgh')
     other.removeAction(action2)
-
-  def test_override_window_flags(self) -> None:
-    """What 'overrideWindowFlags' answers."""
-    one = self.one
-    #  void QWidget::overrideWindowFlags(Qt::WindowFlags type)
-    one.overrideWindowFlags(Qt.WindowFlags.Window)
-    self.assertAnswer(one.windowFlags(), Qt.WindowFlags.Window)
 
   def test_ensure_polished(self) -> None:
     """What 'ensurePolished' answers."""

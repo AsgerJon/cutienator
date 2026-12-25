@@ -8,8 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QAnimationController
-from cutienator.QtCore import QObject
+from cutienator.Qt3DAnimation import QAnimationController, QAnimationGroup
+from cutienator.Qt3DCore import QEntity
+from cutienator.QtCore import QList, QObject
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -95,6 +96,16 @@ class TestQAnimationController(CharonTest):
     self.assertAnswer(one.getAnimationIndex('Hello World'), -1)
     self.assertAnswer(other.getAnimationIndex('abcdefgh'), -1)
 
+  def test_set_animation_groups(self) -> None:
+    """What 'setAnimationGroups' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAnimationController::setAnimationGroups(const
+    #      QList<Qt3DAnimation::QAnimationGroup *> &animationGroups)
+    one.setAnimationGroups(
+        QList[QAnimationGroup]([QAnimationGroup(), QAnimationGroup()]))
+    other.setAnimationGroups(
+        QList[QAnimationGroup]([QAnimationGroup(), QAnimationGroup()]))
+
   def test_set_active_animation_group(self) -> None:
     """What 'setActiveAnimationGroup' answers."""
     one, other = self.one, self.other
@@ -134,6 +145,16 @@ class TestQAnimationController(CharonTest):
     other.setPositionOffset(0.25)
     self.assertAnswer(other.positionOffset(), 0.25)
 
+  def test_set_entity(self) -> None:
+    """What 'setEntity' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAnimationController::setEntity(Qt3DCore::QEntity
+    #      *entity)
+    entity = QEntity()
+    one.setEntity(entity)
+    entity2 = QEntity()
+    other.setEntity(entity2)
+
   def test_set_recursive(self) -> None:
     """What 'setRecursive' answers."""
     one, other = self.one, self.other
@@ -157,8 +178,28 @@ class TestQAnimationController(CharonTest):
     one, other = self.one, self.other
     #  QList<Qt3DAnimation::QAnimationGroup *>
     #      Qt3DAnimation::QAnimationController::animationGroupList()
-    one.animationGroupList()
-    other.animationGroupList()
+    self.assertEqual(len(one.animationGroupList()), 0)
+    self.assertEqual(len(other.animationGroupList()), 0)
+
+  def test_add_animation_group(self) -> None:
+    """What 'addAnimationGroup' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAnimationController::addAnimationGroup(
+    #      Qt3DAnimation::QAnimationGroup *animationGroups)
+    animationGroups = QAnimationGroup()
+    one.addAnimationGroup(animationGroups)
+    animationGroups2 = QAnimationGroup()
+    other.addAnimationGroup(animationGroups2)
+
+  def test_remove_animation_group(self) -> None:
+    """What 'removeAnimationGroup' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAnimationController::removeAnimationGroup(
+    #      Qt3DAnimation::QAnimationGroup *animationGroups)
+    animationGroups = QAnimationGroup()
+    one.removeAnimationGroup(animationGroups)
+    animationGroups2 = QAnimationGroup()
+    other.removeAnimationGroup(animationGroups2)
 
   def test_active_animation_group_changed(self) -> None:
     """What 'activeAnimationGroupChanged' answers."""
@@ -191,6 +232,17 @@ class TestQAnimationController(CharonTest):
     #      offset)
     self.assertEmits(one.positionOffsetChanged, (1.5,), (1.5,))
     self.assertEmits(other.positionOffsetChanged, (0.25,), (0.25,))
+
+  def test_entity_changed(self) -> None:
+    """What 'entityChanged' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Qt3DAnimation::QAnimationController::entityChanged(Qt3DCore::QEnti
+    #      ty *entity)
+    entity = QEntity()
+    self.assertEmits(one.entityChanged, (entity,), (entity,))
+    entity2 = QEntity()
+    self.assertEmits(other.entityChanged, (entity2,), (entity2,))
 
   def test_recursive_changed(self) -> None:
     """What 'recursiveChanged' answers."""

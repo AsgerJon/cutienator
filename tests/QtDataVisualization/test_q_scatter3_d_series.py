@@ -70,6 +70,15 @@ class TestQScatter3DSeries(CharonTest):
     self.assertAnswer(one.itemSize(), 0.0)
     self.assertAnswer(other.itemSize(), 0.0)
 
+  def test_set_data_proxy(self) -> None:
+    """What 'setDataProxy' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::setDataProxy(QScatterDataProxy *proxy)
+    proxy = QScatterDataProxy()
+    one.setDataProxy(proxy)
+    proxy2 = QScatterDataProxy()
+    other.setDataProxy(proxy2)
+
   def test_set_selected_item(self) -> None:
     """What 'setSelectedItem' answers."""
     one, other = self.one, self.other
@@ -89,12 +98,31 @@ class TestQScatter3DSeries(CharonTest):
 
   def test_made(self) -> None:
     """What a new QScatter3DSeries answers."""
-    #  QScatter3DSeries::QScatter3DSeries(QObject *parent)
+    #  QScatter3DSeries::QScatter3DSeries(QScatterDataProxy *dataProxy,
+    #      QObject *parent)
+    dataProxy3 = QScatterDataProxy()
     parent = QObject()
-    made = QScatter3DSeries(parent)
+    made = QScatter3DSeries(dataProxy3, parent)
+    dataProxy4 = QScatterDataProxy()
     parent2 = QObject()
-    made = QScatter3DSeries(parent2)
+    made = QScatter3DSeries(dataProxy4, parent2)
+    dataProxy5 = QScatterDataProxy()
+    made = QScatter3DSeries(dataProxy5)
+    #  QScatter3DSeries::QScatter3DSeries(QObject *parent)
+    parent3 = QObject()
+    made = QScatter3DSeries(parent3)
+    parent4 = QObject()
+    made = QScatter3DSeries(parent4)
     made = QScatter3DSeries()
+
+  def test_data_proxy_changed(self) -> None:
+    """What 'dataProxyChanged' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::dataProxyChanged(QScatterDataProxy *proxy)
+    proxy = QScatterDataProxy()
+    self.assertEmits(one.dataProxyChanged, (proxy,), (proxy,))
+    proxy2 = QScatterDataProxy()
+    self.assertEmits(other.dataProxyChanged, (proxy2,), (proxy2,))
 
   def test_selected_item_changed(self) -> None:
     """What 'selectedItemChanged' answers."""

@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QAttribute
+from cutienator.Qt3DCore import QAttribute, QNode
 from cutienator.Qt3DExtras import QSphereGeometry
 from cutienator.QtGui import QGuiApplication
 
@@ -145,7 +145,17 @@ class TestQSphereGeometry(CharonTest):
     #  void Qt3DExtras::QSphereGeometry::setGenerateTangents(bool gen)
     one.setGenerateTangents(True)
     self.assertAnswer(one.generateTangents(), True)
+    self.assertEqual(len(one.attributes()), 5)
     other.setGenerateTangents(False)
+
+  def test_made(self) -> None:
+    """What a new QSphereGeometry answers."""
+    #  Qt3DExtras::QSphereGeometry::QSphereGeometry(QNode *parent)
+    parent = QNode()
+    made = QSphereGeometry(parent)
+    parent2 = QNode()
+    made = QSphereGeometry(parent2)
+    made = QSphereGeometry()
 
   def test_update_vertices(self) -> None:
     """What 'updateVertices' answers."""

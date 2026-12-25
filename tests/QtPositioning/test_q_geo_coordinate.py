@@ -18,22 +18,21 @@ class TestQGeoCoordinate(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QGeoCoordinate()
+    self.one = QGeoCoordinate(1.5, 0.25, 3.0)
     self.other = QGeoCoordinate()
 
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
     one, other = self.one, self.other
     #  bool QGeoCoordinate::isValid() const
-    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.isValid(), True)
     self.assertAnswer(other.isValid(), False)
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  CoordinateType QGeoCoordinate::type() const
-    self.assertAnswer(
-        one.type(), QGeoCoordinate.CoordinateType.InvalidCoordinate)
+    self.assertAnswer(one.type(), QGeoCoordinate.CoordinateType.Coordinate3D)
     self.assertAnswer(
         other.type(), QGeoCoordinate.CoordinateType.InvalidCoordinate)
 
@@ -41,21 +40,21 @@ class TestQGeoCoordinate(CharonTest):
     """What 'latitude' answers."""
     one, other = self.one, self.other
     #  double QGeoCoordinate::latitude() const
-    self.assertAnswer(one.latitude(), float('nan'))
+    self.assertAnswer(one.latitude(), 1.5)
     self.assertAnswer(other.latitude(), float('nan'))
 
   def test_longitude(self) -> None:
     """What 'longitude' answers."""
     one, other = self.one, self.other
     #  double QGeoCoordinate::longitude() const
-    self.assertAnswer(one.longitude(), float('nan'))
+    self.assertAnswer(one.longitude(), 0.25)
     self.assertAnswer(other.longitude(), float('nan'))
 
   def test_altitude(self) -> None:
     """What 'altitude' answers."""
     one, other = self.one, self.other
     #  double QGeoCoordinate::altitude() const
-    self.assertAnswer(one.altitude(), float('nan'))
+    self.assertAnswer(one.altitude(), 3.0)
     self.assertAnswer(other.altitude(), float('nan'))
 
   def test_distance_to(self) -> None:
@@ -77,12 +76,14 @@ class TestQGeoCoordinate(CharonTest):
     one, other = self.one, self.other
     #  QGeoCoordinate QGeoCoordinate::atDistanceAndAzimuth(qreal distance,
     #      qreal azimuth, qreal distanceUp) const
-    given = one.atDistanceAndAzimuth(1.5, 0.25, 3.0)
-    self.assertIs(type(given), QGeoCoordinate)
-    given = other.atDistanceAndAzimuth(0.25, 3.0, -2.5)
-    self.assertIs(type(given), QGeoCoordinate)
-    given = one.atDistanceAndAzimuth(1.5, 0.25)
-    self.assertIs(type(given), QGeoCoordinate)
+    self.assertAnswer(
+        one.atDistanceAndAzimuth(1.5, 0.25, 3.0),
+        QGeoCoordinate(1.5000134896804305, 0.2500000588803854, 6.0))
+    self.assertAnswer(
+        other.atDistanceAndAzimuth(0.25, 3.0, -2.5), QGeoCoordinate())
+    self.assertAnswer(
+        one.atDistanceAndAzimuth(1.5, 0.25),
+        QGeoCoordinate(1.5000134896804305, 0.2500000588803854, 3.0))
 
   def test_to_string(self) -> None:
     """What 'toString' answers."""
@@ -90,20 +91,19 @@ class TestQGeoCoordinate(CharonTest):
     #  QString QGeoCoordinate::toString(CoordinateFormat format) const
     self.assertAnswer(
         one.toString(QGeoCoordinate.CoordinateFormat.DegreesWithHemisphere),
-        '')
+        '1.50000° N, 0.25000° E, 3m')
     self.assertAnswer(
         other.toString(
             QGeoCoordinate.CoordinateFormat
             .DegreesMinutesSecondsWithHemisphere),
         '')
-    self.assertAnswer(one.toString(), '')
+    self.assertAnswer(one.toString(), '1° 30\' 0.0" N, 0° 15\' 0.0" E, 3m')
 
   def test_set_latitude(self) -> None:
     """What 'setLatitude' answers."""
     one, other = self.one, self.other
     #  void QGeoCoordinate::setLatitude(double latitude)
     one.setLatitude(1.5)
-    self.assertAnswer(one.latitude(), 1.5)
     other.setLatitude(0.25)
     self.assertAnswer(other.latitude(), 0.25)
 
@@ -125,40 +125,59 @@ class TestQGeoCoordinate(CharonTest):
     other.setAltitude(0.25)
     self.assertAnswer(other.altitude(), 0.25)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QGeoCoordinate &lhs, const QGeoCoordinate &rhs)
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGeoCoordinate(1.5, 0.25, 3.0), False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QGeoCoordinate &lhs, const QGeoCoordinate &rhs)
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGeoCoordinate(1.5, 0.25, 3.0), True)
+
   def test_made(self) -> None:
     """What a new QGeoCoordinate answers."""
     one, other = self.one, self.other
     #  QGeoCoordinate::QGeoCoordinate()
     made = QGeoCoordinate()
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(
+        made.type(), QGeoCoordinate.CoordinateType.InvalidCoordinate)
+    self.assertAnswer(made.latitude(), float('nan'))
+    self.assertAnswer(made.longitude(), float('nan'))
+    self.assertAnswer(made.altitude(), float('nan'))
     #  QGeoCoordinate::QGeoCoordinate(double latitude, double longitude)
     made = QGeoCoordinate(1.5, 0.25)
-    self.assertAnswer(made.isValid(), True)
     self.assertAnswer(
         made.type(), QGeoCoordinate.CoordinateType.Coordinate2D)
-    self.assertAnswer(made.latitude(), 1.5)
-    self.assertAnswer(made.longitude(), 0.25)
+    self.assertAnswer(made.altitude(), float('nan'))
     made = QGeoCoordinate(0.25, 3.0)
-    self.assertAnswer(made.isValid(), True)
     self.assertAnswer(
         made.type(), QGeoCoordinate.CoordinateType.Coordinate2D)
     self.assertAnswer(made.latitude(), 0.25)
     self.assertAnswer(made.longitude(), 3.0)
+    self.assertAnswer(made.altitude(), float('nan'))
     #  QGeoCoordinate::QGeoCoordinate(double latitude, double longitude,
     #      double altitude)
     made = QGeoCoordinate(1.5, 0.25, 3.0)
-    self.assertAnswer(made.isValid(), True)
-    self.assertAnswer(
-        made.type(), QGeoCoordinate.CoordinateType.Coordinate3D)
-    self.assertAnswer(made.latitude(), 1.5)
-    self.assertAnswer(made.longitude(), 0.25)
-    self.assertAnswer(made.altitude(), 3.0)
     made = QGeoCoordinate(0.25, 3.0, -2.5)
-    self.assertAnswer(made.isValid(), True)
-    self.assertAnswer(
-        made.type(), QGeoCoordinate.CoordinateType.Coordinate3D)
     self.assertAnswer(made.latitude(), 0.25)
     self.assertAnswer(made.longitude(), 3.0)
     self.assertAnswer(made.altitude(), -2.5)
     #  QGeoCoordinate::QGeoCoordinate(const QGeoCoordinate &other)
     made = QGeoCoordinate(other)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(
+        made.type(), QGeoCoordinate.CoordinateType.InvalidCoordinate)
+    self.assertAnswer(made.latitude(), float('nan'))
+    self.assertAnswer(made.longitude(), float('nan'))
+    self.assertAnswer(made.altitude(), float('nan'))
     made = QGeoCoordinate(one)

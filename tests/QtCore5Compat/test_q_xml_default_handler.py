@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore5Compat import QXmlDefaultHandler
+from cutienator.QtCore5Compat import QXmlDefaultHandler, QXmlParseException
 
 from tests.charon_test import CharonTest
 
@@ -110,6 +110,52 @@ class TestQXmlDefaultHandler(CharonTest):
     self.assertAnswer(other.skippedEntity('abcdefgh'), True)
     self.assertAnswer(one.skippedEntity('x=1; y=2'), True)
     self.assertAnswer(other.skippedEntity('Hello World'), True)
+
+  def test_warning(self) -> None:
+    """What 'warning' answers."""
+    one, other = self.one, self.other
+    #  bool QXmlDefaultHandler::warning(const QXmlParseException &exception)
+    self.assertAnswer(
+        one.warning(
+            QXmlParseException('Hello World', 2, 3, 'abcdefgh', 'x=1; y=2')),
+        True)
+    self.assertAnswer(other.warning(QXmlParseException()), True)
+    self.assertAnswer(
+        one.warning(
+            QXmlParseException('Hello World', 2, 3, 'abcdefgh', 'x=1; y=2')),
+        True)
+    self.assertAnswer(other.warning(QXmlParseException()), True)
+
+  def test_error(self) -> None:
+    """What 'error' answers."""
+    one, other = self.one, self.other
+    #  bool QXmlDefaultHandler::error(const QXmlParseException &exception)
+    self.assertAnswer(
+        one.error(
+            QXmlParseException('Hello World', 2, 3, 'abcdefgh', 'x=1; y=2')),
+        True)
+    self.assertAnswer(other.error(QXmlParseException()), True)
+    self.assertAnswer(
+        one.error(
+            QXmlParseException('Hello World', 2, 3, 'abcdefgh', 'x=1; y=2')),
+        True)
+    self.assertAnswer(other.error(QXmlParseException()), True)
+
+  def test_fatal_error(self) -> None:
+    """What 'fatalError' answers."""
+    one, other = self.one, self.other
+    #  bool QXmlDefaultHandler::fatalError(const QXmlParseException
+    #      &exception)
+    self.assertAnswer(
+        one.fatalError(
+            QXmlParseException('Hello World', 2, 3, 'abcdefgh', 'x=1; y=2')),
+        True)
+    self.assertAnswer(other.fatalError(QXmlParseException()), True)
+    self.assertAnswer(
+        one.fatalError(
+            QXmlParseException('Hello World', 2, 3, 'abcdefgh', 'x=1; y=2')),
+        True)
+    self.assertAnswer(other.fatalError(QXmlParseException()), True)
 
   def test_notation_decl(self) -> None:
     """What 'notationDecl' answers."""

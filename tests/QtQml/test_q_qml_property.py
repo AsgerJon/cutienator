@@ -7,9 +7,9 @@ TestQQmlProperty asks each function of QQmlProperty what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QMetaMethod, QMetaProperty, QMetaType, QObject
-from cutienator.QtCore import QVariant
-from cutienator.QtQml import QQmlProperty
+from cutienator.QtCore import QCoreApplication, QMetaMethod, QMetaProperty
+from cutienator.QtCore import QMetaType, QObject, QVariant
+from cutienator.QtQml import QQmlContext, QQmlEngine, QQmlProperty
 
 from tests.charon_test import CharonTest
 
@@ -17,9 +17,12 @@ from tests.charon_test import CharonTest
 class TestQQmlProperty(CharonTest):
   """The functions of QQmlProperty."""
 
+  __needed_application__ = QCoreApplication
+
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QQmlProperty()
+    self.one = QQmlProperty(
+        QObject(), 'Hello World', QQmlContext(QQmlEngine()))
     self.other = QQmlProperty()
 
   def test_type(self) -> None:
@@ -100,6 +103,22 @@ class TestQQmlProperty(CharonTest):
     self.assertAnswer(QQmlProperty.read(a0, 'Hello World'), QVariant())
     a02 = QObject()
     self.assertAnswer(QQmlProperty.read(a02, 'abcdefgh'), QVariant())
+    #  QVariant QQmlProperty::read(const QObject *a0, const QString &a1,
+    #      QQmlContext *a2)
+    a03 = QObject()
+    a2 = QQmlContext(QQmlEngine())
+    self.assertAnswer(QQmlProperty.read(a03, 'Hello World', a2), QVariant())
+    a04 = QObject()
+    a22 = QQmlContext(QQmlEngine())
+    self.assertAnswer(QQmlProperty.read(a04, 'abcdefgh', a22), QVariant())
+    #  QVariant QQmlProperty::read(const QObject *a0, const QString &a1,
+    #      QQmlEngine *a2)
+    a05 = QObject()
+    a23 = QQmlEngine()
+    self.assertAnswer(QQmlProperty.read(a05, 'Hello World', a23), QVariant())
+    a06 = QObject()
+    a24 = QQmlEngine()
+    self.assertAnswer(QQmlProperty.read(a06, 'abcdefgh', a24), QVariant())
 
   def test_write(self) -> None:
     """What 'write' answers."""
@@ -215,21 +234,63 @@ class TestQQmlProperty(CharonTest):
     given = other.method()
     self.assertIs(type(given), QMetaMethod)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QQmlProperty::operator==(const QQmlProperty &a0) const
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QQmlProperty(
+            QObject(), 'Hello World', QQmlContext(QQmlEngine())),
+        False)
+
   def test_made(self) -> None:
     """What a new QQmlProperty answers."""
     one, other = self.one, self.other
     #  QQmlProperty::QQmlProperty()
     made = QQmlProperty()
     #  QQmlProperty::QQmlProperty(QObject *a0)
-    a09 = QObject()
-    made = QQmlProperty(a09)
-    a010 = QObject()
-    made = QQmlProperty(a010)
-    #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1)
     a013 = QObject()
-    made = QQmlProperty(a013, 'Hello World')
+    made = QQmlProperty(a013)
     a014 = QObject()
-    made = QQmlProperty(a014, 'abcdefgh')
+    made = QQmlProperty(a014)
+    #  QQmlProperty::QQmlProperty(QObject *a0, QQmlContext *a1)
+    a015 = QObject()
+    a15 = QQmlContext(QQmlEngine())
+    made = QQmlProperty(a015, a15)
+    a016 = QObject()
+    a16 = QQmlContext(QQmlEngine())
+    made = QQmlProperty(a016, a16)
+    #  QQmlProperty::QQmlProperty(QObject *a0, QQmlEngine *a1)
+    a017 = QObject()
+    a17 = QQmlEngine()
+    made = QQmlProperty(a017, a17)
+    a018 = QObject()
+    a18 = QQmlEngine()
+    made = QQmlProperty(a018, a18)
+    #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1)
+    a019 = QObject()
+    made = QQmlProperty(a019, 'Hello World')
+    a020 = QObject()
+    made = QQmlProperty(a020, 'abcdefgh')
+    #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1, QQmlContext
+    #      *a2)
+    a021 = QObject()
+    a25 = QQmlContext(QQmlEngine())
+    made = QQmlProperty(a021, 'Hello World', a25)
+    a022 = QObject()
+    a26 = QQmlContext(QQmlEngine())
+    made = QQmlProperty(a022, 'abcdefgh', a26)
+    #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1, QQmlEngine
+    #      *a2)
+    a023 = QObject()
+    a27 = QQmlEngine()
+    made = QQmlProperty(a023, 'Hello World', a27)
+    a024 = QObject()
+    a28 = QQmlEngine()
+    made = QQmlProperty(a024, 'abcdefgh', a28)
     #  QQmlProperty::QQmlProperty(const QQmlProperty &a0)
     made = QQmlProperty(other)
     made = QQmlProperty(one)

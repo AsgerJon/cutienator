@@ -185,6 +185,15 @@ class TestQLogValueAxis(CharonTest):
     other.setSubTickCount(3)
     self.assertAnswer(other.subTickCount(), 3)
 
+  def test_set_label_format(self) -> None:
+    """What 'setLabelFormat' answers."""
+    one, other = self.one, self.other
+    #  void QLogValueAxis::setLabelFormat(const QString &format)
+    one.setLabelFormat('Hello World')
+    self.assertAnswer(one.labelFormat(), 'Hello World')
+    other.setLabelFormat('abcdefgh')
+    self.assertAnswer(other.labelFormat(), 'abcdefgh')
+
   def test_set_label_post_format(self) -> None:
     """What 'setLabelPostFormat' answers."""
     one, other = self.one, self.other

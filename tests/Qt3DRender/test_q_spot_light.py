@@ -7,6 +7,7 @@ TestQSpotLight asks each function of QSpotLight what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QSpotLight
 from cutienator.QtGui import QGuiApplication, QVector3D
 
@@ -123,6 +124,15 @@ class TestQSpotLight(CharonTest):
     self.assertAnswer(one.cutOffAngle(), 1.5)
     other.setCutOffAngle(0.25)
     self.assertAnswer(other.cutOffAngle(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QSpotLight answers."""
+    #  Qt3DRender::QSpotLight::QSpotLight(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QSpotLight(parent)
+    parent2 = QNode()
+    made = QSpotLight(parent2)
+    made = QSpotLight()
 
   def test_constant_attenuation_changed(self) -> None:
     """What 'constantAttenuationChanged' answers."""

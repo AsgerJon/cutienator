@@ -46,25 +46,29 @@ class TestQConcatenateTablesProxyModel(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_source_models(self) -> None:
+    """What 'sourceModels' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractItemModel *>
+    #      QConcatenateTablesProxyModel::sourceModels() const
+    self.assertEqual(len(one.sourceModels()), 0)
+    self.assertEqual(len(other.sourceModels()), 0)
+
   def test_map_from_source(self) -> None:
     """What 'mapFromSource' answers."""
     one, other = self.one, self.other
     #  QModelIndex QConcatenateTablesProxyModel::mapFromSource(const
     #      QModelIndex &sourceIndex) const
-    given = one.mapFromSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.mapFromSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.mapFromSource(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.mapFromSource(QModelIndex()), QModelIndex())
 
   def test_map_to_source(self) -> None:
     """What 'mapToSource' answers."""
     one, other = self.one, self.other
     #  QModelIndex QConcatenateTablesProxyModel::mapToSource(const
     #      QModelIndex &proxyIndex) const
-    given = one.mapToSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.mapToSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.mapToSource(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.mapToSource(QModelIndex()), QModelIndex())
 
   def test_data(self) -> None:
     """What 'data' answers."""
@@ -88,22 +92,17 @@ class TestQConcatenateTablesProxyModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QConcatenateTablesProxyModel::index(int row, int column,
     #      const QModelIndex &parent) const
-    given = one.index(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.index(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = one.index(2, 3)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.index(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.index(3, 5, QModelIndex()), QModelIndex())
+    self.assertAnswer(one.index(2, 3), QModelIndex())
 
   def test_parent(self) -> None:
     """What 'parent' answers."""
     one, other = self.one, self.other
     #  QModelIndex QConcatenateTablesProxyModel::parent(const QModelIndex
     #      &index) const
-    given = one.parent(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.parent(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.parent(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.parent(QModelIndex()), QModelIndex())
 
   def test_row_count(self) -> None:
     """What 'rowCount' answers."""
@@ -219,11 +218,13 @@ class TestQConcatenateTablesProxyModel(CharonTest):
     #      *sourceModel)
     sourceModel = QStringListModel(QStringList(['a', 'bc', 'def']))
     one.addSourceModel(sourceModel)
+    self.assertEqual(len(one.sourceModels()), 1)
     self.assertAnswer(
         one.mimeTypes(),
         QStringList(['application/x-qabstractitemmodeldatalist']))
     sourceModel2 = QStringListModel(QStringList(['x', 'gh']))
     other.addSourceModel(sourceModel2)
+    self.assertEqual(len(other.sourceModels()), 1)
     self.assertAnswer(
         other.mimeTypes(),
         QStringList(['application/x-qabstractitemmodeldatalist']))

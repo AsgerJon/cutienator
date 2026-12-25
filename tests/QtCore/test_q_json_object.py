@@ -23,6 +23,38 @@ class TestQJsonObject(CharonTest):
         b'{"Hello World": [1], "d": 2.5}').object()
     self.empty = QJsonObject()
 
+  def test_from_variant_map(self) -> None:
+    """What 'fromVariantMap' answers."""
+    #  QJsonObject QJsonObject::fromVariantMap(const QVariantMap &map)
+    self.assertAnswer(
+        QJsonObject.fromVariantMap(
+            QMap[str, QVariant](
+                {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')})),
+        QJsonDocument.fromJson(
+            b'{"Hello World":5,"abcdefgh":"12"}').object())
+    self.assertAnswer(
+        QJsonObject.fromVariantMap(
+            QMap[str, QVariant](
+                {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)})),
+        QJsonDocument.fromJson(
+            b'{"Hello World":"12","abcdefgh":2.5}').object())
+
+  def test_from_variant_hash(self) -> None:
+    """What 'fromVariantHash' answers."""
+    #  QJsonObject QJsonObject::fromVariantHash(const QVariantHash &map)
+    self.assertAnswer(
+        QJsonObject.fromVariantHash(
+            QHash[str, QVariant](
+                {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')})),
+        QJsonDocument.fromJson(
+            b'{"Hello World":5,"abcdefgh":"12"}').object())
+    self.assertAnswer(
+        QJsonObject.fromVariantHash(
+            QHash[str, QVariant](
+                {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)})),
+        QJsonDocument.fromJson(
+            b'{"Hello World":"12","abcdefgh":2.5}').object())
+
   def test_to_variant_map(self) -> None:
     """What 'toVariantMap' answers."""
     one, empty = self.one, self.empty

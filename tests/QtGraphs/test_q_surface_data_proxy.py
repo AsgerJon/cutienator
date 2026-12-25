@@ -8,7 +8,8 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
+from cutienator.QtCore import QList, QObject
+from cutienator.QtGraphs import QSurface3DSeries, QSurfaceDataItem
 from cutienator.QtGraphs import QSurfaceDataProxy
 from cutienator.QtGui import QGuiApplication
 
@@ -72,6 +73,47 @@ class TestQSurfaceDataProxy(CharonTest):
     parent2 = QObject()
     made = QSurfaceDataProxy(parent2)
     made = QSurfaceDataProxy()
+
+  def test_reset_array(self) -> None:
+    """What 'resetArray' answers."""
+    one, other = self.one, self.other
+    #  void QSurfaceDataProxy::resetArray(QSurfaceDataArray newArray)
+    one.resetArray(
+        QList[QList[QSurfaceDataItem]](
+            [
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0)]),
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem()]),
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0)])]))
+    other.resetArray(
+        QList[QList[QSurfaceDataItem]](
+            [
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem()]),
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0)]),
+                QList[QSurfaceDataItem](
+                    [
+                        QSurfaceDataItem(),
+                        QSurfaceDataItem(1.5, 0.25, 3.0),
+                        QSurfaceDataItem()])]))
 
   def test_remove_rows(self) -> None:
     """What 'removeRows' answers."""
@@ -141,3 +183,12 @@ class TestQSurfaceDataProxy(CharonTest):
     #  void QSurfaceDataProxy::columnCountChanged(qsizetype count)
     self.assertEmits(one.columnCountChanged, (2,), (2,))
     self.assertEmits(other.columnCountChanged, (3,), (3,))
+
+  def test_series_changed(self) -> None:
+    """What 'seriesChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSurfaceDataProxy::seriesChanged(QSurface3DSeries *series)
+    series = QSurface3DSeries()
+    self.assertEmits(one.seriesChanged, (series,), (series,))
+    series2 = QSurface3DSeries()
+    self.assertEmits(other.seriesChanged, (series2,), (series2,))

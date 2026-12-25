@@ -8,7 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DInput import QKeyboardDevice
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DInput import QKeyboardDevice, QKeyboardHandler
 from cutienator.QtCore import QStringList
 from cutienator.QtGui import QGuiApplication
 
@@ -87,3 +88,23 @@ class TestQKeyboardDevice(CharonTest):
     #      const
     self.assertAnswer(one.buttonIdentifier('Hello World'), 0)
     self.assertAnswer(other.buttonIdentifier('abcdefgh'), 0)
+
+  def test_made(self) -> None:
+    """What a new QKeyboardDevice answers."""
+    #  Qt3DInput::QKeyboardDevice::QKeyboardDevice(QNode *parent)
+    parent = QNode()
+    made = QKeyboardDevice(parent)
+    parent2 = QNode()
+    made = QKeyboardDevice(parent2)
+    made = QKeyboardDevice()
+
+  def test_active_input_changed(self) -> None:
+    """What 'activeInputChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QKeyboardDevice::activeInputChanged(QKeyboardHandler
+    #      *activeInput)
+    activeInput = QKeyboardHandler()
+    self.assertEmits(one.activeInputChanged, (activeInput,), (activeInput,))
+    activeInput2 = QKeyboardHandler()
+    self.assertEmits(
+        other.activeInputChanged, (activeInput2,), (activeInput2,))

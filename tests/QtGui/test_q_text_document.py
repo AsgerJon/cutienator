@@ -387,15 +387,6 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(one.pageSize(), QSizeF(-1.0, -1.0))
     self.assertAnswer(other.pageSize(), QSizeF(-1.0, -1.0))
 
-  def test_default_font(self) -> None:
-    """What 'defaultFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QTextDocument::defaultFont() const
-    given = one.defaultFont()
-    self.assertIs(type(given), QFont)
-    given = other.defaultFont()
-    self.assertIs(type(given), QFont)
-
   def test_super_script_baseline(self) -> None:
     """What 'superScriptBaseline' answers."""
     one, other = self.one, self.other
@@ -441,6 +432,13 @@ class TestQTextDocument(CharonTest):
         QVariant())
     self.assertAnswer(
         other.resource(3, QUrl('file:///home/me/notes.txt')), QVariant())
+
+  def test_all_formats(self) -> None:
+    """What 'allFormats' answers."""
+    one, other = self.one, self.other
+    #  QList<QTextFormat> QTextDocument::allFormats() const
+    self.assertEqual(len(one.allFormats()), 2)
+    self.assertEqual(len(other.allFormats()), 2)
 
   def test_use_design_metrics(self) -> None:
     """What 'useDesignMetrics' answers."""
@@ -575,18 +573,6 @@ class TestQTextDocument(CharonTest):
     one.setHtml('Hello World')
     self.assertAnswer(one.isEmpty(), False)
     self.assertAnswer(one.revision(), 1)
-    self.assertAnswer(
-        one.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Sans Serif'; font-size:9pt; font-weight:400; font-style:normal;"
-        '">\n<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px;'
-        ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
-        'ld</p></body></html>')
     self.assertAnswer(one.toRawText(), 'Hello World')
     self.assertAnswer(one.toPlainText(), 'Hello World')
     self.assertAnswer(one.isModified(), True)
@@ -594,18 +580,6 @@ class TestQTextDocument(CharonTest):
     other.setHtml('abcdefgh')
     self.assertAnswer(other.isEmpty(), False)
     self.assertAnswer(other.revision(), 1)
-    self.assertAnswer(
-        other.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Sans Serif'; font-size:9pt; font-weight:400; font-style:normal;"
-        '">\n<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px;'
-        ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">abcdefgh<'
-        '/p></body></html>')
     self.assertAnswer(other.toRawText(), 'abcdefgh')
     self.assertAnswer(other.toPlainText(), 'abcdefgh')
     self.assertAnswer(other.isModified(), True)
@@ -622,21 +596,10 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(one.isUndoAvailable(), True)
     self.assertAnswer(one.availableUndoSteps(), 2)
     self.assertAnswer(one.revision(), 2)
-    self.assertAnswer(
-        one.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Sans Serif'; font-size:9pt; font-weight:400; font-style:normal;"
-        '">\n<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px;'
-        ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
-        'ld</p></body></html>')
     self.assertAnswer(one.toRawText(), 'Hello World')
     self.assertAnswer(one.toPlainText(), 'Hello World')
     self.assertAnswer(one.isModified(), True)
+    self.assertEqual(len(one.allFormats()), 3)
     self.assertAnswer(one.characterCount(), 12)
     other.setMarkdown(
         'abcdefgh', QTextDocument.MarkdownFeatures.MarkdownDialectGitHub)
@@ -644,21 +607,10 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(other.isUndoAvailable(), True)
     self.assertAnswer(other.availableUndoSteps(), 2)
     self.assertAnswer(other.revision(), 2)
-    self.assertAnswer(
-        other.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Sans Serif'; font-size:9pt; font-weight:400; font-style:normal;"
-        '">\n<p style=" margin-top:6px; margin-bottom:6px; margin-left:0px;'
-        ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">abcdefgh<'
-        '/p></body></html>')
     self.assertAnswer(other.toRawText(), 'abcdefgh')
     self.assertAnswer(other.toPlainText(), 'abcdefgh')
     self.assertAnswer(other.isModified(), True)
+    self.assertEqual(len(other.allFormats()), 3)
     self.assertAnswer(other.characterCount(), 9)
     one.setMarkdown('Hello World')
     self.assertAnswer(one.revision(), 4)
@@ -670,18 +622,6 @@ class TestQTextDocument(CharonTest):
     one.setPlainText('Hello World')
     self.assertAnswer(one.isEmpty(), False)
     self.assertAnswer(one.revision(), 1)
-    self.assertAnswer(
-        one.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Sans Serif'; font-size:9pt; font-weight:400; font-style:normal;"
-        '">\n<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px;'
-        ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
-        'ld</p></body></html>')
     self.assertAnswer(one.toRawText(), 'Hello World')
     self.assertAnswer(one.toPlainText(), 'Hello World')
     self.assertAnswer(one.isModified(), True)
@@ -689,18 +629,6 @@ class TestQTextDocument(CharonTest):
     other.setPlainText('abcdefgh')
     self.assertAnswer(other.isEmpty(), False)
     self.assertAnswer(other.revision(), 1)
-    self.assertAnswer(
-        other.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Sans Serif'; font-size:9pt; font-weight:400; font-style:normal;"
-        '">\n<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px;'
-        ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">abcdefgh<'
-        '/p></body></html>')
     self.assertAnswer(other.toRawText(), 'abcdefgh')
     self.assertAnswer(other.toPlainText(), 'abcdefgh')
     self.assertAnswer(other.isModified(), True)
@@ -712,7 +640,6 @@ class TestQTextDocument(CharonTest):
     #  void QTextDocument::setPageSize(const QSizeF &size)
     one.setPageSize(QSizeF(2.5, 4.0))
     self.assertAnswer(one.pageSize(), QSizeF(2.5, 4.0))
-    self.assertAnswer(one.pageCount(), 6)
     self.assertAnswer(one.textWidth(), 2.5)
     other.setPageSize(QSizeF(6.25, 1.5))
     self.assertAnswer(other.pageSize(), QSizeF(6.25, 1.5))
@@ -724,30 +651,9 @@ class TestQTextDocument(CharonTest):
     #  void QTextDocument::setDefaultFont(const QFont &font)
     one.setDefaultFont(QFont('Hello World', 12))
     self.assertAnswer(
-        one.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Hello World'; font-size:12pt; font-weight:400; font-style:normal;"
-        '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
-        'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
-        'xt-indent:0px;"><br /></p></body></html>')
+        one.defaultFont(), QFont('Hello World', 12, 400, False))
     other.setDefaultFont(QFont('abcdefgh', 9, 75))
-    self.assertAnswer(
-        other.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        '\'abcdefgh\'; font-size:9pt; font-weight:75; font-style:normal;">'
-        '\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-botto'
-        'm:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text'
-        '-indent:0px;"><br /></p></body></html>')
+    self.assertAnswer(other.defaultFont(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_super_script_baseline(self) -> None:
     """What 'setSuperScriptBaseline' answers."""
@@ -791,8 +697,6 @@ class TestQTextDocument(CharonTest):
     one.setLayoutEnabled(True)
     other.setLayoutEnabled(False)
     self.assertAnswer(other.isLayoutEnabled(), False)
-    self.assertAnswer(other.idealWidth(), 0.0)
-    self.assertAnswer(other.size(), QSizeF(0.0, 0.0))
 
   def test_set_text_width(self) -> None:
     """What 'setTextWidth' answers."""
@@ -823,15 +727,17 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(one.availableUndoSteps(), 1)
     self.assertAnswer(one.revision(), 1)
     self.assertAnswer(one.isModified(), True)
-    self.assertAnswer(one.idealWidth(), 4.0)
+    self.assertEqual(len(one.allFormats()), 3)
     self.assertAnswer(one.documentMargin(), 1.5)
+    self.assertEqual(len(one.children()), 1)
     other.setDocumentMargin(0.25)
     self.assertAnswer(other.isUndoAvailable(), True)
     self.assertAnswer(other.availableUndoSteps(), 1)
     self.assertAnswer(other.revision(), 1)
     self.assertAnswer(other.isModified(), True)
-    self.assertAnswer(other.idealWidth(), 0.0)
+    self.assertEqual(len(other.allFormats()), 3)
     self.assertAnswer(other.documentMargin(), 0.25)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_default_style_sheet(self) -> None:
     """What 'setDefaultStyleSheet' answers."""
@@ -908,18 +814,6 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(made.isUndoAvailable(), True)
     self.assertAnswer(made.availableUndoSteps(), 1)
     self.assertAnswer(made.revision(), 1)
-    self.assertAnswer(
-        made.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Sans Serif'; font-size:9pt; font-weight:400; font-style:normal;"
-        '">\n<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px;'
-        ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
-        'ld</p></body></html>')
     self.assertAnswer(made.toRawText(), 'Hello World')
     self.assertAnswer(made.toPlainText(), 'Hello World')
     self.assertAnswer(made.isModified(), True)
@@ -930,18 +824,6 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(made.isUndoAvailable(), True)
     self.assertAnswer(made.availableUndoSteps(), 1)
     self.assertAnswer(made.revision(), 1)
-    self.assertAnswer(
-        made.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Sans Serif'; font-size:9pt; font-weight:400; font-style:normal;"
-        '">\n<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px;'
-        ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">abcdefgh<'
-        '/p></body></html>')
     self.assertAnswer(made.toRawText(), 'abcdefgh')
     self.assertAnswer(made.toPlainText(), 'abcdefgh')
     self.assertAnswer(made.isModified(), True)
@@ -951,18 +833,6 @@ class TestQTextDocument(CharonTest):
     self.assertAnswer(made.isUndoAvailable(), True)
     self.assertAnswer(made.availableUndoSteps(), 1)
     self.assertAnswer(made.revision(), 1)
-    self.assertAnswer(
-        made.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body style=" font-family:'
-        "'Sans Serif'; font-size:9pt; font-weight:400; font-style:normal;"
-        '">\n<p style=" margin-top:0px; margin-bottom:0px; margin-left:0px;'
-        ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
-        'ld</p></body></html>')
     self.assertAnswer(made.toRawText(), 'Hello World')
     self.assertAnswer(made.toPlainText(), 'Hello World')
     self.assertAnswer(made.isModified(), True)
@@ -1001,10 +871,14 @@ class TestQTextDocument(CharonTest):
     #  void QTextDocument::adjustSize()
     one.adjustSize()
     self.assertAnswer(one.pageSize(), QSizeF(8.0, -1.0))
+    self.assertEqual(len(one.allFormats()), 3)
     self.assertAnswer(one.textWidth(), 8.0)
+    self.assertEqual(len(one.children()), 2)
     other.adjustSize()
     self.assertAnswer(other.pageSize(), QSizeF(8.0, -1.0))
+    self.assertEqual(len(other.allFormats()), 3)
     self.assertAnswer(other.textWidth(), 8.0)
+    self.assertEqual(len(other.children()), 2)
 
   def test_undo(self) -> None:
     """What 'undo' answers."""

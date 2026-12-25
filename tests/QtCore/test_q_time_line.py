@@ -89,12 +89,9 @@ class TestQTimeLine(CharonTest):
     """What 'easingCurve' answers."""
     one, other = self.one, self.other
     #  QEasingCurve QTimeLine::easingCurve() const
-    given = one.easingCurve()
-    self.assertIs(type(given), QEasingCurve)
-    self.assertAnswer(given.type(), QEasingCurve.Type.InOutSine)
-    given = other.easingCurve()
-    self.assertIs(type(given), QEasingCurve)
-    self.assertAnswer(given.type(), QEasingCurve.Type.InOutSine)
+    self.assertAnswer(one.easingCurve(), QEasingCurve(QEasingCurve.Type(19)))
+    self.assertAnswer(
+        other.easingCurve(), QEasingCurve(QEasingCurve.Type(19)))
 
   def test_current_time(self) -> None:
     """What 'currentTime' answers."""
@@ -205,8 +202,11 @@ class TestQTimeLine(CharonTest):
     one, other = self.one, self.other
     #  void QTimeLine::setEasingCurve(const QEasingCurve &curve)
     one.setEasingCurve(QEasingCurve(QEasingCurve.Type.InQuad))
+    self.assertAnswer(one.easingCurve(), QEasingCurve(QEasingCurve.Type(1)))
     self.assertAnswer(one.currentValue(), 0.0)
     other.setEasingCurve(QEasingCurve(QEasingCurve.Type.OutBounce))
+    self.assertAnswer(
+        other.easingCurve(), QEasingCurve(QEasingCurve.Type(38)))
     self.assertAnswer(other.currentValue(), 0.0)
 
   def test_set_paused(self) -> None:

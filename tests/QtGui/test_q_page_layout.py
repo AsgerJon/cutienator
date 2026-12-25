@@ -7,7 +7,7 @@ TestQPageLayout asks each function of QPageLayout what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QMargins, QMarginsF, QRect, QRectF
+from cutienator.QtCore import QMargins, QMarginsF, QRect, QRectF, QSizeF
 from cutienator.QtGui import QGuiApplication, QPageLayout, QPageSize
 
 from tests.charon_test import CharonTest
@@ -22,6 +22,15 @@ class TestQPageLayout(CharonTest):
     """The objects the calls are made on."""
     self.one = QPageLayout()
     self.other = QPageLayout()
+
+  def test_is_equivalent_to(self) -> None:
+    """What 'isEquivalentTo' answers."""
+    one, other = self.one, self.other
+    #  bool QPageLayout::isEquivalentTo(const QPageLayout &other) const
+    self.assertAnswer(one.isEquivalentTo(other), True)
+    self.assertAnswer(other.isEquivalentTo(one), True)
+    self.assertAnswer(one.isEquivalentTo(one), True)
+    self.assertAnswer(other.isEquivalentTo(QPageLayout()), True)
 
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
@@ -41,10 +50,8 @@ class TestQPageLayout(CharonTest):
     """What 'pageSize' answers."""
     one, other = self.one, self.other
     #  QPageSize QPageLayout::pageSize() const
-    given = one.pageSize()
-    self.assertIs(type(given), QPageSize)
-    given = other.pageSize()
-    self.assertIs(type(given), QPageSize)
+    self.assertAnswer(one.pageSize(), QPageSize())
+    self.assertAnswer(other.pageSize(), QPageSize())
 
   def test_orientation(self) -> None:
     """What 'orientation' answers."""
@@ -161,6 +168,41 @@ class TestQPageLayout(CharonTest):
     self.assertAnswer(one.mode(), QPageLayout.Mode.FullPageMode)
     other.setMode(QPageLayout.Mode.FullPageMode)
     self.assertAnswer(other.mode(), QPageLayout.Mode.FullPageMode)
+
+  def test_set_page_size(self) -> None:
+    """What 'setPageSize' answers."""
+    one, other = self.one, self.other
+    #  void QPageLayout::setPageSize(const QPageSize &pageSize, const
+    #      QMarginsF &minMargins)
+    one.setPageSize(
+        QPageSize(
+            QSizeF(2.5, 4.0),
+            QPageSize.Unit.Point,
+            'Hello World',
+            QPageSize.SizeMatchPolicy.FuzzyOrientationMatch),
+        QMarginsF(1.5, 2.0, 3.25, 4.0))
+    self.assertAnswer(one.isValid(), True)
+    self.assertAnswer(one.margins(), QMarginsF(1.5, 2.0, 3.25, 4.0))
+    self.assertAnswer(one.marginsPoints(), QMargins(2, 2, 3, 4))
+    self.assertAnswer(one.minimumMargins(), QMarginsF(1.5, 2.0, 3.25, 4.0))
+    self.assertAnswer(one.maximumMargins(), QMarginsF(0.75, 0.0, 2.5, 0.5))
+    self.assertAnswer(one.fullRect(), QRectF(0.0, 0.0, 4.0, 2.5))
+    self.assertAnswer(one.fullRectPoints(), QRect(0, 0, 4, 3))
+    self.assertAnswer(one.paintRect(), QRectF(1.5, 2.0, -0.75, -3.5))
+    self.assertAnswer(one.paintRectPoints(), QRect(2, 2, -1, -3))
+    other.setPageSize(QPageSize(), QMarginsF(9.0, 7.5, 5.0, 6.25))
+    one.setPageSize(
+        QPageSize(
+            QSizeF(2.5, 4.0),
+            QPageSize.Unit.Point,
+            'Hello World',
+            QPageSize.SizeMatchPolicy.FuzzyOrientationMatch))
+    self.assertAnswer(one.margins(), QMarginsF(1.5, 2.0, 3.25, 2.5))
+    self.assertAnswer(one.marginsPoints(), QMargins(2, 2, 3, 3))
+    self.assertAnswer(one.minimumMargins(), QMarginsF(0.0, 0.0, 0.0, 0.0))
+    self.assertAnswer(one.maximumMargins(), QMarginsF(4.0, 2.5, 4.0, 2.5))
+    self.assertAnswer(one.paintRect(), QRectF(1.5, 2.0, -0.75, -2.0))
+    self.assertAnswer(one.paintRectPoints(), QRect(2, 2, -1, -2))
 
   def test_set_orientation(self) -> None:
     """What 'setOrientation' answers."""
@@ -281,11 +323,93 @@ class TestQPageLayout(CharonTest):
     self.assertAnswer(other.marginsPoints(), QMargins(9, 8, 5, 6))
     self.assertAnswer(other.minimumMargins(), QMarginsF(9.0, 7.5, 5.0, 6.25))
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QPageLayout &lhs, const QPageLayout &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QPageLayout(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QPageLayout &lhs, const QPageLayout &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QPageLayout(), False)
+
   def test_made(self) -> None:
     """What a new QPageLayout answers."""
     one, other = self.one, self.other
     #  QPageLayout::QPageLayout()
     made = QPageLayout()
+    #  QPageLayout::QPageLayout(const QPageSize &pageSize, Orientation
+    #      orientation, const QMarginsF &margins, Unit units, const QMarginsF
+    #      &minMargins)
+    made = QPageLayout(
+        QPageSize(
+            QSizeF(2.5, 4.0),
+            QPageSize.Unit.Point,
+            'Hello World',
+            QPageSize.SizeMatchPolicy.FuzzyOrientationMatch),
+        QPageLayout.Orientation.Landscape,
+        QMarginsF(1.5, 2.0, 3.25, 4.0),
+        QPageLayout.Unit.Point,
+        QMarginsF(9.0, 7.5, 5.0, 6.25))
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.margins(), QMarginsF(9.0, 7.5, 5.0, 6.25))
+    self.assertAnswer(made.marginsPoints(), QMargins(9, 8, 5, 6))
+    self.assertAnswer(made.minimumMargins(), QMarginsF(9.0, 7.5, 5.0, 6.25))
+    self.assertAnswer(made.fullRect(), QRectF(0.0, 0.0, 4.0, 2.5))
+    self.assertAnswer(made.fullRectPoints(), QRect(0, 0, 4, 3))
+    self.assertAnswer(made.paintRect(), QRectF(9.0, 7.5, -10.0, -11.25))
+    self.assertAnswer(made.paintRectPoints(), QRect(9, 8, -10, -11))
+    made = QPageLayout(
+        QPageSize(),
+        QPageLayout.Orientation.Landscape,
+        QMarginsF(9.0, 7.5, 5.0, 6.25),
+        QPageLayout.Unit.Cicero,
+        QMarginsF(0.5, 8.0, 2.5, 10.0))
+    self.assertAnswer(made.units(), QPageLayout.Unit.Cicero)
+    self.assertAnswer(made.margins(), QMarginsF(0.5, 8.0, 2.5, 10.0))
+    self.assertAnswer(made.marginsPoints(), QMargins(6, 102, 32, 128))
+    self.assertAnswer(made.minimumMargins(), QMarginsF(0.5, 8.0, 2.5, 10.0))
+    made = QPageLayout(
+        QPageSize(
+            QSizeF(2.5, 4.0),
+            QPageSize.Unit.Point,
+            'Hello World',
+            QPageSize.SizeMatchPolicy.FuzzyOrientationMatch),
+        QPageLayout.Orientation.Landscape,
+        QMarginsF(1.5, 2.0, 3.25, 4.0))
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.margins(), QMarginsF(1.5, 2.0, 3.25, 2.5))
+    self.assertAnswer(made.marginsPoints(), QMargins(2, 2, 3, 3))
+    self.assertAnswer(made.maximumMargins(), QMarginsF(4.0, 2.5, 4.0, 2.5))
+    self.assertAnswer(made.fullRect(), QRectF(0.0, 0.0, 4.0, 2.5))
+    self.assertAnswer(made.fullRectPoints(), QRect(0, 0, 4, 3))
+    self.assertAnswer(made.paintRect(), QRectF(1.5, 2.0, -0.75, -2.0))
+    self.assertAnswer(made.paintRectPoints(), QRect(2, 2, -1, -2))
+    made = QPageLayout(
+        QPageSize(
+            QSizeF(2.5, 4.0),
+            QPageSize.Unit.Point,
+            'Hello World',
+            QPageSize.SizeMatchPolicy.FuzzyOrientationMatch),
+        QPageLayout.Orientation.Landscape,
+        QMarginsF(1.5, 2.0, 3.25, 4.0),
+        QPageLayout.Unit.Point)
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.margins(), QMarginsF(1.5, 2.0, 3.25, 2.5))
+    self.assertAnswer(made.marginsPoints(), QMargins(2, 2, 3, 3))
+    self.assertAnswer(made.maximumMargins(), QMarginsF(4.0, 2.5, 4.0, 2.5))
+    self.assertAnswer(made.fullRect(), QRectF(0.0, 0.0, 4.0, 2.5))
+    self.assertAnswer(made.fullRectPoints(), QRect(0, 0, 4, 3))
+    self.assertAnswer(made.paintRect(), QRectF(1.5, 2.0, -0.75, -2.0))
+    self.assertAnswer(made.paintRectPoints(), QRect(2, 2, -1, -2))
     #  QPageLayout::QPageLayout(const QPageLayout &other)
     made = QPageLayout(other)
     made = QPageLayout(one)

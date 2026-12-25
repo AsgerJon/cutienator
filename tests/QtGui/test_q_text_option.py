@@ -65,6 +65,13 @@ class TestQTextOption(CharonTest):
     self.assertAnswer(one.tabArray(), QList[float]([]))
     self.assertAnswer(other.tabArray(), QList[float]([]))
 
+  def test_tabs(self) -> None:
+    """What 'tabs' answers."""
+    one, other = self.one, self.other
+    #  QList<Tab> QTextOption::tabs() const
+    self.assertEqual(len(one.tabs()), 0)
+    self.assertEqual(len(other.tabs()), 0)
+
   def test_use_design_metrics(self) -> None:
     """What 'useDesignMetrics' answers."""
     one, other = self.one, self.other
@@ -102,10 +109,12 @@ class TestQTextOption(CharonTest):
 
   def test_set_flags(self) -> None:
     """What 'setFlags' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QTextOption::setFlags(Flags flags)
     one.setFlags(QTextOption.Flags.ShowTabsAndSpaces)
     self.assertAnswer(one.flags(), QTextOption.Flags.ShowTabsAndSpaces)
+    other.setFlags(QTextOption.Flags.IncludeTrailingSpaces)
+    self.assertAnswer(other.flags(), QTextOption.Flags.IncludeTrailingSpaces)
 
   def test_set_tab_stop_distance(self) -> None:
     """What 'setTabStopDistance' answers."""
@@ -115,6 +124,23 @@ class TestQTextOption(CharonTest):
     self.assertAnswer(one.tabStopDistance(), 1.5)
     other.setTabStopDistance(0.25)
     self.assertAnswer(other.tabStopDistance(), 0.25)
+
+  def test_set_tab_array(self) -> None:
+    """What 'setTabArray' answers."""
+    one, other = self.one, self.other
+    #  void QTextOption::setTabArray(const QList<qreal> &tabStops)
+    one.setTabArray(
+        QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(
+        one.tabArray(),
+        QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertEqual(len(one.tabs()), 8)
+    other.setTabArray(
+        QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(
+        other.tabArray(),
+        QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertEqual(len(other.tabs()), 8)
 
   def test_set_use_design_metrics(self) -> None:
     """What 'setUseDesignMetrics' answers."""

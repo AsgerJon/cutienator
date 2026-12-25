@@ -7,6 +7,7 @@ TestQScissorTest asks each function of QScissorTest what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QScissorTest
 from cutienator.QtGui import QGuiApplication
 
@@ -104,6 +105,15 @@ class TestQScissorTest(CharonTest):
     self.assertAnswer(one.height(), 2)
     other.setHeight(3)
     self.assertAnswer(other.height(), 3)
+
+  def test_made(self) -> None:
+    """What a new QScissorTest answers."""
+    #  Qt3DRender::QScissorTest::QScissorTest(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QScissorTest(parent)
+    parent2 = QNode()
+    made = QScissorTest(parent2)
+    made = QScissorTest()
 
   def test_left_changed(self) -> None:
     """What 'leftChanged' answers."""

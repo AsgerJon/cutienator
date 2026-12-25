@@ -7,8 +7,8 @@ TestQGraphicsView asks each function of QGraphicsView what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QRectF, QSize
-from cutienator.QtCore import QVariant, Qt
+from cutienator.QtCore import QEvent, QList, QPoint, QPointF, QRect, QRectF
+from cutienator.QtCore import QSize, QVariant, Qt
 from cutienator.QtGui import QBrush, QColor, QFocusEvent, QKeyEvent
 from cutienator.QtGui import QMouseEvent, QPainterPath, QPolygon, QPolygonF
 from cutienator.QtGui import QResizeEvent, QShowEvent, QTransform
@@ -182,6 +182,88 @@ class TestQGraphicsView(CharonTest):
     #  bool QGraphicsView::isTransformed() const
     self.assertAnswer(one.isTransformed(), False)
     self.assertAnswer(other.isTransformed(), False)
+
+  def test_items(self) -> None:
+    """What 'items' answers."""
+    one, other = self.one, self.other
+    #  QList<QGraphicsItem *> QGraphicsView::items() const
+    self.assertEqual(len(one.items()), 0)
+    self.assertEqual(len(other.items()), 0)
+    #  QList<QGraphicsItem *> QGraphicsView::items(const QPoint &pos) const
+    self.assertEqual(len(one.items(QPoint(3, -4))), 0)
+    self.assertEqual(len(other.items(QPoint(-7, 5))), 0)
+    #  QList<QGraphicsItem *> QGraphicsView::items(int x, int y) const
+    self.assertEqual(len(one.items(2, 3)), 0)
+    self.assertEqual(len(other.items(3, 5)), 0)
+    #  QList<QGraphicsItem *> QGraphicsView::items(const QRect &rect,
+    #      Qt::ItemSelectionMode mode) const
+    self.assertEqual(
+        len(
+            one.items(
+                QRect(2, 3, 40, 30),
+                Qt.ItemSelectionMode.IntersectsItemShape)),
+        0)
+    self.assertEqual(
+        len(
+            other.items(
+                QRect(-5, 10, 25, 15),
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect)),
+        0)
+    self.assertEqual(len(one.items(QRect(2, 3, 40, 30))), 0)
+    #  QList<QGraphicsItem *> QGraphicsView::items(int x, int y, int w, int
+    #      h, Qt::ItemSelectionMode mode) const
+    self.assertEqual(
+        len(one.items(2, 3, 5, 7, Qt.ItemSelectionMode.IntersectsItemShape)),
+        0)
+    self.assertEqual(
+        len(
+            other.items(
+                3,
+                5,
+                7,
+                2,
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect)),
+        0)
+    self.assertEqual(len(one.items(2, 3, 5, 7)), 0)
+    #  QList<QGraphicsItem *> QGraphicsView::items(const QPolygon &polygon,
+    #      Qt::ItemSelectionMode mode) const
+    self.assertEqual(
+        len(
+            one.items(
+                QPolygon([QPoint(1, 2), QPoint(30, 4), QPoint(15, 26)]),
+                Qt.ItemSelectionMode.IntersectsItemShape)),
+        0)
+    self.assertEqual(
+        len(
+            other.items(
+                QPolygon(
+                    [
+                        QPoint(0, 0),
+                        QPoint(9, 1),
+                        QPoint(8, 7),
+                        QPoint(-1, 5)]),
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect)),
+        0)
+    self.assertEqual(
+        len(
+            one.items(
+                QPolygon([QPoint(1, 2), QPoint(30, 4), QPoint(15, 26)]))),
+        0)
+    #  QList<QGraphicsItem *> QGraphicsView::items(const QPainterPath &path,
+    #      Qt::ItemSelectionMode mode) const
+    self.assertEqual(
+        len(
+            one.items(
+                QPainterPath(QPointF(1.5, -2.0)),
+                Qt.ItemSelectionMode.IntersectsItemShape)),
+        0)
+    self.assertEqual(
+        len(
+            other.items(
+                QPainterPath(QPointF(4.0, 0.5)),
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect)),
+        0)
+    self.assertEqual(len(one.items(QPainterPath(QPointF(1.5, -2.0)))), 0)
 
   def test_item_at(self) -> None:
     """What 'itemAt' answers."""
@@ -835,6 +917,23 @@ class TestQGraphicsView(CharonTest):
     other.fitInView(item2, Qt.AspectRatioMode.KeepAspectRatioByExpanding)
     item3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
     one.fitInView(item3)
+
+  def test_update_scene(self) -> None:
+    """What 'updateScene' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::updateScene(const QList<QRectF> &rects)
+    one.updateScene(
+        QList[QRectF](
+            [
+                QRectF(1.5, 2.0, 40.0, 30.5),
+                QRectF(-5.25, 10.0, 25.0, 15.0),
+                QRectF(20.0, 8.5, 12.25, 60.0)]))
+    other.updateScene(
+        QList[QRectF](
+            [
+                QRectF(-5.25, 10.0, 25.0, 15.0),
+                QRectF(20.0, 8.5, 12.25, 60.0),
+                QRectF(1.5, 2.0, 40.0, 30.5)]))
 
   def test_invalidate_scene(self) -> None:
     """What 'invalidateScene' answers."""

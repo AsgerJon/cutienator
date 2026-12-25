@@ -8,6 +8,7 @@ Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QRenderSurfaceSelector
 from cutienator.QtCore import QObject, QSize
 from cutienator.QtGui import QGuiApplication
@@ -99,6 +100,16 @@ class TestQRenderSurfaceSelector(CharonTest):
     other.setExternalRenderTargetSize(QSize(7, 45))
     self.assertAnswer(other.externalRenderTargetSize(), QSize(7, 45))
 
+  def test_made(self) -> None:
+    """What a new QRenderSurfaceSelector answers."""
+    #  Qt3DRender::QRenderSurfaceSelector::QRenderSurfaceSelector(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QRenderSurfaceSelector(parent)
+    parent2 = QNode()
+    made = QRenderSurfaceSelector(parent2)
+    made = QRenderSurfaceSelector()
+
   def test_surface_changed(self) -> None:
     """What 'surfaceChanged' answers."""
     one, other = self.one, self.other
@@ -108,6 +119,20 @@ class TestQRenderSurfaceSelector(CharonTest):
     self.assertEmits(one.surfaceChanged, (surface,), (surface,))
     surface2 = QObject()
     self.assertEmits(other.surfaceChanged, (surface2,), (surface2,))
+
+  def test_external_render_target_size_changed(self) -> None:
+    """What 'externalRenderTargetSizeChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QRenderSurfaceSelector::externalRenderTargetSizeChang
+    #      ed(const QSize &size)
+    self.assertEmits(
+        one.externalRenderTargetSizeChanged,
+        (QSize(30, 20),),
+        (QSize(30, 20),))
+    self.assertEmits(
+        other.externalRenderTargetSizeChanged,
+        (QSize(7, 45),),
+        (QSize(7, 45),))
 
   def test_surface_pixel_ratio_changed(self) -> None:
     """What 'surfacePixelRatioChanged' answers."""

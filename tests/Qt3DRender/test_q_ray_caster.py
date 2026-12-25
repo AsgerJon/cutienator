@@ -7,6 +7,7 @@ TestQRayCaster asks each function of QRayCaster what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QRayCaster
 from cutienator.QtGui import QGuiApplication, QVector3D
 
@@ -88,6 +89,15 @@ class TestQRayCaster(CharonTest):
     self.assertAnswer(one.length(), 1.5)
     other.setLength(0.25)
     self.assertAnswer(other.length(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QRayCaster answers."""
+    #  Qt3DRender::QRayCaster::QRayCaster(QNode *parent)
+    parent = QNode()
+    made = QRayCaster(parent)
+    parent2 = QNode()
+    made = QRayCaster(parent2)
+    made = QRayCaster()
 
   def test_trigger(self) -> None:
     """What 'trigger' answers."""

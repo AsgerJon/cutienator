@@ -8,8 +8,8 @@ TestQAction asks each function of QAction what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QList, QObject, QVariant, Qt
-from cutienator.QtGui import QAction, QFont, QGuiApplication, QIcon
-from cutienator.QtGui import QKeySequence
+from cutienator.QtGui import QAction, QActionGroup, QFont, QGuiApplication
+from cutienator.QtGui import QIcon, QKeySequence
 
 from tests.charon_test import CharonTest
 
@@ -39,6 +39,13 @@ class TestQAction(CharonTest):
     #  const QMetaObject *QAction::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_associated_objects(self) -> None:
+    """What 'associatedObjects' answers."""
+    one, other = self.one, self.other
+    #  QList<QObject *> QAction::associatedObjects() const
+    self.assertEqual(len(one.associatedObjects()), 0)
+    self.assertEqual(len(other.associatedObjects()), 0)
 
   def test_action_group(self) -> None:
     """What 'actionGroup' answers."""
@@ -135,15 +142,6 @@ class TestQAction(CharonTest):
     self.assertAnswer(one.autoRepeat(), True)
     self.assertAnswer(other.autoRepeat(), True)
 
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QAction::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
-
   def test_is_checkable(self) -> None:
     """What 'isCheckable' answers."""
     one, other = self.one, self.other
@@ -199,6 +197,15 @@ class TestQAction(CharonTest):
     #  bool QAction::isShortcutVisibleInContextMenu() const
     self.assertAnswer(one.isShortcutVisibleInContextMenu(), True)
     self.assertAnswer(other.isShortcutVisibleInContextMenu(), True)
+
+  def test_set_action_group(self) -> None:
+    """What 'setActionGroup' answers."""
+    one, other = self.one, self.other
+    #  void QAction::setActionGroup(QActionGroup *group)
+    group = QActionGroup(QObject())
+    one.setActionGroup(group)
+    group2 = QActionGroup(QObject())
+    other.setActionGroup(group2)
 
   def test_set_icon(self) -> None:
     """What 'setIcon' answers."""
@@ -292,6 +299,35 @@ class TestQAction(CharonTest):
   def test_set_shortcuts(self) -> None:
     """What 'setShortcuts' answers."""
     one, other = self.one, self.other
+    #  void QAction::setShortcuts(const QList<QKeySequence> &shortcuts)
+    one.setShortcuts(
+        QList[QKeySequence](
+            [
+                QKeySequence('Ctrl+A'),
+                QKeySequence('Alt+F4'),
+                QKeySequence('Ctrl+A')]))
+    self.assertAnswer(one.shortcut(), QKeySequence('Ctrl+A'))
+    self.assertAnswer(
+        one.shortcuts(),
+        QList[QKeySequence](
+            [
+                QKeySequence('Ctrl+A'),
+                QKeySequence('Alt+F4'),
+                QKeySequence('Ctrl+A')]))
+    other.setShortcuts(
+        QList[QKeySequence](
+            [
+                QKeySequence('Alt+F4'),
+                QKeySequence('Ctrl+A'),
+                QKeySequence('Alt+F4')]))
+    self.assertAnswer(other.shortcut(), QKeySequence('Alt+F4'))
+    self.assertAnswer(
+        other.shortcuts(),
+        QList[QKeySequence](
+            [
+                QKeySequence('Alt+F4'),
+                QKeySequence('Ctrl+A'),
+                QKeySequence('Alt+F4')]))
     #  void QAction::setShortcuts(QKeySequence::StandardKey a0)
     one.setShortcuts(QKeySequence.StandardKey.HelpContents)
     self.assertAnswer(one.shortcut(), QKeySequence('F1'))
@@ -327,7 +363,9 @@ class TestQAction(CharonTest):
     one, other = self.one, self.other
     #  void QAction::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_checkable(self) -> None:
     """What 'setCheckable' answers."""

@@ -7,6 +7,7 @@ TestQPointSize asks each function of QPointSize what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QPointSize
 from cutienator.QtGui import QGuiApplication
 
@@ -70,6 +71,15 @@ class TestQPointSize(CharonTest):
     self.assertAnswer(one.value(), 1.5)
     other.setValue(0.25)
     self.assertAnswer(other.value(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QPointSize answers."""
+    #  Qt3DRender::QPointSize::QPointSize(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QPointSize(parent)
+    parent2 = QNode()
+    made = QPointSize(parent2)
+    made = QPointSize()
 
   def test_size_mode_changed(self) -> None:
     """What 'sizeModeChanged' answers."""

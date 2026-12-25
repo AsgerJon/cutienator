@@ -8,8 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject, QVariant
-from cutienator.QtScxml import QScxmlNullDataModel
+from cutienator.QtCore import QMap, QObject, QVariant
+from cutienator.QtScxml import QScxmlEvent, QScxmlNullDataModel
 
 from tests.charon_test import CharonTest
 
@@ -56,6 +56,13 @@ class TestQScxmlNullDataModel(CharonTest):
     self.assertAnswer(one.hasScxmlProperty('x=1; y=2'), False)
     self.assertAnswer(other.hasScxmlProperty('Hello World'), False)
 
+  def test_set_scxml_event(self) -> None:
+    """What 'setScxmlEvent' answers."""
+    one, other = self.one, self.other
+    #  void QScxmlNullDataModel::setScxmlEvent(const QScxmlEvent &event)
+    one.setScxmlEvent(QScxmlEvent())
+    other.setScxmlEvent(QScxmlEvent())
+
   def test_set_scxml_property(self) -> None:
     """What 'setScxmlProperty' answers."""
     one, other = self.one, self.other
@@ -81,3 +88,28 @@ class TestQScxmlNullDataModel(CharonTest):
     parent2 = QObject()
     made = QScxmlNullDataModel(parent2)
     made = QScxmlNullDataModel()
+
+  def test_setup(self) -> None:
+    """What 'setup' answers."""
+    one, other = self.one, self.other
+    #  bool QScxmlNullDataModel::setup(const QVariantMap &initialDataValues)
+    self.assertAnswer(
+        one.setup(
+            QMap[str, QVariant](
+                {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')})),
+        True)
+    self.assertAnswer(
+        other.setup(
+            QMap[str, QVariant](
+                {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)})),
+        True)
+    self.assertAnswer(
+        one.setup(
+            QMap[str, QVariant](
+                {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')})),
+        True)
+    self.assertAnswer(
+        other.setup(
+            QMap[str, QVariant](
+                {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)})),
+        True)

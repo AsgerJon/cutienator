@@ -15,16 +15,18 @@ one kind of work each:
 from __future__ import annotations
 
 from ._class_file_expert import ClassFileExpert
-from ._object_expert import ObjectExpert
 from ._sample_expert import SampleExpert
+from ._making_expert import MakingExpert
+from ._object_expert import ObjectExpert
 from ._twin_expert import TwinExpert
 from ._line_expert import LineExpert
 from ._test_file_expert import TestFileExpert
 
 __all__ = (
     'ClassFileExpert',
-    'ObjectExpert',
     'SampleExpert',
+    'MakingExpert',
+    'ObjectExpert',
     'TwinExpert',
     'LineExpert',
     'TestFileExpert',

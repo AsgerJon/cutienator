@@ -7,6 +7,7 @@ TestQSetFence asks each function of QSetFence what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QSetFence
 from cutienator.QtCore import QVariant
 from cutienator.QtGui import QGuiApplication
@@ -53,6 +54,15 @@ class TestQSetFence(CharonTest):
     #  QVariant Qt3DRender::QSetFence::handle() const
     self.assertAnswer(one.handle(), QVariant())
     self.assertAnswer(other.handle(), QVariant())
+
+  def test_made(self) -> None:
+    """What a new QSetFence answers."""
+    #  Qt3DRender::QSetFence::QSetFence(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QSetFence(parent)
+    parent2 = QNode()
+    made = QSetFence(parent2)
+    made = QSetFence()
 
   def test_handle_type_changed(self) -> None:
     """What 'handleTypeChanged' answers."""

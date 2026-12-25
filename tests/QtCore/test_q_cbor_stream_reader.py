@@ -19,7 +19,7 @@ class TestQCborStreamReader(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QCborStreamReader()
+    self.one = QCborStreamReader(QByteArray(b'Hello World'))
     self.other = QCborStreamReader()
 
   def test_device(self) -> None:
@@ -35,8 +35,6 @@ class TestQCborStreamReader(CharonTest):
     #  QCborError QCborStreamReader::lastError() const
     given = one.lastError()
     self.assertIs(type(given), QCborError)
-    self.assertAnswer(
-        given.toString(), 'Unexpected end of input data (more bytes needed)')
     given = other.lastError()
     self.assertIs(type(given), QCborError)
     self.assertAnswer(
@@ -53,7 +51,7 @@ class TestQCborStreamReader(CharonTest):
     """What 'isValid' answers."""
     one, other = self.one, self.other
     #  bool QCborStreamReader::isValid() const
-    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.isValid(), True)
     self.assertAnswer(other.isValid(), False)
 
   def test_container_depth(self) -> None:
@@ -76,14 +74,14 @@ class TestQCborStreamReader(CharonTest):
     """What 'hasNext' answers."""
     one, other = self.one, self.other
     #  bool QCborStreamReader::hasNext() const
-    self.assertAnswer(one.hasNext(), False)
+    self.assertAnswer(one.hasNext(), True)
     self.assertAnswer(other.hasNext(), False)
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  Type QCborStreamReader::type() const
-    self.assertAnswer(one.type(), QCborStreamReader.Type.Invalid)
+    self.assertAnswer(one.type(), QCborStreamReader.Type.ByteString)
     self.assertAnswer(other.type(), QCborStreamReader.Type.Invalid)
 
   def test_is_unsigned_integer(self) -> None:
@@ -111,7 +109,7 @@ class TestQCborStreamReader(CharonTest):
     """What 'isByteArray' answers."""
     one, other = self.one, self.other
     #  bool QCborStreamReader::isByteArray() const
-    self.assertAnswer(one.isByteArray(), False)
+    self.assertAnswer(one.isByteArray(), True)
     self.assertAnswer(other.isByteArray(), False)
 
   def test_is_string(self) -> None:
@@ -174,7 +172,7 @@ class TestQCborStreamReader(CharonTest):
     """What 'isInvalid' answers."""
     one, other = self.one, self.other
     #  bool QCborStreamReader::isInvalid() const
-    self.assertAnswer(one.isInvalid(), True)
+    self.assertAnswer(one.isInvalid(), False)
     self.assertAnswer(other.isInvalid(), True)
 
   def test_is_false(self) -> None:
@@ -223,7 +221,7 @@ class TestQCborStreamReader(CharonTest):
     """What 'length' answers."""
     one, other = self.one, self.other
     #  quint64 QCborStreamReader::length() const
-    self.assertAnswer(one.length(), 18446744073709551615)
+    self.assertAnswer(one.length(), 8)
     self.assertAnswer(other.length(), 18446744073709551615)
 
   def test_is_container(self) -> None:
@@ -233,12 +231,24 @@ class TestQCborStreamReader(CharonTest):
     self.assertAnswer(one.isContainer(), False)
     self.assertAnswer(other.isContainer(), False)
 
+  def test_current_string_chunk_size(self) -> None:
+    """What 'currentStringChunkSize' answers."""
+    one = self.one
+    #  qsizetype QCborStreamReader::currentStringChunkSize() const
+    self.assertAnswer(one.currentStringChunkSize(), 8)
+
   def test_set_device(self) -> None:
     """What 'setDevice' answers."""
     one, other = self.one, self.other
     #  void QCborStreamReader::setDevice(QIODevice *device)
     device = QBuffer()
     one.setDevice(device)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.hasNext(), False)
+    self.assertAnswer(one.type(), QCborStreamReader.Type.Invalid)
+    self.assertAnswer(one.isByteArray(), False)
+    self.assertAnswer(one.isInvalid(), True)
+    self.assertAnswer(one.length(), 18446744073709551615)
     device2 = QBuffer()
     other.setDevice(device2)
 
@@ -246,38 +256,43 @@ class TestQCborStreamReader(CharonTest):
     """What a new QCborStreamReader answers."""
     #  QCborStreamReader::QCborStreamReader()
     made = QCborStreamReader()
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.hasNext(), False)
+    self.assertAnswer(made.type(), QCborStreamReader.Type.Invalid)
+    self.assertAnswer(made.isByteArray(), False)
+    self.assertAnswer(made.isInvalid(), True)
+    self.assertAnswer(made.length(), 18446744073709551615)
     #  QCborStreamReader::QCborStreamReader(const QByteArray &data)
     made = QCborStreamReader(QByteArray(b'Hello World'))
-    self.assertAnswer(made.isValid(), True)
-    self.assertAnswer(made.hasNext(), True)
-    self.assertAnswer(made.type(), QCborStreamReader.Type.ByteString)
-    self.assertAnswer(made.isByteArray(), True)
-    self.assertAnswer(made.isInvalid(), False)
-    self.assertAnswer(made.length(), 8)
     made = QCborStreamReader(QByteArray(b'abcdefgh'))
-    self.assertAnswer(made.isValid(), True)
-    self.assertAnswer(made.hasNext(), True)
     self.assertAnswer(made.type(), QCborStreamReader.Type.TextString)
+    self.assertAnswer(made.isByteArray(), False)
     self.assertAnswer(made.isString(), True)
-    self.assertAnswer(made.isInvalid(), False)
     self.assertAnswer(made.length(), 1)
+    self.assertAnswer(made.currentStringChunkSize(), 1)
     #  QCborStreamReader::QCborStreamReader(QIODevice *device)
     device3 = QBuffer()
     made = QCborStreamReader(device3)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.hasNext(), False)
+    self.assertAnswer(made.type(), QCborStreamReader.Type.Invalid)
+    self.assertAnswer(made.isByteArray(), False)
+    self.assertAnswer(made.isInvalid(), True)
+    self.assertAnswer(made.length(), 18446744073709551615)
     device4 = QBuffer()
     made = QCborStreamReader(device4)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.hasNext(), False)
+    self.assertAnswer(made.type(), QCborStreamReader.Type.Invalid)
+    self.assertAnswer(made.isByteArray(), False)
+    self.assertAnswer(made.isInvalid(), True)
+    self.assertAnswer(made.length(), 18446744073709551615)
 
   def test_add_data(self) -> None:
     """What 'addData' answers."""
     one, other = self.one, self.other
     #  void QCborStreamReader::addData(const QByteArray &data)
     one.addData(QByteArray(b'Hello World'))
-    self.assertAnswer(one.isValid(), True)
-    self.assertAnswer(one.hasNext(), True)
-    self.assertAnswer(one.type(), QCborStreamReader.Type.ByteString)
-    self.assertAnswer(one.isByteArray(), True)
-    self.assertAnswer(one.isInvalid(), False)
-    self.assertAnswer(one.length(), 8)
     other.addData(QByteArray(b'abcdefgh'))
     self.assertAnswer(other.isValid(), True)
     self.assertAnswer(other.hasNext(), True)
@@ -298,6 +313,12 @@ class TestQCborStreamReader(CharonTest):
     one, other = self.one, self.other
     #  void QCborStreamReader::clear()
     one.clear()
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.hasNext(), False)
+    self.assertAnswer(one.type(), QCborStreamReader.Type.Invalid)
+    self.assertAnswer(one.isByteArray(), False)
+    self.assertAnswer(one.isInvalid(), True)
+    self.assertAnswer(one.length(), 18446744073709551615)
     other.clear()
 
   def test_reset(self) -> None:
@@ -311,7 +332,14 @@ class TestQCborStreamReader(CharonTest):
     """What 'next' answers."""
     one, other = self.one, self.other
     #  bool QCborStreamReader::next(int maxRecursion)
-    self.assertAnswer(one.next(2), False)
+    self.assertAnswer(one.next(2), True)
+    self.assertAnswer(one.currentOffset(), 9)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.hasNext(), False)
+    self.assertAnswer(one.type(), QCborStreamReader.Type.Invalid)
+    self.assertAnswer(one.isByteArray(), False)
+    self.assertAnswer(one.isInvalid(), True)
+    self.assertAnswer(one.length(), 18446744073709551615)
     self.assertAnswer(other.next(3), False)
     self.assertAnswer(one.next(5), False)
     self.assertAnswer(other.next(7), False)
@@ -323,3 +351,39 @@ class TestQCborStreamReader(CharonTest):
     #  bool QCborStreamReader::leaveContainer()
     self.assertAnswer(one.leaveContainer(), False)
     self.assertAnswer(other.leaveContainer(), False)
+
+  def test_read_and_append_to_byte_array(self) -> None:
+    """What 'readAndAppendToByteArray' answers."""
+    one = self.one
+    #  bool QCborStreamReader::readAndAppendToByteArray(QByteArray &dst)
+    dst = QByteArray(b'Hello World')
+    self.assertAnswer(one.readAndAppendToByteArray(dst), True)
+    self.assertAnswer(dst, QByteArray(b'Hello Worldello Wor'))
+    self.assertAnswer(one.currentOffset(), 9)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.hasNext(), False)
+    self.assertAnswer(one.type(), QCborStreamReader.Type.Invalid)
+    self.assertAnswer(one.isByteArray(), False)
+    self.assertAnswer(one.isInvalid(), True)
+    self.assertAnswer(one.length(), 18446744073709551615)
+
+  def test_read_all_byte_array(self) -> None:
+    """What 'readAllByteArray' answers."""
+    one = self.one
+    #  QByteArray QCborStreamReader::readAllByteArray()
+    self.assertAnswer(one.readAllByteArray(), QByteArray(b'ello Wor'))
+    self.assertAnswer(one.currentOffset(), 9)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.hasNext(), False)
+    self.assertAnswer(one.type(), QCborStreamReader.Type.Invalid)
+    self.assertAnswer(one.isByteArray(), False)
+    self.assertAnswer(one.isInvalid(), True)
+    self.assertAnswer(one.length(), 18446744073709551615)
+
+  def test_read_byte_array(self) -> None:
+    """What 'readByteArray' answers."""
+    one = self.one
+    #  StringResult<QByteArray> QCborStreamReader::readByteArray()
+    one.readByteArray()
+    self.assertAnswer(one.currentOffset(), 9)
+    self.assertAnswer(one.currentStringChunkSize(), 0)

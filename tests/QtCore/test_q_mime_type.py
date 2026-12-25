@@ -124,6 +124,24 @@ class TestQMimeType(CharonTest):
     self.assertAnswer(one.filterString(), '')
     self.assertAnswer(other.filterString(), '')
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QMimeType &lhs, const QMimeType &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QMimeType(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QMimeType &lhs, const QMimeType &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QMimeType(), False)
+
   def test_made(self) -> None:
     """What a new QMimeType answers."""
     one, other = self.one, self.other

@@ -7,7 +7,7 @@ TestQBuffer asks each function of QBuffer what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QBuffer
+from cutienator.Qt3DCore import QBuffer, QNode
 from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication
 
@@ -86,6 +86,15 @@ class TestQBuffer(CharonTest):
     one.setAccessType(QBuffer.AccessType.Write)
     other.setAccessType(QBuffer.AccessType.ReadWrite)
     self.assertAnswer(other.accessType(), QBuffer.AccessType.ReadWrite)
+
+  def test_made(self) -> None:
+    """What a new QBuffer answers."""
+    #  Qt3DCore::QBuffer::QBuffer(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QBuffer(parent)
+    parent2 = QNode()
+    made = QBuffer(parent2)
+    made = QBuffer()
 
   def test_data_changed(self) -> None:
     """What 'dataChanged' answers."""

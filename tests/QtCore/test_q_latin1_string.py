@@ -834,6 +834,19 @@ class TestQLatin1String(CharonTest):
     """What a new QLatin1String answers."""
     #  QLatin1String::QLatin1String()
     self.assertAnswer(QLatin1String(), QLatin1String(''))
+    #  QLatin1String::QLatin1String(const char *s)
+    self.assertAnswer(
+        QLatin1String('Hello World'), QLatin1String('Hello World'))
+    self.assertAnswer(QLatin1String('abcdefgh'), QLatin1String('abcdefgh'))
+    #  QLatin1String::QLatin1String(const char *s, qsizetype sz)
+    self.assertAnswer(QLatin1String('Hello World', 2), QLatin1String('He'))
+    self.assertAnswer(QLatin1String('abcdefgh', 3), QLatin1String('abc'))
+    #  QLatin1String::QLatin1String(const QByteArray &s)
+    self.assertAnswer(
+        QLatin1String(QByteArray(b'Hello World')),
+        QLatin1String('Hello World'))
+    self.assertAnswer(
+        QLatin1String(QByteArray(b'abcdefgh')), QLatin1String('abcdefgh'))
     #  QLatin1String::QLatin1String(QByteArrayView s)
     self.assertAnswer(
         QLatin1String(QByteArrayView(b'Hello World')),

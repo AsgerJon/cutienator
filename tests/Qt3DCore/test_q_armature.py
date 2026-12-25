@@ -7,7 +7,7 @@ TestQArmature asks each function of QArmature what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QArmature
+from cutienator.Qt3DCore import QArmature, QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -45,3 +45,12 @@ class TestQArmature(CharonTest):
     #  QAbstractSkeleton *Qt3DCore::QArmature::skeleton() const
     self.assertIsNone(one.skeleton())
     self.assertIsNone(other.skeleton())
+
+  def test_made(self) -> None:
+    """What a new QArmature answers."""
+    #  Qt3DCore::QArmature::QArmature(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QArmature(parent)
+    parent2 = QNode()
+    made = QArmature(parent2)
+    made = QArmature()

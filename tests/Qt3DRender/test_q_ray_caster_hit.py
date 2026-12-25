@@ -7,6 +7,7 @@ TestQRayCasterHit asks each function of QRayCasterHit what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNodeId
 from cutienator.Qt3DRender import QRayCasterHit
 from cutienator.QtGui import QGuiApplication, QVector3D
 
@@ -29,6 +30,15 @@ class TestQRayCasterHit(CharonTest):
     #  HitType Qt3DRender::QRayCasterHit::type() const
     self.assertAnswer(one.type(), QRayCasterHit.HitType.EntityHit)
     self.assertAnswer(other.type(), QRayCasterHit.HitType.EntityHit)
+
+  def test_entity_id(self) -> None:
+    """What 'entityId' answers."""
+    one, other = self.one, self.other
+    #  Qt3DCore::QNodeId Qt3DRender::QRayCasterHit::entityId() const
+    given = one.entityId()
+    self.assertIs(type(given), QNodeId)
+    given = other.entityId()
+    self.assertIs(type(given), QNodeId)
 
   def test_entity(self) -> None:
     """What 'entity' answers."""
@@ -90,6 +100,9 @@ class TestQRayCasterHit(CharonTest):
     """What a new QRayCasterHit answers."""
     #  Qt3DRender::QRayCasterHit::QRayCasterHit()
     made = QRayCasterHit()
+    #  Qt3DRender::QRayCasterHit::QRayCasterHit(const QRayCasterHit &other)
+    made = QRayCasterHit(QRayCasterHit())
+    made = QRayCasterHit(QRayCasterHit())
 
   def test_to_string(self) -> None:
     """What 'toString' answers."""

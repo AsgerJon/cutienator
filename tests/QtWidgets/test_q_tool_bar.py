@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QRect, QSize, Qt
 from cutienator.QtGui import QAction
-from cutienator.QtWidgets import QApplication, QToolBar, QWidget
+from cutienator.QtWidgets import QApplication, QSizePolicy, QToolBar, QWidget
 from cutienator.QtWidgets import QWidgetAction
 
 from tests.charon_test import CharonTest
@@ -162,6 +162,12 @@ class TestQToolBar(CharonTest):
     one.setOrientation(Qt.Orientation.Horizontal)
     other.setOrientation(Qt.Orientation.Vertical)
     self.assertAnswer(other.orientation(), Qt.Orientation.Vertical)
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(1)))
 
   def test_set_floatable(self) -> None:
     """What 'setFloatable' answers."""
@@ -281,7 +287,11 @@ class TestQToolBar(CharonTest):
     one, other = self.one, self.other
     #  QAction *QToolBar::addSeparator()
     self.assertIs(type(one.addSeparator()), QAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 5)
     self.assertIs(type(other.addSeparator()), QAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 5)
 
   def test_insert_separator(self) -> None:
     """What 'insertSeparator' answers."""
@@ -289,8 +299,12 @@ class TestQToolBar(CharonTest):
     #  QAction *QToolBar::insertSeparator(QAction *before)
     before = QAction('Hello World')
     self.assertIs(type(one.insertSeparator(before)), QAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 5)
     before2 = QAction('abcdefgh')
     self.assertIs(type(other.insertSeparator(before2)), QAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 5)
 
   def test_add_widget(self) -> None:
     """What 'addWidget' answers."""
@@ -298,8 +312,12 @@ class TestQToolBar(CharonTest):
     #  QAction *QToolBar::addWidget(QWidget *widget)
     widget = QWidget()
     self.assertIs(type(one.addWidget(widget)), QWidgetAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 5)
     widget2 = QWidget()
     self.assertIs(type(other.addWidget(widget2)), QWidgetAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 5)
 
   def test_insert_widget(self) -> None:
     """What 'insertWidget' answers."""
@@ -308,9 +326,13 @@ class TestQToolBar(CharonTest):
     before = QAction('Hello World')
     widget = QWidget()
     self.assertIs(type(one.insertWidget(before, widget)), QWidgetAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 5)
     before2 = QAction('abcdefgh')
     widget2 = QWidget()
     self.assertIs(type(other.insertWidget(before2, widget2)), QWidgetAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 5)
 
   def test_action_triggered(self) -> None:
     """What 'actionTriggered' answers."""

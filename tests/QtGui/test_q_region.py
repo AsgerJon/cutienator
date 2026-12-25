@@ -8,7 +8,7 @@ TestQRegion asks each function of QRegion what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QPoint, QRect
-from cutienator.QtGui import QGuiApplication, QRegion
+from cutienator.QtGui import QBitmap, QGuiApplication, QRegion
 
 from tests.charon_test import CharonTest
 
@@ -247,6 +247,8 @@ class TestQRegion(CharonTest):
         QRegion(QRect(-5, 10, 25, 15)))
     self.assertAnswer(
         QRegion(QRegion(QRect(2, 3, 40, 30))), QRegion(QRect(2, 3, 40, 30)))
+    #  QRegion::QRegion(const QBitmap &bitmap)
+    self.assertAnswer(QRegion(QBitmap()), QRegion())
 
   def test_swap(self) -> None:
     """What 'swap' answers."""
@@ -274,3 +276,14 @@ class TestQRegion(CharonTest):
     self.assertAnswer(one, QRegion(QRect(7, 2, 40, 30)))
     other.translate(QPoint(-7, 5))
     self.assertAnswer(other, QRegion(QRect(-9, 20, 25, 15)))
+
+  def test_rects(self) -> None:
+    """What 'rects' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  QSpan<const QRect> QRegion::rects() const, one rectangle at a time
+    one.rects()
+    self.assertAnswer(one, QRegion(QRect(2, 3, 40, 30)))
+    other.rects()
+    self.assertAnswer(other, QRegion(QRect(-5, 10, 25, 15)))
+    empty.rects()
+    self.assertAnswer(empty, QRegion())

@@ -21,48 +21,6 @@ class Testqfloat16(CharonTest):
     self.other = qfloat16(0.25)
     self.empty = qfloat16()
 
-  def test_limit_epsilon(self) -> None:
-    """What '_limit_epsilon' answers."""
-    #  qfloat16 qfloat16::_limit_epsilon()
-    self.assertAnswer(qfloat16._limit_epsilon(), qfloat16(0.0009765625))
-
-  def test_limit_min(self) -> None:
-    """What '_limit_min' answers."""
-    #  qfloat16 qfloat16::_limit_min()
-    self.assertAnswer(qfloat16._limit_min(), qfloat16(6.103515625e-05))
-
-  def test_limit_denorm_min(self) -> None:
-    """What '_limit_denorm_min' answers."""
-    #  qfloat16 qfloat16::_limit_denorm_min()
-    self.assertAnswer(
-        qfloat16._limit_denorm_min(), qfloat16(5.960464477539063e-08))
-
-  def test_limit_max(self) -> None:
-    """What '_limit_max' answers."""
-    #  qfloat16 qfloat16::_limit_max()
-    self.assertAnswer(qfloat16._limit_max(), qfloat16(65504.0))
-
-  def test_limit_lowest(self) -> None:
-    """What '_limit_lowest' answers."""
-    #  qfloat16 qfloat16::_limit_lowest()
-    self.assertAnswer(qfloat16._limit_lowest(), qfloat16(-65504.0))
-
-  def test_limit_infinity(self) -> None:
-    """What '_limit_infinity' answers."""
-    #  qfloat16 qfloat16::_limit_infinity()
-    self.assertAnswer(qfloat16._limit_infinity(), qfloat16(float('inf')))
-
-  def test_limit_quiet_na_n(self) -> None:
-    """What '_limit_quiet_NaN' answers."""
-    #  qfloat16 qfloat16::_limit_quiet_NaN()
-    self.assertAnswer(qfloat16._limit_quiet_NaN(), qfloat16(float('nan')))
-
-  def test_limit_signaling_na_n(self) -> None:
-    """What '_limit_signaling_NaN' answers."""
-    #  qfloat16 qfloat16::_limit_signaling_NaN()
-    self.assertAnswer(
-        qfloat16._limit_signaling_NaN(), qfloat16(float('nan')))
-
   def test_is_inf(self) -> None:
     """What 'isInf' answers."""
     one, other, empty = self.one, self.other, self.empty

@@ -8,6 +8,7 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QBlendEquationArguments
 from cutienator.QtGui import QGuiApplication
 
@@ -184,6 +185,16 @@ class TestQBlendEquationArguments(CharonTest):
     self.assertAnswer(one.bufferIndex(), 2)
     other.setBufferIndex(3)
     self.assertAnswer(other.bufferIndex(), 3)
+
+  def test_made(self) -> None:
+    """What a new QBlendEquationArguments answers."""
+    #  Qt3DRender::QBlendEquationArguments::QBlendEquationArguments(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QBlendEquationArguments(parent)
+    parent2 = QNode()
+    made = QBlendEquationArguments(parent2)
+    made = QBlendEquationArguments()
 
   def test_source_rgb_changed(self) -> None:
     """What 'sourceRgbChanged' answers."""

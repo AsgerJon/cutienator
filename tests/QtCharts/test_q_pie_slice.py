@@ -108,15 +108,6 @@ class TestQPieSlice(CharonTest):
     self.assertAnswer(
         other.labelBrush(), QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle(0)))
 
-  def test_label_font(self) -> None:
-    """What 'labelFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QPieSlice::labelFont() const
-    given = one.labelFont()
-    self.assertIs(type(given), QFont)
-    given = other.labelFont()
-    self.assertIs(type(given), QFont)
-
   def test_label_arm_length_factor(self) -> None:
     """What 'labelArmLengthFactor' answers."""
     one, other = self.one, self.other
@@ -324,7 +315,9 @@ class TestQPieSlice(CharonTest):
     one, other = self.one, self.other
     #  void QPieSlice::setLabelFont(const QFont &font)
     one.setLabelFont(QFont('Hello World', 12))
+    self.assertAnswer(one.labelFont(), QFont('Hello World', 12, 400, False))
     other.setLabelFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.labelFont(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_label_arm_length_factor(self) -> None:
     """What 'setLabelArmLengthFactor' answers."""

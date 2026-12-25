@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QFrameGraphNode
 from cutienator.QtGui import QGuiApplication
 
@@ -50,3 +51,12 @@ class TestQFrameGraphNode(CharonTest):
     #      const
     self.assertIsNone(one.parentFrameGraphNode())
     self.assertIsNone(other.parentFrameGraphNode())
+
+  def test_made(self) -> None:
+    """What a new QFrameGraphNode answers."""
+    #  Qt3DRender::QFrameGraphNode::QFrameGraphNode(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QFrameGraphNode(parent)
+    parent2 = QNode()
+    made = QFrameGraphNode(parent2)
+    made = QFrameGraphNode()

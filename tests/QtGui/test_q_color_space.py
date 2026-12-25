@@ -7,7 +7,7 @@ TestQColorSpace asks each function of QColorSpace what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QPointF
+from cutienator.QtCore import QByteArray, QList, QPointF
 from cutienator.QtGui import QColorSpace, QColorTransform, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -194,6 +194,126 @@ class TestQColorSpace(CharonTest):
             b'\x00\x00\x00mluc\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00'
             b'\x0cenUS\x00\x00\x00\x16\x00\x00\x00\x1c\x00L\x00i\x00n\x00e'
             b'\x00a\x00r\x00 \x00s\x00R\x00G\x00B\x00\x00'))
+    #  QColorSpace QColorSpace::withTransferFunction(const QList<uint16_t>
+    #      &transferFunctionTable) const
+    given = one.withTransferFunction(
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertIs(type(given), QColorSpace)
+    self.assertAnswer(given.primaries(), QColorSpace.Primaries.SRgb)
+    self.assertAnswer(
+        given.transferFunction(), QColorSpace.TransferFunction.SRgb)
+    self.assertAnswer(given.gamma(), 2.309999942779541)
+    self.assertAnswer(given.description(), 'sRGB')
+    self.assertAnswer(
+        given.whitePoint(), QPointF(0.3127100169658661, 0.32902002334594727))
+    self.assertAnswer(given.colorModel(), QColorSpace.ColorModel.Rgb)
+    self.assertAnswer(given.isValid(), True)
+    self.assertAnswer(given.isValidTarget(), True)
+    self.assertAnswer(
+        given.iccProfile(),
+        QByteArray(
+            b'\x00\x00\x01\xe0\x00\x00\x00\x00\x04@\x00\x00mntrRGB XYZ '
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00acsp\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xf6\xd6'
+            b'\x00\x01\x00\x00\x00\x00\xd3-Qt\x06\x0c\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\nrXYZ\x00'
+            b'\x00\x00\xfc\x00\x00\x00\x14gXYZ\x00\x00\x01\x10\x00\x00\x00'
+            b'\x14bXYZ\x00\x00\x01$\x00\x00\x00\x14wtpt\x00\x00\x018\x00'
+            b'\x00\x00\x14cprt\x00\x00\x01L\x00\x00\x00"chad\x00\x00\x01p'
+            b'\x00\x00\x00,rTRC\x00\x00\x01\x9c\x00\x00\x00 gTRC\x00\x00'
+            b'\x01\x9c\x00\x00\x00 bTRC\x00\x00\x01\x9c\x00\x00\x00 desc'
+            b'\x00\x00\x01\xbc\x00\x00\x00$XYZ \x00\x00\x00\x00\x00\x00o'
+            b'\x9f\x00\x008\xf4\x00\x00\x03\x91XYZ \x00\x00\x00\x00\x00'
+            b'\x00b\x96\x00\x00\xb7\x87\x00\x00\x18\xdcXYZ \x00\x00\x00'
+            b'\x00\x00\x00$\xa1\x00\x00\x0f\x85\x00\x00\xb6\xd3XYZ \x00'
+            b'\x00\x00\x00\x00\x00\xf3O\x00\x01\x00\x00\x00\x01\x16\xc2mlu'
+            b'c\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x0cenUS\x00'
+            b'\x00\x00\x06\x00\x00\x00\x1c\x00N\x00/\x00A\x00\x00sf32\x00'
+            b'\x00\x00\x00\x00\x01\x0c@\x00\x00\x05\xdd\xff\xff\xf3*\x00'
+            b'\x00\x07\x92\x00\x00\xfd\x8f\xff\xff\xfb\xa2\xff\xff\xfd\xa3'
+            b'\x00\x00\x03\xda\x00\x00\xc0\x87para\x00\x00\x00\x00\x00\x03'
+            b'\x00\x00\x00\x02ff\x00\x00\xf2\xa7\x00\x00\rY\x00\x00\x13'
+            b'\xd0\x00\x00\n[mluc\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00'
+            b'\x00\x0cenUS\x00\x00\x00\x08\x00\x00\x00\x1c\x00s\x00R\x00G'
+            b'\x00B'))
+    given = other.withTransferFunction(
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertIs(type(given), QColorSpace)
+    self.assertAnswer(given.primaries(), QColorSpace.Primaries.DciP3D65)
+    self.assertAnswer(
+        given.transferFunction(), QColorSpace.TransferFunction.SRgb)
+    self.assertAnswer(given.gamma(), 2.309999942779541)
+    self.assertAnswer(given.description(), 'Display P3')
+    self.assertAnswer(
+        given.whitePoint(), QPointF(0.3127100169658661, 0.32902002334594727))
+    self.assertAnswer(given.colorModel(), QColorSpace.ColorModel.Rgb)
+    self.assertAnswer(given.isValid(), True)
+    self.assertAnswer(given.isValidTarget(), True)
+    self.assertAnswer(
+        given.iccProfile(),
+        QByteArray(
+            b'\x00\x00\x01\xec\x00\x00\x00\x00\x04@\x00\x00mntrRGB XYZ '
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00acsp\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xf6\xd6'
+            b'\x00\x01\x00\x00\x00\x00\xd3-Qt\x06\x0c\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\nrXYZ\x00'
+            b'\x00\x00\xfc\x00\x00\x00\x14gXYZ\x00\x00\x01\x10\x00\x00\x00'
+            b'\x14bXYZ\x00\x00\x01$\x00\x00\x00\x14wtpt\x00\x00\x018\x00'
+            b'\x00\x00\x14cprt\x00\x00\x01L\x00\x00\x00"chad\x00\x00\x01p'
+            b'\x00\x00\x00,rTRC\x00\x00\x01\x9c\x00\x00\x00 gTRC\x00\x00'
+            b'\x01\x9c\x00\x00\x00 bTRC\x00\x00\x01\x9c\x00\x00\x00 desc'
+            b'\x00\x00\x01\xbc\x00\x00\x000XYZ \x00\x00\x00\x00\x00\x00'
+            b'\x83\xdd\x00\x00=\xbe\xff\xff\xff\xbbXYZ \x00\x00\x00\x00'
+            b'\x00\x00J\xbf\x00\x00\xb17\x00\x00\n\xb9XYZ \x00\x00\x00\x00'
+            b'\x00\x00(;\x00\x00\x11\x0b\x00\x00\xc8\xcbXYZ \x00\x00\x00'
+            b'\x00\x00\x00\xf3O\x00\x01\x00\x00\x00\x01\x16\xc2mluc\x00'
+            b'\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x0cenUS\x00\x00\x00'
+            b'\x06\x00\x00\x00\x1c\x00N\x00/\x00A\x00\x00sf32\x00\x00\x00'
+            b'\x00\x00\x01\x0c@\x00\x00\x05\xdd\xff\xff\xf3*\x00\x00\x07'
+            b'\x92\x00\x00\xfd\x8f\xff\xff\xfb\xa2\xff\xff\xfd\xa3\x00\x00'
+            b'\x03\xda\x00\x00\xc0\x87para\x00\x00\x00\x00\x00\x03\x00\x00'
+            b'\x00\x02ff\x00\x00\xf2\xa7\x00\x00\rY\x00\x00\x13\xd0\x00'
+            b'\x00\n[mluc\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x0ce'
+            b'nUS\x00\x00\x00\x14\x00\x00\x00\x1c\x00D\x00i\x00s\x00p\x00l'
+            b'\x00a\x00y\x00 \x00P\x003'))
+
+  def test_with_transfer_functions(self) -> None:
+    """What 'withTransferFunctions' answers."""
+    one, other = self.one, self.other
+    #  QColorSpace QColorSpace::withTransferFunctions(const QList<uint16_t>
+    #      &redTransferFunctionTable, const QList<uint16_t>
+    #      &greenTransferFunctionTable, const QList<uint16_t>
+    #      &blueTransferFunctionTable) const
+    given = one.withTransferFunctions(
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]),
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]),
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertIs(type(given), QColorSpace)
+    self.assertAnswer(given.primaries(), QColorSpace.Primaries.SRgb)
+    self.assertAnswer(
+        given.transferFunction(), QColorSpace.TransferFunction.SRgb)
+    self.assertAnswer(given.description(), 'sRGB')
+    self.assertAnswer(
+        given.whitePoint(), QPointF(0.3127100169658661, 0.32902002334594727))
+    self.assertAnswer(given.colorModel(), QColorSpace.ColorModel.Rgb)
+    given = other.withTransferFunctions(
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]),
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]),
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertIs(type(given), QColorSpace)
+    self.assertAnswer(given.primaries(), QColorSpace.Primaries.DciP3D65)
+    self.assertAnswer(
+        given.transferFunction(), QColorSpace.TransferFunction.SRgb)
+    self.assertAnswer(given.description(), 'Display P3')
+    self.assertAnswer(
+        given.whitePoint(), QPointF(0.3127100169658661, 0.32902002334594727))
+    self.assertAnswer(given.colorModel(), QColorSpace.ColorModel.Rgb)
 
   def test_white_point(self) -> None:
     """What 'whitePoint' answers."""
@@ -459,6 +579,35 @@ class TestQColorSpace(CharonTest):
             b'\x0cenUS\x00\x00\x00\x00\x00\x00\x00\x1c'))
     one.setTransferFunction(QColorSpace.TransferFunction.Linear)
     self.assertAnswer(one.gamma(), 1.0)
+    #  void QColorSpace::setTransferFunction(const QList<uint16_t>
+    #      &transferFunctionTable)
+    one.setTransferFunction(QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.setTransferFunction(QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(other.gamma(), 0.0)
+
+  def test_set_transfer_functions(self) -> None:
+    """What 'setTransferFunctions' answers."""
+    one, other = self.one, self.other
+    #  void QColorSpace::setTransferFunctions(const QList<uint16_t>
+    #      &redTransferFunctionTable, const QList<uint16_t>
+    #      &greenTransferFunctionTable, const QList<uint16_t>
+    #      &blueTransferFunctionTable)
+    one.setTransferFunctions(
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]),
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]),
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(one.gamma(), 0.0)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.isValidTarget(), False)
+    self.assertAnswer(one.iccProfile(), QByteArray(b''))
+    other.setTransferFunctions(
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]),
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]),
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(other.gamma(), 0.0)
+    self.assertAnswer(other.isValid(), False)
+    self.assertAnswer(other.isValidTarget(), False)
+    self.assertAnswer(other.iccProfile(), QByteArray(b''))
 
   def test_set_primaries(self) -> None:
     """What 'setPrimaries' answers."""
@@ -759,6 +908,33 @@ class TestQColorSpace(CharonTest):
             b'\x0e\xb4curv\x00\x00\x00\x00\x00\x00\x00\x00mluc\x00\x00\x00'
             b'\x00\x00\x00\x00\x01\x00\x00\x00\x0cenUS\x00\x00\x00\x00\x00'
             b'\x00\x00\x1c'))
+    #  QColorSpace::QColorSpace(QPointF whitePoint, const QList<uint16_t>
+    #      &transferFunctionTable)
+    made = QColorSpace(
+        QPointF(1.5, -2.0), QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(made.primaries(), QColorSpace.Primaries.Custom)
+    self.assertAnswer(
+        made.transferFunction(), QColorSpace.TransferFunction.Custom)
+    self.assertAnswer(made.gamma(), 0.0)
+    self.assertAnswer(made.description(), '')
+    self.assertAnswer(made.whitePoint(), QPointF(1.5, -2.0))
+    self.assertAnswer(made.colorModel(), QColorSpace.ColorModel.Gray)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isValidTarget(), False)
+    self.assertAnswer(made.iccProfile(), QByteArray(b''))
+    made = QColorSpace(
+        QPointF(-0.75, 3.25), QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(made.primaries(), QColorSpace.Primaries.Custom)
+    self.assertAnswer(
+        made.transferFunction(), QColorSpace.TransferFunction.Custom)
+    self.assertAnswer(made.gamma(), 0.0)
+    self.assertAnswer(made.description(), '')
+    self.assertAnswer(
+        made.whitePoint(), QPointF(-0.7499999403953552, 3.249999761581421))
+    self.assertAnswer(made.colorModel(), QColorSpace.ColorModel.Gray)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isValidTarget(), False)
+    self.assertAnswer(made.iccProfile(), QByteArray(b''))
     #  QColorSpace::QColorSpace(Primaries primaries, TransferFunction
     #      transferFunction, float gamma)
     made = QColorSpace(
@@ -938,6 +1114,29 @@ class TestQColorSpace(CharonTest):
             b'\x00\x00\x03\xda\x00\x00\xc0\x87para\x00\x00\x00\x00\x00\x00'
             b'\x00\x00\x00\x00@\x00mluc\x00\x00\x00\x00\x00\x00\x00\x01'
             b'\x00\x00\x00\x0cenUS\x00\x00\x00\x00\x00\x00\x00\x1c'))
+    #  QColorSpace::QColorSpace(Primaries primaries, const QList<uint16_t>
+    #      &transferFunctionTable)
+    made = QColorSpace(
+        QColorSpace.Primaries.SRgb,
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(
+        made.transferFunction(), QColorSpace.TransferFunction.Custom)
+    self.assertAnswer(made.gamma(), 0.0)
+    self.assertAnswer(made.description(), '')
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isValidTarget(), False)
+    self.assertAnswer(made.iccProfile(), QByteArray(b''))
+    made = QColorSpace(
+        QColorSpace.Primaries.Bt2020,
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(made.primaries(), QColorSpace.Primaries.Bt2020)
+    self.assertAnswer(
+        made.transferFunction(), QColorSpace.TransferFunction.Custom)
+    self.assertAnswer(made.gamma(), 0.0)
+    self.assertAnswer(made.description(), '')
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isValidTarget(), False)
+    self.assertAnswer(made.iccProfile(), QByteArray(b''))
     #  QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
     #      &redPoint, const QPointF &greenPoint, const QPointF &bluePoint,
     #      TransferFunction transferFunction, float gamma)
@@ -988,6 +1187,81 @@ class TestQColorSpace(CharonTest):
     self.assertAnswer(made.description(), '')
     self.assertAnswer(made.whitePoint(), QPointF(0.0, 0.0))
     self.assertAnswer(made.colorModel(), QColorSpace.ColorModel.Undefined)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isValidTarget(), False)
+    self.assertAnswer(made.iccProfile(), QByteArray(b''))
+    #  QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
+    #      &redPoint, const QPointF &greenPoint, const QPointF &bluePoint,
+    #      const QList<uint16_t> &transferFunctionTable)
+    made = QColorSpace(
+        QPointF(1.5, -2.0),
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        QPointF(1.5, -2.0),
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(made.primaries(), QColorSpace.Primaries.Custom)
+    self.assertAnswer(
+        made.transferFunction(), QColorSpace.TransferFunction.Custom)
+    self.assertAnswer(made.gamma(), 0.0)
+    self.assertAnswer(made.description(), '')
+    self.assertAnswer(
+        made.whitePoint(), QPointF(0.34567004442214966, 0.35850003361701965))
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isValidTarget(), False)
+    self.assertAnswer(made.iccProfile(), QByteArray(b''))
+    made = QColorSpace(
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        QPointF(1.5, -2.0),
+        QPointF(-0.75, 3.25),
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(made.primaries(), QColorSpace.Primaries.Custom)
+    self.assertAnswer(
+        made.transferFunction(), QColorSpace.TransferFunction.Custom)
+    self.assertAnswer(made.gamma(), 0.0)
+    self.assertAnswer(made.description(), '')
+    self.assertAnswer(
+        made.whitePoint(), QPointF(0.34567004442214966, 0.35850003361701965))
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isValidTarget(), False)
+    self.assertAnswer(made.iccProfile(), QByteArray(b''))
+    #  QColorSpace::QColorSpace(const QPointF &whitePoint, const QPointF
+    #      &redPoint, const QPointF &greenPoint, const QPointF &bluePoint,
+    #      const QList<uint16_t> &redTransferFunctionTable, const
+    #      QList<uint16_t> &greenTransferFunctionTable, const QList<uint16_t>
+    #      &blueTransferFunctionTable)
+    made = QColorSpace(
+        QPointF(1.5, -2.0),
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        QPointF(1.5, -2.0),
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]),
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]),
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(made.primaries(), QColorSpace.Primaries.Custom)
+    self.assertAnswer(
+        made.transferFunction(), QColorSpace.TransferFunction.Custom)
+    self.assertAnswer(made.gamma(), 0.0)
+    self.assertAnswer(made.description(), '')
+    self.assertAnswer(made.whitePoint(), QPointF(1.5, -2.0))
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.isValidTarget(), False)
+    self.assertAnswer(made.iccProfile(), QByteArray(b''))
+    made = QColorSpace(
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        QPointF(1.5, -2.0),
+        QPointF(-0.75, 3.25),
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]),
+        QList['quint16']([2, 3, 5, 7, 2, 3, 5, 7]),
+        QList['quint16']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(made.primaries(), QColorSpace.Primaries.Custom)
+    self.assertAnswer(
+        made.transferFunction(), QColorSpace.TransferFunction.Custom)
+    self.assertAnswer(made.gamma(), 0.0)
+    self.assertAnswer(made.description(), '')
+    self.assertAnswer(
+        made.whitePoint(), QPointF(-0.7499999403953552, 3.249999761581421))
     self.assertAnswer(made.isValid(), False)
     self.assertAnswer(made.isValidTarget(), False)
     self.assertAnswer(made.iccProfile(), QByteArray(b''))

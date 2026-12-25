@@ -19,12 +19,31 @@ class TestQAccessibleTextCursorEvent(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QAccessibleTextCursorEvent(QObject(), 2)
+    self.other = QAccessibleTextCursorEvent(QObject(), 3)
+
+  def test_cursor_position(self) -> None:
+    """What 'cursorPosition' answers."""
+    one, other = self.one, self.other
+    #  int QAccessibleTextCursorEvent::cursorPosition() const
+    self.assertAnswer(one.cursorPosition(), 2)
+    self.assertAnswer(other.cursorPosition(), 3)
+
+  def test_set_cursor_position(self) -> None:
+    """What 'setCursorPosition' answers."""
+    one, other = self.one, self.other
+    #  void QAccessibleTextCursorEvent::setCursorPosition(int position)
+    one.setCursorPosition(2)
+    other.setCursorPosition(3)
 
   def test_made(self) -> None:
     """What a new QAccessibleTextCursorEvent answers."""
     #  QAccessibleTextCursorEvent::QAccessibleTextCursorEvent(QObject *obj,
     #      int cursorPos)
     obj3 = QObject()
-    QAccessibleTextCursorEvent(obj3, 2)
+    made = QAccessibleTextCursorEvent(obj3, 2)
     obj4 = QObject()
-    QAccessibleTextCursorEvent(obj4, 3)
+    made = QAccessibleTextCursorEvent(obj4, 3)
+    self.assertAnswer(made.cursorPosition(), 3)

@@ -98,6 +98,44 @@ class TestQValue3DAxis(CharonTest):
     other.setSubSegmentCount(3)
     self.assertAnswer(other.subSegmentCount(), 3)
 
+  def test_set_label_format(self) -> None:
+    """What 'setLabelFormat' answers."""
+    one, other = self.one, self.other
+    #  void QValue3DAxis::setLabelFormat(const QString &format)
+    one.setLabelFormat('Hello World')
+    self.assertAnswer(one.labelFormat(), 'Hello World')
+    self.assertAnswer(
+        one.labels(),
+        QStringList(
+            [
+                'Hello World',
+                'Hello World',
+                'Hello World',
+                'Hello World',
+                'Hello World',
+                'Hello World']))
+    other.setLabelFormat('abcdefgh')
+    self.assertAnswer(other.labelFormat(), 'abcdefgh')
+    self.assertAnswer(
+        other.labels(),
+        QStringList(
+            [
+                'abcdefgh',
+                'abcdefgh',
+                'abcdefgh',
+                'abcdefgh',
+                'abcdefgh',
+                'abcdefgh']))
+
+  def test_set_formatter(self) -> None:
+    """What 'setFormatter' answers."""
+    one, other = self.one, self.other
+    #  void QValue3DAxis::setFormatter(QValue3DAxisFormatter *formatter)
+    formatter = QValue3DAxisFormatter()
+    one.setFormatter(formatter)
+    formatter2 = QValue3DAxisFormatter()
+    other.setFormatter(formatter2)
+
   def test_set_reversed(self) -> None:
     """What 'setReversed' answers."""
     one, other = self.one, self.other
@@ -136,6 +174,15 @@ class TestQValue3DAxis(CharonTest):
     self.assertEmits(
         one.labelFormatChanged, ('Hello World',), ('Hello World',))
     self.assertEmits(other.labelFormatChanged, ('abcdefgh',), ('abcdefgh',))
+
+  def test_formatter_changed(self) -> None:
+    """What 'formatterChanged' answers."""
+    one, other = self.one, self.other
+    #  void QValue3DAxis::formatterChanged(QValue3DAxisFormatter *formatter)
+    formatter = QValue3DAxisFormatter()
+    self.assertEmits(one.formatterChanged, (formatter,), (formatter,))
+    formatter2 = QValue3DAxisFormatter()
+    self.assertEmits(other.formatterChanged, (formatter2,), (formatter2,))
 
   def test_reversed_changed(self) -> None:
     """What 'reversedChanged' answers."""

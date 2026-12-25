@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QTexture1DArray
 from cutienator.QtGui import QGuiApplication
 
@@ -42,3 +43,12 @@ class TestQTexture1DArray(CharonTest):
     #  const QMetaObject *Qt3DRender::QTexture1DArray::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QTexture1DArray answers."""
+    #  Qt3DRender::QTexture1DArray::QTexture1DArray(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QTexture1DArray(parent)
+    parent2 = QNode()
+    made = QTexture1DArray(parent2)
+    made = QTexture1DArray()

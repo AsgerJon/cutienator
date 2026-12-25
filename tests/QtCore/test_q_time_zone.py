@@ -22,6 +22,17 @@ class TestQTimeZone(CharonTest):
     self.other = QTimeZone.fromSecondsAheadOfUtc(3600)
     self.empty = QTimeZone()
 
+  def test_from_duration_ahead_of_utc(self) -> None:
+    """What 'fromDurationAheadOfUtc' answers."""
+    #  QTimeZone QTimeZone::fromDurationAheadOfUtc(std::chrono::seconds
+    #      offset)
+    self.assertAnswer(
+        QTimeZone.fromDurationAheadOfUtc(2),
+        QTimeZone.fromSecondsAheadOfUtc(2))
+    self.assertAnswer(
+        QTimeZone.fromDurationAheadOfUtc(3),
+        QTimeZone.fromSecondsAheadOfUtc(3))
+
   def test_from_seconds_ahead_of_utc(self) -> None:
     """What 'fromSecondsAheadOfUtc' answers."""
     #  QTimeZone QTimeZone::fromSecondsAheadOfUtc(int offset)
@@ -1025,6 +1036,36 @@ class TestQTimeZone(CharonTest):
     self.assertAnswer(one.hasTransitions(), False)
     self.assertAnswer(other.hasTransitions(), False)
     self.assertAnswer(empty.hasTransitions(), False)
+
+  def test_transitions(self) -> None:
+    """What 'transitions' answers."""
+    one, other = self.one, self.other
+    #  OffsetDataList QTimeZone::transitions(const QDateTime &fromDateTime,
+    #      const QDateTime &toDateTime) const
+    self.assertEqual(
+        len(
+            one.transitions(
+                QDateTime(
+                    QDate(2024, 2, 29),
+                    QTime(13, 45, 30, 250),
+                    QTimeZone(QTimeZone.Initialization.UTC)),
+                QDateTime(
+                    QDate(1999, 12, 31),
+                    QTime(6, 5, 4, 3),
+                    QTimeZone.fromSecondsAheadOfUtc(3600)))),
+        0)
+    self.assertEqual(
+        len(
+            other.transitions(
+                QDateTime(
+                    QDate(1999, 12, 31),
+                    QTime(6, 5, 4, 3),
+                    QTimeZone.fromSecondsAheadOfUtc(3600)),
+                QDateTime(
+                    QDate(2026, 7, 4),
+                    QTime(23, 59, 58, 7),
+                    QTimeZone(QTimeZone.Initialization.UTC)))),
+        0)
 
   def test_eq(self) -> None:
     """What 'operator==' answers."""

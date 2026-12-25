@@ -91,6 +91,40 @@ class TestQTextTableFormat(CharonTest):
     self.assertAnswer(other.columns(), 3)
     self.assertAnswer(other.propertyCount(), 7)
 
+  def test_set_column_width_constraints(self) -> None:
+    """What 'setColumnWidthConstraints' answers."""
+    one, other = self.one, self.other
+    #  void QTextTableFormat::setColumnWidthConstraints(const
+    #      QList<QTextLength> &constraints)
+    one.setColumnWidthConstraints(
+        QList[QTextLength](
+            [
+                QTextLength(QTextLength.Type.FixedLength, 2.5),
+                QTextLength(QTextLength.Type.PercentageLength, 40.0),
+                QTextLength(QTextLength.Type.FixedLength, 2.5)]))
+    self.assertAnswer(
+        one.columnWidthConstraints(),
+        QList[QTextLength](
+            [
+                QTextLength(QTextLength.Type(1), 2.5),
+                QTextLength(QTextLength.Type(2), 40.0),
+                QTextLength(QTextLength.Type(1), 2.5)]))
+    self.assertAnswer(one.propertyCount(), 7)
+    other.setColumnWidthConstraints(
+        QList[QTextLength](
+            [
+                QTextLength(QTextLength.Type.PercentageLength, 40.0),
+                QTextLength(QTextLength.Type.FixedLength, 2.5),
+                QTextLength(QTextLength.Type.PercentageLength, 40.0)]))
+    self.assertAnswer(
+        other.columnWidthConstraints(),
+        QList[QTextLength](
+            [
+                QTextLength(QTextLength.Type(2), 40.0),
+                QTextLength(QTextLength.Type(1), 2.5),
+                QTextLength(QTextLength.Type(2), 40.0)]))
+    self.assertAnswer(other.propertyCount(), 7)
+
   def test_set_cell_spacing(self) -> None:
     """What 'setCellSpacing' answers."""
     one, other = self.one, self.other

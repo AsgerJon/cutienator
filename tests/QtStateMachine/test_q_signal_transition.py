@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QEvent, QObject
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtStateMachine import QSignalTransition
+from cutienator.QtStateMachine import QSignalTransition, QState
 
 from tests.charon_test import CharonTest
 
@@ -74,6 +74,28 @@ class TestQSignalTransition(CharonTest):
     self.assertAnswer(one.signal(), QByteArray(b'Hello World'))
     other.setSignal(QByteArray(b'abcdefgh'))
     self.assertAnswer(other.signal(), QByteArray(b'abcdefgh'))
+
+  def test_made(self) -> None:
+    """What a new QSignalTransition answers."""
+    #  QSignalTransition::QSignalTransition(QState *sourceState)
+    sourceState = QState()
+    made = QSignalTransition(sourceState)
+    sourceState2 = QState()
+    made = QSignalTransition(sourceState2)
+    made = QSignalTransition()
+    #  QSignalTransition::QSignalTransition(const QObject *sender, const char
+    #      *signal, QState *sourceState)
+    sender5 = QObject()
+    sourceState3 = QState()
+    made = QSignalTransition(sender5, 'Hello World', sourceState3)
+    self.assertAnswer(made.signal(), QByteArray(b'Hello World'))
+    sender6 = QObject()
+    sourceState4 = QState()
+    made = QSignalTransition(sender6, 'abcdefgh', sourceState4)
+    self.assertAnswer(made.signal(), QByteArray(b'abcdefgh'))
+    sender7 = QObject()
+    made = QSignalTransition(sender7, 'Hello World')
+    self.assertAnswer(made.signal(), QByteArray(b'Hello World'))
 
   def test_event_test(self) -> None:
     """What 'eventTest' answers."""

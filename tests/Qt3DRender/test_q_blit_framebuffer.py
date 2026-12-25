@@ -8,7 +8,8 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DRender import QBlitFramebuffer
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DRender import QBlitFramebuffer, QRenderTarget
 from cutienator.QtCore import QRectF
 from cutienator.QtGui import QGuiApplication
 
@@ -84,6 +85,33 @@ class TestQBlitFramebuffer(CharonTest):
         other.interpolationMethod(),
         QBlitFramebuffer.InterpolationMethod.Linear)
 
+  def test_set_source(self) -> None:
+    """What 'setSource' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QBlitFramebuffer::setSource(QRenderTarget *source)
+    source = QRenderTarget()
+    one.setSource(source)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    source2 = QRenderTarget()
+    other.setSource(source2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_set_destination(self) -> None:
+    """What 'setDestination' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QBlitFramebuffer::setDestination(QRenderTarget
+    #      *destination)
+    destination = QRenderTarget()
+    one.setDestination(destination)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    destination2 = QRenderTarget()
+    other.setDestination(destination2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_set_source_rect(self) -> None:
     """What 'setSourceRect' answers."""
     one, other = self.one, self.other
@@ -112,6 +140,16 @@ class TestQBlitFramebuffer(CharonTest):
     #      InterpolationMethod interpolationMethod)
     one.setInterpolationMethod(QBlitFramebuffer.InterpolationMethod.Linear)
     other.setInterpolationMethod(QBlitFramebuffer.InterpolationMethod.Linear)
+
+  def test_made(self) -> None:
+    """What a new QBlitFramebuffer answers."""
+    #  Qt3DRender::QBlitFramebuffer::QBlitFramebuffer(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QBlitFramebuffer(parent)
+    parent2 = QNode()
+    made = QBlitFramebuffer(parent2)
+    made = QBlitFramebuffer()
 
   def test_source_changed(self) -> None:
     """What 'sourceChanged' answers."""

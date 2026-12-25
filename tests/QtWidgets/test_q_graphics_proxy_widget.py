@@ -197,6 +197,11 @@ class TestQGraphicsProxyWidget(CharonTest):
         QGraphicsItem.GraphicsItemFlags.ItemUsesExtendedStyleOption |
         QGraphicsItem.GraphicsItemFlags.ItemSendsGeometryChanges |
         QGraphicsItem.GraphicsItemFlags.ItemIsPanel)
+    parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    made = QGraphicsProxyWidget(
+        parent2, Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(
+        made.windowFlags(), Qt.WindowFlags.WindowFullscreenButtonHint)
     made = QGraphicsProxyWidget()
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
     made = QGraphicsProxyWidget(parent3)
@@ -428,5 +433,7 @@ class TestQGraphicsProxyWidget(CharonTest):
     #      QWidget *a0)
     a0 = QWidget()
     self.assertIs(type(one.newProxyWidget(a0)), QGraphicsProxyWidget)
+    self.assertEqual(len(one.childItems()), 1)
     a02 = QWidget()
     self.assertIs(type(other.newProxyWidget(a02)), QGraphicsProxyWidget)
+    self.assertEqual(len(other.childItems()), 1)

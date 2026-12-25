@@ -173,6 +173,32 @@ class TestQStackedLayout(CharonTest):
     parentLayout4 = QHBoxLayout()
     made = QStackedLayout(parentLayout4)
 
+  def test_add_widget(self) -> None:
+    """What 'addWidget' answers."""
+    one, other = self.one, self.other
+    #  int QStackedLayout::addWidget(QWidget *w)
+    w = QWidget()
+    self.assertAnswer(one.addWidget(w), 0)
+    self.assertAnswer(one.currentIndex(), 0)
+    self.assertAnswer(one.count(), 1)
+    w2 = QWidget()
+    self.assertAnswer(other.addWidget(w2), 0)
+    self.assertAnswer(other.currentIndex(), 0)
+    self.assertAnswer(other.count(), 1)
+
+  def test_insert_widget(self) -> None:
+    """What 'insertWidget' answers."""
+    one, other = self.one, self.other
+    #  int QStackedLayout::insertWidget(int index, QWidget *w)
+    w = QWidget()
+    self.assertAnswer(one.insertWidget(2, w), 0)
+    self.assertAnswer(one.currentIndex(), 0)
+    self.assertAnswer(one.count(), 1)
+    w2 = QWidget()
+    self.assertAnswer(other.insertWidget(3, w2), 0)
+    self.assertAnswer(other.currentIndex(), 0)
+    self.assertAnswer(other.count(), 1)
+
   def test_add_item(self) -> None:
     """What 'addItem' answers."""
     one, other = self.one, self.other

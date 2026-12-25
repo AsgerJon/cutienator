@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject, QStringList
+from cutienator.QtCore import QObject
 from cutienator.QtGraphs import QCustom3DLabel
 from cutienator.QtGui import QColor, QFont, QGuiApplication, QQuaternion
 from cutienator.QtGui import QVector3D
@@ -50,33 +50,6 @@ class TestQCustom3DLabel(CharonTest):
     #  QString QCustom3DLabel::text() const
     self.assertAnswer(one.text(), '')
     self.assertAnswer(other.text(), '')
-
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QCustom3DLabel::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'Arial')
-    self.assertAnswer(given.families(), QStringList(['Arial']))
-    self.assertAnswer(given.pointSize(), 20)
-    self.assertAnswer(given.pointSizeF(), 20.0)
-    self.assertAnswer(
-        given.key(), 'Arial,20,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(), 'Arial,20,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131074)
-    given = other.font()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'Arial')
-    self.assertAnswer(given.families(), QStringList(['Arial']))
-    self.assertAnswer(given.pointSize(), 20)
-    self.assertAnswer(given.pointSizeF(), 20.0)
-    self.assertAnswer(
-        given.key(), 'Arial,20,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(), 'Arial,20,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131074)
 
   def test_text_color(self) -> None:
     """What 'textColor' answers."""
@@ -127,7 +100,9 @@ class TestQCustom3DLabel(CharonTest):
     one, other = self.one, self.other
     #  void QCustom3DLabel::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_text_color(self) -> None:
     """What 'setTextColor' answers."""
@@ -191,6 +166,7 @@ class TestQCustom3DLabel(CharonTest):
         QQuaternion(0.5, 0.5, -0.5, 0.5),
         parent3)
     self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.font(), QFont('Hello World', 12, 400, False))
     self.assertAnswer(made.position(), QVector3D(1.5, -2.0, 0.5))
     self.assertAnswer(made.scaling(), QVector3D(0.25, 3.0, 1.0))
     self.assertAnswer(made.isRotationAbsolute(), True)
@@ -203,6 +179,7 @@ class TestQCustom3DLabel(CharonTest):
         QQuaternion(1.0, 0.25, 2.0, -0.75),
         parent4)
     self.assertAnswer(made.text(), 'abcdefgh')
+    self.assertAnswer(made.font(), QFont('abcdefgh', 9, 75, False))
     self.assertAnswer(made.position(), QVector3D(0.25, 3.0, 1.0))
     self.assertAnswer(made.scaling(), QVector3D(4.0, 0.5, -1.5))
     self.assertAnswer(made.isRotationAbsolute(), True)
@@ -213,6 +190,7 @@ class TestQCustom3DLabel(CharonTest):
         QVector3D(0.25, 3.0, 1.0),
         QQuaternion(0.5, 0.5, -0.5, 0.5))
     self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.font(), QFont('Hello World', 12, 400, False))
     self.assertAnswer(made.position(), QVector3D(1.5, -2.0, 0.5))
     self.assertAnswer(made.scaling(), QVector3D(0.25, 3.0, 1.0))
     self.assertAnswer(made.isRotationAbsolute(), True)
@@ -223,6 +201,19 @@ class TestQCustom3DLabel(CharonTest):
     #  void QCustom3DLabel::textChanged(const QString &text)
     self.assertEmits(one.textChanged, ('Hello World',), ('Hello World',))
     self.assertEmits(other.textChanged, ('abcdefgh',), ('abcdefgh',))
+
+  def test_font_changed(self) -> None:
+    """What 'fontChanged' answers."""
+    one, other = self.one, self.other
+    #  void QCustom3DLabel::fontChanged(const QFont &font)
+    self.assertEmits(
+        one.fontChanged,
+        (QFont('Hello World', 12),),
+        (QFont('Hello World', 12, 400, False),))
+    self.assertEmits(
+        other.fontChanged,
+        (QFont('abcdefgh', 9, 75),),
+        (QFont('abcdefgh', 9, 75, False),))
 
   def test_text_color_changed(self) -> None:
     """What 'textColorChanged' answers."""

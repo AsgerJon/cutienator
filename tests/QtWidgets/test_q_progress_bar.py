@@ -8,7 +8,8 @@ TestQProgressBar asks each function of QProgressBar what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QRect, QSize, Qt
-from cutienator.QtWidgets import QApplication, QProgressBar, QWidget
+from cutienator.QtWidgets import QApplication, QProgressBar, QSizePolicy
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -199,6 +200,12 @@ class TestQProgressBar(CharonTest):
     one.setOrientation(Qt.Orientation.Horizontal)
     other.setOrientation(Qt.Orientation.Vertical)
     self.assertAnswer(other.orientation(), Qt.Orientation.Vertical)
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(7),
+            QSizePolicy.ControlType(1)))
 
   def test_made(self) -> None:
     """What a new QProgressBar answers."""

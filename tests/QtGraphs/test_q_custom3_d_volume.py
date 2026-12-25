@@ -340,6 +340,18 @@ class TestQCustom3DVolume(CharonTest):
     made = QCustom3DVolume(parent2)
     made = QCustom3DVolume()
 
+  def test_create_texture_data(self) -> None:
+    """What 'createTextureData' answers."""
+    one, other = self.one, self.other
+    #  QList<uchar> *QCustom3DVolume::createTextureData(const QList<QImage *>
+    #      &images)
+    self.assertIsNotNone(
+        one.createTextureData(QList[QImage]([QImage(), QImage()])))
+    self.assertAnswer(one.textureDepth(), 2)
+    self.assertIsNotNone(
+        other.createTextureData(QList[QImage]([QImage(), QImage()])))
+    self.assertAnswer(other.textureDepth(), 2)
+
   def test_render_slice(self) -> None:
     """What 'renderSlice' answers."""
     one, other = self.one, self.other

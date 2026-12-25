@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QSize, Qt
 from cutienator.QtGui import QHideEvent, QMouseEvent, QWheelEvent
-from cutienator.QtWidgets import QApplication, QMenu, QScrollBar, QWidget
+from cutienator.QtWidgets import QApplication, QMenu, QScrollBar, QSizePolicy
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -92,6 +93,12 @@ class TestQScrollBar(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(2048)))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
@@ -113,6 +120,12 @@ class TestQScrollBar(CharonTest):
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
     made = QScrollBar(Qt.Orientation.Horizontal)
     self.assertAnswer(made.orientation(), Qt.Orientation.Horizontal)
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(2048)))
 
   def test_event(self) -> None:
     """What 'event' answers."""
@@ -132,8 +145,10 @@ class TestQScrollBar(CharonTest):
     one, other = self.one, self.other
     #  QMenu *QScrollBar::createStandardContextMenu(QPoint position)
     self.assertIs(type(one.createStandardContextMenu(QPoint(3, -4))), QMenu)
+    self.assertEqual(len(one.children()), 1)
     self.assertIs(
         type(other.createStandardContextMenu(QPoint(-7, 5))), QMenu)
+    self.assertEqual(len(other.children()), 1)
 
   def test_wheel_event(self) -> None:
     """What 'wheelEvent' answers."""

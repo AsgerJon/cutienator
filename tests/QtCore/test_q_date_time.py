@@ -338,6 +338,24 @@ class TestQDateTime(CharonTest):
             QTime(6, 5, 4, 6),
             QTimeZone.fromSecondsAheadOfUtc(3600)))
 
+  def test_add_duration(self) -> None:
+    """What 'addDuration' answers."""
+    one, other = self.one, self.other
+    #  QDateTime QDateTime::addDuration(std::chrono::milliseconds msecs)
+    #      const
+    self.assertAnswer(
+        one.addDuration(2),
+        QDateTime(
+            QDate(2024, 2, 29),
+            QTime(13, 45, 30, 252),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        other.addDuration(3),
+        QDateTime(
+            QDate(1999, 12, 31),
+            QTime(6, 5, 4, 6),
+            QTimeZone.fromSecondsAheadOfUtc(3600)))
+
   def test_to_time_spec(self) -> None:
     """What 'toTimeSpec' answers."""
     one = self.one
@@ -584,6 +602,102 @@ class TestQDateTime(CharonTest):
         QDateTime(
             QDate(1970, 1, 1),
             QTime(1, 0, 3, 0),
+            QTimeZone.fromSecondsAheadOfUtc(3600)))
+
+  def test_sub(self) -> None:
+    """What 'operator-' answers."""
+    one, other = self.one, self.other
+    #  std::chrono::milliseconds operator-(const QDateTime &lhs, const
+    #      QDateTime &rhs)
+    self.assertAnswer(one - other, 762597626247)
+    self.assertAnswer(other - one, -762597626247)
+    #  QDateTime operator-(const QDateTime &dateTime,
+    #      std::chrono::milliseconds duration)
+    self.assertAnswer(
+        one - 2,
+        QDateTime(
+            QDate(2024, 2, 29),
+            QTime(13, 45, 30, 248),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        other - 3,
+        QDateTime(
+            QDate(1999, 12, 31),
+            QTime(6, 5, 4, 0),
+            QTimeZone.fromSecondsAheadOfUtc(3600)))
+
+  def test_add(self) -> None:
+    """What 'operator+' answers."""
+    one, other = self.one, self.other
+    #  QDateTime operator+(const QDateTime &dateTime,
+    #      std::chrono::milliseconds duration)
+    self.assertAnswer(
+        one + 2,
+        QDateTime(
+            QDate(2024, 2, 29),
+            QTime(13, 45, 30, 252),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        other + 3,
+        QDateTime(
+            QDate(1999, 12, 31),
+            QTime(6, 5, 4, 6),
+            QTimeZone.fromSecondsAheadOfUtc(3600)))
+
+  def test_radd(self) -> None:
+    """What 'operator+' answers."""
+    one, other = self.one, self.other
+    #  QDateTime operator+(std::chrono::milliseconds duration, const
+    #      QDateTime &dateTime)
+    self.assertAnswer(
+        2 + one,
+        QDateTime(
+            QDate(2024, 2, 29),
+            QTime(13, 45, 30, 252),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        3 + other,
+        QDateTime(
+            QDate(1999, 12, 31),
+            QTime(6, 5, 4, 6),
+            QTimeZone.fromSecondsAheadOfUtc(3600)))
+
+  def test_iadd(self) -> None:
+    """What 'operator+=' answers."""
+    one, other = self.one, self.other
+    #  QDateTime &QDateTime::operator+=(std::chrono::milliseconds duration)
+    one += 2
+    self.assertAnswer(
+        one,
+        QDateTime(
+            QDate(2024, 2, 29),
+            QTime(13, 45, 30, 252),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    other += 3
+    self.assertAnswer(
+        other,
+        QDateTime(
+            QDate(1999, 12, 31),
+            QTime(6, 5, 4, 6),
+            QTimeZone.fromSecondsAheadOfUtc(3600)))
+
+  def test_isub(self) -> None:
+    """What 'operator-=' answers."""
+    one, other = self.one, self.other
+    #  QDateTime &QDateTime::operator-=(std::chrono::milliseconds duration)
+    one -= 2
+    self.assertAnswer(
+        one,
+        QDateTime(
+            QDate(2024, 2, 29),
+            QTime(13, 45, 30, 248),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    other -= 3
+    self.assertAnswer(
+        other,
+        QDateTime(
+            QDate(1999, 12, 31),
+            QTime(6, 5, 4, 0),
             QTimeZone.fromSecondsAheadOfUtc(3600)))
 
   def test_eq(self) -> None:

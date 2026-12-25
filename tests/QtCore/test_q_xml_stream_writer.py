@@ -9,6 +9,7 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QBuffer, QByteArray, QXmlStreamAttribute
+from cutienator.QtCore import QXmlStreamAttributes, QXmlStreamReader
 from cutienator.QtCore import QXmlStreamWriter
 
 from tests.charon_test import CharonTest
@@ -130,6 +131,14 @@ class TestQXmlStreamWriter(CharonTest):
     one.writeAttribute(QXmlStreamAttribute('a', 'one'))
     other.writeAttribute(QXmlStreamAttribute('b', 'two'))
 
+  def test_write_attributes(self) -> None:
+    """What 'writeAttributes' answers."""
+    one, other = self.one, self.other
+    #  void QXmlStreamWriter::writeAttributes(const QXmlStreamAttributes
+    #      &attributes)
+    one.writeAttributes(QXmlStreamAttributes())
+    other.writeAttributes(QXmlStreamAttributes())
+
   def test_write_end_document(self) -> None:
     """What 'writeEndDocument' answers."""
     one, other = self.one, self.other
@@ -150,6 +159,14 @@ class TestQXmlStreamWriter(CharonTest):
     #  void QXmlStreamWriter::writeStartDocument()
     one.writeStartDocument()
     other.writeStartDocument()
+
+  def test_write_current_token(self) -> None:
+    """What 'writeCurrentToken' answers."""
+    one, other = self.one, self.other
+    #  void QXmlStreamWriter::writeCurrentToken(const QXmlStreamReader
+    #      &reader)
+    one.writeCurrentToken(QXmlStreamReader('Hello World'))
+    other.writeCurrentToken(QXmlStreamReader())
 
   def test_raise_error(self) -> None:
     """What 'raiseError' answers."""

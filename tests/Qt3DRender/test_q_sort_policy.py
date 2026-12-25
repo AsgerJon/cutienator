@@ -7,6 +7,7 @@ TestQSortPolicy asks each function of QSortPolicy what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QSortPolicy
 from cutienator.QtCore import QList
 from cutienator.QtGui import QGuiApplication
@@ -55,3 +56,38 @@ class TestQSortPolicy(CharonTest):
     #  QList<int> Qt3DRender::QSortPolicy::sortTypesInt() const
     self.assertAnswer(one.sortTypesInt(), QList[int]([]))
     self.assertAnswer(other.sortTypesInt(), QList[int]([]))
+
+  def test_set_sort_types(self) -> None:
+    """What 'setSortTypes' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QSortPolicy::setSortTypes(const QList<int>
+    #      &sortTypesInt)
+    one.setSortTypes(QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(
+        one.sortTypesInt(), QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.setSortTypes(QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(
+        other.sortTypesInt(), QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+
+  def test_made(self) -> None:
+    """What a new QSortPolicy answers."""
+    #  Qt3DRender::QSortPolicy::QSortPolicy(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QSortPolicy(parent)
+    parent2 = QNode()
+    made = QSortPolicy(parent2)
+    made = QSortPolicy()
+
+  def test_sort_types_changed(self) -> None:
+    """What 'sortTypesChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QSortPolicy::sortTypesChanged(const QList<int>
+    #      &sortTypes)
+    self.assertEmits(
+        one.sortTypesChanged[QList[int]],
+        (QList[int]([2, 3, 5, 7, 2, 3, 5, 7]),),
+        (QList[int]([2, 3, 5, 7, 2, 3, 5, 7]),))
+    self.assertEmits(
+        other.sortTypesChanged[QList[int]],
+        (QList[int]([3, 5, 7, 2, 3, 5, 7, 2]),),
+        (QList[int]([3, 5, 7, 2, 3, 5, 7, 2]),))

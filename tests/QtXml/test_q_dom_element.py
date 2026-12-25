@@ -125,6 +125,15 @@ class TestQDomElement(CharonTest):
     one.setAttribute('Hello World', 1.5)
     other.setAttribute('abcdefgh', 0.25)
 
+  def test_set_attribute_node(self) -> None:
+    """What 'setAttributeNode' answers."""
+    one, other = self.one, self.other
+    #  QDomAttr QDomElement::setAttributeNode(const QDomAttr &newAttr)
+    given = one.setAttributeNode(QDomAttr())
+    self.assertIs(type(given), QDomAttr)
+    given = other.setAttributeNode(QDomAttr())
+    self.assertIs(type(given), QDomAttr)
+
   def test_set_attribute_ns(self) -> None:
     """What 'setAttributeNS' answers."""
     one, other = self.one, self.other
@@ -140,6 +149,15 @@ class TestQDomElement(CharonTest):
     #      &qName, double value)
     one.setAttributeNS('Hello World', 'abcdefgh', 1.5)
     other.setAttributeNS('abcdefgh', 'x=1; y=2', 0.25)
+
+  def test_set_attribute_node_ns(self) -> None:
+    """What 'setAttributeNodeNS' answers."""
+    one, other = self.one, self.other
+    #  QDomAttr QDomElement::setAttributeNodeNS(const QDomAttr &newAttr)
+    given = one.setAttributeNodeNS(QDomAttr())
+    self.assertIs(type(given), QDomAttr)
+    given = other.setAttributeNodeNS(QDomAttr())
+    self.assertIs(type(given), QDomAttr)
 
   def test_set_tag_name(self) -> None:
     """What 'setTagName' answers."""
@@ -164,6 +182,15 @@ class TestQDomElement(CharonTest):
     given = one.attributeNode('Hello World')
     self.assertIs(type(given), QDomAttr)
     given = other.attributeNode('abcdefgh')
+    self.assertIs(type(given), QDomAttr)
+
+  def test_remove_attribute_node(self) -> None:
+    """What 'removeAttributeNode' answers."""
+    one, other = self.one, self.other
+    #  QDomAttr QDomElement::removeAttributeNode(const QDomAttr &oldAttr)
+    given = one.removeAttributeNode(QDomAttr())
+    self.assertIs(type(given), QDomAttr)
+    given = other.removeAttributeNode(QDomAttr())
     self.assertIs(type(given), QDomAttr)
 
   def test_attribute_node_ns(self) -> None:

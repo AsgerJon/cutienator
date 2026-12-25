@@ -8,7 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtXml import QDomDocumentType, QDomImplementation
+from cutienator.QtXml import QDomDocument, QDomDocumentType
+from cutienator.QtXml import QDomImplementation
 
 from tests.charon_test import CharonTest
 
@@ -38,6 +39,26 @@ class TestQDomImplementation(CharonTest):
     self.assertAnswer(one.hasFeature('x=1; y=2', 'Hello World'), False)
     self.assertAnswer(other.hasFeature('Hello World', 'abcdefgh'), False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QDomImplementation::operator==(const QDomImplementation &other)
+    #      const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QDomImplementation(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QDomImplementation::operator!=(const QDomImplementation &other)
+    #      const
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QDomImplementation(), False)
+
   def test_made(self) -> None:
     """What a new QDomImplementation answers."""
     one, other = self.one, self.other
@@ -63,6 +84,20 @@ class TestQDomImplementation(CharonTest):
     self.assertAnswer(given.nodeName(), 'abcdefgh')
     self.assertAnswer(given.isDocumentType(), True)
     self.assertAnswer(given.isNull(), False)
+
+  def test_create_document(self) -> None:
+    """What 'createDocument' answers."""
+    one, other = self.one, self.other
+    #  QDomDocument QDomImplementation::createDocument(const QString &nsURI,
+    #      const QString &qName, const QDomDocumentType &doctype)
+    given = one.createDocument('Hello World', 'abcdefgh', QDomDocumentType())
+    self.assertIs(type(given), QDomDocument)
+    self.assertAnswer(given.hasChildNodes(), True)
+    self.assertAnswer(given.nodeName(), '#document')
+    self.assertAnswer(given.isDocument(), True)
+    self.assertAnswer(given.isNull(), False)
+    given = other.createDocument('abcdefgh', 'x=1; y=2', QDomDocumentType())
+    self.assertIs(type(given), QDomDocument)
 
   def test_is_null(self) -> None:
     """What 'isNull' answers."""

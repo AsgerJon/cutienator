@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QShaderProgram
 from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication
@@ -208,6 +209,15 @@ class TestQShaderProgram(CharonTest):
     other.setComputeShaderCode(QByteArray(b'abcdefgh'))
     self.assertAnswer(other.computeShaderCode(), QByteArray(b'abcdefgh'))
 
+  def test_made(self) -> None:
+    """What a new QShaderProgram answers."""
+    #  Qt3DRender::QShaderProgram::QShaderProgram(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QShaderProgram(parent)
+    parent2 = QNode()
+    made = QShaderProgram(parent2)
+    made = QShaderProgram()
+
   def test_vertex_shader_code_changed(self) -> None:
     """What 'vertexShaderCodeChanged' answers."""
     one, other = self.one, self.other
@@ -233,6 +243,20 @@ class TestQShaderProgram(CharonTest):
         (QByteArray(b'Hello World'),))
     self.assertEmits(
         other.tessellationControlShaderCodeChanged,
+        (QByteArray(b'abcdefgh'),),
+        (QByteArray(b'abcdefgh'),))
+
+  def test_tessellation_evaluation_shader_code_changed(self) -> None:
+    """What 'tessellationEvaluationShaderCodeChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderProgram::tessellationEvaluationShaderCodeChang
+    #      ed(const QByteArray &tessellationEvaluationShaderCode)
+    self.assertEmits(
+        one.tessellationEvaluationShaderCodeChanged,
+        (QByteArray(b'Hello World'),),
+        (QByteArray(b'Hello World'),))
+    self.assertEmits(
+        other.tessellationEvaluationShaderCodeChanged,
         (QByteArray(b'abcdefgh'),),
         (QByteArray(b'abcdefgh'),))
 

@@ -176,6 +176,15 @@ class TestQValueAxis(CharonTest):
     one.setTickType(QValueAxis.TickType.TicksFixed)
     other.setTickType(QValueAxis.TickType.TicksFixed)
 
+  def test_set_label_format(self) -> None:
+    """What 'setLabelFormat' answers."""
+    one, other = self.one, self.other
+    #  void QValueAxis::setLabelFormat(const QString &format)
+    one.setLabelFormat('Hello World')
+    self.assertAnswer(one.labelFormat(), 'Hello World')
+    other.setLabelFormat('abcdefgh')
+    self.assertAnswer(other.labelFormat(), 'abcdefgh')
+
   def test_made(self) -> None:
     """What a new QValueAxis answers."""
     #  QValueAxis::QValueAxis(QObject *parent)

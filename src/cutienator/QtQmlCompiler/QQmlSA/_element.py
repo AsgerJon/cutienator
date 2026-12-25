@@ -4,7 +4,13 @@ QQmlSA::Element binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost.
+#  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost, save
+#  'scopeType', 'baseType', 'baseTypeName', 'parentScope',
+#  'isFileRootComponent', 'internalId', 'accessSemantics', 'isComposite',
+#  'hasOwnProperty', 'ownMethods', 'sourceLocation', 'idSourceLocation',
+#  'filePath', 'hasOwnPropertyBindings', 'ownPropertyBindings',
+#  '_refuseNull', written by hand on 2026-12-25, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -117,6 +123,7 @@ class Element(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that 'QQmlSA.ScopeType(number)'
       gives.
     """
+    self._refuseNull()
     #  ScopeType QQmlSA::Element::scopeType() const
     return QQmlSA.ScopeType(self.uglySide.call(
         'ritual_ZNK6QQmlSA7Element9scopeTypeEv',
@@ -135,6 +142,7 @@ class Element(CuteMixin, metaclass=MetaCute):
       A new cute QQmlSA::Element around the copy Qt gave back. Python owns
       it.
     """
+    self._refuseNull()
     #  Element QQmlSA::Element::baseType() const
     address = self.uglySide.call('ritual_ZNK6QQmlSA7Element8baseTypeEv')
     return Element._cuteOwning(address)
@@ -151,6 +159,7 @@ class Element(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
+    self._refuseNull()
     #  QString QQmlSA::Element::baseTypeName() const
     return self.uglySide.call('ritual_ZNK6QQmlSA7Element12baseTypeNameEv')
 
@@ -167,6 +176,7 @@ class Element(CuteMixin, metaclass=MetaCute):
       A new cute QQmlSA::Element around the copy Qt gave back. Python owns
       it.
     """
+    self._refuseNull()
     #  Element QQmlSA::Element::parentScope() const
     address = self.uglySide.call('ritual_ZNK6QQmlSA7Element11parentScopeEv')
     return Element._cuteOwning(address)
@@ -197,6 +207,7 @@ class Element(CuteMixin, metaclass=MetaCute):
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-element.html#isFileRootComponent
     """
+    self._refuseNull()
     #  bool QQmlSA::Element::isFileRootComponent() const
     return self.uglySide.call(
         'ritual_ZNK6QQmlSA7Element19isFileRootComponentEv',
@@ -223,6 +234,7 @@ class Element(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
+    self._refuseNull()
     #  QString QQmlSA::Element::internalId() const
     return self.uglySide.call('ritual_ZNK6QQmlSA7Element10internalIdEv')
 
@@ -241,6 +253,7 @@ class Element(CuteMixin, metaclass=MetaCute):
       no name it is the member without a name that
       'QQmlSA.AccessSemantics(number)' gives.
     """
+    self._refuseNull()
     #  AccessSemantics QQmlSA::Element::accessSemantics() const
     return QQmlSA.AccessSemantics(self.uglySide.call(
         'ritual_ZNK6QQmlSA7Element15accessSemanticsEv',
@@ -252,6 +265,7 @@ class Element(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qqmlsa-element.html#isComposite
     """
+    self._refuseNull()
     #  bool QQmlSA::Element::isComposite() const
     return self.uglySide.call('ritual_ZNK6QQmlSA7Element11isCompositeEv')
 
@@ -288,6 +302,7 @@ class Element(CuteMixin, metaclass=MetaCute):
     propertyName : str
       Passed on as it is: a QString is made of it for the call.
     """
+    self._refuseNull()
     #  bool QQmlSA::Element::hasOwnProperty(const QString &propertyName)
     #      const
     return self.uglySide.call(
@@ -393,6 +408,7 @@ class Element(CuteMixin, metaclass=MetaCute):
       A new cute QQmlSA::Method::Methods around the copy Qt gave back. Python
       owns it.
     """
+    self._refuseNull()
     #  Method::Methods QQmlSA::Element::ownMethods() const
     address = self.uglySide.call('ritual_ZNK6QQmlSA7Element10ownMethodsEv')
     return QQmlSA.Method.Methods._cuteOwning(address)
@@ -411,6 +427,7 @@ class Element(CuteMixin, metaclass=MetaCute):
       A new cute QQmlSA::SourceLocation around the copy Qt gave back. Python
       owns it.
     """
+    self._refuseNull()
     #  QQmlSA::SourceLocation QQmlSA::Element::sourceLocation() const
     address = self.uglySide.call(
         'ritual_ZNK6QQmlSA7Element14sourceLocationEv',
@@ -432,6 +449,7 @@ class Element(CuteMixin, metaclass=MetaCute):
       A new cute QQmlSA::SourceLocation around the copy Qt gave back. Python
       owns it.
     """
+    self._refuseNull()
     #  QQmlSA::SourceLocation QQmlSA::Element::idSourceLocation() const
     address = self.uglySide.call(
         'ritual_ZNK6QQmlSA7Element16idSourceLocationEv',
@@ -450,6 +468,7 @@ class Element(CuteMixin, metaclass=MetaCute):
     str
       The text Qt gave back.
     """
+    self._refuseNull()
     #  QString QQmlSA::Element::filePath() const
     return self.uglySide.call('ritual_ZNK6QQmlSA7Element8filePathEv')
 
@@ -488,6 +507,7 @@ class Element(CuteMixin, metaclass=MetaCute):
     propertyName : str
       Passed on as it is: a QString is made of it for the call.
     """
+    self._refuseNull()
     #  bool QQmlSA::Element::hasOwnPropertyBindings(const QString
     #      &propertyName) const
     return self.uglySide.call(
@@ -511,6 +531,7 @@ class Element(CuteMixin, metaclass=MetaCute):
       A new cute QQmlSA::Binding::Bindings around the copy Qt gave back.
       Python owns it.
     """
+    self._refuseNull()
     #  Binding::Bindings QQmlSA::Element::ownPropertyBindings() const
     address = self.uglySide.call(
         'ritual_ZNK6QQmlSA7Element19ownPropertyBindingsEv',
@@ -542,6 +563,7 @@ class Element(CuteMixin, metaclass=MetaCute):
       A new cute QQmlSA::Binding::Bindings around the copy Qt gave back.
       Python owns it.
     """
+    self._refuseNull()
     #  Binding::Bindings QQmlSA::Element::ownPropertyBindings(const QString
     #      &propertyName) const
     address = self.uglySide.call(
@@ -729,6 +751,22 @@ class Element(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _refuseNull(self) -> None:
+    """
+    Refuses a question to an element that stands for nothing, as one a
+    program makes itself: Qt follows its address without a look, and ended
+    the program. Written by hand on 2026-12-25 (the ledger's P323).
+
+    Raises
+    ------
+
+    ValueError
+      'isNull()' is True.
+    """
+    if Element.isNull(self):
+      raise ValueError("This QQmlSA.Element stands for nothing: its "
+                       "'isNull()' is True.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

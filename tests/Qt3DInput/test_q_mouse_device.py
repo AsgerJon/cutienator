@@ -7,6 +7,7 @@ TestQMouseDevice asks each function of QMouseDevice what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DInput import QMouseDevice
 from cutienator.QtCore import QStringList
 from cutienator.QtGui import QGuiApplication
@@ -120,6 +121,15 @@ class TestQMouseDevice(CharonTest):
     one.setUpdateAxesContinuously(True)
     self.assertAnswer(one.updateAxesContinuously(), True)
     other.setUpdateAxesContinuously(False)
+
+  def test_made(self) -> None:
+    """What a new QMouseDevice answers."""
+    #  Qt3DInput::QMouseDevice::QMouseDevice(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QMouseDevice(parent)
+    parent2 = QNode()
+    made = QMouseDevice(parent2)
+    made = QMouseDevice()
 
   def test_sensitivity_changed(self) -> None:
     """What 'sensitivityChanged' answers."""

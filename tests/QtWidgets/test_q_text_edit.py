@@ -154,15 +154,6 @@ class TestQTextEdit(CharonTest):
     self.assertAnswer(one.textBackgroundColor(), QColor(0, 0, 0, 0))
     self.assertAnswer(other.textBackgroundColor(), QColor(0, 0, 0, 0))
 
-  def test_current_font(self) -> None:
-    """What 'currentFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QTextEdit::currentFont() const
-    given = one.currentFont()
-    self.assertIs(type(given), QFont)
-    given = other.currentFont()
-    self.assertIs(type(given), QFont)
-
   def test_alignment(self) -> None:
     """What 'alignment' answers."""
     one, other = self.one, self.other
@@ -332,6 +323,13 @@ class TestQTextEdit(CharonTest):
     self.assertAnswer(one.acceptRichText(), True)
     self.assertAnswer(other.acceptRichText(), True)
 
+  def test_extra_selections(self) -> None:
+    """What 'extraSelections' answers."""
+    one, other = self.one, self.other
+    #  QList<ExtraSelection> QTextEdit::extraSelections() const
+    self.assertEqual(len(one.extraSelections()), 0)
+    self.assertEqual(len(other.extraSelections()), 0)
+
   def test_can_paste(self) -> None:
     """What 'canPaste' answers."""
     one, other = self.one, self.other
@@ -432,13 +430,22 @@ class TestQTextEdit(CharonTest):
         other.textInteractionFlags(),
         Qt.TextInteractionFlags.TextBrowserInteraction)
 
+  def test_set_current_char_format(self) -> None:
+    """What 'setCurrentCharFormat' answers."""
+    other = self.other
+    #  void QTextEdit::setCurrentCharFormat(const QTextCharFormat &format)
+    other.setCurrentCharFormat(QTextCharFormat())
+
   def test_set_auto_formatting(self) -> None:
     """What 'setAutoFormatting' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QTextEdit::setAutoFormatting(AutoFormatting features)
     one.setAutoFormatting(QTextEdit.AutoFormatting.AutoBulletList)
     self.assertAnswer(
         one.autoFormatting(), QTextEdit.AutoFormatting.AutoBulletList)
+    other.setAutoFormatting(QTextEdit.AutoFormatting.AutoAll)
+    self.assertAnswer(
+        other.autoFormatting(), QTextEdit.AutoFormatting.AutoAll)
 
   def test_set_tab_changes_focus(self) -> None:
     """What 'setTabChangesFocus' answers."""
@@ -556,8 +563,10 @@ class TestQTextEdit(CharonTest):
     #  void QTextEdit::setFontFamily(const QString &fontFamily)
     one.setFontFamily('Hello World')
     self.assertAnswer(one.fontFamily(), 'Hello World')
+    self.assertAnswer(one.currentFont(), QFont('Hello World', 9, 400, False))
     other.setFontFamily('abcdefgh')
     self.assertAnswer(other.fontFamily(), 'abcdefgh')
+    self.assertAnswer(other.currentFont(), QFont('abcdefgh', 9, 400, False))
 
   def test_set_font_weight(self) -> None:
     """What 'setFontWeight' answers."""
@@ -609,10 +618,13 @@ class TestQTextEdit(CharonTest):
     one.setCurrentFont(QFont('Hello World', 12))
     self.assertAnswer(one.fontPointSize(), 12.0)
     self.assertAnswer(one.fontFamily(), 'Hello World')
+    self.assertAnswer(
+        one.currentFont(), QFont('Hello World', 12, 400, False))
     other.setCurrentFont(QFont('abcdefgh', 9, 75))
     self.assertAnswer(other.fontPointSize(), 9.0)
     self.assertAnswer(other.fontFamily(), 'abcdefgh')
     self.assertAnswer(other.fontWeight(), 75)
+    self.assertAnswer(other.currentFont(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_alignment(self) -> None:
     """What 'setAlignment' answers."""
@@ -876,6 +888,13 @@ class TestQTextEdit(CharonTest):
         ' margin-right:0px; -qt-block-indent:0; text-indent:0px;">Hello Wor'
         'ld</p></body></html>')
 
+  def test_merge_current_char_format(self) -> None:
+    """What 'mergeCurrentCharFormat' answers."""
+    other = self.other
+    #  void QTextEdit::mergeCurrentCharFormat(const QTextCharFormat
+    #      &modifier)
+    other.mergeCurrentCharFormat(QTextCharFormat())
+
   def test_ensure_cursor_visible(self) -> None:
     """What 'ensureCursorVisible' answers."""
     one, other = self.one, self.other
@@ -888,11 +907,15 @@ class TestQTextEdit(CharonTest):
     one, other = self.one, self.other
     #  QMenu *QTextEdit::createStandardContextMenu()
     self.assertIs(type(one.createStandardContextMenu()), QMenu)
+    self.assertEqual(len(one.children()), 5)
     self.assertIs(type(other.createStandardContextMenu()), QMenu)
+    self.assertEqual(len(other.children()), 5)
     #  QMenu *QTextEdit::createStandardContextMenu(const QPoint &position)
     self.assertIs(type(one.createStandardContextMenu(QPoint(3, -4))), QMenu)
+    self.assertEqual(len(one.children()), 6)
     self.assertIs(
         type(other.createStandardContextMenu(QPoint(-7, 5))), QMenu)
+    self.assertEqual(len(other.children()), 6)
 
   def test_cut(self) -> None:
     """What 'cut' answers."""

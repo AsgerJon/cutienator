@@ -131,3 +131,11 @@ class TestQAbstractItemDelegate(CharonTest):
         one.closeEditor,
         (editor3,),
         (editor3, QAbstractItemDelegate.EndEditHint.NoHint))
+
+  def test_size_hint_changed(self) -> None:
+    """What 'sizeHintChanged' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemDelegate::sizeHintChanged(const QModelIndex &a0)
+    self.assertEmits(one.sizeHintChanged, (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(
+        other.sizeHintChanged, (QModelIndex(),), (QModelIndex(),))

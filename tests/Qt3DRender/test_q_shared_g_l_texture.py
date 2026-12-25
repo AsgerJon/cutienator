@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QSharedGLTexture
 from cutienator.QtGui import QGuiApplication
 
@@ -58,6 +59,16 @@ class TestQSharedGLTexture(CharonTest):
     self.assertAnswer(one.textureId(), 2)
     other.setTextureId(3)
     self.assertAnswer(other.textureId(), 3)
+
+  def test_made(self) -> None:
+    """What a new QSharedGLTexture answers."""
+    #  Qt3DRender::QSharedGLTexture::QSharedGLTexture(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QSharedGLTexture(parent)
+    parent2 = QNode()
+    made = QSharedGLTexture(parent2)
+    made = QSharedGLTexture()
 
   def test_texture_id_changed(self) -> None:
     """What 'textureIdChanged' answers."""

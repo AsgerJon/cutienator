@@ -8,7 +8,8 @@ TestQBar3DSeries asks each function of QBar3DSeries what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QList, QObject, QPoint, QStringList
-from cutienator.QtGraphs import QBar3DSeries, QBarDataProxy
+from cutienator.QtGraphs import QBar3DSeries, QBarDataItem, QBarDataProxy
+from cutienator.QtGraphs import QCategory3DAxis, QValue3DAxis
 from cutienator.QtGui import QColor, QGuiApplication, QQuaternion
 
 from tests.charon_test import CharonTest
@@ -82,6 +83,13 @@ class TestQBar3DSeries(CharonTest):
     self.assertAnswer(one.isValueColoringEnabled(), False)
     self.assertAnswer(other.isValueColoringEnabled(), False)
 
+  def test_data_array(self) -> None:
+    """What 'dataArray' answers."""
+    one, other = self.one, self.other
+    #  const QBarDataArray &QBar3DSeries::dataArray() const
+    self.assertAnswer(one.dataArray(), QList[QList[QBarDataItem]]([]))
+    self.assertAnswer(other.dataArray(), QList[QList[QBarDataItem]]([]))
+
   def test_row_labels(self) -> None:
     """What 'rowLabels' answers."""
     one, other = self.one, self.other
@@ -131,6 +139,15 @@ class TestQBar3DSeries(CharonTest):
     self.assertIsNone(one.columnAxis())
     self.assertIsNone(other.columnAxis())
 
+  def test_set_data_proxy(self) -> None:
+    """What 'setDataProxy' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::setDataProxy(QBarDataProxy *proxy)
+    proxy = QBarDataProxy()
+    one.setDataProxy(proxy)
+    proxy2 = QBarDataProxy()
+    other.setDataProxy(proxy2)
+
   def test_set_selected_bar(self) -> None:
     """What 'setSelectedBar' answers."""
     one, other = self.one, self.other
@@ -153,6 +170,37 @@ class TestQBar3DSeries(CharonTest):
     self.assertAnswer(
         other.meshRotation(), QQuaternion(0.9999976, 0.0, 0.00218166, 0.0))
 
+  def test_set_row_colors(self) -> None:
+    """What 'setRowColors' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::setRowColors(const QList<QColor> &colors)
+    one.setRowColors(
+        QList[QColor](
+            [
+                QColor(12, 34, 56),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127)]))
+    self.assertAnswer(
+        one.rowColors(),
+        QList[QColor](
+            [
+                QColor(12, 34, 56, 255),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255)]))
+    other.setRowColors(
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127),
+                QColor(12, 34, 56)]))
+    self.assertAnswer(
+        other.rowColors(),
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255),
+                QColor(12, 34, 56, 255)]))
+
   def test_set_value_coloring_enabled(self) -> None:
     """What 'setValueColoringEnabled' answers."""
     one, other = self.one, self.other
@@ -160,6 +208,47 @@ class TestQBar3DSeries(CharonTest):
     one.setValueColoringEnabled(True)
     self.assertAnswer(one.isValueColoringEnabled(), True)
     other.setValueColoringEnabled(False)
+
+  def test_set_data_array(self) -> None:
+    """What 'setDataArray' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::setDataArray(const QBarDataArray &newDataArray)
+    one.setDataArray(
+        QList[QList[QBarDataItem]](
+            [
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25)]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem()]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25)])]))
+    other.setDataArray(
+        QList[QList[QBarDataItem]](
+            [
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem()]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25)]),
+                QList[QBarDataItem](
+                    [
+                        QBarDataItem(),
+                        QBarDataItem(1.5, 0.25),
+                        QBarDataItem()])]))
 
   def test_set_row_labels(self) -> None:
     """What 'setRowLabels' answers."""
@@ -221,13 +310,49 @@ class TestQBar3DSeries(CharonTest):
         other.customColumnLabels(),
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
 
+  def test_set_row_axis(self) -> None:
+    """What 'setRowAxis' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::setRowAxis(QCategory3DAxis *axis)
+    axis = QCategory3DAxis()
+    one.setRowAxis(axis)
+    axis2 = QCategory3DAxis()
+    other.setRowAxis(axis2)
+
+  def test_set_value_axis(self) -> None:
+    """What 'setValueAxis' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::setValueAxis(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    one.setValueAxis(axis)
+    axis2 = QValue3DAxis()
+    other.setValueAxis(axis2)
+
+  def test_set_column_axis(self) -> None:
+    """What 'setColumnAxis' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::setColumnAxis(QCategory3DAxis *axis)
+    axis = QCategory3DAxis()
+    one.setColumnAxis(axis)
+    axis2 = QCategory3DAxis()
+    other.setColumnAxis(axis2)
+
   def test_made(self) -> None:
     """What a new QBar3DSeries answers."""
-    #  QBar3DSeries::QBar3DSeries(QObject *parent)
+    #  QBar3DSeries::QBar3DSeries(QBarDataProxy *dataProxy, QObject *parent)
+    dataProxy3 = QBarDataProxy()
     parent = QObject()
-    made = QBar3DSeries(parent)
+    made = QBar3DSeries(dataProxy3, parent)
+    dataProxy4 = QBarDataProxy()
     parent2 = QObject()
-    made = QBar3DSeries(parent2)
+    made = QBar3DSeries(dataProxy4, parent2)
+    dataProxy5 = QBarDataProxy()
+    made = QBar3DSeries(dataProxy5)
+    #  QBar3DSeries::QBar3DSeries(QObject *parent)
+    parent3 = QObject()
+    made = QBar3DSeries(parent3)
+    parent4 = QObject()
+    made = QBar3DSeries(parent4)
     made = QBar3DSeries()
 
   def test_clear_array(self) -> None:
@@ -258,6 +383,15 @@ class TestQBar3DSeries(CharonTest):
     one.resetColumnAxis()
     other.resetColumnAxis()
 
+  def test_data_proxy_changed(self) -> None:
+    """What 'dataProxyChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::dataProxyChanged(QBarDataProxy *proxy)
+    proxy = QBarDataProxy()
+    self.assertEmits(one.dataProxyChanged, (proxy,), (proxy,))
+    proxy2 = QBarDataProxy()
+    self.assertEmits(other.dataProxyChanged, (proxy2,), (proxy2,))
+
   def test_selected_bar_changed(self) -> None:
     """What 'selectedBarChanged' answers."""
     one, other = self.one, self.other
@@ -273,6 +407,39 @@ class TestQBar3DSeries(CharonTest):
     #  void QBar3DSeries::meshAngleChanged(float angle)
     self.assertEmits(one.meshAngleChanged, (1.5,), (1.5,))
     self.assertEmits(other.meshAngleChanged, (0.25,), (0.25,))
+
+  def test_row_colors_changed(self) -> None:
+    """What 'rowColorsChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::rowColorsChanged(const QList<QColor> &rowcolors)
+    self.assertEmits(
+        one.rowColorsChanged,
+        (
+            QList[QColor](
+                [
+                    QColor(12, 34, 56),
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127)]),),
+        (
+            QList[QColor](
+                [
+                    QColor(12, 34, 56, 255),
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127, 255)]),))
+    self.assertEmits(
+        other.rowColorsChanged,
+        (
+            QList[QColor](
+                [
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127),
+                    QColor(12, 34, 56)]),),
+        (
+            QList[QColor](
+                [
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127, 255),
+                    QColor(12, 34, 56, 255)]),))
 
   def test_row_labels_changed(self) -> None:
     """What 'rowLabelsChanged' answers."""
@@ -322,3 +489,30 @@ class TestQBar3DSeries(CharonTest):
         other.customColumnLabelsChanged,
         (QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),),
         (QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),))
+
+  def test_row_axis_changed(self) -> None:
+    """What 'rowAxisChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::rowAxisChanged(QCategory3DAxis *axis)
+    axis = QCategory3DAxis()
+    self.assertEmits(one.rowAxisChanged, (axis,), (axis,))
+    axis2 = QCategory3DAxis()
+    self.assertEmits(other.rowAxisChanged, (axis2,), (axis2,))
+
+  def test_value_axis_changed(self) -> None:
+    """What 'valueAxisChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::valueAxisChanged(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    self.assertEmits(one.valueAxisChanged, (axis,), (axis,))
+    axis2 = QValue3DAxis()
+    self.assertEmits(other.valueAxisChanged, (axis2,), (axis2,))
+
+  def test_column_axis_changed(self) -> None:
+    """What 'columnAxisChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBar3DSeries::columnAxisChanged(QCategory3DAxis *axis)
+    axis = QCategory3DAxis()
+    self.assertEmits(one.columnAxisChanged, (axis,), (axis,))
+    axis2 = QCategory3DAxis()
+    self.assertEmits(other.columnAxisChanged, (axis2,), (axis2,))

@@ -129,6 +129,35 @@ class TestCuteSpace(BaseTest):
         with self.assertRaises(TypeError):
           own.draw(given, 'red')
 
+  def test_text_and_a_member_together(self) -> None:
+    """A member beside a QString stays a member where one is taken, though
+    another form takes a number there (2026-12-25, the ledger's P319)."""
+
+    class Own(QObject):
+      """An object with a form for a number and one for a member."""
+
+      @overload(str, int)
+      def find(self, text: str, start: int) -> tuple:
+        """Takes a place."""
+        return 'place', text, int(start)
+
+      @overload(str, Qt.CaseSensitivity)
+      def find(self, text: str, case: Any) -> tuple:
+        """Takes a member."""
+        return 'member', text, case
+
+    own, case = Own(), Qt.CaseSensitivity.CaseSensitive
+    for given in ('b', QString('b'), QStringView('b')):
+      with self.subTest(given=given):
+        self.assertEqual(own.find(given, case), ('member', 'b', case))
+        self.assertEqual(own.find(given, 1), ('place', 'b', 1))
+        #  Where no form takes the member it is its number.
+        self.assertEqual(
+            own.find(given, Qt.Orientation.Vertical), ('place', 'b', 2))
+    text = QString('azzzb')
+    self.assertEqual(text.lastIndexOf(QString('b'), case), 4)
+    self.assertEqual(text.lastIndexOf(QString('b'), 1), -1)
+
   def test_number_and_a_value_together(self) -> None:
     """A whole number of any size and a bool go for a float where a name goes
     for a colour, as they do beside a colour (2026-12-25)."""

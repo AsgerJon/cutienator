@@ -7,7 +7,7 @@ TestQTransform asks each function of QTransform what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QTransform
+from cutienator.Qt3DCore import QNode, QTransform
 from cutienator.QtGui import QGuiApplication, QMatrix4x4, QQuaternion
 from cutienator.QtGui import QVector3D
 
@@ -798,6 +798,15 @@ class TestQTransform(CharonTest):
             0.0,
             1.0))
     self.assertAnswer(other.rotationZ(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QTransform answers."""
+    #  Qt3DCore::QTransform::QTransform(QNode *parent)
+    parent = QNode()
+    made = QTransform(parent)
+    parent2 = QNode()
+    made = QTransform(parent2)
+    made = QTransform()
 
   def test_scale_changed(self) -> None:
     """What 'scaleChanged' answers."""

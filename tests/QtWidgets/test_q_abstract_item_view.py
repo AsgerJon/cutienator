@@ -8,8 +8,9 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QItemSelectionModel, QModelIndex
-from cutienator.QtCore import QObject, QPoint, QPointF, QRect, QSize
+from cutienator.QtCore import QEvent, QItemSelection, QItemSelectionModel
+from cutienator.QtCore import QList, QModelIndex, QObject, QPoint, QPointF
+from cutienator.QtCore import QRect, QSize, QStringList, QStringListModel
 from cutienator.QtCore import QTimerEvent, QVariant, Qt
 from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent, QRegion
 from cutienator.QtGui import QResizeEvent
@@ -101,19 +102,15 @@ class TestQAbstractItemView(CharonTest):
     """What 'currentIndex' answers."""
     one, other = self.one, self.other
     #  QModelIndex QAbstractItemView::currentIndex() const
-    given = one.currentIndex()
-    self.assertIs(type(given), QModelIndex)
-    given = other.currentIndex()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.currentIndex(), QModelIndex())
+    self.assertAnswer(other.currentIndex(), QModelIndex())
 
   def test_root_index(self) -> None:
     """What 'rootIndex' answers."""
     one, other = self.one, self.other
     #  QModelIndex QAbstractItemView::rootIndex() const
-    given = one.rootIndex()
-    self.assertIs(type(given), QModelIndex)
-    given = other.rootIndex()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.rootIndex(), QModelIndex())
+    self.assertAnswer(other.rootIndex(), QModelIndex())
 
   def test_edit_triggers(self) -> None:
     """What 'editTriggers' answers."""
@@ -239,10 +236,8 @@ class TestQAbstractItemView(CharonTest):
     """What 'indexAt' answers."""
     one, other = self.one, self.other
     #  QModelIndex QAbstractItemView::indexAt(const QPoint &point) const
-    given = one.indexAt(QPoint(3, -4))
-    self.assertIs(type(given), QModelIndex)
-    given = other.indexAt(QPoint(-7, 5))
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexAt(QPoint(3, -4)), QModelIndex())
+    self.assertAnswer(other.indexAt(QPoint(-7, 5)), QModelIndex())
 
   def test_size_hint_for_index(self) -> None:
     """What 'sizeHintForIndex' answers."""
@@ -361,6 +356,27 @@ class TestQAbstractItemView(CharonTest):
     self.assertAnswer(one.isIndexHidden(QModelIndex()), False)
     self.assertAnswer(other.isIndexHidden(QModelIndex()), False)
 
+  def test_visual_region_for_selection(self) -> None:
+    """What 'visualRegionForSelection' answers."""
+    one, other = self.one, self.other
+    #  QRegion QAbstractItemView::visualRegionForSelection(const
+    #      QItemSelection &selection) const
+    self.assertAnswer(
+        one.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+    self.assertAnswer(
+        other.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+
+  def test_selected_indexes(self) -> None:
+    """What 'selectedIndexes' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QAbstractItemView::selectedIndexes() const
+    self.assertAnswer(one.selectedIndexes(), QList[QModelIndex]([]))
+    self.assertAnswer(other.selectedIndexes(), QList[QModelIndex]([]))
+
   def test_selection_command(self) -> None:
     """What 'selectionCommand' answers."""
     one, other = self.one, self.other
@@ -410,6 +426,17 @@ class TestQAbstractItemView(CharonTest):
     self.assertAnswer(one.viewportSizeHint(), QSize(72, 48))
     self.assertAnswer(other.viewportSizeHint(), QSize(72, 48))
 
+  def test_set_model(self) -> None:
+    """What 'setModel' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::setModel(QAbstractItemModel *model)
+    model = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setModel(model)
+    self.assertEqual(len(one.children()), 5)
+    model2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setModel(model2)
+    self.assertEqual(len(other.children()), 5)
+
   def test_set_selection_model(self) -> None:
     """What 'setSelectionModel' answers."""
     one, other = self.one, self.other
@@ -433,8 +460,9 @@ class TestQAbstractItemView(CharonTest):
   def test_set_selection_mode(self) -> None:
     """What 'setSelectionMode' answers."""
     one, other = self.one, self.other
-    #  void QAbstractItemView::setSelectionMode(QAbstractItemView::
-    #      SelectionMode mode)
+    #  void
+    #      QAbstractItemView::setSelectionMode(QAbstractItemView::SelectionMo
+    #      de mode)
     one.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
     other.setSelectionMode(
         QAbstractItemView.SelectionMode.ContiguousSelection)
@@ -445,8 +473,8 @@ class TestQAbstractItemView(CharonTest):
   def test_set_selection_behavior(self) -> None:
     """What 'setSelectionBehavior' answers."""
     one, other = self.one, self.other
-    #  void QAbstractItemView::setSelectionBehavior(QAbstractItemView::
-    #      SelectionBehavior behavior)
+    #  void QAbstractItemView::setSelectionBehavior(QAbstractItemView::Select
+    #      ionBehavior behavior)
     one.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
     self.assertAnswer(
         one.selectionBehavior(),
@@ -808,6 +836,17 @@ class TestQAbstractItemView(CharonTest):
     one.update(QModelIndex())
     other.update(QModelIndex())
 
+  def test_data_changed(self) -> None:
+    """What 'dataChanged' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    one.dataChanged(
+        QModelIndex(), QModelIndex(), QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.dataChanged(
+        QModelIndex(), QModelIndex(), QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+    one.dataChanged(QModelIndex(), QModelIndex())
+
   def test_rows_inserted(self) -> None:
     """What 'rowsInserted' answers."""
     one, other = self.one, self.other
@@ -823,6 +862,18 @@ class TestQAbstractItemView(CharonTest):
     #      &parent, int start, int end)
     one.rowsAboutToBeRemoved(QModelIndex(), 2, 3)
     other.rowsAboutToBeRemoved(QModelIndex(), 3, 5)
+
+  def test_selection_changed(self) -> None:
+    """What 'selectionChanged' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::selectionChanged(const QItemSelection
+    #      &selected, const QItemSelection &deselected)
+    one.selectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))
+    other.selectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))
 
   def test_current_changed(self) -> None:
     """What 'currentChanged' answers."""
@@ -909,6 +960,41 @@ class TestQAbstractItemView(CharonTest):
     one.editorDestroyed(editor)
     editor2 = QObject()
     other.editorDestroyed(editor2)
+
+  def test_pressed(self) -> None:
+    """What 'pressed' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::pressed(const QModelIndex &index)
+    self.assertEmits(one.pressed, (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(other.pressed, (QModelIndex(),), (QModelIndex(),))
+
+  def test_clicked(self) -> None:
+    """What 'clicked' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::clicked(const QModelIndex &index)
+    self.assertEmits(one.clicked, (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(other.clicked, (QModelIndex(),), (QModelIndex(),))
+
+  def test_double_clicked(self) -> None:
+    """What 'doubleClicked' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::doubleClicked(const QModelIndex &index)
+    self.assertEmits(one.doubleClicked, (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(other.doubleClicked, (QModelIndex(),), (QModelIndex(),))
+
+  def test_activated(self) -> None:
+    """What 'activated' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::activated(const QModelIndex &index)
+    self.assertEmits(one.activated, (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(other.activated, (QModelIndex(),), (QModelIndex(),))
+
+  def test_entered(self) -> None:
+    """What 'entered' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::entered(const QModelIndex &index)
+    self.assertEmits(one.entered, (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(other.entered, (QModelIndex(),), (QModelIndex(),))
 
   def test_viewport_entered(self) -> None:
     """What 'viewportEntered' answers."""

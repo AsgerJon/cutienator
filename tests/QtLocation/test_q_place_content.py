@@ -21,14 +21,14 @@ class TestQPlaceContent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QPlaceContent()
+    self.one = QPlaceContent(QPlaceContent.Type.ImageType)
     self.other = QPlaceContent()
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  QPlaceContent::Type QPlaceContent::type() const
-    self.assertAnswer(one.type(), QPlaceContent.Type.NoType)
+    self.assertAnswer(one.type(), QPlaceContent.Type.ImageType)
     self.assertAnswer(other.type(), QPlaceContent.Type.NoType)
 
   def test_data_tags(self) -> None:
@@ -79,6 +79,20 @@ class TestQPlaceContent(CharonTest):
     one.setValue(QPlaceContent.DataTag.ContentUser, QVariant(5))
     other.setValue(QPlaceContent.DataTag.CustomDataTag, QVariant('12'))
 
+  def test_set_supplier(self) -> None:
+    """What 'setSupplier' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceContent::setSupplier(const QPlaceSupplier &supplier)
+    one.setSupplier(QPlaceSupplier())
+    other.setSupplier(QPlaceSupplier())
+
+  def test_set_user(self) -> None:
+    """What 'setUser' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceContent::setUser(const QPlaceUser &user)
+    one.setUser(QPlaceUser())
+    other.setUser(QPlaceUser())
+
   def test_set_attribution(self) -> None:
     """What 'setAttribution' answers."""
     one, other = self.one, self.other
@@ -88,17 +102,38 @@ class TestQPlaceContent(CharonTest):
     other.setAttribution('abcdefgh')
     self.assertAnswer(other.attribution(), 'abcdefgh')
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QPlaceContent::operator==(const QPlaceContent &other) const
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QPlaceContent(QPlaceContent.Type.ImageType), False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QPlaceContent::operator!=(const QPlaceContent &other) const
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QPlaceContent(QPlaceContent.Type.ImageType), True)
+
   def test_made(self) -> None:
     """What a new QPlaceContent answers."""
     one, other = self.one, self.other
     #  QPlaceContent::QPlaceContent(Type type)
     made = QPlaceContent(QPlaceContent.Type.ImageType)
-    self.assertAnswer(made.type(), QPlaceContent.Type.ImageType)
     made = QPlaceContent(QPlaceContent.Type.CustomType)
     self.assertAnswer(made.type(), QPlaceContent.Type.CustomType)
     made = QPlaceContent()
+    self.assertAnswer(made.type(), QPlaceContent.Type.NoType)
     #  QPlaceContent::QPlaceContent(const QPlaceContent &other)
     made = QPlaceContent(other)
+    self.assertAnswer(made.type(), QPlaceContent.Type.NoType)
     made = QPlaceContent(one)
 
   def test_detach(self) -> None:

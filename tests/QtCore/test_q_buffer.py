@@ -7,7 +7,8 @@ TestQBuffer asks each function of QBuffer what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBuffer, QByteArray, QIODeviceBase, QObject
+from cutienator.QtCore import QBuffer, QByteArray, QIODeviceBase, QMetaMethod
+from cutienator.QtCore import QObject
 
 from tests.charon_test import CharonTest
 
@@ -185,3 +186,17 @@ class TestQBuffer(CharonTest):
     self.assertAnswer(other.seek(3), False)
     self.assertAnswer(one.seek(5), False)
     self.assertAnswer(other.seek(7), False)
+
+  def test_connect_notify(self) -> None:
+    """What 'connectNotify' answers."""
+    one, other = self.one, self.other
+    #  void QBuffer::connectNotify(const QMetaMethod &a0)
+    one.connectNotify(QMetaMethod())
+    other.connectNotify(QMetaMethod())
+
+  def test_disconnect_notify(self) -> None:
+    """What 'disconnectNotify' answers."""
+    one, other = self.one, self.other
+    #  void QBuffer::disconnectNotify(const QMetaMethod &a0)
+    one.disconnectNotify(QMetaMethod())
+    other.disconnectNotify(QMetaMethod())

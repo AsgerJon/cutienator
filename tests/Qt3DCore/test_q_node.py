@@ -53,12 +53,28 @@ class TestQNode(CharonTest):
     self.assertAnswer(one.notificationsBlocked(), False)
     self.assertAnswer(other.notificationsBlocked(), False)
 
+  def test_child_nodes(self) -> None:
+    """What 'childNodes' answers."""
+    one, other = self.one, self.other
+    #  QNodeVector Qt3DCore::QNode::childNodes() const
+    self.assertEqual(len(one.childNodes()), 0)
+    self.assertEqual(len(other.childNodes()), 0)
+
   def test_is_enabled(self) -> None:
     """What 'isEnabled' answers."""
     one, other = self.one, self.other
     #  bool Qt3DCore::QNode::isEnabled() const
     self.assertAnswer(one.isEnabled(), True)
     self.assertAnswer(other.isEnabled(), True)
+
+  def test_set_parent(self) -> None:
+    """What 'setParent' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QNode::setParent(QNode *parent)
+    parent = QNode()
+    one.setParent(parent)
+    parent2 = QNode()
+    other.setParent(parent2)
 
   def test_set_enabled(self) -> None:
     """What 'setEnabled' answers."""
@@ -67,6 +83,15 @@ class TestQNode(CharonTest):
     one.setEnabled(True)
     other.setEnabled(False)
     self.assertAnswer(other.isEnabled(), False)
+
+  def test_made(self) -> None:
+    """What a new QNode answers."""
+    #  Qt3DCore::QNode::QNode(QNode *parent)
+    parent = QNode()
+    made = QNode(parent)
+    parent2 = QNode()
+    made = QNode(parent2)
+    made = QNode()
 
   def test_block_notifications(self) -> None:
     """What 'blockNotifications' answers."""

@@ -19,7 +19,8 @@ class TestQMessageAuthenticationCode(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QMessageAuthenticationCode(QCryptographicHash.Algorithm.Md5)
+    self.one = QMessageAuthenticationCode(
+        QCryptographicHash.Algorithm.Md5, QByteArrayView(b'Hello World'))
     self.other = QMessageAuthenticationCode(
         QCryptographicHash.Algorithm.Blake2s_256)
 
@@ -48,8 +49,7 @@ class TestQMessageAuthenticationCode(CharonTest):
     #  QByteArrayView QMessageAuthenticationCode::resultView() const
     self.assertAnswer(
         one.resultView(),
-        QByteArrayView(
-            b't\xe6\xf7)\x8a\x9c-\x16\x895\xf5\x8c\x00\x1b\xad\x88'))
+        QByteArrayView(b'\x17\xef\x0b\x13D\xd4\xa6gT[7\x8a\xfb"\xa1+'))
     self.assertAnswer(
         other.resultView(),
         QByteArrayView(
@@ -62,7 +62,7 @@ class TestQMessageAuthenticationCode(CharonTest):
     #  QByteArray QMessageAuthenticationCode::result() const
     self.assertAnswer(
         one.result(),
-        QByteArray(b't\xe6\xf7)\x8a\x9c-\x16\x895\xf5\x8c\x00\x1b\xad\x88'))
+        QByteArray(b'\x17\xef\x0b\x13D\xd4\xa6gT[7\x8a\xfb"\xa1+'))
     self.assertAnswer(
         other.result(),
         QByteArray(

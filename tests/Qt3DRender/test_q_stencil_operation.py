@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QStencilOperation
 from cutienator.Qt3DRender import QStencilOperationArguments
 from cutienator.QtGui import QGuiApplication
@@ -59,3 +60,13 @@ class TestQStencilOperation(CharonTest):
     #      const
     self.assertIs(type(one.back()), QStencilOperationArguments)
     self.assertIs(type(other.back()), QStencilOperationArguments)
+
+  def test_made(self) -> None:
+    """What a new QStencilOperation answers."""
+    #  Qt3DRender::QStencilOperation::QStencilOperation(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QStencilOperation(parent)
+    parent2 = QNode()
+    made = QStencilOperation(parent2)
+    made = QStencilOperation()

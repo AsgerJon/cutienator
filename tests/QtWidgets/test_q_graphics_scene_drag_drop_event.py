@@ -22,7 +22,7 @@ class TestQGraphicsSceneDragDropEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QGraphicsSceneDragDropEvent()
+    self.one = QGraphicsSceneDragDropEvent(QEvent.Type.Timer)
     self.other = QGraphicsSceneDragDropEvent()
 
   def test_pos(self) -> None:
@@ -110,18 +110,23 @@ class TestQGraphicsSceneDragDropEvent(CharonTest):
 
   def test_set_buttons(self) -> None:
     """What 'setButtons' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QGraphicsSceneDragDropEvent::setButtons(Qt::MouseButtons buttons)
     one.setButtons(Qt.MouseButtons.LeftButton)
     self.assertAnswer(one.buttons(), Qt.MouseButtons.LeftButton)
+    other.setButtons(Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(other.buttons(), Qt.MouseButtons.MouseButtonMask)
 
   def test_set_modifiers(self) -> None:
     """What 'setModifiers' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QGraphicsSceneDragDropEvent::setModifiers(Qt::KeyboardModifiers
     #      modifiers)
     one.setModifiers(Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(one.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    other.setModifiers(Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        other.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
 
   def test_set_possible_actions(self) -> None:
     """What 'setPossibleActions' answers."""
@@ -175,10 +180,10 @@ class TestQGraphicsSceneDragDropEvent(CharonTest):
     """What a new QGraphicsSceneDragDropEvent answers."""
     #  QGraphicsSceneDragDropEvent::QGraphicsSceneDragDropEvent(Type type)
     made = QGraphicsSceneDragDropEvent(QEvent.Type.Timer)
-    self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneDragDropEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QGraphicsSceneDragDropEvent()
+    self.assertAnswer(made.type(), QEvent.Type.NULL)
 
   def test_accept_proposed_action(self) -> None:
     """What 'acceptProposedAction' answers."""

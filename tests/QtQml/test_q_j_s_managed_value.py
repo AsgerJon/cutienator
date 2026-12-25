@@ -8,9 +8,10 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QDateTime, QRegularExpression, QStringList
-from cutienator.QtCore import QUrl, QVariant
-from cutienator.QtQml import QJSManagedValue, QJSPrimitiveValue, QJSValue
+from cutienator.QtCore import QCoreApplication, QDateTime, QList, QMetaType
+from cutienator.QtCore import QRegularExpression, QStringList, QUrl, QVariant
+from cutienator.QtQml import QJSEngine, QJSManagedValue, QJSPrimitiveValue
+from cutienator.QtQml import QJSValue
 
 from tests.charon_test import CharonTest
 
@@ -18,30 +19,54 @@ from tests.charon_test import CharonTest
 class TestQJSManagedValue(CharonTest):
   """The functions of QJSManagedValue."""
 
+  __needed_application__ = QCoreApplication
+
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QJSManagedValue()
+    self.one = QJSManagedValue(QVariant(5), QJSEngine())
     self.other = QJSManagedValue()
+
+  def test_equals(self) -> None:
+    """What 'equals' answers."""
+    one, other = self.one, self.other
+    #  bool QJSManagedValue::equals(const QJSManagedValue &other) const
+    self.assertAnswer(one.equals(other), False)
+    self.assertAnswer(other.equals(one), False)
+    self.assertAnswer(one.equals(one), True)
+    self.assertAnswer(
+        other.equals(QJSManagedValue(QVariant(5), QJSEngine())), False)
+
+  def test_strictly_equals(self) -> None:
+    """What 'strictlyEquals' answers."""
+    one, other = self.one, self.other
+    #  bool QJSManagedValue::strictlyEquals(const QJSManagedValue &other)
+    #      const
+    self.assertAnswer(one.strictlyEquals(other), False)
+    self.assertAnswer(other.strictlyEquals(one), False)
+    self.assertAnswer(one.strictlyEquals(one), True)
+    self.assertAnswer(
+        other.strictlyEquals(QJSManagedValue(QVariant(5), QJSEngine())),
+        False)
 
   def test_engine(self) -> None:
     """What 'engine' answers."""
     one, other = self.one, self.other
     #  QJSEngine *QJSManagedValue::engine() const
-    self.assertIsNone(one.engine())
+    self.assertIs(type(one.engine()), QJSEngine)
     self.assertIsNone(other.engine())
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  Type QJSManagedValue::type() const
-    self.assertAnswer(one.type(), QJSManagedValue.Type.Undefined)
+    self.assertAnswer(one.type(), QJSManagedValue.Type.Number)
     self.assertAnswer(other.type(), QJSManagedValue.Type.Undefined)
 
   def test_is_undefined(self) -> None:
     """What 'isUndefined' answers."""
     one, other = self.one, self.other
     #  bool QJSManagedValue::isUndefined() const
-    self.assertAnswer(one.isUndefined(), True)
+    self.assertAnswer(one.isUndefined(), False)
     self.assertAnswer(other.isUndefined(), True)
 
   def test_is_boolean(self) -> None:
@@ -55,7 +80,7 @@ class TestQJSManagedValue(CharonTest):
     """What 'isNumber' answers."""
     one, other = self.one, self.other
     #  bool QJSManagedValue::isNumber() const
-    self.assertAnswer(one.isNumber(), False)
+    self.assertAnswer(one.isNumber(), True)
     self.assertAnswer(other.isNumber(), False)
 
   def test_is_string(self) -> None:
@@ -90,7 +115,7 @@ class TestQJSManagedValue(CharonTest):
     """What 'isInteger' answers."""
     one, other = self.one, self.other
     #  bool QJSManagedValue::isInteger() const
-    self.assertAnswer(one.isInteger(), False)
+    self.assertAnswer(one.isInteger(), True)
     self.assertAnswer(other.isInteger(), False)
 
   def test_is_null(self) -> None:
@@ -167,21 +192,21 @@ class TestQJSManagedValue(CharonTest):
     """What 'toString' answers."""
     one, other = self.one, self.other
     #  QString QJSManagedValue::toString() const
-    self.assertAnswer(one.toString(), 'undefined')
+    self.assertAnswer(one.toString(), '5')
     self.assertAnswer(other.toString(), 'undefined')
 
   def test_to_number(self) -> None:
     """What 'toNumber' answers."""
     one, other = self.one, self.other
     #  double QJSManagedValue::toNumber() const
-    self.assertAnswer(one.toNumber(), 0.0)
+    self.assertAnswer(one.toNumber(), 5.0)
     self.assertAnswer(other.toNumber(), 0.0)
 
   def test_to_boolean(self) -> None:
     """What 'toBoolean' answers."""
     one, other = self.one, self.other
     #  bool QJSManagedValue::toBoolean() const
-    self.assertAnswer(one.toBoolean(), False)
+    self.assertAnswer(one.toBoolean(), True)
     self.assertAnswer(other.toBoolean(), False)
 
   def test_to_primitive(self) -> None:
@@ -190,6 +215,13 @@ class TestQJSManagedValue(CharonTest):
     #  QJSPrimitiveValue QJSManagedValue::toPrimitive() const
     given = one.toPrimitive()
     self.assertIs(type(given), QJSPrimitiveValue)
+    self.assertAnswer(given.type(), QJSPrimitiveValue.Type.Integer)
+    self.assertAnswer(given.metaType(), QMetaType.fromName(b'int'))
+    self.assertAnswer(given.toBoolean(), True)
+    self.assertAnswer(given.toInteger(), 5)
+    self.assertAnswer(given.toDouble(), 5.0)
+    self.assertAnswer(given.toString(), '5')
+    self.assertAnswer(given.toVariant(), QVariant(5))
     given = other.toPrimitive()
     self.assertIs(type(given), QJSPrimitiveValue)
 
@@ -199,6 +231,14 @@ class TestQJSManagedValue(CharonTest):
     #  QJSValue QJSManagedValue::toJSValue() const
     given = one.toJSValue()
     self.assertIs(type(given), QJSValue)
+    self.assertAnswer(given.isNumber(), True)
+    self.assertAnswer(given.isUndefined(), False)
+    self.assertAnswer(given.toString(), '5')
+    self.assertAnswer(given.toNumber(), 5.0)
+    self.assertAnswer(given.toInt(), 5)
+    self.assertAnswer(given.toUInt(), 5)
+    self.assertAnswer(given.toBool(), True)
+    self.assertAnswer(given.toVariant(), QVariant(5))
     given = other.toJSValue()
     self.assertIs(type(given), QJSValue)
 
@@ -206,14 +246,14 @@ class TestQJSManagedValue(CharonTest):
     """What 'toVariant' answers."""
     one, other = self.one, self.other
     #  QVariant QJSManagedValue::toVariant() const
-    self.assertAnswer(one.toVariant(), QVariant())
+    self.assertAnswer(one.toVariant(), QVariant(5))
     self.assertAnswer(other.toVariant(), QVariant())
 
   def test_to_integer(self) -> None:
     """What 'toInteger' answers."""
     one, other = self.one, self.other
     #  int QJSManagedValue::toInteger() const
-    self.assertAnswer(one.toInteger(), 0)
+    self.assertAnswer(one.toInteger(), 5)
     self.assertAnswer(other.toInteger(), 0)
 
   def test_to_regular_expression(self) -> None:
@@ -297,6 +337,74 @@ class TestQJSManagedValue(CharonTest):
     given = other.property(3)
     self.assertIs(type(given), QJSValue)
 
+  def test_call(self) -> None:
+    """What 'call' answers."""
+    one, other = self.one, self.other
+    #  QJSValue QJSManagedValue::call(const QJSValueList &arguments) const
+    given = one.call(
+        QList[QJSValue](
+            [
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue)]))
+    self.assertIs(type(given), QJSValue)
+    given = other.call(
+        QList[QJSValue](
+            [
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue()]))
+    self.assertIs(type(given), QJSValue)
+    given = one.call()
+    self.assertIs(type(given), QJSValue)
+
+  def test_call_with_instance(self) -> None:
+    """What 'callWithInstance' answers."""
+    one, other = self.one, self.other
+    #  QJSValue QJSManagedValue::callWithInstance(const QJSValue &instance,
+    #      const QJSValueList &arguments) const
+    given = one.callWithInstance(
+        QJSValue(QJSValue.SpecialValue.UndefinedValue),
+        QList[QJSValue](
+            [
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue)]))
+    self.assertIs(type(given), QJSValue)
+    given = other.callWithInstance(
+        QJSValue(),
+        QList[QJSValue](
+            [
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue()]))
+    self.assertIs(type(given), QJSValue)
+    given = one.callWithInstance(
+        QJSValue(QJSValue.SpecialValue.UndefinedValue))
+    self.assertIs(type(given), QJSValue)
+
+  def test_call_as_constructor(self) -> None:
+    """What 'callAsConstructor' answers."""
+    one, other = self.one, self.other
+    #  QJSValue QJSManagedValue::callAsConstructor(const QJSValueList
+    #      &arguments) const
+    given = one.callAsConstructor(
+        QList[QJSValue](
+            [
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue)]))
+    self.assertIs(type(given), QJSValue)
+    given = other.callAsConstructor(
+        QList[QJSValue](
+            [
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue()]))
+    self.assertIs(type(given), QJSValue)
+    given = one.callAsConstructor()
+    self.assertIs(type(given), QJSValue)
+
   def test_js_meta_members(self) -> None:
     """What 'jsMetaMembers' answers."""
     one, other = self.one, self.other
@@ -311,10 +419,115 @@ class TestQJSManagedValue(CharonTest):
     one.setPrototype(other)
     other.setPrototype(one)
 
+  def test_set_property(self) -> None:
+    """What 'setProperty' answers."""
+    one, other = self.one, self.other
+    #  void QJSManagedValue::setProperty(const QString &name, const QJSValue
+    #      &value)
+    one.setProperty(
+        'Hello World', QJSValue(QJSValue.SpecialValue.UndefinedValue))
+    other.setProperty('abcdefgh', QJSValue())
+    #  void QJSManagedValue::setProperty(quint32 arrayIndex, const QJSValue
+    #      &value)
+    one.setProperty(2, QJSValue(QJSValue.SpecialValue.UndefinedValue))
+    other.setProperty(3, QJSValue())
+
   def test_made(self) -> None:
     """What a new QJSManagedValue answers."""
     #  QJSManagedValue::QJSManagedValue()
     made = QJSManagedValue()
+    self.assertAnswer(made.type(), QJSManagedValue.Type.Undefined)
+    self.assertAnswer(made.isUndefined(), True)
+    self.assertAnswer(made.isNumber(), False)
+    self.assertAnswer(made.isInteger(), False)
+    self.assertAnswer(made.toString(), 'undefined')
+    self.assertAnswer(made.toNumber(), 0.0)
+    self.assertAnswer(made.toBoolean(), False)
+    self.assertAnswer(made.toVariant(), QVariant())
+    self.assertAnswer(made.toInteger(), 0)
+    #  QJSManagedValue::QJSManagedValue(QJSValue value, QJSEngine *engine)
+    engine9 = QJSEngine()
+    made = QJSManagedValue(
+        QJSValue(QJSValue.SpecialValue.UndefinedValue), engine9)
+    self.assertAnswer(made.type(), QJSManagedValue.Type.Undefined)
+    self.assertAnswer(made.isUndefined(), True)
+    self.assertAnswer(made.isNumber(), False)
+    self.assertAnswer(made.isInteger(), False)
+    self.assertAnswer(made.toString(), 'undefined')
+    self.assertAnswer(made.toNumber(), float('nan'))
+    self.assertAnswer(made.toBoolean(), False)
+    self.assertAnswer(made.toVariant(), QVariant())
+    self.assertAnswer(made.toInteger(), 0)
+    engine10 = QJSEngine()
+    made = QJSManagedValue(QJSValue(), engine10)
+    self.assertAnswer(made.type(), QJSManagedValue.Type.Undefined)
+    self.assertAnswer(made.isUndefined(), True)
+    self.assertAnswer(made.isNumber(), False)
+    self.assertAnswer(made.isInteger(), False)
+    self.assertAnswer(made.toString(), 'undefined')
+    self.assertAnswer(made.toNumber(), float('nan'))
+    self.assertAnswer(made.toBoolean(), False)
+    self.assertAnswer(made.toVariant(), QVariant())
+    self.assertAnswer(made.toInteger(), 0)
+    #  QJSManagedValue::QJSManagedValue(const QJSPrimitiveValue &value,
+    #      QJSEngine *engine)
+    engine11 = QJSEngine()
+    made = QJSManagedValue(QJSPrimitiveValue(True), engine11)
+    self.assertAnswer(made.type(), QJSManagedValue.Type.Boolean)
+    self.assertAnswer(made.isBoolean(), True)
+    self.assertAnswer(made.isNumber(), False)
+    self.assertAnswer(made.isInteger(), False)
+    self.assertAnswer(made.toString(), 'true')
+    self.assertAnswer(made.toNumber(), 1.0)
+    self.assertAnswer(made.toVariant(), QVariant(True))
+    self.assertAnswer(made.toInteger(), 1)
+    engine12 = QJSEngine()
+    made = QJSManagedValue(QJSPrimitiveValue(), engine12)
+    self.assertAnswer(made.type(), QJSManagedValue.Type.Undefined)
+    self.assertAnswer(made.isUndefined(), True)
+    self.assertAnswer(made.isNumber(), False)
+    self.assertAnswer(made.isInteger(), False)
+    self.assertAnswer(made.toString(), 'undefined')
+    self.assertAnswer(made.toNumber(), float('nan'))
+    self.assertAnswer(made.toBoolean(), False)
+    self.assertAnswer(made.toVariant(), QVariant())
+    self.assertAnswer(made.toInteger(), 0)
+    #  QJSManagedValue::QJSManagedValue(const QVariant &variant, QJSEngine
+    #      *engine)
+    engine13 = QJSEngine()
+    made = QJSManagedValue(QVariant(5), engine13)
+    engine14 = QJSEngine()
+    made = QJSManagedValue(QVariant('12'), engine14)
+    self.assertAnswer(made.type(), QJSManagedValue.Type.String)
+    self.assertAnswer(made.isNumber(), False)
+    self.assertAnswer(made.isString(), True)
+    self.assertAnswer(made.isInteger(), False)
+    self.assertAnswer(made.toString(), '12')
+    self.assertAnswer(made.toNumber(), 12.0)
+    self.assertAnswer(made.toVariant(), QVariant('12'))
+    self.assertAnswer(made.toInteger(), 12)
+    #  QJSManagedValue::QJSManagedValue(const QString &string, QJSEngine
+    #      *engine)
+    engine15 = QJSEngine()
+    made = QJSManagedValue('Hello World', engine15)
+    self.assertAnswer(made.type(), QJSManagedValue.Type.String)
+    self.assertAnswer(made.isNumber(), False)
+    self.assertAnswer(made.isString(), True)
+    self.assertAnswer(made.isInteger(), False)
+    self.assertAnswer(made.toString(), 'Hello World')
+    self.assertAnswer(made.toNumber(), float('nan'))
+    self.assertAnswer(made.toVariant(), QVariant('Hello World'))
+    self.assertAnswer(made.toInteger(), 0)
+    engine16 = QJSEngine()
+    made = QJSManagedValue('abcdefgh', engine16)
+    self.assertAnswer(made.type(), QJSManagedValue.Type.String)
+    self.assertAnswer(made.isNumber(), False)
+    self.assertAnswer(made.isString(), True)
+    self.assertAnswer(made.isInteger(), False)
+    self.assertAnswer(made.toString(), 'abcdefgh')
+    self.assertAnswer(made.toNumber(), float('nan'))
+    self.assertAnswer(made.toVariant(), QVariant('abcdefgh'))
+    self.assertAnswer(made.toInteger(), 0)
 
   def test_delete_property(self) -> None:
     """What 'deleteProperty' answers."""
@@ -325,12 +538,35 @@ class TestQJSManagedValue(CharonTest):
     self.assertAnswer(one.deleteProperty(5), False)
     self.assertAnswer(other.deleteProperty(7), False)
 
+  def test_js_meta_instantiate(self) -> None:
+    """What 'jsMetaInstantiate' answers."""
+    one, other = self.one, self.other
+    #  QJSManagedValue QJSManagedValue::jsMetaInstantiate(const QJSValueList
+    #      &values) const
+    given = one.jsMetaInstantiate(
+        QList[QJSValue](
+            [
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue)]))
+    self.assertIs(type(given), QJSManagedValue)
+    given = other.jsMetaInstantiate(
+        QList[QJSValue](
+            [
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue()]))
+    self.assertIs(type(given), QJSManagedValue)
+    given = one.jsMetaInstantiate()
+    self.assertIs(type(given), QJSManagedValue)
+
   def test_js_meta_type(self) -> None:
     """What 'jsMetaType' answers."""
     one, other = self.one, self.other
     #  QJSManagedValue QJSManagedValue::jsMetaType() const
     given = one.jsMetaType()
     self.assertIs(type(given), QJSManagedValue)
+    self.assertAnswer(given.toNumber(), float('nan'))
     given = other.jsMetaType()
     self.assertIs(type(given), QJSManagedValue)
 
@@ -340,5 +576,10 @@ class TestQJSManagedValue(CharonTest):
     #  QJSManagedValue QJSManagedValue::prototype() const
     given = one.prototype()
     self.assertIs(type(given), QJSManagedValue)
+    self.assertAnswer(given.type(), QJSManagedValue.Type.Object)
+    self.assertAnswer(given.isUndefined(), False)
+    self.assertAnswer(given.isObject(), True)
+    self.assertAnswer(given.toString(), '0')
+    self.assertAnswer(given.toBoolean(), True)
     given = other.prototype()
     self.assertIs(type(given), QJSManagedValue)

@@ -7,7 +7,7 @@ TestQBackendNode asks each function of QBackendNode what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QBackendNode
+from cutienator.Qt3DCore import QBackendNode, QNode, QNodeId
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -20,8 +20,17 @@ class TestQBackendNode(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QBackendNode()
+    self.one = QBackendNode(QBackendNode.Mode.ReadWrite)
     self.other = QBackendNode()
+
+  def test_peer_id(self) -> None:
+    """What 'peerId' answers."""
+    one, other = self.one, self.other
+    #  QNodeId Qt3DCore::QBackendNode::peerId() const
+    given = one.peerId()
+    self.assertIs(type(given), QNodeId)
+    given = other.peerId()
+    self.assertIs(type(given), QNodeId)
 
   def test_is_enabled(self) -> None:
     """What 'isEnabled' answers."""
@@ -34,7 +43,7 @@ class TestQBackendNode(CharonTest):
     """What 'mode' answers."""
     one, other = self.one, self.other
     #  Mode Qt3DCore::QBackendNode::mode() const
-    self.assertAnswer(one.mode(), QBackendNode.Mode.ReadOnly)
+    self.assertAnswer(one.mode(), QBackendNode.Mode.ReadWrite)
     self.assertAnswer(other.mode(), QBackendNode.Mode.ReadOnly)
 
   def test_set_enabled(self) -> None:
@@ -49,7 +58,16 @@ class TestQBackendNode(CharonTest):
     """What a new QBackendNode answers."""
     #  Qt3DCore::QBackendNode::QBackendNode(Mode mode)
     made = QBackendNode(QBackendNode.Mode.ReadWrite)
-    self.assertAnswer(made.mode(), QBackendNode.Mode.ReadWrite)
     made = QBackendNode(QBackendNode.Mode.ReadWrite)
-    self.assertAnswer(made.mode(), QBackendNode.Mode.ReadWrite)
     made = QBackendNode()
+    self.assertAnswer(made.mode(), QBackendNode.Mode.ReadOnly)
+
+  def test_sync_from_front_end(self) -> None:
+    """What 'syncFromFrontEnd' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QBackendNode::syncFromFrontEnd(const QNode *frontEnd,
+    #      bool firstTime)
+    frontEnd = QNode()
+    one.syncFromFrontEnd(frontEnd, True)
+    frontEnd2 = QNode()
+    other.syncFromFrontEnd(frontEnd2, False)

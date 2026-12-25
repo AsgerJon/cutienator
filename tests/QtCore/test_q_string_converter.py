@@ -44,6 +44,17 @@ class TestQStringConverter(CharonTest):
     QStringConverter.encodingForData(QByteArrayView(b'abcdefgh'), ord('b'))
     QStringConverter.encodingForData(QByteArrayView(b'Hello World'))
 
+  def test_encoding_for_html(self) -> None:
+    """What 'encodingForHtml' answers."""
+    #  std::optional<Encoding>
+    #      QStringConverter::encodingForHtml(QByteArrayView data)
+    self.assertAnswer(
+        QStringConverter.encodingForHtml(QByteArrayView(b'Hello World')),
+        QStringConverter.Encoding.Utf8)
+    self.assertAnswer(
+        QStringConverter.encodingForHtml(QByteArrayView(b'abcdefgh')),
+        QStringConverter.Encoding.Utf8)
+
   def test_available_codecs(self) -> None:
     """What 'availableCodecs' answers."""
     #  QStringList QStringConverter::availableCodecs()

@@ -7,6 +7,7 @@ TestQShaderImage asks each function of QShaderImage what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QShaderImage
 from cutienator.QtGui import QGuiApplication
 
@@ -125,6 +126,15 @@ class TestQShaderImage(CharonTest):
     one.setFormat(QShaderImage.ImageFormat.Automatic)
     other.setFormat(QShaderImage.ImageFormat.RGB10A2U)
     self.assertAnswer(other.format(), QShaderImage.ImageFormat.RGB10A2U)
+
+  def test_made(self) -> None:
+    """What a new QShaderImage answers."""
+    #  Qt3DRender::QShaderImage::QShaderImage(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QShaderImage(parent)
+    parent2 = QNode()
+    made = QShaderImage(parent2)
+    made = QShaderImage()
 
   def test_layered_changed(self) -> None:
     """What 'layeredChanged' answers."""

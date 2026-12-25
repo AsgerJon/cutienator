@@ -7,7 +7,7 @@ TestQBitArray asks each function of QBitArray what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBitArray, QSysInfo
+from cutienator.QtCore import QBitArray, QBitRef, QSysInfo
 
 from tests.charon_test import CharonTest
 
@@ -154,9 +154,11 @@ class TestQBitArray(CharonTest):
     """What 'operator[]' answers."""
     one, other = self.one, self.other
     #  QBitRef QBitArray::operator[](qsizetype i)
-    one[2]
+    given = one[2]
+    self.assertIs(type(given), QBitRef)
     self.assertAnswer(one, QBitArray.fromBits(b'5\x02', 10))
-    other[3]
+    given = other[3]
+    self.assertIs(type(given), QBitRef)
     self.assertAnswer(other, QBitArray.fromBits(b'\xc6\x01', 9))
 
   def test_iand(self) -> None:

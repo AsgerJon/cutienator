@@ -7,6 +7,7 @@ TestQFrameAction asks each function of QFrameAction what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DLogic import QFrameAction
 from cutienator.QtGui import QGuiApplication
 
@@ -40,6 +41,15 @@ class TestQFrameAction(CharonTest):
     #  const QMetaObject *Qt3DLogic::QFrameAction::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QFrameAction answers."""
+    #  Qt3DLogic::QFrameAction::QFrameAction(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QFrameAction(parent)
+    parent2 = QNode()
+    made = QFrameAction(parent2)
+    made = QFrameAction()
 
   def test_triggered(self) -> None:
     """What 'triggered' answers."""

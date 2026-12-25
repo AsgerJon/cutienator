@@ -115,8 +115,10 @@ class TestQProgressDialog(CharonTest):
     #  void QProgressDialog::setCancelButton(QPushButton *button)
     button = QPushButton()
     one.setCancelButton(button)
+    self.assertEqual(len(one.children()), 6)
     button2 = QPushButton()
     other.setCancelButton(button2)
+    self.assertEqual(len(other.children()), 6)
 
   def test_set_bar(self) -> None:
     """What 'setBar' answers."""
@@ -218,6 +220,10 @@ class TestQProgressDialog(CharonTest):
     made = QProgressDialog(parent, Qt.WindowFlags.Window)
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204479))
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    parent2 = QWidget()
+    made = QProgressDialog(
+        parent2, Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013253629))
     made = QProgressDialog()
     parent3 = QWidget()
     made = QProgressDialog(parent3)
@@ -233,6 +239,19 @@ class TestQProgressDialog(CharonTest):
     self.assertAnswer(made.labelText(), 'Hello World')
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204479))
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    parent5 = QWidget()
+    made = QProgressDialog(
+        'abcdefgh',
+        'x=1; y=2',
+        3,
+        5,
+        parent5,
+        Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.minimum(), 3)
+    self.assertAnswer(made.maximum(), 5)
+    self.assertAnswer(made.value(), 2)
+    self.assertAnswer(made.labelText(), 'abcdefgh')
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013253629))
     made = QProgressDialog('Hello World', 'abcdefgh', 2, 3)
     self.assertAnswer(made.minimum(), 2)
     self.assertAnswer(made.maximum(), 3)

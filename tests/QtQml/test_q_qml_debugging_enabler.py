@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QStringList
+from cutienator.QtCore import QCoreApplication, QStringList
 from cutienator.QtQml import QQmlDebuggingEnabler
 
 from tests.charon_test import CharonTest
@@ -17,9 +17,11 @@ from tests.charon_test import CharonTest
 class TestQQmlDebuggingEnabler(CharonTest):
   """The functions of QQmlDebuggingEnabler."""
 
+  __needed_application__ = QCoreApplication
+
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QQmlDebuggingEnabler()
+    self.one = QQmlDebuggingEnabler(True)
     self.other = QQmlDebuggingEnabler()
 
   def test_debugger_services(self) -> None:

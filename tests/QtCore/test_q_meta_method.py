@@ -7,7 +7,9 @@ TestQMetaMethod asks each function of QMetaMethod what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QList, QMetaMethod, QMetaType
+from cutienator.QtCore import QByteArray, QGenericArgument
+from cutienator.QtCore import QGenericReturnArgument, QList, QMetaMethod
+from cutienator.QtCore import QMetaType, QObject, Qt
 
 from tests.charon_test import CharonTest
 
@@ -160,12 +162,313 @@ class TestQMetaMethod(CharonTest):
     self.assertIsNone(one.enclosingMetaObject())
     self.assertIsNone(other.enclosingMetaObject())
 
+  def test_invoke(self) -> None:
+    """What 'invoke' answers."""
+    one, other = self.one, self.other
+    #  bool QMetaMethod::invoke(QObject *object, Qt::ConnectionType
+    #      connectionType, QGenericReturnArgument returnValue,
+    #      QGenericArgument val0, QGenericArgument val1, QGenericArgument
+    #      val2, QGenericArgument val3, QGenericArgument val4,
+    #      QGenericArgument val5, QGenericArgument val6, QGenericArgument
+    #      val7, QGenericArgument val8, QGenericArgument val9) const
+    object = QObject()
+    self.assertAnswer(
+        one.invoke(
+            object,
+            Qt.ConnectionType.DirectConnection,
+            QGenericReturnArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object2 = QObject()
+    self.assertAnswer(
+        other.invoke(
+            object2,
+            Qt.ConnectionType.SingleShotConnection,
+            QGenericReturnArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object3 = QObject()
+    self.assertAnswer(
+        one.invoke(
+            object3,
+            Qt.ConnectionType.BlockingQueuedConnection,
+            QGenericReturnArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object4 = QObject()
+    self.assertAnswer(
+        other.invoke(
+            object4,
+            Qt.ConnectionType.QueuedConnection,
+            QGenericReturnArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    #  bool QMetaMethod::invoke(QObject *object, QGenericReturnArgument
+    #      returnValue, QGenericArgument val0, QGenericArgument val1,
+    #      QGenericArgument val2, QGenericArgument val3, QGenericArgument
+    #      val4, QGenericArgument val5, QGenericArgument val6,
+    #      QGenericArgument val7, QGenericArgument val8, QGenericArgument
+    #      val9) const
+    object5 = QObject()
+    self.assertAnswer(
+        one.invoke(
+            object5,
+            QGenericReturnArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object6 = QObject()
+    self.assertAnswer(
+        other.invoke(
+            object6,
+            QGenericReturnArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object7 = QObject()
+    self.assertAnswer(
+        one.invoke(
+            object7,
+            QGenericReturnArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object8 = QObject()
+    self.assertAnswer(
+        other.invoke(
+            object8,
+            QGenericReturnArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    #  bool QMetaMethod::invoke(QObject *object, Qt::ConnectionType
+    #      connectionType, QGenericArgument val0, QGenericArgument val1,
+    #      QGenericArgument val2, QGenericArgument val3, QGenericArgument
+    #      val4, QGenericArgument val5, QGenericArgument val6,
+    #      QGenericArgument val7, QGenericArgument val8, QGenericArgument
+    #      val9) const
+    object9 = QObject()
+    self.assertAnswer(
+        one.invoke(
+            object9,
+            Qt.ConnectionType.DirectConnection,
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object10 = QObject()
+    self.assertAnswer(
+        other.invoke(
+            object10,
+            Qt.ConnectionType.SingleShotConnection,
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object11 = QObject()
+    self.assertAnswer(
+        one.invoke(
+            object11,
+            Qt.ConnectionType.BlockingQueuedConnection,
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object12 = QObject()
+    self.assertAnswer(
+        other.invoke(
+            object12,
+            Qt.ConnectionType.QueuedConnection,
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    #  bool QMetaMethod::invoke(QObject *object, QGenericArgument val0,
+    #      QGenericArgument val1, QGenericArgument val2, QGenericArgument
+    #      val3, QGenericArgument val4, QGenericArgument val5,
+    #      QGenericArgument val6, QGenericArgument val7, QGenericArgument
+    #      val8, QGenericArgument val9) const
+    object13 = QObject()
+    self.assertAnswer(
+        one.invoke(
+            object13,
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object14 = QObject()
+    self.assertAnswer(
+        other.invoke(
+            object14,
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object15 = QObject()
+    self.assertAnswer(
+        one.invoke(
+            object15,
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+    object16 = QObject()
+    self.assertAnswer(
+        other.invoke(
+            object16,
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument(),
+            QGenericArgument()),
+        False)
+
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
     one, other = self.one, self.other
     #  bool QMetaMethod::isValid() const
     self.assertAnswer(one.isValid(), False)
     self.assertAnswer(other.isValid(), False)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QMetaMethod &lhs, const QMetaMethod &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QMetaMethod(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QMetaMethod &lhs, const QMetaMethod &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QMetaMethod(), False)
 
   def test_made(self) -> None:
     """What a new QMetaMethod answers."""

@@ -9,6 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QAnimationClipLoader
+from cutienator.Qt3DCore import QNode
 from cutienator.QtCore import QUrl
 from cutienator.QtGui import QGuiApplication
 
@@ -70,6 +71,32 @@ class TestQAnimationClipLoader(CharonTest):
         QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
     other.setSource(QUrl('file:///home/me/notes.txt'))
     self.assertAnswer(other.source(), QUrl('file:///home/me/notes.txt'))
+
+  def test_made(self) -> None:
+    """What a new QAnimationClipLoader answers."""
+    #  Qt3DAnimation::QAnimationClipLoader::QAnimationClipLoader(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAnimationClipLoader(parent)
+    parent2 = QNode()
+    made = QAnimationClipLoader(parent2)
+    made = QAnimationClipLoader()
+    #  Qt3DAnimation::QAnimationClipLoader::QAnimationClipLoader(const QUrl
+    #      &source, Qt3DCore::QNode *parent)
+    parent3 = QNode()
+    made = QAnimationClipLoader(
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'), parent3)
+    self.assertAnswer(
+        made.source(),
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    parent4 = QNode()
+    made = QAnimationClipLoader(QUrl('file:///home/me/notes.txt'), parent4)
+    self.assertAnswer(made.source(), QUrl('file:///home/me/notes.txt'))
+    made = QAnimationClipLoader(
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    self.assertAnswer(
+        made.source(),
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
 
   def test_source_changed(self) -> None:
     """What 'sourceChanged' answers."""

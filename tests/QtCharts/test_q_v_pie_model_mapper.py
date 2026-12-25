@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCharts import QVPieModelMapper
+from cutienator.QtCharts import QPieSeries, QVPieModelMapper
 from cutienator.QtCore import QObject, QStringList, QStringListModel
 from cutienator.QtWidgets import QApplication
 
@@ -93,6 +93,15 @@ class TestQVPieModelMapper(CharonTest):
     one.setModel(model)
     model2 = QStringListModel(QStringList(['x', 'gh']))
     other.setModel(model2)
+
+  def test_set_series(self) -> None:
+    """What 'setSeries' answers."""
+    one, other = self.one, self.other
+    #  void QVPieModelMapper::setSeries(QPieSeries *series)
+    series = QPieSeries()
+    one.setSeries(series)
+    series2 = QPieSeries()
+    other.setSeries(series2)
 
   def test_set_values_column(self) -> None:
     """What 'setValuesColumn' answers."""

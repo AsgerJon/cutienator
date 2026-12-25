@@ -8,6 +8,7 @@ QWebChannelAbstractTransport what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QCoreApplication
 from cutienator.QtWebChannel import QWebChannelAbstractTransport
 
 from tests.charon_test import CharonTest
@@ -15,6 +16,8 @@ from tests.charon_test import CharonTest
 
 class TestQWebChannelAbstractTransport(CharonTest):
   """The functions of QWebChannelAbstractTransport."""
+
+  __needed_application__ = QCoreApplication
 
 
   def test_tr(self) -> None:

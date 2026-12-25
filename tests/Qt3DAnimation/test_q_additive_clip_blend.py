@@ -9,6 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QAdditiveClipBlend
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -76,6 +77,16 @@ class TestQAdditiveClipBlend(CharonTest):
     self.assertAnswer(one.additiveFactor(), 1.5)
     other.setAdditiveFactor(0.25)
     self.assertAnswer(other.additiveFactor(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QAdditiveClipBlend answers."""
+    #  Qt3DAnimation::QAdditiveClipBlend::QAdditiveClipBlend(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QAdditiveClipBlend(parent)
+    parent2 = QNode()
+    made = QAdditiveClipBlend(parent2)
+    made = QAdditiveClipBlend()
 
   def test_additive_factor_changed(self) -> None:
     """What 'additiveFactorChanged' answers."""

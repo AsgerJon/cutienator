@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QSpriteSheetItem
 from cutienator.QtGui import QGuiApplication
 
@@ -106,6 +107,16 @@ class TestQSpriteSheetItem(CharonTest):
     self.assertAnswer(one.height(), 2)
     other.setHeight(3)
     self.assertAnswer(other.height(), 3)
+
+  def test_made(self) -> None:
+    """What a new QSpriteSheetItem answers."""
+    #  Qt3DExtras::QSpriteSheetItem::QSpriteSheetItem(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QSpriteSheetItem(parent)
+    parent2 = QNode()
+    made = QSpriteSheetItem(parent2)
+    made = QSpriteSheetItem()
 
   def test_x_changed(self) -> None:
     """What 'xChanged' answers."""

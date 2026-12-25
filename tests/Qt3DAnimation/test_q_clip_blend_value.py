@@ -9,6 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QClipBlendValue
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -50,3 +51,13 @@ class TestQClipBlendValue(CharonTest):
     #      *Qt3DAnimation::QClipBlendValue::clip() const
     self.assertIsNone(one.clip())
     self.assertIsNone(other.clip())
+
+  def test_made(self) -> None:
+    """What a new QClipBlendValue answers."""
+    #  Qt3DAnimation::QClipBlendValue::QClipBlendValue(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QClipBlendValue(parent)
+    parent2 = QNode()
+    made = QClipBlendValue(parent2)
+    made = QClipBlendValue()

@@ -33,15 +33,6 @@ class TestQGraphicsSimpleTextItem(CharonTest):
     self.assertAnswer(one.text(), '')
     self.assertAnswer(other.text(), '')
 
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QGraphicsSimpleTextItem::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
-
   def test_bounding_rect(self) -> None:
     """What 'boundingRect' answers."""
     one, other = self.one, self.other
@@ -119,7 +110,9 @@ class TestQGraphicsSimpleTextItem(CharonTest):
     one, other = self.one, self.other
     #  void QGraphicsSimpleTextItem::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_made(self) -> None:
     """What a new QGraphicsSimpleTextItem answers."""

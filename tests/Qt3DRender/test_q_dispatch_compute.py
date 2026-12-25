@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QDispatchCompute
 from cutienator.QtGui import QGuiApplication
 
@@ -90,6 +91,16 @@ class TestQDispatchCompute(CharonTest):
     self.assertAnswer(one.workGroupZ(), 2)
     other.setWorkGroupZ(3)
     self.assertAnswer(other.workGroupZ(), 3)
+
+  def test_made(self) -> None:
+    """What a new QDispatchCompute answers."""
+    #  Qt3DRender::QDispatchCompute::QDispatchCompute(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QDispatchCompute(parent)
+    parent2 = QNode()
+    made = QDispatchCompute(parent2)
+    made = QDispatchCompute()
 
   def test_work_group_xchanged(self) -> None:
     """What 'workGroupXChanged' answers."""

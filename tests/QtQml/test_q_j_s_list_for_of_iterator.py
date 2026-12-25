@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QCoreApplication
 from cutienator.QtQml import QJSListForOfIterator
 
 from tests.charon_test import CharonTest
@@ -15,6 +16,8 @@ from tests.charon_test import CharonTest
 
 class TestQJSListForOfIterator(CharonTest):
   """The functions of QJSListForOfIterator."""
+
+  __needed_application__ = QCoreApplication
 
   def setUp(self) -> None:
     """The objects the calls are made on."""

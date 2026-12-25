@@ -535,6 +535,13 @@ class TestQQuaternion(CharonTest):
     self.assertAnswer(yAxis, QVector3D(2.5, -0.25, -2.5))
     self.assertAnswer(zAxis, QVector3D(3.625, -3.5, -7.125))
 
+  def test_from_rotation_matrix(self) -> None:
+    """What 'fromRotationMatrix' answers."""
+    #  QQuaternion QQuaternion::fromRotationMatrix(const QMatrix3x3 &rot3x3)
+    self.assertAnswer(
+        QQuaternion.fromRotationMatrix(QMatrix3x3()),
+        QQuaternion(1.0, 0.0, 0.0, 0.0))
+
   def test_to_rotation_matrix(self) -> None:
     """What 'toRotationMatrix' answers."""
     one, other, empty = self.one, self.other, self.empty

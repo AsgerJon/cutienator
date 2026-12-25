@@ -142,10 +142,8 @@ class TestQCompleter(CharonTest):
     """What 'currentIndex' answers."""
     one, other = self.one, self.other
     #  QModelIndex QCompleter::currentIndex() const
-    given = one.currentIndex()
-    self.assertIs(type(given), QModelIndex)
-    given = other.currentIndex()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.currentIndex(), QModelIndex())
+    self.assertAnswer(other.currentIndex(), QModelIndex())
 
   def test_current_completion(self) -> None:
     """What 'currentCompletion' answers."""
@@ -191,6 +189,21 @@ class TestQCompleter(CharonTest):
     widget2 = QWidget()
     other.setWidget(widget2)
 
+  def test_set_model(self) -> None:
+    """What 'setModel' answers."""
+    one, other = self.one, self.other
+    #  void QCompleter::setModel(QAbstractItemModel *c)
+    c = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setModel(c)
+    self.assertAnswer(one.completionCount(), 3)
+    self.assertAnswer(one.currentRow(), 0)
+    self.assertAnswer(one.currentCompletion(), 'a')
+    c2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setModel(c2)
+    self.assertAnswer(other.completionCount(), 2)
+    self.assertAnswer(other.currentRow(), 0)
+    self.assertAnswer(other.currentCompletion(), 'x')
+
   def test_set_completion_mode(self) -> None:
     """What 'setCompletionMode' answers."""
     one, other = self.one, self.other
@@ -211,6 +224,15 @@ class TestQCompleter(CharonTest):
     one.setFilterMode(Qt.MatchFlags.MatchContains)
     self.assertAnswer(one.filterMode(), Qt.MatchFlags.MatchContains)
     other.setFilterMode(Qt.MatchFlags.MatchRecursive)
+
+  def test_set_popup(self) -> None:
+    """What 'setPopup' answers."""
+    one, other = self.one, self.other
+    #  void QCompleter::setPopup(QAbstractItemView *popup)
+    popup = QListView()
+    one.setPopup(popup)
+    popup2 = QListView()
+    other.setPopup(popup2)
 
   def test_set_case_sensitivity(self) -> None:
     """What 'setCaseSensitivity' answers."""
@@ -251,6 +273,10 @@ class TestQCompleter(CharonTest):
     self.assertAnswer(one.completionRole(), 1)
     other.setCompletionRole(Qt.ItemDataRole.RemoteObjectsCacheRole)
     self.assertAnswer(other.completionRole(), 255)
+    one.setCompletionRole(2)
+    self.assertAnswer(one.completionRole(), 2)
+    other.setCompletionRole(3)
+    self.assertAnswer(other.completionRole(), 3)
 
   def test_set_max_visible_items(self) -> None:
     """What 'setMaxVisibleItems' answers."""
@@ -322,17 +348,20 @@ class TestQCompleter(CharonTest):
     self.assertAnswer(made.completionCount(), 8)
     self.assertAnswer(made.currentRow(), 0)
     self.assertAnswer(made.currentCompletion(), 'a')
+    self.assertEqual(len(made.children()), 2)
     parent6 = QObject()
     made = QCompleter(
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']), parent6)
     self.assertAnswer(made.completionCount(), 8)
     self.assertAnswer(made.currentRow(), 0)
     self.assertAnswer(made.currentCompletion(), 'x')
+    self.assertEqual(len(made.children()), 2)
     made = QCompleter(
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
     self.assertAnswer(made.completionCount(), 8)
     self.assertAnswer(made.currentRow(), 0)
     self.assertAnswer(made.currentCompletion(), 'a')
+    self.assertEqual(len(made.children()), 2)
 
   def test_event_filter(self) -> None:
     """What 'eventFilter' answers."""
@@ -368,12 +397,23 @@ class TestQCompleter(CharonTest):
     """What 'activated' answers."""
     one, other = self.one, self.other
     #  void QCompleter::activated(const QString &text)
-    self.assertEmits(one.activated, ('Hello World',), ('Hello World',))
-    self.assertEmits(other.activated, ('abcdefgh',), ('abcdefgh',))
+    self.assertEmits(one.activated[str], ('Hello World',), ('Hello World',))
+    self.assertEmits(other.activated[str], ('abcdefgh',), ('abcdefgh',))
+    #  void QCompleter::activated(const QModelIndex &index)
+    self.assertEmits(
+        one.activated[QModelIndex], (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(
+        other.activated[QModelIndex], (QModelIndex(),), (QModelIndex(),))
 
   def test_highlighted(self) -> None:
     """What 'highlighted' answers."""
     one, other = self.one, self.other
     #  void QCompleter::highlighted(const QString &text)
-    self.assertEmits(one.highlighted, ('Hello World',), ('Hello World',))
-    self.assertEmits(other.highlighted, ('abcdefgh',), ('abcdefgh',))
+    self.assertEmits(
+        one.highlighted[str], ('Hello World',), ('Hello World',))
+    self.assertEmits(other.highlighted[str], ('abcdefgh',), ('abcdefgh',))
+    #  void QCompleter::highlighted(const QModelIndex &index)
+    self.assertEmits(
+        one.highlighted[QModelIndex], (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(
+        other.highlighted[QModelIndex], (QModelIndex(),), (QModelIndex(),))

@@ -7,7 +7,7 @@ TestQUuid asks each function of QUuid what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QByteArrayView, QUuid
+from cutienator.QtCore import QByteArray, QByteArrayView, QSysInfo, QUuid
 
 from tests.charon_test import CharonTest
 
@@ -188,3 +188,16 @@ class TestQUuid(CharonTest):
     self.assertAnswer(
         QUuid(QUuid('{00112233-4455-4677-8899-aabbccddeeff}')),
         QUuid('{00112233-4455-4677-8899-aabbccddeeff}'))
+
+  def test_to_uint128(self) -> None:
+    """What 'toUInt128' answers."""
+    one, other = self.one, self.other
+    #  quint128 QUuid::toUInt128(QSysInfo::Endian order) const
+    self.assertAnswer(
+        one.toUInt128(QSysInfo.Endian.LittleEndian),
+        24197857200150648274053247213629066735)
+    self.assertAnswer(
+        other.toUInt128(QSysInfo.Endian.ByteOrder),
+        338770000845734373121364374902181004823)
+    self.assertAnswer(
+        one.toUInt128(), 318753391026855561750567849073059443730)

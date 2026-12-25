@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QRenderTargetOutput
 from cutienator.QtGui import QGuiApplication
 
@@ -103,6 +104,16 @@ class TestQRenderTargetOutput(CharonTest):
     self.assertAnswer(one.layer(), 2)
     other.setLayer(3)
     self.assertAnswer(other.layer(), 3)
+
+  def test_made(self) -> None:
+    """What a new QRenderTargetOutput answers."""
+    #  Qt3DRender::QRenderTargetOutput::QRenderTargetOutput(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QRenderTargetOutput(parent)
+    parent2 = QNode()
+    made = QRenderTargetOutput(parent2)
+    made = QRenderTargetOutput()
 
   def test_attachment_point_changed(self) -> None:
     """What 'attachmentPointChanged' answers."""

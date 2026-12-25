@@ -420,6 +420,54 @@ class TestQGraphicsGridLayout(CharonTest):
     self.assertAnswer(made.contentsRect(), QRectF(9.0, 9.0, -18.0, -18.0))
     made = QGraphicsGridLayout()
 
+  def test_add_item(self) -> None:
+    """What 'addItem' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsGridLayout::addItem(QGraphicsLayoutItem *item, int row,
+    #      int column, int rowSpan, int columnSpan, Qt::Alignment alignment)
+    item = QGraphicsWidget()
+    one.addItem(item, 2, 3, 5, 7, Qt.Alignment.AlignLeft)
+    self.assertAnswer(one.rowCount(), 7)
+    self.assertAnswer(one.columnCount(), 10)
+    self.assertAnswer(one.count(), 1)
+    self.assertAnswer(one.preferredSize(), QSizeF(50.0, 50.0))
+    self.assertAnswer(one.preferredWidth(), 50.0)
+    self.assertAnswer(one.preferredHeight(), 50.0)
+    item2 = QGraphicsWidget()
+    other.addItem(item2, 3, 5, 7, 2, Qt.Alignment.AlignCenter)
+    self.assertAnswer(other.rowCount(), 10)
+    self.assertAnswer(other.columnCount(), 7)
+    self.assertAnswer(other.count(), 1)
+    self.assertAnswer(other.preferredSize(), QSizeF(50.0, 50.0))
+    self.assertAnswer(other.preferredWidth(), 50.0)
+    self.assertAnswer(other.preferredHeight(), 50.0)
+    item3 = QGraphicsWidget()
+    one.addItem(item3, 2, 3, 5, 7)
+    self.assertAnswer(one.count(), 2)
+    #  void QGraphicsGridLayout::addItem(QGraphicsLayoutItem *item, int row,
+    #      int column, Qt::Alignment alignment)
+    item4 = QGraphicsWidget()
+    one.addItem(item4, 2, 3, Qt.Alignment.AlignLeft)
+    self.assertAnswer(one.count(), 3)
+    self.assertAnswer(one.minimumSize(), QSizeF(6.0, 6.0))
+    self.assertAnswer(one.minimumWidth(), 6.0)
+    self.assertAnswer(one.minimumHeight(), 6.0)
+    self.assertAnswer(one.preferredSize(), QSizeF(56.0, 56.0))
+    self.assertAnswer(one.preferredWidth(), 56.0)
+    self.assertAnswer(one.preferredHeight(), 56.0)
+    item5 = QGraphicsWidget()
+    other.addItem(item5, 3, 5, Qt.Alignment.AlignCenter)
+    self.assertAnswer(other.count(), 2)
+    self.assertAnswer(other.minimumSize(), QSizeF(6.0, 6.0))
+    self.assertAnswer(other.minimumWidth(), 6.0)
+    self.assertAnswer(other.minimumHeight(), 6.0)
+    self.assertAnswer(other.preferredSize(), QSizeF(56.0, 56.0))
+    self.assertAnswer(other.preferredWidth(), 56.0)
+    self.assertAnswer(other.preferredHeight(), 56.0)
+    item6 = QGraphicsWidget()
+    one.addItem(item6, 2, 3)
+    self.assertAnswer(one.count(), 4)
+
   def test_remove_at(self) -> None:
     """What 'removeAt' answers."""
     one, other = self.one, self.other

@@ -4,7 +4,9 @@ QQmlSA::LoggerWarningId binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtQmlCompiler/qqmljsloggingutils.h, Qt 6.12.0. Changes made here are lost.
+#  QtQmlCompiler/qqmljsloggingutils.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', written by hand on 2026-12-25, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -198,9 +200,12 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
   @overload(str)
   def __init__(self, name: str) -> None:
     """
-    Notes what was given, for Qt's
-    'QQmlSA::LoggerWarningId::LoggerWarningId(QAnyStringView name)', which is
-    called at the first use.
+    Makes one as Qt's
+    'QQmlSA::LoggerWarningId::LoggerWarningId(QAnyStringView name)' does. It
+    is a view of the text and nothing else, which it reads and does not own:
+    so it is made as a copy of a view Python keeps, with the text, as long as
+    this object lives. Written by hand on 2026-12-25 (the ledger's P326):
+    until then the text was gone as soon as the object was made.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlsa-loggerwarningid.html#LoggerWarningId
@@ -209,14 +214,17 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
     ----------
 
     name : str
-      Passed on as it is: a QString is made of it for the call.
+      The text; the object keeps it.
     """
+    from ...QtCore import QAnyStringView
+    view = QAnyStringView(name)
     #  QQmlSA::LoggerWarningId::LoggerWarningId(QAnyStringView name)
     self._noteCreation(LoggerWarningId, lambda: Rituals.callFrom(
-        'QtQmlCompiler',
-        'ritual_ZN6QQmlSA15LoggerWarningIdC1E14QAnyStringView',
-        name,
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA15LoggerWarningIdC1ERKS0_',
+        self._valueOf(view),
     ))
+    self._getUglySide()
+    self.__kept_bytes__ = (view,)
 
   @overload(THIS)
   def __init__(self, other: LoggerWarningId) -> None:
@@ -242,6 +250,8 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
     self._getUglySide()
+    #  Both read the text the other one was made of (P326).
+    self.__kept_bytes__ = (other,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

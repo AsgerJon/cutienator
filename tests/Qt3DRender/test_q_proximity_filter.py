@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QEntity, QNode
 from cutienator.Qt3DRender import QProximityFilter
 from cutienator.QtGui import QGuiApplication
 
@@ -57,6 +58,20 @@ class TestQProximityFilter(CharonTest):
     self.assertAnswer(one.distanceThreshold(), 0.0)
     self.assertAnswer(other.distanceThreshold(), 0.0)
 
+  def test_set_entity(self) -> None:
+    """What 'setEntity' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QProximityFilter::setEntity(Qt3DCore::QEntity
+    #      *entity)
+    entity = QEntity()
+    one.setEntity(entity)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    entity2 = QEntity()
+    other.setEntity(entity2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_set_distance_threshold(self) -> None:
     """What 'setDistanceThreshold' answers."""
     one, other = self.one, self.other
@@ -66,6 +81,26 @@ class TestQProximityFilter(CharonTest):
     self.assertAnswer(one.distanceThreshold(), 1.5)
     other.setDistanceThreshold(0.25)
     self.assertAnswer(other.distanceThreshold(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QProximityFilter answers."""
+    #  Qt3DRender::QProximityFilter::QProximityFilter(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QProximityFilter(parent)
+    parent2 = QNode()
+    made = QProximityFilter(parent2)
+    made = QProximityFilter()
+
+  def test_entity_changed(self) -> None:
+    """What 'entityChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QProximityFilter::entityChanged(Qt3DCore::QEntity
+    #      *entity)
+    entity = QEntity()
+    self.assertEmits(one.entityChanged, (entity,), (entity,))
+    entity2 = QEntity()
+    self.assertEmits(other.entityChanged, (entity2,), (entity2,))
 
   def test_distance_threshold_changed(self) -> None:
     """What 'distanceThresholdChanged' answers."""

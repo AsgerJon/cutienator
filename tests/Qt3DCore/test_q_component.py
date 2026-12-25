@@ -7,7 +7,7 @@ TestQComponent asks each function of QComponent what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QComponent
+from cutienator.Qt3DCore import QComponent, QEntity, QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -47,6 +47,13 @@ class TestQComponent(CharonTest):
     self.assertAnswer(one.isShareable(), True)
     self.assertAnswer(other.isShareable(), True)
 
+  def test_entities(self) -> None:
+    """What 'entities' answers."""
+    one, other = self.one, self.other
+    #  QList<QEntity *> Qt3DCore::QComponent::entities() const
+    self.assertEqual(len(one.entities()), 0)
+    self.assertEqual(len(other.entities()), 0)
+
   def test_set_shareable(self) -> None:
     """What 'setShareable' answers."""
     one, other = self.one, self.other
@@ -55,9 +62,36 @@ class TestQComponent(CharonTest):
     other.setShareable(False)
     self.assertAnswer(other.isShareable(), False)
 
+  def test_made(self) -> None:
+    """What a new QComponent answers."""
+    #  Qt3DCore::QComponent::QComponent(QNode *parent)
+    parent = QNode()
+    made = QComponent(parent)
+    parent2 = QNode()
+    made = QComponent(parent2)
+    made = QComponent()
+
   def test_shareable_changed(self) -> None:
     """What 'shareableChanged' answers."""
     one, other = self.one, self.other
     #  void Qt3DCore::QComponent::shareableChanged(bool isShareable)
     self.assertEmits(one.shareableChanged, (True,), (True,))
     self.assertEmits(other.shareableChanged, (False,), (False,))
+
+  def test_added_to_entity(self) -> None:
+    """What 'addedToEntity' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QComponent::addedToEntity(QEntity *entity)
+    entity = QEntity()
+    self.assertEmits(one.addedToEntity, (entity,), (entity,))
+    entity2 = QEntity()
+    self.assertEmits(other.addedToEntity, (entity2,), (entity2,))
+
+  def test_removed_from_entity(self) -> None:
+    """What 'removedFromEntity' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QComponent::removedFromEntity(QEntity *entity)
+    entity = QEntity()
+    self.assertEmits(one.removedFromEntity, (entity,), (entity,))
+    entity2 = QEntity()
+    self.assertEmits(other.removedFromEntity, (entity2,), (entity2,))

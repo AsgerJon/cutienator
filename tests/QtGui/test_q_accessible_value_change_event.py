@@ -19,12 +19,31 @@ class TestQAccessibleValueChangeEvent(CharonTest):
 
   __needed_application__ = QGuiApplication
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QAccessibleValueChangeEvent(QObject(), QVariant(5))
+    self.other = QAccessibleValueChangeEvent(QObject(), QVariant('12'))
+
+  def test_value(self) -> None:
+    """What 'value' answers."""
+    one, other = self.one, self.other
+    #  QVariant QAccessibleValueChangeEvent::value() const
+    self.assertAnswer(one.value(), QVariant(5))
+    self.assertAnswer(other.value(), QVariant('12'))
+
+  def test_set_value(self) -> None:
+    """What 'setValue' answers."""
+    one, other = self.one, self.other
+    #  void QAccessibleValueChangeEvent::setValue(const QVariant &val)
+    one.setValue(QVariant(5))
+    other.setValue(QVariant('12'))
 
   def test_made(self) -> None:
     """What a new QAccessibleValueChangeEvent answers."""
     #  QAccessibleValueChangeEvent::QAccessibleValueChangeEvent(QObject *obj,
     #      const QVariant &val)
     obj3 = QObject()
-    QAccessibleValueChangeEvent(obj3, QVariant(5))
+    made = QAccessibleValueChangeEvent(obj3, QVariant(5))
     obj4 = QObject()
-    QAccessibleValueChangeEvent(obj4, QVariant('12'))
+    made = QAccessibleValueChangeEvent(obj4, QVariant('12'))
+    self.assertAnswer(made.value(), QVariant('12'))

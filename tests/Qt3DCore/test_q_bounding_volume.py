@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QBoundingVolume
+from cutienator.Qt3DCore import QBoundingVolume, QGeometryView, QNode
 from cutienator.QtGui import QGuiApplication, QVector3D
 
 from tests.charon_test import CharonTest
@@ -85,6 +85,19 @@ class TestQBoundingVolume(CharonTest):
     self.assertAnswer(one.maxPoint(), QVector3D(0.0, 0.0, 0.0))
     self.assertAnswer(other.maxPoint(), QVector3D(0.0, 0.0, 0.0))
 
+  def test_set_view(self) -> None:
+    """What 'setView' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QBoundingVolume::setView(QGeometryView *view)
+    view = QGeometryView()
+    one.setView(view)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    view2 = QGeometryView()
+    other.setView(view2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_set_min_point(self) -> None:
     """What 'setMinPoint' answers."""
     one, other = self.one, self.other
@@ -102,6 +115,24 @@ class TestQBoundingVolume(CharonTest):
     self.assertAnswer(one.maxPoint(), QVector3D(1.5, -2.0, 0.5))
     other.setMaxPoint(QVector3D(0.25, 3.0, 1.0))
     self.assertAnswer(other.maxPoint(), QVector3D(0.25, 3.0, 1.0))
+
+  def test_made(self) -> None:
+    """What a new QBoundingVolume answers."""
+    #  Qt3DCore::QBoundingVolume::QBoundingVolume(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QBoundingVolume(parent)
+    parent2 = QNode()
+    made = QBoundingVolume(parent2)
+    made = QBoundingVolume()
+
+  def test_view_changed(self) -> None:
+    """What 'viewChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QBoundingVolume::viewChanged(QGeometryView *view)
+    view = QGeometryView()
+    self.assertEmits(one.viewChanged, (view,), (view,))
+    view2 = QGeometryView()
+    self.assertEmits(other.viewChanged, (view2,), (view2,))
 
   def test_implicit_min_point_changed(self) -> None:
     """What 'implicitMinPointChanged' answers."""

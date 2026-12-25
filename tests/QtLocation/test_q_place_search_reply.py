@@ -8,10 +8,10 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
+from cutienator.QtCore import QList, QObject
 from cutienator.QtGui import QGuiApplication
 from cutienator.QtLocation import QPlaceReply, QPlaceSearchReply
-from cutienator.QtLocation import QPlaceSearchRequest
+from cutienator.QtLocation import QPlaceSearchRequest, QPlaceSearchResult
 
 from tests.charon_test import CharonTest
 
@@ -51,6 +51,13 @@ class TestQPlaceSearchReply(CharonTest):
     self.assertAnswer(one.type(), QPlaceReply.Type.SearchReply)
     self.assertAnswer(other.type(), QPlaceReply.Type.SearchReply)
 
+  def test_results(self) -> None:
+    """What 'results' answers."""
+    one, other = self.one, self.other
+    #  QList<QPlaceSearchResult> QPlaceSearchReply::results() const
+    self.assertEqual(len(one.results()), 0)
+    self.assertEqual(len(other.results()), 0)
+
   def test_request(self) -> None:
     """What 'request' answers."""
     one, other = self.one, self.other
@@ -77,6 +84,49 @@ class TestQPlaceSearchReply(CharonTest):
     self.assertIs(type(given), QPlaceSearchRequest)
     given = other.nextPageRequest()
     self.assertIs(type(given), QPlaceSearchRequest)
+
+  def test_set_results(self) -> None:
+    """What 'setResults' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceSearchReply::setResults(const QList<QPlaceSearchResult>
+    #      &results)
+    one.setResults(
+        QList[QPlaceSearchResult](
+            [
+                QPlaceSearchResult(),
+                QPlaceSearchResult(),
+                QPlaceSearchResult()]))
+    self.assertEqual(len(one.results()), 3)
+    other.setResults(
+        QList[QPlaceSearchResult](
+            [
+                QPlaceSearchResult(),
+                QPlaceSearchResult(),
+                QPlaceSearchResult()]))
+    self.assertEqual(len(other.results()), 3)
+
+  def test_set_request(self) -> None:
+    """What 'setRequest' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceSearchReply::setRequest(const QPlaceSearchRequest &request)
+    one.setRequest(QPlaceSearchRequest())
+    other.setRequest(QPlaceSearchRequest())
+
+  def test_set_previous_page_request(self) -> None:
+    """What 'setPreviousPageRequest' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceSearchReply::setPreviousPageRequest(const
+    #      QPlaceSearchRequest &previous)
+    one.setPreviousPageRequest(QPlaceSearchRequest())
+    other.setPreviousPageRequest(QPlaceSearchRequest())
+
+  def test_set_next_page_request(self) -> None:
+    """What 'setNextPageRequest' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceSearchReply::setNextPageRequest(const QPlaceSearchRequest
+    #      &next)
+    one.setNextPageRequest(QPlaceSearchRequest())
+    other.setNextPageRequest(QPlaceSearchRequest())
 
   def test_made(self) -> None:
     """What a new QPlaceSearchReply answers."""

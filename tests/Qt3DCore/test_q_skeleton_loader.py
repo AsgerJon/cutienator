@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QSkeletonLoader
+from cutienator.Qt3DCore import QJoint, QNode, QSkeletonLoader
 from cutienator.QtCore import QUrl
 from cutienator.QtGui import QGuiApplication
 
@@ -91,6 +91,31 @@ class TestQSkeletonLoader(CharonTest):
     self.assertAnswer(one.isCreateJointsEnabled(), True)
     other.setCreateJointsEnabled(False)
 
+  def test_made(self) -> None:
+    """What a new QSkeletonLoader answers."""
+    #  Qt3DCore::QSkeletonLoader::QSkeletonLoader(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QSkeletonLoader(parent)
+    parent2 = QNode()
+    made = QSkeletonLoader(parent2)
+    made = QSkeletonLoader()
+    #  Qt3DCore::QSkeletonLoader::QSkeletonLoader(const QUrl &source,
+    #      Qt3DCore::QNode *parent)
+    parent3 = QNode()
+    made = QSkeletonLoader(
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'), parent3)
+    self.assertAnswer(
+        made.source(),
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    parent4 = QNode()
+    made = QSkeletonLoader(QUrl('file:///home/me/notes.txt'), parent4)
+    self.assertAnswer(made.source(), QUrl('file:///home/me/notes.txt'))
+    made = QSkeletonLoader(
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    self.assertAnswer(
+        made.source(),
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+
   def test_source_changed(self) -> None:
     """What 'sourceChanged' answers."""
     one, other = self.one, self.other
@@ -124,3 +149,13 @@ class TestQSkeletonLoader(CharonTest):
     #      createJointsEnabled)
     self.assertEmits(one.createJointsEnabledChanged, (True,), (True,))
     self.assertEmits(other.createJointsEnabledChanged, (False,), (False,))
+
+  def test_root_joint_changed(self) -> None:
+    """What 'rootJointChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QSkeletonLoader::rootJointChanged(Qt3DCore::QJoint
+    #      *rootJoint)
+    rootJoint = QJoint()
+    self.assertEmits(one.rootJointChanged, (rootJoint,), (rootJoint,))
+    rootJoint2 = QJoint()
+    self.assertEmits(other.rootJointChanged, (rootJoint2,), (rootJoint2,))

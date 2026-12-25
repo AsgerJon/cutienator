@@ -52,6 +52,14 @@ class TestQKeyframeAnimation(CharonTest):
     self.assertAnswer(one.framePositions(), QList['float']([]))
     self.assertAnswer(other.framePositions(), QList['float']([]))
 
+  def test_keyframe_list(self) -> None:
+    """What 'keyframeList' answers."""
+    one, other = self.one, self.other
+    #  QList<Qt3DCore::QTransform *>
+    #      Qt3DAnimation::QKeyframeAnimation::keyframeList() const
+    self.assertEqual(len(one.keyframeList()), 0)
+    self.assertEqual(len(other.keyframeList()), 0)
+
   def test_target(self) -> None:
     """What 'target' answers."""
     one, other = self.one, self.other
@@ -64,10 +72,8 @@ class TestQKeyframeAnimation(CharonTest):
     """What 'easing' answers."""
     one, other = self.one, self.other
     #  QEasingCurve Qt3DAnimation::QKeyframeAnimation::easing() const
-    given = one.easing()
-    self.assertIs(type(given), QEasingCurve)
-    given = other.easing()
-    self.assertIs(type(given), QEasingCurve)
+    self.assertAnswer(one.easing(), QEasingCurve(QEasingCurve.Type(0)))
+    self.assertAnswer(other.easing(), QEasingCurve(QEasingCurve.Type(0)))
 
   def test_target_name(self) -> None:
     """What 'targetName' answers."""
@@ -93,13 +99,35 @@ class TestQKeyframeAnimation(CharonTest):
     self.assertAnswer(
         other.endMode(), QKeyframeAnimation.RepeatMode.Constant)
 
+  def test_set_frame_positions(self) -> None:
+    """What 'setFramePositions' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QKeyframeAnimation::setFramePositions(const
+    #      QList<float> &positions)
+    one.setFramePositions(
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(
+        one.framePositions(),
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(one.position(), -1.0)
+    self.assertAnswer(one.duration(), -2.5)
+    other.setFramePositions(
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(
+        other.framePositions(),
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(other.position(), -1.0)
+    self.assertAnswer(other.duration(), 1.5)
+
   def test_set_easing(self) -> None:
     """What 'setEasing' answers."""
     one, other = self.one, self.other
     #  void Qt3DAnimation::QKeyframeAnimation::setEasing(const QEasingCurve
     #      &easing)
     one.setEasing(QEasingCurve(QEasingCurve.Type.InQuad))
+    self.assertAnswer(one.easing(), QEasingCurve(QEasingCurve.Type(1)))
     other.setEasing(QEasingCurve(QEasingCurve.Type.OutBounce))
+    self.assertAnswer(other.easing(), QEasingCurve(QEasingCurve.Type(38)))
 
   def test_set_target_name(self) -> None:
     """What 'setTargetName' answers."""
@@ -136,6 +164,34 @@ class TestQKeyframeAnimation(CharonTest):
     parent2 = QObject()
     made = QKeyframeAnimation(parent2)
     made = QKeyframeAnimation()
+
+  def test_frame_positions_changed(self) -> None:
+    """What 'framePositionsChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QKeyframeAnimation::framePositionsChanged(const
+    #      QList<float> &positions)
+    self.assertEmits(
+        one.framePositionsChanged,
+        (QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),),
+        (QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),))
+    self.assertEmits(
+        other.framePositionsChanged,
+        (QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),),
+        (QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),))
+
+  def test_easing_changed(self) -> None:
+    """What 'easingChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QKeyframeAnimation::easingChanged(const
+    #      QEasingCurve &easing)
+    self.assertEmits(
+        one.easingChanged,
+        (QEasingCurve(QEasingCurve.Type.InQuad),),
+        (QEasingCurve(QEasingCurve.Type(1)),))
+    self.assertEmits(
+        other.easingChanged,
+        (QEasingCurve(QEasingCurve.Type.OutBounce),),
+        (QEasingCurve(QEasingCurve.Type(38)),))
 
   def test_target_name_changed(self) -> None:
     """What 'targetNameChanged' answers."""

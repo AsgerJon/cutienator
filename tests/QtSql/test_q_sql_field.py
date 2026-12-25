@@ -18,28 +18,29 @@ class TestQSqlField(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QSqlField()
+    self.one = QSqlField(
+        'Hello World', QMetaType.fromName(b'QString'), 'abcdefgh')
     self.other = QSqlField()
 
   def test_value(self) -> None:
     """What 'value' answers."""
     one, other = self.one, self.other
     #  QVariant QSqlField::value() const
-    self.assertAnswer(one.value(), QVariant())
+    self.assertAnswer(one.value(), QVariant(''))
     self.assertAnswer(other.value(), QVariant())
 
   def test_name(self) -> None:
     """What 'name' answers."""
     one, other = self.one, self.other
     #  QString QSqlField::name() const
-    self.assertAnswer(one.name(), '')
+    self.assertAnswer(one.name(), 'Hello World')
     self.assertAnswer(other.name(), '')
 
   def test_table_name(self) -> None:
     """What 'tableName' answers."""
     one, other = self.one, self.other
     #  QString QSqlField::tableName() const
-    self.assertAnswer(one.tableName(), '')
+    self.assertAnswer(one.tableName(), 'abcdefgh')
     self.assertAnswer(other.tableName(), '')
 
   def test_is_null(self) -> None:
@@ -67,14 +68,14 @@ class TestQSqlField(CharonTest):
     """What 'metaType' answers."""
     one, other = self.one, self.other
     #  QMetaType QSqlField::metaType() const
-    self.assertAnswer(one.metaType(), QMetaType())
+    self.assertAnswer(one.metaType(), QMetaType.fromName(b'QString'))
     self.assertAnswer(other.metaType(), QMetaType())
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  QVariant::Type QSqlField::type() const
-    self.assertAnswer(one.type(), QVariant.Type.Invalid)
+    self.assertAnswer(one.type(), QVariant.Type.String)
     self.assertAnswer(other.type(), QVariant.Type.Invalid)
 
   def test_required_status(self) -> None:
@@ -124,7 +125,7 @@ class TestQSqlField(CharonTest):
     """What 'isValid' answers."""
     one, other = self.one, self.other
     #  bool QSqlField::isValid() const
-    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.isValid(), True)
     self.assertAnswer(other.isValid(), False)
 
   def test_set_value(self) -> None:
@@ -143,7 +144,6 @@ class TestQSqlField(CharonTest):
     one, other = self.one, self.other
     #  void QSqlField::setName(const QString &name)
     one.setName('Hello World')
-    self.assertAnswer(one.name(), 'Hello World')
     other.setName('abcdefgh')
     self.assertAnswer(other.name(), 'abcdefgh')
 
@@ -169,10 +169,6 @@ class TestQSqlField(CharonTest):
     one, other = self.one, self.other
     #  void QSqlField::setMetaType(QMetaType type)
     one.setMetaType(QMetaType.fromName(b'QString'))
-    self.assertAnswer(one.value(), QVariant(''))
-    self.assertAnswer(one.metaType(), QMetaType.fromName(b'QString'))
-    self.assertAnswer(one.type(), QVariant.Type.String)
-    self.assertAnswer(one.isValid(), True)
     other.setMetaType(QMetaType.fromName(b'int'))
     self.assertAnswer(other.value(), QVariant(0))
     self.assertAnswer(other.metaType(), QMetaType.fromName(b'int'))
@@ -184,10 +180,8 @@ class TestQSqlField(CharonTest):
     one, other = self.one, self.other
     #  void QSqlField::setType(QVariant::Type type)
     one.setType(QVariant.Type.Bool)
-    self.assertAnswer(one.value(), QVariant(False))
     self.assertAnswer(one.metaType(), QMetaType.fromName(b'bool'))
     self.assertAnswer(one.type(), QVariant.Type.Bool)
-    self.assertAnswer(one.isValid(), True)
     other.setType(QVariant.Type.UserType)
 
   def test_set_required_status(self) -> None:
@@ -262,6 +256,30 @@ class TestQSqlField(CharonTest):
     self.assertAnswer(one.isAutoValue(), True)
     other.setAutoValue(False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QSqlField::operator==(const QSqlField &other) const
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QSqlField(
+            'Hello World', QMetaType.fromName(b'QString'), 'abcdefgh'),
+        False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QSqlField::operator!=(const QSqlField &other) const
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QSqlField(
+            'Hello World', QMetaType.fromName(b'QString'), 'abcdefgh'),
+        True)
+
   def test_made(self) -> None:
     """What a new QSqlField answers."""
     one, other = self.one, self.other
@@ -269,49 +287,54 @@ class TestQSqlField(CharonTest):
     #      QString &tableName)
     made = QSqlField(
         'Hello World', QMetaType.fromName(b'QString'), 'abcdefgh')
-    self.assertAnswer(made.value(), QVariant(''))
-    self.assertAnswer(made.name(), 'Hello World')
-    self.assertAnswer(made.tableName(), 'abcdefgh')
-    self.assertAnswer(made.metaType(), QMetaType.fromName(b'QString'))
-    self.assertAnswer(made.type(), QVariant.Type.String)
-    self.assertAnswer(made.isValid(), True)
     made = QSqlField('abcdefgh', QMetaType.fromName(b'int'), 'x=1; y=2')
     self.assertAnswer(made.value(), QVariant(0))
     self.assertAnswer(made.name(), 'abcdefgh')
     self.assertAnswer(made.tableName(), 'x=1; y=2')
     self.assertAnswer(made.metaType(), QMetaType.fromName(b'int'))
     self.assertAnswer(made.type(), QVariant.Type.Int)
-    self.assertAnswer(made.isValid(), True)
     made = QSqlField()
+    self.assertAnswer(made.value(), QVariant())
+    self.assertAnswer(made.name(), '')
+    self.assertAnswer(made.tableName(), '')
+    self.assertAnswer(made.metaType(), QMetaType())
+    self.assertAnswer(made.type(), QVariant.Type.Invalid)
+    self.assertAnswer(made.isValid(), False)
     made = QSqlField('Hello World')
-    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(made.value(), QVariant())
+    self.assertAnswer(made.tableName(), '')
+    self.assertAnswer(made.metaType(), QMetaType())
+    self.assertAnswer(made.type(), QVariant.Type.Invalid)
+    self.assertAnswer(made.isValid(), False)
     made = QSqlField('Hello World', QMetaType.fromName(b'QString'))
-    self.assertAnswer(made.value(), QVariant(''))
-    self.assertAnswer(made.name(), 'Hello World')
-    self.assertAnswer(made.metaType(), QMetaType.fromName(b'QString'))
-    self.assertAnswer(made.type(), QVariant.Type.String)
-    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.tableName(), '')
     #  QSqlField::QSqlField(const QSqlField &other)
     made = QSqlField(other)
+    self.assertAnswer(made.value(), QVariant())
+    self.assertAnswer(made.name(), '')
+    self.assertAnswer(made.tableName(), '')
+    self.assertAnswer(made.metaType(), QMetaType())
+    self.assertAnswer(made.type(), QVariant.Type.Invalid)
+    self.assertAnswer(made.isValid(), False)
     made = QSqlField(one)
     #  QSqlField::QSqlField(const QString &fieldName, QVariant::Type type,
     #      const QString &tableName)
     made = QSqlField('Hello World', QVariant.Type.Bool, 'abcdefgh')
     self.assertAnswer(made.value(), QVariant(False))
-    self.assertAnswer(made.name(), 'Hello World')
-    self.assertAnswer(made.tableName(), 'abcdefgh')
     self.assertAnswer(made.metaType(), QMetaType.fromName(b'bool'))
     self.assertAnswer(made.type(), QVariant.Type.Bool)
-    self.assertAnswer(made.isValid(), True)
     made = QSqlField('abcdefgh', QVariant.Type.UserType, 'x=1; y=2')
+    self.assertAnswer(made.value(), QVariant())
     self.assertAnswer(made.name(), 'abcdefgh')
     self.assertAnswer(made.tableName(), 'x=1; y=2')
+    self.assertAnswer(made.metaType(), QMetaType())
+    self.assertAnswer(made.type(), QVariant.Type.Invalid)
+    self.assertAnswer(made.isValid(), False)
     made = QSqlField('Hello World', QVariant.Type.Bool)
     self.assertAnswer(made.value(), QVariant(False))
-    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(made.tableName(), '')
     self.assertAnswer(made.metaType(), QMetaType.fromName(b'bool'))
     self.assertAnswer(made.type(), QVariant.Type.Bool)
-    self.assertAnswer(made.isValid(), True)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

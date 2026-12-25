@@ -49,5 +49,10 @@ class TestQItemEditorFactory(CharonTest):
 
   def test_made(self) -> None:
     """What a new QItemEditorFactory answers."""
+    one, other = self.one, self.other
     #  QItemEditorFactory::QItemEditorFactory()
     made = QItemEditorFactory()
+    #  QItemEditorFactory::QItemEditorFactory(const QItemEditorFactory
+    #      &other)
+    made = QItemEditorFactory(other)
+    made = QItemEditorFactory(one)

@@ -45,13 +45,6 @@ class TestQCalendarWidget(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
-  def test_selected_date(self) -> None:
-    """What 'selectedDate' answers."""
-    one, other = self.one, self.other
-    #  QDate QCalendarWidget::selectedDate() const
-    self.assertAnswer(one.selectedDate(), QDate(2026, 12, 25))
-    self.assertAnswer(other.selectedDate(), QDate(2026, 12, 25))
-
   def test_year_shown(self) -> None:
     """What 'yearShown' answers."""
     one, other = self.one, self.other
@@ -250,6 +243,27 @@ class TestQCalendarWidget(CharonTest):
         QCalendarWidget.VerticalHeaderFormat.ISOWeekNumbers)
     other.setVerticalHeaderFormat(
         QCalendarWidget.VerticalHeaderFormat.ISOWeekNumbers)
+
+  def test_set_header_text_format(self) -> None:
+    """What 'setHeaderTextFormat' answers."""
+    other = self.other
+    #  void QCalendarWidget::setHeaderTextFormat(const QTextCharFormat
+    #      &format)
+    other.setHeaderTextFormat(QTextCharFormat())
+
+  def test_set_weekday_text_format(self) -> None:
+    """What 'setWeekdayTextFormat' answers."""
+    other = self.other
+    #  void QCalendarWidget::setWeekdayTextFormat(Qt::DayOfWeek dayOfWeek,
+    #      const QTextCharFormat &format)
+    other.setWeekdayTextFormat(Qt.DayOfWeek.Sunday, QTextCharFormat())
+
+  def test_set_date_text_format(self) -> None:
+    """What 'setDateTextFormat' answers."""
+    other = self.other
+    #  void QCalendarWidget::setDateTextFormat(QDate date, const
+    #      QTextCharFormat &format)
+    other.setDateTextFormat(QDate(1999, 12, 31), QTextCharFormat())
 
   def test_set_date_edit_enabled(self) -> None:
     """What 'setDateEditEnabled' answers."""

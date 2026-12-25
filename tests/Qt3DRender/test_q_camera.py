@@ -7,6 +7,7 @@ TestQCamera asks each function of QCamera what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QEntity, QNode
 from cutienator.Qt3DRender import QCamera, QCameraLens
 from cutienator.QtGui import QGuiApplication, QMatrix4x4, QQuaternion
 from cutienator.QtGui import QVector3D
@@ -732,6 +733,15 @@ class TestQCamera(CharonTest):
             0.0,
             0.0,
             1.0))
+
+  def test_made(self) -> None:
+    """What a new QCamera answers."""
+    #  Qt3DRender::QCamera::QCamera(QNode *parent)
+    parent = QNode()
+    made = QCamera(parent)
+    parent2 = QNode()
+    made = QCamera(parent2)
+    made = QCamera()
 
   def test_translate(self) -> None:
     """What 'translate' answers."""
@@ -1477,6 +1487,15 @@ class TestQCamera(CharonTest):
             0.0,
             0.0,
             1.0))
+
+  def test_view_entity(self) -> None:
+    """What 'viewEntity' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QCamera::viewEntity(Qt3DCore::QEntity *entity)
+    entity = QEntity()
+    one.viewEntity(entity)
+    entity2 = QEntity()
+    other.viewEntity(entity2)
 
   def test_near_plane_changed(self) -> None:
     """What 'nearPlaneChanged' answers."""

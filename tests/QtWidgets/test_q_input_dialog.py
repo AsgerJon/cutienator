@@ -191,8 +191,10 @@ class TestQInputDialog(CharonTest):
     #  void QInputDialog::setInputMode(InputMode mode)
     one.setInputMode(QInputDialog.InputMode.IntInput)
     self.assertAnswer(one.inputMode(), QInputDialog.InputMode.IntInput)
+    self.assertEqual(len(one.children()), 1)
     other.setInputMode(QInputDialog.InputMode.DoubleInput)
     self.assertAnswer(other.inputMode(), QInputDialog.InputMode.DoubleInput)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_label_text(self) -> None:
     """What 'setLabelText' answers."""
@@ -201,9 +203,11 @@ class TestQInputDialog(CharonTest):
     one.setLabelText('Hello World')
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(one.children()), 1)
     other.setLabelText('abcdefgh')
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_option(self) -> None:
     """What 'setOption' answers."""
@@ -214,6 +218,7 @@ class TestQInputDialog(CharonTest):
         one.options(), QInputDialog.InputDialogOptions.NoButtons)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(one.children()), 4)
     other.setOption(
         QInputDialog.InputDialogOption.UsePlainTextEditForTextInput, False)
     one.setOption(QInputDialog.InputDialogOption.NoButtons)
@@ -227,6 +232,7 @@ class TestQInputDialog(CharonTest):
         one.options(), QInputDialog.InputDialogOptions.NoButtons)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(one.children()), 4)
     other.setOptions(
         QInputDialog.InputDialogOptions.UsePlainTextEditForTextInput)
     self.assertAnswer(
@@ -234,6 +240,7 @@ class TestQInputDialog(CharonTest):
         QInputDialog.InputDialogOptions.UsePlainTextEditForTextInput)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(other.children()), 5)
 
   def test_set_text_value(self) -> None:
     """What 'setTextValue' answers."""
@@ -241,8 +248,10 @@ class TestQInputDialog(CharonTest):
     #  void QInputDialog::setTextValue(const QString &text)
     one.setTextValue('Hello World')
     self.assertAnswer(one.textValue(), 'Hello World')
+    self.assertEqual(len(one.children()), 1)
     other.setTextValue('abcdefgh')
     self.assertAnswer(other.textValue(), 'abcdefgh')
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_text_echo_mode(self) -> None:
     """What 'setTextEchoMode' answers."""
@@ -250,9 +259,11 @@ class TestQInputDialog(CharonTest):
     #  void QInputDialog::setTextEchoMode(QLineEdit::EchoMode mode)
     one.setTextEchoMode(QLineEdit.EchoMode.NoEcho)
     self.assertAnswer(one.textEchoMode(), QLineEdit.EchoMode.NoEcho)
+    self.assertEqual(len(one.children()), 1)
     other.setTextEchoMode(QLineEdit.EchoMode.PasswordEchoOnEdit)
     self.assertAnswer(
         other.textEchoMode(), QLineEdit.EchoMode.PasswordEchoOnEdit)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_combo_box_editable(self) -> None:
     """What 'setComboBoxEditable' answers."""
@@ -260,7 +271,9 @@ class TestQInputDialog(CharonTest):
     #  void QInputDialog::setComboBoxEditable(bool editable)
     one.setComboBoxEditable(True)
     self.assertAnswer(one.isComboBoxEditable(), True)
+    self.assertEqual(len(one.children()), 2)
     other.setComboBoxEditable(False)
+    self.assertEqual(len(other.children()), 2)
 
   def test_set_combo_box_items(self) -> None:
     """What 'setComboBoxItems' answers."""
@@ -272,12 +285,14 @@ class TestQInputDialog(CharonTest):
     self.assertAnswer(
         one.comboBoxItems(),
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
+    self.assertEqual(len(one.children()), 1)
     other.setComboBoxItems(
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
     self.assertAnswer(other.textValue(), 'x')
     self.assertAnswer(
         other.comboBoxItems(),
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_int_value(self) -> None:
     """What 'setIntValue' answers."""
@@ -286,9 +301,11 @@ class TestQInputDialog(CharonTest):
     one.setIntValue(2)
     self.assertAnswer(one.inputMode(), QInputDialog.InputMode.IntInput)
     self.assertAnswer(one.intValue(), 2)
+    self.assertEqual(len(one.children()), 1)
     other.setIntValue(3)
     self.assertAnswer(other.inputMode(), QInputDialog.InputMode.IntInput)
     self.assertAnswer(other.intValue(), 3)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_int_minimum(self) -> None:
     """What 'setIntMinimum' answers."""
@@ -297,9 +314,11 @@ class TestQInputDialog(CharonTest):
     one.setIntMinimum(2)
     self.assertAnswer(one.intValue(), 2)
     self.assertAnswer(one.intMinimum(), 2)
+    self.assertEqual(len(one.children()), 1)
     other.setIntMinimum(3)
     self.assertAnswer(other.intValue(), 3)
     self.assertAnswer(other.intMinimum(), 3)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_int_maximum(self) -> None:
     """What 'setIntMaximum' answers."""
@@ -307,8 +326,10 @@ class TestQInputDialog(CharonTest):
     #  void QInputDialog::setIntMaximum(int max)
     one.setIntMaximum(2)
     self.assertAnswer(one.intMaximum(), 2)
+    self.assertEqual(len(one.children()), 1)
     other.setIntMaximum(3)
     self.assertAnswer(other.intMaximum(), 3)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_int_range(self) -> None:
     """What 'setIntRange' answers."""
@@ -318,10 +339,12 @@ class TestQInputDialog(CharonTest):
     self.assertAnswer(one.intValue(), 2)
     self.assertAnswer(one.intMinimum(), 2)
     self.assertAnswer(one.intMaximum(), 3)
+    self.assertEqual(len(one.children()), 1)
     other.setIntRange(3, 5)
     self.assertAnswer(other.intValue(), 3)
     self.assertAnswer(other.intMinimum(), 3)
     self.assertAnswer(other.intMaximum(), 5)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_int_step(self) -> None:
     """What 'setIntStep' answers."""
@@ -329,8 +352,10 @@ class TestQInputDialog(CharonTest):
     #  void QInputDialog::setIntStep(int step)
     one.setIntStep(2)
     self.assertAnswer(one.intStep(), 2)
+    self.assertEqual(len(one.children()), 1)
     other.setIntStep(3)
     self.assertAnswer(other.intStep(), 3)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_double_value(self) -> None:
     """What 'setDoubleValue' answers."""
@@ -339,9 +364,11 @@ class TestQInputDialog(CharonTest):
     one.setDoubleValue(1.5)
     self.assertAnswer(one.inputMode(), QInputDialog.InputMode.DoubleInput)
     self.assertAnswer(one.doubleValue(), 1.5)
+    self.assertEqual(len(one.children()), 1)
     other.setDoubleValue(0.25)
     self.assertAnswer(other.inputMode(), QInputDialog.InputMode.DoubleInput)
     self.assertAnswer(other.doubleValue(), 0.25)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_double_minimum(self) -> None:
     """What 'setDoubleMinimum' answers."""
@@ -350,9 +377,11 @@ class TestQInputDialog(CharonTest):
     one.setDoubleMinimum(1.5)
     self.assertAnswer(one.doubleValue(), 1.5)
     self.assertAnswer(one.doubleMinimum(), 1.5)
+    self.assertEqual(len(one.children()), 1)
     other.setDoubleMinimum(0.25)
     self.assertAnswer(other.doubleValue(), 0.25)
     self.assertAnswer(other.doubleMinimum(), 0.25)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_double_maximum(self) -> None:
     """What 'setDoubleMaximum' answers."""
@@ -360,8 +389,10 @@ class TestQInputDialog(CharonTest):
     #  void QInputDialog::setDoubleMaximum(double max)
     one.setDoubleMaximum(1.5)
     self.assertAnswer(one.doubleMaximum(), 1.5)
+    self.assertEqual(len(one.children()), 1)
     other.setDoubleMaximum(0.25)
     self.assertAnswer(other.doubleMaximum(), 0.25)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_double_range(self) -> None:
     """What 'setDoubleRange' answers."""
@@ -371,18 +402,22 @@ class TestQInputDialog(CharonTest):
     self.assertAnswer(one.doubleValue(), 1.5)
     self.assertAnswer(one.doubleMinimum(), 1.5)
     self.assertAnswer(one.doubleMaximum(), 1.5)
+    self.assertEqual(len(one.children()), 1)
     other.setDoubleRange(0.25, 3.0)
     self.assertAnswer(other.doubleValue(), 0.25)
     self.assertAnswer(other.doubleMinimum(), 0.25)
     self.assertAnswer(other.doubleMaximum(), 3.0)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_double_decimals(self) -> None:
     """What 'setDoubleDecimals' answers."""
     one, other = self.one, self.other
     #  void QInputDialog::setDoubleDecimals(int decimals)
     one.setDoubleDecimals(2)
+    self.assertEqual(len(one.children()), 1)
     other.setDoubleDecimals(3)
     self.assertAnswer(other.doubleDecimals(), 3)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_ok_button_text(self) -> None:
     """What 'setOkButtonText' answers."""
@@ -391,9 +426,11 @@ class TestQInputDialog(CharonTest):
     one.setOkButtonText('Hello World')
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(one.children()), 4)
     other.setOkButtonText('abcdefgh')
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(other.children()), 4)
 
   def test_set_cancel_button_text(self) -> None:
     """What 'setCancelButtonText' answers."""
@@ -402,9 +439,11 @@ class TestQInputDialog(CharonTest):
     one.setCancelButtonText('Hello World')
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(one.children()), 4)
     other.setCancelButtonText('abcdefgh')
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(other.children()), 4)
 
   def test_set_visible(self) -> None:
     """What 'setVisible' answers."""
@@ -414,6 +453,7 @@ class TestQInputDialog(CharonTest):
     self.assertAnswer(one.maximumWidth(), 524287)
     self.assertAnswer(one.isVisible(), True)
     self.assertAnswer(one.isHidden(), False)
+    self.assertEqual(len(one.children()), 4)
     other.setVisible(False)
 
   def test_set_double_step(self) -> None:
@@ -422,8 +462,10 @@ class TestQInputDialog(CharonTest):
     #  void QInputDialog::setDoubleStep(double step)
     one.setDoubleStep(1.5)
     self.assertAnswer(one.doubleStep(), 1.5)
+    self.assertEqual(len(one.children()), 1)
     other.setDoubleStep(0.25)
     self.assertAnswer(other.doubleStep(), 0.25)
+    self.assertEqual(len(other.children()), 1)
 
   def test_made(self) -> None:
     """What a new QInputDialog answers."""
@@ -441,6 +483,18 @@ class TestQInputDialog(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204479))
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    parent2 = QWidget()
+    made = QInputDialog(parent2, Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013253629))
     made = QInputDialog()
     parent3 = QWidget()
     made = QInputDialog(parent3)
@@ -464,12 +518,14 @@ class TestQInputDialog(CharonTest):
     self.assertAnswer(one.maximumWidth(), 524287)
     self.assertAnswer(one.isVisible(), True)
     self.assertAnswer(one.isHidden(), False)
+    self.assertEqual(len(one.children()), 4)
     other.open()
     self.assertAnswer(other.isModal(), True)
     self.assertAnswer(other.windowModality(), Qt.WindowModality.WindowModal)
     self.assertAnswer(other.maximumWidth(), 524287)
     self.assertAnswer(other.isVisible(), True)
     self.assertAnswer(other.isHidden(), False)
+    self.assertEqual(len(other.children()), 4)
 
   def test_text_value_changed(self) -> None:
     """What 'textValueChanged' answers."""

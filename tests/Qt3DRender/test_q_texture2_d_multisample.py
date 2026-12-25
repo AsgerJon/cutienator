@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QTexture2DMultisample
 from cutienator.QtGui import QGuiApplication
 
@@ -44,3 +45,13 @@ class TestQTexture2DMultisample(CharonTest):
     #      const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QTexture2DMultisample answers."""
+    #  Qt3DRender::QTexture2DMultisample::QTexture2DMultisample(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QTexture2DMultisample(parent)
+    parent2 = QNode()
+    made = QTexture2DMultisample(parent2)
+    made = QTexture2DMultisample()

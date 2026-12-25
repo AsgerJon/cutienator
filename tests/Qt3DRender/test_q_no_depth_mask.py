@@ -7,6 +7,7 @@ TestQNoDepthMask asks each function of QNoDepthMask what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QNoDepthMask
 from cutienator.QtGui import QGuiApplication
 
@@ -40,3 +41,12 @@ class TestQNoDepthMask(CharonTest):
     #  const QMetaObject *Qt3DRender::QNoDepthMask::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QNoDepthMask answers."""
+    #  Qt3DRender::QNoDepthMask::QNoDepthMask(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QNoDepthMask(parent)
+    parent2 = QNode()
+    made = QNoDepthMask(parent2)
+    made = QNoDepthMask()

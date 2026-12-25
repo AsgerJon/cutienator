@@ -132,6 +132,24 @@ class TestQMetaSequence(CharonTest):
     self.assertAnswer(one.canGetValueAtConstIterator(), False)
     self.assertAnswer(other.canGetValueAtConstIterator(), False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QMetaSequence &lhs, const QMetaSequence &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QMetaSequence(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QMetaSequence &lhs, const QMetaSequence &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QMetaSequence(), False)
+
   def test_made(self) -> None:
     """What a new QMetaSequence answers."""
     one, other = self.one, self.other

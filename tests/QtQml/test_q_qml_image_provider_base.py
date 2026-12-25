@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QCoreApplication
 from cutienator.QtQml import QQmlImageProviderBase
 
 from tests.charon_test import CharonTest
@@ -15,6 +16,8 @@ from tests.charon_test import CharonTest
 
 class TestQQmlImageProviderBase(CharonTest):
   """The functions of QQmlImageProviderBase."""
+
+  __needed_application__ = QCoreApplication
 
 
   def test_tr(self) -> None:

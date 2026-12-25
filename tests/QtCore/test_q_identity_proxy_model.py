@@ -8,9 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QIdentityProxyModel, QMimeData, QModelIndex
-from cutienator.QtCore import QObject, QStringList, QStringListModel
-from cutienator.QtCore import QVariant, Qt
+from cutienator.QtCore import QIdentityProxyModel, QItemSelection, QList
+from cutienator.QtCore import QMimeData, QModelIndex, QObject, QStringList
+from cutienator.QtCore import QStringListModel, QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -54,42 +54,33 @@ class TestQIdentityProxyModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QIdentityProxyModel::index(int row, int column, const
     #      QModelIndex &parent) const
-    given = one.index(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.index(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = one.index(2, 3)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.index(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.index(3, 5, QModelIndex()), QModelIndex())
+    self.assertAnswer(one.index(2, 3), QModelIndex())
 
   def test_map_from_source(self) -> None:
     """What 'mapFromSource' answers."""
     one, other = self.one, self.other
     #  QModelIndex QIdentityProxyModel::mapFromSource(const QModelIndex
     #      &sourceIndex) const
-    given = one.mapFromSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.mapFromSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.mapFromSource(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.mapFromSource(QModelIndex()), QModelIndex())
 
   def test_map_to_source(self) -> None:
     """What 'mapToSource' answers."""
     one, other = self.one, self.other
     #  QModelIndex QIdentityProxyModel::mapToSource(const QModelIndex
     #      &proxyIndex) const
-    given = one.mapToSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.mapToSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.mapToSource(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.mapToSource(QModelIndex()), QModelIndex())
 
   def test_parent(self) -> None:
     """What 'parent' answers."""
     one, other = self.one, self.other
     #  QModelIndex QIdentityProxyModel::parent(const QModelIndex &child)
     #      const
-    given = one.parent(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.parent(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.parent(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.parent(QModelIndex()), QModelIndex())
 
   def test_row_count(self) -> None:
     """What 'rowCount' answers."""
@@ -116,10 +107,55 @@ class TestQIdentityProxyModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QIdentityProxyModel::sibling(int row, int column, const
     #      QModelIndex &idx) const
-    given = one.sibling(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.sibling(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.sibling(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.sibling(3, 5, QModelIndex()), QModelIndex())
+
+  def test_map_selection_from_source(self) -> None:
+    """What 'mapSelectionFromSource' answers."""
+    one, other = self.one, self.other
+    #  QItemSelection QIdentityProxyModel::mapSelectionFromSource(const
+    #      QItemSelection &selection) const
+    given = one.mapSelectionFromSource(
+        QItemSelection(QModelIndex(), QModelIndex()))
+    self.assertIs(type(given), QItemSelection)
+    given = other.mapSelectionFromSource(
+        QItemSelection(QModelIndex(), QModelIndex()))
+    self.assertIs(type(given), QItemSelection)
+
+  def test_map_selection_to_source(self) -> None:
+    """What 'mapSelectionToSource' answers."""
+    one, other = self.one, self.other
+    #  QItemSelection QIdentityProxyModel::mapSelectionToSource(const
+    #      QItemSelection &selection) const
+    given = one.mapSelectionToSource(
+        QItemSelection(QModelIndex(), QModelIndex()))
+    self.assertIs(type(given), QItemSelection)
+    given = other.mapSelectionToSource(
+        QItemSelection(QModelIndex(), QModelIndex()))
+    self.assertIs(type(given), QItemSelection)
+
+  def test_match(self) -> None:
+    """What 'match' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QIdentityProxyModel::match(const QModelIndex &start,
+    #      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
+    #      const
+    self.assertAnswer(
+        one.match(
+            QModelIndex(), 2, QVariant(5), 3, Qt.MatchFlags.MatchContains),
+        QList[QModelIndex]([]))
+    self.assertAnswer(
+        other.match(
+            QModelIndex(),
+            3,
+            QVariant('12'),
+            5,
+            Qt.MatchFlags.MatchRecursive),
+        QList[QModelIndex]([]))
+    self.assertAnswer(
+        one.match(QModelIndex(), 2, QVariant(5)), QList[QModelIndex]([]))
+    self.assertAnswer(
+        one.match(QModelIndex(), 2, QVariant(5), 3), QList[QModelIndex]([]))
 
   def test_handle_source_layout_changes(self) -> None:
     """What 'handleSourceLayoutChanges' answers."""

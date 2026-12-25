@@ -175,6 +175,17 @@ class TestQStringRef(CharonTest):
         other.contains('Hello World', Qt.CaseSensitivity.CaseSensitive),
         False)
     self.assertAnswer(one.contains('Hello World'), False)
+    #  bool QStringRef::contains(const QStringRef &str, Qt::CaseSensitivity
+    #      cs) const
+    self.assertAnswer(
+        one.contains(other, Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(
+        other.contains(one, Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(
+        one.contains(one, Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(
+        other.contains(QStringRef(), Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(one.contains(other), True)
     #  bool QStringRef::contains(QChar ch, Qt::CaseSensitivity cs) const
     self.assertAnswer(
         one.contains(QChar('l'), Qt.CaseSensitivity.CaseSensitive), False)
@@ -204,6 +215,48 @@ class TestQStringRef(CharonTest):
             QLatin1String('Hello World'), Qt.CaseSensitivity.CaseSensitive),
         False)
     self.assertAnswer(one.contains(QLatin1String('Hello World')), False)
+
+  def test_split(self) -> None:
+    """What 'split' answers."""
+    one, other = self.one, self.other
+    #  QList<QStringRef> QStringRef::split(const QString &sep,
+    #      Qt::SplitBehavior behavior, Qt::CaseSensitivity cs) const
+    self.assertEqual(
+        len(
+            one.split(
+                'Hello World',
+                Qt.SplitBehavior.SkipEmptyParts,
+                Qt.CaseSensitivity.CaseSensitive)),
+        0)
+    self.assertEqual(
+        len(
+            other.split(
+                'abcdefgh',
+                Qt.SplitBehavior.SkipEmptyParts,
+                Qt.CaseSensitivity.CaseSensitive)),
+        0)
+    self.assertEqual(len(one.split('Hello World')), 1)
+    self.assertEqual(
+        len(one.split('Hello World', Qt.SplitBehavior.SkipEmptyParts)), 0)
+    #  QList<QStringRef> QStringRef::split(QChar sep, Qt::SplitBehavior
+    #      behavior, Qt::CaseSensitivity cs) const
+    self.assertEqual(
+        len(
+            one.split(
+                QChar('l'),
+                Qt.SplitBehavior.SkipEmptyParts,
+                Qt.CaseSensitivity.CaseSensitive)),
+        0)
+    self.assertEqual(
+        len(
+            other.split(
+                QChar('b'),
+                Qt.SplitBehavior.SkipEmptyParts,
+                Qt.CaseSensitivity.CaseSensitive)),
+        0)
+    self.assertEqual(len(one.split(QChar('l'))), 1)
+    self.assertEqual(
+        len(one.split(QChar('l'), Qt.SplitBehavior.SkipEmptyParts)), 0)
 
   def test_left(self) -> None:
     """What 'left' answers."""
@@ -289,6 +342,18 @@ class TestQStringRef(CharonTest):
         other.startsWith(QChar('l'), Qt.CaseSensitivity.CaseSensitive),
         False)
     self.assertAnswer(one.startsWith(QChar('l')), False)
+    #  bool QStringRef::startsWith(const QStringRef &c, Qt::CaseSensitivity
+    #      cs) const
+    self.assertAnswer(
+        one.startsWith(other, Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(
+        other.startsWith(one, Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(
+        one.startsWith(one, Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(
+        other.startsWith(QStringRef(), Qt.CaseSensitivity.CaseSensitive),
+        True)
+    self.assertAnswer(one.startsWith(other), True)
 
   def test_ends_with(self) -> None:
     """What 'endsWith' answers."""
@@ -333,6 +398,17 @@ class TestQStringRef(CharonTest):
     self.assertAnswer(
         other.endsWith(QChar('l'), Qt.CaseSensitivity.CaseSensitive), False)
     self.assertAnswer(one.endsWith(QChar('l')), False)
+    #  bool QStringRef::endsWith(const QStringRef &c, Qt::CaseSensitivity cs)
+    #      const
+    self.assertAnswer(
+        one.endsWith(other, Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(
+        other.endsWith(one, Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(
+        one.endsWith(one, Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(
+        other.endsWith(QStringRef(), Qt.CaseSensitivity.CaseSensitive), True)
+    self.assertAnswer(one.endsWith(other), True)
 
   def test_unicode(self) -> None:
     """What 'unicode' answers."""
@@ -667,6 +743,16 @@ class TestQStringRef(CharonTest):
     self.assertAnswer(other == 'abcdefgh', False)
     self.assertAnswer(one == 'x=1; y=2', False)
     self.assertAnswer(other == 'Hello World', False)
+    #  bool operator==(QChar a0, const QStringRef &a1)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QStringRef(), True)
+    #  bool operator==(const QStringRef &s1, const QStringRef &s2)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QStringRef(), True)
 
   def test_ne(self) -> None:
     """What 'operator!=' answers."""
@@ -676,6 +762,11 @@ class TestQStringRef(CharonTest):
     self.assertAnswer(other != 'abcdefgh', True)
     self.assertAnswer(one != 'x=1; y=2', True)
     self.assertAnswer(other != 'Hello World', True)
+    #  bool operator!=(const QStringRef &s1, const QStringRef &s2)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QStringRef(), False)
 
   def test_lt(self) -> None:
     """What 'operator<' answers."""
@@ -685,6 +776,16 @@ class TestQStringRef(CharonTest):
     self.assertAnswer(other < 'abcdefgh', True)
     self.assertAnswer(one < 'x=1; y=2', True)
     self.assertAnswer(other < 'Hello World', True)
+    #  bool operator>(QChar a0, const QStringRef &a1)
+    self.assertAnswer(one < other, False)
+    self.assertAnswer(other < one, False)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(other < QStringRef(), False)
+    #  bool operator<(const QStringRef &s1, const QStringRef &s2)
+    self.assertAnswer(one < other, False)
+    self.assertAnswer(other < one, False)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(other < QStringRef(), False)
 
   def test_le(self) -> None:
     """What 'operator<=' answers."""
@@ -694,6 +795,11 @@ class TestQStringRef(CharonTest):
     self.assertAnswer(other <= 'abcdefgh', True)
     self.assertAnswer(one <= 'x=1; y=2', True)
     self.assertAnswer(other <= 'Hello World', True)
+    #  bool operator<=(const QStringRef &s1, const QStringRef &s2)
+    self.assertAnswer(one <= other, True)
+    self.assertAnswer(other <= one, True)
+    self.assertAnswer(one <= one, True)
+    self.assertAnswer(other <= QStringRef(), True)
 
   def test_gt(self) -> None:
     """What 'operator>' answers."""
@@ -703,6 +809,16 @@ class TestQStringRef(CharonTest):
     self.assertAnswer(other > 'abcdefgh', False)
     self.assertAnswer(one > 'x=1; y=2', False)
     self.assertAnswer(other > 'Hello World', False)
+    #  bool operator<(QChar a0, const QStringRef &a1)
+    self.assertAnswer(one > other, False)
+    self.assertAnswer(other > one, False)
+    self.assertAnswer(one > one, False)
+    self.assertAnswer(other > QStringRef(), False)
+    #  bool operator>(const QStringRef &s1, const QStringRef &s2)
+    self.assertAnswer(one > other, False)
+    self.assertAnswer(other > one, False)
+    self.assertAnswer(one > one, False)
+    self.assertAnswer(other > QStringRef(), False)
 
   def test_ge(self) -> None:
     """What 'operator>=' answers."""
@@ -712,6 +828,11 @@ class TestQStringRef(CharonTest):
     self.assertAnswer(other >= 'abcdefgh', False)
     self.assertAnswer(one >= 'x=1; y=2', False)
     self.assertAnswer(other >= 'Hello World', False)
+    #  bool operator>=(const QStringRef &s1, const QStringRef &s2)
+    self.assertAnswer(one >= other, True)
+    self.assertAnswer(other >= one, True)
+    self.assertAnswer(one >= one, True)
+    self.assertAnswer(other >= QStringRef(), True)
 
   def test_made(self) -> None:
     """What a new QStringRef answers."""

@@ -734,6 +734,11 @@ class TestQLocale(CharonTest):
         other == QLocale(
             QLocale.Language.English, QLocale.Country.UnitedStates),
         True)
+    #  bool operator==(const QLocale &lhs, const Language &rhs)
+    self.assertAnswer(one == QLocale.Language.C, False)
+    self.assertAnswer(other == QLocale.Language.Walamo, False)
+    self.assertAnswer(one == QLocale.Language.Marshallese, False)
+    self.assertAnswer(other == QLocale.Language.JolaFonyi, False)
 
   def test_ne(self) -> None:
     """What 'operator!=' answers."""
@@ -746,6 +751,11 @@ class TestQLocale(CharonTest):
         other != QLocale(
             QLocale.Language.English, QLocale.Country.UnitedStates),
         False)
+    #  bool operator!=(const QLocale &lhs, const Language &rhs)
+    self.assertAnswer(one != QLocale.Language.C, True)
+    self.assertAnswer(other != QLocale.Language.Walamo, True)
+    self.assertAnswer(one != QLocale.Language.Marshallese, True)
+    self.assertAnswer(other != QLocale.Language.JolaFonyi, True)
 
   def test_made(self) -> None:
     """What a new QLocale answers."""

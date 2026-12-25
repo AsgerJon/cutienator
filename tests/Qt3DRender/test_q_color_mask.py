@@ -7,6 +7,7 @@ TestQColorMask asks each function of QColorMask what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QColorMask
 from cutienator.QtGui import QGuiApplication
 
@@ -100,6 +101,15 @@ class TestQColorMask(CharonTest):
     one.setAlphaMasked(True)
     other.setAlphaMasked(False)
     self.assertAnswer(other.isAlphaMasked(), False)
+
+  def test_made(self) -> None:
+    """What a new QColorMask answers."""
+    #  Qt3DRender::QColorMask::QColorMask(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QColorMask(parent)
+    parent2 = QNode()
+    made = QColorMask(parent2)
+    made = QColorMask()
 
   def test_red_masked_changed(self) -> None:
     """What 'redMaskedChanged' answers."""

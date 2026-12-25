@@ -569,6 +569,32 @@ class TestQCborValue(CharonTest):
     self.assertAnswer(
         QCborValue(QLatin1String('abcdefgh')),
         QCborValue.fromCbor(QByteArray(b'habcdefgh')))
+    #  QCborValue::QCborValue(const QCborArray &a)
+    self.assertAnswer(
+        QCborValue(
+            QCborValue.fromCbor(
+                QByteArray(
+                    b'\x88\x01\x02\x03\x04\x05\x06\x07\x08')).toArray()),
+        QCborValue.fromCbor(
+            QByteArray(b'\x88\x01\x02\x03\x04\x05\x06\x07\x08')))
+    self.assertAnswer(
+        QCborValue(
+            QCborValue.fromCbor(
+                QByteArray(
+                    b'\x88\x08\x07\x06\x05\x04\x03\x02\x01')).toArray()),
+        QCborValue.fromCbor(
+            QByteArray(b'\x88\x08\x07\x06\x05\x04\x03\x02\x01')))
+    #  QCborValue::QCborValue(const QCborMap &m)
+    self.assertAnswer(
+        QCborValue(
+            QCborValue.fromCbor(
+                QByteArray(b'\xa2\x03\x05\x61a\x07')).toMap()),
+        QCborValue.fromCbor(QByteArray(b'\xa2\x03\x05aa\x07')))
+    self.assertAnswer(
+        QCborValue(
+            QCborValue.fromCbor(
+                QByteArray(b'\xa2\x02\x61b\x63abc\x01')).toMap()),
+        QCborValue.fromCbor(QByteArray(b'\xa2\x02abcabc\x01')))
     #  QCborValue::QCborValue(const QDateTime &dt)
     self.assertAnswer(
         QCborValue(

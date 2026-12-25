@@ -7,7 +7,7 @@ TestQAreaSeries asks each function of QAreaSeries what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCharts import QAbstractSeries, QAreaSeries
+from cutienator.QtCharts import QAbstractSeries, QAreaSeries, QLineSeries
 from cutienator.QtCore import QObject, QPointF, Qt
 from cutienator.QtGui import QBrush, QColor, QFont, QPen
 from cutienator.QtWidgets import QApplication
@@ -129,33 +129,6 @@ class TestQAreaSeries(CharonTest):
     self.assertAnswer(one.pointLabelsVisible(), False)
     self.assertAnswer(other.pointLabelsVisible(), False)
 
-  def test_point_labels_font(self) -> None:
-    """What 'pointLabelsFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QAreaSeries::pointLabelsFont() const
-    given = one.pointLabelsFont()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.pointSize(), 8)
-    self.assertAnswer(given.pointSizeF(), 8.34563465)
-    self.assertAnswer(
-        given.key(),
-        'Sans Serif,8.34563,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(),
-        'Sans Serif,8.34563,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 2)
-    given = other.pointLabelsFont()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.pointSize(), 8)
-    self.assertAnswer(given.pointSizeF(), 8.34563465)
-    self.assertAnswer(
-        given.key(),
-        'Sans Serif,8.34563,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(),
-        'Sans Serif,8.34563,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 2)
-
   def test_point_labels_color(self) -> None:
     """What 'pointLabelsColor' answers."""
     one, other = self.one, self.other
@@ -169,6 +142,24 @@ class TestQAreaSeries(CharonTest):
     #  bool QAreaSeries::pointLabelsClipping() const
     self.assertAnswer(one.pointLabelsClipping(), True)
     self.assertAnswer(other.pointLabelsClipping(), True)
+
+  def test_set_upper_series(self) -> None:
+    """What 'setUpperSeries' answers."""
+    one, other = self.one, self.other
+    #  void QAreaSeries::setUpperSeries(QLineSeries *series)
+    series = QLineSeries()
+    one.setUpperSeries(series)
+    series2 = QLineSeries()
+    other.setUpperSeries(series2)
+
+  def test_set_lower_series(self) -> None:
+    """What 'setLowerSeries' answers."""
+    one, other = self.one, self.other
+    #  void QAreaSeries::setLowerSeries(QLineSeries *series)
+    series = QLineSeries()
+    one.setLowerSeries(series)
+    series2 = QLineSeries()
+    other.setLowerSeries(series2)
 
   def test_set_pen(self) -> None:
     """What 'setPen' answers."""
@@ -279,7 +270,11 @@ class TestQAreaSeries(CharonTest):
     one, other = self.one, self.other
     #  void QAreaSeries::setPointLabelsFont(const QFont &font)
     one.setPointLabelsFont(QFont('Hello World', 12))
+    self.assertAnswer(
+        one.pointLabelsFont(), QFont('Hello World', 12, 400, False))
     other.setPointLabelsFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(
+        other.pointLabelsFont(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_point_labels_color(self) -> None:
     """What 'setPointLabelsColor' answers."""
@@ -301,6 +296,16 @@ class TestQAreaSeries(CharonTest):
 
   def test_made(self) -> None:
     """What a new QAreaSeries answers."""
+    #  QAreaSeries::QAreaSeries(QLineSeries *upperSeries, QLineSeries
+    #      *lowerSeries)
+    upperSeries3 = QLineSeries()
+    lowerSeries = QLineSeries()
+    made = QAreaSeries(upperSeries3, lowerSeries)
+    upperSeries4 = QLineSeries()
+    lowerSeries2 = QLineSeries()
+    made = QAreaSeries(upperSeries4, lowerSeries2)
+    upperSeries5 = QLineSeries()
+    made = QAreaSeries(upperSeries5)
     #  QAreaSeries::QAreaSeries(QObject *parent)
     parent = QObject()
     made = QAreaSeries(parent)
@@ -403,6 +408,19 @@ class TestQAreaSeries(CharonTest):
     #  void QAreaSeries::pointLabelsVisibilityChanged(bool visible)
     self.assertEmits(one.pointLabelsVisibilityChanged, (True,), (True,))
     self.assertEmits(other.pointLabelsVisibilityChanged, (False,), (False,))
+
+  def test_point_labels_font_changed(self) -> None:
+    """What 'pointLabelsFontChanged' answers."""
+    one, other = self.one, self.other
+    #  void QAreaSeries::pointLabelsFontChanged(const QFont &font)
+    self.assertEmits(
+        one.pointLabelsFontChanged,
+        (QFont('Hello World', 12),),
+        (QFont('Hello World', 12, 400, False),))
+    self.assertEmits(
+        other.pointLabelsFontChanged,
+        (QFont('abcdefgh', 9, 75),),
+        (QFont('abcdefgh', 9, 75, False),))
 
   def test_point_labels_color_changed(self) -> None:
     """What 'pointLabelsColorChanged' answers."""

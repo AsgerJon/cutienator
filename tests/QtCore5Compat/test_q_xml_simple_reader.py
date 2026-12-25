@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore5Compat import QXmlSimpleReader
+from cutienator.QtCore5Compat import QXmlInputSource, QXmlSimpleReader
 
 from tests.charon_test import CharonTest
 
@@ -101,6 +101,15 @@ class TestQXmlSimpleReader(CharonTest):
     """What a new QXmlSimpleReader answers."""
     #  QXmlSimpleReader::QXmlSimpleReader()
     made = QXmlSimpleReader()
+
+  def test_parse(self) -> None:
+    """What 'parse' answers."""
+    one, other = self.one, self.other
+    #  bool QXmlSimpleReader::parse(const QXmlInputSource &input)
+    self.assertAnswer(one.parse(QXmlInputSource()), False)
+    self.assertAnswer(other.parse(QXmlInputSource()), False)
+    self.assertAnswer(one.parse(QXmlInputSource()), False)
+    self.assertAnswer(other.parse(QXmlInputSource()), False)
 
   def test_parse_continue(self) -> None:
     """What 'parseContinue' answers."""

@@ -7,6 +7,7 @@ TestQCuboidMesh asks each function of QCuboidMesh what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QCuboidMesh
 from cutienator.QtCore import QSize
 from cutienator.QtGui import QGuiApplication
@@ -140,6 +141,15 @@ class TestQCuboidMesh(CharonTest):
     self.assertAnswer(one.xyMeshResolution(), QSize(30, 20))
     other.setXYMeshResolution(QSize(7, 45))
     self.assertAnswer(other.xyMeshResolution(), QSize(7, 45))
+
+  def test_made(self) -> None:
+    """What a new QCuboidMesh answers."""
+    #  Qt3DExtras::QCuboidMesh::QCuboidMesh(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QCuboidMesh(parent)
+    parent2 = QNode()
+    made = QCuboidMesh(parent2)
+    made = QCuboidMesh()
 
   def test_x_extent_changed(self) -> None:
     """What 'xExtentChanged' answers."""

@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtStateMachine import QHistoryState
+from cutienator.QtStateMachine import QEventTransition, QFinalState
+from cutienator.QtStateMachine import QHistoryState, QState
 
 from tests.charon_test import CharonTest
 
@@ -65,6 +66,29 @@ class TestQHistoryState(CharonTest):
     self.assertAnswer(
         other.historyType(), QHistoryState.HistoryType.ShallowHistory)
 
+  def test_set_default_transition(self) -> None:
+    """What 'setDefaultTransition' answers."""
+    one, other = self.one, self.other
+    #  void QHistoryState::setDefaultTransition(QAbstractTransition
+    #      *transition)
+    transition = QEventTransition()
+    one.setDefaultTransition(transition)
+    self.assertEqual(len(one.children()), 1)
+    transition2 = QEventTransition()
+    other.setDefaultTransition(transition2)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_set_default_state(self) -> None:
+    """What 'setDefaultState' answers."""
+    one, other = self.one, self.other
+    #  void QHistoryState::setDefaultState(QAbstractState *state)
+    state = QFinalState()
+    one.setDefaultState(state)
+    self.assertEqual(len(one.children()), 1)
+    state2 = QFinalState()
+    other.setDefaultState(state2)
+    self.assertEqual(len(other.children()), 1)
+
   def test_set_history_type(self) -> None:
     """What 'setHistoryType' answers."""
     one, other = self.one, self.other
@@ -75,6 +99,27 @@ class TestQHistoryState(CharonTest):
     other.setHistoryType(QHistoryState.HistoryType.DeepHistory)
     self.assertAnswer(
         other.historyType(), QHistoryState.HistoryType.DeepHistory)
+
+  def test_made(self) -> None:
+    """What a new QHistoryState answers."""
+    #  QHistoryState::QHistoryState(QState *parent)
+    parent = QState()
+    made = QHistoryState(parent)
+    parent2 = QState()
+    made = QHistoryState(parent2)
+    made = QHistoryState()
+    #  QHistoryState::QHistoryState(HistoryType type, QState *parent)
+    parent3 = QState()
+    made = QHistoryState(QHistoryState.HistoryType.DeepHistory, parent3)
+    self.assertAnswer(
+        made.historyType(), QHistoryState.HistoryType.DeepHistory)
+    parent4 = QState()
+    made = QHistoryState(QHistoryState.HistoryType.DeepHistory, parent4)
+    self.assertAnswer(
+        made.historyType(), QHistoryState.HistoryType.DeepHistory)
+    made = QHistoryState(QHistoryState.HistoryType.DeepHistory)
+    self.assertAnswer(
+        made.historyType(), QHistoryState.HistoryType.DeepHistory)
 
   def test_on_entry(self) -> None:
     """What 'onEntry' answers."""

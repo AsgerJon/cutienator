@@ -38,6 +38,44 @@ class TestQCborArray(CharonTest):
         QCborValue.fromCbor(
             QByteArray(b'\x88axbghbyzaabbbccccadae')).toArray())
 
+  def test_from_variant_list(self) -> None:
+    """What 'fromVariantList' answers."""
+    #  QCborArray QCborArray::fromVariantList(const QVariantList &list)
+    self.assertAnswer(
+        QCborArray.fromVariantList(
+            QList[QVariant](
+                [
+                    QVariant(5),
+                    QVariant('12'),
+                    QVariant(2.5),
+                    QVariant(5),
+                    QVariant('12'),
+                    QVariant(2.5),
+                    QVariant(5),
+                    QVariant('12')])),
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\x88\x05b12\xfb@\x04\x00\x00\x00\x00\x00\x00'
+                b'\x05b12\xfb@\x04\x00\x00\x00\x00\x00\x00\x05b'
+                b'12')).toArray())
+    self.assertAnswer(
+        QCborArray.fromVariantList(
+            QList[QVariant](
+                [
+                    QVariant('12'),
+                    QVariant(2.5),
+                    QVariant(5),
+                    QVariant('12'),
+                    QVariant(2.5),
+                    QVariant(5),
+                    QVariant('12'),
+                    QVariant(2.5)])),
+        QCborValue.fromCbor(
+            QByteArray(
+                b'\x88b12\xfb@\x04\x00\x00\x00\x00\x00\x00\x05b'
+                b'12\xfb@\x04\x00\x00\x00\x00\x00\x00\x05b12'
+                b'\xfb@\x04\x00\x00\x00\x00\x00\x00')).toArray())
+
   def test_from_json_array(self) -> None:
     """What 'fromJsonArray' answers."""
     #  QCborArray QCborArray::fromJsonArray(const QJsonArray &array)

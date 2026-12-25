@@ -7,6 +7,7 @@ TestQAxisSetting asks each function of QAxisSetting what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DInput import QAxisSetting
 from cutienator.QtCore import QList
 from cutienator.QtGui import QGuiApplication
@@ -72,6 +73,15 @@ class TestQAxisSetting(CharonTest):
     other.setDeadZoneRadius(0.25)
     self.assertAnswer(other.deadZoneRadius(), 0.25)
 
+  def test_set_axes(self) -> None:
+    """What 'setAxes' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QAxisSetting::setAxes(const QList<int> &axes)
+    one.setAxes(QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(one.axes(), QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.setAxes(QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(other.axes(), QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+
   def test_set_smooth_enabled(self) -> None:
     """What 'setSmoothEnabled' answers."""
     one, other = self.one, self.other
@@ -80,6 +90,15 @@ class TestQAxisSetting(CharonTest):
     self.assertAnswer(one.isSmoothEnabled(), True)
     other.setSmoothEnabled(False)
 
+  def test_made(self) -> None:
+    """What a new QAxisSetting answers."""
+    #  Qt3DInput::QAxisSetting::QAxisSetting(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAxisSetting(parent)
+    parent2 = QNode()
+    made = QAxisSetting(parent2)
+    made = QAxisSetting()
+
   def test_dead_zone_radius_changed(self) -> None:
     """What 'deadZoneRadiusChanged' answers."""
     one, other = self.one, self.other
@@ -87,6 +106,19 @@ class TestQAxisSetting(CharonTest):
     #      deadZoneRadius)
     self.assertEmits(one.deadZoneRadiusChanged, (1.5,), (1.5,))
     self.assertEmits(other.deadZoneRadiusChanged, (0.25,), (0.25,))
+
+  def test_axes_changed(self) -> None:
+    """What 'axesChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QAxisSetting::axesChanged(const QList<int> &axes)
+    self.assertEmits(
+        one.axesChanged,
+        (QList[int]([2, 3, 5, 7, 2, 3, 5, 7]),),
+        (QList[int]([2, 3, 5, 7, 2, 3, 5, 7]),))
+    self.assertEmits(
+        other.axesChanged,
+        (QList[int]([3, 5, 7, 2, 3, 5, 7, 2]),),
+        (QList[int]([3, 5, 7, 2, 3, 5, 7, 2]),))
 
   def test_smooth_changed(self) -> None:
     """What 'smoothChanged' answers."""

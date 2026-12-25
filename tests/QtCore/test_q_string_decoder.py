@@ -19,14 +19,16 @@ class TestQStringDecoder(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QStringDecoder()
+    self.one = QStringDecoder(
+        QStringConverter.Encoding.Utf16,
+        QStringConverterBase.Flags.Stateless)
     self.other = QStringDecoder()
 
   def test_required_space(self) -> None:
     """What 'requiredSpace' answers."""
     one, other = self.one, self.other
     #  qsizetype QStringDecoder::requiredSpace(qsizetype inputLength) const
-    self.assertAnswer(one.requiredSpace(2), 0)
+    self.assertAnswer(one.requiredSpace(2), 3)
     self.assertAnswer(other.requiredSpace(3), 0)
 
   def test_made(self) -> None:
@@ -35,21 +37,25 @@ class TestQStringDecoder(CharonTest):
     made = QStringDecoder(
         QStringConverter.Encoding.Utf16,
         QStringConverterBase.Flags.Stateless)
-    self.assertAnswer(made.isValid(), True)
-    self.assertAnswer(made.name(), 'UTF-16')
     made = QStringDecoder(
         QStringConverter.Encoding.System, QStringConverterBase.Flags.UsesIcu)
-    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.name(), None)
     made = QStringDecoder(QStringConverter.Encoding.Utf16)
-    self.assertAnswer(made.isValid(), True)
-    self.assertAnswer(made.name(), 'UTF-16')
     #  QStringDecoder::QStringDecoder()
     made = QStringDecoder()
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
     #  QStringDecoder::QStringDecoder(QAnyStringView name, Flags f)
     made = QStringDecoder(
         'Hello World', QStringConverterBase.Flags.Stateless)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
     made = QStringDecoder('abcdefgh', QStringConverterBase.Flags.UsesIcu)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
     made = QStringDecoder('Hello World')
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
 
   def test_decoder_for_html(self) -> None:
     """What 'decoderForHtml' answers."""

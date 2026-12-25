@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QBufferCapture
 from cutienator.QtGui import QGuiApplication
 
@@ -42,3 +43,12 @@ class TestQBufferCapture(CharonTest):
     #  const QMetaObject *Qt3DRender::QBufferCapture::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QBufferCapture answers."""
+    #  Qt3DRender::QBufferCapture::QBufferCapture(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QBufferCapture(parent)
+    parent2 = QNode()
+    made = QBufferCapture(parent2)
+    made = QBufferCapture()

@@ -21,7 +21,7 @@ class TestQWindowStateChangeEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QWindowStateChangeEvent(Qt.WindowStates.WindowMinimized)
+    self.one = QWindowStateChangeEvent(Qt.WindowStates.WindowMinimized, True)
     self.other = QWindowStateChangeEvent(Qt.WindowStates.WindowActive)
 
   def test_clone(self) -> None:
@@ -42,7 +42,7 @@ class TestQWindowStateChangeEvent(CharonTest):
     """What 'isOverride' answers."""
     one, other = self.one, self.other
     #  bool QWindowStateChangeEvent::isOverride() const
-    self.assertAnswer(one.isOverride(), False)
+    self.assertAnswer(one.isOverride(), True)
     self.assertAnswer(other.isOverride(), False)
 
   def test_made(self) -> None:
@@ -50,7 +50,8 @@ class TestQWindowStateChangeEvent(CharonTest):
     #  QWindowStateChangeEvent::QWindowStateChangeEvent(Qt::WindowStates
     #      oldState, bool isOverride)
     made = QWindowStateChangeEvent(Qt.WindowStates.WindowMinimized, True)
-    self.assertAnswer(made.isOverride(), True)
     made = QWindowStateChangeEvent(Qt.WindowStates.WindowActive, False)
     self.assertAnswer(made.oldState(), Qt.WindowStates.WindowActive)
+    self.assertAnswer(made.isOverride(), False)
     made = QWindowStateChangeEvent(Qt.WindowStates.WindowMinimized)
+    self.assertAnswer(made.isOverride(), False)

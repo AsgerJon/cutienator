@@ -9,6 +9,7 @@ in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QSkeletonMapping
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -50,3 +51,13 @@ class TestQSkeletonMapping(CharonTest):
     #      *Qt3DAnimation::QSkeletonMapping::skeleton() const
     self.assertIsNone(one.skeleton())
     self.assertIsNone(other.skeleton())
+
+  def test_made(self) -> None:
+    """What a new QSkeletonMapping answers."""
+    #  Qt3DAnimation::QSkeletonMapping::QSkeletonMapping(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QSkeletonMapping(parent)
+    parent2 = QNode()
+    made = QSkeletonMapping(parent2)
+    made = QSkeletonMapping()

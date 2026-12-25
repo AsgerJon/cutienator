@@ -7,6 +7,7 @@ TestQParameter asks each function of QParameter what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QParameter
 from cutienator.QtCore import QVariant
 from cutienator.QtGui import QGuiApplication
@@ -73,6 +74,28 @@ class TestQParameter(CharonTest):
     self.assertAnswer(one.value(), QVariant(5))
     other.setValue(QVariant('12'))
     self.assertAnswer(other.value(), QVariant('12'))
+
+  def test_made(self) -> None:
+    """What a new QParameter answers."""
+    #  Qt3DRender::QParameter::QParameter(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QParameter(parent)
+    parent2 = QNode()
+    made = QParameter(parent2)
+    made = QParameter()
+    #  Qt3DRender::QParameter::QParameter(const QString &name, const QVariant
+    #      &value, Qt3DCore::QNode *parent)
+    parent3 = QNode()
+    made = QParameter('Hello World', QVariant(5), parent3)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(made.value(), QVariant(5))
+    parent4 = QNode()
+    made = QParameter('abcdefgh', QVariant('12'), parent4)
+    self.assertAnswer(made.name(), 'abcdefgh')
+    self.assertAnswer(made.value(), QVariant('12'))
+    made = QParameter('Hello World', QVariant(5))
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(made.value(), QVariant(5))
 
   def test_value_changed(self) -> None:
     """What 'valueChanged' answers."""

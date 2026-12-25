@@ -347,29 +347,35 @@ class CuteSpace(ReadSpace, ABCSpace):
         raise bounce
       written = given
       given = (*(PlainValue.ofNumber(arg) for arg in given),)
-      swapped = []
-      for arg in given:
-        if isinstance(arg, (CuteNum, CuteFlags, CuteJoin)):
-          arg = DoorNumber(arg.value)
-        elif BytesLike._isOf(type(arg), ('QString',)):
-          arg = str(arg)
-        swapped.append(arg)
+      #  A QString is the text it holds. Beside a member the text alone is
+      #  tried first: in 'lastIndexOf(QString('b'), Qt.CaseSensitive)' the
+      #  number of the member would be taken for the place to begin at (by
+      #  hand on 2026-12-25, the ledger's P319).
+      texts = [str(arg) if BytesLike._isOf(type(arg), ('QString',)) else arg
+               for arg in given]
+      swapped = [DoorNumber(arg.value) if isinstance(
+          arg, (CuteNum, CuteFlags, CuteJoin)) else arg for arg in texts]
+      tries = [swapped]
+      if any(one is not arg for one, arg in zip(texts, given)) and any(
+          one is not arg for one, arg in zip(swapped, texts)):
+        tries.insert(0, texts)
       #  The call is tried once more on the function as it is now, with
       #  each member swapped. With nothing swapped it is still tried:
       #  the function that sent it here may have been read off its
       #  object before a class it waited for was made.
-      taken, result = CuteSpace._tryOnce(
-          door, dispatcher, function, receiver, (*swapped,), kwargs)
-      if taken:
-        return result
+      for tried in tries:
+        taken, result = CuteSpace._tryOnce(
+            door, dispatcher, function, receiver, (*tried,), kwargs)
+        if taken:
+          return result
       #  Last, what C++ would convert unasked, each member swapped only
       #  where a number is taken: see 'findImplicit'. Where that is the
       #  very call just tried, it is not tried again: a function that
       #  refuses the call it got, as a refusal of its own name for the
       #  very objects it was given, would run twice.
       converted = CuteSpace.findImplicit(dispatcher, given)
-      if converted is not None and not CuteSpace._isEqualCall(
-          converted, swapped):
+      if converted is not None and not any(CuteSpace._isEqualCall(
+          converted, tried) for tried in tries):
         taken, result = CuteSpace._tryOnce(
             door, dispatcher, function, receiver, (*converted,), kwargs)
         if taken:
@@ -773,7 +779,8 @@ class CuteSpace(ReadSpace, ABCSpace):
     argument is made one by calling the class with it. C++ makes one
     such object for an argument at most, and so does this. The first
     signature, in the order the dispatcher has them, that every
-    argument then fits is the one taken. A member of an enum, a value of
+    argument then fits is the one taken, one that takes a member as it is
+    before one that takes its number (P319). A member of an enum, a value of
     flags or a join of them is swapped for its number, 'DoorNumber', at
     each position whose type takes the number and not the member, and
     kept as it is at the others; bytes, a QByteArray, a QChar and a
@@ -792,6 +799,7 @@ class CuteSpace(ReadSpace, ABCSpace):
     hasText = any(BytesLike.isBytes(arg) or BytesLike._isOf(
         type(arg), CuteSpace.__text_classes__) for arg in given)
     for asText in (False, True) if hasText else (False,):
+      numbered = None
       for signature in dispatcher._getDeclaredSigs():
         types = tuple(signature)
         if len(types) != len(given):
@@ -804,8 +812,13 @@ class CuteSpace(ReadSpace, ABCSpace):
           made.append(fitting[0])
           changed = changed or fitting[1]
         else:
-          if changed:
+          if not changed:
+            continue
+          if not any(isinstance(one, DoorNumber) for one in made):
             return made
+          numbered = numbered or made
+      if numbered is not None:
+        return numbered
     return None
 
   @staticmethod

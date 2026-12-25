@@ -7,7 +7,7 @@ TestQSqlRecord asks each function of QSqlRecord what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QMetaType, QVariant
 from cutienator.QtSql import QSqlField, QSqlRecord
 
 from tests.charon_test import CharonTest
@@ -149,6 +149,24 @@ class TestQSqlRecord(CharonTest):
     one.setGenerated(2, True)
     other.setGenerated(3, False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QSqlRecord::operator==(const QSqlRecord &other) const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QSqlRecord(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QSqlRecord::operator!=(const QSqlRecord &other) const
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QSqlRecord(), False)
+
   def test_made(self) -> None:
     """What a new QSqlRecord answers."""
     one, other = self.one, self.other
@@ -157,6 +175,27 @@ class TestQSqlRecord(CharonTest):
     #  QSqlRecord::QSqlRecord(const QSqlRecord &other)
     made = QSqlRecord(other)
     made = QSqlRecord(one)
+
+  def test_append(self) -> None:
+    """What 'append' answers."""
+    one, other = self.one, self.other
+    #  void QSqlRecord::append(const QSqlField &field)
+    one.append(
+        QSqlField('Hello World', QMetaType.fromName(b'QString'), 'abcdefgh'))
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.count(), 1)
+    other.append(QSqlField())
+    self.assertAnswer(other.isEmpty(), False)
+    self.assertAnswer(other.count(), 1)
+
+  def test_replace(self) -> None:
+    """What 'replace' answers."""
+    one, other = self.one, self.other
+    #  void QSqlRecord::replace(int pos, const QSqlField &field)
+    one.replace(
+        2,
+        QSqlField('Hello World', QMetaType.fromName(b'QString'), 'abcdefgh'))
+    other.replace(3, QSqlField())
 
   def test_remove(self) -> None:
     """What 'remove' answers."""

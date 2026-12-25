@@ -17,7 +17,7 @@ class TestQAtomicInt(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QAtomicInt()
+    self.one = QAtomicInt(2)
     self.other = QAtomicInt()
 
   def test_made(self) -> None:

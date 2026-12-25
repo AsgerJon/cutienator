@@ -74,3 +74,8 @@ class TestQScroller(CharonTest):
     target2 = QObject()
     self.assertAnswer(
         QScroller.grabbedGesture(target2), Qt.GestureType.CustomGesture)
+
+  def test_active_scrollers(self) -> None:
+    """What 'activeScrollers' answers."""
+    #  QList<QScroller *> QScroller::activeScrollers()
+    self.assertEqual(len(QScroller.activeScrollers()), 0)

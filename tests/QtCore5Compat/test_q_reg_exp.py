@@ -18,7 +18,10 @@ class TestQRegExp(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QRegExp()
+    self.one = QRegExp(
+        'Hello World',
+        Qt.CaseSensitivity.CaseSensitive,
+        QRegExp.PatternSyntax.Wildcard)
     self.other = QRegExp()
 
   def test_escape(self) -> None:
@@ -31,7 +34,7 @@ class TestQRegExp(CharonTest):
     """What 'isEmpty' answers."""
     one, other = self.one, self.other
     #  bool QRegExp::isEmpty() const
-    self.assertAnswer(one.isEmpty(), True)
+    self.assertAnswer(one.isEmpty(), False)
     self.assertAnswer(other.isEmpty(), True)
 
   def test_is_valid(self) -> None:
@@ -45,7 +48,7 @@ class TestQRegExp(CharonTest):
     """What 'pattern' answers."""
     one, other = self.one, self.other
     #  QString QRegExp::pattern() const
-    self.assertAnswer(one.pattern(), '')
+    self.assertAnswer(one.pattern(), 'Hello World')
     self.assertAnswer(other.pattern(), '')
 
   def test_case_sensitivity(self) -> None:
@@ -61,7 +64,7 @@ class TestQRegExp(CharonTest):
     """What 'patternSyntax' answers."""
     one, other = self.one, self.other
     #  PatternSyntax QRegExp::patternSyntax() const
-    self.assertAnswer(one.patternSyntax(), QRegExp.PatternSyntax.RegExp)
+    self.assertAnswer(one.patternSyntax(), QRegExp.PatternSyntax.Wildcard)
     self.assertAnswer(other.patternSyntax(), QRegExp.PatternSyntax.RegExp)
 
   def test_is_minimal(self) -> None:
@@ -75,7 +78,7 @@ class TestQRegExp(CharonTest):
     """What 'exactMatch' answers."""
     one, other = self.one, self.other
     #  bool QRegExp::exactMatch(const QString &str) const
-    self.assertAnswer(one.exactMatch('Hello World'), False)
+    self.assertAnswer(one.exactMatch('Hello World'), True)
     self.assertAnswer(other.exactMatch('abcdefgh'), False)
     self.assertAnswer(one.exactMatch('x=1; y=2'), False)
     self.assertAnswer(other.exactMatch('Hello World'), False)
@@ -86,11 +89,11 @@ class TestQRegExp(CharonTest):
     #  int QRegExp::indexIn(const QString &str, int offset, CaretMode
     #      caretMode) const
     self.assertAnswer(
-        one.indexIn('Hello World', 2, QRegExp.CaretMode.CaretAtOffset), 2)
+        one.indexIn('Hello World', 2, QRegExp.CaretMode.CaretAtOffset), -1)
     self.assertAnswer(
         other.indexIn('abcdefgh', 3, QRegExp.CaretMode.CaretWontMatch), 3)
     self.assertAnswer(one.indexIn('Hello World'), 0)
-    self.assertAnswer(one.indexIn('Hello World', 2), 2)
+    self.assertAnswer(one.indexIn('Hello World', 2), -1)
     #  int QRegExp::indexIn(const QStringList &list, int from) const
     self.assertAnswer(
         one.indexIn(
@@ -109,12 +112,12 @@ class TestQRegExp(CharonTest):
     #      caretMode) const
     self.assertAnswer(
         one.lastIndexIn('Hello World', 2, QRegExp.CaretMode.CaretAtOffset),
-        2)
+        0)
     self.assertAnswer(
         other.lastIndexIn('abcdefgh', 3, QRegExp.CaretMode.CaretWontMatch),
         3)
-    self.assertAnswer(one.lastIndexIn('Hello World'), 10)
-    self.assertAnswer(one.lastIndexIn('Hello World', 2), 2)
+    self.assertAnswer(one.lastIndexIn('Hello World'), 0)
+    self.assertAnswer(one.lastIndexIn('Hello World', 2), 0)
     #  int QRegExp::lastIndexIn(const QStringList &list, int from) const
     self.assertAnswer(
         one.lastIndexIn(
@@ -175,10 +178,7 @@ class TestQRegExp(CharonTest):
     one, other = self.one, self.other
     #  QString QRegExp::replaceIn(const QString &str, const QString &after)
     #      const
-    self.assertAnswer(
-        one.replaceIn('Hello World', 'abcdefgh'),
-        'abcdefghHabcdefgheabcdefghlabcdefghlabcdefghoabcdefgh abcdefghWabc'
-        'defghoabcdefghrabcdefghlabcdefghdabcdefgh')
+    self.assertAnswer(one.replaceIn('Hello World', 'abcdefgh'), 'abcdefgh')
     self.assertAnswer(
         other.replaceIn('abcdefgh', 'x=1; y=2'),
         'x=1; y=2ax=1; y=2bx=1; y=2cx=1; y=2dx=1; y=2ex=1; y=2fx=1; y=2gx=1'
@@ -189,16 +189,7 @@ class TestQRegExp(CharonTest):
         one.replaceIn(
             QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']),
             'Hello World'),
-        QStringList(
-            [
-                'Hello WorldaHello World',
-                'Hello WorldbHello WorldcHello World',
-                'Hello WorlddHello WorldeHello WorldfHello World',
-                'Hello WorldgHello WorldhHello World',
-                'Hello WorldiHello World',
-                'Hello WorldjHello WorldkHello World',
-                'Hello WorldlHello WorldmHello WorldnHello World',
-                'Hello WorldoHello WorldpHello World']))
+        QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
     self.assertAnswer(
         other.replaceIn(
             QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),
@@ -220,14 +211,14 @@ class TestQRegExp(CharonTest):
     #  bool QRegExp::containedIn(const QString &str) const
     self.assertAnswer(one.containedIn('Hello World'), True)
     self.assertAnswer(other.containedIn('abcdefgh'), True)
-    self.assertAnswer(one.containedIn('x=1; y=2'), True)
+    self.assertAnswer(one.containedIn('x=1; y=2'), False)
     self.assertAnswer(other.containedIn('Hello World'), True)
 
   def test_count_in(self) -> None:
     """What 'countIn' answers."""
     one, other = self.one, self.other
     #  int QRegExp::countIn(const QString &str) const
-    self.assertAnswer(one.countIn('Hello World'), 11)
+    self.assertAnswer(one.countIn('Hello World'), 1)
     self.assertAnswer(other.countIn('abcdefgh'), 8)
 
   def test_split_string(self) -> None:
@@ -237,14 +228,11 @@ class TestQRegExp(CharonTest):
     #      behavior) const
     self.assertAnswer(
         one.splitString('Hello World', Qt.SplitBehavior.SkipEmptyParts),
-        QStringList(['H', 'e', 'l', 'l', 'o', ' ', 'W', 'o', 'r', 'l', 'd']))
+        QStringList([]))
     self.assertAnswer(
         other.splitString('abcdefgh', Qt.SplitBehavior.SkipEmptyParts),
         QStringList(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']))
-    self.assertAnswer(
-        one.splitString('Hello World'),
-        QStringList(
-            ['', 'H', 'e', 'l', 'l', 'o', ' ', 'W', 'o', 'r', 'l', 'd', '']))
+    self.assertAnswer(one.splitString('Hello World'), QStringList(['', '']))
 
   def test_filter_list(self) -> None:
     """What 'filterList' answers."""
@@ -253,7 +241,7 @@ class TestQRegExp(CharonTest):
     self.assertAnswer(
         one.filterList(
             QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op'])),
-        QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
+        QStringList([]))
     self.assertAnswer(
         other.filterList(
             QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e'])),
@@ -264,8 +252,6 @@ class TestQRegExp(CharonTest):
     one, other = self.one, self.other
     #  void QRegExp::setPattern(const QString &pattern)
     one.setPattern('Hello World')
-    self.assertAnswer(one.isEmpty(), False)
-    self.assertAnswer(one.pattern(), 'Hello World')
     other.setPattern('abcdefgh')
     self.assertAnswer(other.isEmpty(), False)
     self.assertAnswer(other.pattern(), 'abcdefgh')
@@ -282,7 +268,6 @@ class TestQRegExp(CharonTest):
     one, other = self.one, self.other
     #  void QRegExp::setPatternSyntax(PatternSyntax syntax)
     one.setPatternSyntax(QRegExp.PatternSyntax.Wildcard)
-    self.assertAnswer(one.patternSyntax(), QRegExp.PatternSyntax.Wildcard)
     other.setPatternSyntax(QRegExp.PatternSyntax.W3CXmlSchema11)
     self.assertAnswer(
         other.patternSyntax(), QRegExp.PatternSyntax.W3CXmlSchema11)
@@ -295,34 +280,62 @@ class TestQRegExp(CharonTest):
     self.assertAnswer(one.isMinimal(), True)
     other.setMinimal(False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QRegExp::operator==(const QRegExp &rx) const
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QRegExp(
+            'Hello World',
+            Qt.CaseSensitivity.CaseSensitive,
+            QRegExp.PatternSyntax.Wildcard),
+        False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QRegExp::operator!=(const QRegExp &rx) const
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QRegExp(
+            'Hello World',
+            Qt.CaseSensitivity.CaseSensitive,
+            QRegExp.PatternSyntax.Wildcard),
+        True)
+
   def test_made(self) -> None:
     """What a new QRegExp answers."""
     one, other = self.one, self.other
     #  QRegExp::QRegExp()
     made = QRegExp()
+    self.assertAnswer(made.isEmpty(), True)
+    self.assertAnswer(made.pattern(), '')
+    self.assertAnswer(made.patternSyntax(), QRegExp.PatternSyntax.RegExp)
     #  QRegExp::QRegExp(const QString &pattern, Qt::CaseSensitivity cs,
     #      PatternSyntax syntax)
     made = QRegExp(
         'Hello World',
         Qt.CaseSensitivity.CaseSensitive,
         QRegExp.PatternSyntax.Wildcard)
-    self.assertAnswer(made.isEmpty(), False)
-    self.assertAnswer(made.pattern(), 'Hello World')
-    self.assertAnswer(made.patternSyntax(), QRegExp.PatternSyntax.Wildcard)
     made = QRegExp(
         'abcdefgh',
         Qt.CaseSensitivity.CaseSensitive,
         QRegExp.PatternSyntax.W3CXmlSchema11)
-    self.assertAnswer(made.isEmpty(), False)
     self.assertAnswer(made.pattern(), 'abcdefgh')
     self.assertAnswer(
         made.patternSyntax(), QRegExp.PatternSyntax.W3CXmlSchema11)
     made = QRegExp('Hello World')
-    self.assertAnswer(made.isEmpty(), False)
-    self.assertAnswer(made.pattern(), 'Hello World')
+    self.assertAnswer(made.patternSyntax(), QRegExp.PatternSyntax.RegExp)
     made = QRegExp('Hello World', Qt.CaseSensitivity.CaseSensitive)
-    self.assertAnswer(made.isEmpty(), False)
-    self.assertAnswer(made.pattern(), 'Hello World')
+    self.assertAnswer(made.patternSyntax(), QRegExp.PatternSyntax.RegExp)
     #  QRegExp::QRegExp(const QRegExp &rx)
     made = QRegExp(other)
+    self.assertAnswer(made.isEmpty(), True)
+    self.assertAnswer(made.pattern(), '')
+    self.assertAnswer(made.patternSyntax(), QRegExp.PatternSyntax.RegExp)
     made = QRegExp(one)

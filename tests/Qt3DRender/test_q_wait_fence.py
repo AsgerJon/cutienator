@@ -7,6 +7,7 @@ TestQWaitFence asks each function of QWaitFence what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QWaitFence
 from cutienator.QtCore import QVariant
 from cutienator.QtGui import QGuiApplication
@@ -105,6 +106,15 @@ class TestQWaitFence(CharonTest):
     self.assertAnswer(one.timeout(), 2)
     other.setTimeout(3)
     self.assertAnswer(other.timeout(), 3)
+
+  def test_made(self) -> None:
+    """What a new QWaitFence answers."""
+    #  Qt3DRender::QWaitFence::QWaitFence(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QWaitFence(parent)
+    parent2 = QNode()
+    made = QWaitFence(parent2)
+    made = QWaitFence()
 
   def test_wait_on_cpuchanged(self) -> None:
     """What 'waitOnCPUChanged' answers."""

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QRectF, QSizeF
 from cutienator.QtWidgets import QApplication, QGraphicsLayout
-from cutienator.QtWidgets import QGraphicsLinearLayout
+from cutienator.QtWidgets import QGraphicsLinearLayout, QGraphicsWidget
 
 from tests.charon_test import CharonTest
 
@@ -117,3 +117,13 @@ class TestQGraphicsLayout(CharonTest):
     #  void QGraphicsLayout::removeAt(int index)
     one.removeAt(2)
     other.removeAt(3)
+
+  def test_add_child_layout_item(self) -> None:
+    """What 'addChildLayoutItem' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsLayout::addChildLayoutItem(QGraphicsLayoutItem
+    #      *layoutItem)
+    layoutItem = QGraphicsWidget()
+    one.addChildLayoutItem(layoutItem)
+    layoutItem2 = QGraphicsWidget()
+    other.addChildLayoutItem(layoutItem2)

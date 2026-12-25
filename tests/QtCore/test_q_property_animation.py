@@ -54,6 +54,25 @@ class TestQPropertyAnimation(CharonTest):
     self.assertAnswer(one.propertyName(), QByteArray(b''))
     self.assertAnswer(other.propertyName(), QByteArray(b''))
 
+  def test_set_target_object(self) -> None:
+    """What 'setTargetObject' answers."""
+    one, other = self.one, self.other
+    #  void QPropertyAnimation::setTargetObject(QObject *target)
+    target = QObject()
+    one.setTargetObject(target)
+    target2 = QObject()
+    other.setTargetObject(target2)
+
+  def test_set_property_name(self) -> None:
+    """What 'setPropertyName' answers."""
+    one, other = self.one, self.other
+    #  void QPropertyAnimation::setPropertyName(const QByteArray
+    #      &propertyName)
+    one.setPropertyName(QByteArray(b'Hello World'))
+    self.assertAnswer(one.propertyName(), QByteArray(b'Hello World'))
+    other.setPropertyName(QByteArray(b'abcdefgh'))
+    self.assertAnswer(other.propertyName(), QByteArray(b'abcdefgh'))
+
   def test_made(self) -> None:
     """What a new QPropertyAnimation answers."""
     #  QPropertyAnimation::QPropertyAnimation(QObject *parent)

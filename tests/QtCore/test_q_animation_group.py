@@ -73,11 +73,13 @@ class TestQAnimationGroup(CharonTest):
     self.assertAnswer(one.animationCount(), 1)
     self.assertAnswer(one.duration(), 100)
     self.assertAnswer(one.totalDuration(), 100)
+    self.assertEqual(len(one.children()), 1)
     animation2 = QPauseAnimation(250)
     other.addAnimation(animation2)
     self.assertAnswer(other.animationCount(), 1)
     self.assertAnswer(other.duration(), 250)
     self.assertAnswer(other.totalDuration(), 250)
+    self.assertEqual(len(other.children()), 1)
 
   def test_insert_animation(self) -> None:
     """What 'insertAnimation' answers."""

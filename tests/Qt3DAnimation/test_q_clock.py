@@ -8,6 +8,7 @@ TestQClock asks each function of QClock what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QClock
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -53,6 +54,15 @@ class TestQClock(CharonTest):
     self.assertAnswer(one.playbackRate(), 1.5)
     other.setPlaybackRate(0.25)
     self.assertAnswer(other.playbackRate(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QClock answers."""
+    #  Qt3DAnimation::QClock::QClock(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QClock(parent)
+    parent2 = QNode()
+    made = QClock(parent2)
+    made = QClock()
 
   def test_playback_rate_changed(self) -> None:
     """What 'playbackRateChanged' answers."""

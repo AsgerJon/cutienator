@@ -7,9 +7,10 @@ TestQColumnView asks each function of QColumnView what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QItemSelectionModel, QList, QModelIndex, QPoint
-from cutienator.QtCore import QRect, QSize, Qt
-from cutienator.QtGui import QResizeEvent
+from cutienator.QtCore import QItemSelection, QItemSelectionModel, QList
+from cutienator.QtCore import QModelIndex, QPoint, QRect, QSize, QStringList
+from cutienator.QtCore import QStringListModel, Qt
+from cutienator.QtGui import QRegion, QResizeEvent
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QColumnView
 from cutienator.QtWidgets import QListView, QWidget
 
@@ -47,10 +48,8 @@ class TestQColumnView(CharonTest):
     """What 'indexAt' answers."""
     one, other = self.one, self.other
     #  QModelIndex QColumnView::indexAt(const QPoint &point) const
-    given = one.indexAt(QPoint(3, -4))
-    self.assertIs(type(given), QModelIndex)
-    given = other.indexAt(QPoint(-7, 5))
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexAt(QPoint(3, -4)), QModelIndex())
+    self.assertAnswer(other.indexAt(QPoint(-7, 5)), QModelIndex())
 
   def test_size_hint(self) -> None:
     """What 'sizeHint' answers."""
@@ -103,6 +102,20 @@ class TestQColumnView(CharonTest):
     self.assertAnswer(one.isIndexHidden(QModelIndex()), False)
     self.assertAnswer(other.isIndexHidden(QModelIndex()), False)
 
+  def test_visual_region_for_selection(self) -> None:
+    """What 'visualRegionForSelection' answers."""
+    one, other = self.one, self.other
+    #  QRegion QColumnView::visualRegionForSelection(const QItemSelection
+    #      &selection) const
+    self.assertAnswer(
+        one.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+    self.assertAnswer(
+        other.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+
   def test_horizontal_offset(self) -> None:
     """What 'horizontalOffset' answers."""
     one, other = self.one, self.other
@@ -116,6 +129,19 @@ class TestQColumnView(CharonTest):
     #  int QColumnView::verticalOffset() const
     self.assertAnswer(one.verticalOffset(), 0)
     self.assertAnswer(other.verticalOffset(), 0)
+
+  def test_set_model(self) -> None:
+    """What 'setModel' answers."""
+    one, other = self.one, self.other
+    #  void QColumnView::setModel(QAbstractItemModel *model)
+    model = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setModel(model)
+    self.assertAnswer(one.columnWidths(), QList[int]([256]))
+    self.assertEqual(len(one.children()), 5)
+    model2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setModel(model2)
+    self.assertAnswer(other.columnWidths(), QList[int]([256]))
+    self.assertEqual(len(other.children()), 5)
 
   def test_set_selection_model(self) -> None:
     """What 'setSelectionModel' answers."""
@@ -154,8 +180,17 @@ class TestQColumnView(CharonTest):
     #  void QColumnView::setPreviewWidget(QWidget *widget)
     widget = QWidget()
     one.setPreviewWidget(widget)
+    self.assertEqual(len(one.children()), 5)
     widget2 = QWidget()
     other.setPreviewWidget(widget2)
+    self.assertEqual(len(other.children()), 5)
+
+  def test_set_column_widths(self) -> None:
+    """What 'setColumnWidths' answers."""
+    one, other = self.one, self.other
+    #  void QColumnView::setColumnWidths(const QList<int> &list)
+    one.setColumnWidths(QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.setColumnWidths(QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
 
   def test_set_selection(self) -> None:
     """What 'setSelection' answers."""
@@ -204,6 +239,15 @@ class TestQColumnView(CharonTest):
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
     made = QColumnView()
+
+  def test_update_preview_widget(self) -> None:
+    """What 'updatePreviewWidget' answers."""
+    one, other = self.one, self.other
+    #  void QColumnView::updatePreviewWidget(const QModelIndex &index)
+    self.assertEmits(
+        one.updatePreviewWidget, (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(
+        other.updatePreviewWidget, (QModelIndex(),), (QModelIndex(),))
 
   def test_scroll_to(self) -> None:
     """What 'scrollTo' answers."""

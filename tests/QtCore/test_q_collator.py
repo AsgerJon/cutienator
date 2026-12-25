@@ -7,7 +7,7 @@ TestQCollator asks each function of QCollator what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QCollator, QLocale, Qt
+from cutienator.QtCore import QCollator, QCollatorSortKey, QLocale, Qt
 
 from tests.charon_test import CharonTest
 
@@ -17,7 +17,8 @@ class TestQCollator(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QCollator()
+    self.one = QCollator(
+        QLocale(QLocale.Language.German, QLocale.Country.Germany))
     self.other = QCollator()
 
   def test_default_compare(self) -> None:
@@ -25,6 +26,14 @@ class TestQCollator(CharonTest):
     #  int QCollator::defaultCompare(QStringView s1, QStringView s2)
     self.assertAnswer(
         self.sign(QCollator.defaultCompare('abcdefgh', 'x=1; y=2')), -1)
+
+  def test_default_sort_key(self) -> None:
+    """What 'defaultSortKey' answers."""
+    #  QCollatorSortKey QCollator::defaultSortKey(QStringView key)
+    given = QCollator.defaultSortKey('Hello World')
+    self.assertIs(type(given), QCollatorSortKey)
+    given = QCollator.defaultSortKey('abcdefgh')
+    self.assertIs(type(given), QCollatorSortKey)
 
   def test_case_sensitivity(self) -> None:
     """What 'caseSensitivity' answers."""
@@ -51,16 +60,25 @@ class TestQCollator(CharonTest):
 
   def test_compare(self) -> None:
     """What 'compare' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  int QCollator::compare(const QString &s1, const QString &s2) const
+    self.assertAnswer(self.sign(one.compare('Hello World', 'abcdefgh')), 1)
     self.assertAnswer(self.sign(other.compare('abcdefgh', 'x=1; y=2')), -1)
+
+  def test_sort_key(self) -> None:
+    """What 'sortKey' answers."""
+    one, other = self.one, self.other
+    #  QCollatorSortKey QCollator::sortKey(const QString &string) const
+    given = one.sortKey('Hello World')
+    self.assertIs(type(given), QCollatorSortKey)
+    given = other.sortKey('abcdefgh')
+    self.assertIs(type(given), QCollatorSortKey)
 
   def test_set_locale(self) -> None:
     """What 'setLocale' answers."""
     one, other = self.one, self.other
     #  void QCollator::setLocale(const QLocale &locale)
     one.setLocale(QLocale(QLocale.Language.German, QLocale.Country.Germany))
-    self.assertAnswer(one.locale(), QLocale('de_DE'))
     other.setLocale(
         QLocale(QLocale.Language.English, QLocale.Country.UnitedStates))
     self.assertAnswer(other.locale(), QLocale('en_US'))
@@ -92,8 +110,33 @@ class TestQCollator(CharonTest):
     """What 'operator()' answers."""
     one, other = self.one, self.other
     #  bool QCollator::operator()(const QString &s1, const QString &s2) const
+    self.assertAnswer(one('Hello World', 'abcdefgh'), False)
     self.assertAnswer(other('abcdefgh', 'x=1; y=2'), True)
     self.assertAnswer(one('x=1; y=2', 'Hello World'), False)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QCollator &lhs, const QCollator &rhs)
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QCollator(
+            QLocale(QLocale.Language.German, QLocale.Country.Germany)),
+        False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QCollator &lhs, const QCollator &rhs)
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QCollator(
+            QLocale(QLocale.Language.German, QLocale.Country.Germany)),
+        True)
 
   def test_made(self) -> None:
     """What a new QCollator answers."""
@@ -103,7 +146,6 @@ class TestQCollator(CharonTest):
     #  QCollator::QCollator(const QLocale &locale)
     made = QCollator(
         QLocale(QLocale.Language.German, QLocale.Country.Germany))
-    self.assertAnswer(made.locale(), QLocale('de_DE'))
     made = QCollator(
         QLocale(QLocale.Language.English, QLocale.Country.UnitedStates))
     self.assertAnswer(made.locale(), QLocale('en_US'))

@@ -146,6 +146,29 @@ class TestQMouseEvent(CharonTest):
     self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+    device2 = QPointingDevice()
+    made = QMouseEvent(
+        QEvent.Type.MaxUser,
+        QPointF(-0.75, 3.25),
+        Qt.MouseButton.MouseButtonMask,
+        Qt.MouseButtons.MouseButtonMask,
+        Qt.KeyboardModifiers.KeyboardModifierMask,
+        device2)
+    self.assertAnswer(made.pos(), QPoint(-1, 3))
+    self.assertAnswer(made.x(), -1)
+    self.assertAnswer(made.y(), 3)
+    self.assertAnswer(made.localPos(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.windowPos(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.button(), Qt.MouseButton.MouseButtonMask)
+    self.assertAnswer(made.buttons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.scenePosition(), QPointF(-0.75, 3.25))
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Unknown)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QMouseEvent(
         QEvent.Type.Timer,
         QPointF(1.5, -2.0),
@@ -189,6 +212,35 @@ class TestQMouseEvent(CharonTest):
     self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+    device4 = QPointingDevice()
+    made = QMouseEvent(
+        QEvent.Type.MaxUser,
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        Qt.MouseButton.MouseButtonMask,
+        Qt.MouseButtons.MouseButtonMask,
+        Qt.KeyboardModifiers.KeyboardModifierMask,
+        device4)
+    self.assertAnswer(made.pos(), QPoint(-1, 3))
+    self.assertAnswer(made.globalPos(), QPoint(4, 1))
+    self.assertAnswer(made.x(), -1)
+    self.assertAnswer(made.y(), 3)
+    self.assertAnswer(made.globalX(), 4)
+    self.assertAnswer(made.globalY(), 1)
+    self.assertAnswer(made.localPos(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.windowPos(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.screenPos(), QPointF(4.0, 0.5))
+    self.assertAnswer(made.button(), Qt.MouseButton.MouseButtonMask)
+    self.assertAnswer(made.buttons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.scenePosition(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.globalPosition(), QPointF(4.0, 0.5))
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Unknown)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QMouseEvent(
         QEvent.Type.Timer,
         QPointF(1.5, -2.0),
@@ -239,6 +291,36 @@ class TestQMouseEvent(CharonTest):
     self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+    device6 = QPointingDevice()
+    made = QMouseEvent(
+        QEvent.Type.MaxUser,
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        QPointF(1.5, -2.0),
+        Qt.MouseButton.MouseButtonMask,
+        Qt.MouseButtons.MouseButtonMask,
+        Qt.KeyboardModifiers.KeyboardModifierMask,
+        device6)
+    self.assertAnswer(made.pos(), QPoint(-1, 3))
+    self.assertAnswer(made.globalPos(), QPoint(2, -2))
+    self.assertAnswer(made.x(), -1)
+    self.assertAnswer(made.y(), 3)
+    self.assertAnswer(made.globalX(), 2)
+    self.assertAnswer(made.globalY(), -2)
+    self.assertAnswer(made.localPos(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.windowPos(), QPointF(4.0, 0.5))
+    self.assertAnswer(made.screenPos(), QPointF(1.5, -2.0))
+    self.assertAnswer(made.button(), Qt.MouseButton.MouseButtonMask)
+    self.assertAnswer(made.buttons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.scenePosition(), QPointF(4.0, 0.5))
+    self.assertAnswer(made.globalPosition(), QPointF(1.5, -2.0))
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Unknown)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QMouseEvent(
         QEvent.Type.Timer,
         QPointF(1.5, -2.0),
@@ -293,6 +375,40 @@ class TestQMouseEvent(CharonTest):
     self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+    device8 = QPointingDevice()
+    made = QMouseEvent(
+        QEvent.Type.MaxUser,
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        QPointF(1.5, -2.0),
+        Qt.MouseButton.MouseButtonMask,
+        Qt.MouseButtons.MouseButtonMask,
+        Qt.KeyboardModifiers.KeyboardModifierMask,
+        Qt.MouseEventSource.MouseEventSynthesizedByApplication,
+        device8)
+    self.assertAnswer(made.pos(), QPoint(-1, 3))
+    self.assertAnswer(made.globalPos(), QPoint(2, -2))
+    self.assertAnswer(made.x(), -1)
+    self.assertAnswer(made.y(), 3)
+    self.assertAnswer(made.globalX(), 2)
+    self.assertAnswer(made.globalY(), -2)
+    self.assertAnswer(made.localPos(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.windowPos(), QPointF(4.0, 0.5))
+    self.assertAnswer(made.screenPos(), QPointF(1.5, -2.0))
+    self.assertAnswer(
+        made.source(),
+        Qt.MouseEventSource.MouseEventSynthesizedByApplication)
+    self.assertAnswer(made.button(), Qt.MouseButton.MouseButtonMask)
+    self.assertAnswer(made.buttons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.scenePosition(), QPointF(4.0, 0.5))
+    self.assertAnswer(made.globalPosition(), QPointF(1.5, -2.0))
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Unknown)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QMouseEvent(
         QEvent.Type.Timer,
         QPointF(1.5, -2.0),

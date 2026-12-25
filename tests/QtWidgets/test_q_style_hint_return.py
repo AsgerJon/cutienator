@@ -20,7 +20,7 @@ class TestQStyleHintReturn(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QStyleHintReturn()
+    self.one = QStyleHintReturn(2, 3)
     self.other = QStyleHintReturn()
 
   def test_made(self) -> None:

@@ -45,35 +45,17 @@ class TestQAbstractListModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QAbstractListModel::index(int row, int column, const
     #      QModelIndex &parent) const
-    given = one.index(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.index(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = one.index(2)
-    self.assertIs(type(given), QModelIndex)
-    self.assertAnswer(given.row(), 2)
-    self.assertAnswer(given.column(), 0)
-    self.assertAnswer(
-        given.flags(),
-        Qt.ItemFlags.ItemIsSelectable |
-        Qt.ItemFlags.ItemIsEditable |
-        Qt.ItemFlags.ItemIsDragEnabled |
-        Qt.ItemFlags.ItemIsDropEnabled |
-        Qt.ItemFlags.ItemIsEnabled |
-        Qt.ItemFlags.ItemNeverHasChildren)
-    self.assertAnswer(given.isValid(), True)
-    given = one.index(2, 3)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.index(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.index(3, 5, QModelIndex()), QModelIndex())
+    self.assertAnswer(one.index(2, 3), QModelIndex())
 
   def test_sibling(self) -> None:
     """What 'sibling' answers."""
     one, other = self.one, self.other
     #  QModelIndex QAbstractListModel::sibling(int row, int column, const
     #      QModelIndex &idx) const
-    given = one.sibling(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.sibling(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.sibling(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.sibling(3, 5, QModelIndex()), QModelIndex())
 
   def test_flags(self) -> None:
     """What 'flags' answers."""

@@ -104,7 +104,21 @@ class TestQTextureDataUpdate(CharonTest):
     other.setMipLevel(3)
     self.assertAnswer(other.mipLevel(), 3)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QTextureDataUpdate &lhs, const
+    #      QTextureDataUpdate &rhs)
+    self.assertAnswer(one == QTextureDataUpdate(), True)
+    self.assertAnswer(other == QTextureDataUpdate(), True)
+    self.assertAnswer(one == QTextureDataUpdate(), True)
+    self.assertAnswer(other == QTextureDataUpdate(), True)
+
   def test_made(self) -> None:
     """What a new QTextureDataUpdate answers."""
     #  Qt3DRender::QTextureDataUpdate::QTextureDataUpdate()
     made = QTextureDataUpdate()
+    #  Qt3DRender::QTextureDataUpdate::QTextureDataUpdate(const
+    #      QTextureDataUpdate &other)
+    made = QTextureDataUpdate(QTextureDataUpdate())
+    made = QTextureDataUpdate(QTextureDataUpdate())

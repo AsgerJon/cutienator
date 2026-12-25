@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtGui import QGuiApplication
 from cutienator.QtLocation import QPlaceProposedSearchResult
-from cutienator.QtLocation import QPlaceSearchRequest
+from cutienator.QtLocation import QPlaceSearchRequest, QPlaceSearchResult
 
 from tests.charon_test import CharonTest
 
@@ -34,6 +34,14 @@ class TestQPlaceProposedSearchResult(CharonTest):
     given = other.searchRequest()
     self.assertIs(type(given), QPlaceSearchRequest)
 
+  def test_set_search_request(self) -> None:
+    """What 'setSearchRequest' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceProposedSearchResult::setSearchRequest(const
+    #      QPlaceSearchRequest &request)
+    one.setSearchRequest(QPlaceSearchRequest())
+    other.setSearchRequest(QPlaceSearchRequest())
+
   def test_made(self) -> None:
     """What a new QPlaceProposedSearchResult answers."""
     one, other = self.one, self.other
@@ -43,3 +51,7 @@ class TestQPlaceProposedSearchResult(CharonTest):
     #      QPlaceProposedSearchResult &other)
     made = QPlaceProposedSearchResult(other)
     made = QPlaceProposedSearchResult(one)
+    #  QPlaceProposedSearchResult::QPlaceProposedSearchResult(const
+    #      QPlaceSearchResult &other)
+    made = QPlaceProposedSearchResult(QPlaceSearchResult())
+    made = QPlaceProposedSearchResult(QPlaceSearchResult())

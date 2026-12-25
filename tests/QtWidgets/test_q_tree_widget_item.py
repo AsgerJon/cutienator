@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QSize, QStringList, Qt
+from cutienator.QtCore import QList, QSize, QStringList, QVariant, Qt
 from cutienator.QtGui import QBrush, QColor, QFont, QIcon
 from cutienator.QtWidgets import QApplication, QTreeWidget, QTreeWidgetItem
 
@@ -22,7 +22,10 @@ class TestQTreeWidgetItem(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTreeWidgetItem()
+    self.one = QTreeWidgetItem(
+        QTreeWidget(),
+        QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']),
+        2)
     self.other = QTreeWidgetItem()
 
   def test_clone(self) -> None:
@@ -36,7 +39,7 @@ class TestQTreeWidgetItem(CharonTest):
     """What 'treeWidget' answers."""
     one, other = self.one, self.other
     #  QTreeWidget *QTreeWidgetItem::treeWidget() const
-    self.assertIsNone(one.treeWidget())
+    self.assertIs(type(one.treeWidget()), QTreeWidget)
     self.assertIsNone(other.treeWidget())
 
   def test_is_selected(self) -> None:
@@ -109,7 +112,7 @@ class TestQTreeWidgetItem(CharonTest):
     """What 'text' answers."""
     one, other = self.one, self.other
     #  QString QTreeWidgetItem::text(int column) const
-    self.assertAnswer(one.text(2), '')
+    self.assertAnswer(one.text(2), 'def')
     self.assertAnswer(other.text(3), '')
 
   def test_icon(self) -> None:
@@ -141,15 +144,6 @@ class TestQTreeWidgetItem(CharonTest):
     #  QString QTreeWidgetItem::whatsThis(int column) const
     self.assertAnswer(one.whatsThis(2), '')
     self.assertAnswer(other.whatsThis(3), '')
-
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QTreeWidgetItem::font(int column) const
-    given = one.font(2)
-    self.assertIs(type(given), QFont)
-    given = other.font(3)
-    self.assertIs(type(given), QFont)
 
   def test_text_alignment(self) -> None:
     """What 'textAlignment' answers."""
@@ -190,6 +184,17 @@ class TestQTreeWidgetItem(CharonTest):
     self.assertAnswer(one.sizeHint(2), QSize(-1, -1))
     self.assertAnswer(other.sizeHint(3), QSize(-1, -1))
 
+  def test_data(self) -> None:
+    """What 'data' answers."""
+    one, other = self.one, self.other
+    #  QVariant QTreeWidgetItem::data(int column, int role) const
+    self.assertAnswer(
+        one.data(2, Qt.ItemDataRole.RemoteObjectsCacheRole), QVariant())
+    self.assertAnswer(
+        other.data(3, Qt.ItemDataRole.SizeHintRole), QVariant())
+    self.assertAnswer(one.data(2, 3), QVariant())
+    self.assertAnswer(other.data(3, 5), QVariant())
+
   def test_parent(self) -> None:
     """What 'parent' answers."""
     one, other = self.one, self.other
@@ -215,7 +220,7 @@ class TestQTreeWidgetItem(CharonTest):
     """What 'columnCount' answers."""
     one, other = self.one, self.other
     #  int QTreeWidgetItem::columnCount() const
-    self.assertAnswer(one.columnCount(), 0)
+    self.assertAnswer(one.columnCount(), 8)
     self.assertAnswer(other.columnCount(), 0)
 
   def test_index_of_child(self) -> None:
@@ -231,7 +236,7 @@ class TestQTreeWidgetItem(CharonTest):
     """What 'type' answers."""
     one, other = self.one, self.other
     #  int QTreeWidgetItem::type() const
-    self.assertAnswer(one.type(), 0)
+    self.assertAnswer(one.type(), 2)
     self.assertAnswer(other.type(), 0)
 
   def test_set_selected(self) -> None:
@@ -239,6 +244,7 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setSelected(bool select)
     one.setSelected(True)
+    self.assertAnswer(one.isSelected(), True)
     other.setSelected(False)
 
   def test_set_hidden(self) -> None:
@@ -246,6 +252,7 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setHidden(bool hide)
     one.setHidden(True)
+    self.assertAnswer(one.isHidden(), True)
     other.setHidden(False)
 
   def test_set_expanded(self) -> None:
@@ -253,6 +260,7 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setExpanded(bool expand)
     one.setExpanded(True)
+    self.assertAnswer(one.isExpanded(), True)
     other.setExpanded(False)
 
   def test_set_first_column_spanned(self) -> None:
@@ -260,6 +268,7 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setFirstColumnSpanned(bool span)
     one.setFirstColumnSpanned(True)
+    self.assertAnswer(one.isFirstColumnSpanned(), True)
     other.setFirstColumnSpanned(False)
 
   def test_set_disabled(self) -> None:
@@ -279,8 +288,8 @@ class TestQTreeWidgetItem(CharonTest):
   def test_set_child_indicator_policy(self) -> None:
     """What 'setChildIndicatorPolicy' answers."""
     one, other = self.one, self.other
-    #  void QTreeWidgetItem::setChildIndicatorPolicy(QTreeWidgetItem::
-    #      ChildIndicatorPolicy policy)
+    #  void QTreeWidgetItem::setChildIndicatorPolicy(QTreeWidgetItem::ChildIn
+    #      dicatorPolicy policy)
     one.setChildIndicatorPolicy(
         QTreeWidgetItem.ChildIndicatorPolicy.DontShowIndicator)
     self.assertAnswer(
@@ -305,7 +314,6 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setText(int column, const QString &text)
     one.setText(2, 'Hello World')
-    self.assertAnswer(one.columnCount(), 3)
     other.setText(3, 'abcdefgh')
     self.assertAnswer(other.columnCount(), 4)
 
@@ -314,7 +322,6 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setIcon(int column, const QIcon &icon)
     one.setIcon(2, QIcon())
-    self.assertAnswer(one.columnCount(), 3)
     other.setIcon(3, QIcon())
     self.assertAnswer(other.columnCount(), 4)
 
@@ -324,7 +331,6 @@ class TestQTreeWidgetItem(CharonTest):
     #  void QTreeWidgetItem::setStatusTip(int column, const QString
     #      &statusTip)
     one.setStatusTip(2, 'Hello World')
-    self.assertAnswer(one.columnCount(), 3)
     other.setStatusTip(3, 'abcdefgh')
     self.assertAnswer(other.columnCount(), 4)
 
@@ -333,7 +339,6 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setToolTip(int column, const QString &toolTip)
     one.setToolTip(2, 'Hello World')
-    self.assertAnswer(one.columnCount(), 3)
     other.setToolTip(3, 'abcdefgh')
     self.assertAnswer(other.columnCount(), 4)
 
@@ -343,7 +348,6 @@ class TestQTreeWidgetItem(CharonTest):
     #  void QTreeWidgetItem::setWhatsThis(int column, const QString
     #      &whatsThis)
     one.setWhatsThis(2, 'Hello World')
-    self.assertAnswer(one.columnCount(), 3)
     other.setWhatsThis(3, 'abcdefgh')
     self.assertAnswer(other.columnCount(), 4)
 
@@ -352,16 +356,26 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setFont(int column, const QFont &font)
     one.setFont(2, QFont('Hello World', 12))
-    self.assertAnswer(one.columnCount(), 3)
     other.setFont(3, QFont('abcdefgh', 9, 75))
     self.assertAnswer(other.columnCount(), 4)
+
+  def test_set_text_alignment(self) -> None:
+    """What 'setTextAlignment' answers."""
+    one, other = self.one, self.other
+    #  void QTreeWidgetItem::setTextAlignment(int column, int alignment)
+    one.setTextAlignment(2, 3)
+    other.setTextAlignment(3, 5)
+    self.assertAnswer(other.columnCount(), 4)
+    #  void QTreeWidgetItem::setTextAlignment(int column, Qt::AlignmentFlag
+    #      alignment)
+    one.setTextAlignment(2, Qt.AlignmentFlag.AlignLeft)
+    other.setTextAlignment(3, Qt.AlignmentFlag.AlignCenter)
 
   def test_set_background(self) -> None:
     """What 'setBackground' answers."""
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setBackground(int column, const QBrush &brush)
     one.setBackground(2, QBrush(QColor(12, 34, 56)))
-    self.assertAnswer(one.columnCount(), 3)
     other.setBackground(
         3, QBrush(QColor(200, 100, 50), Qt.BrushStyle.Dense4Pattern))
     self.assertAnswer(other.columnCount(), 4)
@@ -371,7 +385,6 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setForeground(int column, const QBrush &brush)
     one.setForeground(2, QBrush(QColor(12, 34, 56)))
-    self.assertAnswer(one.columnCount(), 3)
     other.setForeground(
         3, QBrush(QColor(200, 100, 50), Qt.BrushStyle.Dense4Pattern))
     self.assertAnswer(other.columnCount(), 4)
@@ -381,7 +394,6 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setCheckState(int column, Qt::CheckState state)
     one.setCheckState(2, Qt.CheckState.PartiallyChecked)
-    self.assertAnswer(one.columnCount(), 3)
     other.setCheckState(3, Qt.CheckState.Checked)
     self.assertAnswer(other.columnCount(), 4)
 
@@ -390,39 +402,66 @@ class TestQTreeWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTreeWidgetItem::setSizeHint(int column, const QSize &size)
     one.setSizeHint(2, QSize(30, 20))
-    self.assertAnswer(one.columnCount(), 3)
     other.setSizeHint(3, QSize(7, 45))
     self.assertAnswer(other.columnCount(), 4)
+
+  def test_set_data(self) -> None:
+    """What 'setData' answers."""
+    one, other = self.one, self.other
+    #  void QTreeWidgetItem::setData(int column, int role, const QVariant
+    #      &value)
+    one.setData(2, Qt.ItemDataRole.RemoteObjectsCacheRole, QVariant(5))
+    other.setData(3, Qt.ItemDataRole.SizeHintRole, QVariant('12'))
+    self.assertAnswer(other.columnCount(), 4)
+    one.setData(2, 3, QVariant(5))
+    other.setData(3, 5, QVariant('12'))
+
+  def test_lt(self) -> None:
+    """What 'operator<' answers."""
+    one, other = self.one, self.other
+    #  bool QTreeWidgetItem::operator<(const QTreeWidgetItem &other) const
+    self.assertAnswer(one < other, False)
+    self.assertAnswer(other < one, True)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(
+        other < QTreeWidgetItem(
+            QTreeWidget(),
+            QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']),
+            2),
+        True)
 
   def test_made(self) -> None:
     """What a new QTreeWidgetItem answers."""
     #  QTreeWidgetItem::QTreeWidgetItem(int type)
     made = QTreeWidgetItem(2)
-    self.assertAnswer(made.type(), 2)
+    self.assertAnswer(made.columnCount(), 0)
     made = QTreeWidgetItem(3)
+    self.assertAnswer(made.columnCount(), 0)
     self.assertAnswer(made.type(), 3)
     made = QTreeWidgetItem()
+    self.assertAnswer(made.columnCount(), 0)
+    self.assertAnswer(made.type(), 0)
     #  QTreeWidgetItem::QTreeWidgetItem(const QStringList &strings, int type)
     made = QTreeWidgetItem(
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']), 2)
-    self.assertAnswer(made.columnCount(), 8)
-    self.assertAnswer(made.type(), 2)
     made = QTreeWidgetItem(
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']), 3)
-    self.assertAnswer(made.columnCount(), 8)
     self.assertAnswer(made.type(), 3)
     made = QTreeWidgetItem(
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
-    self.assertAnswer(made.columnCount(), 8)
+    self.assertAnswer(made.type(), 0)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, int type)
     treeview7 = QTreeWidget()
     made = QTreeWidgetItem(treeview7, 2)
-    self.assertAnswer(made.type(), 2)
+    self.assertAnswer(made.columnCount(), 0)
     treeview8 = QTreeWidget()
     made = QTreeWidgetItem(treeview8, 3)
+    self.assertAnswer(made.columnCount(), 0)
     self.assertAnswer(made.type(), 3)
     treeview9 = QTreeWidget()
     made = QTreeWidgetItem(treeview9)
+    self.assertAnswer(made.columnCount(), 0)
+    self.assertAnswer(made.type(), 0)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, const
     #      QStringList &strings, int type)
     treeview10 = QTreeWidget()
@@ -430,42 +469,45 @@ class TestQTreeWidgetItem(CharonTest):
         treeview10,
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']),
         2)
-    self.assertAnswer(made.columnCount(), 8)
-    self.assertAnswer(made.type(), 2)
     treeview11 = QTreeWidget()
     made = QTreeWidgetItem(
         treeview11,
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),
         3)
-    self.assertAnswer(made.columnCount(), 8)
     self.assertAnswer(made.type(), 3)
     treeview12 = QTreeWidget()
     made = QTreeWidgetItem(
         treeview12,
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
-    self.assertAnswer(made.columnCount(), 8)
+    self.assertAnswer(made.type(), 0)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview,
     #      QTreeWidgetItem *after, int type)
     treeview13 = QTreeWidget()
     after5 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(treeview13, after5, 2)
-    self.assertAnswer(made.type(), 2)
+    self.assertAnswer(made.columnCount(), 0)
     treeview14 = QTreeWidget()
     after6 = QTreeWidgetItem(QStringList(['x', 'gh']))
     made = QTreeWidgetItem(treeview14, after6, 3)
+    self.assertAnswer(made.columnCount(), 0)
     self.assertAnswer(made.type(), 3)
     treeview15 = QTreeWidget()
     after7 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(treeview15, after7)
+    self.assertAnswer(made.columnCount(), 0)
+    self.assertAnswer(made.type(), 0)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, int type)
     parent7 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(parent7, 2)
-    self.assertAnswer(made.type(), 2)
+    self.assertAnswer(made.columnCount(), 0)
     parent8 = QTreeWidgetItem(QStringList(['x', 'gh']))
     made = QTreeWidgetItem(parent8, 3)
+    self.assertAnswer(made.columnCount(), 0)
     self.assertAnswer(made.type(), 3)
     parent9 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(parent9)
+    self.assertAnswer(made.columnCount(), 0)
+    self.assertAnswer(made.type(), 0)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, const
     #      QStringList &strings, int type)
     parent10 = QTreeWidgetItem(QStringList(['a', 'bc']))
@@ -473,33 +515,53 @@ class TestQTreeWidgetItem(CharonTest):
         parent10,
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']),
         2)
-    self.assertAnswer(made.columnCount(), 8)
-    self.assertAnswer(made.type(), 2)
     parent11 = QTreeWidgetItem(QStringList(['x', 'gh']))
     made = QTreeWidgetItem(
         parent11,
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),
         3)
-    self.assertAnswer(made.columnCount(), 8)
     self.assertAnswer(made.type(), 3)
     parent12 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(
         parent12,
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
-    self.assertAnswer(made.columnCount(), 8)
+    self.assertAnswer(made.type(), 0)
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent,
     #      QTreeWidgetItem *after, int type)
     parent13 = QTreeWidgetItem(QStringList(['a', 'bc']))
     after8 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(parent13, after8, 2)
-    self.assertAnswer(made.type(), 2)
+    self.assertAnswer(made.columnCount(), 0)
     parent14 = QTreeWidgetItem(QStringList(['x', 'gh']))
     after9 = QTreeWidgetItem(QStringList(['x', 'gh']))
     made = QTreeWidgetItem(parent14, after9, 3)
+    self.assertAnswer(made.columnCount(), 0)
     self.assertAnswer(made.type(), 3)
     parent15 = QTreeWidgetItem(QStringList(['a', 'bc']))
     after10 = QTreeWidgetItem(QStringList(['a', 'bc']))
     made = QTreeWidgetItem(parent15, after10)
+    self.assertAnswer(made.columnCount(), 0)
+    self.assertAnswer(made.type(), 0)
+
+  def test_add_child(self) -> None:
+    """What 'addChild' answers."""
+    one, other = self.one, self.other
+    #  void QTreeWidgetItem::addChild(QTreeWidgetItem *child)
+    child = QTreeWidgetItem(QStringList(['a', 'bc']))
+    one.addChild(child)
+    self.assertAnswer(one.childCount(), 1)
+    child2 = QTreeWidgetItem(QStringList(['x', 'gh']))
+    other.addChild(child2)
+    self.assertAnswer(other.childCount(), 1)
+
+  def test_insert_child(self) -> None:
+    """What 'insertChild' answers."""
+    one, other = self.one, self.other
+    #  void QTreeWidgetItem::insertChild(int index, QTreeWidgetItem *child)
+    child = QTreeWidgetItem(QStringList(['a', 'bc']))
+    one.insertChild(2, child)
+    child2 = QTreeWidgetItem(QStringList(['x', 'gh']))
+    other.insertChild(3, child2)
 
   def test_remove_child(self) -> None:
     """What 'removeChild' answers."""
@@ -517,12 +579,34 @@ class TestQTreeWidgetItem(CharonTest):
     self.assertIsNone(one.takeChild(2))
     self.assertIsNone(other.takeChild(3))
 
+  def test_add_children(self) -> None:
+    """What 'addChildren' answers."""
+    one, other = self.one, self.other
+    #  void QTreeWidgetItem::addChildren(const QList<QTreeWidgetItem *>
+    #      &children)
+    one.addChildren(
+        QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()]))
+    self.assertAnswer(one.childCount(), 2)
+    other.addChildren(
+        QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()]))
+    self.assertAnswer(other.childCount(), 2)
+
+  def test_insert_children(self) -> None:
+    """What 'insertChildren' answers."""
+    one, other = self.one, self.other
+    #  void QTreeWidgetItem::insertChildren(int index, const
+    #      QList<QTreeWidgetItem *> &children)
+    one.insertChildren(
+        2, QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()]))
+    other.insertChildren(
+        3, QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()]))
+
   def test_take_children(self) -> None:
     """What 'takeChildren' answers."""
     one, other = self.one, self.other
     #  QList<QTreeWidgetItem *> QTreeWidgetItem::takeChildren()
-    one.takeChildren()
-    other.takeChildren()
+    self.assertEqual(len(one.takeChildren()), 0)
+    self.assertEqual(len(other.takeChildren()), 0)
 
   def test_sort_children(self) -> None:
     """What 'sortChildren' answers."""

@@ -147,6 +147,22 @@ class TestQPen(CharonTest):
             Qt.PenCapStyle(16),
             Qt.PenJoinStyle(64)))
 
+  def test_set_dash_pattern(self) -> None:
+    """What 'setDashPattern' answers."""
+    one, other = self.one, self.other
+    #  void QPen::setDashPattern(const QList<qreal> &pattern)
+    one.setDashPattern(
+        QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    other.setDashPattern(
+        QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+
+  def test_set_dash_offset(self) -> None:
+    """What 'setDashOffset' answers."""
+    one, other = self.one, self.other
+    #  void QPen::setDashOffset(qreal doffset)
+    one.setDashOffset(1.5)
+    other.setDashOffset(0.25)
+
   def test_set_miter_limit(self) -> None:
     """What 'setMiterLimit' answers."""
     one, other = self.one, self.other
@@ -320,6 +336,11 @@ class TestQPen(CharonTest):
     self.assertAnswer(other == QColor(200, 100, 50, 128), False)
     self.assertAnswer(one == QColor(0, 255, 127), False)
     self.assertAnswer(other == QColor(12, 34, 56), False)
+    #  bool operator==(const QPen &lhs, const Qt::PenStyle &rhs)
+    self.assertAnswer(one == Qt.PenStyle.SolidLine, False)
+    self.assertAnswer(other == Qt.PenStyle.MPenStyle, False)
+    self.assertAnswer(one == Qt.PenStyle.DashDotLine, False)
+    self.assertAnswer(other == Qt.PenStyle.DotLine, False)
 
   def test_ne(self) -> None:
     """What 'operator!=' answers."""
@@ -334,6 +355,11 @@ class TestQPen(CharonTest):
     self.assertAnswer(other != QColor(200, 100, 50, 128), True)
     self.assertAnswer(one != QColor(0, 255, 127), True)
     self.assertAnswer(other != QColor(12, 34, 56), True)
+    #  bool operator!=(const QPen &lhs, const Qt::PenStyle &rhs)
+    self.assertAnswer(one != Qt.PenStyle.SolidLine, True)
+    self.assertAnswer(other != Qt.PenStyle.MPenStyle, True)
+    self.assertAnswer(one != Qt.PenStyle.DashDotLine, True)
+    self.assertAnswer(other != Qt.PenStyle.DotLine, True)
 
   def test_made(self) -> None:
     """What a new QPen answers."""

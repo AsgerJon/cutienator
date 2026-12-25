@@ -279,6 +279,8 @@ class TestQMenu(CharonTest):
                 QKeySequence('Ctrl+A'))),
         QAction)
     self.assertAnswer(one.isEmpty(), False)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 2)
     receiver2 = QObject()
     self.assertIs(
         type(
@@ -286,6 +288,8 @@ class TestQMenu(CharonTest):
                 'abcdefgh', receiver2, 'abcdefgh', QKeySequence('Alt+F4'))),
         QAction)
     self.assertAnswer(other.isEmpty(), False)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 2)
     #  QAction *QMenu::addAction(const QIcon &icon, const QString &text,
     #      const QObject *receiver, const char *member, const QKeySequence
     #      &shortcut)
@@ -299,6 +303,8 @@ class TestQMenu(CharonTest):
                 'Hello World',
                 QKeySequence('Ctrl+A'))),
         QAction)
+    self.assertEqual(len(one.actions()), 2)
+    self.assertEqual(len(one.children()), 3)
     receiver4 = QObject()
     self.assertIs(
         type(
@@ -309,6 +315,8 @@ class TestQMenu(CharonTest):
                 'abcdefgh',
                 QKeySequence('Alt+F4'))),
         QAction)
+    self.assertEqual(len(other.actions()), 2)
+    self.assertEqual(len(other.children()), 3)
 
   def test_add_menu(self) -> None:
     """What 'addMenu' answers."""
@@ -317,32 +325,54 @@ class TestQMenu(CharonTest):
     menu = QMenu()
     self.assertIs(type(one.addMenu(menu)), QAction)
     self.assertAnswer(one.isEmpty(), False)
+    self.assertEqual(len(one.actions()), 1)
     menu2 = QMenu()
     self.assertIs(type(other.addMenu(menu2)), QAction)
     self.assertAnswer(other.isEmpty(), False)
+    self.assertEqual(len(other.actions()), 1)
     #  QMenu *QMenu::addMenu(const QString &title)
     self.assertIs(type(one.addMenu('Hello World')), QMenu)
+    self.assertEqual(len(one.actions()), 2)
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(type(other.addMenu('abcdefgh')), QMenu)
+    self.assertEqual(len(other.actions()), 2)
+    self.assertEqual(len(other.children()), 2)
     #  QMenu *QMenu::addMenu(const QIcon &icon, const QString &title)
     self.assertIs(type(one.addMenu(QIcon(), 'Hello World')), QMenu)
+    self.assertEqual(len(one.actions()), 3)
+    self.assertEqual(len(one.children()), 3)
     self.assertIs(type(other.addMenu(QIcon(), 'abcdefgh')), QMenu)
+    self.assertEqual(len(other.actions()), 3)
+    self.assertEqual(len(other.children()), 3)
 
   def test_add_separator(self) -> None:
     """What 'addSeparator' answers."""
     one, other = self.one, self.other
     #  QAction *QMenu::addSeparator()
     self.assertIs(type(one.addSeparator()), QAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(type(other.addSeparator()), QAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 2)
 
   def test_add_section(self) -> None:
     """What 'addSection' answers."""
     one, other = self.one, self.other
     #  QAction *QMenu::addSection(const QString &text)
     self.assertIs(type(one.addSection('Hello World')), QAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(type(other.addSection('abcdefgh')), QAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 2)
     #  QAction *QMenu::addSection(const QIcon &icon, const QString &text)
     self.assertIs(type(one.addSection(QIcon(), 'Hello World')), QAction)
+    self.assertEqual(len(one.actions()), 2)
+    self.assertEqual(len(one.children()), 3)
     self.assertIs(type(other.addSection(QIcon(), 'abcdefgh')), QAction)
+    self.assertEqual(len(other.actions()), 2)
+    self.assertEqual(len(other.children()), 3)
 
   def test_insert_menu(self) -> None:
     """What 'insertMenu' answers."""
@@ -352,10 +382,12 @@ class TestQMenu(CharonTest):
     menu = QMenu()
     self.assertIs(type(one.insertMenu(before, menu)), QAction)
     self.assertAnswer(one.isEmpty(), False)
+    self.assertEqual(len(one.actions()), 1)
     before2 = QAction('abcdefgh')
     menu2 = QMenu()
     self.assertIs(type(other.insertMenu(before2, menu2)), QAction)
     self.assertAnswer(other.isEmpty(), False)
+    self.assertEqual(len(other.actions()), 1)
 
   def test_insert_separator(self) -> None:
     """What 'insertSeparator' answers."""
@@ -363,8 +395,12 @@ class TestQMenu(CharonTest):
     #  QAction *QMenu::insertSeparator(QAction *before)
     before = QAction('Hello World')
     self.assertIs(type(one.insertSeparator(before)), QAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 2)
     before2 = QAction('abcdefgh')
     self.assertIs(type(other.insertSeparator(before2)), QAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 2)
 
   def test_insert_section(self) -> None:
     """What 'insertSection' answers."""
@@ -372,16 +408,24 @@ class TestQMenu(CharonTest):
     #  QAction *QMenu::insertSection(QAction *before, const QString &text)
     before = QAction('Hello World')
     self.assertIs(type(one.insertSection(before, 'Hello World')), QAction)
+    self.assertEqual(len(one.actions()), 1)
+    self.assertEqual(len(one.children()), 2)
     before2 = QAction('abcdefgh')
     self.assertIs(type(other.insertSection(before2, 'abcdefgh')), QAction)
+    self.assertEqual(len(other.actions()), 1)
+    self.assertEqual(len(other.children()), 2)
     #  QAction *QMenu::insertSection(QAction *before, const QIcon &icon,
     #      const QString &text)
     before3 = QAction('Hello World')
     self.assertIs(
         type(one.insertSection(before3, QIcon(), 'Hello World')), QAction)
+    self.assertEqual(len(one.actions()), 2)
+    self.assertEqual(len(one.children()), 3)
     before4 = QAction('abcdefgh')
     self.assertIs(
         type(other.insertSection(before4, QIcon(), 'abcdefgh')), QAction)
+    self.assertEqual(len(other.actions()), 2)
+    self.assertEqual(len(other.children()), 3)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""
@@ -396,8 +440,10 @@ class TestQMenu(CharonTest):
     #  void QMenu::showTearOffMenu()
     one.showTearOffMenu()
     self.assertAnswer(one.isTearOffMenuVisible(), True)
+    self.assertEqual(len(one.children()), 2)
     other.showTearOffMenu()
     self.assertAnswer(other.isTearOffMenuVisible(), True)
+    self.assertEqual(len(other.children()), 2)
     #  void QMenu::showTearOffMenu(const QPoint &pos)
     one.showTearOffMenu(QPoint(3, -4))
     other.showTearOffMenu(QPoint(-7, 5))
@@ -408,6 +454,29 @@ class TestQMenu(CharonTest):
     #  void QMenu::hideTearOffMenu()
     one.hideTearOffMenu()
     other.hideTearOffMenu()
+
+  def test_popup(self) -> None:
+    """What 'popup' answers."""
+    one, other = self.one, self.other
+    #  void QMenu::popup(const QPoint &pos, QAction *at)
+    at = QAction('Hello World')
+    one.popup(QPoint(3, -4), at)
+    at2 = QAction('abcdefgh')
+    other.popup(QPoint(-7, 5), at2)
+    one.popup(QPoint(3, -4))
+
+  def test_exec(self) -> None:
+    """What 'exec' answers."""
+    one, other = self.one, self.other
+    #  QAction *QMenu::exec()
+    self.assertIsNone(one.exec())
+    self.assertIsNone(other.exec())
+    #  QAction *QMenu::exec(const QPoint &pos, QAction *at)
+    at = QAction('Hello World')
+    self.assertIsNone(one.exec(QPoint(3, -4), at))
+    at2 = QAction('abcdefgh')
+    self.assertIsNone(other.exec(QPoint(-7, 5), at2))
+    self.assertIsNone(one.exec(QPoint(3, -4)))
 
   def test_about_to_show(self) -> None:
     """What 'aboutToShow' answers."""

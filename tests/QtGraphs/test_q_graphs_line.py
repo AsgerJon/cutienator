@@ -7,8 +7,10 @@ TestQGraphsLine asks each function of QGraphsLine what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QVariant
 from cutienator.QtGraphs import QGraphsLine
 from cutienator.QtGui import QColor, QGuiApplication
+from cutienator.QtQml import QJSValue
 
 from tests.charon_test import CharonTest
 
@@ -22,6 +24,14 @@ class TestQGraphsLine(CharonTest):
     """The objects the calls are made on."""
     self.one = QGraphsLine()
     self.other = QGraphsLine()
+
+  def test_create(self) -> None:
+    """What 'create' answers."""
+    #  QVariant QGraphsLine::create(const QJSValue &params)
+    self.assertAnswer(
+        QGraphsLine.create(QJSValue(QJSValue.SpecialValue.UndefinedValue)),
+        QVariant())
+    self.assertAnswer(QGraphsLine.create(QJSValue()), QVariant())
 
   def test_main_color(self) -> None:
     """What 'mainColor' answers."""
@@ -102,6 +112,24 @@ class TestQGraphsLine(CharonTest):
     self.assertAnswer(one.labelTextColor(), QColor(12, 34, 56, 255))
     other.setLabelTextColor(QColor(200, 100, 50, 128))
     self.assertAnswer(other.labelTextColor(), QColor(200, 100, 50, 128))
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QGraphsLine &lhs, const QGraphsLine &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGraphsLine(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QGraphsLine &lhs, const QGraphsLine &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGraphsLine(), False)
 
   def test_made(self) -> None:
     """What a new QGraphsLine answers."""

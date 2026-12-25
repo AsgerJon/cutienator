@@ -7,6 +7,7 @@ TestQConeMesh asks each function of QConeMesh what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QConeMesh
 from cutienator.QtGui import QGuiApplication
 
@@ -148,6 +149,15 @@ class TestQConeMesh(CharonTest):
     self.assertAnswer(one.length(), 1.5)
     other.setLength(0.25)
     self.assertAnswer(other.length(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QConeMesh answers."""
+    #  Qt3DExtras::QConeMesh::QConeMesh(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QConeMesh(parent)
+    parent2 = QNode()
+    made = QConeMesh(parent2)
+    made = QConeMesh()
 
   def test_has_top_endcap_changed(self) -> None:
     """What 'hasTopEndcapChanged' answers."""

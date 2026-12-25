@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtCharts import QAbstractAxis, QColorAxis
 from cutienator.QtCore import QObject, QPointF
-from cutienator.QtGui import QLinearGradient
+from cutienator.QtGui import QColor, QLinearGradient
 from cutienator.QtWidgets import QApplication
 
 from tests.charon_test import CharonTest
@@ -84,9 +84,15 @@ class TestQColorAxis(CharonTest):
     given = one.gradient()
     self.assertIs(type(given), QLinearGradient)
     self.assertAnswer(given.finalStop(), QPointF(0.0, 100.0))
+    self.assertAnswer(
+        given.stops(),
+        [(0.0, QColor(255, 255, 255, 255)), (1.0, QColor(0, 0, 0, 255))])
     given = other.gradient()
     self.assertIs(type(given), QLinearGradient)
     self.assertAnswer(given.finalStop(), QPointF(0.0, 100.0))
+    self.assertAnswer(
+        given.stops(),
+        [(0.0, QColor(255, 255, 255, 255)), (1.0, QColor(0, 0, 0, 255))])
 
   def test_auto_range(self) -> None:
     """What 'autoRange' answers."""

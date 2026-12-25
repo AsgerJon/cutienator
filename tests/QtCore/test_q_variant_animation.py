@@ -79,10 +79,9 @@ class TestQVariantAnimation(CharonTest):
     """What 'easingCurve' answers."""
     one, other = self.one, self.other
     #  QEasingCurve QVariantAnimation::easingCurve() const
-    given = one.easingCurve()
-    self.assertIs(type(given), QEasingCurve)
-    given = other.easingCurve()
-    self.assertIs(type(given), QEasingCurve)
+    self.assertAnswer(one.easingCurve(), QEasingCurve(QEasingCurve.Type(0)))
+    self.assertAnswer(
+        other.easingCurve(), QEasingCurve(QEasingCurve.Type(0)))
 
   def test_interpolated(self) -> None:
     """What 'interpolated' answers."""
@@ -100,8 +99,10 @@ class TestQVariantAnimation(CharonTest):
     #  void QVariantAnimation::setStartValue(const QVariant &value)
     one.setStartValue(QVariant(5))
     self.assertAnswer(one.startValue(), QVariant(5))
+    self.assertAnswer(one.keyValues(), [(0.0, QVariant(5))])
     other.setStartValue(QVariant('12'))
     self.assertAnswer(other.startValue(), QVariant('12'))
+    self.assertAnswer(other.keyValues(), [(0.0, QVariant('12'))])
 
   def test_set_end_value(self) -> None:
     """What 'setEndValue' answers."""
@@ -109,8 +110,10 @@ class TestQVariantAnimation(CharonTest):
     #  void QVariantAnimation::setEndValue(const QVariant &value)
     one.setEndValue(QVariant(5))
     self.assertAnswer(one.endValue(), QVariant(5))
+    self.assertAnswer(one.keyValues(), [(1.0, QVariant(5))])
     other.setEndValue(QVariant('12'))
     self.assertAnswer(other.endValue(), QVariant('12'))
+    self.assertAnswer(other.keyValues(), [(1.0, QVariant('12'))])
 
   def test_set_key_value_at(self) -> None:
     """What 'setKeyValueAt' answers."""
@@ -119,6 +122,7 @@ class TestQVariantAnimation(CharonTest):
     #      &value)
     one.setKeyValueAt(1.5, QVariant(5))
     other.setKeyValueAt(0.25, QVariant('12'))
+    self.assertAnswer(other.keyValues(), [(0.25, QVariant('12'))])
 
   def test_set_duration(self) -> None:
     """What 'setDuration' answers."""
@@ -136,7 +140,10 @@ class TestQVariantAnimation(CharonTest):
     one, other = self.one, self.other
     #  void QVariantAnimation::setEasingCurve(const QEasingCurve &easing)
     one.setEasingCurve(QEasingCurve(QEasingCurve.Type.InQuad))
+    self.assertAnswer(one.easingCurve(), QEasingCurve(QEasingCurve.Type(1)))
     other.setEasingCurve(QEasingCurve(QEasingCurve.Type.OutBounce))
+    self.assertAnswer(
+        other.easingCurve(), QEasingCurve(QEasingCurve.Type(38)))
 
   def test_made(self) -> None:
     """What a new QVariantAnimation answers."""
@@ -191,3 +198,10 @@ class TestQVariantAnimation(CharonTest):
     #  void QVariantAnimation::updateCurrentValue(const QVariant &value)
     one.updateCurrentValue(QVariant(5))
     other.updateCurrentValue(QVariant('12'))
+
+  def test_key_values(self) -> None:
+    """What 'keyValues' answers."""
+    one, other = self.one, self.other
+    #  KeyValues QVariantAnimation::keyValues() const
+    self.assertAnswer(one.keyValues(), [])
+    self.assertAnswer(other.keyValues(), [])

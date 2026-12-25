@@ -71,6 +71,26 @@ class TestQGraphicsItemGroup(CharonTest):
     made = QGraphicsItemGroup(parent2)
     made = QGraphicsItemGroup()
 
+  def test_add_to_group(self) -> None:
+    """What 'addToGroup' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItemGroup::addToGroup(QGraphicsItem *item)
+    item = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
+    one.addToGroup(item)
+    self.assertAnswer(one.boundingRect(), QRectF(1.0, -2.5, 41.0, 31.5))
+    self.assertEqual(len(one.childItems()), 1)
+    self.assertAnswer(
+        one.childrenBoundingRect(), QRectF(1.0, -2.5, 41.0, 31.5))
+    self.assertAnswer(one.sceneBoundingRect(), QRectF(1.0, -2.5, 41.0, 31.5))
+    item2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    other.addToGroup(item2)
+    self.assertAnswer(other.boundingRect(), QRectF(-0.5, -0.5, 10.0, 2.0))
+    self.assertEqual(len(other.childItems()), 1)
+    self.assertAnswer(
+        other.childrenBoundingRect(), QRectF(-0.5, -0.5, 10.0, 2.0))
+    self.assertAnswer(
+        other.sceneBoundingRect(), QRectF(-0.5, -0.5, 10.0, 2.0))
+
   def test_remove_from_group(self) -> None:
     """What 'removeFromGroup' answers."""
     one, other = self.one, self.other

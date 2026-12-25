@@ -7,6 +7,7 @@ TestQShaderData asks each function of QShaderData what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QShaderData
 from cutienator.QtCore import QEvent
 from cutienator.QtGui import QGuiApplication
@@ -41,6 +42,15 @@ class TestQShaderData(CharonTest):
     #  const QMetaObject *Qt3DRender::QShaderData::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QShaderData answers."""
+    #  Qt3DRender::QShaderData::QShaderData(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QShaderData(parent)
+    parent2 = QNode()
+    made = QShaderData(parent2)
+    made = QShaderData()
 
   def test_event(self) -> None:
     """What 'event' answers."""

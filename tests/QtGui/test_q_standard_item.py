@@ -7,7 +7,8 @@ TestQStandardItem asks each function of QStandardItem what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QModelIndex, QSize, QVariant, Qt
+from cutienator.QtCore import QList, QModelIndex, QModelRoleDataSpan, QSize
+from cutienator.QtCore import QVariant, Qt
 from cutienator.QtGui import QBrush, QColor, QFont, QGuiApplication, QIcon
 from cutienator.QtGui import QStandardItem
 
@@ -21,22 +22,24 @@ class TestQStandardItem(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QStandardItem()
+    self.one = QStandardItem(QIcon(), 'Hello World')
     self.other = QStandardItem()
 
   def test_data(self) -> None:
     """What 'data' answers."""
     one, other = self.one, self.other
     #  QVariant QStandardItem::data(int role) const
-    self.assertAnswer(one.data(Qt.ItemDataRole.DecorationRole), QVariant())
     self.assertAnswer(
         other.data(Qt.ItemDataRole.RemoteObjectsCacheRole), QVariant())
+    self.assertAnswer(one.data(2), QVariant('Hello World'))
+    self.assertAnswer(other.data(3), QVariant())
+    self.assertAnswer(one.data(), QVariant())
 
   def test_text(self) -> None:
     """What 'text' answers."""
     one, other = self.one, self.other
     #  QString QStandardItem::text() const
-    self.assertAnswer(one.text(), '')
+    self.assertAnswer(one.text(), 'Hello World')
     self.assertAnswer(other.text(), '')
 
   def test_icon(self) -> None:
@@ -75,15 +78,6 @@ class TestQStandardItem(CharonTest):
     #  QSize QStandardItem::sizeHint() const
     self.assertAnswer(one.sizeHint(), QSize(-1, -1))
     self.assertAnswer(other.sizeHint(), QSize(-1, -1))
-
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QStandardItem::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
 
   def test_text_alignment(self) -> None:
     """What 'textAlignment' answers."""
@@ -231,10 +225,8 @@ class TestQStandardItem(CharonTest):
     """What 'index' answers."""
     one, other = self.one, self.other
     #  QModelIndex QStandardItem::index() const
-    given = one.index()
-    self.assertIs(type(given), QModelIndex)
-    given = other.index()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.index(), QModelIndex())
+    self.assertAnswer(other.index(), QModelIndex())
 
   def test_model(self) -> None:
     """What 'model' answers."""
@@ -298,13 +290,17 @@ class TestQStandardItem(CharonTest):
     self.assertAnswer(other.isEnabled(), False)
     self.assertAnswer(other.isEditable(), False)
     self.assertAnswer(other.isSelectable(), False)
+    one.setData(QVariant(5), 2)
+    self.assertAnswer(one.text(), '5')
+    other.setData(QVariant('12'), 3)
+    self.assertAnswer(other.toolTip(), '12')
+    one.setData(QVariant(5))
 
   def test_set_text(self) -> None:
     """What 'setText' answers."""
     one, other = self.one, self.other
     #  void QStandardItem::setText(const QString &text)
     one.setText('Hello World')
-    self.assertAnswer(one.text(), 'Hello World')
     other.setText('abcdefgh')
     self.assertAnswer(other.text(), 'abcdefgh')
 
@@ -356,7 +352,9 @@ class TestQStandardItem(CharonTest):
     one, other = self.one, self.other
     #  void QStandardItem::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_text_alignment(self) -> None:
     """What 'setTextAlignment' answers."""
@@ -596,55 +594,98 @@ class TestQStandardItem(CharonTest):
     item4 = QStandardItem('abcdefgh')
     other.setChild(3, item4)
 
+  def test_lt(self) -> None:
+    """What 'operator<' answers."""
+    one, other = self.one, self.other
+    #  bool QStandardItem::operator<(const QStandardItem &other) const
+    self.assertAnswer(one < other, True)
+    self.assertAnswer(other < one, False)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(other < QStandardItem(QIcon(), 'Hello World'), False)
+
   def test_made(self) -> None:
     """What a new QStandardItem answers."""
     #  QStandardItem::QStandardItem()
     made = QStandardItem()
+    self.assertAnswer(made.text(), '')
     #  QStandardItem::QStandardItem(const QString &text)
     made = QStandardItem('Hello World')
-    self.assertAnswer(made.text(), 'Hello World')
     made = QStandardItem('abcdefgh')
     self.assertAnswer(made.text(), 'abcdefgh')
     #  QStandardItem::QStandardItem(const QIcon &icon, const QString &text)
     made = QStandardItem(QIcon(), 'Hello World')
-    self.assertAnswer(made.text(), 'Hello World')
     made = QStandardItem(QIcon(), 'abcdefgh')
     self.assertAnswer(made.text(), 'abcdefgh')
     #  QStandardItem::QStandardItem(int rows, int columns)
     made = QStandardItem(2, 3)
+    self.assertAnswer(made.text(), '')
     self.assertAnswer(made.rowCount(), 2)
     self.assertAnswer(made.columnCount(), 3)
     self.assertAnswer(made.hasChildren(), True)
     made = QStandardItem(3, 5)
+    self.assertAnswer(made.text(), '')
     self.assertAnswer(made.rowCount(), 3)
     self.assertAnswer(made.columnCount(), 5)
     self.assertAnswer(made.hasChildren(), True)
     made = QStandardItem(2)
+    self.assertAnswer(made.text(), '')
     self.assertAnswer(made.rowCount(), 2)
     self.assertAnswer(made.columnCount(), 1)
     self.assertAnswer(made.hasChildren(), True)
+
+  def test_multi_data(self) -> None:
+    """What 'multiData' answers."""
+    one, other = self.one, self.other
+    #  void QStandardItem::multiData(QModelRoleDataSpan roleDataSpan) const
+    one.multiData(QModelRoleDataSpan())
+    other.multiData(QModelRoleDataSpan())
 
   def test_clear_data(self) -> None:
     """What 'clearData' answers."""
     one, other = self.one, self.other
     #  void QStandardItem::clearData()
     one.clearData()
+    self.assertAnswer(one.text(), '')
     other.clearData()
 
   def test_insert_row(self) -> None:
     """What 'insertRow' answers."""
     one, other = self.one, self.other
+    #  void QStandardItem::insertRow(int row, const QList<QStandardItem *>
+    #      &items)
+    one.insertRow(
+        2, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(one.columnCount(), 2)
+    other.insertRow(
+        3, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(other.columnCount(), 2)
     #  void QStandardItem::insertRow(int row, QStandardItem *item)
     item = QStandardItem('Hello World')
     one.insertRow(2, item)
-    self.assertAnswer(one.columnCount(), 1)
     item2 = QStandardItem('abcdefgh')
     other.insertRow(3, item2)
-    self.assertAnswer(other.columnCount(), 1)
+
+  def test_insert_column(self) -> None:
+    """What 'insertColumn' answers."""
+    one, other = self.one, self.other
+    #  void QStandardItem::insertColumn(int column, const QList<QStandardItem
+    #      *> &items)
+    one.insertColumn(
+        2, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(one.rowCount(), 2)
+    other.insertColumn(
+        3, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(other.rowCount(), 2)
 
   def test_insert_rows(self) -> None:
     """What 'insertRows' answers."""
     one, other = self.one, self.other
+    #  void QStandardItem::insertRows(int row, const QList<QStandardItem *>
+    #      &items)
+    one.insertRows(
+        2, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    other.insertRows(
+        3, QList[QStandardItem]([QStandardItem(), QStandardItem()]))
     #  void QStandardItem::insertRows(int row, int count)
     one.insertRows(2, 3)
     self.assertAnswer(one.rowCount(), 5)
@@ -691,15 +732,49 @@ class TestQStandardItem(CharonTest):
   def test_append_row(self) -> None:
     """What 'appendRow' answers."""
     one, other = self.one, self.other
+    #  void QStandardItem::appendRow(const QList<QStandardItem *> &items)
+    one.appendRow(QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(one.rowCount(), 1)
+    self.assertAnswer(one.columnCount(), 2)
+    self.assertAnswer(one.hasChildren(), True)
+    other.appendRow(QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(other.rowCount(), 1)
+    self.assertAnswer(other.columnCount(), 2)
+    self.assertAnswer(other.hasChildren(), True)
     #  void QStandardItem::appendRow(QStandardItem *item)
     item = QStandardItem('Hello World')
     one.appendRow(item)
-    self.assertAnswer(one.rowCount(), 1)
-    self.assertAnswer(one.columnCount(), 1)
-    self.assertAnswer(one.hasChildren(), True)
+    self.assertAnswer(one.rowCount(), 2)
     item2 = QStandardItem('abcdefgh')
     other.appendRow(item2)
-    self.assertAnswer(other.rowCount(), 1)
+    self.assertAnswer(other.rowCount(), 2)
+
+  def test_append_rows(self) -> None:
+    """What 'appendRows' answers."""
+    one, other = self.one, self.other
+    #  void QStandardItem::appendRows(const QList<QStandardItem *> &items)
+    one.appendRows(QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(one.rowCount(), 2)
+    self.assertAnswer(one.columnCount(), 1)
+    self.assertAnswer(one.hasChildren(), True)
+    other.appendRows(
+        QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(other.rowCount(), 2)
+    self.assertAnswer(other.columnCount(), 1)
+    self.assertAnswer(other.hasChildren(), True)
+
+  def test_append_column(self) -> None:
+    """What 'appendColumn' answers."""
+    one, other = self.one, self.other
+    #  void QStandardItem::appendColumn(const QList<QStandardItem *> &items)
+    one.appendColumn(
+        QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(one.rowCount(), 2)
+    self.assertAnswer(one.columnCount(), 1)
+    self.assertAnswer(one.hasChildren(), True)
+    other.appendColumn(
+        QList[QStandardItem]([QStandardItem(), QStandardItem()]))
+    self.assertAnswer(other.rowCount(), 2)
     self.assertAnswer(other.columnCount(), 1)
     self.assertAnswer(other.hasChildren(), True)
 
@@ -715,15 +790,15 @@ class TestQStandardItem(CharonTest):
     """What 'takeRow' answers."""
     one, other = self.one, self.other
     #  QList<QStandardItem *> QStandardItem::takeRow(int row)
-    one.takeRow(2)
-    other.takeRow(3)
+    self.assertEqual(len(one.takeRow(2)), 0)
+    self.assertEqual(len(other.takeRow(3)), 0)
 
   def test_take_column(self) -> None:
     """What 'takeColumn' answers."""
     one, other = self.one, self.other
     #  QList<QStandardItem *> QStandardItem::takeColumn(int column)
-    one.takeColumn(2)
-    other.takeColumn(3)
+    self.assertEqual(len(one.takeColumn(2)), 0)
+    self.assertEqual(len(other.takeColumn(3)), 0)
 
   def test_sort_children(self) -> None:
     """What 'sortChildren' answers."""

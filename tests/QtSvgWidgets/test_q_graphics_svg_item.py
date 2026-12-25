@@ -87,6 +87,22 @@ class TestQGraphicsSvgItem(CharonTest):
     self.assertAnswer(one.type(), 13)
     self.assertAnswer(other.type(), 13)
 
+  def test_set_shared_renderer(self) -> None:
+    """What 'setSharedRenderer' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsSvgItem::setSharedRenderer(QSvgRenderer *renderer)
+    renderer = QSvgRenderer()
+    one.setSharedRenderer(renderer)
+    self.assertAnswer(one.boundingRect(), QRectF(0.0, 0.0, -1.0, -1.0))
+    self.assertEqual(len(one.children()), 0)
+    self.assertAnswer(one.sceneBoundingRect(), QRectF(0.0, 0.0, -1.0, -1.0))
+    renderer2 = QSvgRenderer()
+    other.setSharedRenderer(renderer2)
+    self.assertAnswer(other.boundingRect(), QRectF(0.0, 0.0, -1.0, -1.0))
+    self.assertEqual(len(other.children()), 0)
+    self.assertAnswer(
+        other.sceneBoundingRect(), QRectF(0.0, 0.0, -1.0, -1.0))
+
   def test_set_element_id(self) -> None:
     """What 'setElementId' answers."""
     one, other = self.one, self.other

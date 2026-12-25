@@ -21,7 +21,7 @@ class TestQGraphicsSceneContextMenuEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QGraphicsSceneContextMenuEvent()
+    self.one = QGraphicsSceneContextMenuEvent(QEvent.Type.Timer)
     self.other = QGraphicsSceneContextMenuEvent()
 
   def test_pos(self) -> None:
@@ -91,12 +91,15 @@ class TestQGraphicsSceneContextMenuEvent(CharonTest):
 
   def test_set_modifiers(self) -> None:
     """What 'setModifiers' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void
     #      QGraphicsSceneContextMenuEvent::setModifiers(Qt::KeyboardModifiers
     #      modifiers)
     one.setModifiers(Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(one.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    other.setModifiers(Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        other.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
 
   def test_set_reason(self) -> None:
     """What 'setReason' answers."""
@@ -112,7 +115,7 @@ class TestQGraphicsSceneContextMenuEvent(CharonTest):
     #  QGraphicsSceneContextMenuEvent::QGraphicsSceneContextMenuEvent(Type
     #      type)
     made = QGraphicsSceneContextMenuEvent(QEvent.Type.Timer)
-    self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneContextMenuEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QGraphicsSceneContextMenuEvent()
+    self.assertAnswer(made.type(), QEvent.Type.NULL)

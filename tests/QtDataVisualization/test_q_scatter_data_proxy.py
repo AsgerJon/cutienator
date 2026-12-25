@@ -8,9 +8,10 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
+from cutienator.QtCore import QList, QObject
+from cutienator.QtDataVisualization import QScatter3DSeries, QScatterDataItem
 from cutienator.QtDataVisualization import QScatterDataProxy
-from cutienator.QtGui import QGuiApplication
+from cutienator.QtGui import QGuiApplication, QQuaternion, QVector3D
 
 from tests.charon_test import CharonTest
 
@@ -73,6 +74,49 @@ class TestQScatterDataProxy(CharonTest):
     made = QScatterDataProxy(parent2)
     made = QScatterDataProxy()
 
+  def test_add_item(self) -> None:
+    """What 'addItem' answers."""
+    one, other = self.one, self.other
+    #  int QScatterDataProxy::addItem(const QScatterDataItem &item)
+    self.assertAnswer(
+        one.addItem(
+            QScatterDataItem(
+                QVector3D(1.5, -2.0, 0.5),
+                QQuaternion(0.5, 0.5, -0.5, 0.5))),
+        0)
+    self.assertAnswer(one.itemCount(), 1)
+    self.assertAnswer(other.addItem(QScatterDataItem()), 0)
+    self.assertAnswer(other.itemCount(), 1)
+
+  def test_add_items(self) -> None:
+    """What 'addItems' answers."""
+    one, other = self.one, self.other
+    #  int QScatterDataProxy::addItems(const QScatterDataArray &items)
+    self.assertAnswer(
+        one.addItems(
+            QList[QScatterDataItem](
+                [
+                    QScatterDataItem(
+                        QVector3D(1.5, -2.0, 0.5),
+                        QQuaternion(0.5, 0.5, -0.5, 0.5)),
+                    QScatterDataItem(),
+                    QScatterDataItem(
+                        QVector3D(1.5, -2.0, 0.5),
+                        QQuaternion(0.5, 0.5, -0.5, 0.5))])),
+        0)
+    self.assertAnswer(one.itemCount(), 3)
+    self.assertAnswer(
+        other.addItems(
+            QList[QScatterDataItem](
+                [
+                    QScatterDataItem(),
+                    QScatterDataItem(
+                        QVector3D(1.5, -2.0, 0.5),
+                        QQuaternion(0.5, 0.5, -0.5, 0.5)),
+                    QScatterDataItem()])),
+        0)
+    self.assertAnswer(other.itemCount(), 3)
+
   def test_remove_items(self) -> None:
     """What 'removeItems' answers."""
     one, other = self.one, self.other
@@ -121,3 +165,12 @@ class TestQScatterDataProxy(CharonTest):
     #  void QScatterDataProxy::itemCountChanged(int count)
     self.assertEmits(one.itemCountChanged, (2,), (2,))
     self.assertEmits(other.itemCountChanged, (3,), (3,))
+
+  def test_series_changed(self) -> None:
+    """What 'seriesChanged' answers."""
+    one, other = self.one, self.other
+    #  void QScatterDataProxy::seriesChanged(QScatter3DSeries *series)
+    series = QScatter3DSeries()
+    self.assertEmits(one.seriesChanged, (series,), (series,))
+    series2 = QScatter3DSeries()
+    self.assertEmits(other.seriesChanged, (series2,), (series2,))

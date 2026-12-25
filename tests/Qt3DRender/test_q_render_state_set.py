@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QRenderStateSet
 from cutienator.QtGui import QGuiApplication
 
@@ -42,3 +43,20 @@ class TestQRenderStateSet(CharonTest):
     #  const QMetaObject *Qt3DRender::QRenderStateSet::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_render_states(self) -> None:
+    """What 'renderStates' answers."""
+    one, other = self.one, self.other
+    #  QList<QRenderState *> Qt3DRender::QRenderStateSet::renderStates()
+    #      const
+    self.assertEqual(len(one.renderStates()), 0)
+    self.assertEqual(len(other.renderStates()), 0)
+
+  def test_made(self) -> None:
+    """What a new QRenderStateSet answers."""
+    #  Qt3DRender::QRenderStateSet::QRenderStateSet(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QRenderStateSet(parent)
+    parent2 = QNode()
+    made = QRenderStateSet(parent2)
+    made = QRenderStateSet()

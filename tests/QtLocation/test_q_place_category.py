@@ -98,6 +98,31 @@ class TestQPlaceCategory(CharonTest):
         other.visibility(), QLocation.Visibility.PublicVisibility)
     self.assertAnswer(other.isEmpty(), False)
 
+  def test_set_icon(self) -> None:
+    """What 'setIcon' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceCategory::setIcon(const QPlaceIcon &icon)
+    one.setIcon(QPlaceIcon())
+    other.setIcon(QPlaceIcon())
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QPlaceCategory &lhs, const QPlaceCategory &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QPlaceCategory(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QPlaceCategory &lhs, const QPlaceCategory &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QPlaceCategory(), False)
+
   def test_made(self) -> None:
     """What a new QPlaceCategory answers."""
     one, other = self.one, self.other

@@ -7,6 +7,7 @@ TestQDebugOverlay asks each function of QDebugOverlay what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QDebugOverlay
 from cutienator.QtGui import QGuiApplication
 
@@ -41,3 +42,12 @@ class TestQDebugOverlay(CharonTest):
     #  const QMetaObject *Qt3DRender::QDebugOverlay::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QDebugOverlay answers."""
+    #  Qt3DRender::QDebugOverlay::QDebugOverlay(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QDebugOverlay(parent)
+    parent2 = QNode()
+    made = QDebugOverlay(parent2)
+    made = QDebugOverlay()

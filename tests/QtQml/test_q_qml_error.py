@@ -7,7 +7,7 @@ TestQQmlError asks each function of QQmlError what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject, QUrl, QtMsgType
+from cutienator.QtCore import QCoreApplication, QObject, QUrl, QtMsgType
 from cutienator.QtQml import QQmlError
 
 from tests.charon_test import CharonTest
@@ -15,6 +15,8 @@ from tests.charon_test import CharonTest
 
 class TestQQmlError(CharonTest):
   """The functions of QQmlError."""
+
+  __needed_application__ = QCoreApplication
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
@@ -141,6 +143,15 @@ class TestQQmlError(CharonTest):
     a02 = QObject()
     other.setObject(a02)
     self.assertAnswer(other.isValid(), True)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QQmlError &a, const QQmlError &b)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QQmlError(), True)
 
   def test_made(self) -> None:
     """What a new QQmlError answers."""

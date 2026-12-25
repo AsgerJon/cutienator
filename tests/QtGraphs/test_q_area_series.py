@@ -8,7 +8,7 @@ TestQAreaSeries asks each function of QAreaSeries what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject, QPoint
-from cutienator.QtGraphs import QAbstractSeries, QAreaSeries
+from cutienator.QtGraphs import QAbstractSeries, QAreaSeries, QLineSeries
 from cutienator.QtGui import QColor, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -171,6 +171,24 @@ class TestQAreaSeries(CharonTest):
     one.setSelected(True)
     self.assertAnswer(one.isSelected(), True)
     other.setSelected(False)
+
+  def test_set_upper_series(self) -> None:
+    """What 'setUpperSeries' answers."""
+    one, other = self.one, self.other
+    #  void QAreaSeries::setUpperSeries(QXYSeries *newUpperSeries)
+    newUpperSeries = QLineSeries()
+    one.setUpperSeries(newUpperSeries)
+    newUpperSeries2 = QLineSeries()
+    other.setUpperSeries(newUpperSeries2)
+
+  def test_set_lower_series(self) -> None:
+    """What 'setLowerSeries' answers."""
+    one, other = self.one, self.other
+    #  void QAreaSeries::setLowerSeries(QXYSeries *newLowerSeries)
+    newLowerSeries = QLineSeries()
+    one.setLowerSeries(newLowerSeries)
+    newLowerSeries2 = QLineSeries()
+    other.setLowerSeries(newLowerSeries2)
 
   def test_made(self) -> None:
     """What a new QAreaSeries answers."""

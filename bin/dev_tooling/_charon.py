@@ -4,6 +4,7 @@ the test file of a class file."""
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ast
 import importlib
 import json
 import keyword
@@ -14,11 +15,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from .charon_experts import ClassFileExpert, ObjectExpert, SampleExpert
-from .charon_experts import TestFileExpert, TwinExpert
+from .charon_experts import ClassFileExpert, MakingExpert, ObjectExpert
+from .charon_experts import SampleExpert, TestFileExpert, TwinExpert
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Tuple
+  from typing import Any, Dict, List, Optional, Set, Tuple
 
   Record = Dict[str, Any]
 
@@ -95,6 +96,7 @@ class Charon:
   __about_class__ = None  # type: Optional[Record]
   __sample_expert__ = None  # type: Optional[SampleExpert]
   __object_expert__ = None  # type: Optional[ObjectExpert]
+  __making_expert__ = None  # type: Optional[MakingExpert]
   __used_names__ = None  # type: Optional[Dict[str, Dict[str, int]]]
   __ending_steps__ = None  # type: Optional[Dict[int, str]]
   __step_count__ = 0
@@ -218,12 +220,20 @@ class Charon:
     self.__left_out__, self.__step_count__ = [], 0
     package = os.path.dirname(path).replace(os.sep, '.')
     module = importlib.import_module('cutienator.%s' % package)
-    cuteClass = getattr(module, name)
-    kinds = self._findKinds(cuteClass, module, calls)
+    cuteClass = getattr(module, name, None)
+    if cuteClass is None:
+      #  As 'quint128' of QtBluetooth, which is there where C++ has none.
+      infoSpec = "'cutienator.%s' has no '%s' on this machine"
+      self.__left_out__ = [(name, infoSpec % (package, name))]
+      self.__found_answers__ = {}
+      return
+    kinds = MakingExpert.findKinds(cuteClass, module, calls)
     self.__sample_expert__ = samples = SampleExpert()
     qtClass = vars(cuteClass)['__qt_class__']
     samples.setClassScope(qtClass, kinds)
+    self.__making_expert__ = MakingExpert()
     self.__object_expert__ = ObjectExpert()
+    self.__object_expert__.setMakingExpert(self.__making_expert__)
     self.__used_names__ = {}
     found = [*zip(('one', 'other'), samples.findObjects(qtClass))]
     from cutienator.QtCore import qVersion
@@ -255,23 +265,40 @@ class Charon:
     folder = os.path.dirname(importlib.import_module('cutienator').__file__)
     about['homes'] = (*(part for part in parts if os.path.isdir(
         os.path.join(folder, part))),)
+    self.__making_expert__.setHomes(package, *about['homes'])
     about['application'] = next((
         name for part, name in (('QtWidgets', 'QApplication'),
-                                ('QtGui', 'QGuiApplication'))
+                                ('QtGui', 'QGuiApplication'),
+                                ('QtQml', 'QCoreApplication'))
         if part in parts), '')
     if not about['isValue'] and not cuteClass.isEldritch():
       self._findObjects(calls, about)
     self.__found_methods__ = methods = self._createMethods(calls, about)
-    stem = os.path.splitext(os.path.basename(path))[0].strip('_')
-    try:
-      answers = twin.ask(stem, methods)
-    except LookupError as lookupError:
-      #  As of an abstract class: what needs no object is still asked.
-      self.__left_out__ = [('an object of %s' % name, str(lookupError))]
-      about.update({'objects': {}, 'cppObjects': {}, 'readings': {},
-                    'cppReadings': []})
-      self.__found_methods__ = methods = self._createMethods(calls, about)
-      answers = twin.ask(stem, methods)
+    stem = os.path.splitext(path)[0].replace(os.sep, '_')
+    twin.setHeaderLines(*self._findHeaderLines(path))
+    answers = None  # type: Optional[Dict[int, Dict[str, str]]]
+    while answers is None:
+      try:
+        answers = twin.ask(stem, methods)
+        if about['objects'] and not answers and any(
+            why.startswith('it ends') for why in (
+                twin.getRefused().values())):
+          answers = None
+          raise LookupError('the program ends as they are made, or at once')
+      except LookupError as lookupError:
+        if not about['objects']:
+          raise
+        self.__left_out__, self.__used_names__ = [], {}
+        if about.get('spareObjects', None):
+          #  A constructor may be for Qt's own use, or end the program with
+          #  what Charon hands over: the next one is tried.
+          about.update(about['spareObjects'].pop(0))
+        else:
+          #  As of an abstract class: what needs no object is still asked.
+          self.__left_out__ = [('an object of %s' % name, str(lookupError))]
+          about.update({'objects': {}, 'cppObjects': {}, 'readings': {},
+                        'cppReadings': []})
+        self.__found_methods__ = methods = self._createMethods(calls, about)
     self.__found_answers__ = answers
     steps = {step['number']: step for each in methods
              for step in each['steps']}
@@ -296,17 +323,20 @@ class Charon:
         if isOurs:
           os.remove(path)
       return path
-    folder = os.path.dirname(path)
-    os.makedirs(folder, exist_ok=True)
-    package = os.path.join(folder, '__init__.py')
-    if not os.path.isfile(package):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    folder, names = testFolder, []  # type: str, List[str]
+    for name in self.__about_class__['package'].split('.'):
+      #  A class of a namespace lies one folder deeper.
+      folder, names = os.path.join(folder, name), [*names, name]
+      package = os.path.join(folder, '__init__.py')
+      if os.path.isfile(package):
+        continue
       with open(package, 'w', encoding='utf-8') as file:
         file.write(
-            '"""The tests of the class files of %s."""\n'
+            '"""The tests of the classes in %s."""\n'
             '#  Apache-2.0 license\n'
             '#  Copyright (c) 2026 Asger Jon Vistisen\n'
-            'from __future__ import annotations\n' % (
-                self.__about_class__['package'],))
+            'from __future__ import annotations\n' % '.'.join(names))
     text = TestFileExpert().write(
         self.__about_class__, self.__found_methods__, self.__found_answers__)
     with open(path, 'w', encoding='utf-8') as file:
@@ -320,11 +350,11 @@ class Charon:
     try:
       if step['emits'] and said['gives'] == 'emits':
         TestFileExpert.writeEmits(step, said)
-      else:
+      elif not said['gives'].startswith('counted:'):
         TestFileExpert.writeAnswer(
             said['gives'], step['kind'], step['given'])
       for word, _ in step['cppAfter']:
-        if said.get(word, '?') != '?':
+        if said.get(word, '?') != '?' and 'counted:' not in said[word]:
           TestFileExpert.writeAnswer(said[word], None)
     except LookupError as lookupError:
       if step['emits']:
@@ -338,27 +368,36 @@ class Charon:
       step['isStatement'] = True
     return True
 
-  @staticmethod
-  def _findKinds(cuteClass: type, module: Any,
-                 calls: List[Record]) -> Record:
-    """Gives the enumerating classes the hints of a class file name, by the
-    hint: how a program writes each, and the class."""
-    from cutienator import QtCore
-    from cutienator.cute import CuteFlags, CuteNum
-    out = dict()
-    for hint in {each for call in calls
-                 for each in (*call['hints'], call['given'])}:
-      words = hint.split('.')
-      for root, text in ((cuteClass, '%s.%s' % (cuteClass.__name__, hint)),
-                         (module, hint), (QtCore, hint)):
-        found = root
-        for word in words:
-          found = getattr(found, word, None) if word.isidentifier() else None
-        if isinstance(found, type) and issubclass(
-            found, (CuteNum, CuteFlags)):
-          out[hint] = text, found
-          break
-    return out
+  def _findHeaderLines(self, path: str) -> List[str]:
+    """Gives the lines that bring in headers, of the ritual files the class
+    file names rituals of: not every class is in the one header of its part.
+    A line that is there on some systems alone is left away."""
+    from cutienator.occult import Rituals
+    with open(os.path.join(self._need('__source_folder__'), path),
+              encoding='utf-8') as file:
+      tree = ast.parse(file.read())
+    names = set()  # type: Set[str]
+    for node in ast.walk(tree):
+      word = getattr(node, 'value', None)
+      if isinstance(word, str) and re.match(r'ritual_\w+$', word):
+        try:
+          names.add(Rituals.getRitualFileOf(
+              path.partition(os.sep)[0], word))
+        except (LookupError, OSError):
+          continue
+    out, around = [], []  # type: List[str], List[str]
+    for name in sorted(names):
+      with open(name, encoding='utf-8') as file:
+        for line in file:
+          words = line.lstrip('# ').split()[:1] if line[:1] == '#' else []
+          if words and words[0].startswith('if'):
+            around.append(line)
+          elif words == ['endif']:
+            around.pop()
+          elif line.startswith('#include <Qt') and all(
+              'QT_CONFIG(' in each for each in around):
+            out.append(line.strip())
+    return [*dict.fromkeys(out)]
 
   def _findGetters(self, cuteClass: type) -> Dict[str, Record]:
     """Gives the functions of a class and of those it is built on that take
@@ -374,7 +413,7 @@ class Charon:
       reader = ClassFileExpert()
       reader.setClassFile(path)
       calls = reader.getCalls()
-      kinds = self._findKinds(one, importlib.import_module(
+      kinds = MakingExpert.findKinds(one, importlib.import_module(
           one.__module__.rpartition('.')[0]), calls)
       for call in calls:
         name = call['name']
@@ -394,14 +433,16 @@ class Charon:
   def _findHint(hint: str, cuteClass: type) -> str:
     """Gives the hint of what a function gives, with a class written inside
     of the class as a program writes it: 'QList[QSortPolicy.SortType]'."""
-    found = re.match(r'(.*\[)(\w+)\]$', hint)
-    if found is None:
-      return hint
-    before, name = found.groups()
-    for one in cuteClass.__mro__:
-      if isinstance(vars(one).get(name, None), type):
-        return '%s%s.%s]' % (before, one.__name__, name)
-    return hint
+    def whole(found: Any) -> str:
+      """Gives a name with the class it is written in before it."""
+      for one in cuteClass.__mro__:
+        if isinstance(vars(one).get(found.group(), None), type):
+          return '%s.%s' % (one.__name__, found.group())
+      return found.group()
+
+    hint = MakingExpert.shortenHint(hint)
+    return re.sub(r"(?<![\w.'])[A-Z]\w*(?![\w'])", whole, hint) if (
+        '[' in hint) else hint
 
   def _findGiven(self, call: Record, about: Record) -> str:
     """Gives the class of Qt of the object a call gives, where it gives one
@@ -410,31 +451,26 @@ class Charon:
     plain, hint = SampleExpert.findPlain(call['gives']), call['given']
     known = about['givenClasses']
     if plain in known:
-      return plain if known[plain] else ''
+      return known[plain].get('qtClass', '')
     known[plain] = {}
-    if re.match(r'Q[A-Z0-9]\w*$', plain) is None or hint != plain or (
-        self.__sample_expert__.isValueClass(plain)):
+    if self.__sample_expert__.isValueClass(plain):
       return ''
-    for home in ('QtCore', 'QtGui', 'QtWidgets', about['package']):
-      cuteClass = getattr(
-          importlib.import_module('cutienator.%s' % home), plain, None)
-      if isinstance(cuteClass, type) and (
-          vars(cuteClass).get('__qt_class__', '') == plain):
-        break
-    else:
+    cuteClass = self.__making_expert__.findCuteClass(plain)
+    if cuteClass is None or cuteClass.__name__ != hint.rpartition('.')[2]:
       return ''
     getters = self._findGetters(cuteClass)
     number = 1 + max((row[0] for rows in (
         about['cppReadings'], *(each.get('cppReadings', ())
                                 for each in known.values()))
                       for row in rows), default=0)
-    known[plain] = {
-        'class': plain,
+    qtClass = vars(cuteClass)['__qt_class__']
+    known[plain] = known[qtClass] = {
+        'class': cuteClass.__name__, 'qtClass': qtClass,
         'readings': {'%s()' % name: (each['kind'], each['given'])
                      for name, each in getters.items()},
         'cppReadings': [(number + at, '%s()' % name, '%s()' % each['called'])
                         for at, (name, each) in enumerate(getters.items())]}
-    return plain
+    return qtClass
 
   def _findObjects(self, calls: List[Record], about: Record) -> None:
     """Finds how to make two objects of a class that is no value: by the
@@ -455,26 +491,45 @@ class Charon:
       about.update({'objects': {}, 'cppObjects': {}})
       return
     texts = self.__object_expert__.findStandIns(about['qtClass'])
+    if not (texts or about['objects'] or MakingExpert.isObjectClass(
+        about['cuteClass'])):
+      #  One that holds something, and one that does not, or holds less.
+      rich, plain = (self.__making_expert__.findMakings(
+          about['cuteClass'], each) for each in (True, False))
+      texts = (rich[0], plain[1]) if rich and plain else ()
+      if texts and rich[0] != plain[0]:
+        about['spareObjects'] = [{
+            'objects': {'one': plain[0][0], 'other': plain[1][0]},
+            'cppObjects': {'one': plain[0][1], 'other': plain[1][1]}}]
+    if not (texts or about['objects'] or made):
+      texts = self.__making_expert__.findMakings(about['cuteClass'])
     if texts:
-      for word, text in (('one', texts[0]), ('other', texts[-1])):
-        about['objects'][word] = text
-        about['cppObjects'][word] = SampleExpert.writeCpp(text)
-      about['objectClass'] = ObjectExpert.findClassName(texts[0])
+      for word, (python, cpp) in (('one', texts[0]), ('other', texts[-1])):
+        about['objects'][word] = python
+        about['cppObjects'][word] = cpp
+      about['objectClass'] = ObjectExpert.findClassName(texts[0][1])
     elif not about['objects']:
       if not made:
         return
-      _, steps = min(made, key=lambda pair: pair[0])
-      for word, step in zip(('one', 'other'), steps):
-        about['objects'][word] = step['python']
-        about['cppObjects'][word] = '%s(%s)' % (about['qtClass'], ', '.join(
-            text for _, _, text in step['cppArguments']))
+      found = [{
+          'objects': {word: step['python'] for word, step in zip(
+              ('one', 'other'), steps)},
+          'cppObjects': {word: '%s(%s)' % (about['qtClass'], ', '.join(
+              text for _, _, text in step['cppArguments']))
+                         for word, step in zip(('one', 'other'), steps)}}
+               for _, steps in sorted(made, key=lambda pair: pair[0])]
+      about.update(found[0])
+      about['spareObjects'] = found[1:]
     elif len(about['objects']) < 2:
       #  Of one there is but one: made twice.
       about['objects']['other'] = about['objects']['one']
       about['cppObjects']['other'] = about['cppObjects']['one']
     if 'readings' in self._readMeant():
       return
-    for number, (name, call) in enumerate(about['getters'].items(), 1):
+    meant = self._readMeant()
+    told = [(name, call) for name, call in about['getters'].items()
+            if call['declaration'] not in meant]
+    for number, (name, call) in enumerate(told, 1):
       about['cppReadings'].append((
           number, '%s()' % name, '%s()' % call['called']))
       about['readings']['%s()' % name] = call['kind'], call['given']
@@ -649,19 +704,22 @@ class Charon:
         cpp.append('&%s' % second if isPointer else second)
         continue
       handed = self.__object_expert__.findHanded(
-          plain, turn) if isPointer else ''
-      if handed:
+          plain, turn) if isPointer and not (
+              self.__sample_expert__.isHandedByAddress(plain)) else None
+      if handed is not None:
         place = 'a%d' % len(cpp)
-        cppArguments.append((
-            place, '%s &' % ObjectExpert.findClassName(handed),
-            '*new %s' % SampleExpert.writeCpp(handed)))
+        cppArguments.append((place, 'auto &', '*new %s' % handed[1]))
         cpp.append('&%s' % place)
         word = self._findName(call['name'], name or 'handed')
-        pythonArguments.append((word, handed))
+        pythonArguments.append((word, handed[0]))
         python.append(word)
         after.append((word, place))
         continue
       samples = self.__sample_expert__.findSamples(plain, hint)
+      isMade = not samples
+      if isMade and not (isPointer or isWritten):
+        samples = self.__making_expert__.findValues(
+            self.__sample_expert__, plain, hint)
       if not samples or (isWritten or isPointer) and not (
           self.__sample_expert__.isHandedByAddress(plain)):
         raise LookupError("Charon has nothing to hand over for a '%s'" % (
@@ -677,7 +735,8 @@ class Charon:
         count += 1
       text, value = samples[(count + turn) % len(samples)]
       place = 'a%d' % len(cpp)
-      typeName = 'auto' if '(' in value and '::' in value else plain
+      typeName = 'auto' if isMade or '(' in value and '::' in value else (
+          plain)
       cppArguments.append((place, typeName, value))
       cpp.append('&%s' % place if isPointer else place)
       if isWritten:
@@ -710,7 +769,10 @@ class Charon:
     emits, signal = '', ()
     if call['name'] in about['signals'] and not call['static']:
       emits, cppText = self._writeSignal(call, about, target, cpp)
-      signal = '%s.%s' % (target, call['name']), python, [
+      #  Of a signal with several forms the one that is meant is named.
+      form = '[%s]' % ', '.join(call['hints']) if (
+          call['name'] in about['severalSignals']) else ''
+      signal = '%s.%s%s' % (target, call['name'], form), python, [
           (about['kinds'].get(each, None), each) for each in call['hints']]
       read, after, isStatement = target, [], False
     self.__step_count__ += 1

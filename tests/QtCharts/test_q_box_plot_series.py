@@ -8,8 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCharts import QAbstractSeries, QBoxPlotSeries
-from cutienator.QtCore import QObject, Qt
+from cutienator.QtCharts import QAbstractSeries, QBoxPlotSeries, QBoxSet
+from cutienator.QtCore import QList, QObject, Qt
 from cutienator.QtGui import QBrush, QColor, QPen
 from cutienator.QtWidgets import QApplication
 
@@ -50,6 +50,13 @@ class TestQBoxPlotSeries(CharonTest):
     #  int QBoxPlotSeries::count() const
     self.assertAnswer(one.count(), 0)
     self.assertAnswer(other.count(), 0)
+
+  def test_box_sets(self) -> None:
+    """What 'boxSets' answers."""
+    one, other = self.one, self.other
+    #  QList<QBoxSet *> QBoxPlotSeries::boxSets() const
+    self.assertEqual(len(one.boxSets()), 0)
+    self.assertEqual(len(other.boxSets()), 0)
 
   def test_type(self) -> None:
     """What 'type' answers."""
@@ -148,6 +155,74 @@ class TestQBoxPlotSeries(CharonTest):
     made = QBoxPlotSeries(parent2)
     made = QBoxPlotSeries()
 
+  def test_append(self) -> None:
+    """What 'append' answers."""
+    one, other = self.one, self.other
+    #  bool QBoxPlotSeries::append(QBoxSet *box)
+    box = QBoxSet()
+    self.assertAnswer(one.append(box), True)
+    self.assertAnswer(one.count(), 1)
+    self.assertEqual(len(one.boxSets()), 1)
+    self.assertEqual(len(one.children()), 1)
+    box2 = QBoxSet()
+    self.assertAnswer(other.append(box2), True)
+    self.assertAnswer(other.count(), 1)
+    self.assertEqual(len(other.boxSets()), 1)
+    self.assertEqual(len(other.children()), 1)
+    box3 = QBoxSet()
+    self.assertAnswer(one.append(box3), True)
+    self.assertAnswer(one.count(), 2)
+    self.assertEqual(len(one.boxSets()), 2)
+    self.assertEqual(len(one.children()), 2)
+    box4 = QBoxSet()
+    self.assertAnswer(other.append(box4), True)
+    self.assertAnswer(other.count(), 2)
+    self.assertEqual(len(other.boxSets()), 2)
+    self.assertEqual(len(other.children()), 2)
+    #  bool QBoxPlotSeries::append(const QList<QBoxSet *> &boxes)
+    self.assertAnswer(
+        one.append(QList[QBoxSet]([QBoxSet(), QBoxSet()])), True)
+    self.assertAnswer(one.count(), 4)
+    self.assertEqual(len(one.boxSets()), 4)
+    self.assertAnswer(
+        other.append(QList[QBoxSet]([QBoxSet(), QBoxSet()])), True)
+    self.assertAnswer(other.count(), 4)
+    self.assertEqual(len(other.boxSets()), 4)
+    self.assertAnswer(
+        one.append(QList[QBoxSet]([QBoxSet(), QBoxSet()])), True)
+    self.assertAnswer(one.count(), 6)
+    self.assertEqual(len(one.boxSets()), 6)
+    self.assertAnswer(
+        other.append(QList[QBoxSet]([QBoxSet(), QBoxSet()])), True)
+    self.assertAnswer(other.count(), 6)
+    self.assertEqual(len(other.boxSets()), 6)
+
+  def test_remove(self) -> None:
+    """What 'remove' answers."""
+    one, other = self.one, self.other
+    #  bool QBoxPlotSeries::remove(QBoxSet *box)
+    box = QBoxSet()
+    self.assertAnswer(one.remove(box), False)
+    box2 = QBoxSet()
+    self.assertAnswer(other.remove(box2), False)
+    box3 = QBoxSet()
+    self.assertAnswer(one.remove(box3), False)
+    box4 = QBoxSet()
+    self.assertAnswer(other.remove(box4), False)
+
+  def test_take(self) -> None:
+    """What 'take' answers."""
+    one, other = self.one, self.other
+    #  bool QBoxPlotSeries::take(QBoxSet *box)
+    box = QBoxSet()
+    self.assertAnswer(one.take(box), False)
+    box2 = QBoxSet()
+    self.assertAnswer(other.take(box2), False)
+    box3 = QBoxSet()
+    self.assertAnswer(one.take(box3), False)
+    box4 = QBoxSet()
+    self.assertAnswer(other.take(box4), False)
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other
@@ -168,6 +243,51 @@ class TestQBoxPlotSeries(CharonTest):
     #  qreal QBoxPlotSeries::boxWidth()
     self.assertAnswer(one.boxWidth(), 0.5)
     self.assertAnswer(other.boxWidth(), 0.5)
+
+  def test_clicked(self) -> None:
+    """What 'clicked' answers."""
+    one, other = self.one, self.other
+    #  void QBoxPlotSeries::clicked(QBoxSet *boxset)
+    boxset = QBoxSet()
+    self.assertEmits(one.clicked, (boxset,), (boxset,))
+    boxset2 = QBoxSet()
+    self.assertEmits(other.clicked, (boxset2,), (boxset2,))
+
+  def test_hovered(self) -> None:
+    """What 'hovered' answers."""
+    one, other = self.one, self.other
+    #  void QBoxPlotSeries::hovered(bool status, QBoxSet *boxset)
+    boxset = QBoxSet()
+    self.assertEmits(one.hovered, (True, boxset), (True, boxset))
+    boxset2 = QBoxSet()
+    self.assertEmits(other.hovered, (False, boxset2), (False, boxset2))
+
+  def test_pressed(self) -> None:
+    """What 'pressed' answers."""
+    one, other = self.one, self.other
+    #  void QBoxPlotSeries::pressed(QBoxSet *boxset)
+    boxset = QBoxSet()
+    self.assertEmits(one.pressed, (boxset,), (boxset,))
+    boxset2 = QBoxSet()
+    self.assertEmits(other.pressed, (boxset2,), (boxset2,))
+
+  def test_released(self) -> None:
+    """What 'released' answers."""
+    one, other = self.one, self.other
+    #  void QBoxPlotSeries::released(QBoxSet *boxset)
+    boxset = QBoxSet()
+    self.assertEmits(one.released, (boxset,), (boxset,))
+    boxset2 = QBoxSet()
+    self.assertEmits(other.released, (boxset2,), (boxset2,))
+
+  def test_double_clicked(self) -> None:
+    """What 'doubleClicked' answers."""
+    one, other = self.one, self.other
+    #  void QBoxPlotSeries::doubleClicked(QBoxSet *boxset)
+    boxset = QBoxSet()
+    self.assertEmits(one.doubleClicked, (boxset,), (boxset,))
+    boxset2 = QBoxSet()
+    self.assertEmits(other.doubleClicked, (boxset2,), (boxset2,))
 
   def test_count_changed(self) -> None:
     """What 'countChanged' answers."""

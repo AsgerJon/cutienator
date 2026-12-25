@@ -142,6 +142,51 @@ class TestQMimeData(CharonTest):
         other.retrieveData('abcdefgh', QMetaType.fromName(b'int')),
         QVariant())
 
+  def test_set_urls(self) -> None:
+    """What 'setUrls' answers."""
+    one, other = self.one, self.other
+    #  void QMimeData::setUrls(const QList<QUrl> &urls)
+    one.setUrls(
+        QList[QUrl](
+            [
+                QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'),
+                QUrl('file:///home/me/notes.txt'),
+                QUrl('http://example.com/')]))
+    self.assertAnswer(
+        one.urls(),
+        QList[QUrl](
+            [
+                QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'),
+                QUrl('file:///home/me/notes.txt'),
+                QUrl('http://example.com/')]))
+    self.assertAnswer(one.hasUrls(), True)
+    self.assertAnswer(
+        one.text(),
+        'https://me@example.org:8080/a/b.txt?x=1&y=2#top\nfile:///home/me/n'
+        'otes.txt\nhttp://example.com/\n')
+    self.assertAnswer(one.hasText(), True)
+    self.assertAnswer(one.formats(), QStringList(['text/uri-list']))
+    other.setUrls(
+        QList[QUrl](
+            [
+                QUrl('file:///home/me/notes.txt'),
+                QUrl('http://example.com/'),
+                QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top')]))
+    self.assertAnswer(
+        other.urls(),
+        QList[QUrl](
+            [
+                QUrl('file:///home/me/notes.txt'),
+                QUrl('http://example.com/'),
+                QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top')]))
+    self.assertAnswer(other.hasUrls(), True)
+    self.assertAnswer(
+        other.text(),
+        'file:///home/me/notes.txt\nhttp://example.com/\nhttps://me@example'
+        '.org:8080/a/b.txt?x=1&y=2#top\n')
+    self.assertAnswer(other.hasText(), True)
+    self.assertAnswer(other.formats(), QStringList(['text/uri-list']))
+
   def test_set_text(self) -> None:
     """What 'setText' answers."""
     one, other = self.one, self.other

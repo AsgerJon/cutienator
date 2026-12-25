@@ -18,7 +18,7 @@ class TestQRandomGenerator(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QRandomGenerator()
+    self.one = QRandomGenerator(2)
     self.other = QRandomGenerator()
 
   def test_min(self) -> None:
@@ -47,11 +47,31 @@ class TestQRandomGenerator(CharonTest):
     given = QRandomGenerator.securelySeeded()
     self.assertIs(type(given), QRandomGenerator)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QRandomGenerator &rng1, const QRandomGenerator
+    #      &rng2)
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QRandomGenerator(2), False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QRandomGenerator &rng1, const QRandomGenerator
+    #      &rng2)
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QRandomGenerator(2), True)
+
   def test_call(self) -> None:
     """What 'operator()' answers."""
     one, other = self.one, self.other
     #  result_type QRandomGenerator::operator()()
-    self.assertAnswer(one(), 853323747)
+    self.assertAnswer(one(), 2644442872)
     self.assertAnswer(other(), 853323747)
 
   def test_made(self) -> None:
@@ -69,28 +89,28 @@ class TestQRandomGenerator(CharonTest):
     """What 'generate' answers."""
     one, other = self.one, self.other
     #  quint32 QRandomGenerator::generate()
-    self.assertAnswer(one.generate(), 853323747)
+    self.assertAnswer(one.generate(), 2644442872)
     self.assertAnswer(other.generate(), 853323747)
 
   def test_generate64(self) -> None:
     """What 'generate64' answers."""
     one, other = self.one, self.other
     #  quint64 QRandomGenerator::generate64()
-    self.assertAnswer(one.generate64(), 10292256597293707235)
+    self.assertAnswer(one.generate64(), 12851515426225454840)
     self.assertAnswer(other.generate64(), 10292256597293707235)
 
   def test_generate_double(self) -> None:
     """What 'generateDouble' answers."""
     one, other = self.one, self.other
     #  double QRandomGenerator::generateDouble()
-    self.assertAnswer(one.generateDouble(), 0.557944348128205)
+    self.assertAnswer(one.generateDouble(), 0.6966820472422305)
     self.assertAnswer(other.generateDouble(), 0.557944348128205)
 
   def test_bounded(self) -> None:
     """What 'bounded' answers."""
     one, other = self.one, self.other
     #  double QRandomGenerator::bounded(double highest)
-    self.assertAnswer(one.bounded(1.5), 0.8369165221923076)
+    self.assertAnswer(one.bounded(1.5), 1.0450230708633457)
     self.assertAnswer(other.bounded(0.25), 0.13948608703205126)
     #  quint32 QRandomGenerator::bounded(quint32 highest)
     self.assertAnswer(one.bounded(2), 1)

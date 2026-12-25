@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QTorusGeometryView
 from cutienator.QtGui import QGuiApplication
 
@@ -106,6 +107,16 @@ class TestQTorusGeometryView(CharonTest):
     self.assertAnswer(one.minorRadius(), 1.5)
     other.setMinorRadius(0.25)
     self.assertAnswer(other.minorRadius(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QTorusGeometryView answers."""
+    #  Qt3DExtras::QTorusGeometryView::QTorusGeometryView(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QTorusGeometryView(parent)
+    parent2 = QNode()
+    made = QTorusGeometryView(parent2)
+    made = QTorusGeometryView()
 
   def test_radius_changed(self) -> None:
     """What 'radiusChanged' answers."""

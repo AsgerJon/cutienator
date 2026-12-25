@@ -35,9 +35,8 @@ class TestQSGOpaqueTextureMaterial(CharonTest):
   def test_create_shader(self) -> None:
     """What 'createShader' answers."""
     one, other = self.one, self.other
-    #  QSGMaterialShader
-    #      *QSGOpaqueTextureMaterial::createShader(QSGRendererInterface::
-    #      RenderMode renderMode) const
+    #  QSGMaterialShader *QSGOpaqueTextureMaterial::createShader(QSGRendererI
+    #      nterface::RenderMode renderMode) const
     self.assertIsNotNone(
         one.createShader(
             QSGRendererInterface.RenderMode.RenderMode2DNoDepthBuffer))
@@ -119,8 +118,9 @@ class TestQSGOpaqueTextureMaterial(CharonTest):
   def test_set_horizontal_wrap_mode(self) -> None:
     """What 'setHorizontalWrapMode' answers."""
     one, other = self.one, self.other
-    #  void QSGOpaqueTextureMaterial::setHorizontalWrapMode(QSGTexture::
-    #      WrapMode mode)
+    #  void
+    #      QSGOpaqueTextureMaterial::setHorizontalWrapMode(QSGTexture::WrapMo
+    #      de mode)
     one.setHorizontalWrapMode(QSGTexture.WrapMode.ClampToEdge)
     other.setHorizontalWrapMode(QSGTexture.WrapMode.MirroredRepeat)
     self.assertAnswer(other.horizontalWrapMode(), QSGTexture.WrapMode.Repeat)
@@ -138,8 +138,8 @@ class TestQSGOpaqueTextureMaterial(CharonTest):
   def test_set_anisotropy_level(self) -> None:
     """What 'setAnisotropyLevel' answers."""
     one, other = self.one, self.other
-    #  void QSGOpaqueTextureMaterial::setAnisotropyLevel(QSGTexture::
-    #      AnisotropyLevel level)
+    #  void QSGOpaqueTextureMaterial::setAnisotropyLevel(QSGTexture::Anisotro
+    #      pyLevel level)
     one.setAnisotropyLevel(QSGTexture.AnisotropyLevel.Anisotropy2x)
     self.assertAnswer(
         one.anisotropyLevel(), QSGTexture.AnisotropyLevel.Anisotropy2x)

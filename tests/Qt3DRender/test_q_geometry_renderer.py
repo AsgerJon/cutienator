@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QGeometry, QNode
 from cutienator.Qt3DRender import QGeometryRenderer
 from cutienator.QtGui import QGuiApplication
 
@@ -214,6 +215,20 @@ class TestQGeometryRenderer(CharonTest):
     self.assertAnswer(one.primitiveRestartEnabled(), True)
     other.setPrimitiveRestartEnabled(False)
 
+  def test_set_geometry(self) -> None:
+    """What 'setGeometry' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QGeometryRenderer::setGeometry(Qt3DCore::QGeometry
+    #      *geometry)
+    geometry = QGeometry()
+    one.setGeometry(geometry)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    geometry2 = QGeometry()
+    other.setGeometry(geometry2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_set_primitive_type(self) -> None:
     """What 'setPrimitiveType' answers."""
     one, other = self.one, self.other
@@ -234,6 +249,16 @@ class TestQGeometryRenderer(CharonTest):
     self.assertAnswer(one.sortIndex(), 1.5)
     other.setSortIndex(0.25)
     self.assertAnswer(other.sortIndex(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QGeometryRenderer answers."""
+    #  Qt3DRender::QGeometryRenderer::QGeometryRenderer(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QGeometryRenderer(parent)
+    parent2 = QNode()
+    made = QGeometryRenderer(parent2)
+    made = QGeometryRenderer()
 
   def test_instance_count_changed(self) -> None:
     """What 'instanceCountChanged' answers."""
@@ -308,6 +333,17 @@ class TestQGeometryRenderer(CharonTest):
     self.assertEmits(one.primitiveRestartEnabledChanged, (True,), (True,))
     self.assertEmits(
         other.primitiveRestartEnabledChanged, (False,), (False,))
+
+  def test_geometry_changed(self) -> None:
+    """What 'geometryChanged' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Qt3DRender::QGeometryRenderer::geometryChanged(Qt3DCore::QGeometry
+    #      *geometry)
+    geometry = QGeometry()
+    self.assertEmits(one.geometryChanged, (geometry,), (geometry,))
+    geometry2 = QGeometry()
+    self.assertEmits(other.geometryChanged, (geometry2,), (geometry2,))
 
   def test_primitive_type_changed(self) -> None:
     """What 'primitiveTypeChanged' answers."""

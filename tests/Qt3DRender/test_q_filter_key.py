@@ -7,6 +7,7 @@ TestQFilterKey asks each function of QFilterKey what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QFilterKey
 from cutienator.QtCore import QVariant
 from cutienator.QtGui import QGuiApplication
@@ -73,6 +74,15 @@ class TestQFilterKey(CharonTest):
     self.assertAnswer(one.name(), 'Hello World')
     other.setName('abcdefgh')
     self.assertAnswer(other.name(), 'abcdefgh')
+
+  def test_made(self) -> None:
+    """What a new QFilterKey answers."""
+    #  Qt3DRender::QFilterKey::QFilterKey(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QFilterKey(parent)
+    parent2 = QNode()
+    made = QFilterKey(parent2)
+    made = QFilterKey()
 
   def test_name_changed(self) -> None:
     """What 'nameChanged' answers."""

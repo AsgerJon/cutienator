@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QAttribute
+from cutienator.Qt3DCore import QAttribute, QNode
 from cutienator.Qt3DExtras import QTorusGeometry
 from cutienator.QtGui import QGuiApplication
 
@@ -139,6 +139,15 @@ class TestQTorusGeometry(CharonTest):
     self.assertAnswer(one.minorRadius(), 1.5)
     other.setMinorRadius(0.25)
     self.assertAnswer(other.minorRadius(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QTorusGeometry answers."""
+    #  Qt3DExtras::QTorusGeometry::QTorusGeometry(QNode *parent)
+    parent = QNode()
+    made = QTorusGeometry(parent)
+    parent2 = QNode()
+    made = QTorusGeometry(parent2)
+    made = QTorusGeometry()
 
   def test_update_vertices(self) -> None:
     """What 'updateVertices' answers."""

@@ -76,10 +76,12 @@ class TestQSequentialAnimationGroup(CharonTest):
     self.assertAnswer(one.duration(), 2)
     self.assertAnswer(one.animationCount(), 1)
     self.assertAnswer(one.totalDuration(), 2)
+    self.assertEqual(len(one.children()), 1)
     self.assertIs(type(other.addPause(3)), QPauseAnimation)
     self.assertAnswer(other.duration(), 3)
     self.assertAnswer(other.animationCount(), 1)
     self.assertAnswer(other.totalDuration(), 3)
+    self.assertEqual(len(other.children()), 1)
 
   def test_insert_pause(self) -> None:
     """What 'insertPause' answers."""
@@ -132,7 +134,7 @@ class TestQSequentialAnimationGroup(CharonTest):
   def test_update_direction(self) -> None:
     """What 'updateDirection' answers."""
     one, other = self.one, self.other
-    #  void QSequentialAnimationGroup::updateDirection(QAbstractAnimation::
-    #      Direction direction)
+    #  void QSequentialAnimationGroup::updateDirection(QAbstractAnimation::Di
+    #      rection direction)
     one.updateDirection(QAbstractAnimation.Direction.Backward)
     other.updateDirection(QAbstractAnimation.Direction.Backward)

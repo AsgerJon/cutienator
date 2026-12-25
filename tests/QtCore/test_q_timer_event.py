@@ -7,7 +7,7 @@ TestQTimerEvent asks each function of QTimerEvent what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QTimerEvent, Qt
+from cutienator.QtCore import QBasicTimer, QTimerEvent, Qt
 
 from tests.charon_test import CharonTest
 
@@ -40,6 +40,15 @@ class TestQTimerEvent(CharonTest):
     #  Qt::TimerId QTimerEvent::id() const
     self.assertAnswer(one.id(), Qt.TimerId(3))
     self.assertAnswer(other.id(), Qt.TimerId(5))
+
+  def test_matches(self) -> None:
+    """What 'matches' answers."""
+    one, other = self.one, self.other
+    #  bool QTimerEvent::matches(const QBasicTimer &timer) const
+    self.assertAnswer(one.matches(QBasicTimer()), False)
+    self.assertAnswer(other.matches(QBasicTimer()), False)
+    self.assertAnswer(one.matches(QBasicTimer()), False)
+    self.assertAnswer(other.matches(QBasicTimer()), False)
 
   def test_made(self) -> None:
     """What a new QTimerEvent answers."""

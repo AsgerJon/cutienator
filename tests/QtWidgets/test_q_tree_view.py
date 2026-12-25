@@ -7,8 +7,10 @@ TestQTreeView asks each function of QTreeView what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QItemSelectionModel, QModelIndex
-from cutienator.QtCore import QPoint, QPointF, QRect, QSize, QTimerEvent, Qt
+from cutienator.QtCore import QEvent, QItemSelection, QItemSelectionModel
+from cutienator.QtCore import QList, QModelIndex, QPoint, QPointF, QRect
+from cutienator.QtCore import QSize, QStringList, QStringListModel
+from cutienator.QtCore import QTimerEvent, Qt
 from cutienator.QtGui import QKeyEvent, QMouseEvent, QRegion
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QHeaderView
 from cutienator.QtWidgets import QTreeView, QWidget
@@ -211,28 +213,22 @@ class TestQTreeView(CharonTest):
     """What 'indexAt' answers."""
     one, other = self.one, self.other
     #  QModelIndex QTreeView::indexAt(const QPoint &p) const
-    given = one.indexAt(QPoint(3, -4))
-    self.assertIs(type(given), QModelIndex)
-    given = other.indexAt(QPoint(-7, 5))
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexAt(QPoint(3, -4)), QModelIndex())
+    self.assertAnswer(other.indexAt(QPoint(-7, 5)), QModelIndex())
 
   def test_index_above(self) -> None:
     """What 'indexAbove' answers."""
     one, other = self.one, self.other
     #  QModelIndex QTreeView::indexAbove(const QModelIndex &index) const
-    given = one.indexAbove(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.indexAbove(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexAbove(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.indexAbove(QModelIndex()), QModelIndex())
 
   def test_index_below(self) -> None:
     """What 'indexBelow' answers."""
     one, other = self.one, self.other
     #  QModelIndex QTreeView::indexBelow(const QModelIndex &index) const
-    given = one.indexBelow(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.indexBelow(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexBelow(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.indexBelow(QModelIndex()), QModelIndex())
 
   def test_horizontal_offset(self) -> None:
     """What 'horizontalOffset' answers."""
@@ -247,6 +243,27 @@ class TestQTreeView(CharonTest):
     #  int QTreeView::verticalOffset() const
     self.assertAnswer(one.verticalOffset(), 0)
     self.assertAnswer(other.verticalOffset(), 0)
+
+  def test_visual_region_for_selection(self) -> None:
+    """What 'visualRegionForSelection' answers."""
+    one, other = self.one, self.other
+    #  QRegion QTreeView::visualRegionForSelection(const QItemSelection
+    #      &selection) const
+    self.assertAnswer(
+        one.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+    self.assertAnswer(
+        other.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+
+  def test_selected_indexes(self) -> None:
+    """What 'selectedIndexes' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QTreeView::selectedIndexes() const
+    self.assertAnswer(one.selectedIndexes(), QList[QModelIndex]([]))
+    self.assertAnswer(other.selectedIndexes(), QList[QModelIndex]([]))
 
   def test_viewport_size_hint(self) -> None:
     """What 'viewportSizeHint' answers."""
@@ -284,6 +301,17 @@ class TestQTreeView(CharonTest):
     self.assertAnswer(other.isIndexHidden(QModelIndex()), False)
     self.assertAnswer(one.isIndexHidden(QModelIndex()), False)
     self.assertAnswer(other.isIndexHidden(QModelIndex()), False)
+
+  def test_set_model(self) -> None:
+    """What 'setModel' answers."""
+    one, other = self.one, self.other
+    #  void QTreeView::setModel(QAbstractItemModel *model)
+    model = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setModel(model)
+    self.assertEqual(len(one.children()), 6)
+    model2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setModel(model2)
+    self.assertEqual(len(other.children()), 6)
 
   def test_set_root_index(self) -> None:
     """What 'setRootIndex' answers."""
@@ -539,12 +567,37 @@ class TestQTreeView(CharonTest):
     one.reset()
     other.reset()
 
+  def test_data_changed(self) -> None:
+    """What 'dataChanged' answers."""
+    one, other = self.one, self.other
+    #  void QTreeView::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    one.dataChanged(
+        QModelIndex(), QModelIndex(), QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.dataChanged(
+        QModelIndex(), QModelIndex(), QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+    one.dataChanged(QModelIndex(), QModelIndex())
+
   def test_select_all(self) -> None:
     """What 'selectAll' answers."""
     one, other = self.one, self.other
     #  void QTreeView::selectAll()
     one.selectAll()
     other.selectAll()
+
+  def test_expanded(self) -> None:
+    """What 'expanded' answers."""
+    one, other = self.one, self.other
+    #  void QTreeView::expanded(const QModelIndex &index)
+    self.assertEmits(one.expanded, (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(other.expanded, (QModelIndex(),), (QModelIndex(),))
+
+  def test_collapsed(self) -> None:
+    """What 'collapsed' answers."""
+    one, other = self.one, self.other
+    #  void QTreeView::collapsed(const QModelIndex &index)
+    self.assertEmits(one.collapsed, (QModelIndex(),), (QModelIndex(),))
+    self.assertEmits(other.collapsed, (QModelIndex(),), (QModelIndex(),))
 
   def test_hide_column(self) -> None:
     """What 'hideColumn' answers."""
@@ -822,6 +875,18 @@ class TestQTreeView(CharonTest):
     #  void QTreeView::horizontalScrollbarAction(int action)
     one.horizontalScrollbarAction(2)
     other.horizontalScrollbarAction(3)
+
+  def test_selection_changed(self) -> None:
+    """What 'selectionChanged' answers."""
+    one, other = self.one, self.other
+    #  void QTreeView::selectionChanged(const QItemSelection &selected, const
+    #      QItemSelection &deselected)
+    one.selectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))
+    other.selectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))
 
   def test_current_changed(self) -> None:
     """What 'currentChanged' answers."""

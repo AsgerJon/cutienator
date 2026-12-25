@@ -7,6 +7,7 @@ TestQSpriteGrid asks each function of QSpriteGrid what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QSpriteGrid
 from cutienator.QtGui import QGuiApplication
 
@@ -72,6 +73,15 @@ class TestQSpriteGrid(CharonTest):
     self.assertAnswer(one.columns(), 2)
     other.setColumns(3)
     self.assertAnswer(other.columns(), 3)
+
+  def test_made(self) -> None:
+    """What a new QSpriteGrid answers."""
+    #  Qt3DExtras::QSpriteGrid::QSpriteGrid(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QSpriteGrid(parent)
+    parent2 = QNode()
+    made = QSpriteGrid(parent2)
+    made = QSpriteGrid()
 
   def test_rows_changed(self) -> None:
     """What 'rowsChanged' answers."""

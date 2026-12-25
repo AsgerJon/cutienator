@@ -20,7 +20,7 @@ class TestQSurfaceFormat(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QSurfaceFormat()
+    self.one = QSurfaceFormat(QSurfaceFormat.FormatOptions.StereoBuffers)
     self.other = QSurfaceFormat()
 
   def test_default_format(self) -> None:
@@ -133,7 +133,7 @@ class TestQSurfaceFormat(CharonTest):
     """What 'stereo' answers."""
     one, other = self.one, self.other
     #  bool QSurfaceFormat::stereo() const
-    self.assertAnswer(one.stereo(), False)
+    self.assertAnswer(one.stereo(), True)
     self.assertAnswer(other.stereo(), False)
 
   def test_test_option(self) -> None:
@@ -141,7 +141,7 @@ class TestQSurfaceFormat(CharonTest):
     one, other = self.one, self.other
     #  bool QSurfaceFormat::testOption(FormatOption option) const
     self.assertAnswer(
-        one.testOption(QSurfaceFormat.FormatOption.StereoBuffers), False)
+        one.testOption(QSurfaceFormat.FormatOption.StereoBuffers), True)
     self.assertAnswer(
         other.testOption(QSurfaceFormat.FormatOption.ProtectedContent),
         False)
@@ -155,7 +155,8 @@ class TestQSurfaceFormat(CharonTest):
     """What 'options' answers."""
     one, other = self.one, self.other
     #  QSurfaceFormat::FormatOptions QSurfaceFormat::options() const
-    self.assertAnswer(one.options(), QSurfaceFormat.FormatOptions(0))
+    self.assertAnswer(
+        one.options(), QSurfaceFormat.FormatOptions.StereoBuffers)
     self.assertAnswer(other.options(), QSurfaceFormat.FormatOptions(0))
 
   def test_swap_interval(self) -> None:
@@ -281,6 +282,7 @@ class TestQSurfaceFormat(CharonTest):
     one.setMajorVersion(2)
     other.setMajorVersion(3)
     self.assertAnswer(other.majorVersion(), 3)
+    self.assertAnswer(other.version(), (3, 0))
 
   def test_set_minor_version(self) -> None:
     """What 'setMinorVersion' answers."""
@@ -288,8 +290,10 @@ class TestQSurfaceFormat(CharonTest):
     #  void QSurfaceFormat::setMinorVersion(int minorVersion)
     one.setMinorVersion(2)
     self.assertAnswer(one.minorVersion(), 2)
+    self.assertAnswer(one.version(), (2, 2))
     other.setMinorVersion(3)
     self.assertAnswer(other.minorVersion(), 3)
+    self.assertAnswer(other.version(), (2, 3))
 
   def test_set_version(self) -> None:
     """What 'setVersion' answers."""
@@ -297,18 +301,17 @@ class TestQSurfaceFormat(CharonTest):
     #  void QSurfaceFormat::setVersion(int major, int minor)
     one.setVersion(2, 3)
     self.assertAnswer(one.minorVersion(), 3)
+    self.assertAnswer(one.version(), (2, 3))
     other.setVersion(3, 5)
     self.assertAnswer(other.majorVersion(), 3)
     self.assertAnswer(other.minorVersion(), 5)
+    self.assertAnswer(other.version(), (3, 5))
 
   def test_set_stereo(self) -> None:
     """What 'setStereo' answers."""
     one, other = self.one, self.other
     #  void QSurfaceFormat::setStereo(bool enable)
     one.setStereo(True)
-    self.assertAnswer(one.stereo(), True)
-    self.assertAnswer(
-        one.options(), QSurfaceFormat.FormatOptions.StereoBuffers)
     other.setStereo(False)
 
   def test_set_options(self) -> None:
@@ -316,9 +319,6 @@ class TestQSurfaceFormat(CharonTest):
     one, other = self.one, self.other
     #  void QSurfaceFormat::setOptions(QSurfaceFormat::FormatOptions options)
     one.setOptions(QSurfaceFormat.FormatOptions.StereoBuffers)
-    self.assertAnswer(one.stereo(), True)
-    self.assertAnswer(
-        one.options(), QSurfaceFormat.FormatOptions.StereoBuffers)
     other.setOptions(QSurfaceFormat.FormatOptions.ProtectedContent)
     self.assertAnswer(
         other.options(), QSurfaceFormat.FormatOptions.ProtectedContent)
@@ -328,9 +328,6 @@ class TestQSurfaceFormat(CharonTest):
     one, other = self.one, self.other
     #  void QSurfaceFormat::setOption(FormatOption option, bool on)
     one.setOption(QSurfaceFormat.FormatOption.StereoBuffers, True)
-    self.assertAnswer(one.stereo(), True)
-    self.assertAnswer(
-        one.options(), QSurfaceFormat.FormatOptions.StereoBuffers)
     other.setOption(QSurfaceFormat.FormatOption.ProtectedContent, False)
     one.setOption(QSurfaceFormat.FormatOption.StereoBuffers)
 
@@ -353,19 +350,50 @@ class TestQSurfaceFormat(CharonTest):
     one.setColorSpace(QSurfaceFormat.ColorSpace.sRGBColorSpace)
     other.setColorSpace(QSurfaceFormat.ColorSpace.sRGBColorSpace)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QSurfaceFormat &lhs, const QSurfaceFormat &rhs)
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QSurfaceFormat(QSurfaceFormat.FormatOptions.StereoBuffers),
+        False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QSurfaceFormat &lhs, const QSurfaceFormat &rhs)
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QSurfaceFormat(QSurfaceFormat.FormatOptions.StereoBuffers),
+        True)
+
   def test_made(self) -> None:
     """What a new QSurfaceFormat answers."""
     one, other = self.one, self.other
     #  QSurfaceFormat::QSurfaceFormat()
     made = QSurfaceFormat()
+    self.assertAnswer(made.stereo(), False)
+    self.assertAnswer(made.options(), QSurfaceFormat.FormatOptions(0))
     #  QSurfaceFormat::QSurfaceFormat(FormatOptions options)
     made = QSurfaceFormat(QSurfaceFormat.FormatOptions.StereoBuffers)
-    self.assertAnswer(made.stereo(), True)
-    self.assertAnswer(
-        made.options(), QSurfaceFormat.FormatOptions.StereoBuffers)
     made = QSurfaceFormat(QSurfaceFormat.FormatOptions.ProtectedContent)
+    self.assertAnswer(made.stereo(), False)
     self.assertAnswer(
         made.options(), QSurfaceFormat.FormatOptions.ProtectedContent)
     #  QSurfaceFormat::QSurfaceFormat(const QSurfaceFormat &other)
     made = QSurfaceFormat(other)
+    self.assertAnswer(made.stereo(), False)
+    self.assertAnswer(made.options(), QSurfaceFormat.FormatOptions(0))
     made = QSurfaceFormat(one)
+
+  def test_version(self) -> None:
+    """What 'version' answers."""
+    one, other = self.one, self.other
+    #  std::pair<int, int> QSurfaceFormat::version() const
+    self.assertAnswer(one.version(), (2, 0))
+    self.assertAnswer(other.version(), (2, 0))

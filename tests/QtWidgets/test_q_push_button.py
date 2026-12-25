@@ -100,8 +100,10 @@ class TestQPushButton(CharonTest):
     #  void QPushButton::setMenu(QMenu *menu)
     menu = QMenu()
     one.setMenu(menu)
+    self.assertEqual(len(one.actions()), 1)
     menu2 = QMenu()
     other.setMenu(menu2)
+    self.assertEqual(len(other.actions()), 1)
 
   def test_set_flat(self) -> None:
     """What 'setFlat' answers."""

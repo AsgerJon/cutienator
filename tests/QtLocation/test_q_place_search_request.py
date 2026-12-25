@@ -8,9 +8,11 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QVariant
+from cutienator.QtCore import QList, QVariant
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtLocation import QLocation, QPlaceSearchRequest
+from cutienator.QtLocation import QLocation, QPlaceCategory
+from cutienator.QtLocation import QPlaceSearchRequest
+from cutienator.QtPositioning import QGeoShape
 
 from tests.charon_test import CharonTest
 
@@ -31,6 +33,22 @@ class TestQPlaceSearchRequest(CharonTest):
     #  QString QPlaceSearchRequest::searchTerm() const
     self.assertAnswer(one.searchTerm(), '')
     self.assertAnswer(other.searchTerm(), '')
+
+  def test_categories(self) -> None:
+    """What 'categories' answers."""
+    one, other = self.one, self.other
+    #  QList<QPlaceCategory> QPlaceSearchRequest::categories() const
+    self.assertEqual(len(one.categories()), 0)
+    self.assertEqual(len(other.categories()), 0)
+
+  def test_search_area(self) -> None:
+    """What 'searchArea' answers."""
+    one, other = self.one, self.other
+    #  QGeoShape QPlaceSearchRequest::searchArea() const
+    given = one.searchArea()
+    self.assertIs(type(given), QGeoShape)
+    given = other.searchArea()
+    self.assertIs(type(given), QGeoShape)
 
   def test_recommendation_id(self) -> None:
     """What 'recommendationId' answers."""
@@ -85,6 +103,34 @@ class TestQPlaceSearchRequest(CharonTest):
     other.setSearchTerm('abcdefgh')
     self.assertAnswer(other.searchTerm(), 'abcdefgh')
 
+  def test_set_category(self) -> None:
+    """What 'setCategory' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceSearchRequest::setCategory(const QPlaceCategory &category)
+    one.setCategory(QPlaceCategory())
+    other.setCategory(QPlaceCategory())
+
+  def test_set_categories(self) -> None:
+    """What 'setCategories' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceSearchRequest::setCategories(const QList<QPlaceCategory>
+    #      &categories)
+    one.setCategories(
+        QList[QPlaceCategory](
+            [QPlaceCategory(), QPlaceCategory(), QPlaceCategory()]))
+    self.assertEqual(len(one.categories()), 3)
+    other.setCategories(
+        QList[QPlaceCategory](
+            [QPlaceCategory(), QPlaceCategory(), QPlaceCategory()]))
+    self.assertEqual(len(other.categories()), 3)
+
+  def test_set_search_area(self) -> None:
+    """What 'setSearchArea' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceSearchRequest::setSearchArea(const QGeoShape &area)
+    one.setSearchArea(QGeoShape())
+    other.setSearchArea(QGeoShape())
+
   def test_set_recommendation_id(self) -> None:
     """What 'setRecommendationId' answers."""
     one, other = self.one, self.other
@@ -138,6 +184,26 @@ class TestQPlaceSearchRequest(CharonTest):
     self.assertAnswer(one.limit(), 2)
     other.setLimit(3)
     self.assertAnswer(other.limit(), 3)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QPlaceSearchRequest &lhs, const
+    #      QPlaceSearchRequest &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QPlaceSearchRequest(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QPlaceSearchRequest &lhs, const
+    #      QPlaceSearchRequest &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QPlaceSearchRequest(), False)
 
   def test_made(self) -> None:
     """What a new QPlaceSearchRequest answers."""

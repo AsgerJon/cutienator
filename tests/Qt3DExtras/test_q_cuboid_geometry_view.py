@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QCuboidGeometryView
 from cutienator.QtCore import QSize
 from cutienator.QtGui import QGuiApplication
@@ -142,6 +143,16 @@ class TestQCuboidGeometryView(CharonTest):
     self.assertAnswer(one.xyMeshResolution(), QSize(30, 20))
     other.setXYMeshResolution(QSize(7, 45))
     self.assertAnswer(other.xyMeshResolution(), QSize(7, 45))
+
+  def test_made(self) -> None:
+    """What a new QCuboidGeometryView answers."""
+    #  Qt3DExtras::QCuboidGeometryView::QCuboidGeometryView(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QCuboidGeometryView(parent)
+    parent2 = QNode()
+    made = QCuboidGeometryView(parent2)
+    made = QCuboidGeometryView()
 
   def test_x_extent_changed(self) -> None:
     """What 'xExtentChanged' answers."""

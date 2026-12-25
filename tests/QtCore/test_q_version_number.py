@@ -219,3 +219,10 @@ class TestQVersionNumber(CharonTest):
         QVersionNumber(QVersionNumber(6, 2)), QVersionNumber([6, 2]))
     self.assertAnswer(
         QVersionNumber(QVersionNumber(7, 0, 3)), QVersionNumber([7, 0, 3]))
+    #  QVersionNumber::QVersionNumber(const QList<int> &seg)
+    self.assertAnswer(
+        QVersionNumber(QList[int]([2, 3, 5, 7, 2, 3, 5, 7])),
+        QVersionNumber([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(
+        QVersionNumber(QList[int]([3, 5, 7, 2, 3, 5, 7, 2])),
+        QVersionNumber([3, 5, 7, 2, 3, 5, 7, 2]))

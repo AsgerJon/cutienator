@@ -7,7 +7,7 @@ TestQTreeWidget asks each function of QTreeWidget what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QItemSelectionModel, QMimeData
+from cutienator.QtCore import QEvent, QItemSelectionModel, QList, QMimeData
 from cutienator.QtCore import QModelIndex, QPoint, QRect, QSize, QStringList
 from cutienator.QtCore import Qt
 from cutienator.QtGui import QRegion
@@ -154,6 +154,25 @@ class TestQTreeWidget(CharonTest):
     item2 = QTreeWidgetItem(QStringList(['x', 'gh']))
     self.assertIsNone(other.itemWidget(item2, 3))
 
+  def test_selected_items(self) -> None:
+    """What 'selectedItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QTreeWidgetItem *> QTreeWidget::selectedItems() const
+    self.assertEqual(len(one.selectedItems()), 0)
+    self.assertEqual(len(other.selectedItems()), 0)
+
+  def test_find_items(self) -> None:
+    """What 'findItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QTreeWidgetItem *> QTreeWidget::findItems(const QString &text,
+    #      Qt::MatchFlags flags, int column) const
+    self.assertEqual(
+        len(one.findItems('Hello World', Qt.MatchFlags.MatchContains, 2)), 0)
+    self.assertEqual(
+        len(other.findItems('abcdefgh', Qt.MatchFlags.MatchRecursive, 3)), 0)
+    self.assertEqual(
+        len(one.findItems('Hello World', Qt.MatchFlags.MatchContains)), 0)
+
   def test_item_above(self) -> None:
     """What 'itemAbove' answers."""
     one, other = self.one, self.other
@@ -180,20 +199,11 @@ class TestQTreeWidget(CharonTest):
     #  QModelIndex QTreeWidget::indexFromItem(const QTreeWidgetItem *item,
     #      int column) const
     item = QTreeWidgetItem(QStringList(['a', 'bc']))
-    given = one.indexFromItem(item, 2)
-    self.assertIs(type(given), QModelIndex)
-    self.assertAnswer(given.column(), 2)
-    self.assertAnswer(given.flags(), Qt.ItemFlags.ItemIsDropEnabled)
+    one.indexFromItem(item, 2)
     item2 = QTreeWidgetItem(QStringList(['x', 'gh']))
-    given = other.indexFromItem(item2, 3)
-    self.assertIs(type(given), QModelIndex)
-    self.assertAnswer(given.column(), 3)
-    self.assertAnswer(given.flags(), Qt.ItemFlags.ItemIsDropEnabled)
+    other.indexFromItem(item2, 3)
     item3 = QTreeWidgetItem(QStringList(['a', 'bc']))
-    given = one.indexFromItem(item3)
-    self.assertIs(type(given), QModelIndex)
-    self.assertAnswer(given.column(), 0)
-    self.assertAnswer(given.flags(), Qt.ItemFlags.ItemIsDropEnabled)
+    one.indexFromItem(item3)
 
   def test_item_from_index(self) -> None:
     """What 'itemFromIndex' answers."""
@@ -225,6 +235,18 @@ class TestQTreeWidget(CharonTest):
         other.mimeTypes(),
         QStringList(['application/x-qabstractitemmodeldatalist']))
 
+  def test_mime_data(self) -> None:
+    """What 'mimeData' answers."""
+    one, other = self.one, self.other
+    #  QMimeData *QTreeWidget::mimeData(const QList<QTreeWidgetItem *>
+    #      &items) const
+    self.assertIsNone(
+        one.mimeData(
+            QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()])))
+    self.assertIsNone(
+        other.mimeData(
+            QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()])))
+
   def test_supported_drop_actions(self) -> None:
     """What 'supportedDropActions' answers."""
     one, other = self.one, self.other
@@ -244,6 +266,17 @@ class TestQTreeWidget(CharonTest):
     self.assertAnswer(one.columnCount(), 2)
     other.setColumnCount(3)
     self.assertAnswer(other.columnCount(), 3)
+
+  def test_set_header_item(self) -> None:
+    """What 'setHeaderItem' answers."""
+    one, other = self.one, self.other
+    #  void QTreeWidget::setHeaderItem(QTreeWidgetItem *item)
+    item = QTreeWidgetItem(QStringList(['a', 'bc']))
+    one.setHeaderItem(item)
+    self.assertAnswer(one.columnCount(), 2)
+    item2 = QTreeWidgetItem(QStringList(['x', 'gh']))
+    other.setHeaderItem(item2)
+    self.assertAnswer(other.columnCount(), 2)
 
   def test_set_header_labels(self) -> None:
     """What 'setHeaderLabels' answers."""
@@ -373,6 +406,28 @@ class TestQTreeWidget(CharonTest):
     #  QTreeWidgetItem *QTreeWidget::takeTopLevelItem(int index)
     self.assertIsNone(one.takeTopLevelItem(2))
     self.assertIsNone(other.takeTopLevelItem(3))
+
+  def test_insert_top_level_items(self) -> None:
+    """What 'insertTopLevelItems' answers."""
+    one, other = self.one, self.other
+    #  void QTreeWidget::insertTopLevelItems(int index, const
+    #      QList<QTreeWidgetItem *> &items)
+    one.insertTopLevelItems(
+        2, QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()]))
+    other.insertTopLevelItems(
+        3, QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()]))
+
+  def test_add_top_level_items(self) -> None:
+    """What 'addTopLevelItems' answers."""
+    one, other = self.one, self.other
+    #  void QTreeWidget::addTopLevelItems(const QList<QTreeWidgetItem *>
+    #      &items)
+    one.addTopLevelItems(
+        QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()]))
+    self.assertAnswer(one.topLevelItemCount(), 2)
+    other.addTopLevelItems(
+        QList[QTreeWidgetItem]([QTreeWidgetItem(), QTreeWidgetItem()]))
+    self.assertAnswer(other.topLevelItemCount(), 2)
 
   def test_sort_items(self) -> None:
     """What 'sortItems' answers."""

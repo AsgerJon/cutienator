@@ -8,8 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QModelIndex, QPersistentModelIndex, QVariant
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QModelIndex, QModelRoleDataSpan
+from cutienator.QtCore import QPersistentModelIndex, QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -47,19 +47,15 @@ class TestQPersistentModelIndex(CharonTest):
     """What 'parent' answers."""
     one, other = self.one, self.other
     #  QModelIndex QPersistentModelIndex::parent() const
-    given = one.parent()
-    self.assertIs(type(given), QModelIndex)
-    given = other.parent()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.parent(), QModelIndex())
+    self.assertAnswer(other.parent(), QModelIndex())
 
   def test_sibling(self) -> None:
     """What 'sibling' answers."""
     one, other = self.one, self.other
     #  QModelIndex QPersistentModelIndex::sibling(int row, int column) const
-    given = one.sibling(2, 3)
-    self.assertIs(type(given), QModelIndex)
-    given = other.sibling(3, 5)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.sibling(2, 3), QModelIndex())
+    self.assertAnswer(other.sibling(3, 5), QModelIndex())
 
   def test_data(self) -> None:
     """What 'data' answers."""
@@ -69,6 +65,8 @@ class TestQPersistentModelIndex(CharonTest):
     self.assertAnswer(
         other.data(Qt.ItemDataRole.RemoteObjectsCacheRole), QVariant())
     self.assertAnswer(one.data(), QVariant())
+    self.assertAnswer(one.data(2), QVariant())
+    self.assertAnswer(other.data(3), QVariant())
 
   def test_flags(self) -> None:
     """What 'flags' answers."""
@@ -199,3 +197,11 @@ class TestQPersistentModelIndex(CharonTest):
     #      QPersistentModelIndex &other)
     made = QPersistentModelIndex(other)
     made = QPersistentModelIndex(one)
+
+  def test_multi_data(self) -> None:
+    """What 'multiData' answers."""
+    one, other = self.one, self.other
+    #  void QPersistentModelIndex::multiData(QModelRoleDataSpan roleDataSpan)
+    #      const
+    one.multiData(QModelRoleDataSpan())
+    other.multiData(QModelRoleDataSpan())

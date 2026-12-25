@@ -7,6 +7,7 @@ TestQMatrix2x2 asks each function of QMatrix2x2 what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import Qt
 from cutienator.QtGui import QGuiApplication, QMatrix2x2
 
 from tests.charon_test import CharonTest
@@ -19,14 +20,14 @@ class TestQMatrix2x2(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QMatrix2x2()
+    self.one = QMatrix2x2(Qt.Initialization(3))
     self.other = QMatrix2x2()
 
   def test_is_identity(self) -> None:
     """What 'isIdentity' answers."""
     one, other = self.one, self.other
     #  bool QGenericMatrix<2, 2, float>::isIdentity() const
-    self.assertAnswer(one.isIdentity(), True)
+    self.assertAnswer(one.isIdentity(), False)
     self.assertAnswer(other.isIdentity(), True)
 
   def test_set_to_identity(self) -> None:
@@ -34,6 +35,7 @@ class TestQMatrix2x2(CharonTest):
     one, other = self.one, self.other
     #  void QGenericMatrix<2, 2, float>::setToIdentity()
     one.setToIdentity()
+    self.assertAnswer(one.isIdentity(), True)
     other.setToIdentity()
 
   def test_fill(self) -> None:
@@ -51,7 +53,6 @@ class TestQMatrix2x2(CharonTest):
     #  QGenericMatrix<2, 2, float> &QGenericMatrix<2, 2, float>::operator*=(
     #      float factor)
     one *= 1.5
-    self.assertAnswer(one.isIdentity(), False)
     other *= 0.25
     self.assertAnswer(other.isIdentity(), False)
 
@@ -61,7 +62,6 @@ class TestQMatrix2x2(CharonTest):
     #  QGenericMatrix<2, 2, float> &QGenericMatrix<2, 2, float>::operator/=(
     #      float divisor)
     one /= 1.5
-    self.assertAnswer(one.isIdentity(), False)
     other /= 0.25
     self.assertAnswer(other.isIdentity(), False)
 
@@ -69,3 +69,4 @@ class TestQMatrix2x2(CharonTest):
     """What a new QMatrix2x2 answers."""
     #  QGenericMatrix<2, 2, float>::QGenericMatrix()
     made = QMatrix2x2()
+    self.assertAnswer(made.isIdentity(), True)

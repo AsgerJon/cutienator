@@ -7,7 +7,7 @@ TestQListWidget asks each function of QListWidget what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QItemSelectionModel, QMimeData
+from cutienator.QtCore import QEvent, QItemSelectionModel, QList, QMimeData
 from cutienator.QtCore import QModelIndex, QPoint, QRect, QSize, QStringList
 from cutienator.QtCore import Qt
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QListWidget
@@ -128,15 +128,32 @@ class TestQListWidget(CharonTest):
     item2 = QListWidgetItem('abcdefgh')
     self.assertIsNone(other.itemWidget(item2))
 
+  def test_selected_items(self) -> None:
+    """What 'selectedItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QListWidgetItem *> QListWidget::selectedItems() const
+    self.assertEqual(len(one.selectedItems()), 0)
+    self.assertEqual(len(other.selectedItems()), 0)
+
+  def test_find_items(self) -> None:
+    """What 'findItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QListWidgetItem *> QListWidget::findItems(const QString &text,
+    #      Qt::MatchFlags flags) const
+    self.assertEqual(
+        len(one.findItems('Hello World', Qt.MatchFlags.MatchContains)), 0)
+    self.assertEqual(
+        len(other.findItems('abcdefgh', Qt.MatchFlags.MatchRecursive)), 0)
+
   def test_items(self) -> None:
     """What 'items' answers."""
     one, other = self.one, self.other
     #  QList<QListWidgetItem *> QListWidget::items(const QMimeData *data)
     #      const
     data = QMimeData()
-    one.items(data)
+    self.assertEqual(len(one.items(data)), 0)
     data2 = QMimeData()
-    other.items(data2)
+    self.assertEqual(len(other.items(data2)), 0)
 
   def test_index_from_item(self) -> None:
     """What 'indexFromItem' answers."""
@@ -144,11 +161,9 @@ class TestQListWidget(CharonTest):
     #  QModelIndex QListWidget::indexFromItem(const QListWidgetItem *item)
     #      const
     item = QListWidgetItem('Hello World')
-    given = one.indexFromItem(item)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexFromItem(item), QModelIndex())
     item2 = QListWidgetItem('abcdefgh')
-    given = other.indexFromItem(item2)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(other.indexFromItem(item2), QModelIndex())
 
   def test_item_from_index(self) -> None:
     """What 'itemFromIndex' answers."""
@@ -179,6 +194,24 @@ class TestQListWidget(CharonTest):
     self.assertAnswer(
         other.mimeTypes(),
         QStringList(['application/x-qabstractitemmodeldatalist']))
+
+  def test_mime_data(self) -> None:
+    """What 'mimeData' answers."""
+    one, other = self.one, self.other
+    #  QMimeData *QListWidget::mimeData(const QList<QListWidgetItem *>
+    #      &items) const
+    self.assertIs(
+        type(
+            one.mimeData(
+                QList[QListWidgetItem](
+                    [QListWidgetItem(), QListWidgetItem()]))),
+        QMimeData)
+    self.assertIs(
+        type(
+            other.mimeData(
+                QList[QListWidgetItem](
+                    [QListWidgetItem(), QListWidgetItem()]))),
+        QMimeData)
 
   def test_supported_drop_actions(self) -> None:
     """What 'supportedDropActions' answers."""

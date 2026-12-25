@@ -7,7 +7,7 @@ TestQCoreSettings asks each function of QCoreSettings what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QCoreSettings
+from cutienator.Qt3DCore import QCoreSettings, QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -57,6 +57,15 @@ class TestQCoreSettings(CharonTest):
     one.setBoundingVolumesEnabled(True)
     other.setBoundingVolumesEnabled(False)
     self.assertAnswer(other.boundingVolumesEnabled(), False)
+
+  def test_made(self) -> None:
+    """What a new QCoreSettings answers."""
+    #  Qt3DCore::QCoreSettings::QCoreSettings(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QCoreSettings(parent)
+    parent2 = QNode()
+    made = QCoreSettings(parent2)
+    made = QCoreSettings()
 
   def test_bounding_volumes_enabled_changed(self) -> None:
     """What 'boundingVolumesEnabledChanged' answers."""

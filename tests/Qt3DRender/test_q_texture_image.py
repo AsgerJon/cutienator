@@ -7,6 +7,7 @@ TestQTextureImage asks each function of QTextureImage what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QTextureImage
 from cutienator.QtCore import QUrl
 from cutienator.QtGui import QGuiApplication
@@ -91,6 +92,15 @@ class TestQTextureImage(CharonTest):
     self.assertAnswer(one.status(), QTextureImage.Status.Loading)
     other.setStatus(QTextureImage.Status.Error)
     self.assertAnswer(other.status(), QTextureImage.Status.Error)
+
+  def test_made(self) -> None:
+    """What a new QTextureImage answers."""
+    #  Qt3DRender::QTextureImage::QTextureImage(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QTextureImage(parent)
+    parent2 = QNode()
+    made = QTextureImage(parent2)
+    made = QTextureImage()
 
   def test_source_changed(self) -> None:
     """What 'sourceChanged' answers."""

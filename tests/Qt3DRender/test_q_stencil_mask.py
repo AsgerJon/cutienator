@@ -7,6 +7,7 @@ TestQStencilMask asks each function of QStencilMask what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QStencilMask
 from cutienator.QtGui import QGuiApplication
 
@@ -73,6 +74,15 @@ class TestQStencilMask(CharonTest):
     self.assertAnswer(one.backOutputMask(), 2)
     other.setBackOutputMask(3)
     self.assertAnswer(other.backOutputMask(), 3)
+
+  def test_made(self) -> None:
+    """What a new QStencilMask answers."""
+    #  Qt3DRender::QStencilMask::QStencilMask(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QStencilMask(parent)
+    parent2 = QNode()
+    made = QStencilMask(parent2)
+    made = QStencilMask()
 
   def test_front_output_mask_changed(self) -> None:
     """What 'frontOutputMaskChanged' answers."""

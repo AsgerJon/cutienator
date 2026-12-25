@@ -67,6 +67,13 @@ class TestQMessageBox(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_buttons(self) -> None:
+    """What 'buttons' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractButton *> QMessageBox::buttons() const
+    self.assertEqual(len(one.buttons()), 0)
+    self.assertEqual(len(other.buttons()), 0)
+
   def test_button_role(self) -> None:
     """What 'buttonRole' answers."""
     one, other = self.one, self.other
@@ -210,8 +217,10 @@ class TestQMessageBox(CharonTest):
     one, other = self.one, self.other
     #  void QMessageBox::setStandardButtons(StandardButtons buttons)
     one.setStandardButtons(QMessageBox.StandardButtons.Ok)
+    self.assertEqual(len(one.buttons()), 1)
     self.assertAnswer(one.standardButtons(), QMessageBox.StandardButtons.Ok)
     other.setStandardButtons(QMessageBox.StandardButtons.ButtonMask)
+    self.assertEqual(len(other.buttons()), 18)
     self.assertAnswer(
         other.standardButtons(),
         QMessageBox.StandardButtons.Ok |
@@ -322,8 +331,10 @@ class TestQMessageBox(CharonTest):
     #  void QMessageBox::setCheckBox(QCheckBox *cb)
     cb = QCheckBox()
     one.setCheckBox(cb)
+    self.assertEqual(len(one.children()), 5)
     cb2 = QCheckBox()
     other.setCheckBox(cb2)
+    self.assertEqual(len(other.children()), 5)
 
   def test_set_option(self) -> None:
     """What 'setOption' answers."""
@@ -358,18 +369,24 @@ class TestQMessageBox(CharonTest):
     one.setInformativeText('Hello World')
     self.assertAnswer(one.informativeText(), 'Hello World')
     self.assertAnswer(one.hasHeightForWidth(), True)
+    self.assertEqual(len(one.children()), 5)
     other.setInformativeText('abcdefgh')
     self.assertAnswer(other.informativeText(), 'abcdefgh')
     self.assertAnswer(other.hasHeightForWidth(), True)
+    self.assertEqual(len(other.children()), 5)
 
   def test_set_detailed_text(self) -> None:
     """What 'setDetailedText' answers."""
     one, other = self.one, self.other
     #  void QMessageBox::setDetailedText(const QString &text)
     one.setDetailedText('Hello World')
+    self.assertEqual(len(one.buttons()), 1)
     self.assertAnswer(one.detailedText(), 'Hello World')
+    self.assertEqual(len(one.children()), 5)
     other.setDetailedText('abcdefgh')
+    self.assertEqual(len(other.buttons()), 1)
     self.assertAnswer(other.detailedText(), 'abcdefgh')
+    self.assertEqual(len(other.children()), 5)
 
   def test_set_window_title(self) -> None:
     """What 'setWindowTitle' answers."""
@@ -427,6 +444,7 @@ class TestQMessageBox(CharonTest):
         QMessageBox.StandardButtons.Ok,
         parent3,
         Qt.WindowFlags.Window)
+    self.assertEqual(len(made.buttons()), 1)
     self.assertAnswer(made.standardButtons(), QMessageBox.StandardButtons.Ok)
     self.assertAnswer(made.text(), 'abcdefgh')
     self.assertAnswer(made.icon(), QMessageBox.Icon.Information)
@@ -448,6 +466,48 @@ class TestQMessageBox(CharonTest):
         Qt.WindowFlags.WindowSystemMenuHint |
         Qt.WindowFlags.WindowCloseButtonHint)
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    parent4 = QWidget()
+    made = QMessageBox(
+        QMessageBox.Icon.Question,
+        'abcdefgh',
+        'x=1; y=2',
+        QMessageBox.StandardButtons.ButtonMask,
+        parent4,
+        Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertEqual(len(made.buttons()), 18)
+    self.assertAnswer(
+        made.standardButtons(),
+        QMessageBox.StandardButtons.Ok |
+        QMessageBox.StandardButtons.Save |
+        QMessageBox.StandardButtons.SaveAll |
+        QMessageBox.StandardButtons.Open |
+        QMessageBox.StandardButtons.Yes |
+        QMessageBox.StandardButtons.YesToAll |
+        QMessageBox.StandardButtons.No |
+        QMessageBox.StandardButtons.NoToAll |
+        QMessageBox.StandardButtons.Abort |
+        QMessageBox.StandardButtons.Retry |
+        QMessageBox.StandardButtons.Ignore |
+        QMessageBox.StandardButtons.Close |
+        QMessageBox.StandardButtons.Cancel |
+        QMessageBox.StandardButtons.Discard |
+        QMessageBox.StandardButtons.Help |
+        QMessageBox.StandardButtons.Apply |
+        QMessageBox.StandardButtons.Reset |
+        QMessageBox.StandardButtons.RestoreDefaults)
+    self.assertAnswer(made.text(), 'x=1; y=2')
+    self.assertAnswer(made.icon(), QMessageBox.Icon.Question)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowTitle(), 'abcdefgh')
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013253373))
     made = QMessageBox(
         QMessageBox.Icon.Information, 'Hello World', 'abcdefgh')
     self.assertAnswer(made.text(), 'abcdefgh')
@@ -458,6 +518,7 @@ class TestQMessageBox(CharonTest):
         'Hello World',
         'abcdefgh',
         QMessageBox.StandardButtons.Ok)
+    self.assertEqual(len(made.buttons()), 1)
     self.assertAnswer(made.standardButtons(), QMessageBox.StandardButtons.Ok)
     self.assertAnswer(made.text(), 'abcdefgh')
     self.assertAnswer(made.icon(), QMessageBox.Icon.Information)
@@ -469,6 +530,7 @@ class TestQMessageBox(CharonTest):
         'abcdefgh',
         QMessageBox.StandardButtons.Ok,
         parent5)
+    self.assertEqual(len(made.buttons()), 1)
     self.assertAnswer(made.standardButtons(), QMessageBox.StandardButtons.Ok)
     self.assertAnswer(made.text(), 'abcdefgh')
     self.assertAnswer(made.icon(), QMessageBox.Icon.Information)
@@ -514,6 +576,29 @@ class TestQMessageBox(CharonTest):
         Qt.WindowFlags.WindowSystemMenuHint |
         Qt.WindowFlags.WindowCloseButtonHint)
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    parent7 = QWidget()
+    made = QMessageBox(
+        'abcdefgh',
+        'x=1; y=2',
+        QMessageBox.Icon.Question,
+        3,
+        5,
+        7,
+        parent7,
+        Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.text(), 'x=1; y=2')
+    self.assertAnswer(made.icon(), QMessageBox.Icon.Question)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowTitle(), 'abcdefgh')
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013253629))
     made = QMessageBox(
         'Hello World', 'abcdefgh', QMessageBox.Icon.Information, 2, 3, 5)
     self.assertAnswer(made.text(), 'abcdefgh')
@@ -549,6 +634,7 @@ class TestQMessageBox(CharonTest):
     one.addButton(button, QMessageBox.ButtonRole.InvalidRole)
     button2 = QPushButton('a')
     other.addButton(button2, QMessageBox.ButtonRole.ApplyRole)
+    self.assertEqual(len(other.buttons()), 1)
     #  QPushButton *QMessageBox::addButton(const QString &text, ButtonRole
     #      role)
     self.assertIs(
@@ -559,9 +645,11 @@ class TestQMessageBox(CharonTest):
     self.assertIs(
         type(other.addButton('abcdefgh', QMessageBox.ButtonRole.ApplyRole)),
         QPushButton)
+    self.assertEqual(len(other.buttons()), 2)
     #  QPushButton *QMessageBox::addButton(StandardButton button)
     self.assertIs(
         type(one.addButton(QMessageBox.StandardButton.Ok)), QPushButton)
+    self.assertEqual(len(one.buttons()), 1)
     self.assertAnswer(one.standardButtons(), QMessageBox.StandardButtons.Ok)
     self.assertIs(
         type(other.addButton(QMessageBox.StandardButton.ButtonMask)),
@@ -583,11 +671,13 @@ class TestQMessageBox(CharonTest):
     one, other = self.one, self.other
     #  void QDialog::open()
     one.open()
+    self.assertEqual(len(one.buttons()), 1)
     self.assertAnswer(one.standardButtons(), QMessageBox.StandardButtons.Ok)
     self.assertAnswer(one.windowModality(), Qt.WindowModality.WindowModal)
     self.assertAnswer(one.isVisible(), True)
     self.assertAnswer(one.isHidden(), False)
     other.open()
+    self.assertEqual(len(other.buttons()), 1)
     self.assertAnswer(
         other.standardButtons(), QMessageBox.StandardButtons.Ok)
     self.assertAnswer(other.windowModality(), Qt.WindowModality.WindowModal)

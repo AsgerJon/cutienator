@@ -29,14 +29,18 @@ class TestQGraphicsLayoutItem(CharonTest):
     """What 'sizePolicy' answers."""
     one, other = self.one, self.other
     #  QSizePolicy QGraphicsLayoutItem::sizePolicy() const
-    given = one.sizePolicy()
-    self.assertIs(type(given), QSizePolicy)
-    self.assertAnswer(given.horizontalPolicy(), QSizePolicy.Policy.Preferred)
-    self.assertAnswer(given.verticalPolicy(), QSizePolicy.Policy.Preferred)
-    given = other.sizePolicy()
-    self.assertIs(type(given), QSizePolicy)
-    self.assertAnswer(given.horizontalPolicy(), QSizePolicy.Policy.Preferred)
-    self.assertAnswer(given.verticalPolicy(), QSizePolicy.Policy.Preferred)
+    self.assertAnswer(
+        one.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(1)))
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(5),
+            QSizePolicy.ControlType(1)))
 
   def test_minimum_size(self) -> None:
     """What 'minimumSize' answers."""
@@ -168,6 +172,25 @@ class TestQGraphicsLayoutItem(CharonTest):
   def test_set_size_policy(self) -> None:
     """What 'setSizePolicy' answers."""
     one, other = self.one, self.other
+    #  void QGraphicsLayoutItem::setSizePolicy(const QSizePolicy &policy)
+    one.setSizePolicy(
+        QSizePolicy(
+            QSizePolicy.Policy.Minimum,
+            QSizePolicy.Policy.Ignored,
+            QSizePolicy.ControlType.DefaultType))
+    self.assertAnswer(
+        one.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(13),
+            QSizePolicy.ControlType(1)))
+    other.setSizePolicy(QSizePolicy())
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(1)))
     #  void QGraphicsLayoutItem::setSizePolicy(QSizePolicy::Policy hPolicy,
     #      QSizePolicy::Policy vPolicy, QSizePolicy::ControlType controlType)
     one.setSizePolicy(
@@ -178,6 +201,12 @@ class TestQGraphicsLayoutItem(CharonTest):
         QSizePolicy.Policy.Ignored,
         QSizePolicy.Policy.MinimumExpanding,
         QSizePolicy.ControlType.ToolButton)
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(13),
+            QSizePolicy.Policy(3),
+            QSizePolicy.ControlType(16384)))
     one.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
 
   def test_set_minimum_size(self) -> None:

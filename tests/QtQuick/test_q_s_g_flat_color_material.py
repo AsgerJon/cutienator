@@ -36,8 +36,8 @@ class TestQSGFlatColorMaterial(CharonTest):
     """What 'createShader' answers."""
     one, other = self.one, self.other
     #  QSGMaterialShader
-    #      *QSGFlatColorMaterial::createShader(QSGRendererInterface::
-    #      RenderMode renderMode) const
+    #      *QSGFlatColorMaterial::createShader(QSGRendererInterface::RenderMo
+    #      de renderMode) const
     self.assertIsNotNone(
         one.createShader(
             QSGRendererInterface.RenderMode.RenderMode2DNoDepthBuffer))

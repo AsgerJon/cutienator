@@ -7,8 +7,9 @@ TestQTableView asks each function of QTableView what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QItemSelectionModel, QModelIndex, QPoint, QRect
-from cutienator.QtCore import QSize, QTimerEvent, Qt
+from cutienator.QtCore import QItemSelection, QItemSelectionModel, QList
+from cutienator.QtCore import QModelIndex, QPoint, QRect, QSize, QStringList
+from cutienator.QtCore import QStringListModel, QTimerEvent, Qt
 from cutienator.QtGui import QRegion
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QHeaderView
 from cutienator.QtWidgets import QTableView, QWidget
@@ -163,10 +164,8 @@ class TestQTableView(CharonTest):
     """What 'indexAt' answers."""
     one, other = self.one, self.other
     #  QModelIndex QTableView::indexAt(const QPoint &p) const
-    given = one.indexAt(QPoint(3, -4))
-    self.assertIs(type(given), QModelIndex)
-    given = other.indexAt(QPoint(-7, 5))
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexAt(QPoint(3, -4)), QModelIndex())
+    self.assertAnswer(other.indexAt(QPoint(-7, 5)), QModelIndex())
 
   def test_row_span(self) -> None:
     """What 'rowSpan' answers."""
@@ -195,6 +194,27 @@ class TestQTableView(CharonTest):
     #  int QTableView::verticalOffset() const
     self.assertAnswer(one.verticalOffset(), 0)
     self.assertAnswer(other.verticalOffset(), 0)
+
+  def test_visual_region_for_selection(self) -> None:
+    """What 'visualRegionForSelection' answers."""
+    one, other = self.one, self.other
+    #  QRegion QTableView::visualRegionForSelection(const QItemSelection
+    #      &selection) const
+    self.assertAnswer(
+        one.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+    self.assertAnswer(
+        other.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+
+  def test_selected_indexes(self) -> None:
+    """What 'selectedIndexes' answers."""
+    one, other = self.one, self.other
+    #  QModelIndexList QTableView::selectedIndexes() const
+    self.assertAnswer(one.selectedIndexes(), QList[QModelIndex]([]))
+    self.assertAnswer(other.selectedIndexes(), QList[QModelIndex]([]))
 
   def test_viewport_size_hint(self) -> None:
     """What 'viewportSizeHint' answers."""
@@ -225,6 +245,17 @@ class TestQTableView(CharonTest):
     self.assertAnswer(other.isIndexHidden(QModelIndex()), False)
     self.assertAnswer(one.isIndexHidden(QModelIndex()), False)
     self.assertAnswer(other.isIndexHidden(QModelIndex()), False)
+
+  def test_set_model(self) -> None:
+    """What 'setModel' answers."""
+    one, other = self.one, self.other
+    #  void QTableView::setModel(QAbstractItemModel *model)
+    model = QStringListModel(QStringList(['a', 'bc', 'def']))
+    one.setModel(model)
+    self.assertEqual(len(one.children()), 8)
+    model2 = QStringListModel(QStringList(['x', 'gh']))
+    other.setModel(model2)
+    self.assertEqual(len(other.children()), 8)
 
   def test_set_root_index(self) -> None:
     """What 'setRootIndex' answers."""
@@ -567,6 +598,18 @@ class TestQTableView(CharonTest):
     #  void QTableView::horizontalScrollbarAction(int action)
     one.horizontalScrollbarAction(2)
     other.horizontalScrollbarAction(3)
+
+  def test_selection_changed(self) -> None:
+    """What 'selectionChanged' answers."""
+    one, other = self.one, self.other
+    #  void QTableView::selectionChanged(const QItemSelection &selected,
+    #      const QItemSelection &deselected)
+    one.selectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))
+    other.selectionChanged(
+        QItemSelection(QModelIndex(), QModelIndex()),
+        QItemSelection(QModelIndex(), QModelIndex()))
 
   def test_current_changed(self) -> None:
     """What 'currentChanged' answers."""

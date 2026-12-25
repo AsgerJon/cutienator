@@ -298,15 +298,18 @@ class TestQBoxLayout(CharonTest):
     one.addLayout(layout, 2)
     self.assertAnswer(one.expandingDirections(), Qt.Orientations.Horizontal)
     self.assertAnswer(one.count(), 1)
+    self.assertEqual(len(one.children()), 1)
     layout2 = QHBoxLayout()
     other.addLayout(layout2, 3)
     self.assertAnswer(other.maximumSize(), QSize(0, 524287))
     self.assertAnswer(other.expandingDirections(), Qt.Orientations.Vertical)
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.totalMaximumSize(), QSize(0, 524287))
+    self.assertEqual(len(other.children()), 1)
     layout3 = QHBoxLayout()
     one.addLayout(layout3)
     self.assertAnswer(one.count(), 2)
+    self.assertEqual(len(one.children()), 2)
 
   def test_add_strut(self) -> None:
     """What 'addStrut' answers."""
@@ -437,15 +440,18 @@ class TestQBoxLayout(CharonTest):
     one.insertLayout(2, layout, 3)
     self.assertAnswer(one.expandingDirections(), Qt.Orientations.Horizontal)
     self.assertAnswer(one.count(), 1)
+    self.assertEqual(len(one.children()), 1)
     layout2 = QHBoxLayout()
     other.insertLayout(3, layout2, 5)
     self.assertAnswer(other.maximumSize(), QSize(0, 524287))
     self.assertAnswer(other.expandingDirections(), Qt.Orientations.Vertical)
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.totalMaximumSize(), QSize(0, 524287))
+    self.assertEqual(len(other.children()), 1)
     layout3 = QHBoxLayout()
     one.insertLayout(2, layout3)
     self.assertAnswer(one.count(), 2)
+    self.assertEqual(len(one.children()), 2)
 
   def test_insert_item(self) -> None:
     """What 'insertItem' answers."""

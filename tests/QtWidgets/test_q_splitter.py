@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QEvent, QList, QRect, QSize, Qt
 from cutienator.QtGui import QRegion, QResizeEvent
-from cutienator.QtWidgets import QApplication, QSplitter, QSplitterHandle
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QApplication, QSizePolicy, QSplitter
+from cutienator.QtWidgets import QSplitterHandle, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -156,6 +156,12 @@ class TestQSplitter(CharonTest):
         QByteArray(
             b'\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x00\x01\xff\xff'
             b'\xff\xff\x01\x00\x00\x00\x02\x00'))
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(7),
+            QSizePolicy.ControlType(1)))
 
   def test_set_children_collapsible(self) -> None:
     """What 'setChildrenCollapsible' answers."""
@@ -196,6 +202,13 @@ class TestQSplitter(CharonTest):
             b'\xff\xff\x00\x00\x00\x00\x01\x01'))
     one.setOpaqueResize()
 
+  def test_set_sizes(self) -> None:
+    """What 'setSizes' answers."""
+    one, other = self.one, self.other
+    #  void QSplitter::setSizes(const QList<int> &list)
+    one.setSizes(QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.setSizes(QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+
   def test_set_handle_width(self) -> None:
     """What 'setHandleWidth' answers."""
     one, other = self.one, self.other
@@ -229,9 +242,11 @@ class TestQSplitter(CharonTest):
     one.setRubberBand(2)
     self.assertAnswer(one.childrenRect(), QRect(1, 0, 6, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(1, 0, 6, 480)))
+    self.assertEqual(len(one.children()), 1)
     other.setRubberBand(3)
     self.assertAnswer(other.childrenRect(), QRect(2, 0, 6, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(2, 0, 6, 480)))
+    self.assertEqual(len(other.children()), 1)
 
   def test_made(self) -> None:
     """What a new QSplitter answers."""
@@ -309,10 +324,83 @@ class TestQSplitter(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(5),
+            QSizePolicy.Policy(7),
+            QSizePolicy.ControlType(1)))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
     made = QSplitter(Qt.Orientation.Horizontal)
+
+  def test_add_widget(self) -> None:
+    """What 'addWidget' answers."""
+    one, other = self.one, self.other
+    #  void QSplitter::addWidget(QWidget *widget)
+    widget = QWidget()
+    one.addWidget(widget)
+    self.assertAnswer(one.sizes(), QList[int]([0]))
+    self.assertAnswer(
+        one.saveState(),
+        QByteArray(
+            b'\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x01\xff\xff\xff'
+            b'\xff\x01\xff\xff\xff\xff\x01\x00\x00\x00\x01\x00'))
+    self.assertAnswer(one.count(), 1)
+    self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
+    self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
+    widget2 = QWidget()
+    other.addWidget(widget2)
+    self.assertAnswer(other.sizes(), QList[int]([0]))
+    self.assertAnswer(
+        other.saveState(),
+        QByteArray(
+            b'\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x01\xff\xff\xff'
+            b'\xff\x01\xff\xff\xff\xff\x01\x00\x00\x00\x01\x00'))
+    self.assertAnswer(other.count(), 1)
+    self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
+    self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
+
+  def test_insert_widget(self) -> None:
+    """What 'insertWidget' answers."""
+    one, other = self.one, self.other
+    #  void QSplitter::insertWidget(int index, QWidget *widget)
+    widget = QWidget()
+    one.insertWidget(2, widget)
+    self.assertAnswer(one.sizes(), QList[int]([0]))
+    self.assertAnswer(
+        one.saveState(),
+        QByteArray(
+            b'\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x01\xff\xff\xff'
+            b'\xff\x01\xff\xff\xff\xff\x01\x00\x00\x00\x01\x00'))
+    self.assertAnswer(one.count(), 1)
+    self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
+    self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
+    widget2 = QWidget()
+    other.insertWidget(3, widget2)
+    self.assertAnswer(other.sizes(), QList[int]([0]))
+    self.assertAnswer(
+        other.saveState(),
+        QByteArray(
+            b'\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x01\xff\xff\xff'
+            b'\xff\x01\xff\xff\xff\xff\x01\x00\x00\x00\x01\x00'))
+    self.assertAnswer(other.count(), 1)
+    self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
+    self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
+
+  def test_replace_widget(self) -> None:
+    """What 'replaceWidget' answers."""
+    one, other = self.one, self.other
+    #  QWidget *QSplitter::replaceWidget(int index, QWidget *widget)
+    widget = QWidget()
+    self.assertIsNone(one.replaceWidget(2, widget))
+    widget2 = QWidget()
+    self.assertIsNone(other.replaceWidget(3, widget2))
 
   def test_refresh(self) -> None:
     """What 'refresh' answers."""
@@ -359,6 +447,7 @@ class TestQSplitter(CharonTest):
     self.assertAnswer(one.count(), 1)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(one.children()), 2)
     self.assertIs(type(other.createHandle()), QSplitterHandle)
     self.assertAnswer(other.sizeHint(), QSize(4, 4))
     self.assertAnswer(other.sizes(), QList[int]([0]))
@@ -370,6 +459,7 @@ class TestQSplitter(CharonTest):
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 100, 30)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_event(self) -> None:
     """What 'event' answers."""

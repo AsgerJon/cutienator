@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCharts import QVBoxPlotModelMapper
+from cutienator.QtCharts import QBoxPlotSeries, QVBoxPlotModelMapper
 from cutienator.QtCore import QObject, QStringList, QStringListModel
 from cutienator.QtWidgets import QApplication
 
@@ -93,6 +93,15 @@ class TestQVBoxPlotModelMapper(CharonTest):
     one.setModel(model)
     model2 = QStringListModel(QStringList(['x', 'gh']))
     other.setModel(model2)
+
+  def test_set_series(self) -> None:
+    """What 'setSeries' answers."""
+    one, other = self.one, self.other
+    #  void QVBoxPlotModelMapper::setSeries(QBoxPlotSeries *series)
+    series = QBoxPlotSeries()
+    one.setSeries(series)
+    series2 = QBoxPlotSeries()
+    other.setSeries(series2)
 
   def test_set_first_box_set_column(self) -> None:
     """What 'setFirstBoxSetColumn' answers."""

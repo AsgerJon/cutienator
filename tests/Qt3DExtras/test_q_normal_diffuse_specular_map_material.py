@@ -8,6 +8,7 @@ QNormalDiffuseSpecularMapMaterial what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QNormalDiffuseSpecularMapMaterial
 from cutienator.Qt3DRender import QTexture2D
 from cutienator.QtGui import QColor, QGuiApplication
@@ -127,6 +128,16 @@ class TestQNormalDiffuseSpecularMapMaterial(CharonTest):
     other.setTextureScale(0.25)
     self.assertAnswer(other.textureScale(), 0.25)
 
+  def test_made(self) -> None:
+    """What a new QNormalDiffuseSpecularMapMaterial answers."""
+    #  Qt3DExtras::QNormalDiffuseSpecularMapMaterial::QNormalDiffuseSpecularM
+    #      apMaterial(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QNormalDiffuseSpecularMapMaterial(parent)
+    parent2 = QNode()
+    made = QNormalDiffuseSpecularMapMaterial(parent2)
+    made = QNormalDiffuseSpecularMapMaterial()
+
   def test_ambient_changed(self) -> None:
     """What 'ambientChanged' answers."""
     one, other = self.one, self.other
@@ -148,3 +159,11 @@ class TestQNormalDiffuseSpecularMapMaterial(CharonTest):
     #      float shininess)
     self.assertEmits(one.shininessChanged, (1.5,), (1.5,))
     self.assertEmits(other.shininessChanged, (0.25,), (0.25,))
+
+  def test_texture_scale_changed(self) -> None:
+    """What 'textureScaleChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QNormalDiffuseSpecularMapMaterial::textureScaleChange
+    #      d(float textureScale)
+    self.assertEmits(one.textureScaleChanged, (1.5,), (1.5,))
+    self.assertEmits(other.textureScaleChanged, (0.25,), (0.25,))

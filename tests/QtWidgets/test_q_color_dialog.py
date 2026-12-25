@@ -175,6 +175,7 @@ class TestQColorDialog(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertEqual(len(made.children()), 13)
     parent4 = QWidget()
     made = QColorDialog(QColor(200, 100, 50, 128), parent4)
     self.assertAnswer(made.currentColor(), QColor(200, 100, 50, 255))
@@ -187,8 +188,10 @@ class TestQColorDialog(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertEqual(len(made.children()), 13)
     made = QColorDialog(QColor(12, 34, 56))
     self.assertAnswer(made.currentColor(), QColor(12, 34, 56, 255))
+    self.assertEqual(len(made.children()), 13)
 
   def test_open(self) -> None:
     """What 'open' answers."""

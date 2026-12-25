@@ -18,7 +18,7 @@ class TestQByteArrayMatcher(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QByteArrayMatcher()
+    self.one = QByteArrayMatcher(QByteArray(b'Hello World'))
     self.other = QByteArrayMatcher()
 
   def test_index_in(self) -> None:
@@ -26,7 +26,7 @@ class TestQByteArrayMatcher(CharonTest):
     one, other = self.one, self.other
     #  qsizetype QByteArrayMatcher::indexIn(QByteArrayView data, qsizetype
     #      from) const
-    self.assertAnswer(one.indexIn(QByteArrayView(b'Hello World'), 2), 2)
+    self.assertAnswer(one.indexIn(QByteArrayView(b'Hello World'), 2), -1)
     self.assertAnswer(other.indexIn(QByteArrayView(b'abcdefgh'), 3), 3)
     self.assertAnswer(one.indexIn(QByteArrayView(b'Hello World')), 0)
 
@@ -34,7 +34,7 @@ class TestQByteArrayMatcher(CharonTest):
     """What 'pattern' answers."""
     one, other = self.one, self.other
     #  QByteArray QByteArrayMatcher::pattern() const
-    self.assertAnswer(one.pattern(), QByteArray(b''))
+    self.assertAnswer(one.pattern(), QByteArray(b'Hello World'))
     self.assertAnswer(other.pattern(), QByteArray(b''))
 
   def test_set_pattern(self) -> None:
@@ -42,7 +42,6 @@ class TestQByteArrayMatcher(CharonTest):
     one, other = self.one, self.other
     #  void QByteArrayMatcher::setPattern(const QByteArray &pattern)
     one.setPattern(QByteArray(b'Hello World'))
-    self.assertAnswer(one.pattern(), QByteArray(b'Hello World'))
     other.setPattern(QByteArray(b'abcdefgh'))
     self.assertAnswer(other.pattern(), QByteArray(b'abcdefgh'))
 
@@ -51,16 +50,16 @@ class TestQByteArrayMatcher(CharonTest):
     one, other = self.one, self.other
     #  QByteArrayMatcher::QByteArrayMatcher()
     made = QByteArrayMatcher()
+    self.assertAnswer(made.pattern(), QByteArray(b''))
     #  QByteArrayMatcher::QByteArrayMatcher(const QByteArray &pattern)
     made = QByteArrayMatcher(QByteArray(b'Hello World'))
-    self.assertAnswer(made.pattern(), QByteArray(b'Hello World'))
     made = QByteArrayMatcher(QByteArray(b'abcdefgh'))
     self.assertAnswer(made.pattern(), QByteArray(b'abcdefgh'))
     #  QByteArrayMatcher::QByteArrayMatcher(QByteArrayView pattern)
     made = QByteArrayMatcher(QByteArrayView(b'Hello World'))
-    self.assertAnswer(made.pattern(), QByteArray(b'Hello World'))
     made = QByteArrayMatcher(QByteArrayView(b'abcdefgh'))
     self.assertAnswer(made.pattern(), QByteArray(b'abcdefgh'))
     #  QByteArrayMatcher::QByteArrayMatcher(const QByteArrayMatcher &other)
     made = QByteArrayMatcher(other)
+    self.assertAnswer(made.pattern(), QByteArray(b''))
     made = QByteArrayMatcher(one)

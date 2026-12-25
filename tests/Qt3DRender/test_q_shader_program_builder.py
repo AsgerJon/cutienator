@@ -8,7 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DRender import QShaderProgramBuilder
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DRender import QShaderProgram, QShaderProgramBuilder
 from cutienator.QtCore import QByteArray, QStringList, QUrl
 from cutienator.QtGui import QGuiApplication
 
@@ -77,6 +78,15 @@ class TestQShaderProgramBuilder(CharonTest):
     self.assertAnswer(one.tessellationControlShaderGraph(), QUrl())
     self.assertAnswer(other.tessellationControlShaderGraph(), QUrl())
 
+  def test_tessellation_evaluation_shader_graph(self) -> None:
+    """What 'tessellationEvaluationShaderGraph' answers."""
+    one, other = self.one, self.other
+    #  QUrl
+    #      Qt3DRender::QShaderProgramBuilder::tessellationEvaluationShaderGra
+    #      ph() const
+    self.assertAnswer(one.tessellationEvaluationShaderGraph(), QUrl())
+    self.assertAnswer(other.tessellationEvaluationShaderGraph(), QUrl())
+
   def test_geometry_shader_graph(self) -> None:
     """What 'geometryShaderGraph' answers."""
     one, other = self.one, self.other
@@ -114,6 +124,17 @@ class TestQShaderProgramBuilder(CharonTest):
     self.assertAnswer(one.tessellationControlShaderCode(), QByteArray(b''))
     self.assertAnswer(other.tessellationControlShaderCode(), QByteArray(b''))
 
+  def test_tessellation_evaluation_shader_code(self) -> None:
+    """What 'tessellationEvaluationShaderCode' answers."""
+    one, other = self.one, self.other
+    #  QByteArray
+    #      Qt3DRender::QShaderProgramBuilder::tessellationEvaluationShaderCod
+    #      e() const
+    self.assertAnswer(
+        one.tessellationEvaluationShaderCode(), QByteArray(b''))
+    self.assertAnswer(
+        other.tessellationEvaluationShaderCode(), QByteArray(b''))
+
   def test_geometry_shader_code(self) -> None:
     """What 'geometryShaderCode' answers."""
     one, other = self.one, self.other
@@ -137,6 +158,20 @@ class TestQShaderProgramBuilder(CharonTest):
     #      const
     self.assertAnswer(one.computeShaderCode(), QByteArray(b''))
     self.assertAnswer(other.computeShaderCode(), QByteArray(b''))
+
+  def test_set_shader_program(self) -> None:
+    """What 'setShaderProgram' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderProgramBuilder::setShaderProgram(Qt3DRender::Q
+    #      ShaderProgram *program)
+    program = QShaderProgram()
+    one.setShaderProgram(program)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    program2 = QShaderProgram()
+    other.setShaderProgram(program2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_enabled_layers(self) -> None:
     """What 'setEnabledLayers' answers."""
@@ -167,6 +202,38 @@ class TestQShaderProgramBuilder(CharonTest):
     other.setVertexShaderGraph(QUrl('file:///home/me/notes.txt'))
     self.assertAnswer(
         other.vertexShaderGraph(), QUrl('file:///home/me/notes.txt'))
+
+  def test_set_tessellation_control_shader_graph(self) -> None:
+    """What 'setTessellationControlShaderGraph' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderProgramBuilder::setTessellationControlShaderGr
+    #      aph(const QUrl &tessellationControlShaderGraph)
+    one.setTessellationControlShaderGraph(
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    self.assertAnswer(
+        one.tessellationControlShaderGraph(),
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    other.setTessellationControlShaderGraph(
+        QUrl('file:///home/me/notes.txt'))
+    self.assertAnswer(
+        other.tessellationControlShaderGraph(),
+        QUrl('file:///home/me/notes.txt'))
+
+  def test_set_tessellation_evaluation_shader_graph(self) -> None:
+    """What 'setTessellationEvaluationShaderGraph' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderProgramBuilder::setTessellationEvaluationShade
+    #      rGraph(const QUrl &tessellationEvaluationShaderGraph)
+    one.setTessellationEvaluationShaderGraph(
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    self.assertAnswer(
+        one.tessellationEvaluationShaderGraph(),
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    other.setTessellationEvaluationShaderGraph(
+        QUrl('file:///home/me/notes.txt'))
+    self.assertAnswer(
+        other.tessellationEvaluationShaderGraph(),
+        QUrl('file:///home/me/notes.txt'))
 
   def test_set_geometry_shader_graph(self) -> None:
     """What 'setGeometryShaderGraph' answers."""
@@ -210,6 +277,28 @@ class TestQShaderProgramBuilder(CharonTest):
     self.assertAnswer(
         other.computeShaderGraph(), QUrl('file:///home/me/notes.txt'))
 
+  def test_made(self) -> None:
+    """What a new QShaderProgramBuilder answers."""
+    #  Qt3DRender::QShaderProgramBuilder::QShaderProgramBuilder(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QShaderProgramBuilder(parent)
+    parent2 = QNode()
+    made = QShaderProgramBuilder(parent2)
+    made = QShaderProgramBuilder()
+
+  def test_shader_program_changed(self) -> None:
+    """What 'shaderProgramChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderProgramBuilder::shaderProgramChanged(
+    #      Qt3DRender::QShaderProgram *shaderProgram)
+    shaderProgram = QShaderProgram()
+    self.assertEmits(
+        one.shaderProgramChanged, (shaderProgram,), (shaderProgram,))
+    shaderProgram2 = QShaderProgram()
+    self.assertEmits(
+        other.shaderProgramChanged, (shaderProgram2,), (shaderProgram2,))
+
   def test_enabled_layers_changed(self) -> None:
     """What 'enabledLayersChanged' answers."""
     one, other = self.one, self.other
@@ -235,6 +324,34 @@ class TestQShaderProgramBuilder(CharonTest):
         (QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'),))
     self.assertEmits(
         other.vertexShaderGraphChanged,
+        (QUrl('file:///home/me/notes.txt'),),
+        (QUrl('file:///home/me/notes.txt'),))
+
+  def test_tessellation_control_shader_graph_changed(self) -> None:
+    """What 'tessellationControlShaderGraphChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderProgramBuilder::tessellationControlShaderGraph
+    #      Changed(const QUrl &tessellationControlShaderGraph)
+    self.assertEmits(
+        one.tessellationControlShaderGraphChanged,
+        (QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'),),
+        (QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'),))
+    self.assertEmits(
+        other.tessellationControlShaderGraphChanged,
+        (QUrl('file:///home/me/notes.txt'),),
+        (QUrl('file:///home/me/notes.txt'),))
+
+  def test_tessellation_evaluation_shader_graph_changed(self) -> None:
+    """What 'tessellationEvaluationShaderGraphChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderProgramBuilder::tessellationEvaluationShaderGr
+    #      aphChanged(const QUrl &tessellationEvaluationShaderGraph)
+    self.assertEmits(
+        one.tessellationEvaluationShaderGraphChanged,
+        (QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'),),
+        (QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'),))
+    self.assertEmits(
+        other.tessellationEvaluationShaderGraphChanged,
         (QUrl('file:///home/me/notes.txt'),),
         (QUrl('file:///home/me/notes.txt'),))
 
@@ -292,6 +409,34 @@ class TestQShaderProgramBuilder(CharonTest):
         (QByteArray(b'Hello World'),))
     self.assertEmits(
         other.vertexShaderCodeChanged,
+        (QByteArray(b'abcdefgh'),),
+        (QByteArray(b'abcdefgh'),))
+
+  def test_tessellation_control_shader_code_changed(self) -> None:
+    """What 'tessellationControlShaderCodeChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderProgramBuilder::tessellationControlShaderCodeC
+    #      hanged(const QByteArray &tessellationControlShaderCode)
+    self.assertEmits(
+        one.tessellationControlShaderCodeChanged,
+        (QByteArray(b'Hello World'),),
+        (QByteArray(b'Hello World'),))
+    self.assertEmits(
+        other.tessellationControlShaderCodeChanged,
+        (QByteArray(b'abcdefgh'),),
+        (QByteArray(b'abcdefgh'),))
+
+  def test_tessellation_evaluation_shader_code_changed(self) -> None:
+    """What 'tessellationEvaluationShaderCodeChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderProgramBuilder::tessellationEvaluationShaderCo
+    #      deChanged(const QByteArray &tessellationEvaluationShaderCode)
+    self.assertEmits(
+        one.tessellationEvaluationShaderCodeChanged,
+        (QByteArray(b'Hello World'),),
+        (QByteArray(b'Hello World'),))
+    self.assertEmits(
+        other.tessellationEvaluationShaderCodeChanged,
         (QByteArray(b'abcdefgh'),),
         (QByteArray(b'abcdefgh'),))
 

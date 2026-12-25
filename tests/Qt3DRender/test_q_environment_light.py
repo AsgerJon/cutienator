@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QEnvironmentLight
 from cutienator.QtGui import QGuiApplication
 
@@ -58,3 +59,13 @@ class TestQEnvironmentLight(CharonTest):
     #      *Qt3DRender::QEnvironmentLight::specular() const
     self.assertIsNone(one.specular())
     self.assertIsNone(other.specular())
+
+  def test_made(self) -> None:
+    """What a new QEnvironmentLight answers."""
+    #  Qt3DRender::QEnvironmentLight::QEnvironmentLight(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QEnvironmentLight(parent)
+    parent2 = QNode()
+    made = QEnvironmentLight(parent2)
+    made = QEnvironmentLight()

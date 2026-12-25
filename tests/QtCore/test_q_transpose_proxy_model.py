@@ -89,42 +89,33 @@ class TestQTransposeProxyModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QTransposeProxyModel::mapFromSource(const QModelIndex
     #      &sourceIndex) const
-    given = one.mapFromSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.mapFromSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.mapFromSource(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.mapFromSource(QModelIndex()), QModelIndex())
 
   def test_map_to_source(self) -> None:
     """What 'mapToSource' answers."""
     one, other = self.one, self.other
     #  QModelIndex QTransposeProxyModel::mapToSource(const QModelIndex
     #      &proxyIndex) const
-    given = one.mapToSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.mapToSource(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.mapToSource(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.mapToSource(QModelIndex()), QModelIndex())
 
   def test_parent(self) -> None:
     """What 'parent' answers."""
     one, other = self.one, self.other
     #  QModelIndex QTransposeProxyModel::parent(const QModelIndex &index)
     #      const
-    given = one.parent(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.parent(QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.parent(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.parent(QModelIndex()), QModelIndex())
 
   def test_index(self) -> None:
     """What 'index' answers."""
     one, other = self.one, self.other
     #  QModelIndex QTransposeProxyModel::index(int row, int column, const
     #      QModelIndex &parent) const
-    given = one.index(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.index(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = one.index(2, 3)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.index(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.index(3, 5, QModelIndex()), QModelIndex())
+    self.assertAnswer(one.index(2, 3), QModelIndex())
 
   def test_set_source_model(self) -> None:
     """What 'setSourceModel' answers."""
@@ -167,6 +158,32 @@ class TestQTransposeProxyModel(CharonTest):
         False)
     self.assertAnswer(
         one.setHeaderData(2, Qt.Orientation.Horizontal, QVariant(5)), False)
+
+  def test_set_item_data(self) -> None:
+    """What 'setItemData' answers."""
+    one, other = self.one, self.other
+    #  bool QTransposeProxyModel::setItemData(const QModelIndex &index, const
+    #      QMap<int, QVariant> &roles)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
 
   def test_made(self) -> None:
     """What a new QTransposeProxyModel answers."""

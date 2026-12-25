@@ -7,9 +7,10 @@ TestQHeaderView asks each function of QHeaderView what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QEvent, QItemSelectionModel
-from cutienator.QtCore import QModelIndex, QPoint, QPointF, QRect, QSize
-from cutienator.QtCore import QStringList, QStringListModel, Qt
+from cutienator.QtCore import QByteArray, QEvent, QItemSelection
+from cutienator.QtCore import QItemSelectionModel, QList, QModelIndex, QPoint
+from cutienator.QtCore import QPointF, QRect, QSize, QStringList
+from cutienator.QtCore import QStringListModel, Qt
 from cutienator.QtGui import QMouseEvent, QRegion
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QHeaderView
 from cutienator.QtWidgets import QWidget
@@ -333,6 +334,13 @@ class TestQHeaderView(CharonTest):
     self.assertAnswer(one.visualRect(QModelIndex()), QRect(0, 0, 0, 0))
     self.assertAnswer(other.visualRect(QModelIndex()), QRect(0, 0, 0, 0))
 
+  def test_index_at(self) -> None:
+    """What 'indexAt' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QHeaderView::indexAt(const QPoint &p) const
+    self.assertAnswer(one.indexAt(QPoint(3, -4)), QModelIndex())
+    self.assertAnswer(other.indexAt(QPoint(-7, 5)), QModelIndex())
+
   def test_is_index_hidden(self) -> None:
     """What 'isIndexHidden' answers."""
     one, other = self.one, self.other
@@ -341,6 +349,20 @@ class TestQHeaderView(CharonTest):
     self.assertAnswer(other.isIndexHidden(QModelIndex()), True)
     self.assertAnswer(one.isIndexHidden(QModelIndex()), True)
     self.assertAnswer(other.isIndexHidden(QModelIndex()), True)
+
+  def test_visual_region_for_selection(self) -> None:
+    """What 'visualRegionForSelection' answers."""
+    one, other = self.one, self.other
+    #  QRegion QHeaderView::visualRegionForSelection(const QItemSelection
+    #      &selection) const
+    self.assertAnswer(
+        one.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
+    self.assertAnswer(
+        other.visualRegionForSelection(
+            QItemSelection(QModelIndex(), QModelIndex())),
+        QRegion())
 
   def test_set_model(self) -> None:
     """What 'setModel' answers."""
@@ -358,6 +380,7 @@ class TestQHeaderView(CharonTest):
             b'\x00d\xff\xff\xff\xff\x00\x00\x00\x84\x00\x00\x00\x00\x00'
             b'\x00\x00\x00\x00\x00\x03\xe8\x00\x00\x00\x00\x00\x00\x00\x00'
             b'\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00'))
+    self.assertEqual(len(one.children()), 4)
     model2 = QStringListModel(QStringList(['x', 'gh']))
     other.setModel(model2)
     self.assertAnswer(
@@ -370,6 +393,7 @@ class TestQHeaderView(CharonTest):
             b'\x00\x1e\xff\xff\xff\xff\x00\x00\x00\x81\x00\x00\x00\x00\x00'
             b'\x00\x00\x00\x00\x00\x03\xe8\x00\x00\x00\x00\x00\x00\x00\x00'
             b'\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00'))
+    self.assertEqual(len(other.children()), 4)
 
   def test_set_visible(self) -> None:
     """What 'setVisible' answers."""
@@ -1248,6 +1272,17 @@ class TestQHeaderView(CharonTest):
     #  void QHeaderView::scrollContentsBy(int dx, int dy)
     one.scrollContentsBy(2, 3)
     other.scrollContentsBy(3, 5)
+
+  def test_data_changed(self) -> None:
+    """What 'dataChanged' answers."""
+    one, other = self.one, self.other
+    #  void QHeaderView::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    one.dataChanged(
+        QModelIndex(), QModelIndex(), QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.dataChanged(
+        QModelIndex(), QModelIndex(), QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+    one.dataChanged(QModelIndex(), QModelIndex())
 
   def test_rows_inserted(self) -> None:
     """What 'rowsInserted' answers."""

@@ -50,15 +50,6 @@ class TestQFontComboBox(CharonTest):
     self.assertAnswer(
         other.fontFilters(), QFontComboBox.FontFilters.AllFonts)
 
-  def test_current_font(self) -> None:
-    """What 'currentFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QFontComboBox::currentFont() const
-    given = one.currentFont()
-    self.assertIs(type(given), QFont)
-    given = other.currentFont()
-    self.assertIs(type(given), QFont)
-
   def test_sample_text_for_font(self) -> None:
     """What 'sampleTextForFont' answers."""
     one, other = self.one, self.other
@@ -99,7 +90,10 @@ class TestQFontComboBox(CharonTest):
     one, other = self.one, self.other
     #  void QFontComboBox::setCurrentFont(const QFont &f)
     one.setCurrentFont(QFont('Hello World', 12))
+    self.assertAnswer(
+        one.currentFont(), QFont('Hello World', 12, 400, False))
     other.setCurrentFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.currentFont(), QFont('abcdefgh', 9, 75, False))
 
   def test_made(self) -> None:
     """What a new QFontComboBox answers."""
@@ -121,6 +115,19 @@ class TestQFontComboBox(CharonTest):
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
     self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
     made = QFontComboBox()
+
+  def test_current_font_changed(self) -> None:
+    """What 'currentFontChanged' answers."""
+    one, other = self.one, self.other
+    #  void QFontComboBox::currentFontChanged(const QFont &f)
+    self.assertEmits(
+        one.currentFontChanged,
+        (QFont('Hello World', 12),),
+        (QFont('Hello World', 12, 400, False),))
+    self.assertEmits(
+        other.currentFontChanged,
+        (QFont('abcdefgh', 9, 75),),
+        (QFont('abcdefgh', 9, 75, False),))
 
   def test_event(self) -> None:
     """What 'event' answers."""

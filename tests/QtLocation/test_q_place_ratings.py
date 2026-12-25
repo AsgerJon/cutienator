@@ -84,6 +84,24 @@ class TestQPlaceRatings(CharonTest):
     self.assertAnswer(other.maximum(), 0.25)
     self.assertAnswer(other.isEmpty(), False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QPlaceRatings &lhs, const QPlaceRatings &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QPlaceRatings(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QPlaceRatings &lhs, const QPlaceRatings &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QPlaceRatings(), False)
+
   def test_made(self) -> None:
     """What a new QPlaceRatings answers."""
     one, other = self.one, self.other

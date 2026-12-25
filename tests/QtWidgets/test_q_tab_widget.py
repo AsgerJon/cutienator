@@ -311,12 +311,15 @@ class TestQTabWidget(CharonTest):
     one.setCornerWidget(w, Qt.Corner.TopRightCorner)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 3)
     w2 = QWidget()
     other.setCornerWidget(w2, Qt.Corner.BottomRightCorner)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 3)
     w3 = QWidget()
     one.setCornerWidget(w3)
+    self.assertEqual(len(one.children()), 4)
 
   def test_set_elide_mode(self) -> None:
     """What 'setElideMode' answers."""
@@ -377,6 +380,15 @@ class TestQTabWidget(CharonTest):
     one.setCurrentWidget(widget)
     widget2 = QWidget()
     other.setCurrentWidget(widget2)
+
+  def test_set_tab_bar(self) -> None:
+    """What 'setTabBar' answers."""
+    one, other = self.one, self.other
+    #  void QTabWidget::setTabBar(QTabBar *a0)
+    a0 = QTabBar()
+    one.setTabBar(a0)
+    a02 = QTabBar()
+    other.setTabBar(a02)
 
   def test_made(self) -> None:
     """What a new QTabWidget answers."""

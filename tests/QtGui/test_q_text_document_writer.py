@@ -8,9 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBuffer, QByteArray, QList
+from cutienator.QtCore import QBuffer, QByteArray, QFile, QList
 from cutienator.QtGui import QGuiApplication, QTextDocument
-from cutienator.QtGui import QTextDocumentWriter
+from cutienator.QtGui import QTextDocumentFragment, QTextDocumentWriter
 
 from tests.charon_test import CharonTest
 
@@ -22,7 +22,7 @@ class TestQTextDocumentWriter(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTextDocumentWriter()
+    self.one = QTextDocumentWriter('Hello World', QByteArray(b'Hello World'))
     self.other = QTextDocumentWriter()
 
   def test_supported_document_formats(self) -> None:
@@ -41,21 +41,21 @@ class TestQTextDocumentWriter(CharonTest):
     """What 'format' answers."""
     one, other = self.one, self.other
     #  QByteArray QTextDocumentWriter::format() const
-    self.assertAnswer(one.format(), QByteArray(b''))
+    self.assertAnswer(one.format(), QByteArray(b'Hello World'))
     self.assertAnswer(other.format(), QByteArray(b''))
 
   def test_device(self) -> None:
     """What 'device' answers."""
     one, other = self.one, self.other
     #  QIODevice *QTextDocumentWriter::device() const
-    self.assertIsNone(one.device())
+    self.assertIs(type(one.device()), QFile)
     self.assertIsNone(other.device())
 
   def test_file_name(self) -> None:
     """What 'fileName' answers."""
     one, other = self.one, self.other
     #  QString QTextDocumentWriter::fileName() const
-    self.assertAnswer(one.fileName(), '')
+    self.assertAnswer(one.fileName(), 'Hello World')
     self.assertAnswer(other.fileName(), '')
 
   def test_set_format(self) -> None:
@@ -63,7 +63,6 @@ class TestQTextDocumentWriter(CharonTest):
     one, other = self.one, self.other
     #  void QTextDocumentWriter::setFormat(const QByteArray &format)
     one.setFormat(QByteArray(b'Hello World'))
-    self.assertAnswer(one.format(), QByteArray(b'Hello World'))
     other.setFormat(QByteArray(b'abcdefgh'))
     self.assertAnswer(other.format(), QByteArray(b'abcdefgh'))
 
@@ -73,6 +72,7 @@ class TestQTextDocumentWriter(CharonTest):
     #  void QTextDocumentWriter::setDevice(QIODevice *device)
     device = QBuffer()
     one.setDevice(device)
+    self.assertAnswer(one.fileName(), '')
     device2 = QBuffer()
     other.setDevice(device2)
 
@@ -81,7 +81,6 @@ class TestQTextDocumentWriter(CharonTest):
     one, other = self.one, self.other
     #  void QTextDocumentWriter::setFileName(const QString &fileName)
     one.setFileName('Hello World')
-    self.assertAnswer(one.fileName(), 'Hello World')
     other.setFileName('abcdefgh')
     self.assertAnswer(other.fileName(), 'abcdefgh')
 
@@ -89,24 +88,25 @@ class TestQTextDocumentWriter(CharonTest):
     """What a new QTextDocumentWriter answers."""
     #  QTextDocumentWriter::QTextDocumentWriter()
     made = QTextDocumentWriter()
+    self.assertAnswer(made.format(), QByteArray(b''))
+    self.assertAnswer(made.fileName(), '')
     #  QTextDocumentWriter::QTextDocumentWriter(QIODevice *device, const
     #      QByteArray &format)
     device3 = QBuffer()
     made = QTextDocumentWriter(device3, QByteArray(b'Hello World'))
-    self.assertAnswer(made.format(), QByteArray(b'Hello World'))
+    self.assertAnswer(made.fileName(), '')
     device4 = QBuffer()
     made = QTextDocumentWriter(device4, QByteArray(b'abcdefgh'))
     self.assertAnswer(made.format(), QByteArray(b'abcdefgh'))
+    self.assertAnswer(made.fileName(), '')
     #  QTextDocumentWriter::QTextDocumentWriter(const QString &fileName,
     #      const QByteArray &format)
     made = QTextDocumentWriter('Hello World', QByteArray(b'Hello World'))
-    self.assertAnswer(made.format(), QByteArray(b'Hello World'))
-    self.assertAnswer(made.fileName(), 'Hello World')
     made = QTextDocumentWriter('abcdefgh', QByteArray(b'abcdefgh'))
     self.assertAnswer(made.format(), QByteArray(b'abcdefgh'))
     self.assertAnswer(made.fileName(), 'abcdefgh')
     made = QTextDocumentWriter('Hello World')
-    self.assertAnswer(made.fileName(), 'Hello World')
+    self.assertAnswer(made.format(), QByteArray(b''))
 
   def test_write(self) -> None:
     """What 'write' answers."""
@@ -120,3 +120,10 @@ class TestQTextDocumentWriter(CharonTest):
     self.assertAnswer(one.write(document3), False)
     document4 = QTextDocument()
     self.assertAnswer(other.write(document4), False)
+    #  bool QTextDocumentWriter::write(const QTextDocumentFragment &fragment)
+    self.assertAnswer(
+        one.write(QTextDocumentFragment(QTextDocument())), False)
+    self.assertAnswer(other.write(QTextDocumentFragment()), False)
+    self.assertAnswer(
+        one.write(QTextDocumentFragment(QTextDocument())), False)
+    self.assertAnswer(other.write(QTextDocumentFragment()), False)

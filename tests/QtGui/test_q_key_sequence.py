@@ -24,6 +24,37 @@ class TestQKeySequence(CharonTest):
     self.other = QKeySequence('Alt+F4')
     self.empty = QKeySequence()
 
+  def test_list_to_string(self) -> None:
+    """What 'listToString' answers."""
+    #  QString QKeySequence::listToString(const QList<QKeySequence> &list,
+    #      SequenceFormat format)
+    self.assertAnswer(
+        QKeySequence.listToString(
+            QList[QKeySequence](
+                [
+                    QKeySequence('Ctrl+A'),
+                    QKeySequence('Alt+F4'),
+                    QKeySequence('Ctrl+A')]),
+            QKeySequence.SequenceFormat.PortableText),
+        'Ctrl+A; Alt+F4; Ctrl+A')
+    self.assertAnswer(
+        QKeySequence.listToString(
+            QList[QKeySequence](
+                [
+                    QKeySequence('Alt+F4'),
+                    QKeySequence('Ctrl+A'),
+                    QKeySequence('Alt+F4')]),
+            QKeySequence.SequenceFormat.PortableText),
+        'Alt+F4; Ctrl+A; Alt+F4')
+    self.assertAnswer(
+        QKeySequence.listToString(
+            QList[QKeySequence](
+                [
+                    QKeySequence('Ctrl+A'),
+                    QKeySequence('Alt+F4'),
+                    QKeySequence('Ctrl+A')])),
+        'Ctrl+A; Alt+F4; Ctrl+A')
+
   def test_mnemonic(self) -> None:
     """What 'mnemonic' answers."""
     #  QKeySequence QKeySequence::mnemonic(const QString &text)

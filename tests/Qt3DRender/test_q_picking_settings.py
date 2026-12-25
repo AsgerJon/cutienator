@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QPickingSettings
 from cutienator.QtGui import QGuiApplication
 
@@ -129,6 +130,16 @@ class TestQPickingSettings(CharonTest):
     self.assertAnswer(one.worldSpaceTolerance(), 1.5)
     other.setWorldSpaceTolerance(0.25)
     self.assertAnswer(other.worldSpaceTolerance(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QPickingSettings answers."""
+    #  Qt3DRender::QPickingSettings::QPickingSettings(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QPickingSettings(parent)
+    parent2 = QNode()
+    made = QPickingSettings(parent2)
+    made = QPickingSettings()
 
   def test_world_space_tolerance_changed(self) -> None:
     """What 'worldSpaceToleranceChanged' answers."""

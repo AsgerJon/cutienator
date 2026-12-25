@@ -7,6 +7,7 @@ TestQCylinderMesh asks each function of QCylinderMesh what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QCylinderMesh
 from cutienator.QtGui import QGuiApplication
 
@@ -105,6 +106,15 @@ class TestQCylinderMesh(CharonTest):
     self.assertAnswer(one.length(), 1.5)
     other.setLength(0.25)
     self.assertAnswer(other.length(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QCylinderMesh answers."""
+    #  Qt3DExtras::QCylinderMesh::QCylinderMesh(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QCylinderMesh(parent)
+    parent2 = QNode()
+    made = QCylinderMesh(parent2)
+    made = QCylinderMesh()
 
   def test_radius_changed(self) -> None:
     """What 'radiusChanged' answers."""

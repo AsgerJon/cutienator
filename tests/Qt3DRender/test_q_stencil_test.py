@@ -7,6 +7,7 @@ TestQStencilTest asks each function of QStencilTest what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QStencilTest, QStencilTestArguments
 from cutienator.QtGui import QGuiApplication
 
@@ -54,3 +55,12 @@ class TestQStencilTest(CharonTest):
     #  QStencilTestArguments *Qt3DRender::QStencilTest::back() const
     self.assertIs(type(one.back()), QStencilTestArguments)
     self.assertIs(type(other.back()), QStencilTestArguments)
+
+  def test_made(self) -> None:
+    """What a new QStencilTest answers."""
+    #  Qt3DRender::QStencilTest::QStencilTest(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QStencilTest(parent)
+    parent2 = QNode()
+    made = QStencilTest(parent2)
+    made = QStencilTest()

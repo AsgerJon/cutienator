@@ -19,10 +19,10 @@ class TestQDebug(CharonTest):
   def test_made(self) -> None:
     """What a new QDebug answers."""
     #  QDebug::QDebug(QIODevice *device)
-    device5 = QBuffer()
-    QDebug(device5)
-    device6 = QBuffer()
-    QDebug(device6)
+    device = QBuffer()
+    QDebug(device)
+    device2 = QBuffer()
+    QDebug(device2)
     #  QDebug::QDebug(QByteArray *bytes)
     bytes = QByteArray(b'Hello World')
     QDebug(bytes)

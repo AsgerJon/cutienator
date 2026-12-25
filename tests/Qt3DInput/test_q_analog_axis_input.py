@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DInput import QAnalogAxisInput
 from cutienator.QtGui import QGuiApplication
 
@@ -58,6 +59,15 @@ class TestQAnalogAxisInput(CharonTest):
     self.assertAnswer(one.axis(), 2)
     other.setAxis(3)
     self.assertAnswer(other.axis(), 3)
+
+  def test_made(self) -> None:
+    """What a new QAnalogAxisInput answers."""
+    #  Qt3DInput::QAnalogAxisInput::QAnalogAxisInput(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAnalogAxisInput(parent)
+    parent2 = QNode()
+    made = QAnalogAxisInput(parent2)
+    made = QAnalogAxisInput()
 
   def test_axis_changed(self) -> None:
     """What 'axisChanged' answers."""

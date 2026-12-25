@@ -7,6 +7,7 @@ TestQCullFace asks each function of QCullFace what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QCullFace
 from cutienator.QtGui import QGuiApplication
 
@@ -54,6 +55,15 @@ class TestQCullFace(CharonTest):
     self.assertAnswer(one.mode(), QCullFace.CullingMode.Front)
     other.setMode(QCullFace.CullingMode.FrontAndBack)
     self.assertAnswer(other.mode(), QCullFace.CullingMode.FrontAndBack)
+
+  def test_made(self) -> None:
+    """What a new QCullFace answers."""
+    #  Qt3DRender::QCullFace::QCullFace(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QCullFace(parent)
+    parent2 = QNode()
+    made = QCullFace(parent2)
+    made = QCullFace()
 
   def test_mode_changed(self) -> None:
     """What 'modeChanged' answers."""

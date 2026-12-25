@@ -94,6 +94,30 @@ class TestQPlaceContentReply(CharonTest):
     other.setTotalCount(3)
     self.assertAnswer(other.totalCount(), 3)
 
+  def test_set_request(self) -> None:
+    """What 'setRequest' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceContentReply::setRequest(const QPlaceContentRequest
+    #      &request)
+    one.setRequest(QPlaceContentRequest())
+    other.setRequest(QPlaceContentRequest())
+
+  def test_set_previous_page_request(self) -> None:
+    """What 'setPreviousPageRequest' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceContentReply::setPreviousPageRequest(const
+    #      QPlaceContentRequest &previous)
+    one.setPreviousPageRequest(QPlaceContentRequest())
+    other.setPreviousPageRequest(QPlaceContentRequest())
+
+  def test_set_next_page_request(self) -> None:
+    """What 'setNextPageRequest' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceContentReply::setNextPageRequest(const QPlaceContentRequest
+    #      &next)
+    one.setNextPageRequest(QPlaceContentRequest())
+    other.setNextPageRequest(QPlaceContentRequest())
+
   def test_made(self) -> None:
     """What a new QPlaceContentReply answers."""
     #  QPlaceContentReply::QPlaceContentReply(QObject *parent)

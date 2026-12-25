@@ -7,8 +7,8 @@ TestQGeoPolygon asks each function of QGeoPolygon what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QVariant
-from cutienator.QtPositioning import QGeoCoordinate, QGeoPolygon
+from cutienator.QtCore import QList, QVariant
+from cutienator.QtPositioning import QGeoCoordinate, QGeoPolygon, QGeoShape
 
 from tests.charon_test import CharonTest
 
@@ -20,6 +20,13 @@ class TestQGeoPolygon(CharonTest):
     """The objects the calls are made on."""
     self.one = QGeoPolygon()
     self.other = QGeoPolygon()
+
+  def test_perimeter(self) -> None:
+    """What 'perimeter' answers."""
+    one, other = self.one, self.other
+    #  const QList<QGeoCoordinate> &QGeoPolygon::perimeter() const
+    self.assertAnswer(one.perimeter(), QList[QGeoCoordinate]([]))
+    self.assertAnswer(other.perimeter(), QList[QGeoCoordinate]([]))
 
   def test_holes_count(self) -> None:
     """What 'holesCount' answers."""
@@ -59,10 +66,20 @@ class TestQGeoPolygon(CharonTest):
     """What 'coordinateAt' answers."""
     one, other = self.one, self.other
     #  QGeoCoordinate QGeoPolygon::coordinateAt(qsizetype index) const
-    given = one.coordinateAt(2)
-    self.assertIs(type(given), QGeoCoordinate)
-    given = other.coordinateAt(3)
-    self.assertIs(type(given), QGeoCoordinate)
+    self.assertAnswer(one.coordinateAt(2), QGeoCoordinate())
+    self.assertAnswer(other.coordinateAt(3), QGeoCoordinate())
+
+  def test_contains_coordinate(self) -> None:
+    """What 'containsCoordinate' answers."""
+    one, other = self.one, self.other
+    #  bool QGeoPolygon::containsCoordinate(const QGeoCoordinate &coordinate)
+    #      const
+    self.assertAnswer(
+        one.containsCoordinate(QGeoCoordinate(1.5, 0.25, 3.0)), False)
+    self.assertAnswer(other.containsCoordinate(QGeoCoordinate()), False)
+    self.assertAnswer(
+        one.containsCoordinate(QGeoCoordinate(1.5, 0.25, 3.0)), False)
+    self.assertAnswer(other.containsCoordinate(QGeoCoordinate()), False)
 
   def test_to_string(self) -> None:
     """What 'toString' answers."""
@@ -71,14 +88,47 @@ class TestQGeoPolygon(CharonTest):
     self.assertAnswer(one.toString(), 'QGeoPolygon([  ])')
     self.assertAnswer(other.toString(), 'QGeoPolygon([  ])')
 
+  def test_set_perimeter(self) -> None:
+    """What 'setPerimeter' answers."""
+    one, other = self.one, self.other
+    #  void QGeoPolygon::setPerimeter(const QList<QGeoCoordinate> &path)
+    one.setPerimeter(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0)]))
+    other.setPerimeter(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate()]))
+
   def test_made(self) -> None:
     """What a new QGeoPolygon answers."""
     one, other = self.one, self.other
     #  QGeoPolygon::QGeoPolygon()
     made = QGeoPolygon()
+    #  QGeoPolygon::QGeoPolygon(const QList<QGeoCoordinate> &path)
+    made = QGeoPolygon(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0)]))
+    made = QGeoPolygon(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate()]))
     #  QGeoPolygon::QGeoPolygon(const QGeoPolygon &other)
     made = QGeoPolygon(other)
     made = QGeoPolygon(one)
+    #  QGeoPolygon::QGeoPolygon(const QGeoShape &other)
+    made = QGeoPolygon(QGeoShape())
+    made = QGeoPolygon(QGeoShape())
 
   def test_add_hole(self) -> None:
     """What 'addHole' answers."""
@@ -88,6 +138,19 @@ class TestQGeoPolygon(CharonTest):
     self.assertAnswer(one.holesCount(), 1)
     other.addHole(QVariant('12'))
     self.assertAnswer(other.holesCount(), 1)
+    #  void QGeoPolygon::addHole(const QList<QGeoCoordinate> &holePath)
+    one.addHole(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0)]))
+    other.addHole(
+        QList[QGeoCoordinate](
+            [
+                QGeoCoordinate(),
+                QGeoCoordinate(1.5, 0.25, 3.0),
+                QGeoCoordinate()]))
 
   def test_remove_hole(self) -> None:
     """What 'removeHole' answers."""
@@ -104,9 +167,44 @@ class TestQGeoPolygon(CharonTest):
     one.translate(1.5, 0.25)
     other.translate(0.25, 3.0)
 
+  def test_add_coordinate(self) -> None:
+    """What 'addCoordinate' answers."""
+    one, other = self.one, self.other
+    #  void QGeoPolygon::addCoordinate(const QGeoCoordinate &coordinate)
+    one.addCoordinate(QGeoCoordinate(1.5, 0.25, 3.0))
+    self.assertAnswer(
+        one.perimeter(),
+        QList[QGeoCoordinate]([QGeoCoordinate(1.5, 0.25, 3.0)]))
+    self.assertAnswer(one.size(), 1)
+    self.assertAnswer(
+        one.toString(),
+        'QGeoPolygon([ 1° 30\' 0.0" N, 0° 15\' 0.0" E, 3m ])')
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.center(), QGeoCoordinate(1.5, 0.25))
+    other.addCoordinate(QGeoCoordinate())
+
+  def test_insert_coordinate(self) -> None:
+    """What 'insertCoordinate' answers."""
+    one, other = self.one, self.other
+    #  void QGeoPolygon::insertCoordinate(qsizetype index, const
+    #      QGeoCoordinate &coordinate)
+    one.insertCoordinate(2, QGeoCoordinate(1.5, 0.25, 3.0))
+    other.insertCoordinate(3, QGeoCoordinate())
+
+  def test_replace_coordinate(self) -> None:
+    """What 'replaceCoordinate' answers."""
+    one, other = self.one, self.other
+    #  void QGeoPolygon::replaceCoordinate(qsizetype index, const
+    #      QGeoCoordinate &coordinate)
+    one.replaceCoordinate(2, QGeoCoordinate(1.5, 0.25, 3.0))
+    other.replaceCoordinate(3, QGeoCoordinate())
+
   def test_remove_coordinate(self) -> None:
     """What 'removeCoordinate' answers."""
     one, other = self.one, self.other
+    #  void QGeoPolygon::removeCoordinate(const QGeoCoordinate &coordinate)
+    one.removeCoordinate(QGeoCoordinate(1.5, 0.25, 3.0))
+    other.removeCoordinate(QGeoCoordinate())
     #  void QGeoPolygon::removeCoordinate(qsizetype index)
     one.removeCoordinate(2)
     other.removeCoordinate(3)

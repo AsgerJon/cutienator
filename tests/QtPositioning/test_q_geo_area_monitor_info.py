@@ -20,14 +20,14 @@ class TestQGeoAreaMonitorInfo(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QGeoAreaMonitorInfo()
+    self.one = QGeoAreaMonitorInfo('Hello World')
     self.other = QGeoAreaMonitorInfo()
 
   def test_name(self) -> None:
     """What 'name' answers."""
     one, other = self.one, self.other
     #  QString QGeoAreaMonitorInfo::name() const
-    self.assertAnswer(one.name(), '')
+    self.assertAnswer(one.name(), 'Hello World')
     self.assertAnswer(other.name(), '')
 
   def test_is_valid(self) -> None:
@@ -73,9 +73,15 @@ class TestQGeoAreaMonitorInfo(CharonTest):
     one, other = self.one, self.other
     #  void QGeoAreaMonitorInfo::setName(const QString &name)
     one.setName('Hello World')
-    self.assertAnswer(one.name(), 'Hello World')
     other.setName('abcdefgh')
     self.assertAnswer(other.name(), 'abcdefgh')
+
+  def test_set_area(self) -> None:
+    """What 'setArea' answers."""
+    one, other = self.one, self.other
+    #  void QGeoAreaMonitorInfo::setArea(const QGeoShape &newShape)
+    one.setArea(QGeoShape())
+    other.setArea(QGeoShape())
 
   def test_set_expiration(self) -> None:
     """What 'setExpiration' answers."""
@@ -112,18 +118,59 @@ class TestQGeoAreaMonitorInfo(CharonTest):
     self.assertAnswer(one.isPersistent(), True)
     other.setPersistent(False)
 
+  def test_set_notification_parameters(self) -> None:
+    """What 'setNotificationParameters' answers."""
+    one, other = self.one, self.other
+    #  void QGeoAreaMonitorInfo::setNotificationParameters(const QVariantMap
+    #      &parameters)
+    one.setNotificationParameters(
+        QMap[str, QVariant](
+            {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')}))
+    self.assertAnswer(
+        one.notificationParameters(),
+        QMap[str, QVariant](
+            {'Hello World': QVariant(5), 'abcdefgh': QVariant('12')}))
+    other.setNotificationParameters(
+        QMap[str, QVariant](
+            {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)}))
+    self.assertAnswer(
+        other.notificationParameters(),
+        QMap[str, QVariant](
+            {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)}))
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QGeoAreaMonitorInfo &lhs, const
+    #      QGeoAreaMonitorInfo &rhs)
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGeoAreaMonitorInfo('Hello World'), False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QGeoAreaMonitorInfo &lhs, const
+    #      QGeoAreaMonitorInfo &rhs)
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGeoAreaMonitorInfo('Hello World'), True)
+
   def test_made(self) -> None:
     """What a new QGeoAreaMonitorInfo answers."""
     one, other = self.one, self.other
     #  QGeoAreaMonitorInfo::QGeoAreaMonitorInfo(const QString &name)
     made = QGeoAreaMonitorInfo('Hello World')
-    self.assertAnswer(made.name(), 'Hello World')
     made = QGeoAreaMonitorInfo('abcdefgh')
     self.assertAnswer(made.name(), 'abcdefgh')
     made = QGeoAreaMonitorInfo()
+    self.assertAnswer(made.name(), '')
     #  QGeoAreaMonitorInfo::QGeoAreaMonitorInfo(const QGeoAreaMonitorInfo
     #      &other)
     made = QGeoAreaMonitorInfo(other)
+    self.assertAnswer(made.name(), '')
     made = QGeoAreaMonitorInfo(one)
 
   def test_detach(self) -> None:

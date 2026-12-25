@@ -15,11 +15,51 @@ from tests.charon_test import CharonTest
 class TestQChildEvent(CharonTest):
   """The functions of QChildEvent."""
 
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QChildEvent(QEvent.Type.Timer, QObject())
+    self.other = QChildEvent(QEvent.Type.MaxUser, QObject())
+
+  def test_clone(self) -> None:
+    """What 'clone' answers."""
+    one, other = self.one, self.other
+    #  QChildEvent *QChildEvent::clone() const
+    self.assertIsNotNone(one.clone())
+    self.assertIsNotNone(other.clone())
+
+  def test_child(self) -> None:
+    """What 'child' answers."""
+    one, other = self.one, self.other
+    #  QObject *QChildEvent::child() const
+    self.assertIs(type(one.child()), QObject)
+    self.assertIs(type(other.child()), QObject)
+
+  def test_added(self) -> None:
+    """What 'added' answers."""
+    one, other = self.one, self.other
+    #  bool QChildEvent::added() const
+    self.assertAnswer(one.added(), False)
+    self.assertAnswer(other.added(), False)
+
+  def test_polished(self) -> None:
+    """What 'polished' answers."""
+    one, other = self.one, self.other
+    #  bool QChildEvent::polished() const
+    self.assertAnswer(one.polished(), False)
+    self.assertAnswer(other.polished(), False)
+
+  def test_removed(self) -> None:
+    """What 'removed' answers."""
+    one, other = self.one, self.other
+    #  bool QChildEvent::removed() const
+    self.assertAnswer(one.removed(), False)
+    self.assertAnswer(other.removed(), False)
 
   def test_made(self) -> None:
     """What a new QChildEvent answers."""
     #  QChildEvent::QChildEvent(Type type, QObject *child)
     child3 = QObject()
-    QChildEvent(QEvent.Type.Timer, child3)
+    made = QChildEvent(QEvent.Type.Timer, child3)
     child4 = QObject()
-    QChildEvent(QEvent.Type.MaxUser, child4)
+    made = QChildEvent(QEvent.Type.MaxUser, child4)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)

@@ -386,8 +386,9 @@ class TestQTextTableCellFormat(CharonTest):
   def test_set_top_border_style(self) -> None:
     """What 'setTopBorderStyle' answers."""
     one, other = self.one, self.other
-    #  void QTextTableCellFormat::setTopBorderStyle(QTextFrameFormat::
-    #      BorderStyle style)
+    #  void
+    #      QTextTableCellFormat::setTopBorderStyle(QTextFrameFormat::BorderSt
+    #      yle style)
     one.setTopBorderStyle(QTextFrameFormat.BorderStyle.BorderStyle_Dotted)
     self.assertAnswer(
         one.topBorderStyle(),
@@ -408,8 +409,8 @@ class TestQTextTableCellFormat(CharonTest):
   def test_set_bottom_border_style(self) -> None:
     """What 'setBottomBorderStyle' answers."""
     one, other = self.one, self.other
-    #  void QTextTableCellFormat::setBottomBorderStyle(QTextFrameFormat::
-    #      BorderStyle style)
+    #  void QTextTableCellFormat::setBottomBorderStyle(QTextFrameFormat::Bord
+    #      erStyle style)
     one.setBottomBorderStyle(QTextFrameFormat.BorderStyle.BorderStyle_Dotted)
     self.assertAnswer(
         one.bottomBorderStyle(),
@@ -431,8 +432,9 @@ class TestQTextTableCellFormat(CharonTest):
   def test_set_left_border_style(self) -> None:
     """What 'setLeftBorderStyle' answers."""
     one, other = self.one, self.other
-    #  void QTextTableCellFormat::setLeftBorderStyle(QTextFrameFormat::
-    #      BorderStyle style)
+    #  void
+    #      QTextTableCellFormat::setLeftBorderStyle(QTextFrameFormat::BorderS
+    #      tyle style)
     one.setLeftBorderStyle(QTextFrameFormat.BorderStyle.BorderStyle_Dotted)
     self.assertAnswer(
         one.leftBorderStyle(),
@@ -453,8 +455,8 @@ class TestQTextTableCellFormat(CharonTest):
   def test_set_right_border_style(self) -> None:
     """What 'setRightBorderStyle' answers."""
     one, other = self.one, self.other
-    #  void QTextTableCellFormat::setRightBorderStyle(QTextFrameFormat::
-    #      BorderStyle style)
+    #  void QTextTableCellFormat::setRightBorderStyle(QTextFrameFormat::Borde
+    #      rStyle style)
     one.setRightBorderStyle(QTextFrameFormat.BorderStyle.BorderStyle_Dotted)
     self.assertAnswer(
         one.rightBorderStyle(),

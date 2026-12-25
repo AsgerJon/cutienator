@@ -9,8 +9,8 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QRectF, QSizeF, Qt
-from cutienator.QtWidgets import QApplication, QGraphicsAnchorLayout
-from cutienator.QtWidgets import QGraphicsWidget
+from cutienator.QtWidgets import QApplication, QGraphicsAnchor
+from cutienator.QtWidgets import QGraphicsAnchorLayout, QGraphicsWidget
 
 from tests.charon_test import CharonTest
 
@@ -128,6 +128,32 @@ class TestQGraphicsAnchorLayout(CharonTest):
     self.assertAnswer(made.contentsRect(), QRectF(9.0, 9.0, -18.0, -18.0))
     made = QGraphicsAnchorLayout()
 
+  def test_add_anchor(self) -> None:
+    """What 'addAnchor' answers."""
+    one, other = self.one, self.other
+    #  QGraphicsAnchor *QGraphicsAnchorLayout::addAnchor(QGraphicsLayoutItem
+    #      *firstItem, Qt::AnchorPoint firstEdge, QGraphicsLayoutItem
+    #      *secondItem, Qt::AnchorPoint secondEdge)
+    firstItem = QGraphicsWidget()
+    secondItem = QGraphicsWidget()
+    self.assertIsNone(
+        one.addAnchor(
+            firstItem,
+            Qt.AnchorPoint.AnchorHorizontalCenter,
+            secondItem,
+            Qt.AnchorPoint.AnchorBottom))
+    firstItem2 = QGraphicsWidget()
+    secondItem2 = QGraphicsWidget()
+    self.assertIs(
+        type(
+            other.addAnchor(
+                firstItem2,
+                Qt.AnchorPoint.AnchorBottom,
+                secondItem2,
+                Qt.AnchorPoint.AnchorTop)),
+        QGraphicsAnchor)
+    self.assertAnswer(other.count(), 2)
+
   def test_anchor(self) -> None:
     """What 'anchor' answers."""
     one, other = self.one, self.other
@@ -150,6 +176,47 @@ class TestQGraphicsAnchorLayout(CharonTest):
             Qt.AnchorPoint.AnchorBottom,
             secondItem2,
             Qt.AnchorPoint.AnchorTop))
+
+  def test_add_corner_anchors(self) -> None:
+    """What 'addCornerAnchors' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsAnchorLayout::addCornerAnchors(QGraphicsLayoutItem
+    #      *firstItem, Qt::Corner firstCorner, QGraphicsLayoutItem
+    #      *secondItem, Qt::Corner secondCorner)
+    firstItem = QGraphicsWidget()
+    secondItem = QGraphicsWidget()
+    one.addCornerAnchors(
+        firstItem,
+        Qt.Corner.TopRightCorner,
+        secondItem,
+        Qt.Corner.BottomRightCorner)
+    self.assertAnswer(one.count(), 2)
+    firstItem2 = QGraphicsWidget()
+    secondItem2 = QGraphicsWidget()
+    other.addCornerAnchors(
+        firstItem2,
+        Qt.Corner.BottomRightCorner,
+        secondItem2,
+        Qt.Corner.BottomLeftCorner)
+    self.assertAnswer(other.count(), 2)
+
+  def test_add_anchors(self) -> None:
+    """What 'addAnchors' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsAnchorLayout::addAnchors(QGraphicsLayoutItem *firstItem,
+    #      QGraphicsLayoutItem *secondItem, Qt::Orientations orientations)
+    firstItem = QGraphicsWidget()
+    secondItem = QGraphicsWidget()
+    one.addAnchors(firstItem, secondItem, Qt.Orientations.Horizontal)
+    self.assertAnswer(one.count(), 2)
+    firstItem2 = QGraphicsWidget()
+    secondItem2 = QGraphicsWidget()
+    other.addAnchors(firstItem2, secondItem2, Qt.Orientations.Vertical)
+    self.assertAnswer(other.count(), 2)
+    firstItem3 = QGraphicsWidget()
+    secondItem3 = QGraphicsWidget()
+    one.addAnchors(firstItem3, secondItem3)
+    self.assertAnswer(one.count(), 4)
 
   def test_remove_at(self) -> None:
     """What 'removeAt' answers."""

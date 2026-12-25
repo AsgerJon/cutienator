@@ -21,7 +21,7 @@ class TestQTextDocumentFragment(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTextDocumentFragment()
+    self.one = QTextDocumentFragment(QTextDocument())
     self.other = QTextDocumentFragment()
 
   def test_from_plain_text(self) -> None:
@@ -196,7 +196,17 @@ class TestQTextDocumentFragment(CharonTest):
     """What 'toHtml' answers."""
     one, other = self.one, self.other
     #  QString QTextDocumentFragment::toHtml() const
-    self.assertAnswer(one.toHtml(), '')
+    self.assertAnswer(
+        one.toHtml(),
+        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
+        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
+        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
+        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
+        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
+        '{ content: "\\2612"; }\n</style></head><body>\n<p style="-qt-parag'
+        'raph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0p'
+        'x; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><br /><'
+        '!--EndFragment--></p></body></html>')
     self.assertAnswer(other.toHtml(), '')
 
   def test_to_markdown(self) -> None:
@@ -218,38 +228,20 @@ class TestQTextDocumentFragment(CharonTest):
     one, other = self.one, self.other
     #  QTextDocumentFragment::QTextDocumentFragment()
     made = QTextDocumentFragment()
+    self.assertAnswer(made.toHtml(), '')
     #  QTextDocumentFragment::QTextDocumentFragment(const QTextDocument
     #      *document)
     document3 = QTextDocument()
     made = QTextDocumentFragment(document3)
-    self.assertAnswer(
-        made.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body>\n<p style="-qt-parag'
-        'raph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0p'
-        'x; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><br /><'
-        '!--EndFragment--></p></body></html>')
     document4 = QTextDocument()
     made = QTextDocumentFragment(document4)
-    self.assertAnswer(
-        made.toHtml(),
-        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.or'
-        'g/TR/REC-html40/strict.dtd">\n<html><head><meta name="qrichtext" c'
-        'ontent="1" /><meta charset="utf-8" /><style type="text/css">\np, l'
-        'i { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }'
-        '\nli.unchecked::marker { content: "\\2610"; }\nli.checked::marker '
-        '{ content: "\\2612"; }\n</style></head><body>\n<p style="-qt-parag'
-        'raph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0p'
-        'x; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><br /><'
-        '!--EndFragment--></p></body></html>')
     #  QTextDocumentFragment::QTextDocumentFragment(const QTextCursor &range)
     made = QTextDocumentFragment(QTextCursor())
+    self.assertAnswer(made.toHtml(), '')
     made = QTextDocumentFragment(QTextCursor())
+    self.assertAnswer(made.toHtml(), '')
     #  QTextDocumentFragment::QTextDocumentFragment(const
     #      QTextDocumentFragment &rhs)
     made = QTextDocumentFragment(other)
+    self.assertAnswer(made.toHtml(), '')
     made = QTextDocumentFragment(one)

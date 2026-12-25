@@ -7,6 +7,7 @@ TestQCameraLens asks each function of QCameraLens what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode, QNodeId
 from cutienator.Qt3DRender import QCameraLens
 from cutienator.QtGui import QGuiApplication, QMatrix4x4, QVector3D
 
@@ -665,6 +666,30 @@ class TestQCameraLens(CharonTest):
     self.assertAnswer(one.exposure(), 1.5)
     other.setExposure(0.25)
     self.assertAnswer(other.exposure(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QCameraLens answers."""
+    #  Qt3DRender::QCameraLens::QCameraLens(QNode *parent)
+    parent = QNode()
+    made = QCameraLens(parent)
+    parent2 = QNode()
+    made = QCameraLens(parent2)
+    made = QCameraLens()
+
+  def test_view_all(self) -> None:
+    """What 'viewAll' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QCameraLens::viewAll(Qt3DCore::QNodeId cameraId)
+    one.viewAll(QNodeId())
+    other.viewAll(QNodeId())
+
+  def test_view_entity(self) -> None:
+    """What 'viewEntity' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QCameraLens::viewEntity(Qt3DCore::QNodeId entityId,
+    #      Qt3DCore::QNodeId cameraId)
+    one.viewEntity(QNodeId(), QNodeId())
+    other.viewEntity(QNodeId(), QNodeId())
 
   def test_near_plane_changed(self) -> None:
     """What 'nearPlaneChanged' answers."""

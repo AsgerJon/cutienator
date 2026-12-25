@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QCoreApplication
 from cutienator.QtQml import QQmlScriptString
 
 from tests.charon_test import CharonTest
@@ -15,6 +16,8 @@ from tests.charon_test import CharonTest
 
 class TestQQmlScriptString(CharonTest):
   """The functions of QQmlScriptString."""
+
+  __needed_application__ = QCoreApplication
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
@@ -64,6 +67,24 @@ class TestQQmlScriptString(CharonTest):
     self.assertAnswer(other.booleanLiteral(), (False, False))
     self.assertAnswer(one.booleanLiteral(), (False, False))
     self.assertAnswer(other.booleanLiteral(), (False, False))
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QQmlScriptString::operator==(const QQmlScriptString &a0) const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QQmlScriptString(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QQmlScriptString::operator!=(const QQmlScriptString &a0) const
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QQmlScriptString(), False)
 
   def test_made(self) -> None:
     """What a new QQmlScriptString answers."""

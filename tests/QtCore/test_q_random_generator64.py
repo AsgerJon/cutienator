@@ -8,7 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QRandomGenerator64
+from cutienator.QtCore import QRandomGenerator, QRandomGenerator64
 
 from tests.charon_test import CharonTest
 
@@ -18,7 +18,7 @@ class TestQRandomGenerator64(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QRandomGenerator64()
+    self.one = QRandomGenerator64(2)
     self.other = QRandomGenerator64()
 
   def test_min(self) -> None:
@@ -51,7 +51,7 @@ class TestQRandomGenerator64(CharonTest):
     """What 'operator()' answers."""
     one, other = self.one, self.other
     #  result_type QRandomGenerator64::operator()()
-    self.assertAnswer(one(), 10292256597293707235)
+    self.assertAnswer(one(), 12851515426225454840)
     self.assertAnswer(other(), 10292256597293707235)
 
   def test_made(self) -> None:
@@ -65,12 +65,15 @@ class TestQRandomGenerator64(CharonTest):
     #      &other)
     made = QRandomGenerator64(other)
     made = QRandomGenerator64(one)
+    #  QRandomGenerator64::QRandomGenerator64(const QRandomGenerator &other)
+    made = QRandomGenerator64(QRandomGenerator(2))
+    made = QRandomGenerator64(QRandomGenerator())
 
   def test_generate(self) -> None:
     """What 'generate' answers."""
     one, other = self.one, self.other
     #  quint64 QRandomGenerator64::generate()
-    self.assertAnswer(one.generate(), 10292256597293707235)
+    self.assertAnswer(one.generate(), 12851515426225454840)
     self.assertAnswer(other.generate(), 10292256597293707235)
 
   def test_discard(self) -> None:

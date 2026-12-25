@@ -9,8 +9,9 @@ from __future__ import annotations
 
 from cutienator.QtCore import QBuffer, QByteArray, QByteArrayView, QList
 from cutienator.QtCore import QPoint, QRect, QSize, QSizeF, QStringList, Qt
-from cutienator.QtGui import QColor, QColorSpace, QGuiApplication, QImage
-from cutienator.QtGui import QPaintDevice, QPixelFormat, QTransform
+from cutienator.QtGui import QColor, QColorSpace, QColorTransform
+from cutienator.QtGui import QGuiApplication, QImage, QPaintDevice
+from cutienator.QtGui import QPixelFormat, QTransform
 
 from tests.charon_test import CharonTest
 
@@ -96,6 +97,29 @@ class TestQImage(CharonTest):
     self.assertAnswer(given.bitsPerPixel(), 32)
     self.assertAnswer(
         given.alphaUsage(), QPixelFormat.AlphaUsage.IgnoresAlpha)
+
+  def test_to_image_format(self) -> None:
+    """What 'toImageFormat' answers."""
+    #  QImage::Format QImage::toImageFormat(QPixelFormat format)
+    self.assertAnswer(
+        QImage.toImageFormat(
+            QPixelFormat(
+                QPixelFormat.ColorModel.BGR,
+                2,
+                3,
+                5,
+                7,
+                2,
+                3,
+                QPixelFormat.AlphaUsage.IgnoresAlpha,
+                QPixelFormat.AlphaPosition.AtEnd,
+                QPixelFormat.AlphaPremultiplied.Premultiplied,
+                QPixelFormat.TypeInterpretation.UnsignedShort,
+                QPixelFormat.ByteOrder.BigEndian,
+                5)),
+        QImage.Format.Format_Invalid)
+    self.assertAnswer(
+        QImage.toImageFormat(QPixelFormat()), QImage.Format.Format_Invalid)
 
   def test_is_null(self) -> None:
     """What 'isNull' answers."""
@@ -548,6 +572,22 @@ class TestQImage(CharonTest):
             QColorSpace(QColorSpace.NamedColorSpace.SRgb),
             QImage.Format.Format_Mono),
         QImage())
+
+  def test_color_transformed(self) -> None:
+    """What 'colorTransformed' answers."""
+    one, other = self.one, self.other
+    #  QImage QImage::colorTransformed(const QColorTransform &transform)
+    #      const
+    self.assertAnswer(
+        one.colorTransformed(QColorTransform()),
+        QImage.fromData(
+            QByteArray(
+                b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
+                b'9 8 7 ')))
+    self.assertAnswer(
+        other.colorTransformed(QColorTransform()),
+        QImage.fromData(
+            QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')))
 
   def test_save(self) -> None:
     """What 'save' answers."""
@@ -1219,6 +1259,34 @@ class TestQImage(CharonTest):
             QByteArray(
                 b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
                 b'9 8 7 ')))
+
+  def test_apply_color_transform(self) -> None:
+    """What 'applyColorTransform' answers."""
+    one, other = self.one, self.other
+    #  void QImage::applyColorTransform(const QColorTransform &transform)
+    one.applyColorTransform(QColorTransform())
+    self.assertAnswer(
+        one,
+        QImage.fromData(
+            QByteArray(
+                b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
+                b'9 8 7 ')))
+    other.applyColorTransform(QColorTransform())
+    self.assertAnswer(
+        other,
+        QImage.fromData(
+            QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')))
+    #  void QImage::applyColorTransform(const QColorTransform &transform,
+    #      QImage::Format format, Qt::ImageConversionFlags flags)
+    one.applyColorTransform(
+        QColorTransform(),
+        QImage.Format.Format_Mono,
+        Qt.ImageConversionFlags.ColorMode_Mask)
+    other.applyColorTransform(
+        QColorTransform(),
+        QImage.Format.Format_CMYK8888,
+        Qt.ImageConversionFlags.NoFormatConversion)
+    one.applyColorTransform(QColorTransform(), QImage.Format.Format_Mono)
 
   def test_load(self) -> None:
     """What 'load' answers."""

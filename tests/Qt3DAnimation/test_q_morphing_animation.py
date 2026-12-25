@@ -8,7 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QMorphingAnimation
+from cutienator.Qt3DAnimation import QMorphTarget, QMorphingAnimation
+from cutienator.Qt3DRender import QGeometryRenderer
 from cutienator.QtCore import QEasingCurve, QList, QObject
 from cutienator.QtGui import QGuiApplication
 
@@ -87,10 +88,52 @@ class TestQMorphingAnimation(CharonTest):
     """What 'easing' answers."""
     one, other = self.one, self.other
     #  QEasingCurve Qt3DAnimation::QMorphingAnimation::easing() const
-    given = one.easing()
-    self.assertIs(type(given), QEasingCurve)
-    given = other.easing()
-    self.assertIs(type(given), QEasingCurve)
+    self.assertAnswer(one.easing(), QEasingCurve(QEasingCurve.Type(0)))
+    self.assertAnswer(other.easing(), QEasingCurve(QEasingCurve.Type(0)))
+
+  def test_set_morph_targets(self) -> None:
+    """What 'setMorphTargets' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QMorphingAnimation::setMorphTargets(const
+    #      QVector<Qt3DAnimation::QMorphTarget *> &targets)
+    one.setMorphTargets(
+        QList[QMorphTarget]([QMorphTarget(), QMorphTarget()]))
+    self.assertAnswer(one.position(), -1.0)
+    other.setMorphTargets(
+        QList[QMorphTarget]([QMorphTarget(), QMorphTarget()]))
+    self.assertAnswer(other.position(), -1.0)
+
+  def test_set_target_positions(self) -> None:
+    """What 'setTargetPositions' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QMorphingAnimation::setTargetPositions(const
+    #      QVector<float> &targetPositions)
+    one.setTargetPositions(
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(
+        one.targetPositions(),
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(one.position(), -1.0)
+    self.assertAnswer(one.duration(), -2.5)
+    other.setTargetPositions(
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(
+        other.targetPositions(),
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(other.position(), -1.0)
+    self.assertAnswer(other.duration(), 1.5)
+
+  def test_set_target(self) -> None:
+    """What 'setTarget' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QMorphingAnimation::setTarget(Qt3DRender::QGeometr
+    #      yRenderer *target)
+    target = QGeometryRenderer()
+    one.setTarget(target)
+    self.assertAnswer(one.position(), -1.0)
+    target2 = QGeometryRenderer()
+    other.setTarget(target2)
+    self.assertAnswer(other.position(), -1.0)
 
   def test_set_target_name(self) -> None:
     """What 'setTargetName' answers."""
@@ -108,8 +151,10 @@ class TestQMorphingAnimation(CharonTest):
     #  void Qt3DAnimation::QMorphingAnimation::setEasing(const QEasingCurve
     #      &easing)
     one.setEasing(QEasingCurve(QEasingCurve.Type.InQuad))
+    self.assertAnswer(one.easing(), QEasingCurve(QEasingCurve.Type(1)))
     self.assertAnswer(one.position(), -1.0)
     other.setEasing(QEasingCurve(QEasingCurve.Type.OutBounce))
+    self.assertAnswer(other.easing(), QEasingCurve(QEasingCurve.Type(38)))
     self.assertAnswer(other.position(), -1.0)
 
   def test_made(self) -> None:
@@ -121,13 +166,51 @@ class TestQMorphingAnimation(CharonTest):
     made = QMorphingAnimation(parent2)
     made = QMorphingAnimation()
 
+  def test_add_morph_target(self) -> None:
+    """What 'addMorphTarget' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QMorphingAnimation::addMorphTarget(Qt3DAnimation::
+    #      QMorphTarget *target)
+    target = QMorphTarget()
+    one.addMorphTarget(target)
+    self.assertAnswer(one.position(), -1.0)
+    target2 = QMorphTarget()
+    other.addMorphTarget(target2)
+    self.assertAnswer(other.position(), -1.0)
+
+  def test_remove_morph_target(self) -> None:
+    """What 'removeMorphTarget' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QMorphingAnimation::removeMorphTarget(
+    #      Qt3DAnimation::QMorphTarget *target)
+    target = QMorphTarget()
+    one.removeMorphTarget(target)
+    self.assertAnswer(one.position(), -1.0)
+    target2 = QMorphTarget()
+    other.removeMorphTarget(target2)
+    self.assertAnswer(other.position(), -1.0)
+
   def test_morph_target_list(self) -> None:
     """What 'morphTargetList' answers."""
     one, other = self.one, self.other
     #  QVector<Qt3DAnimation::QMorphTarget *>
     #      Qt3DAnimation::QMorphingAnimation::morphTargetList()
-    one.morphTargetList()
-    other.morphTargetList()
+    self.assertEqual(len(one.morphTargetList()), 0)
+    self.assertEqual(len(other.morphTargetList()), 0)
+
+  def test_target_positions_changed(self) -> None:
+    """What 'targetPositionsChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QMorphingAnimation::targetPositionsChanged(const
+    #      QVector<float> &targetPositions)
+    self.assertEmits(
+        one.targetPositionsChanged,
+        (QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),),
+        (QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),))
+    self.assertEmits(
+        other.targetPositionsChanged,
+        (QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),),
+        (QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),))
 
   def test_interpolator_changed(self) -> None:
     """What 'interpolatorChanged' answers."""
@@ -137,6 +220,16 @@ class TestQMorphingAnimation(CharonTest):
     self.assertEmits(one.interpolatorChanged, (1.5,), (1.5,))
     self.assertEmits(other.interpolatorChanged, (0.25,), (0.25,))
 
+  def test_target_changed(self) -> None:
+    """What 'targetChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QMorphingAnimation::targetChanged(Qt3DRender::QGeo
+    #      metryRenderer *target)
+    target = QGeometryRenderer()
+    self.assertEmits(one.targetChanged, (target,), (target,))
+    target2 = QGeometryRenderer()
+    self.assertEmits(other.targetChanged, (target2,), (target2,))
+
   def test_target_name_changed(self) -> None:
     """What 'targetNameChanged' answers."""
     one, other = self.one, self.other
@@ -145,3 +238,17 @@ class TestQMorphingAnimation(CharonTest):
     self.assertEmits(
         one.targetNameChanged, ('Hello World',), ('Hello World',))
     self.assertEmits(other.targetNameChanged, ('abcdefgh',), ('abcdefgh',))
+
+  def test_easing_changed(self) -> None:
+    """What 'easingChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QMorphingAnimation::easingChanged(const
+    #      QEasingCurve &easing)
+    self.assertEmits(
+        one.easingChanged,
+        (QEasingCurve(QEasingCurve.Type.InQuad),),
+        (QEasingCurve(QEasingCurve.Type(1)),))
+    self.assertEmits(
+        other.easingChanged,
+        (QEasingCurve(QEasingCurve.Type.OutBounce),),
+        (QEasingCurve(QEasingCurve.Type(38)),))

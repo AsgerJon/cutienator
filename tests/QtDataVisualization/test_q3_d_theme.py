@@ -113,6 +113,13 @@ class TestQ3DTheme(CharonTest):
     self.assertAnswer(one.lightColor(), QColor(255, 255, 255, 255))
     self.assertAnswer(other.lightColor(), QColor(255, 255, 255, 255))
 
+  def test_base_gradients(self) -> None:
+    """What 'baseGradients' answers."""
+    one, other = self.one, self.other
+    #  QList<QLinearGradient> Q3DTheme::baseGradients() const
+    self.assertEqual(len(one.baseGradients()), 1)
+    self.assertEqual(len(other.baseGradients()), 1)
+
   def test_single_highlight_gradient(self) -> None:
     """What 'singleHighlightGradient' answers."""
     one, other = self.one, self.other
@@ -167,15 +174,6 @@ class TestQ3DTheme(CharonTest):
     self.assertAnswer(one.isLabelBorderEnabled(), True)
     self.assertAnswer(other.isLabelBorderEnabled(), True)
 
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont Q3DTheme::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
-
   def test_is_background_enabled(self) -> None:
     """What 'isBackgroundEnabled' answers."""
     one, other = self.one, self.other
@@ -228,10 +226,42 @@ class TestQ3DTheme(CharonTest):
     self.assertAnswer(one.gridLineColor(), QColor(215, 214, 213, 255))
     self.assertAnswer(one.singleHighlightColor(), QColor(39, 190, 238, 255))
     self.assertAnswer(one.multiHighlightColor(), QColor(238, 20, 20, 255))
+    self.assertEqual(len(one.baseGradients()), 5)
     self.assertAnswer(one.ambientLightStrength(), 0.5)
     self.assertAnswer(one.highlightLightStrength(), 5.0)
     self.assertAnswer(one.isLabelBorderEnabled(), False)
     other.setType(Q3DTheme.Theme.ThemeUserDefined)
+
+  def test_set_base_colors(self) -> None:
+    """What 'setBaseColors' answers."""
+    one, other = self.one, self.other
+    #  void Q3DTheme::setBaseColors(const QList<QColor> &colors)
+    one.setBaseColors(
+        QList[QColor](
+            [
+                QColor(12, 34, 56),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127)]))
+    self.assertAnswer(
+        one.baseColors(),
+        QList[QColor](
+            [
+                QColor(12, 34, 56, 255),
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255)]))
+    other.setBaseColors(
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127),
+                QColor(12, 34, 56)]))
+    self.assertAnswer(
+        other.baseColors(),
+        QList[QColor](
+            [
+                QColor(200, 100, 50, 128),
+                QColor(0, 255, 127, 255),
+                QColor(12, 34, 56, 255)]))
 
   def test_set_background_color(self) -> None:
     """What 'setBackgroundColor' answers."""
@@ -307,6 +337,26 @@ class TestQ3DTheme(CharonTest):
     other.setLightColor(QColor(200, 100, 50, 128))
     self.assertAnswer(other.lightColor(), QColor(200, 100, 50, 128))
 
+  def test_set_base_gradients(self) -> None:
+    """What 'setBaseGradients' answers."""
+    one, other = self.one, self.other
+    #  void Q3DTheme::setBaseGradients(const QList<QLinearGradient>
+    #      &gradients)
+    one.setBaseGradients(
+        QList[QLinearGradient](
+            [
+                QLinearGradient(QPointF(1.5, -2.0), QPointF(40.0, 30.5)),
+                QLinearGradient(QPointF(0.0, 0.0), QPointF(9.0, 1.0)),
+                QLinearGradient(QPointF(1.5, -2.0), QPointF(40.0, 30.5))]))
+    self.assertEqual(len(one.baseGradients()), 3)
+    other.setBaseGradients(
+        QList[QLinearGradient](
+            [
+                QLinearGradient(QPointF(0.0, 0.0), QPointF(9.0, 1.0)),
+                QLinearGradient(QPointF(1.5, -2.0), QPointF(40.0, 30.5)),
+                QLinearGradient(QPointF(0.0, 0.0), QPointF(9.0, 1.0))]))
+    self.assertEqual(len(other.baseGradients()), 3)
+
   def test_set_single_highlight_gradient(self) -> None:
     """What 'setSingleHighlightGradient' answers."""
     one, other = self.one, self.other
@@ -365,7 +415,9 @@ class TestQ3DTheme(CharonTest):
     one, other = self.one, self.other
     #  void Q3DTheme::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_background_enabled(self) -> None:
     """What 'setBackgroundEnabled' answers."""
@@ -431,6 +483,7 @@ class TestQ3DTheme(CharonTest):
     self.assertAnswer(made.gridLineColor(), QColor(215, 214, 213, 255))
     self.assertAnswer(made.singleHighlightColor(), QColor(39, 190, 238, 255))
     self.assertAnswer(made.multiHighlightColor(), QColor(238, 20, 20, 255))
+    self.assertEqual(len(made.baseGradients()), 5)
     self.assertAnswer(made.ambientLightStrength(), 0.5)
     self.assertAnswer(made.highlightLightStrength(), 5.0)
     self.assertAnswer(made.isLabelBorderEnabled(), False)
@@ -455,6 +508,7 @@ class TestQ3DTheme(CharonTest):
     self.assertAnswer(made.gridLineColor(), QColor(215, 214, 213, 255))
     self.assertAnswer(made.singleHighlightColor(), QColor(39, 190, 238, 255))
     self.assertAnswer(made.multiHighlightColor(), QColor(238, 20, 20, 255))
+    self.assertEqual(len(made.baseGradients()), 5)
     self.assertAnswer(made.ambientLightStrength(), 0.5)
     self.assertAnswer(made.highlightLightStrength(), 5.0)
     self.assertAnswer(made.isLabelBorderEnabled(), False)
@@ -471,6 +525,39 @@ class TestQ3DTheme(CharonTest):
         other.typeChanged,
         (Q3DTheme.Theme.ThemeUserDefined,),
         (Q3DTheme.Theme.ThemeUserDefined,))
+
+  def test_base_colors_changed(self) -> None:
+    """What 'baseColorsChanged' answers."""
+    one, other = self.one, self.other
+    #  void Q3DTheme::baseColorsChanged(const QList<QColor> &colors)
+    self.assertEmits(
+        one.baseColorsChanged,
+        (
+            QList[QColor](
+                [
+                    QColor(12, 34, 56),
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127)]),),
+        (
+            QList[QColor](
+                [
+                    QColor(12, 34, 56, 255),
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127, 255)]),))
+    self.assertEmits(
+        other.baseColorsChanged,
+        (
+            QList[QColor](
+                [
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127),
+                    QColor(12, 34, 56)]),),
+        (
+            QList[QColor](
+                [
+                    QColor(200, 100, 50, 128),
+                    QColor(0, 255, 127, 255),
+                    QColor(12, 34, 56, 255)]),))
 
   def test_background_color_changed(self) -> None:
     """What 'backgroundColorChanged' answers."""
@@ -603,6 +690,19 @@ class TestQ3DTheme(CharonTest):
     #  void Q3DTheme::labelBorderEnabledChanged(bool enabled)
     self.assertEmits(one.labelBorderEnabledChanged, (True,), (True,))
     self.assertEmits(other.labelBorderEnabledChanged, (False,), (False,))
+
+  def test_font_changed(self) -> None:
+    """What 'fontChanged' answers."""
+    one, other = self.one, self.other
+    #  void Q3DTheme::fontChanged(const QFont &font)
+    self.assertEmits(
+        one.fontChanged,
+        (QFont('Hello World', 12),),
+        (QFont('Hello World', 12, 400, False),))
+    self.assertEmits(
+        other.fontChanged,
+        (QFont('abcdefgh', 9, 75),),
+        (QFont('abcdefgh', 9, 75, False),))
 
   def test_background_enabled_changed(self) -> None:
     """What 'backgroundEnabledChanged' answers."""

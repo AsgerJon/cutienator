@@ -8,12 +8,13 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QEvent, QLineF, QObject, QPointF
-from cutienator.QtCore import QRectF, QVariant, Qt
+from cutienator.QtCore import QByteArray, QEvent, QLineF, QList, QObject
+from cutienator.QtCore import QPointF, QRectF, QVariant, Qt
 from cutienator.QtGui import QBrush, QColor, QFocusEvent, QFont, QImage
 from cutienator.QtGui import QKeyEvent, QPainterPath, QPalette, QPen, QPixmap
 from cutienator.QtGui import QPolygonF, QTransform
-from cutienator.QtWidgets import QApplication, QGraphicsProxyWidget
+from cutienator.QtWidgets import QApplication, QCommonStyle, QGraphicsItem
+from cutienator.QtWidgets import QGraphicsItemGroup, QGraphicsProxyWidget
 from cutienator.QtWidgets import QGraphicsRectItem, QGraphicsScene
 from cutienator.QtWidgets import QGraphicsSceneMouseEvent, QGraphicsTextItem
 from cutienator.QtWidgets import QGraphicsWidget, QWidget
@@ -93,18 +94,225 @@ class TestQGraphicsScene(CharonTest):
     self.assertAnswer(one.itemsBoundingRect(), QRectF(0.0, 0.0, 0.0, 0.0))
     self.assertAnswer(other.itemsBoundingRect(), QRectF(0.0, 0.0, 0.0, 0.0))
 
+  def test_items(self) -> None:
+    """What 'items' answers."""
+    one, other = self.one, self.other
+    #  QList<QGraphicsItem *> QGraphicsScene::items(Qt::SortOrder order)
+    #      const
+    self.assertEqual(len(one.items(Qt.SortOrder.DescendingOrder)), 0)
+    self.assertEqual(len(other.items(Qt.SortOrder.DescendingOrder)), 0)
+    self.assertEqual(len(one.items()), 0)
+    #  QList<QGraphicsItem *> QGraphicsScene::items(const QPointF &pos,
+    #      Qt::ItemSelectionMode mode, Qt::SortOrder order, const QTransform
+    #      &deviceTransform) const
+    self.assertEqual(
+        len(
+            one.items(
+                QPointF(1.5, -2.0),
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(1.0, 0.5, 0.0, -0.25, 2.0, 0.0, 3.0, -1.5, 1.0))),
+        0)
+    self.assertEqual(
+        len(
+            other.items(
+                QPointF(-0.75, 3.25),
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(0.5, 0.0, 0.0, 0.0, 4.0, 0.0, 10.0, 20.0, 1.0))),
+        0)
+    self.assertEqual(len(one.items(QPointF(1.5, -2.0))), 0)
+    self.assertEqual(
+        len(
+            one.items(
+                QPointF(1.5, -2.0),
+                Qt.ItemSelectionMode.IntersectsItemShape)),
+        0)
+    self.assertEqual(
+        len(
+            one.items(
+                QPointF(1.5, -2.0),
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder)),
+        0)
+    #  QList<QGraphicsItem *> QGraphicsScene::items(const QRectF &rect,
+    #      Qt::ItemSelectionMode mode, Qt::SortOrder order, const QTransform
+    #      &deviceTransform) const
+    self.assertEqual(
+        len(
+            one.items(
+                QRectF(1.5, 2.0, 40.0, 30.5),
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(1.0, 0.5, 0.0, -0.25, 2.0, 0.0, 3.0, -1.5, 1.0))),
+        0)
+    self.assertEqual(
+        len(
+            other.items(
+                QRectF(-5.25, 10.0, 25.0, 15.0),
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(0.5, 0.0, 0.0, 0.0, 4.0, 0.0, 10.0, 20.0, 1.0))),
+        0)
+    self.assertEqual(len(one.items(QRectF(1.5, 2.0, 40.0, 30.5))), 0)
+    self.assertEqual(
+        len(
+            one.items(
+                QRectF(1.5, 2.0, 40.0, 30.5),
+                Qt.ItemSelectionMode.IntersectsItemShape)),
+        0)
+    self.assertEqual(
+        len(
+            one.items(
+                QRectF(1.5, 2.0, 40.0, 30.5),
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder)),
+        0)
+    #  QList<QGraphicsItem *> QGraphicsScene::items(const QPolygonF &polygon,
+    #      Qt::ItemSelectionMode mode, Qt::SortOrder order, const QTransform
+    #      &deviceTransform) const
+    self.assertEqual(
+        len(
+            one.items(
+                QPolygonF(
+                    [
+                        QPointF(1.5, 2.0),
+                        QPointF(30.0, 4.5),
+                        QPointF(15.0, 26.0)]),
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(1.0, 0.5, 0.0, -0.25, 2.0, 0.0, 3.0, -1.5, 1.0))),
+        0)
+    self.assertEqual(
+        len(
+            other.items(
+                QPolygonF(
+                    [
+                        QPointF(0.0, 0.0),
+                        QPointF(9.0, 1.0),
+                        QPointF(8.5, 7.0)]),
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(0.5, 0.0, 0.0, 0.0, 4.0, 0.0, 10.0, 20.0, 1.0))),
+        0)
+    self.assertEqual(
+        len(
+            one.items(
+                QPolygonF(
+                    [
+                        QPointF(1.5, 2.0),
+                        QPointF(30.0, 4.5),
+                        QPointF(15.0, 26.0)]))),
+        0)
+    self.assertEqual(
+        len(
+            one.items(
+                QPolygonF(
+                    [
+                        QPointF(1.5, 2.0),
+                        QPointF(30.0, 4.5),
+                        QPointF(15.0, 26.0)]),
+                Qt.ItemSelectionMode.IntersectsItemShape)),
+        0)
+    self.assertEqual(
+        len(
+            one.items(
+                QPolygonF(
+                    [
+                        QPointF(1.5, 2.0),
+                        QPointF(30.0, 4.5),
+                        QPointF(15.0, 26.0)]),
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder)),
+        0)
+    #  QList<QGraphicsItem *> QGraphicsScene::items(const QPainterPath &path,
+    #      Qt::ItemSelectionMode mode, Qt::SortOrder order, const QTransform
+    #      &deviceTransform) const
+    self.assertEqual(
+        len(
+            one.items(
+                QPainterPath(QPointF(1.5, -2.0)),
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(1.0, 0.5, 0.0, -0.25, 2.0, 0.0, 3.0, -1.5, 1.0))),
+        0)
+    self.assertEqual(
+        len(
+            other.items(
+                QPainterPath(QPointF(4.0, 0.5)),
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(0.5, 0.0, 0.0, 0.0, 4.0, 0.0, 10.0, 20.0, 1.0))),
+        0)
+    self.assertEqual(len(one.items(QPainterPath(QPointF(1.5, -2.0)))), 0)
+    self.assertEqual(
+        len(
+            one.items(
+                QPainterPath(QPointF(1.5, -2.0)),
+                Qt.ItemSelectionMode.IntersectsItemShape)),
+        0)
+    self.assertEqual(
+        len(
+            one.items(
+                QPainterPath(QPointF(1.5, -2.0)),
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder)),
+        0)
+    #  QList<QGraphicsItem *> QGraphicsScene::items(qreal x, qreal y, qreal
+    #      w, qreal h, Qt::ItemSelectionMode mode, Qt::SortOrder order, const
+    #      QTransform &deviceTransform) const
+    self.assertEqual(
+        len(
+            one.items(
+                1.5,
+                0.25,
+                3.0,
+                -2.5,
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(1.0, 0.5, 0.0, -0.25, 2.0, 0.0, 3.0, -1.5, 1.0))),
+        0)
+    self.assertEqual(
+        len(
+            other.items(
+                0.25,
+                3.0,
+                -2.5,
+                1.5,
+                Qt.ItemSelectionMode.IntersectsItemBoundingRect,
+                Qt.SortOrder.DescendingOrder,
+                QTransform(0.5, 0.0, 0.0, 0.0, 4.0, 0.0, 10.0, 20.0, 1.0))),
+        0)
+    self.assertEqual(
+        len(
+            one.items(
+                1.5,
+                0.25,
+                3.0,
+                -2.5,
+                Qt.ItemSelectionMode.IntersectsItemShape,
+                Qt.SortOrder.DescendingOrder)),
+        0)
+
   def test_colliding_items(self) -> None:
     """What 'collidingItems' answers."""
     one, other = self.one, self.other
     #  QList<QGraphicsItem *> QGraphicsScene::collidingItems(const
     #      QGraphicsItem *item, Qt::ItemSelectionMode mode) const
     item = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
-    one.collidingItems(item, Qt.ItemSelectionMode.IntersectsItemShape)
+    self.assertEqual(
+        len(
+            one.collidingItems(
+                item, Qt.ItemSelectionMode.IntersectsItemShape)),
+        0)
     item2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
-    other.collidingItems(
-        item2, Qt.ItemSelectionMode.IntersectsItemBoundingRect)
+    self.assertEqual(
+        len(
+            other.collidingItems(
+                item2, Qt.ItemSelectionMode.IntersectsItemBoundingRect)),
+        0)
     item3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
-    one.collidingItems(item3)
+    self.assertEqual(len(one.collidingItems(item3)), 0)
 
   def test_item_at(self) -> None:
     """What 'itemAt' answers."""
@@ -131,6 +339,13 @@ class TestQGraphicsScene(CharonTest):
             0.25,
             3.0,
             QTransform(0.5, 0.0, 0.0, 0.0, 4.0, 0.0, 10.0, 20.0, 1.0)))
+
+  def test_selected_items(self) -> None:
+    """What 'selectedItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QGraphicsItem *> QGraphicsScene::selectedItems() const
+    self.assertEqual(len(one.selectedItems()), 0)
+    self.assertEqual(len(other.selectedItems()), 0)
 
   def test_selection_area(self) -> None:
     """What 'selectionArea' answers."""
@@ -201,14 +416,12 @@ class TestQGraphicsScene(CharonTest):
     self.assertAnswer(
         other.inputMethodQuery(Qt.InputMethodQuery.ImQueryAll), QVariant())
 
-  def test_font(self) -> None:
-    """What 'font' answers."""
+  def test_views(self) -> None:
+    """What 'views' answers."""
     one, other = self.one, self.other
-    #  QFont QGraphicsScene::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
+    #  QList<QGraphicsView *> QGraphicsScene::views() const
+    self.assertEqual(len(one.views()), 0)
+    self.assertEqual(len(other.views()), 0)
 
   def test_palette(self) -> None:
     """What 'palette' answers."""
@@ -385,12 +598,25 @@ class TestQGraphicsScene(CharonTest):
         other.foregroundBrush(),
         QBrush(QColor(200, 100, 50, 255), Qt.BrushStyle(5)))
 
+  def test_set_style(self) -> None:
+    """What 'setStyle' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::setStyle(QStyle *style)
+    style = QCommonStyle()
+    one.setStyle(style)
+    self.assertEqual(len(one.children()), 2)
+    style2 = QCommonStyle()
+    other.setStyle(style2)
+    self.assertEqual(len(other.children()), 2)
+
   def test_set_font(self) -> None:
     """What 'setFont' answers."""
     one, other = self.one, self.other
     #  void QGraphicsScene::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_palette(self) -> None:
     """What 'setPalette' answers."""
@@ -474,6 +700,20 @@ class TestQGraphicsScene(CharonTest):
     self.assertAnswer(made.sceneRect(), QRectF(1.5, 0.25, 3.0, -2.5))
     self.assertAnswer(made.width(), 3.0)
     self.assertAnswer(made.height(), -2.5)
+
+  def test_create_item_group(self) -> None:
+    """What 'createItemGroup' answers."""
+    one, other = self.one, self.other
+    #  QGraphicsItemGroup *QGraphicsScene::createItemGroup(const
+    #      QList<QGraphicsItem *> &items)
+    self.assertIsNotNone(
+        one.createItemGroup(
+            QList[QGraphicsItem](
+                [QGraphicsItemGroup(), QGraphicsItemGroup()])))
+    self.assertIsNotNone(
+        other.createItemGroup(
+            QList[QGraphicsItem](
+                [QGraphicsItemGroup(), QGraphicsItemGroup()])))
 
   def test_add_item(self) -> None:
     """What 'addItem' answers."""
@@ -833,7 +1073,7 @@ class TestQGraphicsScene(CharonTest):
 
   def test_add_widget(self) -> None:
     """What 'addWidget' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  QGraphicsProxyWidget *QGraphicsScene::addWidget(QWidget *widget,
     #      Qt::WindowFlags wFlags)
     widget = QWidget()
@@ -841,6 +1081,17 @@ class TestQGraphicsScene(CharonTest):
         type(one.addWidget(widget, Qt.WindowFlags.Window)),
         QGraphicsProxyWidget)
     self.assertAnswer(one.width(), 648.0)
+    widget2 = QWidget()
+    self.assertIs(
+        type(
+            other.addWidget(
+                widget2, Qt.WindowFlags.WindowFullscreenButtonHint)),
+        QGraphicsProxyWidget)
+    self.assertAnswer(other.sceneRect(), QRectF(0.0, 0.0, 640.0, 480.0))
+    self.assertAnswer(other.width(), 640.0)
+    self.assertAnswer(other.height(), 480.0)
+    self.assertAnswer(
+        other.itemsBoundingRect(), QRectF(0.0, 0.0, 640.0, 480.0))
     widget3 = QWidget()
     self.assertIs(type(one.addWidget(widget3)), QGraphicsProxyWidget)
 
@@ -1047,6 +1298,39 @@ class TestQGraphicsScene(CharonTest):
     self.assertAnswer(other.focusNextPrevChild(False), False)
     self.assertAnswer(one.focusNextPrevChild(True), False)
     self.assertAnswer(other.focusNextPrevChild(False), False)
+
+  def test_changed(self) -> None:
+    """What 'changed' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::changed(const QList<QRectF> &region)
+    self.assertEmits(
+        one.changed,
+        (
+            QList[QRectF](
+                [
+                    QRectF(1.5, 2.0, 40.0, 30.5),
+                    QRectF(-5.25, 10.0, 25.0, 15.0),
+                    QRectF(20.0, 8.5, 12.25, 60.0)]),),
+        (
+            QList[QRectF](
+                [
+                    QRectF(1.5, 2.0, 40.0, 30.5),
+                    QRectF(-5.25, 10.0, 25.0, 15.0),
+                    QRectF(20.0, 8.5, 12.25, 60.0)]),))
+    self.assertEmits(
+        other.changed,
+        (
+            QList[QRectF](
+                [
+                    QRectF(-5.25, 10.0, 25.0, 15.0),
+                    QRectF(20.0, 8.5, 12.25, 60.0),
+                    QRectF(1.5, 2.0, 40.0, 30.5)]),),
+        (
+            QList[QRectF](
+                [
+                    QRectF(-5.25, 10.0, 25.0, 15.0),
+                    QRectF(20.0, 8.5, 12.25, 60.0),
+                    QRectF(1.5, 2.0, 40.0, 30.5)]),))
 
   def test_scene_rect_changed(self) -> None:
     """What 'sceneRectChanged' answers."""

@@ -7,6 +7,7 @@ TestQTexture1D asks each function of QTexture1D what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QTexture1D
 from cutienator.QtGui import QGuiApplication
 
@@ -40,3 +41,12 @@ class TestQTexture1D(CharonTest):
     #  const QMetaObject *Qt3DRender::QTexture1D::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QTexture1D answers."""
+    #  Qt3DRender::QTexture1D::QTexture1D(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QTexture1D(parent)
+    parent2 = QNode()
+    made = QTexture1D(parent2)
+    made = QTexture1D()

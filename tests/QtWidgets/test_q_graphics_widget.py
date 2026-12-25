@@ -8,14 +8,14 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QMarginsF, QPointF, QRectF, QSizeF
-from cutienator.QtCore import QVariant, Qt
+from cutienator.QtCore import QEvent, QList, QMarginsF, QPointF, QRectF
+from cutienator.QtCore import QSizeF, QVariant, Qt
 from cutienator.QtGui import QAction, QCloseEvent, QColor, QFocusEvent, QFont
 from cutienator.QtGui import QHideEvent, QKeySequence, QPainterPath, QPalette
 from cutienator.QtGui import QShowEvent, QTransform
 from cutienator.QtWidgets import QApplication, QCommonStyle, QGraphicsItem
-from cutienator.QtWidgets import QGraphicsRectItem, QGraphicsSceneHoverEvent
-from cutienator.QtWidgets import QGraphicsWidget
+from cutienator.QtWidgets import QGraphicsLinearLayout, QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsSceneHoverEvent, QGraphicsWidget
 
 from tests.charon_test import CharonTest
 
@@ -62,15 +62,6 @@ class TestQGraphicsWidget(CharonTest):
     self.assertAnswer(one.layoutDirection(), Qt.LayoutDirection.LeftToRight)
     self.assertAnswer(
         other.layoutDirection(), Qt.LayoutDirection.LeftToRight)
-
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QGraphicsWidget::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
 
   def test_palette(self) -> None:
     """What 'palette' answers."""
@@ -159,6 +150,13 @@ class TestQGraphicsWidget(CharonTest):
     self.assertIsNone(one.focusWidget())
     self.assertIsNone(other.focusWidget())
 
+  def test_actions(self) -> None:
+    """What 'actions' answers."""
+    one, other = self.one, self.other
+    #  QList<QAction *> QGraphicsWidget::actions() const
+    self.assertEqual(len(one.actions()), 0)
+    self.assertEqual(len(other.actions()), 0)
+
   def test_test_attribute(self) -> None:
     """What 'testAttribute' answers."""
     one, other = self.one, self.other
@@ -222,6 +220,27 @@ class TestQGraphicsWidget(CharonTest):
         other.windowFrameSectionAt(QPointF(-0.75, 3.25)),
         Qt.WindowFrameSection.NoSection)
 
+  def test_set_layout(self) -> None:
+    """What 'setLayout' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsWidget::setLayout(QGraphicsLayout *layout)
+    layout = QGraphicsLinearLayout()
+    one.setLayout(layout)
+    self.assertAnswer(one.minimumSize(), QSizeF(18.0, 18.0))
+    self.assertAnswer(one.minimumWidth(), 18.0)
+    self.assertAnswer(one.minimumHeight(), 18.0)
+    self.assertAnswer(one.preferredSize(), QSizeF(18.0, 18.0))
+    self.assertAnswer(one.preferredWidth(), 18.0)
+    self.assertAnswer(one.preferredHeight(), 18.0)
+    layout2 = QGraphicsLinearLayout()
+    other.setLayout(layout2)
+    self.assertAnswer(other.minimumSize(), QSizeF(18.0, 18.0))
+    self.assertAnswer(other.minimumWidth(), 18.0)
+    self.assertAnswer(other.minimumHeight(), 18.0)
+    self.assertAnswer(other.preferredSize(), QSizeF(18.0, 18.0))
+    self.assertAnswer(other.preferredWidth(), 18.0)
+    self.assertAnswer(other.preferredHeight(), 18.0)
+
   def test_set_layout_direction(self) -> None:
     """What 'setLayoutDirection' answers."""
     one, other = self.one, self.other
@@ -245,7 +264,9 @@ class TestQGraphicsWidget(CharonTest):
     one, other = self.one, self.other
     #  void QGraphicsWidget::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_palette(self) -> None:
     """What 'setPalette' answers."""
@@ -388,7 +409,7 @@ class TestQGraphicsWidget(CharonTest):
 
   def test_set_window_flags(self) -> None:
     """What 'setWindowFlags' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QGraphicsWidget::setWindowFlags(Qt::WindowFlags wFlags)
     one.setWindowFlags(Qt.WindowFlags.Window)
     self.assertAnswer(
@@ -406,6 +427,9 @@ class TestQGraphicsWidget(CharonTest):
         QGraphicsItem.GraphicsItemFlags.ItemUsesExtendedStyleOption |
         QGraphicsItem.GraphicsItemFlags.ItemSendsGeometryChanges |
         QGraphicsItem.GraphicsItemFlags.ItemIsPanel)
+    other.setWindowFlags(Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(
+        other.windowFlags(), Qt.WindowFlags.WindowFullscreenButtonHint)
 
   def test_set_window_title(self) -> None:
     """What 'setWindowTitle' answers."""
@@ -481,6 +505,11 @@ class TestQGraphicsWidget(CharonTest):
         QGraphicsItem.GraphicsItemFlags.ItemUsesExtendedStyleOption |
         QGraphicsItem.GraphicsItemFlags.ItemSendsGeometryChanges |
         QGraphicsItem.GraphicsItemFlags.ItemIsPanel)
+    parent2 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    made = QGraphicsWidget(
+        parent2, Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(
+        made.windowFlags(), Qt.WindowFlags.WindowFullscreenButtonHint)
     made = QGraphicsWidget()
     parent3 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
     made = QGraphicsWidget(parent3)
@@ -610,8 +639,31 @@ class TestQGraphicsWidget(CharonTest):
     #  void QGraphicsWidget::addAction(QAction *action)
     action = QAction('Hello World')
     one.addAction(action)
+    self.assertEqual(len(one.actions()), 1)
     action2 = QAction('abcdefgh')
     other.addAction(action2)
+    self.assertEqual(len(other.actions()), 1)
+
+  def test_add_actions(self) -> None:
+    """What 'addActions' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsWidget::addActions(const QList<QAction *> &actions)
+    one.addActions(QList[QAction]([QAction(), QAction()]))
+    self.assertEqual(len(one.actions()), 2)
+    other.addActions(QList[QAction]([QAction(), QAction()]))
+    self.assertEqual(len(other.actions()), 2)
+
+  def test_insert_actions(self) -> None:
+    """What 'insertActions' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsWidget::insertActions(QAction *before, const
+    #      QList<QAction *> &actions)
+    before = QAction('Hello World')
+    one.insertActions(before, QList[QAction]([QAction(), QAction()]))
+    self.assertEqual(len(one.actions()), 2)
+    before2 = QAction('abcdefgh')
+    other.insertActions(before2, QList[QAction]([QAction(), QAction()]))
+    self.assertEqual(len(other.actions()), 2)
 
   def test_insert_action(self) -> None:
     """What 'insertAction' answers."""
@@ -620,9 +672,11 @@ class TestQGraphicsWidget(CharonTest):
     before = QAction('Hello World')
     action = QAction('Hello World')
     one.insertAction(before, action)
+    self.assertEqual(len(one.actions()), 1)
     before2 = QAction('abcdefgh')
     action2 = QAction('abcdefgh')
     other.insertAction(before2, action2)
+    self.assertEqual(len(other.actions()), 1)
 
   def test_remove_action(self) -> None:
     """What 'removeAction' answers."""

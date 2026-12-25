@@ -19,34 +19,40 @@ class TestQStringEncoder(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QStringEncoder()
+    self.one = QStringEncoder(
+        QStringConverter.Encoding.Utf16,
+        QStringConverterBase.Flags.Stateless)
     self.other = QStringEncoder()
 
   def test_required_space(self) -> None:
     """What 'requiredSpace' answers."""
     one, other = self.one, self.other
     #  qsizetype QStringEncoder::requiredSpace(qsizetype inputLength) const
-    self.assertAnswer(one.requiredSpace(2), 0)
+    self.assertAnswer(one.requiredSpace(2), 6)
     self.assertAnswer(other.requiredSpace(3), 0)
 
   def test_made(self) -> None:
     """What a new QStringEncoder answers."""
     #  QStringEncoder::QStringEncoder()
     made = QStringEncoder()
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
     #  QStringEncoder::QStringEncoder(Encoding encoding, Flags flags)
     made = QStringEncoder(
         QStringConverter.Encoding.Utf16,
         QStringConverterBase.Flags.Stateless)
-    self.assertAnswer(made.isValid(), True)
-    self.assertAnswer(made.name(), 'UTF-16')
     made = QStringEncoder(
         QStringConverter.Encoding.System, QStringConverterBase.Flags.UsesIcu)
-    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.name(), None)
     made = QStringEncoder(QStringConverter.Encoding.Utf16)
-    self.assertAnswer(made.isValid(), True)
-    self.assertAnswer(made.name(), 'UTF-16')
     #  QStringEncoder::QStringEncoder(QAnyStringView name, Flags flags)
     made = QStringEncoder(
         'Hello World', QStringConverterBase.Flags.Stateless)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
     made = QStringEncoder('abcdefgh', QStringConverterBase.Flags.UsesIcu)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
     made = QStringEncoder('Hello World')
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)

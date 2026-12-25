@@ -20,21 +20,24 @@ class TestQSizePolicy(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QSizePolicy()
+    self.one = QSizePolicy(
+        QSizePolicy.Policy.Minimum,
+        QSizePolicy.Policy.Ignored,
+        QSizePolicy.ControlType.DefaultType)
     self.other = QSizePolicy()
 
   def test_horizontal_policy(self) -> None:
     """What 'horizontalPolicy' answers."""
     one, other = self.one, self.other
     #  Policy QSizePolicy::horizontalPolicy() const
-    self.assertAnswer(one.horizontalPolicy(), QSizePolicy.Policy.Fixed)
+    self.assertAnswer(one.horizontalPolicy(), QSizePolicy.Policy.Minimum)
     self.assertAnswer(other.horizontalPolicy(), QSizePolicy.Policy.Fixed)
 
   def test_vertical_policy(self) -> None:
     """What 'verticalPolicy' answers."""
     one, other = self.one, self.other
     #  Policy QSizePolicy::verticalPolicy() const
-    self.assertAnswer(one.verticalPolicy(), QSizePolicy.Policy.Fixed)
+    self.assertAnswer(one.verticalPolicy(), QSizePolicy.Policy.Ignored)
     self.assertAnswer(other.verticalPolicy(), QSizePolicy.Policy.Fixed)
 
   def test_control_type(self) -> None:
@@ -91,19 +94,32 @@ class TestQSizePolicy(CharonTest):
     """What 'transposed' answers."""
     one, other = self.one, self.other
     #  QSizePolicy QSizePolicy::transposed() const
-    given = one.transposed()
-    self.assertIs(type(given), QSizePolicy)
-    given = other.transposed()
-    self.assertIs(type(given), QSizePolicy)
+    self.assertAnswer(
+        one.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(13),
+            QSizePolicy.Policy(1),
+            QSizePolicy.ControlType(1)))
+    self.assertAnswer(
+        other.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(1)))
 
   def test_set_horizontal_policy(self) -> None:
     """What 'setHorizontalPolicy' answers."""
     one, other = self.one, self.other
     #  void QSizePolicy::setHorizontalPolicy(Policy d)
     one.setHorizontalPolicy(QSizePolicy.Policy.Minimum)
-    self.assertAnswer(one.horizontalPolicy(), QSizePolicy.Policy.Minimum)
     other.setHorizontalPolicy(QSizePolicy.Policy.Ignored)
     self.assertAnswer(other.horizontalPolicy(), QSizePolicy.Policy.Ignored)
+    self.assertAnswer(
+        other.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(13),
+            QSizePolicy.ControlType(1)))
 
   def test_set_vertical_policy(self) -> None:
     """What 'setVerticalPolicy' answers."""
@@ -111,8 +127,20 @@ class TestQSizePolicy(CharonTest):
     #  void QSizePolicy::setVerticalPolicy(Policy d)
     one.setVerticalPolicy(QSizePolicy.Policy.Minimum)
     self.assertAnswer(one.verticalPolicy(), QSizePolicy.Policy.Minimum)
+    self.assertAnswer(
+        one.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(1),
+            QSizePolicy.ControlType(1)))
     other.setVerticalPolicy(QSizePolicy.Policy.Ignored)
     self.assertAnswer(other.verticalPolicy(), QSizePolicy.Policy.Ignored)
+    self.assertAnswer(
+        other.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(13),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(1)))
 
   def test_set_control_type(self) -> None:
     """What 'setControlType' answers."""
@@ -122,6 +150,12 @@ class TestQSizePolicy(CharonTest):
     other.setControlType(QSizePolicy.ControlType.ToolButton)
     self.assertAnswer(
         other.controlType(), QSizePolicy.ControlType.ToolButton)
+    self.assertAnswer(
+        other.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(16384)))
 
   def test_set_height_for_width(self) -> None:
     """What 'setHeightForWidth' answers."""
@@ -165,19 +199,53 @@ class TestQSizePolicy(CharonTest):
     self.assertAnswer(one.retainSizeWhenHidden(), True)
     other.setRetainSizeWhenHidden(False)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QSizePolicy::operator==(const QSizePolicy &s) const
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QSizePolicy(
+            QSizePolicy.Policy.Minimum,
+            QSizePolicy.Policy.Ignored,
+            QSizePolicy.ControlType.DefaultType),
+        False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QSizePolicy::operator!=(const QSizePolicy &s) const
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QSizePolicy(
+            QSizePolicy.Policy.Minimum,
+            QSizePolicy.Policy.Ignored,
+            QSizePolicy.ControlType.DefaultType),
+        True)
+
   def test_made(self) -> None:
     """What a new QSizePolicy answers."""
     one, other = self.one, self.other
     #  QSizePolicy::QSizePolicy()
     made = QSizePolicy()
+    self.assertAnswer(made.horizontalPolicy(), QSizePolicy.Policy.Fixed)
+    self.assertAnswer(made.verticalPolicy(), QSizePolicy.Policy.Fixed)
+    self.assertAnswer(
+        made.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(1)))
     #  QSizePolicy::QSizePolicy(Policy horizontal, Policy vertical,
     #      ControlType type)
     made = QSizePolicy(
         QSizePolicy.Policy.Minimum,
         QSizePolicy.Policy.Ignored,
         QSizePolicy.ControlType.DefaultType)
-    self.assertAnswer(made.horizontalPolicy(), QSizePolicy.Policy.Minimum)
-    self.assertAnswer(made.verticalPolicy(), QSizePolicy.Policy.Ignored)
     made = QSizePolicy(
         QSizePolicy.Policy.Ignored,
         QSizePolicy.Policy.MinimumExpanding,
@@ -187,12 +255,24 @@ class TestQSizePolicy(CharonTest):
         made.verticalPolicy(), QSizePolicy.Policy.MinimumExpanding)
     self.assertAnswer(made.controlType(), QSizePolicy.ControlType.ToolButton)
     self.assertAnswer(made.expandingDirections(), Qt.Orientations.Vertical)
+    self.assertAnswer(
+        made.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(3),
+            QSizePolicy.Policy(13),
+            QSizePolicy.ControlType(16384)))
     made = QSizePolicy(
         QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
-    self.assertAnswer(made.horizontalPolicy(), QSizePolicy.Policy.Minimum)
-    self.assertAnswer(made.verticalPolicy(), QSizePolicy.Policy.Ignored)
     #  QSizePolicy::QSizePolicy(const QSizePolicy &other)
     made = QSizePolicy(other)
+    self.assertAnswer(made.horizontalPolicy(), QSizePolicy.Policy.Fixed)
+    self.assertAnswer(made.verticalPolicy(), QSizePolicy.Policy.Fixed)
+    self.assertAnswer(
+        made.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(0),
+            QSizePolicy.Policy(0),
+            QSizePolicy.ControlType(1)))
     made = QSizePolicy(one)
 
   def test_transpose(self) -> None:
@@ -200,4 +280,12 @@ class TestQSizePolicy(CharonTest):
     one, other = self.one, self.other
     #  void QSizePolicy::transpose()
     one.transpose()
+    self.assertAnswer(one.horizontalPolicy(), QSizePolicy.Policy.Ignored)
+    self.assertAnswer(one.verticalPolicy(), QSizePolicy.Policy.Minimum)
+    self.assertAnswer(
+        one.transposed(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(13),
+            QSizePolicy.ControlType(1)))
     other.transpose()

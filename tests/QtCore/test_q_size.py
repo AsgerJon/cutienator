@@ -263,3 +263,25 @@ class TestQSize(CharonTest):
     self.assertAnswer(one, QSize(3, 1))
     other.scale(one, Qt.AspectRatioMode.KeepAspectRatioByExpanding)
     self.assertAnswer(other, QSize(3, 19))
+
+  def test_rheight(self) -> None:
+    """What 'rheight' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  int &QSize::rheight()
+    self.assertAnswer(one.rheight().value, 20)
+    self.assertAnswer(one, QSize(30, 20))
+    self.assertAnswer(other.rheight().value, 45)
+    self.assertAnswer(other, QSize(7, 45))
+    self.assertAnswer(empty.rheight().value, -1)
+    self.assertAnswer(empty, QSize(-1, -1))
+
+  def test_rwidth(self) -> None:
+    """What 'rwidth' answers."""
+    one, other, empty = self.one, self.other, self.empty
+    #  int &QSize::rwidth()
+    self.assertAnswer(one.rwidth().value, 30)
+    self.assertAnswer(one, QSize(30, 20))
+    self.assertAnswer(other.rwidth().value, 7)
+    self.assertAnswer(other, QSize(7, 45))
+    self.assertAnswer(empty.rwidth().value, -1)
+    self.assertAnswer(empty, QSize(-1, -1))

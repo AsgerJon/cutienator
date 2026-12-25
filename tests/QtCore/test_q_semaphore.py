@@ -17,30 +17,31 @@ class TestQSemaphore(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QSemaphore()
+    self.one = QSemaphore(2)
     self.other = QSemaphore()
 
   def test_available(self) -> None:
     """What 'available' answers."""
     one, other = self.one, self.other
     #  int QSemaphore::available() const
-    self.assertAnswer(one.available(), 0)
+    self.assertAnswer(one.available(), 2)
     self.assertAnswer(other.available(), 0)
 
   def test_made(self) -> None:
     """What a new QSemaphore answers."""
     #  QSemaphore::QSemaphore(int n)
     made = QSemaphore(2)
-    self.assertAnswer(made.available(), 2)
     made = QSemaphore(3)
     self.assertAnswer(made.available(), 3)
     made = QSemaphore()
+    self.assertAnswer(made.available(), 0)
 
   def test_try_acquire(self) -> None:
     """What 'tryAcquire' answers."""
     one, other = self.one, self.other
     #  bool QSemaphore::tryAcquire(int n)
-    self.assertAnswer(one.tryAcquire(2), False)
+    self.assertAnswer(one.tryAcquire(2), True)
+    self.assertAnswer(one.available(), 0)
     self.assertAnswer(other.tryAcquire(3), False)
     self.assertAnswer(one.tryAcquire(5), False)
     self.assertAnswer(other.tryAcquire(7), False)
@@ -56,15 +57,16 @@ class TestQSemaphore(CharonTest):
     one, other = self.one, self.other
     #  void QSemaphore::release(int n)
     one.release(2)
-    self.assertAnswer(one.available(), 2)
+    self.assertAnswer(one.available(), 4)
     other.release(3)
     self.assertAnswer(other.available(), 3)
     one.release()
-    self.assertAnswer(one.available(), 3)
+    self.assertAnswer(one.available(), 5)
 
   def test_try_acquire(self) -> None:
     """What 'try_acquire' answers."""
     one, other = self.one, self.other
     #  bool QSemaphore::try_acquire()
-    self.assertAnswer(one.try_acquire(), False)
+    self.assertAnswer(one.try_acquire(), True)
+    self.assertAnswer(one.available(), 1)
     self.assertAnswer(other.try_acquire(), False)

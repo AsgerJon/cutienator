@@ -20,26 +20,6 @@ class TestQEasingCurve(CharonTest):
     self.one = QEasingCurve(QEasingCurve.Type.InQuad)
     self.other = QEasingCurve(QEasingCurve.Type.OutBounce)
 
-  def test_from_cubic_bezier(self) -> None:
-    """What 'fromCubicBezier' answers."""
-    #  QEasingCurve QEasingCurve::fromCubicBezier(QPointF c1, QPointF c2)
-    given = QEasingCurve.fromCubicBezier(
-        QPointF(1.5, -2.0), QPointF(-0.75, 3.25))
-    self.assertIs(type(given), QEasingCurve)
-    self.assertAnswer(
-        given.toCubicSpline(),
-        QList[QPointF](
-            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(1.0, 1.0)]))
-    self.assertAnswer(given.type(), QEasingCurve.Type.BezierSpline)
-    given = QEasingCurve.fromCubicBezier(
-        QPointF(-0.75, 3.25), QPointF(4.0, 0.5))
-    self.assertIs(type(given), QEasingCurve)
-    self.assertAnswer(
-        given.toCubicSpline(),
-        QList[QPointF](
-            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.0, 1.0)]))
-    self.assertAnswer(given.type(), QEasingCurve.Type.BezierSpline)
-
   def test_amplitude(self) -> None:
     """What 'amplitude' answers."""
     one, other = self.one, self.other

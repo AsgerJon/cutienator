@@ -30,6 +30,13 @@ class TestQInputMethodEvent(CharonTest):
     self.assertIsNotNone(one.clone())
     self.assertIsNotNone(other.clone())
 
+  def test_attributes(self) -> None:
+    """What 'attributes' answers."""
+    one, other = self.one, self.other
+    #  const QList<Attribute> &QInputMethodEvent::attributes() const
+    self.assertEqual(len(one.attributes()), 0)
+    self.assertEqual(len(other.attributes()), 0)
+
   def test_preedit_string(self) -> None:
     """What 'preeditString' answers."""
     one, other = self.one, self.other

@@ -54,6 +54,13 @@ class TestQElapsedTimer(CharonTest):
     self.assertAnswer(one.msecsSinceReference(), -9223372036854)
     self.assertAnswer(other.msecsSinceReference(), -9223372036854)
 
+  def test_duration_to(self) -> None:
+    """What 'durationTo' answers."""
+    one, other = self.one, self.other
+    #  Duration QElapsedTimer::durationTo(const QElapsedTimer &other) const
+    self.assertAnswer(one.durationTo(other), 0)
+    self.assertAnswer(other.durationTo(one), 0)
+
   def test_msecs_to(self) -> None:
     """What 'msecsTo' answers."""
     one, other = self.one, self.other
@@ -67,6 +74,60 @@ class TestQElapsedTimer(CharonTest):
     #  qint64 QElapsedTimer::secsTo(const QElapsedTimer &other) const
     self.assertAnswer(one.secsTo(other), 0)
     self.assertAnswer(other.secsTo(one), 0)
+
+  def test_lt(self) -> None:
+    """What 'operator<' answers."""
+    one, other = self.one, self.other
+    #  bool operator<(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
+    self.assertAnswer(one < other, False)
+    self.assertAnswer(other < one, False)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(other < QElapsedTimer(), False)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QElapsedTimer(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QElapsedTimer(), False)
+
+  def test_gt(self) -> None:
+    """What 'operator>' answers."""
+    one, other = self.one, self.other
+    #  bool operator>(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
+    self.assertAnswer(one > other, False)
+    self.assertAnswer(other > one, False)
+    self.assertAnswer(one > one, False)
+    self.assertAnswer(other > QElapsedTimer(), False)
+
+  def test_le(self) -> None:
+    """What 'operator<=' answers."""
+    one, other = self.one, self.other
+    #  bool operator<=(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
+    self.assertAnswer(one <= other, True)
+    self.assertAnswer(other <= one, True)
+    self.assertAnswer(one <= one, True)
+    self.assertAnswer(other <= QElapsedTimer(), True)
+
+  def test_ge(self) -> None:
+    """What 'operator>=' answers."""
+    one, other = self.one, self.other
+    #  bool operator>=(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
+    self.assertAnswer(one >= other, True)
+    self.assertAnswer(other >= one, True)
+    self.assertAnswer(one >= one, True)
+    self.assertAnswer(other >= QElapsedTimer(), True)
 
   def test_made(self) -> None:
     """What a new QElapsedTimer answers."""

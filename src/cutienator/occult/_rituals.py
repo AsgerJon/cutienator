@@ -2400,7 +2400,8 @@ class Rituals:
     if need is None:
       need = AppGuard.findNeed(ritualName)
     if need and cls._runIn(
-        'QtCore', 'ritual_cute_application_there', ()) < need:
+        'QtCore', 'ritual_cute_application_there', ()) < need and not (
+            AppGuard.isFree(partName, ritualName, args)):
       raise AppGuard.createRefusal(ritualName, need)
     ritual = getattr(opened, ritualName)
     if cls.__kept_orders__:

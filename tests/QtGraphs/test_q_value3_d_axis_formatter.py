@@ -9,7 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QList, QLocale, QObject, QStringList
-from cutienator.QtGraphs import QValue3DAxisFormatter
+from cutienator.QtGraphs import QValue3DAxis, QValue3DAxisFormatter
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -129,6 +129,35 @@ class TestQValue3DAxisFormatter(CharonTest):
     one.setAllowZero(True)
     other.setAllowZero(False)
 
+  def test_set_axis(self) -> None:
+    """What 'setAxis' answers."""
+    one, other = self.one, self.other
+    #  void QValue3DAxisFormatter::setAxis(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    one.setAxis(axis)
+    axis2 = QValue3DAxis()
+    other.setAxis(axis2)
+
+  def test_set_grid_poitions(self) -> None:
+    """What 'setGridPoitions' answers."""
+    one, other = self.one, self.other
+    #  void QValue3DAxisFormatter::setGridPoitions(QList<float>
+    #      gridPositions)
+    one.setGridPoitions(
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    other.setGridPoitions(
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+
+  def test_set_sub_grid_positions(self) -> None:
+    """What 'setSubGridPositions' answers."""
+    one, other = self.one, self.other
+    #  void QValue3DAxisFormatter::setSubGridPositions(QList<float>
+    #      subGridPositions)
+    one.setSubGridPositions(
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    other.setSubGridPositions(
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+
   def test_set_label_strings(self) -> None:
     """What 'setLabelStrings' answers."""
     one, other = self.one, self.other
@@ -155,6 +184,14 @@ class TestQValue3DAxisFormatter(CharonTest):
     made = QValue3DAxisFormatter(parent2)
     made = QValue3DAxisFormatter()
 
+  def test_string_for_value(self) -> None:
+    """What 'stringForValue' answers."""
+    one, other = self.one, self.other
+    #  QString QValue3DAxisFormatter::stringForValue(qreal value, const
+    #      QString &format)
+    self.assertAnswer(one.stringForValue(1.5, 'Hello World'), 'Hello World')
+    self.assertAnswer(other.stringForValue(0.25, 'abcdefgh'), 'abcdefgh')
+
   def test_mark_dirty(self) -> None:
     """What 'markDirty' answers."""
     one, other = self.one, self.other
@@ -162,3 +199,13 @@ class TestQValue3DAxisFormatter(CharonTest):
     one.markDirty(True)
     other.markDirty(False)
     one.markDirty()
+
+  def test_setlabel_positions(self) -> None:
+    """What 'setlabelPositions' answers."""
+    one, other = self.one, self.other
+    #  void QValue3DAxisFormatter::setlabelPositions(QList<float>
+    #      labelPositions)
+    one.setlabelPositions(
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    other.setlabelPositions(
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))

@@ -457,6 +457,22 @@ class TestQTextFormat(CharonTest):
     self.assertAnswer(
         other.properties(), QMap[int, QVariant]({3: QVariant('12')}))
     self.assertAnswer(other.propertyCount(), 1)
+    #  void QTextFormat::setProperty(int propertyId, const QList<QTextLength>
+    #      &lengths)
+    one.setProperty(
+        2,
+        QList[QTextLength](
+            [
+                QTextLength(QTextLength.Type.FixedLength, 2.5),
+                QTextLength(QTextLength.Type.PercentageLength, 40.0),
+                QTextLength(QTextLength.Type.FixedLength, 2.5)]))
+    other.setProperty(
+        3,
+        QList[QTextLength](
+            [
+                QTextLength(QTextLength.Type.PercentageLength, 40.0),
+                QTextLength(QTextLength.Type.FixedLength, 2.5),
+                QTextLength(QTextLength.Type.PercentageLength, 40.0)]))
 
   def test_set_object_type(self) -> None:
     """What 'setObjectType' answers."""

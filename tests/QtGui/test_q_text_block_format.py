@@ -121,6 +121,13 @@ class TestQTextBlockFormat(CharonTest):
     self.assertAnswer(
         other.pageBreakPolicy(), QTextFormat.PageBreakFlags.PageBreak_Auto)
 
+  def test_tab_positions(self) -> None:
+    """What 'tabPositions' answers."""
+    one, other = self.one, self.other
+    #  QList<QTextOption::Tab> QTextBlockFormat::tabPositions() const
+    self.assertEqual(len(one.tabPositions()), 0)
+    self.assertEqual(len(other.tabPositions()), 0)
+
   def test_marker(self) -> None:
     """What 'marker' answers."""
     one, other = self.one, self.other

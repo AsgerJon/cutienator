@@ -8,6 +8,7 @@ QFirstPersonCameraController what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QFirstPersonCameraController
 from cutienator.QtGui import QGuiApplication
 
@@ -47,3 +48,13 @@ class TestQFirstPersonCameraController(CharonTest):
     #      *Qt3DExtras::QFirstPersonCameraController::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QFirstPersonCameraController answers."""
+    #  Qt3DExtras::QFirstPersonCameraController::QFirstPersonCameraController
+    #      (Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QFirstPersonCameraController(parent)
+    parent2 = QNode()
+    made = QFirstPersonCameraController(parent2)
+    made = QFirstPersonCameraController()

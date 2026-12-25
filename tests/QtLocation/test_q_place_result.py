@@ -8,7 +8,7 @@ TestQPlaceResult asks each function of QPlaceResult what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtLocation import QPlace, QPlaceResult
+from cutienator.QtLocation import QPlace, QPlaceResult, QPlaceSearchResult
 
 from tests.charon_test import CharonTest
 
@@ -55,6 +55,13 @@ class TestQPlaceResult(CharonTest):
     other.setDistance(0.25)
     self.assertAnswer(other.distance(), 0.25)
 
+  def test_set_place(self) -> None:
+    """What 'setPlace' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceResult::setPlace(const QPlace &place)
+    one.setPlace(QPlace())
+    other.setPlace(QPlace())
+
   def test_set_sponsored(self) -> None:
     """What 'setSponsored' answers."""
     one, other = self.one, self.other
@@ -71,3 +78,6 @@ class TestQPlaceResult(CharonTest):
     #  QPlaceResult::QPlaceResult(const QPlaceResult &other)
     made = QPlaceResult(other)
     made = QPlaceResult(one)
+    #  QPlaceResult::QPlaceResult(const QPlaceSearchResult &other)
+    made = QPlaceResult(QPlaceSearchResult())
+    made = QPlaceResult(QPlaceSearchResult())

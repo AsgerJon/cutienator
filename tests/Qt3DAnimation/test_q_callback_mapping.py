@@ -9,6 +9,7 @@ in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DAnimation import QCallbackMapping
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -66,6 +67,16 @@ class TestQCallbackMapping(CharonTest):
     self.assertAnswer(one.channelName(), 'Hello World')
     other.setChannelName('abcdefgh')
     self.assertAnswer(other.channelName(), 'abcdefgh')
+
+  def test_made(self) -> None:
+    """What a new QCallbackMapping answers."""
+    #  Qt3DAnimation::QCallbackMapping::QCallbackMapping(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QCallbackMapping(parent)
+    parent2 = QNode()
+    made = QCallbackMapping(parent2)
+    made = QCallbackMapping()
 
   def test_channel_name_changed(self) -> None:
     """What 'channelNameChanged' answers."""

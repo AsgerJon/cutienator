@@ -7,7 +7,7 @@ TestQConeGeometry asks each function of QConeGeometry what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QAttribute
+from cutienator.Qt3DCore import QAttribute, QNode
 from cutienator.Qt3DExtras import QConeGeometry
 from cutienator.QtGui import QGuiApplication
 
@@ -185,6 +185,15 @@ class TestQConeGeometry(CharonTest):
     self.assertAnswer(one.length(), 1.5)
     other.setLength(0.25)
     self.assertAnswer(other.length(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QConeGeometry answers."""
+    #  Qt3DExtras::QConeGeometry::QConeGeometry(QNode *parent)
+    parent = QNode()
+    made = QConeGeometry(parent)
+    parent2 = QNode()
+    made = QConeGeometry(parent2)
+    made = QConeGeometry()
 
   def test_update_vertices(self) -> None:
     """What 'updateVertices' answers."""

@@ -7,7 +7,7 @@ TestQGeometry asks each function of QGeometry what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QGeometry
+from cutienator.Qt3DCore import QAttribute, QGeometry, QNode
 from cutienator.QtGui import QGuiApplication, QVector3D
 
 from tests.charon_test import CharonTest
@@ -39,6 +39,13 @@ class TestQGeometry(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_attributes(self) -> None:
+    """What 'attributes' answers."""
+    one, other = self.one, self.other
+    #  QList<QAttribute *> Qt3DCore::QGeometry::attributes() const
+    self.assertEqual(len(one.attributes()), 0)
+    self.assertEqual(len(other.attributes()), 0)
+
   def test_bounding_volume_position_attribute(self) -> None:
     """What 'boundingVolumePositionAttribute' answers."""
     one, other = self.one, self.other
@@ -60,6 +67,69 @@ class TestQGeometry(CharonTest):
     #  QVector3D Qt3DCore::QGeometry::maxExtent() const
     self.assertAnswer(one.maxExtent(), QVector3D(0.0, 0.0, 0.0))
     self.assertAnswer(other.maxExtent(), QVector3D(0.0, 0.0, 0.0))
+
+  def test_set_bounding_volume_position_attribute(self) -> None:
+    """What 'setBoundingVolumePositionAttribute' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Qt3DCore::QGeometry::setBoundingVolumePositionAttribute(QAttribute
+    #      *boundingVolumePositionAttribute)
+    boundingVolumePositionAttribute = QAttribute()
+    one.setBoundingVolumePositionAttribute(boundingVolumePositionAttribute)
+    boundingVolumePositionAttribute2 = QAttribute()
+    other.setBoundingVolumePositionAttribute(
+        boundingVolumePositionAttribute2)
+
+  def test_made(self) -> None:
+    """What a new QGeometry answers."""
+    #  Qt3DCore::QGeometry::QGeometry(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QGeometry(parent)
+    parent2 = QNode()
+    made = QGeometry(parent2)
+    made = QGeometry()
+
+  def test_add_attribute(self) -> None:
+    """What 'addAttribute' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QGeometry::addAttribute(Qt3DCore::QAttribute
+    #      *attribute)
+    attribute = QAttribute()
+    one.addAttribute(attribute)
+    self.assertEqual(len(one.attributes()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    attribute2 = QAttribute()
+    other.addAttribute(attribute2)
+    self.assertEqual(len(other.attributes()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_attribute(self) -> None:
+    """What 'removeAttribute' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QGeometry::removeAttribute(Qt3DCore::QAttribute
+    #      *attribute)
+    attribute = QAttribute()
+    one.removeAttribute(attribute)
+    attribute2 = QAttribute()
+    other.removeAttribute(attribute2)
+
+  def test_bounding_volume_position_attribute_changed(self) -> None:
+    """What 'boundingVolumePositionAttributeChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QGeometry::boundingVolumePositionAttributeChanged(
+    #      QAttribute *boundingVolumePositionAttribute)
+    boundingVolumePositionAttribute = QAttribute()
+    self.assertEmits(
+        one.boundingVolumePositionAttributeChanged,
+        (boundingVolumePositionAttribute,),
+        (boundingVolumePositionAttribute,))
+    boundingVolumePositionAttribute2 = QAttribute()
+    self.assertEmits(
+        other.boundingVolumePositionAttributeChanged,
+        (boundingVolumePositionAttribute2,),
+        (boundingVolumePositionAttribute2,))
 
   def test_min_extent_changed(self) -> None:
     """What 'minExtentChanged' answers."""

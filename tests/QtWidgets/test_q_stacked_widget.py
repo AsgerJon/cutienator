@@ -145,12 +145,14 @@ class TestQStackedWidget(CharonTest):
     self.assertAnswer(one.count(), 1)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     w2 = QWidget()
     self.assertAnswer(other.addWidget(w2), 0)
     self.assertAnswer(other.currentIndex(), 0)
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_insert_widget(self) -> None:
     """What 'insertWidget' answers."""
@@ -162,12 +164,14 @@ class TestQStackedWidget(CharonTest):
     self.assertAnswer(one.count(), 1)
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(one.children()), 2)
     w2 = QWidget()
     self.assertAnswer(other.insertWidget(3, w2), 0)
     self.assertAnswer(other.currentIndex(), 0)
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
+    self.assertEqual(len(other.children()), 2)
 
   def test_remove_widget(self) -> None:
     """What 'removeWidget' answers."""

@@ -196,6 +196,23 @@ class TestQGraphicsLinearLayout(CharonTest):
     self.assertAnswer(made.contentsRect(), QRectF(9.0, 9.0, -18.0, -18.0))
     made = QGraphicsLinearLayout(Qt.Orientation.Horizontal)
 
+  def test_add_item(self) -> None:
+    """What 'addItem' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsLinearLayout::addItem(QGraphicsLayoutItem *item)
+    item = QGraphicsWidget()
+    one.addItem(item)
+    self.assertAnswer(one.count(), 1)
+    self.assertAnswer(one.preferredSize(), QSizeF(50.0, 50.0))
+    self.assertAnswer(one.preferredWidth(), 50.0)
+    self.assertAnswer(one.preferredHeight(), 50.0)
+    item2 = QGraphicsWidget()
+    other.addItem(item2)
+    self.assertAnswer(other.count(), 1)
+    self.assertAnswer(other.preferredSize(), QSizeF(50.0, 50.0))
+    self.assertAnswer(other.preferredWidth(), 50.0)
+    self.assertAnswer(other.preferredHeight(), 50.0)
+
   def test_add_stretch(self) -> None:
     """What 'addStretch' answers."""
     one, other = self.one, self.other
@@ -207,6 +224,24 @@ class TestQGraphicsLinearLayout(CharonTest):
     self.assertAnswer(one.minimumWidth(), 6.0)
     self.assertAnswer(one.preferredSize(), QSizeF(6.0, 0.0))
     self.assertAnswer(one.preferredWidth(), 6.0)
+
+  def test_insert_item(self) -> None:
+    """What 'insertItem' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsLinearLayout::insertItem(int index, QGraphicsLayoutItem
+    #      *item)
+    item = QGraphicsWidget()
+    one.insertItem(2, item)
+    self.assertAnswer(one.count(), 1)
+    self.assertAnswer(one.preferredSize(), QSizeF(50.0, 50.0))
+    self.assertAnswer(one.preferredWidth(), 50.0)
+    self.assertAnswer(one.preferredHeight(), 50.0)
+    item2 = QGraphicsWidget()
+    other.insertItem(3, item2)
+    self.assertAnswer(other.count(), 1)
+    self.assertAnswer(other.preferredSize(), QSizeF(50.0, 50.0))
+    self.assertAnswer(other.preferredWidth(), 50.0)
+    self.assertAnswer(other.preferredHeight(), 50.0)
 
   def test_insert_stretch(self) -> None:
     """What 'insertStretch' answers."""

@@ -8,7 +8,9 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtGui import QGuiApplication, QKeySequence, QShortcutEvent
+from cutienator.QtCore import QObject
+from cutienator.QtGui import QGuiApplication, QKeySequence, QShortcut
+from cutienator.QtGui import QShortcutEvent
 
 from tests.charon_test import CharonTest
 
@@ -20,7 +22,7 @@ class TestQShortcutEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QShortcutEvent(QKeySequence('Ctrl+A'))
+    self.one = QShortcutEvent(QKeySequence('Ctrl+A'), 2, True)
     self.other = QShortcutEvent(QKeySequence('Alt+F4'))
 
   def test_clone(self) -> None:
@@ -41,14 +43,14 @@ class TestQShortcutEvent(CharonTest):
     """What 'shortcutId' answers."""
     one, other = self.one, self.other
     #  int QShortcutEvent::shortcutId() const
-    self.assertAnswer(one.shortcutId(), 0)
+    self.assertAnswer(one.shortcutId(), 2)
     self.assertAnswer(other.shortcutId(), 0)
 
   def test_is_ambiguous(self) -> None:
     """What 'isAmbiguous' answers."""
     one, other = self.one, self.other
     #  bool QShortcutEvent::isAmbiguous() const
-    self.assertAnswer(one.isAmbiguous(), False)
+    self.assertAnswer(one.isAmbiguous(), True)
     self.assertAnswer(other.isAmbiguous(), False)
 
   def test_made(self) -> None:
@@ -56,13 +58,26 @@ class TestQShortcutEvent(CharonTest):
     #  QShortcutEvent::QShortcutEvent(const QKeySequence &key, int id, bool
     #      ambiguous)
     made = QShortcutEvent(QKeySequence('Ctrl+A'), 2, True)
-    self.assertAnswer(made.shortcutId(), 2)
-    self.assertAnswer(made.isAmbiguous(), True)
     made = QShortcutEvent(QKeySequence('Alt+F4'), 3, False)
     self.assertAnswer(made.key(), QKeySequence('Alt+F4'))
     self.assertAnswer(made.shortcutId(), 3)
+    self.assertAnswer(made.isAmbiguous(), False)
     made = QShortcutEvent(QKeySequence('Ctrl+A'), 2)
-    self.assertAnswer(made.shortcutId(), 2)
+    self.assertAnswer(made.isAmbiguous(), False)
     #  QShortcutEvent::QShortcutEvent(const QKeySequence &key, const
     #      QShortcut *shortcut, bool ambiguous)
+    shortcut = QShortcut(QObject())
+    made = QShortcutEvent(QKeySequence('Ctrl+A'), shortcut, True)
+    self.assertAnswer(made.shortcutId(), 0)
+    shortcut2 = QShortcut(QObject())
+    made = QShortcutEvent(QKeySequence('Alt+F4'), shortcut2, False)
+    self.assertAnswer(made.key(), QKeySequence('Alt+F4'))
+    self.assertAnswer(made.shortcutId(), 0)
+    self.assertAnswer(made.isAmbiguous(), False)
     made = QShortcutEvent(QKeySequence('Ctrl+A'))
+    self.assertAnswer(made.shortcutId(), 0)
+    self.assertAnswer(made.isAmbiguous(), False)
+    shortcut3 = QShortcut(QObject())
+    made = QShortcutEvent(QKeySequence('Ctrl+A'), shortcut3)
+    self.assertAnswer(made.shortcutId(), 0)
+    self.assertAnswer(made.isAmbiguous(), False)

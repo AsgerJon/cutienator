@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QMetalRoughMaterial
 from cutienator.QtCore import QVariant
 from cutienator.QtGui import QGuiApplication
@@ -124,6 +125,16 @@ class TestQMetalRoughMaterial(CharonTest):
     self.assertAnswer(one.textureScale(), 1.5)
     other.setTextureScale(0.25)
     self.assertAnswer(other.textureScale(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QMetalRoughMaterial answers."""
+    #  Qt3DExtras::QMetalRoughMaterial::QMetalRoughMaterial(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QMetalRoughMaterial(parent)
+    parent2 = QNode()
+    made = QMetalRoughMaterial(parent2)
+    made = QMetalRoughMaterial()
 
   def test_base_color_changed(self) -> None:
     """What 'baseColorChanged' answers."""

@@ -71,6 +71,24 @@ class TestQFontMetrics(CharonTest):
     self.assertAnswer(one.fontDpi(), 96.0)
     self.assertAnswer(other.fontDpi(), 96.0)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QFontMetrics::operator==(const QFontMetrics &other) const
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QFontMetrics(QFont('Hello World', 12)), False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QFontMetrics::operator!=(const QFontMetrics &other) const
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QFontMetrics(QFont('Hello World', 12)), True)
+
   def test_made(self) -> None:
     """What a new QFontMetrics answers."""
     one, other = self.one, self.other

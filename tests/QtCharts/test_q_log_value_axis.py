@@ -123,6 +123,26 @@ class TestQLogValueAxis(CharonTest):
     self.assertAnswer(other.max(), 3.0)
     self.assertAnswer(other.tickCount(), 1)
 
+  def test_set_label_format(self) -> None:
+    """What 'setLabelFormat' answers."""
+    one, other = self.one, self.other
+    #  void QLogValueAxis::setLabelFormat(const QString &format)
+    one.setLabelFormat('Hello World')
+    self.assertAnswer(one.labelFormat(), 'Hello World')
+    other.setLabelFormat('abcdefgh')
+    self.assertAnswer(other.labelFormat(), 'abcdefgh')
+
+  def test_set_base(self) -> None:
+    """What 'setBase' answers."""
+    one, other = self.one, self.other
+    #  void QLogValueAxis::setBase(qreal base)
+    one.setBase(1.5)
+    self.assertAnswer(one.base(), 1.5)
+    self.assertAnswer(one.tickCount(), 1)
+    other.setBase(0.25)
+    self.assertAnswer(other.base(), 0.25)
+    self.assertAnswer(other.tickCount(), 1)
+
   def test_set_minor_tick_count(self) -> None:
     """What 'setMinorTickCount' answers."""
     one, other = self.one, self.other

@@ -8,7 +8,7 @@ TestQBarDataProxy asks each function of QBarDataProxy what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject, QStringList
-from cutienator.QtDataVisualization import QBarDataProxy
+from cutienator.QtDataVisualization import QBar3DSeries, QBarDataProxy
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -107,13 +107,6 @@ class TestQBarDataProxy(CharonTest):
         other.columnLabels(),
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
 
-  def test_bar_rows_held(self) -> None:
-    """What '_barRowsHeld' answers."""
-    one, other = self.one, self.other
-    #  const QBarDataArray *QBarDataProxy::array() const
-    self.assertIsNotNone(one._barRowsHeld())
-    self.assertIsNotNone(other._barRowsHeld())
-
   def test_made(self) -> None:
     """What a new QBarDataProxy answers."""
     #  QBarDataProxy::QBarDataProxy(QObject *parent)
@@ -201,3 +194,12 @@ class TestQBarDataProxy(CharonTest):
     #  void QBarDataProxy::columnLabelsChanged()
     self.assertEmits(one.columnLabelsChanged, (), ())
     self.assertEmits(other.columnLabelsChanged, (), ())
+
+  def test_series_changed(self) -> None:
+    """What 'seriesChanged' answers."""
+    one, other = self.one, self.other
+    #  void QBarDataProxy::seriesChanged(QBar3DSeries *series)
+    series = QBar3DSeries()
+    self.assertEmits(one.seriesChanged, (series,), (series,))
+    series2 = QBar3DSeries()
+    self.assertEmits(other.seriesChanged, (series2,), (series2,))

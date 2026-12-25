@@ -9,7 +9,8 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QList, QObject
-from cutienator.QtGraphs import QScatter3DSeries, QScatterDataProxy
+from cutienator.QtGraphs import QScatter3DSeries, QScatterDataItem
+from cutienator.QtGraphs import QScatterDataProxy, QValue3DAxis
 from cutienator.QtGui import QGuiApplication, QVector3D
 
 from tests.charon_test import CharonTest
@@ -69,6 +70,13 @@ class TestQScatter3DSeries(CharonTest):
     self.assertAnswer(one.itemSize(), 0.0)
     self.assertAnswer(other.itemSize(), 0.0)
 
+  def test_data_array(self) -> None:
+    """What 'dataArray' answers."""
+    one, other = self.one, self.other
+    #  const QScatterDataArray &QScatter3DSeries::dataArray() const
+    self.assertEqual(len(one.dataArray()), 0)
+    self.assertEqual(len(other.dataArray()), 0)
+
   def test_scale_array(self) -> None:
     """What 'scaleArray' answers."""
     one, other = self.one, self.other
@@ -97,6 +105,15 @@ class TestQScatter3DSeries(CharonTest):
     self.assertIsNone(one.axisZ())
     self.assertIsNone(other.axisZ())
 
+  def test_set_data_proxy(self) -> None:
+    """What 'setDataProxy' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::setDataProxy(QScatterDataProxy *proxy)
+    proxy = QScatterDataProxy()
+    one.setDataProxy(proxy)
+    proxy2 = QScatterDataProxy()
+    other.setDataProxy(proxy2)
+
   def test_set_selected_item(self) -> None:
     """What 'setSelectedItem' answers."""
     one, other = self.one, self.other
@@ -114,13 +131,102 @@ class TestQScatter3DSeries(CharonTest):
     other.setItemSize(0.25)
     self.assertAnswer(other.itemSize(), 0.25)
 
+  def test_set_data_array(self) -> None:
+    """What 'setDataArray' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::setDataArray(const QScatterDataArray
+    #      &newDataArray)
+    one.setDataArray(
+        QList[QScatterDataItem](
+            [
+                QScatterDataItem(1.5, 0.25, 3.0),
+                QScatterDataItem(),
+                QScatterDataItem(1.5, 0.25, 3.0)]))
+    self.assertEqual(len(one.dataArray()), 3)
+    other.setDataArray(
+        QList[QScatterDataItem](
+            [
+                QScatterDataItem(),
+                QScatterDataItem(1.5, 0.25, 3.0),
+                QScatterDataItem()]))
+    self.assertEqual(len(other.dataArray()), 3)
+
+  def test_set_scale_array(self) -> None:
+    """What 'setScaleArray' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::setScaleArray(const QList<QVector3D>
+    #      &newScaleArray)
+    one.setScaleArray(
+        QList[QVector3D](
+            [
+                QVector3D(1.5, -2.0, 0.5),
+                QVector3D(0.25, 3.0, 1.0),
+                QVector3D(4.0, 0.5, -1.5)]))
+    self.assertAnswer(
+        one.scaleArray(),
+        QList[QVector3D](
+            [
+                QVector3D(1.5, -2.0, 0.5),
+                QVector3D(0.25, 3.0, 1.0),
+                QVector3D(4.0, 0.5, -1.5)]))
+    other.setScaleArray(
+        QList[QVector3D](
+            [
+                QVector3D(0.25, 3.0, 1.0),
+                QVector3D(4.0, 0.5, -1.5),
+                QVector3D(1.5, -2.0, 0.5)]))
+    self.assertAnswer(
+        other.scaleArray(),
+        QList[QVector3D](
+            [
+                QVector3D(0.25, 3.0, 1.0),
+                QVector3D(4.0, 0.5, -1.5),
+                QVector3D(1.5, -2.0, 0.5)]))
+
+  def test_set_axis_x(self) -> None:
+    """What 'setAxisX' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::setAxisX(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    one.setAxisX(axis)
+    axis2 = QValue3DAxis()
+    other.setAxisX(axis2)
+
+  def test_set_axis_y(self) -> None:
+    """What 'setAxisY' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::setAxisY(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    one.setAxisY(axis)
+    axis2 = QValue3DAxis()
+    other.setAxisY(axis2)
+
+  def test_set_axis_z(self) -> None:
+    """What 'setAxisZ' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::setAxisZ(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    one.setAxisZ(axis)
+    axis2 = QValue3DAxis()
+    other.setAxisZ(axis2)
+
   def test_made(self) -> None:
     """What a new QScatter3DSeries answers."""
-    #  QScatter3DSeries::QScatter3DSeries(QObject *parent)
+    #  QScatter3DSeries::QScatter3DSeries(QScatterDataProxy *dataProxy,
+    #      QObject *parent)
+    dataProxy3 = QScatterDataProxy()
     parent = QObject()
-    made = QScatter3DSeries(parent)
+    made = QScatter3DSeries(dataProxy3, parent)
+    dataProxy4 = QScatterDataProxy()
     parent2 = QObject()
-    made = QScatter3DSeries(parent2)
+    made = QScatter3DSeries(dataProxy4, parent2)
+    dataProxy5 = QScatterDataProxy()
+    made = QScatter3DSeries(dataProxy5)
+    #  QScatter3DSeries::QScatter3DSeries(QObject *parent)
+    parent3 = QObject()
+    made = QScatter3DSeries(parent3)
+    parent4 = QObject()
+    made = QScatter3DSeries(parent4)
     made = QScatter3DSeries()
 
   def test_clear_array(self) -> None:
@@ -158,6 +264,15 @@ class TestQScatter3DSeries(CharonTest):
     one.resetAxisZ()
     other.resetAxisZ()
 
+  def test_data_proxy_changed(self) -> None:
+    """What 'dataProxyChanged' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::dataProxyChanged(QScatterDataProxy *proxy)
+    proxy = QScatterDataProxy()
+    self.assertEmits(one.dataProxyChanged, (proxy,), (proxy,))
+    proxy2 = QScatterDataProxy()
+    self.assertEmits(other.dataProxyChanged, (proxy2,), (proxy2,))
+
   def test_selected_item_changed(self) -> None:
     """What 'selectedItemChanged' answers."""
     one, other = self.one, self.other
@@ -171,3 +286,64 @@ class TestQScatter3DSeries(CharonTest):
     #  void QScatter3DSeries::itemSizeChanged(float size)
     self.assertEmits(one.itemSizeChanged, (1.5,), (1.5,))
     self.assertEmits(other.itemSizeChanged, (0.25,), (0.25,))
+
+  def test_scale_array_changed(self) -> None:
+    """What 'scaleArrayChanged' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::scaleArrayChanged(const QList<QVector3D>
+    #      &scaleArray)
+    self.assertEmits(
+        one.scaleArrayChanged,
+        (
+            QList[QVector3D](
+                [
+                    QVector3D(1.5, -2.0, 0.5),
+                    QVector3D(0.25, 3.0, 1.0),
+                    QVector3D(4.0, 0.5, -1.5)]),),
+        (
+            QList[QVector3D](
+                [
+                    QVector3D(1.5, -2.0, 0.5),
+                    QVector3D(0.25, 3.0, 1.0),
+                    QVector3D(4.0, 0.5, -1.5)]),))
+    self.assertEmits(
+        other.scaleArrayChanged,
+        (
+            QList[QVector3D](
+                [
+                    QVector3D(0.25, 3.0, 1.0),
+                    QVector3D(4.0, 0.5, -1.5),
+                    QVector3D(1.5, -2.0, 0.5)]),),
+        (
+            QList[QVector3D](
+                [
+                    QVector3D(0.25, 3.0, 1.0),
+                    QVector3D(4.0, 0.5, -1.5),
+                    QVector3D(1.5, -2.0, 0.5)]),))
+
+  def test_axis_xchanged(self) -> None:
+    """What 'axisXChanged' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::axisXChanged(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    self.assertEmits(one.axisXChanged, (axis,), (axis,))
+    axis2 = QValue3DAxis()
+    self.assertEmits(other.axisXChanged, (axis2,), (axis2,))
+
+  def test_axis_ychanged(self) -> None:
+    """What 'axisYChanged' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::axisYChanged(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    self.assertEmits(one.axisYChanged, (axis,), (axis,))
+    axis2 = QValue3DAxis()
+    self.assertEmits(other.axisYChanged, (axis2,), (axis2,))
+
+  def test_axis_zchanged(self) -> None:
+    """What 'axisZChanged' answers."""
+    one, other = self.one, self.other
+    #  void QScatter3DSeries::axisZChanged(QValue3DAxis *axis)
+    axis = QValue3DAxis()
+    self.assertEmits(one.axisZChanged, (axis,), (axis,))
+    axis2 = QValue3DAxis()
+    self.assertEmits(other.axisZChanged, (axis2,), (axis2,))

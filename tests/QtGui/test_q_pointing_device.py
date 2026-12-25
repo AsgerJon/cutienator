@@ -110,3 +110,106 @@ class TestQPointingDevice(CharonTest):
     parent2 = QObject()
     made = QPointingDevice(parent2)
     made = QPointingDevice()
+    #  QPointingDevice::QPointingDevice(const QString &name, qint64 systemId,
+    #      QInputDevice::DeviceType devType, PointerType pType, Capabilities
+    #      caps, int maxPoints, int buttonCount, const QString &seatName,
+    #      QPointingDeviceUniqueId uniqueId, QObject *parent)
+    parent3 = QObject()
+    made = QPointingDevice(
+        'Hello World',
+        2,
+        QInputDevice.DeviceType.Mouse,
+        QPointingDevice.PointerType.Generic,
+        QInputDevice.Capabilities.Position,
+        2,
+        3,
+        'abcdefgh',
+        QPointingDeviceUniqueId(),
+        parent3)
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Generic)
+    self.assertAnswer(made.maximumPoints(), 2)
+    self.assertAnswer(made.buttonCount(), 3)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(made.type(), QInputDevice.DeviceType.Mouse)
+    self.assertAnswer(
+        made.capabilities(), QInputDevice.Capabilities.Position)
+    self.assertAnswer(made.systemId(), 2)
+    self.assertAnswer(made.seatName(), 'abcdefgh')
+    parent4 = QObject()
+    made = QPointingDevice(
+        'abcdefgh',
+        3,
+        QInputDevice.DeviceType.AllDevices,
+        QPointingDevice.PointerType.AllPointerTypes,
+        QInputDevice.Capabilities.All,
+        3,
+        5,
+        'x=1; y=2',
+        QPointingDeviceUniqueId(),
+        parent4)
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.AllPointerTypes)
+    self.assertAnswer(made.maximumPoints(), 3)
+    self.assertAnswer(made.buttonCount(), 5)
+    self.assertAnswer(made.name(), 'abcdefgh')
+    self.assertAnswer(made.type(), QInputDevice.DeviceType.AllDevices)
+    self.assertAnswer(made.capabilities(), QInputDevice.Capabilities.All)
+    self.assertAnswer(made.systemId(), 3)
+    self.assertAnswer(made.seatName(), 'x=1; y=2')
+    made = QPointingDevice(
+        'Hello World',
+        2,
+        QInputDevice.DeviceType.Mouse,
+        QPointingDevice.PointerType.Generic,
+        QInputDevice.Capabilities.Position,
+        2,
+        3)
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Generic)
+    self.assertAnswer(made.maximumPoints(), 2)
+    self.assertAnswer(made.buttonCount(), 3)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(made.type(), QInputDevice.DeviceType.Mouse)
+    self.assertAnswer(
+        made.capabilities(), QInputDevice.Capabilities.Position)
+    self.assertAnswer(made.systemId(), 2)
+    made = QPointingDevice(
+        'Hello World',
+        2,
+        QInputDevice.DeviceType.Mouse,
+        QPointingDevice.PointerType.Generic,
+        QInputDevice.Capabilities.Position,
+        2,
+        3,
+        'abcdefgh')
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Generic)
+    self.assertAnswer(made.maximumPoints(), 2)
+    self.assertAnswer(made.buttonCount(), 3)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(made.type(), QInputDevice.DeviceType.Mouse)
+    self.assertAnswer(
+        made.capabilities(), QInputDevice.Capabilities.Position)
+    self.assertAnswer(made.systemId(), 2)
+    self.assertAnswer(made.seatName(), 'abcdefgh')
+    made = QPointingDevice(
+        'Hello World',
+        2,
+        QInputDevice.DeviceType.Mouse,
+        QPointingDevice.PointerType.Generic,
+        QInputDevice.Capabilities.Position,
+        2,
+        3,
+        'abcdefgh',
+        QPointingDeviceUniqueId())
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Generic)
+    self.assertAnswer(made.maximumPoints(), 2)
+    self.assertAnswer(made.buttonCount(), 3)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertAnswer(made.type(), QInputDevice.DeviceType.Mouse)
+    self.assertAnswer(
+        made.capabilities(), QInputDevice.Capabilities.Position)
+    self.assertAnswer(made.systemId(), 2)
+    self.assertAnswer(made.seatName(), 'abcdefgh')

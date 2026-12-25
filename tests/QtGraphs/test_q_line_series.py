@@ -148,6 +148,21 @@ class TestQLineSeries(CharonTest):
     other.setDashOffset(0.25)
     self.assertAnswer(other.dashOffset(), 0.25)
 
+  def test_set_dash_pattern(self) -> None:
+    """What 'setDashPattern' answers."""
+    one, other = self.one, self.other
+    #  void QLineSeries::setDashPattern(const QList<qreal> &pattern)
+    one.setDashPattern(
+        QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(
+        one.dashPattern(),
+        QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    other.setDashPattern(
+        QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(
+        other.dashPattern(),
+        QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+
   def test_made(self) -> None:
     """What a new QLineSeries answers."""
     #  QLineSeries::QLineSeries(QObject *parent)
@@ -218,6 +233,20 @@ class TestQLineSeries(CharonTest):
     #  void QLineSeries::dashOffsetChanged(qreal newDashOffset)
     self.assertEmits(one.dashOffsetChanged, (1.5,), (1.5,))
     self.assertEmits(other.dashOffsetChanged, (0.25,), (0.25,))
+
+  def test_dash_pattern_changed(self) -> None:
+    """What 'dashPatternChanged' answers."""
+    one, other = self.one, self.other
+    #  void QLineSeries::dashPatternChanged(const QList<qreal>
+    #      &newDashPattern)
+    self.assertEmits(
+        one.dashPatternChanged,
+        (QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),),
+        (QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),))
+    self.assertEmits(
+        other.dashPatternChanged,
+        (QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),),
+        (QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),))
 
   def test_component_complete(self) -> None:
     """What 'componentComplete' answers."""

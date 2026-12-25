@@ -8,9 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, Qt
+from cutienator.QtCore import QEvent, QObject, Qt
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtStateMachine import QKeyEventTransition
+from cutienator.QtStateMachine import QKeyEventTransition, QState
 
 from tests.charon_test import CharonTest
 
@@ -68,11 +68,39 @@ class TestQKeyEventTransition(CharonTest):
 
   def test_set_modifier_mask(self) -> None:
     """What 'setModifierMask' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QKeyEventTransition::setModifierMask(Qt::KeyboardModifiers
     #      modifiers)
     one.setModifierMask(Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(one.modifierMask(), Qt.KeyboardModifiers.ShiftModifier)
+    other.setModifierMask(Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        other.modifierMask(), Qt.KeyboardModifiers.KeyboardModifierMask)
+
+  def test_made(self) -> None:
+    """What a new QKeyEventTransition answers."""
+    #  QKeyEventTransition::QKeyEventTransition(QState *sourceState)
+    sourceState = QState()
+    made = QKeyEventTransition(sourceState)
+    sourceState2 = QState()
+    made = QKeyEventTransition(sourceState2)
+    made = QKeyEventTransition()
+    #  QKeyEventTransition::QKeyEventTransition(QObject *object, QEvent::Type
+    #      type, int key, QState *sourceState)
+    object3 = QObject()
+    sourceState3 = QState()
+    made = QKeyEventTransition(object3, QEvent.Type.Timer, 2, sourceState3)
+    self.assertAnswer(made.key(), 2)
+    self.assertAnswer(made.eventType(), QEvent.Type.Timer)
+    object4 = QObject()
+    sourceState4 = QState()
+    made = QKeyEventTransition(object4, QEvent.Type.MaxUser, 3, sourceState4)
+    self.assertAnswer(made.key(), 3)
+    self.assertAnswer(made.eventType(), QEvent.Type.MaxUser)
+    object5 = QObject()
+    made = QKeyEventTransition(object5, QEvent.Type.Timer, 2)
+    self.assertAnswer(made.key(), 2)
+    self.assertAnswer(made.eventType(), QEvent.Type.Timer)
 
   def test_on_transition(self) -> None:
     """What 'onTransition' answers."""

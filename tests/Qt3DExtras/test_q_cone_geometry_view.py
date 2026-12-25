@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QConeGeometryView
 from cutienator.QtGui import QGuiApplication
 
@@ -154,6 +155,16 @@ class TestQConeGeometryView(CharonTest):
     self.assertAnswer(one.length(), 1.5)
     other.setLength(0.25)
     self.assertAnswer(other.length(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QConeGeometryView answers."""
+    #  Qt3DExtras::QConeGeometryView::QConeGeometryView(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QConeGeometryView(parent)
+    parent2 = QNode()
+    made = QConeGeometryView(parent2)
+    made = QConeGeometryView()
 
   def test_has_top_endcap_changed(self) -> None:
     """What 'hasTopEndcapChanged' answers."""

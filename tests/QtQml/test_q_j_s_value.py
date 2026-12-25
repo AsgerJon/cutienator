@@ -7,7 +7,8 @@ TestQJSValue asks each function of QJSValue what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QDateTime, QLatin1String, QVariant
+from cutienator.QtCore import QCoreApplication, QDateTime, QLatin1String
+from cutienator.QtCore import QList, QVariant
 from cutienator.QtQml import QJSPrimitiveValue, QJSValue
 
 from tests.charon_test import CharonTest
@@ -16,9 +17,11 @@ from tests.charon_test import CharonTest
 class TestQJSValue(CharonTest):
   """The functions of QJSValue."""
 
+  __needed_application__ = QCoreApplication
+
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QJSValue()
+    self.one = QJSValue(QJSValue.SpecialValue.UndefinedValue)
     self.other = QJSValue()
 
   def test_is_bool(self) -> None:
@@ -198,6 +201,27 @@ class TestQJSValue(CharonTest):
     self.assertAnswer(one.toDateTime(), QDateTime())
     self.assertAnswer(other.toDateTime(), QDateTime())
 
+  def test_equals(self) -> None:
+    """What 'equals' answers."""
+    one, other = self.one, self.other
+    #  bool QJSValue::equals(const QJSValue &other) const
+    self.assertAnswer(one.equals(other), True)
+    self.assertAnswer(other.equals(one), True)
+    self.assertAnswer(one.equals(one), True)
+    self.assertAnswer(
+        other.equals(QJSValue(QJSValue.SpecialValue.UndefinedValue)), True)
+
+  def test_strictly_equals(self) -> None:
+    """What 'strictlyEquals' answers."""
+    one, other = self.one, self.other
+    #  bool QJSValue::strictlyEquals(const QJSValue &other) const
+    self.assertAnswer(one.strictlyEquals(other), True)
+    self.assertAnswer(other.strictlyEquals(one), True)
+    self.assertAnswer(one.strictlyEquals(one), True)
+    self.assertAnswer(
+        other.strictlyEquals(QJSValue(QJSValue.SpecialValue.UndefinedValue)),
+        True)
+
   def test_prototype(self) -> None:
     """What 'prototype' answers."""
     one, other = self.one, self.other
@@ -245,6 +269,72 @@ class TestQJSValue(CharonTest):
     #  bool QJSValue::isCallable() const
     self.assertAnswer(one.isCallable(), False)
     self.assertAnswer(other.isCallable(), False)
+
+  def test_call(self) -> None:
+    """What 'call' answers."""
+    one, other = self.one, self.other
+    #  QJSValue QJSValue::call(const QJSValueList &args) const
+    given = one.call(
+        QList[QJSValue](
+            [
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue)]))
+    self.assertIs(type(given), QJSValue)
+    given = other.call(
+        QList[QJSValue](
+            [
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue()]))
+    self.assertIs(type(given), QJSValue)
+    given = one.call()
+    self.assertIs(type(given), QJSValue)
+
+  def test_call_with_instance(self) -> None:
+    """What 'callWithInstance' answers."""
+    one, other = self.one, self.other
+    #  QJSValue QJSValue::callWithInstance(const QJSValue &instance, const
+    #      QJSValueList &args) const
+    given = one.callWithInstance(
+        other,
+        QList[QJSValue](
+            [
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue)]))
+    self.assertIs(type(given), QJSValue)
+    given = other.callWithInstance(
+        one,
+        QList[QJSValue](
+            [
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue()]))
+    self.assertIs(type(given), QJSValue)
+    given = one.callWithInstance(other)
+    self.assertIs(type(given), QJSValue)
+
+  def test_call_as_constructor(self) -> None:
+    """What 'callAsConstructor' answers."""
+    one, other = self.one, self.other
+    #  QJSValue QJSValue::callAsConstructor(const QJSValueList &args) const
+    given = one.callAsConstructor(
+        QList[QJSValue](
+            [
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue)]))
+    self.assertIs(type(given), QJSValue)
+    given = other.callAsConstructor(
+        QList[QJSValue](
+            [
+                QJSValue(),
+                QJSValue(QJSValue.SpecialValue.UndefinedValue),
+                QJSValue()]))
+    self.assertIs(type(given), QJSValue)
+    given = one.callAsConstructor()
+    self.assertIs(type(given), QJSValue)
 
   def test_error_type(self) -> None:
     """What 'errorType' answers."""
@@ -296,6 +386,25 @@ class TestQJSValue(CharonTest):
     self.assertAnswer(made.toString(), 'false')
     self.assertAnswer(made.toNumber(), 0.0)
     self.assertAnswer(made.toVariant(), QVariant(False))
+    #  QJSValue::QJSValue(int value)
+    made = QJSValue(2)
+    self.assertAnswer(made.isNumber(), True)
+    self.assertAnswer(made.isUndefined(), False)
+    self.assertAnswer(made.toString(), '2')
+    self.assertAnswer(made.toNumber(), 2.0)
+    self.assertAnswer(made.toInt(), 2)
+    self.assertAnswer(made.toUInt(), 2)
+    self.assertAnswer(made.toBool(), True)
+    self.assertAnswer(made.toVariant(), QVariant(2))
+    made = QJSValue(3)
+    self.assertAnswer(made.isNumber(), True)
+    self.assertAnswer(made.isUndefined(), False)
+    self.assertAnswer(made.toString(), '3')
+    self.assertAnswer(made.toNumber(), 3.0)
+    self.assertAnswer(made.toInt(), 3)
+    self.assertAnswer(made.toUInt(), 3)
+    self.assertAnswer(made.toBool(), True)
+    self.assertAnswer(made.toVariant(), QVariant(3))
     #  QJSValue::QJSValue(double value)
     made = QJSValue(1.5)
     self.assertAnswer(made.isNumber(), True)

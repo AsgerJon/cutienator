@@ -109,6 +109,40 @@ class TestQGlyphRun(CharonTest):
     self.assertAnswer(one.isEmpty(), True)
     self.assertAnswer(other.isEmpty(), True)
 
+  def test_set_glyph_indexes(self) -> None:
+    """What 'setGlyphIndexes' answers."""
+    one, other = self.one, self.other
+    #  void QGlyphRun::setGlyphIndexes(const QList<quint32> &glyphIndexes)
+    one.setGlyphIndexes(QList['quint32']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(
+        one.glyphIndexes(), QList['quint32']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(one.isEmpty(), False)
+    other.setGlyphIndexes(QList['quint32']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(
+        other.glyphIndexes(), QList['quint32']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(other.isEmpty(), False)
+
+  def test_set_positions(self) -> None:
+    """What 'setPositions' answers."""
+    one, other = self.one, self.other
+    #  void QGlyphRun::setPositions(const QList<QPointF> &positions)
+    one.setPositions(
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]))
+    self.assertAnswer(
+        one.positions(),
+        QList[QPointF](
+            [QPointF(1.5, -2.0), QPointF(-0.75, 3.25), QPointF(4.0, 0.5)]))
+    self.assertAnswer(one.isEmpty(), False)
+    other.setPositions(
+        QList[QPointF](
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0)]))
+    self.assertAnswer(
+        other.positions(),
+        QList[QPointF](
+            [QPointF(-0.75, 3.25), QPointF(4.0, 0.5), QPointF(1.5, -2.0)]))
+    self.assertAnswer(other.isEmpty(), False)
+
   def test_set_overline(self) -> None:
     """What 'setOverline' answers."""
     one, other = self.one, self.other
@@ -174,6 +208,20 @@ class TestQGlyphRun(CharonTest):
     other.setBoundingRect(QRectF(-5.25, 10.0, 25.0, 15.0))
     self.assertAnswer(other.boundingRect(), QRectF(-5.25, 10.0, 25.0, 15.0))
 
+  def test_set_string_indexes(self) -> None:
+    """What 'setStringIndexes' answers."""
+    one, other = self.one, self.other
+    #  void QGlyphRun::setStringIndexes(const QList<qsizetype>
+    #      &stringIndexes)
+    one.setStringIndexes(QList['qsizetype']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(
+        one.stringIndexes(), QList['qsizetype']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(one.isEmpty(), False)
+    other.setStringIndexes(QList['qsizetype']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(
+        other.stringIndexes(), QList['qsizetype']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(other.isEmpty(), False)
+
   def test_set_source_string(self) -> None:
     """What 'setSourceString' answers."""
     one, other = self.one, self.other
@@ -184,6 +232,24 @@ class TestQGlyphRun(CharonTest):
     other.setSourceString('abcdefgh')
     self.assertAnswer(other.sourceString(), 'abcdefgh')
     self.assertAnswer(other.isEmpty(), False)
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QGlyphRun::operator==(const QGlyphRun &other) const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGlyphRun(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QGlyphRun::operator!=(const QGlyphRun &other) const
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGlyphRun(), False)
 
   def test_made(self) -> None:
     """What a new QGlyphRun answers."""

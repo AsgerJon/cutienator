@@ -7,6 +7,7 @@ TestQAxis asks each function of QAxis what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DInput import QAxis
 from cutienator.QtGui import QGuiApplication
 
@@ -38,12 +39,28 @@ class TestQAxis(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_inputs(self) -> None:
+    """What 'inputs' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractAxisInput *> Qt3DInput::QAxis::inputs() const
+    self.assertEqual(len(one.inputs()), 0)
+    self.assertEqual(len(other.inputs()), 0)
+
   def test_value(self) -> None:
     """What 'value' answers."""
     one, other = self.one, self.other
     #  float Qt3DInput::QAxis::value() const
     self.assertAnswer(one.value(), 0.0)
     self.assertAnswer(other.value(), 0.0)
+
+  def test_made(self) -> None:
+    """What a new QAxis answers."""
+    #  Qt3DInput::QAxis::QAxis(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAxis(parent)
+    parent2 = QNode()
+    made = QAxis(parent2)
+    made = QAxis()
 
   def test_value_changed(self) -> None:
     """What 'valueChanged' answers."""

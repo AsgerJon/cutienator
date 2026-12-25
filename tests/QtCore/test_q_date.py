@@ -22,11 +22,6 @@ class TestQDate(CharonTest):
     self.other = QDate(1999, 12, 31)
     self.empty = QDate()
 
-  def test_current_date(self) -> None:
-    """What 'currentDate' answers."""
-    #  QDate QDate::currentDate()
-    self.assertAnswer(QDate.currentDate(), QDate(2026, 12, 25))
-
   def test_from_string(self) -> None:
     """What 'fromString' answers."""
     #  QDate QDate::fromString(QStringView string, Qt::DateFormat format)

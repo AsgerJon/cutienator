@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QComputeCommand
 from cutienator.QtGui import QGuiApplication
 
@@ -106,6 +107,15 @@ class TestQComputeCommand(CharonTest):
     self.assertAnswer(one.runType(), QComputeCommand.RunType.Manual)
     other.setRunType(QComputeCommand.RunType.Manual)
     self.assertAnswer(other.runType(), QComputeCommand.RunType.Manual)
+
+  def test_made(self) -> None:
+    """What a new QComputeCommand answers."""
+    #  Qt3DRender::QComputeCommand::QComputeCommand(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QComputeCommand(parent)
+    parent2 = QNode()
+    made = QComputeCommand(parent2)
+    made = QComputeCommand()
 
   def test_trigger(self) -> None:
     """What 'trigger' answers."""

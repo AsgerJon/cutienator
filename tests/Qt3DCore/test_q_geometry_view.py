@@ -7,7 +7,7 @@ TestQGeometryView asks each function of QGeometryView what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QGeometryView
+from cutienator.Qt3DCore import QGeometry, QGeometryView, QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -202,6 +202,15 @@ class TestQGeometryView(CharonTest):
     self.assertAnswer(one.primitiveRestartEnabled(), True)
     other.setPrimitiveRestartEnabled(False)
 
+  def test_set_geometry(self) -> None:
+    """What 'setGeometry' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QGeometryView::setGeometry(QGeometry *geometry)
+    geometry = QGeometry()
+    one.setGeometry(geometry)
+    geometry2 = QGeometry()
+    other.setGeometry(geometry2)
+
   def test_set_primitive_type(self) -> None:
     """What 'setPrimitiveType' answers."""
     one, other = self.one, self.other
@@ -212,6 +221,15 @@ class TestQGeometryView(CharonTest):
     other.setPrimitiveType(QGeometryView.PrimitiveType.Patches)
     self.assertAnswer(
         other.primitiveType(), QGeometryView.PrimitiveType.Patches)
+
+  def test_made(self) -> None:
+    """What a new QGeometryView answers."""
+    #  Qt3DCore::QGeometryView::QGeometryView(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QGeometryView(parent)
+    parent2 = QNode()
+    made = QGeometryView(parent2)
+    made = QGeometryView()
 
   def test_instance_count_changed(self) -> None:
     """What 'instanceCountChanged' answers."""
@@ -279,6 +297,15 @@ class TestQGeometryView(CharonTest):
     self.assertEmits(one.primitiveRestartEnabledChanged, (True,), (True,))
     self.assertEmits(
         other.primitiveRestartEnabledChanged, (False,), (False,))
+
+  def test_geometry_changed(self) -> None:
+    """What 'geometryChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QGeometryView::geometryChanged(QGeometry *geometry)
+    geometry = QGeometry()
+    self.assertEmits(one.geometryChanged, (geometry,), (geometry,))
+    geometry2 = QGeometry()
+    self.assertEmits(other.geometryChanged, (geometry2,), (geometry2,))
 
   def test_primitive_type_changed(self) -> None:
     """What 'primitiveTypeChanged' answers."""

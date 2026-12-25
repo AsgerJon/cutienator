@@ -7,7 +7,8 @@ TestQLayerFilter asks each function of QLayerFilter what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DRender import QLayerFilter
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DRender import QLayer, QLayerFilter
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -41,6 +42,13 @@ class TestQLayerFilter(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_layers(self) -> None:
+    """What 'layers' answers."""
+    one, other = self.one, self.other
+    #  QList<QLayer *> Qt3DRender::QLayerFilter::layers() const
+    self.assertEqual(len(one.layers()), 0)
+    self.assertEqual(len(other.layers()), 0)
+
   def test_filter_mode(self) -> None:
     """What 'filterMode' answers."""
     one, other = self.one, self.other
@@ -60,6 +68,39 @@ class TestQLayerFilter(CharonTest):
     other.setFilterMode(QLayerFilter.FilterMode.DiscardAllMatchingLayers)
     self.assertAnswer(
         other.filterMode(), QLayerFilter.FilterMode.DiscardAllMatchingLayers)
+
+  def test_made(self) -> None:
+    """What a new QLayerFilter answers."""
+    #  Qt3DRender::QLayerFilter::QLayerFilter(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QLayerFilter(parent)
+    parent2 = QNode()
+    made = QLayerFilter(parent2)
+    made = QLayerFilter()
+
+  def test_add_layer(self) -> None:
+    """What 'addLayer' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QLayerFilter::addLayer(QLayer *layer)
+    layer = QLayer()
+    one.addLayer(layer)
+    self.assertEqual(len(one.layers()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    layer2 = QLayer()
+    other.addLayer(layer2)
+    self.assertEqual(len(other.layers()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_layer(self) -> None:
+    """What 'removeLayer' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QLayerFilter::removeLayer(QLayer *layer)
+    layer = QLayer()
+    one.removeLayer(layer)
+    layer2 = QLayer()
+    other.removeLayer(layer2)
 
   def test_filter_mode_changed(self) -> None:
     """What 'filterModeChanged' answers."""

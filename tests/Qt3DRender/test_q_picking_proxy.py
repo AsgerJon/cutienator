@@ -7,6 +7,7 @@ TestQPickingProxy asks each function of QPickingProxy what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QPickingProxy
 from cutienator.QtGui import QGuiApplication
 
@@ -41,3 +42,12 @@ class TestQPickingProxy(CharonTest):
     #  const QMetaObject *Qt3DRender::QPickingProxy::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QPickingProxy answers."""
+    #  Qt3DRender::QPickingProxy::QPickingProxy(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QPickingProxy(parent)
+    parent2 = QNode()
+    made = QPickingProxy(parent2)
+    made = QPickingProxy()

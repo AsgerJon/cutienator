@@ -7,8 +7,8 @@ TestQObject asks each function of QObject what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray, QEvent, QList, QObject, QThread
-from cutienator.QtCore import QTimerEvent, QVariant, Qt
+from cutienator.QtCore import QByteArray, QEvent, QList, QMetaMethod, QObject
+from cutienator.QtCore import QThread, QTimerEvent, QVariant, Qt
 
 from tests.charon_test import CharonTest
 
@@ -29,6 +29,57 @@ class TestQObject(CharonTest):
     self.assertAnswer(QObject.tr('abcdefgh', 'x=1; y=2', 3), 'abcdefgh')
     self.assertAnswer(QObject.tr('Hello World'), 'Hello World')
     self.assertAnswer(QObject.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_disconnect(self) -> None:
+    """What 'disconnect' answers."""
+    one, other = self.one, self.other
+    #  bool QObject::disconnect(const QObject *sender, const char *signal,
+    #      const QObject *receiver, const char *member)
+    self.assertAnswer(
+        QObject.disconnect(other, 'Hello World', other, 'abcdefgh'), False)
+    self.assertAnswer(
+        QObject.disconnect(one, 'abcdefgh', one, 'x=1; y=2'), False)
+    self.assertAnswer(
+        QObject.disconnect(one, 'x=1; y=2', one, 'Hello World'), False)
+    sender = QObject()
+    receiver = QObject()
+    self.assertAnswer(
+        QObject.disconnect(sender, 'Hello World', receiver, 'abcdefgh'),
+        False)
+    #  bool QObject::disconnect(const QObject *sender, const QMetaMethod
+    #      &signal, const QObject *receiver, const QMetaMethod &member)
+    self.assertAnswer(
+        QObject.disconnect(other, QMetaMethod(), other, QMetaMethod()),
+        False)
+    self.assertAnswer(
+        QObject.disconnect(one, QMetaMethod(), one, QMetaMethod()), False)
+    self.assertAnswer(
+        QObject.disconnect(one, QMetaMethod(), one, QMetaMethod()), False)
+    sender2 = QObject()
+    receiver2 = QObject()
+    self.assertAnswer(
+        QObject.disconnect(sender2, QMetaMethod(), receiver2, QMetaMethod()),
+        False)
+    #  bool QObject::disconnect(const char *signal, const QObject *receiver,
+    #      const char *member) const
+    self.assertAnswer(
+        one.disconnect('Hello World', other, 'abcdefgh'), False)
+    self.assertAnswer(other.disconnect('abcdefgh', one, 'x=1; y=2'), False)
+    self.assertAnswer(one.disconnect('x=1; y=2', one, 'Hello World'), False)
+    receiver3 = QObject()
+    self.assertAnswer(
+        other.disconnect('Hello World', receiver3, 'abcdefgh'), False)
+    self.assertAnswer(one.disconnect(), False)
+    self.assertAnswer(one.disconnect('Hello World'), False)
+    self.assertAnswer(one.disconnect('Hello World', other), False)
+    #  bool QObject::disconnect(const QObject *receiver, const char *member)
+    #      const
+    self.assertAnswer(one.disconnect(other, 'Hello World'), False)
+    self.assertAnswer(other.disconnect(one, 'abcdefgh'), False)
+    self.assertAnswer(one.disconnect(one, 'x=1; y=2'), False)
+    receiver4 = QObject()
+    self.assertAnswer(other.disconnect(receiver4, 'Hello World'), False)
+    self.assertAnswer(one.disconnect(other), False)
 
   def test_meta_object(self) -> None:
     """What 'metaObject' answers."""
@@ -86,6 +137,13 @@ class TestQObject(CharonTest):
     self.assertIs(type(one.thread()), QThread)
     self.assertIs(type(other.thread()), QThread)
 
+  def test_children(self) -> None:
+    """What 'children' answers."""
+    one, other = self.one, self.other
+    #  const QObjectList &QObject::children() const
+    self.assertEqual(len(one.children()), 0)
+    self.assertEqual(len(other.children()), 0)
+
   def test_property(self) -> None:
     """What 'property' answers."""
     one, other = self.one, self.other
@@ -106,6 +164,15 @@ class TestQObject(CharonTest):
     #  QObject *QObject::parent() const
     self.assertIsNone(one.parent())
     self.assertIsNone(other.parent())
+
+  def test_inherits(self) -> None:
+    """What 'inherits' answers."""
+    one, other = self.one, self.other
+    #  bool QObject::inherits(const char *classname) const
+    self.assertAnswer(one.inherits('Hello World'), False)
+    self.assertAnswer(other.inherits('abcdefgh'), False)
+    self.assertAnswer(one.inherits('x=1; y=2'), False)
+    self.assertAnswer(other.inherits('Hello World'), False)
 
   def test_sender(self) -> None:
     """What 'sender' answers."""
@@ -128,6 +195,15 @@ class TestQObject(CharonTest):
     self.assertAnswer(one.receivers('Hello World'), 0)
     self.assertAnswer(other.receivers('abcdefgh'), 0)
 
+  def test_is_signal_connected(self) -> None:
+    """What 'isSignalConnected' answers."""
+    one, other = self.one, self.other
+    #  bool QObject::isSignalConnected(const QMetaMethod &signal) const
+    self.assertAnswer(one.isSignalConnected(QMetaMethod()), False)
+    self.assertAnswer(other.isSignalConnected(QMetaMethod()), False)
+    self.assertAnswer(one.isSignalConnected(QMetaMethod()), False)
+    self.assertAnswer(other.isSignalConnected(QMetaMethod()), False)
+
   def test_set_object_name(self) -> None:
     """What 'setObjectName' answers."""
     one, other = self.one, self.other
@@ -136,6 +212,15 @@ class TestQObject(CharonTest):
     self.assertAnswer(one.objectName(), 'Hello World')
     other.setObjectName('abcdefgh')
     self.assertAnswer(other.objectName(), 'abcdefgh')
+
+  def test_set_parent(self) -> None:
+    """What 'setParent' answers."""
+    one, other = self.one, self.other
+    #  void QObject::setParent(QObject *parent)
+    parent = QObject()
+    one.setParent(parent)
+    parent2 = QObject()
+    other.setParent(parent2)
 
   def test_set_property(self) -> None:
     """What 'setProperty' answers."""
@@ -275,6 +360,13 @@ class TestQObject(CharonTest):
     a02 = QObject()
     self.assertEmits(other.destroyed, (a02,), (a02,))
 
+  def test_delete_later(self) -> None:
+    """What 'deleteLater' answers."""
+    one, other = self.one, self.other
+    #  void QObject::deleteLater()
+    one.deleteLater()
+    other.deleteLater()
+
   def test_timer_event(self) -> None:
     """What 'timerEvent' answers."""
     one, other = self.one, self.other
@@ -292,3 +384,17 @@ class TestQObject(CharonTest):
     one.customEvent(event)
     event = QEvent(QEvent.Type.Leave)
     other.customEvent(event)
+
+  def test_connect_notify(self) -> None:
+    """What 'connectNotify' answers."""
+    one, other = self.one, self.other
+    #  void QObject::connectNotify(const QMetaMethod &signal)
+    one.connectNotify(QMetaMethod())
+    other.connectNotify(QMetaMethod())
+
+  def test_disconnect_notify(self) -> None:
+    """What 'disconnectNotify' answers."""
+    one, other = self.one, self.other
+    #  void QObject::disconnectNotify(const QMetaMethod &signal)
+    one.disconnectNotify(QMetaMethod())
+    other.disconnectNotify(QMetaMethod())

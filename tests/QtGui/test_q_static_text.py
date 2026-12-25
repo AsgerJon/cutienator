@@ -21,14 +21,14 @@ class TestQStaticText(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QStaticText()
+    self.one = QStaticText('Hello World')
     self.other = QStaticText()
 
   def test_text(self) -> None:
     """What 'text' answers."""
     one, other = self.one, self.other
     #  QString QStaticText::text() const
-    self.assertAnswer(one.text(), '')
+    self.assertAnswer(one.text(), 'Hello World')
     self.assertAnswer(other.text(), '')
 
   def test_text_format(self) -> None:
@@ -68,7 +68,6 @@ class TestQStaticText(CharonTest):
     one, other = self.one, self.other
     #  void QStaticText::setText(const QString &text)
     one.setText('Hello World')
-    self.assertAnswer(one.text(), 'Hello World')
     other.setText('abcdefgh')
     self.assertAnswer(other.text(), 'abcdefgh')
 
@@ -109,18 +108,37 @@ class TestQStaticText(CharonTest):
         other.performanceHint(),
         QStaticText.PerformanceHint.AggressiveCaching)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QStaticText::operator==(const QStaticText &a0) const
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QStaticText('Hello World'), False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QStaticText::operator!=(const QStaticText &a0) const
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QStaticText('Hello World'), True)
+
   def test_made(self) -> None:
     """What a new QStaticText answers."""
     one, other = self.one, self.other
     #  QStaticText::QStaticText()
     made = QStaticText()
+    self.assertAnswer(made.text(), '')
     #  QStaticText::QStaticText(const QString &text)
     made = QStaticText('Hello World')
-    self.assertAnswer(made.text(), 'Hello World')
     made = QStaticText('abcdefgh')
     self.assertAnswer(made.text(), 'abcdefgh')
     #  QStaticText::QStaticText(const QStaticText &other)
     made = QStaticText(other)
+    self.assertAnswer(made.text(), '')
     made = QStaticText(one)
 
   def test_prepare(self) -> None:

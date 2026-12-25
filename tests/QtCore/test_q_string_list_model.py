@@ -53,10 +53,8 @@ class TestQStringListModel(CharonTest):
     one, other = self.one, self.other
     #  QModelIndex QStringListModel::sibling(int row, int column, const
     #      QModelIndex &idx) const
-    given = one.sibling(2, 3, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
-    given = other.sibling(3, 5, QModelIndex())
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.sibling(2, 3, QModelIndex()), QModelIndex())
+    self.assertAnswer(other.sibling(3, 5, QModelIndex()), QModelIndex())
 
   def test_data(self) -> None:
     """What 'data' answers."""
@@ -117,6 +115,32 @@ class TestQStringListModel(CharonTest):
     self.assertAnswer(one.setData(QModelIndex(), QVariant(2.5), 5), False)
     self.assertAnswer(other.setData(QModelIndex(), QVariant(5), 7), False)
     self.assertAnswer(one.setData(QModelIndex(), QVariant(5)), False)
+
+  def test_set_item_data(self) -> None:
+    """What 'setItemData' answers."""
+    one, other = self.one, self.other
+    #  bool QStringListModel::setItemData(const QModelIndex &index, const
+    #      QMap<int, QVariant> &roles)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
+    self.assertAnswer(
+        one.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant(5), 3: QVariant('12')})),
+        False)
+    self.assertAnswer(
+        other.setItemData(
+            QModelIndex(),
+            QMap[int, QVariant]({2: QVariant('12'), 3: QVariant(2.5)})),
+        False)
 
   def test_set_string_list(self) -> None:
     """What 'setStringList' answers."""

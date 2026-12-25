@@ -7,6 +7,7 @@ TestQRasterMode asks each function of QRasterMode what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QRasterMode
 from cutienator.QtGui import QGuiApplication
 
@@ -70,6 +71,15 @@ class TestQRasterMode(CharonTest):
     one.setFaceMode(QRasterMode.FaceMode.Front)
     self.assertAnswer(one.faceMode(), QRasterMode.FaceMode.Front)
     other.setFaceMode(QRasterMode.FaceMode.FrontAndBack)
+
+  def test_made(self) -> None:
+    """What a new QRasterMode answers."""
+    #  Qt3DRender::QRasterMode::QRasterMode(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QRasterMode(parent)
+    parent2 = QNode()
+    made = QRasterMode(parent2)
+    made = QRasterMode()
 
   def test_raster_mode_changed(self) -> None:
     """What 'rasterModeChanged' answers."""

@@ -48,6 +48,13 @@ class TestQPieSeries(CharonTest):
     self.assertAnswer(one.type(), QAbstractSeries.SeriesType.Pie)
     self.assertAnswer(other.type(), QAbstractSeries.SeriesType.Pie)
 
+  def test_slices(self) -> None:
+    """What 'slices' answers."""
+    one, other = self.one, self.other
+    #  QList<QPieSlice *> QPieSeries::slices() const
+    self.assertEqual(len(one.slices()), 0)
+    self.assertEqual(len(other.slices()), 0)
+
   def test_count(self) -> None:
     """What 'count' answers."""
     one, other = self.one, self.other
@@ -229,6 +236,31 @@ class TestQPieSeries(CharonTest):
     self.assertAnswer(
         other.angleSpanLabelVisibility(), QPieSeries.LabelVisibility.Odd)
 
+  def test_set_slice_data(self) -> None:
+    """What 'setSliceData' answers."""
+    one, other = self.one, self.other
+    #  void QPieSeries::setSliceData(const QList<qreal> &newSliceData)
+    one.setSliceData(
+        QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertEqual(len(one.slices()), 8)
+    self.assertAnswer(one.count(), 8)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.sum(), 14.5)
+    self.assertAnswer(
+        one.sliceData(),
+        QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertEqual(len(one.children()), 8)
+    other.setSliceData(
+        QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertEqual(len(other.slices()), 8)
+    self.assertAnswer(other.count(), 8)
+    self.assertAnswer(other.isEmpty(), False)
+    self.assertAnswer(other.sum(), 14.5)
+    self.assertAnswer(
+        other.sliceData(),
+        QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertEqual(len(other.children()), 8)
+
   def test_set_slice_labels(self) -> None:
     """What 'setSliceLabels' answers."""
     one, other = self.one, self.other
@@ -244,6 +276,23 @@ class TestQPieSeries(CharonTest):
         other.sliceLabels(),
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
 
+  def test_lshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QPieSeries &QPieSeries::operator<<(QPieSlice *slice)
+    slice = QPieSlice()
+    one << slice
+    self.assertEqual(len(one.slices()), 1)
+    self.assertAnswer(one.count(), 1)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertEqual(len(one.children()), 1)
+    slice2 = QPieSlice()
+    other << slice2
+    self.assertEqual(len(other.slices()), 1)
+    self.assertAnswer(other.count(), 1)
+    self.assertAnswer(other.isEmpty(), False)
+    self.assertEqual(len(other.children()), 1)
+
   def test_made(self) -> None:
     """What a new QPieSeries answers."""
     #  QPieSeries::QPieSeries(QObject *parent)
@@ -256,19 +305,87 @@ class TestQPieSeries(CharonTest):
   def test_append(self) -> None:
     """What 'append' answers."""
     one, other = self.one, self.other
-    #  QPieSlice *QPieSeries::append(const QString &label, qreal value)
-    self.assertIs(type(one.append('Hello World', 1.5)), QPieSlice)
+    #  bool QPieSeries::append(QPieSlice *slice)
+    slice = QPieSlice()
+    self.assertAnswer(one.append(slice), True)
+    self.assertEqual(len(one.slices()), 1)
     self.assertAnswer(one.count(), 1)
     self.assertAnswer(one.isEmpty(), False)
-    self.assertAnswer(one.sum(), 1.5)
-    self.assertIs(type(other.append('abcdefgh', 0.25)), QPieSlice)
+    self.assertEqual(len(one.children()), 1)
+    slice2 = QPieSlice()
+    self.assertAnswer(other.append(slice2), True)
+    self.assertEqual(len(other.slices()), 1)
     self.assertAnswer(other.count(), 1)
     self.assertAnswer(other.isEmpty(), False)
+    self.assertEqual(len(other.children()), 1)
+    slice3 = QPieSlice()
+    self.assertAnswer(one.append(slice3), True)
+    self.assertEqual(len(one.slices()), 2)
+    self.assertAnswer(one.count(), 2)
+    self.assertEqual(len(one.children()), 2)
+    slice4 = QPieSlice()
+    self.assertAnswer(other.append(slice4), True)
+    self.assertEqual(len(other.slices()), 2)
+    self.assertAnswer(other.count(), 2)
+    self.assertEqual(len(other.children()), 2)
+    #  bool QPieSeries::append(const QList<QPieSlice *> &slices)
+    self.assertAnswer(
+        one.append(QList[QPieSlice]([QPieSlice(), QPieSlice()])), True)
+    self.assertEqual(len(one.slices()), 4)
+    self.assertAnswer(one.count(), 4)
+    self.assertEqual(len(one.children()), 4)
+    self.assertAnswer(
+        other.append(QList[QPieSlice]([QPieSlice(), QPieSlice()])), True)
+    self.assertEqual(len(other.slices()), 4)
+    self.assertAnswer(other.count(), 4)
+    self.assertEqual(len(other.children()), 4)
+    self.assertAnswer(
+        one.append(QList[QPieSlice]([QPieSlice(), QPieSlice()])), True)
+    self.assertEqual(len(one.slices()), 6)
+    self.assertAnswer(one.count(), 6)
+    self.assertEqual(len(one.children()), 6)
+    self.assertAnswer(
+        other.append(QList[QPieSlice]([QPieSlice(), QPieSlice()])), True)
+    self.assertEqual(len(other.slices()), 6)
+    self.assertAnswer(other.count(), 6)
+    self.assertEqual(len(other.children()), 6)
+    #  QPieSlice *QPieSeries::append(const QString &label, qreal value)
+    self.assertIs(type(one.append('Hello World', 1.5)), QPieSlice)
+    self.assertEqual(len(one.slices()), 7)
+    self.assertAnswer(one.count(), 7)
+    self.assertAnswer(one.sum(), 1.5)
+    self.assertEqual(len(one.children()), 7)
+    self.assertIs(type(other.append('abcdefgh', 0.25)), QPieSlice)
+    self.assertEqual(len(other.slices()), 7)
+    self.assertAnswer(other.count(), 7)
     self.assertAnswer(other.sum(), 0.25)
+    self.assertEqual(len(other.children()), 7)
+
+  def test_insert(self) -> None:
+    """What 'insert' answers."""
+    one, other = self.one, self.other
+    #  bool QPieSeries::insert(qsizetype index, QPieSlice *slice)
+    slice = QPieSlice()
+    self.assertAnswer(one.insert(2, slice), False)
+    slice2 = QPieSlice()
+    self.assertAnswer(other.insert(3, slice2), False)
+    slice3 = QPieSlice()
+    self.assertAnswer(one.insert(5, slice3), False)
+    slice4 = QPieSlice()
+    self.assertAnswer(other.insert(7, slice4), False)
 
   def test_remove(self) -> None:
     """What 'remove' answers."""
     one, other = self.one, self.other
+    #  bool QPieSeries::remove(QPieSlice *slice)
+    slice = QPieSlice()
+    self.assertAnswer(one.remove(slice), False)
+    slice2 = QPieSlice()
+    self.assertAnswer(other.remove(slice2), False)
+    slice3 = QPieSlice()
+    self.assertAnswer(one.remove(slice3), False)
+    slice4 = QPieSlice()
+    self.assertAnswer(other.remove(slice4), False)
     #  bool QPieSeries::remove(qsizetype index)
     self.assertAnswer(one.remove(2), False)
     self.assertAnswer(other.remove(3), False)
@@ -296,12 +413,68 @@ class TestQPieSeries(CharonTest):
     self.assertIsNone(one.find('Hello World'))
     self.assertIsNone(other.find('abcdefgh'))
 
+  def test_replace(self) -> None:
+    """What 'replace' answers."""
+    one, other = self.one, self.other
+    #  bool QPieSeries::replace(qsizetype index, QPieSlice *slice)
+    slice = QPieSlice()
+    self.assertAnswer(one.replace(2, slice), False)
+    slice2 = QPieSlice()
+    self.assertAnswer(other.replace(3, slice2), False)
+    slice3 = QPieSlice()
+    self.assertAnswer(one.replace(5, slice3), False)
+    slice4 = QPieSlice()
+    self.assertAnswer(other.replace(7, slice4), False)
+    #  bool QPieSeries::replace(QPieSlice *oldSlice, QPieSlice *newSlice)
+    oldSlice = QPieSlice()
+    newSlice = QPieSlice()
+    self.assertAnswer(one.replace(oldSlice, newSlice), False)
+    oldSlice2 = QPieSlice()
+    newSlice2 = QPieSlice()
+    self.assertAnswer(other.replace(oldSlice2, newSlice2), False)
+    oldSlice3 = QPieSlice()
+    newSlice3 = QPieSlice()
+    self.assertAnswer(one.replace(oldSlice3, newSlice3), False)
+    oldSlice4 = QPieSlice()
+    newSlice4 = QPieSlice()
+    self.assertAnswer(other.replace(oldSlice4, newSlice4), False)
+    #  bool QPieSeries::replace(const QList<QPieSlice *> &slices)
+    self.assertAnswer(
+        one.replace(QList[QPieSlice]([QPieSlice(), QPieSlice()])), True)
+    self.assertEqual(len(one.slices()), 2)
+    self.assertAnswer(one.count(), 2)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertEqual(len(one.children()), 2)
+    self.assertAnswer(
+        other.replace(QList[QPieSlice]([QPieSlice(), QPieSlice()])), True)
+    self.assertEqual(len(other.slices()), 2)
+    self.assertAnswer(other.count(), 2)
+    self.assertAnswer(other.isEmpty(), False)
+    self.assertEqual(len(other.children()), 2)
+    self.assertAnswer(
+        one.replace(QList[QPieSlice]([QPieSlice(), QPieSlice()])), True)
+    self.assertAnswer(
+        other.replace(QList[QPieSlice]([QPieSlice(), QPieSlice()])), True)
+
   def test_remove_multiple(self) -> None:
     """What 'removeMultiple' answers."""
     one, other = self.one, self.other
     #  void QPieSeries::removeMultiple(qsizetype index, int count)
     one.removeMultiple(2, 2)
     other.removeMultiple(3, 3)
+
+  def test_take(self) -> None:
+    """What 'take' answers."""
+    one, other = self.one, self.other
+    #  bool QPieSeries::take(QPieSlice *slice)
+    slice = QPieSlice()
+    self.assertAnswer(one.take(slice), False)
+    slice2 = QPieSlice()
+    self.assertAnswer(other.take(slice2), False)
+    slice3 = QPieSlice()
+    self.assertAnswer(one.take(slice3), False)
+    slice4 = QPieSlice()
+    self.assertAnswer(other.take(slice4), False)
 
   def test_handle_slice_change(self) -> None:
     """What 'handleSliceChange' answers."""
@@ -375,6 +548,42 @@ class TestQPieSeries(CharonTest):
     self.assertEmits(one.holeSizeChanged, (), ())
     self.assertEmits(other.holeSizeChanged, (), ())
 
+  def test_clicked(self) -> None:
+    """What 'clicked' answers."""
+    one, other = self.one, self.other
+    #  void QPieSeries::clicked(QPieSlice *slice)
+    slice = QPieSlice()
+    self.assertEmits(one.clicked, (slice,), (slice,))
+    slice2 = QPieSlice()
+    self.assertEmits(other.clicked, (slice2,), (slice2,))
+
+  def test_double_clicked(self) -> None:
+    """What 'doubleClicked' answers."""
+    one, other = self.one, self.other
+    #  void QPieSeries::doubleClicked(QPieSlice *slice)
+    slice = QPieSlice()
+    self.assertEmits(one.doubleClicked, (slice,), (slice,))
+    slice2 = QPieSlice()
+    self.assertEmits(other.doubleClicked, (slice2,), (slice2,))
+
+  def test_pressed(self) -> None:
+    """What 'pressed' answers."""
+    one, other = self.one, self.other
+    #  void QPieSeries::pressed(QPieSlice *slice)
+    slice = QPieSlice()
+    self.assertEmits(one.pressed, (slice,), (slice,))
+    slice2 = QPieSlice()
+    self.assertEmits(other.pressed, (slice2,), (slice2,))
+
+  def test_released(self) -> None:
+    """What 'released' answers."""
+    one, other = self.one, self.other
+    #  void QPieSeries::released(QPieSlice *slice)
+    slice = QPieSlice()
+    self.assertEmits(one.released, (slice,), (slice,))
+    slice2 = QPieSlice()
+    self.assertEmits(other.released, (slice2,), (slice2,))
+
   def test_angle_span_visible_limit_changed(self) -> None:
     """What 'angleSpanVisibleLimitChanged' answers."""
     one, other = self.one, self.other
@@ -395,6 +604,19 @@ class TestQPieSeries(CharonTest):
         other.angleSpanLabelVisibilityChanged,
         (QPieSeries.LabelVisibility.Odd,),
         (QPieSeries.LabelVisibility.Odd,))
+
+  def test_slice_data_changed(self) -> None:
+    """What 'sliceDataChanged' answers."""
+    one, other = self.one, self.other
+    #  void QPieSeries::sliceDataChanged(const QList<qreal> &sliceData)
+    self.assertEmits(
+        one.sliceDataChanged,
+        (QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),),
+        (QList[float]([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]),))
+    self.assertEmits(
+        other.sliceDataChanged,
+        (QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),),
+        (QList[float]([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]),))
 
   def test_slice_labels_changed(self) -> None:
     """What 'sliceLabelsChanged' answers."""

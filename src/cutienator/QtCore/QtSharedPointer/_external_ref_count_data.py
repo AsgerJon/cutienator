@@ -5,8 +5,8 @@ QtSharedPointer::ExternalRefCountData binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qsharedpointer_impl.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-07, and 'destroy', written by hand
+#  on 2026-12-25, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -342,7 +342,17 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtsharedpointer-externalrefcountdata.html#destroy
+
+    Raises
+    ------
+
+    ValueError
+      It names no destroyer: C++ calls the address 0 (by hand on 2026-12-25,
+      the ledger's P324).
     """
+    if not self._getDestroyer():
+      raise ValueError('This ExternalRefCountData names no destroyer: '
+                       'there is nothing to call.')
     #  void QtSharedPointer::ExternalRefCountData::destroy()
     self.uglySide.call(
         'ritual_ZN15QtSharedPointer20ExternalRefCountData7destroyEv',

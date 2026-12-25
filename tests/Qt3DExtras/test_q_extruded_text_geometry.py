@@ -8,9 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QAttribute
+from cutienator.Qt3DCore import QAttribute, QNode
 from cutienator.Qt3DExtras import QExtrudedTextGeometry
-from cutienator.QtCore import QStringList
 from cutienator.QtGui import QFont, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -78,33 +77,6 @@ class TestQExtrudedTextGeometry(CharonTest):
     self.assertAnswer(one.text(), '')
     self.assertAnswer(other.text(), '')
 
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont Qt3DExtras::QExtrudedTextGeometry::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'Arial')
-    self.assertAnswer(given.families(), QStringList(['Arial']))
-    self.assertAnswer(given.pointSize(), 4)
-    self.assertAnswer(given.pointSizeF(), 4.0)
-    self.assertAnswer(
-        given.key(), 'Arial,4,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(), 'Arial,4,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131074)
-    given = other.font()
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'Arial')
-    self.assertAnswer(given.families(), QStringList(['Arial']))
-    self.assertAnswer(given.pointSize(), 4)
-    self.assertAnswer(given.pointSizeF(), 4.0)
-    self.assertAnswer(
-        given.key(), 'Arial,4,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(), 'Arial,4,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131074)
-
   def test_extrusion_length(self) -> None:
     """What 'extrusionLength' answers."""
     one, other = self.one, self.other
@@ -126,7 +98,9 @@ class TestQExtrudedTextGeometry(CharonTest):
     one, other = self.one, self.other
     #  void Qt3DExtras::QExtrudedTextGeometry::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_depth(self) -> None:
     """What 'setDepth' answers."""
@@ -138,6 +112,16 @@ class TestQExtrudedTextGeometry(CharonTest):
     other.setDepth(0.25)
     self.assertAnswer(other.extrusionLength(), 0.25)
 
+  def test_made(self) -> None:
+    """What a new QExtrudedTextGeometry answers."""
+    #  Qt3DExtras::QExtrudedTextGeometry::QExtrudedTextGeometry(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QExtrudedTextGeometry(parent)
+    parent2 = QNode()
+    made = QExtrudedTextGeometry(parent2)
+    made = QExtrudedTextGeometry()
+
   def test_text_changed(self) -> None:
     """What 'textChanged' answers."""
     one, other = self.one, self.other
@@ -145,6 +129,19 @@ class TestQExtrudedTextGeometry(CharonTest):
     #      &text)
     self.assertEmits(one.textChanged, ('Hello World',), ('Hello World',))
     self.assertEmits(other.textChanged, ('abcdefgh',), ('abcdefgh',))
+
+  def test_font_changed(self) -> None:
+    """What 'fontChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QExtrudedTextGeometry::fontChanged(const QFont &font)
+    self.assertEmits(
+        one.fontChanged,
+        (QFont('Hello World', 12),),
+        (QFont('Hello World', 12, 400, False),))
+    self.assertEmits(
+        other.fontChanged,
+        (QFont('abcdefgh', 9, 75),),
+        (QFont('abcdefgh', 9, 75, False),))
 
   def test_depth_changed(self) -> None:
     """What 'depthChanged' answers."""

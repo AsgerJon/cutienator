@@ -11,6 +11,7 @@ from cutienator.QtCore import QByteArray, QEvent, QList, QRect, QSize
 from cutienator.QtCore import QVariant, Qt
 from cutienator.QtGui import QImage, QPixmap, QRegion, QResizeEvent
 from cutienator.QtWidgets import QApplication, QPushButton, QWidget, QWizard
+from cutienator.QtWidgets import QWizardPage
 
 from tests.charon_test import CharonTest
 
@@ -173,6 +174,19 @@ class TestQWizard(CharonTest):
     self.assertAnswer(one.sizeHint(), QSize(500, 360))
     self.assertAnswer(other.sizeHint(), QSize(500, 360))
 
+  def test_set_page(self) -> None:
+    """What 'setPage' answers."""
+    one, other = self.one, self.other
+    #  void QWizard::setPage(int id, QWizardPage *page)
+    page = QWizardPage()
+    one.setPage(2, page)
+    self.assertAnswer(one.pageIds(), QList[int]([2]))
+    self.assertAnswer(one.startId(), 2)
+    page2 = QWizardPage()
+    other.setPage(3, page2)
+    self.assertAnswer(other.pageIds(), QList[int]([3]))
+    self.assertAnswer(other.startId(), 3)
+
   def test_set_start_id(self) -> None:
     """What 'setStartId' answers."""
     one, other = self.one, self.other
@@ -291,6 +305,15 @@ class TestQWizard(CharonTest):
                 QByteArray(
                     b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 '))))
 
+  def test_set_side_widget(self) -> None:
+    """What 'setSideWidget' answers."""
+    one, other = self.one, self.other
+    #  void QWizard::setSideWidget(QWidget *widget)
+    widget = QWidget()
+    one.setSideWidget(widget)
+    widget2 = QWidget()
+    other.setSideWidget(widget2)
+
   def test_set_default_property(self) -> None:
     """What 'setDefaultProperty' answers."""
     one, other = self.one, self.other
@@ -335,6 +358,18 @@ class TestQWizard(CharonTest):
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204479))
     self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    parent2 = QWidget()
+    made = QWizard(parent2, Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013253629))
     made = QWizard()
     parent3 = QWidget()
     made = QWizard(parent3)
@@ -347,6 +382,19 @@ class TestQWizard(CharonTest):
     self.assertAnswer(made.height(), 30)
     self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
     self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+
+  def test_add_page(self) -> None:
+    """What 'addPage' answers."""
+    one, other = self.one, self.other
+    #  int QWizard::addPage(QWizardPage *page)
+    page = QWizardPage()
+    self.assertAnswer(one.addPage(page), 0)
+    self.assertAnswer(one.pageIds(), QList[int]([0]))
+    self.assertAnswer(one.startId(), 0)
+    page2 = QWizardPage()
+    self.assertAnswer(other.addPage(page2), 0)
+    self.assertAnswer(other.pageIds(), QList[int]([0]))
+    self.assertAnswer(other.startId(), 0)
 
   def test_remove_page(self) -> None:
     """What 'removePage' answers."""

@@ -7,6 +7,7 @@ TestQTexture2D asks each function of QTexture2D what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QTexture2D
 from cutienator.QtGui import QGuiApplication
 
@@ -40,3 +41,12 @@ class TestQTexture2D(CharonTest):
     #  const QMetaObject *Qt3DRender::QTexture2D::metaObject() const
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
+
+  def test_made(self) -> None:
+    """What a new QTexture2D answers."""
+    #  Qt3DRender::QTexture2D::QTexture2D(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QTexture2D(parent)
+    parent2 = QNode()
+    made = QTexture2D(parent2)
+    made = QTexture2D()

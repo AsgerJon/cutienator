@@ -5904,3 +5904,12 @@ QtCore QMetaObject _q_meta_object EDITED checkConnectArgs refuses a text with no
 QtCore QReadWriteLock _q_read_write_lock EDITED __init__ and _dropLock: one that is locked is not removed, by hand on 2026-12-25 (the ledger's P314)
 QtCore QRegularExpression _q_regular_expression EDITED the match holds the text itself, by hand on 2026-12-25 (the ledger's P315)
 QtCore5Compat QRegExp _q_reg_exp EDITED exactMatch, indexIn, lastIndexIn, matchedLength, capturedTexts, cap, pos, setPattern, setCaseSensitivity, setPatternSyntax, __init__ (a copy), swap; new: _noteMatch, _settle, _findPlaces: the places of a match are the object's own, by hand on 2026-12-25 (the ledger's P317)
+QtCore QtSharedPointer::ExternalRefCountData _external_ref_count_data EDITED what Charon found, mended by hand on 2026-12-25 (the ledger's P318 to P324)
+QtCore QDebug _q_debug EDITED what Charon found, mended by hand on 2026-12-25 (the ledger's P318 to P324)
+QtCore5Compat QStringRef _q_string_ref EDITED what Charon found, mended by hand on 2026-12-25 (the ledger's P318 to P324)
+QtHttpServer QHttpServerRequest _q_http_server_request EDITED what Charon found, mended by hand on 2026-12-25 (the ledger's P318 to P324)
+QtQmlCompiler QQmlSA::Element _element EDITED what Charon found, mended by hand on 2026-12-25 (the ledger's P318 to P324)
+QtQmlCompiler QQmlSA::LoggerWarningId _logger_warning_id EDITED __init__ (of a text, and of another one): it keeps the text it is a view of, by hand on 2026-12-25 (the ledger's P326)
+QtWebSockets QWebSocket _q_web_socket EDITED __called_signals__: 'error' is a function and a signal, by hand on 2026-12-25 (the ledger's P327)
+QtMultimedia QAudioDecoder _q_audio_decoder EDITED __called_signals__: 'error' is a function and a signal, by hand on 2026-12-25 (the ledger's P327)
+QtCore CalledSignal _called_signal EDITED written whole by hand on 2026-12-25 (the ledger's P327), no class of Qt: the signal of one object that has a function of the same name

@@ -8,9 +8,9 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
+from cutienator.QtCore import QList, QObject
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtLocation import QGeoRouteReply, QGeoRouteRequest
+from cutienator.QtLocation import QGeoRoute, QGeoRouteReply, QGeoRouteRequest
 
 from tests.charon_test import CharonTest
 
@@ -75,6 +75,13 @@ class TestQGeoRouteReply(CharonTest):
     given = other.request()
     self.assertIs(type(given), QGeoRouteRequest)
 
+  def test_routes(self) -> None:
+    """What 'routes' answers."""
+    one, other = self.one, self.other
+    #  QList<QGeoRoute> QGeoRouteReply::routes() const
+    self.assertEqual(len(one.routes()), 0)
+    self.assertEqual(len(other.routes()), 0)
+
   def test_set_error(self) -> None:
     """What 'setError' answers."""
     one, other = self.one, self.other
@@ -89,6 +96,35 @@ class TestQGeoRouteReply(CharonTest):
     one.setFinished(True)
     other.setFinished(False)
     self.assertAnswer(other.isFinished(), False)
+
+  def test_set_routes(self) -> None:
+    """What 'setRoutes' answers."""
+    one, other = self.one, self.other
+    #  void QGeoRouteReply::setRoutes(const QList<QGeoRoute> &routes)
+    one.setRoutes(
+        QList[QGeoRoute](
+            [
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute()]))
+    self.assertEqual(len(one.routes()), 8)
+    other.setRoutes(
+        QList[QGeoRoute](
+            [
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute()]))
+    self.assertEqual(len(other.routes()), 8)
 
   def test_made(self) -> None:
     """What a new QGeoRouteReply answers."""
@@ -143,3 +179,32 @@ class TestQGeoRouteReply(CharonTest):
         one.errorOccurred,
         (QGeoRouteReply.Error.EngineNotSetError,),
         (QGeoRouteReply.Error.EngineNotSetError, ''))
+
+  def test_add_routes(self) -> None:
+    """What 'addRoutes' answers."""
+    one, other = self.one, self.other
+    #  void QGeoRouteReply::addRoutes(const QList<QGeoRoute> &routes)
+    one.addRoutes(
+        QList[QGeoRoute](
+            [
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute()]))
+    self.assertEqual(len(one.routes()), 8)
+    other.addRoutes(
+        QList[QGeoRoute](
+            [
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute(),
+                QGeoRoute()]))
+    self.assertEqual(len(other.routes()), 8)

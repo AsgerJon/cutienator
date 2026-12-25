@@ -7,7 +7,7 @@ TestQPolygon asks each function of QPolygon what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QPoint, QPointF, QRect, Qt
+from cutienator.QtCore import QList, QPoint, QPointF, QRect, Qt
 from cutienator.QtGui import QGuiApplication, QPolygon, QPolygonF
 
 from tests.charon_test import CharonTest
@@ -199,6 +199,51 @@ class TestQPolygon(CharonTest):
     """What a new QPolygon answers."""
     #  QPolygon::QPolygon()
     self.assertAnswer(QPolygon(), QPolygon([]))
+    #  QPolygon::QPolygon(const QList<QPoint> &v)
+    self.assertAnswer(
+        QPolygon(
+            QList[QPoint](
+                [
+                    QPoint(3, -4),
+                    QPoint(-7, 5),
+                    QPoint(12, 9),
+                    QPoint(3, -4),
+                    QPoint(-7, 5),
+                    QPoint(12, 9),
+                    QPoint(3, -4),
+                    QPoint(-7, 5)])),
+        QPolygon(
+            [
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5)]))
+    self.assertAnswer(
+        QPolygon(
+            QList[QPoint](
+                [
+                    QPoint(-7, 5),
+                    QPoint(12, 9),
+                    QPoint(3, -4),
+                    QPoint(-7, 5),
+                    QPoint(12, 9),
+                    QPoint(3, -4),
+                    QPoint(-7, 5),
+                    QPoint(12, 9)])),
+        QPolygon(
+            [
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9),
+                QPoint(3, -4),
+                QPoint(-7, 5),
+                QPoint(12, 9)]))
     #  QPolygon::QPolygon(const QRect &r, bool closed)
     self.assertAnswer(
         QPolygon(QRect(2, 3, 40, 30), True),

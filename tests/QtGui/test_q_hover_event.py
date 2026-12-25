@@ -22,7 +22,12 @@ class TestQHoverEvent(CharonTest):
   def setUp(self) -> None:
     """The objects the calls are made on."""
     self.one = QHoverEvent(
-        QEvent.Type.Timer, QPointF(1.5, -2.0), QPointF(-0.75, 3.25))
+        QEvent.Type.Timer,
+        QPointF(1.5, -2.0),
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        Qt.KeyboardModifiers.ShiftModifier,
+        QPointingDevice())
     self.other = QHoverEvent(
         QEvent.Type.MaxUser, QPointF(-0.75, 3.25), QPointF(4.0, 0.5))
 
@@ -58,14 +63,14 @@ class TestQHoverEvent(CharonTest):
     """What 'oldPos' answers."""
     one, other = self.one, self.other
     #  QPoint QHoverEvent::oldPos() const
-    self.assertAnswer(one.oldPos(), QPoint(-1, 3))
+    self.assertAnswer(one.oldPos(), QPoint(4, 1))
     self.assertAnswer(other.oldPos(), QPoint(4, 1))
 
   def test_old_pos_f(self) -> None:
     """What 'oldPosF' answers."""
     one, other = self.one, self.other
     #  QPointF QHoverEvent::oldPosF() const
-    self.assertAnswer(one.oldPosF(), QPointF(-0.75, 3.25))
+    self.assertAnswer(one.oldPosF(), QPointF(4.0, 0.5))
     self.assertAnswer(other.oldPosF(), QPointF(4.0, 0.5))
 
   def test_made(self) -> None:
@@ -81,31 +86,42 @@ class TestQHoverEvent(CharonTest):
         QPointF(4.0, 0.5),
         Qt.KeyboardModifiers.ShiftModifier,
         device)
-    self.assertAnswer(made.oldPos(), QPoint(4, 1))
-    self.assertAnswer(made.oldPosF(), QPointF(4.0, 0.5))
-    self.assertAnswer(made.globalPosition(), QPointF(-0.75, 3.25))
+    device2 = QPointingDevice()
+    made = QHoverEvent(
+        QEvent.Type.MaxUser,
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        QPointF(1.5, -2.0),
+        Qt.KeyboardModifiers.KeyboardModifierMask,
+        device2)
+    self.assertAnswer(made.pos(), QPoint(-1, 3))
+    self.assertAnswer(made.posF(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.oldPos(), QPoint(2, -2))
+    self.assertAnswer(made.oldPosF(), QPointF(1.5, -2.0))
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.scenePosition(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.globalPosition(), QPointF(4.0, 0.5))
     self.assertAnswer(
-        made.pointerType(), QPointingDevice.PointerType.Unknown)
-    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
-    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QHoverEvent(
         QEvent.Type.Timer,
         QPointF(1.5, -2.0),
         QPointF(-0.75, 3.25),
         QPointF(4.0, 0.5))
-    self.assertAnswer(made.oldPos(), QPoint(4, 1))
-    self.assertAnswer(made.oldPosF(), QPointF(4.0, 0.5))
-    self.assertAnswer(made.globalPosition(), QPointF(-0.75, 3.25))
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Generic)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Mouse)
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.NoModifier)
     made = QHoverEvent(
         QEvent.Type.Timer,
         QPointF(1.5, -2.0),
         QPointF(-0.75, 3.25),
         QPointF(4.0, 0.5),
         Qt.KeyboardModifiers.ShiftModifier)
-    self.assertAnswer(made.oldPos(), QPoint(4, 1))
-    self.assertAnswer(made.oldPosF(), QPointF(4.0, 0.5))
-    self.assertAnswer(made.globalPosition(), QPointF(-0.75, 3.25))
-    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Generic)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Mouse)
     #  QHoverEvent::QHoverEvent(Type type, const QPointF &pos, const QPointF
     #      &oldPos, Qt::KeyboardModifiers modifiers, const QPointingDevice
     #      *device)
@@ -116,15 +132,40 @@ class TestQHoverEvent(CharonTest):
         QPointF(-0.75, 3.25),
         Qt.KeyboardModifiers.ShiftModifier,
         device3)
+    self.assertAnswer(made.oldPos(), QPoint(-1, 3))
+    self.assertAnswer(made.oldPosF(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.globalPosition(), QPointF(1.5, -2.0))
+    device4 = QPointingDevice()
+    made = QHoverEvent(
+        QEvent.Type.MaxUser,
+        QPointF(-0.75, 3.25),
+        QPointF(4.0, 0.5),
+        Qt.KeyboardModifiers.KeyboardModifierMask,
+        device4)
+    self.assertAnswer(made.pos(), QPoint(-1, 3))
+    self.assertAnswer(made.posF(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.scenePosition(), QPointF(-0.75, 3.25))
     self.assertAnswer(
-        made.pointerType(), QPointingDevice.PointerType.Unknown)
-    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Unknown)
-    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QHoverEvent(
         QEvent.Type.Timer, QPointF(1.5, -2.0), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.oldPos(), QPoint(-1, 3))
+    self.assertAnswer(made.oldPosF(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.globalPosition(), QPointF(1.5, -2.0))
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Generic)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Mouse)
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.NoModifier)
     made = QHoverEvent(
         QEvent.Type.Timer,
         QPointF(1.5, -2.0),
         QPointF(-0.75, 3.25),
         Qt.KeyboardModifiers.ShiftModifier)
-    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(made.oldPos(), QPoint(-1, 3))
+    self.assertAnswer(made.oldPosF(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.globalPosition(), QPointF(1.5, -2.0))
+    self.assertAnswer(
+        made.pointerType(), QPointingDevice.PointerType.Generic)
+    self.assertAnswer(made.deviceType(), QInputDevice.DeviceType.Mouse)

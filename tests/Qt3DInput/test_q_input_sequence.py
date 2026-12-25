@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DInput import QInputSequence
 from cutienator.QtGui import QGuiApplication
 
@@ -57,6 +58,14 @@ class TestQInputSequence(CharonTest):
     self.assertAnswer(one.buttonInterval(), 0)
     self.assertAnswer(other.buttonInterval(), 0)
 
+  def test_sequences(self) -> None:
+    """What 'sequences' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractActionInput *> Qt3DInput::QInputSequence::sequences()
+    #      const
+    self.assertEqual(len(one.sequences()), 0)
+    self.assertEqual(len(other.sequences()), 0)
+
   def test_set_timeout(self) -> None:
     """What 'setTimeout' answers."""
     one, other = self.one, self.other
@@ -74,6 +83,15 @@ class TestQInputSequence(CharonTest):
     self.assertAnswer(one.buttonInterval(), 2)
     other.setButtonInterval(3)
     self.assertAnswer(other.buttonInterval(), 3)
+
+  def test_made(self) -> None:
+    """What a new QInputSequence answers."""
+    #  Qt3DInput::QInputSequence::QInputSequence(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QInputSequence(parent)
+    parent2 = QNode()
+    made = QInputSequence(parent2)
+    made = QInputSequence()
 
   def test_timeout_changed(self) -> None:
     """What 'timeoutChanged' answers."""

@@ -108,6 +108,15 @@ class TestQSurface3DSeries(CharonTest):
     self.assertAnswer(one.wireframeColor(), QColor(0, 0, 0, 255))
     self.assertAnswer(other.wireframeColor(), QColor(0, 0, 0, 255))
 
+  def test_set_data_proxy(self) -> None:
+    """What 'setDataProxy' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::setDataProxy(QSurfaceDataProxy *proxy)
+    proxy = QSurfaceDataProxy()
+    one.setDataProxy(proxy)
+    proxy2 = QSurfaceDataProxy()
+    other.setDataProxy(proxy2)
+
   def test_set_selected_point(self) -> None:
     """What 'setSelectedPoint' answers."""
     one, other = self.one, self.other
@@ -175,12 +184,31 @@ class TestQSurface3DSeries(CharonTest):
 
   def test_made(self) -> None:
     """What a new QSurface3DSeries answers."""
-    #  QSurface3DSeries::QSurface3DSeries(QObject *parent)
+    #  QSurface3DSeries::QSurface3DSeries(QSurfaceDataProxy *dataProxy,
+    #      QObject *parent)
+    dataProxy3 = QSurfaceDataProxy()
     parent = QObject()
-    made = QSurface3DSeries(parent)
+    made = QSurface3DSeries(dataProxy3, parent)
+    dataProxy4 = QSurfaceDataProxy()
     parent2 = QObject()
-    made = QSurface3DSeries(parent2)
+    made = QSurface3DSeries(dataProxy4, parent2)
+    dataProxy5 = QSurfaceDataProxy()
+    made = QSurface3DSeries(dataProxy5)
+    #  QSurface3DSeries::QSurface3DSeries(QObject *parent)
+    parent3 = QObject()
+    made = QSurface3DSeries(parent3)
+    parent4 = QObject()
+    made = QSurface3DSeries(parent4)
     made = QSurface3DSeries()
+
+  def test_data_proxy_changed(self) -> None:
+    """What 'dataProxyChanged' answers."""
+    one, other = self.one, self.other
+    #  void QSurface3DSeries::dataProxyChanged(QSurfaceDataProxy *proxy)
+    proxy = QSurfaceDataProxy()
+    self.assertEmits(one.dataProxyChanged, (proxy,), (proxy,))
+    proxy2 = QSurfaceDataProxy()
+    self.assertEmits(other.dataProxyChanged, (proxy2,), (proxy2,))
 
   def test_selected_point_changed(self) -> None:
     """What 'selectedPointChanged' answers."""

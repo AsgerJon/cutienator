@@ -7,7 +7,7 @@ TestQJoint asks each function of QJoint what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DCore import QJoint
+from cutienator.Qt3DCore import QJoint, QNode
 from cutienator.QtGui import QGuiApplication, QMatrix4x4, QQuaternion
 from cutienator.QtGui import QVector3D
 
@@ -130,6 +130,13 @@ class TestQJoint(CharonTest):
     #  QString Qt3DCore::QJoint::name() const
     self.assertAnswer(one.name(), '')
     self.assertAnswer(other.name(), '')
+
+  def test_child_joints(self) -> None:
+    """What 'childJoints' answers."""
+    one, other = self.one, self.other
+    #  QList<QJoint *> Qt3DCore::QJoint::childJoints() const
+    self.assertEqual(len(one.childJoints()), 0)
+    self.assertEqual(len(other.childJoints()), 0)
 
   def test_set_scale(self) -> None:
     """What 'setScale' answers."""
@@ -301,6 +308,39 @@ class TestQJoint(CharonTest):
     #  void Qt3DCore::QJoint::setToIdentity()
     one.setToIdentity()
     other.setToIdentity()
+
+  def test_made(self) -> None:
+    """What a new QJoint answers."""
+    #  Qt3DCore::QJoint::QJoint(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QJoint(parent)
+    parent2 = QNode()
+    made = QJoint(parent2)
+    made = QJoint()
+
+  def test_add_child_joint(self) -> None:
+    """What 'addChildJoint' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QJoint::addChildJoint(QJoint *joint)
+    joint = QJoint()
+    one.addChildJoint(joint)
+    self.assertEqual(len(one.childJoints()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    joint2 = QJoint()
+    other.addChildJoint(joint2)
+    self.assertEqual(len(other.childJoints()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_child_joint(self) -> None:
+    """What 'removeChildJoint' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DCore::QJoint::removeChildJoint(QJoint *joint)
+    joint = QJoint()
+    one.removeChildJoint(joint)
+    joint2 = QJoint()
+    other.removeChildJoint(joint2)
 
   def test_scale_changed(self) -> None:
     """What 'scaleChanged' answers."""

@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DInput import QButtonAxisInput
 from cutienator.QtCore import QList
 from cutienator.QtGui import QGuiApplication
@@ -81,6 +82,16 @@ class TestQButtonAxisInput(CharonTest):
     other.setScale(0.25)
     self.assertAnswer(other.scale(), 0.25)
 
+  def test_set_buttons(self) -> None:
+    """What 'setButtons' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QButtonAxisInput::setButtons(const QList<int>
+    #      &buttons)
+    one.setButtons(QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(one.buttons(), QList[int]([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.setButtons(QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(other.buttons(), QList[int]([3, 5, 7, 2, 3, 5, 7, 2]))
+
   def test_set_acceleration(self) -> None:
     """What 'setAcceleration' answers."""
     one, other = self.one, self.other
@@ -99,12 +110,35 @@ class TestQButtonAxisInput(CharonTest):
     other.setDeceleration(0.25)
     self.assertAnswer(other.deceleration(), 0.25)
 
+  def test_made(self) -> None:
+    """What a new QButtonAxisInput answers."""
+    #  Qt3DInput::QButtonAxisInput::QButtonAxisInput(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QButtonAxisInput(parent)
+    parent2 = QNode()
+    made = QButtonAxisInput(parent2)
+    made = QButtonAxisInput()
+
   def test_scale_changed(self) -> None:
     """What 'scaleChanged' answers."""
     one, other = self.one, self.other
     #  void Qt3DInput::QButtonAxisInput::scaleChanged(float scale)
     self.assertEmits(one.scaleChanged, (1.5,), (1.5,))
     self.assertEmits(other.scaleChanged, (0.25,), (0.25,))
+
+  def test_buttons_changed(self) -> None:
+    """What 'buttonsChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DInput::QButtonAxisInput::buttonsChanged(const QList<int>
+    #      &buttons)
+    self.assertEmits(
+        one.buttonsChanged,
+        (QList[int]([2, 3, 5, 7, 2, 3, 5, 7]),),
+        (QList[int]([2, 3, 5, 7, 2, 3, 5, 7]),))
+    self.assertEmits(
+        other.buttonsChanged,
+        (QList[int]([3, 5, 7, 2, 3, 5, 7, 2]),),
+        (QList[int]([3, 5, 7, 2, 3, 5, 7, 2]),))
 
   def test_acceleration_changed(self) -> None:
     """What 'accelerationChanged' answers."""

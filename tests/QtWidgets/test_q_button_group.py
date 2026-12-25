@@ -47,6 +47,13 @@ class TestQButtonGroup(CharonTest):
     self.assertAnswer(one.exclusive(), True)
     self.assertAnswer(other.exclusive(), True)
 
+  def test_buttons(self) -> None:
+    """What 'buttons' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractButton *> QButtonGroup::buttons() const
+    self.assertEqual(len(one.buttons()), 0)
+    self.assertEqual(len(other.buttons()), 0)
+
   def test_checked_button(self) -> None:
     """What 'checkedButton' answers."""
     one, other = self.one, self.other
@@ -109,10 +116,13 @@ class TestQButtonGroup(CharonTest):
     #  void QButtonGroup::addButton(QAbstractButton *a0, int id)
     a0 = QPushButton('Hello World')
     one.addButton(a0, 2)
+    self.assertEqual(len(one.buttons()), 1)
     a02 = QPushButton('a')
     other.addButton(a02, 3)
+    self.assertEqual(len(other.buttons()), 1)
     a03 = QPushButton('Hello World')
     one.addButton(a03)
+    self.assertEqual(len(one.buttons()), 2)
 
   def test_remove_button(self) -> None:
     """What 'removeButton' answers."""

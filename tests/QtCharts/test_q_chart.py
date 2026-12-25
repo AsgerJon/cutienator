@@ -7,9 +7,10 @@ TestQChart asks each function of QChart what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCharts import QChart, QLegend
-from cutienator.QtCore import QEasingCurve, QLocale, QMargins, QRectF, QSizeF
-from cutienator.QtCore import Qt
+from cutienator.QtCharts import QAreaSeries, QBarCategoryAxis, QChart
+from cutienator.QtCharts import QLegend
+from cutienator.QtCore import QEasingCurve, QLocale, QMargins, QPointF
+from cutienator.QtCore import QRectF, QSizeF, Qt
 from cutienator.QtGui import QBrush, QColor, QFont, QPen
 from cutienator.QtWidgets import QApplication, QGraphicsItem
 from cutienator.QtWidgets import QGraphicsRectItem
@@ -42,6 +43,45 @@ class TestQChart(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_series(self) -> None:
+    """What 'series' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractSeries *> QChart::series() const
+    self.assertEqual(len(one.series()), 0)
+    self.assertEqual(len(other.series()), 0)
+
+  def test_axis_x(self) -> None:
+    """What 'axisX' answers."""
+    one, other = self.one, self.other
+    #  QAbstractAxis *QChart::axisX(QAbstractSeries *series) const
+    series = QAreaSeries()
+    self.assertIsNone(one.axisX(series))
+    series2 = QAreaSeries()
+    self.assertIsNone(other.axisX(series2))
+    self.assertIsNone(one.axisX())
+
+  def test_axis_y(self) -> None:
+    """What 'axisY' answers."""
+    one, other = self.one, self.other
+    #  QAbstractAxis *QChart::axisY(QAbstractSeries *series) const
+    series = QAreaSeries()
+    self.assertIsNone(one.axisY(series))
+    series2 = QAreaSeries()
+    self.assertIsNone(other.axisY(series2))
+    self.assertIsNone(one.axisY())
+
+  def test_axes(self) -> None:
+    """What 'axes' answers."""
+    one, other = self.one, self.other
+    #  QList<QAbstractAxis *> QChart::axes(Qt::Orientations orientation,
+    #      QAbstractSeries *series) const
+    series = QAreaSeries()
+    self.assertEqual(len(one.axes(Qt.Orientations.Horizontal, series)), 0)
+    series2 = QAreaSeries()
+    self.assertEqual(len(other.axes(Qt.Orientations.Vertical, series2)), 0)
+    self.assertEqual(len(one.axes()), 0)
+    self.assertEqual(len(one.axes(Qt.Orientations.Horizontal)), 0)
+
   def test_theme(self) -> None:
     """What 'theme' answers."""
     one, other = self.one, self.other
@@ -55,15 +95,6 @@ class TestQChart(CharonTest):
     #  QString QChart::title() const
     self.assertAnswer(one.title(), '')
     self.assertAnswer(other.title(), '')
-
-  def test_title_font(self) -> None:
-    """What 'titleFont' answers."""
-    one, other = self.one, self.other
-    #  QFont QChart::titleFont() const
-    given = one.titleFont()
-    self.assertIs(type(given), QFont)
-    given = other.titleFont()
-    self.assertIs(type(given), QFont)
 
   def test_title_brush(self) -> None:
     """What 'titleBrush' answers."""
@@ -137,12 +168,10 @@ class TestQChart(CharonTest):
     """What 'animationEasingCurve' answers."""
     one, other = self.one, self.other
     #  QEasingCurve QChart::animationEasingCurve() const
-    given = one.animationEasingCurve()
-    self.assertIs(type(given), QEasingCurve)
-    self.assertAnswer(given.type(), QEasingCurve.Type.OutQuart)
-    given = other.animationEasingCurve()
-    self.assertIs(type(given), QEasingCurve)
-    self.assertAnswer(given.type(), QEasingCurve.Type.OutQuart)
+    self.assertAnswer(
+        one.animationEasingCurve(), QEasingCurve(QEasingCurve.Type(10)))
+    self.assertAnswer(
+        other.animationEasingCurve(), QEasingCurve(QEasingCurve.Type(10)))
 
   def test_legend(self) -> None:
     """What 'legend' answers."""
@@ -218,6 +247,46 @@ class TestQChart(CharonTest):
     self.assertAnswer(one.chartType(), QChart.ChartType.ChartTypeCartesian)
     self.assertAnswer(other.chartType(), QChart.ChartType.ChartTypeCartesian)
 
+  def test_set_axis_x(self) -> None:
+    """What 'setAxisX' answers."""
+    one, other = self.one, self.other
+    #  void QChart::setAxisX(QAbstractAxis *axis, QAbstractSeries *series)
+    axis = QBarCategoryAxis()
+    series = QAreaSeries()
+    one.setAxisX(axis, series)
+    self.assertEqual(len(one.childItems()), 12)
+    self.assertAnswer(one.minimumWidth(), 74.0)
+    self.assertAnswer(one.preferredWidth(), 74.0)
+    axis2 = QBarCategoryAxis()
+    series2 = QAreaSeries()
+    other.setAxisX(axis2, series2)
+    self.assertEqual(len(other.childItems()), 12)
+    self.assertAnswer(other.minimumWidth(), 74.0)
+    self.assertAnswer(other.preferredWidth(), 74.0)
+    axis3 = QBarCategoryAxis()
+    one.setAxisX(axis3)
+    self.assertEqual(len(one.childItems()), 20)
+
+  def test_set_axis_y(self) -> None:
+    """What 'setAxisY' answers."""
+    one, other = self.one, self.other
+    #  void QChart::setAxisY(QAbstractAxis *axis, QAbstractSeries *series)
+    axis = QBarCategoryAxis()
+    series = QAreaSeries()
+    one.setAxisY(axis, series)
+    self.assertEqual(len(one.childItems()), 12)
+    self.assertAnswer(one.minimumHeight(), 74.0)
+    self.assertAnswer(one.preferredHeight(), 74.0)
+    axis2 = QBarCategoryAxis()
+    series2 = QAreaSeries()
+    other.setAxisY(axis2, series2)
+    self.assertEqual(len(other.childItems()), 12)
+    self.assertAnswer(other.minimumHeight(), 74.0)
+    self.assertAnswer(other.preferredHeight(), 74.0)
+    axis3 = QBarCategoryAxis()
+    one.setAxisY(axis3)
+    self.assertEqual(len(one.childItems()), 20)
+
   def test_set_theme(self) -> None:
     """What 'setTheme' answers."""
     one, other = self.one, self.other
@@ -247,7 +316,9 @@ class TestQChart(CharonTest):
     one, other = self.one, self.other
     #  void QChart::setTitleFont(const QFont &font)
     one.setTitleFont(QFont('Hello World', 12))
+    self.assertAnswer(one.titleFont(), QFont('Hello World', 12, 400, False))
     other.setTitleFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.titleFont(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_title_brush(self) -> None:
     """What 'setTitleBrush' answers."""
@@ -352,7 +423,11 @@ class TestQChart(CharonTest):
     one, other = self.one, self.other
     #  void QChart::setAnimationEasingCurve(const QEasingCurve &curve)
     one.setAnimationEasingCurve(QEasingCurve(QEasingCurve.Type.InQuad))
+    self.assertAnswer(
+        one.animationEasingCurve(), QEasingCurve(QEasingCurve.Type(1)))
     other.setAnimationEasingCurve(QEasingCurve(QEasingCurve.Type.OutBounce))
+    self.assertAnswer(
+        other.animationEasingCurve(), QEasingCurve(QEasingCurve.Type(38)))
 
   def test_set_margins(self) -> None:
     """What 'setMargins' answers."""
@@ -469,9 +544,35 @@ class TestQChart(CharonTest):
         QGraphicsItem.GraphicsItemFlags.ItemUsesExtendedStyleOption |
         QGraphicsItem.GraphicsItemFlags.ItemSendsGeometryChanges |
         QGraphicsItem.GraphicsItemFlags.ItemIsPanel)
+    parent4 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    made = QChart(parent4, Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(
+        made.windowFlags(), Qt.WindowFlags.WindowFullscreenButtonHint)
     made = QChart()
     parent5 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
     made = QChart(parent5)
+
+  def test_add_series(self) -> None:
+    """What 'addSeries' answers."""
+    one, other = self.one, self.other
+    #  void QChart::addSeries(QAbstractSeries *series)
+    series = QAreaSeries()
+    one.addSeries(series)
+    self.assertEqual(len(one.series()), 1)
+    self.assertEqual(len(one.childItems()), 5)
+    series2 = QAreaSeries()
+    other.addSeries(series2)
+    self.assertEqual(len(other.series()), 1)
+    self.assertEqual(len(other.childItems()), 5)
+
+  def test_remove_series(self) -> None:
+    """What 'removeSeries' answers."""
+    one, other = self.one, self.other
+    #  void QChart::removeSeries(QAbstractSeries *series)
+    series = QAreaSeries()
+    one.removeSeries(series)
+    series2 = QAreaSeries()
+    other.removeSeries(series2)
 
   def test_remove_all_series(self) -> None:
     """What 'removeAllSeries' answers."""
@@ -479,6 +580,25 @@ class TestQChart(CharonTest):
     #  void QChart::removeAllSeries()
     one.removeAllSeries()
     other.removeAllSeries()
+
+  def test_add_axis(self) -> None:
+    """What 'addAxis' answers."""
+    one = self.one
+    #  void QChart::addAxis(QAbstractAxis *axis, Qt::Alignment alignment)
+    axis = QBarCategoryAxis()
+    one.addAxis(axis, Qt.Alignment.AlignLeft)
+    self.assertEqual(len(one.childItems()), 12)
+    self.assertAnswer(one.minimumHeight(), 74.0)
+    self.assertAnswer(one.preferredHeight(), 74.0)
+
+  def test_remove_axis(self) -> None:
+    """What 'removeAxis' answers."""
+    one, other = self.one, self.other
+    #  void QChart::removeAxis(QAbstractAxis *axis)
+    axis = QBarCategoryAxis()
+    one.removeAxis(axis)
+    axis2 = QBarCategoryAxis()
+    other.removeAxis(axis2)
 
   def test_create_default_axes(self) -> None:
     """What 'createDefaultAxes' answers."""
@@ -531,6 +651,34 @@ class TestQChart(CharonTest):
     #  void QChart::scroll(qreal dx, qreal dy)
     one.scroll(1.5, 0.25)
     other.scroll(0.25, 3.0)
+
+  def test_map_to_value(self) -> None:
+    """What 'mapToValue' answers."""
+    one, other = self.one, self.other
+    #  QPointF QChart::mapToValue(const QPointF &position, QAbstractSeries
+    #      *series)
+    series = QAreaSeries()
+    self.assertAnswer(
+        one.mapToValue(QPointF(1.5, -2.0), series), QPointF(0.0, 0.0))
+    series2 = QAreaSeries()
+    self.assertAnswer(
+        other.mapToValue(QPointF(-0.75, 3.25), series2), QPointF(0.0, 0.0))
+    self.assertAnswer(one.mapToValue(QPointF(1.5, -2.0)), QPointF(0.0, 0.0))
+
+  def test_map_to_position(self) -> None:
+    """What 'mapToPosition' answers."""
+    one, other = self.one, self.other
+    #  QPointF QChart::mapToPosition(const QPointF &value, QAbstractSeries
+    #      *series)
+    series = QAreaSeries()
+    self.assertAnswer(
+        one.mapToPosition(QPointF(1.5, -2.0), series), QPointF(0.0, 0.0))
+    series2 = QAreaSeries()
+    self.assertAnswer(
+        other.mapToPosition(QPointF(-0.75, 3.25), series2),
+        QPointF(0.0, 0.0))
+    self.assertAnswer(
+        one.mapToPosition(QPointF(1.5, -2.0)), QPointF(0.0, 0.0))
 
   def test_plot_area_changed(self) -> None:
     """What 'plotAreaChanged' answers."""

@@ -41,6 +41,15 @@ class TestQGeoShape(CharonTest):
     self.assertAnswer(one.isEmpty(), True)
     self.assertAnswer(other.isEmpty(), True)
 
+  def test_contains(self) -> None:
+    """What 'contains' answers."""
+    one, other = self.one, self.other
+    #  bool QGeoShape::contains(const QGeoCoordinate &coordinate) const
+    self.assertAnswer(one.contains(QGeoCoordinate(1.5, 0.25, 3.0)), False)
+    self.assertAnswer(other.contains(QGeoCoordinate()), False)
+    self.assertAnswer(one.contains(QGeoCoordinate(1.5, 0.25, 3.0)), False)
+    self.assertAnswer(other.contains(QGeoCoordinate()), False)
+
   def test_bounding_geo_rectangle(self) -> None:
     """What 'boundingGeoRectangle' answers."""
     one, other = self.one, self.other
@@ -54,10 +63,8 @@ class TestQGeoShape(CharonTest):
     """What 'center' answers."""
     one, other = self.one, self.other
     #  QGeoCoordinate QGeoShape::center() const
-    given = one.center()
-    self.assertIs(type(given), QGeoCoordinate)
-    given = other.center()
-    self.assertIs(type(given), QGeoCoordinate)
+    self.assertAnswer(one.center(), QGeoCoordinate())
+    self.assertAnswer(other.center(), QGeoCoordinate())
 
   def test_to_string(self) -> None:
     """What 'toString' answers."""
@@ -65,6 +72,24 @@ class TestQGeoShape(CharonTest):
     #  QString QGeoShape::toString() const
     self.assertAnswer(one.toString(), 'QGeoShape(0)')
     self.assertAnswer(other.toString(), 'QGeoShape(0)')
+
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QGeoShape &lhs, const QGeoShape &rhs)
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGeoShape(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QGeoShape &lhs, const QGeoShape &rhs)
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGeoShape(), False)
 
   def test_made(self) -> None:
     """What a new QGeoShape answers."""

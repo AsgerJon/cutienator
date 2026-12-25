@@ -10,10 +10,11 @@ from __future__ import annotations
 from cutienator.QtCore import QBitArray, QByteArray, QChar, QDate, QDateTime
 from cutienator.QtCore import QEasingCurve, QHash, QJsonDocument, QJsonValue
 from cutienator.QtCore import QLatin1String, QLine, QLineF, QList, QMap
-from cutienator.QtCore import QMetaType, QModelIndex, QPersistentModelIndex
-from cutienator.QtCore import QPoint, QPointF, QRect, QRectF
-from cutienator.QtCore import QRegularExpression, QSize, QSizeF, QStringList
-from cutienator.QtCore import QTime, QTimeZone, QUrl, QUuid, QVariant
+from cutienator.QtCore import QMetaType, QModelIndex, QPartialOrdering
+from cutienator.QtCore import QPersistentModelIndex, QPoint, QPointF, QRect
+from cutienator.QtCore import QRectF, QRegularExpression, QSize, QSizeF
+from cutienator.QtCore import QStringList, QTime, QTimeZone, QUrl, QUuid
+from cutienator.QtCore import QVariant
 
 from tests.charon_test import CharonTest
 
@@ -39,6 +40,15 @@ class TestQVariant(CharonTest):
     self.assertAnswer(
         QVariant.nameToType('Hello World'), QVariant.Type.Invalid)
     self.assertAnswer(QVariant.nameToType('abcdefgh'), QVariant.Type.Invalid)
+
+  def test_compare(self) -> None:
+    """What 'compare' answers."""
+    #  QPartialOrdering QVariant::compare(const QVariant &lhs, const QVariant
+    #      &rhs)
+    given = QVariant.compare(QVariant('12'), QVariant(2.5))
+    self.assertIs(type(given), QPartialOrdering)
+    given = QVariant.compare(QVariant(2.5), QVariant(5))
+    self.assertIs(type(given), QPartialOrdering)
 
   def test_user_type(self) -> None:
     """What 'userType' answers."""
@@ -345,12 +355,12 @@ class TestQVariant(CharonTest):
     """What 'toEasingCurve' answers."""
     one, other, empty = self.one, self.other, self.empty
     #  QEasingCurve QVariant::toEasingCurve() const
-    given = one.toEasingCurve()
-    self.assertIs(type(given), QEasingCurve)
-    given = other.toEasingCurve()
-    self.assertIs(type(given), QEasingCurve)
-    given = empty.toEasingCurve()
-    self.assertIs(type(given), QEasingCurve)
+    self.assertAnswer(
+        one.toEasingCurve(), QEasingCurve(QEasingCurve.Type(0)))
+    self.assertAnswer(
+        other.toEasingCurve(), QEasingCurve(QEasingCurve.Type(0)))
+    self.assertAnswer(
+        empty.toEasingCurve(), QEasingCurve(QEasingCurve.Type(0)))
 
   def test_to_uuid(self) -> None:
     """What 'toUuid' answers."""
@@ -410,12 +420,9 @@ class TestQVariant(CharonTest):
     """What 'toModelIndex' answers."""
     one, other, empty = self.one, self.other, self.empty
     #  QModelIndex QVariant::toModelIndex() const
-    given = one.toModelIndex()
-    self.assertIs(type(given), QModelIndex)
-    given = other.toModelIndex()
-    self.assertIs(type(given), QModelIndex)
-    given = empty.toModelIndex()
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.toModelIndex(), QModelIndex())
+    self.assertAnswer(other.toModelIndex(), QModelIndex())
+    self.assertAnswer(empty.toModelIndex(), QModelIndex())
 
   def test_to_persistent_model_index(self) -> None:
     """What 'toPersistentModelIndex' answers."""

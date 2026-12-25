@@ -8,7 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DRender import QAbstractRayCaster
+from cutienator.Qt3DCore import QNode
+from cutienator.Qt3DRender import QAbstractRayCaster, QLayer
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -61,6 +62,20 @@ class TestQAbstractRayCaster(CharonTest):
         other.filterMode(),
         QAbstractRayCaster.FilterMode.AcceptAnyMatchingLayers)
 
+  def test_hits(self) -> None:
+    """What 'hits' answers."""
+    one, other = self.one, self.other
+    #  Hits Qt3DRender::QAbstractRayCaster::hits() const
+    self.assertEqual(len(one.hits()), 0)
+    self.assertEqual(len(other.hits()), 0)
+
+  def test_layers(self) -> None:
+    """What 'layers' answers."""
+    one, other = self.one, self.other
+    #  QList<QLayer *> Qt3DRender::QAbstractRayCaster::layers() const
+    self.assertEqual(len(one.layers()), 0)
+    self.assertEqual(len(other.layers()), 0)
+
   def test_set_run_mode(self) -> None:
     """What 'setRunMode' answers."""
     one, other = self.one, self.other
@@ -83,11 +98,44 @@ class TestQAbstractRayCaster(CharonTest):
         other.filterMode(),
         QAbstractRayCaster.FilterMode.DiscardAllMatchingLayers)
 
+  def test_made(self) -> None:
+    """What a new QAbstractRayCaster answers."""
+    #  Qt3DRender::QAbstractRayCaster::QAbstractRayCaster(QNode *parent)
+    parent = QNode()
+    made = QAbstractRayCaster(parent)
+    parent2 = QNode()
+    made = QAbstractRayCaster(parent2)
+    made = QAbstractRayCaster()
+
+  def test_add_layer(self) -> None:
+    """What 'addLayer' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QAbstractRayCaster::addLayer(QLayer *layer)
+    layer = QLayer()
+    one.addLayer(layer)
+    self.assertEqual(len(one.layers()), 1)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    layer2 = QLayer()
+    other.addLayer(layer2)
+    self.assertEqual(len(other.layers()), 1)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_remove_layer(self) -> None:
+    """What 'removeLayer' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QAbstractRayCaster::removeLayer(QLayer *layer)
+    layer = QLayer()
+    one.removeLayer(layer)
+    layer2 = QLayer()
+    other.removeLayer(layer2)
+
   def test_run_mode_changed(self) -> None:
     """What 'runModeChanged' answers."""
     one, other = self.one, self.other
-    #  void Qt3DRender::QAbstractRayCaster::runModeChanged(Qt3DRender::
-    #      QAbstractRayCaster::RunMode runMode)
+    #  void Qt3DRender::QAbstractRayCaster::runModeChanged(Qt3DRender::QAbstr
+    #      actRayCaster::RunMode runMode)
     self.assertEmits(
         one.runModeChanged,
         (QAbstractRayCaster.RunMode.SingleShot,),
@@ -100,8 +148,8 @@ class TestQAbstractRayCaster(CharonTest):
   def test_filter_mode_changed(self) -> None:
     """What 'filterModeChanged' answers."""
     one, other = self.one, self.other
-    #  void Qt3DRender::QAbstractRayCaster::filterModeChanged(Qt3DRender::
-    #      QAbstractRayCaster::FilterMode filterMode)
+    #  void Qt3DRender::QAbstractRayCaster::filterModeChanged(Qt3DRender::QAb
+    #      stractRayCaster::FilterMode filterMode)
     self.assertEmits(
         one.filterModeChanged,
         (QAbstractRayCaster.FilterMode.AcceptAllMatchingLayers,),

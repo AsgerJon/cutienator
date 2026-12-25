@@ -164,8 +164,8 @@ class TestQGraphicsApiFilter(CharonTest):
   def test_api_changed(self) -> None:
     """What 'apiChanged' answers."""
     one, other = self.one, self.other
-    #  void Qt3DRender::QGraphicsApiFilter::apiChanged(Qt3DRender::
-    #      QGraphicsApiFilter::Api api)
+    #  void Qt3DRender::QGraphicsApiFilter::apiChanged(Qt3DRender::QGraphicsA
+    #      piFilter::Api api)
     self.assertEmits(
         one.apiChanged,
         (QGraphicsApiFilter.Api.OpenGLES,),
@@ -178,8 +178,8 @@ class TestQGraphicsApiFilter(CharonTest):
   def test_profile_changed(self) -> None:
     """What 'profileChanged' answers."""
     one, other = self.one, self.other
-    #  void Qt3DRender::QGraphicsApiFilter::profileChanged(Qt3DRender::
-    #      QGraphicsApiFilter::OpenGLProfile profile)
+    #  void Qt3DRender::QGraphicsApiFilter::profileChanged(Qt3DRender::QGraph
+    #      icsApiFilter::OpenGLProfile profile)
     self.assertEmits(
         one.profileChanged,
         (QGraphicsApiFilter.OpenGLProfile.CoreProfile,),

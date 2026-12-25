@@ -22,7 +22,7 @@ class TestQTableWidgetItem(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTableWidgetItem()
+    self.one = QTableWidgetItem(QIcon(), 'Hello World', 2)
     self.other = QTableWidgetItem()
 
   def test_clone(self) -> None:
@@ -85,7 +85,7 @@ class TestQTableWidgetItem(CharonTest):
     """What 'text' answers."""
     one, other = self.one, self.other
     #  QString QTableWidgetItem::text() const
-    self.assertAnswer(one.text(), '')
+    self.assertAnswer(one.text(), 'Hello World')
     self.assertAnswer(other.text(), '')
 
   def test_icon(self) -> None:
@@ -117,15 +117,6 @@ class TestQTableWidgetItem(CharonTest):
     #  QString QTableWidgetItem::whatsThis() const
     self.assertAnswer(one.whatsThis(), '')
     self.assertAnswer(other.whatsThis(), '')
-
-  def test_font(self) -> None:
-    """What 'font' answers."""
-    one, other = self.one, self.other
-    #  QFont QTableWidgetItem::font() const
-    given = one.font()
-    self.assertIs(type(given), QFont)
-    given = other.font()
-    self.assertIs(type(given), QFont)
 
   def test_text_alignment(self) -> None:
     """What 'textAlignment' answers."""
@@ -170,15 +161,16 @@ class TestQTableWidgetItem(CharonTest):
     """What 'data' answers."""
     one, other = self.one, self.other
     #  QVariant QTableWidgetItem::data(int role) const
-    self.assertAnswer(one.data(Qt.ItemDataRole.DecorationRole), QVariant())
     self.assertAnswer(
         other.data(Qt.ItemDataRole.RemoteObjectsCacheRole), QVariant())
+    self.assertAnswer(one.data(2), QVariant('Hello World'))
+    self.assertAnswer(other.data(3), QVariant())
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  int QTableWidgetItem::type() const
-    self.assertAnswer(one.type(), 0)
+    self.assertAnswer(one.type(), 2)
     self.assertAnswer(other.type(), 0)
 
   def test_set_selected(self) -> None:
@@ -202,7 +194,6 @@ class TestQTableWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTableWidgetItem::setText(const QString &text)
     one.setText('Hello World')
-    self.assertAnswer(one.text(), 'Hello World')
     other.setText('abcdefgh')
     self.assertAnswer(other.text(), 'abcdefgh')
 
@@ -245,11 +236,18 @@ class TestQTableWidgetItem(CharonTest):
     one, other = self.one, self.other
     #  void QTableWidgetItem::setFont(const QFont &font)
     one.setFont(QFont('Hello World', 12))
+    self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
+    self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
 
   def test_set_text_alignment(self) -> None:
     """What 'setTextAlignment' answers."""
     one, other = self.one, self.other
+    #  void QTableWidgetItem::setTextAlignment(int alignment)
+    one.setTextAlignment(2)
+    self.assertAnswer(one.textAlignment(), 2)
+    other.setTextAlignment(3)
+    self.assertAnswer(other.textAlignment(), 3)
     #  void QTableWidgetItem::setTextAlignment(Qt::AlignmentFlag alignment)
     one.setTextAlignment(Qt.AlignmentFlag.AlignLeft)
     self.assertAnswer(one.textAlignment(), 1)
@@ -306,35 +304,51 @@ class TestQTableWidgetItem(CharonTest):
     #  void QTableWidgetItem::setData(int role, const QVariant &value)
     one.setData(Qt.ItemDataRole.DecorationRole, QVariant(5))
     other.setData(Qt.ItemDataRole.RemoteObjectsCacheRole, QVariant('12'))
+    one.setData(2, QVariant(5))
+    self.assertAnswer(one.text(), '5')
+    other.setData(3, QVariant('12'))
+    self.assertAnswer(other.toolTip(), '12')
+
+  def test_lt(self) -> None:
+    """What 'operator<' answers."""
+    one, other = self.one, self.other
+    #  bool QTableWidgetItem::operator<(const QTableWidgetItem &other) const
+    self.assertAnswer(one < other, False)
+    self.assertAnswer(other < one, True)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(
+        other < QTableWidgetItem(QIcon(), 'Hello World', 2), True)
 
   def test_made(self) -> None:
     """What a new QTableWidgetItem answers."""
     one, other = self.one, self.other
     #  QTableWidgetItem::QTableWidgetItem(int type)
     made = QTableWidgetItem(2)
-    self.assertAnswer(made.type(), 2)
+    self.assertAnswer(made.text(), '')
     made = QTableWidgetItem(3)
+    self.assertAnswer(made.text(), '')
     self.assertAnswer(made.type(), 3)
     made = QTableWidgetItem()
+    self.assertAnswer(made.text(), '')
+    self.assertAnswer(made.type(), 0)
     #  QTableWidgetItem::QTableWidgetItem(const QString &text, int type)
     made = QTableWidgetItem('Hello World', 2)
-    self.assertAnswer(made.text(), 'Hello World')
-    self.assertAnswer(made.type(), 2)
     made = QTableWidgetItem('abcdefgh', 3)
     self.assertAnswer(made.text(), 'abcdefgh')
     self.assertAnswer(made.type(), 3)
     made = QTableWidgetItem('Hello World')
-    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.type(), 0)
     #  QTableWidgetItem::QTableWidgetItem(const QIcon &icon, const QString
     #      &text, int type)
     made = QTableWidgetItem(QIcon(), 'Hello World', 2)
-    self.assertAnswer(made.text(), 'Hello World')
-    self.assertAnswer(made.type(), 2)
     made = QTableWidgetItem(QIcon(), 'abcdefgh', 3)
     self.assertAnswer(made.text(), 'abcdefgh')
     self.assertAnswer(made.type(), 3)
     made = QTableWidgetItem(QIcon(), 'Hello World')
-    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.type(), 0)
     #  QTableWidgetItem::QTableWidgetItem(const QTableWidgetItem &other)
     made = QTableWidgetItem(other)
+    self.assertAnswer(made.text(), '')
+    self.assertAnswer(made.type(), 0)
     made = QTableWidgetItem(one)
+    self.assertAnswer(made.type(), 0)

@@ -7,6 +7,7 @@ TestQLayer asks each function of QLayer what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QLayer
 from cutienator.QtGui import QGuiApplication
 
@@ -52,6 +53,15 @@ class TestQLayer(CharonTest):
     one.setRecursive(True)
     self.assertAnswer(one.recursive(), True)
     other.setRecursive(False)
+
+  def test_made(self) -> None:
+    """What a new QLayer answers."""
+    #  Qt3DRender::QLayer::QLayer(Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QLayer(parent)
+    parent2 = QNode()
+    made = QLayer(parent2)
+    made = QLayer()
 
   def test_recursive_changed(self) -> None:
     """What 'recursiveChanged' answers."""

@@ -46,8 +46,8 @@ class TestQApplicationStateChangeEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QApplicationStateChangeEvent answers."""
-    #  QApplicationStateChangeEvent::QApplicationStateChangeEvent(Qt::
-    #      ApplicationState state)
+    #  QApplicationStateChangeEvent::QApplicationStateChangeEvent(Qt::Applica
+    #      tionState state)
     made = QApplicationStateChangeEvent(
         Qt.ApplicationState.ApplicationHidden)
     made = QApplicationStateChangeEvent(

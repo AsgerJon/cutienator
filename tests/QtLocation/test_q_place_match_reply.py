@@ -8,10 +8,10 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
+from cutienator.QtCore import QList, QObject
 from cutienator.QtGui import QGuiApplication
-from cutienator.QtLocation import QPlaceMatchReply, QPlaceMatchRequest
-from cutienator.QtLocation import QPlaceReply
+from cutienator.QtLocation import QPlace, QPlaceMatchReply
+from cutienator.QtLocation import QPlaceMatchRequest, QPlaceReply
 
 from tests.charon_test import CharonTest
 
@@ -51,6 +51,13 @@ class TestQPlaceMatchReply(CharonTest):
     self.assertAnswer(one.type(), QPlaceReply.Type.MatchReply)
     self.assertAnswer(other.type(), QPlaceReply.Type.MatchReply)
 
+  def test_places(self) -> None:
+    """What 'places' answers."""
+    one, other = self.one, self.other
+    #  QList<QPlace> QPlaceMatchReply::places() const
+    self.assertEqual(len(one.places()), 0)
+    self.assertEqual(len(other.places()), 0)
+
   def test_request(self) -> None:
     """What 'request' answers."""
     one, other = self.one, self.other
@@ -59,6 +66,42 @@ class TestQPlaceMatchReply(CharonTest):
     self.assertIs(type(given), QPlaceMatchRequest)
     given = other.request()
     self.assertIs(type(given), QPlaceMatchRequest)
+
+  def test_set_places(self) -> None:
+    """What 'setPlaces' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceMatchReply::setPlaces(const QList<QPlace> &results)
+    one.setPlaces(
+        QList[QPlace](
+            [
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace()]))
+    self.assertEqual(len(one.places()), 8)
+    other.setPlaces(
+        QList[QPlace](
+            [
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace(),
+                QPlace()]))
+    self.assertEqual(len(other.places()), 8)
+
+  def test_set_request(self) -> None:
+    """What 'setRequest' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceMatchReply::setRequest(const QPlaceMatchRequest &request)
+    one.setRequest(QPlaceMatchRequest())
+    other.setRequest(QPlaceMatchRequest())
 
   def test_made(self) -> None:
     """What a new QPlaceMatchReply answers."""

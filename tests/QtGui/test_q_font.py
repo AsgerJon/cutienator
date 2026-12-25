@@ -208,6 +208,20 @@ class TestQFont(CharonTest):
         other.hintingPreference(),
         QFont.HintingPreference.PreferDefaultHinting)
 
+  def test_feature_tags(self) -> None:
+    """What 'featureTags' answers."""
+    one, other = self.one, self.other
+    #  QList<Tag> QFont::featureTags() const
+    self.assertEqual(len(one.featureTags()), 0)
+    self.assertEqual(len(other.featureTags()), 0)
+
+  def test_variable_axis_tags(self) -> None:
+    """What 'variableAxisTags' answers."""
+    one, other = self.one, self.other
+    #  QList<Tag> QFont::variableAxisTags() const
+    self.assertEqual(len(one.variableAxisTags()), 0)
+    self.assertEqual(len(other.variableAxisTags()), 0)
+
   def test_exact_match(self) -> None:
     """What 'exactMatch' answers."""
     one, other = self.one, self.other
@@ -246,31 +260,9 @@ class TestQFont(CharonTest):
     """What 'resolve' answers."""
     one, other = self.one, self.other
     #  QFont QFont::resolve(const QFont &a0) const
-    given = one.resolve(other)
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'Hello World')
-    self.assertAnswer(given.families(), QStringList(['Hello World']))
-    self.assertAnswer(given.pointSize(), 12)
-    self.assertAnswer(given.pointSizeF(), 12.0)
-    self.assertAnswer(given.weight(), QFont.Weight(75))
     self.assertAnswer(
-        given.key(), 'Hello World,12,-1,5,75,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(),
-        'Hello World,12,-1,5,75,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131074)
-    self.assertAnswer(given.legacyWeight(), 0)
-    given = other.resolve(one)
-    self.assertIs(type(given), QFont)
-    self.assertAnswer(given.family(), 'abcdefgh')
-    self.assertAnswer(given.families(), QStringList(['abcdefgh']))
-    self.assertAnswer(given.weight(), QFont.Weight(75))
-    self.assertAnswer(
-        given.key(), 'abcdefgh,9,-1,5,75,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(
-        given.toString(), 'abcdefgh,9,-1,5,75,0,0,0,0,0,0,0,0,0,0,1,,0,0')
-    self.assertAnswer(given.resolveMask(), 131122)
-    self.assertAnswer(given.legacyWeight(), 0)
+        one.resolve(other), QFont('Hello World', 12, 75, False))
+    self.assertAnswer(other.resolve(one), QFont('abcdefgh', 9, 75, False))
 
   def test_resolve_mask(self) -> None:
     """What 'resolveMask' answers."""

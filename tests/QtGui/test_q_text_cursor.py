@@ -9,7 +9,9 @@ from __future__ import annotations
 
 from cutienator.QtGui import QGuiApplication, QTextBlock, QTextBlockFormat
 from cutienator.QtGui import QTextCharFormat, QTextCursor, QTextDocument
-from cutienator.QtGui import QTextDocumentFragment, QTextListFormat
+from cutienator.QtGui import QTextDocumentFragment, QTextFrame
+from cutienator.QtGui import QTextFrameFormat, QTextImageFormat
+from cutienator.QtGui import QTextListFormat, QTextTableFormat
 
 from tests.charon_test import CharonTest
 
@@ -254,6 +256,24 @@ class TestQTextCursor(CharonTest):
     one.setKeepPositionOnInsert(True)
     other.setKeepPositionOnInsert(False)
 
+  def test_set_char_format(self) -> None:
+    """What 'setCharFormat' answers."""
+    other = self.other
+    #  void QTextCursor::setCharFormat(const QTextCharFormat &format)
+    other.setCharFormat(QTextCharFormat())
+
+  def test_set_block_format(self) -> None:
+    """What 'setBlockFormat' answers."""
+    other = self.other
+    #  void QTextCursor::setBlockFormat(const QTextBlockFormat &format)
+    other.setBlockFormat(QTextBlockFormat())
+
+  def test_set_block_char_format(self) -> None:
+    """What 'setBlockCharFormat' answers."""
+    other = self.other
+    #  void QTextCursor::setBlockCharFormat(const QTextCharFormat &format)
+    other.setBlockCharFormat(QTextCharFormat())
+
   def test_ne(self) -> None:
     """What 'operator!=' answers."""
     one, other = self.one, self.other
@@ -338,6 +358,31 @@ class TestQTextCursor(CharonTest):
     self.assertAnswer(made.atBlockEnd(), True)
     self.assertAnswer(made.atStart(), True)
     self.assertAnswer(made.atEnd(), True)
+    #  QTextCursor::QTextCursor(QTextFrame *frame)
+    frame3 = QTextFrame(QTextDocument())
+    made = QTextCursor(frame3)
+    self.assertAnswer(made.isNull(), False)
+    self.assertAnswer(made.position(), 0)
+    self.assertAnswer(made.anchor(), 0)
+    self.assertAnswer(made.verticalMovementX(), 0)
+    self.assertAnswer(made.selectionStart(), 0)
+    self.assertAnswer(made.selectionEnd(), 0)
+    self.assertAnswer(made.atBlockStart(), True)
+    self.assertAnswer(made.atBlockEnd(), True)
+    self.assertAnswer(made.atStart(), True)
+    self.assertAnswer(made.atEnd(), True)
+    frame4 = QTextFrame(QTextDocument())
+    made = QTextCursor(frame4)
+    self.assertAnswer(made.isNull(), False)
+    self.assertAnswer(made.position(), 0)
+    self.assertAnswer(made.anchor(), 0)
+    self.assertAnswer(made.verticalMovementX(), 0)
+    self.assertAnswer(made.selectionStart(), 0)
+    self.assertAnswer(made.selectionEnd(), 0)
+    self.assertAnswer(made.atBlockStart(), True)
+    self.assertAnswer(made.atBlockEnd(), True)
+    self.assertAnswer(made.atStart(), True)
+    self.assertAnswer(made.atEnd(), True)
     #  QTextCursor::QTextCursor(const QTextCursor &cursor)
     made = QTextCursor(other)
     made = QTextCursor(one)
@@ -348,6 +393,9 @@ class TestQTextCursor(CharonTest):
     #  void QTextCursor::insertText(const QString &text)
     one.insertText('Hello World')
     other.insertText('abcdefgh')
+    #  void QTextCursor::insertText(const QString &text, const
+    #      QTextCharFormat &format)
+    other.insertText('abcdefgh', QTextCharFormat())
 
   def test_move_position(self) -> None:
     """What 'movePosition' answers."""
@@ -428,16 +476,42 @@ class TestQTextCursor(CharonTest):
     self.assertAnswer(one.selectedTableCells(), (-1, -1, -1, -1))
     self.assertAnswer(other.selectedTableCells(), (-1, -1, -1, -1))
 
+  def test_merge_char_format(self) -> None:
+    """What 'mergeCharFormat' answers."""
+    other = self.other
+    #  void QTextCursor::mergeCharFormat(const QTextCharFormat &modifier)
+    other.mergeCharFormat(QTextCharFormat())
+
+  def test_merge_block_format(self) -> None:
+    """What 'mergeBlockFormat' answers."""
+    other = self.other
+    #  void QTextCursor::mergeBlockFormat(const QTextBlockFormat &modifier)
+    other.mergeBlockFormat(QTextBlockFormat())
+
+  def test_merge_block_char_format(self) -> None:
+    """What 'mergeBlockCharFormat' answers."""
+    other = self.other
+    #  void QTextCursor::mergeBlockCharFormat(const QTextCharFormat
+    #      &modifier)
+    other.mergeBlockCharFormat(QTextCharFormat())
+
   def test_insert_block(self) -> None:
     """What 'insertBlock' answers."""
     one, other = self.one, self.other
     #  void QTextCursor::insertBlock()
     one.insertBlock()
     other.insertBlock()
+    #  void QTextCursor::insertBlock(const QTextBlockFormat &format)
+    other.insertBlock(QTextBlockFormat())
+    #  void QTextCursor::insertBlock(const QTextBlockFormat &format, const
+    #      QTextCharFormat &charFormat)
+    other.insertBlock(QTextBlockFormat(), QTextCharFormat())
 
   def test_insert_list(self) -> None:
     """What 'insertList' answers."""
     one, other = self.one, self.other
+    #  QTextList *QTextCursor::insertList(const QTextListFormat &format)
+    self.assertIsNone(other.insertList(QTextListFormat()))
     #  QTextList *QTextCursor::insertList(QTextListFormat::Style style)
     self.assertIsNone(one.insertList(QTextListFormat.Style.ListDisc))
     self.assertIsNone(other.insertList(QTextListFormat.Style.ListUpperRoman))
@@ -445,6 +519,8 @@ class TestQTextCursor(CharonTest):
   def test_create_list(self) -> None:
     """What 'createList' answers."""
     one, other = self.one, self.other
+    #  QTextList *QTextCursor::createList(const QTextListFormat &format)
+    self.assertIsNone(other.createList(QTextListFormat()))
     #  QTextList *QTextCursor::createList(QTextListFormat::Style style)
     self.assertIsNone(one.createList(QTextListFormat.Style.ListDisc))
     self.assertIsNone(other.createList(QTextListFormat.Style.ListUpperRoman))
@@ -452,9 +528,26 @@ class TestQTextCursor(CharonTest):
   def test_insert_table(self) -> None:
     """What 'insertTable' answers."""
     one, other = self.one, self.other
+    #  QTextTable *QTextCursor::insertTable(int rows, int cols, const
+    #      QTextTableFormat &format)
+    self.assertIsNone(other.insertTable(3, 5, QTextTableFormat()))
     #  QTextTable *QTextCursor::insertTable(int rows, int cols)
     self.assertIsNone(one.insertTable(2, 3))
     self.assertIsNone(other.insertTable(3, 5))
+
+  def test_insert_frame(self) -> None:
+    """What 'insertFrame' answers."""
+    other = self.other
+    #  QTextFrame *QTextCursor::insertFrame(const QTextFrameFormat &format)
+    self.assertIsNone(other.insertFrame(QTextFrameFormat()))
+
+  def test_insert_fragment(self) -> None:
+    """What 'insertFragment' answers."""
+    one, other = self.one, self.other
+    #  void QTextCursor::insertFragment(const QTextDocumentFragment
+    #      &fragment)
+    one.insertFragment(QTextDocumentFragment(QTextDocument()))
+    other.insertFragment(QTextDocumentFragment())
 
   def test_insert_html(self) -> None:
     """What 'insertHtml' answers."""
@@ -477,6 +570,12 @@ class TestQTextCursor(CharonTest):
   def test_insert_image(self) -> None:
     """What 'insertImage' answers."""
     one, other = self.one, self.other
+    #  void QTextCursor::insertImage(const QTextImageFormat &format,
+    #      QTextFrameFormat::Position alignment)
+    other.insertImage(
+        QTextImageFormat(), QTextFrameFormat.Position.FloatRight)
+    #  void QTextCursor::insertImage(const QTextImageFormat &format)
+    other.insertImage(QTextImageFormat())
     #  void QTextCursor::insertImage(const QString &name)
     one.insertImage('Hello World')
     other.insertImage('abcdefgh')

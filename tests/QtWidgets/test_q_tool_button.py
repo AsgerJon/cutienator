@@ -112,8 +112,10 @@ class TestQToolButton(CharonTest):
     #  void QToolButton::setMenu(QMenu *menu)
     menu = QMenu()
     one.setMenu(menu)
+    self.assertEqual(len(one.actions()), 1)
     menu2 = QMenu()
     other.setMenu(menu2)
+    self.assertEqual(len(other.actions()), 1)
 
   def test_set_popup_mode(self) -> None:
     """What 'setPopupMode' answers."""
@@ -153,10 +155,12 @@ class TestQToolButton(CharonTest):
     one.setDefaultAction(a0)
     self.assertAnswer(one.text(), 'Hello World')
     self.assertAnswer(one.toolTip(), 'Hello World')
+    self.assertEqual(len(one.actions()), 1)
     a02 = QAction('abcdefgh')
     other.setDefaultAction(a02)
     self.assertAnswer(other.text(), 'abcdefgh')
     self.assertAnswer(other.toolTip(), 'abcdefgh')
+    self.assertEqual(len(other.actions()), 1)
 
   def test_made(self) -> None:
     """What a new QToolButton answers."""

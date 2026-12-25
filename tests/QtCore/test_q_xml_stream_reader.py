@@ -8,7 +8,9 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBuffer, QXmlStreamAttributes, QXmlStreamReader
+from cutienator.QtCore import QBuffer, QList, QXmlStreamAttributes
+from cutienator.QtCore import QXmlStreamNamespaceDeclaration
+from cutienator.QtCore import QXmlStreamReader
 
 from tests.charon_test import CharonTest
 
@@ -18,7 +20,7 @@ class TestQXmlStreamReader(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QXmlStreamReader()
+    self.one = QXmlStreamReader('Hello World')
     self.other = QXmlStreamReader()
 
   def test_device(self) -> None:
@@ -240,6 +242,30 @@ class TestQXmlStreamReader(CharonTest):
     self.assertAnswer(one.text(), '')
     self.assertAnswer(other.text(), '')
 
+  def test_namespace_declarations(self) -> None:
+    """What 'namespaceDeclarations' answers."""
+    one, other = self.one, self.other
+    #  QXmlStreamNamespaceDeclarations
+    #      QXmlStreamReader::namespaceDeclarations() const
+    self.assertEqual(len(one.namespaceDeclarations()), 0)
+    self.assertEqual(len(other.namespaceDeclarations()), 0)
+
+  def test_notation_declarations(self) -> None:
+    """What 'notationDeclarations' answers."""
+    one, other = self.one, self.other
+    #  QXmlStreamNotationDeclarations
+    #      QXmlStreamReader::notationDeclarations() const
+    self.assertEqual(len(one.notationDeclarations()), 0)
+    self.assertEqual(len(other.notationDeclarations()), 0)
+
+  def test_entity_declarations(self) -> None:
+    """What 'entityDeclarations' answers."""
+    one, other = self.one, self.other
+    #  QXmlStreamEntityDeclarations QXmlStreamReader::entityDeclarations()
+    #      const
+    self.assertEqual(len(one.entityDeclarations()), 0)
+    self.assertEqual(len(other.entityDeclarations()), 0)
+
   def test_dtd_name(self) -> None:
     """What 'dtdName' answers."""
     one, other = self.one, self.other
@@ -353,14 +379,14 @@ class TestQXmlStreamReader(CharonTest):
     """What 'readNext' answers."""
     one, other = self.one, self.other
     #  TokenType QXmlStreamReader::readNext()
-    self.assertAnswer(one.readNext(), QXmlStreamReader.TokenType.Invalid)
-    self.assertAnswer(one.atEnd(), True)
-    self.assertAnswer(one.tokenType(), QXmlStreamReader.TokenType.Invalid)
-    self.assertAnswer(one.tokenString(), 'Invalid')
-    self.assertAnswer(one.errorString(), 'Premature end of document.')
     self.assertAnswer(
-        one.error(), QXmlStreamReader.Error.PrematureEndOfDocumentError)
-    self.assertAnswer(one.hasError(), True)
+        one.readNext(), QXmlStreamReader.TokenType.StartDocument)
+    self.assertAnswer(
+        one.tokenType(), QXmlStreamReader.TokenType.StartDocument)
+    self.assertAnswer(one.tokenString(), 'StartDocument')
+    self.assertAnswer(one.isStartDocument(), True)
+    self.assertAnswer(one.columnNumber(), 1)
+    self.assertAnswer(one.characterOffset(), 1)
     self.assertAnswer(other.readNext(), QXmlStreamReader.TokenType.Invalid)
     self.assertAnswer(other.atEnd(), True)
     self.assertAnswer(other.tokenType(), QXmlStreamReader.TokenType.Invalid)
@@ -378,9 +404,10 @@ class TestQXmlStreamReader(CharonTest):
     self.assertAnswer(one.atEnd(), True)
     self.assertAnswer(one.tokenType(), QXmlStreamReader.TokenType.Invalid)
     self.assertAnswer(one.tokenString(), 'Invalid')
-    self.assertAnswer(one.errorString(), 'Premature end of document.')
-    self.assertAnswer(
-        one.error(), QXmlStreamReader.Error.PrematureEndOfDocumentError)
+    self.assertAnswer(one.columnNumber(), 1)
+    self.assertAnswer(one.characterOffset(), 1)
+    self.assertAnswer(one.errorString(), 'Start tag expected.')
+    self.assertAnswer(one.error(), QXmlStreamReader.Error.NotWellFormedError)
     self.assertAnswer(one.hasError(), True)
     self.assertAnswer(other.readNextStartElement(), False)
     self.assertAnswer(other.atEnd(), True)
@@ -399,9 +426,10 @@ class TestQXmlStreamReader(CharonTest):
     self.assertAnswer(one.atEnd(), True)
     self.assertAnswer(one.tokenType(), QXmlStreamReader.TokenType.Invalid)
     self.assertAnswer(one.tokenString(), 'Invalid')
-    self.assertAnswer(one.errorString(), 'Premature end of document.')
-    self.assertAnswer(
-        one.error(), QXmlStreamReader.Error.PrematureEndOfDocumentError)
+    self.assertAnswer(one.columnNumber(), 1)
+    self.assertAnswer(one.characterOffset(), 1)
+    self.assertAnswer(one.errorString(), 'Start tag expected.')
+    self.assertAnswer(one.error(), QXmlStreamReader.Error.NotWellFormedError)
     self.assertAnswer(one.hasError(), True)
     other.skipCurrentElement()
     self.assertAnswer(other.atEnd(), True)
@@ -433,6 +461,33 @@ class TestQXmlStreamReader(CharonTest):
             QXmlStreamReader.ReadElementTextBehaviour.SkipChildElements),
         '')
     self.assertAnswer(one.readElementText(), '')
+
+  def test_add_extra_namespace_declaration(self) -> None:
+    """What 'addExtraNamespaceDeclaration' answers."""
+    one, other = self.one, self.other
+    #  void QXmlStreamReader::addExtraNamespaceDeclaration(const
+    #      QXmlStreamNamespaceDeclaration &extraNamespaceDeclaraction)
+    one.addExtraNamespaceDeclaration(
+        QXmlStreamNamespaceDeclaration('Hello World', 'abcdefgh'))
+    other.addExtraNamespaceDeclaration(QXmlStreamNamespaceDeclaration())
+
+  def test_add_extra_namespace_declarations(self) -> None:
+    """What 'addExtraNamespaceDeclarations' answers."""
+    one, other = self.one, self.other
+    #  void QXmlStreamReader::addExtraNamespaceDeclarations(const
+    #      QXmlStreamNamespaceDeclarations &extraNamespaceDeclaractions)
+    one.addExtraNamespaceDeclarations(
+        QList[QXmlStreamNamespaceDeclaration](
+            [
+                QXmlStreamNamespaceDeclaration('Hello World', 'abcdefgh'),
+                QXmlStreamNamespaceDeclaration(),
+                QXmlStreamNamespaceDeclaration('Hello World', 'abcdefgh')]))
+    other.addExtraNamespaceDeclarations(
+        QList[QXmlStreamNamespaceDeclaration](
+            [
+                QXmlStreamNamespaceDeclaration(),
+                QXmlStreamNamespaceDeclaration('Hello World', 'abcdefgh'),
+                QXmlStreamNamespaceDeclaration()]))
 
   def test_raise_error(self) -> None:
     """What 'raiseError' answers."""

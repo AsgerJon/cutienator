@@ -8,9 +8,10 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
+from cutienator.QtCore import QList, QObject
+from cutienator.QtGraphs import QScatter3DSeries, QScatterDataItem
 from cutienator.QtGraphs import QScatterDataProxy
-from cutienator.QtGui import QGuiApplication
+from cutienator.QtGui import QGuiApplication, QVector3D
 
 from tests.charon_test import CharonTest
 
@@ -66,6 +67,40 @@ class TestQScatterDataProxy(CharonTest):
     made = QScatterDataProxy(parent2)
     made = QScatterDataProxy()
 
+  def test_reset_array(self) -> None:
+    """What 'resetArray' answers."""
+    one, other = self.one, self.other
+    #  void QScatterDataProxy::resetArray(QScatterDataArray newArray)
+    one.resetArray(
+        QList[QScatterDataItem](
+            [
+                QScatterDataItem(1.5, 0.25, 3.0),
+                QScatterDataItem(),
+                QScatterDataItem(1.5, 0.25, 3.0)]))
+    other.resetArray(
+        QList[QScatterDataItem](
+            [
+                QScatterDataItem(),
+                QScatterDataItem(1.5, 0.25, 3.0),
+                QScatterDataItem()]))
+
+  def test_reset_scale_array(self) -> None:
+    """What 'resetScaleArray' answers."""
+    one, other = self.one, self.other
+    #  void QScatterDataProxy::resetScaleArray(QList<QVector3D> newArray)
+    one.resetScaleArray(
+        QList[QVector3D](
+            [
+                QVector3D(1.5, -2.0, 0.5),
+                QVector3D(0.25, 3.0, 1.0),
+                QVector3D(4.0, 0.5, -1.5)]))
+    other.resetScaleArray(
+        QList[QVector3D](
+            [
+                QVector3D(0.25, 3.0, 1.0),
+                QVector3D(4.0, 0.5, -1.5),
+                QVector3D(1.5, -2.0, 0.5)]))
+
   def test_array_reset(self) -> None:
     """What 'arrayReset' answers."""
     one, other = self.one, self.other
@@ -118,3 +153,12 @@ class TestQScatterDataProxy(CharonTest):
     #  void QScatterDataProxy::itemCountChanged(qsizetype count)
     self.assertEmits(one.itemCountChanged, (2,), (2,))
     self.assertEmits(other.itemCountChanged, (3,), (3,))
+
+  def test_series_changed(self) -> None:
+    """What 'seriesChanged' answers."""
+    one, other = self.one, self.other
+    #  void QScatterDataProxy::seriesChanged(QScatter3DSeries *series)
+    series = QScatter3DSeries()
+    self.assertEmits(one.seriesChanged, (series,), (series,))
+    series2 = QScatter3DSeries()
+    self.assertEmits(other.seriesChanged, (series2,), (series2,))

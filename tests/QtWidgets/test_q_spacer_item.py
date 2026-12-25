@@ -20,7 +20,8 @@ class TestQSpacerItem(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QSpacerItem(2, 3)
+    self.one = QSpacerItem(
+        2, 3, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
     self.other = QSpacerItem(3, 5)
 
   def test_size_hint(self) -> None:
@@ -34,7 +35,7 @@ class TestQSpacerItem(CharonTest):
     """What 'minimumSize' answers."""
     one, other = self.one, self.other
     #  QSize QSpacerItem::minimumSize() const
-    self.assertAnswer(one.minimumSize(), QSize(2, 3))
+    self.assertAnswer(one.minimumSize(), QSize(2, 0))
     self.assertAnswer(other.minimumSize(), QSize(3, 5))
 
   def test_maximum_size(self) -> None:
@@ -69,14 +70,18 @@ class TestQSpacerItem(CharonTest):
     """What 'sizePolicy' answers."""
     one, other = self.one, self.other
     #  QSizePolicy QSpacerItem::sizePolicy() const
-    given = one.sizePolicy()
-    self.assertIs(type(given), QSizePolicy)
-    self.assertAnswer(given.horizontalPolicy(), QSizePolicy.Policy.Minimum)
-    self.assertAnswer(given.verticalPolicy(), QSizePolicy.Policy.Minimum)
-    given = other.sizePolicy()
-    self.assertIs(type(given), QSizePolicy)
-    self.assertAnswer(given.horizontalPolicy(), QSizePolicy.Policy.Minimum)
-    self.assertAnswer(given.verticalPolicy(), QSizePolicy.Policy.Minimum)
+    self.assertAnswer(
+        one.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(13),
+            QSizePolicy.ControlType(1)))
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(1),
+            QSizePolicy.ControlType(1)))
 
   def test_set_geometry(self) -> None:
     """What 'setGeometry' answers."""
@@ -94,7 +99,6 @@ class TestQSpacerItem(CharonTest):
     #      QSizePolicy::Policy vData)
     made = QSpacerItem(
         2, 3, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
-    self.assertAnswer(made.minimumSize(), QSize(2, 0))
     made = QSpacerItem(
         3,
         5,
@@ -103,12 +107,38 @@ class TestQSpacerItem(CharonTest):
     self.assertAnswer(made.sizeHint(), QSize(3, 5))
     self.assertAnswer(made.minimumSize(), QSize(0, 5))
     self.assertAnswer(made.expandingDirections(), Qt.Orientations.Vertical)
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(13),
+            QSizePolicy.Policy(3),
+            QSizePolicy.ControlType(1)))
     made = QSpacerItem(2, 3)
+    self.assertAnswer(made.minimumSize(), QSize(2, 3))
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(1),
+            QSizePolicy.ControlType(1)))
     made = QSpacerItem(2, 3, QSizePolicy.Policy.Minimum)
+    self.assertAnswer(made.minimumSize(), QSize(2, 3))
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(1),
+            QSizePolicy.ControlType(1)))
     #  QSpacerItem::QSpacerItem(const QSpacerItem &other)
     made = QSpacerItem(other)
     self.assertAnswer(made.sizeHint(), QSize(3, 5))
     self.assertAnswer(made.minimumSize(), QSize(3, 5))
+    self.assertAnswer(
+        made.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(1),
+            QSizePolicy.ControlType(1)))
     made = QSpacerItem(one)
 
   def test_change_size(self) -> None:
@@ -118,7 +148,6 @@ class TestQSpacerItem(CharonTest):
     #      QSizePolicy::Policy vData)
     one.changeSize(
         2, 3, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Ignored)
-    self.assertAnswer(one.minimumSize(), QSize(2, 0))
     other.changeSize(
         3,
         5,
@@ -126,8 +155,20 @@ class TestQSpacerItem(CharonTest):
         QSizePolicy.Policy.MinimumExpanding)
     self.assertAnswer(other.minimumSize(), QSize(0, 5))
     self.assertAnswer(other.expandingDirections(), Qt.Orientations.Vertical)
+    self.assertAnswer(
+        other.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(13),
+            QSizePolicy.Policy(3),
+            QSizePolicy.ControlType(1)))
     one.changeSize(2, 3)
     self.assertAnswer(one.minimumSize(), QSize(2, 3))
+    self.assertAnswer(
+        one.sizePolicy(),
+        QSizePolicy(
+            QSizePolicy.Policy(1),
+            QSizePolicy.Policy(1),
+            QSizePolicy.ControlType(1)))
     one.changeSize(2, 3, QSizePolicy.Policy.Minimum)
 
   def test_spacer_item(self) -> None:

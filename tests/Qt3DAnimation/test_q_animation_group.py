@@ -8,8 +8,9 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QAnimationGroup
-from cutienator.QtCore import QObject
+from cutienator.Qt3DAnimation import QAbstractAnimation, QAnimationGroup
+from cutienator.Qt3DAnimation import QKeyframeAnimation
+from cutienator.QtCore import QList, QObject
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -65,6 +66,18 @@ class TestQAnimationGroup(CharonTest):
     self.assertAnswer(one.duration(), 0.0)
     self.assertAnswer(other.duration(), 0.0)
 
+  def test_set_animations(self) -> None:
+    """What 'setAnimations' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAnimationGroup::setAnimations(const
+    #      QList<Qt3DAnimation::QAbstractAnimation *> &animations)
+    one.setAnimations(
+        QList[QAbstractAnimation](
+            [QKeyframeAnimation(), QKeyframeAnimation()]))
+    other.setAnimations(
+        QList[QAbstractAnimation](
+            [QKeyframeAnimation(), QKeyframeAnimation()]))
+
   def test_set_name(self) -> None:
     """What 'setName' answers."""
     one, other = self.one, self.other
@@ -97,8 +110,8 @@ class TestQAnimationGroup(CharonTest):
     one, other = self.one, self.other
     #  QList<Qt3DAnimation::QAbstractAnimation *>
     #      Qt3DAnimation::QAnimationGroup::animationList()
-    one.animationList()
-    other.animationList()
+    self.assertEqual(len(one.animationList()), 0)
+    self.assertEqual(len(other.animationList()), 0)
 
   def test_name_changed(self) -> None:
     """What 'nameChanged' answers."""

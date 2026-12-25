@@ -9,7 +9,7 @@ C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject, QStringList, QStringListModel, Qt
-from cutienator.QtGraphs import QXYModelMapper
+from cutienator.QtGraphs import QLineSeries, QXYModelMapper
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -100,6 +100,15 @@ class TestQXYModelMapper(CharonTest):
     one.setModel(model)
     model2 = QStringListModel(QStringList(['x', 'gh']))
     other.setModel(model2)
+
+  def test_set_series(self) -> None:
+    """What 'setSeries' answers."""
+    one, other = self.one, self.other
+    #  void QXYModelMapper::setSeries(QXYSeries *series)
+    series = QLineSeries()
+    one.setSeries(series)
+    series2 = QLineSeries()
+    other.setSeries(series2)
 
   def test_set_first(self) -> None:
     """What 'setFirst' answers."""

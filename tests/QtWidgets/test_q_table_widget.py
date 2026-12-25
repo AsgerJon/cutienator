@@ -7,12 +7,13 @@ TestQTableWidget asks each function of QTableWidget what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QItemSelectionModel, QMimeData
+from cutienator.QtCore import QEvent, QItemSelectionModel, QList, QMimeData
 from cutienator.QtCore import QModelIndex, QPoint, QRect, QSize, QStringList
 from cutienator.QtCore import Qt
 from cutienator.QtGui import QRegion
 from cutienator.QtWidgets import QAbstractItemView, QApplication
-from cutienator.QtWidgets import QTableWidget, QTableWidgetItem, QWidget
+from cutienator.QtWidgets import QTableWidget, QTableWidgetItem
+from cutienator.QtWidgets import QTableWidgetSelectionRange, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -89,9 +90,9 @@ class TestQTableWidget(CharonTest):
     #  QList<QTableWidgetItem *> QTableWidget::items(const QMimeData *data)
     #      const
     data = QMimeData()
-    one.items(data)
+    self.assertEqual(len(one.items(data)), 0)
     data2 = QMimeData()
-    other.items(data2)
+    self.assertEqual(len(other.items(data2)), 0)
 
   def test_index_from_item(self) -> None:
     """What 'indexFromItem' answers."""
@@ -99,11 +100,9 @@ class TestQTableWidget(CharonTest):
     #  QModelIndex QTableWidget::indexFromItem(const QTableWidgetItem *item)
     #      const
     item = QTableWidgetItem('Hello World')
-    given = one.indexFromItem(item)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(one.indexFromItem(item), QModelIndex())
     item2 = QTableWidgetItem('abcdefgh')
-    given = other.indexFromItem(item2)
-    self.assertIs(type(given), QModelIndex)
+    self.assertAnswer(other.indexFromItem(item2), QModelIndex())
 
   def test_item_from_index(self) -> None:
     """What 'itemFromIndex' answers."""
@@ -176,6 +175,30 @@ class TestQTableWidget(CharonTest):
     self.assertIsNone(one.cellWidget(2, 3))
     self.assertIsNone(other.cellWidget(3, 5))
 
+  def test_selected_ranges(self) -> None:
+    """What 'selectedRanges' answers."""
+    one, other = self.one, self.other
+    #  QList<QTableWidgetSelectionRange> QTableWidget::selectedRanges() const
+    self.assertEqual(len(one.selectedRanges()), 0)
+    self.assertEqual(len(other.selectedRanges()), 0)
+
+  def test_selected_items(self) -> None:
+    """What 'selectedItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QTableWidgetItem *> QTableWidget::selectedItems() const
+    self.assertEqual(len(one.selectedItems()), 0)
+    self.assertEqual(len(other.selectedItems()), 0)
+
+  def test_find_items(self) -> None:
+    """What 'findItems' answers."""
+    one, other = self.one, self.other
+    #  QList<QTableWidgetItem *> QTableWidget::findItems(const QString &text,
+    #      Qt::MatchFlags flags) const
+    self.assertEqual(
+        len(one.findItems('Hello World', Qt.MatchFlags.MatchContains)), 0)
+    self.assertEqual(
+        len(other.findItems('abcdefgh', Qt.MatchFlags.MatchRecursive)), 0)
+
   def test_visual_row(self) -> None:
     """What 'visualRow' answers."""
     one, other = self.one, self.other
@@ -237,6 +260,24 @@ class TestQTableWidget(CharonTest):
     self.assertAnswer(
         other.mimeTypes(),
         QStringList(['application/x-qabstractitemmodeldatalist']))
+
+  def test_mime_data(self) -> None:
+    """What 'mimeData' answers."""
+    one, other = self.one, self.other
+    #  QMimeData *QTableWidget::mimeData(const QList<QTableWidgetItem *>
+    #      &items) const
+    self.assertIs(
+        type(
+            one.mimeData(
+                QList[QTableWidgetItem](
+                    [QTableWidgetItem(), QTableWidgetItem()]))),
+        QMimeData)
+    self.assertIs(
+        type(
+            other.mimeData(
+                QList[QTableWidgetItem](
+                    [QTableWidgetItem(), QTableWidgetItem()]))),
+        QMimeData)
 
   def test_supported_drop_actions(self) -> None:
     """What 'supportedDropActions' answers."""
@@ -360,6 +401,23 @@ class TestQTableWidget(CharonTest):
     one.setCellWidget(2, 3, widget)
     widget2 = QWidget()
     other.setCellWidget(3, 5, widget2)
+
+  def test_set_range_selected(self) -> None:
+    """What 'setRangeSelected' answers."""
+    one, other = self.one, self.other
+    #  void QTableWidget::setRangeSelected(const QTableWidgetSelectionRange
+    #      &range, bool select)
+    one.setRangeSelected(QTableWidgetSelectionRange(2, 3, 5, 7), True)
+    other.setRangeSelected(QTableWidgetSelectionRange(), False)
+
+  def test_set_item_prototype(self) -> None:
+    """What 'setItemPrototype' answers."""
+    one, other = self.one, self.other
+    #  void QTableWidget::setItemPrototype(const QTableWidgetItem *item)
+    item = QTableWidgetItem('Hello World')
+    one.setItemPrototype(item)
+    item2 = QTableWidgetItem('abcdefgh')
+    other.setItemPrototype(item2)
 
   def test_set_supported_drag_actions(self) -> None:
     """What 'setSupportedDragActions' answers."""

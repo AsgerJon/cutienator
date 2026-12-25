@@ -111,6 +111,13 @@ class TestQTextBlock(CharonTest):
     self.assertAnswer(one.text(), '')
     self.assertAnswer(other.text(), '')
 
+  def test_text_formats(self) -> None:
+    """What 'textFormats' answers."""
+    one, other = self.one, self.other
+    #  QList<QTextLayout::FormatRange> QTextBlock::textFormats() const
+    self.assertEqual(len(one.textFormats()), 0)
+    self.assertEqual(len(other.textFormats()), 0)
+
   def test_document(self) -> None:
     """What 'document' answers."""
     one, other = self.one, self.other
@@ -227,10 +234,41 @@ class TestQTextBlock(CharonTest):
     one.setLineCount(2)
     other.setLineCount(3)
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool QTextBlock::operator==(const QTextBlock &o) const
+    self.assertAnswer(one == other, True)
+    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QTextBlock(), True)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool QTextBlock::operator!=(const QTextBlock &o) const
+    self.assertAnswer(one != other, False)
+    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QTextBlock(), False)
+
+  def test_lt(self) -> None:
+    """What 'operator<' answers."""
+    one, other = self.one, self.other
+    #  bool QTextBlock::operator<(const QTextBlock &o) const
+    self.assertAnswer(one < other, False)
+    self.assertAnswer(other < one, False)
+    self.assertAnswer(one < one, False)
+    self.assertAnswer(other < QTextBlock(), False)
+
   def test_made(self) -> None:
     """What a new QTextBlock answers."""
+    one, other = self.one, self.other
     #  QTextBlock::QTextBlock()
     made = QTextBlock()
+    #  QTextBlock::QTextBlock(const QTextBlock &o)
+    made = QTextBlock(other)
+    made = QTextBlock(one)
 
   def test_clear_layout(self) -> None:
     """What 'clearLayout' answers."""

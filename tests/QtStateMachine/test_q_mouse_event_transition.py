@@ -8,9 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QPointF, Qt
+from cutienator.QtCore import QEvent, QObject, QPointF, Qt
 from cutienator.QtGui import QGuiApplication, QPainterPath
-from cutienator.QtStateMachine import QMouseEventTransition
+from cutienator.QtStateMachine import QMouseEventTransition, QState
 
 from tests.charon_test import CharonTest
 
@@ -78,11 +78,14 @@ class TestQMouseEventTransition(CharonTest):
 
   def test_set_modifier_mask(self) -> None:
     """What 'setModifierMask' answers."""
-    one = self.one
+    one, other = self.one, self.other
     #  void QMouseEventTransition::setModifierMask(Qt::KeyboardModifiers
     #      modifiers)
     one.setModifierMask(Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(one.modifierMask(), Qt.KeyboardModifiers.ShiftModifier)
+    other.setModifierMask(Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(
+        other.modifierMask(), Qt.KeyboardModifiers.KeyboardModifierMask)
 
   def test_set_hit_test_path(self) -> None:
     """What 'setHitTestPath' answers."""
@@ -90,6 +93,37 @@ class TestQMouseEventTransition(CharonTest):
     #  void QMouseEventTransition::setHitTestPath(const QPainterPath &path)
     one.setHitTestPath(QPainterPath(QPointF(1.5, -2.0)))
     other.setHitTestPath(QPainterPath(QPointF(4.0, 0.5)))
+
+  def test_made(self) -> None:
+    """What a new QMouseEventTransition answers."""
+    #  QMouseEventTransition::QMouseEventTransition(QState *sourceState)
+    sourceState = QState()
+    made = QMouseEventTransition(sourceState)
+    sourceState2 = QState()
+    made = QMouseEventTransition(sourceState2)
+    made = QMouseEventTransition()
+    #  QMouseEventTransition::QMouseEventTransition(QObject *object,
+    #      QEvent::Type type, Qt::MouseButton button, QState *sourceState)
+    object3 = QObject()
+    sourceState3 = QState()
+    made = QMouseEventTransition(
+        object3, QEvent.Type.Timer, Qt.MouseButton.LeftButton, sourceState3)
+    self.assertAnswer(made.button(), Qt.MouseButton.LeftButton)
+    self.assertAnswer(made.eventType(), QEvent.Type.Timer)
+    object4 = QObject()
+    sourceState4 = QState()
+    made = QMouseEventTransition(
+        object4,
+        QEvent.Type.MaxUser,
+        Qt.MouseButton.MouseButtonMask,
+        sourceState4)
+    self.assertAnswer(made.button(), Qt.MouseButton.MouseButtonMask)
+    self.assertAnswer(made.eventType(), QEvent.Type.MaxUser)
+    object5 = QObject()
+    made = QMouseEventTransition(
+        object5, QEvent.Type.Timer, Qt.MouseButton.LeftButton)
+    self.assertAnswer(made.button(), Qt.MouseButton.LeftButton)
+    self.assertAnswer(made.eventType(), QEvent.Type.Timer)
 
   def test_on_transition(self) -> None:
     """What 'onTransition' answers."""
