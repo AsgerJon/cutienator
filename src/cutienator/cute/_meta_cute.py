@@ -279,9 +279,9 @@ class MetaCute(ABCMeta):
   @classmethod
   def getLateName(
       mcls,
-      name: str,
-      module: str,
-      qualname: str,
+      name_: str,
+      module_: str,
+      qualname_: str,
       **kwargs,
   ) -> str:
     """
@@ -307,14 +307,14 @@ class MetaCute(ABCMeta):
     Parameters
     ----------
 
-    name : str
+    name_ : str
       The name of the class statement, as 'QEntity'.
 
-    module : str
+    module_ : str
       The module of the class, as
       'cutienator.Qt3DCore._q_entity'.
 
-    qualname : str
+    qualname_ : str
       The qualified name of the class, as 'QEntity', or 'QFont.Tag' for a
       class written inside another.
 
@@ -335,13 +335,13 @@ class MetaCute(ABCMeta):
       no table: it was written before there were any, and PackageGenerator
       writes it again.
     """
-    holder = mcls._findPartPackage(module)
+    holder = mcls._findPartPackage(module_)
     if holder is None:
-      return name
+      return name_
     table = vars(holder).get('__late_names__', None)
     if table is None:
       raise MissingVariable(holder, '__late_names__', dict)
-    return table.get((module.rpartition('.')[2], qualname), name)
+    return table.get((module_.rpartition('.')[2], qualname_), name_)
 
   def isEldritch(cls) -> bool:
     """
@@ -455,15 +455,17 @@ class MetaCute(ABCMeta):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @classmethod
-  def __prepare__(mcls, name: str, bases: tuple, **kwargs) -> CuteSpace:
+  def __prepare__(mcls, name_: str, bases_: tuple, **kwargs) -> CuteSpace:
     """
     Gives the namespace the body of a cute class runs in: a new
-    'CuteSpace'.
+    'CuteSpace'. A class statement may have a class info called 'name',
+    'bases' or 'space', so the parameters of this and of the next are not
+    called so, as in worktoy.
 
     Python calls this at every class statement of a cute class, before
     the body runs. You never call it.
     """
-    return CuteSpace(mcls, name, bases, **kwargs)
+    return CuteSpace(mcls, name_, bases_, **kwargs)
 
   def __call__(cls, *args, **kwargs) -> Any:
     """
@@ -485,7 +487,8 @@ class MetaCute(ABCMeta):
       raise EldritchError(cls)
     return super().__call__(*args, **kwargs)
 
-  def __new__(mcls, name: str, bases: tuple, space: Any, **kwargs) -> Any:
+  def __new__(
+      mcls, name_: str, bases_: tuple, space_: Any, **kwargs) -> Any:
     """
     Makes a cute class, after checking that a class statement of the
     package of a part of Qt goes by the name its body says.
@@ -502,12 +505,13 @@ class MetaCute(ABCMeta):
       gives; see 'getLateName'. Or the class is built on two classes of Qt
       an object of it cannot stand for both of; see 'CuteHalves'.
     """
-    if isinstance(space, CuteSpace):
-      mcls._checkLateName(name, space, **kwargs)
-      CuteHalves.prepare(name, space, MetaCute.__beside_classes__)
-    return super().__new__(mcls, name, bases, space, **kwargs)
+    if isinstance(space_, CuteSpace):
+      mcls._checkLateName(name_, space_, **kwargs)
+      CuteHalves.prepare(name_, space_, MetaCute.__beside_classes__)
+    return super().__new__(mcls, name_, bases_, space_, **kwargs)
 
-  def __init__(cls, name: str, bases: tuple, space: Any, **kwargs) -> None:
+  def __init__(
+      cls, name_: str, bases_: tuple, space_: Any, **kwargs) -> None:
     """
     Runs when a cute class has just been made: puts its signals in
     place, and the 'tr' of a class of a program, see 'ProgramTr'; notes
@@ -522,23 +526,23 @@ class MetaCute(ABCMeta):
     Parameters
     ----------
 
-    name : str
+    name_ : str
       The name of the class just made.
 
-    bases : tuple
+    bases_ : tuple
       The classes it is built on, as the class statement names them.
 
-    space : Any
+    space_ : Any
       The 'CuteSpace' its body ran in.
     """
-    super().__init__(name, bases, space, **kwargs)
+    super().__init__(name_, bases_, space_, **kwargs)
     mcls = type(cls)
     CuteHalves.settleClass(cls, MetaCute.__beside_classes__)
     PutOnObject.settleClass(cls)
     mcls._placeSignals(cls)
     ProgramTr.settleClass(cls)
     mcls._noteFields(cls)
-    lateName = mcls.getLateName(name, cls.__module__, cls.__qualname__,
+    lateName = mcls.getLateName(name_, cls.__module__, cls.__qualname__,
                                 **kwargs)
     mcls._settleFields(lateName)
     mcls._getMadeClasses()[lateName] = cls
@@ -599,7 +603,9 @@ class MetaCute(ABCMeta):
     function that emits through Qt's meta-object; see
     'Signal.emitThroughMeta'. A name the
     class only inherits a plain function or a 'Signal' at is left as it
-    is.
+    is. So is one where a class of the program that comes before the one of
+    Qt has overloads: the function is what Python finds there, as it does a
+    plain one, and 'Signal' would emit through it (by hand on 2026-12-25).
 
     Raises
     ------
@@ -618,6 +624,11 @@ class MetaCute(ABCMeta):
       MetaCute._checkSignalName(cls, name, holder)
       if not isinstance(emitting, (Dispatcher, staticmethod,
                                    FunctionType)):
+        continue
+      nearest = next(one for one in cls.__mro__[1:] if name in vars(one)) \
+          if holder is not cls else cls
+      if nearest is not cls and not CuteHalves.isOurs(
+          nearest) and not isinstance(vars(nearest)[name], Signal):
         continue
       signal = Signal()
       signal.setEmitFunction(emitting)
@@ -703,7 +714,7 @@ class MetaCute(ABCMeta):
     return known
 
   @classmethod
-  def _checkLateName(mcls, name: str, space: Any, **kwargs) -> None:
+  def _checkLateName(mcls, name_: str, space_: Any, **kwargs) -> None:
     """
     Refuses a class statement of the package of a part of Qt whose body
     says it goes by another late name than 'getLateName' gives, from
@@ -718,16 +729,16 @@ class MetaCute(ABCMeta):
     TypeError
       The two names differ.
     """
-    if not isinstance(dict.get(space, '__qt_class__', None), str):
+    if not isinstance(dict.get(space_, '__qt_class__', None), str):
       return
-    module = dict.get(space, '__module__', None)
-    qualname = dict.get(space, '__qualname__', None)
+    module = dict.get(space_, '__module__', None)
+    qualname = dict.get(space_, '__qualname__', None)
     if not isinstance(module, str) or not isinstance(qualname, str):
       return
     if mcls._findPartPackage(module) is None:
       return
-    lateName = mcls.getLateName(name, module, qualname, **kwargs)
-    known = mcls._getKnownName(name, space)
+    lateName = mcls.getLateName(name_, module, qualname, **kwargs)
+    known = mcls._getKnownName(name_, space_)
     if lateName == known:
       return
     infoSpec = """The class '%s' of '%s' says in its body that it goes by

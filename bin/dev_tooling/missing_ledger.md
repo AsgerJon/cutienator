@@ -108,13 +108,13 @@ To build:
 | P301 | gap       | QML can make no object of a class of a program built on one of these classes of Qt; it can of 83 others | 849 of 932 classes | RitualGenerator's CuteClassExpert, then Summon: his word |
 | P172 | gap       | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run |
 | P79  | gap       | The abstract methods of QWindowsMimeConverter with no call to Qt | 4 functions | Windows |
-| -    | open ends | Small ones the entries name: P254 (a property told by a signal of a class above it), P253 (QML's animations of an object Qt made), P278 (memory of a call that is refused), P280 (a part two scenes of Qt 3D have; hidden parts that 'children()' shows), P282 (a graph of QtDataVisualization in QML with no OpenGL), P287, P290 and P291 (shapes and pictures Python never meets), P299 (an axis Python never changes) | 9 | by hand, where there is a way |
+| -    | open ends | Small ones the entries name: P254 (a property told by a signal of a class above it), P253 (QML's animations of an object Qt made), P278 (memory of a call that is refused), P280 (a part two scenes of Qt 3D have; hidden parts that 'children()' shows), P282 (a graph of QtDataVisualization in QML with no OpenGL), P287, P290 and P291 (shapes and pictures Python never meets), P299 (an axis Python never changes), P306 (some lists of QML; '@Slot(result=...)'; None for the pointers of slots called by name) | 12 | by hand, where there is a way |
 
 Untested:
 
 | #  | What                                                         | Count | Needs |
 |----|--------------------------------------------------------------|------:|-------|
-| P8 | Functions and constructors of Qt that no test calls; 8,228 more are called by the test of every class alone, which checks that they come back and not what they answer | 38,091 of 55,282 | tests of everything, prepared 2026-12-25 on his word |
+| P8 | Functions and constructors of Qt that no test calls; 8,228 more are called by the test of every class alone, which checks that they come back and not what they answer | 38,091 of 55,282 | tests of everything: every line and branch of the core (cute, occult, native, trial) is reached since 2026-12-25; the class files are next |
 | P9 | The C++ check of the test of every class ran on Linux alone; nothing compiled on macOS or run on Windows since 2026-12-14 | - | the four horsemen |
 
 Deferred by him, or by me under his rule for outside systems:
@@ -1326,6 +1326,58 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P310. Found and mended 2026-12-25, by hand, on P207: a function of OpenGL
+  that a QOpenGLContext gave ('context.functions()'), called once the context
+  is gone, says again what to do: ask the current context for its own. Since
+  the classes built on several of Qt (2026-12-23) a more general sentence came
+  first, of an object Qt removed ('GlUgly.getAddress').
+- P309. Found and mended 2026-12-25, by hand: 'class Own(Beside, QTimer)',
+  where 'Beside' is a class of the program with '@overload' over a function
+  called 'timeout'. Own had a signal there that sent through that function: it
+  could be neither called nor sent. The function stands there now, as Python
+  finds it and as one with no '@overload' did; 'class Own(QTimer, Beside)' has
+  the signal ('MetaCute._placeSignals').
+- P308. Found and mended 2026-12-25, by hand: a bool or a sized number, as
+  'quint8(3)', for a 'float' beside an argument that is made what is asked, as
+  'red' for a QColor, was refused. An int was taken there, and so was a bool
+  beside a QColor ('CuteSpace._fitImplicit').
+- P307. Found and mended 2026-12-25, by hand, on P120: a function handed to
+  'QMetaObject.invokeMethod' that gives a list, with 'qReturnArg(List[int])',
+  'List[float]' or 'QList[QPoint]', was called and its answer refused. It
+  comes back as that list now, as from a slot ('NamedCall.listAsAsked').
+- P306. OPEN, small, noted 2026-12-25 while the tests of the core were
+  written; a program can do each another way.
+  - QML's 'list<date>', and some 20 more lists of Qt that 'QList' of Python is
+    not made for, cannot be read from an object by the name of the property.
+  - '@Slot(int, result=str)', as PySide6 writes it, is refused: here the return
+    hint says what a slot gives.
+  - Slots of Qt called by their name with None for a pointer: that each comes
+    back has not been looked at one by one.
+- P305. Found and mended 2026-12-25, by hand: a class info called 'name',
+  'bases', 'space', 'module' or 'qualname', 'class Own(QObject, name="x")',
+  was refused with a TypeError of Python that spoke of '__prepare__': those
+  were the names of the parameters of MetaCute's own functions. They end in an
+  underscore now, as those of worktoy do since 1.3.0.dev6, which cutienator
+  needs from here on. '@ClassInfo(name="x")' took them before as well.
+- P304. Found and mended 2026-12-25, by hand, on P232: a function put on an
+  object at a name Qt calls itself and Python cannot be handed,
+  'process.setupChildProcess = f' of a QProcess, was taken without a word and
+  never called. It is refused as in a class: NotImplementedError, with the
+  reason ('PutOnObject._isOfQt').
+- P303. Found and mended 2026-12-25, by hand: '@Slot(int)' over a method with
+  a hint that is not there as the program runs, 'x: Any' with 'Any' imported
+  under 'TYPE_CHECKING' alone, was refused as the class was made. Where
+  '@Slot' writes the types no hint is needed, and one that cannot be read
+  counts as none; under '@Slot' with no parentheses the hint is the type, and
+  is refused as before.
+- P302. Found and mended 2026-12-25, by hand, on P120: 'append(None)' of a
+  ListModel of QML ended the program. The function takes a
+  'QQmlV4FunctionPtr', which QML alone makes and which it reads without a
+  look, and None went for a pointer of any class. It is a TypeError now, as
+  5 or a dict were ('NamedCall._fitPointer'); 6,261 functions of the objects
+  of QML and 5,241 of Qt's own classes were looked through, and no other
+  pointer is of a class Python has none of. Beside it: what 'model.flags'
+  gives may be asked for as a float, 'qReturnArg(float)', as it may as an int.
 - P301. OPEN, a large gap, noted 2026-12-24 on his word: QML can make no
   object of a class of a program that is built on one of 849 classes of Qt.
   cutienator has 932 classes of Qt built on QObject that a class of a program
@@ -2138,7 +2190,8 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   ('MakingGuard'). By the same way of things 'QRenderTargetOutput.setTexture'
   refused every texture: a late class made while the body naming it still runs
   is caught up with now ('CuteSpace._catchUp'). It was the one such function
-  of 2,233 classes.
+  of 2,233 classes. Since 2026-12-25 worktoy does that itself (1.3.0.dev6),
+  and '_catchUp' is gone.
 - P255. Found and mended 2026-12-23, by hand, on the way to P254: a class of a
   program that is a type of QML had not all its class of Qt has. An item with
   'activeFocusOnTab: true' was an error ("not available in Mine 1.0"), and

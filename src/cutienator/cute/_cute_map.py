@@ -163,11 +163,7 @@ class CuteMap(CuteContainer):
   def _findSideClass(side: Any, name: str) -> Any:
     """Gives the class of Python one side of a specialization is: 'str' for
     text, 'int', 'float' or 'bool' for a number, else the class given."""
-    if side is str or isinstance(side, type):
-      if side in (int, float, bool, str):
-        return side
-      if CuteMap._findSideCrossing(side, name) == 'number':
-        return CuteMap.__number_classes__.get(name, int)
+    if isinstance(side, type):
       return side
     return CuteMap.__number_classes__.get(name, int)
 
@@ -333,9 +329,7 @@ class CuteMap(CuteContainer):
         continue
       if MetaCute.findLateClass(held) is held:
         CuteSpace._bringLateClass(waited)
-      late = MetaCute.findLateClass(held)
-      if late is not held:
-        type.__setattr__(kind, side, late)
+      type.__setattr__(kind, side, MetaCute.findLateClass(held))
     return kind
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -53,11 +53,8 @@ class CuteMultiMap(CuteMap):
     first."""
     self._removeKey(key)
     for value in reversed(values):
-      #  An address of nothing may stand there as well.
-      handed = None
-      if value is not None:
-        handed = self._handSide('value', value, False)
-      self._call('put', self._handKey(key), handed)
+      self._call('put', self._handKey(key),
+                 self._handSide('value', value, False))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

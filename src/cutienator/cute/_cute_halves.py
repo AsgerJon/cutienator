@@ -326,9 +326,7 @@ class CuteHalves:
     no object, and what '__virtual_turns__' names: C++ calls that on the
     object of the program, whose function it calls.
     """
-    space = vars(cls).get('__namespace__', None)
-    if isinstance(space, BaseSpace):
-      CuteHalves._turnForms(space, cls)
+    CuteHalves._turnForms(vars(cls)['__namespace__'], cls)
     kept = ('__new__', *(cls.__virtual_turns__ or {}).values())
     for name, held in list(vars(cls).items()):
       if type(held) is FunctionType and name not in kept:
@@ -413,22 +411,18 @@ class CuteHalves:
   def _createDispatchers(cls: type) -> None:
     """Puts the dispatchers of a class together anew, as worktoy does when a
     class is made, of the forms its classes have now."""
-    space = vars(cls).get('__namespace__', None)
-    if not isinstance(space, BaseSpace):
-      return
+    space = vars(cls)['__namespace__']
     for name in space.getOverloadNames():
-      if dict.__contains__(space, name):
-        continue
       held = vars(cls).get(name, None)
       if not isinstance(held, Dispatcher):
+        #  None, or a function the class writes with no overloads.
         continue
       dispatcher = space.loadSpaceHook._buildDispatcher(name)
-      if dispatcher is not None:
-        if type(held) is YieldingDispatcher:
-          #  An object has something of its own there (the ledger's P232).
-          dispatcher.__class__ = YieldingDispatcher
-        type.__setattr__(cls, name, dispatcher)
-        dispatcher.__set_name__(cls, name)
+      if type(held) is YieldingDispatcher:
+        #  An object has something of its own there (the ledger's P232).
+        dispatcher.__class__ = YieldingDispatcher
+      type.__setattr__(cls, name, dispatcher)
+      dispatcher.__set_name__(cls, name)
     if '__half_classes__' in vars(cls):
       CuteHalves._settleForms(cls)
 
@@ -472,9 +466,7 @@ class CuteHalves:
     its forms is left as worktoy has it, and so are the static functions of
     any name.
     """
-    space = vars(cls).get('__namespace__', None)
-    if not isinstance(space, CuteSpace):
-      return
+    space = vars(cls)['__namespace__']
     places = CuteHalves._findPlaces(cls)
     placeOf = {
         id(vars(one).get('__namespace__', None)): place
@@ -507,8 +499,6 @@ class CuteHalves:
         first = space.loadSpaceHook._buildDispatcher(name)
       finally:
         space.__inherited_spaces__ = kept
-      if not later or first.getMethodKind():
-        continue
       first.__fallback_func__ = CuteHalves._createAsking(
           first, whole, (*later,), name)
       #  A static function is found through the class, whose ever it is.

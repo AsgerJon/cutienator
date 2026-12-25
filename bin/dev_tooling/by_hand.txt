@@ -5889,3 +5889,4 @@ QtDataVisualization QValue3DAxis _q_value3_d_axis EDITED setLabelFormat asks _ch
 QtGraphs QValue3DAxisFormatter _q_value3_d_axis_formatter EDITED stringForValue asks _checkPrintf, by hand on 2026-12-24 (the ledger's P300)
 QtDataVisualization QValue3DAxisFormatter _q_value3_d_axis_formatter EDITED stringForValue asks _checkPrintf, by hand on 2026-12-24 (the ledger's P300)
 Qt3DExtras Qt3DWindow _qt3_d_window EDITED camera, renderSettings, activeFrameGraph, defaultFrameGraph are its own, by hand on 2026-12-24 (the ledger's P289)
+QtCore QMetaObject _q_meta_object EDITED invokeMethod gives a list a function of a program gave as the list of Qt asked for, by hand on 2026-12-25 (the ledger's P307)

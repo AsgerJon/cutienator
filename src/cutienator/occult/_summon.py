@@ -971,13 +971,12 @@ class Summon:
       Python on Windows. Nothing is written then.
     """
     folder, ownName = os.path.split(os.path.abspath(leftOutFile))
-    if os.path.isdir(folder):
-      for name in sorted(os.listdir(folder)):
-        path = os.path.join(folder, name)
-        if name == ownName or not os.path.isfile(path):
-          continue
-        if os.path.basename(Summon.getLeftOutFileOf(path)) == ownName:
-          os.remove(path)
+    for name in sorted(os.listdir(folder)):
+      path = os.path.join(folder, name)
+      if name == ownName or not os.path.isfile(path):
+        continue
+      if os.path.basename(Summon.getLeftOutFileOf(path)) == ownName:
+        os.remove(path)
     record = dict()  # type: Dict[str, Any]
     if os.path.isfile(leftOutFile):
       with open(leftOutFile, encoding='utf-8') as file:

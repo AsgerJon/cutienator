@@ -205,9 +205,8 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
     qtClass = wanted.__dict__.get('__qt_class__', None)
     if held.__half_classes__:
       held = held._halfAs(qtClass) or held
-    if qtClass is None or held.__half_classes__:
-      pass
-    elif held._findCast(qtClass) is None:
+    if qtClass is not None and not held.__half_classes__ and (
+        held._findCast(qtClass) is None):
       qtClass = None
     if kept:
       return CuteMixin._addressOf(held, qtClass)

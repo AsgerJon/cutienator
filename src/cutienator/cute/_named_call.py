@@ -278,12 +278,9 @@ class NamedCall:
     try:
       return NamedCall.giveAsAsked(box, object)
     except TypeError as typeError:
-      infoSpec = """Python cannot take the property '%s' yet, a '%s'.%s"""
-      listed = (held.typeName() or '').startswith('QQmlListProperty')
-      hint = """ 'QQmlListReference(object, "%s")' of QtQml reads a list of
-      objects.""" % held.name() if listed else ''
-      info = infoSpec % (held.name(), held.typeName(), hint)
-      raise TypeError(' '.join(info.split())) from typeError
+      infoSpec = """Python cannot take the property '%s' yet, a '%s'."""
+      info = infoSpec % (held.name(), held.typeName())
+      raise TypeError(info) from typeError
 
   @staticmethod
   def setOn(target: Any, name: str, value: Any) -> bool:
@@ -454,10 +451,6 @@ class NamedCall:
       raise NamedCall._refuse(target, name, args)
     silent = method.returnType() == VOID
     if not silent:
-      if not NamedCall._mayGive(method, object):
-        infoSpec = """Python cannot take the '%s' that '%s' gives yet."""
-        shown = method.methodSignature().data().decode()
-        raise TypeError(infoSpec % (method.typeName(), shown))
       call.askFor(object)
     given = call.finish(call.run(
         'ritual_cute_invoke_method', method._addressAs('QMetaMethod'),
@@ -696,13 +689,16 @@ class NamedCall:
     """Gives an argument as the address of an object, of no object for
     None, or None where it is no object of that class."""
     from ..QtCore import QObject
-    if arg is None:
-      return ALIKE, cls._cellAt(typeId, ctypes.c_void_p(None))
+    nothing = ALIKE, cls._cellAt(typeId, ctypes.c_void_p(None))
     if typeId == VOID_STAR:
+      if arg is None:
+        return nothing
       if isinstance(arg, bool) or not isinstance(arg, int):
         return None
       return ALIKE, cls._cellAt(typeId, ctypes.c_void_p(arg))
     if typeId == QOBJECT_STAR or flags & POINTER_TO_QOBJECT:
+      if arg is None:
+        return nothing
       if not isinstance(arg, QObject):
         return None
       steps = cls._countSteps(arg, typeId)
@@ -713,7 +709,11 @@ class NamedCall:
     try:
       pointed = Signal._findPythonType(typeId)
     except TypeError:
+      #  None neither: the 'QQmlV4FunctionPtr' of 'append' of a ListModel is
+      #  what QML alone makes, and is read without a look (2026-12-25).
       return None
+    if arg is None:
+      return nothing
     if not isinstance(arg, pointed):
       return None
     held = ctypes.c_void_p(arg._addressAs(pointed.__qt_class__))
@@ -723,15 +723,14 @@ class NamedCall:
   def _fitUntyped(cls, arg: Any, method: Any, index: int) -> Optional[Fit]:
     """Gives an argument for a type Qt has no number of, which it tells by
     its name: a plain reference, for the function to change, as the
-    'QSqlRecord&' of 'beforeInsert', or a value or the address of an object
-    of a class Qt's header only names. None for every other."""
+    'QSqlRecord&' of 'beforeInsert', or the address of an object of a class
+    Qt's header only names. None for every other, as for a value of such a
+    class: Qt has its number from the moment '_ownVariant' made a QVariant of
+    the argument."""
     untyped = Signal._findUntyped(method, index, 0)
-    name = method.parameterTypeName(index).data()
     if untyped is None:
-      valued = NamedCall._findClass(name.decode())
-      if valued is None or not isinstance(arg, valued):
-        return None
-      return EXACT, (0, name, arg._addressAs(valued.__qt_class__), arg)
+      return None
+    name = method.parameterTypeName(index).data()
     if arg is None:
       if not untyped.endswith('*'):
         return None
@@ -939,8 +938,6 @@ class NamedCall:
       return given is base
     if base is float:
       return given in (int, float)
-    if not isinstance(base, type):
-      return False
     if base is int or issubclass(base, (CuteNumber, CuteNum, CuteFlags)):
       return given is int
     if given in (bool, int, float, str, tuple):
@@ -992,6 +989,40 @@ class NamedCall:
       raise TypeError(' '.join(info.split()))
     return typeId, None, address, box
 
+  @staticmethod
+  def listAsAsked(given: Any, asked: Any) -> Any:
+    """
+    Gives a QVariant of the list a function of a program gave, as the list of
+    Qt 'qReturnArg' was handed: 'List[int]', 'QList[QPoint]'. Qt makes none
+    of the QVariantList a list of Python is otherwise. An empty QVariant for
+    anything else.
+
+    Written by hand on 2026-12-25 (the ledger's P307).
+
+    Parameters
+    ----------
+
+    given : Any
+      What the function gave.
+
+    asked : Any
+      The type 'qReturnArg' was handed, or None.
+
+    Raises
+    ------
+
+    TypeError, ValueError
+      One of the items is none the list holds.
+    """
+    from ..QtCore import QVariant
+    if asked is None or not isinstance(given, (list, tuple)):
+      return QVariant()
+    kind = CuteValue.findKind(asked)
+    convert = getattr(asked, '__convert_as__', None) if kind is None else (
+        kind[3])
+    made = NotImplemented if convert is None else convert(given)
+    return QVariant() if made is NotImplemented else QVariant._ofQt(made)
+
   @classmethod
   def giveAsAsked(cls, box: Any, asked: Any) -> Any:
     """
@@ -1035,8 +1066,8 @@ class NamedCall:
           return None
       elif issubclass(base, CuteNumber) and isinstance(value, int):
         return base(value)
-      elif base is int and isinstance(value, (CuteNum, CuteFlags)):
-        return value.value
+      elif base in (int, float) and isinstance(value, (CuteNum, CuteFlags)):
+        return base(value.value)
       elif base is tuple and isinstance(value, list):
         return (*value,)
       elif type(value) is not base and isinstance(

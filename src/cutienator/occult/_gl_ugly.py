@@ -387,6 +387,26 @@ class GlUgly(Ugly):
       return Ugly.isGone(self)
     return self.__gl_context__.isGone()
 
+  def getAddress(self) -> int:
+    """
+    Gives where the C++ object is in memory, as 'Ugly.getAddress'.
+
+    Raises
+    ------
+
+    RuntimeError
+      As there; for one that went with its context, with what to do.
+    """
+    try:
+      return Ugly.getAddress(self)
+    except RuntimeError:
+      if self.__gl_context__ is None or not self.isGone():
+        raise
+    infoSpec = """The C++ object at %s belonged to a QOpenGLContext that is
+    gone, and went with it: ask the current context for its own."""
+    info = infoSpec % hex(self.__cpp_address__)
+    raise RuntimeError(' '.join(info.split()))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -568,14 +588,10 @@ class GlUgly(Ugly):
     elif answer == 64:
       infoSpec = """'%s' was called before any sample, and Qt would read
       before the timers for the last one: call 'recordSample' first."""
-    elif answer == 8 and 'Functions' not in cls:
+    elif answer == 8:
       infoSpec = """'%s' was called on an object made in a QOpenGLContext
       that is gone, and what it calls OpenGL through went with it: make a
       new one while a context is current."""
-    elif answer == 8:
-      infoSpec = """'%s' was called on an object of a QOpenGLContext that is
-      gone, and the object went with it: ask the current context for its
-      own."""
     elif answer == 4:
       infoSpec = """'%s' was called on an object made ready in another
       QOpenGLContext, which shares nothing with the current one or is gone:
@@ -726,9 +742,7 @@ class GlUgly(Ugly):
       GlUgly._createLook(ritualName)
     if GlUgly.__gl_looks__[ritualName] is None:
       return Ugly.call(self, ritualName, *args)
-    #  Whether the context the object belongs to is gone, C++ says itself.
-    address = (self.getAddress() if self.__gl_context__ is None
-               else self.__cpp_address__)
+    address = self.getAddress()
     if not Ugly.__handed_over__:
       return self.callAt(address, ritualName, *args)
     try:

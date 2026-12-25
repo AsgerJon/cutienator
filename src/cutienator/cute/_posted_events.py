@@ -70,10 +70,8 @@ class PostedEvents:
   def _findQtClass(event: Any) -> type:
     """Gives the cute class of Qt an event is of, or that its class of the
     program is built on."""
-    for one in event._mainOrder():
-      if '__qt_class__' in vars(one):
-        return one
-    raise TypeError("'%s' is no event of Qt" % type(event).__name__)
+    return next(
+        one for one in event._mainOrder() if '__qt_class__' in vars(one))
 
   @staticmethod
   def _beforeCollect(phase: str, info: Dict[str, Any]) -> None:
@@ -261,8 +259,6 @@ class PostedEvents:
       What 'CuteMixin._settleSides' settles as the function returns: a call
       giving None is added to it.
     """
-    if not cls.__standing__:
-      return None
     cls.settle()
     event = cls.findEvent(address)
     if not isinstance(event, wanted):

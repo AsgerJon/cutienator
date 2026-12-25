@@ -1535,7 +1535,8 @@ class CuteMixin(BaseObject):
     for cell in getattr(creationCall, '__closure__', None) or ():
       try:
         held = cell.cell_contents
-      except ValueError:  # pragma: no cover, a name never set
+      except ValueError:
+        #  A name the function has not set, as one of another branch.
         continue
       if not isinstance(held, tuple) or len(held) != 2:
         continue

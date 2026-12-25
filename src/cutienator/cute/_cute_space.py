@@ -591,50 +591,7 @@ class CuteSpace(ReadSpace, ABCSpace):
     made = False
     for lateName in owner.getWaitingAt(methodName):
       made = CuteSpace._bringLateClass(lateName) or made
-    if made and owner.getWaitingAt(methodName):
-      CuteSpace._catchUp(owner, methodName)
     return made
-
-  @staticmethod
-  def _catchUp(owner: type, methodName: str) -> None:
-    """
-    Puts a late class in the place of its placeholder where the class was
-    made while the body of the class naming it still ran: worktoy tells the
-    classes that wait, and that one was no class yet. So
-    'QRenderTargetOutput.setTexture' refused every texture, as a line further
-    down in its body asks for 'QAbstractTexture'. Written by hand on
-    2026-12-24 (the ledger's P256).
-
-    Parameters
-    ----------
-
-    owner : type
-      The class the name is called on.
-
-    methodName : str
-      The name called.
-    """
-    for holder in owner.__mro__:
-      space = vars(holder).get('__namespace__', None)
-      if not isinstance(space, CuteSpace):
-        continue
-      settled = {}
-      for registry in (
-          space.getOverloads(), space.getFlexes(), space.getVariadics()):
-        for signature, _ in registry.get(methodName, ()):
-          for one in signature.getRawTypes():
-            one = one.__inner_type__ if isinstance(one, ARGS) else one
-            late = vars(one).get('__late_class__', None)
-            if late is not None:
-              settled[one] = late
-      for one, late in settled.items():
-        space.swapType(one, late)
-        for member in owner.__mro__:
-          for value in [*vars(member).values()]:
-            value = getattr(
-                value, 'getEmitFunction', lambda: None)() or value
-            if isinstance(value, Dispatcher):
-              value.swapType(one, late)
 
   @staticmethod
   def findInPart(partName: str, dotted: str) -> Any:
@@ -878,7 +835,8 @@ class CuteSpace(ReadSpace, ABCSpace):
     """
     if isinstance(arg, wanted):
       return arg, False
-    if wanted is float and type(arg) is int:
+    if wanted is float and isinstance(arg, int):
+      #  A bool and a sized number too, as where no argument is made anew.
       return arg, False
     cast = getattr(wanted, '__cast_as__', None)
     if cast is not None:

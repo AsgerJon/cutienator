@@ -293,8 +293,7 @@ class TestNotReady(unittest.TestCase):
         context, QEvent.Type.DeferredDelete.value)
     for call in (functions.openGLFeatures, functions.glFlush,
                  functions.initializeOpenGLFunctions):
-      with self.assertRaises(RuntimeError):
-        call()
+      self._refused('ask the current context for its own', call)
 
   def test_a_program_of_shaders(self) -> None:
     """The functions of QOpenGLShaderProgram that Qt calls OpenGL in without

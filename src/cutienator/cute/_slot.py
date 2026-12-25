@@ -233,16 +233,20 @@ class Slot:
     return None if hint is None or hint is type(None) else hint
 
   @staticmethod
-  def _readHints(function: Callable, owner: type) -> List[Optional[type]]:
+  def _readHints(function: Callable, owner: type,
+                 isNeeded: bool = True) -> List[Optional[type]]:
     """
     Gives the type each parameter of a method after 'self' is hinted
     as, None for one not hinted, each read in the module of the method.
+    Where '@Slot' writes the types, and no hint is needed, one that cannot
+    be read counts as none: a name imported under 'TYPE_CHECKING' alone is
+    not there as the program runs (by hand on 2026-12-25).
 
     Raises
     ------
 
     TypeError
-      A hint cannot be read.
+      A hint cannot be read, and is needed.
     """
     space = dict(getattr(function, '__globals__', {}))
     space.setdefault(owner.__name__, owner)
@@ -258,7 +262,12 @@ class Slot:
         continue
       where = "the parameter '%s' of the slot '%s'" % (
           parameter.name, function.__qualname__)
-      found.append(Slot._evalHint(hint, space, where))
+      try:
+        found.append(Slot._evalHint(hint, space, where))
+      except TypeError:
+        if isNeeded:
+          raise
+        found.append(None)
     return found
 
   @staticmethod
@@ -275,7 +284,7 @@ class Slot:
       disagree.
     """
     written = getattr(function, '__cute_slot_types__', None)
-    hints = Slot._readHints(function, owner)
+    hints = Slot._readHints(function, owner, written is None)
     name = function.__qualname__
     if written is None:
       for index, hint in enumerate(hints):

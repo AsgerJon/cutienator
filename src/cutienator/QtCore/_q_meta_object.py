@@ -18,7 +18,8 @@ QMetaObject binding of the Qt C++
 #  on 2026-12-22, and 'connectSlotsByName', 'staticMetaObject', written by
 #  hand on 2026-12-23, and 'SuperData.__init__', written by hand on
 #  2026-12-23, and 'connect', 'disconnect', 'disconnectOne', written by hand
-#  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-24, and 'invokeMethod', written by hand on 2026-12-25, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2028,7 +2029,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
           link = links.get(key, None)
           if link is None:
             return
-          called, held, givenId, at = link
+          called, held, givenId, at, wanted = link
           values = []
           for box, kind in held:
             if kind is None:
@@ -2078,6 +2079,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
                 CuteMixin._valueOf(made)))
           elif made.typeId() != givenId:
             if not made.convert(QMetaType(givenId)):
+              made = NamedCall.listAsAsked(given, wanted)
+            if made.typeId() != givenId:
               infoSpec = """The function gave a '%s', which Qt cannot make
               the '%s' asked for."""
               info = infoSpec % (
@@ -2103,7 +2106,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
           itertools.count(1)))
     links, callForQt, dropForQt, keys = state
     key = next(keys)
-    links[key] = (function, (*boxes,), returnId, place)
+    links[key] = (function, (*boxes,), returnId, place, asked)
     try:
       done = Rituals.callFrom(
           'QtCore', 'ritual_cute_invoke_function',

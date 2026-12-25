@@ -81,18 +81,20 @@ class PutOnObject:
   @staticmethod
   def _isOfQt(cls: type, name: str) -> bool:
     """Says whether a class of cutienator that a class is, or is built on,
-    has a function at a name."""
+    has a function at a name; or whether Qt calls the name itself and Python
+    cannot be handed it, as 'setupChildProcess' of a QProcess: a function put
+    there is refused as one a class writes (by hand on 2026-12-25)."""
     return any(
         isinstance(vars(one).get(name, None), FUNCTIONS)
+        or name in (vars(one).get('__virtual_left_out__', None) or ())
         for one in cls.__mro__ if CuteHalves.isOurs(one))
 
   @staticmethod
   def _findHeld(cls: type, name: str) -> Any:
-    """Gives what Python finds at a name in a class, as it stands there."""
-    for one in cls.__mro__:
-      if name in vars(one):
-        return vars(one)[name]
-    return None
+    """Gives what Python finds at a name in a class, as it stands there, or
+    None."""
+    return next(
+        (vars(one)[name] for one in cls.__mro__ if name in vars(one)), None)
 
   @staticmethod
   def findPut(target: Any, name: str) -> Optional[Any]:

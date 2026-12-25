@@ -583,14 +583,8 @@ class CuteValue:
         #  in, which registers it (2026-12-06).
         from ..QtCore import QMetaType
         typeId = QMetaType.fromType(type(value)).id()
-      if typeId:
-        address = Rituals.callFrom(
-            'QtCore', 'ritual_cute_variant_of', typeId, held)
-        made = QVariant._cuteOwning(address)
-        #  Qt gives an empty QVariant where it cannot copy a value of
-        #  the type, as one whose copy constructor C++ deletes.
-        if made.typeId() == typeId:
-          return made
+      return QVariant._cuteOwning(Rituals.callFrom(
+          'QtCore', 'ritual_cute_variant_of', typeId, held))
     infoSpec = """Qt has no QVariant of %r, a '%s'."""
     info = infoSpec % (value, type(value).__name__)
     raise TypeError(' '.join(info.split()))
@@ -662,8 +656,6 @@ class CuteValue:
       #  'QDir::Filter'.
       return CuteValue._insideOf(value)
     typeId = metaType.id()
-    if not typeId:
-      return CuteValue._insideOf(value)
     CuteValue.__member_classes__[typeId] = cls
     number = ENUMS[metaType.sizeOf()](value.value)
     address = Rituals.callFrom(
