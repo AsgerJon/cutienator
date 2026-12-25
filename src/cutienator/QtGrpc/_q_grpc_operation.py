@@ -5,8 +5,9 @@ QGrpcOperation binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGrpc/qgrpcoperation.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-06, and 'method', written by hand
+#  on 2026-12-25, and 'method', written by hand on 2026-12-25, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -288,7 +289,8 @@ class QGrpcOperation(QObject):
     #  QLatin1StringView QGrpcOperation::method() const
     address = self.uglySide.call('ritual_ZNK14QGrpcOperation6methodEv')
     from ..QtCore import QLatin1String
-    return QLatin1String._cuteOwning(address)
+    #  Of a copy: Qt's own reads memory of this object.
+    return QLatin1String._cuteOwning(address)._ofOwnMemory()
 
   def isFinished(self) -> bool:
     """

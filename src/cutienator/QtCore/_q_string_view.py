@@ -16,8 +16,8 @@ QStringView binding of the Qt C++
 #  'back', 'first', 'last', 'sliced', 'slice', 'chopped', 'chop', 'truncate',
 #  '__getitem__', written by hand on 2026-12-17, and 'toShort', 'toUShort',
 #  'toInt', 'toUInt', 'toLong', 'toULong', 'toLongLong', 'toULongLong',
-#  written by hand on 2026-12-18, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-18, and 'split', written by hand on 2026-12-25,
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2006,7 +2006,10 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         'NS1_15CaseSensitivityE',
         sep, behavior.value, cs.value,
     )
-    return QList[QStringView]._cuteOwning(address)
+    #  The pieces look into what this view does.
+    found = QList[QStringView]._cuteOwning(address)
+    found.__kept_bytes__ = (self, *(self.__kept_bytes__ or ()))
+    return found
 
   @overload(QChar)
   @overload(QChar, Qt.SplitBehavior)
@@ -2050,7 +2053,10 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         'gsEENS2_15CaseSensitivityE',
         self._valueOf(sep), behavior.value, cs.value,
     )
-    return QList[QStringView]._cuteOwning(address)
+    #  The pieces look into what this view does.
+    found = QList[QStringView]._cuteOwning(address)
+    found.__kept_bytes__ = (self, *(self.__kept_bytes__ or ()))
+    return found
 
   @overload(QRegularExpression)
   @overload(QRegularExpression, Qt.SplitBehavior)
@@ -2089,7 +2095,10 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         'SplitBehaviorFlagsEE',
         self._valueOf(sep), behavior.value,
     )
-    return QList[QStringView]._cuteOwning(address)
+    #  The pieces look into what this view does.
+    found = QList[QStringView]._cuteOwning(address)
+    found.__kept_bytes__ = (self, *(self.__kept_bytes__ or ()))
+    return found
 
   def begin(self) -> Optional[int]:
     """

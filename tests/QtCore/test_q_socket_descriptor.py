@@ -1,0 +1,36 @@
+"""
+TestQSocketDescriptor asks each function of QSocketDescriptor what Qt answers
+in C++.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by dev_tooling.Charon: the answers are those of Qt 6.12.0, asked
+#  in C++. Changes made here are lost.
+from __future__ import annotations
+
+from cutienator.QtCore import QSocketDescriptor
+
+from tests.charon_test import CharonTest
+
+
+class TestQSocketDescriptor(CharonTest):
+  """The functions of QSocketDescriptor."""
+
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QSocketDescriptor()
+    self.other = QSocketDescriptor()
+
+  def test_is_valid(self) -> None:
+    """What 'isValid' answers."""
+    one, other = self.one, self.other
+    #  bool QSocketDescriptor::isValid() const
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(other.isValid(), False)
+
+  def test_made(self) -> None:
+    """What a new QSocketDescriptor answers."""
+    one, other = self.one, self.other
+    #  QSocketDescriptor::QSocketDescriptor(const QSocketDescriptor &other)
+    made = QSocketDescriptor(other)
+    made = QSocketDescriptor(one)

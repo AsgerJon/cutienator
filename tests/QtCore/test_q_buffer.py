@@ -1,0 +1,133 @@
+"""
+TestQBuffer asks each function of QBuffer what Qt answers in C++.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by dev_tooling.Charon: the answers are those of Qt 6.12.0, asked
+#  in C++. Changes made here are lost.
+from __future__ import annotations
+
+from cutienator.QtCore import QBuffer, QByteArray, QIODeviceBase
+
+from tests.charon_test import CharonTest
+
+
+class TestQBuffer(CharonTest):
+  """The functions of QBuffer."""
+
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QBuffer()
+    self.other = QBuffer()
+
+  def test_tr(self) -> None:
+    """What 'tr' answers."""
+    #  QString QBuffer::tr(const char *s, const char *c, int n)
+    self.assertAnswer(
+        QBuffer.tr('Hello World', 'abcdefgh', 2), 'Hello World')
+    self.assertAnswer(QBuffer.tr('abcdefgh', 'x=1; y=2', 3), 'abcdefgh')
+    self.assertAnswer(QBuffer.tr('Hello World'), 'Hello World')
+    self.assertAnswer(QBuffer.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_data(self) -> None:
+    """What 'data' answers."""
+    one, other = self.one, self.other
+    #  const QByteArray &QBuffer::data() const
+    self.assertAnswer(one.data(), QByteArray(b''))
+    self.assertAnswer(other.data(), QByteArray(b''))
+
+  def test_size(self) -> None:
+    """What 'size' answers."""
+    one, other = self.one, self.other
+    #  qint64 QBuffer::size() const
+    self.assertAnswer(one.size(), 0)
+    self.assertAnswer(other.size(), 0)
+
+  def test_pos(self) -> None:
+    """What 'pos' answers."""
+    one, other = self.one, self.other
+    #  qint64 QBuffer::pos() const
+    self.assertAnswer(one.pos(), 0)
+    self.assertAnswer(other.pos(), 0)
+
+  def test_at_end(self) -> None:
+    """What 'atEnd' answers."""
+    one, other = self.one, self.other
+    #  bool QBuffer::atEnd() const
+    self.assertAnswer(one.atEnd(), True)
+    self.assertAnswer(other.atEnd(), True)
+
+  def test_can_read_line(self) -> None:
+    """What 'canReadLine' answers."""
+    one, other = self.one, self.other
+    #  bool QBuffer::canReadLine() const
+    self.assertAnswer(one.canReadLine(), False)
+    self.assertAnswer(other.canReadLine(), False)
+
+  def test_set_buffer(self) -> None:
+    """What 'setBuffer' answers."""
+    one, other = self.one, self.other
+    #  void QBuffer::setBuffer(QByteArray *a)
+    a = QByteArray(b'Hello World')
+    one.setBuffer(a)
+    self.assertAnswer(a, QByteArray(b'Hello World'))
+    self.assertAnswer(one.data(), QByteArray(b'Hello World'))
+    self.assertAnswer(one.size(), 11)
+    self.assertAnswer(one.bytesAvailable(), 11)
+    a = QByteArray(b'abcdefgh')
+    other.setBuffer(a)
+    self.assertAnswer(a, QByteArray(b'abcdefgh'))
+    self.assertAnswer(other.data(), QByteArray(b'abcdefgh'))
+    self.assertAnswer(other.size(), 8)
+    self.assertAnswer(other.bytesAvailable(), 8)
+
+  def test_set_data(self) -> None:
+    """What 'setData' answers."""
+    one, other = self.one, self.other
+    #  void QBuffer::setData(const QByteArray &data)
+    one.setData(QByteArray(b'Hello World'))
+    self.assertAnswer(one.data(), QByteArray(b'Hello World'))
+    self.assertAnswer(one.size(), 11)
+    self.assertAnswer(one.bytesAvailable(), 11)
+    other.setData(QByteArray(b'abcdefgh'))
+    self.assertAnswer(other.data(), QByteArray(b'abcdefgh'))
+    self.assertAnswer(other.size(), 8)
+    self.assertAnswer(other.bytesAvailable(), 8)
+
+  def test_buffer(self) -> None:
+    """What 'buffer' answers."""
+    one, other = self.one, self.other
+    #  QByteArray &QBuffer::buffer()
+    self.assertAnswer(one.buffer(), QByteArray(b''))
+    self.assertAnswer(other.buffer(), QByteArray(b''))
+
+  def test_open(self) -> None:
+    """What 'open' answers."""
+    one, other = self.one, self.other
+    #  bool QBuffer::open(OpenMode openMode)
+    self.assertAnswer(one.open(QIODeviceBase.OpenMode.ReadOnly), True)
+    self.assertAnswer(
+        one.openMode(),
+        QIODeviceBase.OpenMode.ReadOnly | QIODeviceBase.OpenMode.Unbuffered)
+    self.assertAnswer(one.isOpen(), True)
+    self.assertAnswer(one.isReadable(), True)
+    self.assertAnswer(one.readChannelCount(), 1)
+    self.assertAnswer(other.open(QIODeviceBase.OpenMode.ExistingOnly), False)
+    self.assertAnswer(one.open(QIODeviceBase.OpenMode.ReadOnly), True)
+    self.assertAnswer(other.open(QIODeviceBase.OpenMode.ExistingOnly), False)
+
+  def test_close(self) -> None:
+    """What 'close' answers."""
+    one, other = self.one, self.other
+    #  void QBuffer::close()
+    one.close()
+    other.close()
+
+  def test_seek(self) -> None:
+    """What 'seek' answers."""
+    one, other = self.one, self.other
+    #  bool QBuffer::seek(qint64 off)
+    self.assertAnswer(one.seek(2), False)
+    self.assertAnswer(other.seek(3), False)
+    self.assertAnswer(one.seek(5), False)
+    self.assertAnswer(other.seek(7), False)

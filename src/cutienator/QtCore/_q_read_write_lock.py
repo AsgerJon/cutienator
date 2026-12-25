@@ -4,10 +4,14 @@ QReadWriteLock binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qreadwritelock.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qreadwritelock.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', '_dropLock', written by hand on 2026-12-25 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+import functools
+import warnings
+from typing import TYPE_CHECKING, Callable
 
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
@@ -129,9 +133,9 @@ class QReadWriteLock(QBasicReadWriteLock):
       recursionMode: RecursionMode = RecursionMode.NonRecursive,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QReadWriteLock::QReadWriteLock(RecursionMode recursionMode)', which is
-    called at the first use.
+    Calls Qt's 'QReadWriteLock::QReadWriteLock(RecursionMode
+    recursionMode)'. One let go of while it is locked is left where it is;
+    see '_dropLock'.
 
     Qt's own words: https://doc.qt.io/qt-6/qreadwritelock.html#QReadWriteLock
 
@@ -147,10 +151,41 @@ class QReadWriteLock(QBasicReadWriteLock):
         'QtCore', 'ritual_ZN14QReadWriteLockC1ENS_13RecursionModeE',
         recursionMode.value,
     ))
+    ugly = self._getUglySide()
+    ugly.__removal__['remove'] = functools.partial(
+        QReadWriteLock._dropLock, ugly.__removal__['remove'],
+        int(ugly.getAddress()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _dropLock(remove: Callable, address: int) -> None:
+    """
+    Removes the C++ lock as its cute object goes, unless it is locked: Qt's
+    destructor ends the program then, where another had waited for the lock.
+    It is left where it is, some bytes for good, and a ResourceWarning says
+    so. Written by hand on 2026-12-25 (the ledger's P314).
+
+    Parameters
+    ----------
+
+    remove : Callable
+      What runs the destructor.
+
+    address : int
+      The address of the C++ lock.
+    """
+    name = 'ritual_ZN14QReadWriteLock15tryLockForWriteEi'
+    if Rituals.callFrom('QtCore', name, address, 0):
+      Rituals.callFrom(
+          'QtCore', 'ritual_ZN19QBasicReadWriteLock6unlockEv', address)
+      remove()
+      return
+    infoSpec = """A QReadWriteLock was let go of while it is locked: call
+    'unlock' first."""
+    warnings.warn(' '.join(infoSpec.split()), ResourceWarning, 2)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

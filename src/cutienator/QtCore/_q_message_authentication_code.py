@@ -7,7 +7,9 @@ QMessageAuthenticationCode binding of the Qt C++
 #  QtCore/qmessageauthenticationcode.h, Qt 6.12.0. Changes made here are
 #  lost, save '_findMacBuffer', '_viewOfMacBuffer', 'hashInto', written by
 #  hand on 2026-12-06 (the last again on 2026-12-15), and 'addData', written
-#  by hand on 2026-12-15, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-15, and 'resultView', written by hand on 2026-12-25,
+#  and 'resultView', written by hand on 2026-12-25, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -185,7 +187,9 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK26QMessageAuthenticationCode10resultViewEv',
     )
     from . import QByteArrayView
-    return QByteArrayView._cuteOwning(address)
+    #  Of a copy: Qt's own view reads the memory of this object, which goes,
+    #  or is written anew by the next 'addData'.
+    return QByteArrayView._cuteOwning(address)._ofOwnMemory()
 
   def result(self) -> QByteArray:
     """

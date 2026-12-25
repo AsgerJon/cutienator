@@ -7,7 +7,8 @@ QCryptographicHash binding of the Qt C++
 #  QtCore/qcryptographichash.h, Qt 6.12.0. Changes made here are lost, save
 #  '_findHashBuffer', 'hashInto', written by hand on 2026-12-06 (the second
 #  again on 2026-12-15), and 'addData', written by hand on 2026-12-15, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'resultView', written by hand on 2026-12-25, and 'resultView', written by
+#  hand on 2026-12-25, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -278,7 +279,9 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK18QCryptographicHash10resultViewEv',
     )
     from . import QByteArrayView
-    return QByteArrayView._cuteOwning(address)
+    #  Of a copy: Qt's own view reads the memory of this object, which goes,
+    #  or is written anew by the next 'addData'.
+    return QByteArrayView._cuteOwning(address)._ofOwnMemory()
 
   @staticmethod
   def _findHashBuffer(buffer: object) -> tuple:

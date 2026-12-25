@@ -802,6 +802,7 @@ class QList(CuteContainer):
       for one, element in zip(handed, elements):
         self._noteIn(one, element)
 
+    self._keepMemoryOf(*elements)
     #  What was handed over for an element is the address of its C++
     #  object, so the elements are kept until the C++ list is made.
     self.__kept_elements__ = elements
@@ -1140,6 +1141,7 @@ class QList(CuteContainer):
     knows from here on what is known of it."""
     if self._isOfIndexes():
       IndexUgly.giveTo(int(self.uglySide.getAddress()), int(laid[0]))
+    self._keepMemoryOf(laid[1][0])
     if self._getMadeSpecialization().__element_crossing__ == 'address':
       self._noteIn(
           ctypes.c_void_p.from_address(laid[0]).value, laid[1][0])
@@ -1430,6 +1432,7 @@ class QList(CuteContainer):
     given = [self._fitElement(one) for one in given]
     for one in [self._handOver(one) for one in given]:
       self.uglySide.call(ritual, one)
+    self._keepMemoryOf(*given)
 
   def prepend(self, value: Any) -> None:
     """Puts an element in front of the first, as Qt's 'void

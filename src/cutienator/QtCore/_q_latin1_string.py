@@ -15,7 +15,9 @@ QLatin1String binding of the Qt C++
 #  'truncate', 'left', 'right', 'mid', 'trimmed', '__init__', written by hand
 #  on 2026-12-17, and 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
 #  'toULong', 'toLongLong', 'toULongLong', written by hand on 2026-12-18, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', '_ofOwnMemory', written by hand on 2026-12-25, and '__init__',
+#  '_ofOwnMemory', written by hand on 2026-12-25, and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -3003,15 +3005,18 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
+    from . import QByteArray
+    #  The C++ object has the address of the bytes alone, so what they are
+    #  in lives as long as this one: a copy, which shares the memory until
+    #  the QByteArray is changed.
+    held = QByteArray(s)
     #  QLatin1String::QLatin1String(const QByteArray &s)
     self._noteCreation(QLatin1String, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QLatin1StringC1ERK10QByteArray',
-        self._valueOf(s),
+        self._valueOf(held),
     ))
     self._getUglySide()
-    #  The C++ object has the address of the bytes alone, so what they are
-    #  in lives as long as this one.
-    self.__kept_bytes__ = (s,)
+    self.__kept_bytes__ = (held, s)
 
   @overload(QByteArrayView)
   def __init__(self, s: QByteArrayView) -> None:
@@ -3064,6 +3069,13 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _ofOwnMemory(self) -> QLatin1String:
+    """Gives a view of a copy of the letters, which it keeps; see the same
+    of QByteArrayView."""
+    if not QLatin1String.size(self):
+      return self
+    return QLatin1String(QLatin1String.toString(self))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

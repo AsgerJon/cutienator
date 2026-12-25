@@ -17,8 +17,10 @@ QByteArrayView binding of the Qt C++
 #  hand on 2026-12-17, and 'toShort', 'toUShort', 'toInt', 'toUInt',
 #  'toLong', 'toULong', 'toLongLong', 'toULongLong', written by hand on
 #  2026-12-18, and 'startsWith', 'endsWith', 'indexOf', 'contains',
-#  'lastIndexOf', 'count', written by hand on 2026-12-22, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'lastIndexOf', 'count', written by hand on 2026-12-22, and '__init__',
+#  '_ofOwnMemory', '_viewOf', written by hand on 2026-12-25, and '__init__',
+#  '_ofOwnMemory', '_viewOf', written by hand on 2026-12-25, and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -2165,8 +2167,8 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   @overload(THIS)
   def __init__(self, other: QByteArrayView) -> None:
     """
-    Notes what was given, for Qt's 'QByteArrayView::QByteArrayView(const
-    QByteArrayView &other)', which is called at the first use.
+    Calls Qt's 'QByteArrayView::QByteArrayView(const QByteArrayView &other)'
+    at once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearrayview.html#QByteArrayView
 
@@ -2181,6 +2183,9 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QByteArrayView, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QByteArrayViewC1ERKS_', self._valueOf(other),
     ))
+    self._getUglySide()
+    #  It views what the other one does, and holds it.
+    self.__kept_bytes__ = (other, *(other.__kept_bytes__ or ()))
 
   @overload(WAIT['QUuid.Id128Bytes'])
   def __init__(self, id128: object) -> None:
@@ -2214,12 +2219,24 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def _ofOwnMemory(self) -> QByteArrayView:
+    """
+    Gives a view of a copy of the bytes, which it keeps: for one Qt gave of
+    memory inside of another object, as a header of a QHttpHeaders, which
+    goes with that or as it is changed. A view of nothing is given as it is.
+    """
+    if not QByteArrayView.size(self):
+      return self
+    return QByteArrayView.fromArray(bytes(self))
+
   @staticmethod
   def _viewOf(value: object) -> QByteArrayView:
     """
     Gives the view C++ makes by itself where a QByteArrayView is taken and
     something else is handed over; see 'BytesLike'. The view reads the bytes
-    where they are and holds what they are in.
+    where they are and holds what they are in: for a QByteArray a copy of it,
+    which shares its memory until the QByteArray is changed, and keeps it for
+    the view from then on.
 
     Parameters
     ----------
@@ -2229,16 +2246,18 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
       copied for the view.
     """
     from . import QByteArray
+    source = value
     if not isinstance(value, QByteArray):
       if isinstance(value, memoryview):
         value = bytes(value)
       return QByteArrayView.fromArray(value)
+    value = QByteArray(value)
     #  QByteArrayView::QByteArrayView<QByteArray, true>(const QByteArray &ba)
     view = QByteArrayView._cuteOwning(Rituals.callFrom(
         'QtCore', 'ritual_ZN14QByteArrayViewC1I10QByteArrayLb1EEERKT_',
         CuteMixin._valueOf(value),
     ))
-    view.__kept_bytes__ = (value,)
+    view.__kept_bytes__ = (value, source)
     return view
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,7 +7,9 @@ QGrpcOperationContext binding of the Qt C++
 #  QtGrpc/qgrpcoperationcontext.h, Qt 6.12.0. Changes made here are lost,
 #  save 'serializer', 'setServerInitialMetadata',
 #  'setServerTrailingMetadata', 'serverInitialMetadataReceived', written by
-#  hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-06, and 'method', 'service', written by hand on
+#  2026-12-25, and 'method', 'service', written by hand on 2026-12-25, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -222,7 +224,8 @@ class QGrpcOperationContext(QObject):
         'ritual_ZNK21QGrpcOperationContext6methodEv',
     )
     from ..QtCore import QLatin1String
-    return QLatin1String._cuteOwning(address)
+    #  Of a copy: Qt's own reads memory of this object.
+    return QLatin1String._cuteOwning(address)._ofOwnMemory()
 
   def service(self) -> QLatin1String:
     """
@@ -241,7 +244,8 @@ class QGrpcOperationContext(QObject):
         'ritual_ZNK21QGrpcOperationContext7serviceEv',
     )
     from ..QtCore import QLatin1String
-    return QLatin1String._cuteOwning(address)
+    #  Of a copy: Qt's own reads memory of this object.
+    return QLatin1String._cuteOwning(address)._ofOwnMemory()
 
   def descriptor(self) -> QtGrpc.RpcDescriptor:
     """

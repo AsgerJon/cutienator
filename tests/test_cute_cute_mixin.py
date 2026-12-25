@@ -420,14 +420,23 @@ class TestCuteCuteMixin(BaseTest):
 
   def test_what_a_class_wrote_itself(self) -> None:
     """A name not held, held plainly, held as an overloaded name of its
-    own, inherited, or as a dispatcher with no namespace of worktoy."""
+    own, inherited, put together of two classes, or as a dispatcher with no
+    namespace of worktoy."""
 
     class Overloading(BaseObject):
       @overload(int)
       def size(self, n: int) -> int:
         return n
 
+    class Beside(BaseObject):
+      @overload(str)
+      def size(self, text: str) -> str:
+        return text
+
     class Inheriting(Overloading):
+      pass
+
+    class Both(Overloading, Beside):
       pass
 
     class Bare:
@@ -437,8 +446,10 @@ class TestCuteCuteMixin(BaseTest):
     self.assertIs(wrote(_Painter, 'sizeHint'), False)
     self.assertIs(wrote(_Painter, 'paintEvent'), True)
     self.assertIs(wrote(Overloading, 'size'), True)
-    self.assertIsInstance(Inheriting.__dict__['size'], Dispatcher)
+    #  worktoy gave this one a dispatcher of its own until 1.3.0.dev7.
     self.assertIs(wrote(Inheriting, 'size'), False)
+    self.assertIsInstance(Both.__dict__['size'], Dispatcher)
+    self.assertIs(wrote(Both, 'size'), False)
     self.assertIs(wrote(Bare, 'size'), True)
 
   def test_the_classes_of_a_program_and_of_qt(self) -> None:

@@ -10,8 +10,10 @@ keeps all the contents of each; it makes the dependency tree of the
 classes found there; it writes the ritual file of a class and verifies
 that ritual file; it writes the Python file of an enum, and of a
 namespace that holds enums, and verifies the numbers in those files by
-asking the compiler; and it writes the Python file of a cute class from
-the plan of its ritual file, and verifies that file.
+asking the compiler; it writes the Python file of a cute class from the
+plan of its ritual file, and verifies that file; and 'Charon' asks Qt in
+C++ what the functions of a class answer, and writes the test file of its
+class file from that.
 
   python -m dev_tooling WORK_FOLDER QtCore QtGui QtWidgets
 """
@@ -38,6 +40,7 @@ from ._class_text import ClassText
 from ._class_generator import ClassGenerator
 from ._package_generator import PackageGenerator
 from ._class_tester import ClassTester
+from ._charon import Charon
 
 __all__ = (
     'Machine',
@@ -57,4 +60,5 @@ __all__ = (
     'ClassGenerator',
     'PackageGenerator',
     'ClassTester',
+    'Charon',
 )

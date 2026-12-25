@@ -13,8 +13,9 @@ QHttpHeaders binding of the Qt C++
 #  'wellKnownHeaderName', 'contains', 'value', 'values', 'combinedValue',
 #  'intValue', 'dateTimeValue', 'setDateTimeValue', 'append', 'insert',
 #  'replace', 'replaceOrAppend', 'removeAll', 'dateTimeValues', 'intValues',
-#  written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-23, and 'value', 'valueAt', 'nameAt', written
+#  by hand on 2026-12-25, and 'value', 'valueAt', 'nameAt', written by hand
+#  on 2026-12-25, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -522,7 +523,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
         name, self._valueOf(defaultValue),
     )
     from ..QtCore import QByteArrayView
-    return QByteArrayView._cuteOwning(address)
+    #  Of a copy: Qt's own reads memory of the headers.
+    return QByteArrayView._cuteOwning(address)._ofOwnMemory()
 
   @overload(WellKnownHeader)
   @overload(WellKnownHeader, QByteArrayView)
@@ -566,7 +568,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
         name.value, self._valueOf(defaultValue),
     )
     from ..QtCore import QByteArrayView
-    return QByteArrayView._cuteOwning(address)
+    #  Of a copy: Qt's own reads memory of the headers.
+    return QByteArrayView._cuteOwning(address)._ofOwnMemory()
 
   @overload(str)
   def values(self, name: str) -> QList[QByteArray]:
@@ -652,7 +655,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     self._placeAt(i, self.size())
     address = self.uglySide.call('ritual_ZNK12QHttpHeaders7valueAtEx', i)
     from ..QtCore import QByteArrayView
-    return QByteArrayView._cuteOwning(address)
+    #  Of a copy: Qt's own reads memory of the headers.
+    return QByteArrayView._cuteOwning(address)._ofOwnMemory()
 
   @overload(int)
   def nameAt(self, i: int) -> QLatin1String:
@@ -683,7 +687,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     self._placeAt(i, self.size())
     address = self.uglySide.call('ritual_ZNK12QHttpHeaders6nameAtEx', i)
     from ..QtCore import QLatin1String
-    return QLatin1String._cuteOwning(address)
+    #  Of a copy: Qt's own reads memory of the headers.
+    return QLatin1String._cuteOwning(address)._ofOwnMemory()
 
   @overload(str)
   def combinedValue(self, name: str) -> QByteArray:

@@ -18,8 +18,8 @@ QMetaObject binding of the Qt C++
 #  on 2026-12-22, and 'connectSlotsByName', 'staticMetaObject', written by
 #  hand on 2026-12-23, and 'SuperData.__init__', written by hand on
 #  2026-12-23, and 'connect', 'disconnect', 'disconnectOne', written by hand
-#  on 2026-12-24, and 'invokeMethod', written by hand on 2026-12-25, and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-24, and 'invokeMethod', 'checkConnectArgs', written by hand on
+#  2026-12-25, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -917,7 +917,19 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
 
     method : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
+
+    Raises
+    ------
+
+    ValueError
+      One of them has no '(', which Qt goes on looking for in the memory
+      behind the text. By hand on 2026-12-25 (the ledger's P313).
     """
+    for text in (signal, method):
+      if '(' not in (text or ''):
+        infoSpec = """Qt compares the arguments of a signal and a function
+        written as 'clicked(bool)', and %r has no brackets."""
+        raise ValueError(' '.join((infoSpec % (text,)).split()))
     #  bool QMetaObject::checkConnectArgs(const char *signal, const char
     #      *method)
     return Rituals.callFrom(

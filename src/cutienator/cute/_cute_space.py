@@ -166,6 +166,11 @@ class CuteSpace(ReadSpace, ABCSpace):
       '__lt__', '__gt__', '__le__', '__ge__',
   )
 
+  #  The classes of Qt whose objects C++ makes text of unasked; see
+  #  '_textOf'.
+  __text_classes__ = ('QByteArray', 'QString', 'QChar', 'QLatin1String',
+                      'QStringView', 'QAnyStringView')
+
   #  Public Variables
 
   #  Virtual Variables
@@ -346,6 +351,8 @@ class CuteSpace(ReadSpace, ABCSpace):
       for arg in given:
         if isinstance(arg, (CuteNum, CuteFlags, CuteJoin)):
           arg = DoorNumber(arg.value)
+        elif BytesLike._isOf(type(arg), ('QString',)):
+          arg = str(arg)
         swapped.append(arg)
       #  The call is tried once more on the function as it is now, with
       #  each member swapped. With nothing swapped it is still tried:
@@ -769,9 +776,9 @@ class CuteSpace(ReadSpace, ABCSpace):
     argument then fits is the one taken. A member of an enum, a value of
     flags or a join of them is swapped for its number, 'DoorNumber', at
     each position whose type takes the number and not the member, and
-    kept as it is at the others; bytes, and a QByteArray, are text where
-    a signature takes text and no signature takes the call with bytes left
-    bytes; see '_fitImplicit'.
+    kept as it is at the others; bytes, a QByteArray, a QChar and a
+    QLatin1String are text where a signature takes text and no signature
+    takes the call with them left as they are; see '_fitImplicit'.
 
     Parameters
     ----------
@@ -782,9 +789,9 @@ class CuteSpace(ReadSpace, ABCSpace):
     given : Tuple
       The arguments, as the call wrote them.
     """
-    hasBytes = any(BytesLike.isBytes(arg) or BytesLike._isOf(
-        type(arg), ('QByteArray',)) for arg in given)
-    for asText in (False, True) if hasBytes else (False,):
+    hasText = any(BytesLike.isBytes(arg) or BytesLike._isOf(
+        type(arg), CuteSpace.__text_classes__) for arg in given)
+    for asText in (False, True) if hasText else (False,):
       for signature in dispatcher._getDeclaredSigs():
         types = tuple(signature)
         if len(types) != len(given):
@@ -901,9 +908,18 @@ class CuteSpace(ReadSpace, ABCSpace):
   def _textOf(arg: Any) -> Optional[str]:
     """
     Gives the text of Python's bytes or of a QByteArray, as C++ makes a
-    'const char *' or a QString of one: read as UTF-8. None for anything
+    'const char *' or a QString of one: read as UTF-8; that of a QString, a
+    QChar or a QLatin1String, which C++ makes a QString of unasked too, and
+    that of a QStringView or a QAnyStringView, which are a 'str' wherever Qt
+    takes one (by hand on 2026-12-25, the ledger's P311). None for anything
     else, and for bytes that are no UTF-8, which are then refused.
     """
+    if BytesLike._isOf(type(arg), ('QString',)):
+      return str(arg)
+    if BytesLike._isOf(type(arg), ('QChar',)):
+      return chr(arg.unicode())
+    if BytesLike._isOf(type(arg), CuteSpace.__text_classes__[3:]):
+      return arg.toString()
     if BytesLike._isOf(type(arg), ('QByteArray',)):
       arg = bytes(arg)
     elif not BytesLike.isBytes(arg):

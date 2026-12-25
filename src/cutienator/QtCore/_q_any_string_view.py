@@ -14,7 +14,8 @@ QAnyStringView binding of the Qt C++
 #  '_compareText', written by hand on 2026-12-17, and '__len__', written by
 #  hand on 2026-12-17, and 'front', 'back', 'first', 'last', 'sliced',
 #  'slice', 'chopped', 'chop', 'truncate', written by hand on 2026-12-17, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', written by hand on 2026-12-25, and '__init__', written by hand
+#  on 2026-12-25, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -748,8 +749,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   @overload(QByteArray)
   def __init__(self, str: QByteArray) -> None:
     """
-    Notes what was given, for Qt's 'QAnyStringView::QAnyStringView(const
-    QByteArray &str)', which is called at the first use.
+    Calls Qt's 'QAnyStringView::QAnyStringView(const QByteArray &str)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#QAnyStringView
 
@@ -760,11 +761,17 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
       own.
     """
+    from . import QByteArray
+    #  A copy shares the memory until the QByteArray is changed, and keeps it
+    #  for the view from then on.
+    held = QByteArray(str)
     #  QAnyStringView::QAnyStringView(const QByteArray &str)
     self._noteCreation(QAnyStringView, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QAnyStringViewC1ERK10QByteArray',
-        self._valueOf(str),
+        self._valueOf(held),
     ))
+    self._getUglySide()
+    self.__kept_bytes__ = (held, str)
 
   @overload(str)
   def __init__(self, str: str) -> None:
@@ -805,9 +812,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
   @overload(QLatin1String)
   def __init__(self, str: QLatin1String) -> None:
     """
-    Notes what was given, for Qt's
-    'QAnyStringView::QAnyStringView(QLatin1StringView str)', which is called
-    at the first use.
+    Calls Qt's 'QAnyStringView::QAnyStringView(QLatin1StringView str)' at
+    once, as C++ does: Qt reads what it is handed as it is now.
 
     Qt's own words: https://doc.qt.io/qt-6/qanystringview.html#QAnyStringView
 
@@ -823,6 +829,9 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN14QAnyStringViewC1E13QLatin1String',
         self._valueOf(str),
     ))
+    self._getUglySide()
+    #  It views what the other one does, and holds it.
+    self.__kept_bytes__ = (str, *(str.__kept_bytes__ or ()))
 
   @overload(WAIT['QStringRef'])
   def __init__(self, other: object) -> None:

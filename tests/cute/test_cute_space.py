@@ -14,7 +14,9 @@ from unittest import SkipTest
 from worktoy.dispatch import overload
 from worktoy.work_test import BaseTest
 
-from cutienator.QtCore import QObject, Qt, QVariant
+from cutienator.QtCore import QAnyStringView, QByteArray, QChar
+from cutienator.QtCore import QLatin1String, QObject, QString, QStringList
+from cutienator.QtCore import QStringView, Qt, QUrl, QVariant
 from cutienator.cute import CuteSpace, qint64, quint8
 from cutienator.occult import Rituals
 
@@ -85,6 +87,47 @@ class TestCuteSpace(BaseTest):
     self.assertEqual(own.lay([1], 'red'), ([1], '#ff0000'))
     with self.assertRaises(TypeError):
       own.lay(given, 5.5)
+
+  def test_what_c_makes_text_of(self) -> None:
+    """A QString, a QChar and a QLatin1String go wherever text is taken,
+    alone and beside what is converted, and in a list of text; a form for the
+    very class goes first (2026-12-25)."""
+
+    class Own(QObject):
+      """An object with forms for text."""
+
+      @overload(str)
+      def take(self, text: str) -> tuple:
+        """Takes text."""
+        return 'text', text
+
+      @overload(QChar)
+      def take(self, letter: Any) -> tuple:
+        """Takes a letter."""
+        return 'letter', letter.unicode()
+
+      @overload(str, self.QColor)
+      def draw(self, text: str, color: Any) -> tuple:
+        """Takes text and a colour."""
+        return text, color.name()
+
+    own, umlaut = Own(), '\u00e4'
+    for given, wanted in (
+        (QString('h' + umlaut), 'h' + umlaut), (QString(), ''),
+        (QLatin1String('hay'), 'hay'), (QStringView('h\u20ac'), 'h\u20ac'),
+        (QAnyStringView('b'), 'b')):
+      with self.subTest(given=given):
+        self.assertEqual(own.take(given), ('text', wanted))
+        self.assertEqual(own.draw(given, 'red'), (wanted, '#ff0000'))
+        self.assertEqual([*QStringList([given, 'b'])], [wanted, 'b'])
+    self.assertEqual(own.take(QChar(umlaut)), ('letter', ord(umlaut)))
+    self.assertEqual(own.draw(QChar(umlaut), 'red'), (umlaut, '#ff0000'))
+    self.assertEqual(QUrl(QString('a.txt')), QUrl('a.txt'))
+    self.assertEqual(QString('a').append(QString('b')), QString('ab'))
+    for given in (QByteArray(b'\xff'), 5):
+      with self.subTest(given=given):
+        with self.assertRaises(TypeError):
+          own.draw(given, 'red')
 
   def test_number_and_a_value_together(self) -> None:
     """A whole number of any size and a bool go for a float where a name goes

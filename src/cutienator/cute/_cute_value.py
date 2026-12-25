@@ -537,6 +537,14 @@ class CuteValue:
       return QVariant(value)
     if isinstance(value, CuteNumber):
       return CuteValue._variantOfSized(value)
+    qtClass = getattr(type(value), '__qt_class__', None)
+    if qtClass in ('QStringView', 'QAnyStringView'):
+      #  The text itself, as Qt has it of a QLatin1StringView: a QVariant
+      #  goes its way in Qt, where nobody keeps what a view looks into. By
+      #  hand on 2026-12-25 (the ledger's P312).
+      return QVariant(value.toString())
+    if qtClass == 'QByteArrayView':
+      return QVariant(QByteArray(bytes(value)))
     if isinstance(value, int):
       CuteMixin._checkWhole(
           ctypes.c_longlong, value,

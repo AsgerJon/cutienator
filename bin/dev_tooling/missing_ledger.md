@@ -1326,6 +1326,35 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   'QueuedConnection' (ValueError), as for all that is lent. Before, each of
   the 4 cases raised TypeException as the signal was sent. His word 'copy' or
   'refuse' changes it.
+- P314. Found by Charon and mended 2026-12-25, by hand: a QReadWriteLock let
+  go of while it was locked for writing, and after somebody had waited for it,
+  ended the program: Qt's destructor frees what it did not take by 'new'. Such
+  a lock is left where it is, with a ResourceWarning
+  ('QReadWriteLock._dropLock').
+- P313. Found by Charon and mended 2026-12-25, by hand:
+  'QMetaObject.checkConnectArgs('clicked', 'close')' read behind both texts
+  until it met a '(' somewhere, and None ended the program. A text with no '('
+  is a ValueError.
+- P312. Found by Charon and mended 2026-12-25, by hand: views that read memory
+  that was gone. 'QAnyStringView(QByteArray(b'Hello World'))' gave other
+  letters, as one of a QLatin1String did; a QByteArrayView, a QAnyStringView
+  or a QLatin1String of a QByteArray read freed memory once the QByteArray was
+  changed; so did a view of a view, the 'resultView' of QCryptographicHash
+  and QMessageAuthenticationCode after the next 'addData', the values and
+  names of a QHttpHeaders after a change, and four functions of QtGrpc. Each
+  keeps a copy that shares the memory until it is changed, or has bytes of its
+  own ('_ofOwnMemory'). So did every view in a 'QList[QStringView]' and those
+  'QStringView.split' gives: a list keeps what its views look into now
+  ('CuteContainer._keepMemoryOf'). A QVariant of a view holds the text, or the
+  QByteArray, itself, as Qt has it of a QLatin1StringView: a QVariant goes its
+  way in Qt, where nobody keeps the memory.
+- P311. Found by Charon and mended 2026-12-25, by hand: a QString, a QChar or
+  a QLatin1String was refused where text is taken, 'label.setText(QString(
+  'a'))', 'QUrl(QString('a'))' and 'QString('a').append(QString('b'))' among
+  them; C++ makes a QString of each unasked. A program meets a QString where
+  Qt writes text into one it was handed. They go for text now, also in a list
+  of text ('CuteSpace._textOf'), and so do a QStringView and a QAnyStringView:
+  'QStringView(view)' and 'view.compare(other)' were refused as well.
 - P310. Found and mended 2026-12-25, by hand, on P207: a function of OpenGL
   that a QOpenGLContext gave ('context.functions()'), called once the context
   is gone, says again what to do: ask the current context for its own. Since

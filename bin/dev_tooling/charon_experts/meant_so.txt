@@ -1,0 +1,39 @@
+#  What cutienator answers otherwise than Qt, and is meant to: Charon writes
+#  no test of these calls. A line for each: the class file, the call as the
+#  test would write it or the declaration of C++, and why, between bars. A
+#  star in the place of the call is for a whole class file, which is tested by
+#  hand: it works on files, on programs, or on what the whole program shares.
+#  The word 'objects' is for one whose objects are made by Qt alone, the word
+#  'readings' for one that is changed as it is read.
+QtCore/_q_string.py | bool QString::isSharedWith(const QString &other) const | text crosses as a copy, which shares nothing
+QtCore/_q_file.py | * | it works on files
+QtCore/_q_dir.py | * | it works on files
+QtCore/_q_file_info.py | * | it works on files
+QtCore/_q_file_device.py | * | it works on files
+QtCore/_q_save_file.py | * | it works on files
+QtCore/_q_temporary_file.py | * | it works on files
+QtCore/_q_temporary_dir.py | * | it works on files
+QtCore/_q_lock_file.py | * | it works on files
+QtCore/_q_storage_info.py | * | it works on files
+QtCore/_q_file_system_watcher.py | * | it works on files
+QtCore/_q_dir_iterator.py | * | it works on files
+QtCore/_q_dir_listing.py | * | it works on files
+QtCore/_q_resource.py | * | it works on files
+QtCore/_q_settings.py | * | it writes the settings of the machine
+QtCore/_q_process.py | * | it starts programs
+QtCore/_q_library.py | * | it opens libraries
+QtCore/_q_library_info.py | * | it tells of the machine
+QtCore/_q_plugin_loader.py | * | it opens libraries
+QtCore/_q_plugin_meta_data.py | * | it reads memory a plugin has
+QtCore/_q_factory_loader.py | * | it opens libraries
+QtCore/_q_standard_paths.py | * | it tells of the machine
+QtCore/_q_sys_info.py | * | it tells of the machine
+QtCore/_q_core_application.py | * | it is the program itself
+QtCore/_q_thread.py | * | it starts threads
+QtCore/_q_thread_pool.py | * | it starts threads
+QtCore/_q_shared_memory.py | * | it works on what programs share
+QtCore/_q_system_semaphore.py | * | it works on what programs share
+QtCore/_q_translator.py | * | it works on files
+QtCore/_q_meta_object.py | bool QMetaObject::checkConnectArgs(const char *signal, const char *method) | Qt reads behind a text with no brackets, which is refused
+QtCore/_q_meta_object.py | objects | one a program makes holds no class, which each function says
+QtCore/_q_message_authentication_code.py | readings | to read the result ends the code

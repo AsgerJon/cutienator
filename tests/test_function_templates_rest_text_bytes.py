@@ -220,8 +220,8 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
     text = QString('a,b')
     skip = Qt.SplitBehavior.SkipEmptyParts
     case = Qt.CaseSensitivity.CaseInsensitive
-    for wrong in ((), (5,), (None,), (2.5,), (QString(','),),
-                  (',', skip, skip), (',', case, case),
+    for wrong in ((), (5,), (None,), (2.5,), (',', skip, skip),
+                  (',', case, case),
                   (',', skip, case, skip), (skip, ',')):
       with self.assertRaises(DispatchException):
         text.tokenize(*wrong)
@@ -238,6 +238,8 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
     tokens = self._orSkip(lambda: text.tokenize(','))
     self.assertEqual([*tokens], ['a', 'b', '', 'c'])
     self.assertEqual([*text.tokenize(',', skip)], ['a', 'b', 'c'])
+    self.assertEqual(
+        [*text.tokenize(QString(','), skip)], ['a', 'b', 'c'])
     self.assertEqual(
         [*text.tokenize(QChar.fromUcs2(44))], ['a', 'b', '', 'c'])
     self.assertEqual(

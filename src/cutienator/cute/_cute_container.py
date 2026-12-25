@@ -20,6 +20,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 #  tried as it is; see 'CuteContainer._takeAsItIs'.
 _TRYING = threading.local()
 
+#  The classes of Qt whose objects look into memory they do not own; see
+#  '_keepMemoryOf'.
+VIEWS = ('QStringView', 'QAnyStringView', 'QByteArrayView', 'QLatin1String')
+
 
 class CuteContainer(CuteMixin, metaclass=MetaCute):
   """
@@ -364,7 +368,10 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
     wanted = getattr(kind, '__%s_class__' % side)
     crossing = getattr(kind, '__%s_crossing__' % side)
     if crossing in ('value', 'list'):
-      return wanted._cuteOwning(given)
+      made = wanted._cuteOwning(given)
+      if vars(wanted).get('__qt_class__', None) in VIEWS:
+        made.__kept_bytes__ = self.__kept_bytes__
+      return made
     if crossing == 'address':
       held = self.__held_elements__
       if held is not None and given in held:
@@ -420,6 +427,17 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
       return wanted._cuteAt(given)
     except RuntimeError:
       return wanted._cuteGoing(given) if before is None else before
+
+  def _keepMemoryOf(self, *elements: Any) -> None:
+    """Holds the memory a view put into the container looks into, as a
+    QStringView does: its copy in there looks into it as well, and so does
+    each one read out of it. By hand on 2026-12-25 (the ledger's P312)."""
+    held = [*(self.__kept_bytes__ or ())]
+    for element in elements:
+      if getattr(type(element), '__qt_class__', None) in VIEWS:
+        held.extend(element.__kept_bytes__ or ())
+    if held:
+      self.__kept_bytes__ = (*{id(one): one for one in held}.values(),)
 
   def _noteIn(self, given: Any, element: Any) -> None:
     """Holds the cute object of an address a program put into the

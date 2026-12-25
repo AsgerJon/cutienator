@@ -1,0 +1,49 @@
+"""
+TestQStringDecoder asks each function of QStringDecoder what Qt answers in
+C++.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+#  Written by dev_tooling.Charon: the answers are those of Qt 6.12.0, asked
+#  in C++. Changes made here are lost.
+from __future__ import annotations
+
+from cutienator.QtCore import QStringConverter
+from cutienator.QtCore import QStringConverterBase
+from cutienator.QtCore import QStringDecoder
+
+from tests.charon_test import CharonTest
+
+
+class TestQStringDecoder(CharonTest):
+  """The functions of QStringDecoder."""
+
+  def setUp(self) -> None:
+    """The objects the calls are made on."""
+    self.one = QStringDecoder()
+    self.other = QStringDecoder()
+
+  def test_required_space(self) -> None:
+    """What 'requiredSpace' answers."""
+    one, other = self.one, self.other
+    #  qsizetype QStringDecoder::requiredSpace(qsizetype inputLength) const
+    self.assertAnswer(one.requiredSpace(2), 0)
+    self.assertAnswer(other.requiredSpace(3), 0)
+
+  def test_made(self) -> None:
+    """What a new QStringDecoder answers."""
+    #  QStringDecoder::QStringDecoder(Encoding encoding, Flags flags)
+    made = QStringDecoder(
+        QStringConverter.Encoding.Utf16,
+        QStringConverterBase.Flags.Stateless)
+    made = QStringDecoder(
+        QStringConverter.Encoding.LastEncoding,
+        QStringConverterBase.Flags.UsesIcu)
+    made = QStringDecoder(QStringConverter.Encoding.Utf16)
+    #  QStringDecoder::QStringDecoder()
+    made = QStringDecoder()
+    #  QStringDecoder::QStringDecoder(QAnyStringView name, Flags f)
+    made = QStringDecoder(
+        'Hello World', QStringConverterBase.Flags.Stateless)
+    made = QStringDecoder('abcdefgh', QStringConverterBase.Flags.UsesIcu)
+    made = QStringDecoder('Hello World')
