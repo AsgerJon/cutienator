@@ -2,7 +2,10 @@
 //  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
 //  'cuteBounds', 'cuteSceneChanged', 'CuteQGraphicsObject', written by hand
 //  on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtWidgets/qtwidgetsglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 #include <QtWidgets/qgraphicsitem.h>
@@ -1391,6 +1394,22 @@ QMetaType *ritual_map_meta_type_QHash_QGesture_ptr_QGraphicsObject_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_QGesture_ptr_QGraphicsObject_ptr() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QGesture *, QGraphicsObject *>>());
+}
+
+//  An address of a QGraphicsObject and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQGraphicsObject {
+  QGraphicsObject *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQGraphicsObject &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QGraphicsObject() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQGraphicsObject>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

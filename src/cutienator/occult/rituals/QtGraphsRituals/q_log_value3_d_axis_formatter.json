@@ -82,6 +82,7 @@
     ],
     "ritual_own_ZN24QLogValue3DAxisFormatter12populateCopyER21QValue3DAxisFormatter": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_cute_formatter_has_range": ["bool", "address"]
   }
 }

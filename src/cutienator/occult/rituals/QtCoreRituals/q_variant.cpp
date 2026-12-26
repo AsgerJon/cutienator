@@ -3,6 +3,7 @@
 //  hand, instances of templates of the class: 34. Kept as it is when the
 //  generator runs again. Edited by hand on 2026-12-08: the 8 instances of
 //  Qt's private template typedData taken out (Qt's public API alone).
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qchar.h>
@@ -1985,3 +1986,12 @@ extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_quint32_QVariant() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<unsigned int, QVariant>>());
 }
+
+//  the QMetaType of QVariant::Type,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QVariant_Type() {
+  return new QMetaType(QMetaType::fromType<QVariant::Type>());
+}
+

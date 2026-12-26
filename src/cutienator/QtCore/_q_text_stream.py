@@ -10,7 +10,8 @@ QTextStream binding of the Qt C++
 #  2026-12-15, and '__rshift__' and '_runInside', written by hand on
 #  2026-12-16 (the first again on 2026-12-17), and 'setDevice', '__init__',
 #  written by hand on 2026-12-15, and 'setIntegerBase', written by hand on
-#  2026-12-18, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-18, and '__lshift__' and '__rshift__' on 2026-12-26 (the ledger's
+#  P340 and P342), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -900,7 +901,7 @@ class QTextStream(QIODeviceBase):
     """
     #  QTextStream &QTextStream::operator>>(QChar &ch)
     address = self.uglySide.call(
-        'ritual_ZN11QTextStreamrsER5QChar', self._addressOf(ch),
+        'ritual_ZN11QTextStreamrsER5QChar', self._lentAddressOf(ch),
     )
     return QTextStream._cuteAt(address)
 
@@ -1243,6 +1244,8 @@ class QTextStream(QIODeviceBase):
       where the class is not a scoped one.
     - bytes and a bytearray are a QByteArray, a QString and a QStringView
       are their text, a QLatin1Char is a QChar.
+    - A value of a class that has Qt's operator itself, as a qfloat16 and a
+      QDomNode, is written by it.
     - Of any other object with the buffer protocol, as an array.array, the
       address is written: Qt's 'QTextStream &QTextStream::operator<<(const
       void *ptr)'.
@@ -1275,6 +1278,12 @@ class QTextStream(QIODeviceBase):
         return self << ptr.toString()
       if isinstance(ptr, QLatin1Char):
         return self << QChar(ptr)
+      if hasattr(ptr, '__rlshift__'):
+        #  The class of the value has Qt's operator, as qfloat16 and QDomNode
+        #  have; Python asks it only where this one gives 'NotImplemented'.
+        answer = ptr.__rlshift__(self)
+        if answer is not NotImplemented:
+          return answer
       infoSpec = """Qt has no operator writing a '%s' to a QTextStream."""
       raise TypeError(infoSpec % type(ptr).__name__)
     if isinstance(ptr, (CuteNum, CuteFlags, CuteJoin)):

@@ -2,8 +2,11 @@
 //  QtWidgets/qdockwidget.h, Qt 6.12.0. Changes made here are lost, save the
 //  look at some properties ('cuteChecked'), written by hand on 2026-12-23,
 //  and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if QT_CONFIG(dockwidget)
 #if QT_CONFIG(dockwidget)
 #include <QtWidgets/qdockwidget.h>
@@ -1362,6 +1365,22 @@ QMetaType *ritual_list_meta_type_QDockWidget_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QDockWidget_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QDockWidget *>>());
+}
+
+//  An address of a QDockWidget and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQDockWidget {
+  QDockWidget *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQDockWidget &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QDockWidget() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQDockWidget>());
 }
 
 #endif  // QT_CONFIG(dockwidget)

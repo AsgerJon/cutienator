@@ -158,6 +158,8 @@
     "ritual_list_at_QCborValue": ["address", "address", "long long"],
     "ritual_list_drop_QCborValue": ["nothing", "address"],
     "ritual_list_meta_type_QCborValue": ["address"],
-    "ritual_list_meta_sequence_QCborValue": ["address"]
+    "ritual_list_meta_sequence_QCborValue": ["address"],
+    "ritual_meta_type_QCborSimpleType": ["address"],
+    "ritual_meta_type_QCborKnownTags": ["address"]
   }
 }

@@ -31,6 +31,26 @@ class TestQGrpcSerializationFormat(CharonTest):
     self.assertAnswer(one.suffix(), QByteArrayView(b''))
     self.assertAnswer(other.suffix(), QByteArrayView(b''))
 
+  def test_eq(self) -> None:
+    """What 'operator==' answers."""
+    one, other = self.one, self.other
+    #  bool operator==(const QGrpcSerializationFormat &lhs, const
+    #      QGrpcSerializationFormat &rhs)
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
+    self.assertAnswer(one == one, True)
+    self.assertAnswer(other == QGrpcSerializationFormat(), False)
+
+  def test_ne(self) -> None:
+    """What 'operator!=' answers."""
+    one, other = self.one, self.other
+    #  bool operator!=(const QGrpcSerializationFormat &lhs, const
+    #      QGrpcSerializationFormat &rhs)
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
+    self.assertAnswer(one != one, False)
+    self.assertAnswer(other != QGrpcSerializationFormat(), True)
+
   def test_made(self) -> None:
     """What a new QGrpcSerializationFormat answers."""
     one, other = self.one, self.other

@@ -2,6 +2,7 @@
 //  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-06: Qt's 'Then::body' copied by hand,
 //  and ritual_cute_then_body, for Then.body.
+//  Edited by hand on 2026-12-26 (the ledger's P353): the destructor.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qconditional.h>
 #include <QtTaskTree/QtTaskTree>
@@ -94,4 +95,12 @@ extern "C" Q_DECL_EXPORT
 QtTaskTree::Group *ritual_cute_then_body(
     const QtTaskTree::Then *self) {
   return new QtTaskTree::Group(self->body());
+}
+
+//  QtTaskTree::Then::~Then(), which Qt declares by a macro. By hand on
+//      2026-12-26 (the ledger's P353), so that Python can own one.
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree4ThenD1Ev(
+    QtTaskTree::Then *self) {
+  delete self;
 }

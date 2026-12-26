@@ -49,6 +49,7 @@
     "ritual_cute_shader_remove_native_shader_info": [
       "nothing", "address", "address"
     ],
-    "ritual_cute_shader_swap": ["nothing", "address", "address"]
+    "ritual_cute_shader_swap": ["nothing", "address", "address"],
+    "ritual_meta_type_QShader": ["address"]
   }
 }

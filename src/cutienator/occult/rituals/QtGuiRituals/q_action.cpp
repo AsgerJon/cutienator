@@ -6,9 +6,12 @@
 //  and QAction.setMenu, on Qt's public templates. Edited by hand on
 //  2026-12-24 (the ledger's P288): 'CuteQAction', 'CutePlacedQAction',
 //  'ritual_cute_placed_size_QAction', 'ritual_cute_place_QAction'.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <new>
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if QT_CONFIG(action)
 #if QT_CONFIG(action)
 #include <QtGui/qaction.h>
@@ -985,6 +988,22 @@ QMetaType *ritual_map_meta_type_QHash_QString_QAction_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_QString_QAction_ptr() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QString, QAction *>>());
+}
+
+//  An address of a QAction and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQAction {
+  QAction *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQAction &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QAction() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQAction>());
 }
 
 #endif  // QT_CONFIG(action)

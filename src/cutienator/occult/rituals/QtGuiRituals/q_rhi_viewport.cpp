@@ -3,7 +3,10 @@
 //  draws to, with the range of its depth. Qt declares it in 'rhi/qrhi.h'
 //  and takes its objects in 'QRhiCommandBuffer::setViewport'. The dev
 //  tooling writes no ritual file for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qrhi.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QRhiViewport::QRhiViewport()
 extern "C" Q_DECL_EXPORT
@@ -99,3 +102,12 @@ bool ritual_cute_rhi_viewport_equal(
     const QRhiViewport *b) {
   return *a == *b;
 }
+
+//  the QMetaType of QRhiViewport,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiViewport() {
+  return new QMetaType(QMetaType::fromType<QRhiViewport>());
+}
+

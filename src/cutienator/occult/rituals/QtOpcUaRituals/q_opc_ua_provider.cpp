@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpcUa/qopcuaprovider.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P370):
+//  ritual_ZN14QOpcUaProvider12createClientERK7QStringRK4QMapIS0_8QVariantE.
 #include <QtOpcUa/qopcuaprovider.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -277,6 +279,15 @@ void ritual_ZN14QOpcUaProviderD1Ev(QOpcUaProvider *self) {
   delete self;
 }
 
+//  A provider that nobody removes, which makes every client. Each provider of
+//  Qt keeps the plugin of a backend, which all of them share, and removes it
+//  as it goes: the next one to go, or to make a client, would reach into what
+//  is gone, in C++ too. By hand on 2026-12-26 (the ledger's P370).
+static QOpcUaProvider *heldProvider() {
+  static QOpcUaProvider *held = new QOpcUaProvider;
+  return held;
+}
+
 //  QOpcUaClient *QOpcUaProvider::createClient(const QString &backend, const
 //      QVariantMap &backendProperties)
 extern "C" Q_DECL_EXPORT
@@ -284,7 +295,8 @@ QOpcUaClient *ritual_ZN14QOpcUaProvider12createClientERK7QStringRK4QMapIS0_8QVar
     QOpcUaProvider *self,
     const QString *backend,
     const QMap<QString, QVariant> *backendProperties) {
-  return self->createClient(*backend, *backendProperties);
+  Q_UNUSED(self)
+  return heldProvider()->createClient(*backend, *backendProperties);
 }
 
 //  a Python function taken by a CuteQOpcUaProvider, for the function named

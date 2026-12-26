@@ -13,7 +13,8 @@ QStringRef binding of the Qt C++
 #  hand on 2026-12-17, and 'toShort', 'toUShort', 'toInt', 'toUInt',
 #  'toLong', 'toULong', 'toLongLong', 'toULongLong', written by hand on
 #  2026-12-18, and '__eq__', '__ne__', '__lt__', '__le__', '__gt__',
-#  '__ge__', written by hand on 2026-12-25, and kept by hand; see
+#  '__ge__', written by hand on 2026-12-25, and '__add__', '__radd__',
+#  written by hand on 2026-12-26 (the ledger's P325), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -2683,6 +2684,24 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     handed, with Python's own word for it. Python then asks the
     other side of the operator.
     """
+    return NotImplemented
+
+  def __add__(self, other: object) -> Any:
+    """
+    The text of both, 'one + other', which is a QString in C++, by the
+    operators beside QString. Written by hand on 2026-12-26 (the ledger's
+    P325).
+    """
+    if isinstance(other, QStringRef):
+      return QStringRef.toString(self) + QStringRef.toString(other)
+    if isinstance(other, str):
+      return QStringRef.toString(self) + other
+    return NotImplemented
+
+  def __radd__(self, other: object) -> Any:
+    """As '__add__', behind a text of Python."""
+    if isinstance(other, str):
+      return other + QStringRef.toString(self)
     return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

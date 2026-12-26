@@ -4,7 +4,10 @@
 //  declares it in 'rhi/qshader.h' and gives and takes its objects in
 //  QShaderKey. The dev tooling writes no ritual file for a class of
 //  that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qshader.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QShaderVersion::QShaderVersion()
 extern "C" Q_DECL_EXPORT
@@ -71,3 +74,12 @@ bool ritual_cute_shader_version_less(
     const QShaderVersion *rhs) {
   return *lhs < *rhs;
 }
+
+//  the QMetaType of QShaderVersion,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QShaderVersion() {
+  return new QMetaType(QMetaType::fromType<QShaderVersion>());
+}
+

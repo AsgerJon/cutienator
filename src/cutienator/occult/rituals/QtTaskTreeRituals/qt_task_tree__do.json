@@ -15,6 +15,7 @@
     "ritual_ZN10QtTaskTree2DoaSERKS0_": ["address", "address", "address"],
     "ritual_ZN10QtTaskTree2DoC1EOS0_": ["address", "address"],
     "ritual_ZN10QtTaskTree2Do4swapERS0_": ["nothing", "address", "address"],
-    "ritual_cute_do_children": ["address", "address"]
+    "ritual_cute_do_children": ["address", "address"],
+    "ritual_ZN10QtTaskTree2DoD1Ev": ["nothing", "address"]
   }
 }

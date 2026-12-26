@@ -188,7 +188,9 @@ class TestLedgerEldritchCommandBuffer(BaseTest):
           package, 'occult', 'rituals', 'QtGuiRituals',
           '%s.json' % ritualStem)
       with open(path) as file:
-        sigils = set(json.load(file)['sigils'])
+        #  Its QMetaType is asked for by QMetaType.
+        sigils = {one for one in json.load(file)['sigils']
+                  if not one.startswith('ritual_meta_type_')}
       self.assertTrue(named, name)
       self.assertEqual(named, sigils, name)
 

@@ -13,7 +13,8 @@ QScxmlStateMachine binding of the Qt C++
 #  2026-12-17, and '_needTable', 'name', 'stateNames', 'setRunning',
 #  'setTableData' and 'start', written by hand on 2026-12-23, and
 #  '__checked_reads__', '__checked_writes__', written by hand on 2026-12-23,
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  and 'submitEvent', written by hand on 2026-12-26 (the ledger's P363), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1062,12 +1063,15 @@ class QScxmlStateMachine(QObject):
     ----------
 
     event : QScxmlEvent
-      Passed on as the address of its C++ object.
+      Qt is handed a copy, which it removes once the machine is through with
+      it. The event stays the program's own, to be read or submitted again
+      (by hand on 2026-12-26, the ledger's P363).
     """
+    from . import QScxmlEvent
     #  void QScxmlStateMachine::submitEvent(QScxmlEvent *event)
     self.uglySide.call(
         'ritual_ZN18QScxmlStateMachine11submitEventEP11QScxmlEvent',
-        self._addressOf(event),
+        self._giveAddress(QScxmlEvent(event)),
     )
 
   @overload(str)

@@ -26,6 +26,7 @@
     "ritual_cute_rhi_hdr_info_sdr_white_level": ["float", "address"],
     "ritual_cute_rhi_hdr_info_set_sdr_white_level": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QRhiSwapChainHdrInfo": ["address"]
   }
 }

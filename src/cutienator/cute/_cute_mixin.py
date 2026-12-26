@@ -2940,10 +2940,40 @@ class CuteMixin(BaseObject):
       'QByteArray', 'QString', 'QImage', 'QRegion', 'QPalette', 'QRect',
       'QRectF', 'QPoint', 'QSize', 'QTransform', 'QEvent',
       'QRhiResource', 'QRhiResourceUpdateBatch',
+      #  Since 2026-12-26 (the ledger's P340): a QDebug writes what it was
+      #  told as it is removed, so one given away never wrote anything.
+      'QDebug', 'QSqlRecord', 'QSslConfiguration',
   )
   #  Whether the class is one of those, as '_isLentClass' found at the
   #  first object of it handed to Qt. None until then.
   __lent_by_address__: Optional[bool] = None
+  #  The classes of Qt, beside the QObjects, whose constructor reads what may
+  #  be another by the first use, or does something itself: the clock
+  #  (QDeadlineTimer), a file (QImage, QIcon), a folder (QDirIterator), the
+  #  language, the font, the colors a program set (QLocale, QFont, QPalette,
+  #  QStyleOption), the current context of OpenGL; a QTemporaryDir makes its
+  #  folder, a QEventLoopLocker keeps the loop running, a
+  #  QDBusUnixFileDescriptor opens its file once more. Python makes the C++
+  #  object of one at once, as C++ does, and of any other at the first use.
+  #  Beside each stands the application it needs, as 'AppGuard' counts them:
+  #  where that is not there yet, C++ could make none, and it waits. Written
+  #  by hand on 2026-12-26 (the ledger's P346).
+  __prompt_classes__ = {
+      'QDeadlineTimer': 0, 'QLocale': 0, 'QTemporaryDir': 0,
+      'QSystemSemaphore': 0, 'QDirIterator': 0, 'QStorageInfo': 0,
+      'QEventLoopLocker': 0, 'QScopedPropertyUpdateGroup': 0, 'QFont': 0,
+      'QPalette': 0, 'QImage': 0, 'QPixmap': 2, 'QIcon': 0, 'QRawFont': 2,
+      'QStyleOption': 0, 'QScrollerProperties': 0, 'QPrinter': 2,
+      'QDBusConnection': 0, 'QDBusUnixFileDescriptor': 0,
+      'QSerialPortInfo': 0, 'QQmlDebuggingEnabler': 0,
+      'QQmlTriviallyDestructibleDebuggingEnabler': 0,
+      'QQmlModuleRegistration': 0, 'QOpenGLFramebufferObject': 0,
+      'QOpenGLFramebufferObjectFormat': 0, 'QOpenGLPaintDevice': 0,
+      'QTextCodec': 0, 'QtProtobuf::ProtoTypeRegistrar': 0,
+  }
+  #  Which application the class needs where it is one of those, -1 where it
+  #  is none, as '_isPrompt' found at the first object. None until then.
+  __prompt_need__: Optional[int] = None
   #  Whether an object of the class is looked at before Qt is handed it by
   #  its address: '_addressOf' and its like call '_lookBeforeHanding' then.
   #  An event says so until it was looked at.
@@ -3090,6 +3120,8 @@ class CuteMixin(BaseObject):
   #  The copies of smart pointers of C++ to the C++ object that Python
   #  holds, by the tag of their rituals; see '_cuteShared'.
   __smart_holds__: Optional[Dict[str, int]] = None
+  #  What lets go of each of them; see '_letGoShared'.
+  __smart_drops__: Tuple[Any, ...] = ()
   #  For an object that lives inside another, as a data member of a
   #  struct read in place: the object it lives inside, held so that the
   #  C++ object holding the member lives as long as this one. See
@@ -3265,7 +3297,12 @@ class CuteMixin(BaseObject):
     this. An object Qt watches, a QObject, is made at once, as C++ and
     PySide make it: its constructor may tie it to other objects, as a
     'QSyntaxHighlighter' to its document or a widget to its parent,
-    which has to happen whether or not Python uses it again.
+    which has to happen whether or not Python uses it again. So is one of
+    the few other classes whose constructor reads what may be another later,
+    or does something: 'QDeadlineTimer(1000)' counts from here on; see
+    '__prompt_classes__'. And so is whatever is made of another cute object,
+    of a list or of memory: that may be another by the first use, and
+    'QPointF(point)' is a copy of what the point is now; see '_readsOthers'.
 
     A cute class has the '__init__' functions of the class it is built
     on as well, and those make the C++ object of that class. A
@@ -3302,6 +3339,11 @@ class CuteMixin(BaseObject):
     object.__setattr__(self, '__creation_call__', creationCall)
     if self.__watched_by_qt__:
       self._getUglySide()
+    elif self._isPrompt() or self._readsOthers(creationCall):
+      #  Made alone: a class whose object stands somewhere, as an iterator in
+      #  its list, looks for the place at each use, and is told it later.
+      if self.__ugly_side__ is None:
+        self._createUglySide()
 
   def _findCast(self, qtClass: str) -> Optional[str]:
     """
@@ -3542,8 +3584,14 @@ class CuteMixin(BaseObject):
     if not names:
       return
     address, partName = int(ugly.getAddress()), generated._getPartName()
+    #  The names of which C++ took a function already. A class may declare
+    #  one again, with a key of its own, and hide the one below it, which
+    #  its Cute++ class then does not know, as QHeaderView hides the
+    #  'initStyleOption' of QFrame (2026-12-26, the ledger's P344).
+    nearer = set()  # type: Set[str]
     for holder in generated.__mro__:
       table = holder.__dict__.get('__virtual_functions__', None) or {}
+      before = {*nearer}
       for name in table.keys() & names:
         if name not in puts and not any(
             self._wroteItself(one, name) for one in written):
@@ -3551,11 +3599,15 @@ class CuteMixin(BaseObject):
         for key, gives, takes in table[name]:
           asked = key.encode()
           if ugly.hasTaken(asked):
+            nearer.add(name)
             continue
           call = self._getTakenCall(key, name, gives, takes)
           handed = ctypes.cast(call, ctypes.c_void_p).value
           if Rituals.callFrom(partName, takeRitual, address, asked, handed):
             ugly.noteTaken(partName, takeRitual, asked)
+            nearer.add(name)
+            continue
+          if name in before:
             continue
           infoSpec = """'%s' writes '%s' anew, a function Qt calls
           itself, and the C++ class behind '%s' takes no Python
@@ -3639,6 +3691,20 @@ class CuteMixin(BaseObject):
     if not PutOnObject.isFunction(function):
       function = getattr(type(self), name).__get__(self)
     return function(*args)
+
+  def _isAskedNow(self, name: str) -> bool:
+    """
+    Says whether Qt is calling the function of a name of this object right
+    now, in this thread, by a look at the calls that have not returned: what
+    the program then hands on to Qt with 'super()' is what Qt itself asked
+    for. Written by hand on 2026-12-26 (the ledger's P350).
+    """
+    frame, asking = sys._getframe(), CuteMixin._askVirtual.__code__
+    while frame is not None:
+      if frame.f_code is asking and frame.f_locals.get('self') is self:
+        return True if frame.f_locals.get('name') == name else False
+      frame = frame.f_back
+    return False
 
   def _takeFromQt(self, name: str) -> None:
     """
@@ -4298,7 +4364,9 @@ class CuteMixin(BaseObject):
     ---------------------------------------
 
     1. While an exception is kept that is still to be raised, it takes
-       nothing: Qt runs its own function.
+       nothing: Qt runs its own function. Where Qt has none and reads the
+       object it is given, it does what follows all the same; see
+       '_isNeededByQt'.
     2. It finds the cute object by the address C++ hands it. When
        Python has let go of that object, a 'RuntimeError' is kept: the
        function the program wrote went with the object, and running
@@ -4454,8 +4522,44 @@ class CuteMixin(BaseObject):
       wasTaken[0] = 1
       return back
 
+    def needed(selfAddress: int, *handed: Any) -> Any:
+      """As 'called', while an exception is kept too."""
+      isAside = Rituals.setAside()
+      try:
+        return called(selfAddress, *handed)
+      finally:
+        if isAside:
+          Rituals.putBack()
+
     words = (*(word for word, _, _ in takes),)
+    if cls._isNeededByQt(name, gives):
+      return Rituals.createCall(gives[0], words, needed)
     return Rituals.createCall(gives[0], words, called)
+
+  @classmethod
+  def _isNeededByQt(cls, name: str, gives: Tuple[str, str, str]) -> bool:
+    """
+    Says whether Qt reads through what a function Qt calls itself gives, and
+    has none of its own to run in its place: an abstract method that gives an
+    object by its address, memory or a shared pointer. Written by hand on
+    2026-12-26 (the ledger's P362).
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the function, as 'editor'.
+
+    gives : Tuple[str, str, str]
+      What it gives, as '__virtual_functions__' has it.
+    """
+    if gives[1] not in ('address', 'memory', 'shared'):
+      return False
+    for base in cls.__mro__:
+      if '__qt_class__' in vars(base) and name in vars(base):
+        missing = type.__getattribute__(base, '__missing_implementations__')
+        return any(one.partition('(')[0] == name for one in missing)
+    return False
 
   @classmethod
   def _findTaker(cls, address: int, name: str,
@@ -4583,8 +4687,10 @@ class CuteMixin(BaseObject):
     QTableView here.
 
     A name a part lists without its class file is no cute class; see
-    '_findBound'. A name two parts have, as the 'QAreaSeries' of QtCharts
-    and that of QtGraphs, does not settle which class it is; see
+    '_findBound'. Nor does the bare name find a class Qt writes in a
+    namespace: 'QAction' is the one of QtGui, and that of Qt3DInput has the
+    name 'Qt3DInput::QAction'. A name two parts have, as the 'QAreaSeries' of
+    QtCharts and that of QtGraphs, does not settle which class it is; see
     '_isClassOf'.
     """
     meta = Rituals.callFrom(
@@ -4600,6 +4706,10 @@ class CuteMixin(BaseObject):
       for partName in Rituals.getComponents():
         found = CuteMixin._findBound(partName, name)
         if not isinstance(found, type) or not issubclass(found, cls):
+          continue
+        if vars(found).get('__qt_class__', None) != name:
+          #  The package Qt3DInput stands for the namespace of that name, and
+          #  its 'QAction' is 'Qt3DInput::QAction' (2026-12-26, P367).
           continue
         if CuteMixin._isClassOf(found, meta):
           return found
@@ -4959,7 +5069,31 @@ class CuteMixin(BaseObject):
     dropping = weakref.finalize(
         self, Rituals.callFrom, partName, dropRitual, held)
     dropping.atexit = False
+    self.__smart_drops__ = (*self.__smart_drops__, dropping)
     return held
+
+  def _letGoShared(self, reason: str) -> bool:
+    """
+    Lets go of each shared pointer of C++ this object holds now, and not as
+    it goes, and notes that there is no C++ object any more. Says whether
+    there was one: a function that removes the object asks this first, as the
+    pointer would remove it once more. Written by hand on 2026-12-26 (the
+    ledger's P357).
+
+    Parameters
+    ----------
+
+    reason : str
+      Why there is no C++ object any more, as 'Ugly.setEmptied' takes it.
+    """
+    drops, self.__smart_drops__ = self.__smart_drops__, ()
+    if not drops:
+      return False
+    self.__smart_holds__ = None
+    self.uglySide.setEmptied(reason)
+    for drop in drops:
+      drop()
+    return True
 
   @staticmethod
   def _sharedOf(
@@ -5452,6 +5586,49 @@ class CuteMixin(BaseObject):
     always; see 'QPainter._lookBeforeHanding'.
     """
     return None
+
+  def _readsOthers(self, creationCall: Callable) -> bool:
+    """
+    Says whether the call that makes the C++ object reads what a program can
+    change until then: another cute object, a list, a dict or memory, which
+    the call holds on to. Numbers, texts and members stay what they are.
+    Written by hand on 2026-12-26 (the ledger's P355): a dozen constructors
+    noted a copy for later, 'QPointF(point)' among them, and it then copied
+    what the point had become.
+    """
+    for cell in creationCall.__closure__ or ():
+      try:
+        held = cell.cell_contents
+      except ValueError:
+        #  A name the constructor sets after the call is noted.
+        continue
+      if held is not self and isinstance(held, (
+          CuteMixin, list, dict, bytearray, memoryview)):
+        return True
+    return False
+
+  @classmethod
+  def _isPrompt(cls) -> bool:
+    """
+    Says whether the C++ object of a new cute object is made at once, though
+    it is no QObject: whether the class, or one it is built on, stands for a
+    class of Qt in '__prompt_classes__', and the application it needs is
+    there. Looked up once for each class. Written by hand on 2026-12-26 (the
+    ledger's P346).
+    """
+    need = cls.__dict__.get('__prompt_need__', None)
+    if need is None:
+      need = -1
+      for base in cls._mainOrder():
+        name = base.__dict__.get('__qt_class__', None)
+        if name in CuteMixin.__prompt_classes__:
+          need = CuteMixin.__prompt_classes__[name]
+          break
+      type.__setattr__(cls, '__prompt_need__', need)
+    if need < 1:
+      return True if need == 0 else False
+    there = Rituals.callFrom('QtCore', 'ritual_cute_application_there')
+    return True if there >= need else False
 
   @classmethod
   def _isLentClass(cls) -> bool:

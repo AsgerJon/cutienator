@@ -4,7 +4,10 @@ QScxmlInvokableService binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtScxml/qscxmlinvokableservice.h, Qt 6.12.0. Changes made here are lost.
+#  QtScxml/qscxmlinvokableservice.h, Qt 6.12.0. Changes made here are lost,
+#  save 'postEvent', '_takeEvent', '__virtual_turns__', written by hand on
+#  2026-12-26 (the ledger's P363), and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -140,6 +143,9 @@ class QScxmlInvokableService(QObject):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QScxmlInvokableService'
+
+  #  'postEvent' of a program is handed an event for good; see '_takeEvent'.
+  __virtual_turns__ = {'postEvent': '_takeEvent'}
 
   #  The functions Qt calls itself that QScxmlInvokableService is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -410,7 +416,9 @@ class QScxmlInvokableService(QObject):
     ----------
 
     event : QScxmlEvent
-      Passed on as the address of its C++ object.
+      Qt is handed a copy, which it removes, and the event stays the
+      program's own. The one Qt hands a class of a program is that program's
+      (by hand on 2026-12-26, the ledger's P363).
 
     Raises
     ------
@@ -426,10 +434,20 @@ class QScxmlInvokableService(QObject):
       own: it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    from . import QScxmlEvent
     self.uglySide.call(
         'ritual_ZN22QScxmlInvokableService9postEventEP11QScxmlEvent',
-        self._addressOf(event),
+        self._giveAddress(QScxmlEvent(event)),
     )
+
+  def _takeEvent(self, event: QScxmlEvent) -> None:
+    """
+    What Qt calls where a class of a program writes 'postEvent': the event
+    was made for the service, which removes it in C++. So it goes with its
+    cute object. Written by hand on 2026-12-26 (the ledger's P363).
+    """
+    event.uglySide.takeBack(type(event).__delete_ritual__)
+    self._askVirtual('postEvent', event)
 
 
 #  Qt's 'QList<QScxmlInvokableService *>': the list of

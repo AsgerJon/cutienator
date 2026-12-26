@@ -4,10 +4,10 @@ QPlatformSurface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by hand on 2026-12-14, whole, with 'screen', '_cuteAt' and
-#  '_getUglySide' on 2026-12-15, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt. Qt declares it in
-#  'qpa/qplatformsurface.h', a folder of headers ClassGenerator writes no
-#  class file for.
+#  '_getUglySide' on 2026-12-15, and '__said_by_address__', written by hand
+#  on 2026-12-26 (the ledger's P343), and kept by hand; see
+#  bin/dev_tooling/by_hand.txt. Qt declares it in 'qpa/qplatformsurface.h', a
+#  folder of headers ClassGenerator writes no class file for.
 from __future__ import annotations
 
 import weakref
@@ -63,6 +63,11 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformSurface'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtGui', 'QPlatformSurface')
 
   #  A program may use a QPlatformSurface and may not make one: Qt's
   #  platform plugin alone makes them. So calling the class raises

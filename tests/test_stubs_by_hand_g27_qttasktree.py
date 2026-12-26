@@ -207,12 +207,14 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
         'QtTaskTree',
         'ritual_ZN10QtTaskTree4ThenC1ERK5QListINS_9GroupItemEE',
         ctypes.addressof(nothing)))
+    #  Both are held until Qt has read them: each goes with its cute object.
+    begin, other = QtTaskTree.If(first), QtTaskTree.ElseIf(second)
     thenItem = Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTreersERKNS_2IfERKNS_4ThenE',
-        CuteMixin._valueOf(QtTaskTree.If(first)), then)
+        CuteMixin._valueOf(begin), then)
     address = Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTreersERKNS_8ThenItemERKNS_6ElseIfE',
-        thenItem, CuteMixin._valueOf(QtTaskTree.ElseIf(second)))
+        thenItem, CuteMixin._valueOf(other))
     return QtTaskTree.ElseIfItem._cuteAt(address), first, second
 
   def test_else_if_item(self) -> None:

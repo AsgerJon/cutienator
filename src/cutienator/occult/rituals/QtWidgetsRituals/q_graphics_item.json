@@ -657,6 +657,9 @@
       "address"
     ],
     "ritual_map_meta_type_QMap_int_QGraphicsItem_ptr": ["address"],
-    "ritual_map_meta_association_QMap_int_QGraphicsItem_ptr": ["address"]
+    "ritual_map_meta_association_QMap_int_QGraphicsItem_ptr": ["address"],
+    "ritual_meta_type_QGraphicsItem_GraphicsItemFlag": ["address"],
+    "ritual_meta_type_QGraphicsItem_GraphicsItemChange": ["address"],
+    "ritual_address_type_QGraphicsItem": ["address"]
   }
 }

@@ -18,6 +18,7 @@
     "ritual_cute_rhi_clear_value_set_stencil": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_cute_rhi_clear_value_equal": ["bool", "address", "address"]
+    "ritual_cute_rhi_clear_value_equal": ["bool", "address", "address"],
+    "ritual_meta_type_QRhiDepthStencilClearValue": ["address"]
   }
 }

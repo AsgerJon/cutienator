@@ -63,6 +63,7 @@
     ],
     "ritual_list_meta_sequence_QQuickAttachedPropertyPropagator_ptr": [
       "address"
-    ]
+    ],
+    "ritual_address_type_QQuickAttachedPropertyPropagator": ["address"]
   }
 }

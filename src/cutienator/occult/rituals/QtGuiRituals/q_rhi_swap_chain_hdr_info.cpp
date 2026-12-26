@@ -5,7 +5,10 @@
 //  'limits', is a union of two structs of two numbers each, none of which
 //  has a name, and each of the four numbers is read by a ritual of its own.
 //  The dev tooling writes no ritual file for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qrhi.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QRhiSwapChainHdrInfo::QRhiSwapChainHdrInfo(), which the compiler writes;
 //      made with '()', so every data member is zero
@@ -112,3 +115,12 @@ void ritual_cute_rhi_hdr_info_set_sdr_white_level(
     float value) {
   self->sdrWhiteLevel = value;
 }
+
+//  the QMetaType of QRhiSwapChainHdrInfo,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiSwapChainHdrInfo() {
+  return new QMetaType(QMetaType::fromType<QRhiSwapChainHdrInfo>());
+}
+

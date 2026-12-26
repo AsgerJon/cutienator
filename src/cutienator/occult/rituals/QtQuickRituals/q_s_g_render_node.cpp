@@ -6,6 +6,7 @@
 //  QRhiRenderTarget and a QRhiCommandBuffer, eldritch classes. Kept as it is
 //  when RitualGenerator writes the file again. Edited by hand on 2026-12-22
 //  (the ledger's P215): the Cute++ class tells Python of its end.
+//  Edited by hand on 2026-12-26 (the ledger's P360): a key of 'take'.
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgrendernode.h>
 #include <QtQuick/private/qsgrendernode_p.h>
@@ -51,7 +52,7 @@ public:
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QSGNode5flagsEv")) {
+    if (!std::strcmp(key, "_ZNK13QSGRenderNode5flagsEv")) {
       taken[4] = call;
       return true;
     }

@@ -504,13 +504,14 @@ class TestCuteCuteMixin(BaseTest):
   def test_made_at_the_first_use(self) -> None:
     """The C++ object is made at the first read of 'uglySide', once,
     and stands behind the object."""
-    made = []
+    #  No list notes it, as what reads a list is made at once.
+    make = mock.Mock(side_effect=self._address)
     cute = _Base()
-    cute._noteCreation(_Base, lambda: made.append(1) or self._address())
-    self.assertEqual(made, [])
+    cute._noteCreation(_Base, lambda: make())
+    self.assertEqual(make.call_count, 0)
     ugly = cute.uglySide
     self.assertIs(cute.uglySide, ugly)
-    self.assertEqual(made, [1])
+    self.assertEqual(make.call_count, 1)
     self.assertIs(ugly.getCuteSide(), cute)
     self.assertIs(Ugly.at(ugly.getAddress()), ugly)
     self.assertIsNone(cute.__creation_call__)
@@ -605,10 +606,9 @@ class TestCuteCuteMixin(BaseTest):
         CuteMixin._addressOf(device, 'Value')
         raise RuntimeError('refused')
 
-      broken = _Base()
-      broken._noteCreation(_Base, failing)
+      #  It is made at once, as it reads another cute object.
       with self.assertRaises(RuntimeError):
-        _ = broken.uglySide
+        _Base()._noteCreation(_Base, failing)
       self.assertNotIn(here, keepers)
       self.assertIs(device.uglySide.isOwned(), True)
       CuteMixin._addressOf(device, 'Value')

@@ -3,7 +3,10 @@
 //  hand, instances of templates of the class: 4. Kept as it is when the
 //  generator runs again. Edited by hand on 2026-12-24 (the ledger's P272):
 //  'setShareContext'.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtGui/qtguiglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtGui/qopenglcontext.h>
 #include <QtCore/qstring.h>
@@ -636,4 +639,21 @@ void ritual_cute_gl_ints(int count, const unsigned int *pnames, int *out) {
     out[index] = answer[0];
   }
 }
+
+//  An address of a QOpenGLContext and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQOpenGLContext {
+  QOpenGLContext *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQOpenGLContext &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QOpenGLContext() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQOpenGLContext>());
+}
+
 #endif  // !defined(QT_NO_OPENGL)

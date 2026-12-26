@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qregularexpression.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtCore/qglobal.h>
+#include <QtCore/qdebug.h>
 #if QT_CONFIG(regularexpression)
 #if QT_CONFIG(regularexpression)
 #include <QtCore/qregularexpression.h>
@@ -360,6 +362,14 @@ bool ritual_ZneRK18QRegularExpressionS1_(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QRegularExpression() {
   return new QMetaType(QMetaType::fromType<QRegularExpression>());
+}
+
+//  the QMetaType of QRegularExpression::PatternOptions,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRegularExpression_PatternOption() {
+  return new QMetaType(QMetaType::fromType<QRegularExpression::PatternOptions>());
 }
 
 #endif  // QT_CONFIG(regularexpression)

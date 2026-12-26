@@ -53,6 +53,7 @@
     "ritual_cute_shader_description_tessellation_partitioning": [
       "int", "address"
     ],
-    "ritual_cute_shader_description_equal": ["bool", "address", "address"]
+    "ritual_cute_shader_description_equal": ["bool", "address", "address"],
+    "ritual_meta_type_QShaderDescription": ["address"]
   }
 }

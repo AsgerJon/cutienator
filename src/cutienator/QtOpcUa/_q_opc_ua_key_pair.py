@@ -4,7 +4,9 @@ QOpcUaKeyPair binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpcUa/qopcuakeypair.h, Qt 6.12.0. Changes made here are lost.
+#  QtOpcUa/qopcuakeypair.h, Qt 6.12.0. Changes made here are lost, save
+#  'passphraseNeeded', written by hand on 2026-12-26 (the ledger's P371), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -407,7 +409,9 @@ class QOpcUaKeyPair(QObject):
   ) -> str:
     """
     Calls Qt's 'void QOpcUaKeyPair::passphraseNeeded(QString &passphrase, int
-    maximumLength, bool writeOperation)'.
+    maximumLength, bool writeOperation)'. A connected function is handed a
+    cute QString for the call, and puts its answer into it:
+    'passphrase.append(word)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuakeypair.html#passphraseNeeded

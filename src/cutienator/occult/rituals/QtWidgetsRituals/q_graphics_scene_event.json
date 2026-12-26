@@ -25,6 +25,7 @@
     "ritual_take_QGraphicsSceneEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QGraphicsSceneEvent": ["address"]
+    "ritual_meta_type_QGraphicsSceneEvent": ["address"],
+    "ritual_address_type_QGraphicsSceneEvent": ["address"]
   }
 }

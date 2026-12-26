@@ -7,7 +7,8 @@ QUntypedBindable binding of the Qt C++
 #  QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost, save
 #  'addNotifier', 'onValueChanged', 'subscribe', written by hand on
 #  2026-12-04, and 'observe', written by hand on 2026-12-12, and
-#  '_needObject', written by hand on 2026-12-24, and kept by hand; see
+#  '_needObject', written by hand on 2026-12-24, and 'makeBinding', written
+#  by hand on 2026-12-26 (the ledger's P373), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -156,10 +157,11 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     #  bool QUntypedBindable::isReadOnly() const
     return self.uglySide.call('ritual_ZNK16QUntypedBindable10isReadOnlyEv')
 
+  @overload()
   @overload(QPropertyBindingSourceLocation)
   def makeBinding(
       self,
-      location: QPropertyBindingSourceLocation,
+      location: Optional[QPropertyBindingSourceLocation] = None,
   ) -> QUntypedPropertyBinding:
     """
     Calls Qt's 'QUntypedPropertyBinding QUntypedBindable::makeBinding(const
@@ -170,7 +172,8 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    location : QPropertyBindingSourceLocation
+    location : Optional[QPropertyBindingSourceLocation]
+      May be left out, as in Qt: it is then one of nowhere.
       Passed on as a value: Qt reads the C++ QPropertyBindingSourceLocation,
       which stays Python's own.
 
@@ -182,6 +185,9 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
       owns it.
     """
     self._needObject()
+    if location is None:
+      from . import QPropertyBindingSourceLocation
+      location = QPropertyBindingSourceLocation()
     #  QUntypedPropertyBinding QUntypedBindable::makeBinding(const
     #      QPropertyBindingSourceLocation &location) const
     address = self.uglySide.call(

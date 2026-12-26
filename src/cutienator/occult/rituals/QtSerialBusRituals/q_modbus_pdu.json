@@ -29,6 +29,9 @@
     "ritual_own_ZN10QModbusPdu15setFunctionCodeENS_12FunctionCodeE": [
       "nothing", "address", "int"
     ],
-    "ritual_meta_type_QModbusPdu": ["address"]
+    "ritual_meta_type_QModbusPdu": ["address"],
+    "ritual_ZlsR11QDataStreamRK10QModbusPdu": [
+      "address", "address", "address"
+    ]
   }
 }

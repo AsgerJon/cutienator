@@ -43,6 +43,7 @@
     "ritual_cute_text_input_v3_update_input_method": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_cute_text_input_v3_tr": ["text", "chars", "chars", "int"]
+    "ritual_cute_text_input_v3_tr": ["text", "chars", "chars", "int"],
+    "ritual_method_list_QWaylandTextInputV3": ["address"]
   }
 }

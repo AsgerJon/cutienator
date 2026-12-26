@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuickControls2/qquickattachedpropertypropagator.h, Qt 6.12.0. Changes
 //  made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtQuickControls2/QtQuickControls2>
 #include <QtQuickControls2/qquickattachedpropertypropagator.h>
 #include <QtCore/qstring.h>
@@ -428,4 +429,20 @@ QMetaType *ritual_list_meta_type_QQuickAttachedPropertyPropagator_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QQuickAttachedPropertyPropagator_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickAttachedPropertyPropagator *>>());
+}
+
+//  An address of a QQuickAttachedPropertyPropagator and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQQuickAttachedPropertyPropagator {
+  QQuickAttachedPropertyPropagator *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQQuickAttachedPropertyPropagator &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QQuickAttachedPropertyPropagator() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQQuickAttachedPropertyPropagator>());
 }

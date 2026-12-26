@@ -7,6 +7,7 @@
 //  ritual_cute_list_meta_type_const_QInputDevice_ptr and
 //  ritual_cute_list_meta_sequence_const_QInputDevice_ptr, written by hand
 //  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtGui/qinputdevice.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
@@ -15,6 +16,8 @@
 #include <cstring>
 #include <QtCore/QList>
 #include <QtGui/QInputDevice>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  A QInputDevice that Python can take functions over in. Every QInputDevice
 //  Python makes is one. Each function below asks the Python
@@ -460,4 +463,20 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_cute_list_meta_sequence_const_QInputDevice_ptr() {
   return new QMetaSequence(
       QMetaSequence::fromContainer<QList<const QInputDevice *>>());
+}
+
+//  An address of a QInputDevice and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQInputDevice {
+  QInputDevice *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQInputDevice &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QInputDevice() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQInputDevice>());
 }

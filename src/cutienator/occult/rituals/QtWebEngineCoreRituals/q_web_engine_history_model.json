@@ -33,6 +33,7 @@
     ],
     "ritual_own_ZNK22QWebEngineHistoryModel9roleNamesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineHistoryModel": ["address"]
   }
 }

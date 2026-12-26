@@ -57,6 +57,7 @@
       "address", "address", "long long"
     ],
     "ritual_cute_list_meta_type_const_QInputDevice_ptr": ["address"],
-    "ritual_cute_list_meta_sequence_const_QInputDevice_ptr": ["address"]
+    "ritual_cute_list_meta_sequence_const_QInputDevice_ptr": ["address"],
+    "ritual_address_type_QInputDevice": ["address"]
   }
 }

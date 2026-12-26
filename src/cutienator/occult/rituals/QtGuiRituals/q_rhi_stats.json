@@ -34,6 +34,7 @@
     ],
     "ritual_cute_rhi_stats_set_total_usage_bytes": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QRhiStats": ["address"]
   }
 }

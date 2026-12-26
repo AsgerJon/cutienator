@@ -5,7 +5,9 @@ QOpcUaX509CertificateSigningRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuax509certificatesigningrequest.h, Qt 6.12.0. Changes made
-#  here are lost.
+#  here are lost, save '__init__', '__copy__', '__deepcopy__',
+#  'addExtension', written by hand on 2026-12-26 (the ledger's P369), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -13,12 +15,13 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray
   from . import QOpcUaKeyPair, QOpcUaX509DistinguishedName
@@ -287,17 +290,13 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def __copy__(self) -> QOpcUaX509CertificateSigningRequest:
-    """
-    Gives a new QOpcUaX509CertificateSigningRequest made by Qt's copy
-    constructor: a C++ QOpcUaX509CertificateSigningRequest of its own, which
-    Python owns, holding what this one holds.
-    """
-    return QOpcUaX509CertificateSigningRequest(self)
+  def __copy__(self) -> Never:
+    """Refuses it, as the constructor taking another one does."""
+    QOpcUaX509CertificateSigningRequest(self)
 
-  def __deepcopy__(self, memo: dict) -> QOpcUaX509CertificateSigningRequest:
-    """As '__copy__': C++ copies a QOpcUaX509CertificateSigningRequest whole."""
-    return QOpcUaX509CertificateSigningRequest(self)
+  def __deepcopy__(self, memo: dict) -> Never:
+    """Refuses it, as the constructor taking another one does."""
+    QOpcUaX509CertificateSigningRequest(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,33 +319,23 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
         ))
 
   @overload(THIS)
-  def __init__(self, other: QOpcUaX509CertificateSigningRequest) -> None:
+  def __init__(self, other: QOpcUaX509CertificateSigningRequest) -> Never:
     """
-    Calls Qt's 'QOpcUaX509CertificateSigningRequest::
-    QOpcUaX509CertificateSigningRequest(const
-    QOpcUaX509CertificateSigningRequest &other)' at once, as C++ does: Qt
-    reads what it is handed as it is now.
+    Refuses to copy one, which C++ lets a program do by mistake: Qt's
+    'QOpcUaX509CertificateSigningRequest(const
+    QOpcUaX509CertificateSigningRequest &)' copies where the data of the other
+    lie, and both remove them then, which ends the program. Written by hand on
+    2026-12-26 (the ledger's P369).
 
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopcuax509certificatesigningrequest.html
+    Raises
+    ------
 
-    Parameters
-    ----------
-
-    other : QOpcUaX509CertificateSigningRequest
-      Passed on as a value: Qt reads the C++
-      QOpcUaX509CertificateSigningRequest, which stays Python's own.
+    TypeError
+      Always.
     """
-    #  QOpcUaX509CertificateSigningRequest::
-    #      QOpcUaX509CertificateSigningRequest(const
-    #      QOpcUaX509CertificateSigningRequest &other)
-    self._noteCreation(
-        QOpcUaX509CertificateSigningRequest, lambda: Rituals.callFrom(
-            'QtOpcUa',
-            'ritual_ZN35QOpcUaX509CertificateSigningRequestC1ERKS_',
-            self._valueOf(other),
-        ))
-    self._getUglySide()
+    infoSpec = """Qt has no copy of a '%s': two of them would remove the same
+    data. Make a new one, and give it what this one was given."""
+    raise TypeError(' '.join((infoSpec % type(other).__name__).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,16 +372,35 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
     ----------
 
     extension : Optional[QOpcUaX509Extension]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+      The request has it from then on, and removes it: it lives as long as
+      this object, which the extension holds.
+
+    Raises
+    ------
+
+    TypeException
+      It is None: Qt reads each of them without a look (by hand on
+      2026-12-26, the ledger's P369).
+
+    ValueError
+      A request has it already: both would remove it.
     """
+    if extension is None:
+      from . import QOpcUaX509Extension
+      raise TypeException('extension', extension, QOpcUaX509Extension)
+    if not extension.uglySide.isOwned():
+      infoSpec = """A request has this '%s' already, and removes it: hand
+      over a new one."""
+      info = infoSpec % type(extension).__name__
+      raise ValueError(' '.join(info.split()))
     #  void QOpcUaX509CertificateSigningRequest::addExtension(
     #      QOpcUaX509Extension *extension)
     self.uglySide.call(
         'ritual_ZN35QOpcUaX509CertificateSigningRequest12addExtensionEP19QO'
         'pcUaX509Extension',
-        self._addressOf(extension),
+        self._giveAddress(extension),
     )
+    extension.__request_side__ = self
 
   @overload(QOpcUaKeyPair)
   def createRequest(self, privateKey: QOpcUaKeyPair) -> QByteArray:

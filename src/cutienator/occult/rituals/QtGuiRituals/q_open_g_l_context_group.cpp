@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qopenglcontext.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtGui/qtguiglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtGui/qopenglcontext.h>
 #include <QtCore/qstring.h>
@@ -365,6 +368,22 @@ QMetaType *ritual_list_meta_type_QOpenGLContextGroup_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QOpenGLContextGroup_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QOpenGLContextGroup *>>());
+}
+
+//  An address of a QOpenGLContextGroup and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQOpenGLContextGroup {
+  QOpenGLContextGroup *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQOpenGLContextGroup &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QOpenGLContextGroup() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQOpenGLContextGroup>());
 }
 
 #endif  // !defined(QT_NO_OPENGL)

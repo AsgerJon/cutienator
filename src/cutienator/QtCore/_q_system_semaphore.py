@@ -5,7 +5,8 @@ QSystemSemaphore binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qsystemsemaphore.h, Qt 6.12.0. Changes made here are lost, save
-#  'legacyNativeKey', written by hand on 2026-12-17 and kept by hand; see
+#  'legacyNativeKey', written by hand on 2026-12-17, and 'setNativeKey',
+#  written by hand on 2026-12-26 (the ledger's P373), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -399,13 +400,16 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
         self._valueOf(key), initialValue, mode.value,
     )
 
+  @overload(str)
+  @overload(str, int)
+  @overload(str, int, AccessMode)
   @overload(str, int, AccessMode, QNativeIpcKey.Type)
   def setNativeKey(
       self,
       key: str,
-      initialValue: int,
-      mode: AccessMode,
-      type: QNativeIpcKey.Type,
+      initialValue: int = 0,
+      mode: AccessMode = AccessMode.Open,
+      type: Optional[QNativeIpcKey.Type] = None,
   ) -> None:
     """
     Calls Qt's 'void QSystemSemaphore::setNativeKey(const QString &key, int
@@ -420,16 +424,20 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     initialValue : int
-      Passed on as it is.
+      Passed on as it is. May be left out, as in Qt: it is then 0.
 
     mode : AccessMode
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      AccessMode.Open.
 
-    type : QNativeIpcKey.Type
-      Passed on as its number.
+    type : Optional[QNativeIpcKey.Type]
+      Passed on as its number. May be left out, as in Qt: it is then the one
+      'QNativeIpcKey.legacyDefaultTypeForOs' gives.
     """
     #  void QSystemSemaphore::setNativeKey(const QString &key, int
     #      initialValue, AccessMode mode, QNativeIpcKey::Type type)
+    if type is None:
+      type = QNativeIpcKey.legacyDefaultTypeForOs()
     self.uglySide.call(
         'ritual_ZN16QSystemSemaphore12setNativeKeyERK7QStringiNS_10AccessMo'
         'deEN13QNativeIpcKey4TypeE',

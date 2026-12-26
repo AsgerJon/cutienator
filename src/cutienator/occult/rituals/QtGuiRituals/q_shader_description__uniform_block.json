@@ -43,6 +43,7 @@
     "ritual_cute_shader_uniform_block_list_at": [
       "address", "address", "long long"
     ],
-    "ritual_cute_shader_uniform_block_list_drop": ["nothing", "address"]
+    "ritual_cute_shader_uniform_block_list_drop": ["nothing", "address"],
+    "ritual_meta_type_QShaderDescription_UniformBlock": ["address"]
   }
 }

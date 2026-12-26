@@ -7,8 +7,9 @@ QSGRenderNode binding of the Qt C++
 #  QtQuick/qsgrendernode.h, Qt 6.12.0. Changes made here are lost, save
 #  'renderTarget', 'commandBuffer', written by hand on 2026-12-14, and
 #  'clipList', written by hand on 2026-12-22, and 'matrix',
-#  'projectionMatrix', written by hand on 2026-12-22, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'projectionMatrix', written by hand on 2026-12-22, and
+#  '__virtual_functions__', written by hand on 2026-12-26 (the ledger's
+#  P360), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -563,6 +564,11 @@ class QSGRenderNode(QSGNode):
       'releaseResources': (
           ('_ZN13QSGRenderNode16releaseResourcesEv',
            ('nothing', 'nothing', ''),
+           ()),
+      ),
+      'flags': (
+          ('_ZNK13QSGRenderNode5flagsEv',
+           ('int', 'flags', 'QtQuick:QSGRenderNode.RenderingFlag'),
            ()),
       ),
       'rect': (

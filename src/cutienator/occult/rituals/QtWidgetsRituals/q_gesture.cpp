@@ -1,8 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qgesture.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtWidgets/qtwidgetsglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if !defined(QT_NO_GESTURES)
 #include <QtWidgets/qgesture.h>
 #include <QtCore/qstring.h>
@@ -540,6 +543,22 @@ QMetaType *ritual_map_meta_type_QHash_QGesture_ptr_QObject_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_QGesture_ptr_QObject_ptr() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QGesture *, QObject *>>());
+}
+
+//  An address of a QGesture and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQGesture {
+  QGesture *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQGesture &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QGesture() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQGesture>());
 }
 
 #endif  // !defined(QT_NO_GESTURES)

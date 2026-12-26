@@ -181,3 +181,18 @@ class TestCuteCuteNum(BaseTest):
     self.assertIs(
         _Direction.__cast_as__(DoorNumber(1)), NotImplemented)
     self.assertIs(_Direction.__cast_as__(9), NotImplemented)
+
+  def test_a_high_number_given_as_a_signed_one(self) -> None:
+    """A number no signed 'int' of C++ holds comes back from one below 0:
+    the member is found all the same (2026-12-26, the ledger's P368). One
+    that no member has stays as it is."""
+
+    class High(CuteNum):
+      """Has the highest number of 32 bits."""
+
+      Low = Kee[int](1)
+      Last = Kee[int](0xffffffff)
+
+    self.assertIs(High(-1), High.Last)
+    self.assertIs(High(0xffffffff), High.Last)
+    self.assertEqual(High(-5).value, -5)

@@ -4,6 +4,9 @@
     "marks Q_NAMESPACE. See cute_namespace_meta_objects.cpp."
   ],
   "sigils": {
-    "ritual_method_list_QtVideo": ["address"]
+    "ritual_method_list_QtVideo": ["address"],
+    "ritual_meta_type_QAudio_Error": ["address"],
+    "ritual_meta_type_QAudio_State": ["address"],
+    "ritual_meta_type_QAudio_VolumeScale": ["address"]
   }
 }

@@ -177,6 +177,7 @@
     ],
     "ritual_map_meta_association_QHash_QAccessibleInterface_ptr_quint32": [
       "address"
-    ]
+    ],
+    "ritual_address_type_QAccessibleInterface": ["address"]
   }
 }

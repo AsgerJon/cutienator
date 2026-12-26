@@ -6,7 +6,8 @@ QGrpcSerializationFormat binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGrpc/qgrpcserializationformat.h, Qt 6.12.0. Changes made here are lost,
 #  save 'suffix', written by hand on 2026-12-25, and 'suffix', written by
-#  hand on 2026-12-25, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-25, and '__init__', written by hand on 2026-12-26 (the
+#  ledger's P373), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -300,8 +301,13 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(QtGrpc.SerializationFormat)
-  def __init__(self, format: QtGrpc.SerializationFormat) -> None:
+  def __init__(
+      self,
+      format: QtGrpc.SerializationFormat = (
+          QtGrpc.SerializationFormat.Default),
+  ) -> None:
     """
     Notes what was given, for Qt's
     'QGrpcSerializationFormat::QGrpcSerializationFormat(QtGrpc::
@@ -314,7 +320,8 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
     ----------
 
     format : QtGrpc.SerializationFormat
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtGrpc.SerializationFormat.Default.
     """
     #  QGrpcSerializationFormat::QGrpcSerializationFormat(QtGrpc::
     #      SerializationFormat format)

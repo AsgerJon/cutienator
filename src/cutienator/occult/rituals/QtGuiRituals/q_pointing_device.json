@@ -41,6 +41,7 @@
       "nothing", "address", "address", "int", "address", "address"
     ],
     "ritual_take_QPointingDevice": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QPointingDevice": ["address"]
+    "ritual_method_list_QPointingDevice": ["address"],
+    "ritual_address_type_QPointingDevice": ["address"]
   }
 }

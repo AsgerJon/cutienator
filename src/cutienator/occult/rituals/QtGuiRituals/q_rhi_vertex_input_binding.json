@@ -25,6 +25,7 @@
     "ritual_cute_rhi_vertex_binding_set_instance_step_rate": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_cute_rhi_vertex_binding_equal": ["bool", "address", "address"]
+    "ritual_cute_rhi_vertex_binding_equal": ["bool", "address", "address"],
+    "ritual_meta_type_QRhiVertexInputBinding": ["address"]
   }
 }

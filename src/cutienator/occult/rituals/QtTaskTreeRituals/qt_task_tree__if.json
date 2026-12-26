@@ -15,6 +15,7 @@
     "ritual_ZN10QtTaskTreersERKNS_2IfERKNS_4ThenE": [
       "address", "address", "address"
     ],
-    "ritual_cute_if_condition": ["address", "address"]
+    "ritual_cute_if_condition": ["address", "address"],
+    "ritual_ZN10QtTaskTree2IfD1Ev": ["nothing", "address"]
   }
 }

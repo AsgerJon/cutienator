@@ -3,6 +3,7 @@
 //  save simplifySelection of CuteQDesignerFormWindowInterface with its
 //  typedef CuteQDesignerFormWindowInterfaceCall41, written by hand on
 //  2026-12-12 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P360): a key of 'take'.
 #include <QtGui/qtguiglobal.h>
 #include <QtDesigner/abstractformwindow.h>
 #include <QtCore/qstring.h>
@@ -268,7 +269,7 @@ public:
       return true;
     }
 #if !defined(QT_NO_CURSOR)
-    if (!std::strcmp(key, "_ZNK7QWidget6cursorEv")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface6cursorEv")) {
       taken[26] = call;
       return true;
     }

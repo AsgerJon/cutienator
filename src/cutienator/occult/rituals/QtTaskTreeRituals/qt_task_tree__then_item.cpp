@@ -5,6 +5,7 @@
 //  ritual_cute_then_item_condition_at and ritual_cute_then_item_body_at,
 //  for ThenItem.conditions, written by hand on 2026-12-06 and kept by
 //  hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P353): the destructor.
 #include <QtTaskTree/qconditional.h>
 #include <QtTaskTree/qtasktree.h>
 #include <optional>
@@ -126,4 +127,12 @@ QtTaskTree::Group *ritual_cute_then_item_body_at(
     long long index) {
   return new QtTaskTree::Group(
       self->d->m_conditions.at(static_cast<qsizetype>(index)).m_body);
+}
+
+//  QtTaskTree::ThenItem::~ThenItem(), which Qt declares by a macro. By hand on
+//      2026-12-26 (the ledger's P353), so that Python can own one.
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree8ThenItemD1Ev(
+    QtTaskTree::ThenItem *self) {
+  delete self;
 }

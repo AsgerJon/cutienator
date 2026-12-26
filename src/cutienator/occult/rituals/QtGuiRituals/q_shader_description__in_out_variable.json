@@ -58,6 +58,7 @@
     "ritual_cute_shader_in_out_var_list_at": [
       "address", "address", "long long"
     ],
-    "ritual_cute_shader_in_out_var_list_drop": ["nothing", "address"]
+    "ritual_cute_shader_in_out_var_list_drop": ["nothing", "address"],
+    "ritual_meta_type_QShaderDescription_InOutVariable": ["address"]
   }
 }

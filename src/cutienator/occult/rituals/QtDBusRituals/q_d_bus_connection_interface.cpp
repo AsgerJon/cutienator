@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtDBus/qdbusconnectioninterface.h, Qt 6.12.0. Changes made here are lost.
+//  QtDBus/qdbusconnectioninterface.h, Qt 6.12.0. Changes made here are lost, save
+//  'ritual_method_list_QDBusConnectionInterface', written
+//  by hand on 2026-12-26 (the ledger's P347), and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
 #include <QtDBus/qtdbusglobal.h>
 #if !defined(QT_NO_DBUS)
 #include <QtDBus/qdbusconnectioninterface.h>
@@ -312,6 +315,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QDBusConnectionInterface__QDBusReply_void(
     QDBusReply<void> *self) {
   delete self;
+}
+
+//  the method list moc wrote for QDBusConnectionInterface, for
+//      'QMetaMethod.fromSignal' and 'QMetaObject.staticMetaObject'. By hand on
+//      2026-12-26 (the ledger's P347): RitualGenerator writes it only where
+//      Python can make an object of the class.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QDBusConnectionInterface() {
+  return &QDBusConnectionInterface::staticMetaObject;
 }
 
 #endif  // !defined(QT_NO_DBUS)

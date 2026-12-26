@@ -4,6 +4,7 @@
 //  encode and decode; taken out by hand on 2026-12-08 (Qt's public API
 //  alone): both are private, and QModbusPdu.encodeData and decodeData
 //  stand on Qt's public setData and data.
+//  Edited by hand on 2026-12-26 (the ledger's P343): '<<' of a QDataStream.
 #include <QtSerialBus/qmodbuspdu.h>
 #include <QtCore/qbytearray.h>
 #include <cstring>
@@ -166,3 +167,14 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QModbusPdu() {
   return new QMetaType(QMetaType::fromType<QModbusPdu>());
 }
+
+#if !defined(QT_NO_DATASTREAM)
+//  QDataStream &operator<<(QDataStream &a0, const QModbusPdu &a1)
+//      By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QDataStream *ritual_ZlsR11QDataStreamRK10QModbusPdu(
+    QDataStream *a0,
+    const QModbusPdu *a1) {
+  return &(operator<<(*a0, *a1));
+}
+#endif  // !defined(QT_NO_DATASTREAM)

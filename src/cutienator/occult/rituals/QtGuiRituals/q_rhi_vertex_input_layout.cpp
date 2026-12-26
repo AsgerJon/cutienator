@@ -4,8 +4,11 @@
 //  'rhi/qrhi.h' and takes its objects in
 //  'QRhiGraphicsPipeline::setVertexInputLayout'. The dev tooling writes
 //  no ritual file for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qrhi.h>
 #include <QtCore/qvarlengtharray.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QRhiVertexInputLayout::QRhiVertexInputLayout()
 extern "C" Q_DECL_EXPORT
@@ -106,3 +109,12 @@ bool ritual_cute_rhi_vertex_layout_equal(
     const QRhiVertexInputLayout *b) {
   return *a == *b;
 }
+
+//  the QMetaType of QRhiVertexInputLayout,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiVertexInputLayout() {
+  return new QMetaType(QMetaType::fromType<QRhiVertexInputLayout>());
+}
+

@@ -5,6 +5,7 @@
 //  'ritual_cute_placed_size_QQuickItem' and 'ritual_cute_place_QQuickItem'
 //  added, for a class of Python that is a type of QML. Kept as it is when
 //  RitualGenerator writes the file again.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtCore/qset.h>
 #include <QtQml/qqml.h>
 #include <new>
@@ -31,6 +32,7 @@
 #include <QtCore/QSharedPointer>
 #include <QtQuick/QQuickItemGrabResult>
 #include <QtCore/QSize>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QQuickItem may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -3075,4 +3077,20 @@ QMetaType *ritual_map_meta_type_QHash_QQuickItem_ptr_int() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_QQuickItem_ptr_int() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QQuickItem *, int>>());
+}
+
+//  An address of a QQuickItem and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQQuickItem {
+  QQuickItem *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQQuickItem &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QQuickItem() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQQuickItem>());
 }

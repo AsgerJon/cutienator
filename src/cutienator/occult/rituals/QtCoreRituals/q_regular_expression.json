@@ -74,6 +74,7 @@
     ],
     "ritual_ZeqRK18QRegularExpressionS1_": ["bool", "address", "address"],
     "ritual_ZneRK18QRegularExpressionS1_": ["bool", "address", "address"],
-    "ritual_meta_type_QRegularExpression": ["address"]
+    "ritual_meta_type_QRegularExpression": ["address"],
+    "ritual_meta_type_QRegularExpression_PatternOption": ["address"]
   }
 }

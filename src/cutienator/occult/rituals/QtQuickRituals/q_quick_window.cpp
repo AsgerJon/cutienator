@@ -19,6 +19,7 @@
 //  type of QML. Kept as it is when RitualGenerator writes the file again.
 //  Edited by hand on 2026-12-24 (the ledger's P261): the Cute++ class has a
 //  destructor, which lets no window be made while one goes.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtCore/qobject.h>
 #include <QtCore/qset.h>
 #include <new>
@@ -38,6 +39,8 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QQuickWindow may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -1738,4 +1741,20 @@ void ritual_cute_quick_window_closing(
     QQuickWindow *self,
     QQuickCloseEvent *close) {
   self->closing(close);
+}
+
+//  An address of a QQuickWindow and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQQuickWindow {
+  QQuickWindow *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQQuickWindow &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QQuickWindow() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQQuickWindow>());
 }

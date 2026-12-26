@@ -4,12 +4,15 @@
 //  children of a node pass over a 'CuteSceneMark'; see cute_scene_ends.cpp.
 //  Edited by hand on 2026-12-23 (the ledger's P247):
 //  ritual_cute_node_is_named; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgnode.h>
 #include <cstring>
 #include <typeinfo>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  Tells Python that an object of the scene graph goes; written by hand in
 //  cute_scene_ends.cpp.
@@ -423,4 +426,20 @@ QMetaSequence *ritual_list_meta_sequence_QSGNode_ptr() {
 extern "C" Q_DECL_EXPORT
 bool ritual_cute_node_is_named(const QSGNode *self, const char *word) {
   return std::strstr(typeid(*self).name(), word) != nullptr;
+}
+
+//  An address of a QSGNode and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQSGNode {
+  QSGNode *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQSGNode &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QSGNode() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQSGNode>());
 }

@@ -17,6 +17,7 @@
     "ritual_ZN10QtTaskTree4Else4swapERS0_": [
       "nothing", "address", "address"
     ],
-    "ritual_cute_else_body": ["address", "address"]
+    "ritual_cute_else_body": ["address", "address"],
+    "ritual_ZN10QtTaskTree4ElseD1Ev": ["nothing", "address"]
   }
 }

@@ -74,6 +74,7 @@
     "ritual_list_drop_QEventPoint": ["nothing", "address"],
     "ritual_list_meta_type_QEventPoint": ["address"],
     "ritual_list_meta_sequence_QEventPoint": ["address"],
-    "ritual_method_list_QEventPoint": ["address"]
+    "ritual_method_list_QEventPoint": ["address"],
+    "ritual_meta_type_QEventPoint": ["address"]
   }
 }

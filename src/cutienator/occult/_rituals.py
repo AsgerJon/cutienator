@@ -242,6 +242,8 @@ class Rituals:
   #  of a thread Qt runs itself is a 'RaisedElsewhere'. See '_isRaisedHere'
   #  and 'keepException'. Kept on 'Rituals' itself, since a program has one.
   __kept_exceptions__ = dict()  # type: Dict[int, List[Any]]
+  #  The one of a thread that is set aside for a call; see 'setAside'.
+  __set_aside__ = dict()  # type: Dict[int, List[Any]]
   #  Held while an exception is kept or taken, so that two threads never both
   #  find none kept and keep one each.
   __kept_lock__ = threading.RLock()
@@ -1428,6 +1430,33 @@ class Rituals:
     return True if kept and threading.get_ident() in kept else False
 
   @classmethod
+  def setAside(cls) -> bool:
+    """
+    Sets the exception kept in this thread aside for one call of a function
+    of the program, until 'putBack', and says whether there was one.
+
+    Qt has nothing of its own to run in the place of an abstract method, and
+    where that gives an object, as
+    'QDesignerFormWindowToolInterface::editor', Qt reads what it got without a look: so such a one is asked while an
+    exception is kept as well. What is raised meanwhile is let go, as the
+    first is the one raised. Written by hand on 2026-12-26 (the ledger's
+    P362).
+    """
+    kept, here = Rituals.__kept_exceptions__, threading.get_ident()
+    with cls.__kept_lock__:
+      if here not in kept:
+        return False
+      Rituals.__set_aside__[here] = kept.pop(here)
+    return True
+
+  @classmethod
+  def putBack(cls) -> None:
+    """Keeps the exception 'setAside' took again."""
+    here = threading.get_ident()
+    with cls.__kept_lock__:
+      Rituals.__kept_exceptions__[here] = Rituals.__set_aside__.pop(here)
+
+  @classmethod
   def getBytesKeeper(cls) -> Optional[List[Any]]:
     """Gives the list the bytes 'callFrom' hands a ritual go into in
     this thread, as 'keepBytesIn' set it, or None when it set none."""
@@ -1836,10 +1865,11 @@ class Rituals:
        thread of the application; see 'RaisedElsewhere' (by hand on
        2026-12-24, the ledger's P278).
     2. While it is kept, no further Python function is asked by Qt in the
-       thread that is to raise it: Qt runs its own in the place of each. The
-       timers and the posted events of that thread, as queued signals, the
-       keys and the clicks of the user and what a file or a socket has to
-       say wait until it is raised, and come then, so that a program that
+       thread that is to raise it: Qt runs its own in the place of each,
+       save where it has none and reads what it is given, see 'setAside'.
+       The timers and the posted events of that thread, as queued signals,
+       the keys and the clicks of the user and what a file or a socket has
+       to say wait until it is raised, and come then, so that a program that
        catches it has lost none; see 'cute_loops.cpp' (by hand on
        2026-12-24, the ledger's P262 and P278).
     3. Where the call Python was in is the 'exec' of a loop of events, that
@@ -1874,7 +1904,7 @@ class Rituals:
       return
     kept, here = Rituals.__kept_exceptions__, threading.get_ident()
     with cls.__kept_lock__:
-      if here in kept:
+      if here in kept or here in Rituals.__set_aside__:
         return
       kept[here] = entry = [exception, None]
     entry[1] = cls._stopLoop()

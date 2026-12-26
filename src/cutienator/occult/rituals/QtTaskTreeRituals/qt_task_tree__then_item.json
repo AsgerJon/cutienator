@@ -26,6 +26,7 @@
     "ritual_cute_then_item_condition_at": [
       "address", "address", "long long"
     ],
-    "ritual_cute_then_item_body_at": ["address", "address", "long long"]
+    "ritual_cute_then_item_body_at": ["address", "address", "long long"],
+    "ritual_ZN10QtTaskTree8ThenItemD1Ev": ["nothing", "address"]
   }
 }

@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWidgets/qheaderview.h, Qt 6.12.0. Changes made here are lost.
+//  QtWidgets/qheaderview.h, Qt 6.12.0. Changes made here are lost, save the
+//  own form of 'initStyleOption', written by hand on 2026-12-26 (the ledger's
+//  P344), and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtGui/qtguiglobal.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(itemviews)
@@ -3436,6 +3438,24 @@ void ritual_own_ZNK11QHeaderView23initStyleOptionForIndexEP18QStyleOptionHeaderi
   static_cast<const OwnQHeaderView *>(self)->OwnQHeaderView::initStyleOptionForIndex(
       option,
       logicalIndex);
+}
+
+//  By hand on 2026-12-26 (the ledger's P344): QHeaderView has a second,
+//  private 'initStyleOption', that of QFrame, so no 'using' can free the name,
+//  and RitualGenerator left the own form out: 'super().initStyleOption(option)'
+//  came back to the program for ever.
+struct OwnStyleOfQHeaderView : QHeaderView {
+  void initOwn(QStyleOptionHeader *option) const {
+    QHeaderView::initStyleOption(option);
+  }
+};
+
+//  void QHeaderView::initStyleOption(QStyleOptionHeader *option) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK11QHeaderView15initStyleOptionEP18QStyleOptionHeader(
+    const QHeaderView *self,
+    QStyleOptionHeader *option) {
+  static_cast<const OwnStyleOfQHeaderView *>(self)->initOwn(option);
 }
 
 #endif  // QT_CONFIG(itemviews)

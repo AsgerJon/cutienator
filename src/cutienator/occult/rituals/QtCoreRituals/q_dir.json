@@ -126,6 +126,7 @@
     "ritual_ZN4QDir13addSearchPathINSt10filesystem7__cxx114pathELi0EEEvRK7QStringRKT_": [
       "nothing", "address", "address"
     ],
-    "ritual_meta_type_QDir": ["address"]
+    "ritual_meta_type_QDir": ["address"],
+    "ritual_meta_type_QDir_Filter": ["address"]
   }
 }

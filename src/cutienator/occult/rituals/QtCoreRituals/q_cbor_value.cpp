@@ -1,5 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qcborvalue.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtCore/qcborvalue.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstring.h>
@@ -16,6 +17,8 @@
 #include <QtCore/qjsonvalue.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmetatype.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qcborcommon.h>
 
 //  QCborValue::QCborValue()
 extern "C" Q_DECL_EXPORT
@@ -760,3 +763,20 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QCborValue() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QCborValue>>());
 }
+
+//  the QMetaType of QCborSimpleType,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCborSimpleType() {
+  return new QMetaType(QMetaType::fromType<QCborSimpleType>());
+}
+
+//  the QMetaType of QCborKnownTags,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCborKnownTags() {
+  return new QMetaType(QMetaType::fromType<QCborKnownTags>());
+}
+

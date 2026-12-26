@@ -5,8 +5,8 @@ QRandomGenerator64 binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qrandom.h, Qt 6.12.0. Changes made here are lost, save '__init__',
-#  written by hand on 2026-12-18 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-18 and 2026-12-26 (the ledger's P352), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -315,7 +315,8 @@ class QRandomGenerator64(QRandomGenerator):
       address and passed on as it is, as in C++. None is refused.
 
     len : int
-      Passed on as it is.
+      Passed on as it is. Beside an address it may be the address after the
+      last number as well, as in the form of C++ with two.
 
     Raises
     ------
@@ -327,6 +328,19 @@ class QRandomGenerator64(QRandomGenerator):
     #  QRandomGenerator64::QRandomGenerator64(const quint32 *seedBuffer,
     #      qsizetype len)
     seedBuffer = self._memoryOf(seedBuffer, ctypes.c_uint, False)
+    first = seedBuffer[0]
+    if seedBuffer[1] is None and first and len >= first:
+      #  Two addresses, where the numbers begin and where they end: no
+      #  length is as large (2026-12-26, the ledger's P352).
+      if (len - first) % 4:
+        info = """The two addresses lie no whole count of numbers of four
+        bytes apart."""
+        raise ValueError(' '.join(info.split()))
+      self._noteCreation(QRandomGenerator64, lambda: Rituals.callFrom(
+          'QtCore', 'ritual_ZN18QRandomGenerator64C1EPKjS1_', first, len,
+      ))
+      self._getUglySide()
+      return
     if len < 0:
       infoSpec = """A length of %d is below 0, and Qt's
       'QRandomGenerator64::QRandomGenerator64' reads past the memory then."""

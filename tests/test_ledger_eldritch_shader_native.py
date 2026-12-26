@@ -195,7 +195,9 @@ class TestLedgerEldritchShaderNative(BaseTest):
       path = os.path.join(
           package, 'occult', 'rituals', 'QtGuiRituals', '%s.json' % stem)
       with open(path) as file:
-        own = set(json.load(file)['sigils'])
+        #  Its QMetaType is asked for by QMetaType.
+        own = {one for one in json.load(file)['sigils']
+               if not one.startswith('ritual_meta_type_')}
       self.assertTrue(own, stem)
       self.assertFalse(own & sigils, stem)
       sigils |= own

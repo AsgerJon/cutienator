@@ -4,7 +4,9 @@ QDomNode binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtXml/qdom.h, Qt
-#  6.12.0. Changes made here are lost.
+#  6.12.0. Changes made here are lost, save '__rlshift__', written by hand on
+#  2026-12-26 (the ledger's P342), and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1116,6 +1118,40 @@ class QDomNode(CuteMixin, metaclass=MetaCute):
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
+
+  @overload(QTextStream)
+  def __rlshift__(self, stream: QTextStream) -> QTextStream:
+    """
+    Writes the node and what is below it into a stream, as 'stream << node':
+    Qt's 'QTextStream &operator<<(QTextStream &stream, const QDomNode
+    &node)', which is 'node.save(stream, 1)' in C++ as well. Written by hand.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomnode.html#operator-lt-lt
+
+    Parameters
+    ----------
+
+    stream : QTextStream
+      The stream, which Qt writes into.
+
+    Returns
+    -------
+
+    QTextStream
+      The same stream, for the next value.
+    """
+    #  QTextStream &operator<<(QTextStream &stream, const QDomNode &node)
+    self.save(stream, 1)
+    return stream
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
     """
     Tells Python that no function of this name takes what it was
     handed, with Python's own word for it. Python then asks the

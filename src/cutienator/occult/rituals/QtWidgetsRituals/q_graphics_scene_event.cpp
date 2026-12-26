@@ -1,6 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qgraphicssceneevent.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtWidgets/qtwidgetsglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 #include <QtWidgets/qgraphicssceneevent.h>
@@ -132,6 +135,22 @@ bool ritual_take_QGraphicsSceneEvent(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QGraphicsSceneEvent() {
   return new QMetaType(QMetaType::fromType<QGraphicsSceneEvent>());
+}
+
+//  An address of a QGraphicsSceneEvent and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQGraphicsSceneEvent {
+  QGraphicsSceneEvent *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQGraphicsSceneEvent &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QGraphicsSceneEvent() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQGraphicsSceneEvent>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

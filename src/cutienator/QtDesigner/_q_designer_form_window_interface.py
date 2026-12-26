@@ -11,7 +11,9 @@ QDesignerFormWindowInterface binding of the Qt C++
 #  'findFormWindow', written by hand on 2026-12-16, and 'clearSelection',
 #  'selectWidget', written by hand on 2026-12-17, and '_needResources',
 #  'activeResourceFilePaths' and 'activateResourceFilePaths', written by hand
-#  on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-23, and 'cursor', '__virtual_functions__', written by hand on
+#  2026-12-26 (the ledger's P360), and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -505,6 +507,12 @@ class QDesignerFormWindowInterface(QWidget):
            (
                ('int', 'number', ''),
            )),
+      ),
+      'cursor': (
+          ('_ZNK28QDesignerFormWindowInterface6cursorEv',
+           ('address', 'address',
+            'QtDesigner:QDesignerFormWindowCursorInterface'),
+           ()),
       ),
       'tool': (
           ('_ZNK28QDesignerFormWindowInterface4toolEi',
@@ -1228,10 +1236,15 @@ class QDesignerFormWindowInterface(QWidget):
     from . import QDesignerFormEditorInterface
     return QDesignerFormEditorInterface._cuteAt(address)
 
+  @AbstractCute
   def cursor(self) -> Optional[QDesignerFormWindowCursorInterface]:
     """
-    Calls Qt's 'QDesignerFormWindowCursorInterface
-    *QDesignerFormWindowInterface::cursor() const'.
+    Qt's 'QDesignerFormWindowCursorInterface
+    *QDesignerFormWindowInterface::cursor() const', an abstract method: a
+    class built on QDesignerFormWindowInterface writes it, and Qt calls what
+    it wrote. No object is made of a class that leaves it unwritten; see
+    'AbstractCute'. Called on an eldritch object, one Qt made of a class of
+    its own that writes the method in C++, it calls Qt.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#cursor
@@ -1242,9 +1255,22 @@ class QDesignerFormWindowInterface(QWidget):
     Optional[QDesignerFormWindowCursorInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDesignerFormWindowInterface, as 'super().cursor()': Qt has no 'cursor'
+      of its own to run.
     """
     #  QDesignerFormWindowCursorInterface
     #      *QDesignerFormWindowInterface::cursor() const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDesignerFormWindowInterface has no 'cursor' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     address = self.uglySide.call(
         'ritual_ZNK28QDesignerFormWindowInterface6cursorEv',
     )

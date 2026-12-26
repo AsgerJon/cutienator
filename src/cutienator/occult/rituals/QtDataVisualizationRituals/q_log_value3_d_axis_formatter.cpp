@@ -2,10 +2,13 @@
 //  QtDataVisualization/qlogvalue3daxisformatter.h, Qt 6.12.0. Changes made
 //  here are lost, save the look at some properties ('cuteChecked'), written
 //  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P359):
+//  ritual_cute_formatter_has_range.
 #include <QtDataVisualization/qlogvalue3daxisformatter.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/qnumeric.h>
 
 //  Only a class built on QLogValue3DAxisFormatter may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -543,6 +546,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN24QLogValue3DAxisFormatter11recalculateEv(
     QLogValue3DAxisFormatter *self) {
   static_cast<OwnQLogValue3DAxisFormatter *>(self)->OwnQLogValue3DAxisFormatter::recalculate();
+}
+
+//  Whether a graph has told the formatter the range of its axis, which
+//  'recalculate' divides by: Qt's plain 'positionAt' gives no number before. By
+//  hand on 2026-12-26 (the ledger's P359).
+struct RangeQLogValue3DAxisFormatter : public QLogValue3DAxisFormatter {
+  bool hasRange() const {
+    return qIsFinite(QValue3DAxisFormatter::positionAt(1.0f));
+  }
+};
+
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_formatter_has_range(const QLogValue3DAxisFormatter *self) {
+  return static_cast<const RangeQLogValue3DAxisFormatter *>(self)->hasRange();
 }
 
 //  float QLogValue3DAxisFormatter::positionAt(float value) const

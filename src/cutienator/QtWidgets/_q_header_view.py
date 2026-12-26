@@ -5,7 +5,8 @@ QHeaderView binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWidgets/qheaderview.h, Qt 6.12.0. Changes made here are lost, save
-#  'initializeSections', written by hand on 2026-12-18 and kept by hand; see
+#  'initializeSections', written by hand on 2026-12-18, and the own form of
+#  'initStyleOption' on 2026-12-26 (the ledger's P344), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -2547,10 +2548,13 @@ class QHeaderView(QAbstractItemView):
       Passed on as the address of its C++ object.
     """
     #  void QHeaderView::initStyleOption(QStyleOptionHeader *option) const
-    self.uglySide.call(
-        'ritual_ZNK11QHeaderView15initStyleOptionEP18QStyleOptionHeader',
-        self._addressOf(option),
-    )
+    ritual = (
+        'ritual_ZNK11QHeaderView15initStyleOptionEP18QStyleOptionHeader')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11QHeaderView15initStyleOptionEP18QStyleOptionHeade'
+          'r')
+    self.uglySide.call(ritual, self._addressOf(option))
 
   @overload(QStyleOptionFrame)
   def initStyleOption(self, option: QStyleOptionFrame) -> None:

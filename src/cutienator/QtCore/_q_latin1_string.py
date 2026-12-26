@@ -16,7 +16,8 @@ QLatin1String binding of the Qt C++
 #  on 2026-12-17, and 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
 #  'toULong', 'toLongLong', 'toULongLong', written by hand on 2026-12-18, and
 #  '__init__', '_ofOwnMemory', written by hand on 2026-12-25, and '__init__',
-#  '_ofOwnMemory', written by hand on 2026-12-25, and kept by hand; see
+#  '_ofOwnMemory', written by hand on 2026-12-25, and '__add__', '__radd__',
+#  written by hand on 2026-12-26 (the ledger's P325), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -2869,6 +2870,24 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
       byte each, and '%s' has the letter '%s', which Latin-1 has not."""
       info = infoSpec % (text, text[error.start])
       raise ValueError(' '.join(info.split())) from error
+
+  def __add__(self, other: object) -> Any:
+    """
+    The text of both, 'one + other', which is a QString in C++, by the
+    operators beside QString. Written by hand on 2026-12-26 (the ledger's
+    P325).
+    """
+    if isinstance(other, QLatin1String):
+      return QLatin1String.toString(self) + QLatin1String.toString(other)
+    if isinstance(other, str):
+      return QLatin1String.toString(self) + other
+    return NotImplemented
+
+  def __radd__(self, other: object) -> Any:
+    """As '__add__', behind a text of Python."""
+    if isinstance(other, str):
+      return other + QLatin1String.toString(self)
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

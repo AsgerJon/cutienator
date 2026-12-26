@@ -1,9 +1,41 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P376): 'cuteRead', and with it
+//  the four functions 'parse' and 'parseContinue' of the Cute++ class and
+//  their rituals ritual_own_ZN16QXmlSimpleReader5parse... and
+//  ritual_own_ZN16QXmlSimpleReader13parseContinueEv.
 #include <QtCore5Compat/qxml.h>
 #include <QtCore/qstring.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
+
+//  Reads a document for a reader that has a QXmlDTDHandler and no
+//  QXmlDeclHandler: where 'unparsedEntityDecl' of the one says that it is to
+//  end, Qt asks the other for the words of the error, without a look
+//  (qxml.cpp), and a program ended, in C++ too. For the time of the reading one
+//  stands there that lets all pass and has the words of the first. By hand on
+//  2026-12-26 (the ledger's P376).
+struct CuteWordsOfDtd : public QXmlDefaultHandler {
+  const QXmlSimpleReader *reader;
+  explicit CuteWordsOfDtd(const QXmlSimpleReader *from) : reader(from) {}
+  QString errorString() const override {
+    const QXmlDTDHandler *dtd = reader->QXmlSimpleReader::DTDHandler();
+    return dtd ? dtd->errorString() : QString();
+  }
+};
+
+template <typename Read>
+static bool cuteRead(QXmlSimpleReader *self, Read read) {
+  if (!self->QXmlSimpleReader::DTDHandler() ||
+      self->QXmlSimpleReader::declHandler())
+    return read();
+  CuteWordsOfDtd words(self);
+  self->QXmlSimpleReader::setDeclHandler(&words);
+  const bool isFine = read();
+  if (self->QXmlSimpleReader::declHandler() == &words)
+    self->QXmlSimpleReader::setDeclHandler(nullptr);
+  return isFine;
+}
 
 //  A QXmlSimpleReader that Python can take functions over in. Every QXmlSimpleReader
 //  Python makes is one. Each function below asks the Python
@@ -333,7 +365,9 @@ public:
       bool cuteGiven = cuteCall(this, &input, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
-    return QXmlSimpleReader::parse(input);
+    return cuteRead(this, [&] {
+      return QXmlSimpleReader::parse(input);
+    });
   }
 
   //  bool QXmlSimpleReader::parse(const QXmlInputSource *input)
@@ -344,7 +378,9 @@ public:
       bool cuteGiven = cuteCall(this, input, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
-    return QXmlSimpleReader::parse(input);
+    return cuteRead(this, [&] {
+      return QXmlSimpleReader::parse(input);
+    });
   }
 
   //  bool QXmlSimpleReader::parse(const QXmlInputSource *input, bool
@@ -356,7 +392,9 @@ public:
       bool cuteGiven = cuteCall(this, input, incremental, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
-    return QXmlSimpleReader::parse(input, incremental);
+    return cuteRead(this, [&] {
+      return QXmlSimpleReader::parse(input, incremental);
+    });
   }
 
   //  bool QXmlSimpleReader::parseContinue()
@@ -367,7 +405,9 @@ public:
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
-    return QXmlSimpleReader::parseContinue();
+    return cuteRead(this, [&] {
+      return QXmlSimpleReader::parseContinue();
+    });
   }
 };
 
@@ -720,7 +760,9 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN16QXmlSimpleReader5parseERK15QXmlInputSource(
     QXmlSimpleReader *self,
     const QXmlInputSource *input) {
-  return self->QXmlSimpleReader::parse(*input);
+  return cuteRead(self, [&] {
+    return self->QXmlSimpleReader::parse(*input);
+  });
 }
 
 //  bool QXmlSimpleReader::parse(const QXmlInputSource *input)
@@ -728,7 +770,9 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN16QXmlSimpleReader5parseEPK15QXmlInputSource(
     QXmlSimpleReader *self,
     const QXmlInputSource *input) {
-  return self->QXmlSimpleReader::parse(input);
+  return cuteRead(self, [&] {
+    return self->QXmlSimpleReader::parse(input);
+  });
 }
 
 //  bool QXmlSimpleReader::parse(const QXmlInputSource *input, bool
@@ -738,12 +782,16 @@ bool ritual_own_ZN16QXmlSimpleReader5parseEPK15QXmlInputSourceb(
     QXmlSimpleReader *self,
     const QXmlInputSource *input,
     bool incremental) {
-  return self->QXmlSimpleReader::parse(input, incremental);
+  return cuteRead(self, [&] {
+    return self->QXmlSimpleReader::parse(input, incremental);
+  });
 }
 
 //  bool QXmlSimpleReader::parseContinue()
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN16QXmlSimpleReader13parseContinueEv(
     QXmlSimpleReader *self) {
-  return self->QXmlSimpleReader::parseContinue();
+  return cuteRead(self, [&] {
+    return self->QXmlSimpleReader::parseContinue();
+  });
 }

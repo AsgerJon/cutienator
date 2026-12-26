@@ -78,6 +78,7 @@
     ],
     "ritual_map_meta_association_QHash_QGesture_ptr_QGraphicsObject_ptr": [
       "address"
-    ]
+    ],
+    "ritual_address_type_QGraphicsObject": ["address"]
   }
 }

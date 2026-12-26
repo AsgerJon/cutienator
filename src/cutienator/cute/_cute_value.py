@@ -27,8 +27,10 @@ BOOL, QSTRING, QSTRINGLIST, QBYTEARRAY = 1, 10, 11, 12
 QVARIANTMAP, QVARIANTLIST, QLONGLONG = 8, 9, 4
 QVARIANTHASH, QOBJECTSTAR = 28, 39
 NULLPTR = 51
-#  QMetaType::User: every enumerating class of Qt has a number from here on.
+#  QMetaType::User: every enumerating class of Qt has a number from here on,
+#  but one, QCborSimpleType, which QMetaType has a number of its own for.
 USER = 0x10000
+SIMPLETYPE = 52
 #  The one key of the QVariantMap a signal hands over for a dict whose keys
 #  are not all text; see 'CuteValue.carryInside'.
 WHOLE = 'cutienator: a dict of the program, as it is'
@@ -282,7 +284,7 @@ class CuteValue:
       return variant.value(QObject)
     if typeId >= USER and typeId == CuteValue.__python_type__:
       return CuteValue._pythonIn(variant)
-    if typeId >= USER:
+    if typeId >= USER or typeId == SIMPLETYPE:
       return CuteValue._memberIn(variant, typeId)
     return variant
 

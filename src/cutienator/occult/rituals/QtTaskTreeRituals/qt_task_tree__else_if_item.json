@@ -27,6 +27,7 @@
     "ritual_cute_else_if_item_body_at": [
       "address", "address", "long long"
     ],
-    "ritual_cute_else_if_item_conditions_drop": ["nothing", "address"]
+    "ritual_cute_else_if_item_conditions_drop": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree10ElseIfItemD1Ev": ["nothing", "address"]
   }
 }

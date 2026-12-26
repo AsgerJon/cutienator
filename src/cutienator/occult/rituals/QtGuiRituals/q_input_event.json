@@ -46,6 +46,7 @@
     "ritual_own_ZNK11QInputEvent5cloneEv": ["address", "address"],
     "ritual_own_ZN11QInputEvent12setTimestampEy": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_address_type_QEvent": ["address"]
   }
 }

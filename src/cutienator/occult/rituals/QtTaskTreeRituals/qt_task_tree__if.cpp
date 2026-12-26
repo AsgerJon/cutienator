@@ -2,6 +2,7 @@
 //  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-06: Qt's 'If::condition' copied by hand,
 //  and ritual_cute_if_condition, for If.condition.
+//  Edited by hand on 2026-12-26 (the ledger's P353): the destructor.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qconditional.h>
 #include <QtTaskTree/qtasktree.h>
@@ -94,4 +95,12 @@ extern "C" Q_DECL_EXPORT
 QtTaskTree::ExecutableItem *ritual_cute_if_condition(
     const QtTaskTree::If *self) {
   return new QtTaskTree::ExecutableItem(self->condition());
+}
+
+//  QtTaskTree::If::~If(), which Qt declares by a macro. By hand on
+//      2026-12-26 (the ledger's P353), so that Python can own one.
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree2IfD1Ev(
+    QtTaskTree::If *self) {
+  delete self;
 }

@@ -8,7 +8,8 @@ QWindow binding of the Qt C++
 #  hand on 2026-12-06, 'setParent', written by hand on 2026-12-14, and
 #  'handle', written by hand on 2026-12-15, and '_createUglySide', written by
 #  hand on 2026-12-22, and 'setParent', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on
+#  '__said_by_address__', written by hand on 2026-12-26 (the ledger's P343),
+#  and kept by hand; see bin/dev_tooling/by_hand.txt. Taken out by hand on
 #  2026-12-12: '__virtual_left_out__', which held the function nativeEvent
 #  alone, which '__virtual_functions__' holds as well and the Cute++ class
 #  takes.
@@ -262,6 +263,12 @@ class QWindow(QObject, QSurface):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWindow'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtGui', 'QWindow')
+
   #  The signals Qt declares in QWindow, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = (

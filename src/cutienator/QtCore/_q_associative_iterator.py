@@ -4,13 +4,17 @@ QAssociativeIterator binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qassociativeiterable.h, Qt 6.12.0. Changes made here are lost,
-#  save '__init__', written by hand on 2026-12-06, and 'value', '__iter__',
-#  '_walkEnd', written by hand on 2026-12-12, and kept by hand; see
+#  QtCore/qassociativeiterable.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-06, and 'value', '__iter__',
+#  '_walkEnd', written by hand on 2026-12-12, and '__eq__', '__ne__', written
+#  by hand on 2026-12-26 (the ledger's P325), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 
@@ -270,6 +274,36 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_cute_associative_iterator_value')
     from . import QVariant
     return QVariant._cuteOwning(address)
+
+  @overload(THIS)
+  def __eq__(self, other: QAssociativeIterator) -> bool:
+    """
+    Says whether both stand at the same place, by the 'operator==' the class
+    has of the class template it is built on: 'iterable.find(key) ==
+    iterable.end()' where there is no such key. Two of different containers
+    are not equal, which C++ takes for granted. Written by hand on 2026-12-26
+    (the ledger's P325).
+    """
+    if not any(one is another for one in self.__stands_on__ or ()
+               for another in other.__stands_on__ or ()):
+      return False
+    return self.uglySide.call(
+        'ritual_cute_associative_iterator_equals', self._valueOf(other))
+
+  @overload.fallback
+  def __eq__(self, *args: object) -> object:
+    """Leaves it to the other side of the operator."""
+    return NotImplemented
+
+  @overload(THIS)
+  def __ne__(self, other: QAssociativeIterator) -> bool:
+    """As '__eq__', the other way round."""
+    return not self == other
+
+  @overload.fallback
+  def __ne__(self, *args: object) -> object:
+    """Leaves it to the other side of the operator."""
+    return NotImplemented
 
   def __iter__(self) -> Iterator[QVariant]:
     """

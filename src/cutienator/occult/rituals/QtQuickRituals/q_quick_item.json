@@ -570,6 +570,7 @@
     "ritual_map_meta_type_QHash_QQuickItem_ptr_int": ["address"],
     "ritual_map_meta_association_QHash_QQuickItem_ptr_int": ["address"],
     "ritual_cute_placed_size_QQuickItem": ["int", "address"],
-    "ritual_cute_place_QQuickItem": ["address", "address", "address"]
+    "ritual_cute_place_QQuickItem": ["address", "address", "address"],
+    "ritual_address_type_QQuickItem": ["address"]
   }
 }

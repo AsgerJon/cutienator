@@ -3,6 +3,7 @@
 //  Edited by hand on 2026-12-06: Qt's 'For::iterator' copied by hand,
 //  ritual_cute_for_iterator, for For.iterator,
 //  and ritual_cute_for_iterator_drop, for the Iterator it gives.
+//  Edited by hand on 2026-12-26 (the ledger's P353): the destructor.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qtasktree.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -133,5 +134,13 @@ QtTaskTree::Iterator *ritual_cute_for_iterator(
 //  destructor, and this copy is Python's own.
 extern "C" Q_DECL_EXPORT
 void ritual_cute_for_iterator_drop(QtTaskTree::Iterator *self) {
+  delete self;
+}
+
+//  QtTaskTree::For::~For(), which Qt declares by a macro. By hand on
+//      2026-12-26 (the ledger's P353), so that Python can own one.
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree3ForD1Ev(
+    QtTaskTree::For *self) {
   delete self;
 }

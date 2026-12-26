@@ -4,7 +4,10 @@
 //  it in 'rhi/qrhi.h' and gives its objects in 'QRhi::statistics'. It has
 //  data members alone, each read and written by rituals of its own. The dev
 //  tooling writes no ritual file for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qrhi.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QRhiStats::QRhiStats(), which the compiler writes
 extern "C" Q_DECL_EXPORT
@@ -100,3 +103,12 @@ void ritual_cute_rhi_stats_set_total_usage_bytes(
     quint64 value) {
   self->totalUsageBytes = value;
 }
+
+//  the QMetaType of QRhiStats,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiStats() {
+  return new QMetaType(QMetaType::fromType<QRhiStats>());
+}
+

@@ -215,7 +215,9 @@ class TestLedgerEldritchScreen(BaseTest):
         with open(os.path.join(folder, '%s.cpp' % stem)) as file:
           written += re.findall(r'(ritual_cute_\w+)\(', file.read())
         with open(os.path.join(folder, '%s.json' % stem)) as file:
-          sigils += json.load(file)['sigils']
+          #  The type of its address is asked for by QDebug.
+          sigils += [one for one in json.load(file)['sigils']
+                     if not one.startswith('ritual_address_type_')]
       self.assertEqual(written, sigils)
       #  Those of a list for Qt's meta-type system are found by the name
       #  of the one making it; see 'CuteContainer.getMetaRitual'.

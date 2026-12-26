@@ -189,7 +189,9 @@ class TestLedgerEldritchCompute(BaseTest):
       with open(os.path.join(package, 'QtGui', '_%s.py' % stem)) as file:
         named = set(re.findall(r"'(ritual_cute_\w+)'", file.read()))
       with open(os.path.join(folder, '%s.json' % stem)) as file:
-        sigils = set(json.load(file)['sigils'])
+        #  Its QMetaType is asked for by QMetaType.
+        sigils = {one for one in json.load(file)['sigils']
+                  if not one.startswith('ritual_meta_type_')}
       self.assertEqual(named, sigils, name)
       self.assertEqual(len(named), count, name)
     for name, stem, added, functions in _ADDED:

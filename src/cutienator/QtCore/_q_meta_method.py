@@ -10,8 +10,9 @@ QMetaMethod binding of the Qt C++
 #  2026-12-17, and 'getParameterTypes', written by hand on 2026-12-18, and
 #  'nameView', written by hand on 2026-12-23, and 'Data._needData',
 #  'Data.name', 'Data.argc', 'Data.parameters', 'Data.tag', 'Data.flags',
-#  'Data.metaTypeOffset', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'Data.metaTypeOffset', written by hand on 2026-12-23, and
+#  'invokeOnGadget', written by hand on 2026-12-26 (the ledger's P365), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1348,7 +1349,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt writes into, without a look, as the gadget, an object of the
+      A value of the class of the method, as a QGeoCoordinate; or memory Qt
+      writes into, without a look, as the gadget, an object of the
       class of the method (the type of 'enclosingMetaObject().metaType()').
       For a type of plain values (numbers, QPoint, QSize, a pointer...): a
       writable object with the buffer protocol, as a bytearray, a writable
@@ -1421,11 +1423,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     #      val4, QGenericArgument val5, QGenericArgument val6,
     #      QGenericArgument val7, QGenericArgument val8, QGenericArgument
     #      val9) const
-    gadget = self._memoryOf(gadget, None, True)
-    owner = self.enclosingMetaObject()
-    if owner is not None:
-      owner.metaType()._cuteHeld(
-          gadget, 'QMetaMethod::invokeOnGadget', 'gadget')
+    gadget = self._findGadget(gadget)
     return self.uglySide.call(
         'ritual_ZNK11QMetaMethod14invokeOnGadgetEPv22QGenericReturnArgument'
         '16QGenericArgumentS2_S2_S2_S2_S2_S2_S2_S2_S2_',
@@ -1467,7 +1465,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt writes into, without a look, as the gadget, an object of the
+      A value of the class of the method, as a QGeoCoordinate; or memory Qt
+      writes into, without a look, as the gadget, an object of the
       class of the method (the type of 'enclosingMetaObject().metaType()').
       For a type of plain values (numbers, QPoint, QSize, a pointer...): a
       writable object with the buffer protocol, as a bytearray, a writable
@@ -1535,11 +1534,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     #      val3, QGenericArgument val4, QGenericArgument val5,
     #      QGenericArgument val6, QGenericArgument val7, QGenericArgument
     #      val8, QGenericArgument val9) const
-    gadget = self._memoryOf(gadget, None, True)
-    owner = self.enclosingMetaObject()
-    if owner is not None:
-      owner.metaType()._cuteHeld(
-          gadget, 'QMetaMethod::invokeOnGadget', 'gadget')
+    gadget = self._findGadget(gadget)
     return self.uglySide.call(
         'ritual_ZNK11QMetaMethod14invokeOnGadgetEPv16QGenericArgumentS1_S1_'
         'S1_S1_S1_S1_S1_S1_S1_',

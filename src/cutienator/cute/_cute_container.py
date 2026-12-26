@@ -14,7 +14,7 @@ from ..occult import Rituals, Ugly
 from . import CuteMixin, MetaCute, Signal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Optional, Tuple
+  from typing import Any, Callable, Dict, List, Optional, Tuple
 
 #  Says, for each thread apart, that a list, a set or a map of Python is
 #  tried as it is; see 'CuteContainer._takeAsItIs'.
@@ -255,6 +255,14 @@ class CuteContainer(CuteMixin, metaclass=MetaCute):
     #  One that only carries an object of Python is none here; see
     #  '_convertItem'.
     return value if CuteValue.isCarrying(made) else made
+
+  def _readsOthers(self, creationCall: Callable) -> bool:
+    """Says no: a container holds what it was given in a list of its own,
+    looked at as it is made, so nothing a program does after changes it. Its
+    C++ container is made at the first use, and a specialization this machine
+    has not fails there. Written by hand on 2026-12-26 (the ledger's
+    P355)."""
+    return False
 
   @staticmethod
   def _convertItem(crossing: Optional[str], wanted: Any, value: Any) -> Any:

@@ -8,7 +8,8 @@ QDockWidget binding of the Qt C++
 #  '_hasMainWindow', 'dockLocation', 'setDockLocation', written by hand on
 #  2026-12-23, and '__checked_reads__', '__checked_writes__', written by hand
 #  on 2026-12-23, and 'setTitleBarWidget', written by hand on 2026-12-24, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__said_by_address__', written by hand on 2026-12-26 (the ledger's P343),
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -168,6 +169,12 @@ class QDockWidget(QWidget):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDockWidget'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtWidgets', 'QDockWidget')
+
   #  What is looked at first where one of these properties is read or written
   #  by its name; see 'CheckedProperties'.
   __checked_reads__ = ('dockLocation',)

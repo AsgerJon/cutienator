@@ -4,23 +4,16 @@ QtProtobuf::ProtoTypeRegistrar binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtProtobuf/qprotobufregistration.h, Qt 6.12.0. Changes made here are lost.
+#  QtProtobuf/qprotobufregistration.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', written by hand on 2026-12-26 (the ledger's P375), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
-
-from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
@@ -145,8 +138,7 @@ class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
     self._getUglySide()
 
   @overload(int)
-  @overload(NoneType)
-  def __init__(self, initializer: Optional[int]) -> None:
+  def __init__(self, initializer: int) -> None:
     """
     Notes what was given, for Qt's
     'QtProtobuf::ProtoTypeRegistrar::ProtoTypeRegistrar(QtProtobuf::
@@ -158,10 +150,22 @@ class ProtoTypeRegistrar(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    initializer : Optional[int]
+    initializer : int
       The address of a 'void (*)()', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      number: an int, passed on as it is.
+
+    Raises
+    ------
+
+    ValueError
+      It is 0: Qt calls what lies there without a look, as the next message
+      is looked for by its name. None is refused for that as well (by hand on
+      2026-12-26, the ledger's P375).
     """
+    if not initializer:
+      infoSpec = """The address of a function is not 0: Qt calls it without
+      a look."""
+      raise ValueError(' '.join(infoSpec.split()))
     #  QtProtobuf::ProtoTypeRegistrar::ProtoTypeRegistrar(QtProtobuf::
     #      RegisterFunction initializer)
     self._noteCreation(ProtoTypeRegistrar, lambda: Rituals.callFrom(

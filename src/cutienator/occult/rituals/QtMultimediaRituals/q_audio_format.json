@@ -65,6 +65,7 @@
     ],
     "ritual_list_drop_QAudioFormat__SampleFormat": ["nothing", "address"],
     "ritual_list_meta_type_QAudioFormat__SampleFormat": ["address"],
-    "ritual_list_meta_sequence_QAudioFormat__SampleFormat": ["address"]
+    "ritual_list_meta_sequence_QAudioFormat__SampleFormat": ["address"],
+    "ritual_meta_type_QAudioFormat_SampleFormat": ["address"]
   }
 }

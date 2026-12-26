@@ -12,7 +12,8 @@ QDataStream binding of the Qt C++
 #  and 'readRawData', written by hand on 2026-12-18, and '__rshift__',
 #  written by hand on 2026-12-22, and 'readRawData', written by hand on
 #  2026-12-22, and '__lshift__', '__rshift__', '_halfToStream', written by
-#  hand on 2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  hand on 2026-12-23, and '_findStreamed', written by hand on 2026-12-26
+#  (the ledger's P347), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -882,6 +883,10 @@ class QDataStream(QIODeviceBase):
     from ..cute import CuteNum
     from . import QMetaType
     if not issubclass(cls, (CuteMixin, CuteNum)):
+      return None
+    if getattr(cls, '__watched_by_qt__', False):
+      #  A QObject is written and read by its class alone, as
+      #  QWebEngineHistory, which looks at the bytes first (2026-12-26).
       return None
     known = cls.__dict__.get('__streamed_type__', None)
     if known is not None:

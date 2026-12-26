@@ -7,6 +7,7 @@
     "ritual_ZN13QIODeviceBaseD1Ev": ["nothing", "address"],
     "ritual_ZN13QIODeviceBaseC1Ev": ["address"],
     "ritual_ZN13QIODeviceBaseC1ERKS_": ["address", "address"],
-    "ritual_meta_type_QIODeviceBase": ["address"]
+    "ritual_meta_type_QIODeviceBase": ["address"],
+    "ritual_meta_type_QIODeviceBase_OpenModeFlag": ["address"]
   }
 }

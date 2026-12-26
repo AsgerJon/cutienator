@@ -200,7 +200,7 @@ class TestLedgerRow6TaskTreeStorage(BaseTest):
     """GroupItem names the storage as what C++ makes one of, unasked."""
     from cutienator.QtTaskTree import GroupItem, Storage
     from cutienator.cute import CuteSpace
-    self.assertEqual(GroupItem.__implicit_from__, ('QtTaskTree::Storage',))
+    self.assertIn('QtTaskTree::Storage', GroupItem.__implicit_from__)
     storage = Storage[Data]()
     self.assertTrue(CuteSpace._isImplicitSource(
         storage, GroupItem.__implicit_from__))

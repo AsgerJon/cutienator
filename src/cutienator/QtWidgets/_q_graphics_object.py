@@ -4,7 +4,9 @@ QGraphicsObject binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost.
+#  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost, save
+#  '__said_by_address__', written by hand on 2026-12-26 (the ledger's P343),
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -138,6 +140,12 @@ class QGraphicsObject(QObject, QGraphicsItem):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsObject'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtWidgets', 'QGraphicsObject')
+
   #  The signals Qt declares in QGraphicsObject, by name; 'MetaCute' makes
   #  each a 'Signal'.
   __qt_signals__ = (

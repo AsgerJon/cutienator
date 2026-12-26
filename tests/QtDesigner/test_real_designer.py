@@ -23,6 +23,7 @@ from cutienator.QtDesigner import QDesignerFormEditorInterface
 from cutienator.QtDesigner import QDesignerFormWindowCursorInterface
 from cutienator.QtDesigner import QDesignerFormWindowInterface
 from cutienator.QtDesigner import QDesignerFormWindowManagerInterface
+from cutienator.QtDesigner import QDesignerFormWindowToolInterface
 from cutienator.QtDesigner import QDesignerIntegration
 from cutienator.QtDesigner import QDesignerIntegrationInterface
 from cutienator.QtDesigner import QDesignerLanguageExtension
@@ -245,6 +246,59 @@ class TestRealDesigner(InFolder):
         QEvent.Type.User)))
     tool.deactivated()
     tool.activated()
+
+  def test_tool_that_forgets_its_answer(self) -> None:
+    """A tool of a program whose 'handleEvent' gives nothing back: Qt asks
+    for its 'editor' in the same call and reads through it. The program is
+    told of the first, and Qt has the widget (the ledger's P362)."""
+    asked = []
+
+    class Tool(QDesignerFormWindowToolInterface):
+      """A page of its own beside the form."""
+
+      def __init__(self) -> None:
+        """Its widget and its action."""
+        super().__init__()
+        self.page, self.act = QWidget(), QAction('hay')
+
+      def core(self) -> Any:
+        """Not asked for here."""
+
+      def formWindow(self) -> Any:
+        """Not asked for here."""
+
+      def editor(self) -> QWidget:
+        """The page."""
+        asked.append('editor')
+        return self.page
+
+      def action(self) -> QAction:
+        """What chooses it."""
+        return self.act
+
+      def activated(self) -> None:
+        """It is chosen."""
+
+      def deactivated(self) -> None:
+        """It is left."""
+
+      def handleEvent(self, *handed: Any) -> Any:
+        """Forgets to say whether it took the event."""
+        asked.append('handleEvent')
+
+    form = self.manager.createFormWindow()
+    form.setContents(FORM)
+    self.manager.setActiveFormWindow(form)
+    tool = Tool()
+    form.registerTool(tool)
+    del asked[:]
+    with self.assertRaises(TypeError):
+      form.setCurrentTool(1)
+    self.assertEqual(form.currentTool(), 1)
+    self.assertIn('editor', asked[asked.index('handleEvent'):])
+    tool.handleEvent = lambda *handed: False
+    form.setCurrentTool(0)
+    self.assertEqual(form.currentTool(), 0)
 
   def test_contents_of_a_device(self) -> None:
     """A form is read out of a device, and one that is none says so."""

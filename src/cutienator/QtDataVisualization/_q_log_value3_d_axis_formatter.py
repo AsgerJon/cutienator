@@ -7,7 +7,8 @@ QLogValue3DAxisFormatter binding of the Qt C++
 #  QtDataVisualization/qlogvalue3daxisformatter.h, Qt 6.12.0. Changes made
 #  here are lost, save 'recalculate', written by hand on 2026-12-23, and
 #  'populateCopy', written by hand on 2026-12-23, and 'setBase',
-#  '__checked_writes__', written by hand on 2026-12-24, and kept by hand; see
+#  '__checked_writes__', written by hand on 2026-12-24, and 'recalculate',
+#  written by hand on 2026-12-26 (the ledger's P359), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -486,6 +487,13 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlogvalue3daxisformatter.html#recalculate
+
+    Raises
+    ------
+
+    RuntimeError
+      The formatter is of no axis, or nobody has asked for the labels of
+      the axis yet, as a graph does.
     """
     #  void QLogValue3DAxisFormatter::recalculate()
     if QLogValue3DAxisFormatter.axis(self) is None:
@@ -496,6 +504,13 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
       raise RuntimeError(' '.join(info.split()))
     ritual = 'ritual_ZN24QLogValue3DAxisFormatter11recalculateEv'
     if self.uglySide.isOurs():
+      if not self.uglySide.call('ritual_cute_formatter_has_range'):
+        #  By hand on 2026-12-26 (the ledger's P359): C++ ends here.
+        infoSpec = """A %s learns the range of its axis as the labels of
+        that are first asked for, by a graph or by 'axis().labels()', and
+        works out no lines before."""
+        info = infoSpec % type(self).__name__
+        raise RuntimeError(' '.join(info.split()))
       ritual = 'ritual_own_ZN24QLogValue3DAxisFormatter11recalculateEv'
     self.uglySide.call(ritual)
 

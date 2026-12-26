@@ -7,6 +7,7 @@ QtTaskTree::For binding of the Qt C++
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
 #  'iterator', written by hand on 2026-12-06 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
+#  Edited by hand on 2026-12-26 (the ledger's P353): '__delete_ritual__'.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -77,6 +78,11 @@ class For(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::For'
+
+  #  Qt's '~For()'. Naming it makes this a value class: Python owns every C++
+  #  QtTaskTree::For behind a cute one, and removes it by this ritual. By
+  #  hand on 2026-12-26 (the ledger's P353).
+  __delete_ritual__ = 'ritual_ZN10QtTaskTree3ForD1Ev'
 
   #  Fallback Variables
 

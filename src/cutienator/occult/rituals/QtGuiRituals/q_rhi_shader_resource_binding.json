@@ -61,6 +61,7 @@
     ],
     "ritual_cute_rhi_binding_serialize_layout_description": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiShaderResourceBinding": ["address"]
   }
 }

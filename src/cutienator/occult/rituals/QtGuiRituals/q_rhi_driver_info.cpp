@@ -3,8 +3,11 @@
 //  declares it in 'rhi/qrhi.h' and gives its objects in 'QRhi::driverInfo'.
 //  It has data members alone, each read and written by rituals of its own.
 //  The dev tooling writes no ritual file for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qrhi.h>
 #include <QtCore/qbytearray.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QRhiDriverInfo::QRhiDriverInfo(), which the compiler writes
 extern "C" Q_DECL_EXPORT
@@ -83,3 +86,12 @@ void ritual_cute_rhi_driver_info_set_device_type(
     int value) {
   self->deviceType = static_cast<QRhiDriverInfo::DeviceType>(value);
 }
+
+//  the QMetaType of QRhiDriverInfo,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiDriverInfo() {
+  return new QMetaType(QMetaType::fromType<QRhiDriverInfo>());
+}
+

@@ -1,5 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P353): the destructor.
 #include <QtTaskTree/qconditional.h>
 #include <QtTaskTree/qtasktree.h>
 
@@ -39,4 +40,12 @@ void ritual_ZN10QtTaskTree8ElseItem4swapERS0_(
     QtTaskTree::ElseItem *self,
     QtTaskTree::ElseItem *other) {
   self->swap(*other);
+}
+
+//  QtTaskTree::ElseItem::~ElseItem(), which Qt declares by a macro. By hand on
+//      2026-12-26 (the ledger's P353), so that Python can own one.
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree8ElseItemD1Ev(
+    QtTaskTree::ElseItem *self) {
+  delete self;
 }

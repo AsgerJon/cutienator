@@ -3,6 +3,7 @@
 //  'CuteQWidget', 'CutePlacedQWidget', 'ritual_cute_placed_size_QWidget',
 //  'ritual_cute_place_QWidget', written by hand on 2026-12-24, and kept by
 //  hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <new>
 #include <QtCore/qset.h>
 #include <QtGui/qtguiglobal.h>
@@ -32,6 +33,8 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 #include <QtWidgets/QWidget>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QWidget may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -4159,4 +4162,20 @@ QMetaType *ritual_map_meta_type_QHash_QWidget_ptr_QPersistentModelIndex() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_QWidget_ptr_QPersistentModelIndex() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QWidget *, QPersistentModelIndex>>());
+}
+
+//  An address of a QWidget and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQWidget {
+  QWidget *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQWidget &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QWidget() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQWidget>());
 }

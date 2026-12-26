@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import os
 import re
+import signal
 import subprocess
 import tempfile
 import time
@@ -536,7 +537,9 @@ class TwinExpert:
   def _run(
       self, program: str, methods: List[Record], place: int) -> Answers:
     """Runs the twin, once more from the next method on for each step that
-    ends it, and gives what it said."""
+    ends it, and gives what it said. A step that does not come back is asked
+    a second time before it is left out: on a machine with much to do one is
+    slow now and then (2026-12-26)."""
     #  An empty one each time: a dialog keeps in it what the last one had.
     folder = tempfile.mkdtemp(
         prefix='home_%d_' % place, dir=self._getFolder('__work_folder__'))
@@ -550,19 +553,13 @@ class TwinExpert:
     else:
       env.update(own)
     out, start = dict(), 0  # type: Answers, int
+    again = set()  # type: Set[int]
     refused = self.__refused_steps__
     while start < len(methods):
       words = [*screen, program, str(start), *(
           str(number) for number in refused if number > 0)]
-      try:
-        done = subprocess.run(
-            words, capture_output=True, cwd=folder, env=env,
-            timeout=self.__screen_limit__ if screen else (
-                self.__time_limit__))
-        said, code = done.stdout, done.returncode
-        why = 'it ends the program (%d)' % code
-      except subprocess.TimeoutExpired as expired:
-        said, code, why = expired.stdout or b'', 1, 'it does not come back'
+      limit = self.__screen_limit__ if screen else self.__time_limit__
+      said, code, why = self._ask(words, folder, env, limit)
       found = self._readAnswers(said.decode('utf-8', 'replace'))
       out.update(found)
       if not code:
@@ -571,6 +568,9 @@ class TwinExpert:
       start, number = self._findNext(methods, start, last, refused)
       if number is None:
         break
+      if 'come back' in why and number not in again:
+        again.add(number)
+        continue
       #  A function that waits does so each time: it is not asked again.
       blamed = [step for method in methods for step in method['steps']
                 if step['number'] == number]
@@ -580,6 +580,26 @@ class TwinExpert:
           refused[step['number']] = why
       out.pop(number, None)
     return out
+
+  @staticmethod
+  def _ask(words: List[str], folder: str, env: Dict[str, str],
+           limit: int) -> Tuple[bytes, int, str]:
+    """Runs a twin for so many seconds, and gives what it said, its code, and
+    what is to be said of it if that is not 0. One that does not come back is
+    ended with all it began: the command that makes a screen left the screen
+    and the twin behind, 62 of them after one run (2026-12-26)."""
+    twin = subprocess.Popen(
+        words, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        cwd=folder, env=env, start_new_session=True)
+    with twin:
+      try:
+        said, _ = twin.communicate(timeout=limit)
+      except subprocess.TimeoutExpired:
+        os.killpg(twin.pid, signal.SIGKILL)
+        said, _ = twin.communicate()
+        return said, 1, 'it does not come back'
+    code = twin.returncode
+    return said, code, 'it ends the program (%d)' % code
 
   @staticmethod
   def _findNext(

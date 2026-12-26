@@ -1,11 +1,14 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qeventpoint.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/qeventpoint.h>
 #include <QtCore/qpoint.h>
 #include <QtGui/qvectornd.h>
 #include <QtGui/qpointingdevice.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qlist.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QEventPoint::QEventPoint(int id, const QPointingDevice *device)
 extern "C" Q_DECL_EXPORT
@@ -478,3 +481,12 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QEventPoint() {
   return &QEventPoint::staticMetaObject;
 }
+
+//  the QMetaType of QEventPoint,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QEventPoint() {
+  return new QMetaType(QMetaType::fromType<QEventPoint>());
+}
+

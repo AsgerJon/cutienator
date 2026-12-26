@@ -90,6 +90,13 @@ class TestQModbusPdu(CharonTest):
     self.assertAnswer(other.dataSize(), 8)
     self.assertAnswer(other.data(), QByteArray(b'abcdefgh'))
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QModbusPdu &a1)
+    self.assertAnswer(self.written(one), QByteArray(b'\x01Hello World'))
+    self.assertAnswer(self.written(other), QByteArray(b'\x00'))
+
   def test_made(self) -> None:
     """What a new QModbusPdu answers."""
     one, other = self.one, self.other

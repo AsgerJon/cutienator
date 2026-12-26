@@ -13,6 +13,7 @@
     "ritual_cute_shader_version_flags": ["int", "address"],
     "ritual_cute_shader_version_set_flags": ["nothing", "address", "int"],
     "ritual_cute_shader_version_equal": ["bool", "address", "address"],
-    "ritual_cute_shader_version_less": ["bool", "address", "address"]
+    "ritual_cute_shader_version_less": ["bool", "address", "address"],
+    "ritual_meta_type_QShaderVersion": ["address"]
   }
 }

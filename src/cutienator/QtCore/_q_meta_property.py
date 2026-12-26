@@ -8,7 +8,9 @@ QMetaProperty binding of the Qt C++
 #  'readOnGadget', 'writeOnGadget', 'resetOnGadget', written by hand on
 #  2026-12-19, and '_checkTarget', 'read', 'write', 'reset', 'bindable',
 #  written by hand on 2026-12-23, and 'bindable', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and 'readOnGadget', 'writeOnGadget', 'resetOnGadget',
+#  '_findGadget', written by hand on 2026-12-26 (the ledger's P365), and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -22,7 +24,7 @@ from ..occult import Rituals
 from . import QHash, QVariant
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from . import QMetaEnum, QMetaMethod, QMetaObject, QMetaType, QObject
   from . import QUntypedBindable
@@ -579,7 +581,8 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt reads as the gadget, an object of the class of the property
+      A value of the class of the property, as a QGeoCoordinate; or memory
+      Qt reads as the gadget, an object of the class of the property
       (the type of 'enclosingMetaObject().metaType()'), without a look. For a
       type of plain values (numbers, QPoint, QSize, a pointer...): any object
       with the buffer protocol, as bytes, a bytearray, a memoryview or an
@@ -609,11 +612,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
       reads or writes it without a look.
     """
     #  QVariant QMetaProperty::readOnGadget(const void *gadget) const
-    gadget = self._memoryOf(gadget, None, False)
-    owner = self.enclosingMetaObject()
-    if owner is not None:
-      owner.metaType()._cuteHeld(
-          gadget, 'QMetaProperty::readOnGadget', 'gadget')
+    gadget = self._findGadget(gadget, 'QMetaProperty::readOnGadget', False)
     address = self.uglySide.call(
         'ritual_ZNK13QMetaProperty12readOnGadgetEPKv', gadget[0],
     )
@@ -631,7 +630,8 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt reads as the gadget, an object of the class of the property
+      A value of the class of the property, as a QGeoCoordinate; or memory
+      Qt reads as the gadget, an object of the class of the property
       (the type of 'enclosingMetaObject().metaType()'), without a look. For a
       type of plain values (numbers, QPoint, QSize, a pointer...): any object
       with the buffer protocol, as bytes, a bytearray, a memoryview or an
@@ -660,11 +660,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  bool QMetaProperty::writeOnGadget(void *gadget, const QVariant &value)
     #      const
-    gadget = self._memoryOf(gadget, None, True)
-    owner = self.enclosingMetaObject()
-    if owner is not None:
-      owner.metaType()._cuteHeld(
-          gadget, 'QMetaProperty::writeOnGadget', 'gadget')
+    gadget = self._findGadget(gadget, 'QMetaProperty::writeOnGadget')
     return self.uglySide.call(
         'ritual_ZNK13QMetaProperty13writeOnGadgetEPvRK8QVariant',
         gadget[0], self._valueOf(value),
@@ -681,7 +677,8 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
     ----------
 
     gadget : object
-      Memory Qt reads as the gadget, an object of the class of the property
+      A value of the class of the property, as a QGeoCoordinate; or memory
+      Qt reads as the gadget, an object of the class of the property
       (the type of 'enclosingMetaObject().metaType()'), without a look. For a
       type of plain values (numbers, QPoint, QSize, a pointer...): any object
       with the buffer protocol, as bytes, a bytearray, a memoryview or an
@@ -705,11 +702,7 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
       reads or writes it without a look.
     """
     #  bool QMetaProperty::resetOnGadget(void *gadget) const
-    gadget = self._memoryOf(gadget, None, True)
-    owner = self.enclosingMetaObject()
-    if owner is not None:
-      owner.metaType()._cuteHeld(
-          gadget, 'QMetaProperty::resetOnGadget', 'gadget')
+    gadget = self._findGadget(gadget, 'QMetaProperty::resetOnGadget')
     return self.uglySide.call(
         'ritual_ZNK13QMetaProperty13resetOnGadgetEPv', gadget[0],
     )
@@ -827,6 +820,58 @@ class QMetaProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _findGadget(
+      self, gadget: Any, name: str, isWritten: bool = True) -> tuple:
+    """
+    Gives the address of the value a property is read, written or reset on,
+    and what holds it. Written by hand on 2026-12-26 (the ledger's P365);
+    before it only memory and addresses were taken.
+
+    Parameters
+    ----------
+
+    gadget : Any
+      A value of the class of the property, memory, or an address.
+
+    name : str
+      The function of Qt, for the message.
+
+    isWritten : bool
+      Whether Qt writes there: 'bytes' of Python can only be read.
+
+    Raises
+    ------
+
+    TypeError
+      It is an object of a class the property does not belong to, or memory
+      of Python where the class holds addresses (only an address Qt gave is
+      taken there).
+
+    ValueError
+      The memory holds fewer bytes than the class.
+    """
+    from . import QMetaObject, QObject
+    owner = self.enclosingMetaObject()
+    if not isinstance(gadget, CuteMixin):
+      held = self._memoryOf(gadget, None, isWritten)
+      if owner is not None:
+        owner.metaType()._cuteHeld(held, name, 'gadget')
+      return held
+    if owner is None:
+      #  A QMetaProperty of nothing: Qt looks at nothing.
+      return gadget.uglySide.getAddress(), gadget
+    try:
+      own = QMetaObject.staticMetaObject(type(gadget))
+    except (TypeError, NotImplementedError):
+      own = None
+    if own is None or not own.inherits(owner):
+      infoSpec = """'%s' is a property of '%s', and a %s has none such."""
+      raise TypeError(infoSpec % (
+          self.name(), owner.className(), type(gadget).__name__))
+    if isinstance(gadget, QObject):
+      return self._lentAddressOf(gadget, 'QObject'), gadget
+    return gadget._addressAs(owner.className()), gadget
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

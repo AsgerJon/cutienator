@@ -791,6 +791,7 @@
     ],
     "ritual_map_meta_association_QHash_QWidget_ptr_QPersistentModelIndex": [
       "address"
-    ]
+    ],
+    "ritual_address_type_QWidget": ["address"]
   }
 }

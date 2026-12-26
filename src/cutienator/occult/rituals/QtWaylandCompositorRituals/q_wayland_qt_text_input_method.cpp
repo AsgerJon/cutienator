@@ -27,6 +27,8 @@
 //  Qt's library exports nothing of it, so the copied code stands on Qt's
 //  private headers, by his allowance of Qt's private parts where something
 //  important needs them. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-26 (the ledger's P347): the method list.
+#include <QtCore/qmetaobject.h>
 #include <QtWaylandCompositor/qwaylandqttextinputmethod.h>
 
 //  const QMetaObject *QWaylandQtTextInputMethod::metaObject() const
@@ -742,6 +744,15 @@ QString *ritual_cute_qt_text_input_method_tr(
     const char *c,
     int n) {
   return new QString(QWaylandQtTextInputMethod::tr(s, c, n));
+}
+
+//  the method list moc wrote for QWaylandQtTextInputMethod, for
+//      'QMetaMethod.fromSignal' and 'QMetaObject.staticMetaObject'. By hand on
+//      2026-12-26 (the ledger's P347): RitualGenerator writes it only where
+//      Python can make an object of the class.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWaylandQtTextInputMethod() {
+  return &QWaylandQtTextInputMethod::staticMetaObject;
 }
 
 #endif  // __has_include(<wayland-server-core.h>)

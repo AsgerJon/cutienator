@@ -5,7 +5,8 @@ QWebEngineQuotaRequest binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWebEngineCore/qwebenginequotarequest.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__eq__', '__ne__', written by hand on 2026-12-26 (the ledger's
+#  P377), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -33,9 +34,8 @@ class QWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineQuotaRequest that has a ritual and that
-  Python can call so far, 6 names in all: 'accept', 'reject', 'origin',
-  'requestedSize', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Python can call so far, 4 names in all: 'accept', 'reject', 'origin',
+  'requestedSize'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,67 +149,10 @@ class QWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
     """As '__copy__': C++ copies a QWebEngineQuotaRequest whole."""
     return QWebEngineQuotaRequest(self)
 
-  @overload(THIS)
-  def __eq__(self, a0: QWebEngineQuotaRequest) -> bool:
-    """
-    Calls Qt's 'bool QWebEngineQuotaRequest::operator==(const
-    QWebEngineQuotaRequest &a0) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginequotarequest.html#operator==
-
-    Parameters
-    ----------
-
-    a0 : QWebEngineQuotaRequest
-      Passed on as a value: Qt reads the C++ QWebEngineQuotaRequest, which
-      stays Python's own.
-    """
-    #  bool QWebEngineQuotaRequest::operator==(const QWebEngineQuotaRequest
-    #      &a0) const
-    return self.uglySide.call(
-        'ritual_ZNK22QWebEngineQuotaRequesteqERKS_', self._valueOf(a0),
-    )
-
-  @overload.fallback
-  def __eq__(self, *args: object) -> object:
-    """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
-    """
-    return NotImplemented
-
-  @overload(THIS)
-  def __ne__(self, a0: QWebEngineQuotaRequest) -> bool:
-    """
-    Calls Qt's 'bool QWebEngineQuotaRequest::operator!=(const
-    QWebEngineQuotaRequest &a0) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwebenginequotarequest.html#operator!=
-
-    Parameters
-    ----------
-
-    a0 : QWebEngineQuotaRequest
-      Passed on as a value: Qt reads the C++ QWebEngineQuotaRequest, which
-      stays Python's own.
-    """
-    #  bool QWebEngineQuotaRequest::operator!=(const QWebEngineQuotaRequest
-    #      &a0) const
-    return self.uglySide.call(
-        'ritual_ZNK22QWebEngineQuotaRequestneERKS_', self._valueOf(a0),
-    )
-
-  @overload.fallback
-  def __ne__(self, *args: object) -> object:
-    """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
-    """
-    return NotImplemented
+  #  No '==' and no '!=': Qt declares both and says that they are never to
+  #  be reached (Q_UNREACHABLE), so that '==' and '!=' were both True.
+  #  Python's own stand: an object is equal to itself alone. By hand on
+  #  2026-12-26 (the ledger's P377).
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

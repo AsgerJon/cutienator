@@ -6,7 +6,8 @@ QAbstractEventDispatcher binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstracteventdispatcher.h, Qt 6.12.0. Changes made here are lost,
 #  save 'instance', written by hand on 2026-12-16, and '_neededBy', written
-#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-24, and '_setInterval' of TimerInfoV2 on 2026-12-26
+#  (the ledger's P351), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -524,6 +525,23 @@ class QAbstractEventDispatcher(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @interval.SET
+    def _setInterval(self, value: int) -> None:
+      """
+      Writes Qt's data member 'QAbstractEventDispatcher::Duration
+      QAbstractEventDispatcher::TimerInfoV2::interval', in nanoseconds.
+      Anything but a number is refused with 'TypeException'. Written by hand
+      on 2026-12-26 (the ledger's P351).
+      """
+      if not isinstance(value, int) or isinstance(value, bool):
+        raise TypeException('interval', value, int)
+      #  writes the data member Duration
+      #      QAbstractEventDispatcher::TimerInfoV2::interval
+      self.uglySide.call(
+          'ritual_set_24QAbstractEventDispatcher11TimerInfoV28interval',
+          value,
+      )
 
     @timerId.SET
     def _setTimerId(self, value: Qt.TimerId) -> None:

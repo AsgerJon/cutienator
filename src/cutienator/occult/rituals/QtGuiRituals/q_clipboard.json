@@ -42,6 +42,7 @@
     "ritual_ZN10QClipboard7changedENS_4ModeE": ["nothing", "address", "int"],
     "ritual_ZN10QClipboard16selectionChangedEv": ["nothing", "address"],
     "ritual_ZN10QClipboard17findBufferChangedEv": ["nothing", "address"],
-    "ritual_ZN10QClipboard11dataChangedEv": ["nothing", "address"]
+    "ritual_ZN10QClipboard11dataChangedEv": ["nothing", "address"],
+    "ritual_method_list_QClipboard": ["address"]
   }
 }

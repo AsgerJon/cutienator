@@ -340,6 +340,25 @@ class DBusExporter(QDBusVirtualObject):
       DBusTranslators.unpublish(path)
     return True
 
+  @classmethod
+  def targetAt(cls, bus: QDBusConnection, path: str) -> Optional[Any]:
+    """Gives the object of a program that lies at a path of a bus, the
+    exporter lying there for it; None where no exporter serves the path.
+    'QDBusConnection.objectRegisteredAt' asks this first. Of an adaptor it
+    is the object the adaptor is for, as that was put there. Written by hand
+    on 2026-12-26 (the ledger's P348)."""
+    from . import QDBusAbstractAdaptor
+    name = bus.name()
+    for (held, _), exporter in [*cls.__path_exporters__.items()]:
+      if held != name:
+        continue
+      for offer in (exporter._offersAt(path) or {}).values():
+        target = offer['target']
+        if isinstance(target, QDBusAbstractAdaptor):
+          return target.parent()
+        return target
+    return None
+
   def hasSubPaths(self) -> bool:
     """Says whether the exporter serves the paths below its own, for the
     children of its objects."""

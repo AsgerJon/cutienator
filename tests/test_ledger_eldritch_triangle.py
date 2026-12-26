@@ -184,7 +184,9 @@ class TestLedgerEldritchTriangle(BaseTest):
             package, 'occult', 'rituals', 'QtGuiRituals',
             '%s.json' % ritualStem)
         with open(path) as file:
-          sigils |= set(json.load(file)['sigils'])
+          #  Its QMetaType is asked for by QMetaType.
+          sigils |= {one for one in json.load(file)['sigils']
+                     if not one.startswith('ritual_meta_type_')}
       self.assertTrue(named, name)
       #  Those of a list for Qt's meta-type system are found by the name
       #  of the one making it; see 'CuteContainer.getMetaRitual'.

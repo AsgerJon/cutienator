@@ -5,7 +5,8 @@ QNoDebug binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qdebug.h,
 #  Qt 6.12.0. Changes made here are lost, save 'maybeQuote', written by hand
-#  on 2026-12-12, and 'maybeQuote', written by hand on 2026-12-22, and kept
+#  on 2026-12-12, and 'maybeQuote', written by hand on 2026-12-22, and
+#  '__lshift__', written by hand on 2026-12-26 (the ledger's P364), and kept
 #  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -163,9 +164,9 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     ----------
 
     a0 : Optional[int]
-      The address of a 'QTextStream &(*)(QTextStream &)', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      The address of a 'QTextStream &(*)(QTextStream &)', or a number, as C++
+      takes one by its template: neither is looked at, so Qt is handed no
+      address (by hand on 2026-12-26, the ledger's P364).
 
     Returns
     -------
@@ -176,18 +177,24 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
     """
     #  QNoDebug &QNoDebug::operator<<(QTextStreamFunction a0)
     address = self.uglySide.call(
-        'ritual_ZN8QNoDebuglsEPFR11QTextStreamS1_E', self._anAddress(a0),
+        'ritual_ZN8QNoDebuglsEPFR11QTextStreamS1_E', None,
     )
     return QNoDebug._cuteAt(address)
 
   @overload.fallback
   def __lshift__(self, *args: object) -> object:
     """
-    Tells Python that no function of this name takes what it was
-    handed, with Python's own word for it. Python then asks the
-    other side of the operator.
+    Takes anything and says nothing, by Qt's template 'QNoDebug
+    &QNoDebug::operator<<(const T &)': what is written into a QDebug may be
+    written into this one. Written by hand on 2026-12-26 (the ledger's P364).
+
+    Returns
+    -------
+
+    object
+      This one.
     """
-    return NotImplemented
+    return self
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

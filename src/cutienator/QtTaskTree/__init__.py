@@ -51,6 +51,20 @@ __all__ = (
     'QTcpSocketWrapper',
     'QThreadFunctionBase',
     'QNetworkReplyWrapper',
+    'continueOnError',
+    'continueOnSuccess',
+    'errorItem',
+    'finishAllAndError',
+    'finishAllAndSuccess',
+    'nullItem',
+    'parallel',
+    'parallelIdealThreadCountLimit',
+    'sequential',
+    'stopOnError',
+    'stopOnSuccess',
+    'stopOnSuccessOrError',
+    'successItem',
+    'workflowPolicy',
     'CallDoneFlag',
     'CallDone',
     'DoneResult',
@@ -99,6 +113,20 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_tcp_socket_wrapper import QTcpSocketWrapper
   from ._q_thread_function_base import QThreadFunctionBase
   from ._q_network_reply_wrapper import QNetworkReplyWrapper
+  from ._constants import continueOnError
+  from ._constants import continueOnSuccess
+  from ._constants import errorItem
+  from ._constants import finishAllAndError
+  from ._constants import finishAllAndSuccess
+  from ._constants import nullItem
+  from ._constants import parallel
+  from ._constants import parallelIdealThreadCountLimit
+  from ._constants import sequential
+  from ._constants import stopOnError
+  from ._constants import stopOnSuccess
+  from ._constants import stopOnSuccessOrError
+  from ._constants import successItem
+  from ._constants import workflowPolicy
   from ._call_done_flag import CallDoneFlag
   from ._call_done_flag import CallDone
   from ._done_result import DoneResult
@@ -149,6 +177,20 @@ else:
       'QTcpSocketWrapper': '_q_tcp_socket_wrapper',
       'QThreadFunctionBase': '_q_thread_function_base',
       'QNetworkReplyWrapper': '_q_network_reply_wrapper',
+      'continueOnError': '_constants',
+      'continueOnSuccess': '_constants',
+      'errorItem': '_constants',
+      'finishAllAndError': '_constants',
+      'finishAllAndSuccess': '_constants',
+      'nullItem': '_constants',
+      'parallel': '_constants',
+      'parallelIdealThreadCountLimit': '_constants',
+      'sequential': '_constants',
+      'stopOnError': '_constants',
+      'stopOnSuccess': '_constants',
+      'stopOnSuccessOrError': '_constants',
+      'successItem': '_constants',
+      'workflowPolicy': '_constants',
   }
   #  Where each enumerating class is, the same way, and each name Qt has for
   #  the combinations of one.

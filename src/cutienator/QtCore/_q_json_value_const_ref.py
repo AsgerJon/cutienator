@@ -8,8 +8,9 @@ QJsonValueConstRef binding of the Qt C++
 #  '__doc__', the class docstring, written by hand on 2026-12-07, and
 #  '__iter__', written by hand on 2026-12-17, and '__doc__',
 #  '__find_rituals__', '__init__', '_getIs_object', '_getIndex',
-#  '_setIs_object', '_setIndex', written by hand on 2026-12-18, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '_setIs_object', '_setIndex', written by hand on 2026-12-18, and 'rebind',
+#  written by hand on 2026-12-26 (the ledger's P366), and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -1178,3 +1179,6 @@ class QJsonValueConstRef(ContainerPart, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QJsonValueConstRef6rebindES_', self._valueOf(other),
     )
+    #  It stands where the other one does from here on (by hand on
+    #  2026-12-26, the ledger's P366).
+    self.__stands_on__ = other.__stands_on__

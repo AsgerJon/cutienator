@@ -8,7 +8,8 @@ QDBusConnection binding of the Qt C++
 #  'connect', 'disconnect', 'registerObject', 'unregisterObject', 'send',
 #  'interface', 'registerService', 'unregisterService', written by hand on
 #  2026-12-03, and 'callWithCallback', written by hand on 2026-12-16, and
-#  kept by hand: a slot named as text, and a function, are connected through
+#  'objectRegisteredAt' on 2026-12-26 (the ledger's P348), and kept by hand:
+#  a slot named as text, and a function, are connected through
 #  a DBusReceiver, see QtDBus/_d_bus_receiver.py; an object of a program is
 #  served by a DBusExporter, see QtDBus/_d_bus_exporter.py; where no D-Bus
 #  runs, a service runs on the carrier, see QtDBus/_d_bus_carrier.py, and
@@ -728,6 +729,12 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+    #  An object of a program is served by a DBusExporter, which lies there
+    #  in its place.
+    from ._d_bus_exporter import DBusExporter
+    target = DBusExporter.targetAt(self, path)
+    if target is not None:
+      return target
     #  QObject *QDBusConnection::objectRegisteredAt(const QString &path)
     #      const
     address = self.uglySide.call(

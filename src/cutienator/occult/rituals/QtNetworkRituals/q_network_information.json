@@ -52,6 +52,7 @@
     ],
     "ritual_ZN19QNetworkInformation16isMeteredChangedEb": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_method_list_QNetworkInformation": ["address"]
   }
 }

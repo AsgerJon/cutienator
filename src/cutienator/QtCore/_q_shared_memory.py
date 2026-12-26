@@ -8,7 +8,8 @@ QSharedMemory binding of the Qt C++
 #  'legacyNativeKey', written by hand on 2026-12-17, and 'data', 'constData',
 #  '_lendMemory', '_endMemory', 'create', 'attach', 'detach', 'setKey',
 #  'setNativeKey', written by hand on 2026-12-23, and '_lendMemory', written
-#  by hand on 2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  by hand on 2026-12-24, and 'setNativeKey', written by hand on 2026-12-26
+#  (the ledger's P373), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -472,8 +473,13 @@ class QSharedMemory(QObject):
         self._valueOf(key),
     )
 
+  @overload(str)
   @overload(str, QNativeIpcKey.Type)
-  def setNativeKey(self, key: str, type: QNativeIpcKey.Type) -> None:
+  def setNativeKey(
+      self,
+      key: str,
+      type: Optional[QNativeIpcKey.Type] = None,
+  ) -> None:
     """
     Calls Qt's 'void QSharedMemory::setNativeKey(const QString &key,
     QNativeIpcKey::Type type)'.
@@ -486,12 +492,15 @@ class QSharedMemory(QObject):
     key : str
       Passed on as it is: a QString is made of it for the call.
 
-    type : QNativeIpcKey.Type
-      Passed on as its number.
+    type : Optional[QNativeIpcKey.Type]
+      Passed on as its number. May be left out, as in Qt: it is then the one
+      'QNativeIpcKey.legacyDefaultTypeForOs' gives.
     """
     #  void QSharedMemory::setNativeKey(const QString &key,
     #      QNativeIpcKey::Type type)
     self._endMemory()
+    if type is None:
+      type = QNativeIpcKey.legacyDefaultTypeForOs()
     self.uglySide.call(
         'ritual_ZN13QSharedMemory12setNativeKeyERK7QStringN13QNativeIpcKey4'
         'TypeE',

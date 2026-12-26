@@ -315,7 +315,7 @@ class Signal(Object):
       is C++'s own for the call, and the program's own copy after it.
     - one of '__lent_by_signals__', which Qt hands by its address for the
       call alone, as the 'QAuthenticator *' a name and a password are put
-      into: a value, as above.
+      into: a value, as above. A 'QString &' is a cute QString this way.
     - an event Qt hands by its address, as the 'const QPointerEvent *' of
       'QPointingDevice.grabChanged', or a signal of a program, as
       'Signal(QKeyEvent)' ('_parameterNameOf'). Nobody copies one: it is
@@ -353,6 +353,12 @@ class Signal(Object):
         return None
     if given is type(None):
       given = Signal._findArgumentType(method, index)
+    if given is str and untyped == 'QString&':
+      #  A text the program puts its answer into, as the pass phrase of
+      #  'QOpcUaKeyPair.passphraseNeeded': a 'str' cannot be changed, a cute
+      #  QString can (2026-12-26, the ledger's P371).
+      from ..QtCore import QString
+      given = QString
     qtClass = getattr(given, '__qt_class__', None)
     if qtClass is None:
       if untyped is None:
@@ -912,7 +918,7 @@ class Signal(Object):
   #  call alone, for the function to put its answer into; see '_makeLender'.
   __lent_by_signals__ = (
       'QAuthenticator', 'QSslPreSharedKeyAuthenticator',
-      'QWebSocketCorsAuthenticator')
+      'QWebSocketCorsAuthenticator', 'QOpcUaErrorState', 'QString')
   __next_keys__ = itertools.count(1)
   #  The two functions of C every connection calls, made at the first.
   __call_function__ = None
@@ -1919,7 +1925,32 @@ class Signal(Object):
             return found
           if first is None:
             first = found
+    if first is None and '::' in name and '<' not in name:
+      return Signal._findInnerClass(name)
     return first
+
+  @staticmethod
+  def _findInnerClass(name: str) -> Optional[type]:
+    """Gives the cute class of a name of C++ with a class or a namespace
+    before it, as 'QOpcUaMonitoringParameters::EventFilter', or None: a
+    QVariant that held one could not be read (2026-12-26, the ledger's
+    P372). A namespace with the name of its package is that package."""
+    first, *rest = name.split('::')
+    for moduleName in sorted(sys.modules):
+      if not moduleName.startswith('cutienator.Qt') or (
+          moduleName.count('.') != 1):
+        continue
+      module = sys.modules[moduleName]
+      starts = [getattr(module, first, None)]
+      if moduleName == 'cutienator.%s' % first:
+        starts.insert(0, module)
+      for found in starts:
+        for each in rest:
+          found = getattr(found, each, None)
+        if isinstance(found, type):
+          if found.__dict__.get('__qt_class__', None) == name:
+            return found
+    return None
 
   @staticmethod
   def _findFormType(each: Any, owner: type, typeId: int) -> Any:

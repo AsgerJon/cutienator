@@ -11,6 +11,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from typing import Any, Callable, List
 from unittest import SkipTest
 
@@ -101,7 +102,8 @@ class TestShown(KeptTest, InFolder):
     self.output.sendFrameCallbacks()
 
   def start(self) -> None:
-    """Starts the program, and waits until its window has a picture."""
+    """Starts the program, and waits until its window has a picture. Only
+    where Qt has nothing here to show it by is it no failure if it ends."""
     env = dict(os.environ, WAYLAND_DISPLAY='charon', QT_SCALE_FACTOR='1',
                QT_QPA_PLATFORM='wayland', QT_IM_MODULE='none',
                QT_WAYLAND_DISABLE_WINDOWDECORATION='1',
@@ -109,15 +111,22 @@ class TestShown(KeptTest, InFolder):
     env['PYTHONPATH'] = os.pathsep.join(
         os.path.abspath(each) if each else os.getcwd() for each in sys.path)
     path = os.path.join(HERE, os.pardir, 'wayland_client.py')
+    errors = tempfile.TemporaryFile()
+    self.addCleanup(errors.close)
     self.client = subprocess.Popen(
         [sys.executable, '-B', path], stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
+        stdout=subprocess.PIPE, stderr=errors, env=env)
     self.rest = b''
     os.set_blocking(self.client.stdout.fileno(), False)
     self.until(lambda: self.client.poll() is not None or (
         self.made and self.made[0][1].surface().hasContent()), 60.0)
     if self.client.poll() is not None:
-      self.skipTest('no program can be shown by Wayland here')
+      errors.seek(0)
+      said = errors.read().decode(errors='replace')
+      if 'Could not find the Qt platform plugin "wayland"' in said:
+        self.skipTest('no program can be shown by Wayland here')
+      self.fail('the program ended with %d and said: %s' % (
+          self.client.returncode, said[-2000:]))
     self.top, self.xdg = self.made[0]
     self.surface = self.xdg.surface()
     self.seat = self.server.defaultSeat()

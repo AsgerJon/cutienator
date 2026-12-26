@@ -41,6 +41,7 @@
       "nothing", "address", "text", "address"
     ],
     "ritual_ZNK15QSessionManager8isPhase2Ev": ["bool", "address"],
-    "ritual_ZN15QSessionManager13requestPhase2Ev": ["nothing", "address"]
+    "ritual_ZN15QSessionManager13requestPhase2Ev": ["nothing", "address"],
+    "ritual_method_list_QSessionManager": ["address"]
   }
 }

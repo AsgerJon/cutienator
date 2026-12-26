@@ -55,6 +55,7 @@ class TestQSharedMemory(CharonTest):
     #      QNativeIpcKey::Type type)
     one.setNativeKey('Hello World', QNativeIpcKey.Type.SystemV)
     other.setNativeKey('abcdefgh', QNativeIpcKey.Type.Windows)
+    one.setNativeKey('Hello World')
 
   def test_made(self) -> None:
     """What a new QSharedMemory answers."""

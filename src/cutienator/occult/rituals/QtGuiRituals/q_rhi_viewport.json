@@ -22,6 +22,7 @@
     "ritual_cute_rhi_viewport_set_max_depth": [
       "nothing", "address", "double"
     ],
-    "ritual_cute_rhi_viewport_equal": ["bool", "address", "address"]
+    "ritual_cute_rhi_viewport_equal": ["bool", "address", "address"],
+    "ritual_meta_type_QRhiViewport": ["address"]
   }
 }

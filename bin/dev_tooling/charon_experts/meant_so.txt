@@ -523,3 +523,5 @@ QtMultimedia/_q_audio_sink.py | qsizetype QAudioSink::bufferSize() const | the s
 QtMultimedia/_q_audio_sink.py | qsizetype QAudioSink::bufferFrameCount() const | the sound device of the machine says it
 QtMultimedia/_q_audio_source.py | qsizetype QAudioSource::bufferSize() const | the sound device of the machine says it
 QtMultimedia/_q_audio_source.py | qsizetype QAudioSource::bufferFrameCount() const | the sound device of the machine says it
+QtOpcUa/_q_opc_ua_x509_certificate_signing_request.py | QOpcUaX509CertificateSigningRequest::QOpcUaX509CertificateSigningRequest(const QOpcUaX509CertificateSigningRequest &other) | Python refuses the copy, whose data C++ removes twice (the ledger's P369)
+QtOpcUa/_q_opc_ua_multi_dimensional_array.py | QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const QList<quint32> &arrayDimensions) | Charon's eight numbers make 44,100 elements; by hand

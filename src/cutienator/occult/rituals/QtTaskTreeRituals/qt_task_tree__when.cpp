@@ -1,5 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qbarriertask.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P353): the destructor.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qbarriertask.h>
 #include <QtTaskTree/qtasktree.h>
@@ -82,4 +83,12 @@ QtTaskTree::Group *ritual_ZN10QtTaskTreersERKNS_4WhenERKNS_2DoE(
     const QtTaskTree::When *whenItem,
     const QtTaskTree::Do *doItem) {
   return new QtTaskTree::Group(operator>>(*whenItem, *doItem));
+}
+
+//  QtTaskTree::When::~When(), which Qt declares by a macro. By hand on
+//      2026-12-26 (the ledger's P353), so that Python can own one.
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree4WhenD1Ev(
+    QtTaskTree::When *self) {
+  delete self;
 }

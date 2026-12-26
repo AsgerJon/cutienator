@@ -5,7 +5,8 @@ QGrpcStatus binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGrpc/qgrpcstatus.h, Qt 6.12.0. Changes made here are lost, save
-#  '__eq__', '__ne__', '__doc__', written by hand on 2026-12-13 and kept by
+#  '__eq__', '__ne__', '__doc__', written by hand on 2026-12-13, and
+#  '__init__', written by hand on 2026-12-26 (the ledger's P373), and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -377,11 +378,12 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(QtGrpc.StatusCode)
   @overload(QtGrpc.StatusCode, str)
   def __init__(
       self,
-      code: QtGrpc.StatusCode,
+      code: QtGrpc.StatusCode = QtGrpc.StatusCode.Ok,
       message: Optional[str] = None,
   ) -> None:
     """
@@ -395,7 +397,8 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     ----------
 
     code : QtGrpc.StatusCode
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtGrpc.StatusCode.Ok.
 
     message : Optional[str]
       Passed on as it is: a QString is made of it for the call. May be left

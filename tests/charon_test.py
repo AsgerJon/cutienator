@@ -13,6 +13,8 @@ import tempfile
 from typing import TYPE_CHECKING
 from unittest import SkipTest
 
+from cutienator.occult import Rituals
+
 from worktoy.work_test import BaseTest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -30,7 +32,12 @@ class CharonTest(BaseTest):
   def setUpClass(cls) -> None:
     """Has the tests run in an empty folder of their own: a name of a file is
     one of nothing there. Makes the application, where there is none and one
-    is needed."""
+    is needed. Skips them where the Qt of this machine has not the package
+    they are of, as few have QtMqtt."""
+    partName = (cls.__module__.split('.') + [''])[1]
+    if partName in Rituals.getRitualParts() and (
+        partName not in Rituals.getInstalledParts()):
+      raise SkipTest('%s is not installed here' % partName)
     folder = tempfile.TemporaryDirectory()
     cls.addClassCleanup(folder.cleanup)
     cls.addClassCleanup(os.chdir, os.getcwd())

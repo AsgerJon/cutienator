@@ -26,6 +26,7 @@
     "ritual_cute_rhi_driver_info_device_type": ["int", "address"],
     "ritual_cute_rhi_driver_info_set_device_type": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiDriverInfo": ["address"]
   }
 }

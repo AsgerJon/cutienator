@@ -52,6 +52,8 @@ class TestQUntypedBindable(CharonTest):
     self.assertIs(type(given), QUntypedPropertyBinding)
     given = other.makeBinding(QPropertyBindingSourceLocation())
     self.assertIs(type(given), QUntypedPropertyBinding)
+    given = one.makeBinding()
+    self.assertIs(type(given), QUntypedPropertyBinding)
 
   def test_binding(self) -> None:
     """What 'binding' answers."""

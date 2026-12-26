@@ -24,6 +24,7 @@
     "ritual_ZN15QHelpIndexModel20indexCreationStartedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN15QHelpIndexModel12indexCreatedEv": ["nothing", "address"]
+    "ritual_ZN15QHelpIndexModel12indexCreatedEv": ["nothing", "address"],
+    "ritual_method_list_QHelpIndexModel": ["address"]
   }
 }

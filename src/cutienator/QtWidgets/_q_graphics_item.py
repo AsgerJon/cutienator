@@ -18,7 +18,8 @@ QGraphicsItem binding of the Qt C++
 #  'removeSceneEventFilter', written by hand on 2026-12-24, and
 #  'stackBefore', written by hand on 2026-12-24, and 'setParentItem',
 #  '_refuseCircle', 'setGroup', '_handItemChange', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and '__said_by_address__', written by hand on 2026-12-26 (the
+#  ledger's P343), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -298,6 +299,11 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsItem'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtWidgets', 'QGraphicsItem')
 
   #  A C++ QGraphicsItem Python makes is of a Cute++ class, in which Python
   #  can take functions over. This ritual hands one over; see

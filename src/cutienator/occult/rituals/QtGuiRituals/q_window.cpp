@@ -17,6 +17,7 @@
 //  window be made while one goes. Edited by hand on 2026-12-24 (the ledger's
 //  P288): 'CuteQWindow', 'CutePlacedQWindow',
 //  'ritual_cute_placed_size_QWindow', 'ritual_cute_place_QWindow'.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <new>
 #include <QtCore/qobject.h>
 #include <QtGui/qwindow.h>
@@ -33,6 +34,8 @@
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QWindow may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -2152,4 +2155,20 @@ QMetaSequence *ritual_list_meta_sequence_QWindow_ptr() {
 extern "C" Q_DECL_EXPORT
 QPlatformWindow *ritual_cute_window_handle(const QWindow *self) {
   return self->handle();
+}
+
+//  An address of a QWindow and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQWindow {
+  QWindow *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQWindow &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QWindow() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQWindow>());
 }

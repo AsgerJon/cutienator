@@ -7,6 +7,7 @@
 //  with them the line reading that header (Qt's public API alone). And on
 //  2026-12-15 ritual_cute_screen_handle added at the end, for
 //  QScreen.handle, which gives a QPlatformScreen, an eldritch class.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtGui/qscreen.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
@@ -18,6 +19,8 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 #include <QtGui/qscreen_platform.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  A QScreen that Python can take functions over in. Every QScreen
 //  Python makes is one. Each function below asks the Python
@@ -693,4 +696,20 @@ QMetaSequence *ritual_list_meta_sequence_QScreen_ptr() {
 extern "C" Q_DECL_EXPORT
 QPlatformScreen *ritual_cute_screen_handle(const QScreen *self) {
   return self->handle();
+}
+
+//  An address of a QScreen and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQScreen {
+  QScreen *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQScreen &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QScreen() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQScreen>());
 }

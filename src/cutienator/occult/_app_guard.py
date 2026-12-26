@@ -168,7 +168,7 @@ class AppGuard:
           (10QUndoStack|10QUndoGroup)\d+create|
           15QVulkanInstance\d+(create|supported)|8QPrinterC|
           (20QAbstractFormBuilder|9QUiLoader)12createActionE|
-          12QGraphsThemeC'''),
+          12QGraphsThemeC|25QAbstractFileIconProvider4iconE'''),
       #  What asks for the keys and buttons that are held down, or for the
       #  screen: the events of a drag, and a scene in 3D that is drawn.
       (2, r'''(10QDropEvent|14QDragMoveEvent|15QDragEnterEvent)C|
@@ -201,7 +201,7 @@ class AppGuard:
                            minimumSize|rowWrap|sizeHint|spacing|
                            setGeometry|verticalSpacing)|
           7QLayout\d+total|
-          (17QFileIconProvider|25QAbstractFileIconProvider)4iconE|
+          17QFileIconProvider4iconE|
           \d+Q\w*Style\d+(standard(Pixmap|Icon)E|draw|generatedIcon|
                           polish|unpolish|sizeFromContents|subControlRect|
                           subElementRect|itemTextRect|itemPixmapRect)'''),

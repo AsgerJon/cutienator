@@ -6,10 +6,12 @@
 //  'removeShader'. The last five are those of 'QList<QShaderKey>', the
 //  list 'availableShaders' gives. The dev tooling writes no ritual file
 //  for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qshader.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmetacontainer.h>
 #include <QtCore/qmetatype.h>
+#include <QtCore/qdebug.h>
 
 //  QShaderKey::QShaderKey()
 extern "C" Q_DECL_EXPORT
@@ -146,3 +148,12 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_shader_key_list_drop(QList<QShaderKey> *self) {
   delete self;
 }
+
+//  the QMetaType of QShaderKey,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QShaderKey() {
+  return new QMetaType(QMetaType::fromType<QShaderKey>());
+}
+

@@ -15,7 +15,8 @@ QWidget binding of the Qt C++
 #  written by hand on 2026-12-23, and 'sharedPainter', written by hand on
 #  2026-12-24, and 'setLayout', 'setParent', '_neededBy', written by hand on
 #  2026-12-24, and '__parts_are_its_own__', 'setLayout', '_neededBy',
-#  '_insideOf', written by hand on 2026-12-24, and kept by hand; see
+#  '_insideOf', written by hand on 2026-12-24, and '__said_by_address__',
+#  written by hand on 2026-12-26 (the ledger's P343), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -466,6 +467,12 @@ class QWidget(QObject, QPaintDevice):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWidget'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtWidgets', 'QWidget')
+
   #  Whether all that Qt made inside of a widget of the class is for its own
   #  use, as in a QVideoWidget; see '_insideOf'.
   __parts_are_its_own__ = False  # type: bool

@@ -17,7 +17,8 @@ QQuickItem binding of the Qt C++
 #  'grabTouchPoints', written by hand on 2026-12-23, and 'deleteLater',
 #  written by hand on 2026-12-24, and 'textureProvider',
 #  'setContainmentMask', '_refuseContent', written by hand on 2026-12-24, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '__said_by_address__', written by hand on 2026-12-26 (the ledger's P343),
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -910,6 +911,12 @@ class QQuickItem(QObject, QQmlParserStatus):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickItem'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtQuick', 'QQuickItem')
+
   #  The signals Qt declares in QQuickItem, by name; 'MetaCute' makes each a
   #  'Signal'.
   __qt_signals__ = (

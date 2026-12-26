@@ -9,6 +9,8 @@ QtTaskTree::ThenItem binding of the Qt C++
 #  docstring, brought up to date by hand on 2026-12-07 on the conversion
 #  operator to an ExecutableItem, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
+#  Edited by hand on 2026-12-26 (the ledger's P353): '__delete_ritual__' and
+#  '__rshift__'.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,6 +20,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from .. import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -42,12 +45,6 @@ class ThenItem(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QtTaskTree::ThenItem::ThenItem(ThenItem &&other)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'ElseItem operator>>(const ThenItem &thenItem, const Else
-    &elseItem)': gives a value of 'QtTaskTree::ElseItem', which Python cannot
-    own: no ritual removes one.
-  - Qt's 'ElseIfItem operator>>(const ThenItem &thenItem, const ElseIf
-    &elseIfItem)': gives a value of 'QtTaskTree::ElseIfItem', which Python
-    cannot own: no ritual removes one.
 
   What has no ritual
   ------------------
@@ -92,6 +89,11 @@ class ThenItem(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::ThenItem'
 
+  #  Qt's '~ThenItem()'. Naming it makes this a value class: Python owns
+  #  every C++ QtTaskTree::ThenItem behind a cute one, and removes it by this
+  #  ritual. By hand on 2026-12-26 (the ledger's P353).
+  __delete_ritual__ = 'ritual_ZN10QtTaskTree8ThenItemD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -115,6 +117,78 @@ class ThenItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QtTaskTree.Else'])
+  def __rshift__(self, elseItem: QtTaskTree.Else) -> QtTaskTree.ElseItem:
+    """
+    Calls Qt's 'ElseItem operator>>(const ThenItem &thenItem, const Else
+    &elseItem)'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-thenitem.html#operator-gt-gt
+
+    Parameters
+    ----------
+
+    elseItem : QtTaskTree.Else
+      Passed on as a value: Qt reads the C++ QtTaskTree::Else, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QtTaskTree.ElseItem
+      A new cute QtTaskTree::ElseItem around the copy Qt gave back. Python
+      owns it.
+    """
+    #  ElseItem operator>>(const ThenItem &thenItem, const Else &elseItem)
+    address = Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTreersERKNS_8ThenItemERKNS_4ElseE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(elseItem),
+    )
+    return QtTaskTree.ElseItem._cuteOwning(address)
+
+  @overload(WAIT['QtTaskTree.ElseIf'])
+  def __rshift__(
+      self, elseIfItem: QtTaskTree.ElseIf,
+  ) -> QtTaskTree.ElseIfItem:
+    """
+    Calls Qt's 'ElseIfItem operator>>(const ThenItem &thenItem, const ElseIf
+    &elseIfItem)'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-thenitem.html#operator-gt-gt
+
+    Parameters
+    ----------
+
+    elseIfItem : QtTaskTree.ElseIf
+      Passed on as a value: Qt reads the C++ QtTaskTree::ElseIf, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QtTaskTree.ElseIfItem
+      A new cute QtTaskTree::ElseIfItem around the copy Qt gave back. Python
+      owns it.
+    """
+    #  ElseIfItem operator>>(const ThenItem &thenItem, const ElseIf
+    #      &elseIfItem)
+    address = Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTreersERKNS_8ThenItemERKNS_6ElseIfE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(elseIfItem),
+    )
+    return QtTaskTree.ElseIfItem._cuteOwning(address)
+
+  @overload.fallback
+  def __rshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

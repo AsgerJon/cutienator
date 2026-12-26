@@ -7,6 +7,7 @@
     "ritual_cute_platform_surface_format": ["address", "address"],
     "ritual_cute_platform_surface_surface": ["address", "address"],
     "ritual_cute_platform_surface_screen": ["address", "address"],
-    "ritual_cute_platform_surface_kind": ["int", "address"]
+    "ritual_cute_platform_surface_kind": ["int", "address"],
+    "ritual_address_type_QPlatformSurface": ["address"]
   }
 }

@@ -3,7 +3,10 @@
 //  of the vertex shader lies. Qt declares it in 'rhi/qrhi.h' and takes
 //  its objects in 'QRhiVertexInputLayout::setAttributes'. The dev tooling
 //  writes no ritual file for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qrhi.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QRhiVertexInputAttribute::QRhiVertexInputAttribute()
 extern "C" Q_DECL_EXPORT
@@ -124,3 +127,12 @@ bool ritual_cute_rhi_vertex_attribute_equal(
     const QRhiVertexInputAttribute *b) {
   return *a == *b;
 }
+
+//  the QMetaType of QRhiVertexInputAttribute,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiVertexInputAttribute() {
+  return new QMetaType(QMetaType::fromType<QRhiVertexInputAttribute>());
+}
+

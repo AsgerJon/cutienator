@@ -7,8 +7,9 @@ QScreen binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost, save 'nativeInterface', written by
 #  hand on 2026-12-06 and again on 2026-12-14, and 'handle' and
 #  '__platform_side__', written by hand on 2026-12-15, and
-#  '__removed_with__', written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__removed_with__', written by hand on 2026-12-24, and
+#  '__said_by_address__', written by hand on 2026-12-26 (the ledger's P343),
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -158,6 +159,12 @@ class QScreen(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScreen'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtGui', 'QScreen')
+
   #  What Qt removes the one there is together with: the application goes on
   #  using it. See 'CuteMixin.__removed_with__'.
   __removed_with__ = 'the QGuiApplication'

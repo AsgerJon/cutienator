@@ -16,6 +16,7 @@
     "ritual_ZN10QtTaskTree6ElseIf4swapERS0_": [
       "nothing", "address", "address"
     ],
-    "ritual_cute_else_if_condition": ["address", "address"]
+    "ritual_cute_else_if_condition": ["address", "address"],
+    "ritual_ZN10QtTaskTree6ElseIfD1Ev": ["nothing", "address"]
   }
 }

@@ -4,7 +4,9 @@ QAtomicInt binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qatomic.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qatomic.h, Qt 6.12.0. Changes made here are lost, save '_ask',
+#  '__eq__', 'loadRelaxed', '__doc__', written by hand on 2026-12-26 (the
+#  ledger's P325), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -14,6 +16,9 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
 
 
 class QAtomicInt(CuteMixin, metaclass=MetaCute):
@@ -28,8 +33,9 @@ class QAtomicInt(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QAtomicInt yet. It can be made from Python, in 2 ways;
-  see '__init__'.
+  Every function of Qt's QAtomicInt, by hand: 'loadRelaxed', 'storeRelaxed',
+  'ref', 'deref', 'testAndSetOrdered', 'fetchAndAddOrdered' and their like.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,6 +114,242 @@ class QAtomicInt(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QAtomicInt:
     """As '__copy__': C++ copies a QAtomicInt whole."""
     return QAtomicInt(self)
+
+  #  What C++ has for a QAtomicInt stands in its class template,
+  #  'QAtomicInteger<int>', which no class file is of. By hand on 2026-12-26
+  #  (the ledger's P325), all of it. Qt has each in four orders of memory,
+  #  'Relaxed', 'Acquire', 'Release' and 'Ordered': Python asks for the
+  #  strictest, which does for all.
+
+  def _ask(self, what: int, one: int = 0, other: int = 0) -> int:
+    """Calls the ritual, which knows each function by a number."""
+    return self.uglySide.call('ritual_cute_atomic_int', what, one, other)
+
+  def loadRelaxed(self) -> int:
+    """The number it holds."""
+    return self._ask(0)
+
+  def loadAcquire(self) -> int:
+    """The number it holds."""
+    return self._ask(0)
+
+  def storeRelaxed(self, newValue: int) -> None:
+    """Holds another number."""
+    self._ask(1, newValue)
+
+  def storeRelease(self, newValue: int) -> None:
+    """Holds another number."""
+    self._ask(1, newValue)
+
+  def ref(self) -> bool:
+    """One more; says whether it is another than 0 now."""
+    return self._ask(2) != 0
+
+  def deref(self) -> bool:
+    """One less; says whether it is another than 0 now."""
+    return self._ask(3) != 0
+
+  def testAndSetRelaxed(self, expectedValue: int, newValue: int) -> bool:
+    """Holds the new number if it held the one expected; says whether."""
+    return self._ask(4, expectedValue, newValue) != 0
+
+  def testAndSetAcquire(self, expectedValue: int, newValue: int) -> bool:
+    """Holds the new number if it held the one expected; says whether."""
+    return self._ask(4, expectedValue, newValue) != 0
+
+  def testAndSetRelease(self, expectedValue: int, newValue: int) -> bool:
+    """Holds the new number if it held the one expected; says whether."""
+    return self._ask(4, expectedValue, newValue) != 0
+
+  def testAndSetOrdered(self, expectedValue: int, newValue: int) -> bool:
+    """Holds the new number if it held the one expected; says whether."""
+    return self._ask(4, expectedValue, newValue) != 0
+
+  def fetchAndStoreRelaxed(self, value: int) -> int:
+    """Holds another number; gives the one before."""
+    return self._ask(5, value)
+
+  def fetchAndStoreAcquire(self, value: int) -> int:
+    """Holds another number; gives the one before."""
+    return self._ask(5, value)
+
+  def fetchAndStoreRelease(self, value: int) -> int:
+    """Holds another number; gives the one before."""
+    return self._ask(5, value)
+
+  def fetchAndStoreOrdered(self, value: int) -> int:
+    """Holds another number; gives the one before."""
+    return self._ask(5, value)
+
+  def fetchAndAddRelaxed(self, value: int) -> int:
+    """Adds to it; gives the number before."""
+    return self._ask(6, value)
+
+  def fetchAndAddAcquire(self, value: int) -> int:
+    """Adds to it; gives the number before."""
+    return self._ask(6, value)
+
+  def fetchAndAddRelease(self, value: int) -> int:
+    """Adds to it; gives the number before."""
+    return self._ask(6, value)
+
+  def fetchAndAddOrdered(self, value: int) -> int:
+    """Adds to it; gives the number before."""
+    return self._ask(6, value)
+
+  def fetchAndSubRelaxed(self, value: int) -> int:
+    """Takes away from it; gives the number before."""
+    return self._ask(7, value)
+
+  def fetchAndSubAcquire(self, value: int) -> int:
+    """Takes away from it; gives the number before."""
+    return self._ask(7, value)
+
+  def fetchAndSubRelease(self, value: int) -> int:
+    """Takes away from it; gives the number before."""
+    return self._ask(7, value)
+
+  def fetchAndSubOrdered(self, value: int) -> int:
+    """Takes away from it; gives the number before."""
+    return self._ask(7, value)
+
+  def fetchAndAndRelaxed(self, value: int) -> int:
+    """Joins it with '&'; gives the number before."""
+    return self._ask(8, value)
+
+  def fetchAndAndAcquire(self, value: int) -> int:
+    """Joins it with '&'; gives the number before."""
+    return self._ask(8, value)
+
+  def fetchAndAndRelease(self, value: int) -> int:
+    """Joins it with '&'; gives the number before."""
+    return self._ask(8, value)
+
+  def fetchAndAndOrdered(self, value: int) -> int:
+    """Joins it with '&'; gives the number before."""
+    return self._ask(8, value)
+
+  def fetchAndOrRelaxed(self, value: int) -> int:
+    """Joins it with '|'; gives the number before."""
+    return self._ask(9, value)
+
+  def fetchAndOrAcquire(self, value: int) -> int:
+    """Joins it with '|'; gives the number before."""
+    return self._ask(9, value)
+
+  def fetchAndOrRelease(self, value: int) -> int:
+    """Joins it with '|'; gives the number before."""
+    return self._ask(9, value)
+
+  def fetchAndOrOrdered(self, value: int) -> int:
+    """Joins it with '|'; gives the number before."""
+    return self._ask(9, value)
+
+  def fetchAndXorRelaxed(self, value: int) -> int:
+    """Joins it with '^'; gives the number before."""
+    return self._ask(10, value)
+
+  def fetchAndXorAcquire(self, value: int) -> int:
+    """Joins it with '^'; gives the number before."""
+    return self._ask(10, value)
+
+  def fetchAndXorRelease(self, value: int) -> int:
+    """Joins it with '^'; gives the number before."""
+    return self._ask(10, value)
+
+  def fetchAndXorOrdered(self, value: int) -> int:
+    """Joins it with '^'; gives the number before."""
+    return self._ask(10, value)
+
+  @staticmethod
+  def isReferenceCountingNative() -> bool:
+    """Whether the machine does this in one step."""
+    return QAtomicInt()._ask(11) != 0
+
+  @staticmethod
+  def isReferenceCountingWaitFree() -> bool:
+    """Whether no thread waits for another in this."""
+    return QAtomicInt()._ask(12) != 0
+
+  @staticmethod
+  def isTestAndSetNative() -> bool:
+    """Whether the machine does this in one step."""
+    return QAtomicInt()._ask(13) != 0
+
+  @staticmethod
+  def isTestAndSetWaitFree() -> bool:
+    """Whether no thread waits for another in this."""
+    return QAtomicInt()._ask(14) != 0
+
+  @staticmethod
+  def isFetchAndStoreNative() -> bool:
+    """Whether the machine does this in one step."""
+    return QAtomicInt()._ask(15) != 0
+
+  @staticmethod
+  def isFetchAndStoreWaitFree() -> bool:
+    """Whether no thread waits for another in this."""
+    return QAtomicInt()._ask(16) != 0
+
+  @staticmethod
+  def isFetchAndAddNative() -> bool:
+    """Whether the machine does this in one step."""
+    return QAtomicInt()._ask(17) != 0
+
+  @staticmethod
+  def isFetchAndAddWaitFree() -> bool:
+    """Whether no thread waits for another in this."""
+    return QAtomicInt()._ask(18) != 0
+
+  def __int__(self) -> int:
+    """The number it holds: C++ takes one wherever an int is taken."""
+    return self._ask(0)
+
+  def __index__(self) -> int:
+    """As '__int__', wherever Python takes a whole number."""
+    return self._ask(0)
+
+  def __bool__(self) -> bool:
+    """Whether it holds another number than 0, as in C++."""
+    return self._ask(0) != 0
+
+  def __eq__(self, other: object) -> Any:
+    """Compares the numbers, as C++ does with one of these on either side. By
+    hand on 2026-12-26 (the ledger's P325)."""
+    if isinstance(other, (int, QAtomicInt)) and not isinstance(other, bool):
+      return int(self) == int(other)
+    return NotImplemented
+
+  def __ne__(self, other: object) -> Any:
+    """As '__eq__', the other way round."""
+    if isinstance(other, (int, QAtomicInt)) and not isinstance(other, bool):
+      return int(self) != int(other)
+    return NotImplemented
+
+  def __iadd__(self, value: int) -> QAtomicInt:
+    """'+=' of C++, in one step."""
+    self._ask(6, value)
+    return self
+
+  def __isub__(self, value: int) -> QAtomicInt:
+    """'-=' of C++, in one step."""
+    self._ask(7, value)
+    return self
+
+  def __iand__(self, value: int) -> QAtomicInt:
+    """'&=' of C++, in one step."""
+    self._ask(8, value)
+    return self
+
+  def __ior__(self, value: int) -> QAtomicInt:
+    """'|=' of C++, in one step."""
+    self._ask(9, value)
+    return self
+
+  def __ixor__(self, value: int) -> QAtomicInt:
+    """'^=' of C++, in one step."""
+    self._ask(10, value)
+    return self
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

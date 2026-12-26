@@ -11,7 +11,8 @@ QTextLine binding of the Qt C++
 #  'position', 'textStart', 'textLength', 'glyphRuns', 'setLeadingIncluded',
 #  'setLineWidth', 'setNumColumns', 'setPosition', 'draw', '__init__',
 #  '_cuteOf', '_requireLine', written by hand on 2026-12-17, and
-#  'setNumColumns', written by hand on 2026-12-18, and kept by hand; see
+#  'setNumColumns', written by hand on 2026-12-18, and 'cursorToX', written
+#  by hand on 2026-12-26 (the ledger's P349), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -416,6 +417,47 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     self._requireLine()
     return self.uglySide.call(
         'ritual_ZNK9QTextLine9cursorToXEiNS_4EdgeE', cursorPos, edge.value,
+    )
+
+  @overload(ctypes.c_int)
+  @overload(ctypes.c_int, Edge)
+  def cursorToX(
+      self,
+      cursorPos: ctypes.c_int,
+      edge: Edge = Edge.Leading,
+  ) -> float:
+    """
+    Calls Qt's 'qreal QTextLine::cursorToX(int *cursorPos, Edge edge) const',
+    which reads the place and writes the one it took there: the nearest one a
+    cursor can stand at. Written by hand on 2026-12-26 (the ledger's P349).
+
+    at = ctypes.c_int(2)
+    x = line.cursorToX(at)
+    taken = at.value
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextline.html#cursorToX
+
+    Parameters
+    ----------
+
+    cursorPos : ctypes.c_int
+      Read and written, as '&at' in C++.
+
+    edge : Edge
+      Passed on as its number. May be left out, as in Qt: it is then
+      Edge.Leading.
+
+    Raises
+    ------
+
+    RuntimeError
+      There is no such line, or no longer; see '_requireLine'.
+    """
+    #  qreal QTextLine::cursorToX(int *cursorPos, Edge edge) const
+    self._requireLine()
+    return self.uglySide.call(
+        'ritual_ZNK9QTextLine9cursorToXEPiNS_4EdgeE',
+        ctypes.addressof(cursorPos), edge.value,
     )
 
   @overload(float)

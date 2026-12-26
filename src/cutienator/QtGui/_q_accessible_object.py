@@ -6,7 +6,8 @@ QAccessibleObject binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/qaccessibleobject.h, Qt 6.12.0. Changes made here are lost, save
 #  '__virtual_left_out__', '__doc__', written by hand on 2026-12-12, and
-#  '__init__', written by hand on 2026-12-19, and kept by hand; see
+#  '__init__', written by hand on 2026-12-19, and 'childAt', written by hand
+#  on 2026-12-26 (the ledger's P361), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -199,8 +200,15 @@ class QAccessibleObject(QAccessibleInterface):
     Optional[QAccessibleInterface]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    RuntimeError
+      A child is missing; see 'QAccessibleInterface._needChildren'.
     """
     #  QAccessibleInterface *QAccessibleObject::childAt(int x, int y) const
+    self._needChildren()
     ritual = 'ritual_ZNK17QAccessibleObject7childAtEii'
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK17QAccessibleObject7childAtEii'

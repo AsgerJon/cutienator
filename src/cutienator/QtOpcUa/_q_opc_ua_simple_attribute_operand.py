@@ -5,8 +5,9 @@ QOpcUaSimpleAttributeOperand binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuasimpleattributeoperand.h, Qt 6.12.0. Changes made here are
-#  lost, save 'browsePathRef', written by hand on 2026-12-07 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save 'browsePathRef', written by hand on 2026-12-07, and '__init__',
+#  written by hand on 2026-12-26 (the ledger's P373), and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -421,13 +422,15 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
         ))
     self._getUglySide()
 
+  @overload(str)
+  @overload(str, int)
   @overload(str, int, str)
   @overload(str, int, str, QOpcUa.NodeAttribute)
   def __init__(
       self,
       name: str,
-      namespaceIndex: int,
-      typeId: str,
+      namespaceIndex: int = 0,
+      typeId: str = 'ns=0;i=2041',
       attributeId: QOpcUa.NodeAttribute = QOpcUa.NodeAttribute.Value,
   ) -> None:
     """
@@ -446,10 +449,11 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     namespaceIndex : int
-      Passed on as it is.
+      Passed on as it is. May be left out, as in Qt: it is then 0.
 
     typeId : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then that of 'BaseEventType'.
 
     attributeId : QOpcUa.NodeAttribute
       Passed on as its number. May be left out, as in Qt: it is then
@@ -466,8 +470,13 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
             name, namespaceIndex, typeId, attributeId.value,
         ))
 
+  @overload(QOpcUa.NodeAttribute)
   @overload(QOpcUa.NodeAttribute, str)
-  def __init__(self, attributeId: QOpcUa.NodeAttribute, typeId: str) -> None:
+  def __init__(
+      self,
+      attributeId: QOpcUa.NodeAttribute,
+      typeId: str = 'ns=0;i=2041',
+  ) -> None:
     """
     Notes what was given, for Qt's
     'QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand(QOpcUa::
@@ -484,7 +493,8 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
       Passed on as its number.
 
     typeId : str
-      Passed on as it is: a QString is made of it for the call.
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then that of 'BaseEventType'.
     """
     #  QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand(
     #      QOpcUa::NodeAttribute attributeId, const QString &typeId)

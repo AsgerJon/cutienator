@@ -106,8 +106,6 @@ To build:
 | #    | Kind      | What                                             | Count | Needs |
 |------|-----------|--------------------------------------------------|------:|-------|
 | P301 | gap       | QML can make no object of a class of a program built on one of these classes of Qt; it can of 83 others | 849 of 932 classes | RitualGenerator's CuteClassExpert, then Summon: his word |
-| P172 | gap       | The short names of QtTaskTree, 'sequential', 'parallel', 'stopOnError' and their like, and 'workflowPolicy' | 13 constants, 1 function | by hand, where QtTaskTree can run |
-| P325 | gap       | Operators C++ has through a number or a class template, and Python has not: 'QAtomicInt(3) == QAtomicInt(3)' is False | 3 classes, 8 iterators, 2 sums | by hand; an int does the same as a QAtomicInt |
 | P79  | gap       | The abstract methods of QWindowsMimeConverter with no call to Qt | 4 functions | Windows |
 | -    | open ends | Small ones the entries name: P254 (a property told by a signal of a class above it), P253 (QML's animations of an object Qt made), P278 (memory of a call that is refused), P280 (a part two scenes of Qt 3D have; hidden parts that 'children()' shows), P282 (a graph of QtDataVisualization in QML with no OpenGL), P287, P290 and P291 (shapes and pictures Python never meets), P299 (an axis Python never changes), P306 (some lists of QML; '@Slot(result=...)'; None for the pointers of slots called by name) | 12 | by hand, where there is a way |
 
@@ -115,7 +113,7 @@ Untested:
 
 | #  | What                                                         | Count | Needs |
 |----|--------------------------------------------------------------|------:|-------|
-| P8 | Functions and constructors of Qt that Python can call and no test does; 852 more are called by the test of every class alone, which checks that they come back and not what they answer. Of both, 731 are QtOpenGL's, 5,320 are the rest | 5,199 of 55,286 | tests of everything: every line and branch of the core (cute, occult, native, trial) is reached since 2026-12-25; the class files are next |
+| P8 | Functions and constructors of Qt that Python can call and no test does; 189 more are called by the test of every class alone, which checks that they come back and not what they answer. Of both, 731 are QtOpenGL's, 1,284 are the rest | 1,826 of 55,287 | tests of everything, by hand now; the driver of gcheap cannot do what most of QtOpenGL's need |
 | P9 | The C++ check of the test of every class ran on Linux alone; nothing compiled on macOS or run on Windows since 2026-12-14 | - | the four horsemen |
 
 Deferred by him, or by me under his rule for outside systems:
@@ -570,20 +568,20 @@ calls). Neither has a name from him yet.
   'CuteMixin._cuteOfLent'). 'QueuedConnection' is refused there with
   ValueError: Qt warned and never called the function. Connecting an ordinary
   signal takes a twentieth longer, sending one the same.
-- P8. What no test reaches. Measured 2026-12-26, 07:55, on gcheap, each test
+- P8. What no test reaches. Measured 2026-12-26, 11:45, on gcheap, each test
   program noting every ritual it calls, with a screen and without one. Of the
-  55,286 functions and constructors of Qt that cutienator has, tests that
-  check the answer call 44,614 (38,342 three hours before, 24,048 on the
-  evening before, 7,171 on the morning before that, when there was no
-  Charon); the test of every class alone calls 852 more; no test calls
-  5,199; 2,829 are forms of C++ no class file uses, as what moves a value or
-  the same for each type of number; 1,792 are not on gcheap (QtOpcUa, QtMqtt,
-  QtCoap, ActiveX).
-  Of the 6,051 no answer is checked of, 731 are QtOpenGL's: most of them work
+  55,287 functions and constructors of Qt that cutienator has, tests that
+  check the answer call 48,787 there (44,614 at 07:55 the same day, 7,171 on
+  the morning before, when there was no Charon), and 1,283 more of QtOpcUa,
+  QtMqtt and QtCoap in a tree of their own. The test of every class alone
+  calls 189 more, no test calls 1,826, 2,962 are forms of C++ no class file
+  uses, as what moves a value or the same for each type of number, and 240
+  are of other systems: 138 of ActiveX, and 102 of six more packages.
+  Of the 2,015 no answer is checked of, 731 are QtOpenGL's: most of them work
   on histograms, convolutions and tables of colours, which the driver there
-  has not. 716 are QtGui's, 682 QtCore's and 353 QtWidgets'. Of the functions
-  Qt calls in a class of a program, one for each Cute++ class, tests meet
-  2,484 of 3,229 (1,951 three hours before).
+  has not. 184 are QtBluetooth's, 109 QtCore's, 97 QtGui's and 95 QtOpcUa's.
+  Of the functions Qt calls in a class of a program, one for each Cute++
+  class, tests meet 2,941 of 3,230 (2,484 of 3,229 before).
   His word of 2026-12-25: "get ready to create tests for *everything*".
 - P9. The C++ check ran on Linux alone. On macOS and Windows the list
   of calls Qt ends itself may differ; the four horsemen do not run it.
@@ -1341,6 +1339,238 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   class's own form hides that of its base, as in C++ (9), or it is refused,
   as in C++ (5: a 'Q3DBars' and three like it of an OpenGL context, and a
   tuple handed to 'qmlInfo').
+- P367. Found by a test by hand and mended 2026-12-26, by hand: an object Qt
+  had made was given a class of Qt 3D that has the same bare name:
+  'menu.children()' gave each QAction as the 'QAction' of Qt3DInput, whose
+  'text' is another thing, and 'findChildren(QAction)' found none of them; so
+  with the QCamera of QtMultimedia, the QAbstractAnimation and the
+  QAnimationGroup of QtCore. The class has to have the whole name Qt gives,
+  'QAction' or 'Qt3DInput::QAction'. All 936 classes with a meta-object were
+  looked up by it. See 'tests/QtWidgets/test_widgets_qt_made.py'.
+- P366. Found by a test by hand and mended 2026-12-26, by hand:
+  'QJsonValueConstRef.rebind(other)' took the place of the other one and
+  stayed with its own array: it read the first array at the place of the
+  second. See 'tests/QtCore/test_last_parts.py'.
+- P365. Found by a test by hand and mended 2026-12-26, by hand: the property
+  or the method of a value by its name, 'property.readOnGadget(place)', took
+  the address of a QGeoCoordinate and refused the QGeoCoordinate itself,
+  which C++ takes with '&'. 'readOnGadget', 'writeOnGadget', 'resetOnGadget'
+  and the forms of 'invokeOnGadget' with QGenericArgument take it now; a
+  value of another class is refused with TypeError. See
+  'tests/QtCore/test_tools_at_work.py'.
+- P364. Found by a test by hand and mended 2026-12-26, by hand: a QNoDebug,
+  which takes anything and says nothing, refused all but a number. See
+  'tests/QtCore/test_inner_parts.py'.
+- P363. Found by a test by hand and mended 2026-12-26, by hand: an event
+  given to 'QScxmlStateMachine.submitEvent' or
+  'QScxmlInvokableService.postEvent' was the machine's from then on, which
+  removed it, and the program's object stood for memory that was gone:
+  reading it, or submitting it once more, as one does with a 'press' that is
+  sent often, ended Python at times. Qt gets a copy now, and the event stays
+  the program's. One that Qt gives a service of a program goes with its
+  Python object. See 'tests/QtScxml/test_services_and_data.py' and
+  'tests/test_ledger_p344_small_ends.py'.
+- P362. Found by a test by hand and mended 2026-12-26, by hand: where a
+  function of a program raised that Qt had called, Python ended as soon as Qt
+  asked for an object in the same call. While an exception is on its way out,
+  no function of the program is asked, and Qt runs its own; an abstract
+  method has none, so Qt was given no object, and read there:
+  'QLayout::indexOf' asks 'itemAt(i)->widget()' of any QLayout a program
+  writes, and Qt Designer the 'editor()' of its tools. An abstract method
+  that gives an object, memory or a shared pointer is asked all the same now.
+  See 'tests/test_ledger_p344_small_ends.py' and
+  'tests/QtDesigner/test_real_designer.py'.
+- P361. Found by a test by hand and mended 2026-12-26, by hand: 'childAt' of
+  the interface of the application ended the program while there was a window
+  whose 'accessibleRoot' gave an interface Qt had not been told of: C++ asks
+  a child that is not there where it is. RuntimeError now, which names
+  'QAccessible.registerAccessibleInterface'. See
+  'tests/QtGui/test_accessible_of_a_program.py'.
+- P360. Found by a test by hand and mended 2026-12-26, by hand; the target
+  files of QtQuick and QtDesigner are to be summoned anew: 'flags' of a
+  program's class built on QSGRenderNode was never called, and so 'cursor' of
+  one built on QDesignerFormWindowInterface. C++ waited for the 'flags' of
+  QSGNode and the 'cursor' of QWidget, which are other functions of the same
+  name. All 17,047 names C++ waits for were compared with those of the class
+  files: no other is like it. See 'tests/QtQuick/test_materials.py' and
+  'tests/test_gaps_20261212_designer.py'.
+- P359. Found by a test by hand and mended 2026-12-26, by hand; the target
+  files of QtDataVisualization and QtGraphs are to be summoned anew:
+  'QLogValue3DAxisFormatter.recalculate' ended the program while nobody had
+  asked for the labels of its axis, as a graph does: the range is 0 until
+  then, and C++ makes a list of no size, there as here. RuntimeError now. See
+  'tests/test_ledger_p344_small_ends.py'.
+- P358. Found by a test by hand and mended 2026-12-26, by hand:
+  'engine.registerAspect("input")' of Qt 3D did nothing as long as the
+  program had used no class of Qt3DInput, and so with 'logic' and
+  'animation': an aspect makes its name known as its target file is opened,
+  and an engine takes the names there are as it is made. The target files of
+  the four packages with aspects are opened first now. See the same test.
+- P357. Found by a test by hand and mended 2026-12-26, by hand:
+  'QProtobufMessageDeleter()(message)' ended the program where
+  'constructByName' had given the message: Qt removed it, and Python once
+  more. The pointer Python holds is let go of instead, and the message says
+  that it is gone. See 'tests/QtProtobuf/test_messages_that_are_there.py'.
+- P356. Found by a test by hand and mended 2026-12-26, by hand:
+  'app.nativeInterface(QNativeInterface.QX11Application)' gave None on X11,
+  and that of Wayland on Wayland: QCoreApplication was asked, which knows
+  Android alone, and not QGuiApplication. See
+  'tests/QtGui/test_beneath_on_wayland.py'.
+- P355. Found 2026-12-26 and mended by hand: a copy read what the other had
+  become. 'b = QPointF(a); a.setX(9)', and 'b.x()' was 9: the C++ object of a
+  value is made at its first use, and the other was read only then. So with
+  48 of the 736 classes that have a copy (QPointF, QCborValue, QJsonValue,
+  the lists, eight of QtTaskTree), and with what is made of a list or of
+  memory. Whatever is made of another object, a list, a dict or memory is
+  made at once now ('_readsOthers'); what is made of numbers and text waits
+  as before. See 'tests/cute/test_made_at_once.py'.
+- P354. Found by a test by hand and built 2026-12-26, by hand: the signal
+  'done' of 'QtTaskTree.QTaskInterface', the one of the 3,649 signals the
+  class files name that had no function behind it. See
+  'tests/QtTaskTree/test_recipes_and_wrappers.py'.
+- P353. Found by a test by hand and built 2026-12-26, by hand; the target
+  file of QtTaskTree is to be summoned anew: 'If(first) >> Then([a]) >>
+  ElseIf(second) >> Then([b]) >> Else([c])' could not be written, as none of
+  the classes had '>>', though the rituals were there. A group takes the
+  whole as it takes a task. The C++ objects of the ten classes are removed
+  with the Python ones now; before, each stayed for good. See the same test.
+- P352. Found by a test by hand and mended 2026-12-26, by hand:
+  'QRandomGenerator(begin, end)' and 'QRandomGenerator64(begin, end)' with
+  two addresses took the second for a length, and the program ended for want
+  of memory. See 'tests/QtCore/test_small_parts.py'.
+- P351. Found by a test by hand and mended 2026-12-26, by hand:
+  'QAbstractEventDispatcher.TimerInfoV2.interval' could be read and not
+  written. See the same test.
+- P350. Found by a test by hand and mended 2026-12-26, by hand: a program's
+  QWaylandSeat that wrote 'initialize' and handed it on got no keyboard, no
+  pointer and no touch, and nobody said so: the look of P272 waited for the
+  compositor to be created, which 'create' says only once it is through. See
+  'tests/QtWaylandCompositor/test_own_compositor.py'.
+- P349. Found by a test by hand and built 2026-12-26, by hand: the form of
+  'QTextLine.cursorToX' that reads a place and writes the one it took there:
+  'at = ctypes.c_int(2); line.cursorToX(at)', as '&at' in C++. See
+  'tests/test_ledger_p344_small_ends.py'.
+- P348. Found by a test by hand and mended 2026-12-26, by hand:
+  'QDBusConnection.objectRegisteredAt' gave an object of cutienator's own,
+  and not that of the program, where that has slots. See
+  'tests/QtDBus/test_on_a_bus.py'.
+- P347. Found by a test by hand and mended 2026-12-26, by hand; the target
+  files of eight packages are to be summoned anew: 'QMetaMethod.fromSignal'
+  and 'QMetaObject.staticMetaObject' refused 14 classes a program cannot
+  make, as QClipboard, QInputMethod, QDBusConnectionInterface and
+  QNetworkInformation. See 'tests/QtDBus/test_on_a_bus.py'.
+- P346. Found 2026-12-26 and mended by hand: 27 classes whose constructor
+  reads the clock, a file or what the program has set, or does something, had
+  their C++ object made at the first use: 'QDeadlineTimer(1000)' ran from
+  there, 'QFont()' and 'QLocale()' were those of later, 'QImage(name)' the
+  file as it was later, and 'QTemporaryDir()' made no folder until it was
+  asked. They are made at once now ('__prompt_classes__'), as every QObject
+  is. See 'tests/cute/test_made_at_once.py'.
+- P345. Found by a test by hand and built 2026-12-26, by hand; the target
+  file of QtMultimedia is to be summoned anew: a program's
+  QAbstractVideoBuffer could give no picture, as 'MapData' had one of its
+  four parts: 'bytesPerLine', 'data' and 'dataSize' are lists of four now,
+  one for each plane. The memory a program gives is measured against what Qt
+  reads for the format of the frame, ValueError where it would read past it,
+  and kept until 'unmap'. See 'tests/QtMultimedia/test_waves.py'.
+- P344. Found by a test by hand and mended 2026-12-26, by hand; the target
+  files of QtWidgets and QtHelp are to be summoned anew: a program's class
+  could not write 'initStyleOption' of a QHeaderView nor 'open' of a
+  QWaveDecoder: a class below has one of the same name with another
+  signature, which C++ hides. 'super().initStyleOption(option)' called itself
+  without end. 'nativeEvent' of three widgets of QtHelp could not be written
+  either. All 1,232 classes a program can build on, with 1,981 functions Qt
+  calls itself, were looked through. See 'tests/QtMultimedia/test_waves.py'
+  and 'tests/test_ledger_p344_small_ends.py'.
+- P343. Found 2026-12-26 and built by hand; the target files of eight
+  packages are to be summoned anew: what 'debug << value' and
+  'QDebug.toString' refused or wrote as a number, though C++ has an operator
+  for it.
+  - What C++ writes by its address: an event, 'qDebug() << event', was
+    refused, and a widget, a window, a screen, an action was written as any
+    QObject. 22 classes say which operator of Qt writes them
+    ('__said_by_address__'), and those built on them follow the nearest. An
+    event of another class than its type says is refused with ValueError, as
+    C++ reads past its end.
+  - 22 classes of Qt's rendering layer (QRhiViewport, QShaderKey, ...) and
+    QEventPoint were refused, and members of 14 enumerating classes, as
+    'QAudio.Error.OpenError', were written as numbers.
+  - A QDataStream takes a QCborSimpleType, and a QModbusPdu as such.
+  - See 'tests/QtCore/test_said_by_an_operator.py'; the texts are C++'s.
+- P342. Found by a test by hand and mended 2026-12-26, by hand: a QTextStream
+  refused a 'qfloat16' and a QDomNode. See 'tests/QtCore/test_small_parts.py'
+  and 'tests/QtXml/test_documents_changed.py'.
+- P341. Found by a test by hand and mended 2026-12-26, by hand:
+  'QAbstractFileIconProvider.icon' asked for a QApplication; a
+  QGuiApplication is enough. See 'tests/QtGui/test_icons_of_a_program.py'.
+- P340. Found by a test by hand and mended 2026-12-26, by hand: what was
+  written into a QDebug that had once been handed to 'QMetaType.debugStream'
+  or a QDebugStateSaver was lost: Python had given it away, so it was never
+  removed, and a QDebug writes its text as it is removed. Two more classes Qt
+  only borrows stayed in memory for good (QSqlRecord, QSslConfiguration). See
+  'tests/QtCore/test_said_in_lines.py'.
+- P373. Found and mended 2026-12-26, by hand: six functions asked for
+  arguments C++ fills in: 'QSystemSemaphore.setNativeKey' and
+  'QSharedMemory.setNativeKey' (a name alone), 'QUntypedBindable.
+  makeBinding()', 'QGrpcStatus()', 'QGrpcSerializationFormat()' and
+  'QOpcUaSimpleAttributeOperand("Severity")'. ClassGenerator could not say in
+  Python what Qt fills in. Counted over the headers: of 25,253 functions with
+  arguments (QtOpenGL not counted) C++ fills in some for 2,816
+  (tmp/keep/testing/round7/core/defaults.py). See
+  'tests/test_ledger_p373_left_out.py'.
+- P372. Found and mended 2026-12-26, by hand: a QVariant that holds a value
+  whose class stands inside another class or in a namespace, as
+  'QOpcUaMonitoringParameters.EventFilter' or 'Qt3DCore.QNodeId', could not
+  be read: 'value()' raised TypeError. 'Signal._findNamedClass' asked each
+  package for the whole name of C++ and never went into it; so with all 497
+  such classes. It goes in now ('Signal._findInnerClass'). See
+  'tests/test_ledger_p373_left_out.py'.
+- P371. Found and mended 2026-12-26, by hand: three signals of QtOpcUa ask a
+  program for an answer, and none could be given: 'QOpcUaKeyPair.
+  passphraseNeeded' refused every function connected to it, and
+  'QOpcUaClient.passwordForPrivateKeyRequired' and 'connectError' handed over
+  what was no more than looked at. The function is handed a QString, or the
+  QOpcUaErrorState, that Qt lends it: 'text.append(word)'. See
+  'tests/QtOpcUa/test_with_a_server.py'.
+- P370. Found and mended 2026-12-26, by hand; the target file of QtOpcUa is
+  to be summoned anew: two QOpcUaProvider that had made a client each ended
+  Python as the second one went, whatever the order; so in C++, asked: all
+  providers share the plugin of a backend, and each removes it. One provider
+  that nobody removes makes every client now. See
+  'tests/QtOpcUa/test_with_a_server.py'.
+- P369. Found by Charon and mended 2026-12-26, by hand: a copy of a
+  QOpcUaX509CertificateSigningRequest ended Python as the second of the two
+  went. Qt forgot to forbid the copy, which takes the address of the data
+  alone, so it ends a program in C++ as well. Python refuses it with
+  TypeError, and an extension that is None or is in a request already. The
+  first time QtOpcUa ran: gcheap builds it, QtMqtt and QtCoap out of Qt's
+  source since today.
+- P368. Found by Charon and mended 2026-12-26, by hand: a member whose number
+  is 2 ** 31 or more was not found where C++ handed the number over as a
+  signed one: 'QOpcUaLiteralOperand().type()' gave '<Types>.-1' and not
+  'Undefined'. So with the 'CustomBase' members of QStyle. See
+  'tests/test_cute_cute_num.py'.
+- P374. Found by the suite with worktoy 1.3.0.dev13 and mended 2026-12-26, by
+  hand, before we use that version: it looks a plain text up by itself and no
+  more asks 'Cute._resolveFromName', so that "Qt.Key('Key_Dead_a')" would
+  have been refused, as 'Key_Dead_A' differs from it in case alone. Of our
+  1,317 enumerating classes Qt.Key is the only one with such names. It works
+  with dev7 and dev13 now. See 'tests/test_cute_cute.py'.
+- P377. Found and mended 2026-12-26, by hand: '==' and '!=' of two
+  QWebEngineQuotaRequest were both True. Qt declares both and says that they
+  are never to be reached (Q_UNREACHABLE), so C++ may answer anything. The
+  class has neither now: one is equal to itself alone, as Python has it.
+- P376. Found and mended 2026-12-26, by hand; the target file of
+  QtCore5Compat is to be summoned anew: a QXmlSimpleReader with a
+  QXmlDTDHandler that says no to 'unparsedEntityDecl', and with no
+  QXmlDeclHandler, ended Python, and so in C++: Qt asks the second for the
+  words of the error (qxml.cpp, line 6445). One stands there while a document
+  is read, with the words of the first ('cuteRead' in
+  'q_xml_simple_reader.cpp').
+- P375. Found and mended 2026-12-26, by hand: 'ProtoTypeRegistrar(None)' of
+  QtProtobuf was taken, and the next message looked for by its name ended
+  Python, as in C++: Qt calls the address without a look. None and 0 are
+  refused.
 - P339. Found by a test by hand and built 2026-12-26, by hand: 19 classes of
   Wayland (17 of QtWaylandCompositor, two of QtWaylandCompositorQtShell), as
   'QWaylandXdgShell' and 'QWaylandXdgSurface', were no QObject in Python and
@@ -1435,15 +1665,16 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   name. It is made of a view that Python keeps, with the text. It is the only
   class of a public header of Qt, beside QLatin1StringMatcher, that holds such
   a view.
-- P325. OPEN, small. C++ was asked on 2026-12-25 which operators it has for two
-  objects of each of 2,067 classes (tmp/keep/charon/ops.py): 346 have some, and
-  Python lacks one that matters for 13. A QAtomicInt, a QHashSeed and a
-  QIncompatibleFlag turn into a number unasked, so that C++ compares the
-  numbers, and '==' is False in Python; a QAtomicInt has no function in Python
-  yet at all. The iterators of QMetaSequence and QMetaAssociation (8 classes)
-  have '==' and '-' from a class template; Python uses them in its own loops
-  and asks C++ there. And the sum of two QLatin1String or of two QStringRef,
-  which is a QString, is refused.
+- P325. Built 2026-12-26, by hand; the target file of QtCore is to be summoned
+  anew. C++ was asked on 2026-12-25 which operators it has for two objects of
+  each of 2,067 classes (tmp/keep/charon/ops.py): 346 have some, and Python
+  lacked one that matters for 13. Two iterators of a QSequentialIterable, a
+  QAssociativeIterable and the two classes of QtMetaContainerPrivate compare
+  now, so that 'iterable.find(key) == iterable.end()' says that there is no
+  such key; two of different containers are never equal. A QAtomicInt has all
+  its functions, a QHashSeed and a QIncompatibleFlag compare as the numbers
+  they are, and the sum of two QLatin1String or two QStringRef is a text. See
+  'tests/test_ledger_p325_operators.py'.
 - P324. Found by Charon and mended 2026-12-25, by hand: 'destroy()' of an
   'ExternalRefCountData' of QtSharedPointer that names no destroyer called the
   address 0. It raises a ValueError. One that names an address of the program
@@ -4152,13 +4383,12 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   where a list or a map holds QVariant, None an empty one; an object Qt has
   no QVariant of is refused still. Three older tests held the refusal
   (changed). His word 'strict' changes it.
-- P172. Found 2026-12-17, open, older: the namespace QtTaskTree has 13
-  constants, as 'sequential', 'parallel', 'stopOnError',
-  'finishAllAndSuccess', 'nullItem' and 'successItem', and the function
-  'workflowPolicy', and cutienator has none of them. 'ParallelLimit(1)'
-  stands for 'sequential' and 'ParallelLimit(0)' for 'parallel'; for a policy
-  nothing does. Not begun: his PC has no QtTaskTree, so nothing of it could
-  be tried.
+- P172. Found 2026-12-17, built 2026-12-26, by hand; the target file of
+  QtTaskTree is to be summoned anew: the 13 constants of the namespace
+  QtTaskTree, as 'sequential', 'parallel', 'stopOnError',
+  'finishAllAndSuccess', 'nullItem' and 'successItem', and its function
+  'workflowPolicy' ('_constants.py'). gcheap has QtTaskTree, so that each was
+  tried in a group. See 'tests/QtTaskTree/test_short_names.py'.
 - P171. Found and struck 2026-12-17, by hand, older:
   'QSqlDatabase.addDatabase("QSQLITE")' with no QCoreApplication ended the
   program as the result went, and a few lines of C++ do the same: Qt warns,

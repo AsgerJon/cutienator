@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtGui/qinputmethod.h, Qt 6.12.0. Changes made here are lost.
+//  QtGui/qinputmethod.h, Qt 6.12.0. Changes made here are lost, save
+//  'ritual_method_list_QInputMethod', written
+//  by hand on 2026-12-26 (the ledger's P347), and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
+#include <QtCore/qmetaobject.h>
 #include <QtGui/qinputmethod.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qtransform.h>
@@ -234,3 +238,13 @@ void ritual_ZN12QInputMethod21inputDirectionChangedEN2Qt15LayoutDirectionE(
     Qt::LayoutDirection newDirection) {
   self->inputDirectionChanged(newDirection);
 }
+
+//  the method list moc wrote for QInputMethod, for
+//      'QMetaMethod.fromSignal' and 'QMetaObject.staticMetaObject'. By hand on
+//      2026-12-26 (the ledger's P347): RitualGenerator writes it only where
+//      Python can make an object of the class.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QInputMethod() {
+  return &QInputMethod::staticMetaObject;
+}
+

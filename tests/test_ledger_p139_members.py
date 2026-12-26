@@ -19,7 +19,8 @@ from worktoy.work_test import BaseTest
 
 from cutienator.cute import CuteValue, Signal, Slot, qint8, qint64, quint8
 from cutienator.cute import quint64
-from cutienator.QtCore import QByteArray, QCborStreamReader, QDataStream
+from cutienator.QtCore import QByteArray, QCborSimpleType
+from cutienator.QtCore import QCborStreamReader, QDataStream
 from cutienator.QtCore import QDebug, QDir, QEvent, QIODeviceBase
 from cutienator.QtCore import QModelRoleData, QObject, QSettings, QString
 from cutienator.QtCore import QPoint, Qt, QVariant
@@ -97,8 +98,11 @@ class TestLedgerP139Members(BaseTest):
                      'QEvent::Type(2000)')
     self.assertEqual(self._written((KEY, 5)), 'std::tuple(Qt::Key_A, 5) ')
     self.assertEqual(self._written([KEY]), 'QList(QVariant(int, 65)) ')
-    #  One Qt's meta-types do not know is its number.
-    self.assertEqual(QDebug.toString(QDir.Filter.Dirs), '1')
+    #  One Qt's meta-types do not know has an operator of its own, or is its
+    #  number (2026-12-26, the ledger's P343).
+    self.assertEqual(
+        QDebug.toString(QDir.Filter.Dirs), 'QDir::Filters( Dirs ) ')
+    self.assertEqual(QDebug.toString(QDir.SortFlag.Time), '1')
 
   def test_variant(self) -> None:
     """'QVariant.fromValue' keeps the type, 'QVariant()' the number."""
@@ -115,7 +119,14 @@ class TestLedgerP139Members(BaseTest):
       self.assertEqual(QVariant(member).typeName(), 'int')
       self.assertEqual(QVariant(member).value(), member.value)
       self.assertIs(QVariant(member).value(type(member)), member)
-    self.assertEqual(QVariant.fromValue(QDir.Filter.Dirs).typeName(), 'int')
+    held = QVariant.fromValue(QDir.Filter.Dirs)
+    self.assertEqual(held.typeName(), 'QFlags<QDir::Filter>')
+    self.assertIs(held.value(), QDir.Filter.Dirs)
+    held = QVariant.fromValue(QCborSimpleType.Null)
+    self.assertEqual(held.typeName(), 'QCborSimpleType')
+    self.assertIs(held.value(), QCborSimpleType.Null)
+    self.assertEqual(
+        QVariant.fromValue(QDir.SortFlag.Time).typeName(), 'int')
     own = QEvent.Type(2000)
     self.assertIs(QVariant.fromValue(own).value(QEvent.Type), own)
     with self.assertRaises(TypeError):

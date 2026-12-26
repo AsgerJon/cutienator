@@ -8,7 +8,8 @@ Qt3DExtras::Qt3DWindow binding of the Qt C++
 #  'activeFrameGraph', '__init__', '_mayDraw', '_askToDraw', written by hand
 #  on 2026-12-24, and 'setActiveFrameGraph', 'registerAspect', written by
 #  hand on 2026-12-24, and 'defaultFrameGraph', 'camera', 'renderSettings',
-#  written by hand on 2026-12-24, and kept by hand; see
+#  written by hand on 2026-12-24, and '__init__', written by hand on
+#  2026-12-26 (the ledger's P358), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -384,6 +385,8 @@ class Qt3DWindow(QWindow):
       Passed on as its number. May be left out, as in Qt: it is then
       Qt3DRender.API.RHI.
     """
+    #  The engine it makes takes the names of the aspects there are.
+    Qt3DCore.QAspectEngine._learnAspects()
     #  Qt3DExtras::Qt3DWindow::Qt3DWindow(QScreen *screen, Qt3DRender::API
     #      a1)
     self._noteCreation(Qt3DWindow, lambda: Rituals.callFrom(

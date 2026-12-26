@@ -15,8 +15,9 @@ QDebug binding of the Qt C++
 #  written by hand on 2026-12-22, and '_needModels', '_streamBy', written by
 #  hand on 2026-12-23, and '__stream_writers__', '_getStream', '_noteWriter',
 #  '_cuteOwning', '__init__', 'swap', written by hand on 2026-12-23, and
-#  '_findErased', '_needModels', written by hand on 2026-12-25, and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '_findErased', '_needModels', written by hand on 2026-12-25, and
+#  '_byAddress', '_findErased', '_streamBy' on 2026-12-26 (the ledger's
+#  P343), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -606,6 +607,8 @@ class QDebug(QIODeviceBase):
     Puts into the QDebug what its other forms do not name, as
     Qt's operator for the type of it writes it:
 
+    - What C++ writes by its address: an event, a widget, a window, an item
+      of a scene or of Qt Quick, and a few more; see '_byAddress'.
     - A value of a class of Qt, as 'debug << QPoint(1, 2)', a member of an
       enumerating class, as 'debug << Qt.Key.Key_A', a QObject, a list and a
       dict: see 'QDebug.toString'.
@@ -1087,6 +1090,33 @@ class QDebug(QIODeviceBase):
     return QDebug._cuteAt(address)
 
   @staticmethod
+  def _byAddress(value: Any) -> Optional[Tuple[Any, Any, int]]:
+    """
+    Gives what '_findErased' gives, for a value of a class C++ writes by its
+    address, as 'qDebug() << event' does in an 'event(QEvent *event)': the
+    QMetaType of 'QEvent *', and where that address stands. None for any
+    other value. The nearest class that says '__said_by_address__' counts, as
+    C++ takes the nearest operator. Written by hand on 2026-12-26 (the
+    ledger's P343).
+
+    Raises
+    ------
+
+    ValueError
+      The value is an event of another class than Qt reads one of its type
+      as; see 'QEvent._lookBeforeHanding'.
+    """
+    said = getattr(type(value), '__said_by_address__', None)
+    if said is None:
+      return None
+    from . import QMetaType
+    partName, qtClass = said
+    place = ctypes.c_void_p(int(CuteMixin._lentAddressOf(value, qtClass)))
+    target = QMetaType._cuteOwning(Rituals.callFrom(
+        partName, 'ritual_address_type_%s' % qtClass))
+    return (value, place), target, ctypes.addressof(place)
+
+  @staticmethod
   def _findErased(value: Any) -> Tuple[Any, Any, int]:
     """Gives what a ritual writing a value to a QDebug by its type takes:
     what is held until the ritual has read it, the QMetaType of the value
@@ -1111,6 +1141,9 @@ class QDebug(QIODeviceBase):
     from . import QMetaType, QObject, QVariant
     QDebug._refuseWide(value)
     QDebug._needModels(value)
+    pointed = QDebug._byAddress(value)
+    if pointed is not None:
+      return pointed
     qtClass = getattr(type(value), '__qt_class__', None)
     if isinstance(qtClass, str) and not isinstance(value, QObject):
       held = value
@@ -1185,8 +1218,10 @@ class QDebug(QIODeviceBase):
     - A value of a class of Qt, as a QUrl or a 'QList[int]': its class.
       Qt reads it where it is, as C++ reads 'const T &'.
     - A QObject: 'QObject *', written by Qt's operator for 'const QObject
-      *', as 'QTimer(0x55d0, name = "tick")', also where the class has an
-      operator of its own in C++, as QWidget has.
+      *', as 'QTimer(0x55d0, name = "tick")', or by that of the nearest class
+      that has its own, as QWidget has.
+    - What else C++ writes by its address, as a QEvent, a QGraphicsItem or a
+      QSGNode: 'QMouseEvent(MouseButtonPress LeftButton pos=5,5 ...)'.
     - A list or a tuple (of text alone as a 'QStringList') and a dict
       with text keys: 'QVariantList' and 'QVariantMap'.
     - A QVariant: 'QVariant', as 'QVariant(int, 5)'.
@@ -1319,6 +1354,12 @@ class QDebug(QIODeviceBase):
     from . import QMetaType, QObject, QVariant
     QDebug._refuseWide(object)
     QDebug._needModels(object)
+    pointed = QDebug._byAddress(object)
+    if pointed is not None:
+      _held, target, place = pointed
+      return Rituals.callFrom(
+          'QtCore', QDebug.__stream_by_type__[which],
+          QDebug._valueOf(target), place)
     qtClass = getattr(type(object), '__qt_class__', None)
     if isinstance(qtClass, str) and not isinstance(object, QObject):
       held = object

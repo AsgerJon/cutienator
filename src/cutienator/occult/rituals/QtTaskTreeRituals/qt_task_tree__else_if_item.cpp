@@ -9,6 +9,7 @@
 //  ritual_cute_else_if_item_conditions_drop and
 //  ritual_cute_else_if_item_next_condition, written by hand on 2026-12-06
 //  and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P353): the destructor.
 #include <QtTaskTree/qconditional.h>
 #include <QtTaskTree/qtasktree.h>
 #include <QtCore/QList>
@@ -158,4 +159,12 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_else_if_item_conditions_drop(
     QList<QtTaskTree::ConditionData> *conditions) {
   delete conditions;
+}
+
+//  QtTaskTree::ElseIfItem::~ElseIfItem(), which Qt declares by a macro. By hand on
+//      2026-12-26 (the ledger's P353), so that Python can own one.
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree10ElseIfItemD1Ev(
+    QtTaskTree::ElseIfItem *self) {
+  delete self;
 }

@@ -27,6 +27,7 @@
     "ritual_cute_shader_key_list_add": ["nothing", "address", "address"],
     "ritual_cute_shader_key_list_size": ["long long", "address"],
     "ritual_cute_shader_key_list_at": ["address", "address", "long long"],
-    "ritual_cute_shader_key_list_drop": ["nothing", "address"]
+    "ritual_cute_shader_key_list_drop": ["nothing", "address"],
+    "ritual_meta_type_QShaderKey": ["address"]
   }
 }

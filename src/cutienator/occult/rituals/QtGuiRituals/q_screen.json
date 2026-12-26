@@ -109,6 +109,7 @@
     ],
     "ritual_list_meta_type_QScreen_ptr": ["address"],
     "ritual_list_meta_sequence_QScreen_ptr": ["address"],
-    "ritual_cute_screen_handle": ["address", "address"]
+    "ritual_cute_screen_handle": ["address", "address"],
+    "ritual_address_type_QScreen": ["address"]
   }
 }

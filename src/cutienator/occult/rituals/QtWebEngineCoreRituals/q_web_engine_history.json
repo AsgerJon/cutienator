@@ -48,6 +48,7 @@
     ],
     "ritual_ZlsR11QDataStreamRK17QWebEngineHistory": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineHistory": ["address"]
   }
 }

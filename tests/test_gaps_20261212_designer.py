@@ -431,6 +431,24 @@ class TestGaps20261212Designer(BaseTest):
           ('address', 'list', 'QList|QtWidgets:QWidget'),
           (('address', 'list', 'QList|QtWidgets:QWidget'),)),))
 
+  def test_form_window_cursor(self) -> None:
+    """'cursor' is an abstract method, which Qt asks of a class of a program
+    (2026-12-26, the ledger's P360): C++ waited for that of a QWidget."""
+    from cutienator.QtDesigner import QDesignerFormWindowInterface
+    from cutienator.occult import Rituals
+    self._createForm([], [])
+    asked = []  # type: List[Any]
+    kind = _writeEvery(
+        QDesignerFormWindowInterface, 'Form',
+        {'cursor': lambda one: asked.append(one)})
+    form = kind()
+    self.assertIsNone(Rituals.callFrom(
+        'QtDesigner', 'ritual_ZNK28QDesignerFormWindowInterface6cursorEv',
+        form.uglySide.getAddress()))
+    self.assertEqual(asked, [form])
+    with self.assertRaises(NotImplementedError):
+      QDesignerFormWindowInterface.cursor(form)
+
   def test_form_window_simplify_handed_qt_list(self) -> None:
     """Qt hands the 'simplifySelection' of a class of Python its own
     list, as a QList[QWidget]."""

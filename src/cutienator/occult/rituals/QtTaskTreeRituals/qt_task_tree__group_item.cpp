@@ -7,6 +7,8 @@
 //  ritual_list_drop_QtTaskTree__GroupItem, the rituals of Qt's
 //  'QList<QtTaskTree::GroupItem>', for GroupItem.addChildren, written by
 //  hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P172): ritual_cute_task_tree_policy
+//  and ritual_cute_task_tree_constant.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qtasktree.h>
 #include <QtTaskTree/QtTaskTree>
@@ -236,4 +238,34 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QtTaskTree__GroupItem() {
   return new QMetaSequence(
       QMetaSequence::fromContainer<QList<QtTaskTree::GroupItem>>());
+}
+
+//  QtTaskTree::GroupItem QtTaskTree::workflowPolicy(WorkflowPolicy policy)
+//      By hand on 2026-12-26 (the ledger's P172).
+extern "C" Q_DECL_EXPORT
+QtTaskTree::GroupItem *ritual_cute_task_tree_policy(int policy) {
+  return new QtTaskTree::GroupItem(QtTaskTree::workflowPolicy(
+      static_cast<QtTaskTree::WorkflowPolicy>(policy)));
+}
+
+//  A copy of one of the 13 constants of the namespace, by its place among
+//  them. By hand on 2026-12-26 (the ledger's P172).
+extern "C" Q_DECL_EXPORT
+QtTaskTree::GroupItem *ritual_cute_task_tree_constant(int which) {
+  switch (which) {
+    case 0: return new QtTaskTree::ExecutionMode(QtTaskTree::sequential);
+    case 1: return new QtTaskTree::ExecutionMode(QtTaskTree::parallel);
+    case 2: return new QtTaskTree::ExecutionMode(QtTaskTree::parallelIdealThreadCountLimit);
+    case 3: return new QtTaskTree::GroupItem(QtTaskTree::stopOnError);
+    case 4: return new QtTaskTree::GroupItem(QtTaskTree::continueOnError);
+    case 5: return new QtTaskTree::GroupItem(QtTaskTree::stopOnSuccess);
+    case 6: return new QtTaskTree::GroupItem(QtTaskTree::continueOnSuccess);
+    case 7: return new QtTaskTree::GroupItem(QtTaskTree::stopOnSuccessOrError);
+    case 8: return new QtTaskTree::GroupItem(QtTaskTree::finishAllAndSuccess);
+    case 9: return new QtTaskTree::GroupItem(QtTaskTree::finishAllAndError);
+    case 10: return new QtTaskTree::GroupItem(QtTaskTree::nullItem);
+    case 11: return new QtTaskTree::ExecutableItem(QtTaskTree::successItem);
+    case 12: return new QtTaskTree::ExecutableItem(QtTaskTree::errorItem);
+  }
+  return nullptr;
 }

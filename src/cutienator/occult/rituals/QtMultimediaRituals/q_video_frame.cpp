@@ -5,6 +5,7 @@
 //  ledger's P2): the constructor taking a
 //  std::unique_ptr<QAbstractVideoBuffer>, which the class file named and
 //  no ritual file had, with the two header files it needs.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <memory>
 #include <QtMultimedia/qabstractvideobuffer.h>
 #include <QtMultimedia/qvideoframe.h>
@@ -13,6 +14,7 @@
 #include <QtCore/qsize.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
+#include <QtCore/qdebug.h>
 
 //  QVideoFrame::QVideoFrame()
 extern "C" Q_DECL_EXPORT
@@ -376,3 +378,12 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QVideoFrame() {
   return &QVideoFrame::staticMetaObject;
 }
+
+//  the QMetaType of QVideoFrame::HandleType,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QVideoFrame_HandleType() {
+  return new QMetaType(QMetaType::fromType<QVideoFrame::HandleType>());
+}
+

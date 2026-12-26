@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtCore/qdir.h,
 //  Qt 6.12.0. Edited by hand on 2026-11-25: added by hand, instances of
 //  templates of the class: 4. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtCore/qdir.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qnamespace.h>
@@ -11,6 +12,7 @@
 #include <QtCore/QString>
 #include <optional>
 #include <QtCore/QFile>
+#include <QtCore/qdebug.h>
 
 //  QDir::QDir(const QDir &a0)
 extern "C" Q_DECL_EXPORT
@@ -616,3 +618,12 @@ extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QDir() {
   return new QMetaType(QMetaType::fromType<QDir>());
 }
+
+//  the QMetaType of QDir::Filters,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDir_Filter() {
+  return new QMetaType(QMetaType::fromType<QDir::Filters>());
+}
+

@@ -3,7 +3,10 @@
 //  Edited by hand on 2026-12-06: ritual_cute_texture_mip_level_range,
 //  ritual_cute_texture_min_mag_filters and
 //  ritual_cute_texture_level_of_detail_range.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtOpenGL/qtopenglglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtOpenGL/qopengltexture.h>
 #include <QtGui/qimage.h>
@@ -1203,6 +1206,22 @@ QMetaType *ritual_map_meta_type_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiHash<QOpenGLContext *, QOpenGLTexture *>>());
+}
+
+//  An address of a QOpenGLTexture and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQOpenGLTexture {
+  QOpenGLTexture *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQOpenGLTexture &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QOpenGLTexture() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQOpenGLTexture>());
 }
 
 #endif  // !defined(QT_NO_OPENGL)

@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
+//  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
+//  'ritual_method_list_QtTaskTree_QTaskInterface', written
+//  by hand on 2026-12-26 (the ledger's P347), and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
+#include <QtCore/qmetaobject.h>
 #include <QtTaskTree/qtasktree.h>
 #include <QtCore/qstring.h>
 
@@ -67,3 +71,13 @@ bool ritual_ZN10QtTaskTree14QTaskInterface5eventEP6QEvent(
     QEvent *event) {
   return self->event(event);
 }
+
+//  the method list moc wrote for QtTaskTree::QTaskInterface, for
+//      'QMetaMethod.fromSignal' and 'QMetaObject.staticMetaObject'. By hand on
+//      2026-12-26 (the ledger's P347): RitualGenerator writes it only where
+//      Python can make an object of the class.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QtTaskTree_QTaskInterface() {
+  return &QtTaskTree::QTaskInterface::staticMetaObject;
+}
+

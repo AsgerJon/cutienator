@@ -342,6 +342,9 @@
     ],
     "ritual_own_ZNK11QHeaderView23initStyleOptionForIndexEP18QStyleOptionHeaderi": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_own_ZNK11QHeaderView15initStyleOptionEP18QStyleOptionHeader": [
+      "nothing", "address", "address"
     ]
   }
 }

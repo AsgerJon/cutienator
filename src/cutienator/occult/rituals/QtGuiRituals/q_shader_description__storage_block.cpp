@@ -8,11 +8,13 @@
 //  class of Qt is read in place. The last five are those of
 //  'QList<QShaderDescription::StorageBlock>', the list of them. The dev
 //  tooling writes no ritual file for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qshaderdescription.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmetacontainer.h>
 #include <QtCore/qmetatype.h>
+#include <QtCore/qdebug.h>
 
 //  QShaderDescription::StorageBlock::StorageBlock(), which the compiler
 //      writes: every data member as Qt's declaration sets it
@@ -236,3 +238,12 @@ void ritual_cute_shader_storage_block_list_drop(
     QList<QShaderDescription::StorageBlock> *self) {
   delete self;
 }
+
+//  the QMetaType of QShaderDescription::StorageBlock,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QShaderDescription_StorageBlock() {
+  return new QMetaType(QMetaType::fromType<QShaderDescription::StorageBlock>());
+}
+

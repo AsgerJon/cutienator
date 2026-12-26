@@ -4,7 +4,9 @@ Qt3DExtras::Quick::Qt3DQuickWindow binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DQuickExtras/qt3dquickwindow.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DQuickExtras/qt3dquickwindow.h, Qt 6.12.0. Changes made here are lost,
+#  save '__init__', written by hand on 2026-12-26 (the ledger's P358), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -326,6 +328,9 @@ class Qt3DQuickWindow(QWindow):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
+    #  The engine it makes takes the names of the aspects there are.
+    from ....Qt3DCore import QAspectEngine
+    QAspectEngine._learnAspects()
     #  Qt3DExtras::Quick::Qt3DQuickWindow::Qt3DQuickWindow(QWindow *parent)
     self._noteCreation(Qt3DQuickWindow, lambda: Rituals.callFrom(
         'Qt3DQuickExtras',

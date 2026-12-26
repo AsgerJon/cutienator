@@ -5,8 +5,9 @@ QHashSeed binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qhashfunctions.h, Qt 6.12.0. Changes made here are lost, save
-#  '__index__', '__int__', written by hand on 2026-12-07 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__index__', '__int__', written by hand on 2026-12-07, and '__eq__',
+#  '__ne__', written by hand on 2026-12-26 (the ledger's P325), and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,6 +19,9 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any
 
 
 class QHashSeed(CuteMixin, metaclass=MetaCute):
@@ -178,6 +182,19 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
     """
     #  size_t QHashSeed::operator unsigned long() const
     return self.uglySide.call('ritual_ZNK9QHashSeedcvmEv')
+
+  def __eq__(self, other: object) -> Any:
+    """Compares the numbers, as C++ does with one of these on either side. By
+    hand on 2026-12-26 (the ledger's P325)."""
+    if isinstance(other, (int, QHashSeed)) and not isinstance(other, bool):
+      return int(self) == int(other)
+    return NotImplemented
+
+  def __ne__(self, other: object) -> Any:
+    """As '__eq__', the other way round."""
+    if isinstance(other, (int, QHashSeed)) and not isinstance(other, bool):
+      return int(self) != int(other)
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

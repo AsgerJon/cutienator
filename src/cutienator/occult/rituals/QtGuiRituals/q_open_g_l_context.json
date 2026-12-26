@@ -91,6 +91,7 @@
     ],
     "ritual_list_meta_type_QOpenGLContext_ptr": ["address"],
     "ritual_list_meta_sequence_QOpenGLContext_ptr": ["address"],
-    "ritual_cute_gl_ints": ["nothing", "int", "address", "address"]
+    "ritual_cute_gl_ints": ["nothing", "int", "address", "address"],
+    "ritual_address_type_QOpenGLContext": ["address"]
   }
 }

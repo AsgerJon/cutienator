@@ -7,6 +7,8 @@
 //  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the
 //  rituals of insertIndices, of the private constructor and destructor and of
 //  the private data member d, which Qt declares private.
+//  Edited by hand on 2026-12-26 (the ledger's P347): the method list.
+#include <QtCore/qmetaobject.h>
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
 #if QT_CONFIG(fullqthelp)
@@ -98,5 +100,14 @@ void ritual_ZN15QHelpIndexModel12indexCreatedEv(QHelpIndexModel *self) {
 //  in the place of an address and a count.
 
 #if QT_CONFIG(fullqthelp)
+
+//  the method list moc wrote for QHelpIndexModel, for
+//      'QMetaMethod.fromSignal' and 'QMetaObject.staticMetaObject'. By hand on
+//      2026-12-26 (the ledger's P347): RitualGenerator writes it only where
+//      Python can make an object of the class.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QHelpIndexModel() {
+  return &QHelpIndexModel::staticMetaObject;
+}
 
 #endif  // QT_CONFIG(fullqthelp)

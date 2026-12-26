@@ -10,7 +10,9 @@ QtTaskTree::GroupItem binding of the Qt C++
 #  list of items) and '__implicit_from__', written by hand on 2026-12-14, and
 #  'GroupData.m_groupHandler', written by hand on 2026-12-22, and
 #  'GroupData.m_parallelLimit', 'GroupData.m_workflowPolicy', written by hand
-#  on 2026-12-22, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  on 2026-12-22, and '__init__' (its form taking a choice) and
+#  '__implicit_from__' on 2026-12-26 (the ledger's P353), and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -803,8 +805,13 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
   #  taken: written by hand on 2026-12-14, a QtTaskTree::Storage, by Qt's
   #  constructor template 'GroupItem(const Storage<StorageStruct>
   #  &storage)'. A call given one where a QtTaskTree::GroupItem is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QtTaskTree::Storage',)
+  #  makes one of it; see 'CuteSpace'. Since 2026-12-26 (the ledger's P353)
+  #  an iterator as well, and a choice, 'If(one) >> Then([two]) >>
+  #  Else([three])'.
+  __implicit_from__ = (
+      'QtTaskTree::Storage', 'QtTaskTree::Iterator', 'QtTaskTree::ThenItem',
+      'QtTaskTree::ElseItem',
+  )
 
   #  Written by hand on 2026-12-07: Qt's '~QtTaskTree::GroupItem()', which
   #  RitualGenerator wrote no ritual of, by the ritual written by hand for
@@ -961,6 +968,29 @@ class GroupItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(GroupItem, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItemC1ERKNS_8IteratorE',
         self._valueOf(loop),
+    ))
+
+  @overload(WAIT['QtTaskTree.ThenItem'])
+  @overload(WAIT['QtTaskTree.ElseItem'])
+  def __init__(self, item: object) -> None:
+    """
+    Makes the item of a choice, 'If(first) >> Then([second])' with or without
+    an 'Else', as C++ makes it with the 'operator ExecutableItem() const' of
+    either class: a group takes a choice as it takes a task. Written by hand
+    on 2026-12-26 (the ledger's P353).
+
+    Parameters
+    ----------
+
+    item : object
+      A QtTaskTree.ThenItem or a QtTaskTree.ElseItem, which stays Python's
+      own.
+    """
+    whole = QtTaskTree.ExecutableItem(item)
+    #  QtTaskTree::GroupItem::GroupItem(const GroupItem &other)
+    self._noteCreation(GroupItem, lambda: Rituals.callFrom(
+        'QtTaskTree', 'ritual_ZN10QtTaskTree9GroupItemC1ERKS0_',
+        self._valueOf(whole),
     ))
 
   @overload()

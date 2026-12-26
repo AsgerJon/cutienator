@@ -18,10 +18,12 @@ QAccessibleInterface binding of the Qt C++
 #  'hyperlinkInterface', written by hand on 2026-12-24, and
 #  'selectionInterface', written by hand on 2026-12-24, and
 #  'attributesInterface', written by hand on 2026-12-24, and
-#  'viewportInterface', written by hand on 2026-12-24, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-12:
-#  '__virtual_left_out__', which held the function relations alone, now among
-#  the virtual functions.
+#  'viewportInterface', written by hand on 2026-12-24, and
+#  '__said_by_address__', written by hand on 2026-12-26 (the ledger's P343),
+#  and 'childAt', '_needChildren', written by hand on 2026-12-26 (the
+#  ledger's P361), and kept by hand; see bin/dev_tooling/by_hand.txt. Taken
+#  out by hand on 2026-12-12: '__virtual_left_out__', which held the function
+#  relations alone, now among the virtual functions.
 from __future__ import annotations
 
 import builtins
@@ -123,6 +125,12 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleInterface'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtGui', 'QAccessibleInterface')
+
   #  Qt has each under a number and removes it with nobody told; see
   #  'AccessibleUgly' (2026-12-24, the ledger's P269).
   __ugly_class__ = AccessibleUgly
@@ -423,6 +431,9 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       Called on an object of a class of a program built on
       QAccessibleInterface, as 'super().childAt(x, y)': Qt has no 'childAt'
       of its own to run.
+
+    RuntimeError
+      See '_needChildren'.
     """
     #  QAccessibleInterface *QAccessibleInterface::childAt(int x, int y)
     #      const
@@ -431,6 +442,9 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
       it is an abstract method, which '%s' writes itself."""
       info = infoSpec % type(self).__name__
       raise NotImplementedError(' '.join(info.split()))
+    from ..QtCore import QCoreApplication
+    if self.object() is QCoreApplication.instance() is not None:
+      self._needChildren()
     address = self.uglySide.call(
         'ritual_ZNK20QAccessibleInterface7childAtEii', x, y,
     )
@@ -856,6 +870,28 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _needChildren(self) -> None:
+    """
+    Looks whether each child there is said to be is there, before Qt's
+    'QAccessibleObject::childAt' asks each where it is: C++ reads through
+    nothing where one is missing, as for a window whose 'accessibleRoot' gave
+    an interface Qt has not been told of. Written by hand on 2026-12-26 (the
+    ledger's P361).
+
+    Raises
+    ------
+
+    RuntimeError
+      One is missing.
+    """
+    for index in range(self.childCount()):
+      if self.child(index) is None:
+        infoSpec = """Child %d of this '%s' has no interface Qt knows of:
+        hand the one a window gives with 'accessibleRoot' to
+        'QAccessible.registerAccessibleInterface' first."""
+        info = infoSpec % (index, type(self).__name__)
+        raise RuntimeError(' '.join(info.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

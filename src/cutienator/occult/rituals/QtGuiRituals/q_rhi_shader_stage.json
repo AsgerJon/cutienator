@@ -21,6 +21,7 @@
     "ritual_cute_rhi_shader_stage_set_shader_variant": [
       "nothing", "address", "int"
     ],
-    "ritual_cute_rhi_shader_stage_equal": ["bool", "address", "address"]
+    "ritual_cute_rhi_shader_stage_equal": ["bool", "address", "address"],
+    "ritual_meta_type_QRhiShaderStage": ["address"]
   }
 }

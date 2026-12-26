@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineCore/qwebenginehistory.h, Qt 6.12.0. Changes made here are
 //  lost.
+//  Edited by hand on 2026-12-26 (the ledger's P347): the method list.
+#include <QtCore/qmetaobject.h>
 #include <QtWebEngineCore/qwebenginehistory.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
@@ -183,3 +185,13 @@ QDataStream *ritual_ZlsR11QDataStreamRK17QWebEngineHistory(
     const QWebEngineHistory *a1) {
   return &(operator<<(*a0, *a1));
 }
+
+//  the method list moc wrote for QWebEngineHistory, for
+//      'QMetaMethod.fromSignal' and 'QMetaObject.staticMetaObject'. By hand on
+//      2026-12-26 (the ledger's P347): RitualGenerator writes it only where
+//      Python can make an object of the class.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWebEngineHistory() {
+  return &QWebEngineHistory::staticMetaObject;
+}
+

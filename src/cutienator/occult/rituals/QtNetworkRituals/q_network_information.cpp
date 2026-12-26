@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtNetwork/qnetworkinformation.h, Qt 6.12.0. Changes made here are lost.
+//  QtNetwork/qnetworkinformation.h, Qt 6.12.0. Changes made here are lost, save
+//  'ritual_method_list_QNetworkInformation', written
+//  by hand on 2026-12-26 (the ledger's P347), and kept by hand; see
+//  bin/dev_tooling/by_hand.txt.
+#include <QtCore/qmetaobject.h>
 #include <QtNetwork/qnetworkinformation.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qstringview.h>
@@ -176,3 +180,13 @@ void ritual_ZN19QNetworkInformation16isMeteredChangedEb(
     bool isMetered) {
   self->isMeteredChanged(isMetered);
 }
+
+//  the method list moc wrote for QNetworkInformation, for
+//      'QMetaMethod.fromSignal' and 'QMetaObject.staticMetaObject'. By hand on
+//      2026-12-26 (the ledger's P347): RitualGenerator writes it only where
+//      Python can make an object of the class.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QNetworkInformation() {
+  return &QNetworkInformation::staticMetaObject;
+}
+

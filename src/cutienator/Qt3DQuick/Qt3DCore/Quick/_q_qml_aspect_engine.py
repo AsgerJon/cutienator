@@ -4,7 +4,9 @@ Qt3DCore::Quick::QQmlAspectEngine binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  Qt3DQuick/qqmlaspectengine.h, Qt 6.12.0. Changes made here are lost.
+#  Qt3DQuick/qqmlaspectengine.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', written by hand on 2026-12-26 (the ledger's P358), and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -315,6 +317,9 @@ class QQmlAspectEngine(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
+    #  The engine it makes takes the names of the aspects there are.
+    from ....Qt3DCore import QAspectEngine
+    QAspectEngine._learnAspects()
     #  Qt3DCore::Quick::QQmlAspectEngine::QQmlAspectEngine(QObject *parent)
     self._noteCreation(QQmlAspectEngine, lambda: Rituals.callFrom(
         'Qt3DQuick',

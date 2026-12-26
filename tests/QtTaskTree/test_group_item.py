@@ -25,6 +25,8 @@ class TestGroupItem(CharonTest):
     #  QtTaskTree::GroupItem::GroupItem(const GroupItem &other)
     made = GroupItem(GroupItem(GroupItem.Type.Group))
     made = GroupItem(GroupItem())
+    made = GroupItem(GroupItem(GroupItem.Type.Group))
+    made = GroupItem(GroupItem())
     #  QtTaskTree::GroupItem::GroupItem()
     made = GroupItem()
     #  QtTaskTree::GroupItem::GroupItem(Type type)

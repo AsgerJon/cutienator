@@ -16,8 +16,9 @@ QMetaType binding of the Qt C++
 #  'fromType', '_findCuteHolder', written by hand on 2026-12-17, and
 #  'create', 'destroy', 'construct', 'destruct', 'convert', 'view',
 #  'compare', 'equals', 'save', 'load', 'debugStream', '_cuteHeld',
-#  '_cuteMadeByQt', written by hand on 2026-12-19, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_cuteMadeByQt', written by hand on 2026-12-19, and 'fromType',
+#  '_ownOfMembers', written by hand on 2026-12-26 (the ledger's P343), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import builtins
@@ -2592,6 +2593,9 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
       return QMetaType(Rituals.callFrom(
           'QtCore', 'ritual_cute_type_id', held.encode()))
     if issubclass(cls, (CuteNum, CuteFlags)):
+      own = QMetaType._ownOfMembers(cls)
+      if own is not None:
+        return own
       from . import QMetaEnum
       return QMetaEnum.fromType(cls).metaType()
     from . import QMetaObject, QObject
@@ -2623,6 +2627,24 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
           vars(holder)['__qt_class__'].replace('::', '_'))
     address = Rituals.callFrom(partName, ritualName)
     return QMetaType._cuteOwning(address)
+
+  @staticmethod
+  def _ownOfMembers(cls: type) -> Optional[QMetaType]:
+    """
+    Gives the QMetaType of an enumerating class no meta-object of Qt knows
+    and Qt has an operator for all the same that writes a member to a QDebug,
+    as 'QAudio.Error': a ritual has the compiler fill it in, as for a class.
+    None for any other, as nearly all are. Written by hand on 2026-12-26 (the
+    ledger's P343).
+    """
+    partName = CuteMixin._findPartOf(cls)
+    if partName is None:
+      return None
+    names = [cls.getSpaceName() or '', *cls.__qualname__.split('.')]
+    ritualName = 'ritual_meta_type_%s' % '_'.join(filter(None, names))
+    if ritualName not in Rituals.getSigils(partName):
+      return None
+    return QMetaType._cuteOwning(Rituals.callFrom(partName, ritualName))
 
   @staticmethod
   def _findCuteHolder(cls: type) -> type:

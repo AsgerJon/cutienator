@@ -67,6 +67,7 @@
     "ritual_qset_meta_association_QSGNode_ptr": ["address"],
     "ritual_list_meta_type_QSGNode_ptr": ["address"],
     "ritual_list_meta_sequence_QSGNode_ptr": ["address"],
-    "ritual_cute_node_is_named": ["bool", "address", "chars"]
+    "ritual_cute_node_is_named": ["bool", "address", "chars"],
+    "ritual_address_type_QSGNode": ["address"]
   }
 }

@@ -6,9 +6,11 @@
 //  Kept as it is when the generator runs again.
 //  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the two
 //  rituals of d_func, which Qt declares private.
+//  Edited by hand on 2026-12-26 (the ledger's P344): 'nativeEvent'.
 #include <QtGui/qtguiglobal.h>
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
+#include <QtCore/qbytearray.h>
 #if QT_CONFIG(fullqthelp)
 #include <QtHelp/QtHelp>
 #include <QtHelp/qhelpfiltersettingswidget.h>
@@ -98,11 +100,12 @@ typedef void (*CuteQHelpFilterSettingsWidgetCall44)(const void *, const QMetaMet
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQHelpFilterSettingsWidgetCall45)(const void *, const QMetaMethod *, int *);
+typedef bool (*CuteQHelpFilterSettingsWidgetCall46)(const void *, const QByteArray *, void *, qintptr *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQHelpFilterSettingsWidget : public QHelpFilterSettingsWidget {
 public:
   using QHelpFilterSettingsWidget::QHelpFilterSettingsWidget;
-  void *taken[46] = {};
+  void *taken[47] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
@@ -316,6 +319,10 @@ public:
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
       taken[45] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
+      taken[46] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -701,6 +708,21 @@ public:
       if (handled) return;
     }
     QWidget::changeEvent(a0);
+  }
+
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result), by hand on 2026-12-26 (the ledger's P344)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQHelpFilterSettingsWidgetCall46 cuteCall = reinterpret_cast<CuteQHelpFilterSettingsWidgetCall46>(taken[46]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
   }
 
   //  int QWidget::metric(PaintDeviceMetric a0) const

@@ -3,7 +3,10 @@
 //  declares it in 'rhi/qrhi.h' and takes its objects in
 //  'QRhiCommandBuffer::setScissor'. The dev tooling writes no ritual file
 //  for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qrhi.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QRhiScissor::QRhiScissor()
 extern "C" Q_DECL_EXPORT
@@ -57,3 +60,12 @@ bool ritual_cute_rhi_scissor_equal(
     const QRhiScissor *b) {
   return *a == *b;
 }
+
+//  the QMetaType of QRhiScissor,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiScissor() {
+  return new QMetaType(QMetaType::fromType<QRhiScissor>());
+}
+

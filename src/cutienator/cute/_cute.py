@@ -197,6 +197,13 @@ class Cute(ShortNameMeta, KeeMeta):
     KeeResolveError
       Nothing fits, and what was given is no number.
     """
+    if type(identifier) is str:
+      #  worktoy 1.3.0.dev13 looks a plain text up in any case alone, and no
+      #  more asks '_resolveFromName', which knows 'Key_Dead_a' from
+      #  'Key_Dead_A' (2026-12-26, the ledger's P374).
+      found = cls._resolveFromName(identifier)
+      if found is not NotImplemented:
+        return found
     try:
       return KeeMeta._resolveMember(cls, identifier, allowIndex)
     except KeeResolveError:
@@ -204,4 +211,11 @@ class Cute(ShortNameMeta, KeeMeta):
         raise
       if cls.valueType is not int:
         raise
+      if -2 ** 31 <= identifier < 0:
+        #  A number from 2 ** 31 on that C++ handed over as an 'int', as the
+        #  0xFFFFFFFF of 'QOpcUa::Undefined' (2026-12-26, the ledger's P368).
+        try:
+          return KeeMeta._resolveMember(cls, identifier + 2 ** 32, False)
+        except KeeResolveError:
+          pass
       return cls._getNameless(identifier)

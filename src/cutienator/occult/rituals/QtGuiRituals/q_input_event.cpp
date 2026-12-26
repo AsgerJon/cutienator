@@ -1,9 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qevent.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtGui/qevent.h>
 #include <QtCore/qcoreevent.h>
 #include <cstring>
 #include <QtCore/qmetatype.h>
+#include <QtCore/qdebug.h>
 
 //  A QInputEvent that Python can take functions over in. Every QInputEvent
 //  Python makes is one. Each function below asks the Python
@@ -258,4 +260,20 @@ void ritual_own_ZN11QInputEvent12setTimestampEy(
     QInputEvent *self,
     quint64 timestamp) {
   self->QInputEvent::setTimestamp(timestamp);
+}
+
+//  An address of a QEvent and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQEvent {
+  QEvent *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQEvent &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QEvent() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQEvent>());
 }

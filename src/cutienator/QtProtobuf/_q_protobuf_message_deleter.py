@@ -4,7 +4,9 @@ QProtobufMessageDeleter binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are lost.
+#  QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are lost,
+#  save '__call__', written by hand on 2026-12-26 (the ledger's P357), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -140,10 +142,18 @@ class QProtobufMessageDeleter(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QProtobufMessageDeleter::operator()(QProtobufMessage *ptr) const
+    reason = "a 'QProtobufMessageDeleter' removed it"
+    #  A message 'constructByName' gave hangs on a pointer Python holds,
+    #  whose end is this deleter: it ends here, and only once (2026-12-26,
+    #  the ledger's P357).
+    if ptr is not None and ptr._letGoShared(reason):
+      return
     self.uglySide.call(
         'ritual_ZNK23QProtobufMessageDeleterclEP16QProtobufMessage',
         self._addressOf(ptr),
     )
+    if ptr is not None:
+      ptr.uglySide.setEmptied(reason)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

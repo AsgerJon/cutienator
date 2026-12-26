@@ -1,8 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtMultimedia/qaudioformat.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtMultimedia/qaudioformat.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qmetatype.h>
+#include <QtCore/qdebug.h>
 
 //  bool QAudioFormat::isValid() const
 extern "C" Q_DECL_EXPORT
@@ -243,3 +245,12 @@ extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QAudioFormat__SampleFormat() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QAudioFormat::SampleFormat>>());
 }
+
+//  the QMetaType of QAudioFormat::SampleFormat,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAudioFormat_SampleFormat() {
+  return new QMetaType(QMetaType::fromType<QAudioFormat::SampleFormat>());
+}
+

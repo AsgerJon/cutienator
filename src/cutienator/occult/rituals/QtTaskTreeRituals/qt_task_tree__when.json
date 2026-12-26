@@ -15,6 +15,7 @@
     ],
     "ritual_ZN10QtTaskTreersERKNS_4WhenERKNS_2DoE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN10QtTaskTree4WhenD1Ev": ["nothing", "address"]
   }
 }

@@ -12,7 +12,8 @@ QCoreApplication binding of the Qt C++
 #  'compressEvent', '_askCompress', '__compress_ritual__',
 #  '__virtual_turns__', '__virtual_functions__', written by hand on
 #  2026-12-21, and '__goes_after_loop__', 'deleteLater', written by hand on
-#  2026-12-24, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-24, and 'nativeInterface', written by hand on 2026-12-26 (the
+#  ledger's P356), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -1713,16 +1714,20 @@ class QCoreApplication(QObject):
       declares."""
       raise TypeError(' '.join((infoSpec % cls.__name__).split()))
     revision, base = declared[qtClass]
-    if not any(vars(each).get('__qt_class__', None) == base
-               for each in type(self).__mro__):
+    for application in type(self).__mro__:
+      if vars(application).get('__qt_class__', None) == base:
+        break
+    else:
       infoSpec = """'%s' is a native interface of a %s, and this
       application is a '%s', which is none."""
       info = infoSpec % (cls.__name__, base, type(self).__name__)
       raise TypeError(' '.join(info.split()))
     #  Qt names an interface by its own name alone, without what it is
-    #  written inside.
-    address = QCoreApplication.resolveInterface(self, qtClass.rpartition(
-        '::')[2], revision)
+    #  written inside. The class it is of is asked, as in C++: that of
+    #  QGuiApplication knows X11 and Wayland, and QCoreApplication's does not
+    #  (2026-12-26, the ledger's P356).
+    address = application.resolveInterface(
+        self, qtClass.rpartition('::')[2], revision)
     return cls._cuteAt(address)
 
   @overload(QPermission, Callable)

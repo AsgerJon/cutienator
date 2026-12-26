@@ -7,7 +7,10 @@
 //  ritual_cute_accessible_relations_add and
 //  ritual_cute_accessible_relations_own, written by hand on 2026-12-12,
 //  and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtGui/qtguiglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if QT_CONFIG(accessibility)
 #include <QtGui/qaccessible.h>
 #include <QtCore/qstring.h>
@@ -1082,6 +1085,22 @@ QMetaType *ritual_map_meta_type_QHash_QAccessibleInterface_ptr_quint32() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QHash_QAccessibleInterface_ptr_quint32() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QAccessibleInterface *, QAccessible::Id>>());
+}
+
+//  An address of a QAccessibleInterface and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQAccessibleInterface {
+  QAccessibleInterface *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQAccessibleInterface &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QAccessibleInterface() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQAccessibleInterface>());
 }
 
 #endif  // QT_CONFIG(accessibility)

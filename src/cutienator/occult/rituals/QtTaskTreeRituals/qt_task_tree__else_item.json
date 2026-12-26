@@ -14,6 +14,7 @@
     ],
     "ritual_ZN10QtTaskTree8ElseItem4swapERS0_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN10QtTaskTree8ElseItemD1Ev": ["nothing", "address"]
   }
 }

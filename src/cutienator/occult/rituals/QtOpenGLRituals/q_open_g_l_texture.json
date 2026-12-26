@@ -286,6 +286,7 @@
     ],
     "ritual_map_meta_association_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr": [
       "address"
-    ]
+    ],
+    "ritual_address_type_QOpenGLTexture": ["address"]
   }
 }

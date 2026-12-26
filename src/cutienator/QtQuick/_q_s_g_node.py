@@ -12,7 +12,8 @@ QSGNode binding of the Qt C++
 #  'appendChildNode', 'insertChildNodeBefore', 'insertChildNodeAfter',
 #  'reparentChildNodesTo', '_refuseTaken', '_refuseStranger', '_noteOwning',
 #  written by hand on 2026-12-22, and '_isNamed', written by hand on
-#  2026-12-23, and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  2026-12-23, and '__said_by_address__', written by hand on 2026-12-26 (the
+#  ledger's P343), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -146,6 +147,11 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGNode'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtQuick', 'QSGNode')
 
   #  Knows when Qt has removed the C++ object.
   __ugly_class__ = SceneUgly

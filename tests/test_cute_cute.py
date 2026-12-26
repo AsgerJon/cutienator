@@ -60,6 +60,10 @@ class TestCuteCute(BaseTest):
     Answer = self._enum()
     self.assertIs(Answer('Ok'), Answer.Ok)
     self.assertIs(Answer('OK'), Answer.OK)
+    #  The one class of Qt that has such names (the ledger's P374).
+    from cutienator.QtCore import Qt
+    self.assertIs(Qt.Key('Key_Dead_a'), Qt.Key.Key_Dead_a)
+    self.assertIs(Qt.Key('Key_Dead_A'), Qt.Key.Key_Dead_A)
 
   def test_a_member_by_its_name_in_any_case(self) -> None:
     """A name no member has as written is found in any case, unless two

@@ -10,7 +10,9 @@ QOpenGLTexture binding of the Qt C++
 #  by hand on 2026-12-18, and '__ugly_class__', '__doc__', written by hand on
 #  2026-12-22, and 'swizzleMask', written by hand on 2026-12-23, and
 #  'setSwizzleMask', written by hand on 2026-12-23, and 'generateMipMaps',
-#  '_needLevel', written by hand on 2026-12-24, and kept by hand; see
+#  '_needLevel', written by hand on 2026-12-24, and '__said_by_address__',
+#  written by hand on 2026-12-26 (the ledger's P343), and '_refuseEmpty',
+#  written by hand on 2026-12-26 (the ledger's P343), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -603,6 +605,11 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLTexture'
+
+  #  C++ writes one into a QDebug by its address: the package that knows the
+  #  type of that, and the class; see 'QDebug._byAddress'. By hand on
+  #  2026-12-26 (the ledger's P343).
+  __said_by_address__ = ('QtOpenGL', 'QOpenGLTexture')
 
   #  What stands for its C++ object looks whether OpenGL can be called
   #  before a function of Qt that does not; see 'GlUgly'.
@@ -3307,6 +3314,20 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     self._needLevel(QOpenGLTexture.mipBaseLevel(self))
     #  void QOpenGLTexture::generateMipMaps()
     self.uglySide.call('ritual_ZN14QOpenGLTexture15generateMipMapsEv')
+
+  def _refuseEmpty(self) -> None:
+    """
+    Looks before a QDebug writes the texture: Qt asks OpenGL whether it is
+    bound then, and reads through nothing where 'isBound' may not be asked.
+    Written by hand on 2026-12-26 (the ledger's P343).
+
+    Raises
+    ------
+
+    RuntimeError
+      As 'isBound', where no context is current.
+    """
+    QOpenGLTexture.isBound(self)
 
   def _needLevel(self, level: int) -> None:
     """

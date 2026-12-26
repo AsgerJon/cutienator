@@ -4,10 +4,13 @@
 //  Qt declares it in 'rhi/qrhi.h' and takes its objects in
 //  'QRhiShaderResourceBindings::setBindings'. The dev tooling writes no
 //  ritual file for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qrhi.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qvarlengtharray.h>
 #include <iterator>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QRhiShaderResourceBinding::QRhiShaderResourceBinding()
 extern "C" Q_DECL_EXPORT
@@ -348,3 +351,12 @@ QList<quint32> *ritual_cute_rhi_binding_serialize_layout_description(
       bindings.cbegin(), bindings.cend(), std::back_inserter(*numbers));
   return numbers;
 }
+
+//  the QMetaType of QRhiShaderResourceBinding,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiShaderResourceBinding() {
+  return new QMetaType(QMetaType::fromType<QRhiShaderResourceBinding>());
+}
+

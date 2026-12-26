@@ -1,10 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qpointingdevice.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-26 (the ledger's P343): the types a QDebug asks.
 #include <QtGui/qpointingdevice.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qeventpoint.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  A QPointingDevice that Python can take functions over in. Every QPointingDevice
 //  Python makes is one. Each function below asks the Python
@@ -399,4 +402,20 @@ bool ritual_take_QPointingDevice(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QPointingDevice() {
   return &QPointingDevice::staticMetaObject;
+}
+
+//  An address of a QPointingDevice and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQPointingDevice {
+  QPointingDevice *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQPointingDevice &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QPointingDevice() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQPointingDevice>());
 }

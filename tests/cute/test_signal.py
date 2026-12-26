@@ -559,6 +559,44 @@ class TestSignal(BaseTest):
         Signal._findArgumentType(record, 0)
     self.assertIn("Python a 'QSqlRecord&' yet", str(caught.exception))
 
+  def test_a_text_qt_lends(self) -> None:
+    """A text the function puts its answer into, as the 'QString &' of
+    'QOpcUaKeyPair.passphraseNeeded', is a QString for the call (the ledger's
+    P371). Asked of a stand-in for the method: few have QtOpcUa."""
+    from cutienator.QtCore import QByteArray, QString
+
+    class Told:
+      """What a QMetaMethod says of 'needed(QString&)'."""
+
+      def parameterTypeName(self, index: int) -> QByteArray:
+        """The type at a place."""
+        return QByteArray(b'QString&')
+
+    text = QString('pass')
+    lend = Signal._makeLender(str, Told(), 0, 0)
+    lent = lend(text.uglySide.getAddress(), [])
+    self.assertIsInstance(lent, QString)
+    lent.append('word')
+    self.assertEqual(text, 'password')
+
+  def test_a_class_inside_another(self) -> None:
+    """The name C++ has for a class inside a class or in a namespace leads
+    to its cute class, and one that is nowhere to none (the ledger's
+    P372)."""
+    from cutienator.QtCore import QTimeZone
+    from cutienator.QtCore import QtMetaContainerPrivate
+    for name, wanted in (
+        ('QTimeZone::OffsetData', QTimeZone.OffsetData),
+        ('QtMetaContainerPrivate::Sequence',
+         QtMetaContainerPrivate.Sequence),
+        ('QTimeZone::Nothing', None), ('Nowhere::Nothing', None),
+        ('QtCore::QTimeZone', None)):
+      with self.subTest(name=name):
+        self.assertIs(Signal._findNamedClass(name), wanted)
+    if 'Qt3DCore' in Rituals.getInstalledParts():
+      from cutienator.Qt3DCore import QNodeId
+      self.assertIs(Signal._findNamedClass('Qt3DCore::QNodeId'), QNodeId)
+
   @staticmethod
   def _pointed() -> Any:
     """Gives an object with a signal of a point."""

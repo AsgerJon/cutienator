@@ -7,6 +7,8 @@ QtTaskTree::ElseIfItem binding of the Qt C++
 #  QtTaskTree/qconditional.h, Qt 6.12.0. Changes made here are lost, save
 #  'conditions', 'nextCondition', written by hand on 2026-12-06 and kept by
 #  hand; see bin/dev_tooling/by_hand.txt.
+#  Edited by hand on 2026-12-26 (the ledger's P353): '__delete_ritual__' and
+#  '__rshift__'.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from .. import QtTaskTree
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -40,9 +43,6 @@ class ElseIfItem(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QtTaskTree::ElseIfItem::ElseIfItem(ElseIfItem &&other)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'ThenItem operator>>(const ElseIfItem &elseIfItem, const Then
-    &thenItem)': gives a value of 'QtTaskTree::ThenItem', which Python cannot
-    own: no ritual removes one.
 
   What has no ritual
   ------------------
@@ -85,6 +85,11 @@ class ElseIfItem(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtTaskTree::ElseIfItem'
 
+  #  Qt's '~ElseIfItem()'. Naming it makes this a value class: Python owns
+  #  every C++ QtTaskTree::ElseIfItem behind a cute one, and removes it by
+  #  this ritual. By hand on 2026-12-26 (the ledger's P353).
+  __delete_ritual__ = 'ritual_ZN10QtTaskTree10ElseIfItemD1Ev'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -108,6 +113,47 @@ class ElseIfItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(WAIT['QtTaskTree.Then'])
+  def __rshift__(self, thenItem: QtTaskTree.Then) -> QtTaskTree.ThenItem:
+    """
+    Calls Qt's 'ThenItem operator>>(const ElseIfItem &elseIfItem, const Then
+    &thenItem)'. Written by hand.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-elseifitem.html#operator-gt-gt
+
+    Parameters
+    ----------
+
+    thenItem : QtTaskTree.Then
+      Passed on as a value: Qt reads the C++ QtTaskTree::Then, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QtTaskTree.ThenItem
+      A new cute QtTaskTree::ThenItem around the copy Qt gave back. Python
+      owns it.
+    """
+    #  ThenItem operator>>(const ElseIfItem &elseIfItem, const Then
+    #      &thenItem)
+    address = Rituals.callFrom(
+        'QtTaskTree',
+        'ritual_ZN10QtTaskTreersERKNS_10ElseIfItemERKNS_4ThenE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(thenItem),
+    )
+    return QtTaskTree.ThenItem._cuteOwning(address)
+
+  @overload.fallback
+  def __rshift__(self, *args: object) -> object:
+    """
+    Tells Python that no function of this name takes what it was
+    handed, with Python's own word for it. Python then asks the
+    other side of the operator.
+    """
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

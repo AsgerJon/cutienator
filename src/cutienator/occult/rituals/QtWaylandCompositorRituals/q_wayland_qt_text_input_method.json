@@ -52,6 +52,7 @@
     ],
     "ritual_cute_qt_text_input_method_tr": [
       "text", "chars", "chars", "int"
-    ]
+    ],
+    "ritual_method_list_QWaylandQtTextInputMethod": ["address"]
   }
 }

@@ -72,6 +72,7 @@
     "ritual_ZNK11QVideoFrame11videoBufferEv": ["address", "address"],
     "ritual_ZN11QVideoFrame4bitsEi": ["address", "address", "int"],
     "ritual_meta_type_QVideoFrame": ["address"],
-    "ritual_method_list_QVideoFrame": ["address"]
+    "ritual_method_list_QVideoFrame": ["address"],
+    "ritual_meta_type_QVideoFrame_HandleType": ["address"]
   }
 }

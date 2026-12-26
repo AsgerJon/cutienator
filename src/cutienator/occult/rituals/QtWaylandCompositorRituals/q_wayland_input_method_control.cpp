@@ -30,6 +30,7 @@
 //  writes them now, after moc's output, which they lean on; and
 //  ritual_cute_input_method_control_new makes an object of the Cute++
 //  class. Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-26 (the ledger's P347): the method list.
 #include <QtGui/qtguiglobal.h>
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
 #include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
@@ -1096,6 +1097,15 @@ bool ritual_take_QWaylandInputMethodControl(
     const char *key,
     void *call) {
   return static_cast<CuteQWaylandInputMethodControl *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QWaylandInputMethodControl, for
+//      'QMetaMethod.fromSignal' and 'QMetaObject.staticMetaObject'. By hand on
+//      2026-12-26 (the ledger's P347): RitualGenerator writes it only where
+//      Python can make an object of the class.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWaylandInputMethodControl() {
+  return &QWaylandInputMethodControl::staticMetaObject;
 }
 
 #endif  // QT_CONFIG(im)

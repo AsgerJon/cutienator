@@ -24,6 +24,7 @@
     "ritual_cute_rhi_vertex_layout_attribute_count": [
       "long long", "address"
     ],
-    "ritual_cute_rhi_vertex_layout_equal": ["bool", "address", "address"]
+    "ritual_cute_rhi_vertex_layout_equal": ["bool", "address", "address"],
+    "ritual_meta_type_QRhiVertexInputLayout": ["address"]
   }
 }

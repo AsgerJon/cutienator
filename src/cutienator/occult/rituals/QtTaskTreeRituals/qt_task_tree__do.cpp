@@ -2,6 +2,7 @@
 //  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-06: Qt's 'Do::children' copied by hand,
 //  and ritual_cute_do_children, for Do.children.
+//  Edited by hand on 2026-12-26 (the ledger's P353): the destructor.
 #include <QtCore/private/qglobal_p.h>
 #include <QtTaskTree/qtasktree.h>
 #include <QtTaskTree/QtTaskTree>
@@ -119,4 +120,12 @@ extern "C" Q_DECL_EXPORT
 QtTaskTree::GroupItem *ritual_cute_do_children(
     const QtTaskTree::Do *self) {
   return new QtTaskTree::GroupItem(self->children());
+}
+
+//  QtTaskTree::Do::~Do(), which Qt declares by a macro. By hand on
+//      2026-12-26 (the ledger's P353), so that Python can own one.
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree2DoD1Ev(
+    QtTaskTree::Do *self) {
+  delete self;
 }

@@ -7,7 +7,7 @@ QWaylandSeat binding of the Qt C++
 #  QtWaylandCompositor/qwaylandseat.h, Qt 6.12.0. Changes made here are lost,
 #  save '_needDevice', 'setKeyboardFocus' and the 'send...' functions of
 #  mouse, key and touch, written by hand on 2026-12-23, and 'initialize',
-#  written by hand on 2026-12-24, and kept by hand; see
+#  written by hand on 2026-12-24 and 2026-12-26, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -597,8 +597,11 @@ class QWaylandSeat(QWaylandObject):
     #  of libwayland. By hand on 2026-12-24 (the ledger's P272).
     from . import QWaylandCompositor as Compositor
     compositor = QWaylandSeat.compositor(self)
-    if QWaylandSeat.isInitialized(self) or compositor is None or (
-        not Compositor.isCreated(compositor)):
+    #  Where Qt itself asks, as 'create' does of each seat, the compositor is
+    #  not created quite yet, and a class of the program hands it on here
+    #  (2026-12-26, the ledger's P350).
+    if QWaylandSeat.isInitialized(self) or compositor is None or not (
+        Compositor.isCreated(compositor) or self._isAskedNow('initialize')):
       return
     ritual = 'ritual_ZN12QWaylandSeat10initializeEv'
     if self.uglySide.isOurs():

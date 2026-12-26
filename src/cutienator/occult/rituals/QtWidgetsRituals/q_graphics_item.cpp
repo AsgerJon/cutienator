@@ -4,8 +4,11 @@
 //  'CuteQGraphicsItem', 'setGraphicsEffect', 'prepareGeometryChange',
 //  written by hand on 2026-12-24, and kept by hand; see
 //  bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtCore/qset.h>
 #include <QtWidgets/qtwidgetsglobal.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 #include <QtWidgets/qgraphicsitem.h>
@@ -3328,6 +3331,38 @@ QMetaType *ritual_map_meta_type_QMap_int_QGraphicsItem_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaAssociation *ritual_map_meta_association_QMap_int_QGraphicsItem_ptr() {
   return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<int, QGraphicsItem *>>());
+}
+
+//  the QMetaType of QGraphicsItem::GraphicsItemFlags,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsItem_GraphicsItemFlag() {
+  return new QMetaType(QMetaType::fromType<QGraphicsItem::GraphicsItemFlags>());
+}
+
+//  the QMetaType of QGraphicsItem::GraphicsItemChange,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsItem_GraphicsItemChange() {
+  return new QMetaType(QMetaType::fromType<QGraphicsItem::GraphicsItemChange>());
+}
+
+//  An address of a QGraphicsItem and its QMetaType, with the operator Qt
+//      writes one into a QDebug by: QMetaType knows none for an address
+//      itself. By hand on 2026-12-26 (the ledger's P343).
+struct CuteSaidQGraphicsItem {
+  QGraphicsItem *one;
+};
+
+QDebug operator<<(QDebug debug, const CuteSaidQGraphicsItem &said) {
+  return debug << said.one;
+}
+
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_address_type_QGraphicsItem() {
+  return new QMetaType(QMetaType::fromType<CuteSaidQGraphicsItem>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

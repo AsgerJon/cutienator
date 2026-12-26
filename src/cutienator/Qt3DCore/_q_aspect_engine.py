@@ -11,7 +11,8 @@ Qt3DCore::QAspectEngine binding of the Qt C++
 #  '_beforeLosing', written by hand on 2026-12-24, and 'processFrame',
 #  written by hand on 2026-12-24, and 'aspects', 'aspect', '_refuseHad',
 #  'registerAspect', written by hand on 2026-12-24, and 'setRootEntity',
-#  written by hand on 2026-12-24, and kept by hand; see
+#  written by hand on 2026-12-24, and '__init__', '_learnAspects', written by
+#  hand on 2026-12-26 (the ledger's P358), and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -500,6 +501,7 @@ class QAspectEngine(QObject):
       Passed on as the address of its C++ object. None is passed on as no
       object. May be left out, as in Qt: it is then None.
     """
+    QAspectEngine._learnAspects()
     #  Qt3DCore::QAspectEngine::QAspectEngine(QObject *parent)
     self._noteCreation(QAspectEngine, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore13QAspectEngineC1EP7QObject',
@@ -509,6 +511,27 @@ class QAspectEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _learnAspects() -> None:
+    """
+    Opens the target files of the packages whose aspects make themselves
+    known by a name as they are opened: 'render', 'input', 'logic' and
+    'animation'. An engine takes the names there are as it is made, so
+    'registerAspect('input')' would find none where the program has not used a
+    class of Qt3DInput yet. A package that is not here leaves its name
+    unknown, as Qt then says itself. Written by hand on 2026-12-26 (the
+    ledger's P358).
+    """
+    installed = Rituals.getInstalledParts()
+    for partName in ('Qt3DRender', 'Qt3DInput', 'Qt3DLogic',
+                     'Qt3DAnimation'):
+      if partName in installed:
+        try:
+          Rituals.getOpened(partName)
+        except FileNotFoundError:
+          #  Its target file has not been summoned.
+          continue
 
   @staticmethod
   def _refuseHad(aspect: Qt3DCore.QAbstractAspect) -> None:

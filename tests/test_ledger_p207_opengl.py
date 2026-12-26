@@ -416,7 +416,7 @@ class TestNotReady(unittest.TestCase):
     """A QOpenGLFramebufferObject asks the context as it is made."""
     cls = QtOpenGL.QOpenGLFramebufferObject
     self._refused("'QOpenGLFramebufferObject'", cls, QSize(4, 4))
-    self._refused("'QOpenGLFramebufferObject'", cls(4, 4).size)
+    self._refused("'QOpenGLFramebufferObject'", cls, 4, 4)
     self._refused('hasOpenGLFramebufferObjects',
                   cls.hasOpenGLFramebufferObjects)
     self.assertFalse(cls.hasOpenGLFramebufferBlit())

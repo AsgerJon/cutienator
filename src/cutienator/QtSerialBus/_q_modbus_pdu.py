@@ -6,7 +6,8 @@ QModbusPdu binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSerialBus/qmodbuspdu.h, Qt 6.12.0. Changes made here are lost, save
 #  'decodeData', 'encodeData', written by hand on 2026-12-06 and again on
-#  2026-12-08, and 'ExceptionByte', written by hand on 2026-12-17, and kept
+#  2026-12-08, and 'ExceptionByte', written by hand on 2026-12-17, and
+#  '__rlshift__', written by hand on 2026-12-26 (the ledger's P343), and kept
 #  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -24,12 +25,13 @@ from ..occult import Rituals
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Tuple
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QDataStream
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QDataStream = WAIT['QDataStream']
 
 
 class QModbusPdu(CuteMixin, metaclass=MetaCute):
@@ -343,6 +345,38 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   def __deepcopy__(self, memo: dict) -> QModbusPdu:
     """As '__copy__': C++ copies a QModbusPdu whole."""
     return QModbusPdu(self)
+
+  @overload(QDataStream)
+  def __rlshift__(self, stream: QDataStream) -> QDataStream:
+    """
+    Writes the message into a stream, 'stream << pdu', by Qt's 'QDataStream
+    &operator<<(QDataStream &stream, const QModbusPdu &pdu)': one byte for
+    the function code, 128 more for an exception, and the data. Written by
+    hand on 2026-12-26 (the ledger's P343).
+
+    Parameters
+    ----------
+
+    stream : QDataStream
+      Written into.
+
+    Returns
+    -------
+
+    QDataStream
+      The stream.
+    """
+    #  QDataStream &operator<<(QDataStream &a0, const QModbusPdu &a1)
+    Rituals.callFrom(
+        'QtSerialBus', 'ritual_ZlsR11QDataStreamRK10QModbusPdu',
+        CuteMixin._lentAddressOf(stream), CuteMixin._valueOf(self),
+    )
+    return stream
+
+  @overload.fallback
+  def __rlshift__(self, *args: object) -> object:
+    """As '__rlshift__' of anything but a QDataStream."""
+    return NotImplemented
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

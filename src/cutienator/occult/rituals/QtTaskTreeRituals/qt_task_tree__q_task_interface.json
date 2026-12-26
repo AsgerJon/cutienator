@@ -25,6 +25,7 @@
     ],
     "ritual_ZN10QtTaskTree14QTaskInterface5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_method_list_QtTaskTree_QTaskInterface": ["address"]
   }
 }

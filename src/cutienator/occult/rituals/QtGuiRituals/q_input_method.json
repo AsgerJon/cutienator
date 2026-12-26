@@ -61,6 +61,7 @@
     "ritual_ZN12QInputMethod13localeChangedEv": ["nothing", "address"],
     "ritual_ZN12QInputMethod21inputDirectionChangedEN2Qt15LayoutDirectionE": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_method_list_QInputMethod": ["address"]
   }
 }

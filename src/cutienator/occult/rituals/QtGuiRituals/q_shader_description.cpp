@@ -6,11 +6,14 @@
 //  structs Qt writes inside the class has a ritual file of its own,
 //  'q_shader_description__*.cpp', with the rituals of the list of them. The
 //  dev tooling writes no ritual file for a class of that folder.
+//  Edited by hand on 2026-12-26 (the ledger's P343): 'ritual_meta_type_'.
 #include <QtGui/rhi/qshaderdescription.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qdatastream.h>
 #include <QtCore/qlist.h>
 #include <array>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmetatype.h>
 
 //  QShaderDescription::QShaderDescription()
 extern "C" Q_DECL_EXPORT
@@ -231,3 +234,12 @@ bool ritual_cute_shader_description_equal(
     const QShaderDescription *rhs) {
   return *lhs == *rhs;
 }
+
+//  the QMetaType of QShaderDescription,
+//      as QMetaType::fromType gives it, with Qt's operator writing one to
+//      a QDebug. By hand on 2026-12-26 (the ledger's P343).
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QShaderDescription() {
+  return new QMetaType(QMetaType::fromType<QShaderDescription>());
+}
+
