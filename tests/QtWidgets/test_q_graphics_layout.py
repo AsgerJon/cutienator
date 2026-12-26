@@ -127,3 +127,11 @@ class TestQGraphicsLayout(CharonTest):
     one.addChildLayoutItem(layoutItem)
     layoutItem2 = QGraphicsWidget()
     other.addChildLayoutItem(layoutItem2)
+
+class TestQGraphicsLayoutOfQt(TestQGraphicsLayout):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

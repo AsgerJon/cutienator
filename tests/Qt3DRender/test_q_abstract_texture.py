@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DRender import QAbstractTexture, QTexture2D
 from cutienator.Qt3DRender import QTextureDataUpdate, QTextureImage
 from cutienator.Qt3DRender import QTextureWrapMode
@@ -334,6 +335,55 @@ class TestQAbstractTexture(CharonTest):
     self.assertAnswer(one.mipLevels(), 2)
     other.setMipLevels(3)
     self.assertAnswer(other.mipLevels(), 3)
+
+  def test_set_status(self) -> None:
+    """What 'setStatus' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QAbstractTexture::setStatus(Status status)
+    one.setStatus(QAbstractTexture.Status.Loading)
+    self.assertAnswer(one.status(), QAbstractTexture.Status.Loading)
+    other.setStatus(QAbstractTexture.Status.Error)
+    self.assertAnswer(other.status(), QAbstractTexture.Status.Error)
+
+  def test_set_handle(self) -> None:
+    """What 'setHandle' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QAbstractTexture::setHandle(const QVariant &handle)
+    one.setHandle(QVariant(5))
+    self.assertAnswer(one.handle(), QVariant(5))
+    other.setHandle(QVariant('12'))
+    self.assertAnswer(other.handle(), QVariant('12'))
+
+  def test_set_handle_type(self) -> None:
+    """What 'setHandleType' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QAbstractTexture::setHandleType(HandleType type)
+    one.setHandleType(QAbstractTexture.HandleType.OpenGLTextureId)
+    self.assertAnswer(
+        one.handleType(), QAbstractTexture.HandleType.OpenGLTextureId)
+    other.setHandleType(QAbstractTexture.HandleType.RHITextureId)
+    self.assertAnswer(
+        other.handleType(), QAbstractTexture.HandleType.RHITextureId)
+
+  def test_made(self) -> None:
+    """What a new QAbstractTexture answers."""
+    #  Qt3DRender::QAbstractTexture::QAbstractTexture(Qt3DCore::QNode
+    #      *parent)
+    parent = QNode()
+    made = QAbstractTexture(parent)
+    parent2 = QNode()
+    made = QAbstractTexture(parent2)
+    made = QAbstractTexture()
+    #  Qt3DRender::QAbstractTexture::QAbstractTexture(Target target,
+    #      Qt3DCore::QNode *parent)
+    parent3 = QNode()
+    made = QAbstractTexture(QAbstractTexture.Target.Target1D, parent3)
+    self.assertAnswer(made.target(), QAbstractTexture.Target.Target1D)
+    parent4 = QNode()
+    made = QAbstractTexture(QAbstractTexture.Target.TargetBuffer, parent4)
+    self.assertAnswer(made.target(), QAbstractTexture.Target.TargetBuffer)
+    made = QAbstractTexture(QAbstractTexture.Target.Target1D)
+    self.assertAnswer(made.target(), QAbstractTexture.Target.Target1D)
 
   def test_add_texture_image(self) -> None:
     """What 'addTextureImage' answers."""

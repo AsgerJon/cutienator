@@ -408,3 +408,11 @@ class TestQObject(CharonTest):
     #  void QObject::disconnectNotify(const QMetaMethod &signal)
     one.disconnectNotify(QMetaMethod())
     other.disconnectNotify(QMetaMethod())
+
+class TestQObjectOfQt(TestQObject):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

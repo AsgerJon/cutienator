@@ -627,3 +627,11 @@ class TestQBarSeries(CharonTest):
     self.assertEmits(one.released, (2, barset), (2, barset))
     barset2 = QBarSet()
     self.assertEmits(other.released, (3, barset2), (3, barset2))
+
+class TestQBarSeriesOfQt(TestQBarSeries):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

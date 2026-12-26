@@ -304,3 +304,11 @@ class TestQKeySequenceEdit(CharonTest):
     one.focusOutEvent(a0)
     a0 = QFocusEvent(QEvent.Type.FocusOut, Qt.FocusReason.TabFocusReason)
     other.focusOutEvent(a0)
+
+class TestQKeySequenceEditOfQt(TestQKeySequenceEdit):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

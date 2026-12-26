@@ -106,3 +106,11 @@ class TestQHttpServerWebSocketUpgradeResponse(CharonTest):
     #      se(const QHttpServerWebSocketUpgradeResponse &other)
     made = QHttpServerWebSocketUpgradeResponse(other)
     made = QHttpServerWebSocketUpgradeResponse(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHttpServerWebSocketUpgradeResponse::swap(
+    #      QHttpServerWebSocketUpgradeResponse &other)
+    one.swap(other)
+    other.swap(one)

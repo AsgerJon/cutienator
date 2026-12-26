@@ -64,3 +64,11 @@ class TestQIRProximityReading(CharonTest):
     parent2 = QObject()
     made = QIRProximityReading(parent2)
     made = QIRProximityReading()
+
+class TestQIRProximityReadingOfQt(TestQIRProximityReading):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

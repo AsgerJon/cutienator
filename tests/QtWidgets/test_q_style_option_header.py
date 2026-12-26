@@ -32,3 +32,6 @@ class TestQStyleOptionHeader(CharonTest):
     #      &other)
     made = QStyleOptionHeader(other)
     made = QStyleOptionHeader(one)
+    #  QStyleOptionHeader::QStyleOptionHeader(int version)
+    made = QStyleOptionHeader(2)
+    made = QStyleOptionHeader(3)

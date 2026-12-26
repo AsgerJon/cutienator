@@ -111,6 +111,15 @@ class TestQBluetoothUuid(CharonTest):
     self.assertAnswer(
         other != QBluetoothUuid(QBluetoothUuid.ProtocolUuid.Sdp), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QBluetoothUuid &uuid)
+    self.assertAnswer(
+        self.debugged(one), '"{00000001-0000-1000-8000-00805f9b34fb}" ')
+    self.assertAnswer(
+        self.debugged(other), '"{00000000-0000-0000-0000-000000000000}" ')
+
   def test_made(self) -> None:
     """What a new QBluetoothUuid answers."""
     one, other = self.one, self.other

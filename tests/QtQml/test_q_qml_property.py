@@ -294,3 +294,10 @@ class TestQQmlProperty(CharonTest):
     #  QQmlProperty::QQmlProperty(const QQmlProperty &a0)
     made = QQmlProperty(other)
     made = QQmlProperty(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QQmlProperty::swap(QQmlProperty &other)
+    one.swap(other)
+    other.swap(one)

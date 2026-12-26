@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QDiffuseSpecularMapMaterial
-from cutienator.Qt3DRender import QTexture2D
+from cutienator.Qt3DRender import QAbstractTexture, QTexture2D
 from cutienator.QtGui import QColor, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -99,6 +99,26 @@ class TestQDiffuseSpecularMapMaterial(CharonTest):
     other.setAmbient(QColor(200, 100, 50, 128))
     self.assertAnswer(other.ambient(), QColor(200, 100, 50, 128))
 
+  def test_set_diffuse(self) -> None:
+    """What 'setDiffuse' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QDiffuseSpecularMapMaterial::setDiffuse(Qt3DRender::Q
+    #      AbstractTexture *diffuse)
+    diffuse = QAbstractTexture()
+    one.setDiffuse(diffuse)
+    diffuse2 = QAbstractTexture()
+    other.setDiffuse(diffuse2)
+
+  def test_set_specular(self) -> None:
+    """What 'setSpecular' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QDiffuseSpecularMapMaterial::setSpecular(Qt3DRender::
+    #      QAbstractTexture *specular)
+    specular = QAbstractTexture()
+    one.setSpecular(specular)
+    specular2 = QAbstractTexture()
+    other.setSpecular(specular2)
+
   def test_set_shininess(self) -> None:
     """What 'setShininess' answers."""
     one, other = self.one, self.other
@@ -142,6 +162,26 @@ class TestQDiffuseSpecularMapMaterial(CharonTest):
         other.ambientChanged,
         (QColor(200, 100, 50, 128),),
         (QColor(200, 100, 50, 128),))
+
+  def test_diffuse_changed(self) -> None:
+    """What 'diffuseChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QDiffuseSpecularMapMaterial::diffuseChanged(
+    #      Qt3DRender::QAbstractTexture *diffuse)
+    diffuse = QAbstractTexture()
+    self.assertEmits(one.diffuseChanged, (diffuse,), (diffuse,))
+    diffuse2 = QAbstractTexture()
+    self.assertEmits(other.diffuseChanged, (diffuse2,), (diffuse2,))
+
+  def test_specular_changed(self) -> None:
+    """What 'specularChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QDiffuseSpecularMapMaterial::specularChanged(
+    #      Qt3DRender::QAbstractTexture *specular)
+    specular = QAbstractTexture()
+    self.assertEmits(one.specularChanged, (specular,), (specular,))
+    specular2 = QAbstractTexture()
+    self.assertEmits(other.specularChanged, (specular2,), (specular2,))
 
   def test_shininess_changed(self) -> None:
     """What 'shininessChanged' answers."""

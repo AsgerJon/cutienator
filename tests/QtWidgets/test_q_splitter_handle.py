@@ -212,3 +212,11 @@ class TestQSplitterHandle(CharonTest):
     #  int QSplitterHandle::closestLegalPosition(int p)
     self.assertAnswer(one.closestLegalPosition(2), 0)
     self.assertAnswer(other.closestLegalPosition(3), 0)
+
+class TestQSplitterHandleOfQt(TestQSplitterHandle):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

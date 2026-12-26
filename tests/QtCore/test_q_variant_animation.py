@@ -205,3 +205,11 @@ class TestQVariantAnimation(CharonTest):
     #  KeyValues QVariantAnimation::keyValues() const
     self.assertAnswer(one.keyValues(), [])
     self.assertAnswer(other.keyValues(), [])
+
+class TestQVariantAnimationOfQt(TestQVariantAnimation):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

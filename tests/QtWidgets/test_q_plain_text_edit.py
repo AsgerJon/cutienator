@@ -9,13 +9,15 @@ C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QMimeData, QPoint, QPointF, QRect
-from cutienator.QtCore import QRectF, QSize, QTimerEvent, QVariant, Qt
+from cutienator.QtCore import QRectF, QRegularExpression, QSize, QTimerEvent
+from cutienator.QtCore import QVariant, Qt
 from cutienator.QtGui import QContextMenuEvent, QDragEnterEvent
 from cutienator.QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent
 from cutienator.QtGui import QFocusEvent, QInputMethodEvent, QKeyEvent
 from cutienator.QtGui import QMouseEvent, QPaintEvent, QResizeEvent
 from cutienator.QtGui import QShowEvent, QTextBlock, QTextCharFormat
-from cutienator.QtGui import QTextCursor, QTextDocument, QWheelEvent
+from cutienator.QtGui import QTextCursor, QTextDocument, QTextFormat
+from cutienator.QtGui import QTextOption, QWheelEvent
 from cutienator.QtWidgets import QApplication, QMenu, QPlainTextEdit, QWidget
 
 from tests.charon_test import CharonTest
@@ -155,6 +157,17 @@ class TestQPlainTextEdit(CharonTest):
         one.lineWrapMode(), QPlainTextEdit.LineWrapMode.WidgetWidth)
     self.assertAnswer(
         other.lineWrapMode(), QPlainTextEdit.LineWrapMode.WidgetWidth)
+
+  def test_word_wrap_mode(self) -> None:
+    """What 'wordWrapMode' answers."""
+    one, other = self.one, self.other
+    #  QTextOption::WrapMode QPlainTextEdit::wordWrapMode() const
+    self.assertAnswer(
+        one.wordWrapMode(),
+        QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
+    self.assertAnswer(
+        other.wordWrapMode(),
+        QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
 
   def test_background_visible(self) -> None:
     """What 'backgroundVisible' answers."""
@@ -303,6 +316,33 @@ class TestQPlainTextEdit(CharonTest):
     source4 = QMimeData()
     self.assertAnswer(other.canInsertFromMimeData(source4), False)
 
+  def test_first_visible_block(self) -> None:
+    """What 'firstVisibleBlock' answers."""
+    one, other = self.one, self.other
+    #  QTextBlock QPlainTextEdit::firstVisibleBlock() const
+    given = one.firstVisibleBlock()
+    self.assertIs(type(given), QTextBlock)
+    self.assertAnswer(given.isValid(), True)
+    self.assertAnswer(given.length(), 1)
+    self.assertAnswer(given.blockFormatIndex(), 1)
+    self.assertAnswer(given.charFormatIndex(), 0)
+    self.assertAnswer(given.revision(), 0)
+    self.assertAnswer(given.blockNumber(), 0)
+    self.assertAnswer(given.firstLineNumber(), 0)
+    self.assertAnswer(given.lineCount(), 1)
+    self.assertAnswer(given.fragmentIndex(), 1)
+    given = other.firstVisibleBlock()
+    self.assertIs(type(given), QTextBlock)
+    self.assertAnswer(given.isValid(), True)
+    self.assertAnswer(given.length(), 1)
+    self.assertAnswer(given.blockFormatIndex(), 1)
+    self.assertAnswer(given.charFormatIndex(), 0)
+    self.assertAnswer(given.revision(), 0)
+    self.assertAnswer(given.blockNumber(), 0)
+    self.assertAnswer(given.firstLineNumber(), 0)
+    self.assertAnswer(given.lineCount(), 1)
+    self.assertAnswer(given.fragmentIndex(), 1)
+
   def test_content_offset(self) -> None:
     """What 'contentOffset' answers."""
     one, other = self.one, self.other
@@ -388,9 +428,10 @@ class TestQPlainTextEdit(CharonTest):
 
   def test_set_current_char_format(self) -> None:
     """What 'setCurrentCharFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QPlainTextEdit::setCurrentCharFormat(const QTextCharFormat
     #      &format)
+    one.setCurrentCharFormat(QTextCharFormat(QTextFormat(2)))
     other.setCurrentCharFormat(QTextCharFormat())
 
   def test_set_tab_changes_focus(self) -> None:
@@ -435,6 +476,13 @@ class TestQPlainTextEdit(CharonTest):
     #  void QPlainTextEdit::setLineWrapMode(LineWrapMode mode)
     one.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
     other.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
+
+  def test_set_word_wrap_mode(self) -> None:
+    """What 'setWordWrapMode' answers."""
+    one, other = self.one, self.other
+    #  void QPlainTextEdit::setWordWrapMode(QTextOption::WrapMode policy)
+    one.setWordWrapMode(QTextOption.WrapMode.WordWrap)
+    other.setWordWrapMode(QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
 
   def test_set_background_visible(self) -> None:
     """What 'setBackgroundVisible' answers."""
@@ -563,10 +611,52 @@ class TestQPlainTextEdit(CharonTest):
 
   def test_merge_current_char_format(self) -> None:
     """What 'mergeCurrentCharFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QPlainTextEdit::mergeCurrentCharFormat(const QTextCharFormat
     #      &modifier)
+    one.mergeCurrentCharFormat(QTextCharFormat(QTextFormat(2)))
     other.mergeCurrentCharFormat(QTextCharFormat())
+
+  def test_find(self) -> None:
+    """What 'find' answers."""
+    one, other = self.one, self.other
+    #  bool QPlainTextEdit::find(const QString &exp, QTextDocument::FindFlags
+    #      options)
+    self.assertAnswer(
+        one.find('Hello World', QTextDocument.FindFlags.FindBackward), False)
+    self.assertAnswer(
+        other.find('abcdefgh', QTextDocument.FindFlags.FindWholeWords),
+        False)
+    self.assertAnswer(
+        one.find('x=1; y=2', QTextDocument.FindFlags.FindCaseSensitively),
+        False)
+    self.assertAnswer(
+        other.find('Hello World', QTextDocument.FindFlags.FindBackward),
+        False)
+    self.assertAnswer(one.find('Hello World'), False)
+    #  bool QPlainTextEdit::find(const QRegularExpression &exp,
+    #      QTextDocument::FindFlags options)
+    self.assertAnswer(
+        one.find(
+            QRegularExpression('l+(o)'),
+            QTextDocument.FindFlags.FindBackward),
+        False)
+    self.assertAnswer(
+        other.find(
+            QRegularExpression('[a-e]+'),
+            QTextDocument.FindFlags.FindWholeWords),
+        False)
+    self.assertAnswer(
+        one.find(
+            QRegularExpression('y='),
+            QTextDocument.FindFlags.FindCaseSensitively),
+        False)
+    self.assertAnswer(
+        other.find(
+            QRegularExpression('l+(o)'),
+            QTextDocument.FindFlags.FindBackward),
+        False)
+    self.assertAnswer(one.find(QRegularExpression('l+(o)')), False)
 
   def test_ensure_cursor_visible(self) -> None:
     """What 'ensureCursorVisible' answers."""
@@ -590,6 +680,18 @@ class TestQPlainTextEdit(CharonTest):
     self.assertIs(
         type(other.createStandardContextMenu(QPoint(-7, 5))), QMenu)
     self.assertEqual(len(other.children()), 6)
+
+  def test_move_cursor(self) -> None:
+    """What 'moveCursor' answers."""
+    one, other = self.one, self.other
+    #  void QPlainTextEdit::moveCursor(QTextCursor::MoveOperation operation,
+    #      QTextCursor::MoveMode mode)
+    one.moveCursor(
+        QTextCursor.MoveOperation.Start, QTextCursor.MoveMode.KeepAnchor)
+    other.moveCursor(
+        QTextCursor.MoveOperation.PreviousRow,
+        QTextCursor.MoveMode.KeepAnchor)
+    one.moveCursor(QTextCursor.MoveOperation.Start)
 
   def test_cut(self) -> None:
     """What 'cut' answers."""
@@ -687,7 +789,9 @@ class TestQPlainTextEdit(CharonTest):
     one, other = self.one, self.other
     #  void QPlainTextEdit::zoomOut(int range)
     one.zoomOut(2)
+    self.assertAnswer(one.viewportSizeHint(), QSize(60, 40))
     other.zoomOut(3)
+    self.assertAnswer(other.viewportSizeHint(), QSize(60, 40))
     one.zoomOut()
 
   def test_text_changed(self) -> None:
@@ -1091,3 +1195,11 @@ class TestQPlainTextEdit(CharonTest):
     #  void QPlainTextEdit::zoomInF(float range)
     one.zoomInF(1.5)
     other.zoomInF(0.25)
+
+class TestQPlainTextEditOfQt(TestQPlainTextEdit):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

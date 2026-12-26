@@ -325,3 +325,11 @@ class TestQQmlEngine(CharonTest):
     #  void QQmlEngine::exit(int retCode)
     self.assertEmits(one.exit, (2,), (2,))
     self.assertEmits(other.exit, (3,), (3,))
+
+class TestQQmlEngineOfQt(TestQQmlEngine):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

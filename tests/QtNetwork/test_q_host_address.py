@@ -264,6 +264,18 @@ class TestQHostAddress(CharonTest):
     made = QHostAddress(QHostAddress.SpecialAddress.AnyIPv4)
     self.assertAnswer(made.toString(), '0.0.0.0')
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHostAddress::swap(QHostAddress &other)
+    one.swap(other)
+    self.assertAnswer(
+        one.protocol(),
+        QAbstractSocket.NetworkLayerProtocol.UnknownNetworkLayerProtocol)
+    self.assertAnswer(one.toString(), '')
+    self.assertAnswer(one.isNull(), True)
+    other.swap(one)
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other

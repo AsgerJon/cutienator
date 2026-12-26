@@ -288,3 +288,11 @@ class TestQ3DCamera(CharonTest):
     #  void Q3DCamera::maxZoomLevelChanged(float zoomLevel)
     self.assertEmits(one.maxZoomLevelChanged, (1.5,), (1.5,))
     self.assertEmits(other.maxZoomLevelChanged, (0.25,), (0.25,))
+
+class TestQ3DCameraOfQt(TestQ3DCamera):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

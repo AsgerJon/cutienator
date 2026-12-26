@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QDiffuseMapMaterial
-from cutienator.Qt3DRender import QTexture2D
+from cutienator.Qt3DRender import QAbstractTexture, QTexture2D
 from cutienator.QtGui import QColor, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -113,6 +113,16 @@ class TestQDiffuseMapMaterial(CharonTest):
     other.setShininess(0.25)
     self.assertAnswer(other.shininess(), 0.25)
 
+  def test_set_diffuse(self) -> None:
+    """What 'setDiffuse' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QDiffuseMapMaterial::setDiffuse(Qt3DRender::QAbstract
+    #      Texture *diffuse)
+    diffuse = QAbstractTexture()
+    one.setDiffuse(diffuse)
+    diffuse2 = QAbstractTexture()
+    other.setDiffuse(diffuse2)
+
   def test_set_texture_scale(self) -> None:
     """What 'setTextureScale' answers."""
     one, other = self.one, self.other
@@ -146,6 +156,16 @@ class TestQDiffuseMapMaterial(CharonTest):
         other.ambientChanged,
         (QColor(200, 100, 50, 128),),
         (QColor(200, 100, 50, 128),))
+
+  def test_diffuse_changed(self) -> None:
+    """What 'diffuseChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QDiffuseMapMaterial::diffuseChanged(Qt3DRender::QAbst
+    #      ractTexture *diffuse)
+    diffuse = QAbstractTexture()
+    self.assertEmits(one.diffuseChanged, (diffuse,), (diffuse,))
+    diffuse2 = QAbstractTexture()
+    self.assertEmits(other.diffuseChanged, (diffuse2,), (diffuse2,))
 
   def test_specular_changed(self) -> None:
     """What 'specularChanged' answers."""

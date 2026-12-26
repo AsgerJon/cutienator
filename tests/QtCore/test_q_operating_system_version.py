@@ -29,7 +29,6 @@ class TestQOperatingSystemVersion(CharonTest):
     #  QOperatingSystemVersion QOperatingSystemVersion::current()
     given = QOperatingSystemVersion.current()
     self.assertIs(type(given), QOperatingSystemVersion)
-    self.assertAnswer(given.type(), QOperatingSystemVersion.OSType.Unknown)
     self.assertAnswer(given.version(), QVersionNumber([-1, -1, -1]))
     self.assertAnswer(given.majorVersion(), -1)
     self.assertAnswer(given.minorVersion(), -1)
@@ -72,6 +71,12 @@ class TestQOperatingSystemVersion(CharonTest):
     self.assertAnswer(made.majorVersion(), 2)
     self.assertAnswer(made.minorVersion(), 3)
     self.assertAnswer(made.microVersion(), 5)
+    made = QOperatingSystemVersion(QOperatingSystemVersionBase())
+    self.assertAnswer(made.type(), QOperatingSystemVersion.OSType.Unknown)
+    self.assertAnswer(made.version(), QVersionNumber([0, 0, 0]))
+    self.assertAnswer(made.majorVersion(), 0)
+    self.assertAnswer(made.minorVersion(), 0)
+    self.assertAnswer(made.microVersion(), 0)
     #  QOperatingSystemVersion::QOperatingSystemVersion(OSType osType, int
     #      vmajor, int vminor, int vmicro)
     made = QOperatingSystemVersion(

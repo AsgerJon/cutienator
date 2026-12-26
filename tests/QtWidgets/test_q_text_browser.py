@@ -10,6 +10,7 @@ from __future__ import annotations
 from cutienator.QtCore import QEvent, QPointF, QRect, QSize, QStringList
 from cutienator.QtCore import QUrl, Qt
 from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent, QPaintEvent
+from cutienator.QtGui import QTextDocument
 from cutienator.QtWidgets import QApplication, QTextBrowser, QWidget
 
 from tests.charon_test import CharonTest
@@ -48,6 +49,15 @@ class TestQTextBrowser(CharonTest):
     #  QUrl QTextBrowser::source() const
     self.assertAnswer(one.source(), QUrl())
     self.assertAnswer(other.source(), QUrl())
+
+  def test_source_type(self) -> None:
+    """What 'sourceType' answers."""
+    one, other = self.one, self.other
+    #  QTextDocument::ResourceType QTextBrowser::sourceType() const
+    self.assertAnswer(
+        one.sourceType(), QTextDocument.ResourceType.UnknownResource)
+    self.assertAnswer(
+        other.sourceType(), QTextDocument.ResourceType.UnknownResource)
 
   def test_search_paths(self) -> None:
     """What 'searchPaths' answers."""
@@ -142,6 +152,25 @@ class TestQTextBrowser(CharonTest):
     one.setOpenLinks(True)
     other.setOpenLinks(False)
     self.assertAnswer(other.openLinks(), False)
+
+  def test_set_source(self) -> None:
+    """What 'setSource' answers."""
+    one, other = self.one, self.other
+    #  void QTextBrowser::setSource(const QUrl &name,
+    #      QTextDocument::ResourceType type)
+    one.setSource(
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'),
+        QTextDocument.ResourceType.HtmlResource)
+    self.assertAnswer(
+        one.source(),
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    self.assertAnswer(one.backwardHistoryCount(), 0)
+    other.setSource(
+        QUrl('file:///home/me/notes.txt'),
+        QTextDocument.ResourceType.UserResource)
+    self.assertAnswer(other.source(), QUrl('file:///home/me/notes.txt'))
+    self.assertAnswer(other.backwardHistoryCount(), 0)
+    one.setSource(QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
 
   def test_made(self) -> None:
     """What a new QTextBrowser answers."""
@@ -388,3 +417,31 @@ class TestQTextBrowser(CharonTest):
     one.paintEvent(e)
     e = QPaintEvent(QRect(0, 0, 5, 4))
     other.paintEvent(e)
+
+  def test_do_set_source(self) -> None:
+    """What 'doSetSource' answers."""
+    one, other = self.one, self.other
+    #  void QTextBrowser::doSetSource(const QUrl &name,
+    #      QTextDocument::ResourceType type)
+    one.doSetSource(
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'),
+        QTextDocument.ResourceType.HtmlResource)
+    self.assertAnswer(
+        one.source(),
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+    self.assertAnswer(one.backwardHistoryCount(), 0)
+    other.doSetSource(
+        QUrl('file:///home/me/notes.txt'),
+        QTextDocument.ResourceType.UserResource)
+    self.assertAnswer(other.source(), QUrl('file:///home/me/notes.txt'))
+    self.assertAnswer(other.backwardHistoryCount(), 0)
+    one.doSetSource(
+        QUrl('https://me:pw@example.org:8080/a/b.txt?x=1&y=2#top'))
+
+class TestQTextBrowserOfQt(TestQTextBrowser):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

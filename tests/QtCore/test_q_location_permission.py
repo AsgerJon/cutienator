@@ -68,3 +68,10 @@ class TestQLocationPermission(CharonTest):
     #      &other)
     made = QLocationPermission(other)
     made = QLocationPermission(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QLocationPermission::swap(QLocationPermission &other)
+    one.swap(other)
+    other.swap(one)

@@ -61,6 +61,14 @@ class TestQScrollEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QScrollEvent answers."""
+    one, other = self.one, self.other
+    #  QScrollEvent::QScrollEvent(const QScrollEvent &a0)
+    made = QScrollEvent(other)
+    self.assertAnswer(made.contentPos(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.overshootDistance(), QPointF(4.0, 0.5))
+    self.assertAnswer(
+        made.scrollState(), QScrollEvent.ScrollState.ScrollFinished)
+    made = QScrollEvent(one)
     #  QScrollEvent::QScrollEvent(const QPointF &contentPos, const QPointF
     #      &overshoot, ScrollState scrollState)
     made = QScrollEvent(
@@ -75,3 +83,11 @@ class TestQScrollEvent(CharonTest):
     self.assertAnswer(made.overshootDistance(), QPointF(4.0, 0.5))
     self.assertAnswer(
         made.scrollState(), QScrollEvent.ScrollState.ScrollFinished)
+
+class TestQScrollEventOfQt(TestQScrollEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

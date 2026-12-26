@@ -32,3 +32,6 @@ class TestQStyleOptionTabWidgetFrame(CharonTest):
     #      QStyleOptionTabWidgetFrame &other)
     made = QStyleOptionTabWidgetFrame(other)
     made = QStyleOptionTabWidgetFrame(one)
+    #  QStyleOptionTabWidgetFrame::QStyleOptionTabWidgetFrame(int version)
+    made = QStyleOptionTabWidgetFrame(2)
+    made = QStyleOptionTabWidgetFrame(3)

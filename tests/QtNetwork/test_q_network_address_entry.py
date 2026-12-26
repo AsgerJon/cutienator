@@ -216,6 +216,13 @@ class TestQNetworkAddressEntry(CharonTest):
     made = QNetworkAddressEntry(other)
     made = QNetworkAddressEntry(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QNetworkAddressEntry::swap(QNetworkAddressEntry &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_clear_address_lifetime(self) -> None:
     """What 'clearAddressLifetime' answers."""
     one, other = self.one, self.other

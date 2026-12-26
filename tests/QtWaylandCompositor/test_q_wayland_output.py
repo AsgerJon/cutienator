@@ -9,9 +9,9 @@ C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPoint, QRect, QSize
-from cutienator.QtGui import QGuiApplication
-from cutienator.QtOpenGL import QOpenGLWindow
-from cutienator.QtWaylandCompositor import QWaylandOutput, QWaylandOutputMode
+from cutienator.QtGui import QGuiApplication, QWindow
+from cutienator.QtWaylandCompositor import QWaylandCompositor, QWaylandOutput
+from cutienator.QtWaylandCompositor import QWaylandOutputMode
 from cutienator.QtWaylandCompositor import QWaylandSurface
 
 from tests.charon_test import CharonTest
@@ -149,13 +149,22 @@ class TestQWaylandOutput(CharonTest):
     self.assertAnswer(one.sizeFollowsWindow(), False)
     self.assertAnswer(other.sizeFollowsWindow(), False)
 
+  def test_set_compositor(self) -> None:
+    """What 'setCompositor' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandOutput::setCompositor(QWaylandCompositor *compositor)
+    compositor = QWaylandCompositor()
+    one.setCompositor(compositor)
+    compositor2 = QWaylandCompositor()
+    other.setCompositor(compositor2)
+
   def test_set_window(self) -> None:
     """What 'setWindow' answers."""
     one, other = self.one, self.other
     #  void QWaylandOutput::setWindow(QWindow *window)
-    window = QOpenGLWindow()
+    window = QWindow()
     one.setWindow(window)
-    window2 = QOpenGLWindow()
+    window2 = QWindow()
     other.setWindow(window2)
 
   def test_set_manufacturer(self) -> None:
@@ -234,6 +243,14 @@ class TestQWaylandOutput(CharonTest):
     """What a new QWaylandOutput answers."""
     #  QWaylandOutput::QWaylandOutput()
     made = QWaylandOutput()
+    #  QWaylandOutput::QWaylandOutput(QWaylandCompositor *compositor, QWindow
+    #      *window)
+    compositor3 = QWaylandCompositor()
+    window3 = QWindow()
+    made = QWaylandOutput(compositor3, window3)
+    compositor4 = QWaylandCompositor()
+    window4 = QWindow()
+    made = QWaylandOutput(compositor4, window4)
 
   def test_add_mode(self) -> None:
     """What 'addMode' answers."""
@@ -419,3 +436,11 @@ class TestQWaylandOutput(CharonTest):
     other.setTransform(QWaylandOutput.Transform.TransformFlipped270)
     self.assertAnswer(
         other.transform(), QWaylandOutput.Transform.TransformFlipped270)
+
+class TestQWaylandOutputOfQt(TestQWaylandOutput):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

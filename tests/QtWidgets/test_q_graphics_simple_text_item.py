@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QPointF, QRectF, QVariant
 from cutienator.QtGui import QFont, QPainter, QPainterPath, QPixmap
-from cutienator.QtWidgets import QApplication, QGraphicsRectItem
-from cutienator.QtWidgets import QGraphicsSimpleTextItem
+from cutienator.QtWidgets import QApplication, QGraphicsItem
+from cutienator.QtWidgets import QGraphicsRectItem, QGraphicsSimpleTextItem
 from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
@@ -89,6 +89,22 @@ class TestQGraphicsSimpleTextItem(CharonTest):
     self.assertAnswer(one.type(), 9)
     self.assertAnswer(other.type(), 9)
 
+  def test_supports_extension(self) -> None:
+    """What 'supportsExtension' answers."""
+    one, other = self.one, self.other
+    #  bool QGraphicsSimpleTextItem::supportsExtension(Extension extension)
+    #      const
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+
   def test_extension(self) -> None:
     """What 'extension' answers."""
     one, other = self.one, self.other
@@ -114,6 +130,14 @@ class TestQGraphicsSimpleTextItem(CharonTest):
     self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
     self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
+
+  def test_set_extension(self) -> None:
+    """What 'setExtension' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsSimpleTextItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    one.setExtension(QGraphicsItem.Extension.UserExtension, QVariant(5))
+    other.setExtension(QGraphicsItem.Extension.UserExtension, QVariant('12'))
 
   def test_made(self) -> None:
     """What a new QGraphicsSimpleTextItem answers."""
@@ -146,3 +170,11 @@ class TestQGraphicsSimpleTextItem(CharonTest):
     painter2 = QPainter(QPixmap(40, 30))
     widget2 = QWidget()
     other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+
+class TestQGraphicsSimpleTextItemOfQt(TestQGraphicsSimpleTextItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

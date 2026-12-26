@@ -39,7 +39,21 @@ class TestQToolBarChangeEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QToolBarChangeEvent answers."""
+    one, other = self.one, self.other
+    #  QToolBarChangeEvent::QToolBarChangeEvent(const QToolBarChangeEvent
+    #      &a0)
+    made = QToolBarChangeEvent(other)
+    self.assertAnswer(made.toggle(), False)
+    made = QToolBarChangeEvent(one)
     #  QToolBarChangeEvent::QToolBarChangeEvent(bool t)
     made = QToolBarChangeEvent(True)
     made = QToolBarChangeEvent(False)
     self.assertAnswer(made.toggle(), False)
+
+class TestQToolBarChangeEventOfQt(TestQToolBarChangeEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

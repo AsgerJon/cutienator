@@ -318,3 +318,11 @@ class TestQIdentityProxyModel(CharonTest):
         one.moveColumns(QModelIndex(), 5, 7, QModelIndex(), 2), False)
     self.assertAnswer(
         other.moveColumns(QModelIndex(), 7, 2, QModelIndex(), 3), False)
+
+class TestQIdentityProxyModelOfQt(TestQIdentityProxyModel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

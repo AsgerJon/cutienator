@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtGui import QGuiApplication, QTextBlock, QTextBlockFormat
 from cutienator.QtGui import QTextCharFormat, QTextCursor, QTextDocument
-from cutienator.QtGui import QTextDocumentFragment, QTextFrame
+from cutienator.QtGui import QTextDocumentFragment, QTextFormat, QTextFrame
 from cutienator.QtGui import QTextFrameFormat, QTextImageFormat
 from cutienator.QtGui import QTextListFormat, QTextTableFormat
 
@@ -258,20 +258,23 @@ class TestQTextCursor(CharonTest):
 
   def test_set_char_format(self) -> None:
     """What 'setCharFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QTextCursor::setCharFormat(const QTextCharFormat &format)
+    one.setCharFormat(QTextCharFormat(QTextFormat(2)))
     other.setCharFormat(QTextCharFormat())
 
   def test_set_block_format(self) -> None:
     """What 'setBlockFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QTextCursor::setBlockFormat(const QTextBlockFormat &format)
+    one.setBlockFormat(QTextBlockFormat(QTextFormat(2)))
     other.setBlockFormat(QTextBlockFormat())
 
   def test_set_block_char_format(self) -> None:
     """What 'setBlockCharFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QTextCursor::setBlockCharFormat(const QTextCharFormat &format)
+    one.setBlockCharFormat(QTextCharFormat(QTextFormat(2)))
     other.setBlockCharFormat(QTextCharFormat())
 
   def test_ne(self) -> None:
@@ -387,6 +390,13 @@ class TestQTextCursor(CharonTest):
     made = QTextCursor(other)
     made = QTextCursor(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QTextCursor::swap(QTextCursor &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_insert_text(self) -> None:
     """What 'insertText' answers."""
     one, other = self.one, self.other
@@ -395,6 +405,7 @@ class TestQTextCursor(CharonTest):
     other.insertText('abcdefgh')
     #  void QTextCursor::insertText(const QString &text, const
     #      QTextCharFormat &format)
+    one.insertText('Hello World', QTextCharFormat(QTextFormat(2)))
     other.insertText('abcdefgh', QTextCharFormat())
 
   def test_move_position(self) -> None:
@@ -478,21 +489,24 @@ class TestQTextCursor(CharonTest):
 
   def test_merge_char_format(self) -> None:
     """What 'mergeCharFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QTextCursor::mergeCharFormat(const QTextCharFormat &modifier)
+    one.mergeCharFormat(QTextCharFormat(QTextFormat(2)))
     other.mergeCharFormat(QTextCharFormat())
 
   def test_merge_block_format(self) -> None:
     """What 'mergeBlockFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QTextCursor::mergeBlockFormat(const QTextBlockFormat &modifier)
+    one.mergeBlockFormat(QTextBlockFormat(QTextFormat(2)))
     other.mergeBlockFormat(QTextBlockFormat())
 
   def test_merge_block_char_format(self) -> None:
     """What 'mergeBlockCharFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QTextCursor::mergeBlockCharFormat(const QTextCharFormat
     #      &modifier)
+    one.mergeBlockCharFormat(QTextCharFormat(QTextFormat(2)))
     other.mergeBlockCharFormat(QTextCharFormat())
 
   def test_insert_block(self) -> None:
@@ -502,15 +516,19 @@ class TestQTextCursor(CharonTest):
     one.insertBlock()
     other.insertBlock()
     #  void QTextCursor::insertBlock(const QTextBlockFormat &format)
+    one.insertBlock(QTextBlockFormat(QTextFormat(2)))
     other.insertBlock(QTextBlockFormat())
     #  void QTextCursor::insertBlock(const QTextBlockFormat &format, const
     #      QTextCharFormat &charFormat)
+    one.insertBlock(
+        QTextBlockFormat(QTextFormat(2)), QTextCharFormat(QTextFormat(2)))
     other.insertBlock(QTextBlockFormat(), QTextCharFormat())
 
   def test_insert_list(self) -> None:
     """What 'insertList' answers."""
     one, other = self.one, self.other
     #  QTextList *QTextCursor::insertList(const QTextListFormat &format)
+    self.assertIsNone(one.insertList(QTextListFormat(QTextFormat(2))))
     self.assertIsNone(other.insertList(QTextListFormat()))
     #  QTextList *QTextCursor::insertList(QTextListFormat::Style style)
     self.assertIsNone(one.insertList(QTextListFormat.Style.ListDisc))
@@ -520,6 +538,7 @@ class TestQTextCursor(CharonTest):
     """What 'createList' answers."""
     one, other = self.one, self.other
     #  QTextList *QTextCursor::createList(const QTextListFormat &format)
+    self.assertIsNone(one.createList(QTextListFormat(QTextFormat(2))))
     self.assertIsNone(other.createList(QTextListFormat()))
     #  QTextList *QTextCursor::createList(QTextListFormat::Style style)
     self.assertIsNone(one.createList(QTextListFormat.Style.ListDisc))
@@ -530,6 +549,8 @@ class TestQTextCursor(CharonTest):
     one, other = self.one, self.other
     #  QTextTable *QTextCursor::insertTable(int rows, int cols, const
     #      QTextTableFormat &format)
+    self.assertIsNone(
+        one.insertTable(2, 3, QTextTableFormat(QTextFormat(2))))
     self.assertIsNone(other.insertTable(3, 5, QTextTableFormat()))
     #  QTextTable *QTextCursor::insertTable(int rows, int cols)
     self.assertIsNone(one.insertTable(2, 3))
@@ -537,8 +558,9 @@ class TestQTextCursor(CharonTest):
 
   def test_insert_frame(self) -> None:
     """What 'insertFrame' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  QTextFrame *QTextCursor::insertFrame(const QTextFrameFormat &format)
+    self.assertIsNone(one.insertFrame(QTextFrameFormat(QTextFormat(2))))
     self.assertIsNone(other.insertFrame(QTextFrameFormat()))
 
   def test_insert_fragment(self) -> None:
@@ -572,9 +594,13 @@ class TestQTextCursor(CharonTest):
     one, other = self.one, self.other
     #  void QTextCursor::insertImage(const QTextImageFormat &format,
     #      QTextFrameFormat::Position alignment)
+    one.insertImage(
+        QTextImageFormat(QTextFormat(2)),
+        QTextFrameFormat.Position.FloatLeft)
     other.insertImage(
         QTextImageFormat(), QTextFrameFormat.Position.FloatRight)
     #  void QTextCursor::insertImage(const QTextImageFormat &format)
+    one.insertImage(QTextImageFormat(QTextFormat(2)))
     other.insertImage(QTextImageFormat())
     #  void QTextCursor::insertImage(const QString &name)
     one.insertImage('Hello World')

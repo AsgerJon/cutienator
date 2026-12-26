@@ -236,6 +236,13 @@ class TestQBluetoothServiceInfo(CharonTest):
     self.assertAnswer(other.isValid(), True)
     self.assertAnswer(other.attributes(), QList['quint16']([3]))
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug d, const QBluetoothServiceInfo &i)
+    self.assertAnswer(self.debugged(one), '\n ')
+    self.assertAnswer(self.debugged(other), '\n ')
+
   def test_made(self) -> None:
     """What a new QBluetoothServiceInfo answers."""
     one, other = self.one, self.other

@@ -85,3 +85,11 @@ class TestQPlaceIdReply(CharonTest):
     self.assertAnswer(
         made.operationType(), QPlaceIdReply.OperationType.RemoveCategory)
     made = QPlaceIdReply(QPlaceIdReply.OperationType.SaveCategory)
+
+class TestQPlaceIdReplyOfQt(TestQPlaceIdReply):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

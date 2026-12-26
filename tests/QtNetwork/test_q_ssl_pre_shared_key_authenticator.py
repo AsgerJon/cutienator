@@ -106,3 +106,11 @@ class TestQSslPreSharedKeyAuthenticator(CharonTest):
     #      QSslPreSharedKeyAuthenticator &authenticator)
     made = QSslPreSharedKeyAuthenticator(other)
     made = QSslPreSharedKeyAuthenticator(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSslPreSharedKeyAuthenticator::swap(QSslPreSharedKeyAuthenticator
+    #      &other)
+    one.swap(other)
+    other.swap(one)

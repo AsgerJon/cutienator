@@ -30,3 +30,10 @@ class TestQHttpServerRequest(CharonTest):
     #      &other)
     made = QHttpServerRequest(other)
     made = QHttpServerRequest(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHttpServerRequest::swap(QHttpServerRequest &other)
+    one.swap(other)
+    other.swap(one)

@@ -109,6 +109,23 @@ class TestQNativeGestureEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QNativeGestureEvent answers."""
+    one, other = self.one, self.other
+    #  QNativeGestureEvent::QNativeGestureEvent(const QNativeGestureEvent
+    #      &a0)
+    made = QNativeGestureEvent(other)
+    self.assertAnswer(
+        made.gestureType(), Qt.NativeGestureType.SwipeNativeGesture)
+    self.assertAnswer(made.value(), 0.25)
+    self.assertAnswer(made.delta(), QPointF(0.0, 0.0))
+    self.assertAnswer(made.pos(), QPoint(-1, 3))
+    self.assertAnswer(made.globalPos(), QPoint(2, -2))
+    self.assertAnswer(made.localPos(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.windowPos(), QPointF(4.0, 0.5))
+    self.assertAnswer(made.screenPos(), QPointF(1.5, -2.0))
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.scenePosition(), QPointF(4.0, 0.5))
+    self.assertAnswer(made.globalPosition(), QPointF(1.5, -2.0))
+    made = QNativeGestureEvent(one)
     #  QNativeGestureEvent::QNativeGestureEvent(Qt::NativeGestureType type,
     #      const QPointingDevice *dev, const QPointF &localPos, const QPointF
     #      &scenePos, const QPointF &globalPos, qreal value, quint64
@@ -174,7 +191,6 @@ class TestQNativeGestureEvent(CharonTest):
         3)
     self.assertAnswer(
         made.gestureType(), Qt.NativeGestureType.SwipeNativeGesture)
-    self.assertAnswer(made.fingerCount(), 3)
     self.assertAnswer(made.value(), 0.25)
     self.assertAnswer(made.delta(), QPointF(-0.75, 3.25))
     self.assertAnswer(made.pos(), QPoint(-1, 3))
@@ -195,3 +211,11 @@ class TestQNativeGestureEvent(CharonTest):
         QPointF(4.0, 0.5),
         1.5,
         QPointF(1.5, -2.0))
+
+class TestQNativeGestureEventOfQt(TestQNativeGestureEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

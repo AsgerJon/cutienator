@@ -53,3 +53,10 @@ class TestQBluetoothPermission(CharonTest):
     #      &other)
     made = QBluetoothPermission(other)
     made = QBluetoothPermission(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QBluetoothPermission::swap(QBluetoothPermission &other)
+    one.swap(other)
+    other.swap(one)

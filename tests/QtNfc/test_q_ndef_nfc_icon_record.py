@@ -9,7 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QByteArray
-from cutienator.QtNfc import QNdefNfcIconRecord
+from cutienator.QtNfc import QNdefNfcIconRecord, QNdefRecord
 
 from tests.charon_test import CharonTest
 
@@ -51,3 +51,7 @@ class TestQNdefNfcIconRecord(CharonTest):
     #      &other)
     made = QNdefNfcIconRecord(other)
     made = QNdefNfcIconRecord(one)
+    #  QNdefNfcIconRecord::QNdefNfcIconRecord(const QNdefRecord &other)
+    made = QNdefNfcIconRecord(
+        QNdefRecord(
+            QNdefRecord.TypeNameFormat.NfcRtd, QByteArray(b'Hello World')))

@@ -8,7 +8,6 @@ QOperatingSystemVersionBase what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QOperatingSystemVersion
 from cutienator.QtCore import QOperatingSystemVersionBase, QVersionNumber
 
 from tests.charon_test import CharonTest
@@ -19,10 +18,9 @@ class TestQOperatingSystemVersionBase(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QOperatingSystemVersion(
-        QOperatingSystemVersion.OSType.Windows, 2)
-    self.other = QOperatingSystemVersion(
-        QOperatingSystemVersion.OSType.HarmonyOS, 3)
+    self.one = QOperatingSystemVersionBase(
+        QOperatingSystemVersionBase.OSType.Windows, 2, 3, 5)
+    self.other = QOperatingSystemVersionBase()
 
   def test_current(self) -> None:
     """What 'current' answers."""
@@ -34,19 +32,17 @@ class TestQOperatingSystemVersionBase(CharonTest):
     self.assertAnswer(given.minorVersion(), -1)
     self.assertAnswer(given.microVersion(), -1)
     self.assertAnswer(given.segmentCount(), 0)
-    self.assertAnswer(
-        given.type(), QOperatingSystemVersionBase.OSType.Unknown)
 
   def test_name(self) -> None:
     """What 'name' answers."""
     one, other = self.one, self.other
     #  QString QOperatingSystemVersionBase::name(QOperatingSystemVersionBase
     #      osversion)
-    self.assertAnswer(QOperatingSystemVersionBase.name(other), 'HarmonyOS')
+    self.assertAnswer(QOperatingSystemVersionBase.name(other), '')
     self.assertAnswer(QOperatingSystemVersionBase.name(one), 'Windows')
     #  QString QOperatingSystemVersionBase::name() const
     self.assertAnswer(one.name(), 'Windows')
-    self.assertAnswer(other.name(), 'HarmonyOS')
+    self.assertAnswer(other.name(), '')
 
   def test_current_type(self) -> None:
     """What 'currentType' answers."""
@@ -69,36 +65,36 @@ class TestQOperatingSystemVersionBase(CharonTest):
     """What 'version' answers."""
     one, other = self.one, self.other
     #  QVersionNumber QOperatingSystemVersionBase::version() const
-    self.assertAnswer(one.version(), QVersionNumber([2, -1, -1]))
-    self.assertAnswer(other.version(), QVersionNumber([3, -1, -1]))
+    self.assertAnswer(one.version(), QVersionNumber([2, 3, 5]))
+    self.assertAnswer(other.version(), QVersionNumber([0, 0, 0]))
 
   def test_major_version(self) -> None:
     """What 'majorVersion' answers."""
     one, other = self.one, self.other
     #  int QOperatingSystemVersionBase::majorVersion() const
     self.assertAnswer(one.majorVersion(), 2)
-    self.assertAnswer(other.majorVersion(), 3)
+    self.assertAnswer(other.majorVersion(), 0)
 
   def test_minor_version(self) -> None:
     """What 'minorVersion' answers."""
     one, other = self.one, self.other
     #  int QOperatingSystemVersionBase::minorVersion() const
-    self.assertAnswer(one.minorVersion(), -1)
-    self.assertAnswer(other.minorVersion(), -1)
+    self.assertAnswer(one.minorVersion(), 3)
+    self.assertAnswer(other.minorVersion(), 0)
 
   def test_micro_version(self) -> None:
     """What 'microVersion' answers."""
     one, other = self.one, self.other
     #  int QOperatingSystemVersionBase::microVersion() const
-    self.assertAnswer(one.microVersion(), -1)
-    self.assertAnswer(other.microVersion(), -1)
+    self.assertAnswer(one.microVersion(), 5)
+    self.assertAnswer(other.microVersion(), 0)
 
   def test_segment_count(self) -> None:
     """What 'segmentCount' answers."""
     one, other = self.one, self.other
     #  int QOperatingSystemVersionBase::segmentCount() const
-    self.assertAnswer(one.segmentCount(), 1)
-    self.assertAnswer(other.segmentCount(), 1)
+    self.assertAnswer(one.segmentCount(), 3)
+    self.assertAnswer(other.segmentCount(), 3)
 
   def test_gt(self) -> None:
     """What 'operator>' answers."""
@@ -159,27 +155,34 @@ class TestQOperatingSystemVersionBase(CharonTest):
     #      osType, int vmajor, int vminor, int vmicro)
     made = QOperatingSystemVersionBase(
         QOperatingSystemVersionBase.OSType.Windows, 2, 3, 5)
-    self.assertAnswer(made.version(), QVersionNumber([2, 3, 5]))
-    self.assertAnswer(made.minorVersion(), 3)
-    self.assertAnswer(made.microVersion(), 5)
-    self.assertAnswer(made.segmentCount(), 3)
     made = QOperatingSystemVersionBase(
         QOperatingSystemVersionBase.OSType.HarmonyOS, 3, 5, 7)
     self.assertAnswer(made.version(), QVersionNumber([3, 5, 7]))
     self.assertAnswer(made.majorVersion(), 3)
     self.assertAnswer(made.minorVersion(), 5)
     self.assertAnswer(made.microVersion(), 7)
-    self.assertAnswer(made.segmentCount(), 3)
     made = QOperatingSystemVersionBase(
         QOperatingSystemVersionBase.OSType.Windows, 2)
+    self.assertAnswer(made.version(), QVersionNumber([2, -1, -1]))
+    self.assertAnswer(made.minorVersion(), -1)
+    self.assertAnswer(made.microVersion(), -1)
+    self.assertAnswer(made.segmentCount(), 1)
     made = QOperatingSystemVersionBase(
         QOperatingSystemVersionBase.OSType.Windows, 2, 3)
     self.assertAnswer(made.version(), QVersionNumber([2, 3, -1]))
-    self.assertAnswer(made.minorVersion(), 3)
+    self.assertAnswer(made.microVersion(), -1)
     self.assertAnswer(made.segmentCount(), 2)
+    #  QOperatingSystemVersionBase::QOperatingSystemVersionBase()
+    made = QOperatingSystemVersionBase()
+    self.assertAnswer(made.version(), QVersionNumber([0, 0, 0]))
+    self.assertAnswer(made.majorVersion(), 0)
+    self.assertAnswer(made.minorVersion(), 0)
+    self.assertAnswer(made.microVersion(), 0)
     #  QOperatingSystemVersionBase::QOperatingSystemVersionBase(const
     #      QOperatingSystemVersionBase &other)
     made = QOperatingSystemVersionBase(other)
-    self.assertAnswer(made.version(), QVersionNumber([3, -1, -1]))
-    self.assertAnswer(made.majorVersion(), 3)
+    self.assertAnswer(made.version(), QVersionNumber([0, 0, 0]))
+    self.assertAnswer(made.majorVersion(), 0)
+    self.assertAnswer(made.minorVersion(), 0)
+    self.assertAnswer(made.microVersion(), 0)
     made = QOperatingSystemVersionBase(one)

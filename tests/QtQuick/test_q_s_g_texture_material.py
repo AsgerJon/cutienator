@@ -47,3 +47,11 @@ class TestQSGTextureMaterial(CharonTest):
     """What a new QSGTextureMaterial answers."""
     #  QSGTextureMaterial::QSGTextureMaterial()
     made = QSGTextureMaterial()
+
+class TestQSGTextureMaterialOfQt(TestQSGTextureMaterial):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

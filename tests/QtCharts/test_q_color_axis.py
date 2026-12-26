@@ -212,3 +212,11 @@ class TestQColorAxis(CharonTest):
     #  void QColorAxis::autoRangeChanged(bool autoRange)
     self.assertEmits(one.autoRangeChanged, (True,), (True,))
     self.assertEmits(other.autoRangeChanged, (False,), (False,))
+
+class TestQColorAxisOfQt(TestQColorAxis):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

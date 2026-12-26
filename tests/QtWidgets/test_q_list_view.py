@@ -549,7 +549,9 @@ class TestQListView(CharonTest):
     one, other = self.one, self.other
     #  void QListView::resizeContents(int width, int height)
     one.resizeContents(2, 3)
+    self.assertAnswer(one.contentsSize(), QSize(2, 3))
     other.resizeContents(3, 5)
+    self.assertAnswer(other.contentsSize(), QSize(3, 5))
 
   def test_data_changed(self) -> None:
     """What 'dataChanged' answers."""
@@ -576,7 +578,9 @@ class TestQListView(CharonTest):
     #  void QListView::rowsAboutToBeRemoved(const QModelIndex &parent, int
     #      start, int end)
     one.rowsAboutToBeRemoved(QModelIndex(), 2, 3)
+    self.assertAnswer(one.state(), QAbstractItemView.State.CollapsingState)
     other.rowsAboutToBeRemoved(QModelIndex(), 3, 5)
+    self.assertAnswer(other.state(), QAbstractItemView.State.CollapsingState)
 
   def test_mouse_move_event(self) -> None:
     """What 'mouseMoveEvent' answers."""
@@ -674,6 +678,9 @@ class TestQListView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dragMoveEvent(e)
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     e = QDragMoveEvent(
         QPoint(3, 4),
         Qt.DropAction.CopyAction,
@@ -681,6 +688,9 @@ class TestQListView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dragMoveEvent(e)
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
 
   def test_drag_leave_event(self) -> None:
     """What 'dragLeaveEvent' answers."""
@@ -702,6 +712,9 @@ class TestQListView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dropEvent(e)
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     e = QDropEvent(
         QPointF(1.5, 2.0),
         Qt.DropAction.CopyAction,
@@ -709,6 +722,9 @@ class TestQListView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dropEvent(e)
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
 
   def test_start_drag(self) -> None:
     """What 'startDrag' answers."""
@@ -734,6 +750,22 @@ class TestQListView(CharonTest):
     one.paintEvent(e)
     e = QPaintEvent(QRect(0, 0, 5, 4))
     other.paintEvent(e)
+
+  def test_move_cursor(self) -> None:
+    """What 'moveCursor' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QListView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    self.assertAnswer(
+        one.moveCursor(
+            QAbstractItemView.CursorAction.MoveDown,
+            Qt.KeyboardModifiers.ShiftModifier),
+        QModelIndex())
+    self.assertAnswer(
+        other.moveCursor(
+            QAbstractItemView.CursorAction.MovePrevious,
+            Qt.KeyboardModifiers.KeyboardModifierMask),
+        QModelIndex())
 
   def test_update_geometries(self) -> None:
     """What 'updateGeometries' answers."""
@@ -761,3 +793,11 @@ class TestQListView(CharonTest):
     #      QModelIndex &previous)
     one.currentChanged(QModelIndex(), QModelIndex())
     other.currentChanged(QModelIndex(), QModelIndex())
+
+class TestQListViewOfQt(TestQListView):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

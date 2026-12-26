@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QDate, QDateTime, QTime, QTimeZone
+from cutienator.QtCore import QByteArray, QDate, QDateTime, QTime, QTimeZone
 from cutienator.QtPositioning import QGeoCoordinate, QGeoPositionInfo
 
 from tests.charon_test import CharonTest
@@ -131,6 +131,31 @@ class TestQGeoPositionInfo(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QGeoPositionInfo(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug dbg, const QGeoPositionInfo &info)
+    self.assertAnswer(
+        self.debugged(one),
+        'QGeoPositionInfo(QDateTime(Invalid), QGeoCoordinate(?, ?)) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QGeoPositionInfo(QDateTime(Invalid), QGeoCoordinate(?, ?)) ')
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoPositionInfo
+    #      &info)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x80\x00\x00\x00\x00\x00\x00\x00\xff\xff\xff\xff\x00\x7f\xf8'
+            b'\x00\x00\x00\x00\x00\x00\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f'
+            b'\xf8\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x80\x00\x00\x00\x00\x00\x00\x00\xff\xff\xff\xff\x00\x7f\xf8'
+            b'\x00\x00\x00\x00\x00\x00\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f'
+            b'\xf8\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'))
+
   def test_made(self) -> None:
     """What a new QGeoPositionInfo answers."""
     one, other = self.one, self.other
@@ -167,6 +192,13 @@ class TestQGeoPositionInfo(CharonTest):
     #  QGeoPositionInfo::QGeoPositionInfo(const QGeoPositionInfo &other)
     made = QGeoPositionInfo(other)
     made = QGeoPositionInfo(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGeoPositionInfo::swap(QGeoPositionInfo &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_remove_attribute(self) -> None:
     """What 'removeAttribute' answers."""

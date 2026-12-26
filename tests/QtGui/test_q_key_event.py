@@ -111,6 +111,16 @@ class TestQKeyEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QKeyEvent answers."""
+    one, other = self.one, self.other
+    #  QKeyEvent::QKeyEvent(const QKeyEvent &a0)
+    made = QKeyEvent(other)
+    self.assertAnswer(made.key(), 65)
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(
+        made.keyCombination(), QKeyCombination.fromCombined(33554497))
+    self.assertAnswer(made.text(), 'A')
+    self.assertAnswer(made.type(), QEvent.Type.KeyRelease)
+    made = QKeyEvent(one)
     #  QKeyEvent::QKeyEvent(Type type, int key, Qt::KeyboardModifiers
     #      modifiers, const QString &text, bool autorep, quint16 count)
     made = QKeyEvent(
@@ -295,3 +305,11 @@ class TestQKeyEvent(CharonTest):
     self.assertAnswer(made.nativeVirtualKey(), 3)
     self.assertAnswer(made.nativeModifiers(), 5)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+
+class TestQKeyEventOfQt(TestQKeyEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

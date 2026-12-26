@@ -121,6 +121,14 @@ class TestQWheelEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QWheelEvent answers."""
+    one, other = self.one, self.other
+    #  QWheelEvent::QWheelEvent(const QWheelEvent &a0)
+    made = QWheelEvent(other)
+    self.assertAnswer(made.angleDelta(), QPoint(0, -240))
+    self.assertAnswer(made.position(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.scenePosition(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.globalPosition(), QPointF(13.0, 14.5))
+    made = QWheelEvent(one)
     #  QWheelEvent::QWheelEvent(const QPointF &pos, const QPointF &globalPos,
     #      QPoint pixelDelta, QPoint angleDelta, Qt::MouseButtons buttons,
     #      Qt::KeyboardModifiers modifiers, Qt::ScrollPhase phase, bool
@@ -229,3 +237,11 @@ class TestQWheelEvent(CharonTest):
     self.assertAnswer(made.scenePosition(), QPointF(1.5, -2.0))
     self.assertAnswer(made.globalPosition(), QPointF(-0.75, 3.25))
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+
+class TestQWheelEventOfQt(TestQWheelEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

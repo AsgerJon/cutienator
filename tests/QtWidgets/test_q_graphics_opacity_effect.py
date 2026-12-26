@@ -121,3 +121,11 @@ class TestQGraphicsOpacityEffect(CharonTest):
     one.draw(painter)
     painter2 = QPainter(QPixmap(40, 30))
     other.draw(painter2)
+
+class TestQGraphicsOpacityEffectOfQt(TestQGraphicsOpacityEffect):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -94,6 +94,13 @@ class TestQAudioBuffer(CharonTest):
     made = QAudioBuffer(3, QAudioFormat(), 3)
     made = QAudioBuffer(2, QAudioFormat())
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QAudioBuffer::swap(QAudioBuffer &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_detach(self) -> None:
     """What 'detach' answers."""
     one, other = self.one, self.other

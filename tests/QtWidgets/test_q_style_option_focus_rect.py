@@ -32,3 +32,6 @@ class TestQStyleOptionFocusRect(CharonTest):
     #      QStyleOptionFocusRect &other)
     made = QStyleOptionFocusRect(other)
     made = QStyleOptionFocusRect(one)
+    #  QStyleOptionFocusRect::QStyleOptionFocusRect(int version)
+    made = QStyleOptionFocusRect(2)
+    made = QStyleOptionFocusRect(3)

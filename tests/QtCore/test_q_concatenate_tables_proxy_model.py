@@ -255,3 +255,11 @@ class TestQConcatenateTablesProxyModel(CharonTest):
         other.dropMimeData(
             data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)
+
+class TestQConcatenateTablesProxyModelOfQt(TestQConcatenateTablesProxyModel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

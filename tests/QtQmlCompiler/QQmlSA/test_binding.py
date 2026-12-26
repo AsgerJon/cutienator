@@ -8,6 +8,7 @@ TestBinding asks each function of Binding what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QCoreApplication
+from cutienator.QtQmlCompiler import QQmlSA
 from cutienator.QtQmlCompiler.QQmlSA import Binding, Element, SourceLocation
 
 from tests.charon_test import CharonTest
@@ -40,6 +41,13 @@ class TestBinding(CharonTest):
     self.assertIs(type(given), Element)
     given = other.bindingScope()
     self.assertIs(type(given), Element)
+
+  def test_binding_type(self) -> None:
+    """What 'bindingType' answers."""
+    one, other = self.one, self.other
+    #  BindingType QQmlSA::Binding::bindingType() const
+    self.assertAnswer(one.bindingType(), QQmlSA.BindingType.Invalid)
+    self.assertAnswer(other.bindingType(), QQmlSA.BindingType.Invalid)
 
   def test_string_value(self) -> None:
     """What 'stringValue' answers."""
@@ -95,6 +103,13 @@ class TestBinding(CharonTest):
     #  double QQmlSA::Binding::numberValue() const
     self.assertAnswer(one.numberValue(), 0.0)
     self.assertAnswer(other.numberValue(), 0.0)
+
+  def test_script_kind(self) -> None:
+    """What 'scriptKind' answers."""
+    one, other = self.one, self.other
+    #  ScriptBindingKind QQmlSA::Binding::scriptKind() const
+    self.assertAnswer(one.scriptKind(), QQmlSA.ScriptBindingKind.Invalid)
+    self.assertAnswer(other.scriptKind(), QQmlSA.ScriptBindingKind.Invalid)
 
   def test_has_object(self) -> None:
     """What 'hasObject' answers."""

@@ -46,6 +46,12 @@ class TestQMoveEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QMoveEvent answers."""
+    one, other = self.one, self.other
+    #  QMoveEvent::QMoveEvent(const QMoveEvent &a0)
+    made = QMoveEvent(other)
+    self.assertAnswer(made.pos(), QPoint(25, 15))
+    self.assertAnswer(made.oldPos(), QPoint(4, 3))
+    made = QMoveEvent(one)
     #  QMoveEvent::QMoveEvent(const QPoint &pos, const QPoint &oldPos)
     made = QMoveEvent(QPoint(3, -4), QPoint(-7, 5))
     self.assertAnswer(made.pos(), QPoint(3, -4))
@@ -53,3 +59,11 @@ class TestQMoveEvent(CharonTest):
     made = QMoveEvent(QPoint(-7, 5), QPoint(12, 9))
     self.assertAnswer(made.pos(), QPoint(-7, 5))
     self.assertAnswer(made.oldPos(), QPoint(12, 9))
+
+class TestQMoveEventOfQt(TestQMoveEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

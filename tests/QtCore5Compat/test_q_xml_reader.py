@@ -105,3 +105,11 @@ class TestQXmlReader(CharonTest):
     self.assertAnswer(other.parse(QXmlInputSource()), False)
     self.assertAnswer(one.parse(QXmlInputSource()), False)
     self.assertAnswer(other.parse(QXmlInputSource()), False)
+
+class TestQXmlReaderOfQt(TestQXmlReader):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -196,3 +196,11 @@ class TestQQmlPropertyMap(CharonTest):
         one.updateValue('Hello World', QVariant(5)), QVariant(5))
     self.assertAnswer(
         other.updateValue('abcdefgh', QVariant('12')), QVariant('12'))
+
+class TestQQmlPropertyMapOfQt(TestQQmlPropertyMap):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

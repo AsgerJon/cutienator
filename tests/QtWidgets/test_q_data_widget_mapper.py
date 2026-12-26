@@ -261,3 +261,11 @@ class TestQDataWidgetMapper(CharonTest):
     #  void QDataWidgetMapper::currentIndexChanged(int index)
     self.assertEmits(one.currentIndexChanged, (2,), (2,))
     self.assertEmits(other.currentIndexChanged, (3,), (3,))
+
+class TestQDataWidgetMapperOfQt(TestQDataWidgetMapper):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

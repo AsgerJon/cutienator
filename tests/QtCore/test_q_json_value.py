@@ -240,6 +240,20 @@ class TestQJsonValue(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QJsonValue(2.5), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QJsonValue &a1)
+    self.assertAnswer(self.debugged(one), 'QJsonValue(string, "abc") ')
+    self.assertAnswer(self.debugged(other), 'QJsonValue(double, 2.5) ')
+    #  QDataStream &operator<<(QDataStream &a0, const QJsonValue &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(b'\x03\x00\x00\x00\x06\x00a\x00b\x00c'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(b'\x02@\x04\x00\x00\x00\x00\x00\x00'))
+
   def test_made(self) -> None:
     """What a new QJsonValue answers."""
     #  QJsonValue::QJsonValue(Type a0)

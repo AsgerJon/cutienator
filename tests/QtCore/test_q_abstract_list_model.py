@@ -67,6 +67,29 @@ class TestQAbstractListModel(CharonTest):
     self.assertAnswer(
         other.flags(QModelIndex()), Qt.ItemFlags.ItemIsDropEnabled)
 
+  def test_parent(self) -> None:
+    """What 'parent' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QAbstractListModel::parent(const QModelIndex &child) const
+    self.assertAnswer(one.parent(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.parent(QModelIndex()), QModelIndex())
+
+  def test_column_count(self) -> None:
+    """What 'columnCount' answers."""
+    one, other = self.one, self.other
+    #  int QAbstractListModel::columnCount(const QModelIndex &parent) const
+    self.assertAnswer(one.columnCount(QModelIndex()), 1)
+    self.assertAnswer(other.columnCount(QModelIndex()), 1)
+
+  def test_has_children(self) -> None:
+    """What 'hasChildren' answers."""
+    one, other = self.one, self.other
+    #  bool QAbstractListModel::hasChildren(const QModelIndex &parent) const
+    self.assertAnswer(one.hasChildren(QModelIndex()), True)
+    self.assertAnswer(other.hasChildren(QModelIndex()), True)
+    self.assertAnswer(one.hasChildren(QModelIndex()), True)
+    self.assertAnswer(other.hasChildren(QModelIndex()), True)
+
   def test_drop_mime_data(self) -> None:
     """What 'dropMimeData' answers."""
     one, other = self.one, self.other
@@ -93,3 +116,11 @@ class TestQAbstractListModel(CharonTest):
         other.dropMimeData(
             data4, Qt.DropAction.MoveAction, 7, 2, QModelIndex()),
         False)
+
+class TestQAbstractListModelOfQt(TestQAbstractListModel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

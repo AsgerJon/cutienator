@@ -5,8 +5,10 @@ QCanvasGradient binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCanvasPainter/qcanvasgradient.h, Qt 6.12.0. Changes made here are lost,
-#  save '__doc__', the class docstring, written by hand on 2026-12-07 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  save '__doc__', the class docstring, written by hand on 2026-12-07, and
+#  '_refuseNoGradient' and the two forms of '__init__' that call it, by hand
+#  on 2026-12-26 (the ledger's P336), and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -99,6 +101,34 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _refuseNoGradient(kind: QCanvasBrush.BrushType) -> None:
+    """
+    Refuses to make a gradient of a kind of brush that is none: Qt would
+    leave it empty, and read what is not there at the first question about
+    its colors. By hand on 2026-12-26 (the ledger's P336).
+
+    Parameters
+    ----------
+
+    kind : QCanvasBrush.BrushType
+      The kind, or that of the brush.
+
+    Raises
+    ------
+
+    ValueError
+      It is none of the four kinds of gradients.
+    """
+    names = QCanvasBrush.BrushType
+    if kind not in (names.LinearGradient, names.RadialGradient,
+                    names.ConicalGradient, names.BoxGradient):
+      infoSpec = """A QCanvasGradient is made of 'LinearGradient',
+      'RadialGradient', 'ConicalGradient' or 'BoxGradient', or of a brush
+      that is one of these, and '%s' is none: it would hold no colors, and
+      Qt would read what is not there."""
+      raise ValueError(' '.join((infoSpec % (kind.name,)).split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,9 +508,16 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     ----------
 
     type : QCanvasBrush.BrushType
-      Passed on as its number.
+      Passed on as its number. Only one of the four kinds of gradients.
+
+    Raises
+    ------
+
+    ValueError
+      It is another kind of brush.
     """
     #  QCanvasGradient::QCanvasGradient(QCanvasBrush::BrushType type)
+    self._refuseNoGradient(type)
     self._noteCreation(QCanvasGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN15QCanvasGradientC1EN12QCanvasBrush9BrushTypeE',
@@ -502,8 +539,15 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     brush : QCanvasBrush
       Passed on as a value: Qt reads the C++ QCanvasBrush, which stays
       Python's own.
+
+    Raises
+    ------
+
+    ValueError
+      The brush is no gradient.
     """
     #  QCanvasGradient::QCanvasGradient(const QCanvasBrush &brush)
+    self._refuseNoGradient(brush.type())
     self._noteCreation(QCanvasGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN15QCanvasGradientC1ERK12QCanvasBrush',
         self._valueOf(brush),

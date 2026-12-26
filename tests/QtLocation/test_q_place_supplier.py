@@ -130,3 +130,10 @@ class TestQPlaceSupplier(CharonTest):
     #  QPlaceSupplier::QPlaceSupplier(const QPlaceSupplier &other)
     made = QPlaceSupplier(other)
     made = QPlaceSupplier(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceSupplier::swap(QPlaceSupplier &other)
+    one.swap(other)
+    other.swap(one)

@@ -83,3 +83,11 @@ class TestQXmlInputSource(CharonTest):
         other.fromRawData(QByteArray(b'abcdefgh'), False), 'abcdefgh')
     self.assertAnswer(
         one.fromRawData(QByteArray(b'Hello World')), 'Hello World')
+
+class TestQXmlInputSourceOfQt(TestQXmlInputSource):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

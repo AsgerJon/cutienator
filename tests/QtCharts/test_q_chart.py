@@ -551,6 +551,40 @@ class TestQChart(CharonTest):
     made = QChart()
     parent5 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
     made = QChart(parent5)
+    #  QChart::QChart(QChart::ChartType type, QGraphicsItem *parent,
+    #      Qt::WindowFlags wFlags)
+    parent6 = QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))
+    made = QChart(
+        QChart.ChartType.ChartTypeCartesian, parent6, Qt.WindowFlags.Window)
+    self.assertAnswer(
+        made.windowFlags(),
+        Qt.WindowFlags.Window |
+        Qt.WindowFlags.WindowTitleHint |
+        Qt.WindowFlags.WindowSystemMenuHint |
+        Qt.WindowFlags.WindowMinimizeButtonHint |
+        Qt.WindowFlags.WindowMaximizeButtonHint)
+    self.assertAnswer(made.windowType(), Qt.WindowType.Window)
+    self.assertAnswer(made.isWindow(), True)
+    self.assertAnswer(made.isPanel(), True)
+    self.assertAnswer(
+        made.flags(),
+        QGraphicsItem.GraphicsItemFlags.ItemUsesExtendedStyleOption |
+        QGraphicsItem.GraphicsItemFlags.ItemSendsGeometryChanges |
+        QGraphicsItem.GraphicsItemFlags.ItemIsPanel)
+    parent7 = QGraphicsRectItem(QRectF(0.0, 0.0, 9.0, 1.0))
+    made = QChart(
+        QChart.ChartType.ChartTypePolar,
+        parent7,
+        Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.chartType(), QChart.ChartType.ChartTypePolar)
+    self.assertAnswer(
+        made.windowFlags(), Qt.WindowFlags.WindowFullscreenButtonHint)
+    self.assertAnswer(made.minimumSize(), QSizeF(76.0, 76.0))
+    self.assertAnswer(made.minimumWidth(), 76.0)
+    self.assertAnswer(made.minimumHeight(), 76.0)
+    self.assertAnswer(made.preferredSize(), QSizeF(76.0, 76.0))
+    self.assertAnswer(made.preferredWidth(), 76.0)
+    self.assertAnswer(made.preferredHeight(), 76.0)
 
   def test_add_series(self) -> None:
     """What 'addSeries' answers."""

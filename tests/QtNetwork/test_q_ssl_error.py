@@ -93,3 +93,12 @@ class TestQSslError(CharonTest):
     self.assertAnswer(made.error(), QSslError.SslError.NoError)
     self.assertAnswer(made.errorString(), 'No error')
     made = QSslError(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSslError::swap(QSslError &other)
+    one.swap(other)
+    self.assertAnswer(one.error(), QSslError.SslError.NoError)
+    self.assertAnswer(one.errorString(), 'No error')
+    other.swap(one)

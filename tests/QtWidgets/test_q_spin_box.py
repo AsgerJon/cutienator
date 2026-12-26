@@ -215,9 +215,17 @@ class TestQSpinBox(CharonTest):
     one.setValue(2)
     self.assertAnswer(one.value(), 2)
     self.assertAnswer(one.hasAcceptableInput(), True)
+    self.assertAnswer(
+        one.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
     other.setValue(3)
     self.assertAnswer(other.value(), 3)
     self.assertAnswer(other.hasAcceptableInput(), True)
+    self.assertAnswer(
+        other.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
 
   def test_made(self) -> None:
     """What a new QSpinBox answers."""
@@ -282,3 +290,11 @@ class TestQSpinBox(CharonTest):
     #  void QSpinBox::textChanged(const QString &a0)
     self.assertEmits(one.textChanged, ('Hello World',), ('Hello World',))
     self.assertEmits(other.textChanged, ('abcdefgh',), ('abcdefgh',))
+
+class TestQSpinBoxOfQt(TestQSpinBox):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

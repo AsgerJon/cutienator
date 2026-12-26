@@ -14,9 +14,12 @@ from cutienator.QtGui import QFocusEvent, QHideEvent, QKeyEvent, QPainter
 from cutienator.QtGui import QPixmap, QShowEvent, QTransform
 from cutienator.QtWidgets import QApplication, QGraphicsItem
 from cutienator.QtWidgets import QGraphicsProxyWidget, QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsSceneContextMenuEvent
 from cutienator.QtWidgets import QGraphicsSceneDragDropEvent
 from cutienator.QtWidgets import QGraphicsSceneHoverEvent
 from cutienator.QtWidgets import QGraphicsSceneMouseEvent
+from cutienator.QtWidgets import QGraphicsSceneResizeEvent
+from cutienator.QtWidgets import QGraphicsSceneWheelEvent
 from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
@@ -303,6 +306,18 @@ class TestQGraphicsProxyWidget(CharonTest):
     event = QHideEvent()
     other.hideEvent(event)
 
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsProxyWidget::contextMenuEvent(
+    #      QGraphicsSceneContextMenuEvent *event)
+    event = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
+    one.contextMenuEvent(event)
+    event = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
+    other.contextMenuEvent(event)
+
   def test_drag_enter_event(self) -> None:
     """What 'dragEnterEvent' answers."""
     one, other = self.one, self.other
@@ -431,6 +446,15 @@ class TestQGraphicsProxyWidget(CharonTest):
     event = QGraphicsSceneMouseEvent(QEvent.Type.GraphicsSceneMouseRelease)
     other.mouseDoubleClickEvent(event)
 
+  def test_wheel_event(self) -> None:
+    """What 'wheelEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsProxyWidget::wheelEvent(QGraphicsSceneWheelEvent *event)
+    event = QGraphicsSceneWheelEvent(QEvent.Type.GraphicsSceneWheel)
+    one.wheelEvent(event)
+    event = QGraphicsSceneWheelEvent(QEvent.Type.GraphicsSceneWheel)
+    other.wheelEvent(event)
+
   def test_key_press_event(self) -> None:
     """What 'keyPressEvent' answers."""
     one, other = self.one, self.other
@@ -480,6 +504,16 @@ class TestQGraphicsProxyWidget(CharonTest):
     self.assertAnswer(one.focusNextPrevChild(True), False)
     self.assertAnswer(other.focusNextPrevChild(False), False)
 
+  def test_resize_event(self) -> None:
+    """What 'resizeEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsProxyWidget::resizeEvent(QGraphicsSceneResizeEvent
+    #      *event)
+    event = QGraphicsSceneResizeEvent()
+    one.resizeEvent(event)
+    event = QGraphicsSceneResizeEvent()
+    other.resizeEvent(event)
+
   def test_new_proxy_widget(self) -> None:
     """What 'newProxyWidget' answers."""
     one, other = self.one, self.other
@@ -491,3 +525,11 @@ class TestQGraphicsProxyWidget(CharonTest):
     a02 = QWidget()
     self.assertIs(type(other.newProxyWidget(a02)), QGraphicsProxyWidget)
     self.assertEqual(len(other.childItems()), 1)
+
+class TestQGraphicsProxyWidgetOfQt(TestQGraphicsProxyWidget):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

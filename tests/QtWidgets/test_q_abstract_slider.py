@@ -254,7 +254,11 @@ class TestQAbstractSlider(CharonTest):
     #      thresholdTime, int repeatTime)
     one.setRepeatAction(
         QAbstractSlider.SliderAction.SliderSingleStepAdd, 2, 3)
+    self.assertAnswer(
+        one.repeatAction(), QAbstractSlider.SliderAction.SliderSingleStepAdd)
     other.setRepeatAction(QAbstractSlider.SliderAction.SliderMove, 3, 5)
+    self.assertAnswer(
+        other.repeatAction(), QAbstractSlider.SliderAction.SliderMove)
     one.setRepeatAction(QAbstractSlider.SliderAction.SliderSingleStepAdd)
     one.setRepeatAction(QAbstractSlider.SliderAction.SliderSingleStepAdd, 2)
 
@@ -359,6 +363,13 @@ class TestQAbstractSlider(CharonTest):
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), True)
 
+  def test_slider_change(self) -> None:
+    """What 'sliderChange' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractSlider::sliderChange(SliderChange change)
+    one.sliderChange(QAbstractSlider.SliderChange.SliderOrientationChange)
+    other.sliderChange(QAbstractSlider.SliderChange.SliderValueChange)
+
   def test_key_press_event(self) -> None:
     """What 'keyPressEvent' answers."""
     one, other = self.one, self.other
@@ -414,3 +425,11 @@ class TestQAbstractSlider(CharonTest):
     one.changeEvent(e)
     e = QEvent(QEvent.Type.Leave)
     other.changeEvent(e)
+
+class TestQAbstractSliderOfQt(TestQAbstractSlider):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

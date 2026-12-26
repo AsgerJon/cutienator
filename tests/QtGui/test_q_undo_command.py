@@ -83,6 +83,27 @@ class TestQUndoCommand(CharonTest):
     self.assertAnswer(one.isObsolete(), True)
     other.setObsolete(False)
 
+  def test_made(self) -> None:
+    """What a new QUndoCommand answers."""
+    #  QUndoCommand::QUndoCommand(QUndoCommand *parent)
+    parent = QUndoCommand('Hello World')
+    made = QUndoCommand(parent)
+    parent2 = QUndoCommand('abcdefgh')
+    made = QUndoCommand(parent2)
+    made = QUndoCommand()
+    #  QUndoCommand::QUndoCommand(const QString &text, QUndoCommand *parent)
+    parent3 = QUndoCommand('Hello World')
+    made = QUndoCommand('Hello World', parent3)
+    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.actionText(), 'Hello World')
+    parent4 = QUndoCommand('abcdefgh')
+    made = QUndoCommand('abcdefgh', parent4)
+    self.assertAnswer(made.text(), 'abcdefgh')
+    self.assertAnswer(made.actionText(), 'abcdefgh')
+    made = QUndoCommand('Hello World')
+    self.assertAnswer(made.text(), 'Hello World')
+    self.assertAnswer(made.actionText(), 'Hello World')
+
   def test_undo(self) -> None:
     """What 'undo' answers."""
     one, other = self.one, self.other
@@ -96,3 +117,21 @@ class TestQUndoCommand(CharonTest):
     #  void QUndoCommand::redo()
     one.redo()
     other.redo()
+
+  def test_merge_with(self) -> None:
+    """What 'mergeWith' answers."""
+    one, other = self.one, self.other
+    #  bool QUndoCommand::mergeWith(const QUndoCommand *other)
+    self.assertAnswer(one.mergeWith(other), False)
+    self.assertAnswer(other.mergeWith(one), False)
+    self.assertAnswer(one.mergeWith(one), False)
+    handed = QUndoCommand('abcdefgh')
+    self.assertAnswer(other.mergeWith(handed), False)
+
+class TestQUndoCommandOfQt(TestQUndoCommand):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

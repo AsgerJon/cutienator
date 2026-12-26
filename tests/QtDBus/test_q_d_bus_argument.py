@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QStringList, QVariant
 from cutienator.QtDBus import QDBusArgument, QDBusObjectPath, QDBusSignature
-from cutienator.QtDBus import QDBusVariant
+from cutienator.QtDBus import QDBusUnixFileDescriptor, QDBusVariant
 
 from tests.charon_test import CharonTest
 
@@ -85,6 +85,10 @@ class TestQDBusArgument(CharonTest):
     #  QDBusArgument &QDBusArgument::operator<<(const QDBusSignature &arg)
     one << QDBusSignature('Hello World')
     other << QDBusSignature()
+    #  QDBusArgument &QDBusArgument::operator<<(const QDBusUnixFileDescriptor
+    #      &arg)
+    one << QDBusUnixFileDescriptor(2)
+    other << QDBusUnixFileDescriptor()
     #  QDBusArgument &QDBusArgument::operator<<(const QStringList &arg)
     one << QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op'])
     other << QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e'])
@@ -100,6 +104,13 @@ class TestQDBusArgument(CharonTest):
     #  QDBusArgument::QDBusArgument(const QDBusArgument &other)
     made = QDBusArgument(other)
     made = QDBusArgument(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDBusArgument::swap(QDBusArgument &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_begin_structure(self) -> None:
     """What 'beginStructure' answers."""

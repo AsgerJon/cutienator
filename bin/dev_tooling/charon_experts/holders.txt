@@ -45,3 +45,11 @@ QQuickWebEngineScriptCollection | QQuickWebEngineProfile() | userScripts() | QQu
 QMaskGenerator | QWebSocket() | maskGenerator() | const QMaskGenerator *
 QColormap |  | QColormap.instance() | QColormap
 QScroller | QWidget() | QScroller.scroller(HOLDER) | QScroller * | *QScroller::scroller(new QWidget())
+QHelpContentModel | QHelpEngine('a.qhc') | contentModel() | QHelpContentModel *
+QHelpIndexModel | QHelpEngine('a.qhc') | indexModel() | QHelpIndexModel *
+QHelpContentWidget | QHelpEngine('a.qhc') | contentWidget() | QHelpContentWidget *
+QHelpIndexWidget | QHelpEngine('a.qhc') | indexWidget() | QHelpIndexWidget *
+QHelpSearchResultWidget | QHelpEngine('a.qhc') | searchEngine().resultWidget() | QHelpSearchResultWidget *
+QHelpSearchQueryWidget | QHelpEngine('a.qhc') | searchEngine().queryWidget() | QHelpSearchQueryWidget *
+QHelpFilterEngine | QHelpEngine('a.qhc') | filterEngine() | QHelpFilterEngine *
+QCanvasGradient |  | QCanvasLinearGradient(1.5, -2.0, 40.0, 30.5) | QCanvasLinearGradient

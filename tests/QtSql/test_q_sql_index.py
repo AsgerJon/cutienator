@@ -87,6 +87,15 @@ class TestQSqlIndex(CharonTest):
     self.assertAnswer(made.name(), '')
     made = QSqlIndex(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSqlIndex::swap(QSqlIndex &other)
+    one.swap(other)
+    self.assertAnswer(one.cursorName(), '')
+    self.assertAnswer(one.name(), '')
+    other.swap(one)
+
   def test_append(self) -> None:
     """What 'append' answers."""
     one, other = self.one, self.other

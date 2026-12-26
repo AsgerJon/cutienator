@@ -8,6 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QByteArray
 from cutienator.QtPositioning import QGeoSatelliteInfo
 
 from tests.charon_test import CharonTest
@@ -123,6 +124,31 @@ class TestQGeoSatelliteInfo(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QGeoSatelliteInfo(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug dbg, const QGeoSatelliteInfo &info)
+    self.assertAnswer(
+        self.debugged(one),
+        'QGeoSatelliteInfo(system=QGeoSatelliteInfo::Undefined, satId=-1, s'
+        'ignal-strength=-1) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QGeoSatelliteInfo(system=QGeoSatelliteInfo::Undefined, satId=-1, s'
+        'ignal-strength=-1) ')
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoSatelliteInfo
+    #      &info)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\xff\xff\xff\xff\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00'
+            b'\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\xff\xff\xff\xff\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00'
+            b'\x00'))
+
   def test_made(self) -> None:
     """What a new QGeoSatelliteInfo answers."""
     one, other = self.one, self.other
@@ -131,6 +157,13 @@ class TestQGeoSatelliteInfo(CharonTest):
     #  QGeoSatelliteInfo::QGeoSatelliteInfo(const QGeoSatelliteInfo &other)
     made = QGeoSatelliteInfo(other)
     made = QGeoSatelliteInfo(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGeoSatelliteInfo::swap(QGeoSatelliteInfo &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_remove_attribute(self) -> None:
     """What 'removeAttribute' answers."""

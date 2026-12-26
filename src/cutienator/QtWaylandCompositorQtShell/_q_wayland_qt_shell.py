@@ -5,23 +5,26 @@ QWaylandQtShell binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositorQtShell/qwaylandqtshell.h, Qt 6.12.0. Changes made here
-#  are lost.
+#  are lost, save the base class, what stands on it and 'findIn', by hand on
+#  2026-12-26 (the ledger's P339), and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtWaylandCompositor import QWaylandCompositorExtension
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QWaylandQtShellChrome, QWaylandQtShellSurface
   from ..QtCore import QByteArray, QMetaObject
-  from ..QtWaylandCompositor import QWaylandCompositor, QWaylandResource
-  from ..QtWaylandCompositor import QWaylandSurface
+  from ..QtWaylandCompositor import QWaylandCompositor, QWaylandObject
+  from ..QtWaylandCompositor import QWaylandResource, QWaylandSurface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,10 +40,14 @@ else:
 NoneType = type(None)
 
 
-class QWaylandQtShell(CuteMixin, metaclass=MetaCute):
+class QWaylandQtShell(QWaylandCompositorExtension):
   """
   The cute side of Qt's QWaylandQtShell: a plain Python object standing in
   front of one C++ QWaylandQtShell.
+
+  It is built on the cute 'QWaylandCompositorExtension', as Qt's
+  QWaylandQtShell is built on Qt's QWaylandCompositorExtension, and has
+  everything that class has.
 
   What exists
   -----------
@@ -67,10 +74,8 @@ class QWaylandQtShell(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWaylandQtShell is created at the first use, not by
-    'QWaylandQtShell(...)': Python never removes it, and what its destructor
-    undoes would last for good. Qt reads what it was handed as that is at the
-    first use.
+  - The C++ QWaylandQtShell is created by 'QWaylandQtShell(...)' at once,
+    as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken where Qt takes an object by its address, or text as C has
@@ -169,6 +174,29 @@ class QWaylandQtShell(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @staticmethod
+  def findIn(
+      container: Optional[QWaylandObject],
+  ) -> Optional[QWaylandQtShell]:
+    """
+    Gives the QWaylandQtShell among the extensions of 'container', or None
+    where it has none. Written by hand on 2026-12-26, as the 'findIn' of the
+    class template Qt's QWaylandQtShell is built on (the ledger's P339).
+
+    Parameters
+    ----------
+
+    container : Optional[QWaylandObject]
+      Most often the compositor.
+
+    Raises
+    ------
+
+    TypeException
+      'container' is something else.
+    """
+    return QWaylandQtShell._findIn(container)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,18 +219,6 @@ class QWaylandQtShell(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWaylandQtShell'
 
-  #  The functions Qt calls itself that QWaylandQtShell is the first to
-  #  declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
-      'initialize': (
-          ('_ZN15QWaylandQtShell10initializeEv',
-           ('nothing', 'nothing', ''),
-           ()),
-      ),
-  }
-
   #  Fallback Variables
 
   #  Private Variables
@@ -214,6 +230,14 @@ class QWaylandQtShell(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def extensionInterface(self) -> Optional[int]:
+    """
+    Gives the address of the 'wl_interface' the extension is known by, as
+    'interface' does. Written by hand on 2026-12-26: the class template Qt's
+    QWaylandQtShell is built on writes it (the ledger's P339).
+    """
+    return QWaylandQtShell.interface()
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -252,8 +276,8 @@ class QWaylandQtShell(CuteMixin, metaclass=MetaCute):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's 'QWaylandQtShell::QWaylandQtShell()',
-    which is called at the first use.
+    Calls Qt's 'QWaylandQtShell::QWaylandQtShell()' at once: Qt watches the
+    object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandqtshell.html#QWaylandQtShell
@@ -267,9 +291,8 @@ class QWaylandQtShell(CuteMixin, metaclass=MetaCute):
   @overload(NoneType)
   def __init__(self, compositor: Optional[QWaylandCompositor]) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandQtShell::QWaylandQtShell(QWaylandCompositor *compositor)', which
-    is called at the first use.
+    Calls Qt's 'QWaylandQtShell::QWaylandQtShell(QWaylandCompositor
+    *compositor)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandqtshell.html#QWaylandQtShell

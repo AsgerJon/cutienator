@@ -8,10 +8,12 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QObject, QStringList, Qt
-from cutienator.QtGui import QBrush, QColor, QPalette
+from cutienator.QtCore import QEvent, QObject, QPoint, QRect, QSize
+from cutienator.QtCore import QStringList, Qt
+from cutienator.QtGui import QBrush, QColor, QPainter, QPalette, QPixmap
 from cutienator.QtLabsStyleKit import QStyleKitStyle
-from cutienator.QtWidgets import QApplication, QWidget
+from cutienator.QtWidgets import QApplication, QStyle, QStyleOption
+from cutienator.QtWidgets import QStyleOptionComplex, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -71,6 +73,136 @@ class TestQStyleKitStyle(CharonTest):
     #  QStringList QStyleKitStyle::customThemeNames() const
     self.assertAnswer(one.customThemeNames(), QStringList([]))
     self.assertAnswer(other.customThemeNames(), QStringList([]))
+
+  def test_sub_element_rect(self) -> None:
+    """What 'subElementRect' answers."""
+    one, other = self.one, self.other
+    #  QRect QStyleKitStyle::subElementRect(SubElement r, const QStyleOption
+    #      *opt, const QWidget *widget) const
+    widget = QWidget()
+    self.assertAnswer(
+        one.subElementRect(
+            QStyle.SubElement.SE_PushButtonFocusRect,
+            QStyleOption(),
+            widget),
+        QRect(0, 0, 0, 0))
+    widget2 = QWidget()
+    self.assertAnswer(
+        other.subElementRect(
+            QStyle.SubElement.SE_CustomBase, QStyleOption(), widget2),
+        QRect(0, 0, 0, 0))
+    self.assertAnswer(
+        one.subElementRect(
+            QStyle.SubElement.SE_PushButtonFocusRect, QStyleOption()),
+        QRect(0, 0, 0, 0))
+
+  def test_hit_test_complex_control(self) -> None:
+    """What 'hitTestComplexControl' answers."""
+    one, other = self.one, self.other
+    #  SubControl QStyleKitStyle::hitTestComplexControl(ComplexControl cc,
+    #      const QStyleOptionComplex *opt, const QPoint &pt, const QWidget
+    #      *w) const
+    w = QWidget()
+    self.assertAnswer(
+        one.hitTestComplexControl(
+            QStyle.ComplexControl.CC_ComboBox,
+            QStyleOptionComplex(),
+            QPoint(3, -4),
+            w),
+        QStyle.SubControl.SC_None)
+    w2 = QWidget()
+    self.assertAnswer(
+        other.hitTestComplexControl(
+            QStyle.ComplexControl.CC_CustomBase,
+            QStyleOptionComplex(),
+            QPoint(-7, 5),
+            w2),
+        QStyle.SubControl.SC_None)
+    self.assertAnswer(
+        one.hitTestComplexControl(
+            QStyle.ComplexControl.CC_ComboBox,
+            QStyleOptionComplex(),
+            QPoint(3, -4)),
+        QStyle.SubControl.SC_None)
+
+  def test_sub_control_rect(self) -> None:
+    """What 'subControlRect' answers."""
+    one, other = self.one, self.other
+    #  QRect QStyleKitStyle::subControlRect(ComplexControl cc, const
+    #      QStyleOptionComplex *opt, SubControl sc, const QWidget *w) const
+    w = QWidget()
+    self.assertAnswer(
+        one.subControlRect(
+            QStyle.ComplexControl.CC_ComboBox,
+            QStyleOptionComplex(),
+            QStyle.SubControl.SC_ScrollBarAddLine,
+            w),
+        QRect(0, 0, 0, 0))
+    w2 = QWidget()
+    self.assertAnswer(
+        other.subControlRect(
+            QStyle.ComplexControl.CC_CustomBase,
+            QStyleOptionComplex(),
+            QStyle.SubControl.SC_All,
+            w2),
+        QRect(0, 0, 0, 0))
+    self.assertAnswer(
+        one.subControlRect(
+            QStyle.ComplexControl.CC_ComboBox,
+            QStyleOptionComplex(),
+            QStyle.SubControl.SC_ScrollBarAddLine),
+        QRect(0, 0, 0, 0))
+
+  def test_size_from_contents(self) -> None:
+    """What 'sizeFromContents' answers."""
+    one, other = self.one, self.other
+    #  QSize QStyleKitStyle::sizeFromContents(ContentsType ct, const
+    #      QStyleOption *opt, const QSize &contentsSize, const QWidget
+    #      *widget) const
+    widget = QWidget()
+    self.assertAnswer(
+        one.sizeFromContents(
+            QStyle.ContentsType.CT_CheckBox,
+            QStyleOption(),
+            QSize(30, 20),
+            widget),
+        QSize(30, 20))
+    widget2 = QWidget()
+    self.assertAnswer(
+        other.sizeFromContents(
+            QStyle.ContentsType.CT_CustomBase,
+            QStyleOption(),
+            QSize(7, 45),
+            widget2),
+        QSize(7, 45))
+    self.assertAnswer(
+        one.sizeFromContents(
+            QStyle.ContentsType.CT_CheckBox, QStyleOption(), QSize(30, 20)),
+        QSize(30, 20))
+
+  def test_pixel_metric(self) -> None:
+    """What 'pixelMetric' answers."""
+    one, other = self.one, self.other
+    #  int QStyleKitStyle::pixelMetric(PixelMetric m, const QStyleOption
+    #      *opt, const QWidget *widget) const
+    widget = QWidget()
+    self.assertAnswer(
+        one.pixelMetric(
+            QStyle.PixelMetric.PM_ButtonDefaultIndicator,
+            QStyleOption(),
+            widget),
+        0)
+    widget2 = QWidget()
+    self.assertAnswer(
+        other.pixelMetric(
+            QStyle.PixelMetric.PM_CustomBase, QStyleOption(), widget2),
+        0)
+    self.assertAnswer(
+        one.pixelMetric(QStyle.PixelMetric.PM_ButtonDefaultIndicator), 0)
+    self.assertAnswer(
+        one.pixelMetric(
+            QStyle.PixelMetric.PM_ButtonDefaultIndicator, QStyleOption()),
+        0)
 
   def test_standard_palette(self) -> None:
     """What 'standardPalette' answers."""
@@ -159,6 +291,57 @@ class TestQStyleKitStyle(CharonTest):
     self.assertAnswer(made.stylePath(), 'abcdefgh')
     self.assertEqual(len(made.children()), 1)
 
+  def test_draw_primitive(self) -> None:
+    """What 'drawPrimitive' answers."""
+    one, other = self.one, self.other
+    #  void QStyleKitStyle::drawPrimitive(PrimitiveElement pe, const
+    #      QStyleOption *opt, QPainter *p, const QWidget *w) const
+    p = QPainter(QPixmap(40, 30))
+    w = QWidget()
+    one.drawPrimitive(
+        QStyle.PrimitiveElement.PE_FrameDefaultButton, QStyleOption(), p, w)
+    p2 = QPainter(QPixmap(40, 30))
+    w2 = QWidget()
+    other.drawPrimitive(
+        QStyle.PrimitiveElement.PE_CustomBase, QStyleOption(), p2, w2)
+    p3 = QPainter(QPixmap(40, 30))
+    one.drawPrimitive(
+        QStyle.PrimitiveElement.PE_FrameDefaultButton, QStyleOption(), p3)
+
+  def test_draw_control(self) -> None:
+    """What 'drawControl' answers."""
+    one, other = self.one, self.other
+    #  void QStyleKitStyle::drawControl(ControlElement element, const
+    #      QStyleOption *opt, QPainter *p, const QWidget *w) const
+    p = QPainter(QPixmap(40, 30))
+    w = QWidget()
+    one.drawControl(
+        QStyle.ControlElement.CE_PushButtonBevel, QStyleOption(), p, w)
+    p2 = QPainter(QPixmap(40, 30))
+    w2 = QWidget()
+    other.drawControl(
+        QStyle.ControlElement.CE_CustomBase, QStyleOption(), p2, w2)
+    p3 = QPainter(QPixmap(40, 30))
+    one.drawControl(
+        QStyle.ControlElement.CE_PushButtonBevel, QStyleOption(), p3)
+
+  def test_draw_complex_control(self) -> None:
+    """What 'drawComplexControl' answers."""
+    one, other = self.one, self.other
+    #  void QStyleKitStyle::drawComplexControl(ComplexControl cc, const
+    #      QStyleOptionComplex *opt, QPainter *p, const QWidget *w) const
+    p = QPainter(QPixmap(40, 30))
+    w = QWidget()
+    one.drawComplexControl(
+        QStyle.ComplexControl.CC_ComboBox, QStyleOptionComplex(), p, w)
+    p2 = QPainter(QPixmap(40, 30))
+    w2 = QWidget()
+    other.drawComplexControl(
+        QStyle.ComplexControl.CC_CustomBase, QStyleOptionComplex(), p2, w2)
+    p3 = QPainter(QPixmap(40, 30))
+    one.drawComplexControl(
+        QStyle.ComplexControl.CC_ComboBox, QStyleOptionComplex(), p3)
+
   def test_polish(self) -> None:
     """What 'polish' answers."""
     one, other = self.one, self.other
@@ -169,6 +352,11 @@ class TestQStyleKitStyle(CharonTest):
     widget2 = QWidget()
     other.polish(widget2)
     self.assertEqual(len(other.children()), 3)
+    #  void QStyleKitStyle::polish(QPalette &palette)
+    palette = QPalette(QColor(12, 34, 56))
+    one.polish(palette)
+    palette = QPalette(QColor(200, 100, 50))
+    other.polish(palette)
 
   def test_unpolish(self) -> None:
     """What 'unpolish' answers."""
@@ -252,3 +440,11 @@ class TestQStyleKitStyle(CharonTest):
         other.customThemeNamesChanged,
         (QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),),
         (QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']),))
+
+class TestQStyleKitStyleOfQt(TestQStyleKitStyle):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

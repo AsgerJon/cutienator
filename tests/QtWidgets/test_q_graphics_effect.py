@@ -103,19 +103,26 @@ class TestQGraphicsEffect(CharonTest):
     #  QPixmap QGraphicsEffect::sourcePixmap(Qt::CoordinateSystem system,
     #      QPoint *offset, PixmapPadMode mode) const
     offset = QPoint(3, -4)
-    one.sourcePixmap(
+    given = one.sourcePixmap(
         Qt.CoordinateSystem.LogicalCoordinates,
         offset,
         QGraphicsEffect.PixmapPadMode.PadToTransparentBorder)
+    self.assertIs(type(given), QPixmap)
     self.assertAnswer(offset, QPoint(3, -4))
     offset = QPoint(-7, 5)
-    other.sourcePixmap(
+    given = other.sourcePixmap(
         Qt.CoordinateSystem.LogicalCoordinates,
         offset,
         QGraphicsEffect.PixmapPadMode.PadToEffectiveBoundingRect)
+    self.assertIs(type(given), QPixmap)
     self.assertAnswer(offset, QPoint(-7, 5))
+    given = one.sourcePixmap()
+    self.assertIs(type(given), QPixmap)
+    given = one.sourcePixmap(Qt.CoordinateSystem.LogicalCoordinates)
+    self.assertIs(type(given), QPixmap)
     offset = QPoint(3, -4)
-    one.sourcePixmap(Qt.CoordinateSystem.LogicalCoordinates, offset)
+    given = one.sourcePixmap(Qt.CoordinateSystem.LogicalCoordinates, offset)
+    self.assertIs(type(given), QPixmap)
     self.assertAnswer(offset, QPoint(3, -4))
 
   def test_set_enabled(self) -> None:
@@ -171,3 +178,11 @@ class TestQGraphicsEffect(CharonTest):
     one.drawSource(painter)
     painter2 = QPainter(QPixmap(40, 30))
     other.drawSource(painter2)
+
+class TestQGraphicsEffectOfQt(TestQGraphicsEffect):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

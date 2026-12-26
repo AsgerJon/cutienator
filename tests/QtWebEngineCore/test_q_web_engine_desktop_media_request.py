@@ -33,3 +33,11 @@ class TestQWebEngineDesktopMediaRequest(CharonTest):
     #      QWebEngineDesktopMediaRequest &other)
     made = QWebEngineDesktopMediaRequest(other)
     made = QWebEngineDesktopMediaRequest(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebEngineDesktopMediaRequest::swap(QWebEngineDesktopMediaRequest
+    #      &other)
+    one.swap(other)
+    other.swap(one)

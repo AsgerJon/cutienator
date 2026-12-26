@@ -106,6 +106,13 @@ class TestQCustom3DVolume(CharonTest):
     self.assertIsNone(one.textureData())
     self.assertIsNone(other.textureData())
 
+  def test_texture_format(self) -> None:
+    """What 'textureFormat' answers."""
+    one, other = self.one, self.other
+    #  QImage::Format QCustom3DVolume::textureFormat() const
+    self.assertAnswer(one.textureFormat(), QImage.Format.Format_ARGB32)
+    self.assertAnswer(other.textureFormat(), QImage.Format.Format_ARGB32)
+
   def test_alpha_multiplier(self) -> None:
     """What 'alphaMultiplier' answers."""
     one, other = self.one, self.other
@@ -255,6 +262,24 @@ class TestQCustom3DVolume(CharonTest):
     self.assertAnswer(other.sliceIndexX(), 3)
     self.assertAnswer(other.sliceIndexY(), 5)
     self.assertAnswer(other.sliceIndexZ(), 7)
+
+  def test_set_color_table(self) -> None:
+    """What 'setColorTable' answers."""
+    one, other = self.one, self.other
+    #  void QCustom3DVolume::setColorTable(const QList<QRgb> &colors)
+    one.setColorTable(QList['quint32']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(
+        one.colorTable(), QList['quint32']([2, 3, 5, 7, 2, 3, 5, 7]))
+    other.setColorTable(QList['quint32']([3, 5, 7, 2, 3, 5, 7, 2]))
+    self.assertAnswer(
+        other.colorTable(), QList['quint32']([3, 5, 7, 2, 3, 5, 7, 2]))
+
+  def test_set_texture_format(self) -> None:
+    """What 'setTextureFormat' answers."""
+    one, other = self.one, self.other
+    #  void QCustom3DVolume::setTextureFormat(QImage::Format format)
+    one.setTextureFormat(QImage.Format.Format_Mono)
+    other.setTextureFormat(QImage.Format.Format_CMYK8888)
 
   def test_set_alpha_multiplier(self) -> None:
     """What 'setAlphaMultiplier' answers."""
@@ -407,6 +432,19 @@ class TestQCustom3DVolume(CharonTest):
     #  void QCustom3DVolume::colorTableChanged()
     self.assertEmits(one.colorTableChanged, (), ())
     self.assertEmits(other.colorTableChanged, (), ())
+
+  def test_texture_format_changed(self) -> None:
+    """What 'textureFormatChanged' answers."""
+    one, other = self.one, self.other
+    #  void QCustom3DVolume::textureFormatChanged(QImage::Format format)
+    self.assertEmits(
+        one.textureFormatChanged,
+        (QImage.Format.Format_Mono,),
+        (QImage.Format.Format_Mono,))
+    self.assertEmits(
+        other.textureFormatChanged,
+        (QImage.Format.Format_CMYK8888,),
+        (QImage.Format.Format_CMYK8888,))
 
   def test_alpha_multiplier_changed(self) -> None:
     """What 'alphaMultiplierChanged' answers."""

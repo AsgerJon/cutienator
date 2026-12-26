@@ -35,3 +35,11 @@ class TestQException(CharonTest):
     #  QException::QException(const QException &a0)
     made = QException(other)
     made = QException(one)
+
+class TestQExceptionOfQt(TestQException):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

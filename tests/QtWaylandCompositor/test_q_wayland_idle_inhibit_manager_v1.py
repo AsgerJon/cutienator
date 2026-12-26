@@ -9,6 +9,7 @@ QWaylandIdleInhibitManagerV1 what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtWaylandCompositor import QWaylandCompositor
 from cutienator.QtWaylandCompositor import QWaylandIdleInhibitManagerV1
 
 from tests.charon_test import CharonTest
@@ -56,6 +57,12 @@ class TestQWaylandIdleInhibitManagerV1(CharonTest):
     """What a new QWaylandIdleInhibitManagerV1 answers."""
     #  QWaylandIdleInhibitManagerV1::QWaylandIdleInhibitManagerV1()
     made = QWaylandIdleInhibitManagerV1()
+    #  QWaylandIdleInhibitManagerV1::QWaylandIdleInhibitManagerV1(
+    #      QWaylandCompositor *compositor)
+    compositor3 = QWaylandCompositor()
+    made = QWaylandIdleInhibitManagerV1(compositor3)
+    compositor4 = QWaylandCompositor()
+    made = QWaylandIdleInhibitManagerV1(compositor4)
 
   def test_initialize(self) -> None:
     """What 'initialize' answers."""
@@ -63,3 +70,11 @@ class TestQWaylandIdleInhibitManagerV1(CharonTest):
     #  void QWaylandIdleInhibitManagerV1::initialize()
     one.initialize()
     other.initialize()
+
+class TestQWaylandIdleInhibitManagerV1OfQt(TestQWaylandIdleInhibitManagerV1):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

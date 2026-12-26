@@ -152,3 +152,10 @@ class TestQCollator(CharonTest):
     #  QCollator::QCollator(const QCollator &a0)
     made = QCollator(other)
     made = QCollator(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCollator::swap(QCollator &other)
+    one.swap(other)
+    other.swap(one)

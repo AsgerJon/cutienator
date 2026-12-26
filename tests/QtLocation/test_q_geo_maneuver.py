@@ -198,3 +198,10 @@ class TestQGeoManeuver(CharonTest):
     #  QGeoManeuver::QGeoManeuver(const QGeoManeuver &other)
     made = QGeoManeuver(other)
     made = QGeoManeuver(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGeoManeuver::swap(QGeoManeuver &other)
+    one.swap(other)
+    other.swap(one)

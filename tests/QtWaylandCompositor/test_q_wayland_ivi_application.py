@@ -10,7 +10,9 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtWaylandCompositor import QWaylandCompositor
 from cutienator.QtWaylandCompositor import QWaylandIviApplication
+from cutienator.QtWaylandCompositor import QWaylandIviSurface
 
 from tests.charon_test import CharonTest
 
@@ -62,6 +64,12 @@ class TestQWaylandIviApplication(CharonTest):
     """What a new QWaylandIviApplication answers."""
     #  QWaylandIviApplication::QWaylandIviApplication()
     made = QWaylandIviApplication()
+    #  QWaylandIviApplication::QWaylandIviApplication(QWaylandCompositor
+    #      *compositor)
+    compositor3 = QWaylandCompositor()
+    made = QWaylandIviApplication(compositor3)
+    compositor4 = QWaylandCompositor()
+    made = QWaylandIviApplication(compositor4)
 
   def test_initialize(self) -> None:
     """What 'initialize' answers."""
@@ -69,3 +77,21 @@ class TestQWaylandIviApplication(CharonTest):
     #  void QWaylandIviApplication::initialize()
     one.initialize()
     other.initialize()
+
+  def test_ivi_surface_created(self) -> None:
+    """What 'iviSurfaceCreated' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandIviApplication::iviSurfaceCreated(QWaylandIviSurface
+    #      *iviSurface)
+    iviSurface = QWaylandIviSurface()
+    self.assertEmits(one.iviSurfaceCreated, (iviSurface,), (iviSurface,))
+    iviSurface2 = QWaylandIviSurface()
+    self.assertEmits(other.iviSurfaceCreated, (iviSurface2,), (iviSurface2,))
+
+class TestQWaylandIviApplicationOfQt(TestQWaylandIviApplication):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

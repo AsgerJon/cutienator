@@ -150,6 +150,13 @@ class TestQPlaybackOptions(CharonTest):
     made = QPlaybackOptions(other)
     made = QPlaybackOptions(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPlaybackOptions::swap(QPlaybackOptions &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_reset_network_timeout(self) -> None:
     """What 'resetNetworkTimeout' answers."""
     one, other = self.one, self.other

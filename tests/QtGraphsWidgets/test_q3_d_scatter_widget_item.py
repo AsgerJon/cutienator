@@ -102,3 +102,11 @@ class TestQ3DScatterWidgetItem(CharonTest):
     self.assertEmits(one.selectedSeriesChanged, (series,), (series,))
     series2 = QScatter3DSeries()
     self.assertEmits(other.selectedSeriesChanged, (series2,), (series2,))
+
+class TestQ3DScatterWidgetItemOfQt(TestQ3DScatterWidgetItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

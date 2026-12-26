@@ -579,3 +579,11 @@ class TestQInputDialog(CharonTest):
     self.assertAnswer(one.result(), 2)
     other.done(3)
     self.assertAnswer(other.result(), 3)
+
+class TestQInputDialogOfQt(TestQInputDialog):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

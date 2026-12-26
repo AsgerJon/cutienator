@@ -8,7 +8,7 @@ TestQPdfLink asks each function of QPdfLink what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QList, QPointF, QRectF, QUrl
-from cutienator.QtGui import QGuiApplication
+from cutienator.QtGui import QClipboard, QGuiApplication
 from cutienator.QtPdf import QPdfLink
 
 from tests.charon_test import CharonTest
@@ -95,3 +95,18 @@ class TestQPdfLink(CharonTest):
     #  QPdfLink::QPdfLink(const QPdfLink &other)
     made = QPdfLink(other)
     made = QPdfLink(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPdfLink::swap(QPdfLink &other)
+    one.swap(other)
+    other.swap(one)
+
+  def test_copy_to_clipboard(self) -> None:
+    """What 'copyToClipboard' answers."""
+    one, other = self.one, self.other
+    #  void QPdfLink::copyToClipboard(QClipboard::Mode mode) const
+    one.copyToClipboard(QClipboard.Mode.Selection)
+    other.copyToClipboard(QClipboard.Mode.FindBuffer)
+    one.copyToClipboard()

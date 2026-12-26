@@ -7,8 +7,9 @@ TestQCommonStyle asks each function of QCommonStyle what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QPoint, QRect, QSize, QSizeF, Qt
-from cutienator.QtGui import QIcon, QPainter, QPixmap
+from cutienator.QtCore import QByteArray, QPoint, QRect, QSize, QSizeF, Qt
+from cutienator.QtGui import QColor, QIcon, QImage, QPainter, QPalette
+from cutienator.QtGui import QPixmap
 from cutienator.QtWidgets import QApplication, QCommonStyle, QSizePolicy
 from cutienator.QtWidgets import QStyle, QStyleOption, QStyleOptionComplex
 from cutienator.QtWidgets import QWidget
@@ -241,6 +242,70 @@ class TestQCommonStyle(CharonTest):
     self.assertAnswer(given.physicalDpiX(), 96)
     self.assertAnswer(given.physicalDpiY(), 96)
 
+  def test_generated_icon_pixmap(self) -> None:
+    """What 'generatedIconPixmap' answers."""
+    one, other = self.one, self.other
+    #  QPixmap QCommonStyle::generatedIconPixmap(QIcon::Mode iconMode, const
+    #      QPixmap &pixmap, const QStyleOption *opt) const
+    given = one.generatedIconPixmap(
+        QIcon.Mode.Disabled,
+        QPixmap.fromImage(
+            QImage.fromData(
+                QByteArray(
+                    b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 10'
+                    b'0 50 9 8 7 '))),
+        QStyleOption())
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.width(), 3)
+    self.assertAnswer(given.height(), 2)
+    self.assertAnswer(given.size(), QSize(3, 2))
+    self.assertAnswer(given.rect(), QRect(0, 0, 3, 2))
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(3.0, 2.0))
+    self.assertAnswer(
+        given.toImage(),
+        QImage.fromData(
+            QByteArray(
+                b'P3 3 2 255 149 149 149 173 173 173 119 119 119 112 112 '
+                b'112 173 173 173 98 98 98 ')))
+    self.assertAnswer(given.isDetached(), True)
+    self.assertAnswer(given.widthMM(), 1)
+    self.assertAnswer(given.heightMM(), 1)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    self.assertAnswer(given.devicePixelRatioF(), 1.0)
+    given = other.generatedIconPixmap(
+        QIcon.Mode.Selected,
+        QPixmap.fromImage(
+            QImage.fromData(
+                QByteArray(
+                    b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 '))),
+        QStyleOption())
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.width(), 2)
+    self.assertAnswer(given.height(), 2)
+    self.assertAnswer(given.size(), QSize(2, 2))
+    self.assertAnswer(given.rect(), QRect(0, 0, 2, 2))
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(2.0, 2.0))
+    self.assertAnswer(
+        given.toImage(),
+        QImage.fromData(
+            QByteArray(
+                b'P3 2 2 255 15 43 61 42 77 101 192 220 237 14 42 59 ')))
+    self.assertAnswer(given.isDetached(), True)
+    self.assertAnswer(given.widthMM(), 1)
+    self.assertAnswer(given.heightMM(), 1)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    self.assertAnswer(given.devicePixelRatioF(), 1.0)
+
   def test_layout_spacing(self) -> None:
     """What 'layoutSpacing' answers."""
     one, other = self.one, self.other
@@ -338,6 +403,11 @@ class TestQCommonStyle(CharonTest):
   def test_polish(self) -> None:
     """What 'polish' answers."""
     one, other = self.one, self.other
+    #  void QCommonStyle::polish(QPalette &a0)
+    a0 = QPalette(QColor(12, 34, 56))
+    one.polish(a0)
+    a0 = QPalette(QColor(200, 100, 50))
+    other.polish(a0)
     #  void QCommonStyle::polish(QWidget *widget)
     widget = QWidget()
     one.polish(widget)
@@ -352,3 +422,11 @@ class TestQCommonStyle(CharonTest):
     one.unpolish(widget)
     widget2 = QWidget()
     other.unpolish(widget2)
+
+class TestQCommonStyleOfQt(TestQCommonStyle):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

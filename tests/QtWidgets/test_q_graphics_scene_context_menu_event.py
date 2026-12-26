@@ -21,8 +21,10 @@ class TestQGraphicsSceneContextMenuEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QGraphicsSceneContextMenuEvent(QEvent.Type.Timer)
-    self.other = QGraphicsSceneContextMenuEvent()
+    self.one = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
+    self.other = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
 
   def test_pos(self) -> None:
     """What 'pos' answers."""
@@ -115,6 +117,7 @@ class TestQGraphicsSceneContextMenuEvent(CharonTest):
     #  QGraphicsSceneContextMenuEvent::QGraphicsSceneContextMenuEvent(Type
     #      type)
     made = QGraphicsSceneContextMenuEvent(QEvent.Type.Timer)
+    self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneContextMenuEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QGraphicsSceneContextMenuEvent()

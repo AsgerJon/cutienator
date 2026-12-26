@@ -38,3 +38,10 @@ class TestQGrpcSerializationFormat(CharonTest):
     #      QGrpcSerializationFormat &a0)
     made = QGrpcSerializationFormat(other)
     made = QGrpcSerializationFormat(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGrpcSerializationFormat::swap(QGrpcSerializationFormat &other)
+    one.swap(other)
+    other.swap(one)

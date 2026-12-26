@@ -269,6 +269,7 @@ class TestQLineEdit(CharonTest):
     one.setFrame(True)
     other.setFrame(False)
     self.assertAnswer(other.hasFrame(), False)
+    self.assertAnswer(other.cursorRect(), QRect(-3, 0, 9, 13))
 
   def test_set_clear_button_enabled(self) -> None:
     """What 'setClearButtonEnabled' answers."""
@@ -1004,3 +1005,11 @@ class TestQLineEdit(CharonTest):
     self.assertAnswer(one.event(a0), True)
     a0 = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(a0), True)
+
+class TestQLineEditOfQt(TestQLineEdit):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QList, QRect, QSize, Qt
 from cutienator.QtGui import QGuiApplication, QIcon, QImage, QPainter
-from cutienator.QtGui import QPixmap
+from cutienator.QtGui import QPixmap, QWindow
 
 from tests.charon_test import CharonTest
 
@@ -110,6 +110,22 @@ class TestQIcon(CharonTest):
     self.assertIs(type(given), QPixmap)
     given = one.pixmap(QSize(30, 20), 1.5, QIcon.Mode.Disabled)
     self.assertIs(type(given), QPixmap)
+    #  QPixmap QIcon::pixmap(QWindow *window, const QSize &size, Mode mode,
+    #      State state) const
+    window = QWindow()
+    given = one.pixmap(
+        window, QSize(30, 20), QIcon.Mode.Disabled, QIcon.State.Off)
+    self.assertIs(type(given), QPixmap)
+    window2 = QWindow()
+    given = other.pixmap(
+        window2, QSize(7, 45), QIcon.Mode.Selected, QIcon.State.Off)
+    self.assertIs(type(given), QPixmap)
+    window3 = QWindow()
+    given = one.pixmap(window3, QSize(30, 20))
+    self.assertIs(type(given), QPixmap)
+    window4 = QWindow()
+    given = one.pixmap(window4, QSize(30, 20), QIcon.Mode.Disabled)
+    self.assertIs(type(given), QPixmap)
 
   def test_actual_size(self) -> None:
     """What 'actualSize' answers."""
@@ -125,6 +141,24 @@ class TestQIcon(CharonTest):
     self.assertAnswer(one.actualSize(QSize(30, 20)), QSize(-1, -1))
     self.assertAnswer(
         one.actualSize(QSize(30, 20), QIcon.Mode.Disabled), QSize(-1, -1))
+    #  QSize QIcon::actualSize(QWindow *window, const QSize &size, Mode mode,
+    #      State state) const
+    window = QWindow()
+    self.assertAnswer(
+        one.actualSize(
+            window, QSize(30, 20), QIcon.Mode.Disabled, QIcon.State.Off),
+        QSize(-1, -1))
+    window2 = QWindow()
+    self.assertAnswer(
+        other.actualSize(
+            window2, QSize(7, 45), QIcon.Mode.Selected, QIcon.State.Off),
+        QSize(-1, -1))
+    window3 = QWindow()
+    self.assertAnswer(one.actualSize(window3, QSize(30, 20)), QSize(-1, -1))
+    window4 = QWindow()
+    self.assertAnswer(
+        one.actualSize(window4, QSize(30, 20), QIcon.Mode.Disabled),
+        QSize(-1, -1))
 
   def test_name(self) -> None:
     """What 'name' answers."""
@@ -183,6 +217,13 @@ class TestQIcon(CharonTest):
     self.assertAnswer(one.isMask(), True)
     other.setIsMask(False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QIcon &a1)
+    self.assertAnswer(self.written(one), QByteArray(b'\xff\xff\xff\xff'))
+    self.assertAnswer(self.written(other), QByteArray(b'\xff\xff\xff\xff'))
+
   def test_made(self) -> None:
     """What a new QIcon answers."""
     one, other = self.one, self.other
@@ -208,6 +249,13 @@ class TestQIcon(CharonTest):
     #  QIcon::QIcon(const QString &fileName)
     made = QIcon('Hello World')
     made = QIcon('abcdefgh')
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QIcon::swap(QIcon &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_paint(self) -> None:
     """What 'paint' answers."""

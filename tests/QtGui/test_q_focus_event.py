@@ -55,6 +55,14 @@ class TestQFocusEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QFocusEvent answers."""
+    one, other = self.one, self.other
+    #  QFocusEvent::QFocusEvent(const QFocusEvent &a0)
+    made = QFocusEvent(other)
+    self.assertAnswer(made.gotFocus(), False)
+    self.assertAnswer(made.lostFocus(), True)
+    self.assertAnswer(made.reason(), Qt.FocusReason.TabFocusReason)
+    self.assertAnswer(made.type(), QEvent.Type.FocusOut)
+    made = QFocusEvent(one)
     #  QFocusEvent::QFocusEvent(Type type, Qt::FocusReason reason)
     made = QFocusEvent(QEvent.Type.Timer, Qt.FocusReason.TabFocusReason)
     self.assertAnswer(made.gotFocus(), False)
@@ -68,3 +76,11 @@ class TestQFocusEvent(CharonTest):
     self.assertAnswer(made.gotFocus(), False)
     self.assertAnswer(made.reason(), Qt.FocusReason.OtherFocusReason)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+
+class TestQFocusEventOfQt(TestQFocusEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

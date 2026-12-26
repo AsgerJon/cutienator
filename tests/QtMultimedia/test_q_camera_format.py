@@ -79,6 +79,13 @@ class TestQCameraFormat(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QCameraFormat(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QCameraFormat &a1)
+    self.assertAnswer(self.debugged(one), ' "QCameraFormat(null)"  ')
+    self.assertAnswer(self.debugged(other), ' "QCameraFormat(null)"  ')
+
   def test_made(self) -> None:
     """What a new QCameraFormat answers."""
     one, other = self.one, self.other

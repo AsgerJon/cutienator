@@ -76,6 +76,10 @@ class TestQHoverEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QHoverEvent answers."""
+    one, other = self.one, self.other
+    #  QHoverEvent::QHoverEvent(const QHoverEvent &a0)
+    made = QHoverEvent(other)
+    made = QHoverEvent(one)
     #  QHoverEvent::QHoverEvent(Type type, const QPointF &scenePos, const
     #      QPointF &globalPos, const QPointF &oldPos, Qt::KeyboardModifiers
     #      modifiers, const QPointingDevice *device)
@@ -214,3 +218,11 @@ class TestQHoverEvent(CharonTest):
     self.assertAnswer(made.globalPosition(), QPointF(1.5, -2.0))
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+
+class TestQHoverEventOfQt(TestQHoverEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

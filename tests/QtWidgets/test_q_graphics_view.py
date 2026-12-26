@@ -57,6 +57,15 @@ class TestQGraphicsView(CharonTest):
     self.assertAnswer(one.sizeHint(), QSize(256, 192))
     self.assertAnswer(other.sizeHint(), QSize(256, 192))
 
+  def test_render_hints(self) -> None:
+    """What 'renderHints' answers."""
+    one, other = self.one, self.other
+    #  QPainter::RenderHints QGraphicsView::renderHints() const
+    self.assertAnswer(
+        one.renderHints(), QPainter.RenderHints.TextAntialiasing)
+    self.assertAnswer(
+        other.renderHints(), QPainter.RenderHints.TextAntialiasing)
+
   def test_alignment(self) -> None:
     """What 'alignment' answers."""
     one, other = self.one, self.other
@@ -446,6 +455,22 @@ class TestQGraphicsView(CharonTest):
     self.assertAnswer(
         other.foregroundBrush(),
         QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle(0)))
+
+  def test_set_render_hint(self) -> None:
+    """What 'setRenderHint' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::setRenderHint(QPainter::RenderHint hint, bool
+    #      enabled)
+    one.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+    other.setRenderHint(QPainter.RenderHint.NonCosmeticBrushPatterns, False)
+    one.setRenderHint(QPainter.RenderHint.Antialiasing)
+
+  def test_set_render_hints(self) -> None:
+    """What 'setRenderHints' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsView::setRenderHints(QPainter::RenderHints hints)
+    one.setRenderHints(QPainter.RenderHints.Antialiasing)
+    other.setRenderHints(QPainter.RenderHints.NonCosmeticBrushPatterns)
 
   def test_set_alignment(self) -> None:
     """What 'setAlignment' answers."""
@@ -1334,3 +1359,11 @@ class TestQGraphicsView(CharonTest):
     one.drawForeground(painter, QRectF(1.5, 2.0, 40.0, 30.5))
     painter2 = QPainter(QPixmap(40, 30))
     other.drawForeground(painter2, QRectF(-5.25, 10.0, 25.0, 15.0))
+
+class TestQGraphicsViewOfQt(TestQGraphicsView):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

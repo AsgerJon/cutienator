@@ -79,6 +79,11 @@ class TestQEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QEvent answers."""
+    one, other = self.one, self.other
+    #  QEvent::QEvent(const QEvent &a0)
+    made = QEvent(other)
+    self.assertAnswer(made.type(), QEvent.Type.Leave)
+    made = QEvent(one)
     #  QEvent::QEvent(Type type)
     made = QEvent(QEvent.Type.Timer)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
@@ -100,3 +105,11 @@ class TestQEvent(CharonTest):
     self.assertAnswer(one.isAccepted(), False)
     other.ignore()
     self.assertAnswer(other.isAccepted(), False)
+
+class TestQEventOfQt(TestQEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

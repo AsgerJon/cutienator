@@ -195,3 +195,11 @@ class TestQPaintDevice(CharonTest):
     one.initPainter(painter)
     painter2 = QPainter(QPixmap(40, 30))
     other.initPainter(painter2)
+
+class TestQPaintDeviceOfQt(TestQPaintDevice):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

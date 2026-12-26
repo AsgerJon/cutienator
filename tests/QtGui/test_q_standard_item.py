@@ -605,6 +605,7 @@ class TestQStandardItem(CharonTest):
 
   def test_made(self) -> None:
     """What a new QStandardItem answers."""
+    one, other = self.one, self.other
     #  QStandardItem::QStandardItem()
     made = QStandardItem()
     self.assertAnswer(made.text(), '')
@@ -632,6 +633,10 @@ class TestQStandardItem(CharonTest):
     self.assertAnswer(made.rowCount(), 2)
     self.assertAnswer(made.columnCount(), 1)
     self.assertAnswer(made.hasChildren(), True)
+    #  QStandardItem::QStandardItem(const QStandardItem &other)
+    made = QStandardItem(other)
+    self.assertAnswer(made.text(), '')
+    made = QStandardItem(one)
 
   def test_multi_data(self) -> None:
     """What 'multiData' answers."""
@@ -814,3 +819,11 @@ class TestQStandardItem(CharonTest):
     #  void QStandardItem::emitDataChanged()
     one.emitDataChanged()
     other.emitDataChanged()
+
+class TestQStandardItemOfQt(TestQStandardItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

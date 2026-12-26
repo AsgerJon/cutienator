@@ -5,13 +5,15 @@ QWaylandCompositorExtension binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandcompositorextension.h, Qt 6.12.0. Changes made
-#  here are lost, save 'setExtensionContainer', written by hand on 2026-12-23
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  here are lost, save 'setExtensionContainer', written by hand on
+#  2026-12-23, and '_findIn', by hand on 2026-12-26 (the ledger's P339), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.waitaminute import TypeException
 
 from ..cute import AbstractCute, CuteMixin, WAIT
 from ..occult import Rituals
@@ -19,7 +21,7 @@ from ..QtCore import QList
 from . import QWaylandObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Any, Optional
 
   from ..QtCore import QEvent, QMetaObject
 else:
@@ -140,6 +142,31 @@ class QWaylandCompositorExtension(QWaylandObject):
         'ritual_ZN27QWaylandCompositorExtension2trEPKcS1_i',
         CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
     )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CLASS METHODS    # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _findIn(cls, container: Optional[QWaylandObject]) -> Any:
+    """
+    Gives the extension of this class that 'container' has, or None. Written
+    by hand on 2026-12-26: what 'findIn' of the class templates does that
+    Qt's extensions are built on, as 'QWaylandXdgShell::findIn' (the ledger's
+    P339). Only a class with an 'interfaceName' is asked.
+
+    Raises
+    ------
+
+    TypeException
+      'container' is no QWaylandObject and not None.
+    """
+    if container is None:
+      return None
+    if not isinstance(container, QWaylandObject):
+      raise TypeException('container', container, QWaylandObject, NoneType)
+    found = container.extension(cls.interfaceName())
+    return found if isinstance(found, cls) else None
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,7 +9,7 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCanvasPainter import QCanvasBoxShadow
-from cutienator.QtCore import QRectF
+from cutienator.QtCore import QByteArray, QRectF
 from cutienator.QtGui import QColor
 from cutienator.QtWidgets import QApplication
 
@@ -213,6 +213,36 @@ class TestQCanvasBoxShadow(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QCanvasBoxShadow(1.5, 0.25, 3.0, -2.5), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasBoxShadow &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'?\xf8\x00\x00\x00\x00\x00\x00?\xd0\x00\x00\x00\x00\x00\x00@'
+            b'\x08\x00\x00\x00\x00\x00\x00\xc0\x04\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\xbf\xf0\x00\x00\x00\x00'
+            b'\x00\x00\xbf\xf0\x00\x00\x00\x00\x00\x00\xbf\xf0\x00\x00\x00'
+            b'\x00\x00\x00\xbf\xf0\x00\x00\x00\x00\x00\x00\x01\xff\xff\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00@Y\x00\x00\x00\x00\x00\x00@Y\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\xbf\xf0\x00\x00\x00\x00\x00'
+            b'\x00\xbf\xf0\x00\x00\x00\x00\x00\x00\xbf\xf0\x00\x00\x00\x00'
+            b'\x00\x00\xbf\xf0\x00\x00\x00\x00\x00\x00\x01\xff\xff\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00'))
+    #  QDebug operator<<(QDebug a0, const QCanvasBoxShadow &a1)
+    self.assertAnswer(
+        self.debugged(one), 'QCanvasBoxShadow(QRectF(1.5,0.25 3x-2.5)) ')
+    self.assertAnswer(
+        self.debugged(other), 'QCanvasBoxShadow(QRectF(0,0 100x100)) ')
+
   def test_made(self) -> None:
     """What a new QCanvasBoxShadow answers."""
     one, other = self.one, self.other
@@ -238,3 +268,12 @@ class TestQCanvasBoxShadow(CharonTest):
     self.assertAnswer(made.rect(), QRectF(0.0, 0.0, 100.0, 100.0))
     self.assertAnswer(made.boundingRect(), QRectF(-1.0, -1.0, 102.0, 102.0))
     made = QCanvasBoxShadow(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasBoxShadow::swap(QCanvasBoxShadow &other)
+    one.swap(other)
+    self.assertAnswer(one.rect(), QRectF(0.0, 0.0, 100.0, 100.0))
+    self.assertAnswer(one.boundingRect(), QRectF(-1.0, -1.0, 102.0, 102.0))
+    other.swap(one)

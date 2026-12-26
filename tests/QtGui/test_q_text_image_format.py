@@ -9,7 +9,8 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QMap, QVariant
-from cutienator.QtGui import QGuiApplication, QTextImageFormat, QTextLength
+from cutienator.QtGui import QGuiApplication, QTextFormat, QTextImageFormat
+from cutienator.QtGui import QTextLength
 
 from tests.charon_test import CharonTest
 
@@ -21,14 +22,14 @@ class TestQTextImageFormat(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTextImageFormat()
+    self.one = QTextImageFormat(QTextFormat(2))
     self.other = QTextImageFormat()
 
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
     one, other = self.one, self.other
     #  bool QTextImageFormat::isValid() const
-    self.assertAnswer(one.isValid(), True)
+    self.assertAnswer(one.isValid(), False)
     self.assertAnswer(other.isValid(), True)
 
   def test_name(self) -> None:
@@ -74,11 +75,11 @@ class TestQTextImageFormat(CharonTest):
     #  void QTextImageFormat::setName(const QString &name)
     one.setName('Hello World')
     self.assertAnswer(one.name(), 'Hello World')
+    self.assertAnswer(one.isEmpty(), False)
     self.assertAnswer(
         one.properties(),
-        QMap[int, QVariant](
-            {12032: QVariant(1), 20480: QVariant('Hello World')}))
-    self.assertAnswer(one.propertyCount(), 2)
+        QMap[int, QVariant]({20480: QVariant('Hello World')}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setName('abcdefgh')
     self.assertAnswer(other.name(), 'abcdefgh')
     self.assertAnswer(
@@ -93,10 +94,10 @@ class TestQTextImageFormat(CharonTest):
     #  void QTextImageFormat::setWidth(qreal width)
     one.setWidth(1.5)
     self.assertAnswer(one.width(), 1.5)
+    self.assertAnswer(one.isEmpty(), False)
     self.assertAnswer(
-        one.properties(),
-        QMap[int, QVariant]({12032: QVariant(1), 20496: QVariant(1.5)}))
-    self.assertAnswer(one.propertyCount(), 2)
+        one.properties(), QMap[int, QVariant]({20496: QVariant(1.5)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setWidth(0.25)
     self.assertAnswer(other.width(), 0.25)
     self.assertAnswer(
@@ -111,7 +112,8 @@ class TestQTextImageFormat(CharonTest):
     one.setMaximumWidth(QTextLength(QTextLength.Type.FixedLength, 2.5))
     self.assertAnswer(
         one.maximumWidth(), QTextLength(QTextLength.Type(1), 2.5))
-    self.assertAnswer(one.propertyCount(), 2)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.propertyCount(), 1)
     other.setMaximumWidth(
         QTextLength(QTextLength.Type.PercentageLength, 40.0))
     self.assertAnswer(
@@ -124,10 +126,10 @@ class TestQTextImageFormat(CharonTest):
     #  void QTextImageFormat::setHeight(qreal height)
     one.setHeight(1.5)
     self.assertAnswer(one.height(), 1.5)
+    self.assertAnswer(one.isEmpty(), False)
     self.assertAnswer(
-        one.properties(),
-        QMap[int, QVariant]({12032: QVariant(1), 20497: QVariant(1.5)}))
-    self.assertAnswer(one.propertyCount(), 2)
+        one.properties(), QMap[int, QVariant]({20497: QVariant(1.5)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setHeight(0.25)
     self.assertAnswer(other.height(), 0.25)
     self.assertAnswer(
@@ -141,10 +143,10 @@ class TestQTextImageFormat(CharonTest):
     #  void QTextImageFormat::setQuality(int quality)
     one.setQuality(2)
     self.assertAnswer(one.quality(), 2)
+    self.assertAnswer(one.isEmpty(), False)
     self.assertAnswer(
-        one.properties(),
-        QMap[int, QVariant]({12032: QVariant(1), 20500: QVariant(2)}))
-    self.assertAnswer(one.propertyCount(), 2)
+        one.properties(), QMap[int, QVariant]({20500: QVariant(2)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setQuality(3)
     self.assertAnswer(other.quality(), 3)
     self.assertAnswer(
@@ -155,8 +157,7 @@ class TestQTextImageFormat(CharonTest):
     one.setQuality()
     self.assertAnswer(one.quality(), 100)
     self.assertAnswer(
-        one.properties(),
-        QMap[int, QVariant]({12032: QVariant(1), 20500: QVariant(100)}))
+        one.properties(), QMap[int, QVariant]({20500: QVariant(100)}))
     other.setQuality()
     self.assertAnswer(other.quality(), 100)
     self.assertAnswer(
@@ -168,6 +169,26 @@ class TestQTextImageFormat(CharonTest):
     one, other = self.one, self.other
     #  QTextImageFormat::QTextImageFormat()
     made = QTextImageFormat()
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.isEmpty(), False)
+    self.assertAnswer(
+        made.properties(), QMap[int, QVariant]({12032: QVariant(1)}))
+    self.assertAnswer(made.propertyCount(), 1)
+    self.assertAnswer(made.objectType(), 1)
+    self.assertAnswer(made.isImageFormat(), True)
     #  QTextImageFormat::QTextImageFormat(const QTextImageFormat &other)
     made = QTextImageFormat(other)
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.isEmpty(), False)
+    self.assertAnswer(
+        made.properties(), QMap[int, QVariant]({12032: QVariant(1)}))
+    self.assertAnswer(made.propertyCount(), 1)
+    self.assertAnswer(made.objectType(), 1)
+    self.assertAnswer(made.isImageFormat(), True)
     made = QTextImageFormat(one)
+    #  QTextImageFormat::QTextImageFormat(const QTextFormat &format)
+    made = QTextImageFormat(QTextFormat(2))
+    made = QTextImageFormat(QTextFormat(1))
+    self.assertAnswer(made.type(), 1)
+    self.assertAnswer(made.isCharFormat(), False)
+    self.assertAnswer(made.isBlockFormat(), True)

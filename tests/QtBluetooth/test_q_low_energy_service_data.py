@@ -138,3 +138,10 @@ class TestQLowEnergyServiceData(CharonTest):
     #      QLowEnergyCharacteristicData &characteristic)
     one.addCharacteristic(QLowEnergyCharacteristicData())
     other.addCharacteristic(QLowEnergyCharacteristicData())
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QLowEnergyServiceData::swap(QLowEnergyServiceData &other)
+    one.swap(other)
+    other.swap(one)

@@ -32,3 +32,6 @@ class TestQStyleOptionSlider(CharonTest):
     #      &other)
     made = QStyleOptionSlider(other)
     made = QStyleOptionSlider(one)
+    #  QStyleOptionSlider::QStyleOptionSlider(int version)
+    made = QStyleOptionSlider(2)
+    made = QStyleOptionSlider(3)

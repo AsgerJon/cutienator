@@ -8,8 +8,10 @@ TestQItemDelegate asks each function of QItemDelegate what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QEvent, QModelIndex, QObject, QRect
-from cutienator.QtCore import QSize, QStringList, QStringListModel, Qt
-from cutienator.QtGui import QFont, QImage, QPainter, QPixmap
+from cutienator.QtCore import QSize, QSizeF, QStringList, QStringListModel
+from cutienator.QtCore import QVariant, Qt
+from cutienator.QtGui import QColor, QFont, QImage, QPainter, QPalette
+from cutienator.QtGui import QPixmap
 from cutienator.QtWidgets import QApplication, QItemDelegate
 from cutienator.QtWidgets import QStyleOptionViewItem, QWidget
 
@@ -36,6 +38,66 @@ class TestQItemDelegate(CharonTest):
     self.assertAnswer(QItemDelegate.tr('Hello World'), 'Hello World')
     self.assertAnswer(
         QItemDelegate.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_selected_pixmap(self) -> None:
+    """What 'selectedPixmap' answers."""
+    #  QPixmap QItemDelegate::selectedPixmap(const QPixmap &pixmap, const
+    #      QPalette &palette, bool enabled)
+    given = QItemDelegate.selectedPixmap(
+        QPixmap.fromImage(
+            QImage.fromData(
+                QByteArray(
+                    b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 10'
+                    b'0 50 9 8 7 '))),
+        QPalette(QColor(12, 34, 56)),
+        True)
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.width(), 3)
+    self.assertAnswer(given.height(), 2)
+    self.assertAnswer(given.size(), QSize(3, 2))
+    self.assertAnswer(given.rect(), QRect(0, 0, 3, 2))
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(3.0, 2.0))
+    self.assertAnswer(
+        given.toImage(),
+        QImage.fromData(
+            QByteArray(
+                b'P3 3 2 255 178 0 38 0 178 38 0 0 216 8 24 77 140 70 73 '
+                b'6 6 43 ')))
+    self.assertAnswer(given.widthMM(), 1)
+    self.assertAnswer(given.heightMM(), 1)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    self.assertAnswer(given.devicePixelRatioF(), 1.0)
+    given = QItemDelegate.selectedPixmap(
+        QPixmap.fromImage(
+            QImage.fromData(
+                QByteArray(
+                    b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 '))),
+        QPalette(QColor(200, 100, 50)),
+        False)
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.width(), 2)
+    self.assertAnswer(given.height(), 2)
+    self.assertAnswer(given.size(), QSize(2, 2))
+    self.assertAnswer(given.rect(), QRect(0, 0, 2, 2))
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(2.0, 2.0))
+    self.assertAnswer(
+        given.toImage(),
+        QImage.fromData(
+            QByteArray(b'P3 2 2 255 1 1 40 28 35 80 178 178 216 0 0 38 ')))
+    self.assertAnswer(given.widthMM(), 1)
+    self.assertAnswer(given.heightMM(), 1)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    self.assertAnswer(given.devicePixelRatioF(), 1.0)
 
   def test_meta_object(self) -> None:
     """What 'metaObject' answers."""
@@ -92,6 +154,16 @@ class TestQItemDelegate(CharonTest):
         other.rect(QStyleOptionViewItem(), QModelIndex(), 3),
         QRect(0, 0, 0, 0))
 
+  def test_decoration(self) -> None:
+    """What 'decoration' answers."""
+    one, other = self.one, self.other
+    #  QPixmap QItemDelegate::decoration(const QStyleOptionViewItem &option,
+    #      const QVariant &variant) const
+    given = one.decoration(QStyleOptionViewItem(), QVariant(5))
+    self.assertIs(type(given), QPixmap)
+    given = other.decoration(QStyleOptionViewItem(), QVariant('12'))
+    self.assertIs(type(given), QPixmap)
+
   def test_text_rectangle(self) -> None:
     """What 'textRectangle' answers."""
     one, other = self.one, self.other
@@ -139,6 +211,16 @@ class TestQItemDelegate(CharonTest):
     editor2 = QWidget()
     model2 = QStringListModel(QStringList(['x', 'gh']))
     other.setModelData(editor2, model2, QModelIndex())
+
+  def test_set_options(self) -> None:
+    """What 'setOptions' answers."""
+    one, other = self.one, self.other
+    #  QStyleOptionViewItem QItemDelegate::setOptions(const QModelIndex
+    #      &index, const QStyleOptionViewItem &option) const
+    given = one.setOptions(QModelIndex(), QStyleOptionViewItem())
+    self.assertIs(type(given), QStyleOptionViewItem)
+    given = other.setOptions(QModelIndex(), QStyleOptionViewItem())
+    self.assertIs(type(given), QStyleOptionViewItem)
 
   def test_made(self) -> None:
     """What a new QItemDelegate answers."""
@@ -315,3 +397,11 @@ class TestQItemDelegate(CharonTest):
         other.editorEvent(
             event, model4, QStyleOptionViewItem(), QModelIndex()),
         False)
+
+class TestQItemDelegateOfQt(TestQItemDelegate):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -69,6 +69,7 @@ class TestQ3DObject(CharonTest):
     #  void Q3DObject::setDirty(bool dirty)
     one.setDirty(True)
     other.setDirty(False)
+    self.assertAnswer(other.isDirty(), False)
 
   def test_made(self) -> None:
     """What a new Q3DObject answers."""
@@ -105,3 +106,11 @@ class TestQ3DObject(CharonTest):
         other.positionChanged,
         (QVector3D(0.25, 3.0, 1.0),),
         (QVector3D(0.25, 3.0, 1.0),))
+
+class TestQ3DObjectOfQt(TestQ3DObject):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

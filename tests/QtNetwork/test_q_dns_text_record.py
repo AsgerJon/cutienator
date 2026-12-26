@@ -51,3 +51,10 @@ class TestQDnsTextRecord(CharonTest):
     #  QDnsTextRecord::QDnsTextRecord(const QDnsTextRecord &other)
     made = QDnsTextRecord(other)
     made = QDnsTextRecord(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDnsTextRecord::swap(QDnsTextRecord &other)
+    one.swap(other)
+    other.swap(one)

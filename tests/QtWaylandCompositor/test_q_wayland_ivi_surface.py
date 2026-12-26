@@ -78,6 +78,13 @@ class TestQWaylandIviSurface(CharonTest):
     #  QWaylandIviSurface::QWaylandIviSurface()
     made = QWaylandIviSurface()
 
+  def test_initialize(self) -> None:
+    """What 'initialize' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandIviSurface::initialize()
+    one.initialize()
+    other.initialize()
+
   def test_send_configure(self) -> None:
     """What 'sendConfigure' answers."""
     one, other = self.one, self.other
@@ -105,3 +112,11 @@ class TestQWaylandIviSurface(CharonTest):
     #  QQmlListProperty<QObject> QWaylandIviSurface::data()
     one.data()
     other.data()
+
+class TestQWaylandIviSurfaceOfQt(TestQWaylandIviSurface):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

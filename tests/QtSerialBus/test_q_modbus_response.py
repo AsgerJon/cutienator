@@ -56,6 +56,9 @@ class TestQModbusResponse(CharonTest):
     self.assertAnswer(made.data(), QByteArray(b''))
     made = QModbusResponse(one)
     #  QModbusResponse::QModbusResponse(const QModbusPdu &pdu)
+    made = QModbusResponse(
+        QModbusPdu(
+            QModbusPdu.FunctionCode.ReadCoils, QByteArray(b'Hello World')))
     made = QModbusResponse(QModbusPdu())
     self.assertAnswer(made.isValid(), False)
     self.assertAnswer(made.size(), 1)

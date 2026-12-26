@@ -8,13 +8,15 @@ TestQTextEdit asks each function of QTextEdit what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QMimeData, QPoint, QPointF, QRect
-from cutienator.QtCore import QSize, QTimerEvent, QVariant, Qt
+from cutienator.QtCore import QRegularExpression, QSize, QTimerEvent
+from cutienator.QtCore import QVariant, Qt
 from cutienator.QtGui import QColor, QContextMenuEvent, QDragEnterEvent
 from cutienator.QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent
 from cutienator.QtGui import QFocusEvent, QFont, QInputMethodEvent, QKeyEvent
 from cutienator.QtGui import QMouseEvent, QPaintEvent, QResizeEvent
 from cutienator.QtGui import QShowEvent, QTextCharFormat, QTextCursor
-from cutienator.QtGui import QTextDocument, QWheelEvent
+from cutienator.QtGui import QTextDocument, QTextFormat, QTextOption
+from cutienator.QtGui import QWheelEvent
 from cutienator.QtWidgets import QApplication, QMenu, QTextEdit, QWidget
 
 from tests.charon_test import CharonTest
@@ -217,6 +219,17 @@ class TestQTextEdit(CharonTest):
     self.assertAnswer(one.lineWrapColumnOrWidth(), 0)
     self.assertAnswer(other.lineWrapColumnOrWidth(), 0)
 
+  def test_word_wrap_mode(self) -> None:
+    """What 'wordWrapMode' answers."""
+    one, other = self.one, self.other
+    #  QTextOption::WrapMode QTextEdit::wordWrapMode() const
+    self.assertAnswer(
+        one.wordWrapMode(),
+        QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
+    self.assertAnswer(
+        other.wordWrapMode(),
+        QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
+
   def test_to_plain_text(self) -> None:
     """What 'toPlainText' answers."""
     one, other = self.one, self.other
@@ -252,6 +265,19 @@ class TestQTextEdit(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+
+  def test_to_markdown(self) -> None:
+    """What 'toMarkdown' answers."""
+    one, other = self.one, self.other
+    #  QString QTextEdit::toMarkdown(QTextDocument::MarkdownFeatures
+    #      features) const
+    self.assertAnswer(
+        one.toMarkdown(QTextDocument.MarkdownFeatures.MarkdownNoHTML), '')
+    self.assertAnswer(
+        other.toMarkdown(
+            QTextDocument.MarkdownFeatures.MarkdownDialectGitHub),
+        '')
+    self.assertAnswer(one.toMarkdown(), '')
 
   def test_cursor_for_position(self) -> None:
     """What 'cursorForPosition' answers."""
@@ -434,8 +460,9 @@ class TestQTextEdit(CharonTest):
 
   def test_set_current_char_format(self) -> None:
     """What 'setCurrentCharFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QTextEdit::setCurrentCharFormat(const QTextCharFormat &format)
+    one.setCurrentCharFormat(QTextCharFormat(QTextFormat(2)))
     other.setCurrentCharFormat(QTextCharFormat())
 
   def test_set_auto_formatting(self) -> None:
@@ -515,6 +542,13 @@ class TestQTextEdit(CharonTest):
     self.assertAnswer(one.lineWrapColumnOrWidth(), 2)
     other.setLineWrapColumnOrWidth(3)
     self.assertAnswer(other.lineWrapColumnOrWidth(), 3)
+
+  def test_set_word_wrap_mode(self) -> None:
+    """What 'setWordWrapMode' answers."""
+    one, other = self.one, self.other
+    #  void QTextEdit::setWordWrapMode(QTextOption::WrapMode policy)
+    one.setWordWrapMode(QTextOption.WrapMode.WordWrap)
+    other.setWordWrapMode(QTextOption.WrapMode.WrapAtWordBoundaryOrAnywhere)
 
   def test_set_overwrite_mode(self) -> None:
     """What 'setOverwriteMode' answers."""
@@ -892,10 +926,52 @@ class TestQTextEdit(CharonTest):
 
   def test_merge_current_char_format(self) -> None:
     """What 'mergeCurrentCharFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QTextEdit::mergeCurrentCharFormat(const QTextCharFormat
     #      &modifier)
+    one.mergeCurrentCharFormat(QTextCharFormat(QTextFormat(2)))
     other.mergeCurrentCharFormat(QTextCharFormat())
+
+  def test_find(self) -> None:
+    """What 'find' answers."""
+    one, other = self.one, self.other
+    #  bool QTextEdit::find(const QString &exp, QTextDocument::FindFlags
+    #      options)
+    self.assertAnswer(
+        one.find('Hello World', QTextDocument.FindFlags.FindBackward), False)
+    self.assertAnswer(
+        other.find('abcdefgh', QTextDocument.FindFlags.FindWholeWords),
+        False)
+    self.assertAnswer(
+        one.find('x=1; y=2', QTextDocument.FindFlags.FindCaseSensitively),
+        False)
+    self.assertAnswer(
+        other.find('Hello World', QTextDocument.FindFlags.FindBackward),
+        False)
+    self.assertAnswer(one.find('Hello World'), False)
+    #  bool QTextEdit::find(const QRegularExpression &exp,
+    #      QTextDocument::FindFlags options)
+    self.assertAnswer(
+        one.find(
+            QRegularExpression('l+(o)'),
+            QTextDocument.FindFlags.FindBackward),
+        False)
+    self.assertAnswer(
+        other.find(
+            QRegularExpression('[a-e]+'),
+            QTextDocument.FindFlags.FindWholeWords),
+        False)
+    self.assertAnswer(
+        one.find(
+            QRegularExpression('y='),
+            QTextDocument.FindFlags.FindCaseSensitively),
+        False)
+    self.assertAnswer(
+        other.find(
+            QRegularExpression('l+(o)'),
+            QTextDocument.FindFlags.FindBackward),
+        False)
+    self.assertAnswer(one.find(QRegularExpression('l+(o)')), False)
 
   def test_ensure_cursor_visible(self) -> None:
     """What 'ensureCursorVisible' answers."""
@@ -918,6 +994,18 @@ class TestQTextEdit(CharonTest):
     self.assertIs(
         type(other.createStandardContextMenu(QPoint(-7, 5))), QMenu)
     self.assertEqual(len(other.children()), 6)
+
+  def test_move_cursor(self) -> None:
+    """What 'moveCursor' answers."""
+    one, other = self.one, self.other
+    #  void QTextEdit::moveCursor(QTextCursor::MoveOperation operation,
+    #      QTextCursor::MoveMode mode)
+    one.moveCursor(
+        QTextCursor.MoveOperation.Start, QTextCursor.MoveMode.KeepAnchor)
+    other.moveCursor(
+        QTextCursor.MoveOperation.PreviousRow,
+        QTextCursor.MoveMode.KeepAnchor)
+    one.moveCursor(QTextCursor.MoveOperation.Start)
 
   def test_cut(self) -> None:
     """What 'cut' answers."""
@@ -1135,6 +1223,7 @@ class TestQTextEdit(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertAnswer(one.viewportSizeHint(), QSize(60, 40))
     other.zoomOut(3)
     self.assertAnswer(
         other.toHtml(),
@@ -1148,6 +1237,7 @@ class TestQTextEdit(CharonTest):
         '">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bot'
         'tom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; te'
         'xt-indent:0px;"><br /></p></body></html>')
+    self.assertAnswer(other.viewportSizeHint(), QSize(60, 40))
     one.zoomOut()
     self.assertAnswer(
         one.toHtml(),
@@ -1572,3 +1662,11 @@ class TestQTextEdit(CharonTest):
         ';">\n<p style="-qt-paragraph-type:empty; margin-top:0px; margin-bo'
         'ttom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; t'
         'ext-indent:0px;"><br /></p></body></html>')
+
+class TestQTextEditOfQt(TestQTextEdit):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

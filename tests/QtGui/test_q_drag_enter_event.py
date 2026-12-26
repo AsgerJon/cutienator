@@ -43,6 +43,10 @@ class TestQDragEnterEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QDragEnterEvent answers."""
+    one, other = self.one, self.other
+    #  QDragEnterEvent::QDragEnterEvent(const QDragEnterEvent &a0)
+    made = QDragEnterEvent(other)
+    made = QDragEnterEvent(one)
     #  QDragEnterEvent::QDragEnterEvent(const QPoint &pos, Qt::DropActions
     #      actions, const QMimeData *data, Qt::MouseButtons buttons,
     #      Qt::KeyboardModifiers modifiers)
@@ -119,3 +123,11 @@ class TestQDragEnterEvent(CharonTest):
         made.possibleActions(), Qt.DropActions.TargetMoveAction)
     self.assertAnswer(made.proposedAction(), Qt.DropAction.MoveAction)
     self.assertAnswer(made.dropAction(), Qt.DropAction.MoveAction)
+
+class TestQDragEnterEventOfQt(TestQDragEnterEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

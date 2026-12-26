@@ -7,7 +7,7 @@ TestQGeoRectangle asks each function of QGeoRectangle what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QList
+from cutienator.QtCore import QByteArray, QList
 from cutienator.QtPositioning import QGeoCoordinate, QGeoRectangle, QGeoShape
 
 from tests.charon_test import CharonTest
@@ -203,6 +203,26 @@ class TestQGeoRectangle(CharonTest):
     #      &rectangle)
     one |= other
     other |= one
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoRectangle
+    #      &rectangle)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x01\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f\xf8\x00'
+            b'\x00\x00\x00\x00\x00\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f\xf8'
+            b'\x00\x00\x00\x00\x00\x00\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f'
+            b'\xf8\x00\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x01\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f\xf8\x00'
+            b'\x00\x00\x00\x00\x00\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f\xf8'
+            b'\x00\x00\x00\x00\x00\x00\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f'
+            b'\xf8\x00\x00\x00\x00\x00\x00'))
 
   def test_made(self) -> None:
     """What a new QGeoRectangle answers."""

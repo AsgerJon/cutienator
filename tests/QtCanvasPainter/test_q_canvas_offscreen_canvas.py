@@ -106,3 +106,10 @@ class TestQCanvasOffscreenCanvas(CharonTest):
     #      QCanvasOffscreenCanvas &canvas)
     made = QCanvasOffscreenCanvas(other)
     made = QCanvasOffscreenCanvas(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasOffscreenCanvas::swap(QCanvasOffscreenCanvas &other)
+    one.swap(other)
+    other.swap(one)

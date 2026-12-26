@@ -8,8 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCharts import QBarModelMapper, QBarSeries, QHBarModelMapper
-from cutienator.QtCore import QStringList, QStringListModel, Qt
+from cutienator.QtCharts import QBarModelMapper, QBarSeries
+from cutienator.QtCore import QObject, QStringList, QStringListModel, Qt
 from cutienator.QtWidgets import QApplication
 
 from tests.charon_test import CharonTest
@@ -22,8 +22,8 @@ class TestQBarModelMapper(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QHBarModelMapper()
-    self.other = QHBarModelMapper()
+    self.one = QBarModelMapper()
+    self.other = QBarModelMapper()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -89,8 +89,8 @@ class TestQBarModelMapper(CharonTest):
     """What 'orientation' answers."""
     one, other = self.one, self.other
     #  Qt::Orientation QBarModelMapper::orientation() const
-    self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
-    self.assertAnswer(other.orientation(), Qt.Orientation.Horizontal)
+    self.assertAnswer(one.orientation(), Qt.Orientation.Vertical)
+    self.assertAnswer(other.orientation(), Qt.Orientation.Vertical)
 
   def test_set_model(self) -> None:
     """What 'setModel' answers."""
@@ -115,32 +115,50 @@ class TestQBarModelMapper(CharonTest):
     one, other = self.one, self.other
     #  void QBarModelMapper::setFirst(int first)
     one.setFirst(2)
+    self.assertAnswer(one.first(), 2)
     other.setFirst(3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_count(self) -> None:
     """What 'setCount' answers."""
     one, other = self.one, self.other
     #  void QBarModelMapper::setCount(int count)
     one.setCount(2)
+    self.assertAnswer(one.count(), 2)
     other.setCount(3)
+    self.assertAnswer(other.count(), 3)
 
   def test_set_first_bar_set_section(self) -> None:
     """What 'setFirstBarSetSection' answers."""
     one, other = self.one, self.other
     #  void QBarModelMapper::setFirstBarSetSection(int firstBarSetSection)
     one.setFirstBarSetSection(2)
+    self.assertAnswer(one.firstBarSetSection(), 2)
     other.setFirstBarSetSection(3)
+    self.assertAnswer(other.firstBarSetSection(), 3)
 
   def test_set_last_bar_set_section(self) -> None:
     """What 'setLastBarSetSection' answers."""
     one, other = self.one, self.other
     #  void QBarModelMapper::setLastBarSetSection(int lastBarSetSection)
     one.setLastBarSetSection(2)
+    self.assertAnswer(one.lastBarSetSection(), 2)
     other.setLastBarSetSection(3)
+    self.assertAnswer(other.lastBarSetSection(), 3)
 
   def test_set_orientation(self) -> None:
     """What 'setOrientation' answers."""
     one, other = self.one, self.other
     #  void QBarModelMapper::setOrientation(Qt::Orientation orientation)
     one.setOrientation(Qt.Orientation.Horizontal)
+    self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
     other.setOrientation(Qt.Orientation.Vertical)
+
+  def test_made(self) -> None:
+    """What a new QBarModelMapper answers."""
+    #  QBarModelMapper::QBarModelMapper(QObject *parent)
+    parent = QObject()
+    made = QBarModelMapper(parent)
+    parent2 = QObject()
+    made = QBarModelMapper(parent2)
+    made = QBarModelMapper()

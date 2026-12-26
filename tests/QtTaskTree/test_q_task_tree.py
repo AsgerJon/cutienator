@@ -129,3 +129,11 @@ class TestQTaskTree(CharonTest):
     self.assertAnswer(one.event(event), False)
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(event), False)
+
+class TestQTaskTreeOfQt(TestQTaskTree):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

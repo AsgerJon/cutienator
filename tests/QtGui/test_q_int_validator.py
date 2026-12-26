@@ -118,3 +118,11 @@ class TestQIntValidator(CharonTest):
     #  void QIntValidator::topChanged(int top)
     self.assertEmits(one.topChanged, (2,), (2,))
     self.assertEmits(other.topChanged, (3,), (3,))
+
+class TestQIntValidatorOfQt(TestQIntValidator):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

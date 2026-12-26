@@ -144,6 +144,15 @@ class TestQSslDiffieHellmanParameters(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QSslDiffieHellmanParameters(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QSslDiffieHellmanParameters
+    #      &dhparam)
+    self.assertAnswer(self.debugged(one), 'QSslDiffieHellmanParameters("") ')
+    self.assertAnswer(
+        self.debugged(other), 'QSslDiffieHellmanParameters("") ')
+
   def test_made(self) -> None:
     """What a new QSslDiffieHellmanParameters answers."""
     one, other = self.one, self.other
@@ -153,3 +162,11 @@ class TestQSslDiffieHellmanParameters(CharonTest):
     #      QSslDiffieHellmanParameters &other)
     made = QSslDiffieHellmanParameters(other)
     made = QSslDiffieHellmanParameters(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSslDiffieHellmanParameters::swap(QSslDiffieHellmanParameters
+    #      &other)
+    one.swap(other)
+    other.swap(one)

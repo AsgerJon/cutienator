@@ -199,3 +199,10 @@ class TestQLowEnergyAdvertisingData(CharonTest):
     #      QLowEnergyAdvertisingData &other)
     made = QLowEnergyAdvertisingData(other)
     made = QLowEnergyAdvertisingData(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QLowEnergyAdvertisingData::swap(QLowEnergyAdvertisingData &other)
+    one.swap(other)
+    other.swap(one)

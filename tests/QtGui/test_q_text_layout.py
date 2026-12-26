@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QPointF, QRectF, Qt
 from cutienator.QtGui import QFont, QGuiApplication, QPainter, QPicture
-from cutienator.QtGui import QPixmap, QTextBlock, QTextLayout, QTextLine
-from cutienator.QtGui import QTextOption
+from cutienator.QtGui import QPixmap, QRawFont, QTextBlock, QTextLayout
+from cutienator.QtGui import QTextLine, QTextOption
 
 from tests.charon_test import CharonTest
 
@@ -213,6 +213,13 @@ class TestQTextLayout(CharonTest):
     self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
     self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
+
+  def test_set_raw_font(self) -> None:
+    """What 'setRawFont' answers."""
+    one, other = self.one, self.other
+    #  void QTextLayout::setRawFont(const QRawFont &rawFont)
+    one.setRawFont(QRawFont())
+    other.setRawFont(QRawFont())
 
   def test_set_text(self) -> None:
     """What 'setText' answers."""

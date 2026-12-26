@@ -7,8 +7,8 @@ TestQMimeDatabase asks each function of QMimeDatabase what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBuffer, QByteArray, QList, QMimeDatabase
-from cutienator.QtCore import QMimeType, QUrl
+from cutienator.QtCore import QBuffer, QByteArray, QFileInfo, QList
+from cutienator.QtCore import QMimeDatabase, QMimeType, QUrl
 
 from tests.charon_test import CharonTest
 
@@ -45,6 +45,19 @@ class TestQMimeDatabase(CharonTest):
     self.assertAnswer(
         one.mimeTypeForFile('Hello World'),
         QMimeDatabase().mimeTypeForName('application/octet-stream'))
+    #  QMimeType QMimeDatabase::mimeTypeForFile(const QFileInfo &fileInfo,
+    #      MatchMode mode) const
+    self.assertAnswer(
+        one.mimeTypeForFile(
+            QFileInfo('a/b.txt'), QMimeDatabase.MatchMode.MatchExtension),
+        QMimeDatabase().mimeTypeForName('text/plain'))
+    self.assertAnswer(
+        other.mimeTypeForFile(
+            QFileInfo('c.tar.gz'), QMimeDatabase.MatchMode.MatchContent),
+        QMimeDatabase().mimeTypeForName('application/octet-stream'))
+    self.assertAnswer(
+        one.mimeTypeForFile(QFileInfo('a/b.txt')),
+        QMimeDatabase().mimeTypeForName('text/plain'))
 
   def test_mime_types_for_file_name(self) -> None:
     """What 'mimeTypesForFileName' answers."""

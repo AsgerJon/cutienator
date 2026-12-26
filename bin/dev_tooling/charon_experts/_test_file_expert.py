@@ -174,7 +174,25 @@ class TestFileExpert:
         'class Test%s(CharonTest):' % name,
         '  """The functions of %s."""' % name, *(
             ['', '  __needed_application__ = %s' % application]
-            if application else []), '', *setup, code, ''])
+            if application else []), '', *setup, code,
+        *self._writeSecond(about), ''])
+
+  @staticmethod
+  def _writeSecond(about: Record) -> List[str]:
+    """Gives a second class for the tests of one whose functions a class of
+    a program can take over: the same calls, on objects taken for such as Qt
+    made itself, which another ritual asks. An object of a holder is one."""
+    if not (about['isAskedTwice'] and about['objects']) or about['cppHow']:
+      return []
+    name = about['class']
+    words = ', '.join('self.%s' % word for word in about['objects'])
+    head = 'class Test%sOfQt(Test%s):' % (name, name)
+    return ['', *([head] if len(head) < 78 else [
+        'class Test%sOfQt(' % name, '    Test%s):' % name]),
+            '  """The same of objects Qt made itself, which another ritual '
+            'asks."""', '', '  def setUp(self) -> None:',
+            '    """Has them taken for such."""', '    super().setUp()',
+            '    self.takeForQts(%s)' % words]
 
   @staticmethod
   def _writeImports(names: List[str], package: str,

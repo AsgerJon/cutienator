@@ -124,6 +124,27 @@ class TestQMouseEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QMouseEvent answers."""
+    one, other = self.one, self.other
+    #  QMouseEvent::QMouseEvent(const QMouseEvent &a0)
+    made = QMouseEvent(other)
+    self.assertAnswer(made.pos(), QPoint(3, 5))
+    self.assertAnswer(made.globalPos(), QPoint(13, 15))
+    self.assertAnswer(made.x(), 3)
+    self.assertAnswer(made.y(), 5)
+    self.assertAnswer(made.globalX(), 13)
+    self.assertAnswer(made.globalY(), 15)
+    self.assertAnswer(made.localPos(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.windowPos(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.screenPos(), QPointF(13.0, 14.5))
+    self.assertAnswer(made.buttons(), Qt.MouseButtons.NoButton)
+    self.assertAnswer(made.position(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.scenePosition(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.globalPosition(), QPointF(13.0, 14.5))
+    self.assertAnswer(made.isBeginEvent(), False)
+    self.assertAnswer(made.isEndEvent(), True)
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
+    self.assertAnswer(made.type(), QEvent.Type.MouseButtonRelease)
+    made = QMouseEvent(one)
     #  QMouseEvent::QMouseEvent(Type type, const QPointF &localPos,
     #      Qt::MouseButton button, Qt::MouseButtons buttons,
     #      Qt::KeyboardModifiers modifiers, const QPointingDevice *device)
@@ -433,3 +454,11 @@ class TestQMouseEvent(CharonTest):
     self.assertAnswer(made.globalPosition(), QPointF(4.0, 0.5))
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+
+class TestQMouseEventOfQt(TestQMouseEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

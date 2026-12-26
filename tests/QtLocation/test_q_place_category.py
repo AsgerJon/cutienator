@@ -131,3 +131,10 @@ class TestQPlaceCategory(CharonTest):
     #  QPlaceCategory::QPlaceCategory(const QPlaceCategory &other)
     made = QPlaceCategory(other)
     made = QPlaceCategory(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceCategory::swap(QPlaceCategory &other)
+    one.swap(other)
+    other.swap(one)

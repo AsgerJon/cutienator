@@ -73,3 +73,11 @@ class TestQXmlErrorHandler(CharonTest):
             QXmlParseException('Hello World', 2, 3, 'abcdefgh', 'x=1; y=2')),
         True)
     self.assertAnswer(other.fatalError(QXmlParseException()), True)
+
+class TestQXmlErrorHandlerOfQt(TestQXmlErrorHandler):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

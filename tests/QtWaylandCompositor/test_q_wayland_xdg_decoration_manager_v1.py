@@ -96,3 +96,12 @@ class TestQWaylandXdgDecorationManagerV1(CharonTest):
     #  void QWaylandXdgDecorationManagerV1::preferredModeChanged()
     self.assertEmits(one.preferredModeChanged, (), ())
     self.assertEmits(other.preferredModeChanged, (), ())
+
+class TestQWaylandXdgDecorationManagerV1OfQt(
+    TestQWaylandXdgDecorationManagerV1):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -176,6 +176,13 @@ class TestQSqlRecord(CharonTest):
     made = QSqlRecord(other)
     made = QSqlRecord(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSqlRecord::swap(QSqlRecord &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_append(self) -> None:
     """What 'append' answers."""
     one, other = self.one, self.other

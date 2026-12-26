@@ -64,6 +64,9 @@ class TestQAbstractItemModel(CharonTest):
   def test_parent(self) -> None:
     """What 'parent' answers."""
     one, other = self.one, self.other
+    #  QModelIndex QAbstractItemModel::parent(const QModelIndex &child) const
+    self.assertAnswer(one.parent(QModelIndex()), QModelIndex())
+    self.assertAnswer(other.parent(QModelIndex()), QModelIndex())
     #  QObject *QObject::parent() const
     self.assertIsNone(one.parent())
     self.assertIsNone(other.parent())
@@ -82,6 +85,22 @@ class TestQAbstractItemModel(CharonTest):
     #  int QAbstractItemModel::rowCount(const QModelIndex &parent) const
     self.assertAnswer(one.rowCount(QModelIndex()), 3)
     self.assertAnswer(other.rowCount(QModelIndex()), 2)
+
+  def test_column_count(self) -> None:
+    """What 'columnCount' answers."""
+    one, other = self.one, self.other
+    #  int QAbstractItemModel::columnCount(const QModelIndex &parent) const
+    self.assertAnswer(one.columnCount(QModelIndex()), 1)
+    self.assertAnswer(other.columnCount(QModelIndex()), 1)
+
+  def test_has_children(self) -> None:
+    """What 'hasChildren' answers."""
+    one, other = self.one, self.other
+    #  bool QAbstractItemModel::hasChildren(const QModelIndex &parent) const
+    self.assertAnswer(one.hasChildren(QModelIndex()), True)
+    self.assertAnswer(other.hasChildren(QModelIndex()), True)
+    self.assertAnswer(one.hasChildren(QModelIndex()), True)
+    self.assertAnswer(other.hasChildren(QModelIndex()), True)
 
   def test_data(self) -> None:
     """What 'data' answers."""
@@ -720,3 +739,11 @@ class TestQAbstractItemModel(CharonTest):
                 QModelIndex(),
                 QModelIndex(),
                 QModelIndex()]))
+
+class TestQAbstractItemModelOfQt(TestQAbstractItemModel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

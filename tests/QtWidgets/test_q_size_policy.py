@@ -7,7 +7,7 @@ TestQSizePolicy asks each function of QSizePolicy what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QByteArray, Qt
 from cutienator.QtWidgets import QApplication, QSizePolicy
 
 from tests.charon_test import CharonTest
@@ -226,6 +226,13 @@ class TestQSizePolicy(CharonTest):
             QSizePolicy.Policy.Ignored,
             QSizePolicy.ControlType.DefaultType),
         True)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QSizePolicy &a1)
+    self.assertAnswer(self.written(one), QByteArray(b'\x00\x00\x00\xd1'))
+    self.assertAnswer(self.written(other), QByteArray(b'\x00\x00\x00\x00'))
 
   def test_made(self) -> None:
     """What a new QSizePolicy answers."""

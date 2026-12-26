@@ -7,7 +7,7 @@ TestQEasingCurve asks each function of QEasingCurve what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEasingCurve, QList, QPointF
+from cutienator.QtCore import QByteArray, QEasingCurve, QList, QPointF
 
 from tests.charon_test import CharonTest
 
@@ -96,6 +96,20 @@ class TestQEasingCurve(CharonTest):
     one.setType(QEasingCurve.Type.InQuad)
     other.setType(QEasingCurve.Type.Custom)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QEasingCurve &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(b'\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'&\x00\x00\x00\x00\x00\x00\x00\x00\x01?\xd3333333?\xf0\x00'
+            b'\x00\x00\x00\x00\x00?\xfb9\xab\xf38qa\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00'))
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other
@@ -127,6 +141,14 @@ class TestQEasingCurve(CharonTest):
     made = QEasingCurve(other)
     self.assertAnswer(made.type(), QEasingCurve.Type.OutBounce)
     made = QEasingCurve(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QEasingCurve::swap(QEasingCurve &other)
+    one.swap(other)
+    self.assertAnswer(one.type(), QEasingCurve.Type.OutBounce)
+    other.swap(one)
 
   def test_add_cubic_bezier_segment(self) -> None:
     """What 'addCubicBezierSegment' answers."""

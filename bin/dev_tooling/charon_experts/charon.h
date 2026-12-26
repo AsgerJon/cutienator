@@ -97,6 +97,19 @@ template <typename T> std::string say(const T &value) {
     return unknown;
 }
 
+//  What a stream of Qt holds after an object was written into it.
+template <typename T> QByteArray written(const T &value) {
+  QByteArray out;
+  QDataStream stream(&out, QIODevice::WriteOnly);
+  stream << value;
+  return out;
+}
+template <typename T> QString debugged(const T &value) {
+  QByteArray out;
+  { QDebug debug(&out); debug << value; }
+  return QString::fromUtf8(out);
+}
+
 inline std::string joined(const char *name, std::initializer_list<std::string> parts) {
   std::string out = std::string(name) + "(";
   bool first = true;

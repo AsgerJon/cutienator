@@ -406,3 +406,11 @@ class TestQNetworkRequest(CharonTest):
     made = QNetworkRequest(other)
     self.assertAnswer(made.url(), QUrl())
     made = QNetworkRequest(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QNetworkRequest::swap(QNetworkRequest &other)
+    one.swap(other)
+    self.assertAnswer(one.url(), QUrl())
+    other.swap(one)

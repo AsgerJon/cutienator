@@ -182,3 +182,10 @@ class TestQItemSelectionRange(CharonTest):
     #      &other)
     made = QItemSelectionRange(other)
     made = QItemSelectionRange(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QItemSelectionRange::swap(QItemSelectionRange &other)
+    one.swap(other)
+    other.swap(one)

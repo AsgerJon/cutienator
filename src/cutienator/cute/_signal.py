@@ -1691,7 +1691,9 @@ class Signal(Object):
     get the full form's arguments. A signal that a class declares although
     one it is built on has it, as QScatterSeries does 'colorChanged', is
     the one declared last, which is what C++ connects to and what 'emit'
-    emits (2026-12-25, the ledger's P316).
+    emits (2026-12-25, the ledger's P316). Where it takes other arguments
+    there, both are forms, those of the nearest class first; see
+    '_orderByClass'.
 
     Raises
     ------
@@ -1711,11 +1713,38 @@ class Signal(Object):
         last = {bytes(method.methodSignature()): at
                 for at, method in enumerate(found)}
         found = [found[at] for at in sorted(last.values())]
+        found = self._orderByClass(meta, found)
     if not found:
       infoSpec = """The meta-object of %r has no signal '%s'."""
       info = infoSpec % (sender, self.getFieldName())
       raise LookupError(' '.join(info.split()))
     return found
+
+  @staticmethod
+  def _orderByClass(meta: Any, methods: List[Any]) -> List[Any]:
+    """
+    Gives the signals of a name with those of the nearest class first, as
+    'QDesignerIntegrationInterface::objectNameChanged' before that of
+    QObject: in C++ it hides the other one, and is what a program that says
+    no form connects to. By hand on 2026-12-26 (the ledger's P338).
+
+    Parameters
+    ----------
+
+    meta : Any
+      The cute QMetaObject of the sender.
+
+    methods : List[Any]
+      The signals, each a QMetaMethod.
+    """
+    out, left = [], methods  # type: List[Any], List[Any]
+    while left:
+      first = meta.methodOffset()
+      out.extend(each for each in left if each.methodIndex() >= first)
+      left = [each for each in left if each.methodIndex() < first]
+      if left:
+        meta = meta.superClass()
+    return out
 
   @staticmethod
   def _askIndexes(meta: Any, name: bytes, room: int = 8) -> List[int]:

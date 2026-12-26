@@ -124,3 +124,11 @@ class TestQVideoSink(CharonTest):
     #  void QVideoSink::videoSizeChanged()
     self.assertEmits(one.videoSizeChanged, (), ())
     self.assertEmits(other.videoSizeChanged, (), ())
+
+class TestQVideoSinkOfQt(TestQVideoSink):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

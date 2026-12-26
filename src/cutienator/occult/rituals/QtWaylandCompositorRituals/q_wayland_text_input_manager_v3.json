@@ -30,7 +30,6 @@
     "ritual_take_QWaylandTextInputManagerV3": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QWaylandTextInputManagerV3": ["address"],
     "ritual_method_list_QWaylandTextInputManagerV3": ["address"],
     "ritual_own_ZN26QWaylandTextInputManagerV310initializeEv": [
       "nothing", "address"

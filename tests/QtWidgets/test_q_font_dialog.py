@@ -201,3 +201,11 @@ class TestQFontDialog(CharonTest):
     object4 = QObject()
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.eventFilter(object4, event), False)
+
+class TestQFontDialogOfQt(TestQFontDialog):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

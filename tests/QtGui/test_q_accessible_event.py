@@ -77,3 +77,11 @@ class TestQAccessibleEvent(CharonTest):
     obj4 = QObject()
     made = QAccessibleEvent(obj4, QAccessible.Event.InvalidEvent)
     self.assertAnswer(made.type(), QAccessible.Event.InvalidEvent)
+
+class TestQAccessibleEventOfQt(TestQAccessibleEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

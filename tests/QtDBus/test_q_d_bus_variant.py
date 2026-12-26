@@ -50,3 +50,11 @@ class TestQDBusVariant(CharonTest):
     made = QDBusVariant(other)
     self.assertAnswer(made.variant(), QVariant())
     made = QDBusVariant(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDBusVariant::swap(QDBusVariant &other)
+    one.swap(other)
+    self.assertAnswer(one.variant(), QVariant())
+    other.swap(one)

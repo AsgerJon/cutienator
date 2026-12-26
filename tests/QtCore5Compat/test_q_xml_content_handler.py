@@ -105,3 +105,11 @@ class TestQXmlContentHandler(CharonTest):
     self.assertAnswer(other.skippedEntity('abcdefgh'), True)
     self.assertAnswer(one.skippedEntity('x=1; y=2'), True)
     self.assertAnswer(other.skippedEntity('Hello World'), True)
+
+class TestQXmlContentHandlerOfQt(TestQXmlContentHandler):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

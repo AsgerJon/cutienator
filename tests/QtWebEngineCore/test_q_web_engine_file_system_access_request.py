@@ -89,6 +89,14 @@ class TestQWebEngineFileSystemAccessRequest(CharonTest):
     made = QWebEngineFileSystemAccessRequest(other)
     made = QWebEngineFileSystemAccessRequest(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebEngineFileSystemAccessRequest::swap(
+    #      QWebEngineFileSystemAccessRequest &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_accept(self) -> None:
     """What 'accept' answers."""
     one, other = self.one, self.other

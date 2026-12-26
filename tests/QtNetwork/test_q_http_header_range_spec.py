@@ -28,6 +28,13 @@ class TestQHttpHeaderRangeSpec(CharonTest):
     self.assertAnswer(one.isValid(), False)
     self.assertAnswer(other.isValid(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QHttpHeaderRangeSpec &range)
+    self.assertAnswer(self.debugged(one), 'QHttpHeaderRangeSpec(bytes=-) ')
+    self.assertAnswer(self.debugged(other), 'QHttpHeaderRangeSpec(bytes=-) ')
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other

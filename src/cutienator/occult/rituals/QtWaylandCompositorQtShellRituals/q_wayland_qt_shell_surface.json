@@ -154,10 +154,12 @@
     "ritual_ZN22QWaylandQtShellSurface19capabilitiesChangedEv": [
       "nothing", "address"
     ],
+    "ritual_ZN22QWaylandQtShellSurface10initializeEv": [
+      "nothing", "address"
+    ],
     "ritual_take_QWaylandQtShellSurface": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QWaylandQtShellSurface": ["address"],
     "ritual_method_list_QWaylandQtShellSurface": ["address"],
     "ritual_own_ZN22QWaylandQtShellSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem": [
       "address", "address", "address"

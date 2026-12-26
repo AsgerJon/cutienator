@@ -8,6 +8,7 @@ TestMethod asks each function of Method what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QCoreApplication
+from cutienator.QtQmlCompiler import QQmlSA
 from cutienator.QtQmlCompiler.QQmlSA import Method, SourceLocation
 
 from tests.charon_test import CharonTest
@@ -38,6 +39,13 @@ class TestMethod(CharonTest):
     self.assertIs(type(given), SourceLocation)
     given = other.sourceLocation()
     self.assertIs(type(given), SourceLocation)
+
+  def test_method_type(self) -> None:
+    """What 'methodType' answers."""
+    one, other = self.one, self.other
+    #  MethodType QQmlSA::Method::methodType() const
+    self.assertAnswer(one.methodType(), QQmlSA.MethodType.Signal)
+    self.assertAnswer(other.methodType(), QQmlSA.MethodType.Signal)
 
   def test_eq(self) -> None:
     """What 'operator==' answers."""

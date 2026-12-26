@@ -194,6 +194,13 @@ class TestQNetworkCacheMetaData(CharonTest):
     made = QNetworkCacheMetaData(other)
     made = QNetworkCacheMetaData(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QNetworkCacheMetaData::swap(QNetworkCacheMetaData &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_raw_headers(self) -> None:
     """What 'rawHeaders' answers."""
     one, other = self.one, self.other

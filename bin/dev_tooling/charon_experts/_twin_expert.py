@@ -6,6 +6,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import tempfile
 import time
 import zlib
 from typing import TYPE_CHECKING
@@ -418,6 +419,8 @@ class TwinExpert:
     include = os.path.join(self._getFolder('__qt_folder__'), 'include')
     return [
         'clang++', '-std=gnu++17', '-O0', '-fPIC', '-w', '-ferror-limit=0',
+        #  As a ritual file is: Python may call what is protected.
+        '-fno-access-control',
         *('-DCHARON_%s' % part.upper() for part in self.__part_names__),
         *('-DCHARON_PART=<%s/%s>' % (part, part)
           for part in self.__own_parts__ if os.path.isfile(
@@ -517,10 +520,12 @@ class TwinExpert:
     out = dict()
     for name in names:
       for number, step in steps.items():
-        if number not in self.__refused_steps__ and re.search(
+        #  An object a call gives is compared with a plain new one.
+        isPlain = step.get('asked', '').rpartition('::')[2] == name
+        if number not in self.__refused_steps__ and (isPlain or re.search(
             r'(?<!\w)%s\(' % re.escape(name), ' '.join((
                 step['cpp'], *(text for _, _, text in step['cppArguments']),
-                '%s(' % (step['made'] or ('',))[0].rpartition('::')[2]))):
+                '%s(' % (step['made'] or ('',))[0].rpartition('::')[2])))):
           out[number] = (
               "C++ refuses it: Qt declares '%s' and has it nowhere" % name)
     if not out:
@@ -532,9 +537,9 @@ class TwinExpert:
       self, program: str, methods: List[Record], place: int) -> Answers:
     """Runs the twin, once more from the next method on for each step that
     ends it, and gives what it said."""
-    folder = os.path.join(
-        self._getFolder('__work_folder__'), 'home_%d' % place)
-    os.makedirs(folder, exist_ok=True)
+    #  An empty one each time: a dialog keeps in it what the last one had.
+    folder = tempfile.mkdtemp(
+        prefix='home_%d_' % place, dir=self._getFolder('__work_folder__'))
     own = {name: folder for name in ('HOME', 'TMPDIR', 'XDG_RUNTIME_DIR')}
     env = dict(os.environ, **self.__three_places__[place])
     screen = []  # type: List[str]

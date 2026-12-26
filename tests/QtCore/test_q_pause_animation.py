@@ -97,3 +97,11 @@ class TestQPauseAnimation(CharonTest):
     #  void QPauseAnimation::updateCurrentTime(int a0)
     one.updateCurrentTime(2)
     other.updateCurrentTime(3)
+
+class TestQPauseAnimationOfQt(TestQPauseAnimation):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

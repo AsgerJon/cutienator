@@ -22,9 +22,8 @@ class TestQGeoCodeReply(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QGeoCodeReply(
-        QGeoCodeReply.Error.EngineNotSetError, 'Hello World')
-    self.other = QGeoCodeReply(QGeoCodeReply.Error.UnknownError, 'abcdefgh')
+    self.one = QGeoCodeReply()
+    self.other = QGeoCodeReply()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -48,22 +47,22 @@ class TestQGeoCodeReply(CharonTest):
     """What 'isFinished' answers."""
     one, other = self.one, self.other
     #  bool QGeoCodeReply::isFinished() const
-    self.assertAnswer(one.isFinished(), True)
-    self.assertAnswer(other.isFinished(), True)
+    self.assertAnswer(one.isFinished(), False)
+    self.assertAnswer(other.isFinished(), False)
 
   def test_error(self) -> None:
     """What 'error' answers."""
     one, other = self.one, self.other
     #  Error QGeoCodeReply::error() const
-    self.assertAnswer(one.error(), QGeoCodeReply.Error.EngineNotSetError)
-    self.assertAnswer(other.error(), QGeoCodeReply.Error.UnknownError)
+    self.assertAnswer(one.error(), QGeoCodeReply.Error.NoError)
+    self.assertAnswer(other.error(), QGeoCodeReply.Error.NoError)
 
   def test_error_string(self) -> None:
     """What 'errorString' answers."""
     one, other = self.one, self.other
     #  QString QGeoCodeReply::errorString() const
-    self.assertAnswer(one.errorString(), 'Hello World')
-    self.assertAnswer(other.errorString(), 'abcdefgh')
+    self.assertAnswer(one.errorString(), '')
+    self.assertAnswer(other.errorString(), '')
 
   def test_viewport(self) -> None:
     """What 'viewport' answers."""
@@ -100,15 +99,21 @@ class TestQGeoCodeReply(CharonTest):
     one, other = self.one, self.other
     #  void QGeoCodeReply::setError(Error error, const QString &errorString)
     one.setError(QGeoCodeReply.Error.EngineNotSetError, 'Hello World')
+    self.assertAnswer(one.isFinished(), True)
+    self.assertAnswer(one.error(), QGeoCodeReply.Error.EngineNotSetError)
+    self.assertAnswer(one.errorString(), 'Hello World')
     other.setError(QGeoCodeReply.Error.UnknownError, 'abcdefgh')
+    self.assertAnswer(other.isFinished(), True)
+    self.assertAnswer(other.error(), QGeoCodeReply.Error.UnknownError)
+    self.assertAnswer(other.errorString(), 'abcdefgh')
 
   def test_set_finished(self) -> None:
     """What 'setFinished' answers."""
     one, other = self.one, self.other
     #  void QGeoCodeReply::setFinished(bool finished)
     one.setFinished(True)
+    self.assertAnswer(one.isFinished(), True)
     other.setFinished(False)
-    self.assertAnswer(other.isFinished(), False)
 
   def test_set_viewport(self) -> None:
     """What 'setViewport' answers."""
@@ -155,20 +160,35 @@ class TestQGeoCodeReply(CharonTest):
     parent = QObject()
     made = QGeoCodeReply(
         QGeoCodeReply.Error.EngineNotSetError, 'Hello World', parent)
+    self.assertAnswer(made.isFinished(), True)
+    self.assertAnswer(made.error(), QGeoCodeReply.Error.EngineNotSetError)
+    self.assertAnswer(made.errorString(), 'Hello World')
     parent2 = QObject()
     made = QGeoCodeReply(
         QGeoCodeReply.Error.UnknownError, 'abcdefgh', parent2)
+    self.assertAnswer(made.isFinished(), True)
     self.assertAnswer(made.error(), QGeoCodeReply.Error.UnknownError)
     self.assertAnswer(made.errorString(), 'abcdefgh')
     made = QGeoCodeReply(
         QGeoCodeReply.Error.EngineNotSetError, 'Hello World')
+    self.assertAnswer(made.isFinished(), True)
+    self.assertAnswer(made.error(), QGeoCodeReply.Error.EngineNotSetError)
+    self.assertAnswer(made.errorString(), 'Hello World')
+    #  QGeoCodeReply::QGeoCodeReply(QObject *parent)
+    parent3 = QObject()
+    made = QGeoCodeReply(parent3)
+    parent4 = QObject()
+    made = QGeoCodeReply(parent4)
+    made = QGeoCodeReply()
 
   def test_abort(self) -> None:
     """What 'abort' answers."""
     one, other = self.one, self.other
     #  void QGeoCodeReply::abort()
     one.abort()
+    self.assertAnswer(one.isFinished(), True)
     other.abort()
+    self.assertAnswer(other.isFinished(), True)
 
   def test_finished(self) -> None:
     """What 'finished' answers."""
@@ -210,3 +230,11 @@ class TestQGeoCodeReply(CharonTest):
     self.assertEqual(len(one.locations()), 1)
     other.addLocation(QGeoLocation())
     self.assertEqual(len(other.locations()), 1)
+
+class TestQGeoCodeReplyOfQt(TestQGeoCodeReply):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

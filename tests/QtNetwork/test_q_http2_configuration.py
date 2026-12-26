@@ -154,3 +154,10 @@ class TestQHttp2Configuration(CharonTest):
     #      &other)
     made = QHttp2Configuration(other)
     made = QHttp2Configuration(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHttp2Configuration::swap(QHttp2Configuration &other)
+    one.swap(other)
+    other.swap(one)

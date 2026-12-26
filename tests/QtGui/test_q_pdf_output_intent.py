@@ -430,3 +430,10 @@ class TestQPdfOutputIntent(CharonTest):
     #  QPdfOutputIntent::QPdfOutputIntent(const QPdfOutputIntent &other)
     made = QPdfOutputIntent(other)
     made = QPdfOutputIntent(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPdfOutputIntent::swap(QPdfOutputIntent &other)
+    one.swap(other)
+    other.swap(one)

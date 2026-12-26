@@ -32,3 +32,6 @@ class TestQStyleOptionRubberBand(CharonTest):
     #      QStyleOptionRubberBand &other)
     made = QStyleOptionRubberBand(other)
     made = QStyleOptionRubberBand(one)
+    #  QStyleOptionRubberBand::QStyleOptionRubberBand(int version)
+    made = QStyleOptionRubberBand(2)
+    made = QStyleOptionRubberBand(3)

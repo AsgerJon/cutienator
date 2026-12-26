@@ -12,7 +12,8 @@ from cutienator.QtCore import QRectF, QSize, QSizeF, QVariant, Qt
 from cutienator.QtGui import QCursor, QDragEnterEvent, QDragLeaveEvent
 from cutienator.QtGui import QDragMoveEvent, QDropEvent, QFocusEvent
 from cutienator.QtGui import QGuiApplication, QHoverEvent, QInputMethodEvent
-from cutienator.QtGui import QKeyEvent, QMouseEvent, QTransform, QWheelEvent
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QTouchEvent, QTransform
+from cutienator.QtGui import QWheelEvent
 from cutienator.QtQml import QJSValue
 from cutienator.QtQuick import QQuickItem
 
@@ -673,12 +674,14 @@ class TestQQuickItem(CharonTest):
     self.assertAnswer(one.transformOriginPoint(), QPointF(0.75, 0.0))
     self.assertAnswer(one.boundingRect(), QRectF(0.0, 0.0, 1.5, 0.0))
     self.assertAnswer(one.clipRect(), QRectF(0.0, 0.0, 1.5, 0.0))
+    self.assertAnswer(one.widthValid(), True)
     other.setWidth(0.25)
     self.assertAnswer(other.width(), 0.25)
     self.assertAnswer(other.size(), QSizeF(0.25, 0.0))
     self.assertAnswer(other.transformOriginPoint(), QPointF(0.125, 0.0))
     self.assertAnswer(other.boundingRect(), QRectF(0.0, 0.0, 0.25, 0.0))
     self.assertAnswer(other.clipRect(), QRectF(0.0, 0.0, 0.25, 0.0))
+    self.assertAnswer(other.widthValid(), True)
 
   def test_set_implicit_width(self) -> None:
     """What 'setImplicitWidth' answers."""
@@ -709,12 +712,14 @@ class TestQQuickItem(CharonTest):
     self.assertAnswer(one.transformOriginPoint(), QPointF(0.0, 0.75))
     self.assertAnswer(one.boundingRect(), QRectF(0.0, 0.0, 0.0, 1.5))
     self.assertAnswer(one.clipRect(), QRectF(0.0, 0.0, 0.0, 1.5))
+    self.assertAnswer(one.heightValid(), True)
     other.setHeight(0.25)
     self.assertAnswer(other.height(), 0.25)
     self.assertAnswer(other.size(), QSizeF(0.0, 0.25))
     self.assertAnswer(other.transformOriginPoint(), QPointF(0.0, 0.125))
     self.assertAnswer(other.boundingRect(), QRectF(0.0, 0.0, 0.0, 0.25))
     self.assertAnswer(other.clipRect(), QRectF(0.0, 0.0, 0.0, 0.25))
+    self.assertAnswer(other.heightValid(), True)
 
   def test_set_implicit_height(self) -> None:
     """What 'setImplicitHeight' answers."""
@@ -746,6 +751,8 @@ class TestQQuickItem(CharonTest):
     self.assertAnswer(one.transformOriginPoint(), QPointF(1.25, 2.0))
     self.assertAnswer(one.boundingRect(), QRectF(0.0, 0.0, 2.5, 4.0))
     self.assertAnswer(one.clipRect(), QRectF(0.0, 0.0, 2.5, 4.0))
+    self.assertAnswer(one.widthValid(), True)
+    self.assertAnswer(one.heightValid(), True)
     other.setSize(QSizeF(6.25, 1.5))
     self.assertAnswer(other.width(), 6.25)
     self.assertAnswer(other.height(), 1.5)
@@ -753,6 +760,8 @@ class TestQQuickItem(CharonTest):
     self.assertAnswer(other.transformOriginPoint(), QPointF(3.125, 0.75))
     self.assertAnswer(other.boundingRect(), QRectF(0.0, 0.0, 6.25, 1.5))
     self.assertAnswer(other.clipRect(), QRectF(0.0, 0.0, 6.25, 1.5))
+    self.assertAnswer(other.widthValid(), True)
+    self.assertAnswer(other.heightValid(), True)
 
   def test_set_transform_origin(self) -> None:
     """What 'setTransformOrigin' answers."""
@@ -916,6 +925,13 @@ class TestQQuickItem(CharonTest):
     one.setAcceptTouchEvents(True)
     self.assertAnswer(one.acceptTouchEvents(), True)
     other.setAcceptTouchEvents(False)
+
+  def test_set_cursor(self) -> None:
+    """What 'setCursor' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::setCursor(const QCursor &cursor)
+    one.setCursor(QCursor(Qt.CursorShape.CrossCursor))
+    other.setCursor(QCursor(Qt.CursorShape.WaitCursor))
 
   def test_set_keep_mouse_grab(self) -> None:
     """What 'setKeepMouseGrab' answers."""
@@ -1399,7 +1415,9 @@ class TestQQuickItem(CharonTest):
     one, other = self.one, self.other
     #  void QQuickItem::classBegin()
     one.classBegin()
+    self.assertAnswer(one.isComponentComplete(), False)
     other.classBegin()
+    self.assertAnswer(other.isComponentComplete(), False)
 
   def test_component_complete(self) -> None:
     """What 'componentComplete' answers."""
@@ -1580,6 +1598,15 @@ class TestQQuickItem(CharonTest):
         False)
     other.wheelEvent(event)
 
+  def test_touch_event(self) -> None:
+    """What 'touchEvent' answers."""
+    one, other = self.one, self.other
+    #  void QQuickItem::touchEvent(QTouchEvent *event)
+    event = QTouchEvent(QEvent.Type.TouchBegin)
+    one.touchEvent(event)
+    event = QTouchEvent(QEvent.Type.TouchEnd)
+    other.touchEvent(event)
+
   def test_hover_enter_event(self) -> None:
     """What 'hoverEnterEvent' answers."""
     one, other = self.one, self.other
@@ -1734,3 +1761,11 @@ class TestQQuickItem(CharonTest):
     #  QQmlListProperty<QQuickTransform> QQuickItem::transform()
     one.transform()
     other.transform()
+
+class TestQQuickItemOfQt(TestQQuickItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

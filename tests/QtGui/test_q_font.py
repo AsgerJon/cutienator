@@ -7,7 +7,7 @@ TestQFont asks each function of QFont what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QStringList
+from cutienator.QtCore import QByteArray, QStringList
 from cutienator.QtGui import QFont, QGuiApplication, QPicture
 
 from tests.charon_test import CharonTest
@@ -721,6 +721,35 @@ class TestQFont(CharonTest):
     self.assertAnswer(one < one, False)
     self.assertAnswer(other < QFont('Hello World', 12), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QFont &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x16\x00H\x00e\x00l\x00l\x00o\x00 \x00W\x00o\x00'
+            b'r\x00l\x00d\xff\xff\xff\xff@(\x00\x00\x00\x00\x00\x00\xff'
+            b'\xff\xff\xff\x05\x00\x01\x01\x90\x10\x00\x00\x01\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x16'
+            b'\x00H\x00e\x00l\x00l\x00o\x00 \x00W\x00o\x00r\x00l\x00d\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x10\x00a\x00b\x00c\x00d\x00e\x00f\x00g\x00h\xff'
+            b'\xff\xff\xff@"\x00\x00\x00\x00\x00\x00\xff\xff\xff\xff\x05'
+            b'\x00\x01\x00K\x10\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x10\x00a\x00b\x00c'
+            b'\x00d\x00e\x00f\x00g\x00h\x00\x00\x00\x00\x00\x00\x00\x00'))
+    #  QDebug operator<<(QDebug a0, const QFont &a1)
+    self.assertAnswer(
+        self.debugged(one),
+        'QFont(Hello World,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QFont(abcdefgh,9,-1,5,75,0,0,0,0,0,0,0,0,0,0,1,,0,0) ')
+
   def test_made(self) -> None:
     """What a new QFont answers."""
     one, other = self.one, self.other
@@ -883,6 +912,24 @@ class TestQFont(CharonTest):
     self.assertAnswer(made.resolveMask(), 131122)
     self.assertAnswer(made.legacyWeight(), 0)
     made = QFont(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QFont::swap(QFont &other)
+    one.swap(other)
+    self.assertAnswer(one.family(), 'abcdefgh')
+    self.assertAnswer(one.families(), QStringList(['abcdefgh']))
+    self.assertAnswer(one.pointSize(), 9)
+    self.assertAnswer(one.pointSizeF(), 9.0)
+    self.assertAnswer(one.weight(), QFont.Weight(75))
+    self.assertAnswer(
+        one.key(), 'abcdefgh,9,-1,5,75,0,0,0,0,0,0,0,0,0,0,1,,0,0')
+    self.assertAnswer(
+        one.toString(), 'abcdefgh,9,-1,5,75,0,0,0,0,0,0,0,0,0,0,1,,0,0')
+    self.assertAnswer(one.resolveMask(), 131122)
+    self.assertAnswer(one.legacyWeight(), 0)
+    other.swap(one)
 
   def test_clear_features(self) -> None:
     """What 'clearFeatures' answers."""

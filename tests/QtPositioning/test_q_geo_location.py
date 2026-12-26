@@ -131,3 +131,10 @@ class TestQGeoLocation(CharonTest):
     #  QGeoLocation::QGeoLocation(const QGeoLocation &other)
     made = QGeoLocation(other)
     made = QGeoLocation(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGeoLocation::swap(QGeoLocation &other)
+    one.swap(other)
+    other.swap(one)

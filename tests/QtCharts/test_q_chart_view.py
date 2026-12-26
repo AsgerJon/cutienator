@@ -271,3 +271,11 @@ class TestQChartView(CharonTest):
     other.setRubberBand(QChartView.RubberBands.ClickThroughRubberBand)
     self.assertAnswer(
         other.rubberBand(), QChartView.RubberBands.ClickThroughRubberBand)
+
+class TestQChartViewOfQt(TestQChartView):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -51,3 +51,11 @@ class TestQTouch3DInputHandler(CharonTest):
     parent2 = QObject()
     made = QTouch3DInputHandler(parent2)
     made = QTouch3DInputHandler()
+
+class TestQTouch3DInputHandlerOfQt(TestQTouch3DInputHandler):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

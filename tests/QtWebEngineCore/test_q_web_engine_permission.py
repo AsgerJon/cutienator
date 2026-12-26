@@ -108,6 +108,13 @@ class TestQWebEnginePermission(CharonTest):
     made = QWebEnginePermission(other)
     made = QWebEnginePermission(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebEnginePermission::swap(QWebEnginePermission &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_grant(self) -> None:
     """What 'grant' answers."""
     one, other = self.one, self.other

@@ -32,3 +32,6 @@ class TestQStyleOptionMenuItem(CharonTest):
     #      &other)
     made = QStyleOptionMenuItem(other)
     made = QStyleOptionMenuItem(one)
+    #  QStyleOptionMenuItem::QStyleOptionMenuItem(int version)
+    made = QStyleOptionMenuItem(2)
+    made = QStyleOptionMenuItem(3)

@@ -97,6 +97,18 @@ class TestQSslKeyingMaterial(CharonTest):
             QByteArray(b'Hello World'), 2, QByteArray(b'abcdefgh')),
         True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QSslKeyingMaterial &keying)
+    self.assertAnswer(
+        self.debugged(one),
+        'QSslKeyingMaterial("Hello World","abcdefgh", requested size: 2, ac'
+        'tual size: 0) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QSslKeyingMaterial("","", requested size: 0, actual size: 0) ')
+
   def test_made(self) -> None:
     """What a new QSslKeyingMaterial answers."""
     one, other = self.one, self.other
@@ -131,3 +143,14 @@ class TestQSslKeyingMaterial(CharonTest):
     self.assertAnswer(made.context(), QByteArray(b''))
     self.assertAnswer(made.requestedSize(), 0)
     made = QSslKeyingMaterial(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSslKeyingMaterial::swap(QSslKeyingMaterial &other)
+    one.swap(other)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.label(), QByteArray(b''))
+    self.assertAnswer(one.context(), QByteArray(b''))
+    self.assertAnswer(one.requestedSize(), 0)
+    other.swap(one)

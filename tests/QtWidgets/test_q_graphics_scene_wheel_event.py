@@ -21,8 +21,8 @@ class TestQGraphicsSceneWheelEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QGraphicsSceneWheelEvent(QEvent.Type.Timer)
-    self.other = QGraphicsSceneWheelEvent()
+    self.one = QGraphicsSceneWheelEvent(QEvent.Type.GraphicsSceneWheel)
+    self.other = QGraphicsSceneWheelEvent(QEvent.Type.GraphicsSceneWheel)
 
   def test_pos(self) -> None:
     """What 'pos' answers."""
@@ -189,6 +189,7 @@ class TestQGraphicsSceneWheelEvent(CharonTest):
     """What a new QGraphicsSceneWheelEvent answers."""
     #  QGraphicsSceneWheelEvent::QGraphicsSceneWheelEvent(Type type)
     made = QGraphicsSceneWheelEvent(QEvent.Type.Timer)
+    self.assertAnswer(made.type(), QEvent.Type.Timer)
     made = QGraphicsSceneWheelEvent(QEvent.Type.MaxUser)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QGraphicsSceneWheelEvent()

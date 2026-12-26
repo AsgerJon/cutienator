@@ -33,7 +33,6 @@
     "ritual_take_QWaylandQtShellQuickExtension": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QWaylandQtShellQuickExtension": ["address"],
     "ritual_method_list_QWaylandQtShellQuickExtension": ["address"],
     "ritual_own_ZN29QWaylandQtShellQuickExtension10classBeginEv": [
       "nothing", "address"

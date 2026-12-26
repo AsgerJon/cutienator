@@ -305,6 +305,7 @@ class TestQFutureInterfaceBase(CharonTest):
     one, other = self.one, self.other
     #  void QFutureInterfaceBase::setLaunchAsync(bool value)
     one.setLaunchAsync(True)
+    self.assertAnswer(one.launchAsync(), True)
     other.setLaunchAsync(False)
 
   def test_eq(self) -> None:
@@ -342,11 +343,13 @@ class TestQFutureInterfaceBase(CharonTest):
     made = QFutureInterfaceBase()
     self.assertAnswer(made.isRunning(), False)
     self.assertAnswer(made.loadState(), 0)
+    self.assertAnswer(made.isRunningOrPending(), False)
     #  QFutureInterfaceBase::QFutureInterfaceBase(const QFutureInterfaceBase
     #      &other)
     made = QFutureInterfaceBase(other)
     self.assertAnswer(made.isRunning(), False)
     self.assertAnswer(made.loadState(), 0)
+    self.assertAnswer(made.isRunningOrPending(), False)
     made = QFutureInterfaceBase(one)
 
   def test_report_started(self) -> None:
@@ -362,6 +365,7 @@ class TestQFutureInterfaceBase(CharonTest):
     self.assertAnswer(other.isStarted(), True)
     self.assertAnswer(other.isValid(), True)
     self.assertAnswer(other.loadState(), 3)
+    self.assertAnswer(other.isRunningOrPending(), True)
 
   def test_report_finished(self) -> None:
     """What 'reportFinished' answers."""
@@ -371,6 +375,7 @@ class TestQFutureInterfaceBase(CharonTest):
     self.assertAnswer(one.isRunning(), False)
     self.assertAnswer(one.isFinished(), True)
     self.assertAnswer(one.loadState(), 4)
+    self.assertAnswer(one.isRunningOrPending(), False)
     other.reportFinished()
     self.assertAnswer(other.isFinished(), True)
     self.assertAnswer(other.loadState(), 4)
@@ -447,6 +452,15 @@ class TestQFutureInterfaceBase(CharonTest):
     self.assertAnswer(other.isCanceled(), True)
     self.assertAnswer(other.loadState(), 8)
     self.assertAnswer(other.isChainCanceled(), True)
+    #  void QFutureInterfaceBase::cancel(CancelMode mode)
+    one.cancel(QFutureInterfaceBase.CancelMode.CancelAndFinish)
+    self.assertAnswer(one.isRunning(), False)
+    self.assertAnswer(one.isFinished(), True)
+    self.assertAnswer(one.loadState(), 12)
+    self.assertAnswer(one.isRunningOrPending(), False)
+    other.cancel(QFutureInterfaceBase.CancelMode.CancelAndFinish)
+    self.assertAnswer(other.isFinished(), True)
+    self.assertAnswer(other.loadState(), 12)
 
   def test_cancel_and_finish(self) -> None:
     """What 'cancelAndFinish' answers."""
@@ -458,6 +472,7 @@ class TestQFutureInterfaceBase(CharonTest):
     self.assertAnswer(one.isFinished(), True)
     self.assertAnswer(one.loadState(), 12)
     self.assertAnswer(one.isChainCanceled(), True)
+    self.assertAnswer(one.isRunningOrPending(), False)
     other.cancelAndFinish()
     self.assertAnswer(other.isCanceled(), True)
     self.assertAnswer(other.isFinished(), True)
@@ -476,6 +491,15 @@ class TestQFutureInterfaceBase(CharonTest):
     self.assertAnswer(other.isCanceled(), True)
     self.assertAnswer(other.loadState(), 8)
     self.assertAnswer(other.isChainCanceled(), True)
+    #  void QFutureInterfaceBase::cancelChain(CancelMode mode)
+    one.cancelChain(QFutureInterfaceBase.CancelMode.CancelAndFinish)
+    self.assertAnswer(one.isRunning(), False)
+    self.assertAnswer(one.isFinished(), True)
+    self.assertAnswer(one.loadState(), 12)
+    self.assertAnswer(one.isRunningOrPending(), False)
+    other.cancelChain(QFutureInterfaceBase.CancelMode.CancelAndFinish)
+    self.assertAnswer(other.isFinished(), True)
+    self.assertAnswer(other.loadState(), 12)
 
   def test_toggle_suspended(self) -> None:
     """What 'toggleSuspended' answers."""
@@ -510,6 +534,16 @@ class TestQFutureInterfaceBase(CharonTest):
     #  void QFutureInterfaceBase::suspendIfRequested()
     one.suspendIfRequested()
     other.suspendIfRequested()
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QFutureInterfaceBase::swap(QFutureInterfaceBase &other)
+    one.swap(other)
+    self.assertAnswer(one.isRunning(), False)
+    self.assertAnswer(one.loadState(), 0)
+    self.assertAnswer(one.isRunningOrPending(), False)
+    other.swap(one)
 
   def test_reset(self) -> None:
     """What 'reset' answers."""

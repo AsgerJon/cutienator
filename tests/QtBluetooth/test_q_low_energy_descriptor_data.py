@@ -180,3 +180,10 @@ class TestQLowEnergyDescriptorData(CharonTest):
     #      QLowEnergyDescriptorData &other)
     made = QLowEnergyDescriptorData(other)
     made = QLowEnergyDescriptorData(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QLowEnergyDescriptorData::swap(QLowEnergyDescriptorData &other)
+    one.swap(other)
+    other.swap(one)

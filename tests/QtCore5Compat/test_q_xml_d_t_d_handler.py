@@ -64,3 +64,11 @@ class TestQXmlDTDHandler(CharonTest):
         other.unparsedEntityDecl(
             'Hello World', 'abcdefgh', 'x=1; y=2', 'Hello World'),
         True)
+
+class TestQXmlDTDHandlerOfQt(TestQXmlDTDHandler):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

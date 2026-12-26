@@ -236,6 +236,15 @@ class TestQJsonArray(CharonTest):
     self.assertAnswer(
         other, QJsonDocument.fromJson(b'[8,7,6,5,"d",3,2,1,2.5]').array())
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QJsonArray &a1)
+    self.assertAnswer(
+        self.debugged(one), 'QJsonArray([1,"b",true,4,5,6,7,8]) ')
+    self.assertAnswer(
+        self.debugged(other), 'QJsonArray([8,7,6,5,"d",3,2,1]) ')
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other

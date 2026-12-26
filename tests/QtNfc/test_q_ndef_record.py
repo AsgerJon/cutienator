@@ -18,14 +18,16 @@ class TestQNdefRecord(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QNdefRecord()
+    self.one = QNdefRecord(
+        QNdefRecord.TypeNameFormat.NfcRtd, QByteArray(b'Hello World'))
     self.other = QNdefRecord()
 
   def test_type_name_format(self) -> None:
     """What 'typeNameFormat' answers."""
     one, other = self.one, self.other
     #  TypeNameFormat QNdefRecord::typeNameFormat() const
-    self.assertAnswer(one.typeNameFormat(), QNdefRecord.TypeNameFormat.Empty)
+    self.assertAnswer(
+        one.typeNameFormat(), QNdefRecord.TypeNameFormat.NfcRtd)
     self.assertAnswer(
         other.typeNameFormat(), QNdefRecord.TypeNameFormat.Empty)
 
@@ -33,7 +35,7 @@ class TestQNdefRecord(CharonTest):
     """What 'type' answers."""
     one, other = self.one, self.other
     #  QByteArray QNdefRecord::type() const
-    self.assertAnswer(one.type(), QByteArray(b''))
+    self.assertAnswer(one.type(), QByteArray(b'Hello World'))
     self.assertAnswer(other.type(), QByteArray(b''))
 
   def test_id(self) -> None:
@@ -62,8 +64,6 @@ class TestQNdefRecord(CharonTest):
     one, other = self.one, self.other
     #  void QNdefRecord::setTypeNameFormat(TypeNameFormat typeNameFormat)
     one.setTypeNameFormat(QNdefRecord.TypeNameFormat.NfcRtd)
-    self.assertAnswer(
-        one.typeNameFormat(), QNdefRecord.TypeNameFormat.NfcRtd)
     other.setTypeNameFormat(QNdefRecord.TypeNameFormat.Unknown)
     self.assertAnswer(
         other.typeNameFormat(), QNdefRecord.TypeNameFormat.Unknown)
@@ -73,7 +73,6 @@ class TestQNdefRecord(CharonTest):
     one, other = self.one, self.other
     #  void QNdefRecord::setType(const QByteArray &type)
     one.setType(QByteArray(b'Hello World'))
-    self.assertAnswer(one.type(), QByteArray(b'Hello World'))
     other.setType(QByteArray(b'abcdefgh'))
     self.assertAnswer(other.type(), QByteArray(b'abcdefgh'))
 
@@ -101,30 +100,68 @@ class TestQNdefRecord(CharonTest):
     """What 'operator==' answers."""
     one, other = self.one, self.other
     #  bool QNdefRecord::operator==(const QNdefRecord &other) const
-    self.assertAnswer(one == other, True)
-    self.assertAnswer(other == one, True)
+    self.assertAnswer(one == other, False)
+    self.assertAnswer(other == one, False)
     self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QNdefRecord(
+            QNdefRecord.TypeNameFormat.NfcRtd, QByteArray(b'Hello World')),
+        False)
 
   def test_ne(self) -> None:
     """What 'operator!=' answers."""
     one, other = self.one, self.other
     #  bool QNdefRecord::operator!=(const QNdefRecord &other) const
-    self.assertAnswer(one != other, False)
-    self.assertAnswer(other != one, False)
+    self.assertAnswer(one != other, True)
+    self.assertAnswer(other != one, True)
     self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QNdefRecord(
+            QNdefRecord.TypeNameFormat.NfcRtd, QByteArray(b'Hello World')),
+        True)
 
   def test_made(self) -> None:
     """What a new QNdefRecord answers."""
     one, other = self.one, self.other
     #  QNdefRecord::QNdefRecord()
     made = QNdefRecord()
+    self.assertAnswer(
+        made.typeNameFormat(), QNdefRecord.TypeNameFormat.Empty)
+    self.assertAnswer(made.type(), QByteArray(b''))
     #  QNdefRecord::QNdefRecord(const QNdefRecord &other)
     made = QNdefRecord(other)
+    self.assertAnswer(
+        made.typeNameFormat(), QNdefRecord.TypeNameFormat.Empty)
+    self.assertAnswer(made.type(), QByteArray(b''))
     made = QNdefRecord(one)
+    #  QNdefRecord::QNdefRecord(const QNdefRecord &other, TypeNameFormat
+    #      typeNameFormat, const QByteArray &type)
+    made = QNdefRecord(
+        one, QNdefRecord.TypeNameFormat.Unknown, QByteArray(b'abcdefgh'))
+    self.assertAnswer(
+        made.typeNameFormat(), QNdefRecord.TypeNameFormat.Unknown)
+    self.assertAnswer(made.type(), QByteArray(b'abcdefgh'))
+    #  QNdefRecord::QNdefRecord(const QNdefRecord &other, TypeNameFormat
+    #      typeNameFormat)
+    made = QNdefRecord(one, QNdefRecord.TypeNameFormat.Unknown)
+    self.assertAnswer(
+        made.typeNameFormat(), QNdefRecord.TypeNameFormat.Unknown)
+    self.assertAnswer(made.type(), QByteArray(b''))
+    #  QNdefRecord::QNdefRecord(TypeNameFormat typeNameFormat, const
+    #      QByteArray &type)
+    made = QNdefRecord(
+        QNdefRecord.TypeNameFormat.NfcRtd, QByteArray(b'Hello World'))
+    made = QNdefRecord(
+        QNdefRecord.TypeNameFormat.Unknown, QByteArray(b'abcdefgh'))
+    self.assertAnswer(
+        made.typeNameFormat(), QNdefRecord.TypeNameFormat.Unknown)
+    self.assertAnswer(made.type(), QByteArray(b'abcdefgh'))
 
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other
     #  void QNdefRecord::clear()
     one.clear()
+    self.assertAnswer(one.typeNameFormat(), QNdefRecord.TypeNameFormat.Empty)
+    self.assertAnswer(one.type(), QByteArray(b''))
     other.clear()

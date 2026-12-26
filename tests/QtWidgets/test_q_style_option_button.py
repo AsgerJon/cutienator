@@ -32,3 +32,6 @@ class TestQStyleOptionButton(CharonTest):
     #      &other)
     made = QStyleOptionButton(other)
     made = QStyleOptionButton(one)
+    #  QStyleOptionButton::QStyleOptionButton(int version)
+    made = QStyleOptionButton(2)
+    made = QStyleOptionButton(3)

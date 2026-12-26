@@ -188,6 +188,17 @@ class TestQHttpHeaders(CharonTest):
     one.setRangeValues(QHttpHeaderRangeSet())
     other.setRangeValues(QHttpHeaderRangeSet())
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QHttpHeaders &headers)
+    self.assertAnswer(self.debugged(one), 'QHttpHeaders() ')
+    self.assertAnswer(self.debugged(other), 'QHttpHeaders() ')
+    #  QDataStream &operator<<(QDataStream &stream, const QHttpHeaders
+    #      &headers)
+    self.assertAnswer(self.written(one), QByteArray(b'\x00\x00\x00\x00'))
+    self.assertAnswer(self.written(other), QByteArray(b'\x00\x00\x00\x00'))
+
   def test_made(self) -> None:
     """What a new QHttpHeaders answers."""
     one, other = self.one, self.other
@@ -196,6 +207,13 @@ class TestQHttpHeaders(CharonTest):
     #  QHttpHeaders::QHttpHeaders(const QHttpHeaders &other)
     made = QHttpHeaders(other)
     made = QHttpHeaders(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHttpHeaders::swap(QHttpHeaders &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_append(self) -> None:
     """What 'append' answers."""

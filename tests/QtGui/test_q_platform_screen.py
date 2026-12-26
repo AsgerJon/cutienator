@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QPoint, QPointF, QRect, Qt
 from cutienator.QtGui import QColorSpace, QGuiApplication, QImage
-from cutienator.QtGui import QPlatformScreen, QScreen, QTransform
+from cutienator.QtGui import QPlatformScreen, QScreen, QTransform, QWindow
 
 from tests.charon_test import CharonTest
 
@@ -24,6 +24,15 @@ class TestQPlatformScreen(CharonTest):
     """The objects the calls are made on."""
     self.one = QGuiApplication.primaryScreen().handle()
     self.other = QGuiApplication.primaryScreen().handle()
+
+  def test_platform_screen_for_window(self) -> None:
+    """What 'platformScreenForWindow' answers."""
+    #  QPlatformScreen *QPlatformScreen::platformScreenForWindow(const
+    #      QWindow *window)
+    window = QWindow()
+    self.assertIsNotNone(QPlatformScreen.platformScreenForWindow(window))
+    window2 = QWindow()
+    self.assertIsNotNone(QPlatformScreen.platformScreenForWindow(window2))
 
   def test_angle_between(self) -> None:
     """What 'angleBetween' answers."""
@@ -211,8 +220,8 @@ class TestQPlatformScreen(CharonTest):
     """What 'windows' answers."""
     one, other = self.one, self.other
     #  QWindowList QPlatformScreen::windows() const
-    self.assertEqual(len(one.windows()), 0)
-    self.assertEqual(len(other.windows()), 0)
+    self.assertEqual(len(one.windows()), 2)
+    self.assertEqual(len(other.windows()), 2)
 
   def test_virtual_siblings(self) -> None:
     """What 'virtualSiblings' answers."""

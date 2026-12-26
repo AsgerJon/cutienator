@@ -57,6 +57,10 @@ class TestQChildEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QChildEvent answers."""
+    one, other = self.one, self.other
+    #  QChildEvent::QChildEvent(const QChildEvent &a0)
+    made = QChildEvent(other)
+    made = QChildEvent(one)
     #  QChildEvent::QChildEvent(Type type, QObject *child)
     child3 = QObject()
     made = QChildEvent(QEvent.Type.Timer, child3)
@@ -66,3 +70,11 @@ class TestQChildEvent(CharonTest):
     made = QChildEvent(QEvent.Type.MaxUser, child4)
     self.assertAnswer(made.added(), False)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+
+class TestQChildEventOfQt(TestQChildEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

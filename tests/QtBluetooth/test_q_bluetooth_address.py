@@ -71,6 +71,13 @@ class TestQBluetoothAddress(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QBluetoothAddress(2), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug d, const QBluetoothAddress &a)
+    self.assertAnswer(self.debugged(one), '"00:00:00:00:00:02" ')
+    self.assertAnswer(self.debugged(other), '"00:00:00:00:00:00" ')
+
   def test_made(self) -> None:
     """What a new QBluetoothAddress answers."""
     one, other = self.one, self.other

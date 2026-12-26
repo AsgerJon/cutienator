@@ -15,7 +15,9 @@ from cutienator.QtGui import QHideEvent, QKeySequence, QPainter, QPainterPath
 from cutienator.QtGui import QPalette, QPixmap, QShowEvent, QTransform
 from cutienator.QtWidgets import QApplication, QCommonStyle, QGraphicsItem
 from cutienator.QtWidgets import QGraphicsLinearLayout, QGraphicsRectItem
-from cutienator.QtWidgets import QGraphicsSceneHoverEvent, QGraphicsWidget
+from cutienator.QtWidgets import QGraphicsSceneHoverEvent
+from cutienator.QtWidgets import QGraphicsSceneMoveEvent
+from cutienator.QtWidgets import QGraphicsSceneResizeEvent, QGraphicsWidget
 from cutienator.QtWidgets import QStyleOption, QStyleOptionGraphicsItem
 from cutienator.QtWidgets import QWidget
 
@@ -886,12 +888,30 @@ class TestQGraphicsWidget(CharonTest):
     event = QHideEvent()
     other.hideEvent(event)
 
+  def test_move_event(self) -> None:
+    """What 'moveEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsWidget::moveEvent(QGraphicsSceneMoveEvent *event)
+    event = QGraphicsSceneMoveEvent()
+    one.moveEvent(event)
+    event = QGraphicsSceneMoveEvent()
+    other.moveEvent(event)
+
   def test_polish_event(self) -> None:
     """What 'polishEvent' answers."""
     one, other = self.one, self.other
     #  void QGraphicsWidget::polishEvent()
     one.polishEvent()
     other.polishEvent()
+
+  def test_resize_event(self) -> None:
+    """What 'resizeEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsWidget::resizeEvent(QGraphicsSceneResizeEvent *event)
+    event = QGraphicsSceneResizeEvent()
+    one.resizeEvent(event)
+    event = QGraphicsSceneResizeEvent()
+    other.resizeEvent(event)
 
   def test_show_event(self) -> None:
     """What 'showEvent' answers."""
@@ -955,3 +975,11 @@ class TestQGraphicsWidget(CharonTest):
     one.ungrabKeyboardEvent(event)
     event = QEvent(QEvent.Type.Leave)
     other.ungrabKeyboardEvent(event)
+
+class TestQGraphicsWidgetOfQt(TestQGraphicsWidget):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

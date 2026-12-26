@@ -32,3 +32,6 @@ class TestQStyleOptionComboBox(CharonTest):
     #      &other)
     made = QStyleOptionComboBox(other)
     made = QStyleOptionComboBox(one)
+    #  QStyleOptionComboBox::QStyleOptionComboBox(int version)
+    made = QStyleOptionComboBox(2)
+    made = QStyleOptionComboBox(3)

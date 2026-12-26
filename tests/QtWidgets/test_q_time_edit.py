@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QDate, QDateTime, QRect, QSize, QTime
 from cutienator.QtCore import QTimeZone, Qt
-from cutienator.QtWidgets import QApplication, QTimeEdit, QWidget
+from cutienator.QtWidgets import QAbstractSpinBox, QApplication, QTimeEdit
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -86,6 +87,10 @@ class TestQTimeEdit(CharonTest):
             QTime(13, 45, 30, 250),
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(made.time(), QTime(13, 45, 30, 250))
+    self.assertAnswer(
+        made.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -109,6 +114,10 @@ class TestQTimeEdit(CharonTest):
             QTime(6, 5, 4, 3),
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(made.time(), QTime(6, 5, 4, 3))
+    self.assertAnswer(
+        made.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -131,6 +140,10 @@ class TestQTimeEdit(CharonTest):
             QTime(13, 45, 30, 250),
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(made.time(), QTime(13, 45, 30, 250))
+    self.assertAnswer(
+        made.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
 
   def test_user_time_changed(self) -> None:
     """What 'userTimeChanged' answers."""

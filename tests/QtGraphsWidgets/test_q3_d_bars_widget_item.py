@@ -186,3 +186,11 @@ class TestQ3DBarsWidgetItem(CharonTest):
             QImage.fromData(
                 QByteArray(
                     b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')),))
+
+class TestQ3DBarsWidgetItemOfQt(TestQ3DBarsWidgetItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

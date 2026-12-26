@@ -133,3 +133,12 @@ class TestQDesignerWidgetDataBaseInterface(CharonTest):
     #  void QDesignerWidgetDataBaseInterface::changed()
     self.assertEmits(one.changed, (), ())
     self.assertEmits(other.changed, (), ())
+
+class TestQDesignerWidgetDataBaseInterfaceOfQt(
+    TestQDesignerWidgetDataBaseInterface):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

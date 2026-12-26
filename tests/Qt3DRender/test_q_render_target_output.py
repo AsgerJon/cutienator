@@ -9,7 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
-from cutienator.Qt3DRender import QRenderTargetOutput
+from cutienator.Qt3DRender import QAbstractTexture, QRenderTargetOutput
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -87,6 +87,20 @@ class TestQRenderTargetOutput(CharonTest):
     self.assertAnswer(
         other.attachmentPoint(), QRenderTargetOutput.AttachmentPoint.Right)
 
+  def test_set_texture(self) -> None:
+    """What 'setTexture' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QRenderTargetOutput::setTexture(QAbstractTexture
+    #      *texture)
+    texture = QAbstractTexture()
+    one.setTexture(texture)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    texture2 = QAbstractTexture()
+    other.setTexture(texture2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_set_mip_level(self) -> None:
     """What 'setMipLevel' answers."""
     one, other = self.one, self.other
@@ -128,6 +142,16 @@ class TestQRenderTargetOutput(CharonTest):
         other.attachmentPointChanged,
         (QRenderTargetOutput.AttachmentPoint.Right,),
         (QRenderTargetOutput.AttachmentPoint.Right,))
+
+  def test_texture_changed(self) -> None:
+    """What 'textureChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QRenderTargetOutput::textureChanged(QAbstractTexture
+    #      *texture)
+    texture = QAbstractTexture()
+    self.assertEmits(one.textureChanged, (texture,), (texture,))
+    texture2 = QAbstractTexture()
+    self.assertEmits(other.textureChanged, (texture2,), (texture2,))
 
   def test_mip_level_changed(self) -> None:
     """What 'mipLevelChanged' answers."""

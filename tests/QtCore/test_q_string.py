@@ -187,6 +187,15 @@ class TestQString(CharonTest):
         other.indexOf(one, 3, Qt.CaseSensitivity.CaseSensitive), -1)
     self.assertAnswer(one.indexOf(other), -1)
     self.assertAnswer(one.indexOf(other, 2), -1)
+    #  qsizetype QString::indexOf(const QRegularExpression &re, qsizetype
+    #      from, QRegularExpressionMatch *rmatch) const
+    rmatch = QRegularExpression('l+(o)').match('Hello World')
+    self.assertAnswer(one.indexOf(QRegularExpression('l+(o)'), 2, rmatch), 2)
+    rmatch = QRegularExpression('(?<abcdefgh>[a-c]+)').match('xabc')
+    self.assertAnswer(
+        other.indexOf(QRegularExpression('[a-e]+'), 3, rmatch), 3)
+    self.assertAnswer(one.indexOf(QRegularExpression('l+(o)')), 2)
+    self.assertAnswer(one.indexOf(QRegularExpression('l+(o)'), 2), 2)
 
   def test_last_index_of(self) -> None:
     """What 'lastIndexOf' answers."""
@@ -243,6 +252,15 @@ class TestQString(CharonTest):
     self.assertAnswer(
         other.lastIndexOf(one, 3, Qt.CaseSensitivity.CaseSensitive), -1)
     self.assertAnswer(one.lastIndexOf(other, 2), -1)
+    #  qsizetype QString::lastIndexOf(const QRegularExpression &re, qsizetype
+    #      from, QRegularExpressionMatch *rmatch) const
+    rmatch = QRegularExpression('l+(o)').match('Hello World')
+    self.assertAnswer(
+        one.lastIndexOf(QRegularExpression('l+(o)'), 2, rmatch), 2)
+    rmatch = QRegularExpression('(?<abcdefgh>[a-c]+)').match('xabc')
+    self.assertAnswer(
+        other.lastIndexOf(QRegularExpression('[a-e]+'), 3, rmatch), 0)
+    self.assertAnswer(one.lastIndexOf(QRegularExpression('l+(o)'), 2), 2)
 
   def test_contains(self) -> None:
     """What 'contains' answers."""
@@ -286,6 +304,20 @@ class TestQString(CharonTest):
             QLatin1String('Hello World'), Qt.CaseSensitivity.CaseSensitive),
         False)
     self.assertAnswer(one.contains(QLatin1String('Hello World')), True)
+    #  bool QString::contains(const QRegularExpression &re,
+    #      QRegularExpressionMatch *rmatch) const
+    rmatch = QRegularExpression('l+(o)').match('Hello World')
+    self.assertAnswer(
+        one.contains(QRegularExpression('l+(o)'), rmatch), True)
+    rmatch = QRegularExpression('(?<abcdefgh>[a-c]+)').match('xabc')
+    self.assertAnswer(
+        other.contains(QRegularExpression('[a-e]+'), rmatch), True)
+    rmatch = QRegularExpression('l+(o)').match('Hello World')
+    self.assertAnswer(one.contains(QRegularExpression('y='), rmatch), False)
+    rmatch = QRegularExpression('(?<abcdefgh>[a-c]+)').match('xabc')
+    self.assertAnswer(
+        other.contains(QRegularExpression('l+(o)'), rmatch), False)
+    self.assertAnswer(one.contains(QRegularExpression('l+(o)')), True)
 
   def test_section(self) -> None:
     """What 'section' answers."""
@@ -2444,6 +2476,33 @@ class TestQString(CharonTest):
     self.assertAnswer(
         made.toUcs4(),
         QList['quint32']([97, 98, 99, 100, 101, 102, 103, 104]))
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QString::swap(QString &other)
+    one.swap(other)
+    self.assertAnswer(one.size(), 8)
+    self.assertAnswer(one.count(), 8)
+    self.assertAnswer(one.length(), 8)
+    self.assertAnswer(one.capacity(), 8)
+    self.assertAnswer(one.front(), QChar('a'))
+    self.assertAnswer(one.back(), QChar('h'))
+    self.assertAnswer(one.isLower(), True)
+    self.assertAnswer(one.toLower(), 'abcdefgh')
+    self.assertAnswer(one.toUpper(), 'ABCDEFGH')
+    self.assertAnswer(one.toCaseFolded(), 'abcdefgh')
+    self.assertAnswer(one.trimmed(), 'abcdefgh')
+    self.assertAnswer(one.simplified(), 'abcdefgh')
+    self.assertAnswer(one.toHtmlEscaped(), 'abcdefgh')
+    self.assertAnswer(one.nullTerminated(), 'abcdefgh')
+    self.assertAnswer(one.toLatin1(), QByteArray(b'abcdefgh'))
+    self.assertAnswer(one.toUtf8(), QByteArray(b'abcdefgh'))
+    self.assertAnswer(one.toLocal8Bit(), QByteArray(b'abcdefgh'))
+    self.assertAnswer(
+        one.toUcs4(),
+        QList['quint32']([97, 98, 99, 100, 101, 102, 103, 104]))
+    other.swap(one)
 
   def test_resize(self) -> None:
     """What 'resize' answers."""

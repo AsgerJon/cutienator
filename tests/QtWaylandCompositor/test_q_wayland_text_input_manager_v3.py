@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtWaylandCompositor import QWaylandCompositor
 from cutienator.QtWaylandCompositor import QWaylandTextInputManagerV3
 
 from tests.charon_test import CharonTest
@@ -63,6 +64,12 @@ class TestQWaylandTextInputManagerV3(CharonTest):
     """What a new QWaylandTextInputManagerV3 answers."""
     #  QWaylandTextInputManagerV3::QWaylandTextInputManagerV3()
     made = QWaylandTextInputManagerV3()
+    #  QWaylandTextInputManagerV3::QWaylandTextInputManagerV3(
+    #      QWaylandCompositor *compositor)
+    compositor3 = QWaylandCompositor()
+    made = QWaylandTextInputManagerV3(compositor3)
+    compositor4 = QWaylandCompositor()
+    made = QWaylandTextInputManagerV3(compositor4)
 
   def test_initialize(self) -> None:
     """What 'initialize' answers."""
@@ -70,3 +77,11 @@ class TestQWaylandTextInputManagerV3(CharonTest):
     #  void QWaylandTextInputManagerV3::initialize()
     one.initialize()
     other.initialize()
+
+class TestQWaylandTextInputManagerV3OfQt(TestQWaylandTextInputManagerV3):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

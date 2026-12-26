@@ -9,6 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCanvasPainter import QCanvasCustomBrush
+from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QVector4D
 from cutienator.QtWidgets import QApplication
 
@@ -103,6 +104,40 @@ class TestQCanvasCustomBrush(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QCanvasCustomBrush(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasCustomBrush &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00'))
+    #  QDebug operator<<(QDebug a0, const QCanvasCustomBrush &a1)
+    self.assertAnswer(self.debugged(one), 'QCanvasCustomBrush() ')
+    self.assertAnswer(self.debugged(other), 'QCanvasCustomBrush() ')
+
   def test_made(self) -> None:
     """What a new QCanvasCustomBrush answers."""
     one, other = self.one, self.other
@@ -111,3 +146,10 @@ class TestQCanvasCustomBrush(CharonTest):
     #  QCanvasCustomBrush::QCanvasCustomBrush(const QCanvasCustomBrush &a0)
     made = QCanvasCustomBrush(other)
     made = QCanvasCustomBrush(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasCustomBrush::swap(QCanvasCustomBrush &other)
+    one.swap(other)
+    other.swap(one)

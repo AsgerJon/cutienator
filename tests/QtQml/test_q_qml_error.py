@@ -161,3 +161,10 @@ class TestQQmlError(CharonTest):
     #  QQmlError::QQmlError(const QQmlError &a0)
     made = QQmlError(other)
     made = QQmlError(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QQmlError::swap(QQmlError &other)
+    one.swap(other)
+    other.swap(one)

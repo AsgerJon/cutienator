@@ -241,3 +241,11 @@ class TestQScatterSeries(CharonTest):
     #  void QScatterSeries::markerSizeChanged(qreal size)
     self.assertEmits(one.markerSizeChanged, (1.5,), (1.5,))
     self.assertEmits(other.markerSizeChanged, (0.25,), (0.25,))
+
+class TestQScatterSeriesOfQt(TestQScatterSeries):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

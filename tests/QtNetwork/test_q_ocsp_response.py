@@ -72,3 +72,10 @@ class TestQOcspResponse(CharonTest):
     #  QOcspResponse::QOcspResponse(const QOcspResponse &other)
     made = QOcspResponse(other)
     made = QOcspResponse(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QOcspResponse::swap(QOcspResponse &other)
+    one.swap(other)
+    other.swap(one)

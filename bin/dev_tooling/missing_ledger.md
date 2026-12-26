@@ -115,7 +115,7 @@ Untested:
 
 | #  | What                                                         | Count | Needs |
 |----|--------------------------------------------------------------|------:|-------|
-| P8 | Functions and constructors of Qt that Python can call and no test does; 1,179 more are called by the test of every class alone, which checks that they come back and not what they answer. Of both, 2,482 are QtOpenGL's, 9,838 are the rest | 11,141 of 55,282 | tests of everything: every line and branch of the core (cute, occult, native, trial) is reached since 2026-12-25; the class files are next |
+| P8 | Functions and constructors of Qt that Python can call and no test does; 852 more are called by the test of every class alone, which checks that they come back and not what they answer. Of both, 731 are QtOpenGL's, 5,320 are the rest | 5,199 of 55,286 | tests of everything: every line and branch of the core (cute, occult, native, trial) is reached since 2026-12-25; the class files are next |
 | P9 | The C++ check of the test of every class ran on Linux alone; nothing compiled on macOS or run on Windows since 2026-12-14 | - | the four horsemen |
 
 Deferred by him, or by me under his rule for outside systems:
@@ -570,19 +570,20 @@ calls). Neither has a name from him yet.
   'CuteMixin._cuteOfLent'). 'QueuedConnection' is refused there with
   ValueError: Qt warned and never called the function. Connecting an ordinary
   signal takes a twentieth longer, sending one the same.
-- P8. What no test reaches. Measured 2026-12-26, 04:53, on gcheap, each test
+- P8. What no test reaches. Measured 2026-12-26, 07:55, on gcheap, each test
   program noting every ritual it calls, with a screen and without one. Of the
-  55,282 functions and constructors of Qt that cutienator has, tests that
-  check the answer call 38,342 (24,048 on the evening before, 7,171 on the
-  morning before that, when there was no Charon); the test of every class
-  alone calls 1,179 more; no test calls 11,141; 2,828 are forms of C++ no
-  class file uses, as what moves a value or the same for each type of
-  number; 1,792 are not on gcheap (QtOpcUa, QtMqtt, QtCoap, ActiveX).
-  Of the 12,320 no answer is checked of, 2,482 are QtOpenGL's: 485 of them
-  work on histograms, convolutions and tables of colours, which the driver
-  there has not. 1,637 are QtWidgets', 1,388 QtGui's and 1,225 QtCore's. Of
-  the functions Qt calls in a class of a program, one for each Cute++ class,
-  tests meet 1,951 (430 on the evening before).
+  55,286 functions and constructors of Qt that cutienator has, tests that
+  check the answer call 44,614 (38,342 three hours before, 24,048 on the
+  evening before, 7,171 on the morning before that, when there was no
+  Charon); the test of every class alone calls 852 more; no test calls
+  5,199; 2,829 are forms of C++ no class file uses, as what moves a value or
+  the same for each type of number; 1,792 are not on gcheap (QtOpcUa, QtMqtt,
+  QtCoap, ActiveX).
+  Of the 6,051 no answer is checked of, 731 are QtOpenGL's: most of them work
+  on histograms, convolutions and tables of colours, which the driver there
+  has not. 716 are QtGui's, 682 QtCore's and 353 QtWidgets'. Of the functions
+  Qt calls in a class of a program, one for each Cute++ class, tests meet
+  2,484 of 3,229 (1,951 three hours before).
   His word of 2026-12-25: "get ready to create tests for *everything*".
 - P9. The C++ check ran on Linux alone. On macOS and Windows the list
   of calls Qt ends itself may differ; the four horsemen do not run it.
@@ -1340,6 +1341,44 @@ Each in full in `tmp/keep/review/for_him_20261212.json`.
   class's own form hides that of its base, as in C++ (9), or it is refused,
   as in C++ (5: a 'Q3DBars' and three like it of an OpenGL context, and a
   tuple handed to 'qmlInfo').
+- P339. Found by a test by hand and built 2026-12-26, by hand: 19 classes of
+  Wayland (17 of QtWaylandCompositor, two of QtWaylandCompositorQtShell), as
+  'QWaylandXdgShell' and 'QWaylandXdgSurface', were no QObject in Python and
+  had nothing of the classes below them. In C++ each is built on a class
+  template, as 'QWaylandShellTemplate<QWaylandXdgShell>', and that on
+  QWaylandShell; ClassGenerator and RitualGenerator stop at the class
+  template. So a surface that Qt handed out came as a
+  'QWaylandShellSurface', without one function of its own: no compositor in
+  Python could show a program. Each is built on the class below its class
+  template now, and has what the class template writes: 'findIn' (15 of
+  them; Qt has no name to look for in the other four) and
+  'extensionInterface'. A class of a program can take over 'event',
+  'initialize' and the others in 16 of them, by the ritual files; the three
+  text inputs have no Cute++ class, and refuse it. See
+  'tests/QtWaylandCompositor/test_extensions.py', and 'test_shown.py' beside
+  it, where a compositor in Python shows a program, clicks in it, types,
+  copies and drags.
+- P338. Found by a test by hand and mended 2026-12-26, by hand: a function
+  connected to 'QDesignerIntegrationInterface.objectNameChanged' was never
+  called: it was connected to the signal of that name QObject has, with
+  another argument, as that is the first in Qt's list. In C++ the signal of
+  the nearest class hides the other one, and is connected to now;
+  'signal[str]' still names the other. P316 had mended it for signals with
+  the same arguments. No other class of Qt has a signal that hides one with
+  another number of arguments. See 'tests/QtDesigner/test_real_designer.py'.
+- P337. Found by a test by hand and built 2026-12-26, by hand: Qt's function
+  template 'qt_extension<T>' and its macro 'Q_TYPEID', without which a
+  program had no way to the sheets of properties, of members and the other
+  extensions of Qt Designer: 'qt_extension(QDesignerPropertySheetExtension,
+  core.extensionManager(), widget)'. What it gives is a part of the object Qt
+  keeps, and ends with that. No new ritual. See the same test.
+- P336. Found by Charon and mended 2026-12-26, by hand: a 'QCanvasGradient'
+  made of a kind of brush that is no gradient, or of such a brush, ended
+  Python at the first question about its colors. Qt leaves it empty; in C++
+  these two constructors are protected, and no program gets there. Python
+  refuses both now with a 'ValueError'. It was found as the C++ twins are
+  compiled like the ritual files since today, so that they call what is
+  protected. See 'tests/QtCanvasPainter/test_kinds_of_gradients.py'.
 - P335. Found and mended 2026-12-26, by hand: a program's class built on
   'QDesignerIntegration' that wrote 'resourceFileWatcherBehaviour' and asked
   Qt's own in it called itself without end: the ritual was worked out and

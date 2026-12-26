@@ -183,3 +183,15 @@ class TestQRegularExpressionMatch(CharonTest):
             '(?<abcdefgh>[a-c]+)', QRegularExpression.PatternOption(0)))
     self.assertAnswer(made.capturedTexts(), QStringList(['abc', 'abc']))
     made = QRegularExpressionMatch(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QRegularExpressionMatch::swap(QRegularExpressionMatch &other)
+    one.swap(other)
+    self.assertAnswer(
+        one.regularExpression(),
+        QRegularExpression(
+            '(?<abcdefgh>[a-c]+)', QRegularExpression.PatternOption(0)))
+    self.assertAnswer(one.capturedTexts(), QStringList(['abc', 'abc']))
+    other.swap(one)

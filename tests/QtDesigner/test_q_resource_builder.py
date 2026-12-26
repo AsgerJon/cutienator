@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QStringList, QVariant
+from cutienator.QtCore import QDir, QStringList, QVariant
 from cutienator.QtDesigner import QResourceBuilder
 from cutienator.QtWidgets import QApplication
 
@@ -206,6 +206,14 @@ class TestQResourceBuilder(CharonTest):
     self.assertAnswer(one.toNativeValue(QVariant(5)), QVariant(5))
     self.assertAnswer(other.toNativeValue(QVariant('12')), QVariant('12'))
 
+  def test_save_resource(self) -> None:
+    """What 'saveResource' answers."""
+    one, other = self.one, self.other
+    #  DomProperty *QResourceBuilder::saveResource(const QDir
+    #      &workingDirectory, const QVariant &value) const
+    self.assertIsNone(one.saveResource(QDir('a/b'), QVariant(5)))
+    self.assertIsNone(other.saveResource(QDir('c'), QVariant('12')))
+
   def test_is_resource_type(self) -> None:
     """What 'isResourceType' answers."""
     one, other = self.one, self.other
@@ -223,3 +231,11 @@ class TestQResourceBuilder(CharonTest):
     #  QResourceBuilder::QResourceBuilder(const QResourceBuilder &other)
     made = QResourceBuilder(other)
     made = QResourceBuilder(one)
+
+class TestQResourceBuilderOfQt(TestQResourceBuilder):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

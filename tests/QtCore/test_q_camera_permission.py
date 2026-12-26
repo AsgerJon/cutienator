@@ -29,3 +29,10 @@ class TestQCameraPermission(CharonTest):
     #  QCameraPermission::QCameraPermission(const QCameraPermission &other)
     made = QCameraPermission(other)
     made = QCameraPermission(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCameraPermission::swap(QCameraPermission &other)
+    one.swap(other)
+    other.swap(one)

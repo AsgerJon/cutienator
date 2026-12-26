@@ -94,3 +94,10 @@ class TestQFontInfo(CharonTest):
     #  QFontInfo::QFontInfo(const QFontInfo &a0)
     made = QFontInfo(other)
     made = QFontInfo(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QFontInfo::swap(QFontInfo &other)
+    one.swap(other)
+    other.swap(one)

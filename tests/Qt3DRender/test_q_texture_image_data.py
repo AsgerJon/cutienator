@@ -11,6 +11,7 @@ from __future__ import annotations
 from cutienator.Qt3DRender import QTextureImageData
 from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication, QImage
+from cutienator.QtOpenGL import QOpenGLTexture
 
 from tests.charon_test import CharonTest
 
@@ -80,6 +81,37 @@ class TestQTextureImageData(CharonTest):
     #  int Qt3DRender::QTextureImageData::alignment() const
     self.assertAnswer(one.alignment(), 1)
     self.assertAnswer(other.alignment(), 1)
+
+  def test_target(self) -> None:
+    """What 'target' answers."""
+    one, other = self.one, self.other
+    #  QOpenGLTexture::Target Qt3DRender::QTextureImageData::target() const
+    self.assertAnswer(one.target(), QOpenGLTexture.Target.Target2D)
+    self.assertAnswer(other.target(), QOpenGLTexture.Target.Target2D)
+
+  def test_format(self) -> None:
+    """What 'format' answers."""
+    one, other = self.one, self.other
+    #  QOpenGLTexture::TextureFormat Qt3DRender::QTextureImageData::format()
+    #      const
+    self.assertAnswer(one.format(), QOpenGLTexture.TextureFormat.NoFormat)
+    self.assertAnswer(other.format(), QOpenGLTexture.TextureFormat.NoFormat)
+
+  def test_pixel_format(self) -> None:
+    """What 'pixelFormat' answers."""
+    one, other = self.one, self.other
+    #  QOpenGLTexture::PixelFormat
+    #      Qt3DRender::QTextureImageData::pixelFormat() const
+    self.assertAnswer(one.pixelFormat(), QOpenGLTexture.PixelFormat.RGBA)
+    self.assertAnswer(other.pixelFormat(), QOpenGLTexture.PixelFormat.RGBA)
+
+  def test_pixel_type(self) -> None:
+    """What 'pixelType' answers."""
+    one, other = self.one, self.other
+    #  QOpenGLTexture::PixelType Qt3DRender::QTextureImageData::pixelType()
+    #      const
+    self.assertAnswer(one.pixelType(), QOpenGLTexture.PixelType.UInt8)
+    self.assertAnswer(other.pixelType(), QOpenGLTexture.PixelType.UInt8)
 
   def test_data(self) -> None:
     """What 'data' answers."""
@@ -154,6 +186,40 @@ class TestQTextureImageData(CharonTest):
     self.assertAnswer(one.alignment(), 2)
     other.setAlignment(3)
     self.assertAnswer(other.alignment(), 3)
+
+  def test_set_target(self) -> None:
+    """What 'setTarget' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QTextureImageData::setTarget(QOpenGLTexture::Target
+    #      target)
+    one.setTarget(QOpenGLTexture.Target.Target1D)
+    other.setTarget(QOpenGLTexture.Target.TargetBuffer)
+
+  def test_set_format(self) -> None:
+    """What 'setFormat' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Qt3DRender::QTextureImageData::setFormat(QOpenGLTexture::TextureFo
+    #      rmat format)
+    one.setFormat(QOpenGLTexture.TextureFormat.R8_UNorm)
+    other.setFormat(QOpenGLTexture.TextureFormat.LuminanceAlphaFormat)
+
+  def test_set_pixel_format(self) -> None:
+    """What 'setPixelFormat' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QTextureImageData::setPixelFormat(QOpenGLTexture::Pix
+    #      elFormat pixelFormat)
+    one.setPixelFormat(QOpenGLTexture.PixelFormat.Red)
+    other.setPixelFormat(QOpenGLTexture.PixelFormat.LuminanceAlpha)
+
+  def test_set_pixel_type(self) -> None:
+    """What 'setPixelType' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Qt3DRender::QTextureImageData::setPixelType(QOpenGLTexture::PixelT
+    #      ype pixelType)
+    one.setPixelType(QOpenGLTexture.PixelType.Int8)
+    other.setPixelType(QOpenGLTexture.PixelType.Float32_D32_UInt32_S8_X24)
 
   def test_set_image(self) -> None:
     """What 'setImage' answers."""

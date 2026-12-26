@@ -35,3 +35,11 @@ class TestQAbstractExtensionManager(CharonTest):
     self.assertIsNone(one.extension(object, 'Hello World'))
     object2 = QObject()
     self.assertIsNone(other.extension(object2, 'abcdefgh'))
+
+class TestQAbstractExtensionManagerOfQt(TestQAbstractExtensionManager):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

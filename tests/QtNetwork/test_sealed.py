@@ -7,64 +7,20 @@ on the network to it.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
-import shutil
-import subprocess
-import time
-import unittest
-from typing import Any, Callable
+from cutienator.QtNetwork import QAbstractSocket, QNetworkProxy
+from cutienator.QtNetwork import QSslConfiguration, QSslError, QSslServer
+from cutienator.QtNetwork import QSslSocket
 
-from cutienator.QtCore import QCoreApplication, QEventLoop
-from cutienator.QtNetwork import QAbstractSocket, QHostAddress
-from cutienator.QtNetwork import QNetworkProxy, QSsl, QSslCertificate
-from cutienator.QtNetwork import QSslConfiguration, QSslError, QSslKey
-from cutienator.QtNetwork import QSslServer, QSslSocket
-
-from tests.in_folder import InFolder
-
-HERE = QHostAddress(QHostAddress.SpecialAddress.LocalHost)
-NAME = 'charon.test'
+from tests.sealed_test import HERE, NAME, SealedTest
 
 
-class TestSealed(InFolder):
+class TestSealed(SealedTest):
   """QSslServer and QSslSocket."""
 
-  @classmethod
-  def setUpClass(cls) -> None:
-    """Sockets need an application, and the certificate a program."""
-    super().setUpClass()
-    cls.app = QCoreApplication.instance() or QCoreApplication([])
-    if not QSslSocket.supportsSsl():
-      raise unittest.SkipTest('this machine has no library Qt seals with')
-    if shutil.which('openssl') is None:
-      raise unittest.SkipTest("the program 'openssl' is not there")
-
-  def until(self, isDone: Callable[[], Any]) -> None:
-    """Lets Qt work until something is so."""
-    end = time.monotonic() + 30
-    while not isDone():
-      self.assertLess(time.monotonic(), end, 'it took too long')
-      QCoreApplication.processEvents(
-          QEventLoop.ProcessEventsFlag.AllEvents, 10)
-
   def setUp(self) -> None:
-    """A certificate that signs itself, and a server that shows it."""
+    """A server that shows the certificate."""
     super().setUp()
-    made = subprocess.run(
-        ['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes',
-         '-keyout', 'key.pem', '-out', 'cert.pem', '-days', '2',
-         '-subj', '/CN=' + NAME, '-addext',
-         'subjectAltName=DNS:' + NAME], stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT)
-    if made.returncode:
-      self.skipTest(made.stdout.decode(errors='replace'))
-    self.certificate = QSslCertificate(self.read('cert.pem'))
-    self.assertFalse(self.certificate.isNull())
-    key = QSslKey(self.read('key.pem'), QSsl.KeyAlgorithm.Rsa)
-    self.assertFalse(key.isNull())
-    self.assertEqual(key.length(), 2048)
-    shown = QSslConfiguration.defaultConfiguration()
-    shown.setLocalCertificate(self.certificate)
-    shown.setPrivateKey(key)
+    shown = self.shown()
     self.server = QSslServer()
     self.server.setSslConfiguration(shown)
     self.assertEqual(

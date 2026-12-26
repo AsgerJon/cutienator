@@ -180,3 +180,12 @@ class TestQHstsPolicy(CharonTest):
     self.assertAnswer(made.expiry(), QDateTime())
     self.assertAnswer(made.includesSubDomains(), False)
     made = QHstsPolicy(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHstsPolicy::swap(QHstsPolicy &other)
+    one.swap(other)
+    self.assertAnswer(one.expiry(), QDateTime())
+    self.assertAnswer(one.includesSubDomains(), False)
+    other.swap(one)

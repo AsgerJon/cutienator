@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DAnimation import QAbstractClipBlendNode
 from cutienator.Qt3DAnimation import QAdditiveClipBlend
 from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
@@ -78,6 +79,34 @@ class TestQAdditiveClipBlend(CharonTest):
     other.setAdditiveFactor(0.25)
     self.assertAnswer(other.additiveFactor(), 0.25)
 
+  def test_set_base_clip(self) -> None:
+    """What 'setBaseClip' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAdditiveClipBlend::setBaseClip(Qt3DAnimation::QAb
+    #      stractClipBlendNode *baseClip)
+    baseClip = QAbstractClipBlendNode()
+    one.setBaseClip(baseClip)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    baseClip2 = QAbstractClipBlendNode()
+    other.setBaseClip(baseClip2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_set_additive_clip(self) -> None:
+    """What 'setAdditiveClip' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAdditiveClipBlend::setAdditiveClip(
+    #      Qt3DAnimation::QAbstractClipBlendNode *additiveClip)
+    additiveClip = QAbstractClipBlendNode()
+    one.setAdditiveClip(additiveClip)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    additiveClip2 = QAbstractClipBlendNode()
+    other.setAdditiveClip(additiveClip2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_made(self) -> None:
     """What a new QAdditiveClipBlend answers."""
     #  Qt3DAnimation::QAdditiveClipBlend::QAdditiveClipBlend(Qt3DCore::QNode
@@ -95,3 +124,25 @@ class TestQAdditiveClipBlend(CharonTest):
     #      additiveFactor)
     self.assertEmits(one.additiveFactorChanged, (1.5,), (1.5,))
     self.assertEmits(other.additiveFactorChanged, (0.25,), (0.25,))
+
+  def test_base_clip_changed(self) -> None:
+    """What 'baseClipChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAdditiveClipBlend::baseClipChanged(
+    #      Qt3DAnimation::QAbstractClipBlendNode *baseClip)
+    baseClip = QAbstractClipBlendNode()
+    self.assertEmits(one.baseClipChanged, (baseClip,), (baseClip,))
+    baseClip2 = QAbstractClipBlendNode()
+    self.assertEmits(other.baseClipChanged, (baseClip2,), (baseClip2,))
+
+  def test_additive_clip_changed(self) -> None:
+    """What 'additiveClipChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QAdditiveClipBlend::additiveClipChanged(
+    #      Qt3DAnimation::QAbstractClipBlendNode *additiveClip)
+    additiveClip = QAbstractClipBlendNode()
+    self.assertEmits(
+        one.additiveClipChanged, (additiveClip,), (additiveClip,))
+    additiveClip2 = QAbstractClipBlendNode()
+    self.assertEmits(
+        other.additiveClipChanged, (additiveClip2,), (additiveClip2,))

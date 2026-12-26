@@ -98,3 +98,11 @@ class TestQCanvasBoxGradient(CharonTest):
     made = QCanvasBoxGradient(other)
     self.assertAnswer(made.rect(), QRectF(0.0, 0.0, 100.0, 100.0))
     made = QCanvasBoxGradient(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasBoxGradient::swap(QCanvasBoxGradient &other)
+    one.swap(other)
+    self.assertAnswer(one.rect(), QRectF(0.0, 0.0, 100.0, 100.0))
+    other.swap(one)

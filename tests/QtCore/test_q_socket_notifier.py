@@ -96,3 +96,11 @@ class TestQSocketNotifier(CharonTest):
     self.assertAnswer(one.event(a0), False)
     a0 = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(a0), False)
+
+class TestQSocketNotifierOfQt(TestQSocketNotifier):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -39,3 +39,10 @@ class TestQProtobufRepeatedIterator(CharonTest):
     """What a new QProtobufRepeatedIterator answers."""
     #  QProtobufRepeatedIterator::QProtobufRepeatedIterator()
     made = QProtobufRepeatedIterator()
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QProtobufRepeatedIterator::swap(QProtobufRepeatedIterator &other)
+    one.swap(other)
+    other.swap(one)

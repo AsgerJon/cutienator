@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from cutienator.QtCore import QPointF, QRectF, QVariant, Qt
 from cutienator.QtGui import QPainter, QPainterPath, QPixmap, QPolygonF
-from cutienator.QtWidgets import QApplication, QGraphicsPolygonItem
-from cutienator.QtWidgets import QGraphicsRectItem, QStyleOptionGraphicsItem
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QApplication, QGraphicsItem
+from cutienator.QtWidgets import QGraphicsPolygonItem, QGraphicsRectItem
+from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -96,6 +96,22 @@ class TestQGraphicsPolygonItem(CharonTest):
     self.assertAnswer(one.type(), 5)
     self.assertAnswer(other.type(), 5)
 
+  def test_supports_extension(self) -> None:
+    """What 'supportsExtension' answers."""
+    one, other = self.one, self.other
+    #  bool QGraphicsPolygonItem::supportsExtension(Extension extension)
+    #      const
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+
   def test_extension(self) -> None:
     """What 'extension' answers."""
     one, other = self.one, self.other
@@ -157,6 +173,14 @@ class TestQGraphicsPolygonItem(CharonTest):
     self.assertAnswer(one.fillRule(), Qt.FillRule.WindingFill)
     other.setFillRule(Qt.FillRule.WindingFill)
     self.assertAnswer(other.fillRule(), Qt.FillRule.WindingFill)
+
+  def test_set_extension(self) -> None:
+    """What 'setExtension' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsPolygonItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    one.setExtension(QGraphicsItem.Extension.UserExtension, QVariant(5))
+    other.setExtension(QGraphicsItem.Extension.UserExtension, QVariant('12'))
 
   def test_made(self) -> None:
     """What a new QGraphicsPolygonItem answers."""
@@ -247,3 +271,11 @@ class TestQGraphicsPolygonItem(CharonTest):
     other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
     painter3 = QPainter(QPixmap(40, 30))
     one.paint(painter3, QStyleOptionGraphicsItem())
+
+class TestQGraphicsPolygonItemOfQt(TestQGraphicsPolygonItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

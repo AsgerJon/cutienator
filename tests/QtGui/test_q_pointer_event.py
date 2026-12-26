@@ -146,6 +146,10 @@ class TestQPointerEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QPointerEvent answers."""
+    one, other = self.one, self.other
+    #  QPointerEvent::QPointerEvent(const QPointerEvent &a0)
+    made = QPointerEvent(other)
+    made = QPointerEvent(one)
     #  QPointerEvent::QPointerEvent(Type type, const QPointingDevice *dev,
     #      Qt::KeyboardModifiers modifiers, const QList<QEventPoint> &points)
     dev3 = QPointingDevice()
@@ -306,3 +310,11 @@ class TestQPointerEvent(CharonTest):
                     QPointF(-0.75, 3.25)))),
         0)
     self.assertEqual(len(other.passiveGrabbers(QEventPoint())), 0)
+
+class TestQPointerEventOfQt(TestQPointerEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

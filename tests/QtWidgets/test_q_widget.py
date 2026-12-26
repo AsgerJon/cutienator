@@ -16,9 +16,10 @@ from cutienator.QtGui import QDragEnterEvent, QDragLeaveEvent, QDragMoveEvent
 from cutienator.QtGui import QDropEvent, QEnterEvent, QFocusEvent, QFont
 from cutienator.QtGui import QFontInfo, QFontMetrics, QHideEvent, QIcon
 from cutienator.QtGui import QInputMethodEvent, QKeyEvent, QKeySequence
-from cutienator.QtGui import QMouseEvent, QMoveEvent, QPaintEvent, QPainter
-from cutienator.QtGui import QPalette, QPicture, QPixmap, QRegion
-from cutienator.QtGui import QResizeEvent, QScreen, QShowEvent, QWheelEvent
+from cutienator.QtGui import QMouseEvent, QMoveEvent, QPaintDevice
+from cutienator.QtGui import QPaintEvent, QPainter, QPalette, QPicture
+from cutienator.QtGui import QPixmap, QRegion, QResizeEvent, QScreen
+from cutienator.QtGui import QShowEvent, QWheelEvent, QWindow
 from cutienator.QtWidgets import QApplication, QCommonStyle
 from cutienator.QtWidgets import QGraphicsBlurEffect, QHBoxLayout
 from cutienator.QtWidgets import QSizePolicy, QWidget
@@ -44,6 +45,33 @@ class TestQWidget(CharonTest):
     self.assertAnswer(QWidget.tr('abcdefgh', 'x=1; y=2', 3), 'abcdefgh')
     self.assertAnswer(QWidget.tr('Hello World'), 'Hello World')
     self.assertAnswer(QWidget.tr('Hello World', 'abcdefgh'), 'Hello World')
+
+  def test_create_window_container(self) -> None:
+    """What 'createWindowContainer' answers."""
+    #  QWidget *QWidget::createWindowContainer(QWindow *window, QWidget
+    #      *parent, Qt::WindowFlags flags)
+    window = QWindow()
+    parent = QWidget()
+    self.assertIs(
+        type(
+            QWidget.createWindowContainer(
+                window, parent, Qt.WindowFlags.Window)),
+        QWidget)
+    window2 = QWindow()
+    parent2 = QWidget()
+    self.assertIs(
+        type(
+            QWidget.createWindowContainer(
+                window2,
+                parent2,
+                Qt.WindowFlags.WindowFullscreenButtonHint)),
+        QWidget)
+    window3 = QWindow()
+    self.assertIs(type(QWidget.createWindowContainer(window3)), QWidget)
+    window4 = QWindow()
+    parent3 = QWidget()
+    self.assertIs(
+        type(QWidget.createWindowContainer(window4, parent3)), QWidget)
 
   def test_meta_object(self) -> None:
     """What 'metaObject' answers."""
@@ -366,6 +394,20 @@ class TestQWidget(CharonTest):
     self.assertIs(type(given), QPalette)
     given = other.palette()
     self.assertIs(type(given), QPalette)
+
+  def test_background_role(self) -> None:
+    """What 'backgroundRole' answers."""
+    one, other = self.one, self.other
+    #  QPalette::ColorRole QWidget::backgroundRole() const
+    self.assertAnswer(one.backgroundRole(), QPalette.ColorRole.Window)
+    self.assertAnswer(other.backgroundRole(), QPalette.ColorRole.Window)
+
+  def test_foreground_role(self) -> None:
+    """What 'foregroundRole' answers."""
+    one, other = self.one, self.other
+    #  QPalette::ColorRole QWidget::foregroundRole() const
+    self.assertAnswer(one.foregroundRole(), QPalette.ColorRole.WindowText)
+    self.assertAnswer(other.foregroundRole(), QPalette.ColorRole.WindowText)
 
   def test_font_metrics(self) -> None:
     """What 'fontMetrics' answers."""
@@ -889,6 +931,17 @@ class TestQWidget(CharonTest):
     self.assertIs(type(one.screen()), QScreen)
     self.assertIs(type(other.screen()), QScreen)
 
+  def test_metric(self) -> None:
+    """What 'metric' answers."""
+    one, other = self.one, self.other
+    #  int QWidget::metric(PaintDeviceMetric a0) const
+    self.assertAnswer(
+        one.metric(QPaintDevice.PaintDeviceMetric.PdmWidth), 640)
+    self.assertAnswer(
+        other.metric(
+            QPaintDevice.PaintDeviceMetric.PdmDevicePixelRatioF_EncodedB),
+        0)
+
   def test_redirected(self) -> None:
     """What 'redirected' answers."""
     one, other = self.one, self.other
@@ -1307,6 +1360,20 @@ class TestQWidget(CharonTest):
     one.setPalette(QPalette(QColor(12, 34, 56)))
     other.setPalette(QPalette(QColor(200, 100, 50)))
 
+  def test_set_background_role(self) -> None:
+    """What 'setBackgroundRole' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::setBackgroundRole(QPalette::ColorRole a0)
+    one.setBackgroundRole(QPalette.ColorRole.Button)
+    other.setBackgroundRole(QPalette.ColorRole.Accent)
+
+  def test_set_foreground_role(self) -> None:
+    """What 'setForegroundRole' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::setForegroundRole(QPalette::ColorRole a0)
+    one.setForegroundRole(QPalette.ColorRole.Button)
+    other.setForegroundRole(QPalette.ColorRole.Accent)
+
   def test_set_font(self) -> None:
     """What 'setFont' answers."""
     one, other = self.one, self.other
@@ -1315,6 +1382,13 @@ class TestQWidget(CharonTest):
     self.assertAnswer(one.font(), QFont('Hello World', 12, 400, False))
     other.setFont(QFont('abcdefgh', 9, 75))
     self.assertAnswer(other.font(), QFont('abcdefgh', 9, 75, False))
+
+  def test_set_cursor(self) -> None:
+    """What 'setCursor' answers."""
+    one, other = self.one, self.other
+    #  void QWidget::setCursor(const QCursor &a0)
+    one.setCursor(QCursor(Qt.CursorShape.CrossCursor))
+    other.setCursor(QCursor(Qt.CursorShape.WaitCursor))
 
   def test_set_mouse_tracking(self) -> None:
     """What 'setMouseTracking' answers."""
@@ -2005,6 +2079,9 @@ class TestQWidget(CharonTest):
     #  void QWidget::grabMouse()
     one.grabMouse()
     other.grabMouse()
+    #  void QWidget::grabMouse(const QCursor &a0)
+    one.grabMouse(QCursor(Qt.CursorShape.CrossCursor))
+    other.grabMouse(QCursor(Qt.CursorShape.WaitCursor))
 
   def test_release_mouse(self) -> None:
     """What 'releaseMouse' answers."""
@@ -2973,3 +3050,11 @@ class TestQWidget(CharonTest):
     #  bool QWidget::focusPreviousChild()
     self.assertAnswer(one.focusPreviousChild(), False)
     self.assertAnswer(other.focusPreviousChild(), False)
+
+class TestQWidgetOfQt(TestQWidget):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -57,8 +57,22 @@ class TestQInputMethodQueryEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QInputMethodQueryEvent answers."""
+    one, other = self.one, self.other
+    #  QInputMethodQueryEvent::QInputMethodQueryEvent(const
+    #      QInputMethodQueryEvent &a0)
+    made = QInputMethodQueryEvent(other)
+    self.assertAnswer(made.queries(), Qt.InputMethodQueries.ImQueryAll)
+    made = QInputMethodQueryEvent(one)
     #  QInputMethodQueryEvent::QInputMethodQueryEvent(Qt::InputMethodQueries
     #      queries)
     made = QInputMethodQueryEvent(Qt.InputMethodQueries.ImEnabled)
     made = QInputMethodQueryEvent(Qt.InputMethodQueries.ImQueryAll)
     self.assertAnswer(made.queries(), Qt.InputMethodQueries.ImQueryAll)
+
+class TestQInputMethodQueryEventOfQt(TestQInputMethodQueryEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

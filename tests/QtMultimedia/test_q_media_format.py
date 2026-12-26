@@ -197,6 +197,13 @@ class TestQMediaFormat(CharonTest):
     made = QMediaFormat(other)
     made = QMediaFormat(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QMediaFormat::swap(QMediaFormat &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_supported_file_formats(self) -> None:
     """What 'supportedFileFormats' answers."""
     one, other = self.one, self.other

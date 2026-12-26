@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtWaylandCompositor import QWaylandCompositor
 from cutienator.QtWaylandCompositor import QWaylandQtWindowManager
 
 from tests.charon_test import CharonTest
@@ -77,6 +78,12 @@ class TestQWaylandQtWindowManager(CharonTest):
     """What a new QWaylandQtWindowManager answers."""
     #  QWaylandQtWindowManager::QWaylandQtWindowManager()
     made = QWaylandQtWindowManager()
+    #  QWaylandQtWindowManager::QWaylandQtWindowManager(QWaylandCompositor
+    #      *compositor)
+    compositor3 = QWaylandCompositor()
+    made = QWaylandQtWindowManager(compositor3)
+    compositor4 = QWaylandCompositor()
+    made = QWaylandQtWindowManager(compositor4)
 
   def test_initialize(self) -> None:
     """What 'initialize' answers."""
@@ -91,3 +98,11 @@ class TestQWaylandQtWindowManager(CharonTest):
     #  void QWaylandQtWindowManager::showIsFullScreenChanged()
     self.assertEmits(one.showIsFullScreenChanged, (), ())
     self.assertEmits(other.showIsFullScreenChanged, (), ())
+
+class TestQWaylandQtWindowManagerOfQt(TestQWaylandQtWindowManager):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

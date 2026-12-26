@@ -265,6 +265,23 @@ class TestQCanSignalDescription(CharonTest):
     self.assertAnswer(
         other.multiplexState(), QtCanBus.MultiplexState.SwitchAndSignal)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug dbg, const QCanSignalDescription &sig)
+    self.assertAnswer(
+        self.debugged(one),
+        'QCanSignalDescription("", Source = Payload, Format = SignedInteger'
+        ', Endian = 0, StartBit = 0, BitLength = 0, Factor = nan, Offset = '
+        'nan, Scaling = nan, Minimum = nan, Maximum = nan, Multiplex State '
+        '= None) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QCanSignalDescription("", Source = Payload, Format = SignedInteger'
+        ', Endian = 0, StartBit = 0, BitLength = 0, Factor = nan, Offset = '
+        'nan, Scaling = nan, Minimum = nan, Maximum = nan, Multiplex State '
+        '= None) ')
+
   def test_made(self) -> None:
     """What a new QCanSignalDescription answers."""
     one, other = self.one, self.other
@@ -274,6 +291,13 @@ class TestQCanSignalDescription(CharonTest):
     #      QCanSignalDescription &other)
     made = QCanSignalDescription(other)
     made = QCanSignalDescription(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanSignalDescription::swap(QCanSignalDescription &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_clear_multiplex_signals(self) -> None:
     """What 'clearMultiplexSignals' answers."""

@@ -11,7 +11,8 @@ program pays for the classes it uses.
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  The Dom classes of 'ui4_p.h', and QResourceBuilder and QTextBuilder,
-#  written into it by hand on 2026-12-21, and kept by hand; see
+#  written into it by hand on 2026-12-21, and 'qt_extension' and 'Q_TYPEID',
+#  written into it by hand on 2026-12-26, and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -58,6 +59,8 @@ __all__ = (
     'QFormBuilder',
     'QResourceBuilder',
     'QTextBuilder',
+    'qt_extension',
+    'Q_TYPEID',
     'DomAction',
     'DomActionGroup',
     'DomActionRef',
@@ -180,6 +183,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_form_builder import QFormBuilder
   from ._q_resource_builder import QResourceBuilder
   from ._q_text_builder import QTextBuilder
+  from ._qt_extension import qt_extension
+  from ._q_typeid import Q_TYPEID
   from ._dom_action import DomAction
   from ._dom_action_group import DomActionGroup
   from ._dom_action_ref import DomActionRef
@@ -302,6 +307,8 @@ else:
       'QFormBuilder': '_q_form_builder',
       'QResourceBuilder': '_q_resource_builder',
       'QTextBuilder': '_q_text_builder',
+      'qt_extension': '_qt_extension',
+      'Q_TYPEID': '_q_typeid',
       'DomAction': '_dom_action',
       'DomActionGroup': '_dom_action_group',
       'DomActionRef': '_dom_action_ref',

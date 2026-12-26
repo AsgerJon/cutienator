@@ -8,6 +8,7 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.Qt3DAnimation import QAbstractClipBlendNode
 from cutienator.Qt3DAnimation import QBlendedClipAnimator
 from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
@@ -53,6 +54,20 @@ class TestQBlendedClipAnimator(CharonTest):
     self.assertIsNone(one.blendTree())
     self.assertIsNone(other.blendTree())
 
+  def test_set_blend_tree(self) -> None:
+    """What 'setBlendTree' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QBlendedClipAnimator::setBlendTree(
+    #      QAbstractClipBlendNode *blendTree)
+    blendTree = QAbstractClipBlendNode()
+    one.setBlendTree(blendTree)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    blendTree2 = QAbstractClipBlendNode()
+    other.setBlendTree(blendTree2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_made(self) -> None:
     """What a new QBlendedClipAnimator answers."""
     #  Qt3DAnimation::QBlendedClipAnimator::QBlendedClipAnimator(
@@ -62,3 +77,13 @@ class TestQBlendedClipAnimator(CharonTest):
     parent2 = QNode()
     made = QBlendedClipAnimator(parent2)
     made = QBlendedClipAnimator()
+
+  def test_blend_tree_changed(self) -> None:
+    """What 'blendTreeChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QBlendedClipAnimator::blendTreeChanged(
+    #      QAbstractClipBlendNode *blendTree)
+    blendTree = QAbstractClipBlendNode()
+    self.assertEmits(one.blendTreeChanged, (blendTree,), (blendTree,))
+    blendTree2 = QAbstractClipBlendNode()
+    self.assertEmits(other.blendTreeChanged, (blendTree2,), (blendTree2,))

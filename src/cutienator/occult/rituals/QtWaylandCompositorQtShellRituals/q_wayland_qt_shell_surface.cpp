@@ -1,6 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWaylandCompositorQtShell/qwaylandqtshell.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  here are lost, save what stands on the base class, by hand on 2026-12-26
+//  (the ledger's P339), and kept by hand; see bin/dev_tooling/by_hand.txt.
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 //  Qt's 'QtWaylandCompositorQtShell/QtWaylandCompositorQtShell', which no Qt installs: Qt builds QtWaylandCompositorQtShell as a QML
@@ -259,8 +260,8 @@ QT_END_NAMESPACE
 #include <QtCore/qpoint.h>
 #include <QtCore/qsize.h>
 #include <QtCore/qmargins.h>
+#include <QtCore/qmetaobject.h>
 #include <cstring>
-#include <QtCore/qmetatype.h>
 #include <QtQml/QQmlListProperty>
 #include <QtCore/QObject>
 
@@ -270,18 +271,91 @@ QT_END_NAMESPACE
 #if QT_CONFIG(wayland_compositor_quick)
 typedef void * (*CuteQWaylandQtShellSurfaceCall0)(const void *, QWaylandQuickShellSurfaceItem *, int *);
 #endif  // QT_CONFIG(wayland_compositor_quick)
+typedef int (*CuteQWaylandQtShellSurfaceCall1)(const void *, int *);
+typedef void * (*CuteQWaylandQtShellSurfaceCall2)(const void *, int *);
+#if !defined(QT_NO_QOBJECT)
+typedef bool (*CuteQWaylandQtShellSurfaceCall3)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef bool (*CuteQWaylandQtShellSurfaceCall4)(const void *, QObject *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWaylandQtShellSurfaceCall5)(const void *, QTimerEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWaylandQtShellSurfaceCall6)(const void *, QChildEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWaylandQtShellSurfaceCall7)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWaylandQtShellSurfaceCall8)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWaylandQtShellSurfaceCall9)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQWaylandQtShellSurface : public QWaylandQtShellSurface {
 public:
   using QWaylandQtShellSurface::QWaylandQtShellSurface;
-  void *taken[1] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(wayland_compositor_quick)
-    if (!std::strcmp(key, "_ZN22QWaylandQtShellSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem")) {
+    if (!std::strcmp(key, "_ZN20QWaylandShellSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem")) {
       taken[0] = call;
       return true;
     }
 #endif  // QT_CONFIG(wayland_compositor_quick)
+    if (!std::strcmp(key, "_ZNK20QWaylandShellSurface10windowTypeEv")) {
+      taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK27QWaylandCompositorExtension18extensionInterfaceEv")) {
+      taken[2] = call;
+      return true;
+    }
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+      taken[4] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+      taken[5] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+      taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[9] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
@@ -299,6 +373,168 @@ public:
     return QWaylandQtShellSurface::createIntegration(item);
   }
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+  //  Qt::WindowType QWaylandShellSurface::windowType() const
+  Qt::WindowType windowType() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQWaylandQtShellSurfaceCall1 cuteCall = reinterpret_cast<CuteQWaylandQtShellSurfaceCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::WindowType>(cuteGiven);
+    }
+    return QWaylandShellSurface::windowType();
+  }
+
+  //  const struct wl_interface
+  //      *QWaylandCompositorExtension::extensionInterface() const
+  const struct wl_interface *extensionInterface() const override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQWaylandQtShellSurfaceCall2 cuteCall = reinterpret_cast<CuteQWaylandQtShellSurfaceCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const struct wl_interface *>(cuteGiven);
+    }
+    return QWaylandQtShellSurface::extensionInterface();
+  }
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QWaylandCompositorExtension::event(QEvent *event)
+  bool event(QEvent *event) override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQWaylandQtShellSurfaceCall3 cuteCall = reinterpret_cast<CuteQWaylandQtShellSurfaceCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWaylandCompositorExtension::event(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  bool QObject::eventFilter(QObject *watched, QEvent *event)
+  bool eventFilter(QObject *watched, QEvent *event) override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQWaylandQtShellSurfaceCall4 cuteCall = reinterpret_cast<CuteQWaylandQtShellSurfaceCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QObject::eventFilter(watched, event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::timerEvent(QTimerEvent *event)
+  void timerEvent(QTimerEvent *event) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQWaylandQtShellSurfaceCall5 cuteCall = reinterpret_cast<CuteQWaylandQtShellSurfaceCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObject::timerEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::childEvent(QChildEvent *event)
+  void childEvent(QChildEvent *event) override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQWaylandQtShellSurfaceCall6 cuteCall = reinterpret_cast<CuteQWaylandQtShellSurfaceCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObject::childEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::customEvent(QEvent *event)
+  void customEvent(QEvent *event) override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQWaylandQtShellSurfaceCall7 cuteCall = reinterpret_cast<CuteQWaylandQtShellSurfaceCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObject::customEvent(event);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::connectNotify(const QMetaMethod &signal)
+  void connectNotify(const QMetaMethod &signal) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQWaylandQtShellSurfaceCall8 cuteCall = reinterpret_cast<CuteQWaylandQtShellSurfaceCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObject::connectNotify(signal);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+  //  void QObject::disconnectNotify(const QMetaMethod &signal)
+  void disconnectNotify(const QMetaMethod &signal) override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQWaylandQtShellSurfaceCall9 cuteCall = reinterpret_cast<CuteQWaylandQtShellSurfaceCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObject::disconnectNotify(signal);
+  }
+#endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta, with the function
+  //  running its methods (cuteMetaInvoke of cute_slot_object). Qt
+  //  asks 'metaObject()' for the list, as of every class moc
+  //  wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+  int (*cuteMetaInvoke)(QObject *, const QMetaObject *, int,
+                        void **) = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QWaylandQtShellSurface::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII) and its function, and hands that function each
+  //  call of a method of the list by its number, with the list
+  //  the method is in and its place there; every other call goes
+  //  to Qt. The lists of the classes of Python a class is built
+  //  on come before its own, as moc chains them. A list Python
+  //  made has no 'static_metacall', where every one moc wrote has
+  //  one: so no 'staticMetaObject' is named, which Qt does not
+  //  offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      cuteMetaInvoke = reinterpret_cast<int (*)(
+          QObject *, const QMetaObject *, int, void **)>(
+          cuteArguments[1]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta && cuteMetaInvoke) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall)
+        return cuteMetaInvoke(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+    }
+    return QWaylandQtShellSurface::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QWaylandQtShellSurface::metaObject() const
@@ -737,6 +973,13 @@ void ritual_ZN22QWaylandQtShellSurface19capabilitiesChangedEv(
   self->capabilitiesChanged();
 }
 
+//  void QWaylandQtShellSurface::initialize()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QWaylandQtShellSurface10initializeEv(
+    QWaylandQtShellSurface *self) {
+  static_cast<QWaylandCompositorExtension *>(self)->initialize();
+}
+
 //  a Python function taken by a CuteQWaylandQtShellSurface, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -747,14 +990,8 @@ bool ritual_take_QWaylandQtShellSurface(
   return static_cast<CuteQWaylandQtShellSurface *>(self)->take(key, call);
 }
 
-//  the QMetaType of QWaylandQtShellSurface, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QWaylandQtShellSurface() {
-  return new QMetaType(QMetaType::fromType<QWaylandQtShellSurface>());
-}
-
-//  the meta-object moc wrote for QWaylandQtShellSurface, which Qt marks
-//      Q_GADGET
+//  the method list moc wrote for QWaylandQtShellSurface, for the extra
+//      method lists of the classes of Python built on it
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QWaylandQtShellSurface() {
   return &QWaylandQtShellSurface::staticMetaObject;

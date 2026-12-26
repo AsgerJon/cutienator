@@ -45,9 +45,22 @@ class TestQPlatformSurfaceEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QPlatformSurfaceEvent answers."""
+    one, other = self.one, self.other
+    #  QPlatformSurfaceEvent::QPlatformSurfaceEvent(const
+    #      QPlatformSurfaceEvent &a0)
+    made = QPlatformSurfaceEvent(other)
+    made = QPlatformSurfaceEvent(one)
     #  QPlatformSurfaceEvent::QPlatformSurfaceEvent(SurfaceEventType
     #      surfaceEventType)
     made = QPlatformSurfaceEvent(
         QPlatformSurfaceEvent.SurfaceEventType.SurfaceAboutToBeDestroyed)
     made = QPlatformSurfaceEvent(
         QPlatformSurfaceEvent.SurfaceEventType.SurfaceAboutToBeDestroyed)
+
+class TestQPlatformSurfaceEventOfQt(TestQPlatformSurfaceEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

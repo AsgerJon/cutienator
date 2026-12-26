@@ -39,7 +39,21 @@ class TestQWhatsThisClickedEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QWhatsThisClickedEvent answers."""
+    one, other = self.one, self.other
+    #  QWhatsThisClickedEvent::QWhatsThisClickedEvent(const
+    #      QWhatsThisClickedEvent &a0)
+    made = QWhatsThisClickedEvent(other)
+    self.assertAnswer(made.href(), 'abcdefgh')
+    made = QWhatsThisClickedEvent(one)
     #  QWhatsThisClickedEvent::QWhatsThisClickedEvent(const QString &href)
     made = QWhatsThisClickedEvent('Hello World')
     made = QWhatsThisClickedEvent('abcdefgh')
     self.assertAnswer(made.href(), 'abcdefgh')
+
+class TestQWhatsThisClickedEventOfQt(TestQWhatsThisClickedEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

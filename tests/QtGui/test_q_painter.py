@@ -1169,6 +1169,19 @@ class TestQPainter(CharonTest):
                     b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 10'
                     b'0 50 9 8 7 '))))
 
+  def test_draw_picture(self) -> None:
+    """What 'drawPicture' answers."""
+    one, other = self.one, self.other
+    #  void QPainter::drawPicture(const QPointF &p, const QPicture &picture)
+    one.drawPicture(QPointF(1.5, -2.0), QPicture())
+    other.drawPicture(QPointF(-0.75, 3.25), QPicture())
+    #  void QPainter::drawPicture(int x, int y, const QPicture &picture)
+    one.drawPicture(2, 3, QPicture())
+    other.drawPicture(3, 5, QPicture())
+    #  void QPainter::drawPicture(const QPoint &p, const QPicture &picture)
+    one.drawPicture(QPoint(3, -4), QPicture())
+    other.drawPicture(QPoint(-7, 5), QPicture())
+
   def test_draw_pixmap(self) -> None:
     """What 'drawPixmap' answers."""
     one, other = self.one, self.other

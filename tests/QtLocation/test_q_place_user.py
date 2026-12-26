@@ -81,3 +81,10 @@ class TestQPlaceUser(CharonTest):
     #  QPlaceUser::QPlaceUser(const QPlaceUser &other)
     made = QPlaceUser(other)
     made = QPlaceUser(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceUser::swap(QPlaceUser &other)
+    one.swap(other)
+    other.swap(one)

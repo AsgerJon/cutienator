@@ -134,6 +134,16 @@ class TestQCanMessageDescription(CharonTest):
                 QCanSignalDescription()]))
     self.assertEqual(len(other.signalDescriptions()), 1)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug dbg, const QCanMessageDescription &msg)
+    self.assertAnswer(
+        self.debugged(one), 'QCanMessageDescription("", ID = 0, Size = 0) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QCanMessageDescription("", ID = 0, Size = 0) ')
+
   def test_made(self) -> None:
     """What a new QCanMessageDescription answers."""
     one, other = self.one, self.other
@@ -143,6 +153,13 @@ class TestQCanMessageDescription(CharonTest):
     #      QCanMessageDescription &other)
     made = QCanMessageDescription(other)
     made = QCanMessageDescription(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanMessageDescription::swap(QCanMessageDescription &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_clear_signal_descriptions(self) -> None:
     """What 'clearSignalDescriptions' answers."""

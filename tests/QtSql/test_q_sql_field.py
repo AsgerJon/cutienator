@@ -336,6 +336,19 @@ class TestQSqlField(CharonTest):
     self.assertAnswer(made.metaType(), QMetaType.fromName(b'bool'))
     self.assertAnswer(made.type(), QVariant.Type.Bool)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSqlField::swap(QSqlField &other)
+    one.swap(other)
+    self.assertAnswer(one.value(), QVariant())
+    self.assertAnswer(one.name(), '')
+    self.assertAnswer(one.tableName(), '')
+    self.assertAnswer(one.metaType(), QMetaType())
+    self.assertAnswer(one.type(), QVariant.Type.Invalid)
+    self.assertAnswer(one.isValid(), False)
+    other.swap(one)
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other

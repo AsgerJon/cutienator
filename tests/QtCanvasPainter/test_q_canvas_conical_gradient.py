@@ -88,3 +88,12 @@ class TestQCanvasConicalGradient(CharonTest):
     self.assertAnswer(made.centerPosition(), QPointF(0.0, 0.0))
     self.assertAnswer(made.startAngle(), 0.0)
     made = QCanvasConicalGradient(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasConicalGradient::swap(QCanvasConicalGradient &other)
+    one.swap(other)
+    self.assertAnswer(one.centerPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.startAngle(), 0.0)
+    other.swap(one)

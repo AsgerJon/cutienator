@@ -140,49 +140,63 @@ class TestQCandlestickModelMapper(CharonTest):
     one, other = self.one, self.other
     #  void QCandlestickModelMapper::setTimestamp(int timestamp)
     one.setTimestamp(2)
+    self.assertAnswer(one.timestamp(), 2)
     other.setTimestamp(3)
+    self.assertAnswer(other.timestamp(), 3)
 
   def test_set_open(self) -> None:
     """What 'setOpen' answers."""
     one, other = self.one, self.other
     #  void QCandlestickModelMapper::setOpen(int open)
     one.setOpen(2)
+    self.assertAnswer(one.open(), 2)
     other.setOpen(3)
+    self.assertAnswer(other.open(), 3)
 
   def test_set_high(self) -> None:
     """What 'setHigh' answers."""
     one, other = self.one, self.other
     #  void QCandlestickModelMapper::setHigh(int high)
     one.setHigh(2)
+    self.assertAnswer(one.high(), 2)
     other.setHigh(3)
+    self.assertAnswer(other.high(), 3)
 
   def test_set_low(self) -> None:
     """What 'setLow' answers."""
     one, other = self.one, self.other
     #  void QCandlestickModelMapper::setLow(int low)
     one.setLow(2)
+    self.assertAnswer(one.low(), 2)
     other.setLow(3)
+    self.assertAnswer(other.low(), 3)
 
   def test_set_close(self) -> None:
     """What 'setClose' answers."""
     one, other = self.one, self.other
     #  void QCandlestickModelMapper::setClose(int close)
     one.setClose(2)
+    self.assertAnswer(one.close(), 2)
     other.setClose(3)
+    self.assertAnswer(other.close(), 3)
 
   def test_set_first_set_section(self) -> None:
     """What 'setFirstSetSection' answers."""
     one, other = self.one, self.other
     #  void QCandlestickModelMapper::setFirstSetSection(int firstSetSection)
     one.setFirstSetSection(2)
+    self.assertAnswer(one.firstSetSection(), 2)
     other.setFirstSetSection(3)
+    self.assertAnswer(other.firstSetSection(), 3)
 
   def test_set_last_set_section(self) -> None:
     """What 'setLastSetSection' answers."""
     one, other = self.one, self.other
     #  void QCandlestickModelMapper::setLastSetSection(int lastSetSection)
     one.setLastSetSection(2)
+    self.assertAnswer(one.lastSetSection(), 2)
     other.setLastSetSection(3)
+    self.assertAnswer(other.lastSetSection(), 3)
 
   def test_model_replaced(self) -> None:
     """What 'modelReplaced' answers."""
@@ -197,3 +211,11 @@ class TestQCandlestickModelMapper(CharonTest):
     #  void QCandlestickModelMapper::seriesReplaced()
     self.assertEmits(one.seriesReplaced, (), ())
     self.assertEmits(other.seriesReplaced, (), ())
+
+class TestQCandlestickModelMapperOfQt(TestQCandlestickModelMapper):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

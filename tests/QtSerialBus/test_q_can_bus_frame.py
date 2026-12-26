@@ -176,6 +176,23 @@ class TestQCanBusFrame(CharonTest):
     self.assertAnswer(one.hasLocalEcho(), True)
     other.setLocalEcho(False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QCanBusFrame &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x00\x01\x02\x00\x00\xff\xff\xff\xff\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x00\x01\x02\x00\x00\xff\xff\xff\xff\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00'))
+
   def test_made(self) -> None:
     """What a new QCanBusFrame answers."""
     one, other = self.one, self.other

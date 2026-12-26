@@ -102,6 +102,14 @@ class TestQDBusServiceWatcher(CharonTest):
         one.watchMode(), QDBusServiceWatcher.WatchMode.WatchForRegistration)
     other.setWatchMode(QDBusServiceWatcher.WatchMode.WatchForOwnerChange)
 
+  def test_set_connection(self) -> None:
+    """What 'setConnection' answers."""
+    one, other = self.one, self.other
+    #  void QDBusServiceWatcher::setConnection(const QDBusConnection
+    #      &connection)
+    one.setConnection(QDBusConnection('Hello World'))
+    other.setConnection(QDBusConnection('abcdefgh'))
+
   def test_made(self) -> None:
     """What a new QDBusServiceWatcher answers."""
     #  QDBusServiceWatcher::QDBusServiceWatcher(QObject *parent)
@@ -110,6 +118,33 @@ class TestQDBusServiceWatcher(CharonTest):
     parent2 = QObject()
     made = QDBusServiceWatcher(parent2)
     made = QDBusServiceWatcher()
+    #  QDBusServiceWatcher::QDBusServiceWatcher(const QString &service, const
+    #      QDBusConnection &connection, WatchMode watchMode, QObject *parent)
+    parent3 = QObject()
+    made = QDBusServiceWatcher(
+        'Hello World',
+        QDBusConnection('Hello World'),
+        QDBusServiceWatcher.WatchMode.WatchForRegistration,
+        parent3)
+    self.assertAnswer(made.watchedServices(), QStringList(['Hello World']))
+    self.assertAnswer(
+        made.watchMode(), QDBusServiceWatcher.WatchMode.WatchForRegistration)
+    parent4 = QObject()
+    made = QDBusServiceWatcher(
+        'abcdefgh',
+        QDBusConnection('abcdefgh'),
+        QDBusServiceWatcher.WatchMode.WatchForOwnerChange,
+        parent4)
+    self.assertAnswer(made.watchedServices(), QStringList(['abcdefgh']))
+    made = QDBusServiceWatcher('Hello World', QDBusConnection('Hello World'))
+    self.assertAnswer(made.watchedServices(), QStringList(['Hello World']))
+    made = QDBusServiceWatcher(
+        'Hello World',
+        QDBusConnection('Hello World'),
+        QDBusServiceWatcher.WatchMode.WatchForRegistration)
+    self.assertAnswer(made.watchedServices(), QStringList(['Hello World']))
+    self.assertAnswer(
+        made.watchMode(), QDBusServiceWatcher.WatchMode.WatchForRegistration)
 
   def test_add_watched_service(self) -> None:
     """What 'addWatchedService' answers."""

@@ -32,3 +32,6 @@ class TestQStyleOptionGroupBox(CharonTest):
     #      &other)
     made = QStyleOptionGroupBox(other)
     made = QStyleOptionGroupBox(one)
+    #  QStyleOptionGroupBox::QStyleOptionGroupBox(int version)
+    made = QStyleOptionGroupBox(2)
+    made = QStyleOptionGroupBox(3)

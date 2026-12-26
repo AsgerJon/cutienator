@@ -440,3 +440,11 @@ class TestQAbstractAxis(CharonTest):
     #  void QAbstractAxis::rangeChanged(qreal min, qreal max)
     self.assertEmits(one.rangeChanged, (1.5, 0.25), (1.5, 0.25))
     self.assertEmits(other.rangeChanged, (0.25, 3.0), (0.25, 3.0))
+
+class TestQAbstractAxisOfQt(TestQAbstractAxis):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -265,3 +265,11 @@ class TestQGraphicsItemAnimation(CharonTest):
     #      QGraphicsItemAnimation::translationList() const
     self.assertAnswer(one.translationList(), [])
     self.assertAnswer(other.translationList(), [])
+
+class TestQGraphicsItemAnimationOfQt(TestQGraphicsItemAnimation):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

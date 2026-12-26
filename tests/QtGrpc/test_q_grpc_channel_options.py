@@ -159,6 +159,25 @@ class TestQGrpcChannelOptions(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QGrpcChannelOptions(), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QGrpcChannelOptions &chOpts)
+    self.assertAnswer(
+        self.debugged(one),
+        'QGrpcChannelOptions(acceptedCompressionAlgorithms: QFlags<QtGrpc::'
+        'CompressionAlgorithm>(Identity|Deflate|Gzip), deadline: nullopt, m'
+        'etadata: QMultiHash(), filterServerMetadata: nullopt, maximumRecei'
+        'veMessageSize: nullopt, requestCompression: nullopt, serialization'
+        'Format: , sslConfiguration: nullopt) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QGrpcChannelOptions(acceptedCompressionAlgorithms: QFlags<QtGrpc::'
+        'CompressionAlgorithm>(Identity|Deflate|Gzip), deadline: nullopt, m'
+        'etadata: QMultiHash(), filterServerMetadata: nullopt, maximumRecei'
+        'veMessageSize: nullopt, requestCompression: nullopt, serialization'
+        'Format: , sslConfiguration: nullopt) ')
+
   def test_made(self) -> None:
     """What a new QGrpcChannelOptions answers."""
     one, other = self.one, self.other
@@ -168,6 +187,13 @@ class TestQGrpcChannelOptions(CharonTest):
     #      &other)
     made = QGrpcChannelOptions(other)
     made = QGrpcChannelOptions(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGrpcChannelOptions::swap(QGrpcChannelOptions &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_add_metadata(self) -> None:
     """What 'addMetadata' answers."""

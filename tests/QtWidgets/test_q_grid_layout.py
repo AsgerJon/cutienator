@@ -492,3 +492,11 @@ class TestQGridLayout(CharonTest):
     #      *rowSpan, int *columnSpan) const
     self.assertAnswer(one.getItemPosition(2), (0, 0, 0, 0))
     self.assertAnswer(other.getItemPosition(3), (0, 0, 0, 0))
+
+class TestQGridLayoutOfQt(TestQGridLayout):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

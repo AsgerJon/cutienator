@@ -139,6 +139,15 @@ class TestQCanvasPath(CharonTest):
     self.assertAnswer(made.commandsDataCapacity(), 0)
     made = QCanvasPath(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasPath::swap(QCanvasPath &other)
+    one.swap(other)
+    self.assertAnswer(one.commandsCapacity(), 0)
+    self.assertAnswer(one.commandsDataCapacity(), 0)
+    other.swap(one)
+
   def test_close_path(self) -> None:
     """What 'closePath' answers."""
     one, other = self.one, self.other

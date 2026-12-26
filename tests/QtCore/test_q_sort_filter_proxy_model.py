@@ -823,3 +823,11 @@ class TestQSortFilterProxyModel(CharonTest):
     #      autoAcceptChildRows)
     self.assertEmits(one.autoAcceptChildRowsChanged, (True,), (True,))
     self.assertEmits(other.autoAcceptChildRowsChanged, (False,), (False,))
+
+class TestQSortFilterProxyModelOfQt(TestQSortFilterProxyModel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

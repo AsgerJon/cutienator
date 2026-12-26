@@ -285,3 +285,11 @@ class TestQGraphicsLinearLayout(CharonTest):
     one.dump(2)
     other.dump(3)
     one.dump()
+
+class TestQGraphicsLinearLayoutOfQt(TestQGraphicsLinearLayout):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

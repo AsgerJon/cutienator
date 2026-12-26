@@ -8,7 +8,7 @@ TestQFontComboBox asks each function of QFontComboBox what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QRect, Qt
-from cutienator.QtGui import QFont
+from cutienator.QtGui import QFont, QFontDatabase
 from cutienator.QtWidgets import QApplication, QFontComboBox, QWidget
 
 from tests.charon_test import CharonTest
@@ -42,6 +42,13 @@ class TestQFontComboBox(CharonTest):
     self.assertIsNotNone(one.metaObject())
     self.assertIsNotNone(other.metaObject())
 
+  def test_writing_system(self) -> None:
+    """What 'writingSystem' answers."""
+    one, other = self.one, self.other
+    #  QFontDatabase::WritingSystem QFontComboBox::writingSystem() const
+    self.assertAnswer(one.writingSystem(), QFontDatabase.WritingSystem.Any)
+    self.assertAnswer(other.writingSystem(), QFontDatabase.WritingSystem.Any)
+
   def test_font_filters(self) -> None:
     """What 'fontFilters' answers."""
     one, other = self.one, self.other
@@ -50,6 +57,17 @@ class TestQFontComboBox(CharonTest):
     self.assertAnswer(
         other.fontFilters(), QFontComboBox.FontFilters.AllFonts)
 
+  def test_sample_text_for_system(self) -> None:
+    """What 'sampleTextForSystem' answers."""
+    one, other = self.one, self.other
+    #  QString
+    #      QFontComboBox::sampleTextForSystem(QFontDatabase::WritingSystem
+    #      writingSystem) const
+    self.assertAnswer(
+        one.sampleTextForSystem(QFontDatabase.WritingSystem.Latin), '')
+    self.assertAnswer(
+        other.sampleTextForSystem(QFontDatabase.WritingSystem.Nko), '')
+
   def test_sample_text_for_font(self) -> None:
     """What 'sampleTextForFont' answers."""
     one, other = self.one, self.other
@@ -57,6 +75,15 @@ class TestQFontComboBox(CharonTest):
     #      const
     self.assertAnswer(one.sampleTextForFont('Hello World'), '')
     self.assertAnswer(other.sampleTextForFont('abcdefgh'), '')
+
+  def test_set_writing_system(self) -> None:
+    """What 'setWritingSystem' answers."""
+    one, other = self.one, self.other
+    #  void QFontComboBox::setWritingSystem(QFontDatabase::WritingSystem a0)
+    one.setWritingSystem(QFontDatabase.WritingSystem.Latin)
+    other.setWritingSystem(QFontDatabase.WritingSystem.Nko)
+    self.assertAnswer(other.count(), 0)
+    self.assertAnswer(other.currentIndex(), -1)
 
   def test_set_font_filters(self) -> None:
     """What 'setFontFilters' answers."""
@@ -68,6 +95,16 @@ class TestQFontComboBox(CharonTest):
     other.setFontFilters(QFontComboBox.FontFilters.ProportionalFonts)
     self.assertAnswer(
         other.fontFilters(), QFontComboBox.FontFilters.ProportionalFonts)
+
+  def test_set_sample_text_for_system(self) -> None:
+    """What 'setSampleTextForSystem' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      QFontComboBox::setSampleTextForSystem(QFontDatabase::WritingSystem
+    #      writingSystem, const QString &sampleText)
+    one.setSampleTextForSystem(
+        QFontDatabase.WritingSystem.Latin, 'Hello World')
+    other.setSampleTextForSystem(QFontDatabase.WritingSystem.Nko, 'abcdefgh')
 
   def test_set_sample_text_for_font(self) -> None:
     """What 'setSampleTextForFont' answers."""
@@ -141,3 +178,11 @@ class TestQFontComboBox(CharonTest):
     self.assertAnswer(one.event(e), True)
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), True)
+
+class TestQFontComboBoxOfQt(TestQFontComboBox):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

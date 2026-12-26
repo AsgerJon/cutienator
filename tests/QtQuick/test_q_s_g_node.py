@@ -20,7 +20,7 @@ class TestQSGNode(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QSGNode()
+    self.one = QSGNode(QSGNode.NodeType.GeometryNodeType)
     self.other = QSGNode()
 
   def test_parent(self) -> None:
@@ -76,7 +76,7 @@ class TestQSGNode(CharonTest):
     """What 'type' answers."""
     one, other = self.one, self.other
     #  NodeType QSGNode::type() const
-    self.assertAnswer(one.type(), QSGNode.NodeType.BasicNodeType)
+    self.assertAnswer(one.type(), QSGNode.NodeType.GeometryNodeType)
     self.assertAnswer(other.type(), QSGNode.NodeType.BasicNodeType)
 
   def test_dirty_state(self) -> None:
@@ -120,6 +120,11 @@ class TestQSGNode(CharonTest):
     """What a new QSGNode answers."""
     #  QSGNode::QSGNode()
     made = QSGNode()
+    self.assertAnswer(made.type(), QSGNode.NodeType.BasicNodeType)
+    #  QSGNode::QSGNode(NodeType type)
+    made = QSGNode(QSGNode.NodeType.GeometryNodeType)
+    made = QSGNode(QSGNode.NodeType.RenderNodeType)
+    self.assertAnswer(made.type(), QSGNode.NodeType.RenderNodeType)
 
   def test_remove_all_child_nodes(self) -> None:
     """What 'removeAllChildNodes' answers."""
@@ -148,3 +153,11 @@ class TestQSGNode(CharonTest):
     #  void QSGNode::preprocess()
     one.preprocess()
     other.preprocess()
+
+class TestQSGNodeOfQt(TestQSGNode):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

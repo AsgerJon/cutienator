@@ -137,3 +137,11 @@ class TestQWidgetAction(CharonTest):
     one.deleteWidget(widget)
     widget2 = QWidget()
     other.deleteWidget(widget2)
+
+class TestQWidgetActionOfQt(TestQWidgetAction):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

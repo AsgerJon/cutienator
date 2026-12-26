@@ -123,6 +123,25 @@ class TestQCryptographicHash(CharonTest):
             b'i!z0y\x90\x80\x94\xe1\x11!\xd0B5J|\x1fU\xb6H,\xa1\xa5\x1e'
             b'\x1b%\r\xfd\x1e\xd0\xee\xf9'))
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCryptographicHash::swap(QCryptographicHash &other)
+    one.swap(other)
+    self.assertAnswer(
+        one.algorithm(), QCryptographicHash.Algorithm.Blake2s_256)
+    self.assertAnswer(
+        one.result(),
+        QByteArray(
+            b'i!z0y\x90\x80\x94\xe1\x11!\xd0B5J|\x1fU\xb6H,\xa1\xa5\x1e'
+            b'\x1b%\r\xfd\x1e\xd0\xee\xf9'))
+    self.assertAnswer(
+        one.resultView(),
+        QByteArrayView(
+            b'i!z0y\x90\x80\x94\xe1\x11!\xd0B5J|\x1fU\xb6H,\xa1\xa5\x1e'
+            b'\x1b%\r\xfd\x1e\xd0\xee\xf9'))
+    other.swap(one)
+
   def test_reset(self) -> None:
     """What 'reset' answers."""
     one, other = self.one, self.other

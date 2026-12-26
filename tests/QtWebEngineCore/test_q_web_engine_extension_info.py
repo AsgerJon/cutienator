@@ -97,3 +97,10 @@ class TestQWebEngineExtensionInfo(CharonTest):
     #      QWebEngineExtensionInfo &other)
     made = QWebEngineExtensionInfo(other)
     made = QWebEngineExtensionInfo(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebEngineExtensionInfo::swap(QWebEngineExtensionInfo &other)
+    one.swap(other)
+    other.swap(one)

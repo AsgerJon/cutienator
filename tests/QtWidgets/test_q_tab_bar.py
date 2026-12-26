@@ -769,3 +769,11 @@ class TestQTabBar(CharonTest):
     one.initStyleOption(option, 2)
     option = QStyleOptionTab()
     other.initStyleOption(option, 3)
+
+class TestQTabBarOfQt(TestQTabBar):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -220,10 +220,14 @@ class TestQAbstractScrollArea(CharonTest):
     #  void QAbstractScrollArea::setViewportMargins(int left, int top, int
     #      right, int bottom)
     one.setViewportMargins(2, 3, 5, 7)
+    self.assertAnswer(one.viewportMargins(), QMargins(2, 3, 5, 7))
     other.setViewportMargins(3, 5, 7, 2)
+    self.assertAnswer(other.viewportMargins(), QMargins(3, 5, 7, 2))
     #  void QAbstractScrollArea::setViewportMargins(const QMargins &margins)
     one.setViewportMargins(QMargins(1, 2, 3, 4))
+    self.assertAnswer(one.viewportMargins(), QMargins(1, 2, 3, 4))
     other.setViewportMargins(QMargins(9, 7, 5, 6))
+    self.assertAnswer(other.viewportMargins(), QMargins(9, 7, 5, 6))
 
   def test_made(self) -> None:
     """What a new QAbstractScrollArea answers."""
@@ -554,3 +558,11 @@ class TestQAbstractScrollArea(CharonTest):
     #  void QAbstractScrollArea::scrollContentsBy(int dx, int dy)
     one.scrollContentsBy(2, 3)
     other.scrollContentsBy(3, 5)
+
+class TestQAbstractScrollAreaOfQt(TestQAbstractScrollArea):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

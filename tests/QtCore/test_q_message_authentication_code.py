@@ -87,6 +87,14 @@ class TestQMessageAuthenticationCode(CharonTest):
         QByteArrayView(b'abcdefgh'))
     made = QMessageAuthenticationCode(QCryptographicHash.Algorithm.Md5)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QMessageAuthenticationCode::swap(QMessageAuthenticationCode
+    #      &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_reset(self) -> None:
     """What 'reset' answers."""
     one, other = self.one, self.other

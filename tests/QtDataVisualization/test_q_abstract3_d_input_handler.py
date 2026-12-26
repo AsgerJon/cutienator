@@ -8,10 +8,10 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QEvent, QPoint, QPointF, Qt
-from cutienator.QtDataVisualization import Q3DInputHandler, Q3DScene
-from cutienator.QtDataVisualization import QAbstract3DInputHandler
-from cutienator.QtGui import QGuiApplication, QMouseEvent
+from cutienator.QtCore import QEvent, QObject, QPoint, QPointF, Qt
+from cutienator.QtDataVisualization import Q3DScene, QAbstract3DInputHandler
+from cutienator.QtGui import QGuiApplication, QMouseEvent, QTouchEvent
+from cutienator.QtGui import QWheelEvent
 
 from tests.charon_test import CharonTest
 
@@ -23,8 +23,8 @@ class TestQAbstract3DInputHandler(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = Q3DInputHandler()
-    self.other = Q3DInputHandler()
+    self.one = QAbstract3DInputHandler()
+    self.other = QAbstract3DInputHandler()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -121,7 +121,9 @@ class TestQAbstract3DInputHandler(CharonTest):
     one, other = self.one, self.other
     #  void QAbstract3DInputHandler::setPrevDistance(int distance)
     one.setPrevDistance(2)
+    self.assertAnswer(one.prevDistance(), 2)
     other.setPrevDistance(3)
+    self.assertAnswer(other.prevDistance(), 3)
 
   def test_set_previous_input_pos(self) -> None:
     """What 'setPreviousInputPos' answers."""
@@ -129,7 +131,18 @@ class TestQAbstract3DInputHandler(CharonTest):
     #  void QAbstract3DInputHandler::setPreviousInputPos(const QPoint
     #      &position)
     one.setPreviousInputPos(QPoint(3, -4))
+    self.assertAnswer(one.previousInputPos(), QPoint(3, -4))
     other.setPreviousInputPos(QPoint(-7, 5))
+    self.assertAnswer(other.previousInputPos(), QPoint(-7, 5))
+
+  def test_made(self) -> None:
+    """What a new QAbstract3DInputHandler answers."""
+    #  QAbstract3DInputHandler::QAbstract3DInputHandler(QObject *parent)
+    parent = QObject()
+    made = QAbstract3DInputHandler(parent)
+    parent2 = QObject()
+    made = QAbstract3DInputHandler(parent2)
+    made = QAbstract3DInputHandler()
 
   def test_mouse_double_click_event(self) -> None:
     """What 'mouseDoubleClickEvent' answers."""
@@ -153,6 +166,37 @@ class TestQAbstract3DInputHandler(CharonTest):
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseDoubleClickEvent(event)
 
+  def test_touch_event(self) -> None:
+    """What 'touchEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstract3DInputHandler::touchEvent(QTouchEvent *event)
+    event = QTouchEvent(QEvent.Type.TouchBegin)
+    one.touchEvent(event)
+    event = QTouchEvent(QEvent.Type.TouchEnd)
+    other.touchEvent(event)
+
+  def test_mouse_press_event(self) -> None:
+    """What 'mousePressEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstract3DInputHandler::mousePressEvent(QMouseEvent *event,
+    #      const QPoint &mousePos)
+    event = QMouseEvent(
+        QEvent.Type.MouseButtonPress,
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier)
+    one.mousePressEvent(event, QPoint(3, -4))
+    event = QMouseEvent(
+        QEvent.Type.MouseButtonRelease,
+        QPointF(3.0, 4.5),
+        QPointF(13.0, 14.5),
+        Qt.MouseButton.LeftButton,
+        Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.ShiftModifier)
+    other.mousePressEvent(event, QPoint(-7, 5))
+
   def test_mouse_release_event(self) -> None:
     """What 'mouseReleaseEvent' answers."""
     one, other = self.one, self.other
@@ -174,6 +218,31 @@ class TestQAbstract3DInputHandler(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseReleaseEvent(event, QPoint(-7, 5))
+
+  def test_wheel_event(self) -> None:
+    """What 'wheelEvent' answers."""
+    one, other = self.one, self.other
+    #  void QAbstract3DInputHandler::wheelEvent(QWheelEvent *event)
+    event = QWheelEvent(
+        QPointF(1.5, 2.0),
+        QPointF(11.5, 12.0),
+        QPoint(0, 0),
+        QPoint(0, 120),
+        Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.NoModifier,
+        Qt.ScrollPhase.NoScrollPhase,
+        False)
+    one.wheelEvent(event)
+    event = QWheelEvent(
+        QPointF(3.0, 4.5),
+        QPointF(13.0, 14.5),
+        QPoint(0, 0),
+        QPoint(0, -240),
+        Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.NoModifier,
+        Qt.ScrollPhase.NoScrollPhase,
+        False)
+    other.wheelEvent(event)
 
   def test_position_changed(self) -> None:
     """What 'positionChanged' answers."""
@@ -205,3 +274,11 @@ class TestQAbstract3DInputHandler(CharonTest):
     self.assertEmits(one.sceneChanged, (scene,), (scene,))
     scene2 = Q3DScene()
     self.assertEmits(other.sceneChanged, (scene2,), (scene2,))
+
+class TestQAbstract3DInputHandlerOfQt(TestQAbstract3DInputHandler):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

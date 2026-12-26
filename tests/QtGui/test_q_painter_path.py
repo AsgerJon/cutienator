@@ -7,7 +7,7 @@ TestQPainterPath asks each function of QPainterPath what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QList, QPointF, QRect, QRectF, Qt
+from cutienator.QtCore import QByteArray, QList, QPointF, QRect, QRectF, Qt
 from cutienator.QtGui import QFont, QGuiApplication, QPainterPath, QPolygonF
 from cutienator.QtGui import QRegion, QTransform
 
@@ -486,6 +486,13 @@ class TestQPainterPath(CharonTest):
     one -= other
     other -= one
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QPainterPath &a1)
+    self.assertAnswer(self.written(one), QByteArray(b'\x00\x00\x00\x00'))
+    self.assertAnswer(self.written(other), QByteArray(b'\x00\x00\x00\x00'))
+
   def test_made(self) -> None:
     """What a new QPainterPath answers."""
     one, other = self.one, self.other
@@ -508,6 +515,16 @@ class TestQPainterPath(CharonTest):
     self.assertAnswer(made.boundingRect(), QRectF(4.0, 0.5, 0.0, 0.0))
     self.assertAnswer(made.controlPointRect(), QRectF(4.0, 0.5, 0.0, 0.0))
     made = QPainterPath(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPainterPath::swap(QPainterPath &other)
+    one.swap(other)
+    self.assertAnswer(one.currentPosition(), QPointF(4.0, 0.5))
+    self.assertAnswer(one.boundingRect(), QRectF(4.0, 0.5, 0.0, 0.0))
+    self.assertAnswer(one.controlPointRect(), QRectF(4.0, 0.5, 0.0, 0.0))
+    other.swap(one)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

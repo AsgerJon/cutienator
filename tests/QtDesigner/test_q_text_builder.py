@@ -46,3 +46,11 @@ class TestQTextBuilder(CharonTest):
     #  QTextBuilder::QTextBuilder(const QTextBuilder &other)
     made = QTextBuilder(other)
     made = QTextBuilder(one)
+
+class TestQTextBuilderOfQt(TestQTextBuilder):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

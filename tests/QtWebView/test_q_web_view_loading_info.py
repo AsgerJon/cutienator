@@ -46,6 +46,19 @@ class TestQWebViewLoadingInfo(CharonTest):
     self.assertAnswer(one.errorString(), '')
     self.assertAnswer(other.errorString(), '')
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug ds, const QWebViewLoadingInfo &info)
+    self.assertAnswer(
+        self.debugged(one),
+        'QWebViewLoadingInfo{QUrl(""), QWebViewLoadingInfo::LoadStatus::Sta'
+        'rted, ""} ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QWebViewLoadingInfo{QUrl(""), QWebViewLoadingInfo::LoadStatus::Sta'
+        'rted, ""} ')
+
   def test_made(self) -> None:
     """What a new QWebViewLoadingInfo answers."""
     one, other = self.one, self.other
@@ -55,3 +68,10 @@ class TestQWebViewLoadingInfo(CharonTest):
     #      &other)
     made = QWebViewLoadingInfo(other)
     made = QWebViewLoadingInfo(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebViewLoadingInfo::swap(QWebViewLoadingInfo &other)
+    one.swap(other)
+    other.swap(one)

@@ -173,6 +173,14 @@ class TestQSslKey(CharonTest):
     self.assertAnswer(made.algorithm(), QSsl.KeyAlgorithm.Opaque)
     made = QSslKey(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSslKey::swap(QSslKey &other)
+    one.swap(other)
+    self.assertAnswer(one.algorithm(), QSsl.KeyAlgorithm.Opaque)
+    other.swap(one)
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other

@@ -98,6 +98,13 @@ class TestQShader(CharonTest):
     made = QShader(other)
     made = QShader(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QShader::swap(QShader &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_detach(self) -> None:
     """What 'detach' answers."""
     one, other = self.one, self.other

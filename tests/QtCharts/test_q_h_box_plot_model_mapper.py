@@ -109,8 +109,10 @@ class TestQHBoxPlotModelMapper(CharonTest):
     #  void QHBoxPlotModelMapper::setFirstBoxSetRow(int firstBoxSetRow)
     one.setFirstBoxSetRow(2)
     self.assertAnswer(one.firstBoxSetRow(), 2)
+    self.assertAnswer(one.firstBoxSetSection(), 2)
     other.setFirstBoxSetRow(3)
     self.assertAnswer(other.firstBoxSetRow(), 3)
+    self.assertAnswer(other.firstBoxSetSection(), 3)
 
   def test_set_last_box_set_row(self) -> None:
     """What 'setLastBoxSetRow' answers."""
@@ -118,8 +120,10 @@ class TestQHBoxPlotModelMapper(CharonTest):
     #  void QHBoxPlotModelMapper::setLastBoxSetRow(int lastBoxSetRow)
     one.setLastBoxSetRow(2)
     self.assertAnswer(one.lastBoxSetRow(), 2)
+    self.assertAnswer(one.lastBoxSetSection(), 2)
     other.setLastBoxSetRow(3)
     self.assertAnswer(other.lastBoxSetRow(), 3)
+    self.assertAnswer(other.lastBoxSetSection(), 3)
 
   def test_set_first_column(self) -> None:
     """What 'setFirstColumn' answers."""
@@ -127,8 +131,10 @@ class TestQHBoxPlotModelMapper(CharonTest):
     #  void QHBoxPlotModelMapper::setFirstColumn(int firstColumn)
     one.setFirstColumn(2)
     self.assertAnswer(one.firstColumn(), 2)
+    self.assertAnswer(one.first(), 2)
     other.setFirstColumn(3)
     self.assertAnswer(other.firstColumn(), 3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_column_count(self) -> None:
     """What 'setColumnCount' answers."""
@@ -136,8 +142,10 @@ class TestQHBoxPlotModelMapper(CharonTest):
     #  void QHBoxPlotModelMapper::setColumnCount(int rowCount)
     one.setColumnCount(2)
     self.assertAnswer(one.columnCount(), 2)
+    self.assertAnswer(one.count(), 2)
     other.setColumnCount(3)
     self.assertAnswer(other.columnCount(), 3)
+    self.assertAnswer(other.count(), 3)
 
   def test_made(self) -> None:
     """What a new QHBoxPlotModelMapper answers."""

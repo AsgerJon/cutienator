@@ -73,6 +73,19 @@ class TestQHttpPart(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QHttpPart(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QHttpPart &httpPart)
+    self.assertAnswer(
+        self.debugged(one),
+        'QHttpPart(headers = [QHash()], http headers = [QHttpHeaders()], si'
+        'ze of body = 0 bytes) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QHttpPart(headers = [QHash()], http headers = [QHttpHeaders()], si'
+        'ze of body = 0 bytes) ')
+
   def test_made(self) -> None:
     """What a new QHttpPart answers."""
     one, other = self.one, self.other
@@ -81,3 +94,10 @@ class TestQHttpPart(CharonTest):
     #  QHttpPart::QHttpPart(const QHttpPart &other)
     made = QHttpPart(other)
     made = QHttpPart(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHttpPart::swap(QHttpPart &other)
+    one.swap(other)
+    other.swap(one)

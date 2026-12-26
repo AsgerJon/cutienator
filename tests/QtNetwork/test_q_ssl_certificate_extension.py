@@ -66,3 +66,10 @@ class TestQSslCertificateExtension(CharonTest):
     #      QSslCertificateExtension &other)
     made = QSslCertificateExtension(other)
     made = QSslCertificateExtension(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSslCertificateExtension::swap(QSslCertificateExtension &other)
+    one.swap(other)
+    other.swap(one)

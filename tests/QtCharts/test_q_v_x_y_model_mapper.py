@@ -109,8 +109,10 @@ class TestQVXYModelMapper(CharonTest):
     #  void QVXYModelMapper::setXColumn(int xColumn)
     one.setXColumn(2)
     self.assertAnswer(one.xColumn(), 2)
+    self.assertAnswer(one.xSection(), 2)
     other.setXColumn(3)
     self.assertAnswer(other.xColumn(), 3)
+    self.assertAnswer(other.xSection(), 3)
 
   def test_set_ycolumn(self) -> None:
     """What 'setYColumn' answers."""
@@ -118,8 +120,10 @@ class TestQVXYModelMapper(CharonTest):
     #  void QVXYModelMapper::setYColumn(int yColumn)
     one.setYColumn(2)
     self.assertAnswer(one.yColumn(), 2)
+    self.assertAnswer(one.ySection(), 2)
     other.setYColumn(3)
     self.assertAnswer(other.yColumn(), 3)
+    self.assertAnswer(other.ySection(), 3)
 
   def test_set_first_row(self) -> None:
     """What 'setFirstRow' answers."""
@@ -127,8 +131,10 @@ class TestQVXYModelMapper(CharonTest):
     #  void QVXYModelMapper::setFirstRow(int firstRow)
     one.setFirstRow(2)
     self.assertAnswer(one.firstRow(), 2)
+    self.assertAnswer(one.first(), 2)
     other.setFirstRow(3)
     self.assertAnswer(other.firstRow(), 3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_row_count(self) -> None:
     """What 'setRowCount' answers."""
@@ -136,8 +142,10 @@ class TestQVXYModelMapper(CharonTest):
     #  void QVXYModelMapper::setRowCount(int rowCount)
     one.setRowCount(2)
     self.assertAnswer(one.rowCount(), 2)
+    self.assertAnswer(one.count(), 2)
     other.setRowCount(3)
     self.assertAnswer(other.rowCount(), 3)
+    self.assertAnswer(other.count(), 3)
 
   def test_made(self) -> None:
     """What a new QVXYModelMapper answers."""

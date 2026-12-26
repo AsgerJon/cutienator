@@ -9,6 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DExtras import QAbstractSpriteSheet, QSpriteGrid
+from cutienator.Qt3DRender import QAbstractTexture
 from cutienator.QtGui import QGuiApplication, QMatrix3x3
 
 from tests.charon_test import CharonTest
@@ -59,6 +60,18 @@ class TestQAbstractSpriteSheet(CharonTest):
     self.assertAnswer(one.currentIndex(), -1)
     self.assertAnswer(other.currentIndex(), -1)
 
+  def test_set_texture(self) -> None:
+    """What 'setTexture' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QAbstractSpriteSheet::setTexture(Qt3DRender::QAbstrac
+    #      tTexture *texture)
+    texture = QAbstractTexture()
+    one.setTexture(texture)
+    self.assertAnswer(one.currentIndex(), 0)
+    texture2 = QAbstractTexture()
+    other.setTexture(texture2)
+    self.assertAnswer(other.currentIndex(), 0)
+
   def test_set_current_index(self) -> None:
     """What 'setCurrentIndex' answers."""
     one, other = self.one, self.other
@@ -68,6 +81,16 @@ class TestQAbstractSpriteSheet(CharonTest):
     self.assertAnswer(one.currentIndex(), 0)
     other.setCurrentIndex(3)
     self.assertAnswer(other.currentIndex(), 0)
+
+  def test_texture_changed(self) -> None:
+    """What 'textureChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QAbstractSpriteSheet::textureChanged(Qt3DRender::QAbs
+    #      tractTexture *texture)
+    texture = QAbstractTexture()
+    self.assertEmits(one.textureChanged, (texture,), (texture,))
+    texture2 = QAbstractTexture()
+    self.assertEmits(other.textureChanged, (texture2,), (texture2,))
 
   def test_current_index_changed(self) -> None:
     """What 'currentIndexChanged' answers."""

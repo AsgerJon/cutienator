@@ -7,6 +7,7 @@ TestQGeoShape asks each function of QGeoShape what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QByteArray
 from cutienator.QtPositioning import QGeoCoordinate, QGeoRectangle, QGeoShape
 
 from tests.charon_test import CharonTest
@@ -90,6 +91,16 @@ class TestQGeoShape(CharonTest):
     self.assertAnswer(other != one, False)
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QGeoShape(), False)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug dbg, const QGeoShape &shape)
+    self.assertAnswer(self.debugged(one), 'QGeoShape(Unknown) ')
+    self.assertAnswer(self.debugged(other), 'QGeoShape(Unknown) ')
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoShape &shape)
+    self.assertAnswer(self.written(one), QByteArray(b'\x00\x00\x00\x00'))
+    self.assertAnswer(self.written(other), QByteArray(b'\x00\x00\x00\x00'))
 
   def test_made(self) -> None:
     """What a new QGeoShape answers."""

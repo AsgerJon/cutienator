@@ -7,7 +7,7 @@ TestQKeySequence asks each function of QKeySequence what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QKeyCombination, QList, Qt
+from cutienator.QtCore import QByteArray, QKeyCombination, QList, Qt
 from cutienator.QtGui import QGuiApplication, QKeySequence
 
 from tests.charon_test import CharonTest
@@ -165,6 +165,15 @@ class TestQKeySequence(CharonTest):
     self.assertAnswer(other >= one, True)
     self.assertAnswer(one >= one, True)
     self.assertAnswer(other >= QKeySequence('Ctrl+A'), True)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &in, const QKeySequence &ks)
+    self.assertAnswer(
+        self.written(one), QByteArray(b'\x00\x00\x00\x01\x04\x00\x00A'))
+    self.assertAnswer(
+        self.written(other), QByteArray(b'\x00\x00\x00\x01\t\x00\x003'))
 
   def test_made(self) -> None:
     """What a new QKeySequence answers."""

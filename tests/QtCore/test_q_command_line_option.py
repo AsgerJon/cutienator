@@ -201,3 +201,12 @@ class TestQCommandLineOption(CharonTest):
     self.assertAnswer(made.names(), QStringList(['b']))
     self.assertAnswer(made.description(), '')
     made = QCommandLineOption(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCommandLineOption::swap(QCommandLineOption &other)
+    one.swap(other)
+    self.assertAnswer(one.names(), QStringList(['b']))
+    self.assertAnswer(one.description(), '')
+    other.swap(one)

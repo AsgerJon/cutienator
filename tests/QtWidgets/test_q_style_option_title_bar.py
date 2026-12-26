@@ -32,3 +32,6 @@ class TestQStyleOptionTitleBar(CharonTest):
     #      &other)
     made = QStyleOptionTitleBar(other)
     made = QStyleOptionTitleBar(one)
+    #  QStyleOptionTitleBar::QStyleOptionTitleBar(int version)
+    made = QStyleOptionTitleBar(2)
+    made = QStyleOptionTitleBar(3)

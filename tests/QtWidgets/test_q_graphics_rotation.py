@@ -204,3 +204,11 @@ class TestQGraphicsRotation(CharonTest):
     #  void QGraphicsRotation::axisChanged()
     self.assertEmits(one.axisChanged, (), ())
     self.assertEmits(other.axisChanged, (), ())
+
+class TestQGraphicsRotationOfQt(TestQGraphicsRotation):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

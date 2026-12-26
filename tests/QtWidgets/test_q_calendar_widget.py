@@ -12,6 +12,7 @@ from cutienator.QtCore import QCalendar, QDate, QEvent, QObject, QPointF
 from cutienator.QtCore import QRect, QSize, Qt
 from cutienator.QtGui import QBrush, QColor, QKeyEvent, QMouseEvent, QPainter
 from cutienator.QtGui import QPixmap, QResizeEvent, QTextCharFormat
+from cutienator.QtGui import QTextFormat
 from cutienator.QtWidgets import QApplication, QCalendarWidget, QWidget
 
 from tests.charon_test import CharonTest
@@ -232,23 +233,28 @@ class TestQCalendarWidget(CharonTest):
 
   def test_set_header_text_format(self) -> None:
     """What 'setHeaderTextFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QCalendarWidget::setHeaderTextFormat(const QTextCharFormat
     #      &format)
+    one.setHeaderTextFormat(QTextCharFormat(QTextFormat(2)))
     other.setHeaderTextFormat(QTextCharFormat())
 
   def test_set_weekday_text_format(self) -> None:
     """What 'setWeekdayTextFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QCalendarWidget::setWeekdayTextFormat(Qt::DayOfWeek dayOfWeek,
     #      const QTextCharFormat &format)
+    one.setWeekdayTextFormat(
+        Qt.DayOfWeek.Monday, QTextCharFormat(QTextFormat(2)))
     other.setWeekdayTextFormat(Qt.DayOfWeek.Sunday, QTextCharFormat())
 
   def test_set_date_text_format(self) -> None:
     """What 'setDateTextFormat' answers."""
-    other = self.other
+    one, other = self.one, self.other
     #  void QCalendarWidget::setDateTextFormat(QDate date, const
     #      QTextCharFormat &format)
+    one.setDateTextFormat(
+        QDate(2024, 2, 29), QTextCharFormat(QTextFormat(2)))
     other.setDateTextFormat(QDate(1999, 12, 31), QTextCharFormat())
 
   def test_set_date_edit_enabled(self) -> None:
@@ -542,3 +548,11 @@ class TestQCalendarWidget(CharonTest):
     #  void QCalendarWidget::currentPageChanged(int year, int month)
     self.assertEmits(one.currentPageChanged, (2, 3), (2, 3))
     self.assertEmits(other.currentPageChanged, (3, 5), (3, 5))
+
+class TestQCalendarWidgetOfQt(TestQCalendarWidget):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

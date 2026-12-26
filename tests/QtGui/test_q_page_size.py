@@ -335,3 +335,18 @@ class TestQPageSize(CharonTest):
     self.assertAnswer(made.sizePoints(), QSize(-1, -1))
     self.assertAnswer(made.rectPoints(), QRect(0, 0, 0, 0))
     made = QPageSize(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPageSize::swap(QPageSize &other)
+    one.swap(other)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.key(), '')
+    self.assertAnswer(one.name(), '')
+    self.assertAnswer(one.windowsId(), 0)
+    self.assertAnswer(one.definitionSize(), QSizeF(-1.0, -1.0))
+    self.assertAnswer(one.definitionUnits(), QPageSize.Unit(-1))
+    self.assertAnswer(one.sizePoints(), QSize(-1, -1))
+    self.assertAnswer(one.rectPoints(), QRect(0, 0, 0, 0))
+    other.swap(one)

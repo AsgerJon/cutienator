@@ -161,3 +161,11 @@ class TestQ3DInputHandler(CharonTest):
     #  void Q3DInputHandler::zoomAtTargetEnabledChanged(bool enable)
     self.assertEmits(one.zoomAtTargetEnabledChanged, (True,), (True,))
     self.assertEmits(other.zoomAtTargetEnabledChanged, (False,), (False,))
+
+class TestQ3DInputHandlerOfQt(TestQ3DInputHandler):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

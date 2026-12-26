@@ -339,3 +339,13 @@ class TestQRegExp(CharonTest):
     self.assertAnswer(made.pattern(), '')
     self.assertAnswer(made.patternSyntax(), QRegExp.PatternSyntax.RegExp)
     made = QRegExp(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QRegExp::swap(QRegExp &other)
+    one.swap(other)
+    self.assertAnswer(one.isEmpty(), True)
+    self.assertAnswer(one.pattern(), '')
+    self.assertAnswer(one.patternSyntax(), QRegExp.PatternSyntax.RegExp)
+    other.swap(one)

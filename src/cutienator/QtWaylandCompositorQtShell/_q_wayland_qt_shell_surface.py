@@ -6,17 +6,19 @@ QWaylandQtShellSurface binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositorQtShell/qwaylandqtshell.h, Qt 6.12.0. Changes made here
 #  are lost, save 'data', '__doc__', written by hand on 2026-12-14, and
-#  '__init__', 'initialize', written by hand on 2026-12-23, and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  '__init__', 'initialize', written by hand on 2026-12-23, and the base
+#  class, what stands on it and 'findIn', by hand on 2026-12-26 (the ledger's
+#  P339), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
+from ..QtWaylandCompositor import QWaylandShellSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -24,6 +26,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QWaylandQtShell
   from ..QtCore import QByteArray, QMargins, QMetaObject, QObject, QPoint
   from ..QtCore import QRect, QSize
+  from ..QtWaylandCompositor import QWaylandObject
   from ..QtWaylandCompositor import QWaylandQuickShellIntegration
   from ..QtWaylandCompositor import QWaylandQuickShellSurfaceItem
   from ..QtWaylandCompositor import QWaylandResource, QWaylandSurface
@@ -46,10 +49,14 @@ else:
 NoneType = type(None)
 
 
-class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
+class QWaylandQtShellSurface(QWaylandShellSurface):
   """
   The cute side of Qt's QWaylandQtShellSurface: a plain Python object
   standing in front of one C++ QWaylandQtShellSurface.
+
+  It is built on the cute 'QWaylandShellSurface', as Qt's
+  QWaylandQtShellSurface is built on Qt's QWaylandShellSurface, and has
+  everything that class has.
 
   What exists
   -----------
@@ -90,10 +97,8 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWaylandQtShellSurface is created at the first use, not by
-    'QWaylandQtShellSurface(...)': Python never removes it, and what its
-    destructor undoes would last for good. Qt reads what it was handed as
-    that is at the first use.
+  - The C++ QWaylandQtShellSurface is created by
+    'QWaylandQtShellSurface(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken where Qt takes an object by its address, or text as C has
@@ -341,6 +346,30 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @staticmethod
+  def findIn(
+      container: Optional[QWaylandObject],
+  ) -> Optional[QWaylandQtShellSurface]:
+    """
+    Gives the QWaylandQtShellSurface among the extensions of 'container', or
+    None where it has none. Written by hand on 2026-12-26, as the 'findIn' of
+    the class template Qt's QWaylandQtShellSurface is built on (the ledger's
+    P339).
+
+    Parameters
+    ----------
+
+    container : Optional[QWaylandObject]
+      Most often the compositor.
+
+    Raises
+    ------
+
+    TypeException
+      'container' is something else.
+    """
+    return QWaylandQtShellSurface._findIn(container)
+
+  @staticmethod
   def role() -> Optional[QWaylandSurfaceRole]:
     """
     Calls Qt's 'QWaylandSurfaceRole *QWaylandQtShellSurface::role()'.
@@ -430,23 +459,6 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
       ),
   }
 
-  #  The functions Qt calls itself that QWaylandQtShellSurface is the first
-  #  to declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
-      'createIntegration': (
-          ('_ZN22QWaylandQtShellSurface17createIntegrationEP29QWaylandQuick'
-           'ShellSurfaceItem',
-           ('address', 'address',
-            'QtWaylandCompositor:QWaylandQuickShellIntegration'),
-           (
-               ('address', 'address',
-                'QtWaylandCompositor:QWaylandQuickShellSurfaceItem'),
-           )),
-      ),
-  }
-
   #  Fallback Variables
 
   #  Private Variables
@@ -458,6 +470,14 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def extensionInterface(self) -> Optional[int]:
+    """
+    Gives the address of the 'wl_interface' the extension is known by, as
+    'interface' does. Written by hand on 2026-12-26: the class template Qt's
+    QWaylandQtShellSurface is built on writes it (the ledger's P339).
+    """
+    return QWaylandQtShellSurface.interface()
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -894,9 +914,8 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandQtShellSurface::QWaylandQtShellSurface()', which is called at
-    the first use.
+    Calls Qt's 'QWaylandQtShellSurface::QWaylandQtShellSurface()' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandqtshellsurface.html#QWaylandQtShellSurface
@@ -915,10 +934,10 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
       resource: QWaylandResource,
   ) -> None:
     """
-    Notes what was given, for Qt's
+    Calls Qt's
     'QWaylandQtShellSurface::QWaylandQtShellSurface(QWaylandQtShell
     *application, QWaylandSurface *surface, const QWaylandResource
-    &resource)', which is called at the first use.
+    &resource)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandqtshellsurface.html#QWaylandQtShellSurface
@@ -1045,9 +1064,10 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN22QWaylandQtShellSurface9sendCloseEv')
 
   @overload(QWaylandQuickShellSurfaceItem)
+  @overload(NoneType)
   def createIntegration(
       self,
-      item: QWaylandQuickShellSurfaceItem,
+      item: Optional[QWaylandQuickShellSurfaceItem],
   ) -> Optional[QWaylandQuickShellIntegration]:
     """
     Calls Qt's 'QWaylandQuickShellIntegration
@@ -1060,8 +1080,8 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    item : QWaylandQuickShellSurfaceItem
-      Passed on as the address of its C++ object.
+    item : Optional[QWaylandQuickShellSurfaceItem]
+      Passed on as the address of its C++ object. None is refused.
 
     Returns
     -------
@@ -1069,10 +1089,22 @@ class QWaylandQtShellSurface(CuteMixin, metaclass=MetaCute):
     Optional[QWaylandQuickShellIntegration]
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
+
+    Raises
+    ------
+
+    ValueError
+      'item' has another shell surface, or none, or is None: Qt takes the
+      surface from there.
     """
     #  QWaylandQuickShellIntegration
     #      *QWaylandQtShellSurface::createIntegration(
     #      QWaylandQuickShellSurfaceItem *item)
+    shown = None if item is None else item.shellSurface()
+    if not isinstance(shown, QWaylandQtShellSurface):
+      info = """The item has no shell surface of this class: Qt calls this
+        itself, when 'setShellSurface' gives it one"""
+      raise ValueError(' '.join(info.split()))
     ritual = (
         'ritual_ZN22QWaylandQtShellSurface17createIntegrationEP29QWaylandQu'
         'ickShellSurfaceItem')

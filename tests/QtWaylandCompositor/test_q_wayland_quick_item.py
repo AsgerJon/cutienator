@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QObject, QPoint, QPointF, QVariant, Qt
 from cutienator.QtGui import QGuiApplication, QHoverEvent, QInputMethodEvent
-from cutienator.QtGui import QKeyEvent, QMouseEvent, QWheelEvent
+from cutienator.QtGui import QKeyEvent, QMouseEvent, QTouchEvent, QWheelEvent
 from cutienator.QtQuick import QQuickItem
 from cutienator.QtWaylandCompositor import QWaylandOutput, QWaylandQuickItem
 from cutienator.QtWaylandCompositor import QWaylandSurface, QWaylandView
@@ -437,6 +437,15 @@ class TestQWaylandQuickItem(CharonTest):
         QEvent.Type.KeyRelease, 65, Qt.KeyboardModifier.ShiftModifier, 'A')
     other.keyReleaseEvent(event)
 
+  def test_touch_event(self) -> None:
+    """What 'touchEvent' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandQuickItem::touchEvent(QTouchEvent *event)
+    event = QTouchEvent(QEvent.Type.TouchBegin)
+    one.touchEvent(event)
+    event = QTouchEvent(QEvent.Type.TouchEnd)
+    other.touchEvent(event)
+
   def test_touch_ungrab_event(self) -> None:
     """What 'touchUngrabEvent' answers."""
     one, other = self.one, self.other
@@ -564,3 +573,11 @@ class TestQWaylandQuickItem(CharonTest):
     #  void QWaylandQuickItem::allowDiscardFrontBufferChanged()
     self.assertEmits(one.allowDiscardFrontBufferChanged, (), ())
     self.assertEmits(other.allowDiscardFrontBufferChanged, (), ())
+
+class TestQWaylandQuickItemOfQt(TestQWaylandQuickItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

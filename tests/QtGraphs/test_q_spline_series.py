@@ -140,3 +140,11 @@ class TestQSplineSeries(CharonTest):
     #  QList<QPointF> &QSplineSeries::getControlPoints()
     self.assertAnswer(one.getControlPoints(), QList[QPointF]([]))
     self.assertAnswer(other.getControlPoints(), QList[QPointF]([]))
+
+class TestQSplineSeriesOfQt(TestQSplineSeries):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

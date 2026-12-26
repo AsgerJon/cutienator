@@ -8,8 +8,10 @@ Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QList, QRect, QSize, QStringList, Qt
-from cutienator.QtHelp import QHelpSearchQuery, QHelpSearchQueryWidget
+from cutienator.QtCore import QEvent, QList, QRect, QSize, QStringList, Qt
+from cutienator.QtGui import QFocusEvent
+from cutienator.QtHelp import QHelpEngine, QHelpSearchQuery
+from cutienator.QtHelp import QHelpSearchQueryWidget
 from cutienator.QtWidgets import QApplication, QWidget
 
 from tests.charon_test import CharonTest
@@ -22,8 +24,10 @@ class TestQHelpSearchQueryWidget(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QHelpSearchQueryWidget()
-    self.other = QHelpSearchQueryWidget()
+    oneHolder = self.oneHolder = QHelpEngine('a.qhc')
+    otherHolder = self.otherHolder = QHelpEngine('a.qhc')
+    self.one = oneHolder.searchEngine().queryWidget()
+    self.other = otherHolder.searchEngine().queryWidget()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -170,3 +174,23 @@ class TestQHelpSearchQueryWidget(CharonTest):
     #  void QHelpSearchQueryWidget::search()
     self.assertEmits(one.search, (), ())
     self.assertEmits(other.search, (), ())
+
+  def test_focus_in_event(self) -> None:
+    """What 'focusInEvent' answers."""
+    one, other = self.one, self.other
+    #  void QHelpSearchQueryWidget::focusInEvent(QFocusEvent *focusEvent)
+    focusEvent = QFocusEvent(
+        QEvent.Type.FocusIn, Qt.FocusReason.MouseFocusReason)
+    one.focusInEvent(focusEvent)
+    focusEvent = QFocusEvent(
+        QEvent.Type.FocusOut, Qt.FocusReason.TabFocusReason)
+    other.focusInEvent(focusEvent)
+
+  def test_change_event(self) -> None:
+    """What 'changeEvent' answers."""
+    one, other = self.one, self.other
+    #  void QHelpSearchQueryWidget::changeEvent(QEvent *event)
+    event = QEvent(QEvent.Type.EnabledChange)
+    one.changeEvent(event)
+    event = QEvent(QEvent.Type.Leave)
+    other.changeEvent(event)

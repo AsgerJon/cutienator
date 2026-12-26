@@ -26,6 +26,13 @@ class TestQFormDataBuilder(CharonTest):
     #  QFormDataBuilder::QFormDataBuilder()
     made = QFormDataBuilder()
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QFormDataBuilder::swap(QFormDataBuilder &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_part(self) -> None:
     """What 'part' answers."""
     one, other = self.one, self.other

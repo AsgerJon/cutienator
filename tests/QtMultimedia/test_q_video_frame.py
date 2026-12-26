@@ -340,6 +340,20 @@ class TestQVideoFrame(CharonTest):
     self.assertAnswer(made.planeCount(), 0)
     made = QVideoFrame(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QVideoFrame::swap(QVideoFrame &other)
+    one.swap(other)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(
+        one.pixelFormat(), QVideoFrameFormat.PixelFormat.Format_Invalid)
+    self.assertAnswer(one.size(), QSize(-1, -1))
+    self.assertAnswer(one.width(), -1)
+    self.assertAnswer(one.height(), -1)
+    self.assertAnswer(one.planeCount(), 0)
+    other.swap(one)
+
   def test_map(self) -> None:
     """What 'map' answers."""
     one, other = self.one, self.other

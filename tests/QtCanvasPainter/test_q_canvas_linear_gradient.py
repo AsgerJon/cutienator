@@ -93,3 +93,12 @@ class TestQCanvasLinearGradient(CharonTest):
     self.assertAnswer(made.startPosition(), QPointF(0.0, 0.0))
     self.assertAnswer(made.endPosition(), QPointF(0.0, 100.0))
     made = QCanvasLinearGradient(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasLinearGradient::swap(QCanvasLinearGradient &other)
+    one.swap(other)
+    self.assertAnswer(one.startPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.endPosition(), QPointF(0.0, 100.0))
+    other.swap(one)

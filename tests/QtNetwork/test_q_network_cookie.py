@@ -256,6 +256,15 @@ class TestQNetworkCookie(CharonTest):
     self.assertAnswer(made.value(), QByteArray(b''))
     made = QNetworkCookie(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QNetworkCookie::swap(QNetworkCookie &other)
+    one.swap(other)
+    self.assertAnswer(one.name(), QByteArray(b''))
+    self.assertAnswer(one.value(), QByteArray(b''))
+    other.swap(one)
+
   def test_normalize(self) -> None:
     """What 'normalize' answers."""
     one, other = self.one, self.other

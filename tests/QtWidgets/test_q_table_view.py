@@ -281,10 +281,12 @@ class TestQTableView(CharonTest):
     #  void QTableView::setHorizontalHeader(QHeaderView *header)
     header = QHeaderView(Qt.Orientation.Horizontal)
     one.setHorizontalHeader(header)
+    self.assertAnswer(one.viewportSizeHint(), QSize(100, 480))
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
     header2 = QHeaderView(Qt.Orientation.Horizontal)
     other.setHorizontalHeader(header2)
+    self.assertAnswer(other.viewportSizeHint(), QSize(100, 480))
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
 
@@ -294,10 +296,12 @@ class TestQTableView(CharonTest):
     #  void QTableView::setVerticalHeader(QHeaderView *header)
     header = QHeaderView(Qt.Orientation.Horizontal)
     one.setVerticalHeader(header)
+    self.assertAnswer(one.viewportSizeHint(), QSize(640, 30))
     self.assertAnswer(one.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(one.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
     header2 = QHeaderView(Qt.Orientation.Horizontal)
     other.setVerticalHeader(header2)
+    self.assertAnswer(other.viewportSizeHint(), QSize(640, 30))
     self.assertAnswer(other.childrenRect(), QRect(0, 0, 640, 480))
     self.assertAnswer(other.childrenRegion(), QRegion(QRect(0, 0, 640, 480)))
 
@@ -376,9 +380,11 @@ class TestQTableView(CharonTest):
     #      QItemSelectionModel::SelectionFlags command)
     one.setSelection(
         QRect(2, 3, 40, 30), QItemSelectionModel.SelectionFlags.Clear)
+    self.assertAnswer(one.viewportSizeHint(), QSize(0, 0))
     other.setSelection(
         QRect(-5, 10, 25, 15),
         QItemSelectionModel.SelectionFlags.ClearAndSelect)
+    self.assertAnswer(other.viewportSizeHint(), QSize(0, 0))
 
   def test_made(self) -> None:
     """What a new QTableView answers."""
@@ -426,7 +432,9 @@ class TestQTableView(CharonTest):
     one, other = self.one, self.other
     #  void QTableView::doItemsLayout()
     one.doItemsLayout()
+    self.assertAnswer(one.viewportSizeHint(), QSize(0, 0))
     other.doItemsLayout()
+    self.assertAnswer(other.viewportSizeHint(), QSize(0, 0))
 
   def test_scroll_to(self) -> None:
     """What 'scrollTo' answers."""
@@ -526,14 +534,18 @@ class TestQTableView(CharonTest):
     one, other = self.one, self.other
     #  void QTableView::rowMoved(int row, int oldIndex, int newIndex)
     one.rowMoved(2, 3, 5)
+    self.assertAnswer(one.viewportSizeHint(), QSize(0, 0))
     other.rowMoved(3, 5, 7)
+    self.assertAnswer(other.viewportSizeHint(), QSize(0, 0))
 
   def test_column_moved(self) -> None:
     """What 'columnMoved' answers."""
     one, other = self.one, self.other
     #  void QTableView::columnMoved(int column, int oldIndex, int newIndex)
     one.columnMoved(2, 3, 5)
+    self.assertAnswer(one.viewportSizeHint(), QSize(0, 0))
     other.columnMoved(3, 5, 7)
+    self.assertAnswer(other.viewportSizeHint(), QSize(0, 0))
 
   def test_row_resized(self) -> None:
     """What 'rowResized' answers."""
@@ -561,7 +573,9 @@ class TestQTableView(CharonTest):
     one, other = self.one, self.other
     #  void QTableView::columnCountChanged(int oldCount, int newCount)
     one.columnCountChanged(2, 3)
+    self.assertAnswer(one.viewportSizeHint(), QSize(0, 0))
     other.columnCountChanged(3, 5)
+    self.assertAnswer(other.viewportSizeHint(), QSize(0, 0))
 
   def test_scroll_contents_by(self) -> None:
     """What 'scrollContentsBy' answers."""
@@ -609,6 +623,10 @@ class TestQTableView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dropEvent(event)
+    self.assertAnswer(one.viewportSizeHint(), QSize(0, 0))
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     event = QDropEvent(
         QPointF(1.5, 2.0),
         Qt.DropAction.CopyAction,
@@ -616,13 +634,35 @@ class TestQTableView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dropEvent(event)
+    self.assertAnswer(other.viewportSizeHint(), QSize(0, 0))
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
+
+  def test_move_cursor(self) -> None:
+    """What 'moveCursor' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QTableView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    self.assertAnswer(
+        one.moveCursor(
+            QAbstractItemView.CursorAction.MoveDown,
+            Qt.KeyboardModifiers.ShiftModifier),
+        QModelIndex())
+    self.assertAnswer(
+        other.moveCursor(
+            QAbstractItemView.CursorAction.MovePrevious,
+            Qt.KeyboardModifiers.KeyboardModifierMask),
+        QModelIndex())
 
   def test_update_geometries(self) -> None:
     """What 'updateGeometries' answers."""
     one, other = self.one, self.other
     #  void QTableView::updateGeometries()
     one.updateGeometries()
+    self.assertAnswer(one.viewportSizeHint(), QSize(0, 0))
     other.updateGeometries()
+    self.assertAnswer(other.viewportSizeHint(), QSize(0, 0))
 
   def test_vertical_scrollbar_action(self) -> None:
     """What 'verticalScrollbarAction' answers."""
@@ -657,3 +697,11 @@ class TestQTableView(CharonTest):
     #      QModelIndex &previous)
     one.currentChanged(QModelIndex(), QModelIndex())
     other.currentChanged(QModelIndex(), QModelIndex())
+
+class TestQTableViewOfQt(TestQTableView):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

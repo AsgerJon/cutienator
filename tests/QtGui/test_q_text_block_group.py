@@ -49,12 +49,22 @@ class TestQTextBlockGroup(CharonTest):
     self.assertEqual(len(one.blockList()), 0)
     self.assertEqual(len(other.blockList()), 0)
 
+  def test_made(self) -> None:
+    """What a new QTextBlockGroup answers."""
+    #  QTextBlockGroup::QTextBlockGroup(QTextDocument *doc)
+    doc3 = QTextDocument()
+    made = QTextBlockGroup(doc3)
+    doc4 = QTextDocument()
+    made = QTextBlockGroup(doc4)
+
   def test_block_inserted(self) -> None:
     """What 'blockInserted' answers."""
     one, other = self.one, self.other
     #  void QTextBlockGroup::blockInserted(const QTextBlock &block)
     one.blockInserted(QTextBlock())
+    self.assertEqual(len(one.blockList()), 1)
     other.blockInserted(QTextBlock())
+    self.assertEqual(len(other.blockList()), 1)
 
   def test_block_format_changed(self) -> None:
     """What 'blockFormatChanged' answers."""
@@ -62,3 +72,11 @@ class TestQTextBlockGroup(CharonTest):
     #  void QTextBlockGroup::blockFormatChanged(const QTextBlock &block)
     one.blockFormatChanged(QTextBlock())
     other.blockFormatChanged(QTextBlock())
+
+class TestQTextBlockGroupOfQt(TestQTextBlockGroup):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

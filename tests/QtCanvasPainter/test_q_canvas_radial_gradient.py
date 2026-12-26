@@ -200,3 +200,15 @@ class TestQCanvasRadialGradient(CharonTest):
     self.assertAnswer(made.outerRadius(), 100.0)
     self.assertAnswer(made.innerRadius(), 0.0)
     made = QCanvasRadialGradient(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasRadialGradient::swap(QCanvasRadialGradient &other)
+    one.swap(other)
+    self.assertAnswer(one.centerPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.innerCenterPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.outerCenterPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.outerRadius(), 100.0)
+    self.assertAnswer(one.innerRadius(), 0.0)
+    other.swap(one)

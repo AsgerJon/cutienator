@@ -8,6 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QByteArray
 from cutienator.QtPositioning import QGeoCoordinate
 
 from tests.charon_test import CharonTest
@@ -143,6 +144,25 @@ class TestQGeoCoordinate(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QGeoCoordinate(1.5, 0.25, 3.0), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug dbg, const QGeoCoordinate &coord)
+    self.assertAnswer(self.debugged(one), 'QGeoCoordinate(1.5, 0.25, 3) ')
+    self.assertAnswer(self.debugged(other), 'QGeoCoordinate(?, ?) ')
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoCoordinate
+    #      &coordinate)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'?\xf8\x00\x00\x00\x00\x00\x00?\xd0\x00\x00\x00\x00\x00\x00@'
+            b'\x08\x00\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f\xf8\x00\x00\x00\x00\x00'
+            b'\x00\x7f\xf8\x00\x00\x00\x00\x00\x00'))
+
   def test_made(self) -> None:
     """What a new QGeoCoordinate answers."""
     one, other = self.one, self.other
@@ -181,3 +201,16 @@ class TestQGeoCoordinate(CharonTest):
     self.assertAnswer(made.longitude(), float('nan'))
     self.assertAnswer(made.altitude(), float('nan'))
     made = QGeoCoordinate(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGeoCoordinate::swap(QGeoCoordinate &other)
+    one.swap(other)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(
+        one.type(), QGeoCoordinate.CoordinateType.InvalidCoordinate)
+    self.assertAnswer(one.latitude(), float('nan'))
+    self.assertAnswer(one.longitude(), float('nan'))
+    self.assertAnswer(one.altitude(), float('nan'))
+    other.swap(one)

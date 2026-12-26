@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QByteArray, QMap, QVariant, Qt
 from cutienator.QtGui import QBrush, QColor, QGuiApplication, QTextFormat
 from cutienator.QtGui import QTextFrameFormat, QTextLength
 
@@ -22,14 +22,14 @@ class TestQTextFrameFormat(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTextFrameFormat()
+    self.one = QTextFrameFormat(QTextFormat(2))
     self.other = QTextFrameFormat()
 
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
     one, other = self.one, self.other
     #  bool QTextFrameFormat::isValid() const
-    self.assertAnswer(one.isValid(), True)
+    self.assertAnswer(one.isValid(), False)
     self.assertAnswer(other.isValid(), True)
 
   def test_position(self) -> None:
@@ -51,8 +51,7 @@ class TestQTextFrameFormat(CharonTest):
     one, other = self.one, self.other
     #  QBrush QTextFrameFormat::borderBrush() const
     self.assertAnswer(
-        one.borderBrush(),
-        QBrush(QColor(128, 128, 128, 255), Qt.BrushStyle(1)))
+        one.borderBrush(), QBrush(QColor(0, 0, 0, 255), Qt.BrushStyle(0)))
     self.assertAnswer(
         other.borderBrush(),
         QBrush(QColor(128, 128, 128, 255), Qt.BrushStyle(1)))
@@ -62,7 +61,7 @@ class TestQTextFrameFormat(CharonTest):
     one, other = self.one, self.other
     #  BorderStyle QTextFrameFormat::borderStyle() const
     self.assertAnswer(
-        one.borderStyle(), QTextFrameFormat.BorderStyle.BorderStyle_Outset)
+        one.borderStyle(), QTextFrameFormat.BorderStyle.BorderStyle_None)
     self.assertAnswer(
         other.borderStyle(), QTextFrameFormat.BorderStyle.BorderStyle_Outset)
 
@@ -137,7 +136,10 @@ class TestQTextFrameFormat(CharonTest):
     #  void QTextFrameFormat::setPosition(Position f)
     one.setPosition(QTextFrameFormat.Position.FloatLeft)
     self.assertAnswer(one.position(), QTextFrameFormat.Position.FloatLeft)
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(), QMap[int, QVariant]({2048: QVariant(1)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setPosition(QTextFrameFormat.Position.FloatRight)
     self.assertAnswer(other.position(), QTextFrameFormat.Position.FloatRight)
     self.assertAnswer(other.propertyCount(), 3)
@@ -148,7 +150,10 @@ class TestQTextFrameFormat(CharonTest):
     #  void QTextFrameFormat::setBorder(qreal border)
     one.setBorder(1.5)
     self.assertAnswer(one.border(), 1.5)
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(), QMap[int, QVariant]({16384: QVariant(1.5)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setBorder(0.25)
     self.assertAnswer(other.border(), 0.25)
     self.assertAnswer(other.propertyCount(), 3)
@@ -160,6 +165,8 @@ class TestQTextFrameFormat(CharonTest):
     one.setBorderBrush(QBrush(QColor(12, 34, 56)))
     self.assertAnswer(
         one.borderBrush(), QBrush(QColor(12, 34, 56, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.propertyCount(), 1)
     other.setBorderBrush(
         QBrush(QColor(200, 100, 50), Qt.BrushStyle.Dense4Pattern))
     self.assertAnswer(
@@ -173,6 +180,10 @@ class TestQTextFrameFormat(CharonTest):
     one.setBorderStyle(QTextFrameFormat.BorderStyle.BorderStyle_Dotted)
     self.assertAnswer(
         one.borderStyle(), QTextFrameFormat.BorderStyle.BorderStyle_Dotted)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(), QMap[int, QVariant]({16400: QVariant(1)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setBorderStyle(QTextFrameFormat.BorderStyle.BorderStyle_Outset)
 
   def test_set_margin(self) -> None:
@@ -185,7 +196,17 @@ class TestQTextFrameFormat(CharonTest):
     self.assertAnswer(one.bottomMargin(), 1.5)
     self.assertAnswer(one.leftMargin(), 1.5)
     self.assertAnswer(one.rightMargin(), 1.5)
-    self.assertAnswer(one.propertyCount(), 7)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(),
+        QMap[int, QVariant](
+            {
+                16385: QVariant(1.5),
+                16389: QVariant(1.5),
+                16390: QVariant(1.5),
+                16391: QVariant(1.5),
+                16392: QVariant(1.5)}))
+    self.assertAnswer(one.propertyCount(), 5)
     other.setMargin(0.25)
     self.assertAnswer(other.margin(), 0.25)
     self.assertAnswer(other.topMargin(), 0.25)
@@ -200,7 +221,10 @@ class TestQTextFrameFormat(CharonTest):
     #  void QTextFrameFormat::setTopMargin(qreal margin)
     one.setTopMargin(1.5)
     self.assertAnswer(one.topMargin(), 1.5)
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(), QMap[int, QVariant]({16389: QVariant(1.5)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setTopMargin(0.25)
     self.assertAnswer(other.topMargin(), 0.25)
     self.assertAnswer(other.propertyCount(), 3)
@@ -211,7 +235,10 @@ class TestQTextFrameFormat(CharonTest):
     #  void QTextFrameFormat::setBottomMargin(qreal margin)
     one.setBottomMargin(1.5)
     self.assertAnswer(one.bottomMargin(), 1.5)
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(), QMap[int, QVariant]({16390: QVariant(1.5)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setBottomMargin(0.25)
     self.assertAnswer(other.bottomMargin(), 0.25)
     self.assertAnswer(other.propertyCount(), 3)
@@ -222,7 +249,10 @@ class TestQTextFrameFormat(CharonTest):
     #  void QTextFrameFormat::setLeftMargin(qreal margin)
     one.setLeftMargin(1.5)
     self.assertAnswer(one.leftMargin(), 1.5)
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(), QMap[int, QVariant]({16391: QVariant(1.5)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setLeftMargin(0.25)
     self.assertAnswer(other.leftMargin(), 0.25)
     self.assertAnswer(other.propertyCount(), 3)
@@ -233,7 +263,10 @@ class TestQTextFrameFormat(CharonTest):
     #  void QTextFrameFormat::setRightMargin(qreal margin)
     one.setRightMargin(1.5)
     self.assertAnswer(one.rightMargin(), 1.5)
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(), QMap[int, QVariant]({16392: QVariant(1.5)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setRightMargin(0.25)
     self.assertAnswer(other.rightMargin(), 0.25)
     self.assertAnswer(other.propertyCount(), 3)
@@ -244,7 +277,10 @@ class TestQTextFrameFormat(CharonTest):
     #  void QTextFrameFormat::setPadding(qreal padding)
     one.setPadding(1.5)
     self.assertAnswer(one.padding(), 1.5)
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(), QMap[int, QVariant]({16386: QVariant(1.5)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setPadding(0.25)
     self.assertAnswer(other.padding(), 0.25)
     self.assertAnswer(other.propertyCount(), 3)
@@ -255,7 +291,8 @@ class TestQTextFrameFormat(CharonTest):
     #  void QTextFrameFormat::setWidth(qreal width)
     one.setWidth(1.5)
     self.assertAnswer(one.width(), QTextLength(QTextLength.Type(1), 1.5))
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.propertyCount(), 1)
     other.setWidth(0.25)
     self.assertAnswer(other.width(), QTextLength(QTextLength.Type(1), 0.25))
     self.assertAnswer(other.propertyCount(), 3)
@@ -271,7 +308,8 @@ class TestQTextFrameFormat(CharonTest):
     #  void QTextFrameFormat::setHeight(qreal height)
     one.setHeight(1.5)
     self.assertAnswer(one.height(), QTextLength(QTextLength.Type(1), 1.5))
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(one.propertyCount(), 1)
     other.setHeight(0.25)
     self.assertAnswer(other.height(), QTextLength(QTextLength.Type(1), 0.25))
     self.assertAnswer(other.propertyCount(), 3)
@@ -289,7 +327,10 @@ class TestQTextFrameFormat(CharonTest):
     self.assertAnswer(
         one.pageBreakPolicy(),
         QTextFormat.PageBreakFlags.PageBreak_AlwaysBefore)
-    self.assertAnswer(one.propertyCount(), 3)
+    self.assertAnswer(one.isEmpty(), False)
+    self.assertAnswer(
+        one.properties(), QMap[int, QVariant]({28672: QVariant(1)}))
+    self.assertAnswer(one.propertyCount(), 1)
     other.setPageBreakPolicy(
         QTextFormat.PageBreakFlags.PageBreak_AlwaysAfter)
     self.assertAnswer(
@@ -297,11 +338,57 @@ class TestQTextFrameFormat(CharonTest):
         QTextFormat.PageBreakFlags.PageBreak_AlwaysAfter)
     self.assertAnswer(other.propertyCount(), 3)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QTextFrameFormat &a1)
+    self.assertAnswer(
+        self.written(one), QByteArray(b'\x00\x00\x00\x02\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x05\x00\x00\x00\x02\x00\x00@\t\x00\x00\x10\x02'
+            b'\x00\x01\x01\xff\xff\x80\x80\x80\x80\x80\x80\x00\x00?\xf0'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'?\xf0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00?\xf0\x00\x00\x00\x00\x00\x00\x00\x00@\x10\x00\x00'
+            b'\x00\x02\x00\x00\x00\x00\n'))
+
   def test_made(self) -> None:
     """What a new QTextFrameFormat answers."""
     one, other = self.one, self.other
     #  QTextFrameFormat::QTextFrameFormat()
     made = QTextFrameFormat()
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(
+        made.borderBrush(),
+        QBrush(QColor(128, 128, 128, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.borderStyle(), QTextFrameFormat.BorderStyle.BorderStyle_Outset)
+    self.assertAnswer(made.isEmpty(), False)
+    self.assertAnswer(made.type(), 5)
+    self.assertAnswer(made.propertyCount(), 2)
+    self.assertAnswer(made.isCharFormat(), False)
+    self.assertAnswer(made.isFrameFormat(), True)
     #  QTextFrameFormat::QTextFrameFormat(const QTextFrameFormat &other)
     made = QTextFrameFormat(other)
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(
+        made.borderBrush(),
+        QBrush(QColor(128, 128, 128, 255), Qt.BrushStyle(1)))
+    self.assertAnswer(
+        made.borderStyle(), QTextFrameFormat.BorderStyle.BorderStyle_Outset)
+    self.assertAnswer(made.isEmpty(), False)
+    self.assertAnswer(made.type(), 5)
+    self.assertAnswer(made.propertyCount(), 2)
+    self.assertAnswer(made.isCharFormat(), False)
+    self.assertAnswer(made.isFrameFormat(), True)
     made = QTextFrameFormat(one)
+    #  QTextFrameFormat::QTextFrameFormat(const QTextFormat &fmt)
+    made = QTextFrameFormat(QTextFormat(2))
+    made = QTextFrameFormat(QTextFormat(1))
+    self.assertAnswer(made.type(), 1)
+    self.assertAnswer(made.isCharFormat(), False)
+    self.assertAnswer(made.isBlockFormat(), True)

@@ -263,3 +263,10 @@ class TestQDeadlineTimer(CharonTest):
     #  QDeadlineTimer::QDeadlineTimer(const QDeadlineTimer &other)
     made = QDeadlineTimer(other)
     made = QDeadlineTimer(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDeadlineTimer::swap(QDeadlineTimer &other)
+    one.swap(other)
+    other.swap(one)

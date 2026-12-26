@@ -9,7 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QLocale, QObject, QPoint, QPointF, Qt
-from cutienator.QtGraphs import QGraphsTheme
+from cutienator.QtGraphs import QGraphsTheme, QtGraphs3D
 from cutienator.QtGraphsWidgets import Q3DBarsWidgetItem, Q3DGraphsWidgetItem
 from cutienator.QtGui import QVector2D, QVector3D, QWheelEvent
 from cutienator.QtWidgets import QApplication
@@ -93,6 +93,64 @@ class TestQ3DGraphsWidgetItem(CharonTest):
     self.assertEmits(
         other.activeThemeChanged, (activeTheme2,), (activeTheme2,))
 
+  def test_shadow_quality_changed(self) -> None:
+    """What 'shadowQualityChanged' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Q3DGraphsWidgetItem::shadowQualityChanged(QtGraphs3D::ShadowQualit
+    #      y quality)
+    self.assertEmits(
+        one.shadowQualityChanged,
+        (QtGraphs3D.ShadowQuality.Low,),
+        (QtGraphs3D.ShadowQuality.Low,))
+    self.assertEmits(
+        other.shadowQualityChanged,
+        (QtGraphs3D.ShadowQuality.SoftHigh,),
+        (QtGraphs3D.ShadowQuality.SoftHigh,))
+
+  def test_transparency_technique_changed(self) -> None:
+    """What 'transparencyTechniqueChanged' answers."""
+    one, other = self.one, self.other
+    #  void Q3DGraphsWidgetItem::transparencyTechniqueChanged(QtGraphs3D::Tra
+    #      nsparencyTechnique technique)
+    self.assertEmits(
+        one.transparencyTechniqueChanged,
+        (QtGraphs3D.TransparencyTechnique.Approximate,),
+        (QtGraphs3D.TransparencyTechnique.Approximate,))
+    self.assertEmits(
+        other.transparencyTechniqueChanged,
+        (QtGraphs3D.TransparencyTechnique.Accurate,),
+        (QtGraphs3D.TransparencyTechnique.Accurate,))
+
+  def test_selection_mode_changed(self) -> None:
+    """What 'selectionModeChanged' answers."""
+    one, other = self.one, self.other
+    #  void Q3DGraphsWidgetItem::selectionModeChanged(const
+    #      QtGraphs3D::SelectionFlags selectionMode)
+    self.assertEmits(
+        one.selectionModeChanged,
+        (QtGraphs3D.SelectionFlags.Item,),
+        (QtGraphs3D.SelectionFlags.Item,))
+    self.assertEmits(
+        other.selectionModeChanged,
+        (QtGraphs3D.SelectionFlags.MultiSeries,),
+        (QtGraphs3D.SelectionFlags.MultiSeries,))
+
+  def test_selected_element_changed(self) -> None:
+    """What 'selectedElementChanged' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Q3DGraphsWidgetItem::selectedElementChanged(QtGraphs3D::ElementTyp
+    #      e type)
+    self.assertEmits(
+        one.selectedElementChanged,
+        (QtGraphs3D.ElementType.Series,),
+        (QtGraphs3D.ElementType.Series,))
+    self.assertEmits(
+        other.selectedElementChanged,
+        (QtGraphs3D.ElementType.CustomItem,),
+        (QtGraphs3D.ElementType.CustomItem,))
+
   def test_measure_fps_changed(self) -> None:
     """What 'measureFpsChanged' answers."""
     one, other = self.one, self.other
@@ -120,6 +178,20 @@ class TestQ3DGraphsWidgetItem(CharonTest):
     #  void Q3DGraphsWidgetItem::aspectRatioChanged(qreal ratio)
     self.assertEmits(one.aspectRatioChanged, (1.5,), (1.5,))
     self.assertEmits(other.aspectRatioChanged, (0.25,), (0.25,))
+
+  def test_optimization_hint_changed(self) -> None:
+    """What 'optimizationHintChanged' answers."""
+    one, other = self.one, self.other
+    #  void Q3DGraphsWidgetItem::optimizationHintChanged(QtGraphs3D::Optimiza
+    #      tionHint hint)
+    self.assertEmits(
+        one.optimizationHintChanged,
+        (QtGraphs3D.OptimizationHint.Legacy,),
+        (QtGraphs3D.OptimizationHint.Legacy,))
+    self.assertEmits(
+        other.optimizationHintChanged,
+        (QtGraphs3D.OptimizationHint.Legacy,),
+        (QtGraphs3D.OptimizationHint.Legacy,))
 
   def test_polar_changed(self) -> None:
     """What 'polarChanged' answers."""
@@ -188,6 +260,20 @@ class TestQ3DGraphsWidgetItem(CharonTest):
     #  void Q3DGraphsWidgetItem::cutoffMarginChanged(qreal newMargin)
     self.assertEmits(one.cutoffMarginChanged, (1.5,), (1.5,))
     self.assertEmits(other.cutoffMarginChanged, (0.25,), (0.25,))
+
+  def test_camera_preset_changed(self) -> None:
+    """What 'cameraPresetChanged' answers."""
+    one, other = self.one, self.other
+    #  void Q3DGraphsWidgetItem::cameraPresetChanged(QtGraphs3D::CameraPreset
+    #      preset)
+    self.assertEmits(
+        one.cameraPresetChanged,
+        (QtGraphs3D.CameraPreset.FrontLow,),
+        (QtGraphs3D.CameraPreset.FrontLow,))
+    self.assertEmits(
+        other.cameraPresetChanged,
+        (QtGraphs3D.CameraPreset.DirectlyBelow,),
+        (QtGraphs3D.CameraPreset.DirectlyBelow,))
 
   def test_camera_xrotation_changed(self) -> None:
     """What 'cameraXRotationChanged' answers."""
@@ -370,6 +456,20 @@ class TestQ3DGraphsWidgetItem(CharonTest):
     self.assertEmits(one.panEnabledChanged, (True,), (True,))
     self.assertEmits(other.panEnabledChanged, (False,), (False,))
 
+  def test_drag_mode_changed(self) -> None:
+    """What 'dragModeChanged' answers."""
+    one, other = self.one, self.other
+    #  void Q3DGraphsWidgetItem::dragModeChanged(QtGraphs3D::DragMode
+    #      dragMode)
+    self.assertEmits(
+        one.dragModeChanged,
+        (QtGraphs3D.DragMode.Pan,),
+        (QtGraphs3D.DragMode.Pan,))
+    self.assertEmits(
+        other.dragModeChanged,
+        (QtGraphs3D.DragMode.Pan,),
+        (QtGraphs3D.DragMode.Pan,))
+
   def test_selection_enabled_changed(self) -> None:
     """What 'selectionEnabledChanged' answers."""
     one, other = self.one, self.other
@@ -411,3 +511,11 @@ class TestQ3DGraphsWidgetItem(CharonTest):
     #  void Q3DGraphsWidgetItem::gridLineTypeChanged()
     self.assertEmits(one.gridLineTypeChanged, (), ())
     self.assertEmits(other.gridLineTypeChanged, (), ())
+
+class TestQ3DGraphsWidgetItemOfQt(TestQ3DGraphsWidgetItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

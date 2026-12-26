@@ -50,3 +50,10 @@ class TestQContactsPermission(CharonTest):
     #      &other)
     made = QContactsPermission(other)
     made = QContactsPermission(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QContactsPermission::swap(QContactsPermission &other)
+    one.swap(other)
+    other.swap(one)

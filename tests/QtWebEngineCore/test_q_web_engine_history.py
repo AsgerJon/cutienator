@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QDateTime, QUrl
+from cutienator.QtCore import QByteArray, QDateTime, QUrl
 from cutienator.QtGui import QGuiApplication
 from cutienator.QtWebEngineCore import QWebEngineHistory
 from cutienator.QtWebEngineCore import QWebEngineHistoryItem
@@ -202,6 +202,17 @@ class TestQWebEngineHistory(CharonTest):
     #  QWebEngineHistoryModel *QWebEngineHistory::forwardItemsModel() const
     self.assertIs(type(one.forwardItemsModel()), QWebEngineHistoryModel)
     self.assertIs(type(other.forwardItemsModel()), QWebEngineHistoryModel)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QWebEngineHistory &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(b'\x00\x00\x00\x04\x00\x00\x00\x00\xff\xff\xff\xff'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(b'\x00\x00\x00\x04\x00\x00\x00\x00\xff\xff\xff\xff'))
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

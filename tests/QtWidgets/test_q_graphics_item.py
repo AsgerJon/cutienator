@@ -15,9 +15,11 @@ from cutienator.QtGui import QPolygonF, QRegion, QTransform
 from cutienator.QtWidgets import QApplication, QGraphicsBlurEffect
 from cutienator.QtWidgets import QGraphicsItem, QGraphicsRectItem
 from cutienator.QtWidgets import QGraphicsRotation
+from cutienator.QtWidgets import QGraphicsSceneContextMenuEvent
 from cutienator.QtWidgets import QGraphicsSceneDragDropEvent
 from cutienator.QtWidgets import QGraphicsSceneHoverEvent
-from cutienator.QtWidgets import QGraphicsSceneMouseEvent, QGraphicsTransform
+from cutienator.QtWidgets import QGraphicsSceneMouseEvent
+from cutienator.QtWidgets import QGraphicsSceneWheelEvent, QGraphicsTransform
 from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
@@ -1300,6 +1302,21 @@ class TestQGraphicsItem(CharonTest):
     self.assertAnswer(
         other.inputMethodQuery(Qt.InputMethodQuery.ImQueryAll), QVariant())
 
+  def test_supports_extension(self) -> None:
+    """What 'supportsExtension' answers."""
+    one, other = self.one, self.other
+    #  bool QGraphicsItem::supportsExtension(Extension extension) const
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+
   def test_extension(self) -> None:
     """What 'extension' answers."""
     one, other = self.one, self.other
@@ -1374,6 +1391,15 @@ class TestQGraphicsItem(CharonTest):
     self.assertAnswer(one.toolTip(), 'Hello World')
     other.setToolTip('abcdefgh')
     self.assertAnswer(other.toolTip(), 'abcdefgh')
+
+  def test_set_cursor(self) -> None:
+    """What 'setCursor' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::setCursor(const QCursor &cursor)
+    one.setCursor(QCursor(Qt.CursorShape.CrossCursor))
+    self.assertAnswer(one.hasCursor(), True)
+    other.setCursor(QCursor(Qt.CursorShape.WaitCursor))
+    self.assertAnswer(other.hasCursor(), True)
 
   def test_set_visible(self) -> None:
     """What 'setVisible' answers."""
@@ -1735,6 +1761,14 @@ class TestQGraphicsItem(CharonTest):
     self.assertAnswer(
         other.inputMethodHints(), Qt.InputMethodHints.ImhExclusiveInputMask)
 
+  def test_set_extension(self) -> None:
+    """What 'setExtension' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::setExtension(Extension extension, const QVariant
+    #      &variant)
+    one.setExtension(QGraphicsItem.Extension.UserExtension, QVariant(5))
+    other.setExtension(QGraphicsItem.Extension.UserExtension, QVariant('12'))
+
   def test_to_graphics_object(self) -> None:
     """What 'toGraphicsObject' answers."""
     one, other = self.one, self.other
@@ -1951,6 +1985,18 @@ class TestQGraphicsItem(CharonTest):
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.sceneEvent(event), False)
 
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::contextMenuEvent(QGraphicsSceneContextMenuEvent
+    #      *event)
+    event = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
+    one.contextMenuEvent(event)
+    event = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
+    other.contextMenuEvent(event)
+
   def test_drag_enter_event(self) -> None:
     """What 'dragEnterEvent' answers."""
     one, other = self.one, self.other
@@ -2091,6 +2137,15 @@ class TestQGraphicsItem(CharonTest):
     event = QGraphicsSceneMouseEvent(QEvent.Type.GraphicsSceneMouseRelease)
     other.mouseDoubleClickEvent(event)
 
+  def test_wheel_event(self) -> None:
+    """What 'wheelEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent *event)
+    event = QGraphicsSceneWheelEvent(QEvent.Type.GraphicsSceneWheel)
+    one.wheelEvent(event)
+    event = QGraphicsSceneWheelEvent(QEvent.Type.GraphicsSceneWheel)
+    other.wheelEvent(event)
+
   def test_input_method_event(self) -> None:
     """What 'inputMethodEvent' answers."""
     one, other = self.one, self.other
@@ -2136,3 +2191,11 @@ class TestQGraphicsItem(CharonTest):
     #  void QGraphicsItem::prepareGeometryChange()
     one.prepareGeometryChange()
     other.prepareGeometryChange()
+
+class TestQGraphicsItemOfQt(TestQGraphicsItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -118,3 +118,10 @@ class TestQSslCipher(CharonTest):
     #  QSslCipher::QSslCipher(const QSslCipher &other)
     made = QSslCipher(other)
     made = QSslCipher(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSslCipher::swap(QSslCipher &other)
+    one.swap(other)
+    other.swap(one)

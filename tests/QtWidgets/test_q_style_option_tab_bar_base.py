@@ -32,3 +32,6 @@ class TestQStyleOptionTabBarBase(CharonTest):
     #      QStyleOptionTabBarBase &other)
     made = QStyleOptionTabBarBase(other)
     made = QStyleOptionTabBarBase(one)
+    #  QStyleOptionTabBarBase::QStyleOptionTabBarBase(int version)
+    made = QStyleOptionTabBarBase(2)
+    made = QStyleOptionTabBarBase(3)

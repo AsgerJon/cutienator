@@ -9,8 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCharts import QBoxPlotModelMapper, QBoxPlotSeries
-from cutienator.QtCharts import QHBoxPlotModelMapper
-from cutienator.QtCore import QStringList, QStringListModel, Qt
+from cutienator.QtCore import QObject, QStringList, QStringListModel, Qt
 from cutienator.QtWidgets import QApplication
 
 from tests.charon_test import CharonTest
@@ -23,8 +22,8 @@ class TestQBoxPlotModelMapper(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QHBoxPlotModelMapper()
-    self.other = QHBoxPlotModelMapper()
+    self.one = QBoxPlotModelMapper()
+    self.other = QBoxPlotModelMapper()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -90,8 +89,8 @@ class TestQBoxPlotModelMapper(CharonTest):
     """What 'orientation' answers."""
     one, other = self.one, self.other
     #  Qt::Orientation QBoxPlotModelMapper::orientation() const
-    self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
-    self.assertAnswer(other.orientation(), Qt.Orientation.Horizontal)
+    self.assertAnswer(one.orientation(), Qt.Orientation.Vertical)
+    self.assertAnswer(other.orientation(), Qt.Orientation.Vertical)
 
   def test_set_model(self) -> None:
     """What 'setModel' answers."""
@@ -116,14 +115,18 @@ class TestQBoxPlotModelMapper(CharonTest):
     one, other = self.one, self.other
     #  void QBoxPlotModelMapper::setFirst(int first)
     one.setFirst(2)
+    self.assertAnswer(one.first(), 2)
     other.setFirst(3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_count(self) -> None:
     """What 'setCount' answers."""
     one, other = self.one, self.other
     #  void QBoxPlotModelMapper::setCount(int count)
     one.setCount(2)
+    self.assertAnswer(one.count(), 2)
     other.setCount(3)
+    self.assertAnswer(other.count(), 3)
 
   def test_set_first_box_set_section(self) -> None:
     """What 'setFirstBoxSetSection' answers."""
@@ -131,18 +134,32 @@ class TestQBoxPlotModelMapper(CharonTest):
     #  void QBoxPlotModelMapper::setFirstBoxSetSection(int
     #      firstBoxSetSection)
     one.setFirstBoxSetSection(2)
+    self.assertAnswer(one.firstBoxSetSection(), 2)
     other.setFirstBoxSetSection(3)
+    self.assertAnswer(other.firstBoxSetSection(), 3)
 
   def test_set_last_box_set_section(self) -> None:
     """What 'setLastBoxSetSection' answers."""
     one, other = self.one, self.other
     #  void QBoxPlotModelMapper::setLastBoxSetSection(int lastBoxSetSection)
     one.setLastBoxSetSection(2)
+    self.assertAnswer(one.lastBoxSetSection(), 2)
     other.setLastBoxSetSection(3)
+    self.assertAnswer(other.lastBoxSetSection(), 3)
 
   def test_set_orientation(self) -> None:
     """What 'setOrientation' answers."""
     one, other = self.one, self.other
     #  void QBoxPlotModelMapper::setOrientation(Qt::Orientation orientation)
     one.setOrientation(Qt.Orientation.Horizontal)
+    self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
     other.setOrientation(Qt.Orientation.Vertical)
+
+  def test_made(self) -> None:
+    """What a new QBoxPlotModelMapper answers."""
+    #  QBoxPlotModelMapper::QBoxPlotModelMapper(QObject *parent)
+    parent = QObject()
+    made = QBoxPlotModelMapper(parent)
+    parent2 = QObject()
+    made = QBoxPlotModelMapper(parent2)
+    made = QBoxPlotModelMapper()

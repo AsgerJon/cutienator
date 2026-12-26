@@ -187,3 +187,11 @@ class TestQSizeGrip(CharonTest):
     self.assertAnswer(one.event(a0), True)
     a0 = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(a0), True)
+
+class TestQSizeGripOfQt(TestQSizeGrip):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QDate, QDateTime, QRect, QSize, QTime
 from cutienator.QtCore import QTimeZone, Qt
-from cutienator.QtWidgets import QApplication, QDateEdit, QWidget
+from cutienator.QtWidgets import QAbstractSpinBox, QApplication, QDateEdit
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -86,6 +87,8 @@ class TestQDateEdit(CharonTest):
             QTime(0, 0, 0, 0),
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(made.date(), QDate(2024, 2, 29))
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -109,6 +112,8 @@ class TestQDateEdit(CharonTest):
             QTime(0, 0, 0, 0),
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(made.date(), QDate(1999, 12, 31))
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -131,6 +136,8 @@ class TestQDateEdit(CharonTest):
             QTime(0, 0, 0, 0),
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(made.date(), QDate(2024, 2, 29))
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
 
   def test_user_date_changed(self) -> None:
     """What 'userDateChanged' answers."""

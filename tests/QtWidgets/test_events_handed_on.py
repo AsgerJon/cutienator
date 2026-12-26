@@ -12,12 +12,14 @@ from typing import Any, Callable, Dict, List, Set, Tuple
 
 from worktoy.work_test import BaseTest
 
-from cutienator.QtCore import QDate, QEvent, QMimeData, QPoint, QPointF, Qt
-from cutienator.QtCore import QStringList, QStringListModel
+from cutienator.QtCore import QDate, QEvent, QItemSelection, QMimeData
+from cutienator.QtCore import QModelIndex, QPoint, QPointF, QRect, QSize
+from cutienator.QtCore import QStringList, QStringListModel, Qt
 from cutienator.QtGui import QDragEnterEvent
 from cutienator.QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent
 from cutienator.QtGui import QEnterEvent, QFocusEvent, QFont, QHoverEvent
 from cutienator.QtGui import QInputMethodEvent, QKeyEvent, QMouseEvent
+from cutienator.QtGui import QPaintEvent, QPainter, QRegion, QResizeEvent
 from cutienator.QtGui import QStandardItem, QStandardItemModel, QWheelEvent
 from cutienator.QtWidgets import QAbstractItemView, QAbstractScrollArea
 from cutienator.QtWidgets import QApplication, QCalendarWidget, QCheckBox
@@ -29,7 +31,8 @@ from cutienator.QtWidgets import QLineEdit, QListView, QListWidget
 from cutienator.QtWidgets import QPlainTextEdit, QProgressBar, QPushButton
 from cutienator.QtWidgets import QRadioButton, QScrollArea, QScrollBar
 from cutienator.QtWidgets import QSlider, QSpinBox, QSplitter, QStackedWidget
-from cutienator.QtWidgets import QStatusBar, QTabBar, QTabWidget, QTableView
+from cutienator.QtWidgets import QStatusBar, QStyle, QStyleOptionViewItem
+from cutienator.QtWidgets import QTabBar, QTabWidget, QTableView
 from cutienator.QtWidgets import QTableWidget, QTableWidgetItem, QTextBrowser
 from cutienator.QtWidgets import QTextEdit, QToolBox, QToolButton, QTreeView
 from cutienator.QtWidgets import QTreeWidget, QTreeWidgetItem, QWidget
@@ -115,6 +118,79 @@ def modelOf(columns: int) -> QStandardItemModel:
   return model
 
 
+class Plain(QAbstractItemView):
+  """A view of a program, built on none of Qt's own: one row below the
+  other, each as high as Qt says it wants to be."""
+
+  def high(self) -> int:
+    """Gives how high a row is."""
+    return max(self.sizeHintForRow(0), 1)
+
+  def visualRect(self, index: QModelIndex) -> QRect:
+    """Where a row is."""
+    if not index.isValid():
+      return QRect()
+    return QRect(0, index.row() * self.high() - self.verticalOffset(),
+                 self.viewport().width(), self.high())
+
+  def scrollTo(self, index: QModelIndex,
+               hint: Any = QAbstractItemView.ScrollHint.EnsureVisible
+               ) -> None:
+    """Has a row come into sight."""
+    self.verticalScrollBar().setValue(index.row() * self.high())
+
+  def indexAt(self, point: QPoint) -> QModelIndex:
+    """Which row is there."""
+    row = (point.y() + self.verticalOffset()) // self.high()
+    return self.model().index(row, 0, self.rootIndex())
+
+  def moveCursor(self, action: Any, held: Any) -> QModelIndex:
+    """One up or down, or to an end."""
+    names, last = QAbstractItemView.CursorAction, len(ROWS) - 1
+    row = self.currentIndex().row()
+    row = {names.MoveUp: row - 1, names.MoveDown: row + 1,
+           names.MoveHome: 0, names.MoveEnd: last}.get(action, row)
+    return self.model().index(min(max(row, 0), last), 0, self.rootIndex())
+
+  def horizontalOffset(self) -> int:
+    """It does not move to the side."""
+    return 0
+
+  def verticalOffset(self) -> int:
+    """How far it is moved up."""
+    return self.verticalScrollBar().value()
+
+  def isIndexHidden(self, index: QModelIndex) -> bool:
+    """None is."""
+    return False
+
+  def setSelection(self, box: QRect, how: Any) -> None:
+    """Chooses the rows a box touches."""
+    first, last = (self.indexAt(each) for each in (
+        box.topLeft(), box.bottomLeft()))
+    self.selectionModel().select(QItemSelection(first, last), how)
+
+  def visualRegionForSelection(self, chosen: QItemSelection) -> QRegion:
+    """Where the chosen ones are."""
+    out = QRegion()
+    for index in chosen.indexes():
+      out = out.united(self.visualRect(index))
+    return out
+
+  def paintEvent(self, event: QPaintEvent) -> None:
+    """Has the delegate paint each row."""
+    painter = QPainter(self.viewport())
+    for row in range(len(ROWS)):
+      index = self.model().index(row, 0, self.rootIndex())
+      option = QStyleOptionViewItem()
+      self.initViewItemOption(option)
+      option.rect = self.visualRect(index)
+      if self.selectionModel().isSelected(index):
+        option.state |= QStyle.StateFlag.State_Selected
+      self.itemDelegateForIndex(index).paint(painter, option, index)
+    painter.end()
+
+
 def ofView(one: QAbstractItemView) -> List[Any]:
   """What a view stands at."""
   current = one.currentIndex()
@@ -135,6 +211,9 @@ def filled(one: Any, columns: int) -> None:
   """Gives a view a model."""
   one.held = modelOf(columns)
   one.setModel(one.held)
+  if isinstance(one, Plain):
+    #  A view built on none has to say itself how far it can be moved.
+    one.verticalScrollBar().setRange(0, 200)
 
 
 def withScene(one: QGraphicsView) -> None:
@@ -156,6 +235,7 @@ def ofScene(one: QGraphicsView) -> List[Any]:
 #  A class of Qt, what makes one ready, and what it is asked.
 CASES = (
     (QTreeView, lambda one: filled(one, 3), ofView),
+    (Plain, lambda one: filled(one, 1), ofView),
     (QListView, lambda one: filled(one, 1), ofView),
     (QTableView, lambda one: filled(one, 3), ofView),
     (QTextEdit, lambda one: one.setPlainText('\n'.join(ROWS)), ofText),
@@ -407,6 +487,76 @@ class TestEventsHandedOn(BaseTest):
                      'resizeEvent'):
           self.assertIn(name, own.taken)
     self.assertEqual(len(counts), len(cases))
+
+  def test_a_view_of_qts(self) -> None:
+    """What a view built on none of Qt's own is asked, by the ritual for
+    one Qt made and by that for one of a program. Only what the class does
+    not write: one of Qt has nothing of a program in it."""
+    answers = []
+    for isQts in (False, True):
+      one = Plain()
+      filled(one, 1)
+      one.resize(180, 120)
+      one.show()
+      one.setSelectionMode(one.SelectionMode.ExtendedSelection)
+      index = one.model().index(1, 0)
+      if isQts:
+        one.uglySide.__is_ours__ = False
+      base = QAbstractItemView
+      base.setCurrentIndex(one, index)
+      place = QPointF(20., 3.)
+      press, release = (QMouseEvent(
+          kind, place, place, LEFT, held, PLAIN) for kind, held in (
+              (KIND.MouseButtonPress, LEFT),
+              (KIND.MouseButtonRelease, NONE)))
+      told = [
+          base.sizeHintForRow(one, 0), base.sizeHintForColumn(one, 0),
+          base.viewportSizeHint(one).isValid(),
+          base.inputMethodQuery(one, Qt.InputMethodQuery.ImEnabled).value(),
+          [each.row() for each in base.selectedIndexes(one)],
+          base.selectionCommand(one, one.model().index(3, 0), press),
+          type(base.itemDelegateForIndex(one, index)).__name__,
+          base.focusNextPrevChild(one, True),
+          base.edit(one, index, one.EditTrigger.AllEditTriggers, press)]
+      option = QStyleOptionViewItem()
+      base.initViewItemOption(one, option)
+      told.append(option.decorationSize)
+      base.mousePressEvent(one, press)
+      base.mouseReleaseEvent(one, release)
+      told.append(one.currentIndex().row())
+      base.keyboardSearch(one, 'pear 2')
+      told.append(one.currentIndex().row())
+      base.selectAll(one)
+      told.append(len(base.selectedIndexes(one)))
+      base.keyPressEvent(one, QKeyEvent(
+          KIND.KeyPress, Qt.Key.Key_Home, PLAIN))
+      told.append(one.currentIndex().row())
+      base.doItemsLayout(one)
+      base.updateEditorData(one)
+      base.updateEditorGeometries(one)
+      base.updateGeometries(one)
+      base.verticalScrollbarAction(one, 1)
+      base.horizontalScrollbarAction(one, 1)
+      base.verticalScrollbarValueChanged(one, 3)
+      base.horizontalScrollbarValueChanged(one, 0)
+      base.dataChanged(one, index, index)
+      base.rowsInserted(one, QModelIndex(), 0, 0)
+      base.rowsAboutToBeRemoved(one, QModelIndex(), 0, 0)
+      told.append(one.currentIndex().row())
+      base.focusInEvent(one, QFocusEvent(KIND.FocusIn))
+      base.focusOutEvent(one, QFocusEvent(KIND.FocusOut))
+      base.resizeEvent(one, QResizeEvent(QSize(90, 80), QSize(180, 120)))
+      told.append(base.event(one, QEvent(KIND.Leave)))
+      told.append(base.viewportEvent(one, QEvent(KIND.Leave)))
+      base.reset(one)
+      told.append(one.currentIndex().isValid())
+      base.setRootIndex(one, index)
+      told.append(one.rootIndex() == index)
+      one.uglySide.__is_ours__ = True
+      one.close()
+      answers.append(told)
+    self.assertEqual(answers[0], answers[1])
+    self.assertEqual(answers[0][10:13], [1, 5, len(ROWS)])
 
   def test_headers(self) -> None:
     """The header of a view asks what its sections look like."""

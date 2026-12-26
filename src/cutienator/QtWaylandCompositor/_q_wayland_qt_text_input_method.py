@@ -9,24 +9,31 @@ QWaylandQtTextInputMethod binding of the Qt C++
 #  'focusedSurface', 'inputMethodQuery', 'interface', 'interfaceName',
 #  'isSurfaceEnabled', 'sendInputMethodEvent', 'sendKeyEvent', 'setFocus',
 #  written by hand on 2026-12-06, and 'surfaceDisabled', 'surfaceEnabled',
-#  'tr', 'updateInputMethod', written by hand on 2026-12-07 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  'tr', 'updateInputMethod', written by hand on 2026-12-07, and the base
+#  class, what stands on it and 'findIn', by hand on 2026-12-26 (the ledger's
+#  P339), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin
+from . import QWaylandCompositorExtension
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from . import QWaylandObject
 
 
-class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
+class QWaylandQtTextInputMethod(QWaylandCompositorExtension):
   """
   The cute side of Qt's QWaylandQtTextInputMethod: a plain Python object
   standing in front of one C++ QWaylandQtTextInputMethod.
+
+  It is built on the cute 'QWaylandCompositorExtension', as Qt's
+  QWaylandQtTextInputMethod is built on Qt's QWaylandCompositorExtension, and
+  has everything that class has.
 
   What exists
   -----------
@@ -122,6 +129,14 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def extensionInterface(self) -> Optional[int]:
+    """
+    Gives the address of the 'wl_interface' the extension is known by, as
+    'interface' does. Written by hand on 2026-12-26: the class template Qt's
+    QWaylandQtTextInputMethod is built on writes it (the ledger's P339).
+    """
+    return QWaylandQtTextInputMethod.interface()
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -459,6 +474,30 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  def findIn(
+      container: Optional[QWaylandObject],
+  ) -> Optional[QWaylandQtTextInputMethod]:
+    """
+    Gives the QWaylandQtTextInputMethod among the extensions of 'container',
+    or None where it has none. Written by hand on 2026-12-26, as the 'findIn'
+    of the class template Qt's QWaylandQtTextInputMethod is built on (the
+    ledger's P339).
+
+    Parameters
+    ----------
+
+    container : Optional[QWaylandObject]
+      Most often the compositor.
+
+    Raises
+    ------
+
+    TypeException
+      'container' is something else.
+    """
+    return QWaylandQtTextInputMethod._findIn(container)
 
   def isSurfaceEnabled(self, surface: Optional[QWaylandSurface]) -> bool:
     """

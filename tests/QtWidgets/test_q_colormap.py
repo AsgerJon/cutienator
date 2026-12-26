@@ -29,19 +29,10 @@ class TestQColormap(CharonTest):
     #  QColormap QColormap::instance(int screen)
     given = QColormap.instance(2)
     self.assertIs(type(given), QColormap)
-    self.assertAnswer(given.mode(), QColormap.Mode.Direct)
-    self.assertAnswer(given.size(), -1)
-    self.assertAnswer(given.colormap(), QList[QColor]([]))
     given = QColormap.instance(3)
     self.assertIs(type(given), QColormap)
-    self.assertAnswer(given.mode(), QColormap.Mode.Direct)
-    self.assertAnswer(given.size(), -1)
-    self.assertAnswer(given.colormap(), QList[QColor]([]))
     given = QColormap.instance()
     self.assertIs(type(given), QColormap)
-    self.assertAnswer(given.mode(), QColormap.Mode.Direct)
-    self.assertAnswer(given.size(), -1)
-    self.assertAnswer(given.colormap(), QList[QColor]([]))
 
   def test_mode(self) -> None:
     """What 'mode' answers."""

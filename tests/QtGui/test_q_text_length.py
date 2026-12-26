@@ -7,6 +7,7 @@ TestQTextLength asks each function of QTextLength what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication, QTextLength
 
 from tests.charon_test import CharonTest
@@ -65,6 +66,17 @@ class TestQTextLength(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(
         other != QTextLength(QTextLength.Type.FixedLength, 2.5), True)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QTextLength &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(b'\x00\x00\x00\x01@\x04\x00\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(b'\x00\x00\x00\x02@D\x00\x00\x00\x00\x00\x00'))
 
   def test_made(self) -> None:
     """What a new QTextLength answers."""

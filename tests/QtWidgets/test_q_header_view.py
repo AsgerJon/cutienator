@@ -14,7 +14,8 @@ from cutienator.QtCore import QStringListModel, Qt
 from cutienator.QtGui import QMouseEvent, QPaintEvent, QPainter, QPixmap
 from cutienator.QtGui import QRegion
 from cutienator.QtWidgets import QAbstractItemView, QApplication, QHeaderView
-from cutienator.QtWidgets import QStyleOptionHeader, QWidget
+from cutienator.QtWidgets import QStyleOptionFrame, QStyleOptionHeader
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -763,8 +764,10 @@ class TestQHeaderView(CharonTest):
     #  void QHeaderView::setOffset(int offset)
     one.setOffset(2)
     self.assertAnswer(one.offset(), 2)
+    self.assertAnswer(one.horizontalOffset(), 2)
     other.setOffset(3)
     self.assertAnswer(other.offset(), 3)
+    self.assertAnswer(other.verticalOffset(), 3)
 
   def test_set_offset_to_section_position(self) -> None:
     """What 'setOffsetToSectionPosition' answers."""
@@ -1324,6 +1327,22 @@ class TestQHeaderView(CharonTest):
     other.scrollTo(
         QModelIndex(), QAbstractItemView.ScrollHint.PositionAtCenter)
 
+  def test_move_cursor(self) -> None:
+    """What 'moveCursor' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QHeaderView::moveCursor(CursorAction a0,
+    #      Qt::KeyboardModifiers a1)
+    self.assertAnswer(
+        one.moveCursor(
+            QAbstractItemView.CursorAction.MoveDown,
+            Qt.KeyboardModifiers.ShiftModifier),
+        QModelIndex())
+    self.assertAnswer(
+        other.moveCursor(
+            QAbstractItemView.CursorAction.MovePrevious,
+            Qt.KeyboardModifiers.KeyboardModifierMask),
+        QModelIndex())
+
   def test_init_style_option_for_index(self) -> None:
     """What 'initStyleOptionForIndex' answers."""
     one, other = self.one, self.other
@@ -1333,3 +1352,25 @@ class TestQHeaderView(CharonTest):
     one.initStyleOptionForIndex(option, 2)
     option = QStyleOptionHeader()
     other.initStyleOptionForIndex(option, 3)
+
+  def test_init_style_option(self) -> None:
+    """What 'initStyleOption' answers."""
+    one, other = self.one, self.other
+    #  void QHeaderView::initStyleOption(QStyleOptionHeader *option) const
+    option = QStyleOptionHeader()
+    one.initStyleOption(option)
+    option = QStyleOptionHeader()
+    other.initStyleOption(option)
+    #  void QHeaderView::initStyleOption(QStyleOptionFrame *option) const
+    option = QStyleOptionFrame()
+    one.initStyleOption(option)
+    option = QStyleOptionFrame()
+    other.initStyleOption(option)
+
+class TestQHeaderViewOfQt(TestQHeaderView):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

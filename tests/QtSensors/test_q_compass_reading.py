@@ -80,3 +80,11 @@ class TestQCompassReading(CharonTest):
     parent2 = QObject()
     made = QCompassReading(parent2)
     made = QCompassReading()
+
+class TestQCompassReadingOfQt(TestQCompassReading):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

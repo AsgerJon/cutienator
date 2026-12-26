@@ -109,8 +109,10 @@ class TestQHCandlestickModelMapper(CharonTest):
     #  void QHCandlestickModelMapper::setTimestampColumn(int timestampColumn)
     one.setTimestampColumn(2)
     self.assertAnswer(one.timestampColumn(), 2)
+    self.assertAnswer(one.timestamp(), 2)
     other.setTimestampColumn(3)
     self.assertAnswer(other.timestampColumn(), 3)
+    self.assertAnswer(other.timestamp(), 3)
 
   def test_set_open_column(self) -> None:
     """What 'setOpenColumn' answers."""
@@ -118,8 +120,10 @@ class TestQHCandlestickModelMapper(CharonTest):
     #  void QHCandlestickModelMapper::setOpenColumn(int openColumn)
     one.setOpenColumn(2)
     self.assertAnswer(one.openColumn(), 2)
+    self.assertAnswer(one.open(), 2)
     other.setOpenColumn(3)
     self.assertAnswer(other.openColumn(), 3)
+    self.assertAnswer(other.open(), 3)
 
   def test_set_high_column(self) -> None:
     """What 'setHighColumn' answers."""
@@ -127,8 +131,10 @@ class TestQHCandlestickModelMapper(CharonTest):
     #  void QHCandlestickModelMapper::setHighColumn(int highColumn)
     one.setHighColumn(2)
     self.assertAnswer(one.highColumn(), 2)
+    self.assertAnswer(one.high(), 2)
     other.setHighColumn(3)
     self.assertAnswer(other.highColumn(), 3)
+    self.assertAnswer(other.high(), 3)
 
   def test_set_low_column(self) -> None:
     """What 'setLowColumn' answers."""
@@ -136,8 +142,10 @@ class TestQHCandlestickModelMapper(CharonTest):
     #  void QHCandlestickModelMapper::setLowColumn(int lowColumn)
     one.setLowColumn(2)
     self.assertAnswer(one.lowColumn(), 2)
+    self.assertAnswer(one.low(), 2)
     other.setLowColumn(3)
     self.assertAnswer(other.lowColumn(), 3)
+    self.assertAnswer(other.low(), 3)
 
   def test_set_close_column(self) -> None:
     """What 'setCloseColumn' answers."""
@@ -145,8 +153,10 @@ class TestQHCandlestickModelMapper(CharonTest):
     #  void QHCandlestickModelMapper::setCloseColumn(int closeColumn)
     one.setCloseColumn(2)
     self.assertAnswer(one.closeColumn(), 2)
+    self.assertAnswer(one.close(), 2)
     other.setCloseColumn(3)
     self.assertAnswer(other.closeColumn(), 3)
+    self.assertAnswer(other.close(), 3)
 
   def test_set_first_set_row(self) -> None:
     """What 'setFirstSetRow' answers."""
@@ -154,8 +164,10 @@ class TestQHCandlestickModelMapper(CharonTest):
     #  void QHCandlestickModelMapper::setFirstSetRow(int firstSetRow)
     one.setFirstSetRow(2)
     self.assertAnswer(one.firstSetRow(), 2)
+    self.assertAnswer(one.firstSetSection(), 2)
     other.setFirstSetRow(3)
     self.assertAnswer(other.firstSetRow(), 3)
+    self.assertAnswer(other.firstSetSection(), 3)
 
   def test_set_last_set_row(self) -> None:
     """What 'setLastSetRow' answers."""
@@ -163,8 +175,10 @@ class TestQHCandlestickModelMapper(CharonTest):
     #  void QHCandlestickModelMapper::setLastSetRow(int lastSetRow)
     one.setLastSetRow(2)
     self.assertAnswer(one.lastSetRow(), 2)
+    self.assertAnswer(one.lastSetSection(), 2)
     other.setLastSetRow(3)
     self.assertAnswer(other.lastSetRow(), 3)
+    self.assertAnswer(other.lastSetSection(), 3)
 
   def test_made(self) -> None:
     """What a new QHCandlestickModelMapper answers."""
@@ -223,3 +237,11 @@ class TestQHCandlestickModelMapper(CharonTest):
     #  void QHCandlestickModelMapper::lastSetRowChanged()
     self.assertEmits(one.lastSetRowChanged, (), ())
     self.assertEmits(other.lastSetRowChanged, (), ())
+
+class TestQHCandlestickModelMapperOfQt(TestQHCandlestickModelMapper):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

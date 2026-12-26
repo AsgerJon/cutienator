@@ -489,3 +489,11 @@ class TestQBoxLayout(CharonTest):
     #  QLayoutItem *QBoxLayout::takeAt(int a0)
     self.assertIsNone(one.takeAt(2))
     self.assertIsNone(other.takeAt(3))
+
+class TestQBoxLayoutOfQt(TestQBoxLayout):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

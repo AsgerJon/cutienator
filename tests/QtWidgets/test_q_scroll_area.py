@@ -75,8 +75,10 @@ class TestQScrollArea(CharonTest):
     #  void QScrollArea::setWidget(QWidget *widget)
     widget = QWidget()
     one.setWidget(widget)
+    self.assertAnswer(one.viewportSizeHint(), QSize(0, 0))
     widget2 = QWidget()
     other.setWidget(widget2)
+    self.assertAnswer(other.viewportSizeHint(), QSize(0, 0))
 
   def test_set_widget_resizable(self) -> None:
     """What 'setWidgetResizable' answers."""
@@ -217,3 +219,11 @@ class TestQScrollArea(CharonTest):
     #  void QScrollArea::scrollContentsBy(int dx, int dy)
     one.scrollContentsBy(2, 3)
     other.scrollContentsBy(3, 5)
+
+class TestQScrollAreaOfQt(TestQScrollArea):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

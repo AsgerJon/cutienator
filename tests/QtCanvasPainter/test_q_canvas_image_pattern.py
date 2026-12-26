@@ -9,7 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCanvasPainter import QCanvasImage, QCanvasImagePattern
-from cutienator.QtCore import QPointF, QSizeF
+from cutienator.QtCore import QByteArray, QPointF, QSizeF
 from cutienator.QtGui import QColor
 from cutienator.QtWidgets import QApplication
 
@@ -136,6 +136,33 @@ class TestQCanvasImagePattern(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QCanvasImagePattern(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasImagePattern
+    #      &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00@Y\x00\x00\x00\x00\x00\x00@Y\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x01\xff\xff\xff\xff\xff\xff\xff'
+            b'\xff\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00@Y\x00\x00\x00\x00\x00\x00@Y\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x01\xff\xff\xff\xff\xff\xff\xff'
+            b'\xff\x00\x00'))
+    #  QDebug operator<<(QDebug a0, const QCanvasImagePattern &a1)
+    self.assertAnswer(
+        self.debugged(one),
+        'QCanvasImagePattern(QPointF(0,0), QSizeF(100, 100)) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QCanvasImagePattern(QPointF(0,0), QSizeF(100, 100)) ')
+
   def test_made(self) -> None:
     """What a new QCanvasImagePattern answers."""
     one, other = self.one, self.other
@@ -168,3 +195,10 @@ class TestQCanvasImagePattern(CharonTest):
     #      &a0)
     made = QCanvasImagePattern(other)
     made = QCanvasImagePattern(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasImagePattern::swap(QCanvasImagePattern &other)
+    one.swap(other)
+    other.swap(one)

@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QPointF, QRectF, QVariant, Qt
 from cutienator.QtGui import QImage, QPainter, QPainterPath, QPixmap
-from cutienator.QtWidgets import QApplication, QGraphicsPixmapItem
-from cutienator.QtWidgets import QGraphicsRectItem, QStyleOptionGraphicsItem
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QApplication, QGraphicsItem
+from cutienator.QtWidgets import QGraphicsPixmapItem, QGraphicsRectItem
+from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -116,6 +116,21 @@ class TestQGraphicsPixmapItem(CharonTest):
     self.assertAnswer(
         other.shapeMode(), QGraphicsPixmapItem.ShapeMode.MaskShape)
 
+  def test_supports_extension(self) -> None:
+    """What 'supportsExtension' answers."""
+    one, other = self.one, self.other
+    #  bool QGraphicsPixmapItem::supportsExtension(Extension extension) const
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+
   def test_extension(self) -> None:
     """What 'extension' answers."""
     one, other = self.one, self.other
@@ -181,6 +196,14 @@ class TestQGraphicsPixmapItem(CharonTest):
     self.assertAnswer(
         other.shapeMode(), QGraphicsPixmapItem.ShapeMode.HeuristicMaskShape)
 
+  def test_set_extension(self) -> None:
+    """What 'setExtension' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsPixmapItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    one.setExtension(QGraphicsItem.Extension.UserExtension, QVariant(5))
+    other.setExtension(QGraphicsItem.Extension.UserExtension, QVariant('12'))
+
   def test_made(self) -> None:
     """What a new QGraphicsPixmapItem answers."""
     #  QGraphicsPixmapItem::QGraphicsPixmapItem(QGraphicsItem *parent)
@@ -230,3 +253,11 @@ class TestQGraphicsPixmapItem(CharonTest):
     painter2 = QPainter(QPixmap(40, 30))
     widget2 = QWidget()
     other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
+
+class TestQGraphicsPixmapItemOfQt(TestQGraphicsPixmapItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

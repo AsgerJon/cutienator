@@ -7,7 +7,7 @@ Testqfloat16 asks each function of qfloat16 what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import qfloat16
+from cutienator.QtCore import QByteArray, qfloat16
 
 from tests.charon_test import CharonTest
 
@@ -283,6 +283,13 @@ class Testqfloat16(CharonTest):
     self.assertAnswer(other >= 0.25, True)
     self.assertAnswer(one >= 3.0, False)
     self.assertAnswer(other >= -2.5, True)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &ds, qfloat16 f)
+    self.assertAnswer(self.written(one), QByteArray(b'>\x00'))
+    self.assertAnswer(self.written(other), QByteArray(b'4\x00'))
 
   def test_made(self) -> None:
     """What a new qfloat16 answers."""

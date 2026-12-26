@@ -417,3 +417,11 @@ class TestQCompleter(CharonTest):
         one.highlighted[QModelIndex], (QModelIndex(),), (QModelIndex(),))
     self.assertEmits(
         other.highlighted[QModelIndex], (QModelIndex(),), (QModelIndex(),))
+
+class TestQCompleterOfQt(TestQCompleter):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

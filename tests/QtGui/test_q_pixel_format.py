@@ -245,6 +245,19 @@ class TestQPixelFormat(CharonTest):
             5),
         True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QPixelFormat &format)
+    self.assertAnswer(
+        self.debugged(one),
+        'QPixelFormat(BGR,bpp=22,UnsignedShort,BigEndian,ch=6[2-3-5-7-2-3],'
+        'IgnoresAlpha=3,AtEnd) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QPixelFormat(RGB,bpp=0,UnsignedInteger,LittleEndian,ch=0[],NoAlpha'
+        ') ')
+
   def test_made(self) -> None:
     """What a new QPixelFormat answers."""
     one, other = self.one, self.other

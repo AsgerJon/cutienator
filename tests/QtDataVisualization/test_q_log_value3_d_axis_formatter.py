@@ -142,3 +142,11 @@ class TestQLogValue3DAxisFormatter(CharonTest):
     #  void QLogValue3DAxisFormatter::showEdgeLabelsChanged(bool enabled)
     self.assertEmits(one.showEdgeLabelsChanged, (True,), (True,))
     self.assertEmits(other.showEdgeLabelsChanged, (False,), (False,))
+
+class TestQLogValue3DAxisFormatterOfQt(TestQLogValue3DAxisFormatter):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

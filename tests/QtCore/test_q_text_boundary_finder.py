@@ -114,6 +114,20 @@ class TestQTextBoundaryFinder(CharonTest):
     self.assertAnswer(
         made.boundaryReasons(), QTextBoundaryFinder.BoundaryReasons(191))
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QTextBoundaryFinder::swap(QTextBoundaryFinder &other)
+    one.swap(other)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.type(), QTextBoundaryFinder.BoundaryType.Grapheme)
+    self.assertAnswer(one.string(), '')
+    self.assertAnswer(one.isAtBoundary(), False)
+    self.assertAnswer(
+        one.boundaryReasons(),
+        QTextBoundaryFinder.BoundaryReasons.NotAtBoundary)
+    other.swap(one)
+
   def test_to_start(self) -> None:
     """What 'toStart' answers."""
     one, other = self.one, self.other

@@ -254,3 +254,15 @@ class TestQNetworkProxyQuery(CharonTest):
     self.assertAnswer(made.protocolTag(), '')
     self.assertAnswer(made.url(), QUrl())
     made = QNetworkProxyQuery(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QNetworkProxyQuery::swap(QNetworkProxyQuery &other)
+    one.swap(other)
+    self.assertAnswer(
+        one.queryType(), QNetworkProxyQuery.QueryType.TcpSocket)
+    self.assertAnswer(one.peerPort(), -1)
+    self.assertAnswer(one.protocolTag(), '')
+    self.assertAnswer(one.url(), QUrl())
+    other.swap(one)

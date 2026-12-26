@@ -145,3 +145,16 @@ class TestQSqlError(CharonTest):
     self.assertAnswer(made.text(), '')
     self.assertAnswer(made.isValid(), False)
     made = QSqlError(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSqlError::swap(QSqlError &other)
+    one.swap(other)
+    self.assertAnswer(one.driverText(), '')
+    self.assertAnswer(one.databaseText(), '')
+    self.assertAnswer(one.type(), QSqlError.ErrorType.NoError)
+    self.assertAnswer(one.nativeErrorCode(), '')
+    self.assertAnswer(one.text(), '')
+    self.assertAnswer(one.isValid(), False)
+    other.swap(one)

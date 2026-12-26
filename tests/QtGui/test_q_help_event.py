@@ -75,6 +75,17 @@ class TestQHelpEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QHelpEvent answers."""
+    one, other = self.one, self.other
+    #  QHelpEvent::QHelpEvent(const QHelpEvent &a0)
+    made = QHelpEvent(other)
+    self.assertAnswer(made.x(), 2)
+    self.assertAnswer(made.y(), 1)
+    self.assertAnswer(made.globalX(), 12)
+    self.assertAnswer(made.globalY(), 11)
+    self.assertAnswer(made.pos(), QPoint(2, 1))
+    self.assertAnswer(made.globalPos(), QPoint(12, 11))
+    self.assertAnswer(made.type(), QEvent.Type.WhatsThis)
+    made = QHelpEvent(one)
     #  QHelpEvent::QHelpEvent(Type type, const QPoint &pos, const QPoint
     #      &globalPos)
     made = QHelpEvent(QEvent.Type.Timer, QPoint(3, -4), QPoint(-7, 5))
@@ -93,3 +104,11 @@ class TestQHelpEvent(CharonTest):
     self.assertAnswer(made.pos(), QPoint(-7, 5))
     self.assertAnswer(made.globalPos(), QPoint(12, 9))
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+
+class TestQHelpEventOfQt(TestQHelpEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

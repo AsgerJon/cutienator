@@ -177,6 +177,34 @@ class TestQTabletEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QTabletEvent answers."""
+    one, other = self.one, self.other
+    #  QTabletEvent::QTabletEvent(const QTabletEvent &a0)
+    made = QTabletEvent(other)
+    self.assertAnswer(made.pos(), QPoint(-1, 3))
+    self.assertAnswer(made.globalPos(), QPoint(4, 1))
+    self.assertAnswer(made.posF(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.globalPosF(), QPointF(4.0, 0.5))
+    self.assertAnswer(made.x(), -1)
+    self.assertAnswer(made.y(), 3)
+    self.assertAnswer(made.globalX(), 4)
+    self.assertAnswer(made.globalY(), 1)
+    self.assertAnswer(made.hiResGlobalX(), 4.0)
+    self.assertAnswer(made.hiResGlobalY(), 0.5)
+    self.assertAnswer(made.pressure(), 0.25)
+    self.assertAnswer(made.rotation(), 3.0)
+    self.assertAnswer(made.z(), 1.5)
+    self.assertAnswer(made.tangentialPressure(), -2.5)
+    self.assertAnswer(made.xTilt(), 0.25)
+    self.assertAnswer(made.yTilt(), 3.0)
+    self.assertAnswer(made.button(), Qt.MouseButton.MouseButtonMask)
+    self.assertAnswer(made.buttons(), Qt.MouseButtons.MouseButtonMask)
+    self.assertAnswer(made.position(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.scenePosition(), QPointF(-0.75, 3.25))
+    self.assertAnswer(made.globalPosition(), QPointF(4.0, 0.5))
+    self.assertAnswer(
+        made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+    made = QTabletEvent(one)
     #  QTabletEvent::QTabletEvent(Type t, const QPointingDevice *device,
     #      const QPointF &pos, const QPointF &globalPos, qreal pressure,
     #      float xTilt, float yTilt, float tangentialPressure, qreal
@@ -236,3 +264,11 @@ class TestQTabletEvent(CharonTest):
     self.assertAnswer(
         made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
     self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+
+class TestQTabletEventOfQt(TestQTabletEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

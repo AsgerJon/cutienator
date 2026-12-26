@@ -6,8 +6,9 @@ QWaylandIviSurface binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandivisurface.h, Qt 6.12.0. Changes made here are
 #  lost, save 'data', written by hand on 2026-12-07, and '__init__',
-#  'initialize', 'createIntegration', written by hand on 2026-12-23, and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'initialize', 'createIntegration', written by hand on 2026-12-23, and the
+#  base class, what stands on it and 'findIn', by hand on 2026-12-26 (the
+#  ledger's P339), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,22 +17,23 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QObject
+from . import QWaylandShellSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QObject, QSize
-  from . import QWaylandIviApplication, QWaylandQuickShellIntegration
+  from ..QtCore import QByteArray, QMetaObject, QSize
+  from . import QWaylandIviApplication, QWaylandObject
+  from . import QWaylandQuickShellIntegration
   from . import QWaylandQuickShellSurfaceItem, QWaylandResource
   from . import QWaylandSurface, QWaylandSurfaceRole
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QObject = WAIT['QObject']
   QSize = WAIT['QSize']
   QWaylandIviApplication = WAIT['QWaylandIviApplication']
   QWaylandQuickShellSurfaceItem = WAIT['QWaylandQuickShellSurfaceItem']
@@ -43,10 +45,13 @@ else:
 NoneType = type(None)
 
 
-class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
+class QWaylandIviSurface(QWaylandShellSurface):
   """
   The cute side of Qt's QWaylandIviSurface: a plain Python object standing in
   front of one C++ QWaylandIviSurface.
+
+  It is built on the cute 'QWaylandShellSurface', as Qt's QWaylandIviSurface
+  is built on Qt's QWaylandShellSurface, and has everything that class has.
 
   What exists
   -----------
@@ -74,8 +79,8 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWaylandIviSurface is created at the first use, not by
-    'QWaylandIviSurface(...)'.
+  - The C++ QWaylandIviSurface is created by 'QWaylandIviSurface(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken where Qt takes an object by its address, or text as C has
@@ -83,6 +88,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     as in C++; where it is known to end the program, as for an event, None is
     refused.
   - Python never removes the C++ QWaylandIviSurface.
+  - Qt tells when it has removed the C++ QWaylandIviSurface. Every call on
+    the cute object, and every use of it as an argument, then raises
+    'RuntimeError', and nothing reaches C++.
   - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
     QObject, which reads as a sequence of Python and holds the surface
     alive; see 'QQmlListProperty'.
@@ -228,7 +236,6 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
         'jectEx',
         CuteMixin._anAddress(list, True), index,
     )
-    from ..QtCore import QObject
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -297,6 +304,29 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  def findIn(
+      container: Optional[QWaylandObject],
+  ) -> Optional[QWaylandIviSurface]:
+    """
+    Gives the QWaylandIviSurface among the extensions of 'container', or None
+    where it has none. Written by hand on 2026-12-26, as the 'findIn' of the
+    class template Qt's QWaylandIviSurface is built on (the ledger's P339).
+
+    Parameters
+    ----------
+
+    container : Optional[QWaylandObject]
+      Most often the compositor.
+
+    Raises
+    ------
+
+    TypeException
+      'container' is something else.
+    """
+    return QWaylandIviSurface._findIn(container)
 
   @staticmethod
   def role() -> Optional[QWaylandSurfaceRole]:
@@ -369,30 +399,13 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWaylandIviSurface'
 
-  #  The functions Qt calls itself that QWaylandIviSurface is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  #  A function Qt calls itself and that cannot be handed to Python: Qt
+  #  declares it private here. A class of a program that writes it anew is
+  #  refused, since Qt would never call what it wrote; see
+  #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
       'initialize': (
           'void QWaylandIviSurface::initialize()',
-      ),
-  }
-
-  #  The functions Qt calls itself that QWaylandIviSurface is the first to
-  #  declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
-      'createIntegration': (
-          ('_ZN18QWaylandIviSurface17createIntegrationEP29QWaylandQuickShel'
-           'lSurfaceItem',
-           ('address', 'address',
-            'QtWaylandCompositor:QWaylandQuickShellIntegration'),
-           (
-               ('address', 'address',
-                'QtWaylandCompositor:QWaylandQuickShellSurfaceItem'),
-           )),
       ),
   }
 
@@ -407,6 +420,14 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def extensionInterface(self) -> Optional[int]:
+    """
+    Gives the address of the 'wl_interface' the extension is known by, as
+    'interface' does. Written by hand on 2026-12-26: the class template Qt's
+    QWaylandIviSurface is built on writes it (the ledger's P339).
+    """
+    return QWaylandIviSurface.interface()
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -474,9 +495,8 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandIviSurface::QWaylandIviSurface()', which is called at the first
-    use.
+    Calls Qt's 'QWaylandIviSurface::QWaylandIviSurface()' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandivisurface.html#QWaylandIviSurface
@@ -495,10 +515,9 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
       resource: QWaylandResource,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandIviSurface::QWaylandIviSurface(QWaylandIviApplication
+    Calls Qt's 'QWaylandIviSurface::QWaylandIviSurface(QWaylandIviApplication
     *application, QWaylandSurface *surface, uint iviId, const
-    QWaylandResource &resource)', which is called at the first use.
+    QWaylandResource &resource)' at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandivisurface.html#QWaylandIviSurface
@@ -593,6 +612,16 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
         self._valueOf(resource),
     )
 
+  @overload()
+  def initialize(self) -> None:
+    """
+    Calls Qt's 'void QWaylandIviSurface::initialize()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandivisurface.html#initialize
+    """
+    #  void QWaylandIviSurface::initialize()
+    self.uglySide.call('ritual_ZN18QWaylandIviSurface10initializeEv')
+
   @overload(QSize)
   def sendConfigure(self, size: QSize) -> None:
     """
@@ -614,9 +643,10 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(QWaylandQuickShellSurfaceItem)
+  @overload(NoneType)
   def createIntegration(
       self,
-      item: QWaylandQuickShellSurfaceItem,
+      item: Optional[QWaylandQuickShellSurfaceItem],
   ) -> Optional[QWaylandQuickShellIntegration]:
     """
     Calls Qt's 'QWaylandQuickShellIntegration
@@ -629,8 +659,8 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    item : QWaylandQuickShellSurfaceItem
-      Passed on as the address of its C++ object.
+    item : Optional[QWaylandQuickShellSurfaceItem]
+      Passed on as the address of its C++ object. None is refused.
 
     Returns
     -------
@@ -643,11 +673,13 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     ------
 
     ValueError
-      'item' has another shell surface, or none: Qt takes it from there.
+      'item' has another shell surface, or none, or is None: Qt takes the
+      surface from there.
     """
     #  QWaylandQuickShellIntegration *QWaylandIviSurface::createIntegration(
     #      QWaylandQuickShellSurfaceItem *item)
-    if not isinstance(item.shellSurface(), QWaylandIviSurface):
+    shown = None if item is None else item.shellSurface()
+    if not isinstance(shown, QWaylandIviSurface):
       info = """The item has no shell surface of this class: Qt calls this
         itself, when 'setShellSurface' gives it one"""
       raise ValueError(' '.join(info.split()))

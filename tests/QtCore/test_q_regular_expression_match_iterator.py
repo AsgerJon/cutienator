@@ -87,6 +87,14 @@ class TestQRegularExpressionMatchIterator(CharonTest):
     made = QRegularExpressionMatchIterator(other)
     made = QRegularExpressionMatchIterator(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QRegularExpressionMatchIterator::swap(
+    #      QRegularExpressionMatchIterator &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_next(self) -> None:
     """What 'next' answers."""
     one, other = self.one, self.other

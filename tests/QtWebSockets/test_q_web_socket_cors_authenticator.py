@@ -56,3 +56,12 @@ class TestQWebSocketCorsAuthenticator(CharonTest):
     made = QWebSocketCorsAuthenticator(other)
     self.assertAnswer(made.origin(), 'abcdefgh')
     made = QWebSocketCorsAuthenticator(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebSocketCorsAuthenticator::swap(QWebSocketCorsAuthenticator
+    #      &other)
+    one.swap(other)
+    self.assertAnswer(one.origin(), 'abcdefgh')
+    other.swap(one)

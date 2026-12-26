@@ -30,3 +30,10 @@ class TestQMicrophonePermission(CharonTest):
     #      QMicrophonePermission &other)
     made = QMicrophonePermission(other)
     made = QMicrophonePermission(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QMicrophonePermission::swap(QMicrophonePermission &other)
+    one.swap(other)
+    other.swap(one)

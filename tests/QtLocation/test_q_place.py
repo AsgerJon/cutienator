@@ -359,6 +359,13 @@ class TestQPlace(CharonTest):
     made = QPlace(other)
     made = QPlace(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPlace::swap(QPlace &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_append_contact_detail(self) -> None:
     """What 'appendContactDetail' answers."""
     one, other = self.one, self.other

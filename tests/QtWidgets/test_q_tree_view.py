@@ -735,7 +735,25 @@ class TestQTreeView(CharonTest):
     #  void QTreeView::rowsAboutToBeRemoved(const QModelIndex &parent, int
     #      start, int end)
     one.rowsAboutToBeRemoved(QModelIndex(), 2, 3)
+    self.assertAnswer(one.state(), QAbstractItemView.State.CollapsingState)
     other.rowsAboutToBeRemoved(QModelIndex(), 3, 5)
+    self.assertAnswer(other.state(), QAbstractItemView.State.CollapsingState)
+
+  def test_move_cursor(self) -> None:
+    """What 'moveCursor' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QTreeView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    self.assertAnswer(
+        one.moveCursor(
+            QAbstractItemView.CursorAction.MoveDown,
+            Qt.KeyboardModifiers.ShiftModifier),
+        QModelIndex())
+    self.assertAnswer(
+        other.moveCursor(
+            QAbstractItemView.CursorAction.MovePrevious,
+            Qt.KeyboardModifiers.KeyboardModifierMask),
+        QModelIndex())
 
   def test_change_event(self) -> None:
     """What 'changeEvent' answers."""
@@ -880,6 +898,9 @@ class TestQTreeView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dragMoveEvent(event)
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     event = QDragMoveEvent(
         QPoint(3, 4),
         Qt.DropAction.CopyAction,
@@ -887,6 +908,9 @@ class TestQTreeView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dragMoveEvent(event)
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
 
   def test_viewport_event(self) -> None:
     """What 'viewportEvent' answers."""
@@ -934,3 +958,11 @@ class TestQTreeView(CharonTest):
     #      QModelIndex &previous)
     one.currentChanged(QModelIndex(), QModelIndex())
     other.currentChanged(QModelIndex(), QModelIndex())
+
+class TestQTreeViewOfQt(TestQTreeView):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

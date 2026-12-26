@@ -51,3 +51,10 @@ class TestQDnsDomainNameRecord(CharonTest):
     #      &other)
     made = QDnsDomainNameRecord(other)
     made = QDnsDomainNameRecord(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDnsDomainNameRecord::swap(QDnsDomainNameRecord &other)
+    one.swap(other)
+    other.swap(one)

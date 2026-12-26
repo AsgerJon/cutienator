@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QEvent, QPoint, QRect, QSize
 from cutienator.QtCore import QSizeF, Qt
-from cutienator.QtGui import QIcon, QImage, QPainter, QPalette, QPixmap
+from cutienator.QtGui import QColor, QIcon, QImage, QPainter, QPalette
+from cutienator.QtGui import QPixmap
 from cutienator.QtWidgets import QApplication, QCommonStyle, QProxyStyle
 from cutienator.QtWidgets import QSizePolicy, QStyle, QStyleOption
 from cutienator.QtWidgets import QStyleOptionComplex, QWidget
@@ -265,6 +266,70 @@ class TestQProxyStyle(CharonTest):
     self.assertAnswer(given.physicalDpiX(), 96)
     self.assertAnswer(given.physicalDpiY(), 96)
 
+  def test_generated_icon_pixmap(self) -> None:
+    """What 'generatedIconPixmap' answers."""
+    one, other = self.one, self.other
+    #  QPixmap QProxyStyle::generatedIconPixmap(QIcon::Mode iconMode, const
+    #      QPixmap &pixmap, const QStyleOption *opt) const
+    given = one.generatedIconPixmap(
+        QIcon.Mode.Disabled,
+        QPixmap.fromImage(
+            QImage.fromData(
+                QByteArray(
+                    b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 10'
+                    b'0 50 9 8 7 '))),
+        QStyleOption())
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.width(), 3)
+    self.assertAnswer(given.height(), 2)
+    self.assertAnswer(given.size(), QSize(3, 2))
+    self.assertAnswer(given.rect(), QRect(0, 0, 3, 2))
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(3.0, 2.0))
+    self.assertAnswer(
+        given.toImage(),
+        QImage.fromData(
+            QByteArray(
+                b'P3 3 2 255 149 149 149 173 173 173 119 119 119 112 112 '
+                b'112 173 173 173 98 98 98 ')))
+    self.assertAnswer(given.isDetached(), True)
+    self.assertAnswer(given.widthMM(), 1)
+    self.assertAnswer(given.heightMM(), 1)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    self.assertAnswer(given.devicePixelRatioF(), 1.0)
+    given = other.generatedIconPixmap(
+        QIcon.Mode.Selected,
+        QPixmap.fromImage(
+            QImage.fromData(
+                QByteArray(
+                    b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 '))),
+        QStyleOption())
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.width(), 2)
+    self.assertAnswer(given.height(), 2)
+    self.assertAnswer(given.size(), QSize(2, 2))
+    self.assertAnswer(given.rect(), QRect(0, 0, 2, 2))
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(2.0, 2.0))
+    self.assertAnswer(
+        given.toImage(),
+        QImage.fromData(
+            QByteArray(
+                b'P3 2 2 255 15 43 61 42 77 101 192 220 237 14 42 59 ')))
+    self.assertAnswer(given.isDetached(), True)
+    self.assertAnswer(given.widthMM(), 1)
+    self.assertAnswer(given.heightMM(), 1)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    self.assertAnswer(given.devicePixelRatioF(), 1.0)
+
   def test_standard_palette(self) -> None:
     """What 'standardPalette' answers."""
     one, other = self.one, self.other
@@ -373,6 +438,39 @@ class TestQProxyStyle(CharonTest):
     one.drawComplexControl(
         QStyle.ComplexControl.CC_ComboBox, QStyleOptionComplex(), painter3)
 
+  def test_draw_item_text(self) -> None:
+    """What 'drawItemText' answers."""
+    one, other = self.one, self.other
+    #  void QProxyStyle::drawItemText(QPainter *painter, const QRect &rect,
+    #      int flags, const QPalette &pal, bool enabled, const QString &text,
+    #      QPalette::ColorRole textRole) const
+    painter = QPainter(QPixmap(40, 30))
+    one.drawItemText(
+        painter,
+        QRect(2, 3, 40, 30),
+        2,
+        QPalette(QColor(12, 34, 56)),
+        True,
+        'Hello World',
+        QPalette.ColorRole.Button)
+    painter2 = QPainter(QPixmap(40, 30))
+    other.drawItemText(
+        painter2,
+        QRect(-5, 10, 25, 15),
+        3,
+        QPalette(QColor(200, 100, 50)),
+        False,
+        'abcdefgh',
+        QPalette.ColorRole.Accent)
+    painter3 = QPainter(QPixmap(40, 30))
+    one.drawItemText(
+        painter3,
+        QRect(2, 3, 40, 30),
+        2,
+        QPalette(QColor(12, 34, 56)),
+        True,
+        'Hello World')
+
   def test_draw_item_pixmap(self) -> None:
     """What 'drawItemPixmap' answers."""
     one, other = self.one, self.other
@@ -408,6 +506,11 @@ class TestQProxyStyle(CharonTest):
     widget2 = QWidget()
     other.polish(widget2)
     self.assertEqual(len(other.children()), 1)
+    #  void QProxyStyle::polish(QPalette &pal)
+    pal = QPalette(QColor(12, 34, 56))
+    one.polish(pal)
+    pal = QPalette(QColor(200, 100, 50))
+    other.polish(pal)
 
   def test_unpolish(self) -> None:
     """What 'unpolish' answers."""
@@ -432,3 +535,11 @@ class TestQProxyStyle(CharonTest):
     self.assertAnswer(one.event(e), False)
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), False)
+
+class TestQProxyStyleOfQt(TestQProxyStyle):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

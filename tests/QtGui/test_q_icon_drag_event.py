@@ -32,5 +32,17 @@ class TestQIconDragEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QIconDragEvent answers."""
+    one, other = self.one, self.other
+    #  QIconDragEvent::QIconDragEvent(const QIconDragEvent &a0)
+    made = QIconDragEvent(other)
+    made = QIconDragEvent(one)
     #  QIconDragEvent::QIconDragEvent()
     made = QIconDragEvent()
+
+class TestQIconDragEventOfQt(TestQIconDragEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

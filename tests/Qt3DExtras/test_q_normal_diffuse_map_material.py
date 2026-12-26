@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QNormalDiffuseMapMaterial
-from cutienator.Qt3DRender import QTexture2D
+from cutienator.Qt3DRender import QAbstractTexture, QTexture2D
 from cutienator.QtGui import QColor, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -117,6 +117,26 @@ class TestQNormalDiffuseMapMaterial(CharonTest):
     other.setSpecular(QColor(200, 100, 50, 128))
     self.assertAnswer(other.specular(), QColor(200, 100, 50, 128))
 
+  def test_set_diffuse(self) -> None:
+    """What 'setDiffuse' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QNormalDiffuseMapMaterial::setDiffuse(Qt3DRender::QAb
+    #      stractTexture *diffuse)
+    diffuse = QAbstractTexture()
+    one.setDiffuse(diffuse)
+    diffuse2 = QAbstractTexture()
+    other.setDiffuse(diffuse2)
+
+  def test_set_normal(self) -> None:
+    """What 'setNormal' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QNormalDiffuseMapMaterial::setNormal(Qt3DRender::QAbs
+    #      tractTexture *normal)
+    normal = QAbstractTexture()
+    one.setNormal(normal)
+    normal2 = QAbstractTexture()
+    other.setNormal(normal2)
+
   def test_set_shininess(self) -> None:
     """What 'setShininess' answers."""
     one, other = self.one, self.other
@@ -160,6 +180,26 @@ class TestQNormalDiffuseMapMaterial(CharonTest):
         other.ambientChanged,
         (QColor(200, 100, 50, 128),),
         (QColor(200, 100, 50, 128),))
+
+  def test_diffuse_changed(self) -> None:
+    """What 'diffuseChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QNormalDiffuseMapMaterial::diffuseChanged(
+    #      Qt3DRender::QAbstractTexture *diffuse)
+    diffuse = QAbstractTexture()
+    self.assertEmits(one.diffuseChanged, (diffuse,), (diffuse,))
+    diffuse2 = QAbstractTexture()
+    self.assertEmits(other.diffuseChanged, (diffuse2,), (diffuse2,))
+
+  def test_normal_changed(self) -> None:
+    """What 'normalChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QNormalDiffuseMapMaterial::normalChanged(Qt3DRender::
+    #      QAbstractTexture *normal)
+    normal = QAbstractTexture()
+    self.assertEmits(one.normalChanged, (normal,), (normal,))
+    normal2 = QAbstractTexture()
+    self.assertEmits(other.normalChanged, (normal2,), (normal2,))
 
   def test_specular_changed(self) -> None:
     """What 'specularChanged' answers."""

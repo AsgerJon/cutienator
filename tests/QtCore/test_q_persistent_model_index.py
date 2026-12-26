@@ -185,6 +185,15 @@ class TestQPersistentModelIndex(CharonTest):
     self.assertAnswer(one >= QModelIndex(), True)
     self.assertAnswer(other >= QModelIndex(), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QPersistentModelIndex &a1)
+    self.assertAnswer(
+        self.debugged(one), 'QModelIndex(-1,-1,0x0,QObject(0x0)) ')
+    self.assertAnswer(
+        self.debugged(other), 'QModelIndex(-1,-1,0x0,QObject(0x0)) ')
+
   def test_made(self) -> None:
     """What a new QPersistentModelIndex answers."""
     one, other = self.one, self.other
@@ -197,6 +206,13 @@ class TestQPersistentModelIndex(CharonTest):
     #      QPersistentModelIndex &other)
     made = QPersistentModelIndex(other)
     made = QPersistentModelIndex(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPersistentModelIndex::swap(QPersistentModelIndex &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_multi_data(self) -> None:
     """What 'multiData' answers."""

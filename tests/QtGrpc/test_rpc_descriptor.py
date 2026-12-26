@@ -74,6 +74,19 @@ class TestRpcDescriptor(CharonTest):
     self.assertAnswer(one >= RpcDescriptor(), True)
     self.assertAnswer(other >= RpcDescriptor(), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const RpcDescriptor &description)
+    self.assertAnswer(
+        self.debugged(one),
+        'QtGrpc::RpcDescriptor( service: "", method: "", type: QtGrpc::RpcT'
+        'ype::UnaryCall ) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QtGrpc::RpcDescriptor( service: "", method: "", type: QtGrpc::RpcT'
+        'ype::UnaryCall ) ')
+
   def test_made(self) -> None:
     """What a new RpcDescriptor answers."""
     one, other = self.one, self.other

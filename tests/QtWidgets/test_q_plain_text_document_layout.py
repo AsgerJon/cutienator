@@ -140,3 +140,11 @@ class TestQPlainTextDocumentLayout(CharonTest):
     #      charsAdded)
     one.documentChanged(2, 3, 5)
     other.documentChanged(3, 5, 7)
+
+class TestQPlainTextDocumentLayoutOfQt(TestQPlainTextDocumentLayout):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

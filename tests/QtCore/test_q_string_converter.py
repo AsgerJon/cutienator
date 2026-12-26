@@ -9,7 +9,7 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QByteArrayView, QStringConverter
-from cutienator.QtCore import QStringDecoder, QStringList
+from cutienator.QtCore import QStringConverterBase, QStringList
 
 from tests.charon_test import CharonTest
 
@@ -19,8 +19,10 @@ class TestQStringConverter(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QStringDecoder()
-    self.other = QStringDecoder()
+    self.one = QStringConverter(
+        QStringConverter.Encoding.Utf16,
+        QStringConverterBase.Flags.Stateless)
+    self.other = QStringConverter()
 
   def test_encoding_for_name(self) -> None:
     """What 'encodingForName' answers."""
@@ -305,7 +307,7 @@ class TestQStringConverter(CharonTest):
     """What 'isValid' answers."""
     one, other = self.one, self.other
     #  bool QStringConverter::isValid() const
-    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(one.isValid(), True)
     self.assertAnswer(other.isValid(), False)
 
   def test_has_error(self) -> None:
@@ -319,8 +321,30 @@ class TestQStringConverter(CharonTest):
     """What 'name' answers."""
     one, other = self.one, self.other
     #  const char *QStringConverter::name() const
-    one.name()
+    self.assertAnswer(one.name(), 'UTF-16')
     other.name()
+
+  def test_made(self) -> None:
+    """What a new QStringConverter answers."""
+    #  QStringConverter::QStringConverter()
+    made = QStringConverter()
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
+    #  QStringConverter::QStringConverter(Encoding encoding, Flags f)
+    made = QStringConverter(
+        QStringConverter.Encoding.Utf16,
+        QStringConverterBase.Flags.Stateless)
+    made = QStringConverter(
+        QStringConverter.Encoding.System, QStringConverterBase.Flags.UsesIcu)
+    self.assertAnswer(made.name(), None)
+    #  QStringConverter::QStringConverter(QAnyStringView name, Flags f)
+    made = QStringConverter(
+        'Hello World', QStringConverterBase.Flags.Stateless)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
+    made = QStringConverter('abcdefgh', QStringConverterBase.Flags.UsesIcu)
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.name(), None)
 
   def test_reset_state(self) -> None:
     """What 'resetState' answers."""

@@ -8,7 +8,7 @@ TestQShaderImage asks each function of QShaderImage what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
-from cutienator.Qt3DRender import QShaderImage
+from cutienator.Qt3DRender import QAbstractTexture, QShaderImage
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -85,6 +85,20 @@ class TestQShaderImage(CharonTest):
     self.assertAnswer(one.format(), QShaderImage.ImageFormat.Automatic)
     self.assertAnswer(other.format(), QShaderImage.ImageFormat.Automatic)
 
+  def test_set_texture(self) -> None:
+    """What 'setTexture' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DRender::QShaderImage::setTexture(Qt3DRender::QAbstractTexture
+    #      *texture)
+    texture = QAbstractTexture()
+    one.setTexture(texture)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    texture2 = QAbstractTexture()
+    other.setTexture(texture2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_set_layered(self) -> None:
     """What 'setLayered' answers."""
     one, other = self.one, self.other
@@ -135,6 +149,17 @@ class TestQShaderImage(CharonTest):
     parent2 = QNode()
     made = QShaderImage(parent2)
     made = QShaderImage()
+
+  def test_texture_changed(self) -> None:
+    """What 'textureChanged' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Qt3DRender::QShaderImage::textureChanged(Qt3DRender::QAbstractText
+    #      ure *texture)
+    texture = QAbstractTexture()
+    self.assertEmits(one.textureChanged, (texture,), (texture,))
+    texture2 = QAbstractTexture()
+    self.assertEmits(other.textureChanged, (texture2,), (texture2,))
 
   def test_layered_changed(self) -> None:
     """What 'layeredChanged' answers."""

@@ -210,3 +210,11 @@ class TestQLogValueAxis(CharonTest):
     #  void QLogValueAxis::minorTickCountChanged(int minorTickCount)
     self.assertEmits(one.minorTickCountChanged, (2,), (2,))
     self.assertEmits(other.minorTickCountChanged, (3,), (3,))
+
+class TestQLogValueAxisOfQt(TestQLogValueAxis):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

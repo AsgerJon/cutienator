@@ -8,6 +8,7 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QFileInfo
 from cutienator.QtGui import QAbstractFileIconProvider, QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -22,6 +23,13 @@ class TestQAbstractFileIconProvider(CharonTest):
     """The objects the calls are made on."""
     self.one = QAbstractFileIconProvider()
     self.other = QAbstractFileIconProvider()
+
+  def test_type(self) -> None:
+    """What 'type' answers."""
+    one, other = self.one, self.other
+    #  QString QAbstractFileIconProvider::type(const QFileInfo &a0) const
+    self.assertAnswer(one.type(QFileInfo('a/b.txt')), 'Unknown')
+    self.assertAnswer(other.type(QFileInfo('c.tar.gz')), 'Unknown')
 
   def test_options(self) -> None:
     """What 'options' answers."""
@@ -49,3 +57,11 @@ class TestQAbstractFileIconProvider(CharonTest):
     """What a new QAbstractFileIconProvider answers."""
     #  QAbstractFileIconProvider::QAbstractFileIconProvider()
     made = QAbstractFileIconProvider()
+
+class TestQAbstractFileIconProviderOfQt(TestQAbstractFileIconProvider):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

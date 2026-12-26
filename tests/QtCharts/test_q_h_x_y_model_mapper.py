@@ -109,8 +109,10 @@ class TestQHXYModelMapper(CharonTest):
     #  void QHXYModelMapper::setXRow(int xRow)
     one.setXRow(2)
     self.assertAnswer(one.xRow(), 2)
+    self.assertAnswer(one.xSection(), 2)
     other.setXRow(3)
     self.assertAnswer(other.xRow(), 3)
+    self.assertAnswer(other.xSection(), 3)
 
   def test_set_yrow(self) -> None:
     """What 'setYRow' answers."""
@@ -118,8 +120,10 @@ class TestQHXYModelMapper(CharonTest):
     #  void QHXYModelMapper::setYRow(int yRow)
     one.setYRow(2)
     self.assertAnswer(one.yRow(), 2)
+    self.assertAnswer(one.ySection(), 2)
     other.setYRow(3)
     self.assertAnswer(other.yRow(), 3)
+    self.assertAnswer(other.ySection(), 3)
 
   def test_set_first_column(self) -> None:
     """What 'setFirstColumn' answers."""
@@ -127,8 +131,10 @@ class TestQHXYModelMapper(CharonTest):
     #  void QHXYModelMapper::setFirstColumn(int firstColumn)
     one.setFirstColumn(2)
     self.assertAnswer(one.firstColumn(), 2)
+    self.assertAnswer(one.first(), 2)
     other.setFirstColumn(3)
     self.assertAnswer(other.firstColumn(), 3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_column_count(self) -> None:
     """What 'setColumnCount' answers."""
@@ -136,8 +142,10 @@ class TestQHXYModelMapper(CharonTest):
     #  void QHXYModelMapper::setColumnCount(int columnCount)
     one.setColumnCount(2)
     self.assertAnswer(one.columnCount(), 2)
+    self.assertAnswer(one.count(), 2)
     other.setColumnCount(3)
     self.assertAnswer(other.columnCount(), 3)
+    self.assertAnswer(other.count(), 3)
 
   def test_made(self) -> None:
     """What a new QHXYModelMapper answers."""

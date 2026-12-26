@@ -763,6 +763,23 @@ class TestQImage(CharonTest):
                 b' 45 54 127 127 128 73 76 79 20 25 30 229 229 229 117 11'
                 b'7 118 4 5 6 255 255 255 128 128 128 0 0 0 ')))
 
+  def test_set_color(self) -> None:
+    """What 'setColor' answers."""
+    one, other = self.one, self.other
+    #  void QImage::setColor(int i, QRgb c)
+    one.setColor(2, 2)
+    self.assertAnswer(
+        one,
+        QImage.fromData(
+            QByteArray(
+                b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
+                b'9 8 7 ')))
+    other.setColor(3, 3)
+    self.assertAnswer(
+        other,
+        QImage.fromData(
+            QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')))
+
   def test_set_color_count(self) -> None:
     """What 'setColorCount' answers."""
     one, other = self.one, self.other
@@ -835,6 +852,23 @@ class TestQImage(CharonTest):
                 b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
                 b'9 8 7 ')))
     other.setPixelColor(QPoint(-7, 5), QColor(200, 100, 50, 128))
+    self.assertAnswer(
+        other,
+        QImage.fromData(
+            QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')))
+
+  def test_set_color_table(self) -> None:
+    """What 'setColorTable' answers."""
+    one, other = self.one, self.other
+    #  void QImage::setColorTable(const QList<QRgb> &colors)
+    one.setColorTable(QList['quint32']([2, 3, 5, 7, 2, 3, 5, 7]))
+    self.assertAnswer(
+        one,
+        QImage.fromData(
+            QByteArray(
+                b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
+                b'9 8 7 ')))
+    other.setColorTable(QList['quint32']([3, 5, 7, 2, 3, 5, 7, 2]))
     self.assertAnswer(
         other,
         QImage.fromData(
@@ -1448,3 +1482,11 @@ class TestQImage(CharonTest):
             QByteArray(
                 b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
                 b'9 8 7 ')))
+
+class TestQImageOfQt(TestQImage):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other, self.empty)

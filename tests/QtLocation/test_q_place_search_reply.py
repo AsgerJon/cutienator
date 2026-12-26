@@ -136,3 +136,11 @@ class TestQPlaceSearchReply(CharonTest):
     parent2 = QObject()
     made = QPlaceSearchReply(parent2)
     made = QPlaceSearchReply()
+
+class TestQPlaceSearchReplyOfQt(TestQPlaceSearchReply):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -130,6 +130,17 @@ class TestQMediaTimeRange(CharonTest):
     self.assertAnswer(made.isEmpty(), True)
     made = QMediaTimeRange(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QMediaTimeRange::swap(QMediaTimeRange &other)
+    one.swap(other)
+    self.assertAnswer(one.earliestTime(), 0)
+    self.assertAnswer(one.latestTime(), 0)
+    self.assertEqual(len(one.intervals()), 0)
+    self.assertAnswer(one.isEmpty(), True)
+    other.swap(one)
+
   def test_detach(self) -> None:
     """What 'detach' answers."""
     one, other = self.one, self.other

@@ -305,3 +305,11 @@ class TestQAreaSeries(CharonTest):
     #  void QAreaSeries::released(QPoint point)
     self.assertEmits(one.released, (QPoint(3, -4),), (QPoint(3, -4),))
     self.assertEmits(other.released, (QPoint(-7, 5),), (QPoint(-7, 5),))
+
+class TestQAreaSeriesOfQt(TestQAreaSeries):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

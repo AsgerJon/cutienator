@@ -91,3 +91,14 @@ class TestQDBusError(CharonTest):
     self.assertAnswer(made.message(), '')
     self.assertAnswer(made.isValid(), False)
     made = QDBusError(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDBusError::swap(QDBusError &other)
+    one.swap(other)
+    self.assertAnswer(one.type(), QDBusError.ErrorType.NoError)
+    self.assertAnswer(one.name(), '')
+    self.assertAnswer(one.message(), '')
+    self.assertAnswer(one.isValid(), False)
+    other.swap(one)

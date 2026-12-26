@@ -235,3 +235,11 @@ class TestQStackedLayout(CharonTest):
     #  void QStackedLayout::widgetAdded(int index)
     self.assertEmits(one.widgetAdded, (2,), (2,))
     self.assertEmits(other.widgetAdded, (3,), (3,))
+
+class TestQStackedLayoutOfQt(TestQStackedLayout):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

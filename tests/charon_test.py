@@ -5,6 +5,7 @@ CharonTest is what the test files written by dev_tooling.Charon are built on.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import gc
 import math
 import os
 import sys
@@ -39,6 +40,60 @@ class CharonTest(BaseTest):
       cls.app = needed.instance() or needed(sys.argv[:1])
       if not isinstance(cls.app, needed):
         raise SkipTest('another test made another application')
+
+  def tearDown(self) -> None:
+    """Lets the web engine end the processes of the pages a test made: it
+    does so while Qt works, which a test like these never has it do, and
+    forty pages take 5,000 MB."""
+    if 'cutienator.QtWebEngineCore' not in sys.modules:
+      return
+    from cutienator.QtCore import QCoreApplication, QEvent
+    for name in ('one', 'other', 'oneHolder', 'otherHolder'):
+      vars(self).pop(name, None)
+    QCoreApplication.sendPostedEvents(
+        None, QEvent.Type.DeferredDelete.value)
+    QCoreApplication.processEvents()
+
+  def takeForQts(self, *objects: Any) -> None:
+    """
+    Has objects a test made taken for such as Qt made itself, until the test
+    ends: a function a class of a program can take over is asked by the
+    ritual that asks the object, and not by the one 'super()' needs.
+
+    Parameters
+    ----------
+
+    *objects : Any
+      The objects, of a class of Qt and not of one of the program.
+    """
+    for each in objects:
+      ugly = each.uglySide
+      self.addCleanup(setattr, ugly, '__is_ours__', ugly.isOurs())
+      setattr(ugly, '__is_ours__', False)
+
+  @staticmethod
+  def written(value: Any) -> Any:
+    """Gives the bytes a QDataStream holds after a value was written into
+    it."""
+    from cutienator.QtCore import QByteArray, QDataStream, QIODevice
+    out = QByteArray()
+    stream = QDataStream(out, QIODevice.OpenModeFlag.WriteOnly)
+    stream << value
+    return out
+
+  @staticmethod
+  def debugged(value: Any) -> str:
+    """Gives the text a QDebug writes for a value. Qt hands it over as the
+    QDebug goes, so nothing may hold that any more."""
+    from cutienator.QtCore import QByteArray, QDebug
+    out = QByteArray()
+    debug = QDebug(out)
+    debug << value
+    del debug
+    if out.isEmpty():
+      #  The frames of a class brought in on the way may hold it.
+      gc.collect()
+    return bytes(out).decode()
 
   @staticmethod
   def sign(number: int) -> int:

@@ -11,6 +11,7 @@ from __future__ import annotations
 from cutienator.QtCore import QByteArray, QList, QUrl
 from cutienator.QtNfc import QNdefNfcIconRecord, QNdefNfcSmartPosterRecord
 from cutienator.QtNfc import QNdefNfcTextRecord, QNdefNfcUriRecord
+from cutienator.QtNfc import QNdefRecord
 
 from tests.charon_test import CharonTest
 
@@ -320,6 +321,11 @@ class TestQNdefNfcSmartPosterRecord(CharonTest):
     #      QNdefNfcSmartPosterRecord &other)
     made = QNdefNfcSmartPosterRecord(other)
     made = QNdefNfcSmartPosterRecord(one)
+    #  QNdefNfcSmartPosterRecord::QNdefNfcSmartPosterRecord(const QNdefRecord
+    #      &other)
+    made = QNdefNfcSmartPosterRecord(
+        QNdefRecord(
+            QNdefRecord.TypeNameFormat.NfcRtd, QByteArray(b'Hello World')))
 
   def test_add_title(self) -> None:
     """What 'addTitle' answers."""

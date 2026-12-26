@@ -372,6 +372,27 @@ class TestQSurfaceFormat(CharonTest):
         other != QSurfaceFormat(QSurfaceFormat.FormatOptions.StereoBuffers),
         True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QSurfaceFormat &a1)
+    self.assertAnswer(
+        self.debugged(one),
+        'QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatO'
+        'ption>(StereoBuffers), depthBufferSize -1, redBufferSize -1, green'
+        'BufferSize -1, blueBufferSize -1, alphaBufferSize -1, stencilBuffe'
+        'rSize -1, samples -1, swapBehavior QSurfaceFormat::DefaultSwapBeha'
+        'vior, swapInterval 1, colorSpace QColorSpace(), profile  QSurfaceF'
+        'ormat::NoProfile) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatO'
+        'ption>(), depthBufferSize -1, redBufferSize -1, greenBufferSize -1'
+        ', blueBufferSize -1, alphaBufferSize -1, stencilBufferSize -1, sam'
+        'ples -1, swapBehavior QSurfaceFormat::DefaultSwapBehavior, swapInt'
+        'erval 1, colorSpace QColorSpace(), profile  QSurfaceFormat::NoProf'
+        'ile) ')
+
   def test_made(self) -> None:
     """What a new QSurfaceFormat answers."""
     one, other = self.one, self.other

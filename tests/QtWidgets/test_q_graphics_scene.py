@@ -17,8 +17,11 @@ from cutienator.QtGui import QTransform
 from cutienator.QtWidgets import QApplication, QCommonStyle, QGraphicsItem
 from cutienator.QtWidgets import QGraphicsItemGroup, QGraphicsProxyWidget
 from cutienator.QtWidgets import QGraphicsRectItem, QGraphicsScene
+from cutienator.QtWidgets import QGraphicsSceneContextMenuEvent
 from cutienator.QtWidgets import QGraphicsSceneDragDropEvent
-from cutienator.QtWidgets import QGraphicsSceneMouseEvent, QGraphicsTextItem
+from cutienator.QtWidgets import QGraphicsSceneHelpEvent
+from cutienator.QtWidgets import QGraphicsSceneMouseEvent
+from cutienator.QtWidgets import QGraphicsSceneWheelEvent, QGraphicsTextItem
 from cutienator.QtWidgets import QGraphicsWidget, QWidget
 
 from tests.charon_test import CharonTest
@@ -1239,6 +1242,18 @@ class TestQGraphicsScene(CharonTest):
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.eventFilter(watched4, event), False)
 
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::contextMenuEvent(QGraphicsSceneContextMenuEvent
+    #      *event)
+    event = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
+    one.contextMenuEvent(event)
+    event = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
+    other.contextMenuEvent(event)
+
   def test_drag_enter_event(self) -> None:
     """What 'dragEnterEvent' answers."""
     one, other = self.one, self.other
@@ -1296,6 +1311,15 @@ class TestQGraphicsScene(CharonTest):
     one.focusOutEvent(event)
     event = QFocusEvent(QEvent.Type.FocusOut, Qt.FocusReason.TabFocusReason)
     other.focusOutEvent(event)
+
+  def test_help_event(self) -> None:
+    """What 'helpEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::helpEvent(QGraphicsSceneHelpEvent *event)
+    event = QGraphicsSceneHelpEvent(QEvent.Type.GraphicsSceneHelp)
+    one.helpEvent(event)
+    event = QGraphicsSceneHelpEvent(QEvent.Type.GraphicsSceneHelp)
+    other.helpEvent(event)
 
   def test_key_press_event(self) -> None:
     """What 'keyPressEvent' answers."""
@@ -1356,6 +1380,15 @@ class TestQGraphicsScene(CharonTest):
     one.mouseDoubleClickEvent(event)
     event = QGraphicsSceneMouseEvent(QEvent.Type.GraphicsSceneMouseRelease)
     other.mouseDoubleClickEvent(event)
+
+  def test_wheel_event(self) -> None:
+    """What 'wheelEvent' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsScene::wheelEvent(QGraphicsSceneWheelEvent *event)
+    event = QGraphicsSceneWheelEvent(QEvent.Type.GraphicsSceneWheel)
+    one.wheelEvent(event)
+    event = QGraphicsSceneWheelEvent(QEvent.Type.GraphicsSceneWheel)
+    other.wheelEvent(event)
 
   def test_input_method_event(self) -> None:
     """What 'inputMethodEvent' answers."""
@@ -1465,3 +1498,11 @@ class TestQGraphicsScene(CharonTest):
         other.focusItemChanged,
         (newFocus2, oldFocus2, Qt.FocusReason.NoFocusReason),
         (newFocus2, oldFocus2, Qt.FocusReason.NoFocusReason))
+
+class TestQGraphicsSceneOfQt(TestQGraphicsScene):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

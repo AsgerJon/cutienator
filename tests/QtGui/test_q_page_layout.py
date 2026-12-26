@@ -413,3 +413,10 @@ class TestQPageLayout(CharonTest):
     #  QPageLayout::QPageLayout(const QPageLayout &other)
     made = QPageLayout(other)
     made = QPageLayout(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPageLayout::swap(QPageLayout &other)
+    one.swap(other)
+    other.swap(one)

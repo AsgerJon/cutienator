@@ -46,6 +46,13 @@ class TestQBasicTimer(CharonTest):
     #  QBasicTimer::QBasicTimer()
     made = QBasicTimer()
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QBasicTimer::swap(QBasicTimer &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_start(self) -> None:
     """What 'start' answers."""
     one, other = self.one, self.other

@@ -7,6 +7,7 @@ TestQGeoCircle asks each function of QGeoCircle what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
+from cutienator.QtCore import QByteArray
 from cutienator.QtPositioning import QGeoCircle, QGeoCoordinate, QGeoShape
 
 from tests.charon_test import CharonTest
@@ -70,6 +71,23 @@ class TestQGeoCircle(CharonTest):
     other.setRadius(0.25)
     self.assertAnswer(other.radius(), 0.25)
     self.assertAnswer(other.toString(), 'QGeoCircle({nan, nan}, 0.25)')
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &stream, const QGeoCircle &circle)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x02\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f\xf8\x00'
+            b'\x00\x00\x00\x00\x00\x7f\xf8\x00\x00\x00\x00\x00\x00\xbf\xf0'
+            b'\x00\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x02\x7f\xf8\x00\x00\x00\x00\x00\x00\x7f\xf8\x00'
+            b'\x00\x00\x00\x00\x00\x7f\xf8\x00\x00\x00\x00\x00\x00\xbf\xf0'
+            b'\x00\x00\x00\x00\x00\x00'))
 
   def test_made(self) -> None:
     """What a new QGeoCircle answers."""

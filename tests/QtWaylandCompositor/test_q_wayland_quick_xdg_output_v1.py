@@ -64,3 +64,11 @@ class TestQWaylandQuickXdgOutputV1(CharonTest):
     #  void QWaylandQuickXdgOutputV1::componentComplete()
     one.componentComplete()
     other.componentComplete()
+
+class TestQWaylandQuickXdgOutputV1OfQt(TestQWaylandQuickXdgOutputV1):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -46,6 +46,12 @@ class TestQResizeEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QResizeEvent answers."""
+    one, other = self.one, self.other
+    #  QResizeEvent::QResizeEvent(const QResizeEvent &a0)
+    made = QResizeEvent(other)
+    self.assertAnswer(made.size(), QSize(25, 15))
+    self.assertAnswer(made.oldSize(), QSize(40, 30))
+    made = QResizeEvent(one)
     #  QResizeEvent::QResizeEvent(const QSize &size, const QSize &oldSize)
     made = QResizeEvent(QSize(30, 20), QSize(7, 45))
     self.assertAnswer(made.size(), QSize(30, 20))
@@ -53,3 +59,11 @@ class TestQResizeEvent(CharonTest):
     made = QResizeEvent(QSize(7, 45), QSize(16, 12))
     self.assertAnswer(made.size(), QSize(7, 45))
     self.assertAnswer(made.oldSize(), QSize(16, 12))
+
+class TestQResizeEventOfQt(TestQResizeEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

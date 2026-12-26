@@ -14,6 +14,7 @@ from cutienator.QtGui import QKeyEvent, QPainter, QPainterPath, QPixmap
 from cutienator.QtGui import QTextCursor, QTextDocument
 from cutienator.QtWidgets import QApplication, QGraphicsItem
 from cutienator.QtWidgets import QGraphicsRectItem
+from cutienator.QtWidgets import QGraphicsSceneContextMenuEvent
 from cutienator.QtWidgets import QGraphicsSceneDragDropEvent
 from cutienator.QtWidgets import QGraphicsSceneHoverEvent
 from cutienator.QtWidgets import QGraphicsSceneMouseEvent, QGraphicsTextItem
@@ -183,6 +184,21 @@ class TestQGraphicsTextItem(CharonTest):
         one.inputMethodQuery(Qt.InputMethodQuery.ImEnabled), QVariant(True))
     self.assertAnswer(
         other.inputMethodQuery(Qt.InputMethodQuery.ImQueryAll), QVariant())
+
+  def test_supports_extension(self) -> None:
+    """What 'supportsExtension' answers."""
+    one, other = self.one, self.other
+    #  bool QGraphicsTextItem::supportsExtension(Extension extension) const
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
 
   def test_extension(self) -> None:
     """What 'extension' answers."""
@@ -527,6 +543,14 @@ class TestQGraphicsTextItem(CharonTest):
         'xt-indent:0px;"><br /></p></body></html>')
     self.assertEqual(len(other.children()), 1)
 
+  def test_set_extension(self) -> None:
+    """What 'setExtension' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsTextItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    one.setExtension(QGraphicsItem.Extension.UserExtension, QVariant(5))
+    other.setExtension(QGraphicsItem.Extension.UserExtension, QVariant('12'))
+
   def test_made(self) -> None:
     """What a new QGraphicsTextItem answers."""
     #  QGraphicsTextItem::QGraphicsTextItem(QGraphicsItem *parent)
@@ -636,6 +660,19 @@ class TestQGraphicsTextItem(CharonTest):
     one.mouseReleaseEvent(event)
     event = QGraphicsSceneMouseEvent(QEvent.Type.GraphicsSceneMouseRelease)
     other.mouseReleaseEvent(event)
+
+  def test_context_menu_event(self) -> None:
+    """What 'contextMenuEvent' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      QGraphicsTextItem::contextMenuEvent(QGraphicsSceneContextMenuEvent
+    #      *event)
+    event = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
+    one.contextMenuEvent(event)
+    event = QGraphicsSceneContextMenuEvent(
+        QEvent.Type.GraphicsSceneContextMenu)
+    other.contextMenuEvent(event)
 
   def test_key_press_event(self) -> None:
     """What 'keyPressEvent' answers."""
@@ -754,3 +791,11 @@ class TestQGraphicsTextItem(CharonTest):
     one.hoverLeaveEvent(event)
     event = QGraphicsSceneHoverEvent(QEvent.Type.GraphicsSceneHoverLeave)
     other.hoverLeaveEvent(event)
+
+class TestQGraphicsTextItemOfQt(TestQGraphicsTextItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

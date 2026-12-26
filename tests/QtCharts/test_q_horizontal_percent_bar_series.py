@@ -68,3 +68,11 @@ class TestQHorizontalPercentBarSeries(CharonTest):
     parent2 = QObject()
     made = QHorizontalPercentBarSeries(parent2)
     made = QHorizontalPercentBarSeries()
+
+class TestQHorizontalPercentBarSeriesOfQt(TestQHorizontalPercentBarSeries):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

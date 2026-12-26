@@ -31,5 +31,17 @@ class TestQCloseEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QCloseEvent answers."""
+    one, other = self.one, self.other
+    #  QCloseEvent::QCloseEvent(const QCloseEvent &a0)
+    made = QCloseEvent(other)
+    made = QCloseEvent(one)
     #  QCloseEvent::QCloseEvent()
     made = QCloseEvent()
+
+class TestQCloseEventOfQt(TestQCloseEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

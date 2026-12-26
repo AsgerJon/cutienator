@@ -34,7 +34,6 @@
     "ritual_take_QWaylandXdgDecorationManagerV1": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QWaylandXdgDecorationManagerV1": ["address"],
     "ritual_method_list_QWaylandXdgDecorationManagerV1": ["address"],
     "ritual_own_ZN30QWaylandXdgDecorationManagerV110initializeEv": [
       "nothing", "address"

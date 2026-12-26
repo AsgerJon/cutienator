@@ -69,3 +69,11 @@ class TestQSensorReading(CharonTest):
     self.assertAnswer(one.timestamp(), 2)
     other.setTimestamp(3)
     self.assertAnswer(other.timestamp(), 3)
+
+class TestQSensorReadingOfQt(TestQSensorReading):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

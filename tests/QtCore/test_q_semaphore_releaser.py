@@ -33,6 +33,13 @@ class TestQSemaphoreReleaser(CharonTest):
     #  QSemaphoreReleaser::QSemaphoreReleaser()
     made = QSemaphoreReleaser()
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSemaphoreReleaser::swap(QSemaphoreReleaser &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_cancel(self) -> None:
     """What 'cancel' answers."""
     one, other = self.one, self.other

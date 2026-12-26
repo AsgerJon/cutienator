@@ -239,3 +239,11 @@ class TestQStringListModel(CharonTest):
     one.sort(2, Qt.SortOrder.DescendingOrder)
     other.sort(3, Qt.SortOrder.DescendingOrder)
     one.sort(2)
+
+class TestQStringListModelOfQt(TestQStringListModel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -8,8 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCharts import QHXYModelMapper, QLineSeries, QXYModelMapper
-from cutienator.QtCore import QStringList, QStringListModel, Qt
+from cutienator.QtCharts import QLineSeries, QXYModelMapper
+from cutienator.QtCore import QObject, QStringList, QStringListModel, Qt
 from cutienator.QtWidgets import QApplication
 
 from tests.charon_test import CharonTest
@@ -22,8 +22,8 @@ class TestQXYModelMapper(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QHXYModelMapper()
-    self.other = QHXYModelMapper()
+    self.one = QXYModelMapper()
+    self.other = QXYModelMapper()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -75,8 +75,8 @@ class TestQXYModelMapper(CharonTest):
     """What 'orientation' answers."""
     one, other = self.one, self.other
     #  Qt::Orientation QXYModelMapper::orientation() const
-    self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
-    self.assertAnswer(other.orientation(), Qt.Orientation.Horizontal)
+    self.assertAnswer(one.orientation(), Qt.Orientation.Vertical)
+    self.assertAnswer(other.orientation(), Qt.Orientation.Vertical)
 
   def test_x_section(self) -> None:
     """What 'xSection' answers."""
@@ -115,20 +115,25 @@ class TestQXYModelMapper(CharonTest):
     one, other = self.one, self.other
     #  void QXYModelMapper::setFirst(int first)
     one.setFirst(2)
+    self.assertAnswer(one.first(), 2)
     other.setFirst(3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_count(self) -> None:
     """What 'setCount' answers."""
     one, other = self.one, self.other
     #  void QXYModelMapper::setCount(int count)
     one.setCount(2)
+    self.assertAnswer(one.count(), 2)
     other.setCount(3)
+    self.assertAnswer(other.count(), 3)
 
   def test_set_orientation(self) -> None:
     """What 'setOrientation' answers."""
     one, other = self.one, self.other
     #  void QXYModelMapper::setOrientation(Qt::Orientation orientation)
     one.setOrientation(Qt.Orientation.Horizontal)
+    self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
     other.setOrientation(Qt.Orientation.Vertical)
 
   def test_set_xsection(self) -> None:
@@ -136,11 +141,24 @@ class TestQXYModelMapper(CharonTest):
     one, other = self.one, self.other
     #  void QXYModelMapper::setXSection(int xSection)
     one.setXSection(2)
+    self.assertAnswer(one.xSection(), 2)
     other.setXSection(3)
+    self.assertAnswer(other.xSection(), 3)
 
   def test_set_ysection(self) -> None:
     """What 'setYSection' answers."""
     one, other = self.one, self.other
     #  void QXYModelMapper::setYSection(int ySection)
     one.setYSection(2)
+    self.assertAnswer(one.ySection(), 2)
     other.setYSection(3)
+    self.assertAnswer(other.ySection(), 3)
+
+  def test_made(self) -> None:
+    """What a new QXYModelMapper answers."""
+    #  QXYModelMapper::QXYModelMapper(QObject *parent)
+    parent = QObject()
+    made = QXYModelMapper(parent)
+    parent2 = QObject()
+    made = QXYModelMapper(parent2)
+    made = QXYModelMapper()

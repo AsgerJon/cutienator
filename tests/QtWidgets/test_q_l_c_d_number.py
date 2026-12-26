@@ -303,3 +303,11 @@ class TestQLCDNumber(CharonTest):
     one.paintEvent(a0)
     a0 = QPaintEvent(QRect(0, 0, 5, 4))
     other.paintEvent(a0)
+
+class TestQLCDNumberOfQt(TestQLCDNumber):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

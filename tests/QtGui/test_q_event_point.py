@@ -427,3 +427,26 @@ class TestQEventPoint(CharonTest):
     self.assertAnswer(made.state(), QEventPoint.State.Unknown)
     self.assertAnswer(made.id(), -1)
     made = QEventPoint(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QEventPoint::swap(QEventPoint &other)
+    one.swap(other)
+    self.assertAnswer(one.pressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.grabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.lastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.scenePosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.scenePressPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.sceneGrabPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.sceneLastPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.globalPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.startPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.scenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.startScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.screenPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.lastPos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.lastScenePos(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.state(), QEventPoint.State.Unknown)
+    self.assertAnswer(one.id(), -1)
+    other.swap(one)

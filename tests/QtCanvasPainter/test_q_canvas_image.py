@@ -108,6 +108,13 @@ class TestQCanvasImage(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QCanvasImage(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QCanvasImage &a1)
+    self.assertAnswer(self.debugged(one), 'QCanvasImage(0: 0 X 0) ')
+    self.assertAnswer(self.debugged(other), 'QCanvasImage(0: 0 X 0) ')
+
   def test_made(self) -> None:
     """What a new QCanvasImage answers."""
     one, other = self.one, self.other
@@ -116,3 +123,10 @@ class TestQCanvasImage(CharonTest):
     #  QCanvasImage::QCanvasImage(const QCanvasImage &image)
     made = QCanvasImage(other)
     made = QCanvasImage(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasImage::swap(QCanvasImage &other)
+    one.swap(other)
+    other.swap(one)

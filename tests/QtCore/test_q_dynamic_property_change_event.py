@@ -38,8 +38,22 @@ class TestQDynamicPropertyChangeEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QDynamicPropertyChangeEvent answers."""
+    one, other = self.one, self.other
+    #  QDynamicPropertyChangeEvent::QDynamicPropertyChangeEvent(const
+    #      QDynamicPropertyChangeEvent &a0)
+    made = QDynamicPropertyChangeEvent(other)
+    self.assertAnswer(made.propertyName(), QByteArray(b'abcdefgh'))
+    made = QDynamicPropertyChangeEvent(one)
     #  QDynamicPropertyChangeEvent::QDynamicPropertyChangeEvent(const
     #      QByteArray &name)
     made = QDynamicPropertyChangeEvent(QByteArray(b'Hello World'))
     made = QDynamicPropertyChangeEvent(QByteArray(b'abcdefgh'))
     self.assertAnswer(made.propertyName(), QByteArray(b'abcdefgh'))
+
+class TestQDynamicPropertyChangeEventOfQt(TestQDynamicPropertyChangeEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

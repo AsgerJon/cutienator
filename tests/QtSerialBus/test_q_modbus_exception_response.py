@@ -70,6 +70,15 @@ class TestQModbusExceptionResponse(CharonTest):
     made = QModbusExceptionResponse(one)
     #  QModbusExceptionResponse::QModbusExceptionResponse(const QModbusPdu
     #      &pdu)
+    made = QModbusExceptionResponse(
+        QModbusPdu(
+            QModbusPdu.FunctionCode.ReadCoils, QByteArray(b'Hello World')))
+    self.assertAnswer(
+        made.exceptionCode(), QModbusPdu.ExceptionCode.ExtendedException)
+    self.assertAnswer(made.isException(), False)
+    self.assertAnswer(made.size(), 12)
+    self.assertAnswer(made.dataSize(), 11)
+    self.assertAnswer(made.data(), QByteArray(b'Hello World'))
     made = QModbusExceptionResponse(QModbusPdu())
     self.assertAnswer(made.isValid(), False)
     self.assertAnswer(
@@ -90,3 +99,11 @@ class TestQModbusExceptionResponse(CharonTest):
     self.assertAnswer(made.exceptionCode(), QModbusPdu.ExceptionCode(-1))
     self.assertAnswer(made.functionCode(), QModbusPdu.FunctionCode.Invalid)
     self.assertAnswer(made.data(), QByteArray(b'\xff'))
+
+class TestQModbusExceptionResponseOfQt(TestQModbusExceptionResponse):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

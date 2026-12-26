@@ -9,6 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCanvasPainter import QCanvasGradientStop
+from cutienator.QtCore import QByteArray
 from cutienator.QtWidgets import QApplication
 
 from tests.charon_test import CharonTest
@@ -43,6 +44,27 @@ class TestQCanvasGradientStop(CharonTest):
     self.assertAnswer(other != one, False)
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QCanvasGradientStop(), False)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug dbg, const QCanvasGradientStop &stop)
+    self.assertAnswer(
+        self.debugged(one), 'QCanvasGradientStop(0, QColor(Invalid)) ')
+    self.assertAnswer(
+        self.debugged(other), 'QCanvasGradientStop(0, QColor(Invalid)) ')
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasGradientStop
+    #      &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00'))
 
   def test_made(self) -> None:
     """What a new QCanvasGradientStop answers."""

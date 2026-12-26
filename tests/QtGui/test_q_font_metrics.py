@@ -106,3 +106,11 @@ class TestQFontMetrics(CharonTest):
     made = QFontMetrics(other)
     self.assertAnswer(made.height(), 12)
     made = QFontMetrics(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QFontMetrics::swap(QFontMetrics &other)
+    one.swap(other)
+    self.assertAnswer(one.height(), 12)
+    other.swap(one)

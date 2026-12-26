@@ -994,3 +994,11 @@ class TestQTextDocument(CharonTest):
     #  QTextObject *QTextDocument::createObject(const QTextFormat &f)
     self.assertIsNone(one.createObject(QTextFormat(2)))
     self.assertIsNone(other.createObject(QTextFormat(1)))
+
+class TestQTextDocumentOfQt(TestQTextDocument):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -32,3 +32,6 @@ class TestQStyleOptionSpinBox(CharonTest):
     #      &other)
     made = QStyleOptionSpinBox(other)
     made = QStyleOptionSpinBox(one)
+    #  QStyleOptionSpinBox::QStyleOptionSpinBox(int version)
+    made = QStyleOptionSpinBox(2)
+    made = QStyleOptionSpinBox(3)

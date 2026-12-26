@@ -112,3 +112,11 @@ class TestQFormBuilder(CharonTest):
     #  void QFormBuilder::updateCustomWidgets()
     one.updateCustomWidgets()
     other.updateCustomWidgets()
+
+class TestQFormBuilderOfQt(TestQFormBuilder):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

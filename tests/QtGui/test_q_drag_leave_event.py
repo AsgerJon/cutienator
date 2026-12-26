@@ -32,5 +32,17 @@ class TestQDragLeaveEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QDragLeaveEvent answers."""
+    one, other = self.one, self.other
+    #  QDragLeaveEvent::QDragLeaveEvent(const QDragLeaveEvent &a0)
+    made = QDragLeaveEvent(other)
+    made = QDragLeaveEvent(one)
     #  QDragLeaveEvent::QDragLeaveEvent()
     made = QDragLeaveEvent()
+
+class TestQDragLeaveEventOfQt(TestQDragLeaveEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -8,7 +8,8 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBuffer, QDir, QObject, QVariant, Qt
+from cutienator.QtCore import QBuffer, QDir, QMetaEnum, QMetaType, QObject
+from cutienator.QtCore import QVariant, Qt
 from cutienator.QtDesigner import QAbstractFormBuilder
 from cutienator.QtGui import QAction, QActionGroup, QBrush, QColor, QPalette
 from cutienator.QtWidgets import QApplication, QButtonGroup, QWidget
@@ -25,6 +26,19 @@ class TestQAbstractFormBuilder(CharonTest):
     """The objects the calls are made on."""
     self.one = QAbstractFormBuilder()
     self.other = QAbstractFormBuilder()
+
+  def test_tool_bar_area_meta_enum(self) -> None:
+    """What 'toolBarAreaMetaEnum' answers."""
+    #  QMetaEnum QAbstractFormBuilder::toolBarAreaMetaEnum()
+    given = QAbstractFormBuilder.toolBarAreaMetaEnum()
+    self.assertIs(type(given), QMetaEnum)
+    self.assertAnswer(given.name(), 'ToolBarArea')
+    self.assertAnswer(given.enumName(), 'ToolBarArea')
+    self.assertAnswer(
+        given.metaType(), QMetaType.fromName(b'Qt::ToolBarArea'))
+    self.assertAnswer(given.keyCount(), 7)
+    self.assertAnswer(given.scope(), 'Qt')
+    self.assertAnswer(given.isValid(), True)
 
   def test_working_directory(self) -> None:
     """What 'workingDirectory' answers."""
@@ -55,6 +69,13 @@ class TestQAbstractFormBuilder(CharonTest):
     self.assertAnswer(one.checkProperty(obj3, 'x=1; y=2'), True)
     obj4 = QObject()
     self.assertAnswer(other.checkProperty(obj4, 'Hello World'), True)
+
+  def test_set_working_directory(self) -> None:
+    """What 'setWorkingDirectory' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractFormBuilder::setWorkingDirectory(const QDir &directory)
+    one.setWorkingDirectory(QDir('a/b'))
+    other.setWorkingDirectory(QDir('c'))
 
   def test_made(self) -> None:
     """What a new QAbstractFormBuilder answers."""
@@ -302,3 +323,11 @@ class TestQAbstractFormBuilder(CharonTest):
     #  QTextBuilder *QAbstractFormBuilder::textBuilder() const
     self.assertIsNotNone(one.textBuilder())
     self.assertIsNotNone(other.textBuilder())
+
+class TestQAbstractFormBuilderOfQt(TestQAbstractFormBuilder):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

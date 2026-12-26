@@ -6,9 +6,9 @@ QWaylandWlShellSurface binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandwlshell.h, Qt 6.12.0. Changes made here are
 #  lost, save 'data', written by hand on 2026-12-07, and '__init__',
-#  'initialize', 'createIntegration', 'ping', written by hand on
-#  2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'initialize', 'createIntegration', 'ping', written by hand on 2026-12-23,
+#  and the base class, what stands on it and 'findIn', by hand on 2026-12-26
+#  (the ledger's P339), and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,23 +18,25 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QList, QObject
+from . import QWaylandShellSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QObject, QPoint, QPointF
-  from ..QtCore import QSize, QSizeF
-  from . import QWaylandOutput, QWaylandQuickShellIntegration
-  from . import QWaylandQuickShellSurfaceItem, QWaylandResource, QWaylandSeat
-  from . import QWaylandSurface, QWaylandSurfaceRole, QWaylandWlShell
+  from ..QtCore import QByteArray, QMetaObject, QPoint, QPointF, QSize
+  from ..QtCore import QSizeF
+  from . import QWaylandObject, QWaylandOutput
+  from . import QWaylandQuickShellIntegration
+  from . import QWaylandQuickShellSurfaceItem, QWaylandResource
+  from . import QWaylandSeat, QWaylandSurface, QWaylandSurfaceRole
+  from . import QWaylandWlShell
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QObject = WAIT['QObject']
   QPoint = WAIT['QPoint']
   QPointF = WAIT['QPointF']
   QSize = WAIT['QSize']
@@ -51,10 +53,14 @@ else:
 NoneType = type(None)
 
 
-class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
+class QWaylandWlShellSurface(QWaylandShellSurface):
   """
   The cute side of Qt's QWaylandWlShellSurface: a plain Python object
   standing in front of one C++ QWaylandWlShellSurface.
+
+  It is built on the cute 'QWaylandShellSurface', as Qt's
+  QWaylandWlShellSurface is built on Qt's QWaylandShellSurface, and has
+  everything that class has.
 
   What exists
   -----------
@@ -88,8 +94,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWaylandWlShellSurface is created at the first use, not by
-    'QWaylandWlShellSurface(...)'.
+  - The C++ QWaylandWlShellSurface is created by
+    'QWaylandWlShellSurface(...)' at once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken where Qt takes an object by its address, or text as C has
@@ -97,6 +103,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     as in C++; where it is known to end the program, as for an event, None is
     refused.
   - Python never removes the C++ QWaylandWlShellSurface.
+  - Qt tells when it has removed the C++ QWaylandWlShellSurface. Every call
+    on the cute object, and every use of it as an argument, then raises
+    'RuntimeError', and nothing reaches C++.
   - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
     QObject, which reads as a sequence of Python and holds the surface
     alive; see 'QQmlListProperty'.
@@ -276,7 +285,6 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
         '7QObjectEx',
         CuteMixin._anAddress(list, True), index,
     )
-    from ..QtCore import QObject
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -348,6 +356,30 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  def findIn(
+      container: Optional[QWaylandObject],
+  ) -> Optional[QWaylandWlShellSurface]:
+    """
+    Gives the QWaylandWlShellSurface among the extensions of 'container', or
+    None where it has none. Written by hand on 2026-12-26, as the 'findIn' of
+    the class template Qt's QWaylandWlShellSurface is built on (the ledger's
+    P339).
+
+    Parameters
+    ----------
+
+    container : Optional[QWaylandObject]
+      Most often the compositor.
+
+    Raises
+    ------
+
+    TypeException
+      'container' is something else.
+    """
+    return QWaylandWlShellSurface._findIn(container)
 
   @staticmethod
   def role() -> Optional[QWaylandSurfaceRole]:
@@ -424,35 +456,13 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWaylandWlShellSurface'
 
-  #  The functions Qt calls itself that QWaylandWlShellSurface is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  #  A function Qt calls itself and that cannot be handed to Python: Qt
+  #  declares it private here. A class of a program that writes it anew is
+  #  refused, since Qt would never call what it wrote; see
+  #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
       'initialize': (
           'void QWaylandWlShellSurface::initialize()',
-      ),
-  }
-
-  #  The functions Qt calls itself that QWaylandWlShellSurface is the first
-  #  to declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
-      'windowType': (
-          ('_ZNK22QWaylandWlShellSurface10windowTypeEv',
-           ('int', 'enum', 'QtCore:Qt.WindowType'),
-           ()),
-      ),
-      'createIntegration': (
-          ('_ZN22QWaylandWlShellSurface17createIntegrationEP29QWaylandQuick'
-           'ShellSurfaceItem',
-           ('address', 'address',
-            'QtWaylandCompositor:QWaylandQuickShellIntegration'),
-           (
-               ('address', 'address',
-                'QtWaylandCompositor:QWaylandQuickShellSurfaceItem'),
-           )),
       ),
   }
 
@@ -467,6 +477,14 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def extensionInterface(self) -> Optional[int]:
+    """
+    Gives the address of the 'wl_interface' the extension is known by, as
+    'interface' does. Written by hand on 2026-12-26: the class template Qt's
+    QWaylandWlShellSurface is built on writes it (the ledger's P339).
+    """
+    return QWaylandWlShellSurface.interface()
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -754,9 +772,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandWlShellSurface::QWaylandWlShellSurface()', which is called at
-    the first use.
+    Calls Qt's 'QWaylandWlShellSurface::QWaylandWlShellSurface()' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#QWaylandWlShellSurface
@@ -776,8 +793,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     """
     Notes what was given, for Qt's
     'QWaylandWlShellSurface::QWaylandWlShellSurface(QWaylandWlShell *shell,
-    QWaylandSurface *surface, const QWaylandResource &resource)', which is
-    called at the first use.
+    QWaylandSurface *surface, const QWaylandResource &resource)' at once: Qt
+    watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#QWaylandWlShellSurface
@@ -863,6 +880,17 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
         self._valueOf(resource),
     )
 
+  @overload()
+  def initialize(self) -> None:
+    """
+    Calls Qt's 'void QWaylandWlShellSurface::initialize()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandwlshellsurface.html#initialize
+    """
+    #  void QWaylandWlShellSurface::initialize()
+    self.uglySide.call('ritual_ZN22QWaylandWlShellSurface10initializeEv')
+
   @overload(QSizeF, QPointF, ResizeEdge)
   def sizeForResize(
       self,
@@ -944,9 +972,10 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN22QWaylandWlShellSurface13sendPopupDoneEv')
 
   @overload(QWaylandQuickShellSurfaceItem)
+  @overload(NoneType)
   def createIntegration(
       self,
-      item: QWaylandQuickShellSurfaceItem,
+      item: Optional[QWaylandQuickShellSurfaceItem],
   ) -> Optional[QWaylandQuickShellIntegration]:
     """
     Calls Qt's 'QWaylandQuickShellIntegration
@@ -959,8 +988,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    item : QWaylandQuickShellSurfaceItem
-      Passed on as the address of its C++ object.
+    item : Optional[QWaylandQuickShellSurfaceItem]
+      Passed on as the address of its C++ object. None is refused.
 
     Returns
     -------
@@ -973,12 +1002,14 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     ------
 
     ValueError
-      'item' has another shell surface, or none: Qt takes it from there.
+      'item' has another shell surface, or none, or is None: Qt takes the
+      surface from there.
     """
     #  QWaylandQuickShellIntegration
     #      *QWaylandWlShellSurface::createIntegration(
     #      QWaylandQuickShellSurfaceItem *item)
-    if not isinstance(item.shellSurface(), QWaylandWlShellSurface):
+    shown = None if item is None else item.shellSurface()
+    if not isinstance(shown, QWaylandWlShellSurface):
       info = """The item has no shell surface of this class: Qt calls this
         itself, when 'setShellSurface' gives it one"""
       raise ValueError(' '.join(info.split()))

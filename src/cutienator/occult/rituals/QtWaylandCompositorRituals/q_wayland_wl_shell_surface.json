@@ -96,10 +96,12 @@
     "ritual_ZN22QWaylandWlShellSurface12setMaximizedEP14QWaylandOutput": [
       "nothing", "address", "address"
     ],
+    "ritual_ZN22QWaylandWlShellSurface10initializeEv": [
+      "nothing", "address"
+    ],
     "ritual_take_QWaylandWlShellSurface": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QWaylandWlShellSurface": ["address"],
     "ritual_method_list_QWaylandWlShellSurface": ["address"],
     "ritual_own_ZNK22QWaylandWlShellSurface10windowTypeEv": [
       "int", "address"

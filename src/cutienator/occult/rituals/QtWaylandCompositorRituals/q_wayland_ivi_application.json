@@ -35,7 +35,6 @@
     "ritual_take_QWaylandIviApplication": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_meta_type_QWaylandIviApplication": ["address"],
     "ritual_method_list_QWaylandIviApplication": ["address"],
     "ritual_own_ZN22QWaylandIviApplication10initializeEv": [
       "nothing", "address"

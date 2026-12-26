@@ -109,3 +109,11 @@ class TestQLowEnergyConnectionParameters(CharonTest):
     #      QLowEnergyConnectionParameters &other)
     made = QLowEnergyConnectionParameters(other)
     made = QLowEnergyConnectionParameters(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QLowEnergyConnectionParameters::swap(
+    #      QLowEnergyConnectionParameters &other)
+    one.swap(other)
+    other.swap(one)

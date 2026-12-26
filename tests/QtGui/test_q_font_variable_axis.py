@@ -87,6 +87,15 @@ class TestQFontVariableAxis(CharonTest):
     other.setDefaultValue(0.25)
     self.assertAnswer(other.defaultValue(), 0.25)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QFontVariableAxis &axis)
+    self.assertAnswer(
+        self.debugged(one), '\x00\x00\x00\x00[0...0; default=0] ')
+    self.assertAnswer(
+        self.debugged(other), '\x00\x00\x00\x00[0...0; default=0] ')
+
   def test_made(self) -> None:
     """What a new QFontVariableAxis answers."""
     one, other = self.one, self.other
@@ -95,3 +104,10 @@ class TestQFontVariableAxis(CharonTest):
     #  QFontVariableAxis::QFontVariableAxis(const QFontVariableAxis &axis)
     made = QFontVariableAxis(other)
     made = QFontVariableAxis(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QFontVariableAxis::swap(QFontVariableAxis &other)
+    one.swap(other)
+    other.swap(one)

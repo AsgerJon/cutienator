@@ -296,8 +296,10 @@ class TestQTableWidget(CharonTest):
     #  void QTableWidget::setRowCount(int rows)
     one.setRowCount(2)
     self.assertAnswer(one.rowCount(), 2)
+    self.assertAnswer(one.viewportSizeHint(), QSize(100, 90))
     other.setRowCount(3)
     self.assertAnswer(other.rowCount(), 3)
+    self.assertAnswer(other.viewportSizeHint(), QSize(100, 120))
 
   def test_set_column_count(self) -> None:
     """What 'setColumnCount' answers."""
@@ -797,6 +799,10 @@ class TestQTableWidget(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dropEvent(event)
+    self.assertAnswer(one.viewportSizeHint(), QSize(0, 0))
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     event = QDropEvent(
         QPointF(1.5, 2.0),
         Qt.DropAction.CopyAction,
@@ -804,3 +810,15 @@ class TestQTableWidget(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dropEvent(event)
+    self.assertAnswer(other.viewportSizeHint(), QSize(0, 0))
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
+
+class TestQTableWidgetOfQt(TestQTableWidget):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

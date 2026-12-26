@@ -10,8 +10,9 @@ from __future__ import annotations
 from cutienator.QtCore import QEvent, QPoint, QPointF, QRect, QSize, Qt
 from cutienator.QtGui import QContextMenuEvent, QHideEvent, QMouseEvent
 from cutienator.QtGui import QPaintEvent, QWheelEvent
-from cutienator.QtWidgets import QApplication, QMenu, QScrollBar, QSizePolicy
-from cutienator.QtWidgets import QStyleOptionSlider, QWidget
+from cutienator.QtWidgets import QAbstractSlider, QApplication, QMenu
+from cutienator.QtWidgets import QScrollBar, QSizePolicy, QStyleOptionSlider
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -199,6 +200,8 @@ class TestQScrollBar(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.mousePressEvent(a0)
+    self.assertAnswer(
+        one.repeatAction(), QAbstractSlider.SliderAction.SliderSingleStepSub)
     a0 = QMouseEvent(
         QEvent.Type.MouseButtonRelease,
         QPointF(3.0, 4.5),
@@ -207,6 +210,9 @@ class TestQScrollBar(CharonTest):
         Qt.MouseButton.NoButton,
         Qt.KeyboardModifier.ShiftModifier)
     other.mousePressEvent(a0)
+    self.assertAnswer(
+        other.repeatAction(),
+        QAbstractSlider.SliderAction.SliderSingleStepSub)
 
   def test_mouse_release_event(self) -> None:
     """What 'mouseReleaseEvent' answers."""
@@ -259,6 +265,13 @@ class TestQScrollBar(CharonTest):
     a0 = QHideEvent()
     other.hideEvent(a0)
 
+  def test_slider_change(self) -> None:
+    """What 'sliderChange' answers."""
+    one, other = self.one, self.other
+    #  void QScrollBar::sliderChange(SliderChange change)
+    one.sliderChange(QAbstractSlider.SliderChange.SliderOrientationChange)
+    other.sliderChange(QAbstractSlider.SliderChange.SliderValueChange)
+
   def test_context_menu_event(self) -> None:
     """What 'contextMenuEvent' answers."""
     one, other = self.one, self.other
@@ -280,3 +293,11 @@ class TestQScrollBar(CharonTest):
     one.initStyleOption(option)
     option = QStyleOptionSlider()
     other.initStyleOption(option)
+
+class TestQScrollBarOfQt(TestQScrollBar):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

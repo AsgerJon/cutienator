@@ -8,7 +8,7 @@ TestQParameter asks each function of QParameter what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
-from cutienator.Qt3DRender import QParameter
+from cutienator.Qt3DRender import QAbstractTexture, QParameter
 from cutienator.QtCore import QVariant
 from cutienator.QtGui import QGuiApplication
 
@@ -96,6 +96,25 @@ class TestQParameter(CharonTest):
     made = QParameter('Hello World', QVariant(5))
     self.assertAnswer(made.name(), 'Hello World')
     self.assertAnswer(made.value(), QVariant(5))
+    #  Qt3DRender::QParameter::QParameter(const QString &name,
+    #      QAbstractTexture *texture, Qt3DCore::QNode *parent)
+    texture3 = QAbstractTexture()
+    parent5 = QNode()
+    made = QParameter('Hello World', texture3, parent5)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertEqual(len(made.childNodes()), 1)
+    self.assertEqual(len(made.children()), 1)
+    texture4 = QAbstractTexture()
+    parent6 = QNode()
+    made = QParameter('abcdefgh', texture4, parent6)
+    self.assertAnswer(made.name(), 'abcdefgh')
+    self.assertEqual(len(made.childNodes()), 1)
+    self.assertEqual(len(made.children()), 1)
+    texture5 = QAbstractTexture()
+    made = QParameter('Hello World', texture5)
+    self.assertAnswer(made.name(), 'Hello World')
+    self.assertEqual(len(made.childNodes()), 1)
+    self.assertEqual(len(made.children()), 1)
 
   def test_value_changed(self) -> None:
     """What 'valueChanged' answers."""

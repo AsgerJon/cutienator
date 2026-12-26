@@ -105,3 +105,11 @@ class TestQErrorMessage(CharonTest):
     one.changeEvent(e)
     e = QEvent(QEvent.Type.Leave)
     other.changeEvent(e)
+
+class TestQErrorMessageOfQt(TestQErrorMessage):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

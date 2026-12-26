@@ -9,7 +9,8 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QPointF
-from cutienator.QtGui import QGuiApplication
+from cutienator.QtGui import QGuiApplication, QWindow
+from cutienator.QtWaylandCompositor import QWaylandCompositor
 from cutienator.QtWaylandCompositor import QWaylandQuickOutput
 
 from tests.charon_test import CharonTest
@@ -62,6 +63,14 @@ class TestQWaylandQuickOutput(CharonTest):
     """What a new QWaylandQuickOutput answers."""
     #  QWaylandQuickOutput::QWaylandQuickOutput()
     made = QWaylandQuickOutput()
+    #  QWaylandQuickOutput::QWaylandQuickOutput(QWaylandCompositor
+    #      *compositor, QWindow *window)
+    compositor3 = QWaylandCompositor()
+    window3 = QWindow()
+    made = QWaylandQuickOutput(compositor3, window3)
+    compositor4 = QWaylandCompositor()
+    window4 = QWindow()
+    made = QWaylandQuickOutput(compositor4, window4)
 
   def test_pick_clickable_item(self) -> None:
     """What 'pickClickableItem' answers."""
@@ -105,3 +114,11 @@ class TestQWaylandQuickOutput(CharonTest):
     #  QQmlListProperty<QObject> QWaylandQuickOutput::data()
     one.data()
     other.data()
+
+class TestQWaylandQuickOutputOfQt(TestQWaylandQuickOutput):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

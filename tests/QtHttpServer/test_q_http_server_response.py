@@ -186,6 +186,18 @@ class TestQHttpServerResponse(CharonTest):
         QByteArray(b'Hello World'), QByteArray(b'abcdefgh'))
     self.assertAnswer(made.statusCode(), QHttpServerResponder.StatusCode.Ok)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHttpServerResponse::swap(QHttpServerResponse &other)
+    one.swap(other)
+    self.assertAnswer(one.data(), QByteArray(b''))
+    self.assertAnswer(one.mimeType(), QByteArray(b'application/x-empty'))
+    self.assertAnswer(
+        one.statusCode(),
+        QHttpServerResponder.StatusCode.NetworkConnectTimeoutError)
+    other.swap(one)
+
   def test_from_file(self) -> None:
     """What 'fromFile' answers."""
     #  QHttpServerResponse QHttpServerResponse::fromFile(const QString

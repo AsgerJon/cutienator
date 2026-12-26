@@ -100,3 +100,10 @@ class TestQCanUniqueIdDescription(CharonTest):
     #      QCanUniqueIdDescription &other)
     made = QCanUniqueIdDescription(other)
     made = QCanUniqueIdDescription(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanUniqueIdDescription::swap(QCanUniqueIdDescription &other)
+    one.swap(other)
+    other.swap(one)

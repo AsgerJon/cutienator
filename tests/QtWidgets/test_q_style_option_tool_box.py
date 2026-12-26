@@ -32,3 +32,6 @@ class TestQStyleOptionToolBox(CharonTest):
     #      &other)
     made = QStyleOptionToolBox(other)
     made = QStyleOptionToolBox(one)
+    #  QStyleOptionToolBox::QStyleOptionToolBox(int version)
+    made = QStyleOptionToolBox(2)
+    made = QStyleOptionToolBox(3)

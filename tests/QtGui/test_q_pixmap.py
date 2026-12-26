@@ -136,18 +136,83 @@ class TestQPixmap(CharonTest):
         QByteArray(
             b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 9 8 7'
             b' '))
-    QPixmap.fromImageInPlace(image, Qt.ImageConversionFlags.ColorMode_Mask)
+    given = QPixmap.fromImageInPlace(
+        image, Qt.ImageConversionFlags.ColorMode_Mask)
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.width(), 3)
+    self.assertAnswer(given.height(), 2)
+    self.assertAnswer(given.size(), QSize(3, 2))
+    self.assertAnswer(given.rect(), QRect(0, 0, 3, 2))
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(3.0, 2.0))
+    self.assertAnswer(
+        given.toImage(),
+        QImage.fromData(
+            QByteArray(
+                b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
+                b'9 8 7 ')))
+    self.assertAnswer(given.isDetached(), True)
+    self.assertAnswer(given.widthMM(), 1)
+    self.assertAnswer(given.heightMM(), 1)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    self.assertAnswer(given.devicePixelRatioF(), 1.0)
     self.assertAnswer(image, QImage())
     image = QImage.fromData(
         QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 '))
-    QPixmap.fromImageInPlace(
+    given = QPixmap.fromImageInPlace(
         image, Qt.ImageConversionFlags.NoFormatConversion)
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.width(), 2)
+    self.assertAnswer(given.height(), 2)
+    self.assertAnswer(given.size(), QSize(2, 2))
+    self.assertAnswer(given.rect(), QRect(0, 0, 2, 2))
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(2.0, 2.0))
+    self.assertAnswer(
+        given.toImage(),
+        QImage.fromData(
+            QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')))
+    self.assertAnswer(given.isDetached(), True)
+    self.assertAnswer(given.widthMM(), 1)
+    self.assertAnswer(given.heightMM(), 1)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    self.assertAnswer(given.devicePixelRatioF(), 1.0)
     self.assertAnswer(image, QImage())
     image = QImage.fromData(
         QByteArray(
             b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 9 8 7'
             b' '))
-    QPixmap.fromImageInPlace(image)
+    given = QPixmap.fromImageInPlace(image)
+    self.assertIs(type(given), QPixmap)
+    self.assertAnswer(given.isNull(), False)
+    self.assertAnswer(given.width(), 3)
+    self.assertAnswer(given.height(), 2)
+    self.assertAnswer(given.size(), QSize(3, 2))
+    self.assertAnswer(given.rect(), QRect(0, 0, 3, 2))
+    self.assertAnswer(given.depth(), 32)
+    self.assertAnswer(given.deviceIndependentSize(), QSizeF(3.0, 2.0))
+    self.assertAnswer(
+        given.toImage(),
+        QImage.fromData(
+            QByteArray(
+                b'P3 3 2 255 255 0 0 0 255 0 0 0 255 12 34 56 200 100 50 '
+                b'9 8 7 ')))
+    self.assertAnswer(given.isDetached(), True)
+    self.assertAnswer(given.widthMM(), 1)
+    self.assertAnswer(given.heightMM(), 1)
+    self.assertAnswer(given.logicalDpiX(), 96)
+    self.assertAnswer(given.logicalDpiY(), 96)
+    self.assertAnswer(given.physicalDpiX(), 96)
+    self.assertAnswer(given.physicalDpiY(), 96)
+    self.assertAnswer(given.devicePixelRatioF(), 1.0)
     self.assertAnswer(image, QImage())
 
   def test_is_null(self) -> None:
@@ -1069,6 +1134,21 @@ class TestQPixmap(CharonTest):
     made = QPixmap(one)
     self.assertAnswer(made.isDetached(), False)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPixmap::swap(QPixmap &other)
+    one.swap(other)
+    self.assertAnswer(one.width(), 2)
+    self.assertAnswer(one.size(), QSize(2, 2))
+    self.assertAnswer(one.rect(), QRect(0, 0, 2, 2))
+    self.assertAnswer(one.deviceIndependentSize(), QSizeF(2.0, 2.0))
+    self.assertAnswer(
+        one.toImage(),
+        QImage.fromData(
+            QByteArray(b'P3 2 2 255 1 2 3 40 50 60 255 255 255 0 0 0 ')))
+    other.swap(one)
+
   def test_fill(self) -> None:
     """What 'fill' answers."""
     one, other = self.one, self.other
@@ -1160,3 +1240,11 @@ class TestQPixmap(CharonTest):
     #  void QPixmap::detach()
     one.detach()
     other.detach()
+
+class TestQPixmapOfQt(TestQPixmap):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

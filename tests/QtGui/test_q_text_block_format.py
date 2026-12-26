@@ -8,7 +8,7 @@ in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QMap, QVariant, Qt
+from cutienator.QtCore import QByteArray, QMap, QVariant, Qt
 from cutienator.QtGui import QGuiApplication, QTextBlockFormat, QTextFormat
 
 from tests.charon_test import CharonTest
@@ -21,14 +21,14 @@ class TestQTextBlockFormat(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTextBlockFormat()
+    self.one = QTextBlockFormat(QTextFormat(2))
     self.other = QTextBlockFormat()
 
   def test_is_valid(self) -> None:
     """What 'isValid' answers."""
     one, other = self.one, self.other
     #  bool QTextBlockFormat::isValid() const
-    self.assertAnswer(one.isValid(), True)
+    self.assertAnswer(one.isValid(), False)
     self.assertAnswer(other.isValid(), True)
 
   def test_alignment(self) -> None:
@@ -344,11 +344,35 @@ class TestQTextBlockFormat(CharonTest):
         other.properties(), QMap[int, QVariant]({4256: QVariant(2)}))
     self.assertAnswer(other.propertyCount(), 1)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QTextBlockFormat &a1)
+    self.assertAnswer(
+        self.written(one), QByteArray(b'\x00\x00\x00\x02\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other), QByteArray(b'\x00\x00\x00\x01\x00\x00\x00\x00'))
+
   def test_made(self) -> None:
     """What a new QTextBlockFormat answers."""
     one, other = self.one, self.other
     #  QTextBlockFormat::QTextBlockFormat()
     made = QTextBlockFormat()
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.type(), 1)
+    self.assertAnswer(made.isCharFormat(), False)
+    self.assertAnswer(made.isBlockFormat(), True)
     #  QTextBlockFormat::QTextBlockFormat(const QTextBlockFormat &other)
     made = QTextBlockFormat(other)
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.type(), 1)
+    self.assertAnswer(made.isCharFormat(), False)
+    self.assertAnswer(made.isBlockFormat(), True)
     made = QTextBlockFormat(one)
+    #  QTextBlockFormat::QTextBlockFormat(const QTextFormat &fmt)
+    made = QTextBlockFormat(QTextFormat(2))
+    made = QTextBlockFormat(QTextFormat(1))
+    self.assertAnswer(made.isValid(), True)
+    self.assertAnswer(made.type(), 1)
+    self.assertAnswer(made.isCharFormat(), False)
+    self.assertAnswer(made.isBlockFormat(), True)

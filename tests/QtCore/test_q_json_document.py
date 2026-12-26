@@ -146,6 +146,15 @@ class TestQJsonDocument(CharonTest):
     self.assertAnswer(one[2], QJsonValue(QJsonValue.Type.Undefined))
     self.assertAnswer(other[3], QJsonValue(4.0))
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QJsonDocument &a1)
+    self.assertAnswer(
+        self.debugged(one), 'QJsonDocument({"a":1,"b":[2,3]}) ')
+    self.assertAnswer(
+        self.debugged(other), 'QJsonDocument([1,2,3,4,5,6,7,8]) ')
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other

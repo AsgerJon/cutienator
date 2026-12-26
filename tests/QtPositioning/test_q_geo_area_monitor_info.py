@@ -158,6 +158,19 @@ class TestQGeoAreaMonitorInfo(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QGeoAreaMonitorInfo('Hello World'), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug dbg, const QGeoAreaMonitorInfo &monitor)
+    self.assertAnswer(
+        self.debugged(one),
+        'QGeoAreaMonitorInfo("Hello World", QGeoShape(Unknown), persistent:'
+        ' false, expiry: QDateTime(Invalid)) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QGeoAreaMonitorInfo("", QGeoShape(Unknown), persistent: false, exp'
+        'iry: QDateTime(Invalid)) ')
+
   def test_made(self) -> None:
     """What a new QGeoAreaMonitorInfo answers."""
     one, other = self.one, self.other
@@ -172,6 +185,14 @@ class TestQGeoAreaMonitorInfo(CharonTest):
     made = QGeoAreaMonitorInfo(other)
     self.assertAnswer(made.name(), '')
     made = QGeoAreaMonitorInfo(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGeoAreaMonitorInfo::swap(QGeoAreaMonitorInfo &other)
+    one.swap(other)
+    self.assertAnswer(one.name(), '')
+    other.swap(one)
 
   def test_detach(self) -> None:
     """What 'detach' answers."""

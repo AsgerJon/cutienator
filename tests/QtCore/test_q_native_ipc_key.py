@@ -151,3 +151,14 @@ class TestQNativeIpcKey(CharonTest):
     self.assertAnswer(made.nativeKey(), '')
     self.assertAnswer(made.toString(), 'posix:')
     made = QNativeIpcKey(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QNativeIpcKey::swap(QNativeIpcKey &other)
+    one.swap(other)
+    self.assertAnswer(one.isEmpty(), True)
+    self.assertAnswer(one.type(), QNativeIpcKey.Type.PosixRealtime)
+    self.assertAnswer(one.nativeKey(), '')
+    self.assertAnswer(one.toString(), 'posix:')
+    other.swap(one)

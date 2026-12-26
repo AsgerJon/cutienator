@@ -46,6 +46,13 @@ class TestQApplicationStateChangeEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QApplicationStateChangeEvent answers."""
+    one, other = self.one, self.other
+    #  QApplicationStateChangeEvent::QApplicationStateChangeEvent(const
+    #      QApplicationStateChangeEvent &a0)
+    made = QApplicationStateChangeEvent(other)
+    self.assertAnswer(
+        made.applicationState(), Qt.ApplicationState.ApplicationActive)
+    made = QApplicationStateChangeEvent(one)
     #  QApplicationStateChangeEvent::QApplicationStateChangeEvent(Qt::Applica
     #      tionState state)
     made = QApplicationStateChangeEvent(
@@ -54,3 +61,11 @@ class TestQApplicationStateChangeEvent(CharonTest):
         Qt.ApplicationState.ApplicationActive)
     self.assertAnswer(
         made.applicationState(), Qt.ApplicationState.ApplicationActive)
+
+class TestQApplicationStateChangeEventOfQt(TestQApplicationStateChangeEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

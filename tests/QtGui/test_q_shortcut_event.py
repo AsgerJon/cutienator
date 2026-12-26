@@ -55,6 +55,13 @@ class TestQShortcutEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QShortcutEvent answers."""
+    one, other = self.one, self.other
+    #  QShortcutEvent::QShortcutEvent(const QShortcutEvent &a0)
+    made = QShortcutEvent(other)
+    self.assertAnswer(made.key(), QKeySequence('Alt+F4'))
+    self.assertAnswer(made.shortcutId(), 0)
+    self.assertAnswer(made.isAmbiguous(), False)
+    made = QShortcutEvent(one)
     #  QShortcutEvent::QShortcutEvent(const QKeySequence &key, int id, bool
     #      ambiguous)
     made = QShortcutEvent(QKeySequence('Ctrl+A'), 2, True)
@@ -81,3 +88,11 @@ class TestQShortcutEvent(CharonTest):
     made = QShortcutEvent(QKeySequence('Ctrl+A'), shortcut3)
     self.assertAnswer(made.shortcutId(), 0)
     self.assertAnswer(made.isAmbiguous(), False)
+
+class TestQShortcutEventOfQt(TestQShortcutEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

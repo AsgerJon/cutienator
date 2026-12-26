@@ -50,3 +50,10 @@ class TestQDBusSignature(CharonTest):
     #  QDBusSignature::QDBusSignature(const QDBusSignature &other)
     made = QDBusSignature(other)
     made = QDBusSignature(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDBusSignature::swap(QDBusSignature &other)
+    one.swap(other)
+    other.swap(one)

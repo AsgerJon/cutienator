@@ -180,6 +180,13 @@ class TestQUrlQuery(CharonTest):
     made = QUrlQuery(one)
     self.assertAnswer(made.isDetached(), False)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QUrlQuery::swap(QUrlQuery &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other

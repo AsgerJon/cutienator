@@ -297,3 +297,11 @@ class TestQShortcut(CharonTest):
     self.assertAnswer(one.event(e), False)
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), False)
+
+class TestQShortcutOfQt(TestQShortcut):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

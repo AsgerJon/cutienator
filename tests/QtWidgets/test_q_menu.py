@@ -139,13 +139,6 @@ class TestQMenu(CharonTest):
     self.assertAnswer(one.toolTipsVisible(), False)
     self.assertAnswer(other.toolTipsVisible(), False)
 
-  def test_column_count(self) -> None:
-    """What 'columnCount' answers."""
-    one, other = self.one, self.other
-    #  int QMenu::columnCount() const
-    self.assertAnswer(one.columnCount(), 0)
-    self.assertAnswer(other.columnCount(), 0)
-
   def test_platform_menu(self) -> None:
     """What 'platformMenu' answers."""
     one, other = self.one, self.other
@@ -708,3 +701,11 @@ class TestQMenu(CharonTest):
     option = QStyleOptionMenuItem()
     action2 = QAction('abcdefgh')
     other.initStyleOption(option, action2)
+
+class TestQMenuOfQt(TestQMenu):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

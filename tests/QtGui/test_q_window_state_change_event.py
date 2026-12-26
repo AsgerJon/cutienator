@@ -47,6 +47,13 @@ class TestQWindowStateChangeEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QWindowStateChangeEvent answers."""
+    one, other = self.one, self.other
+    #  QWindowStateChangeEvent::QWindowStateChangeEvent(const
+    #      QWindowStateChangeEvent &a0)
+    made = QWindowStateChangeEvent(other)
+    self.assertAnswer(made.oldState(), Qt.WindowStates.WindowActive)
+    self.assertAnswer(made.isOverride(), False)
+    made = QWindowStateChangeEvent(one)
     #  QWindowStateChangeEvent::QWindowStateChangeEvent(Qt::WindowStates
     #      oldState, bool isOverride)
     made = QWindowStateChangeEvent(Qt.WindowStates.WindowMinimized, True)
@@ -55,3 +62,11 @@ class TestQWindowStateChangeEvent(CharonTest):
     self.assertAnswer(made.isOverride(), False)
     made = QWindowStateChangeEvent(Qt.WindowStates.WindowMinimized)
     self.assertAnswer(made.isOverride(), False)
+
+class TestQWindowStateChangeEventOfQt(TestQWindowStateChangeEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

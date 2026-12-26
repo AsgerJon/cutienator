@@ -663,6 +663,9 @@ class TestQTreeWidget(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dropEvent(event)
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     event = QDropEvent(
         QPointF(1.5, 2.0),
         Qt.DropAction.CopyAction,
@@ -670,3 +673,14 @@ class TestQTreeWidget(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dropEvent(event)
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
+
+class TestQTreeWidgetOfQt(TestQTreeWidget):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

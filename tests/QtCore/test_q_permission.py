@@ -34,6 +34,15 @@ class TestQPermission(CharonTest):
     self.assertAnswer(one.type(), QMetaType())
     self.assertAnswer(other.type(), QMetaType())
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QPermission &a1)
+    self.assertAnswer(
+        self.debugged(one), '(PermissionStatus::Undetermined) ')
+    self.assertAnswer(
+        self.debugged(other), '(PermissionStatus::Undetermined) ')
+
   def test_made(self) -> None:
     """What a new QPermission answers."""
     one, other = self.one, self.other

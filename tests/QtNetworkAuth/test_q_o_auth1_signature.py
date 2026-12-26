@@ -260,3 +260,10 @@ class TestQOAuth1Signature(CharonTest):
     #  QVariant QOAuth1Signature::take(const QString &key)
     self.assertAnswer(one.take('Hello World'), QVariant())
     self.assertAnswer(other.take('abcdefgh'), QVariant())
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QOAuth1Signature::swap(QOAuth1Signature &other)
+    one.swap(other)
+    other.swap(one)

@@ -640,6 +640,13 @@ class TestQSslConfiguration(CharonTest):
     made = QSslConfiguration(other)
     made = QSslConfiguration(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSslConfiguration::swap(QSslConfiguration &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_add_ca_certificates(self) -> None:
     """What 'addCaCertificates' answers."""
     one, other = self.one, self.other

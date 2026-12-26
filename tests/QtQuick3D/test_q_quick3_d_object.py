@@ -137,7 +137,9 @@ class TestQQuick3DObject(CharonTest):
     one, other = self.one, self.other
     #  void QQuick3DObject::classBegin()
     one.classBegin()
+    self.assertAnswer(one.isComponentComplete(), False)
     other.classBegin()
+    self.assertAnswer(other.isComponentComplete(), False)
 
   def test_component_complete(self) -> None:
     """What 'componentComplete' answers."""
@@ -152,3 +154,11 @@ class TestQQuick3DObject(CharonTest):
     #  void QQuick3DObject::preSync()
     one.preSync()
     other.preSync()
+
+class TestQQuick3DObjectOfQt(TestQQuick3DObject):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QObject
+from cutienator.QtCore import QEvent, QObject
 from cutienator.QtTaskTree import QTaskInterface
 
 from tests.charon_test import CharonTest
@@ -50,3 +50,16 @@ class TestQTaskInterface(CharonTest):
     made = QTaskInterface(parent3)
     parent4 = QObject()
     made = QTaskInterface(parent4)
+
+  def test_event(self) -> None:
+    """What 'event' answers."""
+    one, other = self.one, self.other
+    #  bool QtTaskTree::QTaskInterface::event(QEvent *event)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)
+    event = QEvent(QEvent.Type.EnabledChange)
+    self.assertAnswer(one.event(event), False)
+    event = QEvent(QEvent.Type.Leave)
+    self.assertAnswer(other.event(event), False)

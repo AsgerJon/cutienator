@@ -201,6 +201,15 @@ class TestQJsonObject(CharonTest):
     self.assertAnswer(one != QJsonValue(True), True)
     self.assertAnswer(other != QJsonValue('abc'), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QJsonObject &a1)
+    self.assertAnswer(
+        self.debugged(one), 'QJsonObject({"abcdefgh":1,"b":"c"}) ')
+    self.assertAnswer(
+        self.debugged(other), 'QJsonObject({"Hello World":[1],"d":2.5}) ')
+
   def test_made(self) -> None:
     """What a new QJsonObject answers."""
     #  QJsonObject::QJsonObject()

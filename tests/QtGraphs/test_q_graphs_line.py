@@ -140,6 +140,13 @@ class TestQGraphsLine(CharonTest):
     made = QGraphsLine(other)
     made = QGraphsLine(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGraphsLine::swap(QGraphsLine &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_detach(self) -> None:
     """What 'detach' answers."""
     one, other = self.one, self.other

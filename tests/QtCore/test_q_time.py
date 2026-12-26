@@ -7,7 +7,7 @@ TestQTime asks each function of QTime what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QTime, Qt
+from cutienator.QtCore import QByteArray, QTime, Qt
 
 from tests.charon_test import CharonTest
 
@@ -209,6 +209,13 @@ class TestQTime(CharonTest):
     self.assertAnswer(other >= one, False)
     self.assertAnswer(one >= one, True)
     self.assertAnswer(other >= QTime(6, 5, 4, 3), True)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, QTime a1)
+    self.assertAnswer(self.written(one), QByteArray(b'\x02\xf3\xc5\x8a'))
+    self.assertAnswer(self.written(other), QByteArray(b'\x01N:\x83'))
 
   def test_made(self) -> None:
     """What a new QTime answers."""

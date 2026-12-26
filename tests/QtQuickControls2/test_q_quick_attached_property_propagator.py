@@ -94,3 +94,12 @@ class TestQQuickAttachedPropertyPropagator(CharonTest):
     newParent2 = QQuickAttachedPropertyPropagator()
     oldParent2 = QQuickAttachedPropertyPropagator()
     other.attachedParentChange(newParent2, oldParent2)
+
+class TestQQuickAttachedPropertyPropagatorOfQt(
+    TestQQuickAttachedPropertyPropagator):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

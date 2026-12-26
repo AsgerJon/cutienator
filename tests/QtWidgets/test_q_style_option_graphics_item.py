@@ -46,3 +46,6 @@ class TestQStyleOptionGraphicsItem(CharonTest):
     #      QStyleOptionGraphicsItem &other)
     made = QStyleOptionGraphicsItem(other)
     made = QStyleOptionGraphicsItem(one)
+    #  QStyleOptionGraphicsItem::QStyleOptionGraphicsItem(int version)
+    made = QStyleOptionGraphicsItem(2)
+    made = QStyleOptionGraphicsItem(3)

@@ -32,3 +32,6 @@ class TestQStyleOptionViewItem(CharonTest):
     #      &other)
     made = QStyleOptionViewItem(other)
     made = QStyleOptionViewItem(one)
+    #  QStyleOptionViewItem::QStyleOptionViewItem(int version)
+    made = QStyleOptionViewItem(2)
+    made = QStyleOptionViewItem(3)

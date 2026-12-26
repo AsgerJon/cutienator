@@ -8,8 +8,9 @@ what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtGui import QGuiApplication, QPlatformNativeInterface
+from cutienator.QtCore import QByteArray, Qt
+from cutienator.QtGui import QCursor, QGuiApplication
+from cutienator.QtGui import QPlatformNativeInterface, QWindow
 
 from tests.charon_test import CharonTest
 
@@ -46,6 +47,26 @@ class TestQPlatformNativeInterface(CharonTest):
     #      QByteArray &resource)
     one.nativeResourceForIntegration(QByteArray(b'Hello World'))
     other.nativeResourceForIntegration(QByteArray(b'abcdefgh'))
+
+  def test_native_resource_for_window(self) -> None:
+    """What 'nativeResourceForWindow' answers."""
+    one, other = self.one, self.other
+    #  void *QPlatformNativeInterface::nativeResourceForWindow(const
+    #      QByteArray &resource, QWindow *window)
+    window = QWindow()
+    one.nativeResourceForWindow(QByteArray(b'Hello World'), window)
+    window2 = QWindow()
+    other.nativeResourceForWindow(QByteArray(b'abcdefgh'), window2)
+
+  def test_native_resource_for_cursor(self) -> None:
+    """What 'nativeResourceForCursor' answers."""
+    one, other = self.one, self.other
+    #  void *QPlatformNativeInterface::nativeResourceForCursor(const
+    #      QByteArray &resource, const QCursor &cursor)
+    one.nativeResourceForCursor(
+        QByteArray(b'Hello World'), QCursor(Qt.CursorShape.CrossCursor))
+    other.nativeResourceForCursor(
+        QByteArray(b'abcdefgh'), QCursor(Qt.CursorShape.WaitCursor))
 
   def test_native_resource_function_for_integration(self) -> None:
     """What 'nativeResourceFunctionForIntegration' answers."""

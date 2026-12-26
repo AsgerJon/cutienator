@@ -6,8 +6,9 @@ QWaylandXdgSurface binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandxdgshell.h, Qt 6.12.0. Changes made here are
 #  lost, save 'data', written by hand on 2026-12-07, and '__init__',
-#  'initialize', written by hand on 2026-12-23, and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'initialize', written by hand on 2026-12-23, and the base class, what
+#  stands on it and 'findIn', by hand on 2026-12-26 (the ledger's P339), and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -16,22 +17,23 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, Qt
+from ..QtCore import QList, QObject, Qt
+from . import QWaylandShellSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject, QObject, QRect
-  from . import QWaylandQuickShellIntegration, QWaylandQuickShellSurfaceItem
-  from . import QWaylandResource, QWaylandSurface, QWaylandXdgPopup
-  from . import QWaylandXdgShell, QWaylandXdgToplevel
+  from ..QtCore import QByteArray, QMetaObject, QRect
+  from . import QWaylandObject, QWaylandQuickShellIntegration
+  from . import QWaylandQuickShellSurfaceItem, QWaylandResource
+  from . import QWaylandSurface, QWaylandXdgPopup, QWaylandXdgShell
+  from . import QWaylandXdgToplevel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QObject = WAIT['QObject']
   QWaylandQuickShellSurfaceItem = WAIT['QWaylandQuickShellSurfaceItem']
   QWaylandResource = WAIT['QWaylandResource']
   QWaylandSurface = WAIT['QWaylandSurface']
@@ -42,10 +44,13 @@ else:
 NoneType = type(None)
 
 
-class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
+class QWaylandXdgSurface(QWaylandShellSurface):
   """
   The cute side of Qt's QWaylandXdgSurface: a plain Python object standing in
   front of one C++ QWaylandXdgSurface.
+
+  It is built on the cute 'QWaylandShellSurface', as Qt's QWaylandXdgSurface
+  is built on Qt's QWaylandShellSurface, and has everything that class has.
 
   What exists
   -----------
@@ -75,8 +80,8 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   What to expect
   --------------
 
-  - The C++ QWaylandXdgSurface is created at the first use, not by
-    'QWaylandXdgSurface(...)'.
+  - The C++ QWaylandXdgSurface is created by 'QWaylandXdgSurface(...)' at
+    once, as Qt watches it from then on.
   - A wrong argument is refused in Python, with 'DispatchException', and
     never reaches C++.
   - None is taken where Qt takes an object by its address, or text as C has
@@ -84,6 +89,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     as in C++; where it is known to end the program, as for an event, None is
     refused.
   - Python never removes the C++ QWaylandXdgSurface.
+  - Qt tells when it has removed the C++ QWaylandXdgSurface. Every call on
+    the cute object, and every use of it as an argument, then raises
+    'RuntimeError', and nothing reaches C++.
   - 'data' is written by hand: it gives a cute 'QQmlListProperty' of
     QObject, which reads as a sequence of Python and holds the surface
     alive; see 'QQmlListProperty'.
@@ -229,7 +237,6 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         'jectEx',
         CuteMixin._anAddress(list, True), index,
     )
-    from ..QtCore import QObject
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -300,6 +307,29 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     return QByteArray._cuteOwning(address)
 
   @staticmethod
+  def findIn(
+      container: Optional[QWaylandObject],
+  ) -> Optional[QWaylandXdgSurface]:
+    """
+    Gives the QWaylandXdgSurface among the extensions of 'container', or None
+    where it has none. Written by hand on 2026-12-26, as the 'findIn' of the
+    class template Qt's QWaylandXdgSurface is built on (the ledger's P339).
+
+    Parameters
+    ----------
+
+    container : Optional[QWaylandObject]
+      Most often the compositor.
+
+    Raises
+    ------
+
+    TypeException
+      'container' is something else.
+    """
+    return QWaylandXdgSurface._findIn(container)
+
+  @staticmethod
   @overload(int)
   @overload(NoneType)
   def fromResource(resource: Optional[int]) -> Optional[QWaylandXdgSurface]:
@@ -352,35 +382,13 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWaylandXdgSurface'
 
-  #  The functions Qt calls itself that QWaylandXdgSurface is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  #  A function Qt calls itself and that cannot be handed to Python: Qt
+  #  declares it private here. A class of a program that writes it anew is
+  #  refused, since Qt would never call what it wrote; see
+  #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
       'initialize': (
           'void QWaylandXdgSurface::initialize()',
-      ),
-  }
-
-  #  The functions Qt calls itself that QWaylandXdgSurface is the first to
-  #  declare. A class of a program built on it can write one anew, and Qt
-  #  then calls that. For each name: the key C++ knows the function by, what
-  #  it gives, and what it takes.
-  __virtual_functions__ = {
-      'windowType': (
-          ('_ZNK18QWaylandXdgSurface10windowTypeEv',
-           ('int', 'enum', 'QtCore:Qt.WindowType'),
-           ()),
-      ),
-      'createIntegration': (
-          ('_ZN18QWaylandXdgSurface17createIntegrationEP29QWaylandQuickShel'
-           'lSurfaceItem',
-           ('address', 'address',
-            'QtWaylandCompositor:QWaylandQuickShellIntegration'),
-           (
-               ('address', 'address',
-                'QtWaylandCompositor:QWaylandQuickShellSurfaceItem'),
-           )),
       ),
   }
 
@@ -395,6 +403,14 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def extensionInterface(self) -> Optional[int]:
+    """
+    Gives the address of the 'wl_interface' the extension is known by, as
+    'interface' does. Written by hand on 2026-12-26: the class template Qt's
+    QWaylandXdgSurface is built on writes it (the ledger's P339).
+    """
+    return QWaylandXdgSurface.interface()
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -547,9 +563,8 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   @overload()
   def __init__(self) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandXdgSurface::QWaylandXdgSurface()', which is called at the first
-    use.
+    Calls Qt's 'QWaylandXdgSurface::QWaylandXdgSurface()' at once: Qt watches
+    the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandxdgsurface.html#QWaylandXdgSurface
@@ -567,10 +582,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
       resource: QWaylandResource,
   ) -> None:
     """
-    Notes what was given, for Qt's
-    'QWaylandXdgSurface::QWaylandXdgSurface(QWaylandXdgShell *xdgShell,
-    QWaylandSurface *surface, const QWaylandResource &resource)', which is
-    called at the first use.
+    Calls Qt's 'QWaylandXdgSurface::QWaylandXdgSurface(QWaylandXdgShell
+    *xdgShell, QWaylandSurface *surface, const QWaylandResource &resource)'
+    at once: Qt watches the object from then on.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qwaylandxdgsurface.html#QWaylandXdgSurface
@@ -654,6 +668,16 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
         self._addressOf(xdgShell), self._addressOf(surface),
         self._valueOf(resource),
     )
+
+  @overload()
+  def initialize(self) -> None:
+    """
+    Calls Qt's 'void QWaylandXdgSurface::initialize()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwaylandxdgsurface.html#initialize
+    """
+    #  void QWaylandXdgSurface::initialize()
+    self.uglySide.call('ritual_ZN18QWaylandXdgSurface10initializeEv')
 
   @overload(QWaylandQuickShellSurfaceItem)
   @overload(NoneType)

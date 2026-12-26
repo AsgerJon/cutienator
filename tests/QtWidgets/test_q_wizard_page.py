@@ -258,3 +258,11 @@ class TestQWizardPage(CharonTest):
     one.registerField('Hello World', widget3)
     widget4 = QWidget()
     one.registerField('Hello World', widget4, 'Hello World')
+
+class TestQWizardPageOfQt(TestQWizardPage):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

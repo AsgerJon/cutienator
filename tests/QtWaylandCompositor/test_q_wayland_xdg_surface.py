@@ -102,6 +102,13 @@ class TestQWaylandXdgSurface(CharonTest):
     #  QWaylandXdgSurface::QWaylandXdgSurface()
     made = QWaylandXdgSurface()
 
+  def test_initialize(self) -> None:
+    """What 'initialize' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandXdgSurface::initialize()
+    one.initialize()
+    other.initialize()
+
   def test_create_integration(self) -> None:
     """What 'createIntegration' answers."""
     one, other = self.one, self.other
@@ -153,3 +160,11 @@ class TestQWaylandXdgSurface(CharonTest):
     #  QQmlListProperty<QObject> QWaylandXdgSurface::data()
     one.data()
     other.data()
+
+class TestQWaylandXdgSurfaceOfQt(TestQWaylandXdgSurface):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

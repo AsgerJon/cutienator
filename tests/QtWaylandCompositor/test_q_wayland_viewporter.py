@@ -9,6 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtWaylandCompositor import QWaylandCompositor
 from cutienator.QtWaylandCompositor import QWaylandViewporter
 
 from tests.charon_test import CharonTest
@@ -51,6 +52,11 @@ class TestQWaylandViewporter(CharonTest):
     """What a new QWaylandViewporter answers."""
     #  QWaylandViewporter::QWaylandViewporter()
     made = QWaylandViewporter()
+    #  QWaylandViewporter::QWaylandViewporter(QWaylandCompositor *compositor)
+    compositor3 = QWaylandCompositor()
+    made = QWaylandViewporter(compositor3)
+    compositor4 = QWaylandCompositor()
+    made = QWaylandViewporter(compositor4)
 
   def test_initialize(self) -> None:
     """What 'initialize' answers."""
@@ -58,3 +64,11 @@ class TestQWaylandViewporter(CharonTest):
     #  void QWaylandViewporter::initialize()
     one.initialize()
     other.initialize()
+
+class TestQWaylandViewporterOfQt(TestQWaylandViewporter):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

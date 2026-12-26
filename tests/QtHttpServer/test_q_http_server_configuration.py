@@ -203,3 +203,10 @@ class TestQHttpServerConfiguration(CharonTest):
     #      QHttpServerConfiguration &other)
     made = QHttpServerConfiguration(other)
     made = QHttpServerConfiguration(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHttpServerConfiguration::swap(QHttpServerConfiguration &other)
+    one.swap(other)
+    other.swap(one)

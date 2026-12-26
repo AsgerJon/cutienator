@@ -113,3 +113,11 @@ class TestQScxmlNullDataModel(CharonTest):
             QMap[str, QVariant](
                 {'Hello World': QVariant('12'), 'abcdefgh': QVariant(2.5)})),
         True)
+
+class TestQScxmlNullDataModelOfQt(TestQScxmlNullDataModel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

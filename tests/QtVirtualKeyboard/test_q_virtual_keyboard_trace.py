@@ -242,3 +242,11 @@ class TestQVirtualKeyboardTrace(CharonTest):
     #  void QVirtualKeyboardTrace::opacityChanged(qreal opacity)
     self.assertEmits(one.opacityChanged, (1.5,), (1.5,))
     self.assertEmits(other.opacityChanged, (0.25,), (0.25,))
+
+class TestQVirtualKeyboardTraceOfQt(TestQVirtualKeyboardTrace):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

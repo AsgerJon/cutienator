@@ -167,3 +167,11 @@ class TestQGraphicsSvgItem(CharonTest):
     other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
     painter3 = QPainter(QPixmap(40, 30))
     one.paint(painter3, QStyleOptionGraphicsItem())
+
+class TestQGraphicsSvgItemOfQt(TestQGraphicsSvgItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

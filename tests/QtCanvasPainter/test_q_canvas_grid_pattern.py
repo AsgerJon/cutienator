@@ -9,7 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCanvasPainter import QCanvasGridPattern
-from cutienator.QtCore import QPointF, QSizeF
+from cutienator.QtCore import QByteArray, QPointF, QSizeF
 from cutienator.QtGui import QColor
 from cutienator.QtWidgets import QApplication
 
@@ -169,6 +169,32 @@ class TestQCanvasGridPattern(CharonTest):
     self.assertAnswer(
         other != QCanvasGridPattern(1.5, 0.25, 3.0, -2.5), True)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasGridPattern &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'?\xf8\x00\x00\x00\x00\x00\x00?\xd0\x00\x00\x00\x00\x00\x00@'
+            b'\x08\x00\x00\x00\x00\x00\x00\xc0\x04\x00\x00\x00\x00\x00\x00'
+            b'?\xf0\x00\x00\x00\x00\x00\x00?\xf0\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x01\xff\xff\xff\xff\xff\xff'
+            b'\xff\xff\x00\x00\x01\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+            b'\x00@$\x00\x00\x00\x00\x00\x00@$\x00\x00\x00\x00\x00\x00?'
+            b'\xf0\x00\x00\x00\x00\x00\x00?\xf0\x00\x00\x00\x00\x00\x00'
+            b'\x00\x00\x00\x00\x00\x00\x00\x00\x01\xff\xff\xff\xff\xff\xff'
+            b'\xff\xff\x00\x00\x01\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00'))
+    #  QDebug operator<<(QDebug a0, const QCanvasGridPattern &a1)
+    self.assertAnswer(
+        self.debugged(one), 'QCanvasGridPattern(QPointF(1.5,0.25)) ')
+    self.assertAnswer(
+        self.debugged(other), 'QCanvasGridPattern(QPointF(0,0)) ')
+
   def test_made(self) -> None:
     """What a new QCanvasGridPattern answers."""
     one, other = self.one, self.other
@@ -195,3 +221,12 @@ class TestQCanvasGridPattern(CharonTest):
     self.assertAnswer(made.startPosition(), QPointF(0.0, 0.0))
     self.assertAnswer(made.cellSize(), QSizeF(10.0, 10.0))
     made = QCanvasGridPattern(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasGridPattern::swap(QCanvasGridPattern &other)
+    one.swap(other)
+    self.assertAnswer(one.startPosition(), QPointF(0.0, 0.0))
+    self.assertAnswer(one.cellSize(), QSizeF(10.0, 10.0))
+    other.swap(one)

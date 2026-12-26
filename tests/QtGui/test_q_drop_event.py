@@ -135,6 +135,10 @@ class TestQDropEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QDropEvent answers."""
+    one, other = self.one, self.other
+    #  QDropEvent::QDropEvent(const QDropEvent &a0)
+    made = QDropEvent(other)
+    made = QDropEvent(one)
     #  QDropEvent::QDropEvent(const QPointF &pos, Qt::DropActions actions,
     #      const QMimeData *data, Qt::MouseButtons buttons,
     #      Qt::KeyboardModifiers modifiers, Type type)
@@ -197,3 +201,11 @@ class TestQDropEvent(CharonTest):
     self.assertAnswer(one.isAccepted(), True)
     other.acceptProposedAction()
     self.assertAnswer(other.isAccepted(), True)
+
+class TestQDropEventOfQt(TestQDropEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

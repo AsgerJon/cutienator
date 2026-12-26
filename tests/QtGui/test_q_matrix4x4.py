@@ -1059,6 +1059,23 @@ class TestQMatrix4x4(CharonTest):
             0.0,
             4.0))
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug dbg, const QMatrix4x4 &m)
+    self.assertAnswer(
+        self.debugged(one),
+        'QMatrix4x4(type:General\n         1       0.5         0         2 '
+        '        \n         0         2      0.25         1         \n     '
+        '    0         0       1.5         3         \n         0         0'
+        '         0         1         \n) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QMatrix4x4(type:General\n       0.5         0         1         0 '
+        '        \n         0         1         0        -2         \n     '
+        '   -1         0       0.5         4         \n         0         0'
+        '         0         1         \n) ')
+
   def test_made(self) -> None:
     """What a new QMatrix4x4 answers."""
     #  QMatrix4x4::QMatrix4x4()

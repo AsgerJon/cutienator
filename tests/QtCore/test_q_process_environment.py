@@ -113,6 +113,14 @@ class TestQProcessEnvironment(CharonTest):
     self.assertAnswer(made.inheritsFromParent(), False)
     made = QProcessEnvironment(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QProcessEnvironment::swap(QProcessEnvironment &other)
+    one.swap(other)
+    self.assertAnswer(one.inheritsFromParent(), False)
+    other.swap(one)
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other

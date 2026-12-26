@@ -7,7 +7,7 @@ TestQNdefMessage asks each function of QNdefMessage what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
+from cutienator.QtCore import QByteArray, QList
 from cutienator.QtNfc import QNdefMessage, QNdefRecord
 
 from tests.charon_test import CharonTest
@@ -51,7 +51,38 @@ class TestQNdefMessage(CharonTest):
     #  QNdefMessage::QNdefMessage()
     made = QNdefMessage()
     #  QNdefMessage::QNdefMessage(const QNdefRecord &record)
+    made = QNdefMessage(
+        QNdefRecord(
+            QNdefRecord.TypeNameFormat.NfcRtd, QByteArray(b'Hello World')))
+    self.assertAnswer(
+        made.toByteArray(), QByteArray(b'\xd1\x0b\x00Hello World'))
     made = QNdefMessage(QNdefRecord())
     #  QNdefMessage::QNdefMessage(const QNdefMessage &message)
     made = QNdefMessage(other)
     made = QNdefMessage(one)
+    #  QNdefMessage::QNdefMessage(const QList<QNdefRecord> &records)
+    made = QNdefMessage(
+        QList[QNdefRecord](
+            [
+                QNdefRecord(
+                    QNdefRecord.TypeNameFormat.NfcRtd,
+                    QByteArray(b'Hello World')),
+                QNdefRecord(),
+                QNdefRecord(
+                    QNdefRecord.TypeNameFormat.NfcRtd,
+                    QByteArray(b'Hello World'))]))
+    self.assertAnswer(
+        made.toByteArray(),
+        QByteArray(
+            b'\x91\x0b\x00Hello World\x10\x00\x00Q\x0b\x00Hello World'))
+    made = QNdefMessage(
+        QList[QNdefRecord](
+            [
+                QNdefRecord(),
+                QNdefRecord(
+                    QNdefRecord.TypeNameFormat.NfcRtd,
+                    QByteArray(b'Hello World')),
+                QNdefRecord()]))
+    self.assertAnswer(
+        made.toByteArray(),
+        QByteArray(b'\x90\x00\x00\x11\x0b\x00Hello WorldP\x00\x00'))

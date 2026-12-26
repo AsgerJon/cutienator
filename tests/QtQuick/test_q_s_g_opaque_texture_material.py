@@ -151,3 +151,11 @@ class TestQSGOpaqueTextureMaterial(CharonTest):
     """What a new QSGOpaqueTextureMaterial answers."""
     #  QSGOpaqueTextureMaterial::QSGOpaqueTextureMaterial()
     made = QSGOpaqueTextureMaterial()
+
+class TestQSGOpaqueTextureMaterialOfQt(TestQSGOpaqueTextureMaterial):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

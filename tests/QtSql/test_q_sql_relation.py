@@ -71,3 +71,14 @@ class TestQSqlRelation(CharonTest):
     self.assertAnswer(made.displayColumn(), '')
     self.assertAnswer(made.isValid(), False)
     made = QSqlRelation(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QSqlRelation::swap(QSqlRelation &other)
+    one.swap(other)
+    self.assertAnswer(one.tableName(), '')
+    self.assertAnswer(one.indexColumn(), '')
+    self.assertAnswer(one.displayColumn(), '')
+    self.assertAnswer(one.isValid(), False)
+    other.swap(one)

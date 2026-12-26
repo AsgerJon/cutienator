@@ -2,7 +2,9 @@
 #  no test of these calls. A line for each: the class file, the call as the
 #  test would write it or the declaration of C++, and why, between bars. A
 #  star in the place of the call is for a whole class file, which is tested by
-#  hand: it works on files, on programs, or on what the whole program shares.
+#  hand: it works on files, on programs, or on what the whole program shares;
+#  its signals are emitted all the same, objects are made, and what is set is
+#  read back, but not where there are two stars.
 #  A function that tells of the machine is not read after other calls either.
 #  The word 'objects' is for one whose objects are made by Qt alone, the word
 #  'readings' for one that is changed as it is read.
@@ -12,15 +14,15 @@ QtCore/_q_dir.py | * | it works on files
 QtCore/_q_file_info.py | * | it works on files
 QtCore/_q_file_device.py | * | it works on files
 QtCore/_q_save_file.py | * | it works on files
-QtCore/_q_temporary_file.py | * | it works on files
-QtCore/_q_temporary_dir.py | * | it works on files
+QtCore/_q_temporary_file.py | ** | it works on files
+QtCore/_q_temporary_dir.py | ** | it works on files
 QtCore/_q_lock_file.py | * | it works on files
 QtCore/_q_storage_info.py | * | it works on files
 QtCore/_q_file_system_watcher.py | * | it works on files
 QtCore/_q_dir_iterator.py | * | it works on files
 QtCore/_q_dir_listing.py | * | it works on files
 QtCore/_q_resource.py | * | it works on files
-QtCore/_q_settings.py | * | it writes the settings of the machine
+QtCore/_q_settings.py | ** | it writes the settings of the machine
 QtCore/_q_process.py | * | it starts programs
 QtCore/_q_library.py | * | it opens libraries
 QtCore/_q_library_info.py | * | it tells of the machine
@@ -32,7 +34,7 @@ QtCore/_q_core_application.py | * | it is the program itself
 QtCore/_q_thread.py | * | it starts threads
 QtCore/_q_thread_pool.py | * | it starts threads
 QtCore/_q_shared_memory.py | * | it works on what programs share
-QtCore/_q_system_semaphore.py | * | it works on what programs share
+QtCore/_q_system_semaphore.py | ** | it works on what programs share
 QtCore/_q_translator.py | * | it works on files
 QtCore/_q_meta_object.py | bool QMetaObject::checkConnectArgs(const char *signal, const char *method) | Qt reads behind a text with no brackets, which is refused
 QtCore/_q_message_authentication_code.py | readings | to read the result ends the code
@@ -45,9 +47,9 @@ QtGui/_q_raster_window.py | * | it works on a real screen
 QtGui/_q_paint_device_window.py | * | it works on a real screen
 QtGui/_q_offscreen_surface.py | * | it works on a real screen
 QtGui/_q_vulkan_window.py | * | it works on a real screen
-QtGui/_q_cursor.py | * | it works on a real screen
+QtGui/_q_cursor.py | ** | it works on a real screen
 QtGui/_q_drag.py | * | it works on a real screen
-QtGui/_q_clipboard.py | * | it works on a real screen
+QtGui/_q_clipboard.py | ** | it works on a real screen
 QtGui/_q_input_method.py | * | it works on a real screen
 QtGui/_q_backing_store.py | * | it works on a real screen
 QtGui/_q_surface.py | * | it works on a real screen
@@ -194,10 +196,10 @@ QtCharts/_q_bar_set.py | one[2] | an IndexError in Python: it holds nothing yet
 QtCharts/_q_bar_set.py | other[3] | an IndexError in Python: it holds nothing yet
 QtCharts/_q_bar_set.py | one.insert(2, 1.5) | it holds nothing yet
 QtCharts/_q_bar_set.py | other.insert(3, 0.25) | it holds nothing yet
-QtDataVisualization/_q3_d_bars.py | * | it works on the graphics card
-QtDataVisualization/_q3_d_scatter.py | * | it works on the graphics card
-QtDataVisualization/_q3_d_surface.py | * | it works on the graphics card
-QtDataVisualization/_q_abstract3_d_graph.py | * | it works on the graphics card
+QtDataVisualization/_q3_d_bars.py | ** | it works on the graphics card
+QtDataVisualization/_q3_d_scatter.py | ** | it works on the graphics card
+QtDataVisualization/_q3_d_surface.py | ** | it works on the graphics card
+QtDataVisualization/_q_abstract3_d_graph.py | ** | it works on the graphics card
 QtDataVisualization/_q_custom3_d_label.py | * | it works on the graphics card
 QtCharts/_q_box_set.py | one[2] | an IndexError in Python: it holds nothing yet
 QtCharts/_q_box_set.py | other[3] | an IndexError in Python: it holds nothing yet
@@ -334,12 +336,12 @@ QtRemoteObjects/_q_connection_abstract_server.py | * | it works on the network
 QtRemoteObjects/_q_i_o_qnx_source.py | * | it works on the network
 QtRemoteObjects/_q_qnx_native_io.py | * | it works on the network
 QtRemoteObjects/_q_qnx_native_server.py | * | it works on the network
-QtDBus/_q_d_bus_connection.py | * | it works on a bus of the machine
-QtDBus/_q_d_bus_connection_interface.py | * | it works on a bus of the machine
-QtDBus/_q_d_bus_interface.py | * | it works on a bus of the machine
-QtDBus/_q_d_bus_abstract_interface.py | * | it works on a bus of the machine
-QtDBus/_q_d_bus_abstract_interface_base.py | * | it works on a bus of the machine
-QtDBus/_q_d_bus_server.py | * | it works on a bus of the machine
+QtDBus/_q_d_bus_connection.py | ** | it works on a bus of the machine
+QtDBus/_q_d_bus_connection_interface.py | ** | it works on a bus of the machine
+QtDBus/_q_d_bus_interface.py | ** | it works on a bus of the machine
+QtDBus/_q_d_bus_abstract_interface.py | ** | it works on a bus of the machine
+QtDBus/_q_d_bus_abstract_interface_base.py | ** | it works on a bus of the machine
+QtDBus/_q_d_bus_server.py | ** | it works on a bus of the machine
 QtRemoteObjects/_q_remote_object_settings_store.py | * | it writes the settings of the machine
 QtNetwork/_q_network_disk_cache.py | * | it works on files
 QtSerialPort/_q_serial_port_info.py | * | it works on devices
@@ -353,15 +355,15 @@ QtSerialBus/_q_modbus_rtu_serial_client.py | * | it works on devices
 QtSerialBus/_q_modbus_rtu_serial_server.py | * | it works on devices
 QtSerialBus/_q_modbus_tcp_client.py | * | it works on devices
 QtSerialBus/_q_modbus_tcp_server.py | * | it works on devices
-QtBluetooth/_q_bluetooth_device_discovery_agent.py | * | it works on devices
-QtBluetooth/_q_bluetooth_service_discovery_agent.py | * | it works on devices
-QtBluetooth/_q_bluetooth_local_device.py | * | it works on devices
-QtBluetooth/_q_bluetooth_server.py | * | it works on devices
-QtBluetooth/_q_bluetooth_socket.py | * | it works on devices
-QtBluetooth/_q_low_energy_controller.py | * | it works on devices
-QtBluetooth/_q_low_energy_service.py | * | it works on devices
-QtNfc/_q_near_field_manager.py | * | it works on devices
-QtNfc/_q_near_field_target.py | * | it works on devices
+QtBluetooth/_q_bluetooth_device_discovery_agent.py | ** | it works on devices
+QtBluetooth/_q_bluetooth_service_discovery_agent.py | ** | it works on devices
+QtBluetooth/_q_bluetooth_local_device.py | ** | it works on devices
+QtBluetooth/_q_bluetooth_server.py | ** | it works on devices
+QtBluetooth/_q_bluetooth_socket.py | ** | it works on devices
+QtBluetooth/_q_low_energy_controller.py | ** | it works on devices
+QtBluetooth/_q_low_energy_service.py | ** | it works on devices
+QtNfc/_q_near_field_manager.py | ** | it works on devices
+QtNfc/_q_near_field_target.py | ** | it works on devices
 QtMultimedia/_q_media_player.py | * | it works on devices
 QtMultimedia/_q_audio_decoder.py | * | it works on devices
 QtMultimedia/_q_audio_sink.py | * | it works on devices
@@ -426,7 +428,7 @@ QtNetwork/_q_http_headers.py | bool QHttpHeaders::insert(qsizetype i, WellKnownH
 QtNetwork/_q_http_headers.py | bool QHttpHeaders::replace(qsizetype i, QAnyStringView name, QAnyStringView newValue) | an IndexError in Python: it has no such place yet
 QtNetwork/_q_http_headers.py | bool QHttpHeaders::replace(qsizetype i, WellKnownHeader name, QAnyStringView newValue) | an IndexError in Python: it has no such place yet
 QtBluetooth/_q_bluetooth_device_info.py | QList<quint16> QBluetoothDeviceInfo::manufacturerIds() const | their order is another one each time the program runs
-QtDBus/_q_d_bus_unix_file_descriptor.py | * | it closes files the program has open
+QtDBus/_q_d_bus_unix_file_descriptor.py | ** | it closes files the program has open
 QtWebEngineCore/_q_web_engine_desktop_media_request.py | void QWebEngineDesktopMediaRequest::selectScreen(const QModelIndex &index) const | a RuntimeError in Python: no page asks for a screen here
 QtWebEngineCore/_q_web_engine_desktop_media_request.py | void QWebEngineDesktopMediaRequest::selectWindow(const QModelIndex &index) const | a RuntimeError in Python: no page asks for a window here
 QtWebEngineCore/_q_web_engine_frame.py | void QWebEngineFrame::printToPdf(const QString &filePath) | it works on files
@@ -504,3 +506,20 @@ QtGui/_q_paint_engine.py | bool QPaintEngine::begin(QPaintDevice *pdev) | Python
 QtGui/_q_abstract_text_document_layout.py | void QAbstractTextDocumentLayout::resizeInlineObject(QTextInlineObject item, int posInDocument, const QTextFormat &format) | Python refuses one that stands for no object in a line
 QtGui/_q_abstract_text_document_layout.py | void QAbstractTextDocumentLayout::drawInlineObject(QPainter *painter, const QRectF &rect, QTextInlineObject object, int posInDocument, const QTextFormat &format) | Python refuses one that stands for no object in a line
 QtCore/_q_meta_object.py | QMetaObject::QMetaObject() | one a program makes holds no class, which each function says
+QtCore/_q_animation_driver.py | void QAnimationDriver::install() | it drives the animations of the whole program
+QtCore/_q_json_value_const_ref.py | QJsonValueConstRef::QJsonValueConstRef(QJsonObject *object, qsizetype idx) | Python refuses a place that is not there
+QtCore/_q_json_value_const_ref.py | QJsonValueConstRef::QJsonValueConstRef(QJsonArray *array, qsizetype idx) | Python refuses a place that is not there
+QtGui/_q_abstract_file_icon_provider.py | QIcon QAbstractFileIconProvider::icon(const QFileInfo &a0) const | Python refuses it where there is no QApplication
+QtGui/_q_native_gesture_event.py | int QNativeGestureEvent::fingerCount() const | Qt leaves it unset in the constructor that takes no such number
+QtWidgets/_q_menu.py | int QMenu::columnCount() const | Qt counts them as the menu is laid out, which other questions do
+QtWaylandCompositor/_q_wayland_seat.py | one.initialize() | Python does nothing where the compositor is not created
+QtWaylandCompositor/_q_wayland_seat.py | other.initialize() | Python does nothing where the compositor is not created
+QtWebSockets/_q_web_socket.py | const QMaskGenerator *QWebSocket::maskGenerator() const | Python names its class, which has no meta object of its own in C++
+QtWidgets/_q_file_dialog.py | ViewMode QFileDialog::viewMode() const | Qt keeps in a file what the last dialog had
+QtPdf/_q_pdf_document.py | QImage QPdfDocument::render(int page, QSize imageSize, QPdfDocumentRenderOptions options, QImage::Format format, QColor fillColor) | Python refuses a page that is not there
+QtCanvasPainter/_q_canvas_gradient.py | QCanvasGradient::QCanvasGradient(QCanvasBrush::BrushType type) | Python refuses a kind that is no gradient (the ledger's P336)
+QtCanvasPainter/_q_canvas_gradient.py | QCanvasGradient::QCanvasGradient(const QCanvasBrush &brush) | Python refuses a brush that is no gradient (the ledger's P336)
+QtMultimedia/_q_audio_sink.py | qsizetype QAudioSink::bufferSize() const | the sound device of the machine says it
+QtMultimedia/_q_audio_sink.py | qsizetype QAudioSink::bufferFrameCount() const | the sound device of the machine says it
+QtMultimedia/_q_audio_source.py | qsizetype QAudioSource::bufferSize() const | the sound device of the machine says it
+QtMultimedia/_q_audio_source.py | qsizetype QAudioSource::bufferFrameCount() const | the sound device of the machine says it

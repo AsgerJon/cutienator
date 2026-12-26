@@ -109,8 +109,10 @@ class TestQHPieModelMapper(CharonTest):
     #  void QHPieModelMapper::setValuesRow(int valuesRow)
     one.setValuesRow(2)
     self.assertAnswer(one.valuesRow(), 2)
+    self.assertAnswer(one.valuesSection(), 2)
     other.setValuesRow(3)
     self.assertAnswer(other.valuesRow(), 3)
+    self.assertAnswer(other.valuesSection(), 3)
 
   def test_set_labels_row(self) -> None:
     """What 'setLabelsRow' answers."""
@@ -118,8 +120,10 @@ class TestQHPieModelMapper(CharonTest):
     #  void QHPieModelMapper::setLabelsRow(int labelsRow)
     one.setLabelsRow(2)
     self.assertAnswer(one.labelsRow(), 2)
+    self.assertAnswer(one.labelsSection(), 2)
     other.setLabelsRow(3)
     self.assertAnswer(other.labelsRow(), 3)
+    self.assertAnswer(other.labelsSection(), 3)
 
   def test_set_first_column(self) -> None:
     """What 'setFirstColumn' answers."""
@@ -127,8 +131,10 @@ class TestQHPieModelMapper(CharonTest):
     #  void QHPieModelMapper::setFirstColumn(int firstColumn)
     one.setFirstColumn(2)
     self.assertAnswer(one.firstColumn(), 2)
+    self.assertAnswer(one.first(), 2)
     other.setFirstColumn(3)
     self.assertAnswer(other.firstColumn(), 3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_column_count(self) -> None:
     """What 'setColumnCount' answers."""
@@ -136,8 +142,10 @@ class TestQHPieModelMapper(CharonTest):
     #  void QHPieModelMapper::setColumnCount(int columnCount)
     one.setColumnCount(2)
     self.assertAnswer(one.columnCount(), 2)
+    self.assertAnswer(one.count(), 2)
     other.setColumnCount(3)
     self.assertAnswer(other.columnCount(), 3)
+    self.assertAnswer(other.count(), 3)
 
   def test_made(self) -> None:
     """What a new QHPieModelMapper answers."""

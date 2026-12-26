@@ -32,3 +32,6 @@ class TestQStyleOptionDockWidget(CharonTest):
     #      QStyleOptionDockWidget &other)
     made = QStyleOptionDockWidget(other)
     made = QStyleOptionDockWidget(one)
+    #  QStyleOptionDockWidget::QStyleOptionDockWidget(int version)
+    made = QStyleOptionDockWidget(2)
+    made = QStyleOptionDockWidget(3)

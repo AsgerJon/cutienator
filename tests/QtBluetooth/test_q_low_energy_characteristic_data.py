@@ -232,3 +232,11 @@ class TestQLowEnergyCharacteristicData(CharonTest):
     #      QLowEnergyDescriptorData &descriptor)
     one.addDescriptor(QLowEnergyDescriptorData())
     other.addDescriptor(QLowEnergyDescriptorData())
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QLowEnergyCharacteristicData::swap(QLowEnergyCharacteristicData
+    #      &other)
+    one.swap(other)
+    other.swap(one)

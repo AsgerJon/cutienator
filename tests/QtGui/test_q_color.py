@@ -7,7 +7,7 @@ TestQColor asks each function of QColor what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QLatin1String, QStringList, Qt
+from cutienator.QtCore import QByteArray, QLatin1String, QStringList, Qt
 from cutienator.QtGui import QColor, QGuiApplication, QRgba64
 
 from tests.charon_test import CharonTest
@@ -188,10 +188,19 @@ class TestQColor(CharonTest):
 
   def test_from_rgb(self) -> None:
     """What 'fromRgb' answers."""
+    #  QColor QColor::fromRgb(QRgb rgb)
+    self.assertAnswer(QColor.fromRgb(2), QColor(0, 0, 2, 255))
+    self.assertAnswer(QColor.fromRgb(3), QColor(0, 0, 3, 255))
     #  QColor QColor::fromRgb(int r, int g, int b, int a)
     self.assertAnswer(QColor.fromRgb(2, 3, 5, 7), QColor(2, 3, 5, 7))
     self.assertAnswer(QColor.fromRgb(3, 5, 7, 2), QColor(3, 5, 7, 2))
     self.assertAnswer(QColor.fromRgb(2, 3, 5), QColor(2, 3, 5, 255))
+
+  def test_from_rgba(self) -> None:
+    """What 'fromRgba' answers."""
+    #  QColor QColor::fromRgba(QRgb rgba)
+    self.assertAnswer(QColor.fromRgba(2), QColor(0, 0, 2, 0))
+    self.assertAnswer(QColor.fromRgba(3), QColor(0, 0, 3, 0))
 
   def test_from_rgb_f(self) -> None:
     """What 'fromRgbF' answers."""
@@ -731,6 +740,11 @@ class TestQColor(CharonTest):
     self.assertAnswer(other, QColor(3, 5, 7, 2))
     one.setRgb(2, 3, 5)
     self.assertAnswer(one, QColor(2, 3, 5, 255))
+    #  void QColor::setRgb(QRgb rgb)
+    one.setRgb(2)
+    self.assertAnswer(one, QColor(0, 0, 2, 255))
+    other.setRgb(3)
+    self.assertAnswer(other, QColor(0, 0, 3, 255))
 
   def test_set_rgb_f(self) -> None:
     """What 'setRgbF' answers."""
@@ -750,6 +764,15 @@ class TestQColor(CharonTest):
     self.assertAnswer(one, QColor.fromRgba64(1000, 20000, 300, 65535))
     other.setRgba64(QRgba64.fromRgba64(65535, 128, 4000, 30000))
     self.assertAnswer(other, QColor.fromRgba64(65535, 128, 4000, 30000))
+
+  def test_set_rgba(self) -> None:
+    """What 'setRgba' answers."""
+    one, other = self.one, self.other
+    #  void QColor::setRgba(QRgb rgba)
+    one.setRgba(2)
+    self.assertAnswer(one, QColor(0, 0, 2, 0))
+    other.setRgba(3)
+    self.assertAnswer(other, QColor(0, 0, 3, 0))
 
   def test_set_hsv(self) -> None:
     """What 'setHsv' answers."""
@@ -832,6 +855,15 @@ class TestQColor(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QColor(200, 100, 50, 128), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QColor &a1)
+    self.assertAnswer(
+        self.written(one), QByteArray(b'\x01\xff\xff\x0c\x0c""88\x00\x00'))
+    self.assertAnswer(
+        self.written(other), QByteArray(b'\x01\x80\x80\xc8\xc8dd22\x00\x00'))
+
   def test_made(self) -> None:
     """What a new QColor answers."""
     #  QColor::QColor()
@@ -843,6 +875,9 @@ class TestQColor(CharonTest):
     self.assertAnswer(QColor(2, 3, 5, 7), QColor(2, 3, 5, 7))
     self.assertAnswer(QColor(3, 5, 7, 2), QColor(3, 5, 7, 2))
     self.assertAnswer(QColor(2, 3, 5), QColor(2, 3, 5, 255))
+    #  QColor::QColor(QRgb rgb)
+    self.assertAnswer(QColor(2), QColor(0, 0, 2, 255))
+    self.assertAnswer(QColor(3), QColor(0, 0, 3, 255))
     #  QColor::QColor(QRgba64 rgba64)
     self.assertAnswer(
         QColor(QRgba64.fromRgba64(1000, 20000, 300, 65535)),

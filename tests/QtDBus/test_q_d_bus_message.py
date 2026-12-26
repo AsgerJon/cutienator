@@ -421,3 +421,10 @@ class TestQDBusMessage(CharonTest):
     #  QDBusMessage::QDBusMessage(const QDBusMessage &other)
     made = QDBusMessage(other)
     made = QDBusMessage(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDBusMessage::swap(QDBusMessage &other)
+    one.swap(other)
+    other.swap(one)

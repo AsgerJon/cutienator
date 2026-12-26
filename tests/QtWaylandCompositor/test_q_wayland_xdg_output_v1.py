@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QPoint, QRect, QSize
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtWaylandCompositor import QWaylandOutput
+from cutienator.QtWaylandCompositor import QWaylandXdgOutputManagerV1
 from cutienator.QtWaylandCompositor import QWaylandXdgOutputV1
 
 from tests.charon_test import CharonTest
@@ -136,6 +138,14 @@ class TestQWaylandXdgOutputV1(CharonTest):
     """What a new QWaylandXdgOutputV1 answers."""
     #  QWaylandXdgOutputV1::QWaylandXdgOutputV1()
     made = QWaylandXdgOutputV1()
+    #  QWaylandXdgOutputV1::QWaylandXdgOutputV1(QWaylandOutput *output,
+    #      QWaylandXdgOutputManagerV1 *manager)
+    output3 = QWaylandOutput()
+    manager3 = QWaylandXdgOutputManagerV1()
+    made = QWaylandXdgOutputV1(output3, manager3)
+    output4 = QWaylandOutput()
+    manager4 = QWaylandXdgOutputManagerV1()
+    made = QWaylandXdgOutputV1(output4, manager4)
 
   def test_manager_changed(self) -> None:
     """What 'managerChanged' answers."""

@@ -700,6 +700,15 @@ class TestQAbstractItemView(CharonTest):
         QRect(-5, 10, 25, 15),
         QItemSelectionModel.SelectionFlags.ClearAndSelect)
 
+  def test_set_state(self) -> None:
+    """What 'setState' answers."""
+    one, other = self.one, self.other
+    #  void QAbstractItemView::setState(State state)
+    one.setState(QAbstractItemView.State.DraggingState)
+    self.assertAnswer(one.state(), QAbstractItemView.State.DraggingState)
+    other.setState(QAbstractItemView.State.AnimatingState)
+    self.assertAnswer(other.state(), QAbstractItemView.State.AnimatingState)
+
   def test_set_dirty_region(self) -> None:
     """What 'setDirtyRegion' answers."""
     one, other = self.one, self.other
@@ -863,7 +872,9 @@ class TestQAbstractItemView(CharonTest):
     #  void QAbstractItemView::rowsAboutToBeRemoved(const QModelIndex
     #      &parent, int start, int end)
     one.rowsAboutToBeRemoved(QModelIndex(), 2, 3)
+    self.assertAnswer(one.state(), QAbstractItemView.State.CollapsingState)
     other.rowsAboutToBeRemoved(QModelIndex(), 3, 5)
+    self.assertAnswer(other.state(), QAbstractItemView.State.CollapsingState)
 
   def test_selection_changed(self) -> None:
     """What 'selectionChanged' answers."""
@@ -1011,6 +1022,22 @@ class TestQAbstractItemView(CharonTest):
     #  void QAbstractItemView::iconSizeChanged(const QSize &size)
     self.assertEmits(one.iconSizeChanged, (QSize(30, 20),), (QSize(30, 20),))
     self.assertEmits(other.iconSizeChanged, (QSize(7, 45),), (QSize(7, 45),))
+
+  def test_move_cursor(self) -> None:
+    """What 'moveCursor' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QAbstractItemView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    self.assertAnswer(
+        one.moveCursor(
+            QAbstractItemView.CursorAction.MoveDown,
+            Qt.KeyboardModifiers.ShiftModifier),
+        QModelIndex())
+    self.assertAnswer(
+        other.moveCursor(
+            QAbstractItemView.CursorAction.MovePrevious,
+            Qt.KeyboardModifiers.KeyboardModifierMask),
+        QModelIndex())
 
   def test_start_drag(self) -> None:
     """What 'startDrag' answers."""
@@ -1201,6 +1228,9 @@ class TestQAbstractItemView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dragEnterEvent(event)
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     event = QDragEnterEvent(
         QPoint(3, 4),
         Qt.DropAction.CopyAction,
@@ -1208,6 +1238,9 @@ class TestQAbstractItemView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dragEnterEvent(event)
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
 
   def test_drag_move_event(self) -> None:
     """What 'dragMoveEvent' answers."""
@@ -1220,6 +1253,9 @@ class TestQAbstractItemView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dragMoveEvent(event)
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     event = QDragMoveEvent(
         QPoint(3, 4),
         Qt.DropAction.CopyAction,
@@ -1227,6 +1263,9 @@ class TestQAbstractItemView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dragMoveEvent(event)
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
 
   def test_drag_leave_event(self) -> None:
     """What 'dragLeaveEvent' answers."""
@@ -1248,6 +1287,9 @@ class TestQAbstractItemView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dropEvent(event)
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     event = QDropEvent(
         QPointF(1.5, 2.0),
         Qt.DropAction.CopyAction,
@@ -1255,6 +1297,9 @@ class TestQAbstractItemView(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dropEvent(event)
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
 
   def test_focus_in_event(self) -> None:
     """What 'focusInEvent' answers."""
@@ -1328,3 +1373,11 @@ class TestQAbstractItemView(CharonTest):
     object4 = QObject()
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.eventFilter(object4, event), False)
+
+class TestQAbstractItemViewOfQt(TestQAbstractItemView):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -52,6 +52,12 @@ class TestQTimerEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QTimerEvent answers."""
+    one, other = self.one, self.other
+    #  QTimerEvent::QTimerEvent(const QTimerEvent &a0)
+    made = QTimerEvent(other)
+    self.assertAnswer(made.timerId(), 5)
+    self.assertAnswer(made.id(), Qt.TimerId(5))
+    made = QTimerEvent(one)
     #  QTimerEvent::QTimerEvent(int timerId)
     made = QTimerEvent(2)
     self.assertAnswer(made.timerId(), 2)
@@ -62,3 +68,11 @@ class TestQTimerEvent(CharonTest):
     made = QTimerEvent(Qt.TimerId(5))
     self.assertAnswer(made.timerId(), 5)
     self.assertAnswer(made.id(), Qt.TimerId(5))
+
+class TestQTimerEventOfQt(TestQTimerEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

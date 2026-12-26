@@ -51,3 +51,10 @@ class TestQDnsHostAddressRecord(CharonTest):
     #      QDnsHostAddressRecord &other)
     made = QDnsHostAddressRecord(other)
     made = QDnsHostAddressRecord(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDnsHostAddressRecord::swap(QDnsHostAddressRecord &other)
+    one.swap(other)
+    other.swap(one)

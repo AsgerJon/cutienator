@@ -223,6 +223,13 @@ class TestQUiLoader(CharonTest):
     self.assertAnswer(one.errorString(), '')
     self.assertAnswer(other.errorString(), '')
 
+  def test_set_working_directory(self) -> None:
+    """What 'setWorkingDirectory' answers."""
+    one, other = self.one, self.other
+    #  void QUiLoader::setWorkingDirectory(const QDir &dir)
+    one.setWorkingDirectory(QDir('a/b'))
+    other.setWorkingDirectory(QDir('c'))
+
   def test_set_language_change_enabled(self) -> None:
     """What 'setLanguageChangeEnabled' answers."""
     one, other = self.one, self.other
@@ -455,3 +462,11 @@ class TestQUiLoader(CharonTest):
     self.assertIs(type(one.createAction()), QAction)
     parent3 = QObject()
     self.assertIs(type(one.createAction(parent3)), QAction)
+
+class TestQUiLoaderOfQt(TestQUiLoader):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

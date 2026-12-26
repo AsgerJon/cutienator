@@ -87,6 +87,10 @@ class ObjectExpert:
       'QSpacerItem': ('QSpacerItem(40, 30)', 'QSpacerItem(25, 15)'),
       'QHeaderView': ('QHeaderView(Qt.Orientation.Horizontal)',),
       'QMimeData': ('QMimeData()',),
+      'QWindow': ('QWindow()',),
+      'QUndoCommand': ("QUndoCommand('Hello World')",
+                       "QUndoCommand('abcdefgh')"),
+      'QWaylandCompositor': ('QWaylandCompositor()',),
       'QGraphicsRectItem': (
           'QGraphicsRectItem(QRectF(1.5, -2.0, 40.0, 30.5))',),
       'QGraphicsWidget': ('QGraphicsWidget()',),

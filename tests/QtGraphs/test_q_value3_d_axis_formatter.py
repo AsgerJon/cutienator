@@ -121,6 +121,7 @@ class TestQValue3DAxisFormatter(CharonTest):
     #  void QValue3DAxisFormatter::setAllowNegatives(bool allow)
     one.setAllowNegatives(True)
     other.setAllowNegatives(False)
+    self.assertAnswer(other.allowNegatives(), False)
 
   def test_set_allow_zero(self) -> None:
     """What 'setAllowZero' answers."""
@@ -128,6 +129,7 @@ class TestQValue3DAxisFormatter(CharonTest):
     #  void QValue3DAxisFormatter::setAllowZero(bool allow)
     one.setAllowZero(True)
     other.setAllowZero(False)
+    self.assertAnswer(other.allowZero(), False)
 
   def test_set_axis(self) -> None:
     """What 'setAxis' answers."""
@@ -145,7 +147,13 @@ class TestQValue3DAxisFormatter(CharonTest):
     #      gridPositions)
     one.setGridPoitions(
         QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(
+        one.gridPositions(),
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
     other.setGridPoitions(
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(
+        other.gridPositions(),
         QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
 
   def test_set_sub_grid_positions(self) -> None:
@@ -155,7 +163,13 @@ class TestQValue3DAxisFormatter(CharonTest):
     #      subGridPositions)
     one.setSubGridPositions(
         QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(
+        one.subGridPositions(),
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
     other.setSubGridPositions(
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(
+        other.subGridPositions(),
         QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
 
   def test_set_label_strings(self) -> None:
@@ -164,7 +178,13 @@ class TestQValue3DAxisFormatter(CharonTest):
     #  void QValue3DAxisFormatter::setLabelStrings(QStringList labelStrings)
     one.setLabelStrings(
         QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
+    self.assertAnswer(
+        one.labelStrings(),
+        QStringList(['a', 'bc', 'def', 'gh', 'i', 'jk', 'lmn', 'op']))
     other.setLabelStrings(
+        QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
+    self.assertAnswer(
+        other.labelStrings(),
         QStringList(['x', 'gh', 'yz', 'a', 'bb', 'ccc', 'd', 'e']))
 
   def test_set_locale(self) -> None:
@@ -172,8 +192,10 @@ class TestQValue3DAxisFormatter(CharonTest):
     one, other = self.one, self.other
     #  void QValue3DAxisFormatter::setLocale(const QLocale &locale)
     one.setLocale(QLocale(QLocale.Language.German, QLocale.Country.Germany))
+    self.assertAnswer(one.locale(), QLocale('de_DE'))
     other.setLocale(
         QLocale(QLocale.Language.English, QLocale.Country.UnitedStates))
+    self.assertAnswer(other.locale(), QLocale('en_US'))
 
   def test_made(self) -> None:
     """What a new QValue3DAxisFormatter answers."""
@@ -207,5 +229,19 @@ class TestQValue3DAxisFormatter(CharonTest):
     #      labelPositions)
     one.setlabelPositions(
         QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
+    self.assertAnswer(
+        one.labelPositions(),
+        QList['float']([1.5, 0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5]))
     other.setlabelPositions(
         QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+    self.assertAnswer(
+        other.labelPositions(),
+        QList['float']([0.25, 3.0, -2.5, 1.5, 0.25, 3.0, -2.5, 1.5]))
+
+class TestQValue3DAxisFormatterOfQt(TestQValue3DAxisFormatter):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

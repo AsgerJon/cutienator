@@ -46,6 +46,12 @@ class TestQPaintEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QPaintEvent answers."""
+    one, other = self.one, self.other
+    #  QPaintEvent::QPaintEvent(const QPaintEvent &a0)
+    made = QPaintEvent(other)
+    self.assertAnswer(made.rect(), QRect(0, 0, 5, 4))
+    self.assertAnswer(made.region(), QRegion(QRect(0, 0, 5, 4)))
+    made = QPaintEvent(one)
     #  QPaintEvent::QPaintEvent(const QRegion &paintRegion)
     made = QPaintEvent(QRegion(QRect(2, 3, 40, 30)))
     self.assertAnswer(made.rect(), QRect(2, 3, 40, 30))
@@ -60,3 +66,11 @@ class TestQPaintEvent(CharonTest):
     made = QPaintEvent(QRect(-5, 10, 25, 15))
     self.assertAnswer(made.rect(), QRect(-5, 10, 25, 15))
     self.assertAnswer(made.region(), QRegion(QRect(-5, 10, 25, 15)))
+
+class TestQPaintEventOfQt(TestQPaintEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

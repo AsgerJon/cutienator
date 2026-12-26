@@ -74,3 +74,11 @@ class TestQWebSocketHandshakeOptions(CharonTest):
     #      QWebSocketHandshakeOptions &other)
     made = QWebSocketHandshakeOptions(other)
     made = QWebSocketHandshakeOptions(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebSocketHandshakeOptions::swap(QWebSocketHandshakeOptions
+    #      &other)
+    one.swap(other)
+    other.swap(one)

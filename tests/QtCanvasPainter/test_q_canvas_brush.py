@@ -48,6 +48,17 @@ class TestQCanvasBrush(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QCanvasBrush(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QCanvasBrush &a1)
+    self.assertAnswer(
+        self.debugged(one),
+        'QCanvasBrush(QCanvasBrush::BrushType::Invalid) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QCanvasBrush(QCanvasBrush::BrushType::Invalid) ')
+
   def test_made(self) -> None:
     """What a new QCanvasBrush answers."""
     one, other = self.one, self.other
@@ -56,3 +67,10 @@ class TestQCanvasBrush(CharonTest):
     #  QCanvasBrush::QCanvasBrush(const QCanvasBrush &brush)
     made = QCanvasBrush(other)
     made = QCanvasBrush(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasBrush::swap(QCanvasBrush &other)
+    one.swap(other)
+    other.swap(one)

@@ -116,3 +116,11 @@ class TestQAbstractGraphicsShapeItem(CharonTest):
     other.setBrush(QBrush(QColor(200, 100, 50), Qt.BrushStyle.Dense4Pattern))
     self.assertAnswer(
         other.brush(), QBrush(QColor(200, 100, 50, 255), Qt.BrushStyle(5)))
+
+class TestQAbstractGraphicsShapeItemOfQt(TestQAbstractGraphicsShapeItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -8,7 +8,8 @@ TestQUndoStack asks each function of QUndoStack what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QObject
-from cutienator.QtGui import QAction, QGuiApplication, QUndoStack
+from cutienator.QtGui import QAction, QGuiApplication, QUndoCommand
+from cutienator.QtGui import QUndoStack
 
 from tests.charon_test import CharonTest
 
@@ -194,6 +195,25 @@ class TestQUndoStack(CharonTest):
     #  void QUndoStack::clear()
     one.clear()
     other.clear()
+
+  def test_push(self) -> None:
+    """What 'push' answers."""
+    one, other = self.one, self.other
+    #  void QUndoStack::push(QUndoCommand *cmd)
+    cmd = QUndoCommand('Hello World')
+    one.push(cmd)
+    self.assertAnswer(one.canUndo(), True)
+    self.assertAnswer(one.undoText(), 'Hello World')
+    self.assertAnswer(one.count(), 1)
+    self.assertAnswer(one.index(), 1)
+    self.assertAnswer(one.isClean(), False)
+    cmd2 = QUndoCommand('abcdefgh')
+    other.push(cmd2)
+    self.assertAnswer(other.canUndo(), True)
+    self.assertAnswer(other.undoText(), 'abcdefgh')
+    self.assertAnswer(other.count(), 1)
+    self.assertAnswer(other.index(), 1)
+    self.assertAnswer(other.isClean(), False)
 
   def test_begin_macro(self) -> None:
     """What 'beginMacro' answers."""

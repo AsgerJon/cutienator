@@ -38,6 +38,10 @@ from dev_tooling import FunctionPlan  # NOQA
 from dev_tooling.class_tables import NEVER_NONE, QUIET_EVENTS  # NOQA
 from dev_tooling.class_tables import TAKES_NO_EVENT  # NOQA
 
+#  The abstract one of the class below takes None, so these must name it, and
+#  they refuse it themselves (the ledger's P339).
+REFUSED_INSIDE = ('createIntegration',)
+
 
 class TestNoneRefused(TestCase):
   """What is said where a program hands over None."""
@@ -198,6 +202,9 @@ class TestNoneRefused(TestCase):
           said = 'self._needEvent(' in '\n'.join(
               ast.unparse(line) for line in node.body)
           wrong = place in never and not said
+        elif node.name in REFUSED_INSIDE:
+          wrong = place in never and 'raise ValueError(' not in '\n'.join(
+              ast.unparse(line) for line in node.body)
         else:
           wrong = place in never or (
               node.name not in TAKES_NO_EVENT and any(

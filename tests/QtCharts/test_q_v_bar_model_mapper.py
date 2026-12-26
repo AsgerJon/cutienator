@@ -109,8 +109,10 @@ class TestQVBarModelMapper(CharonTest):
     #  void QVBarModelMapper::setFirstBarSetColumn(int firstBarSetColumn)
     one.setFirstBarSetColumn(2)
     self.assertAnswer(one.firstBarSetColumn(), 2)
+    self.assertAnswer(one.firstBarSetSection(), 2)
     other.setFirstBarSetColumn(3)
     self.assertAnswer(other.firstBarSetColumn(), 3)
+    self.assertAnswer(other.firstBarSetSection(), 3)
 
   def test_set_last_bar_set_column(self) -> None:
     """What 'setLastBarSetColumn' answers."""
@@ -118,8 +120,10 @@ class TestQVBarModelMapper(CharonTest):
     #  void QVBarModelMapper::setLastBarSetColumn(int lastBarSetColumn)
     one.setLastBarSetColumn(2)
     self.assertAnswer(one.lastBarSetColumn(), 2)
+    self.assertAnswer(one.lastBarSetSection(), 2)
     other.setLastBarSetColumn(3)
     self.assertAnswer(other.lastBarSetColumn(), 3)
+    self.assertAnswer(other.lastBarSetSection(), 3)
 
   def test_set_first_row(self) -> None:
     """What 'setFirstRow' answers."""
@@ -127,8 +131,10 @@ class TestQVBarModelMapper(CharonTest):
     #  void QVBarModelMapper::setFirstRow(int firstRow)
     one.setFirstRow(2)
     self.assertAnswer(one.firstRow(), 2)
+    self.assertAnswer(one.first(), 2)
     other.setFirstRow(3)
     self.assertAnswer(other.firstRow(), 3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_row_count(self) -> None:
     """What 'setRowCount' answers."""
@@ -136,8 +142,10 @@ class TestQVBarModelMapper(CharonTest):
     #  void QVBarModelMapper::setRowCount(int rowCount)
     one.setRowCount(2)
     self.assertAnswer(one.rowCount(), 2)
+    self.assertAnswer(one.count(), 2)
     other.setRowCount(3)
     self.assertAnswer(other.rowCount(), 3)
+    self.assertAnswer(other.count(), 3)
 
   def test_made(self) -> None:
     """What a new QVBarModelMapper answers."""

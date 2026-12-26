@@ -170,6 +170,13 @@ class ClassFileExpert:
     """Gives the name of the cute class of the file."""
     return self._getClassNode().name
 
+  def isAskedTwice(self) -> bool:
+    """Says whether a function of the class can be taken over by a class of
+    a program: on an object Python made another ritual asks it than on one
+    Qt made itself."""
+    self._getClassNode()
+    return 'self.uglySide.isOurs()' in self.__file_text__
+
   def getCalls(self) -> List[Record]:
     """Gives a record for each function that names the one of C++ it calls,
     as they stand in the file; see the class."""

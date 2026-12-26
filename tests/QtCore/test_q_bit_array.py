@@ -7,7 +7,7 @@ TestQBitArray asks each function of QBitArray what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QBitArray, QBitRef, QSysInfo
+from cutienator.QtCore import QBitArray, QBitRef, QByteArray, QSysInfo
 
 from tests.charon_test import CharonTest
 
@@ -141,6 +141,17 @@ class TestQBitArray(CharonTest):
     #  QBitArray operator^(const QBitArray &a1, const QBitArray &a2)
     self.assertAnswer(one ^ other, QBitArray.fromBits(b'\xf3\x03', 10))
     self.assertAnswer(other ^ one, QBitArray.fromBits(b'\xf3\x03', 10))
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QBitArray &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(b'\x00\x00\x00\x00\x00\x00\x00\n5\x02'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(b'\x00\x00\x00\x00\x00\x00\x00\t\xc6\x01'))
 
   def test_invert(self) -> None:
     """What 'operator~' answers."""

@@ -42,18 +42,21 @@ class MakingExpert:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def findKinds(cuteClass: type, module: Any,
-                calls: List[Dict[str, Any]]) -> Dict[str, Tuple[str, type]]:
+  def findKinds(cuteClass: type, module: Any, calls: List[Dict[str, Any]],
+                *homes: str) -> Dict[str, Tuple[str, type]]:
     """Gives the enumerating classes the hints of a class file name, by the
-    hint: how a program writes each, and the class."""
+    hint: how a program writes each, and the class. 'homes' are the packages
+    the class stands on, whose classes a hint may name as well."""
     from cutienator import QtCore
     from cutienator.cute import CuteFlags, CuteNum
     out = dict()
+    places = [importlib.import_module('cutienator.%s' % home)
+              for home in homes]
     for hint in {each for call in calls
                  for each in (*call['hints'], call['given'])}:
       words = MakingExpert.stripOptional(hint).split('.')
       for root, text in ((cuteClass, cuteClass.__name__), (module, ''),
-                         (QtCore, '')):
+                         (QtCore, ''), *((each, '') for each in places)):
         found = root
         for word in words:
           found = getattr(found, word, None) if word.isidentifier() else None

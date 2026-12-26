@@ -31,3 +31,6 @@ class TestQStyleOptionTab(CharonTest):
     #  QStyleOptionTab::QStyleOptionTab(const QStyleOptionTab &other)
     made = QStyleOptionTab(other)
     made = QStyleOptionTab(one)
+    #  QStyleOptionTab::QStyleOptionTab(int version)
+    made = QStyleOptionTab(2)
+    made = QStyleOptionTab(3)

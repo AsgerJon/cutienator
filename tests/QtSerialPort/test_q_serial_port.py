@@ -544,3 +544,11 @@ class TestQSerialPort(CharonTest):
     self.assertEmits(one.settingsRestoredOnCloseChanged, (True,), (True,))
     self.assertEmits(
         other.settingsRestoredOnCloseChanged, (False,), (False,))
+
+class TestQSerialPortOfQt(TestQSerialPort):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

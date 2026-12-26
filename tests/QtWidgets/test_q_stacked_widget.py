@@ -215,3 +215,11 @@ class TestQStackedWidget(CharonTest):
     self.assertAnswer(one.event(e), True)
     e = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.event(e), True)
+
+class TestQStackedWidgetOfQt(TestQStackedWidget):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

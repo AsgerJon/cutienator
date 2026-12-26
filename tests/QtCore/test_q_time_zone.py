@@ -1085,6 +1085,24 @@ class TestQTimeZone(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QTimeZone.fromSecondsAheadOfUtc(3600), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &ds, const QTimeZone &tz)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x1c\x00Q\x00T\x00i\x00m\x00e\x00Z\x00o\x00n\x00'
+            b'e\x00:\x00:\x00U\x00T\x00C'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x18\x00A\x00h\x00e\x00a\x00d\x00O\x00f\x00U\x00'
+            b't\x00c\x00B\x00y\x00\x00\x0e\x10'))
+    #  QDebug operator<<(QDebug dbg, const QTimeZone &tz)
+    self.assertAnswer(self.debugged(one), 'QTimeZone(QTimeZone::UTC) ')
+    self.assertAnswer(self.debugged(other), 'QTimeZone(AheadOfUtcBy3600) ')
+
   def test_made(self) -> None:
     """What a new QTimeZone answers."""
     #  QTimeZone::QTimeZone()

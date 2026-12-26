@@ -52,3 +52,10 @@ class TestQDnsTlsAssociationRecord(CharonTest):
     #      QDnsTlsAssociationRecord &other)
     made = QDnsTlsAssociationRecord(other)
     made = QDnsTlsAssociationRecord(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDnsTlsAssociationRecord::swap(QDnsTlsAssociationRecord &other)
+    one.swap(other)
+    other.swap(one)

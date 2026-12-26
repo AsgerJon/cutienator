@@ -304,6 +304,13 @@ class TestQLabel(CharonTest):
     self.assertAnswer(other.sizeHint(), QSize(2, 2))
     self.assertAnswer(other.minimumSizeHint(), QSize(2, 2))
 
+  def test_set_picture(self) -> None:
+    """What 'setPicture' answers."""
+    one, other = self.one, self.other
+    #  void QLabel::setPicture(const QPicture &a0)
+    one.setPicture(QPicture())
+    other.setPicture(QPicture())
+
   def test_set_num(self) -> None:
     """What 'setNum' answers."""
     one, other = self.one, self.other
@@ -572,3 +579,11 @@ class TestQLabel(CharonTest):
     self.assertAnswer(other.focusNextPrevChild(False), False)
     self.assertAnswer(one.focusNextPrevChild(True), False)
     self.assertAnswer(other.focusNextPrevChild(False), False)
+
+class TestQLabelOfQt(TestQLabel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

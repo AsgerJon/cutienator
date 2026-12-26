@@ -8,10 +8,10 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCanvasPainter import QCanvasBoxGradient, QCanvasBrush
-from cutienator.QtCanvasPainter import QCanvasGradient, QCanvasGradientStop
-from cutienator.QtCanvasPainter import QCanvasImage
-from cutienator.QtCore import QList
+from cutienator.QtCanvasPainter import QCanvasBrush, QCanvasGradient
+from cutienator.QtCanvasPainter import QCanvasGradientStop, QCanvasImage
+from cutienator.QtCanvasPainter import QCanvasLinearGradient
+from cutienator.QtCore import QByteArray, QList
 from cutienator.QtGui import QColor
 from cutienator.QtWidgets import QApplication
 
@@ -25,15 +25,15 @@ class TestQCanvasGradient(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QCanvasBoxGradient()
-    self.other = QCanvasBoxGradient()
+    self.one = QCanvasLinearGradient(1.5, -2.0, 40.0, 30.5)
+    self.other = QCanvasLinearGradient(1.5, -2.0, 40.0, 30.5)
 
   def test_type(self) -> None:
     """What 'type' answers."""
     one, other = self.one, self.other
     #  QCanvasBrush::BrushType QCanvasGradient::type() const
-    self.assertAnswer(one.type(), QCanvasBrush.BrushType.BoxGradient)
-    self.assertAnswer(other.type(), QCanvasBrush.BrushType.BoxGradient)
+    self.assertAnswer(one.type(), QCanvasBrush.BrushType.LinearGradient)
+    self.assertAnswer(other.type(), QCanvasBrush.BrushType.LinearGradient)
 
   def test_start_color(self) -> None:
     """What 'startColor' answers."""
@@ -134,6 +134,9 @@ class TestQCanvasGradient(CharonTest):
     self.assertAnswer(one == other, True)
     self.assertAnswer(other == one, True)
     self.assertAnswer(one == one, True)
+    self.assertAnswer(
+        other == QCanvasGradient(QCanvasBrush.BrushType.LinearGradient),
+        False)
 
   def test_ne(self) -> None:
     """What 'operator!=' answers."""
@@ -143,6 +146,37 @@ class TestQCanvasGradient(CharonTest):
     self.assertAnswer(one != other, False)
     self.assertAnswer(other != one, False)
     self.assertAnswer(one != one, False)
+    self.assertAnswer(
+        other != QCanvasGradient(QCanvasBrush.BrushType.LinearGradient),
+        True)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QCanvasGradient &a1)
+    self.assertAnswer(self.debugged(one), 'QCanvasLinearGradient(QList()) ')
+    self.assertAnswer(
+        self.debugged(other), 'QCanvasLinearGradient(QList()) ')
+    #  QDataStream &operator<<(QDataStream &a0, const QCanvasGradient &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x01\x00\x00\x00\x00?\xf8\x00\x00\x00\x00\x00'
+            b'\x00\xc0\x00\x00\x00\x00\x00\x00\x00@D\x00\x00\x00\x00\x00'
+            b'\x00@>\x80\x00\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x01\x00\x00\x00\x00?\xf8\x00\x00\x00\x00\x00'
+            b'\x00\xc0\x00\x00\x00\x00\x00\x00\x00@D\x00\x00\x00\x00\x00'
+            b'\x00@>\x80\x00\x00\x00\x00\x00'))
+
+  def test_made(self) -> None:
+    """What a new QCanvasGradient answers."""
+    one, other = self.one, self.other
+    #  QCanvasGradient::QCanvasGradient(const QCanvasGradient &a0)
+    made = QCanvasGradient(other)
+    made = QCanvasGradient(one)
 
   def test_add_color_stop(self) -> None:
     """What 'addColorStop' answers."""
@@ -156,3 +190,10 @@ class TestQCanvasGradient(CharonTest):
     self.assertAnswer(other.startColor(), QColor(200, 100, 50, 128))
     self.assertAnswer(other.endColor(), QColor(200, 100, 50, 128))
     self.assertEqual(len(other.stops()), 1)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QCanvasGradient::swap(QCanvasGradient &other)
+    one.swap(other)
+    other.swap(one)

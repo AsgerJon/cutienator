@@ -21,6 +21,13 @@ class TestQHttpHeaderRangeSet(CharonTest):
     self.one = QHttpHeaderRangeSet()
     self.other = QHttpHeaderRangeSet()
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QHttpHeaderRangeSet &ranges)
+    self.assertAnswer(self.debugged(one), 'QHttpHeaderRangeSet(bytes=) ')
+    self.assertAnswer(self.debugged(other), 'QHttpHeaderRangeSet(bytes=) ')
+
   def test_eq(self) -> None:
     """What 'operator==' answers."""
     one, other = self.one, self.other
@@ -50,3 +57,10 @@ class TestQHttpHeaderRangeSet(CharonTest):
     #      &other)
     made = QHttpHeaderRangeSet(other)
     made = QHttpHeaderRangeSet(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHttpHeaderRangeSet::swap(QHttpHeaderRangeSet &other)
+    one.swap(other)
+    other.swap(one)

@@ -196,6 +196,15 @@ class TestQWebEngineHttpRequest(CharonTest):
     self.assertAnswer(made.url(), QUrl())
     made = QWebEngineHttpRequest(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebEngineHttpRequest::swap(QWebEngineHttpRequest &other)
+    one.swap(other)
+    self.assertAnswer(one.method(), QWebEngineHttpRequest.Method.Get)
+    self.assertAnswer(one.url(), QUrl())
+    other.swap(one)
+
   def test_unset_header(self) -> None:
     """What 'unsetHeader' answers."""
     one, other = self.one, self.other

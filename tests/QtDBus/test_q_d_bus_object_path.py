@@ -36,6 +36,13 @@ class TestQDBusObjectPath(CharonTest):
     one.setPath('Hello World')
     other.setPath('abcdefgh')
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug a0, const QDBusObjectPath &a1)
+    self.assertAnswer(self.debugged(one), 'QDBusObjectPath("") ')
+    self.assertAnswer(self.debugged(other), 'QDBusObjectPath("") ')
+
   def test_made(self) -> None:
     """What a new QDBusObjectPath answers."""
     one, other = self.one, self.other
@@ -50,3 +57,10 @@ class TestQDBusObjectPath(CharonTest):
     #  QDBusObjectPath::QDBusObjectPath(const QDBusObjectPath &other)
     made = QDBusObjectPath(other)
     made = QDBusObjectPath(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QDBusObjectPath::swap(QDBusObjectPath &other)
+    one.swap(other)
+    other.swap(one)

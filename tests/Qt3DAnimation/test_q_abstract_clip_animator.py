@@ -8,9 +8,9 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QAbstractClipAnimator
-from cutienator.Qt3DAnimation import QBlendedClipAnimator, QChannelMapper
+from cutienator.Qt3DAnimation import QAbstractClipAnimator, QChannelMapper
 from cutienator.Qt3DAnimation import QClock
+from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
 from tests.charon_test import CharonTest
@@ -23,8 +23,8 @@ class TestQAbstractClipAnimator(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QBlendedClipAnimator()
-    self.other = QBlendedClipAnimator()
+    self.one = QAbstractClipAnimator()
+    self.other = QAbstractClipAnimator()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -138,6 +138,16 @@ class TestQAbstractClipAnimator(CharonTest):
     one.setNormalizedTime(1.5)
     other.setNormalizedTime(0.25)
     self.assertAnswer(other.normalizedTime(), 0.25)
+
+  def test_made(self) -> None:
+    """What a new QAbstractClipAnimator answers."""
+    #  Qt3DAnimation::QAbstractClipAnimator::QAbstractClipAnimator(
+    #      Qt3DCore::QNode *parent)
+    parent = QNode()
+    made = QAbstractClipAnimator(parent)
+    parent2 = QNode()
+    made = QAbstractClipAnimator(parent2)
+    made = QAbstractClipAnimator()
 
   def test_start(self) -> None:
     """What 'start' answers."""

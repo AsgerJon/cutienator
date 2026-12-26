@@ -95,3 +95,10 @@ class TestQPlaceAttribute(CharonTest):
     #  QPlaceAttribute::QPlaceAttribute(const QPlaceAttribute &other)
     made = QPlaceAttribute(other)
     made = QPlaceAttribute(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceAttribute::swap(QPlaceAttribute &other)
+    one.swap(other)
+    other.swap(one)

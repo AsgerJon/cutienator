@@ -103,3 +103,10 @@ class TestQHelpFilterData(CharonTest):
     #  QHelpFilterData::QHelpFilterData(const QHelpFilterData &other)
     made = QHelpFilterData(other)
     made = QHelpFilterData(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHelpFilterData::swap(QHelpFilterData &other)
+    one.swap(other)
+    other.swap(one)

@@ -154,3 +154,10 @@ class TestQWebEngineScript(CharonTest):
     #  QWebEngineScript::QWebEngineScript(const QWebEngineScript &other)
     made = QWebEngineScript(other)
     made = QWebEngineScript(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebEngineScript::swap(QWebEngineScript &other)
+    one.swap(other)
+    other.swap(one)

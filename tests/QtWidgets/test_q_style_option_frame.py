@@ -31,3 +31,6 @@ class TestQStyleOptionFrame(CharonTest):
     #  QStyleOptionFrame::QStyleOptionFrame(const QStyleOptionFrame &other)
     made = QStyleOptionFrame(other)
     made = QStyleOptionFrame(one)
+    #  QStyleOptionFrame::QStyleOptionFrame(int version)
+    made = QStyleOptionFrame(2)
+    made = QStyleOptionFrame(3)

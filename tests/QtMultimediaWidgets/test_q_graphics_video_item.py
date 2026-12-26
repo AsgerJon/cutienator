@@ -8,12 +8,14 @@ answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QPointF, QRectF, QSizeF, QTimerEvent, Qt
+from cutienator.QtCore import QPointF, QRectF, QSizeF, QTimerEvent, QVariant
+from cutienator.QtCore import Qt
 from cutienator.QtGui import QPainter, QPixmap
 from cutienator.QtMultimedia import QVideoSink
 from cutienator.QtMultimediaWidgets import QGraphicsVideoItem
-from cutienator.QtWidgets import QApplication, QGraphicsRectItem
-from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
+from cutienator.QtWidgets import QApplication, QGraphicsItem
+from cutienator.QtWidgets import QGraphicsRectItem, QStyleOptionGraphicsItem
+from cutienator.QtWidgets import QWidget
 
 from tests.charon_test import CharonTest
 
@@ -179,3 +181,27 @@ class TestQGraphicsVideoItem(CharonTest):
     one.timerEvent(event)
     event = QTimerEvent(5)
     other.timerEvent(event)
+
+  def test_item_change(self) -> None:
+    """What 'itemChange' answers."""
+    one, other = self.one, self.other
+    #  QVariant QGraphicsVideoItem::itemChange(GraphicsItemChange change,
+    #      const QVariant &value)
+    self.assertAnswer(
+        one.itemChange(
+            QGraphicsItem.GraphicsItemChange.ItemVisibleChange, QVariant(5)),
+        QVariant(5))
+    self.assertAnswer(
+        other.itemChange(
+            QGraphicsItem.GraphicsItemChange
+            .ItemTransformOriginPointHasChanged,
+            QVariant('12')),
+        QVariant('12'))
+
+class TestQGraphicsVideoItemOfQt(TestQGraphicsVideoItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

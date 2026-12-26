@@ -137,3 +137,11 @@ class TestQHostInfo(CharonTest):
     made = QHostInfo(other)
     self.assertAnswer(made.lookupId(), -1)
     made = QHostInfo(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QHostInfo::swap(QHostInfo &other)
+    one.swap(other)
+    self.assertAnswer(one.lookupId(), -1)
+    other.swap(one)

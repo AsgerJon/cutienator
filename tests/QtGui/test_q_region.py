@@ -7,7 +7,7 @@ TestQRegion asks each function of QRegion what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QPoint, QRect
+from cutienator.QtCore import QByteArray, QPoint, QRect
 from cutienator.QtGui import QBitmap, QGuiApplication, QRegion
 
 from tests.charon_test import CharonTest
@@ -231,6 +231,21 @@ class TestQRegion(CharonTest):
     self.assertAnswer(other != one, True)
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QRegion(QRect(2, 3, 40, 30)), True)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QRegion &a1)
+    self.assertAnswer(
+        self.written(one),
+        QByteArray(
+            b'\x00\x00\x00\x18\x00\x00\x00\n\x00\x00\x00\x01\x00\x00\x00'
+            b'\x02\x00\x00\x00\x03\x00\x00\x00)\x00\x00\x00 '))
+    self.assertAnswer(
+        self.written(other),
+        QByteArray(
+            b'\x00\x00\x00\x18\x00\x00\x00\n\x00\x00\x00\x01\xff\xff\xff'
+            b'\xfb\x00\x00\x00\n\x00\x00\x00\x13\x00\x00\x00\x18'))
 
   def test_made(self) -> None:
     """What a new QRegion answers."""

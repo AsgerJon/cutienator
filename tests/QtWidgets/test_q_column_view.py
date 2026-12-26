@@ -265,6 +265,22 @@ class TestQColumnView(CharonTest):
     one.selectAll()
     other.selectAll()
 
+  def test_move_cursor(self) -> None:
+    """What 'moveCursor' answers."""
+    one, other = self.one, self.other
+    #  QModelIndex QColumnView::moveCursor(CursorAction cursorAction,
+    #      Qt::KeyboardModifiers modifiers)
+    self.assertAnswer(
+        one.moveCursor(
+            QAbstractItemView.CursorAction.MoveDown,
+            Qt.KeyboardModifiers.ShiftModifier),
+        QModelIndex())
+    self.assertAnswer(
+        other.moveCursor(
+            QAbstractItemView.CursorAction.MovePrevious,
+            Qt.KeyboardModifiers.KeyboardModifierMask),
+        QModelIndex())
+
   def test_resize_event(self) -> None:
     """What 'resizeEvent' answers."""
     one, other = self.one, self.other
@@ -305,3 +321,11 @@ class TestQColumnView(CharonTest):
     one.initializeColumn(column)
     column2 = QListView()
     other.initializeColumn(column2)
+
+class TestQColumnViewOfQt(TestQColumnView):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

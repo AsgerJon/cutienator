@@ -682,3 +682,11 @@ class TestQStandardItemModel(CharonTest):
     self.assertEmits(one.itemChanged, (item,), (item,))
     item2 = QStandardItem('abcdefgh')
     self.assertEmits(other.itemChanged, (item2,), (item2,))
+
+class TestQStandardItemModelOfQt(TestQStandardItemModel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

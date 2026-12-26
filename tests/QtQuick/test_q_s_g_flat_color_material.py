@@ -65,3 +65,11 @@ class TestQSGFlatColorMaterial(CharonTest):
     """What a new QSGFlatColorMaterial answers."""
     #  QSGFlatColorMaterial::QSGFlatColorMaterial()
     made = QSGFlatColorMaterial()
+
+class TestQSGFlatColorMaterialOfQt(TestQSGFlatColorMaterial):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

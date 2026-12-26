@@ -21,8 +21,8 @@ class TestQTouchEvent(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTouchEvent(QTouchEvent(QEvent.Type.MaxUser))
-    self.other = QTouchEvent(QTouchEvent(QEvent.Type.MaxUser))
+    self.one = QTouchEvent(QEvent.Type.TouchBegin)
+    self.other = QTouchEvent(QEvent.Type.TouchEnd)
 
   def test_clone(self) -> None:
     """What 'clone' answers."""
@@ -75,6 +75,11 @@ class TestQTouchEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QTouchEvent answers."""
+    one, other = self.one, self.other
+    #  QTouchEvent::QTouchEvent(const QTouchEvent &a0)
+    made = QTouchEvent(other)
+    self.assertAnswer(made.type(), QEvent.Type.TouchEnd)
+    made = QTouchEvent(one)
     #  QTouchEvent::QTouchEvent(QEvent::Type eventType, const QPointingDevice
     #      *device, Qt::KeyboardModifiers modifiers, const QList<QEventPoint>
     #      &touchPoints)
@@ -126,6 +131,7 @@ class TestQTouchEvent(CharonTest):
     self.assertAnswer(made.allPointsAccepted(), False)
     self.assertAnswer(
         made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     made = QTouchEvent(QEvent.Type.Timer)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
     device5 = QPointingDevice()
@@ -191,6 +197,7 @@ class TestQTouchEvent(CharonTest):
     self.assertAnswer(made.allPointsAccepted(), False)
     self.assertAnswer(
         made.modifiers(), Qt.KeyboardModifiers.KeyboardModifierMask)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
     device9 = QPointingDevice()
     made = QTouchEvent(
         QEvent.Type.Timer,
@@ -200,3 +207,11 @@ class TestQTouchEvent(CharonTest):
     self.assertAnswer(made.touchPointStates(), QEventPoint.States.Stationary)
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.ShiftModifier)
     self.assertAnswer(made.type(), QEvent.Type.Timer)
+
+class TestQTouchEventOfQt(TestQTouchEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

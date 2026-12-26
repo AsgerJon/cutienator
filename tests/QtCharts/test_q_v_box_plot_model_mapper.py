@@ -109,8 +109,10 @@ class TestQVBoxPlotModelMapper(CharonTest):
     #  void QVBoxPlotModelMapper::setFirstBoxSetColumn(int firstBoxSetColumn)
     one.setFirstBoxSetColumn(2)
     self.assertAnswer(one.firstBoxSetColumn(), 2)
+    self.assertAnswer(one.firstBoxSetSection(), 2)
     other.setFirstBoxSetColumn(3)
     self.assertAnswer(other.firstBoxSetColumn(), 3)
+    self.assertAnswer(other.firstBoxSetSection(), 3)
 
   def test_set_last_box_set_column(self) -> None:
     """What 'setLastBoxSetColumn' answers."""
@@ -118,8 +120,10 @@ class TestQVBoxPlotModelMapper(CharonTest):
     #  void QVBoxPlotModelMapper::setLastBoxSetColumn(int lastBoxSetColumn)
     one.setLastBoxSetColumn(2)
     self.assertAnswer(one.lastBoxSetColumn(), 2)
+    self.assertAnswer(one.lastBoxSetSection(), 2)
     other.setLastBoxSetColumn(3)
     self.assertAnswer(other.lastBoxSetColumn(), 3)
+    self.assertAnswer(other.lastBoxSetSection(), 3)
 
   def test_set_first_row(self) -> None:
     """What 'setFirstRow' answers."""
@@ -127,8 +131,10 @@ class TestQVBoxPlotModelMapper(CharonTest):
     #  void QVBoxPlotModelMapper::setFirstRow(int firstRow)
     one.setFirstRow(2)
     self.assertAnswer(one.firstRow(), 2)
+    self.assertAnswer(one.first(), 2)
     other.setFirstRow(3)
     self.assertAnswer(other.firstRow(), 3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_row_count(self) -> None:
     """What 'setRowCount' answers."""
@@ -136,8 +142,10 @@ class TestQVBoxPlotModelMapper(CharonTest):
     #  void QVBoxPlotModelMapper::setRowCount(int rowCount)
     one.setRowCount(2)
     self.assertAnswer(one.rowCount(), 2)
+    self.assertAnswer(one.count(), 2)
     other.setRowCount(3)
     self.assertAnswer(other.rowCount(), 3)
+    self.assertAnswer(other.count(), 3)
 
   def test_made(self) -> None:
     """What a new QVBoxPlotModelMapper answers."""

@@ -445,6 +445,9 @@ class TestQListWidget(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     one.dropEvent(event)
+    self.assertAnswer(
+        one.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
     event = QDropEvent(
         QPointF(1.5, 2.0),
         Qt.DropAction.CopyAction,
@@ -452,6 +455,9 @@ class TestQListWidget(CharonTest):
         Qt.MouseButton.LeftButton,
         Qt.KeyboardModifier.NoModifier)
     other.dropEvent(event)
+    self.assertAnswer(
+        other.dropIndicatorPosition(),
+        QAbstractItemView.DropIndicatorPosition.OnViewport)
 
   def test_scroll_to_item(self) -> None:
     """What 'scrollToItem' answers."""
@@ -594,3 +600,11 @@ class TestQListWidget(CharonTest):
     data4 = QMimeData()
     self.assertAnswer(
         other.dropMimeData(7, data4, Qt.DropAction.MoveAction), False)
+
+class TestQListWidgetOfQt(TestQListWidget):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QEvent, QPointF, QRect, QSize, Qt
 from cutienator.QtGui import QMouseEvent, QResizeEvent
-from cutienator.QtWidgets import QApplication, QDial, QStyleOptionSlider
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QAbstractSlider, QApplication, QDial
+from cutienator.QtWidgets import QStyleOptionSlider, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -240,6 +240,13 @@ class TestQDial(CharonTest):
         Qt.KeyboardModifier.ShiftModifier)
     other.mouseMoveEvent(me)
 
+  def test_slider_change(self) -> None:
+    """What 'sliderChange' answers."""
+    one, other = self.one, self.other
+    #  void QDial::sliderChange(SliderChange change)
+    one.sliderChange(QAbstractSlider.SliderChange.SliderOrientationChange)
+    other.sliderChange(QAbstractSlider.SliderChange.SliderValueChange)
+
   def test_init_style_option(self) -> None:
     """What 'initStyleOption' answers."""
     one, other = self.one, self.other
@@ -248,3 +255,11 @@ class TestQDial(CharonTest):
     one.initStyleOption(option)
     option = QStyleOptionSlider()
     other.initStyleOption(option)
+
+class TestQDialOfQt(TestQDial):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

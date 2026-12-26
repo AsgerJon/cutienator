@@ -9,6 +9,7 @@ QWaylandXdgOutputManagerV1 what Qt answers in C++.
 from __future__ import annotations
 
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtWaylandCompositor import QWaylandCompositor
 from cutienator.QtWaylandCompositor import QWaylandXdgOutputManagerV1
 
 from tests.charon_test import CharonTest
@@ -55,6 +56,12 @@ class TestQWaylandXdgOutputManagerV1(CharonTest):
     """What a new QWaylandXdgOutputManagerV1 answers."""
     #  QWaylandXdgOutputManagerV1::QWaylandXdgOutputManagerV1()
     made = QWaylandXdgOutputManagerV1()
+    #  QWaylandXdgOutputManagerV1::QWaylandXdgOutputManagerV1(
+    #      QWaylandCompositor *compositor)
+    compositor3 = QWaylandCompositor()
+    made = QWaylandXdgOutputManagerV1(compositor3)
+    compositor4 = QWaylandCompositor()
+    made = QWaylandXdgOutputManagerV1(compositor4)
 
   def test_initialize(self) -> None:
     """What 'initialize' answers."""
@@ -62,3 +69,11 @@ class TestQWaylandXdgOutputManagerV1(CharonTest):
     #  void QWaylandXdgOutputManagerV1::initialize()
     one.initialize()
     other.initialize()
+
+class TestQWaylandXdgOutputManagerV1OfQt(TestQWaylandXdgOutputManagerV1):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -182,3 +182,11 @@ class TestQDoubleValidator(CharonTest):
         other.notationChanged,
         (QDoubleValidator.Notation.ScientificNotation,),
         (QDoubleValidator.Notation.ScientificNotation,))
+
+class TestQDoubleValidatorOfQt(TestQDoubleValidator):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

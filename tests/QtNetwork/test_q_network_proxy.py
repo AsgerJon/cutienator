@@ -328,3 +328,22 @@ class TestQNetworkProxy(CharonTest):
     self.assertAnswer(made.hostName(), '')
     self.assertAnswer(made.port(), 0)
     made = QNetworkProxy(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QNetworkProxy::swap(QNetworkProxy &other)
+    one.swap(other)
+    self.assertAnswer(one.type(), QNetworkProxy.ProxyType.DefaultProxy)
+    self.assertAnswer(
+        one.capabilities(),
+        QNetworkProxy.Capabilities.TunnelingCapability |
+        QNetworkProxy.Capabilities.ListeningCapability |
+        QNetworkProxy.Capabilities.UdpTunnelingCapability |
+        QNetworkProxy.Capabilities.SctpTunnelingCapability |
+        QNetworkProxy.Capabilities.SctpListeningCapability)
+    self.assertAnswer(one.user(), '')
+    self.assertAnswer(one.password(), '')
+    self.assertAnswer(one.hostName(), '')
+    self.assertAnswer(one.port(), 0)
+    other.swap(one)

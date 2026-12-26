@@ -78,6 +78,19 @@ class TestQPdfPageNavigator(CharonTest):
     self.assertAnswer(one.forwardAvailable(), False)
     self.assertAnswer(other.forwardAvailable(), False)
 
+  def test_current_link(self) -> None:
+    """What 'currentLink' answers."""
+    one, other = self.one, self.other
+    #  QPdfLink QPdfPageNavigator::currentLink() const
+    given = one.currentLink()
+    self.assertIs(type(given), QPdfLink)
+    self.assertAnswer(given.isValid(), True)
+    self.assertAnswer(given.page(), 0)
+    given = other.currentLink()
+    self.assertIs(type(given), QPdfLink)
+    self.assertAnswer(given.isValid(), True)
+    self.assertAnswer(given.page(), 0)
+
   def test_made(self) -> None:
     """What a new QPdfPageNavigator answers."""
     #  QPdfPageNavigator::QPdfPageNavigator()

@@ -80,3 +80,11 @@ class TestQHumidityReading(CharonTest):
     parent2 = QObject()
     made = QHumidityReading(parent2)
     made = QHumidityReading()
+
+class TestQHumidityReadingOfQt(TestQHumidityReading):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

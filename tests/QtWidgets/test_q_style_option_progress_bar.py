@@ -32,3 +32,6 @@ class TestQStyleOptionProgressBar(CharonTest):
     #      QStyleOptionProgressBar &other)
     made = QStyleOptionProgressBar(other)
     made = QStyleOptionProgressBar(one)
+    #  QStyleOptionProgressBar::QStyleOptionProgressBar(int version)
+    made = QStyleOptionProgressBar(2)
+    made = QStyleOptionProgressBar(3)

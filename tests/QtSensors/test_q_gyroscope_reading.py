@@ -96,3 +96,11 @@ class TestQGyroscopeReading(CharonTest):
     parent2 = QObject()
     made = QGyroscopeReading(parent2)
     made = QGyroscopeReading()
+
+class TestQGyroscopeReadingOfQt(TestQGyroscopeReading):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

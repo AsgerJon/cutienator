@@ -10,7 +10,9 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtWaylandCompositor import QWaylandCompositor
 from cutienator.QtWaylandCompositor import QWaylandXdgShell
+from cutienator.QtWaylandCompositor import QWaylandXdgSurface
 
 from tests.charon_test import CharonTest
 
@@ -58,6 +60,11 @@ class TestQWaylandXdgShell(CharonTest):
     """What a new QWaylandXdgShell answers."""
     #  QWaylandXdgShell::QWaylandXdgShell()
     made = QWaylandXdgShell()
+    #  QWaylandXdgShell::QWaylandXdgShell(QWaylandCompositor *compositor)
+    compositor3 = QWaylandCompositor()
+    made = QWaylandXdgShell(compositor3)
+    compositor4 = QWaylandCompositor()
+    made = QWaylandXdgShell(compositor4)
 
   def test_initialize(self) -> None:
     """What 'initialize' answers."""
@@ -66,9 +73,27 @@ class TestQWaylandXdgShell(CharonTest):
     one.initialize()
     other.initialize()
 
+  def test_xdg_surface_created(self) -> None:
+    """What 'xdgSurfaceCreated' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandXdgShell::xdgSurfaceCreated(QWaylandXdgSurface
+    #      *xdgSurface)
+    xdgSurface = QWaylandXdgSurface()
+    self.assertEmits(one.xdgSurfaceCreated, (xdgSurface,), (xdgSurface,))
+    xdgSurface2 = QWaylandXdgSurface()
+    self.assertEmits(other.xdgSurfaceCreated, (xdgSurface2,), (xdgSurface2,))
+
   def test_pong(self) -> None:
     """What 'pong' answers."""
     one, other = self.one, self.other
     #  void QWaylandXdgShell::pong(uint serial)
     self.assertEmits(one.pong, (2,), (2,))
     self.assertEmits(other.pong, (3,), (3,))
+
+class TestQWaylandXdgShellOfQt(TestQWaylandXdgShell):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

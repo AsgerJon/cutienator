@@ -8,9 +8,9 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QMap, QStringList, QVariant, Qt
+from cutienator.QtCore import QByteArray, QMap, QStringList, QVariant, Qt
 from cutienator.QtGui import QBrush, QColor, QFont, QGuiApplication, QPen
-from cutienator.QtGui import QTextCharFormat
+from cutienator.QtGui import QTextCharFormat, QTextFormat
 
 from tests.charon_test import CharonTest
 
@@ -22,7 +22,7 @@ class TestQTextCharFormat(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QTextCharFormat()
+    self.one = QTextCharFormat(QTextFormat(2))
     self.other = QTextCharFormat()
 
   def test_is_valid(self) -> None:
@@ -943,6 +943,15 @@ class TestQTextCharFormat(CharonTest):
         other.properties(), QMap[int, QVariant]({18449: QVariant(3)}))
     self.assertAnswer(other.propertyCount(), 1)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, const QTextCharFormat &a1)
+    self.assertAnswer(
+        self.written(one), QByteArray(b'\x00\x00\x00\x02\x00\x00\x00\x00'))
+    self.assertAnswer(
+        self.written(other), QByteArray(b'\x00\x00\x00\x02\x00\x00\x00\x00'))
+
   def test_made(self) -> None:
     """What a new QTextCharFormat answers."""
     one, other = self.one, self.other
@@ -951,3 +960,10 @@ class TestQTextCharFormat(CharonTest):
     #  QTextCharFormat::QTextCharFormat(const QTextCharFormat &other)
     made = QTextCharFormat(other)
     made = QTextCharFormat(one)
+    #  QTextCharFormat::QTextCharFormat(const QTextFormat &fmt)
+    made = QTextCharFormat(QTextFormat(2))
+    made = QTextCharFormat(QTextFormat(1))
+    self.assertAnswer(made.isValid(), False)
+    self.assertAnswer(made.type(), 1)
+    self.assertAnswer(made.isCharFormat(), False)
+    self.assertAnswer(made.isBlockFormat(), True)

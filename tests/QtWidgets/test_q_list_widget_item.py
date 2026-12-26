@@ -368,3 +368,11 @@ class TestQListWidgetItem(CharonTest):
     self.assertAnswer(made.type(), 0)
     made = QListWidgetItem(one)
     self.assertAnswer(made.type(), 0)
+
+class TestQListWidgetItemOfQt(TestQListWidgetItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

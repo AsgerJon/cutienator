@@ -39,7 +39,19 @@ class TestQStatusTipEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QStatusTipEvent answers."""
+    one, other = self.one, self.other
+    #  QStatusTipEvent::QStatusTipEvent(const QStatusTipEvent &a0)
+    made = QStatusTipEvent(other)
+    made = QStatusTipEvent(one)
     #  QStatusTipEvent::QStatusTipEvent(const QString &tip)
     made = QStatusTipEvent('Hello World')
     made = QStatusTipEvent('abcdefgh')
     self.assertAnswer(made.tip(), 'abcdefgh')
+
+class TestQStatusTipEventOfQt(TestQStatusTipEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

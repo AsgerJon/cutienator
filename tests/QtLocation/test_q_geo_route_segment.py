@@ -189,3 +189,10 @@ class TestQGeoRouteSegment(CharonTest):
     #  QGeoRouteSegment::QGeoRouteSegment(const QGeoRouteSegment &other)
     made = QGeoRouteSegment(other)
     made = QGeoRouteSegment(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGeoRouteSegment::swap(QGeoRouteSegment &other)
+    one.swap(other)
+    other.swap(one)

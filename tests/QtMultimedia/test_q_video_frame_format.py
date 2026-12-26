@@ -26,6 +26,33 @@ class TestQVideoFrameFormat(CharonTest):
         QSize(30, 20), QVideoFrameFormat.PixelFormat.Format_ARGB8888)
     self.other = QVideoFrameFormat()
 
+  def test_pixel_format_from_image_format(self) -> None:
+    """What 'pixelFormatFromImageFormat' answers."""
+    #  PixelFormat
+    #      QVideoFrameFormat::pixelFormatFromImageFormat(QImage::Format
+    #      format)
+    self.assertAnswer(
+        QVideoFrameFormat.pixelFormatFromImageFormat(
+            QImage.Format.Format_Mono),
+        QVideoFrameFormat.PixelFormat.Format_Invalid)
+    self.assertAnswer(
+        QVideoFrameFormat.pixelFormatFromImageFormat(
+            QImage.Format.Format_CMYK8888),
+        QVideoFrameFormat.PixelFormat.Format_Invalid)
+
+  def test_image_format_from_pixel_format(self) -> None:
+    """What 'imageFormatFromPixelFormat' answers."""
+    #  QImage::Format
+    #      QVideoFrameFormat::imageFormatFromPixelFormat(PixelFormat format)
+    self.assertAnswer(
+        QVideoFrameFormat.imageFormatFromPixelFormat(
+            QVideoFrameFormat.PixelFormat.Format_ARGB8888),
+        QImage.Format.Format_Invalid)
+    self.assertAnswer(
+        QVideoFrameFormat.imageFormatFromPixelFormat(
+            QVideoFrameFormat.PixelFormat.Format_YUV420P10),
+        QImage.Format.Format_Invalid)
+
   def test_pixel_format_to_string(self) -> None:
     """What 'pixelFormatToString' answers."""
     #  QString
@@ -412,6 +439,22 @@ class TestQVideoFrameFormat(CharonTest):
     self.assertAnswer(made.viewport(), QRect(0, 0, 0, 0))
     self.assertAnswer(made.fragmentShaderFileName(), '')
     made = QVideoFrameFormat(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QVideoFrameFormat::swap(QVideoFrameFormat &other)
+    one.swap(other)
+    self.assertAnswer(one.isValid(), False)
+    self.assertAnswer(
+        one.pixelFormat(), QVideoFrameFormat.PixelFormat.Format_Invalid)
+    self.assertAnswer(one.frameSize(), QSize(-1, -1))
+    self.assertAnswer(one.frameWidth(), -1)
+    self.assertAnswer(one.frameHeight(), -1)
+    self.assertAnswer(one.planeCount(), 0)
+    self.assertAnswer(one.viewport(), QRect(0, 0, 0, 0))
+    self.assertAnswer(one.fragmentShaderFileName(), '')
+    other.swap(one)
 
   def test_detach(self) -> None:
     """What 'detach' answers."""

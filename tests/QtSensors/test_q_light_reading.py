@@ -63,3 +63,11 @@ class TestQLightReading(CharonTest):
     parent2 = QObject()
     made = QLightReading(parent2)
     made = QLightReading()
+
+class TestQLightReadingOfQt(TestQLightReading):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

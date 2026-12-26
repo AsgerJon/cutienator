@@ -9,7 +9,7 @@ in C++.
 from __future__ import annotations
 
 from cutienator.QtCore import QByteArray, QUrl
-from cutienator.QtNfc import QNdefNfcUriRecord
+from cutienator.QtNfc import QNdefNfcUriRecord, QNdefRecord
 
 from tests.charon_test import CharonTest
 
@@ -54,3 +54,7 @@ class TestQNdefNfcUriRecord(CharonTest):
     #  QNdefNfcUriRecord::QNdefNfcUriRecord(const QNdefNfcUriRecord &other)
     made = QNdefNfcUriRecord(other)
     made = QNdefNfcUriRecord(one)
+    #  QNdefNfcUriRecord::QNdefNfcUriRecord(const QNdefRecord &other)
+    made = QNdefNfcUriRecord(
+        QNdefRecord(
+            QNdefRecord.TypeNameFormat.NfcRtd, QByteArray(b'Hello World')))

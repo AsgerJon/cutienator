@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.Qt3DCore import QNode
 from cutienator.Qt3DExtras import QTextureMaterial
-from cutienator.Qt3DRender import QTexture2D
+from cutienator.Qt3DRender import QAbstractTexture, QTexture2D
 from cutienator.QtCore import Qt
 from cutienator.QtGui import QGuiApplication, QMatrix3x3, QVector2D
 
@@ -68,6 +68,17 @@ class TestQTextureMaterial(CharonTest):
     self.assertAnswer(one.isAlphaBlendingEnabled(), False)
     self.assertAnswer(other.isAlphaBlendingEnabled(), False)
 
+  def test_set_texture(self) -> None:
+    """What 'setTexture' answers."""
+    one, other = self.one, self.other
+    #  void
+    #      Qt3DExtras::QTextureMaterial::setTexture(Qt3DRender::QAbstractText
+    #      ure *texture)
+    texture = QAbstractTexture()
+    one.setTexture(texture)
+    texture2 = QAbstractTexture()
+    other.setTexture(texture2)
+
   def test_set_texture_offset(self) -> None:
     """What 'setTextureOffset' answers."""
     one, other = self.one, self.other
@@ -96,6 +107,16 @@ class TestQTextureMaterial(CharonTest):
     parent2 = QNode()
     made = QTextureMaterial(parent2)
     made = QTextureMaterial()
+
+  def test_texture_changed(self) -> None:
+    """What 'textureChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DExtras::QTextureMaterial::textureChanged(Qt3DRender::QAbstrac
+    #      tTexture *texture)
+    texture = QAbstractTexture()
+    self.assertEmits(one.textureChanged, (texture,), (texture,))
+    texture2 = QAbstractTexture()
+    self.assertEmits(other.textureChanged, (texture2,), (texture2,))
 
   def test_texture_offset_changed(self) -> None:
     """What 'textureOffsetChanged' answers."""

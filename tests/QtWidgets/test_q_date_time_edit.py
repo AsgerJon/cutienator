@@ -7,8 +7,9 @@ TestQDateTimeEdit asks each function of QDateTimeEdit what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QCalendar, QDate, QDateTime, QEvent, QPoint
-from cutienator.QtCore import QPointF, QRect, QSize, QTime, QTimeZone, Qt
+from cutienator.QtCore import QCalendar, QDate, QDateTime, QEvent, QMetaType
+from cutienator.QtCore import QPoint, QPointF, QRect, QSize, QTime, QTimeZone
+from cutienator.QtCore import QVariant, Qt
 from cutienator.QtGui import QFocusEvent, QKeyEvent, QMouseEvent, QPaintEvent
 from cutienator.QtGui import QWheelEvent
 from cutienator.QtWidgets import QAbstractSpinBox, QApplication
@@ -239,6 +240,10 @@ class TestQDateTimeEdit(CharonTest):
     #  void QDateTimeEdit::setCalendar(QCalendar calendar)
     one.setCalendar(QCalendar(QCalendar.System.Gregorian))
     other.setCalendar(QCalendar(QCalendar.System.Julian))
+    self.assertAnswer(
+        other.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
 
   def test_set_minimum_date_time(self) -> None:
     """What 'setMinimumDateTime' answers."""
@@ -251,6 +256,8 @@ class TestQDateTimeEdit(CharonTest):
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(one.date(), QDate(2024, 2, 29))
     self.assertAnswer(one.minimumDate(), QDate(2024, 2, 29))
+    self.assertAnswer(
+        one.stepEnabled(), QAbstractSpinBox.StepEnabled.StepNone)
     other.setMinimumDateTime(
         QDateTime(
             QDate(1999, 12, 31),
@@ -275,6 +282,8 @@ class TestQDateTimeEdit(CharonTest):
             QTimeZone.fromSecondsAheadOfUtc(3600)))
     self.assertAnswer(other.date(), QDate(1999, 12, 31))
     self.assertAnswer(other.maximumDate(), QDate(1999, 12, 31))
+    self.assertAnswer(
+        other.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
 
   def test_set_date_time_range(self) -> None:
     """What 'setDateTimeRange' answers."""
@@ -293,6 +302,8 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(one.date(), QDate(2024, 2, 29))
     self.assertAnswer(one.minimumDate(), QDate(2024, 2, 29))
     self.assertAnswer(one.maximumDate(), QDate(2024, 2, 29))
+    self.assertAnswer(
+        one.stepEnabled(), QAbstractSpinBox.StepEnabled.StepNone)
     other.setDateTimeRange(
         QDateTime(
             QDate(1999, 12, 31),
@@ -323,6 +334,8 @@ class TestQDateTimeEdit(CharonTest):
             QTime(0, 0, 0, 0),
             QTimeZone(QTimeZone.Initialization.LocalTime)))
     self.assertAnswer(one.minimumDate(), QDate(2024, 2, 29))
+    self.assertAnswer(
+        one.stepEnabled(), QAbstractSpinBox.StepEnabled.StepNone)
     other.setMinimumDate(QDate(1999, 12, 31))
     self.assertAnswer(
         other.minimumDateTime(),
@@ -360,6 +373,8 @@ class TestQDateTimeEdit(CharonTest):
             QTime(23, 59, 59, 999),
             QTimeZone(QTimeZone.Initialization.LocalTime)))
     self.assertAnswer(other.maximumDate(), QDate(1999, 12, 31))
+    self.assertAnswer(
+        other.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
 
   def test_set_date_range(self) -> None:
     """What 'setDateRange' answers."""
@@ -388,6 +403,8 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(one.minimumDate(), QDate(2024, 2, 29))
     self.assertAnswer(one.maximumDate(), QDate(2024, 2, 29))
     self.assertAnswer(one.maximumTime(), QTime(0, 0, 0, 0))
+    self.assertAnswer(
+        one.stepEnabled(), QAbstractSpinBox.StepEnabled.StepNone)
     other.setDateRange(QDate(1999, 12, 31), QDate(2026, 7, 4))
     self.assertAnswer(
         other.minimumDateTime(),
@@ -496,6 +513,10 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(
         one.currentSection(), QDateTimeEdit.Section.YearSection)
     self.assertAnswer(one.currentSectionIndex(), 2)
+    self.assertAnswer(
+        one.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
     other.setCurrentSectionIndex(3)
     self.assertAnswer(
         other.currentSection(), QDateTimeEdit.Section.HourSection)
@@ -582,12 +603,16 @@ class TestQDateTimeEdit(CharonTest):
             QTime(13, 45, 30, 250),
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(one.date(), QDate(2024, 2, 29))
+    self.assertAnswer(
+        one.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     other.setDateTime(
         QDateTime(
             QDate(1999, 12, 31),
             QTime(6, 5, 4, 3),
             QTimeZone.fromSecondsAheadOfUtc(3600)))
     self.assertAnswer(other.date(), QDate(1999, 12, 31))
+    self.assertAnswer(
+        other.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
 
   def test_set_date(self) -> None:
     """What 'setDate' answers."""
@@ -601,6 +626,8 @@ class TestQDateTimeEdit(CharonTest):
             QTime(0, 0, 0, 0),
             QTimeZone(QTimeZone.Initialization.LocalTime)))
     self.assertAnswer(one.date(), QDate(2024, 2, 29))
+    self.assertAnswer(
+        one.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     other.setDate(QDate(1999, 12, 31))
     self.assertAnswer(
         other.dateTime(),
@@ -609,6 +636,8 @@ class TestQDateTimeEdit(CharonTest):
             QTime(0, 0, 0, 0),
             QTimeZone(QTimeZone.Initialization.LocalTime)))
     self.assertAnswer(other.date(), QDate(1999, 12, 31))
+    self.assertAnswer(
+        other.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
 
   def test_set_time(self) -> None:
     """What 'setTime' answers."""
@@ -676,6 +705,8 @@ class TestQDateTimeEdit(CharonTest):
             QTimeZone(QTimeZone.Initialization.UTC)),
         parent3)
     self.assertAnswer(made.date(), QDate(2024, 2, 29))
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -698,6 +729,8 @@ class TestQDateTimeEdit(CharonTest):
             QTimeZone.fromSecondsAheadOfUtc(3600)),
         parent4)
     self.assertAnswer(made.date(), QDate(1999, 12, 31))
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -718,6 +751,8 @@ class TestQDateTimeEdit(CharonTest):
             QTime(13, 45, 30, 250),
             QTimeZone(QTimeZone.Initialization.UTC)))
     self.assertAnswer(made.date(), QDate(2024, 2, 29))
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     #  QDateTimeEdit::QDateTimeEdit(QDate d, QWidget *parent)
     parent5 = QWidget()
     made = QDateTimeEdit(QDate(2024, 2, 29), parent5)
@@ -731,6 +766,8 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(
         made.displayedSections(), QDateTimeEdit.Sections.DateSections_Mask)
     self.assertAnswer(made.sectionCount(), 3)
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -757,6 +794,8 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(
         made.displayedSections(), QDateTimeEdit.Sections.DateSections_Mask)
     self.assertAnswer(made.sectionCount(), 3)
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -782,6 +821,8 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(
         made.displayedSections(), QDateTimeEdit.Sections.DateSections_Mask)
     self.assertAnswer(made.sectionCount(), 3)
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepDownEnabled)
     #  QDateTimeEdit::QDateTimeEdit(QTime t, QWidget *parent)
     parent7 = QWidget()
     made = QDateTimeEdit(QTime(13, 45, 30, 250), parent7)
@@ -808,6 +849,10 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(made.maximumDate(), QDate(2000, 1, 1))
     self.assertAnswer(
         made.currentSection(), QDateTimeEdit.Section.HourSection)
+    self.assertAnswer(
+        made.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -847,6 +892,10 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(made.maximumDate(), QDate(2000, 1, 1))
     self.assertAnswer(
         made.currentSection(), QDateTimeEdit.Section.HourSection)
+    self.assertAnswer(
+        made.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(made.isTopLevel(), False)
     self.assertAnswer(made.isWindow(), False)
     self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
@@ -885,6 +934,129 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(made.maximumDate(), QDate(2000, 1, 1))
     self.assertAnswer(
         made.currentSection(), QDateTimeEdit.Section.HourSection)
+    self.assertAnswer(
+        made.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
+    #  QDateTimeEdit::QDateTimeEdit(const QVariant &val, QMetaType::Type
+    #      parserType, QWidget *parent)
+    parent9 = QWidget()
+    made = QDateTimeEdit(QVariant(5), QMetaType.Type.Bool, parent9)
+    self.assertAnswer(made.dateTime(), QDateTime())
+    self.assertAnswer(made.date(), QDate())
+    self.assertAnswer(made.time(), QTime())
+    self.assertAnswer(
+        made.minimumDateTime(),
+        QDateTime(
+            QDate(1752, 9, 14),
+            QTime(0, 0, 0, 0),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        made.maximumDateTime(),
+        QDateTime(
+            QDate(9999, 12, 31),
+            QTime(23, 59, 59, 999),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        made.displayedSections(), QDateTimeEdit.Sections.NoSection)
+    self.assertAnswer(made.currentSection(), QDateTimeEdit.Section.NoSection)
+    self.assertAnswer(made.currentSectionIndex(), -2)
+    self.assertAnswer(made.sectionCount(), 0)
+    self.assertAnswer(made.displayFormat(), '')
+    self.assertAnswer(made.timeSpec(), Qt.TimeSpec.UTC)
+    self.assertAnswer(
+        made.timeZone(), QTimeZone(QTimeZone.Initialization.UTC))
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepNone)
+    self.assertAnswer(made.hasAcceptableInput(), False)
+    self.assertAnswer(made.text(), '')
+    self.assertAnswer(made.isTopLevel(), False)
+    self.assertAnswer(made.isWindow(), False)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 0, 0))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
+    self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    parent10 = QWidget()
+    made = QDateTimeEdit(QVariant('12'), QMetaType.Type.User, parent10)
+    self.assertAnswer(made.dateTime(), QDateTime())
+    self.assertAnswer(made.date(), QDate())
+    self.assertAnswer(made.time(), QTime())
+    self.assertAnswer(
+        made.minimumDateTime(),
+        QDateTime(
+            QDate(1752, 9, 14),
+            QTime(0, 0, 0, 0),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        made.maximumDateTime(),
+        QDateTime(
+            QDate(9999, 12, 31),
+            QTime(23, 59, 59, 999),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        made.displayedSections(), QDateTimeEdit.Sections.NoSection)
+    self.assertAnswer(made.currentSection(), QDateTimeEdit.Section.NoSection)
+    self.assertAnswer(made.currentSectionIndex(), -2)
+    self.assertAnswer(made.sectionCount(), 0)
+    self.assertAnswer(made.displayFormat(), '')
+    self.assertAnswer(made.timeSpec(), Qt.TimeSpec.UTC)
+    self.assertAnswer(
+        made.timeZone(), QTimeZone(QTimeZone.Initialization.UTC))
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepNone)
+    self.assertAnswer(made.hasAcceptableInput(), False)
+    self.assertAnswer(made.text(), '')
+    self.assertAnswer(made.isTopLevel(), False)
+    self.assertAnswer(made.isWindow(), False)
+    self.assertAnswer(made.frameGeometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.geometry(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.normalGeometry(), QRect(0, 0, 0, 0))
+    self.assertAnswer(made.frameSize(), QSize(100, 30))
+    self.assertAnswer(made.size(), QSize(100, 30))
+    self.assertAnswer(made.width(), 100)
+    self.assertAnswer(made.height(), 30)
+    self.assertAnswer(made.rect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.isHidden(), False)
+    self.assertAnswer(made.contentsRect(), QRect(0, 0, 100, 30))
+    self.assertAnswer(made.windowFlags(), Qt.WindowFlags(-2013204480))
+    self.assertAnswer(made.windowType(), Qt.WindowType.Widget)
+    made = QDateTimeEdit(QVariant(5), QMetaType.Type.Bool)
+    self.assertAnswer(made.dateTime(), QDateTime())
+    self.assertAnswer(made.date(), QDate())
+    self.assertAnswer(made.time(), QTime())
+    self.assertAnswer(
+        made.minimumDateTime(),
+        QDateTime(
+            QDate(1752, 9, 14),
+            QTime(0, 0, 0, 0),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        made.maximumDateTime(),
+        QDateTime(
+            QDate(9999, 12, 31),
+            QTime(23, 59, 59, 999),
+            QTimeZone(QTimeZone.Initialization.UTC)))
+    self.assertAnswer(
+        made.displayedSections(), QDateTimeEdit.Sections.NoSection)
+    self.assertAnswer(made.currentSection(), QDateTimeEdit.Section.NoSection)
+    self.assertAnswer(made.currentSectionIndex(), -2)
+    self.assertAnswer(made.sectionCount(), 0)
+    self.assertAnswer(made.displayFormat(), '')
+    self.assertAnswer(made.timeSpec(), Qt.TimeSpec.UTC)
+    self.assertAnswer(
+        made.timeZone(), QTimeZone(QTimeZone.Initialization.UTC))
+    self.assertAnswer(
+        made.stepEnabled(), QAbstractSpinBox.StepEnabled.StepNone)
+    self.assertAnswer(made.hasAcceptableInput(), False)
+    self.assertAnswer(made.text(), '')
 
   def test_clear_minimum_date_time(self) -> None:
     """What 'clearMinimumDateTime' answers."""
@@ -949,6 +1121,10 @@ class TestQDateTimeEdit(CharonTest):
             QTime(0, 0, 0, 0),
             QTimeZone(QTimeZone.Initialization.LocalTime)))
     self.assertAnswer(one.date(), QDate(2000, 1, 3))
+    self.assertAnswer(
+        one.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
     other.stepBy(3)
     self.assertAnswer(
         other.dateTime(),
@@ -957,6 +1133,10 @@ class TestQDateTimeEdit(CharonTest):
             QTime(0, 0, 0, 0),
             QTimeZone(QTimeZone.Initialization.LocalTime)))
     self.assertAnswer(other.date(), QDate(2000, 1, 4))
+    self.assertAnswer(
+        other.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
 
   def test_event(self) -> None:
     """What 'event' answers."""
@@ -1052,6 +1232,10 @@ class TestQDateTimeEdit(CharonTest):
             QTime(0, 0, 0, 0),
             QTimeZone(QTimeZone.Initialization.LocalTime)))
     self.assertAnswer(one.date(), QDate(2000, 1, 2))
+    self.assertAnswer(
+        one.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
     event = QWheelEvent(
         QPointF(3.0, 4.5),
         QPointF(13.0, 14.5),
@@ -1085,6 +1269,10 @@ class TestQDateTimeEdit(CharonTest):
     self.assertAnswer(
         one.currentSection(), QDateTimeEdit.Section.YearSection)
     self.assertAnswer(one.currentSectionIndex(), 2)
+    self.assertAnswer(
+        one.stepEnabled(),
+        QAbstractSpinBox.StepEnabled.StepUpEnabled |
+        QAbstractSpinBox.StepEnabled.StepDownEnabled)
     self.assertAnswer(other.focusNextPrevChild(False), False)
 
   def test_mouse_press_event(self) -> None:
@@ -1125,3 +1313,11 @@ class TestQDateTimeEdit(CharonTest):
     one.initStyleOption(option)
     option = QStyleOptionSpinBox()
     other.initStyleOption(option)
+
+class TestQDateTimeEditOfQt(TestQDateTimeEdit):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

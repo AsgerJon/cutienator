@@ -47,6 +47,12 @@ class TestQFileOpenEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QFileOpenEvent answers."""
+    one, other = self.one, self.other
+    #  QFileOpenEvent::QFileOpenEvent(const QFileOpenEvent &a0)
+    made = QFileOpenEvent(other)
+    self.assertAnswer(made.file(), 'abcdefgh')
+    self.assertAnswer(made.url(), QUrl('file:abcdefgh'))
+    made = QFileOpenEvent(one)
     #  QFileOpenEvent::QFileOpenEvent(const QString &file)
     made = QFileOpenEvent('Hello World')
     made = QFileOpenEvent('abcdefgh')
@@ -62,3 +68,11 @@ class TestQFileOpenEvent(CharonTest):
     made = QFileOpenEvent(QUrl('file:///home/me/notes.txt'))
     self.assertAnswer(made.file(), '/home/me/notes.txt')
     self.assertAnswer(made.url(), QUrl('file:///home/me/notes.txt'))
+
+class TestQFileOpenEventOfQt(TestQFileOpenEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

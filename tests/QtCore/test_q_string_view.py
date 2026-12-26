@@ -329,6 +329,15 @@ class TestQStringView(CharonTest):
         -1)
     self.assertAnswer(one.indexOf(QLatin1String('Hello World')), 0)
     self.assertAnswer(one.indexOf(QLatin1String('Hello World'), 2), -1)
+    #  qsizetype QStringView::indexOf(const QRegularExpression &re, qsizetype
+    #      from, QRegularExpressionMatch *rmatch) const
+    rmatch = QRegularExpression('l+(o)').match('Hello World')
+    self.assertAnswer(one.indexOf(QRegularExpression('l+(o)'), 2, rmatch), 2)
+    rmatch = QRegularExpression('(?<abcdefgh>[a-c]+)').match('xabc')
+    self.assertAnswer(
+        other.indexOf(QRegularExpression('[a-e]+'), 3, rmatch), 3)
+    self.assertAnswer(one.indexOf(QRegularExpression('l+(o)')), 2)
+    self.assertAnswer(one.indexOf(QRegularExpression('l+(o)'), 2), 2)
 
   def test_contains(self) -> None:
     """What 'contains' answers."""
@@ -373,6 +382,20 @@ class TestQStringView(CharonTest):
             QLatin1String('Hello World'), Qt.CaseSensitivity.CaseSensitive),
         False)
     self.assertAnswer(one.contains(QLatin1String('Hello World')), True)
+    #  bool QStringView::contains(const QRegularExpression &re,
+    #      QRegularExpressionMatch *rmatch) const
+    rmatch = QRegularExpression('l+(o)').match('Hello World')
+    self.assertAnswer(
+        one.contains(QRegularExpression('l+(o)'), rmatch), True)
+    rmatch = QRegularExpression('(?<abcdefgh>[a-c]+)').match('xabc')
+    self.assertAnswer(
+        other.contains(QRegularExpression('[a-e]+'), rmatch), True)
+    rmatch = QRegularExpression('l+(o)').match('Hello World')
+    self.assertAnswer(one.contains(QRegularExpression('y='), rmatch), False)
+    rmatch = QRegularExpression('(?<abcdefgh>[a-c]+)').match('xabc')
+    self.assertAnswer(
+        other.contains(QRegularExpression('l+(o)'), rmatch), False)
+    self.assertAnswer(one.contains(QRegularExpression('l+(o)')), True)
 
   def test_count(self) -> None:
     """What 'count' answers."""
@@ -459,6 +482,15 @@ class TestQStringView(CharonTest):
             QLatin1String('abcdefgh'), 3, Qt.CaseSensitivity.CaseSensitive),
         0)
     self.assertAnswer(one.lastIndexOf(QLatin1String('Hello World'), 2), 0)
+    #  qsizetype QStringView::lastIndexOf(const QRegularExpression &re,
+    #      qsizetype from, QRegularExpressionMatch *rmatch) const
+    rmatch = QRegularExpression('l+(o)').match('Hello World')
+    self.assertAnswer(
+        one.lastIndexOf(QRegularExpression('l+(o)'), 2, rmatch), 2)
+    rmatch = QRegularExpression('(?<abcdefgh>[a-c]+)').match('xabc')
+    self.assertAnswer(
+        other.lastIndexOf(QRegularExpression('[a-e]+'), 3, rmatch), 0)
+    self.assertAnswer(one.lastIndexOf(QRegularExpression('l+(o)'), 2), 2)
 
   def test_is_right_to_left(self) -> None:
     """What 'isRightToLeft' answers."""

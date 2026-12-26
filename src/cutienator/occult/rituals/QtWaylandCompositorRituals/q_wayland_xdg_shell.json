@@ -38,7 +38,6 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_take_QWaylandXdgShell": ["bool", "address", "chars", "address"],
-    "ritual_meta_type_QWaylandXdgShell": ["address"],
     "ritual_method_list_QWaylandXdgShell": ["address"],
     "ritual_own_ZN16QWaylandXdgShell10initializeEv": ["nothing", "address"]
   }

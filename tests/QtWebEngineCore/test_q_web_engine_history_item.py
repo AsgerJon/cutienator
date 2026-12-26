@@ -76,3 +76,10 @@ class TestQWebEngineHistoryItem(CharonTest):
     #      QWebEngineHistoryItem &other)
     made = QWebEngineHistoryItem(other)
     made = QWebEngineHistoryItem(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QWebEngineHistoryItem::swap(QWebEngineHistoryItem &other)
+    one.swap(other)
+    other.swap(one)

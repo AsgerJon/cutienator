@@ -11,8 +11,8 @@ from __future__ import annotations
 from cutienator.QtCore import QPointF, QRectF, QVariant
 from cutienator.QtGui import QPainter, QPainterPath, QPixmap
 from cutienator.QtWidgets import QApplication, QGraphicsEllipseItem
-from cutienator.QtWidgets import QGraphicsRectItem, QStyleOptionGraphicsItem
-from cutienator.QtWidgets import QWidget
+from cutienator.QtWidgets import QGraphicsItem, QGraphicsRectItem
+from cutienator.QtWidgets import QStyleOptionGraphicsItem, QWidget
 
 from tests.charon_test import CharonTest
 
@@ -103,6 +103,22 @@ class TestQGraphicsEllipseItem(CharonTest):
     self.assertAnswer(one.type(), 4)
     self.assertAnswer(other.type(), 4)
 
+  def test_supports_extension(self) -> None:
+    """What 'supportsExtension' answers."""
+    one, other = self.one, self.other
+    #  bool QGraphicsEllipseItem::supportsExtension(Extension extension)
+    #      const
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+    self.assertAnswer(
+        one.supportsExtension(QGraphicsItem.Extension.UserExtension), False)
+    self.assertAnswer(
+        other.supportsExtension(QGraphicsItem.Extension.UserExtension),
+        False)
+
   def test_extension(self) -> None:
     """What 'extension' answers."""
     one, other = self.one, self.other
@@ -152,6 +168,14 @@ class TestQGraphicsEllipseItem(CharonTest):
     self.assertAnswer(one.spanAngle(), 2)
     other.setSpanAngle(3)
     self.assertAnswer(other.spanAngle(), 3)
+
+  def test_set_extension(self) -> None:
+    """What 'setExtension' answers."""
+    one, other = self.one, self.other
+    #  void QGraphicsEllipseItem::setExtension(Extension extension, const
+    #      QVariant &variant)
+    one.setExtension(QGraphicsItem.Extension.UserExtension, QVariant(5))
+    other.setExtension(QGraphicsItem.Extension.UserExtension, QVariant('12'))
 
   def test_made(self) -> None:
     """What a new QGraphicsEllipseItem answers."""
@@ -208,3 +232,11 @@ class TestQGraphicsEllipseItem(CharonTest):
     other.paint(painter2, QStyleOptionGraphicsItem(), widget2)
     painter3 = QPainter(QPixmap(40, 30))
     one.paint(painter3, QStyleOptionGraphicsItem())
+
+class TestQGraphicsEllipseItemOfQt(TestQGraphicsEllipseItem):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

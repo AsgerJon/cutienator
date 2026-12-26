@@ -143,3 +143,11 @@ class TestQQuick3DTextureData(CharonTest):
     #  void QQuick3DTextureData::markAllDirty()
     one.markAllDirty()
     other.markAllDirty()
+
+class TestQQuick3DTextureDataOfQt(TestQQuick3DTextureData):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

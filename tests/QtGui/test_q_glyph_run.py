@@ -109,6 +109,13 @@ class TestQGlyphRun(CharonTest):
     self.assertAnswer(one.isEmpty(), True)
     self.assertAnswer(other.isEmpty(), True)
 
+  def test_set_raw_font(self) -> None:
+    """What 'setRawFont' answers."""
+    one, other = self.one, self.other
+    #  void QGlyphRun::setRawFont(const QRawFont &rawFont)
+    one.setRawFont(QRawFont())
+    other.setRawFont(QRawFont())
+
   def test_set_glyph_indexes(self) -> None:
     """What 'setGlyphIndexes' answers."""
     one, other = self.one, self.other
@@ -259,6 +266,13 @@ class TestQGlyphRun(CharonTest):
     #  QGlyphRun::QGlyphRun(const QGlyphRun &other)
     made = QGlyphRun(other)
     made = QGlyphRun(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGlyphRun::swap(QGlyphRun &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_clear(self) -> None:
     """What 'clear' answers."""

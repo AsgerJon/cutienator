@@ -96,7 +96,8 @@ class SampleExpert:
       'qint32', 'quint32', 'qint16', 'quint16', 'qlonglong', 'qulonglong',
       'long long', 'unsigned long long', 'short', 'ushort', 'size_t',
       'unsigned short', 'long', 'unsigned long', 'ulong', 'uchar', 'quint8',
-      'unsigned char', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t'))
+      'unsigned char', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t',
+      'QRgb'))
   __fraction_numbers__ = frozenset(('qreal', 'double', 'float'))
   #  Three texts: long enough for every number above.
   __texts__ = ("'Hello World'", "'abcdefgh'", "'x=1; y=2'")
@@ -425,6 +426,23 @@ class SampleExpert:
       'QTextOption': (
           'QTextOption(Qt.AlignmentFlag.AlignRight)',
           'QTextOption(Qt.AlignmentFlag.AlignHCenter)'),
+      'QTouchEvent': ('QTouchEvent(QEvent.Type.TouchBegin)',
+                      'QTouchEvent(QEvent.Type.TouchEnd)'),
+      'QGraphicsSceneContextMenuEvent': (
+          'QGraphicsSceneContextMenuEvent('
+          'QEvent.Type.GraphicsSceneContextMenu)',),
+      'QGraphicsSceneWheelEvent': (
+          'QGraphicsSceneWheelEvent(QEvent.Type.GraphicsSceneWheel)',),
+      'QGraphicsSceneHelpEvent': (
+          'QGraphicsSceneHelpEvent(QEvent.Type.GraphicsSceneHelp)',),
+      'QGraphicsSceneResizeEvent': ('QGraphicsSceneResizeEvent()',),
+      'QGraphicsSceneMoveEvent': ('QGraphicsSceneMoveEvent()',),
+      'QCursor': ('QCursor(Qt.CursorShape.CrossCursor)',
+                  'QCursor(Qt.CursorShape.WaitCursor)'),
+      'QFileInfo': ("QFileInfo('a/b.txt')", "QFileInfo('c.tar.gz')"),
+      'QDir': ("QDir('a/b')", "QDir('c')"),
+      'QPicture': ('QPicture()',),
+      'QRawFont': ('QRawFont()',),
       'QPalette': ('QPalette(QColor(12, 34, 56))',
                    'QPalette(QColor(200, 100, 50))'),
       'QColorSpace': (
@@ -463,9 +481,16 @@ class SampleExpert:
     """Says whether the address of one value of a type is what a function
     taking an address of it reads: not for letters and numbers, where Qt
     reads a row of them."""
-    return name in self.__value_texts__ or name == 'QByteArray' or (
+    return name in self.__value_texts__ or name in (
+        'QByteArray', 'QPalette', 'QRegularExpressionMatch') or (
         name in self.__object_texts__ and (
             name.endswith('Event') or name.startswith('QStyleOption')))
+
+  def isWrittenInto(self, name: str) -> bool:
+    """Says whether an object of a type is handed over where a function takes
+    one to write into, as 'QPalette &': a class of Qt, no number and no
+    text, for which Python has another way."""
+    return self.isHandedByAddress(name) or name in self.__object_texts__
 
   def findObjects(self, qtClass: str) -> Samples:
     """Gives the objects of a class of Qt the calls are made on: its
@@ -522,7 +547,7 @@ class SampleExpert:
         else '%s::%s' % (self.__class_scope__, plain)
     #  One that says how many there are, as 'NImageFormats', is none of them.
     members = [each for each in kind if each.value and not re.match(
-        r'N(um)?[A-Z][a-z]\w*s$|Last[A-Z]', each.name)]
+        r'N(um)?[A-Z][a-z]\w*s$|Last[A-Z]|\w+sCount$', each.name)]
     if not members:
       #  As Qt::TimerId, whose numbers Qt gives out as the program runs.
       return (*(('%s(%d)' % (text, number), '%s(%d)' % (typeName, number))

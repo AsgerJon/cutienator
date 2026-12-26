@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from cutienator.Qt3DQuickExtras.Qt3DExtras.Quick import Qt3DQuickWindow
 from cutienator.QtCore import QUrl
-from cutienator.QtGui import QGuiApplication, QShowEvent
+from cutienator.QtGui import QGuiApplication, QShowEvent, QWindow
 
 from tests.charon_test import CharonTest
 
@@ -91,10 +91,10 @@ class TestQt3DQuickWindow(CharonTest):
   def test_made(self) -> None:
     """What a new Qt3DQuickWindow answers."""
     #  Qt3DExtras::Quick::Qt3DQuickWindow::Qt3DQuickWindow(QWindow *parent)
-    parent = Qt3DQuickWindow()
+    parent = QWindow()
     made = Qt3DQuickWindow(parent)
     self.assertAnswer(made.isTopLevel(), False)
-    parent2 = Qt3DQuickWindow()
+    parent2 = QWindow()
     made = Qt3DQuickWindow(parent2)
     self.assertAnswer(made.isTopLevel(), False)
     made = Qt3DQuickWindow()
@@ -131,3 +131,11 @@ class TestQt3DQuickWindow(CharonTest):
     e = QShowEvent()
     other.showEvent(e)
     self.assertEqual(len(other.children()), 1)
+
+class TestQt3DQuickWindowOfQt(TestQt3DQuickWindow):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -140,6 +140,21 @@ class TestQGrpcCallOptions(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QGrpcCallOptions(), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QGrpcCallOptions &callOpts)
+    self.assertAnswer(
+        self.debugged(one),
+        'QGrpcCallOptions(deadline: nullopt, metadata: QMultiHash(), filter'
+        'ServerMetadata: nullopt, maximumReceiveMessageSize: nullopt), requ'
+        'estCompression: nullopt) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QGrpcCallOptions(deadline: nullopt, metadata: QMultiHash(), filter'
+        'ServerMetadata: nullopt, maximumReceiveMessageSize: nullopt), requ'
+        'estCompression: nullopt) ')
+
   def test_made(self) -> None:
     """What a new QGrpcCallOptions answers."""
     one, other = self.one, self.other
@@ -148,6 +163,13 @@ class TestQGrpcCallOptions(CharonTest):
     #  QGrpcCallOptions::QGrpcCallOptions(const QGrpcCallOptions &other)
     made = QGrpcCallOptions(other)
     made = QGrpcCallOptions(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QGrpcCallOptions::swap(QGrpcCallOptions &other)
+    one.swap(other)
+    other.swap(one)
 
   def test_add_metadata(self) -> None:
     """What 'addMetadata' answers."""

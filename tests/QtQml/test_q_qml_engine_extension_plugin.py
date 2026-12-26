@@ -64,3 +64,11 @@ class TestQQmlEngineExtensionPlugin(CharonTest):
     one.initializeEngine(engine, 'Hello World')
     engine2 = QQmlEngine()
     other.initializeEngine(engine2, 'abcdefgh')
+
+class TestQQmlEngineExtensionPluginOfQt(TestQQmlEngineExtensionPlugin):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

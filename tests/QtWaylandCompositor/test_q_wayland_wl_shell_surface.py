@@ -152,6 +152,13 @@ class TestQWaylandWlShellSurface(CharonTest):
     #  QWaylandWlShellSurface::QWaylandWlShellSurface()
     made = QWaylandWlShellSurface()
 
+  def test_initialize(self) -> None:
+    """What 'initialize' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandWlShellSurface::initialize()
+    one.initialize()
+    other.initialize()
+
   def test_size_for_resize(self) -> None:
     """What 'sizeForResize' answers."""
     one, other = self.one, self.other
@@ -228,3 +235,11 @@ class TestQWaylandWlShellSurface(CharonTest):
     #  QQmlListProperty<QObject> QWaylandWlShellSurface::data()
     one.data()
     other.data()
+
+class TestQWaylandWlShellSurfaceOfQt(TestQWaylandWlShellSurface):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

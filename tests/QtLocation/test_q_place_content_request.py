@@ -119,6 +119,13 @@ class TestQPlaceContentRequest(CharonTest):
     made = QPlaceContentRequest(other)
     made = QPlaceContentRequest(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceContentRequest::swap(QPlaceContentRequest &other)
+    one.swap(other)
+    other.swap(one)
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other

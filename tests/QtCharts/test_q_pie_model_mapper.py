@@ -8,8 +8,8 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCharts import QHPieModelMapper, QPieModelMapper, QPieSeries
-from cutienator.QtCore import QStringList, QStringListModel, Qt
+from cutienator.QtCharts import QPieModelMapper, QPieSeries
+from cutienator.QtCore import QObject, QStringList, QStringListModel, Qt
 from cutienator.QtWidgets import QApplication
 
 from tests.charon_test import CharonTest
@@ -22,8 +22,8 @@ class TestQPieModelMapper(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QHPieModelMapper()
-    self.other = QHPieModelMapper()
+    self.one = QPieModelMapper()
+    self.other = QPieModelMapper()
 
   def test_tr(self) -> None:
     """What 'tr' answers."""
@@ -89,8 +89,8 @@ class TestQPieModelMapper(CharonTest):
     """What 'orientation' answers."""
     one, other = self.one, self.other
     #  Qt::Orientation QPieModelMapper::orientation() const
-    self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
-    self.assertAnswer(other.orientation(), Qt.Orientation.Horizontal)
+    self.assertAnswer(one.orientation(), Qt.Orientation.Vertical)
+    self.assertAnswer(other.orientation(), Qt.Orientation.Vertical)
 
   def test_set_model(self) -> None:
     """What 'setModel' answers."""
@@ -115,32 +115,50 @@ class TestQPieModelMapper(CharonTest):
     one, other = self.one, self.other
     #  void QPieModelMapper::setFirst(int first)
     one.setFirst(2)
+    self.assertAnswer(one.first(), 2)
     other.setFirst(3)
+    self.assertAnswer(other.first(), 3)
 
   def test_set_count(self) -> None:
     """What 'setCount' answers."""
     one, other = self.one, self.other
     #  void QPieModelMapper::setCount(int count)
     one.setCount(2)
+    self.assertAnswer(one.count(), 2)
     other.setCount(3)
+    self.assertAnswer(other.count(), 3)
 
   def test_set_values_section(self) -> None:
     """What 'setValuesSection' answers."""
     one, other = self.one, self.other
     #  void QPieModelMapper::setValuesSection(int valuesSection)
     one.setValuesSection(2)
+    self.assertAnswer(one.valuesSection(), 2)
     other.setValuesSection(3)
+    self.assertAnswer(other.valuesSection(), 3)
 
   def test_set_labels_section(self) -> None:
     """What 'setLabelsSection' answers."""
     one, other = self.one, self.other
     #  void QPieModelMapper::setLabelsSection(int labelsSection)
     one.setLabelsSection(2)
+    self.assertAnswer(one.labelsSection(), 2)
     other.setLabelsSection(3)
+    self.assertAnswer(other.labelsSection(), 3)
 
   def test_set_orientation(self) -> None:
     """What 'setOrientation' answers."""
     one, other = self.one, self.other
     #  void QPieModelMapper::setOrientation(Qt::Orientation orientation)
     one.setOrientation(Qt.Orientation.Horizontal)
+    self.assertAnswer(one.orientation(), Qt.Orientation.Horizontal)
     other.setOrientation(Qt.Orientation.Vertical)
+
+  def test_made(self) -> None:
+    """What a new QPieModelMapper answers."""
+    #  QPieModelMapper::QPieModelMapper(QObject *parent)
+    parent = QObject()
+    made = QPieModelMapper(parent)
+    parent2 = QObject()
+    made = QPieModelMapper(parent2)
+    made = QPieModelMapper()

@@ -143,3 +143,11 @@ class TestQPlaceReply(CharonTest):
         one.errorOccurred,
         (QPlaceReply.Error.PlaceDoesNotExistError,),
         (QPlaceReply.Error.PlaceDoesNotExistError, ''))
+
+class TestQPlaceReplyOfQt(TestQPlaceReply):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

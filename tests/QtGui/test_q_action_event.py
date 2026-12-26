@@ -46,6 +46,10 @@ class TestQActionEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QActionEvent answers."""
+    one, other = self.one, self.other
+    #  QActionEvent::QActionEvent(const QActionEvent &a0)
+    made = QActionEvent(other)
+    made = QActionEvent(one)
     #  QActionEvent::QActionEvent(int type, QAction *action, QAction *before)
     action3 = QAction('Hello World')
     before = QAction('Hello World')
@@ -58,3 +62,11 @@ class TestQActionEvent(CharonTest):
     action5 = QAction('Hello World')
     made = QActionEvent(2, action5)
     self.assertAnswer(made.type(), QEvent.Type.MouseButtonPress)
+
+class TestQActionEventOfQt(TestQActionEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

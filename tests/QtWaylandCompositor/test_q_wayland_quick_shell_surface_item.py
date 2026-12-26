@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from cutienator.QtGui import QGuiApplication
 from cutienator.QtQuick import QQuickItem
+from cutienator.QtWaylandCompositor import QWaylandIviSurface
 from cutienator.QtWaylandCompositor import QWaylandQuickShellSurfaceItem
 
 from tests.charon_test import CharonTest
@@ -76,6 +77,18 @@ class TestQWaylandQuickShellSurfaceItem(CharonTest):
     #  bool QWaylandQuickShellSurfaceItem::staysOnBottom() const
     self.assertAnswer(one.staysOnBottom(), False)
     self.assertAnswer(other.staysOnBottom(), False)
+
+  def test_set_shell_surface(self) -> None:
+    """What 'setShellSurface' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandQuickShellSurfaceItem::setShellSurface(
+    #      QWaylandShellSurface *shellSurface)
+    shellSurface = QWaylandIviSurface()
+    one.setShellSurface(shellSurface)
+    self.assertEqual(len(one.children()), 1)
+    shellSurface2 = QWaylandIviSurface()
+    other.setShellSurface(shellSurface2)
+    self.assertEqual(len(other.children()), 1)
 
   def test_set_move_item(self) -> None:
     """What 'setMoveItem' answers."""

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cutienator.Qt3DInput import QKeyEvent
 from cutienator.QtCore import QEvent, Qt
-from cutienator.QtGui import QGuiApplication
+from cutienator.QtGui import QGuiApplication, QKeySequence
 
 from tests.charon_test import CharonTest
 
@@ -97,6 +97,19 @@ class TestQKeyEvent(CharonTest):
     #  QEvent::Type Qt3DInput::QKeyEvent::type() const
     self.assertAnswer(one.type(), QEvent.Type.Timer)
     self.assertAnswer(other.type(), QEvent.Type.MaxUser)
+
+  def test_matches(self) -> None:
+    """What 'matches' answers."""
+    one, other = self.one, self.other
+    #  bool Qt3DInput::QKeyEvent::matches(QKeySequence::StandardKey key_)
+    #      const
+    self.assertAnswer(
+        one.matches(QKeySequence.StandardKey.HelpContents), False)
+    self.assertAnswer(other.matches(QKeySequence.StandardKey.Cancel), False)
+    self.assertAnswer(
+        one.matches(QKeySequence.StandardKey.MoveToNextPage), False)
+    self.assertAnswer(
+        other.matches(QKeySequence.StandardKey.FindPrevious), False)
 
   def test_set_accepted(self) -> None:
     """What 'setAccepted' answers."""

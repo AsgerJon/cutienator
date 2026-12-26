@@ -305,6 +305,13 @@ class TestQMetaType(CharonTest):
     self.assertAnswer(one != one, False)
     self.assertAnswer(other != QMetaType.fromName(b'int'), False)
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug d, QMetaType m)
+    self.assertAnswer(self.debugged(one), 'QMetaType(QString) ')
+    self.assertAnswer(self.debugged(other), 'QMetaType(int) ')
+
   def test_made(self) -> None:
     """What a new QMetaType answers."""
     #  QMetaType::QMetaType(int type)

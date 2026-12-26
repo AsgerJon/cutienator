@@ -311,6 +311,30 @@ class TestQBitmap(CharonTest):
     self.assertAnswer(made.devicePixelRatioF(), 0.0)
     self.assertAnswer(made.colorCount(), 0)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QBitmap::swap(QBitmap &other)
+    one.swap(other)
+    self.assertAnswer(one.isNull(), True)
+    self.assertAnswer(one.width(), 0)
+    self.assertAnswer(one.height(), 0)
+    self.assertAnswer(one.size(), QSize(0, 0))
+    self.assertAnswer(one.rect(), QRect(0, 0, 0, 0))
+    self.assertAnswer(one.depth(), 0)
+    self.assertAnswer(one.deviceIndependentSize(), QSizeF(0.0, 0.0))
+    self.assertAnswer(one.toImage(), QImage())
+    self.assertAnswer(one.cacheKey(), 0)
+    self.assertAnswer(one.widthMM(), 0)
+    self.assertAnswer(one.heightMM(), 0)
+    self.assertAnswer(one.logicalDpiX(), 0)
+    self.assertAnswer(one.logicalDpiY(), 0)
+    self.assertAnswer(one.physicalDpiX(), 0)
+    self.assertAnswer(one.physicalDpiY(), 0)
+    self.assertAnswer(one.devicePixelRatioF(), 0.0)
+    self.assertAnswer(one.colorCount(), 0)
+    other.swap(one)
+
   def test_clear(self) -> None:
     """What 'clear' answers."""
     one, other = self.one, self.other

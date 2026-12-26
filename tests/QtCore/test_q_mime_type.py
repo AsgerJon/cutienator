@@ -150,3 +150,10 @@ class TestQMimeType(CharonTest):
     #  QMimeType::QMimeType(const QMimeType &other)
     made = QMimeType(other)
     made = QMimeType(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QMimeType::swap(QMimeType &other)
+    one.swap(other)
+    other.swap(one)

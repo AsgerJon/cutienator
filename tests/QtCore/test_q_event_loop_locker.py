@@ -30,3 +30,10 @@ class TestQEventLoopLocker(CharonTest):
     made = QEventLoopLocker(loop3)
     loop4 = QEventLoop()
     made = QEventLoopLocker(loop4)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QEventLoopLocker::swap(QEventLoopLocker &other)
+    one.swap(other)
+    other.swap(one)

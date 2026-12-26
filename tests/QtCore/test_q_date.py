@@ -7,8 +7,8 @@ TestQDate asks each function of QDate what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QCalendar, QDate, QDateTime, QTime, QTimeZone
-from cutienator.QtCore import Qt
+from cutienator.QtCore import QByteArray, QCalendar, QDate, QDateTime, QTime
+from cutienator.QtCore import QTimeZone, Qt
 
 from tests.charon_test import CharonTest
 
@@ -432,6 +432,15 @@ class TestQDate(CharonTest):
     self.assertAnswer(other >= one, False)
     self.assertAnswer(one >= one, True)
     self.assertAnswer(other >= QDate(1999, 12, 31), True)
+
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDataStream &operator<<(QDataStream &a0, QDate a1)
+    self.assertAnswer(
+        self.written(one), QByteArray(b'\x00\x00\x00\x00\x00%\x8a\xd2'))
+    self.assertAnswer(
+        self.written(other), QByteArray(b'\x00\x00\x00\x00\x00%hX'))
 
   def test_made(self) -> None:
     """What a new QDate answers."""

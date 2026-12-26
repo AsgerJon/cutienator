@@ -98,6 +98,22 @@ class TestQEnterEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QEnterEvent answers."""
+    one, other = self.one, self.other
+    #  QEnterEvent::QEnterEvent(const QEnterEvent &a0)
+    made = QEnterEvent(other)
+    self.assertAnswer(made.pos(), QPoint(3, 5))
+    self.assertAnswer(made.globalPos(), QPoint(13, 15))
+    self.assertAnswer(made.x(), 3)
+    self.assertAnswer(made.y(), 5)
+    self.assertAnswer(made.globalX(), 13)
+    self.assertAnswer(made.globalY(), 15)
+    self.assertAnswer(made.localPos(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.windowPos(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.screenPos(), QPointF(13.0, 14.5))
+    self.assertAnswer(made.position(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.scenePosition(), QPointF(3.0, 4.5))
+    self.assertAnswer(made.globalPosition(), QPointF(13.0, 14.5))
+    made = QEnterEvent(one)
     #  QEnterEvent::QEnterEvent(const QPointF &localPos, const QPointF
     #      &scenePos, const QPointF &globalPos, const QPointingDevice
     #      *device)
@@ -149,3 +165,11 @@ class TestQEnterEvent(CharonTest):
     self.assertAnswer(made.position(), QPointF(1.5, -2.0))
     self.assertAnswer(made.scenePosition(), QPointF(-0.75, 3.25))
     self.assertAnswer(made.globalPosition(), QPointF(4.0, 0.5))
+
+class TestQEnterEventOfQt(TestQEnterEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

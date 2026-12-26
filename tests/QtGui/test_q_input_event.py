@@ -81,6 +81,12 @@ class TestQInputEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QInputEvent answers."""
+    one, other = self.one, self.other
+    #  QInputEvent::QInputEvent(const QInputEvent &a0)
+    made = QInputEvent(other)
+    self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.NoModifier)
+    self.assertAnswer(made.type(), QEvent.Type.MaxUser)
+    made = QInputEvent(one)
     #  QInputEvent::QInputEvent(Type type, const QInputDevice *m_dev,
     #      Qt::KeyboardModifiers modifiers)
     m_dev3 = QInputDevice()
@@ -97,3 +103,11 @@ class TestQInputEvent(CharonTest):
     m_dev5 = QInputDevice()
     made = QInputEvent(QEvent.Type.Timer, m_dev5)
     self.assertAnswer(made.modifiers(), Qt.KeyboardModifiers.NoModifier)
+
+class TestQInputEventOfQt(TestQInputEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

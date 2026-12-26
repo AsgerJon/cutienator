@@ -34,6 +34,9 @@ class TestQColorTransform(CharonTest):
   def test_map(self) -> None:
     """What 'map' answers."""
     one, other = self.one, self.other
+    #  QRgb QColorTransform::map(QRgb argb) const
+    self.assertAnswer(one.map(2), 2)
+    self.assertAnswer(other.map(3), 3)
     #  QRgba64 QColorTransform::map(QRgba64 rgba64) const
     self.assertAnswer(
         one.map(QRgba64.fromRgba64(1000, 20000, 300, 65535)),
@@ -75,3 +78,10 @@ class TestQColorTransform(CharonTest):
     #      &colorTransform)
     made = QColorTransform(other)
     made = QColorTransform(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QColorTransform::swap(QColorTransform &other)
+    one.swap(other)
+    other.swap(one)

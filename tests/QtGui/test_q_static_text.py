@@ -141,6 +141,14 @@ class TestQStaticText(CharonTest):
     self.assertAnswer(made.text(), '')
     made = QStaticText(one)
 
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QStaticText::swap(QStaticText &other)
+    one.swap(other)
+    self.assertAnswer(one.text(), '')
+    other.swap(one)
+
   def test_prepare(self) -> None:
     """What 'prepare' answers."""
     one, other = self.one, self.other

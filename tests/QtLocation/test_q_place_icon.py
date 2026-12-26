@@ -100,3 +100,10 @@ class TestQPlaceIcon(CharonTest):
     #  QPlaceIcon::QPlaceIcon(const QPlaceIcon &other)
     made = QPlaceIcon(other)
     made = QPlaceIcon(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceIcon::swap(QPlaceIcon &other)
+    one.swap(other)
+    other.swap(one)

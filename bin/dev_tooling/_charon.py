@@ -81,6 +81,19 @@ class Charon:
       'print', 'exec', 'start', 'launch', 'install', 'download', 'delete',
       'unlink', 'link', 'copyTo', 'moveTo')
 
+  #  The settings that do something as they are set.
+  __acting_names__ = frozenset((
+      'setVisible', 'setActive', 'setMouseGrabEnabled',
+      'setKeyboardGrabEnabled', 'setSocketDescriptor', 'setPermissions',
+      'setPriority', 'setEventDispatcher', 'setCurrentWriteChannel'))
+
+  #  The streams an object is written into, as the hint of '__rlshift__' has
+  #  them: the function of CharonTest and that of charon.h that gives what
+  #  the stream then holds, and what that is in Python.
+  __stream_texts__ = {
+      'QDataStream': ('self.written', 'charon::written', 'QByteArray'),
+      'QDebug': ('self.debugged', 'charon::debugged', 'str')}
+
   #  What the path of a file is handed over as.
   __text_types__ = ('QString', 'QStringView', 'QAnyStringView', 'QUrl',
                     'QByteArray', 'const char *', 'char *')
@@ -228,7 +241,11 @@ class Charon:
       self.__left_out__ = [(name, infoSpec % (package, name))]
       self.__found_answers__ = {}
       return
-    kinds = MakingExpert.findKinds(cuteClass, module, calls)
+    parts = self._findParts(package.partition('.')[0])
+    folder = os.path.dirname(importlib.import_module('cutienator').__file__)
+    homes = (*(part for part in parts if os.path.isdir(
+        os.path.join(folder, part))),)
+    kinds = MakingExpert.findKinds(cuteClass, module, calls, *homes)
     self.__sample_expert__ = samples = SampleExpert()
     qtClass = vars(cuteClass)['__qt_class__']
     samples.setClassScope(qtClass, kinds)
@@ -250,6 +267,9 @@ class Charon:
         'readings': {},
         'cppReadings': [], 'holders': {}, 'cppHow': '',
         'signals': vars(cuteClass).get('__qt_signals__', ()),
+        #  Whether a function of it is asked by one ritual on an object
+        #  Python made, and by another on one Qt made itself.
+        'isAskedTwice': reader.isAskedTwice(),
         'severalSignals': {
             call['name'] for call in calls if sum(
                 each['name'] == call['name'] for each in calls) > 1},
@@ -264,17 +284,15 @@ class Charon:
     twin.setWorkFolder(self._need('__work_folder__'))
     twin.setQtFolder(self._need('__qt_folder__'))
     twin.setScreenCommand(os.environ.get('CHARON_SCREEN', ''))
-    parts = self._findParts(package.partition('.')[0])
     twin.setPartNames(*parts)
-    folder = os.path.dirname(importlib.import_module('cutienator').__file__)
-    about['homes'] = (*(part for part in parts if os.path.isdir(
-        os.path.join(folder, part))),)
+    about['homes'] = homes
     self.__making_expert__.setHomes(package, *about['homes'])
     about['application'] = next((
         name for part, name in (('QtWidgets', 'QApplication'),
                                 ('QtGui', 'QGuiApplication'),
                                 ('QtQml', 'QCoreApplication'))
         if part in parts), '')
+    about['settings'] = self._findSettings(calls)
     if not about['isValue']:
       self._findObjects(calls, about)
     self.__found_methods__ = methods = self._createMethods(calls, about)
@@ -403,6 +421,24 @@ class Charon:
             out.append(line.strip())
     return [*dict.fromkeys(out)]
 
+  def _findSettings(self, calls: List[Record]) -> Set[str]:
+    """Gives the names of the settings of a class: of each function that
+    gives a value, as 'font' or 'isModal', the one that sets it, and the one
+    that sets it back. In a class that is left to the hand as a whole they
+    are asked all the same."""
+    names = {call['name'] for call in calls if not call['static']}
+    getters = {call['name'] for call in calls if call['const'] and not (
+        call['static'] or call['parameters'] or call['gives'] == 'void')}
+    out = set()  # type: Set[str]
+    for name in getters:
+      plain = re.sub(r'^(is|has)(?=[A-Z])', '', name)
+      plain = plain[:1].upper() + plain[1:]
+      setter = 'set%s' % plain
+      if setter in names - self.__acting_names__:
+        out.update({name, setter}, names & {
+            '%s%s' % (word, plain) for word in ('reset', 'unset', 'clear')})
+    return out
+
   def _findGetters(self, cuteClass: type) -> Dict[str, Record]:
     """Gives the functions of a class and of those it is built on that take
     nothing and change nothing, each with its call, by the name."""
@@ -493,7 +529,9 @@ class Charon:
         continue
       if not any(step['pythonArguments'] for step in steps):
         made.append((call['fewest'], steps))
-    if {'*', 'objects'} & {*self._readMeant()}:
+    meant = self._readMeant()
+    if 'objects' in meant or '**' in meant or '*' in meant and not (
+        about['signals'] or about['settings']):
       about.update({'objects': {}, 'cppObjects': {}})
       return
     spare = [{**each, 'readings': about['readings'],
@@ -541,11 +579,11 @@ class Charon:
       #  Of one there is but one: made twice.
       about['objects']['other'] = about['objects']['one']
       about['cppObjects']['other'] = about['cppObjects']['one']
-    if 'readings' in self._readMeant():
+    if 'readings' in meant:
       return
-    meant = self._readMeant()
     told = [(name, call) for name, call in about['getters'].items()
-            if call['declaration'] not in meant]
+            if call['declaration'] not in meant and (
+                '*' not in meant or name in about['settings'])]
     for number, (name, call) in enumerate(told, 1):
       about['cppReadings'].append((
           number, '%s()' % name, '%s()' % call['called']))
@@ -567,8 +605,13 @@ class Charon:
           'cppSetup': setup, 'steps': [], 'cppReadings': (
               about['cppReadings'] if about['objects'] else [])})
       try:
-        for word in ('*', call['declaration']):
-          if word in meant:
+        isHarmless = not call['static'] and (
+            call['name'] == '__init__' or call['name'] in about['signals']
+            or call['name'] in about['settings'])
+        for word in ('**', '*', call['declaration']):
+          #  To emit a signal does nothing by itself, nor to set a value or
+          #  to make an object.
+          if word in meant and not (word == '*' and isHarmless):
             raise LookupError('by hand: %s' % meant[word])
         steps = self._createSteps(call, about)
       except LookupError as lookupError:
@@ -696,6 +739,9 @@ class Charon:
     target, second = (
         ('one', 'other'), ('other', 'one'), ('one', 'one'),
         ('other', ''), ('empty', ''))[turn]
+    if call['name'] == '__rlshift__' and call['hints'][0] in (
+        self.__stream_texts__):
+      return self._createWritten(call, about, target)
     used, python, cpp = dict(), [], []
     cppArguments, pythonArguments, after = [], [], []
     hints, numbers = iter(call['hints']), []
@@ -721,6 +767,12 @@ class Charon:
         python.append(second)
         cpp.append('&%s' % second if isPointer else second)
         continue
+      if plain == about['qtClass'] and call['name'] == 'swap' and (
+          not about['isValue'] and second and about['objects']):
+        #  Both hold what the other did, in C++ and in Python.
+        python.append(second)
+        cpp.append(second)
+        continue
       handed = self.__object_expert__.findHanded(
           plain, turn) if isPointer and not (
               self.__sample_expert__.isHandedByAddress(plain)) else None
@@ -735,11 +787,13 @@ class Charon:
         continue
       samples = self.__sample_expert__.findSamples(plain, hint)
       isMade = not samples
-      if isMade and not (isPointer or isWritten):
+      if isMade and not isPointer:
         samples = self.__making_expert__.findValues(
             self.__sample_expert__, plain, hint)
-      if not samples or (isWritten or isPointer) and not (
-          self.__sample_expert__.isHandedByAddress(plain)):
+      if not samples or isPointer and not (
+          self.__sample_expert__.isHandedByAddress(plain)) or (
+              isWritten and not isPointer and not (
+                  self.__sample_expert__.isWrittenInto(plain))):
         raise LookupError("Charon has nothing to hand over for a '%s'" % (
             written,))
       count = used.get(plain, 0)
@@ -788,8 +842,10 @@ class Charon:
     if call['name'] in about['signals'] and not call['static']:
       emits, cppText = self._writeSignal(call, about, target, cpp)
       #  Of a signal with several forms the one that is meant is named.
-      form = '[%s]' % ', '.join(call['hints']) if (
-          call['name'] in about['severalSignals']) else ''
+      form = '[%s]' % ', '.join(
+          about['kinds'].get(each, (each,))[0]
+          for each in call['hints']) if (
+              call['name'] in about['severalSignals']) else ''
       signal = '%s.%s%s' % (target, call['name'], form), python, [
           (about['kinds'].get(each, None), each) for each in call['hints']]
       read, after, isStatement = target, [], False
@@ -807,6 +863,32 @@ class Charon:
         'given': about['class'] if call['name'] == '__init__' else (
             self._findHint(call['given'], about['cuteClass'])),
         'kind': about['kinds'].get(call['given'], None)}
+
+  def _createWritten(self, call: Record, about: Record,
+                     target: str) -> Record:
+    """
+    Gives the step that writes an object into a stream, and asks what the
+    stream holds then: the very bytes, or the very text.
+
+    Raises
+    ------
+
+    LookupError
+      It is the address of an object that is written, which is another one
+      each time.
+    """
+    if call['parameters'][-1][0].rstrip().endswith('*'):
+      raise LookupError('it writes an address')
+    python, cpp, given = self.__stream_texts__[call['hints'][0]]
+    self.__step_count__ += 1
+    return {
+        'emits': '', 'signal': (), 'asked': '', 'cppAsked': [],
+        'number': self.__step_count__, 'declaration': call['declaration'],
+        'python': '%s(%s)' % (python, target),
+        'cpp': '%s(%s)' % (cpp, target), 'isStatement': False,
+        'cppArguments': [], 'pythonArguments': [], 'cppAfter': [],
+        'read': '', 'made': (), 'cppNumbers': [], 'given': given,
+        'kind': None}
 
   @staticmethod
   def _writeSignal(call: Record, about: Record, target: str,

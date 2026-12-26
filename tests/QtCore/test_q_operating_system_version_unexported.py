@@ -8,7 +8,6 @@ QOperatingSystemVersionUnexported what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QOperatingSystemVersion
 from cutienator.QtCore import QOperatingSystemVersionBase
 from cutienator.QtCore import QOperatingSystemVersionUnexported
 from cutienator.QtCore import QVersionNumber
@@ -21,10 +20,11 @@ class TestQOperatingSystemVersionUnexported(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QOperatingSystemVersion(
-        QOperatingSystemVersion.OSType.Windows, 2)
-    self.other = QOperatingSystemVersion(
-        QOperatingSystemVersion.OSType.HarmonyOS, 3)
+    self.one = QOperatingSystemVersionUnexported(
+        QOperatingSystemVersionBase(
+            QOperatingSystemVersionBase.OSType.Windows, 2, 3, 5))
+    self.other = QOperatingSystemVersionUnexported(
+        QOperatingSystemVersionBase())
 
   def test_made(self) -> None:
     """What a new QOperatingSystemVersionUnexported answers."""
@@ -32,17 +32,22 @@ class TestQOperatingSystemVersionUnexported(CharonTest):
     #  QOperatingSystemVersionUnexported::QOperatingSystemVersionUnexported(c
     #      onst QOperatingSystemVersionUnexported &other)
     made = QOperatingSystemVersionUnexported(other)
-    self.assertAnswer(made.version(), QVersionNumber([3, -1, -1]))
-    self.assertAnswer(made.majorVersion(), 3)
+    self.assertAnswer(made.version(), QVersionNumber([0, 0, 0]))
+    self.assertAnswer(made.majorVersion(), 0)
+    self.assertAnswer(made.minorVersion(), 0)
+    self.assertAnswer(made.microVersion(), 0)
     self.assertAnswer(
-        made.type(), QOperatingSystemVersionBase.OSType.HarmonyOS)
+        made.type(), QOperatingSystemVersionBase.OSType.Unknown)
     made = QOperatingSystemVersionUnexported(one)
     #  QOperatingSystemVersionUnexported::QOperatingSystemVersionUnexported(Q
     #      OperatingSystemVersionBase other)
     made = QOperatingSystemVersionUnexported(
         QOperatingSystemVersionBase(
             QOperatingSystemVersionBase.OSType.Windows, 2, 3, 5))
-    self.assertAnswer(made.version(), QVersionNumber([2, 3, 5]))
-    self.assertAnswer(made.minorVersion(), 3)
-    self.assertAnswer(made.microVersion(), 5)
-    self.assertAnswer(made.segmentCount(), 3)
+    made = QOperatingSystemVersionUnexported(QOperatingSystemVersionBase())
+    self.assertAnswer(made.version(), QVersionNumber([0, 0, 0]))
+    self.assertAnswer(made.majorVersion(), 0)
+    self.assertAnswer(made.minorVersion(), 0)
+    self.assertAnswer(made.microVersion(), 0)
+    self.assertAnswer(
+        made.type(), QOperatingSystemVersionBase.OSType.Unknown)

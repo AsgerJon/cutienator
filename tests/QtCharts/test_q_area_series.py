@@ -441,3 +441,11 @@ class TestQAreaSeries(CharonTest):
     #  void QAreaSeries::pointLabelsClippingChanged(bool clipping)
     self.assertEmits(one.pointLabelsClippingChanged, (True,), (True,))
     self.assertEmits(other.pointLabelsClippingChanged, (False,), (False,))
+
+class TestQAreaSeriesOfQt(TestQAreaSeries):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

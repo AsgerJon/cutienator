@@ -58,3 +58,11 @@ class TestQWidgetItemV2(CharonTest):
     made = QWidgetItemV2(widget3)
     widget4 = QWidget()
     made = QWidgetItemV2(widget4)
+
+class TestQWidgetItemV2OfQt(TestQWidgetItemV2):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

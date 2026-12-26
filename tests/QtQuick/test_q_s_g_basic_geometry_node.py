@@ -9,7 +9,7 @@ answers in C++.
 from __future__ import annotations
 
 from cutienator.QtGui import QGuiApplication, QMatrix4x4
-from cutienator.QtQuick import QSGBasicGeometryNode, QSGClipNode
+from cutienator.QtQuick import QSGBasicGeometryNode, QSGNode
 
 from tests.charon_test import CharonTest
 
@@ -21,8 +21,8 @@ class TestQSGBasicGeometryNode(CharonTest):
 
   def setUp(self) -> None:
     """The objects the calls are made on."""
-    self.one = QSGClipNode()
-    self.other = QSGClipNode()
+    self.one = QSGBasicGeometryNode(QSGNode.NodeType.GeometryNodeType)
+    self.other = QSGBasicGeometryNode(QSGNode.NodeType.RenderNodeType)
 
   def test_geometry(self) -> None:
     """What 'geometry' answers."""
@@ -85,3 +85,10 @@ class TestQSGBasicGeometryNode(CharonTest):
             0.0,
             0.0,
             1.0))
+
+  def test_made(self) -> None:
+    """What a new QSGBasicGeometryNode answers."""
+    #  QSGBasicGeometryNode::QSGBasicGeometryNode(NodeType type)
+    made = QSGBasicGeometryNode(QSGNode.NodeType.GeometryNodeType)
+    made = QSGBasicGeometryNode(QSGNode.NodeType.RenderNodeType)
+    self.assertAnswer(made.type(), QSGNode.NodeType.RenderNodeType)

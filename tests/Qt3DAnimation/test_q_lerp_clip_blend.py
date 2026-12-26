@@ -8,7 +8,7 @@ C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.Qt3DAnimation import QLerpClipBlend
+from cutienator.Qt3DAnimation import QAbstractClipBlendNode, QLerpClipBlend
 from cutienator.Qt3DCore import QNode
 from cutienator.QtGui import QGuiApplication
 
@@ -76,6 +76,34 @@ class TestQLerpClipBlend(CharonTest):
     other.setBlendFactor(0.25)
     self.assertAnswer(other.blendFactor(), 0.25)
 
+  def test_set_start_clip(self) -> None:
+    """What 'setStartClip' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QLerpClipBlend::setStartClip(Qt3DAnimation::QAbstr
+    #      actClipBlendNode *startClip)
+    startClip = QAbstractClipBlendNode()
+    one.setStartClip(startClip)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    startClip2 = QAbstractClipBlendNode()
+    other.setStartClip(startClip2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
+  def test_set_end_clip(self) -> None:
+    """What 'setEndClip' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QLerpClipBlend::setEndClip(Qt3DAnimation::QAbstrac
+    #      tClipBlendNode *endClip)
+    endClip = QAbstractClipBlendNode()
+    one.setEndClip(endClip)
+    self.assertEqual(len(one.childNodes()), 1)
+    self.assertEqual(len(one.children()), 1)
+    endClip2 = QAbstractClipBlendNode()
+    other.setEndClip(endClip2)
+    self.assertEqual(len(other.childNodes()), 1)
+    self.assertEqual(len(other.children()), 1)
+
   def test_made(self) -> None:
     """What a new QLerpClipBlend answers."""
     #  Qt3DAnimation::QLerpClipBlend::QLerpClipBlend(Qt3DCore::QNode *parent)
@@ -92,3 +120,23 @@ class TestQLerpClipBlend(CharonTest):
     #      blendFactor)
     self.assertEmits(one.blendFactorChanged, (1.5,), (1.5,))
     self.assertEmits(other.blendFactorChanged, (0.25,), (0.25,))
+
+  def test_start_clip_changed(self) -> None:
+    """What 'startClipChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QLerpClipBlend::startClipChanged(Qt3DAnimation::QA
+    #      bstractClipBlendNode *startClip)
+    startClip = QAbstractClipBlendNode()
+    self.assertEmits(one.startClipChanged, (startClip,), (startClip,))
+    startClip2 = QAbstractClipBlendNode()
+    self.assertEmits(other.startClipChanged, (startClip2,), (startClip2,))
+
+  def test_end_clip_changed(self) -> None:
+    """What 'endClipChanged' answers."""
+    one, other = self.one, self.other
+    #  void Qt3DAnimation::QLerpClipBlend::endClipChanged(Qt3DAnimation::QAbs
+    #      tractClipBlendNode *endClip)
+    endClip = QAbstractClipBlendNode()
+    self.assertEmits(one.endClipChanged, (endClip,), (endClip,))
+    endClip2 = QAbstractClipBlendNode()
+    self.assertEmits(other.endClipChanged, (endClip2,), (endClip2,))

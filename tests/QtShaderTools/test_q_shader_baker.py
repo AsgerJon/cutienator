@@ -7,8 +7,8 @@ TestQShaderBaker asks each function of QShaderBaker what Qt answers in C++.
 #  in C++. Changes made here are lost.
 from __future__ import annotations
 
-from cutienator.QtCore import QByteArray
-from cutienator.QtGui import QGuiApplication, QShader
+from cutienator.QtCore import QBuffer, QByteArray
+from cutienator.QtGui import QGuiApplication, QShader, QShaderDescription
 from cutienator.QtShaderTools import QShaderBaker
 
 from tests.charon_test import CharonTest
@@ -37,6 +37,38 @@ class TestQShaderBaker(CharonTest):
     #  void QShaderBaker::setSourceFileName(const QString &fileName)
     one.setSourceFileName('Hello World')
     other.setSourceFileName('abcdefgh')
+    #  void QShaderBaker::setSourceFileName(const QString &fileName,
+    #      QShader::Stage stage)
+    one.setSourceFileName(
+        'Hello World', QShader.Stage.TessellationControlStage)
+    other.setSourceFileName('abcdefgh', QShader.Stage.ComputeStage)
+
+  def test_set_source_device(self) -> None:
+    """What 'setSourceDevice' answers."""
+    one, other = self.one, self.other
+    #  void QShaderBaker::setSourceDevice(QIODevice *device, QShader::Stage
+    #      stage, const QString &fileName)
+    device = QBuffer()
+    one.setSourceDevice(
+        device, QShader.Stage.TessellationControlStage, 'Hello World')
+    device2 = QBuffer()
+    other.setSourceDevice(device2, QShader.Stage.ComputeStage, 'abcdefgh')
+    device3 = QBuffer()
+    one.setSourceDevice(device3, QShader.Stage.TessellationControlStage)
+
+  def test_set_source_string(self) -> None:
+    """What 'setSourceString' answers."""
+    one, other = self.one, self.other
+    #  void QShaderBaker::setSourceString(const QByteArray &sourceString,
+    #      QShader::Stage stage, const QString &fileName)
+    one.setSourceString(
+        QByteArray(b'Hello World'),
+        QShader.Stage.TessellationControlStage,
+        'Hello World')
+    other.setSourceString(
+        QByteArray(b'abcdefgh'), QShader.Stage.ComputeStage, 'abcdefgh')
+    one.setSourceString(
+        QByteArray(b'Hello World'), QShader.Stage.TessellationControlStage)
 
   def test_set_preamble(self) -> None:
     """What 'setPreamble' answers."""
@@ -66,6 +98,16 @@ class TestQShaderBaker(CharonTest):
     #  void QShaderBaker::setBreakOnShaderTranslationError(bool enable)
     one.setBreakOnShaderTranslationError(True)
     other.setBreakOnShaderTranslationError(False)
+
+  def test_set_tessellation_mode(self) -> None:
+    """What 'setTessellationMode' answers."""
+    one, other = self.one, self.other
+    #  void QShaderBaker::setTessellationMode(
+    #      QShaderDescription::TessellationMode mode)
+    one.setTessellationMode(
+        QShaderDescription.TessellationMode.TrianglesTessellationMode)
+    other.setTessellationMode(
+        QShaderDescription.TessellationMode.IsolineTessellationMode)
 
   def test_set_tessellation_output_vertex_count(self) -> None:
     """What 'setTessellationOutputVertexCount' answers."""

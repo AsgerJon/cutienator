@@ -32,3 +32,6 @@ class TestQStyleOptionSizeGrip(CharonTest):
     #      &other)
     made = QStyleOptionSizeGrip(other)
     made = QStyleOptionSizeGrip(one)
+    #  QStyleOptionSizeGrip::QStyleOptionSizeGrip(int version)
+    made = QStyleOptionSizeGrip(2)
+    made = QStyleOptionSizeGrip(3)

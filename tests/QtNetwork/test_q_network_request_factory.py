@@ -252,6 +252,24 @@ class TestQNetworkRequestFactory(CharonTest):
         QNetworkRequest.Attribute.HttpReasonPhraseAttribute, QVariant(5))
     other.setAttribute(QNetworkRequest.Attribute.UserMax, QVariant('12'))
 
+  def test_rlshift(self) -> None:
+    """What 'operator<<' answers."""
+    one, other = self.one, self.other
+    #  QDebug operator<<(QDebug debug, const QNetworkRequestFactory &reply)
+    self.assertAnswer(
+        self.debugged(one),
+        'QNetworkRequestFactory(baseUrl = QUrl("https://me@example.org:8080'
+        '/a/b.txt?x=1&y=2#top"), headers = QHttpHeaders(), queryParameters '
+        '= QList(), bearerToken = (empty), transferTimeout = 0ms, userName '
+        '= (empty), password = (empty), SSL configuration is not set (defau'
+        'lt)) ')
+    self.assertAnswer(
+        self.debugged(other),
+        'QNetworkRequestFactory(baseUrl = QUrl(""), headers = QHttpHeaders('
+        '), queryParameters = QList(), bearerToken = (empty), transferTimeo'
+        'ut = 0ms, userName = (empty), password = (empty), SSL configuratio'
+        'n is not set (default)) ')
+
   def test_made(self) -> None:
     """What a new QNetworkRequestFactory answers."""
     one, other = self.one, self.other
@@ -268,6 +286,14 @@ class TestQNetworkRequestFactory(CharonTest):
     made = QNetworkRequestFactory(other)
     self.assertAnswer(made.baseUrl(), QUrl())
     made = QNetworkRequestFactory(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QNetworkRequestFactory::swap(QNetworkRequestFactory &other)
+    one.swap(other)
+    self.assertAnswer(one.baseUrl(), QUrl())
+    other.swap(one)
 
   def test_clear_common_headers(self) -> None:
     """What 'clearCommonHeaders' answers."""

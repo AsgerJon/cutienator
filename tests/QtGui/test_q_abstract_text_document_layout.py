@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from cutienator.QtCore import QObject, QPointF, QRectF, QSizeF, Qt
 from cutienator.QtGui import QAbstractTextDocumentLayout, QGuiApplication
-from cutienator.QtGui import QPicture, QTextBlock, QTextDocument, QTextFormat
-from cutienator.QtGui import QTextFrame
+from cutienator.QtGui import QPicture, QTextBlock, QTextCharFormat
+from cutienator.QtGui import QTextDocument, QTextFormat, QTextFrame
 
 from tests.charon_test import CharonTest
 
@@ -220,5 +220,7 @@ class TestQAbstractTextDocumentLayout(CharonTest):
     """What 'format' answers."""
     one, other = self.one, self.other
     #  QTextCharFormat QAbstractTextDocumentLayout::format(int pos)
-    one.format(2)
-    other.format(3)
+    given = one.format(2)
+    self.assertIs(type(given), QTextCharFormat)
+    given = other.format(3)
+    self.assertIs(type(given), QTextCharFormat)

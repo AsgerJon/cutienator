@@ -138,3 +138,11 @@ class TestQPdfLinkModel(CharonTest):
     #  void QPdfLinkModel::pageChanged(int page)
     self.assertEmits(one.pageChanged, (2,), (2,))
     self.assertEmits(other.pageChanged, (3,), (3,))
+
+class TestQPdfLinkModelOfQt(TestQPdfLinkModel):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

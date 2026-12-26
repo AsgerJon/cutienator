@@ -146,3 +146,11 @@ class TestQMouseEventTransition(CharonTest):
     self.assertAnswer(one.eventTest(event), False)
     event = QEvent(QEvent.Type.Leave)
     self.assertAnswer(other.eventTest(event), False)
+
+class TestQMouseEventTransitionOfQt(TestQMouseEventTransition):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

@@ -10,7 +10,9 @@ from __future__ import annotations
 
 from cutienator.QtCore import QByteArray
 from cutienator.QtGui import QGuiApplication
+from cutienator.QtWaylandCompositor import QWaylandCompositor
 from cutienator.QtWaylandCompositor import QWaylandWlShell
+from cutienator.QtWaylandCompositor import QWaylandWlShellSurface
 
 from tests.charon_test import CharonTest
 
@@ -79,6 +81,11 @@ class TestQWaylandWlShell(CharonTest):
     """What a new QWaylandWlShell answers."""
     #  QWaylandWlShell::QWaylandWlShell()
     made = QWaylandWlShell()
+    #  QWaylandWlShell::QWaylandWlShell(QWaylandCompositor *compositor)
+    compositor3 = QWaylandCompositor()
+    made = QWaylandWlShell(compositor3)
+    compositor4 = QWaylandCompositor()
+    made = QWaylandWlShell(compositor4)
 
   def test_initialize(self) -> None:
     """What 'initialize' answers."""
@@ -93,3 +100,23 @@ class TestQWaylandWlShell(CharonTest):
     #  void QWaylandWlShell::closeAllPopups()
     one.closeAllPopups()
     other.closeAllPopups()
+
+  def test_wl_shell_surface_created(self) -> None:
+    """What 'wlShellSurfaceCreated' answers."""
+    one, other = self.one, self.other
+    #  void QWaylandWlShell::wlShellSurfaceCreated(QWaylandWlShellSurface
+    #      *shellSurface)
+    shellSurface = QWaylandWlShellSurface()
+    self.assertEmits(
+        one.wlShellSurfaceCreated, (shellSurface,), (shellSurface,))
+    shellSurface2 = QWaylandWlShellSurface()
+    self.assertEmits(
+        other.wlShellSurfaceCreated, (shellSurface2,), (shellSurface2,))
+
+class TestQWaylandWlShellOfQt(TestQWaylandWlShell):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)

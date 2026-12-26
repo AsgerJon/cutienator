@@ -110,3 +110,10 @@ class TestQPlaceRatings(CharonTest):
     #  QPlaceRatings::QPlaceRatings(const QPlaceRatings &other)
     made = QPlaceRatings(other)
     made = QPlaceRatings(one)
+
+  def test_swap(self) -> None:
+    """What 'swap' answers."""
+    one, other = self.one, self.other
+    #  void QPlaceRatings::swap(QPlaceRatings &other)
+    one.swap(other)
+    other.swap(one)

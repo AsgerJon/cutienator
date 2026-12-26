@@ -86,5 +86,17 @@ class TestQInputMethodEvent(CharonTest):
 
   def test_made(self) -> None:
     """What a new QInputMethodEvent answers."""
+    one, other = self.one, self.other
+    #  QInputMethodEvent::QInputMethodEvent(const QInputMethodEvent &a0)
+    made = QInputMethodEvent(other)
+    made = QInputMethodEvent(one)
     #  QInputMethodEvent::QInputMethodEvent()
     made = QInputMethodEvent()
+
+class TestQInputMethodEventOfQt(TestQInputMethodEvent):
+  """The same of objects Qt made itself, which another ritual asks."""
+
+  def setUp(self) -> None:
+    """Has them taken for such."""
+    super().setUp()
+    self.takeForQts(self.one, self.other)
